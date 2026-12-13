@@ -13,6 +13,8 @@ swift adds glance surface
 swift adds hero button-label
 swift adds lines button-label
 swift adds lines surface
+swift adds modal surface
+swift adds nav surface
 swift adds row mark
 swift adds row tint
 swift adds run button-label
@@ -21,6 +23,8 @@ swift adds scene tint
 swift adds screen mark
 swift adds screen tint
 swift adds secret button-label
+swift adds sheet surface
+swift adds sidebar surface
 swift adds steps surface
 swift adds web surface
 swift lacks boxplot button

@@ -16,9 +16,12 @@ function state(p: Place, c: Ctx): HTMLElement {
     const mark = h("span", "", "⧗");
     mark.setAttribute("aria-hidden", "true");
     e = h("div", p.cls, mark, h("span", "", h("span", "dgl", p.name), h("span", "dgv", p.timer.value)));
+  } else if (!p.count) {
+    const label = h("span", p.cls.split(" ").includes("picked") ? "dgl as-picked-label" : "dgl", p.name);
+    e = h("div", p.cls, label, ...(p.chips.length ? [h("span", "dgk", ...p.chips.map((t) => h("small", "", t)))] : []));
   } else {
-    const note = p.count?.note;
-    e = h("div", p.cls, h("span", p.cls.split(" ").includes("picked") ? "dgl as-picked-label" : "dgl", p.name), h("span", "dgc", p.count?.n ?? "", ...(note ? [h("small", note.cls, note.text)] : [])));
+    const note = p.count.note;
+    e = h("div", p.cls, h("span", p.cls.split(" ").includes("picked") ? "dgl as-picked-label" : "dgl", p.name), h("span", "dgc", p.count.n, ...(note ? [h("small", note.cls, note.text)] : [])));
   }
   e.setAttribute("aria-label", p.aria);
   e.style.cssText = `left:${p.at.x}px;top:${p.at.y}px;width:${p.at.w}px;height:${p.at.h}px`;
@@ -44,5 +47,6 @@ function map(p: Plan, c: Ctx): HTMLElement {
 
 export function diagram(b: Blk, c: Ctx): HTMLElement {
   const plans = diagrams(b);
-  return plans.length ? h("div", "dg", ...plans.map((p) => map(p, c))) : fallback(b, c);
+  const flag = plans[0]?.flag;
+  return plans.length ? h("div", "dg", ...(flag ? [h("div", "dgf", flag)] : []), ...plans.map((p) => map(p, c))) : fallback(b, c);
 }

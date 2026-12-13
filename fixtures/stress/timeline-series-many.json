@@ -1,0 +1,4986 @@
+{
+  "from": "2026-12-01",
+  "id": "series",
+  "off": [
+    "2026-12-05",
+    "2026-12-06",
+    "2026-12-12",
+    "2026-12-13",
+    "2026-12-19",
+    "2026-12-20"
+  ],
+  "title": "Activity breakdown",
+  "to": "2026-12-21",
+  "tracks": [
+    {
+      "bars": [
+        {
+          "end": "2026-12-04",
+          "fixed": true,
+          "id": "s01-0",
+          "label": "Clear",
+          "progress": 100,
+          "series": 0,
+          "start": "2026-12-01"
+        },
+        {
+          "end": "2026-12-10",
+          "id": "s02-0",
+          "label": "Grade",
+          "progress": 70,
+          "series": "teal",
+          "start": "2026-12-07"
+        },
+        {
+          "end": "2026-12-14",
+          "id": "s03-0",
+          "label": "Test",
+          "series": 2,
+          "start": "2026-12-14"
+        }
+      ],
+      "id": "g0-0",
+      "subtitle": "Earthworks",
+      "title": "Site prep"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-08",
+          "id": "s11-1",
+          "label": "Footings",
+          "progress": 60,
+          "series": "olive",
+          "start": "2026-12-02"
+        },
+        {
+          "end": "2026-12-16",
+          "id": "s12-1",
+          "label": "Steel",
+          "series": 4,
+          "start": "2026-12-10"
+        }
+      ],
+      "id": "g1-1",
+      "subtitle": "Frame & core",
+      "title": "Structure"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-11",
+          "id": "s21-2",
+          "label": "Cladding",
+          "progress": 40,
+          "series": "orange",
+          "start": "2026-12-04"
+        },
+        {
+          "end": "2026-12-18",
+          "id": "s22-2",
+          "label": "Glazing",
+          "series": 6,
+          "start": "2026-12-14"
+        }
+      ],
+      "id": "g2-2",
+      "subtitle": "Façade & roof",
+      "title": "Envelope"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-09",
+          "id": "s31-3",
+          "label": "HVAC",
+          "series": "rose",
+          "start": "2026-12-03"
+        },
+        {
+          "end": "2026-12-17",
+          "id": "s32-3",
+          "label": "Electrical",
+          "progress": 25,
+          "series": 8,
+          "start": "2026-12-11"
+        }
+      ],
+      "id": "g3-3",
+      "subtitle": "MEP",
+      "title": "Services"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-11",
+          "id": "s41-4",
+          "label": "Drywall",
+          "series": "indigo",
+          "start": "2026-12-07"
+        },
+        {
+          "end": "2026-12-17",
+          "id": "s42-4",
+          "label": "Joinery",
+          "series": 10,
+          "start": "2026-12-14"
+        },
+        {
+          "end": "2026-12-21",
+          "id": "s43-4",
+          "label": "Snag",
+          "series": "slate",
+          "start": "2026-12-18"
+        }
+      ],
+      "id": "g4-4",
+      "subtitle": "Interior",
+      "title": "Finishes"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-08",
+          "id": "s51-5",
+          "label": "Core & MEP",
+          "progress": 50,
+          "series": [
+            "blue",
+            "rose"
+          ],
+          "start": "2026-12-01"
+        },
+        {
+          "end": "2026-12-18",
+          "id": "s52-5",
+          "label": "Commissioning",
+          "series": [
+            1,
+            4,
+            8
+          ],
+          "start": "2026-12-10"
+        }
+      ],
+      "id": "g5-5",
+      "subtitle": "Multi-group",
+      "title": "Shared crews"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-17",
+          "fixed": true,
+          "id": "s61-6",
+          "label": "Joint sign-off",
+          "series": [
+            "green",
+            "orange",
+            "purple",
+            "slate"
+          ],
+          "start": "2026-12-07"
+        }
+      ],
+      "id": "g6-6",
+      "subtitle": "All trades",
+      "title": "Handover"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-04",
+          "fixed": true,
+          "id": "s01-7",
+          "label": "Clear",
+          "progress": 100,
+          "series": 0,
+          "start": "2026-12-01"
+        },
+        {
+          "end": "2026-12-10",
+          "id": "s02-7",
+          "label": "Grade",
+          "progress": 70,
+          "series": "teal",
+          "start": "2026-12-07"
+        },
+        {
+          "end": "2026-12-14",
+          "id": "s03-7",
+          "label": "Test",
+          "series": 2,
+          "start": "2026-12-14"
+        }
+      ],
+      "id": "g0-7",
+      "subtitle": "Earthworks",
+      "title": "Site prep"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-08",
+          "id": "s11-8",
+          "label": "Footings",
+          "progress": 60,
+          "series": "olive",
+          "start": "2026-12-02"
+        },
+        {
+          "end": "2026-12-16",
+          "id": "s12-8",
+          "label": "Steel",
+          "series": 4,
+          "start": "2026-12-10"
+        }
+      ],
+      "id": "g1-8",
+      "subtitle": "Frame & core",
+      "title": "Structure"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-11",
+          "id": "s21-9",
+          "label": "Cladding",
+          "progress": 40,
+          "series": "orange",
+          "start": "2026-12-04"
+        },
+        {
+          "end": "2026-12-18",
+          "id": "s22-9",
+          "label": "Glazing",
+          "series": 6,
+          "start": "2026-12-14"
+        }
+      ],
+      "id": "g2-9",
+      "subtitle": "Façade & roof",
+      "title": "Envelope"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-09",
+          "id": "s31-10",
+          "label": "HVAC",
+          "series": "rose",
+          "start": "2026-12-03"
+        },
+        {
+          "end": "2026-12-17",
+          "id": "s32-10",
+          "label": "Electrical",
+          "progress": 25,
+          "series": 8,
+          "start": "2026-12-11"
+        }
+      ],
+      "id": "g3-10",
+      "subtitle": "MEP",
+      "title": "Services"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-11",
+          "id": "s41-11",
+          "label": "Drywall",
+          "series": "indigo",
+          "start": "2026-12-07"
+        },
+        {
+          "end": "2026-12-17",
+          "id": "s42-11",
+          "label": "Joinery",
+          "series": 10,
+          "start": "2026-12-14"
+        },
+        {
+          "end": "2026-12-21",
+          "id": "s43-11",
+          "label": "Snag",
+          "series": "slate",
+          "start": "2026-12-18"
+        }
+      ],
+      "id": "g4-11",
+      "subtitle": "Interior",
+      "title": "Finishes"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-08",
+          "id": "s51-12",
+          "label": "Core & MEP",
+          "progress": 50,
+          "series": [
+            "blue",
+            "rose"
+          ],
+          "start": "2026-12-01"
+        },
+        {
+          "end": "2026-12-18",
+          "id": "s52-12",
+          "label": "Commissioning",
+          "series": [
+            1,
+            4,
+            8
+          ],
+          "start": "2026-12-10"
+        }
+      ],
+      "id": "g5-12",
+      "subtitle": "Multi-group",
+      "title": "Shared crews"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-17",
+          "fixed": true,
+          "id": "s61-13",
+          "label": "Joint sign-off",
+          "series": [
+            "green",
+            "orange",
+            "purple",
+            "slate"
+          ],
+          "start": "2026-12-07"
+        }
+      ],
+      "id": "g6-13",
+      "subtitle": "All trades",
+      "title": "Handover"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-04",
+          "fixed": true,
+          "id": "s01-14",
+          "label": "Clear",
+          "progress": 100,
+          "series": 0,
+          "start": "2026-12-01"
+        },
+        {
+          "end": "2026-12-10",
+          "id": "s02-14",
+          "label": "Grade",
+          "progress": 70,
+          "series": "teal",
+          "start": "2026-12-07"
+        },
+        {
+          "end": "2026-12-14",
+          "id": "s03-14",
+          "label": "Test",
+          "series": 2,
+          "start": "2026-12-14"
+        }
+      ],
+      "id": "g0-14",
+      "subtitle": "Earthworks",
+      "title": "Site prep"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-08",
+          "id": "s11-15",
+          "label": "Footings",
+          "progress": 60,
+          "series": "olive",
+          "start": "2026-12-02"
+        },
+        {
+          "end": "2026-12-16",
+          "id": "s12-15",
+          "label": "Steel",
+          "series": 4,
+          "start": "2026-12-10"
+        }
+      ],
+      "id": "g1-15",
+      "subtitle": "Frame & core",
+      "title": "Structure"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-11",
+          "id": "s21-16",
+          "label": "Cladding",
+          "progress": 40,
+          "series": "orange",
+          "start": "2026-12-04"
+        },
+        {
+          "end": "2026-12-18",
+          "id": "s22-16",
+          "label": "Glazing",
+          "series": 6,
+          "start": "2026-12-14"
+        }
+      ],
+      "id": "g2-16",
+      "subtitle": "Façade & roof",
+      "title": "Envelope"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-09",
+          "id": "s31-17",
+          "label": "HVAC",
+          "series": "rose",
+          "start": "2026-12-03"
+        },
+        {
+          "end": "2026-12-17",
+          "id": "s32-17",
+          "label": "Electrical",
+          "progress": 25,
+          "series": 8,
+          "start": "2026-12-11"
+        }
+      ],
+      "id": "g3-17",
+      "subtitle": "MEP",
+      "title": "Services"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-11",
+          "id": "s41-18",
+          "label": "Drywall",
+          "series": "indigo",
+          "start": "2026-12-07"
+        },
+        {
+          "end": "2026-12-17",
+          "id": "s42-18",
+          "label": "Joinery",
+          "series": 10,
+          "start": "2026-12-14"
+        },
+        {
+          "end": "2026-12-21",
+          "id": "s43-18",
+          "label": "Snag",
+          "series": "slate",
+          "start": "2026-12-18"
+        }
+      ],
+      "id": "g4-18",
+      "subtitle": "Interior",
+      "title": "Finishes"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-08",
+          "id": "s51-19",
+          "label": "Core & MEP",
+          "progress": 50,
+          "series": [
+            "blue",
+            "rose"
+          ],
+          "start": "2026-12-01"
+        },
+        {
+          "end": "2026-12-18",
+          "id": "s52-19",
+          "label": "Commissioning",
+          "series": [
+            1,
+            4,
+            8
+          ],
+          "start": "2026-12-10"
+        }
+      ],
+      "id": "g5-19",
+      "subtitle": "Multi-group",
+      "title": "Shared crews"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-17",
+          "fixed": true,
+          "id": "s61-20",
+          "label": "Joint sign-off",
+          "series": [
+            "green",
+            "orange",
+            "purple",
+            "slate"
+          ],
+          "start": "2026-12-07"
+        }
+      ],
+      "id": "g6-20",
+      "subtitle": "All trades",
+      "title": "Handover"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-04",
+          "fixed": true,
+          "id": "s01-21",
+          "label": "Clear",
+          "progress": 100,
+          "series": 0,
+          "start": "2026-12-01"
+        },
+        {
+          "end": "2026-12-10",
+          "id": "s02-21",
+          "label": "Grade",
+          "progress": 70,
+          "series": "teal",
+          "start": "2026-12-07"
+        },
+        {
+          "end": "2026-12-14",
+          "id": "s03-21",
+          "label": "Test",
+          "series": 2,
+          "start": "2026-12-14"
+        }
+      ],
+      "id": "g0-21",
+      "subtitle": "Earthworks",
+      "title": "Site prep"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-08",
+          "id": "s11-22",
+          "label": "Footings",
+          "progress": 60,
+          "series": "olive",
+          "start": "2026-12-02"
+        },
+        {
+          "end": "2026-12-16",
+          "id": "s12-22",
+          "label": "Steel",
+          "series": 4,
+          "start": "2026-12-10"
+        }
+      ],
+      "id": "g1-22",
+      "subtitle": "Frame & core",
+      "title": "Structure"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-11",
+          "id": "s21-23",
+          "label": "Cladding",
+          "progress": 40,
+          "series": "orange",
+          "start": "2026-12-04"
+        },
+        {
+          "end": "2026-12-18",
+          "id": "s22-23",
+          "label": "Glazing",
+          "series": 6,
+          "start": "2026-12-14"
+        }
+      ],
+      "id": "g2-23",
+      "subtitle": "Façade & roof",
+      "title": "Envelope"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-09",
+          "id": "s31-24",
+          "label": "HVAC",
+          "series": "rose",
+          "start": "2026-12-03"
+        },
+        {
+          "end": "2026-12-17",
+          "id": "s32-24",
+          "label": "Electrical",
+          "progress": 25,
+          "series": 8,
+          "start": "2026-12-11"
+        }
+      ],
+      "id": "g3-24",
+      "subtitle": "MEP",
+      "title": "Services"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-11",
+          "id": "s41-25",
+          "label": "Drywall",
+          "series": "indigo",
+          "start": "2026-12-07"
+        },
+        {
+          "end": "2026-12-17",
+          "id": "s42-25",
+          "label": "Joinery",
+          "series": 10,
+          "start": "2026-12-14"
+        },
+        {
+          "end": "2026-12-21",
+          "id": "s43-25",
+          "label": "Snag",
+          "series": "slate",
+          "start": "2026-12-18"
+        }
+      ],
+      "id": "g4-25",
+      "subtitle": "Interior",
+      "title": "Finishes"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-08",
+          "id": "s51-26",
+          "label": "Core & MEP",
+          "progress": 50,
+          "series": [
+            "blue",
+            "rose"
+          ],
+          "start": "2026-12-01"
+        },
+        {
+          "end": "2026-12-18",
+          "id": "s52-26",
+          "label": "Commissioning",
+          "series": [
+            1,
+            4,
+            8
+          ],
+          "start": "2026-12-10"
+        }
+      ],
+      "id": "g5-26",
+      "subtitle": "Multi-group",
+      "title": "Shared crews"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-17",
+          "fixed": true,
+          "id": "s61-27",
+          "label": "Joint sign-off",
+          "series": [
+            "green",
+            "orange",
+            "purple",
+            "slate"
+          ],
+          "start": "2026-12-07"
+        }
+      ],
+      "id": "g6-27",
+      "subtitle": "All trades",
+      "title": "Handover"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-04",
+          "fixed": true,
+          "id": "s01-28",
+          "label": "Clear",
+          "progress": 100,
+          "series": 0,
+          "start": "2026-12-01"
+        },
+        {
+          "end": "2026-12-10",
+          "id": "s02-28",
+          "label": "Grade",
+          "progress": 70,
+          "series": "teal",
+          "start": "2026-12-07"
+        },
+        {
+          "end": "2026-12-14",
+          "id": "s03-28",
+          "label": "Test",
+          "series": 2,
+          "start": "2026-12-14"
+        }
+      ],
+      "id": "g0-28",
+      "subtitle": "Earthworks",
+      "title": "Site prep"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-08",
+          "id": "s11-29",
+          "label": "Footings",
+          "progress": 60,
+          "series": "olive",
+          "start": "2026-12-02"
+        },
+        {
+          "end": "2026-12-16",
+          "id": "s12-29",
+          "label": "Steel",
+          "series": 4,
+          "start": "2026-12-10"
+        }
+      ],
+      "id": "g1-29",
+      "subtitle": "Frame & core",
+      "title": "Structure"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-11",
+          "id": "s21-30",
+          "label": "Cladding",
+          "progress": 40,
+          "series": "orange",
+          "start": "2026-12-04"
+        },
+        {
+          "end": "2026-12-18",
+          "id": "s22-30",
+          "label": "Glazing",
+          "series": 6,
+          "start": "2026-12-14"
+        }
+      ],
+      "id": "g2-30",
+      "subtitle": "Façade & roof",
+      "title": "Envelope"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-09",
+          "id": "s31-31",
+          "label": "HVAC",
+          "series": "rose",
+          "start": "2026-12-03"
+        },
+        {
+          "end": "2026-12-17",
+          "id": "s32-31",
+          "label": "Electrical",
+          "progress": 25,
+          "series": 8,
+          "start": "2026-12-11"
+        }
+      ],
+      "id": "g3-31",
+      "subtitle": "MEP",
+      "title": "Services"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-11",
+          "id": "s41-32",
+          "label": "Drywall",
+          "series": "indigo",
+          "start": "2026-12-07"
+        },
+        {
+          "end": "2026-12-17",
+          "id": "s42-32",
+          "label": "Joinery",
+          "series": 10,
+          "start": "2026-12-14"
+        },
+        {
+          "end": "2026-12-21",
+          "id": "s43-32",
+          "label": "Snag",
+          "series": "slate",
+          "start": "2026-12-18"
+        }
+      ],
+      "id": "g4-32",
+      "subtitle": "Interior",
+      "title": "Finishes"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-08",
+          "id": "s51-33",
+          "label": "Core & MEP",
+          "progress": 50,
+          "series": [
+            "blue",
+            "rose"
+          ],
+          "start": "2026-12-01"
+        },
+        {
+          "end": "2026-12-18",
+          "id": "s52-33",
+          "label": "Commissioning",
+          "series": [
+            1,
+            4,
+            8
+          ],
+          "start": "2026-12-10"
+        }
+      ],
+      "id": "g5-33",
+      "subtitle": "Multi-group",
+      "title": "Shared crews"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-17",
+          "fixed": true,
+          "id": "s61-34",
+          "label": "Joint sign-off",
+          "series": [
+            "green",
+            "orange",
+            "purple",
+            "slate"
+          ],
+          "start": "2026-12-07"
+        }
+      ],
+      "id": "g6-34",
+      "subtitle": "All trades",
+      "title": "Handover"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-04",
+          "fixed": true,
+          "id": "s01-35",
+          "label": "Clear",
+          "progress": 100,
+          "series": 0,
+          "start": "2026-12-01"
+        },
+        {
+          "end": "2026-12-10",
+          "id": "s02-35",
+          "label": "Grade",
+          "progress": 70,
+          "series": "teal",
+          "start": "2026-12-07"
+        },
+        {
+          "end": "2026-12-14",
+          "id": "s03-35",
+          "label": "Test",
+          "series": 2,
+          "start": "2026-12-14"
+        }
+      ],
+      "id": "g0-35",
+      "subtitle": "Earthworks",
+      "title": "Site prep"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-08",
+          "id": "s11-36",
+          "label": "Footings",
+          "progress": 60,
+          "series": "olive",
+          "start": "2026-12-02"
+        },
+        {
+          "end": "2026-12-16",
+          "id": "s12-36",
+          "label": "Steel",
+          "series": 4,
+          "start": "2026-12-10"
+        }
+      ],
+      "id": "g1-36",
+      "subtitle": "Frame & core",
+      "title": "Structure"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-11",
+          "id": "s21-37",
+          "label": "Cladding",
+          "progress": 40,
+          "series": "orange",
+          "start": "2026-12-04"
+        },
+        {
+          "end": "2026-12-18",
+          "id": "s22-37",
+          "label": "Glazing",
+          "series": 6,
+          "start": "2026-12-14"
+        }
+      ],
+      "id": "g2-37",
+      "subtitle": "Façade & roof",
+      "title": "Envelope"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-09",
+          "id": "s31-38",
+          "label": "HVAC",
+          "series": "rose",
+          "start": "2026-12-03"
+        },
+        {
+          "end": "2026-12-17",
+          "id": "s32-38",
+          "label": "Electrical",
+          "progress": 25,
+          "series": 8,
+          "start": "2026-12-11"
+        }
+      ],
+      "id": "g3-38",
+      "subtitle": "MEP",
+      "title": "Services"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-11",
+          "id": "s41-39",
+          "label": "Drywall",
+          "series": "indigo",
+          "start": "2026-12-07"
+        },
+        {
+          "end": "2026-12-17",
+          "id": "s42-39",
+          "label": "Joinery",
+          "series": 10,
+          "start": "2026-12-14"
+        },
+        {
+          "end": "2026-12-21",
+          "id": "s43-39",
+          "label": "Snag",
+          "series": "slate",
+          "start": "2026-12-18"
+        }
+      ],
+      "id": "g4-39",
+      "subtitle": "Interior",
+      "title": "Finishes"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-08",
+          "id": "s51-40",
+          "label": "Core & MEP",
+          "progress": 50,
+          "series": [
+            "blue",
+            "rose"
+          ],
+          "start": "2026-12-01"
+        },
+        {
+          "end": "2026-12-18",
+          "id": "s52-40",
+          "label": "Commissioning",
+          "series": [
+            1,
+            4,
+            8
+          ],
+          "start": "2026-12-10"
+        }
+      ],
+      "id": "g5-40",
+      "subtitle": "Multi-group",
+      "title": "Shared crews"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-17",
+          "fixed": true,
+          "id": "s61-41",
+          "label": "Joint sign-off",
+          "series": [
+            "green",
+            "orange",
+            "purple",
+            "slate"
+          ],
+          "start": "2026-12-07"
+        }
+      ],
+      "id": "g6-41",
+      "subtitle": "All trades",
+      "title": "Handover"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-04",
+          "fixed": true,
+          "id": "s01-42",
+          "label": "Clear",
+          "progress": 100,
+          "series": 0,
+          "start": "2026-12-01"
+        },
+        {
+          "end": "2026-12-10",
+          "id": "s02-42",
+          "label": "Grade",
+          "progress": 70,
+          "series": "teal",
+          "start": "2026-12-07"
+        },
+        {
+          "end": "2026-12-14",
+          "id": "s03-42",
+          "label": "Test",
+          "series": 2,
+          "start": "2026-12-14"
+        }
+      ],
+      "id": "g0-42",
+      "subtitle": "Earthworks",
+      "title": "Site prep"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-08",
+          "id": "s11-43",
+          "label": "Footings",
+          "progress": 60,
+          "series": "olive",
+          "start": "2026-12-02"
+        },
+        {
+          "end": "2026-12-16",
+          "id": "s12-43",
+          "label": "Steel",
+          "series": 4,
+          "start": "2026-12-10"
+        }
+      ],
+      "id": "g1-43",
+      "subtitle": "Frame & core",
+      "title": "Structure"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-11",
+          "id": "s21-44",
+          "label": "Cladding",
+          "progress": 40,
+          "series": "orange",
+          "start": "2026-12-04"
+        },
+        {
+          "end": "2026-12-18",
+          "id": "s22-44",
+          "label": "Glazing",
+          "series": 6,
+          "start": "2026-12-14"
+        }
+      ],
+      "id": "g2-44",
+      "subtitle": "Façade & roof",
+      "title": "Envelope"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-09",
+          "id": "s31-45",
+          "label": "HVAC",
+          "series": "rose",
+          "start": "2026-12-03"
+        },
+        {
+          "end": "2026-12-17",
+          "id": "s32-45",
+          "label": "Electrical",
+          "progress": 25,
+          "series": 8,
+          "start": "2026-12-11"
+        }
+      ],
+      "id": "g3-45",
+      "subtitle": "MEP",
+      "title": "Services"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-11",
+          "id": "s41-46",
+          "label": "Drywall",
+          "series": "indigo",
+          "start": "2026-12-07"
+        },
+        {
+          "end": "2026-12-17",
+          "id": "s42-46",
+          "label": "Joinery",
+          "series": 10,
+          "start": "2026-12-14"
+        },
+        {
+          "end": "2026-12-21",
+          "id": "s43-46",
+          "label": "Snag",
+          "series": "slate",
+          "start": "2026-12-18"
+        }
+      ],
+      "id": "g4-46",
+      "subtitle": "Interior",
+      "title": "Finishes"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-08",
+          "id": "s51-47",
+          "label": "Core & MEP",
+          "progress": 50,
+          "series": [
+            "blue",
+            "rose"
+          ],
+          "start": "2026-12-01"
+        },
+        {
+          "end": "2026-12-18",
+          "id": "s52-47",
+          "label": "Commissioning",
+          "series": [
+            1,
+            4,
+            8
+          ],
+          "start": "2026-12-10"
+        }
+      ],
+      "id": "g5-47",
+      "subtitle": "Multi-group",
+      "title": "Shared crews"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-17",
+          "fixed": true,
+          "id": "s61-48",
+          "label": "Joint sign-off",
+          "series": [
+            "green",
+            "orange",
+            "purple",
+            "slate"
+          ],
+          "start": "2026-12-07"
+        }
+      ],
+      "id": "g6-48",
+      "subtitle": "All trades",
+      "title": "Handover"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-04",
+          "fixed": true,
+          "id": "s01-49",
+          "label": "Clear",
+          "progress": 100,
+          "series": 0,
+          "start": "2026-12-01"
+        },
+        {
+          "end": "2026-12-10",
+          "id": "s02-49",
+          "label": "Grade",
+          "progress": 70,
+          "series": "teal",
+          "start": "2026-12-07"
+        },
+        {
+          "end": "2026-12-14",
+          "id": "s03-49",
+          "label": "Test",
+          "series": 2,
+          "start": "2026-12-14"
+        }
+      ],
+      "id": "g0-49",
+      "subtitle": "Earthworks",
+      "title": "Site prep"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-08",
+          "id": "s11-50",
+          "label": "Footings",
+          "progress": 60,
+          "series": "olive",
+          "start": "2026-12-02"
+        },
+        {
+          "end": "2026-12-16",
+          "id": "s12-50",
+          "label": "Steel",
+          "series": 4,
+          "start": "2026-12-10"
+        }
+      ],
+      "id": "g1-50",
+      "subtitle": "Frame & core",
+      "title": "Structure"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-11",
+          "id": "s21-51",
+          "label": "Cladding",
+          "progress": 40,
+          "series": "orange",
+          "start": "2026-12-04"
+        },
+        {
+          "end": "2026-12-18",
+          "id": "s22-51",
+          "label": "Glazing",
+          "series": 6,
+          "start": "2026-12-14"
+        }
+      ],
+      "id": "g2-51",
+      "subtitle": "Façade & roof",
+      "title": "Envelope"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-09",
+          "id": "s31-52",
+          "label": "HVAC",
+          "series": "rose",
+          "start": "2026-12-03"
+        },
+        {
+          "end": "2026-12-17",
+          "id": "s32-52",
+          "label": "Electrical",
+          "progress": 25,
+          "series": 8,
+          "start": "2026-12-11"
+        }
+      ],
+      "id": "g3-52",
+      "subtitle": "MEP",
+      "title": "Services"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-11",
+          "id": "s41-53",
+          "label": "Drywall",
+          "series": "indigo",
+          "start": "2026-12-07"
+        },
+        {
+          "end": "2026-12-17",
+          "id": "s42-53",
+          "label": "Joinery",
+          "series": 10,
+          "start": "2026-12-14"
+        },
+        {
+          "end": "2026-12-21",
+          "id": "s43-53",
+          "label": "Snag",
+          "series": "slate",
+          "start": "2026-12-18"
+        }
+      ],
+      "id": "g4-53",
+      "subtitle": "Interior",
+      "title": "Finishes"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-08",
+          "id": "s51-54",
+          "label": "Core & MEP",
+          "progress": 50,
+          "series": [
+            "blue",
+            "rose"
+          ],
+          "start": "2026-12-01"
+        },
+        {
+          "end": "2026-12-18",
+          "id": "s52-54",
+          "label": "Commissioning",
+          "series": [
+            1,
+            4,
+            8
+          ],
+          "start": "2026-12-10"
+        }
+      ],
+      "id": "g5-54",
+      "subtitle": "Multi-group",
+      "title": "Shared crews"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-17",
+          "fixed": true,
+          "id": "s61-55",
+          "label": "Joint sign-off",
+          "series": [
+            "green",
+            "orange",
+            "purple",
+            "slate"
+          ],
+          "start": "2026-12-07"
+        }
+      ],
+      "id": "g6-55",
+      "subtitle": "All trades",
+      "title": "Handover"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-04",
+          "fixed": true,
+          "id": "s01-56",
+          "label": "Clear",
+          "progress": 100,
+          "series": 0,
+          "start": "2026-12-01"
+        },
+        {
+          "end": "2026-12-10",
+          "id": "s02-56",
+          "label": "Grade",
+          "progress": 70,
+          "series": "teal",
+          "start": "2026-12-07"
+        },
+        {
+          "end": "2026-12-14",
+          "id": "s03-56",
+          "label": "Test",
+          "series": 2,
+          "start": "2026-12-14"
+        }
+      ],
+      "id": "g0-56",
+      "subtitle": "Earthworks",
+      "title": "Site prep"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-08",
+          "id": "s11-57",
+          "label": "Footings",
+          "progress": 60,
+          "series": "olive",
+          "start": "2026-12-02"
+        },
+        {
+          "end": "2026-12-16",
+          "id": "s12-57",
+          "label": "Steel",
+          "series": 4,
+          "start": "2026-12-10"
+        }
+      ],
+      "id": "g1-57",
+      "subtitle": "Frame & core",
+      "title": "Structure"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-11",
+          "id": "s21-58",
+          "label": "Cladding",
+          "progress": 40,
+          "series": "orange",
+          "start": "2026-12-04"
+        },
+        {
+          "end": "2026-12-18",
+          "id": "s22-58",
+          "label": "Glazing",
+          "series": 6,
+          "start": "2026-12-14"
+        }
+      ],
+      "id": "g2-58",
+      "subtitle": "Façade & roof",
+      "title": "Envelope"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-09",
+          "id": "s31-59",
+          "label": "HVAC",
+          "series": "rose",
+          "start": "2026-12-03"
+        },
+        {
+          "end": "2026-12-17",
+          "id": "s32-59",
+          "label": "Electrical",
+          "progress": 25,
+          "series": 8,
+          "start": "2026-12-11"
+        }
+      ],
+      "id": "g3-59",
+      "subtitle": "MEP",
+      "title": "Services"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-11",
+          "id": "s41-60",
+          "label": "Drywall",
+          "series": "indigo",
+          "start": "2026-12-07"
+        },
+        {
+          "end": "2026-12-17",
+          "id": "s42-60",
+          "label": "Joinery",
+          "series": 10,
+          "start": "2026-12-14"
+        },
+        {
+          "end": "2026-12-21",
+          "id": "s43-60",
+          "label": "Snag",
+          "series": "slate",
+          "start": "2026-12-18"
+        }
+      ],
+      "id": "g4-60",
+      "subtitle": "Interior",
+      "title": "Finishes"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-08",
+          "id": "s51-61",
+          "label": "Core & MEP",
+          "progress": 50,
+          "series": [
+            "blue",
+            "rose"
+          ],
+          "start": "2026-12-01"
+        },
+        {
+          "end": "2026-12-18",
+          "id": "s52-61",
+          "label": "Commissioning",
+          "series": [
+            1,
+            4,
+            8
+          ],
+          "start": "2026-12-10"
+        }
+      ],
+      "id": "g5-61",
+      "subtitle": "Multi-group",
+      "title": "Shared crews"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-17",
+          "fixed": true,
+          "id": "s61-62",
+          "label": "Joint sign-off",
+          "series": [
+            "green",
+            "orange",
+            "purple",
+            "slate"
+          ],
+          "start": "2026-12-07"
+        }
+      ],
+      "id": "g6-62",
+      "subtitle": "All trades",
+      "title": "Handover"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-04",
+          "fixed": true,
+          "id": "s01-63",
+          "label": "Clear",
+          "progress": 100,
+          "series": 0,
+          "start": "2026-12-01"
+        },
+        {
+          "end": "2026-12-10",
+          "id": "s02-63",
+          "label": "Grade",
+          "progress": 70,
+          "series": "teal",
+          "start": "2026-12-07"
+        },
+        {
+          "end": "2026-12-14",
+          "id": "s03-63",
+          "label": "Test",
+          "series": 2,
+          "start": "2026-12-14"
+        }
+      ],
+      "id": "g0-63",
+      "subtitle": "Earthworks",
+      "title": "Site prep"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-08",
+          "id": "s11-64",
+          "label": "Footings",
+          "progress": 60,
+          "series": "olive",
+          "start": "2026-12-02"
+        },
+        {
+          "end": "2026-12-16",
+          "id": "s12-64",
+          "label": "Steel",
+          "series": 4,
+          "start": "2026-12-10"
+        }
+      ],
+      "id": "g1-64",
+      "subtitle": "Frame & core",
+      "title": "Structure"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-11",
+          "id": "s21-65",
+          "label": "Cladding",
+          "progress": 40,
+          "series": "orange",
+          "start": "2026-12-04"
+        },
+        {
+          "end": "2026-12-18",
+          "id": "s22-65",
+          "label": "Glazing",
+          "series": 6,
+          "start": "2026-12-14"
+        }
+      ],
+      "id": "g2-65",
+      "subtitle": "Façade & roof",
+      "title": "Envelope"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-09",
+          "id": "s31-66",
+          "label": "HVAC",
+          "series": "rose",
+          "start": "2026-12-03"
+        },
+        {
+          "end": "2026-12-17",
+          "id": "s32-66",
+          "label": "Electrical",
+          "progress": 25,
+          "series": 8,
+          "start": "2026-12-11"
+        }
+      ],
+      "id": "g3-66",
+      "subtitle": "MEP",
+      "title": "Services"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-11",
+          "id": "s41-67",
+          "label": "Drywall",
+          "series": "indigo",
+          "start": "2026-12-07"
+        },
+        {
+          "end": "2026-12-17",
+          "id": "s42-67",
+          "label": "Joinery",
+          "series": 10,
+          "start": "2026-12-14"
+        },
+        {
+          "end": "2026-12-21",
+          "id": "s43-67",
+          "label": "Snag",
+          "series": "slate",
+          "start": "2026-12-18"
+        }
+      ],
+      "id": "g4-67",
+      "subtitle": "Interior",
+      "title": "Finishes"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-08",
+          "id": "s51-68",
+          "label": "Core & MEP",
+          "progress": 50,
+          "series": [
+            "blue",
+            "rose"
+          ],
+          "start": "2026-12-01"
+        },
+        {
+          "end": "2026-12-18",
+          "id": "s52-68",
+          "label": "Commissioning",
+          "series": [
+            1,
+            4,
+            8
+          ],
+          "start": "2026-12-10"
+        }
+      ],
+      "id": "g5-68",
+      "subtitle": "Multi-group",
+      "title": "Shared crews"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-17",
+          "fixed": true,
+          "id": "s61-69",
+          "label": "Joint sign-off",
+          "series": [
+            "green",
+            "orange",
+            "purple",
+            "slate"
+          ],
+          "start": "2026-12-07"
+        }
+      ],
+      "id": "g6-69",
+      "subtitle": "All trades",
+      "title": "Handover"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-04",
+          "fixed": true,
+          "id": "s01-70",
+          "label": "Clear",
+          "progress": 100,
+          "series": 0,
+          "start": "2026-12-01"
+        },
+        {
+          "end": "2026-12-10",
+          "id": "s02-70",
+          "label": "Grade",
+          "progress": 70,
+          "series": "teal",
+          "start": "2026-12-07"
+        },
+        {
+          "end": "2026-12-14",
+          "id": "s03-70",
+          "label": "Test",
+          "series": 2,
+          "start": "2026-12-14"
+        }
+      ],
+      "id": "g0-70",
+      "subtitle": "Earthworks",
+      "title": "Site prep"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-08",
+          "id": "s11-71",
+          "label": "Footings",
+          "progress": 60,
+          "series": "olive",
+          "start": "2026-12-02"
+        },
+        {
+          "end": "2026-12-16",
+          "id": "s12-71",
+          "label": "Steel",
+          "series": 4,
+          "start": "2026-12-10"
+        }
+      ],
+      "id": "g1-71",
+      "subtitle": "Frame & core",
+      "title": "Structure"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-11",
+          "id": "s21-72",
+          "label": "Cladding",
+          "progress": 40,
+          "series": "orange",
+          "start": "2026-12-04"
+        },
+        {
+          "end": "2026-12-18",
+          "id": "s22-72",
+          "label": "Glazing",
+          "series": 6,
+          "start": "2026-12-14"
+        }
+      ],
+      "id": "g2-72",
+      "subtitle": "Façade & roof",
+      "title": "Envelope"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-09",
+          "id": "s31-73",
+          "label": "HVAC",
+          "series": "rose",
+          "start": "2026-12-03"
+        },
+        {
+          "end": "2026-12-17",
+          "id": "s32-73",
+          "label": "Electrical",
+          "progress": 25,
+          "series": 8,
+          "start": "2026-12-11"
+        }
+      ],
+      "id": "g3-73",
+      "subtitle": "MEP",
+      "title": "Services"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-11",
+          "id": "s41-74",
+          "label": "Drywall",
+          "series": "indigo",
+          "start": "2026-12-07"
+        },
+        {
+          "end": "2026-12-17",
+          "id": "s42-74",
+          "label": "Joinery",
+          "series": 10,
+          "start": "2026-12-14"
+        },
+        {
+          "end": "2026-12-21",
+          "id": "s43-74",
+          "label": "Snag",
+          "series": "slate",
+          "start": "2026-12-18"
+        }
+      ],
+      "id": "g4-74",
+      "subtitle": "Interior",
+      "title": "Finishes"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-08",
+          "id": "s51-75",
+          "label": "Core & MEP",
+          "progress": 50,
+          "series": [
+            "blue",
+            "rose"
+          ],
+          "start": "2026-12-01"
+        },
+        {
+          "end": "2026-12-18",
+          "id": "s52-75",
+          "label": "Commissioning",
+          "series": [
+            1,
+            4,
+            8
+          ],
+          "start": "2026-12-10"
+        }
+      ],
+      "id": "g5-75",
+      "subtitle": "Multi-group",
+      "title": "Shared crews"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-17",
+          "fixed": true,
+          "id": "s61-76",
+          "label": "Joint sign-off",
+          "series": [
+            "green",
+            "orange",
+            "purple",
+            "slate"
+          ],
+          "start": "2026-12-07"
+        }
+      ],
+      "id": "g6-76",
+      "subtitle": "All trades",
+      "title": "Handover"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-04",
+          "fixed": true,
+          "id": "s01-77",
+          "label": "Clear",
+          "progress": 100,
+          "series": 0,
+          "start": "2026-12-01"
+        },
+        {
+          "end": "2026-12-10",
+          "id": "s02-77",
+          "label": "Grade",
+          "progress": 70,
+          "series": "teal",
+          "start": "2026-12-07"
+        },
+        {
+          "end": "2026-12-14",
+          "id": "s03-77",
+          "label": "Test",
+          "series": 2,
+          "start": "2026-12-14"
+        }
+      ],
+      "id": "g0-77",
+      "subtitle": "Earthworks",
+      "title": "Site prep"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-08",
+          "id": "s11-78",
+          "label": "Footings",
+          "progress": 60,
+          "series": "olive",
+          "start": "2026-12-02"
+        },
+        {
+          "end": "2026-12-16",
+          "id": "s12-78",
+          "label": "Steel",
+          "series": 4,
+          "start": "2026-12-10"
+        }
+      ],
+      "id": "g1-78",
+      "subtitle": "Frame & core",
+      "title": "Structure"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-11",
+          "id": "s21-79",
+          "label": "Cladding",
+          "progress": 40,
+          "series": "orange",
+          "start": "2026-12-04"
+        },
+        {
+          "end": "2026-12-18",
+          "id": "s22-79",
+          "label": "Glazing",
+          "series": 6,
+          "start": "2026-12-14"
+        }
+      ],
+      "id": "g2-79",
+      "subtitle": "Façade & roof",
+      "title": "Envelope"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-09",
+          "id": "s31-80",
+          "label": "HVAC",
+          "series": "rose",
+          "start": "2026-12-03"
+        },
+        {
+          "end": "2026-12-17",
+          "id": "s32-80",
+          "label": "Electrical",
+          "progress": 25,
+          "series": 8,
+          "start": "2026-12-11"
+        }
+      ],
+      "id": "g3-80",
+      "subtitle": "MEP",
+      "title": "Services"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-11",
+          "id": "s41-81",
+          "label": "Drywall",
+          "series": "indigo",
+          "start": "2026-12-07"
+        },
+        {
+          "end": "2026-12-17",
+          "id": "s42-81",
+          "label": "Joinery",
+          "series": 10,
+          "start": "2026-12-14"
+        },
+        {
+          "end": "2026-12-21",
+          "id": "s43-81",
+          "label": "Snag",
+          "series": "slate",
+          "start": "2026-12-18"
+        }
+      ],
+      "id": "g4-81",
+      "subtitle": "Interior",
+      "title": "Finishes"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-08",
+          "id": "s51-82",
+          "label": "Core & MEP",
+          "progress": 50,
+          "series": [
+            "blue",
+            "rose"
+          ],
+          "start": "2026-12-01"
+        },
+        {
+          "end": "2026-12-18",
+          "id": "s52-82",
+          "label": "Commissioning",
+          "series": [
+            1,
+            4,
+            8
+          ],
+          "start": "2026-12-10"
+        }
+      ],
+      "id": "g5-82",
+      "subtitle": "Multi-group",
+      "title": "Shared crews"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-17",
+          "fixed": true,
+          "id": "s61-83",
+          "label": "Joint sign-off",
+          "series": [
+            "green",
+            "orange",
+            "purple",
+            "slate"
+          ],
+          "start": "2026-12-07"
+        }
+      ],
+      "id": "g6-83",
+      "subtitle": "All trades",
+      "title": "Handover"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-04",
+          "fixed": true,
+          "id": "s01-84",
+          "label": "Clear",
+          "progress": 100,
+          "series": 0,
+          "start": "2026-12-01"
+        },
+        {
+          "end": "2026-12-10",
+          "id": "s02-84",
+          "label": "Grade",
+          "progress": 70,
+          "series": "teal",
+          "start": "2026-12-07"
+        },
+        {
+          "end": "2026-12-14",
+          "id": "s03-84",
+          "label": "Test",
+          "series": 2,
+          "start": "2026-12-14"
+        }
+      ],
+      "id": "g0-84",
+      "subtitle": "Earthworks",
+      "title": "Site prep"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-08",
+          "id": "s11-85",
+          "label": "Footings",
+          "progress": 60,
+          "series": "olive",
+          "start": "2026-12-02"
+        },
+        {
+          "end": "2026-12-16",
+          "id": "s12-85",
+          "label": "Steel",
+          "series": 4,
+          "start": "2026-12-10"
+        }
+      ],
+      "id": "g1-85",
+      "subtitle": "Frame & core",
+      "title": "Structure"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-11",
+          "id": "s21-86",
+          "label": "Cladding",
+          "progress": 40,
+          "series": "orange",
+          "start": "2026-12-04"
+        },
+        {
+          "end": "2026-12-18",
+          "id": "s22-86",
+          "label": "Glazing",
+          "series": 6,
+          "start": "2026-12-14"
+        }
+      ],
+      "id": "g2-86",
+      "subtitle": "Façade & roof",
+      "title": "Envelope"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-09",
+          "id": "s31-87",
+          "label": "HVAC",
+          "series": "rose",
+          "start": "2026-12-03"
+        },
+        {
+          "end": "2026-12-17",
+          "id": "s32-87",
+          "label": "Electrical",
+          "progress": 25,
+          "series": 8,
+          "start": "2026-12-11"
+        }
+      ],
+      "id": "g3-87",
+      "subtitle": "MEP",
+      "title": "Services"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-11",
+          "id": "s41-88",
+          "label": "Drywall",
+          "series": "indigo",
+          "start": "2026-12-07"
+        },
+        {
+          "end": "2026-12-17",
+          "id": "s42-88",
+          "label": "Joinery",
+          "series": 10,
+          "start": "2026-12-14"
+        },
+        {
+          "end": "2026-12-21",
+          "id": "s43-88",
+          "label": "Snag",
+          "series": "slate",
+          "start": "2026-12-18"
+        }
+      ],
+      "id": "g4-88",
+      "subtitle": "Interior",
+      "title": "Finishes"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-08",
+          "id": "s51-89",
+          "label": "Core & MEP",
+          "progress": 50,
+          "series": [
+            "blue",
+            "rose"
+          ],
+          "start": "2026-12-01"
+        },
+        {
+          "end": "2026-12-18",
+          "id": "s52-89",
+          "label": "Commissioning",
+          "series": [
+            1,
+            4,
+            8
+          ],
+          "start": "2026-12-10"
+        }
+      ],
+      "id": "g5-89",
+      "subtitle": "Multi-group",
+      "title": "Shared crews"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-17",
+          "fixed": true,
+          "id": "s61-90",
+          "label": "Joint sign-off",
+          "series": [
+            "green",
+            "orange",
+            "purple",
+            "slate"
+          ],
+          "start": "2026-12-07"
+        }
+      ],
+      "id": "g6-90",
+      "subtitle": "All trades",
+      "title": "Handover"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-04",
+          "fixed": true,
+          "id": "s01-91",
+          "label": "Clear",
+          "progress": 100,
+          "series": 0,
+          "start": "2026-12-01"
+        },
+        {
+          "end": "2026-12-10",
+          "id": "s02-91",
+          "label": "Grade",
+          "progress": 70,
+          "series": "teal",
+          "start": "2026-12-07"
+        },
+        {
+          "end": "2026-12-14",
+          "id": "s03-91",
+          "label": "Test",
+          "series": 2,
+          "start": "2026-12-14"
+        }
+      ],
+      "id": "g0-91",
+      "subtitle": "Earthworks",
+      "title": "Site prep"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-08",
+          "id": "s11-92",
+          "label": "Footings",
+          "progress": 60,
+          "series": "olive",
+          "start": "2026-12-02"
+        },
+        {
+          "end": "2026-12-16",
+          "id": "s12-92",
+          "label": "Steel",
+          "series": 4,
+          "start": "2026-12-10"
+        }
+      ],
+      "id": "g1-92",
+      "subtitle": "Frame & core",
+      "title": "Structure"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-11",
+          "id": "s21-93",
+          "label": "Cladding",
+          "progress": 40,
+          "series": "orange",
+          "start": "2026-12-04"
+        },
+        {
+          "end": "2026-12-18",
+          "id": "s22-93",
+          "label": "Glazing",
+          "series": 6,
+          "start": "2026-12-14"
+        }
+      ],
+      "id": "g2-93",
+      "subtitle": "Façade & roof",
+      "title": "Envelope"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-09",
+          "id": "s31-94",
+          "label": "HVAC",
+          "series": "rose",
+          "start": "2026-12-03"
+        },
+        {
+          "end": "2026-12-17",
+          "id": "s32-94",
+          "label": "Electrical",
+          "progress": 25,
+          "series": 8,
+          "start": "2026-12-11"
+        }
+      ],
+      "id": "g3-94",
+      "subtitle": "MEP",
+      "title": "Services"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-11",
+          "id": "s41-95",
+          "label": "Drywall",
+          "series": "indigo",
+          "start": "2026-12-07"
+        },
+        {
+          "end": "2026-12-17",
+          "id": "s42-95",
+          "label": "Joinery",
+          "series": 10,
+          "start": "2026-12-14"
+        },
+        {
+          "end": "2026-12-21",
+          "id": "s43-95",
+          "label": "Snag",
+          "series": "slate",
+          "start": "2026-12-18"
+        }
+      ],
+      "id": "g4-95",
+      "subtitle": "Interior",
+      "title": "Finishes"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-08",
+          "id": "s51-96",
+          "label": "Core & MEP",
+          "progress": 50,
+          "series": [
+            "blue",
+            "rose"
+          ],
+          "start": "2026-12-01"
+        },
+        {
+          "end": "2026-12-18",
+          "id": "s52-96",
+          "label": "Commissioning",
+          "series": [
+            1,
+            4,
+            8
+          ],
+          "start": "2026-12-10"
+        }
+      ],
+      "id": "g5-96",
+      "subtitle": "Multi-group",
+      "title": "Shared crews"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-17",
+          "fixed": true,
+          "id": "s61-97",
+          "label": "Joint sign-off",
+          "series": [
+            "green",
+            "orange",
+            "purple",
+            "slate"
+          ],
+          "start": "2026-12-07"
+        }
+      ],
+      "id": "g6-97",
+      "subtitle": "All trades",
+      "title": "Handover"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-04",
+          "fixed": true,
+          "id": "s01-98",
+          "label": "Clear",
+          "progress": 100,
+          "series": 0,
+          "start": "2026-12-01"
+        },
+        {
+          "end": "2026-12-10",
+          "id": "s02-98",
+          "label": "Grade",
+          "progress": 70,
+          "series": "teal",
+          "start": "2026-12-07"
+        },
+        {
+          "end": "2026-12-14",
+          "id": "s03-98",
+          "label": "Test",
+          "series": 2,
+          "start": "2026-12-14"
+        }
+      ],
+      "id": "g0-98",
+      "subtitle": "Earthworks",
+      "title": "Site prep"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-08",
+          "id": "s11-99",
+          "label": "Footings",
+          "progress": 60,
+          "series": "olive",
+          "start": "2026-12-02"
+        },
+        {
+          "end": "2026-12-16",
+          "id": "s12-99",
+          "label": "Steel",
+          "series": 4,
+          "start": "2026-12-10"
+        }
+      ],
+      "id": "g1-99",
+      "subtitle": "Frame & core",
+      "title": "Structure"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-11",
+          "id": "s21-100",
+          "label": "Cladding",
+          "progress": 40,
+          "series": "orange",
+          "start": "2026-12-04"
+        },
+        {
+          "end": "2026-12-18",
+          "id": "s22-100",
+          "label": "Glazing",
+          "series": 6,
+          "start": "2026-12-14"
+        }
+      ],
+      "id": "g2-100",
+      "subtitle": "Façade & roof",
+      "title": "Envelope"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-09",
+          "id": "s31-101",
+          "label": "HVAC",
+          "series": "rose",
+          "start": "2026-12-03"
+        },
+        {
+          "end": "2026-12-17",
+          "id": "s32-101",
+          "label": "Electrical",
+          "progress": 25,
+          "series": 8,
+          "start": "2026-12-11"
+        }
+      ],
+      "id": "g3-101",
+      "subtitle": "MEP",
+      "title": "Services"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-11",
+          "id": "s41-102",
+          "label": "Drywall",
+          "series": "indigo",
+          "start": "2026-12-07"
+        },
+        {
+          "end": "2026-12-17",
+          "id": "s42-102",
+          "label": "Joinery",
+          "series": 10,
+          "start": "2026-12-14"
+        },
+        {
+          "end": "2026-12-21",
+          "id": "s43-102",
+          "label": "Snag",
+          "series": "slate",
+          "start": "2026-12-18"
+        }
+      ],
+      "id": "g4-102",
+      "subtitle": "Interior",
+      "title": "Finishes"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-08",
+          "id": "s51-103",
+          "label": "Core & MEP",
+          "progress": 50,
+          "series": [
+            "blue",
+            "rose"
+          ],
+          "start": "2026-12-01"
+        },
+        {
+          "end": "2026-12-18",
+          "id": "s52-103",
+          "label": "Commissioning",
+          "series": [
+            1,
+            4,
+            8
+          ],
+          "start": "2026-12-10"
+        }
+      ],
+      "id": "g5-103",
+      "subtitle": "Multi-group",
+      "title": "Shared crews"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-17",
+          "fixed": true,
+          "id": "s61-104",
+          "label": "Joint sign-off",
+          "series": [
+            "green",
+            "orange",
+            "purple",
+            "slate"
+          ],
+          "start": "2026-12-07"
+        }
+      ],
+      "id": "g6-104",
+      "subtitle": "All trades",
+      "title": "Handover"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-04",
+          "fixed": true,
+          "id": "s01-105",
+          "label": "Clear",
+          "progress": 100,
+          "series": 0,
+          "start": "2026-12-01"
+        },
+        {
+          "end": "2026-12-10",
+          "id": "s02-105",
+          "label": "Grade",
+          "progress": 70,
+          "series": "teal",
+          "start": "2026-12-07"
+        },
+        {
+          "end": "2026-12-14",
+          "id": "s03-105",
+          "label": "Test",
+          "series": 2,
+          "start": "2026-12-14"
+        }
+      ],
+      "id": "g0-105",
+      "subtitle": "Earthworks",
+      "title": "Site prep"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-08",
+          "id": "s11-106",
+          "label": "Footings",
+          "progress": 60,
+          "series": "olive",
+          "start": "2026-12-02"
+        },
+        {
+          "end": "2026-12-16",
+          "id": "s12-106",
+          "label": "Steel",
+          "series": 4,
+          "start": "2026-12-10"
+        }
+      ],
+      "id": "g1-106",
+      "subtitle": "Frame & core",
+      "title": "Structure"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-11",
+          "id": "s21-107",
+          "label": "Cladding",
+          "progress": 40,
+          "series": "orange",
+          "start": "2026-12-04"
+        },
+        {
+          "end": "2026-12-18",
+          "id": "s22-107",
+          "label": "Glazing",
+          "series": 6,
+          "start": "2026-12-14"
+        }
+      ],
+      "id": "g2-107",
+      "subtitle": "Façade & roof",
+      "title": "Envelope"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-09",
+          "id": "s31-108",
+          "label": "HVAC",
+          "series": "rose",
+          "start": "2026-12-03"
+        },
+        {
+          "end": "2026-12-17",
+          "id": "s32-108",
+          "label": "Electrical",
+          "progress": 25,
+          "series": 8,
+          "start": "2026-12-11"
+        }
+      ],
+      "id": "g3-108",
+      "subtitle": "MEP",
+      "title": "Services"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-11",
+          "id": "s41-109",
+          "label": "Drywall",
+          "series": "indigo",
+          "start": "2026-12-07"
+        },
+        {
+          "end": "2026-12-17",
+          "id": "s42-109",
+          "label": "Joinery",
+          "series": 10,
+          "start": "2026-12-14"
+        },
+        {
+          "end": "2026-12-21",
+          "id": "s43-109",
+          "label": "Snag",
+          "series": "slate",
+          "start": "2026-12-18"
+        }
+      ],
+      "id": "g4-109",
+      "subtitle": "Interior",
+      "title": "Finishes"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-08",
+          "id": "s51-110",
+          "label": "Core & MEP",
+          "progress": 50,
+          "series": [
+            "blue",
+            "rose"
+          ],
+          "start": "2026-12-01"
+        },
+        {
+          "end": "2026-12-18",
+          "id": "s52-110",
+          "label": "Commissioning",
+          "series": [
+            1,
+            4,
+            8
+          ],
+          "start": "2026-12-10"
+        }
+      ],
+      "id": "g5-110",
+      "subtitle": "Multi-group",
+      "title": "Shared crews"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-17",
+          "fixed": true,
+          "id": "s61-111",
+          "label": "Joint sign-off",
+          "series": [
+            "green",
+            "orange",
+            "purple",
+            "slate"
+          ],
+          "start": "2026-12-07"
+        }
+      ],
+      "id": "g6-111",
+      "subtitle": "All trades",
+      "title": "Handover"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-04",
+          "fixed": true,
+          "id": "s01-112",
+          "label": "Clear",
+          "progress": 100,
+          "series": 0,
+          "start": "2026-12-01"
+        },
+        {
+          "end": "2026-12-10",
+          "id": "s02-112",
+          "label": "Grade",
+          "progress": 70,
+          "series": "teal",
+          "start": "2026-12-07"
+        },
+        {
+          "end": "2026-12-14",
+          "id": "s03-112",
+          "label": "Test",
+          "series": 2,
+          "start": "2026-12-14"
+        }
+      ],
+      "id": "g0-112",
+      "subtitle": "Earthworks",
+      "title": "Site prep"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-08",
+          "id": "s11-113",
+          "label": "Footings",
+          "progress": 60,
+          "series": "olive",
+          "start": "2026-12-02"
+        },
+        {
+          "end": "2026-12-16",
+          "id": "s12-113",
+          "label": "Steel",
+          "series": 4,
+          "start": "2026-12-10"
+        }
+      ],
+      "id": "g1-113",
+      "subtitle": "Frame & core",
+      "title": "Structure"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-11",
+          "id": "s21-114",
+          "label": "Cladding",
+          "progress": 40,
+          "series": "orange",
+          "start": "2026-12-04"
+        },
+        {
+          "end": "2026-12-18",
+          "id": "s22-114",
+          "label": "Glazing",
+          "series": 6,
+          "start": "2026-12-14"
+        }
+      ],
+      "id": "g2-114",
+      "subtitle": "Façade & roof",
+      "title": "Envelope"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-09",
+          "id": "s31-115",
+          "label": "HVAC",
+          "series": "rose",
+          "start": "2026-12-03"
+        },
+        {
+          "end": "2026-12-17",
+          "id": "s32-115",
+          "label": "Electrical",
+          "progress": 25,
+          "series": 8,
+          "start": "2026-12-11"
+        }
+      ],
+      "id": "g3-115",
+      "subtitle": "MEP",
+      "title": "Services"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-11",
+          "id": "s41-116",
+          "label": "Drywall",
+          "series": "indigo",
+          "start": "2026-12-07"
+        },
+        {
+          "end": "2026-12-17",
+          "id": "s42-116",
+          "label": "Joinery",
+          "series": 10,
+          "start": "2026-12-14"
+        },
+        {
+          "end": "2026-12-21",
+          "id": "s43-116",
+          "label": "Snag",
+          "series": "slate",
+          "start": "2026-12-18"
+        }
+      ],
+      "id": "g4-116",
+      "subtitle": "Interior",
+      "title": "Finishes"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-08",
+          "id": "s51-117",
+          "label": "Core & MEP",
+          "progress": 50,
+          "series": [
+            "blue",
+            "rose"
+          ],
+          "start": "2026-12-01"
+        },
+        {
+          "end": "2026-12-18",
+          "id": "s52-117",
+          "label": "Commissioning",
+          "series": [
+            1,
+            4,
+            8
+          ],
+          "start": "2026-12-10"
+        }
+      ],
+      "id": "g5-117",
+      "subtitle": "Multi-group",
+      "title": "Shared crews"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-17",
+          "fixed": true,
+          "id": "s61-118",
+          "label": "Joint sign-off",
+          "series": [
+            "green",
+            "orange",
+            "purple",
+            "slate"
+          ],
+          "start": "2026-12-07"
+        }
+      ],
+      "id": "g6-118",
+      "subtitle": "All trades",
+      "title": "Handover"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-04",
+          "fixed": true,
+          "id": "s01-119",
+          "label": "Clear",
+          "progress": 100,
+          "series": 0,
+          "start": "2026-12-01"
+        },
+        {
+          "end": "2026-12-10",
+          "id": "s02-119",
+          "label": "Grade",
+          "progress": 70,
+          "series": "teal",
+          "start": "2026-12-07"
+        },
+        {
+          "end": "2026-12-14",
+          "id": "s03-119",
+          "label": "Test",
+          "series": 2,
+          "start": "2026-12-14"
+        }
+      ],
+      "id": "g0-119",
+      "subtitle": "Earthworks",
+      "title": "Site prep"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-08",
+          "id": "s11-120",
+          "label": "Footings",
+          "progress": 60,
+          "series": "olive",
+          "start": "2026-12-02"
+        },
+        {
+          "end": "2026-12-16",
+          "id": "s12-120",
+          "label": "Steel",
+          "series": 4,
+          "start": "2026-12-10"
+        }
+      ],
+      "id": "g1-120",
+      "subtitle": "Frame & core",
+      "title": "Structure"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-11",
+          "id": "s21-121",
+          "label": "Cladding",
+          "progress": 40,
+          "series": "orange",
+          "start": "2026-12-04"
+        },
+        {
+          "end": "2026-12-18",
+          "id": "s22-121",
+          "label": "Glazing",
+          "series": 6,
+          "start": "2026-12-14"
+        }
+      ],
+      "id": "g2-121",
+      "subtitle": "Façade & roof",
+      "title": "Envelope"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-09",
+          "id": "s31-122",
+          "label": "HVAC",
+          "series": "rose",
+          "start": "2026-12-03"
+        },
+        {
+          "end": "2026-12-17",
+          "id": "s32-122",
+          "label": "Electrical",
+          "progress": 25,
+          "series": 8,
+          "start": "2026-12-11"
+        }
+      ],
+      "id": "g3-122",
+      "subtitle": "MEP",
+      "title": "Services"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-11",
+          "id": "s41-123",
+          "label": "Drywall",
+          "series": "indigo",
+          "start": "2026-12-07"
+        },
+        {
+          "end": "2026-12-17",
+          "id": "s42-123",
+          "label": "Joinery",
+          "series": 10,
+          "start": "2026-12-14"
+        },
+        {
+          "end": "2026-12-21",
+          "id": "s43-123",
+          "label": "Snag",
+          "series": "slate",
+          "start": "2026-12-18"
+        }
+      ],
+      "id": "g4-123",
+      "subtitle": "Interior",
+      "title": "Finishes"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-08",
+          "id": "s51-124",
+          "label": "Core & MEP",
+          "progress": 50,
+          "series": [
+            "blue",
+            "rose"
+          ],
+          "start": "2026-12-01"
+        },
+        {
+          "end": "2026-12-18",
+          "id": "s52-124",
+          "label": "Commissioning",
+          "series": [
+            1,
+            4,
+            8
+          ],
+          "start": "2026-12-10"
+        }
+      ],
+      "id": "g5-124",
+      "subtitle": "Multi-group",
+      "title": "Shared crews"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-17",
+          "fixed": true,
+          "id": "s61-125",
+          "label": "Joint sign-off",
+          "series": [
+            "green",
+            "orange",
+            "purple",
+            "slate"
+          ],
+          "start": "2026-12-07"
+        }
+      ],
+      "id": "g6-125",
+      "subtitle": "All trades",
+      "title": "Handover"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-04",
+          "fixed": true,
+          "id": "s01-126",
+          "label": "Clear",
+          "progress": 100,
+          "series": 0,
+          "start": "2026-12-01"
+        },
+        {
+          "end": "2026-12-10",
+          "id": "s02-126",
+          "label": "Grade",
+          "progress": 70,
+          "series": "teal",
+          "start": "2026-12-07"
+        },
+        {
+          "end": "2026-12-14",
+          "id": "s03-126",
+          "label": "Test",
+          "series": 2,
+          "start": "2026-12-14"
+        }
+      ],
+      "id": "g0-126",
+      "subtitle": "Earthworks",
+      "title": "Site prep"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-08",
+          "id": "s11-127",
+          "label": "Footings",
+          "progress": 60,
+          "series": "olive",
+          "start": "2026-12-02"
+        },
+        {
+          "end": "2026-12-16",
+          "id": "s12-127",
+          "label": "Steel",
+          "series": 4,
+          "start": "2026-12-10"
+        }
+      ],
+      "id": "g1-127",
+      "subtitle": "Frame & core",
+      "title": "Structure"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-11",
+          "id": "s21-128",
+          "label": "Cladding",
+          "progress": 40,
+          "series": "orange",
+          "start": "2026-12-04"
+        },
+        {
+          "end": "2026-12-18",
+          "id": "s22-128",
+          "label": "Glazing",
+          "series": 6,
+          "start": "2026-12-14"
+        }
+      ],
+      "id": "g2-128",
+      "subtitle": "Façade & roof",
+      "title": "Envelope"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-09",
+          "id": "s31-129",
+          "label": "HVAC",
+          "series": "rose",
+          "start": "2026-12-03"
+        },
+        {
+          "end": "2026-12-17",
+          "id": "s32-129",
+          "label": "Electrical",
+          "progress": 25,
+          "series": 8,
+          "start": "2026-12-11"
+        }
+      ],
+      "id": "g3-129",
+      "subtitle": "MEP",
+      "title": "Services"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-11",
+          "id": "s41-130",
+          "label": "Drywall",
+          "series": "indigo",
+          "start": "2026-12-07"
+        },
+        {
+          "end": "2026-12-17",
+          "id": "s42-130",
+          "label": "Joinery",
+          "series": 10,
+          "start": "2026-12-14"
+        },
+        {
+          "end": "2026-12-21",
+          "id": "s43-130",
+          "label": "Snag",
+          "series": "slate",
+          "start": "2026-12-18"
+        }
+      ],
+      "id": "g4-130",
+      "subtitle": "Interior",
+      "title": "Finishes"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-08",
+          "id": "s51-131",
+          "label": "Core & MEP",
+          "progress": 50,
+          "series": [
+            "blue",
+            "rose"
+          ],
+          "start": "2026-12-01"
+        },
+        {
+          "end": "2026-12-18",
+          "id": "s52-131",
+          "label": "Commissioning",
+          "series": [
+            1,
+            4,
+            8
+          ],
+          "start": "2026-12-10"
+        }
+      ],
+      "id": "g5-131",
+      "subtitle": "Multi-group",
+      "title": "Shared crews"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-17",
+          "fixed": true,
+          "id": "s61-132",
+          "label": "Joint sign-off",
+          "series": [
+            "green",
+            "orange",
+            "purple",
+            "slate"
+          ],
+          "start": "2026-12-07"
+        }
+      ],
+      "id": "g6-132",
+      "subtitle": "All trades",
+      "title": "Handover"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-04",
+          "fixed": true,
+          "id": "s01-133",
+          "label": "Clear",
+          "progress": 100,
+          "series": 0,
+          "start": "2026-12-01"
+        },
+        {
+          "end": "2026-12-10",
+          "id": "s02-133",
+          "label": "Grade",
+          "progress": 70,
+          "series": "teal",
+          "start": "2026-12-07"
+        },
+        {
+          "end": "2026-12-14",
+          "id": "s03-133",
+          "label": "Test",
+          "series": 2,
+          "start": "2026-12-14"
+        }
+      ],
+      "id": "g0-133",
+      "subtitle": "Earthworks",
+      "title": "Site prep"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-08",
+          "id": "s11-134",
+          "label": "Footings",
+          "progress": 60,
+          "series": "olive",
+          "start": "2026-12-02"
+        },
+        {
+          "end": "2026-12-16",
+          "id": "s12-134",
+          "label": "Steel",
+          "series": 4,
+          "start": "2026-12-10"
+        }
+      ],
+      "id": "g1-134",
+      "subtitle": "Frame & core",
+      "title": "Structure"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-11",
+          "id": "s21-135",
+          "label": "Cladding",
+          "progress": 40,
+          "series": "orange",
+          "start": "2026-12-04"
+        },
+        {
+          "end": "2026-12-18",
+          "id": "s22-135",
+          "label": "Glazing",
+          "series": 6,
+          "start": "2026-12-14"
+        }
+      ],
+      "id": "g2-135",
+      "subtitle": "Façade & roof",
+      "title": "Envelope"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-09",
+          "id": "s31-136",
+          "label": "HVAC",
+          "series": "rose",
+          "start": "2026-12-03"
+        },
+        {
+          "end": "2026-12-17",
+          "id": "s32-136",
+          "label": "Electrical",
+          "progress": 25,
+          "series": 8,
+          "start": "2026-12-11"
+        }
+      ],
+      "id": "g3-136",
+      "subtitle": "MEP",
+      "title": "Services"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-11",
+          "id": "s41-137",
+          "label": "Drywall",
+          "series": "indigo",
+          "start": "2026-12-07"
+        },
+        {
+          "end": "2026-12-17",
+          "id": "s42-137",
+          "label": "Joinery",
+          "series": 10,
+          "start": "2026-12-14"
+        },
+        {
+          "end": "2026-12-21",
+          "id": "s43-137",
+          "label": "Snag",
+          "series": "slate",
+          "start": "2026-12-18"
+        }
+      ],
+      "id": "g4-137",
+      "subtitle": "Interior",
+      "title": "Finishes"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-08",
+          "id": "s51-138",
+          "label": "Core & MEP",
+          "progress": 50,
+          "series": [
+            "blue",
+            "rose"
+          ],
+          "start": "2026-12-01"
+        },
+        {
+          "end": "2026-12-18",
+          "id": "s52-138",
+          "label": "Commissioning",
+          "series": [
+            1,
+            4,
+            8
+          ],
+          "start": "2026-12-10"
+        }
+      ],
+      "id": "g5-138",
+      "subtitle": "Multi-group",
+      "title": "Shared crews"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-17",
+          "fixed": true,
+          "id": "s61-139",
+          "label": "Joint sign-off",
+          "series": [
+            "green",
+            "orange",
+            "purple",
+            "slate"
+          ],
+          "start": "2026-12-07"
+        }
+      ],
+      "id": "g6-139",
+      "subtitle": "All trades",
+      "title": "Handover"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-04",
+          "fixed": true,
+          "id": "s01-140",
+          "label": "Clear",
+          "progress": 100,
+          "series": 0,
+          "start": "2026-12-01"
+        },
+        {
+          "end": "2026-12-10",
+          "id": "s02-140",
+          "label": "Grade",
+          "progress": 70,
+          "series": "teal",
+          "start": "2026-12-07"
+        },
+        {
+          "end": "2026-12-14",
+          "id": "s03-140",
+          "label": "Test",
+          "series": 2,
+          "start": "2026-12-14"
+        }
+      ],
+      "id": "g0-140",
+      "subtitle": "Earthworks",
+      "title": "Site prep"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-08",
+          "id": "s11-141",
+          "label": "Footings",
+          "progress": 60,
+          "series": "olive",
+          "start": "2026-12-02"
+        },
+        {
+          "end": "2026-12-16",
+          "id": "s12-141",
+          "label": "Steel",
+          "series": 4,
+          "start": "2026-12-10"
+        }
+      ],
+      "id": "g1-141",
+      "subtitle": "Frame & core",
+      "title": "Structure"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-11",
+          "id": "s21-142",
+          "label": "Cladding",
+          "progress": 40,
+          "series": "orange",
+          "start": "2026-12-04"
+        },
+        {
+          "end": "2026-12-18",
+          "id": "s22-142",
+          "label": "Glazing",
+          "series": 6,
+          "start": "2026-12-14"
+        }
+      ],
+      "id": "g2-142",
+      "subtitle": "Façade & roof",
+      "title": "Envelope"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-09",
+          "id": "s31-143",
+          "label": "HVAC",
+          "series": "rose",
+          "start": "2026-12-03"
+        },
+        {
+          "end": "2026-12-17",
+          "id": "s32-143",
+          "label": "Electrical",
+          "progress": 25,
+          "series": 8,
+          "start": "2026-12-11"
+        }
+      ],
+      "id": "g3-143",
+      "subtitle": "MEP",
+      "title": "Services"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-11",
+          "id": "s41-144",
+          "label": "Drywall",
+          "series": "indigo",
+          "start": "2026-12-07"
+        },
+        {
+          "end": "2026-12-17",
+          "id": "s42-144",
+          "label": "Joinery",
+          "series": 10,
+          "start": "2026-12-14"
+        },
+        {
+          "end": "2026-12-21",
+          "id": "s43-144",
+          "label": "Snag",
+          "series": "slate",
+          "start": "2026-12-18"
+        }
+      ],
+      "id": "g4-144",
+      "subtitle": "Interior",
+      "title": "Finishes"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-08",
+          "id": "s51-145",
+          "label": "Core & MEP",
+          "progress": 50,
+          "series": [
+            "blue",
+            "rose"
+          ],
+          "start": "2026-12-01"
+        },
+        {
+          "end": "2026-12-18",
+          "id": "s52-145",
+          "label": "Commissioning",
+          "series": [
+            1,
+            4,
+            8
+          ],
+          "start": "2026-12-10"
+        }
+      ],
+      "id": "g5-145",
+      "subtitle": "Multi-group",
+      "title": "Shared crews"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-17",
+          "fixed": true,
+          "id": "s61-146",
+          "label": "Joint sign-off",
+          "series": [
+            "green",
+            "orange",
+            "purple",
+            "slate"
+          ],
+          "start": "2026-12-07"
+        }
+      ],
+      "id": "g6-146",
+      "subtitle": "All trades",
+      "title": "Handover"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-04",
+          "fixed": true,
+          "id": "s01-147",
+          "label": "Clear",
+          "progress": 100,
+          "series": 0,
+          "start": "2026-12-01"
+        },
+        {
+          "end": "2026-12-10",
+          "id": "s02-147",
+          "label": "Grade",
+          "progress": 70,
+          "series": "teal",
+          "start": "2026-12-07"
+        },
+        {
+          "end": "2026-12-14",
+          "id": "s03-147",
+          "label": "Test",
+          "series": 2,
+          "start": "2026-12-14"
+        }
+      ],
+      "id": "g0-147",
+      "subtitle": "Earthworks",
+      "title": "Site prep"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-08",
+          "id": "s11-148",
+          "label": "Footings",
+          "progress": 60,
+          "series": "olive",
+          "start": "2026-12-02"
+        },
+        {
+          "end": "2026-12-16",
+          "id": "s12-148",
+          "label": "Steel",
+          "series": 4,
+          "start": "2026-12-10"
+        }
+      ],
+      "id": "g1-148",
+      "subtitle": "Frame & core",
+      "title": "Structure"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-11",
+          "id": "s21-149",
+          "label": "Cladding",
+          "progress": 40,
+          "series": "orange",
+          "start": "2026-12-04"
+        },
+        {
+          "end": "2026-12-18",
+          "id": "s22-149",
+          "label": "Glazing",
+          "series": 6,
+          "start": "2026-12-14"
+        }
+      ],
+      "id": "g2-149",
+      "subtitle": "Façade & roof",
+      "title": "Envelope"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-09",
+          "id": "s31-150",
+          "label": "HVAC",
+          "series": "rose",
+          "start": "2026-12-03"
+        },
+        {
+          "end": "2026-12-17",
+          "id": "s32-150",
+          "label": "Electrical",
+          "progress": 25,
+          "series": 8,
+          "start": "2026-12-11"
+        }
+      ],
+      "id": "g3-150",
+      "subtitle": "MEP",
+      "title": "Services"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-11",
+          "id": "s41-151",
+          "label": "Drywall",
+          "series": "indigo",
+          "start": "2026-12-07"
+        },
+        {
+          "end": "2026-12-17",
+          "id": "s42-151",
+          "label": "Joinery",
+          "series": 10,
+          "start": "2026-12-14"
+        },
+        {
+          "end": "2026-12-21",
+          "id": "s43-151",
+          "label": "Snag",
+          "series": "slate",
+          "start": "2026-12-18"
+        }
+      ],
+      "id": "g4-151",
+      "subtitle": "Interior",
+      "title": "Finishes"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-08",
+          "id": "s51-152",
+          "label": "Core & MEP",
+          "progress": 50,
+          "series": [
+            "blue",
+            "rose"
+          ],
+          "start": "2026-12-01"
+        },
+        {
+          "end": "2026-12-18",
+          "id": "s52-152",
+          "label": "Commissioning",
+          "series": [
+            1,
+            4,
+            8
+          ],
+          "start": "2026-12-10"
+        }
+      ],
+      "id": "g5-152",
+      "subtitle": "Multi-group",
+      "title": "Shared crews"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-17",
+          "fixed": true,
+          "id": "s61-153",
+          "label": "Joint sign-off",
+          "series": [
+            "green",
+            "orange",
+            "purple",
+            "slate"
+          ],
+          "start": "2026-12-07"
+        }
+      ],
+      "id": "g6-153",
+      "subtitle": "All trades",
+      "title": "Handover"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-04",
+          "fixed": true,
+          "id": "s01-154",
+          "label": "Clear",
+          "progress": 100,
+          "series": 0,
+          "start": "2026-12-01"
+        },
+        {
+          "end": "2026-12-10",
+          "id": "s02-154",
+          "label": "Grade",
+          "progress": 70,
+          "series": "teal",
+          "start": "2026-12-07"
+        },
+        {
+          "end": "2026-12-14",
+          "id": "s03-154",
+          "label": "Test",
+          "series": 2,
+          "start": "2026-12-14"
+        }
+      ],
+      "id": "g0-154",
+      "subtitle": "Earthworks",
+      "title": "Site prep"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-08",
+          "id": "s11-155",
+          "label": "Footings",
+          "progress": 60,
+          "series": "olive",
+          "start": "2026-12-02"
+        },
+        {
+          "end": "2026-12-16",
+          "id": "s12-155",
+          "label": "Steel",
+          "series": 4,
+          "start": "2026-12-10"
+        }
+      ],
+      "id": "g1-155",
+      "subtitle": "Frame & core",
+      "title": "Structure"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-11",
+          "id": "s21-156",
+          "label": "Cladding",
+          "progress": 40,
+          "series": "orange",
+          "start": "2026-12-04"
+        },
+        {
+          "end": "2026-12-18",
+          "id": "s22-156",
+          "label": "Glazing",
+          "series": 6,
+          "start": "2026-12-14"
+        }
+      ],
+      "id": "g2-156",
+      "subtitle": "Façade & roof",
+      "title": "Envelope"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-09",
+          "id": "s31-157",
+          "label": "HVAC",
+          "series": "rose",
+          "start": "2026-12-03"
+        },
+        {
+          "end": "2026-12-17",
+          "id": "s32-157",
+          "label": "Electrical",
+          "progress": 25,
+          "series": 8,
+          "start": "2026-12-11"
+        }
+      ],
+      "id": "g3-157",
+      "subtitle": "MEP",
+      "title": "Services"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-11",
+          "id": "s41-158",
+          "label": "Drywall",
+          "series": "indigo",
+          "start": "2026-12-07"
+        },
+        {
+          "end": "2026-12-17",
+          "id": "s42-158",
+          "label": "Joinery",
+          "series": 10,
+          "start": "2026-12-14"
+        },
+        {
+          "end": "2026-12-21",
+          "id": "s43-158",
+          "label": "Snag",
+          "series": "slate",
+          "start": "2026-12-18"
+        }
+      ],
+      "id": "g4-158",
+      "subtitle": "Interior",
+      "title": "Finishes"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-08",
+          "id": "s51-159",
+          "label": "Core & MEP",
+          "progress": 50,
+          "series": [
+            "blue",
+            "rose"
+          ],
+          "start": "2026-12-01"
+        },
+        {
+          "end": "2026-12-18",
+          "id": "s52-159",
+          "label": "Commissioning",
+          "series": [
+            1,
+            4,
+            8
+          ],
+          "start": "2026-12-10"
+        }
+      ],
+      "id": "g5-159",
+      "subtitle": "Multi-group",
+      "title": "Shared crews"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-17",
+          "fixed": true,
+          "id": "s61-160",
+          "label": "Joint sign-off",
+          "series": [
+            "green",
+            "orange",
+            "purple",
+            "slate"
+          ],
+          "start": "2026-12-07"
+        }
+      ],
+      "id": "g6-160",
+      "subtitle": "All trades",
+      "title": "Handover"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-04",
+          "fixed": true,
+          "id": "s01-161",
+          "label": "Clear",
+          "progress": 100,
+          "series": 0,
+          "start": "2026-12-01"
+        },
+        {
+          "end": "2026-12-10",
+          "id": "s02-161",
+          "label": "Grade",
+          "progress": 70,
+          "series": "teal",
+          "start": "2026-12-07"
+        },
+        {
+          "end": "2026-12-14",
+          "id": "s03-161",
+          "label": "Test",
+          "series": 2,
+          "start": "2026-12-14"
+        }
+      ],
+      "id": "g0-161",
+      "subtitle": "Earthworks",
+      "title": "Site prep"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-08",
+          "id": "s11-162",
+          "label": "Footings",
+          "progress": 60,
+          "series": "olive",
+          "start": "2026-12-02"
+        },
+        {
+          "end": "2026-12-16",
+          "id": "s12-162",
+          "label": "Steel",
+          "series": 4,
+          "start": "2026-12-10"
+        }
+      ],
+      "id": "g1-162",
+      "subtitle": "Frame & core",
+      "title": "Structure"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-11",
+          "id": "s21-163",
+          "label": "Cladding",
+          "progress": 40,
+          "series": "orange",
+          "start": "2026-12-04"
+        },
+        {
+          "end": "2026-12-18",
+          "id": "s22-163",
+          "label": "Glazing",
+          "series": 6,
+          "start": "2026-12-14"
+        }
+      ],
+      "id": "g2-163",
+      "subtitle": "Façade & roof",
+      "title": "Envelope"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-09",
+          "id": "s31-164",
+          "label": "HVAC",
+          "series": "rose",
+          "start": "2026-12-03"
+        },
+        {
+          "end": "2026-12-17",
+          "id": "s32-164",
+          "label": "Electrical",
+          "progress": 25,
+          "series": 8,
+          "start": "2026-12-11"
+        }
+      ],
+      "id": "g3-164",
+      "subtitle": "MEP",
+      "title": "Services"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-11",
+          "id": "s41-165",
+          "label": "Drywall",
+          "series": "indigo",
+          "start": "2026-12-07"
+        },
+        {
+          "end": "2026-12-17",
+          "id": "s42-165",
+          "label": "Joinery",
+          "series": 10,
+          "start": "2026-12-14"
+        },
+        {
+          "end": "2026-12-21",
+          "id": "s43-165",
+          "label": "Snag",
+          "series": "slate",
+          "start": "2026-12-18"
+        }
+      ],
+      "id": "g4-165",
+      "subtitle": "Interior",
+      "title": "Finishes"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-08",
+          "id": "s51-166",
+          "label": "Core & MEP",
+          "progress": 50,
+          "series": [
+            "blue",
+            "rose"
+          ],
+          "start": "2026-12-01"
+        },
+        {
+          "end": "2026-12-18",
+          "id": "s52-166",
+          "label": "Commissioning",
+          "series": [
+            1,
+            4,
+            8
+          ],
+          "start": "2026-12-10"
+        }
+      ],
+      "id": "g5-166",
+      "subtitle": "Multi-group",
+      "title": "Shared crews"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-17",
+          "fixed": true,
+          "id": "s61-167",
+          "label": "Joint sign-off",
+          "series": [
+            "green",
+            "orange",
+            "purple",
+            "slate"
+          ],
+          "start": "2026-12-07"
+        }
+      ],
+      "id": "g6-167",
+      "subtitle": "All trades",
+      "title": "Handover"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-04",
+          "fixed": true,
+          "id": "s01-168",
+          "label": "Clear",
+          "progress": 100,
+          "series": 0,
+          "start": "2026-12-01"
+        },
+        {
+          "end": "2026-12-10",
+          "id": "s02-168",
+          "label": "Grade",
+          "progress": 70,
+          "series": "teal",
+          "start": "2026-12-07"
+        },
+        {
+          "end": "2026-12-14",
+          "id": "s03-168",
+          "label": "Test",
+          "series": 2,
+          "start": "2026-12-14"
+        }
+      ],
+      "id": "g0-168",
+      "subtitle": "Earthworks",
+      "title": "Site prep"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-08",
+          "id": "s11-169",
+          "label": "Footings",
+          "progress": 60,
+          "series": "olive",
+          "start": "2026-12-02"
+        },
+        {
+          "end": "2026-12-16",
+          "id": "s12-169",
+          "label": "Steel",
+          "series": 4,
+          "start": "2026-12-10"
+        }
+      ],
+      "id": "g1-169",
+      "subtitle": "Frame & core",
+      "title": "Structure"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-11",
+          "id": "s21-170",
+          "label": "Cladding",
+          "progress": 40,
+          "series": "orange",
+          "start": "2026-12-04"
+        },
+        {
+          "end": "2026-12-18",
+          "id": "s22-170",
+          "label": "Glazing",
+          "series": 6,
+          "start": "2026-12-14"
+        }
+      ],
+      "id": "g2-170",
+      "subtitle": "Façade & roof",
+      "title": "Envelope"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-09",
+          "id": "s31-171",
+          "label": "HVAC",
+          "series": "rose",
+          "start": "2026-12-03"
+        },
+        {
+          "end": "2026-12-17",
+          "id": "s32-171",
+          "label": "Electrical",
+          "progress": 25,
+          "series": 8,
+          "start": "2026-12-11"
+        }
+      ],
+      "id": "g3-171",
+      "subtitle": "MEP",
+      "title": "Services"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-11",
+          "id": "s41-172",
+          "label": "Drywall",
+          "series": "indigo",
+          "start": "2026-12-07"
+        },
+        {
+          "end": "2026-12-17",
+          "id": "s42-172",
+          "label": "Joinery",
+          "series": 10,
+          "start": "2026-12-14"
+        },
+        {
+          "end": "2026-12-21",
+          "id": "s43-172",
+          "label": "Snag",
+          "series": "slate",
+          "start": "2026-12-18"
+        }
+      ],
+      "id": "g4-172",
+      "subtitle": "Interior",
+      "title": "Finishes"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-08",
+          "id": "s51-173",
+          "label": "Core & MEP",
+          "progress": 50,
+          "series": [
+            "blue",
+            "rose"
+          ],
+          "start": "2026-12-01"
+        },
+        {
+          "end": "2026-12-18",
+          "id": "s52-173",
+          "label": "Commissioning",
+          "series": [
+            1,
+            4,
+            8
+          ],
+          "start": "2026-12-10"
+        }
+      ],
+      "id": "g5-173",
+      "subtitle": "Multi-group",
+      "title": "Shared crews"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-17",
+          "fixed": true,
+          "id": "s61-174",
+          "label": "Joint sign-off",
+          "series": [
+            "green",
+            "orange",
+            "purple",
+            "slate"
+          ],
+          "start": "2026-12-07"
+        }
+      ],
+      "id": "g6-174",
+      "subtitle": "All trades",
+      "title": "Handover"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-04",
+          "fixed": true,
+          "id": "s01-175",
+          "label": "Clear",
+          "progress": 100,
+          "series": 0,
+          "start": "2026-12-01"
+        },
+        {
+          "end": "2026-12-10",
+          "id": "s02-175",
+          "label": "Grade",
+          "progress": 70,
+          "series": "teal",
+          "start": "2026-12-07"
+        },
+        {
+          "end": "2026-12-14",
+          "id": "s03-175",
+          "label": "Test",
+          "series": 2,
+          "start": "2026-12-14"
+        }
+      ],
+      "id": "g0-175",
+      "subtitle": "Earthworks",
+      "title": "Site prep"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-08",
+          "id": "s11-176",
+          "label": "Footings",
+          "progress": 60,
+          "series": "olive",
+          "start": "2026-12-02"
+        },
+        {
+          "end": "2026-12-16",
+          "id": "s12-176",
+          "label": "Steel",
+          "series": 4,
+          "start": "2026-12-10"
+        }
+      ],
+      "id": "g1-176",
+      "subtitle": "Frame & core",
+      "title": "Structure"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-11",
+          "id": "s21-177",
+          "label": "Cladding",
+          "progress": 40,
+          "series": "orange",
+          "start": "2026-12-04"
+        },
+        {
+          "end": "2026-12-18",
+          "id": "s22-177",
+          "label": "Glazing",
+          "series": 6,
+          "start": "2026-12-14"
+        }
+      ],
+      "id": "g2-177",
+      "subtitle": "Façade & roof",
+      "title": "Envelope"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-09",
+          "id": "s31-178",
+          "label": "HVAC",
+          "series": "rose",
+          "start": "2026-12-03"
+        },
+        {
+          "end": "2026-12-17",
+          "id": "s32-178",
+          "label": "Electrical",
+          "progress": 25,
+          "series": 8,
+          "start": "2026-12-11"
+        }
+      ],
+      "id": "g3-178",
+      "subtitle": "MEP",
+      "title": "Services"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-11",
+          "id": "s41-179",
+          "label": "Drywall",
+          "series": "indigo",
+          "start": "2026-12-07"
+        },
+        {
+          "end": "2026-12-17",
+          "id": "s42-179",
+          "label": "Joinery",
+          "series": 10,
+          "start": "2026-12-14"
+        },
+        {
+          "end": "2026-12-21",
+          "id": "s43-179",
+          "label": "Snag",
+          "series": "slate",
+          "start": "2026-12-18"
+        }
+      ],
+      "id": "g4-179",
+      "subtitle": "Interior",
+      "title": "Finishes"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-08",
+          "id": "s51-180",
+          "label": "Core & MEP",
+          "progress": 50,
+          "series": [
+            "blue",
+            "rose"
+          ],
+          "start": "2026-12-01"
+        },
+        {
+          "end": "2026-12-18",
+          "id": "s52-180",
+          "label": "Commissioning",
+          "series": [
+            1,
+            4,
+            8
+          ],
+          "start": "2026-12-10"
+        }
+      ],
+      "id": "g5-180",
+      "subtitle": "Multi-group",
+      "title": "Shared crews"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-17",
+          "fixed": true,
+          "id": "s61-181",
+          "label": "Joint sign-off",
+          "series": [
+            "green",
+            "orange",
+            "purple",
+            "slate"
+          ],
+          "start": "2026-12-07"
+        }
+      ],
+      "id": "g6-181",
+      "subtitle": "All trades",
+      "title": "Handover"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-04",
+          "fixed": true,
+          "id": "s01-182",
+          "label": "Clear",
+          "progress": 100,
+          "series": 0,
+          "start": "2026-12-01"
+        },
+        {
+          "end": "2026-12-10",
+          "id": "s02-182",
+          "label": "Grade",
+          "progress": 70,
+          "series": "teal",
+          "start": "2026-12-07"
+        },
+        {
+          "end": "2026-12-14",
+          "id": "s03-182",
+          "label": "Test",
+          "series": 2,
+          "start": "2026-12-14"
+        }
+      ],
+      "id": "g0-182",
+      "subtitle": "Earthworks",
+      "title": "Site prep"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-08",
+          "id": "s11-183",
+          "label": "Footings",
+          "progress": 60,
+          "series": "olive",
+          "start": "2026-12-02"
+        },
+        {
+          "end": "2026-12-16",
+          "id": "s12-183",
+          "label": "Steel",
+          "series": 4,
+          "start": "2026-12-10"
+        }
+      ],
+      "id": "g1-183",
+      "subtitle": "Frame & core",
+      "title": "Structure"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-11",
+          "id": "s21-184",
+          "label": "Cladding",
+          "progress": 40,
+          "series": "orange",
+          "start": "2026-12-04"
+        },
+        {
+          "end": "2026-12-18",
+          "id": "s22-184",
+          "label": "Glazing",
+          "series": 6,
+          "start": "2026-12-14"
+        }
+      ],
+      "id": "g2-184",
+      "subtitle": "Façade & roof",
+      "title": "Envelope"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-09",
+          "id": "s31-185",
+          "label": "HVAC",
+          "series": "rose",
+          "start": "2026-12-03"
+        },
+        {
+          "end": "2026-12-17",
+          "id": "s32-185",
+          "label": "Electrical",
+          "progress": 25,
+          "series": 8,
+          "start": "2026-12-11"
+        }
+      ],
+      "id": "g3-185",
+      "subtitle": "MEP",
+      "title": "Services"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-11",
+          "id": "s41-186",
+          "label": "Drywall",
+          "series": "indigo",
+          "start": "2026-12-07"
+        },
+        {
+          "end": "2026-12-17",
+          "id": "s42-186",
+          "label": "Joinery",
+          "series": 10,
+          "start": "2026-12-14"
+        },
+        {
+          "end": "2026-12-21",
+          "id": "s43-186",
+          "label": "Snag",
+          "series": "slate",
+          "start": "2026-12-18"
+        }
+      ],
+      "id": "g4-186",
+      "subtitle": "Interior",
+      "title": "Finishes"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-08",
+          "id": "s51-187",
+          "label": "Core & MEP",
+          "progress": 50,
+          "series": [
+            "blue",
+            "rose"
+          ],
+          "start": "2026-12-01"
+        },
+        {
+          "end": "2026-12-18",
+          "id": "s52-187",
+          "label": "Commissioning",
+          "series": [
+            1,
+            4,
+            8
+          ],
+          "start": "2026-12-10"
+        }
+      ],
+      "id": "g5-187",
+      "subtitle": "Multi-group",
+      "title": "Shared crews"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-17",
+          "fixed": true,
+          "id": "s61-188",
+          "label": "Joint sign-off",
+          "series": [
+            "green",
+            "orange",
+            "purple",
+            "slate"
+          ],
+          "start": "2026-12-07"
+        }
+      ],
+      "id": "g6-188",
+      "subtitle": "All trades",
+      "title": "Handover"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-04",
+          "fixed": true,
+          "id": "s01-189",
+          "label": "Clear",
+          "progress": 100,
+          "series": 0,
+          "start": "2026-12-01"
+        },
+        {
+          "end": "2026-12-10",
+          "id": "s02-189",
+          "label": "Grade",
+          "progress": 70,
+          "series": "teal",
+          "start": "2026-12-07"
+        },
+        {
+          "end": "2026-12-14",
+          "id": "s03-189",
+          "label": "Test",
+          "series": 2,
+          "start": "2026-12-14"
+        }
+      ],
+      "id": "g0-189",
+      "subtitle": "Earthworks",
+      "title": "Site prep"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-08",
+          "id": "s11-190",
+          "label": "Footings",
+          "progress": 60,
+          "series": "olive",
+          "start": "2026-12-02"
+        },
+        {
+          "end": "2026-12-16",
+          "id": "s12-190",
+          "label": "Steel",
+          "series": 4,
+          "start": "2026-12-10"
+        }
+      ],
+      "id": "g1-190",
+      "subtitle": "Frame & core",
+      "title": "Structure"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-11",
+          "id": "s21-191",
+          "label": "Cladding",
+          "progress": 40,
+          "series": "orange",
+          "start": "2026-12-04"
+        },
+        {
+          "end": "2026-12-18",
+          "id": "s22-191",
+          "label": "Glazing",
+          "series": 6,
+          "start": "2026-12-14"
+        }
+      ],
+      "id": "g2-191",
+      "subtitle": "Façade & roof",
+      "title": "Envelope"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-09",
+          "id": "s31-192",
+          "label": "HVAC",
+          "series": "rose",
+          "start": "2026-12-03"
+        },
+        {
+          "end": "2026-12-17",
+          "id": "s32-192",
+          "label": "Electrical",
+          "progress": 25,
+          "series": 8,
+          "start": "2026-12-11"
+        }
+      ],
+      "id": "g3-192",
+      "subtitle": "MEP",
+      "title": "Services"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-11",
+          "id": "s41-193",
+          "label": "Drywall",
+          "series": "indigo",
+          "start": "2026-12-07"
+        },
+        {
+          "end": "2026-12-17",
+          "id": "s42-193",
+          "label": "Joinery",
+          "series": 10,
+          "start": "2026-12-14"
+        },
+        {
+          "end": "2026-12-21",
+          "id": "s43-193",
+          "label": "Snag",
+          "series": "slate",
+          "start": "2026-12-18"
+        }
+      ],
+      "id": "g4-193",
+      "subtitle": "Interior",
+      "title": "Finishes"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-08",
+          "id": "s51-194",
+          "label": "Core & MEP",
+          "progress": 50,
+          "series": [
+            "blue",
+            "rose"
+          ],
+          "start": "2026-12-01"
+        },
+        {
+          "end": "2026-12-18",
+          "id": "s52-194",
+          "label": "Commissioning",
+          "series": [
+            1,
+            4,
+            8
+          ],
+          "start": "2026-12-10"
+        }
+      ],
+      "id": "g5-194",
+      "subtitle": "Multi-group",
+      "title": "Shared crews"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-17",
+          "fixed": true,
+          "id": "s61-195",
+          "label": "Joint sign-off",
+          "series": [
+            "green",
+            "orange",
+            "purple",
+            "slate"
+          ],
+          "start": "2026-12-07"
+        }
+      ],
+      "id": "g6-195",
+      "subtitle": "All trades",
+      "title": "Handover"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-04",
+          "fixed": true,
+          "id": "s01-196",
+          "label": "Clear",
+          "progress": 100,
+          "series": 0,
+          "start": "2026-12-01"
+        },
+        {
+          "end": "2026-12-10",
+          "id": "s02-196",
+          "label": "Grade",
+          "progress": 70,
+          "series": "teal",
+          "start": "2026-12-07"
+        },
+        {
+          "end": "2026-12-14",
+          "id": "s03-196",
+          "label": "Test",
+          "series": 2,
+          "start": "2026-12-14"
+        }
+      ],
+      "id": "g0-196",
+      "subtitle": "Earthworks",
+      "title": "Site prep"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-08",
+          "id": "s11-197",
+          "label": "Footings",
+          "progress": 60,
+          "series": "olive",
+          "start": "2026-12-02"
+        },
+        {
+          "end": "2026-12-16",
+          "id": "s12-197",
+          "label": "Steel",
+          "series": 4,
+          "start": "2026-12-10"
+        }
+      ],
+      "id": "g1-197",
+      "subtitle": "Frame & core",
+      "title": "Structure"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-11",
+          "id": "s21-198",
+          "label": "Cladding",
+          "progress": 40,
+          "series": "orange",
+          "start": "2026-12-04"
+        },
+        {
+          "end": "2026-12-18",
+          "id": "s22-198",
+          "label": "Glazing",
+          "series": 6,
+          "start": "2026-12-14"
+        }
+      ],
+      "id": "g2-198",
+      "subtitle": "Façade & roof",
+      "title": "Envelope"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-09",
+          "id": "s31-199",
+          "label": "HVAC",
+          "series": "rose",
+          "start": "2026-12-03"
+        },
+        {
+          "end": "2026-12-17",
+          "id": "s32-199",
+          "label": "Electrical",
+          "progress": 25,
+          "series": 8,
+          "start": "2026-12-11"
+        }
+      ],
+      "id": "g3-199",
+      "subtitle": "MEP",
+      "title": "Services"
+    }
+  ],
+  "type": "timeline"
+}

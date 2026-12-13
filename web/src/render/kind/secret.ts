@@ -1,6 +1,7 @@
 import type { Secret } from "../../gen/types.ts";
 import type { Ctx } from "../ctx.ts";
 import { btn, el, h } from "../dom.ts";
+import { settled } from "../settled.ts";
 
 export function secret(b: Secret, c: Ctx): HTMLElement {
   const i = el("input");
@@ -22,5 +23,6 @@ export function secret(b: Secret, c: Ctx): HTMLElement {
     e.preventDefault();
     send();
   });
-  return h("div", "secret as-surface", h("label", "fd", k, i), h("div", "ra", h("p", "m sn", "sent to the app only, never to the agent"), go));
+  const e = h("div", "secret as-surface", h("label", "fd", k, i), h("div", "ra", h("p", "m sn", "sent to the app only, never to the agent"), go));
+  return settled(e, b.settled, c, b.id);
 }

@@ -1,4 +1,0 @@
-.gatekeeper/gates/client.toml: runs cargo test without --doc: run the tests with cargo nextest run and the doctests with cargo test --doc
-.gatekeeper/gates/perf.toml: runs cargo test without --doc: run the tests with cargo nextest run and the doctests with cargo test --doc
-.gatekeeper/gates/soak.toml: runs cargo test without --doc: run the tests with cargo nextest run and the doctests with cargo test --doc
-.gatekeeper/gates/test.toml: runs cargo test without --doc: run the tests with cargo nextest run and the doctests with cargo test --doc

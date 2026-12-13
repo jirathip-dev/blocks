@@ -1,7 +1,11 @@
 use serde_json::Value;
 
+use serde::Deserialize;
+
 use super::kids;
-use crate::site::write::{get, link, list, Go, W};
+use crate::kind::{slot, Message};
+use crate::site::menu::{menu, On};
+use crate::site::write::{get, link, list, on, Go, W};
 
 fn word(role: &str) -> &str {
     if ["owner", "system"].contains(&role) {
@@ -46,7 +50,10 @@ fn file(w: &mut W<'_>, b: &Value, f: &Value) {
     if let Some(src) = src {
         w.open("img", "", &[("src", src), ("alt", name), ("loading", "lazy")]);
     } else {
-        let (x, rest) = name.rsplit_once('.').filter(|(r, _)| !r.is_empty()).map_or(("", name), |(r, x)| (x, r));
+        let (x, rest) = name
+            .rsplit_once('.')
+            .filter(|(r, _)| !r.is_empty())
+            .map_or(("", name), |(r, x)| (x, r));
         w.el("span", "mfx", x);
         w.el("span", "mfn", rest);
     }
@@ -54,43 +61,188 @@ fn file(w: &mut W<'_>, b: &Value, f: &Value) {
 }
 
 pub(super) fn draw(w: &mut W<'_>, b: &Value) {
-    said(w, b, false);
+    said(w, b, false, true);
 }
 
-pub(super) fn said(w: &mut W<'_>, b: &Value, cont: bool) {
-    let role = word(get(b, "role").unwrap_or_default());
+fn hue(b: &Value) -> String {
     let name = get(b, "name").unwrap_or_default();
-    w.open_block("article", if cont { "msg cont" } else { "msg" }, b, &[]);
-    if role != "system" {
+    let k = Message::deserialize(b).map_or_else(|_| slot(name), |m| m.hue());
+    format!("--who:var(--cat-{k})")
+}
+
+fn count(n: u64) -> String {
+    match n {
+        0..=999 => n.to_string(),
+        1000..=9999 => match (n / 1000, n % 1000 / 100) {
+            (k, 0) => format!("{k}k"),
+            (k, d) => format!("{k}.{d}k"),
+        },
+        _ => format!("{}k", n / 1000),
+    }
+}
+
+fn reactions(w: &mut W<'_>, b: &Value) {
+    let shown: Vec<_> = list(b, "reactions")
+        .iter()
+        .filter_map(|r| Some((get(r, "emoji")?, r.get("count").and_then(Value::as_u64)?, on(r, "mine"))))
+        .filter(|(_, n, _)| *n > 0)
+        .collect();
+    if shown.is_empty() {
+        return;
+    }
+    w.open("div", "rxr", &[("role", "list"), ("aria-label", "Reactions")]);
+    for (emoji, n, mine) in shown {
+        w.open("span", if mine { "rxc mine" } else { "rxc" }, &[("role", "listitem")]);
+        w.open("span", "rxpill", &[]);
+        if mine {
+            w.open("span", "rxm", &[("aria-hidden", "true")]);
+            w.text("✓");
+            w.close("span");
+        }
+        w.el("span", "rxe", emoji);
+        w.el("span", "rxn", &count(n));
+        if mine {
+            w.el("span", "b-sr", ", you reacted");
+        }
+        w.close("span");
+        w.close("span");
+    }
+    w.close("div");
+}
+
+fn acts(w: &mut W<'_>, b: &Value, cls: &str, name: &str) {
+    let said = format!("More: {name}");
+    let on = On {
+        block: b.get("id"),
+        said: Some(&said),
+    };
+    menu(w, "menu", "⋯", list(b, "menu"), cls, &on);
+}
+
+fn lit(w: &W<'_>, b: &Value) -> bool {
+    w.at.is_some() && get(b, "id") == w.at.as_deref()
+}
+
+fn divider(w: &mut W<'_>, b: &Value, name: &str) {
+    let cls = if lit(w, b) { "msg dv lit" } else { "msg dv" };
+    w.open_block("article", cls, b, &[]);
+    w.open("span", "dvl", &[("aria-hidden", "true")]);
+    w.close("span");
+    if b.get("tap").is_some_and(Value::is_object) {
+        let go = w.tap(b.get("tap"), b.get("id"));
+        w.btn(&format!("{name} ›"), "dvt tap", &go, &[("aria-label", name)], None);
+    } else {
+        w.el("span", "dvt", name);
+    }
+    w.open("span", "dvl", &[("aria-hidden", "true")]);
+    w.close("span");
+    acts(w, b, "dvm", name);
+    let blocks = list(b, "blocks");
+    if !blocks.is_empty() {
+        w.open("div", "mb", &[]);
+        kids(w, blocks);
+        w.close("div");
+    }
+    w.close("article");
+}
+
+fn face(w: &mut W<'_>, b: &Value, role: &str, who: bool, group: bool) {
+    let name = get(b, "name").unwrap_or_default();
+    let initial = name.trim().chars().next().map(String::from).unwrap_or_default();
+    let arriving: &[(&str, &str)] = if on(b, "arriving") { &[("data-arriving", "true")] } else { &[] };
+    if who {
+        w.open("span", "gav", &[[("aria-hidden", "true")].as_slice(), arriving].concat());
+        w.text(&initial);
+        w.close("span");
+    } else if role != "system" && !group {
         if let Some(src) = link(b, "avatar") {
-            w.open("img", "mav b-message__avatar", &[("src", src), ("alt", ""), ("aria-hidden", "true")]);
+            w.open(
+                "img",
+                "mav b-message__avatar",
+                &[[("src", src), ("alt", ""), ("aria-hidden", "true")].as_slice(), arriving].concat(),
+            );
         } else {
-            w.open("span", "mav ini", &[("aria-hidden", "true")]);
-            w.text(&name.trim().chars().next().map(String::from).unwrap_or_default());
+            let face = super::face::picked(name);
+            let at = [[("aria-hidden", "true"), ("data-face", face)].as_slice(), arriving].concat();
+            w.open("span", "mav ini", &at);
+            w.text(&initial);
             w.close("span");
         }
     }
+}
+
+fn head(w: &mut W<'_>, b: &Value, role: &str, name: &str, group: bool) {
     w.open("div", "mh", &[]);
     w.el("span", "mn b-message__name", name);
-    w.el("span", "mr", role);
+    if !group {
+        w.el("span", "mr", role);
+    }
     if let Some(time) = get(b, "time").filter(|t| !t.is_empty()) {
         w.el("time", "mt", time);
     }
     w.close("div");
-    w.open("div", "mb", &[]);
-    kids(w, list(b, "blocks"));
+}
+
+fn files(w: &mut W<'_>, b: &Value) {
     let files = list(b, "files");
-    if !files.is_empty() {
-        let image = |f: &&Value| link(f, "src").is_some();
-        w.open("div", "mf b-message__files", &[]);
-        if files.iter().any(|f| image(&f)) {
-            w.open("div", "mfi", &[]);
-            files.iter().filter(image).for_each(|f| file(w, b, f));
-            w.close("div");
-        }
-        files.iter().filter(|f| !image(f)).for_each(|f| file(w, b, f));
+    if files.is_empty() {
+        return;
+    }
+    let image = |f: &&Value| link(f, "src").is_some();
+    w.open("div", "mf b-message__files", &[]);
+    if files.iter().any(|f| image(&f)) {
+        w.open("div", "mfi", &[]);
+        files.iter().filter(image).for_each(|f| file(w, b, f));
         w.close("div");
     }
+    files.iter().filter(|f| !image(f)).for_each(|f| file(w, b, f));
     w.close("div");
+}
+
+pub(super) fn said(w: &mut W<'_>, b: &Value, cont: bool, end: bool) {
+    let role = word(get(b, "role").unwrap_or_default());
+    let name = get(b, "name").unwrap_or_default();
+    let activity = b.get("activity").filter(|a| a.is_object());
+    if role == "system" && activity.is_none() {
+        return divider(w, b, name);
+    }
+    let group = get(b, "look") == Some("group");
+    let shimmer = activity.is_some_and(|a| on(a, "shimmer"));
+    let cls = [
+        "msg",
+        if cont { "cont" } else { "" },
+        if lit(w, b) { "lit" } else { "" },
+        if group { "grp" } else { "" },
+        if group && end { "run-end" } else { "" },
+        if shimmer { "shimmer" } else { "" },
+    ]
+    .into_iter()
+    .filter(|c| !c.is_empty())
+    .collect::<Vec<_>>()
+    .join(" ");
+    let who = (group && role == "agent").then(|| hue(b));
+    let at: Vec<_> = who.iter().map(|s| ("style", s.as_str())).collect();
+    w.open_block("article", &cls, b, &at);
+    face(w, b, role, who.is_some(), group);
+    if !(shimmer || group && role == "owner") {
+        head(w, b, role, name, group);
+    }
+    w.open("div", "mb", &[]);
+    kids(w, list(b, "blocks"));
+    files(w, b);
+    if let Some(phrase) = activity.and_then(|a| get(a, "phrase")) {
+        let live = [("role", "status"), ("aria-live", "polite"), ("aria-atomic", "true")];
+        w.open("p", "mact", &live);
+        w.el("span", "b-sr", &format!("{name}: {phrase}"));
+        w.open("span", "maw", &[]);
+        w.open("span", "map", &[("title", phrase), ("aria-hidden", "true")]);
+        w.text(phrase);
+        w.close("span");
+        w.close("span");
+        w.close("p");
+    }
+    w.close("div");
+    reactions(w, b);
+    acts(w, b, "mmo", name);
     w.close("article");
 }

@@ -1,7 +1,7 @@
 import { ev, find, list, lit, own, read, rec, sound, start, type State, view } from "./core/eval.ts";
 
-const typed = (i: HTMLInputElement | HTMLSelectElement): string | number | boolean => {
-  if (i instanceof HTMLSelectElement) return i.value;
+const typed = (i: HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement): string | number | boolean => {
+  if (!(i instanceof HTMLInputElement)) return i.value;
   if (i.type === "checkbox") return i.checked;
   return i.type === "range" ? Number(i.value) : i.value;
 };
@@ -26,19 +26,20 @@ export function behave(root: HTMLElement, model: () => unknown): () => void {
     root.querySelectorAll<HTMLButtonElement>("button[data-act]").forEach((b) => (b.disabled = v.acts.has(b.dataset["act"] ?? "")));
     root.querySelectorAll<HTMLElement>("td[data-act]").forEach((t) => t.toggleAttribute("aria-disabled", v.acts.has(t.dataset["act"] ?? "")));
     root.querySelectorAll<HTMLElement>("[data-get]").forEach((e) => (e.textContent = v.values[e.dataset["get"] ?? ""] ?? ""));
-    root.querySelectorAll<HTMLInputElement | HTMLSelectElement>(".fd input[name], .fd select[name]").forEach((i) => {
+    root.querySelectorAll<HTMLElement>(".fd input[name], .fd select[name], .fd textarea[name], .fd [data-field]").forEach((i) => {
       const l = i.closest<HTMLElement>(".fd");
+      const name = i.dataset["field"] ?? i.getAttribute("name") ?? "";
       if (!l) return;
-      l.hidden = v.hidden.has(i.name);
-      i.disabled = v.disabled.has(i.name) || i.hasAttribute("data-off");
-      const say = touched.has(i.name) ? (v.says[i.name] ?? "") : "";
+      l.hidden = v.hidden.has(name);
+      if (i instanceof HTMLInputElement || i instanceof HTMLSelectElement || i instanceof HTMLTextAreaElement) i.disabled = v.disabled.has(name) || i.hasAttribute("data-off");
+      const say = touched.has(name) ? (v.says[name] ?? "") : "";
       const m = l.querySelector(":scope > .fe") ?? (say ? l.appendChild(Object.assign(document.createElement("span"), { className: "fe" })) : null);
       if (m) m.textContent = say;
     });
   };
   root.addEventListener("input", (e) => {
     const i = e.target;
-    if (!(i instanceof HTMLInputElement || i instanceof HTMLSelectElement) || !i.name) return;
+    if (!(i instanceof HTMLInputElement || i instanceof HTMLSelectElement || i instanceof HTMLTextAreaElement) || !i.name) return;
     edits[i.name] = typed(i);
     touched.add(i.name);
     sync();

@@ -1,0 +1,43 @@
+{
+  "action": "toggle-plan",
+  "fields": [
+    {
+      "as": "check",
+      "badge": {
+        "text": "2 days late",
+        "tone": "bad"
+      },
+      "doc": "May 12 – May 14",
+      "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+      "name": "pour",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "Tomorrow",
+        "tone": "ok"
+      },
+      "doc": "May 15",
+      "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+      "name": "rebar",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "as": "check",
+      "badge": {
+        "text": "In 2 days",
+        "tone": "mute"
+      },
+      "doc": "May 17 – May 18",
+      "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+      "name": "curb",
+      "type": "toggle",
+      "value": false
+    }
+  ],
+  "id": "tomorrow-plan",
+  "type": "config"
+}

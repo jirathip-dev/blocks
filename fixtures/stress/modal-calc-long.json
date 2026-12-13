@@ -1,0 +1,31 @@
+{
+  "blocks": [
+    {
+      "id": "calc-inputs",
+      "markdown": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "calc-total",
+          "markdown": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+          "type": "text"
+        }
+      ],
+      "header": "Results",
+      "id": "calc-results",
+      "side": true,
+      "type": "section"
+    }
+  ],
+  "id": "calc",
+  "size": {
+    "at": "end",
+    "tall": true,
+    "w": 600
+  },
+  "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+  "type": "modal",
+  "variant": "tool"
+}

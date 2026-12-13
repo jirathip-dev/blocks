@@ -124,3 +124,9 @@ test("a search with filters drives a table's own filter, its count and its no-ma
     deepStrictEqual(report.sent, [], adapter);
   }
 });
+
+test("a titleless screen's search pill filters the list it names, as the React and Swift views read it", async () => {
+  const { seeks } = await import("../../src/core/field/match.ts");
+  const screen = JSON.parse(readFileSync(new URL("../../../fixtures/blocks/screen-chats.json", import.meta.url), "utf8"));
+  deepStrictEqual(seeks(screen, { q: "bird" })["home-chats"], { name: "q", q: "bird", n: 1, m: 4 });
+});

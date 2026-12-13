@@ -1,6 +1,7 @@
 about = "blocks-snap --check on every fixtures/blocks file against its fixtures/trees/swift tree at 390 and 1440"
 fix = "fix the view or the tree the check names; rerun just gen when a generated tree is behind"
 budget_secs = 900
+when = "nightly"
 leg = "apple"
 paths = ["Package.swift", "swift/**", "schema/sample.json", "fixtures/**", ".gatekeeper/gates/swift-snap.toml"]
 run = """

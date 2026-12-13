@@ -1,0 +1,12 @@
+{
+  "action": "pick",
+  "id": "picked",
+  "options": [],
+  "question": "Which issue next?",
+  "selected": "1268",
+  "settled": {
+    "reopen": "change",
+    "text": "You picked #1268"
+  },
+  "type": "choice"
+}

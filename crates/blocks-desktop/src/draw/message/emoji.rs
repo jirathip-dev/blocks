@@ -1,0 +1,48 @@
+pub(super) const QUICK: [&str; 6] = ["👍", "❤️", "😂", "🎉", "😮", "🙏"];
+
+pub(super) const ALL: [(&str, &str); 40] = [
+    ("😀", "grinning face"),
+    ("😃", "grinning face with big eyes"),
+    ("😄", "grinning face with smiling eyes"),
+    ("😁", "beaming face with smiling eyes"),
+    ("😆", "grinning squinting face"),
+    ("🥹", "face holding back tears"),
+    ("😅", "grinning face with sweat"),
+    ("🤣", "rolling on the floor laughing"),
+    ("😂", "face with tears of joy"),
+    ("🙂", "slightly smiling face"),
+    ("😉", "winking face"),
+    ("😊", "smiling face with smiling eyes"),
+    ("😇", "smiling face with halo"),
+    ("🥰", "smiling face with hearts"),
+    ("😍", "smiling face with heart-eyes"),
+    ("🤩", "star-struck"),
+    ("😘", "face blowing a kiss"),
+    ("😋", "face savoring food"),
+    ("😛", "face with tongue"),
+    ("🤔", "thinking face"),
+    ("🤗", "smiling face with open hands"),
+    ("😐", "neutral face"),
+    ("😶", "face without mouth"),
+    ("🙄", "face with rolling eyes"),
+    ("😏", "smirking face"),
+    ("😴", "sleeping face"),
+    ("🤓", "nerd face"),
+    ("😎", "smiling face with sunglasses"),
+    ("🥳", "partying face"),
+    ("😌", "relieved face"),
+    ("🤯", "exploding head"),
+    ("😭", "loudly crying face"),
+    ("😮", "face with open mouth"),
+    ("👍", "thumbs up"),
+    ("👎", "thumbs down"),
+    ("👀", "eyes"),
+    ("🙏", "folded hands"),
+    ("👏", "clapping hands"),
+    ("❤️", "red heart"),
+    ("🎉", "party popper"),
+];
+
+pub(super) fn name_of(emoji: &str) -> Option<&'static str> {
+    ALL.iter().find(|(e, _)| *e == emoji).map(|(_, n)| *n)
+}

@@ -34,26 +34,54 @@ export function fixed(v: number, d: number): string {
 /// Whether a series is drawn as a line, as the crate's `Named::is_line`.
 export const isLine = (c: Named, s: Series) => c.chart === "line" || (c.chart === "combo" && s.as === "line");
 
-/// The value axis, bottom and top, as the crate's `Named::axis`: a line's spans its values, the others start at zero.
-export function axis(c: Named): [number, number] {
+function lineAxis(c: Named): [number, number] {
   const all = c.series.flatMap((s) => s.values);
-  if (c.chart === "line") {
-    if (!all.length) return [0, 1];
-    const lo = Math.min(...all), hi = Math.max(...all);
-    const step = nice(hi > lo ? (hi - lo) / 2 : Math.max(Math.abs(hi), 1) / 2);
-    const low = Math.floor(lo / step) * step;
-    let top = Math.max(Math.ceil(hi / step) * step, low + step);
-    if (Math.round((top - low) / step) % 2 === 1) top += step;
-    return [low, top];
-  }
-  let max = 0;
+  if (!all.length) return [0, 1];
+  const lo = Math.min(...all), hi = Math.max(...all);
+  const step = nice(hi > lo ? (hi - lo) / 2 : Math.max(Math.abs(hi), 1) / 2);
+  const low = Math.floor(lo / step) * step;
+  let top = Math.max(Math.ceil(hi / step) * step, low + step);
+  if (Math.round((top - low) / step) % 2 === 1) top += step;
+  return [low, top];
+}
+
+/// The value axis, bottom and top, as the crate's `Named::axis`: a line's spans its values, the others include zero and any negative values.
+export function axis(c: Named): [number, number] {
+  if (c.chart === "line") return lineAxis(c);
+  let min = 0, max = 0;
   for (let i = 0; i < c.x.length; i++) {
     const at = (line: boolean) => c.series.filter((s) => isLine(c, s) === line).flatMap((s) => (s.values[i] === undefined ? [] : [s.values[i] ?? 0]));
-    const bars = at(false);
-    const bar = c.chart !== "bar" ? bars.reduce((a, v) => a + v, 0) : Math.max(0, ...bars);
-    max = Math.max(max, bar, ...at(true));
+    const bars = at(false), lines = at(true);
+    const bMax = c.chart !== "bar" ? bars.filter((v) => v > 0).reduce((a, v) => a + v, 0) : Math.max(0, ...bars);
+    const bMin = c.chart !== "bar" ? bars.filter((v) => v < 0).reduce((a, v) => a + v, 0) : Math.min(0, ...bars);
+    max = Math.max(max, bMax, ...lines);
+    min = Math.min(min, bMin, ...lines);
   }
-  return [0, nice(max * 1.04)];
+  if (min >= 0) return [0, nice(max * 1.04)];
+  const loRaw = min * 1.04, hiRaw = max * 1.04;
+  const step = nice((hiRaw - loRaw) / 4);
+  let lo = Math.floor(loRaw / step) * step;
+  let hi = Math.ceil(hiRaw / step) * step;
+  if (Math.round((hi - lo) / step) % 2 === 1) {
+    if (max > 0) hi += step;
+    else lo -= step;
+  }
+  return [lo, hi];
+}
+
+/// The y-axis ticks as `[fraction, value]` pairs from bottom to top, including zero when the axis crosses it.
+export function yTicks(lo: number, hi: number): [number, number][] {
+  const rawMid = (lo + hi) / 2;
+  const mid = Math.abs(rawMid) < 1e-12 ? 0 : rawMid;
+  const out: [number, number][] = [[0, lo], [0.5, mid], [1, hi]];
+  if (lo < 0 && hi > 0) {
+    const z = -lo / (hi - lo);
+    if (Math.abs(z - 0.5) > 0.05) {
+      out.push([z, 0]);
+      out.sort((a, b) => a[0] - b[0]);
+    }
+  }
+  return out;
 }
 
 /// The step a series' point moves by, as the crate's `Named::step`: its `step`, else what the format shows.
@@ -166,6 +194,8 @@ export const isEmpty = (c: Named) => c.x.length === 0 || c.series.every((s) => !
 export const pickOf = (c: Named) => (isEmpty(c) || c.x.indexOf(c.selected ?? "") < 0 ? null : c.x.indexOf(c.selected ?? ""));
 /// The x the legend reads: the hovered one, else the selected, else the last.
 export const readout = (c: Named, hover: number | null) => (isEmpty(c) ? null : (hover ?? pickOf(c) ?? Math.max(0, c.x.length - 1)));
+/// What a tap on `x` leaves selected: `x`, or nothing when `x` was already the selection.
+export const toggled = (c: Named, x: string): string | null => (c.selected === x ? null : x);
 
 /// A donut's slices, biggest first, the rest past four folded into one.
 export function slices(c: Named): Slice[] {
@@ -186,27 +216,43 @@ export type Bar = { x: number; width: number; y: number; height: number; tone: T
 const num = (x: number) => String(Math.round(x * 100) / 100 + 0);
 const tall = (v: number, lo: number, hi: number) => H - ((v - lo) / (hi - lo)) * H;
 
+/// The horizontal guide y-positions and baseline y-position in the SVG box, putting the baseline at zero when the axis crosses it.
+export function guides(lo: number, hi: number): { grid: number[]; base: number } {
+  const hasZero = lo < 0 && hi >= 0;
+  const base = hasZero ? tall(0, lo, hi) : H;
+  const grid = (hasZero ? [0, 0.5, 1] : [0.5, 1]).map((t) => H - t * H).filter((y) => Math.abs(y - base) > 0.01);
+  return { grid, base };
+}
+
 /// The bars of the chart between `lo` and `hi`: side by side for `bar`, stacked for the others.
 export function rects(c: Named, lo: number, hi: number): Bar[] {
   const n = c.x.length, gap = n > 16 ? 1.5 : 2.5, out: Bar[] = [];
   const bars = c.series.map((s, i) => [s, i] as const).filter(([s]) => !isLine(c, s));
   const rect = (x: number, width: number, top: number, bottom: number, s: Series, si: number) => out.push({ x, width, y: top, height: Math.max(0, bottom - top), tone: s.tone, si });
+  const zero = tall(Math.max(0, lo), lo, hi);
   for (let i = 0; i < n; i++) {
     const left = i * 10 + gap;
     if (c.chart === "bar") {
       const each = (10 - 2 * gap) / Math.max(1, bars.length), thin = bars.length > 1 ? 0.4 : 0;
       bars.forEach(([s, si], j) => {
         const v = at(s, i);
-        if (v !== undefined) rect(left + j * each, Math.max(0.2, each - thin), tall(Math.max(v, lo), lo, hi), H, s, si);
+        if (v === undefined) return;
+        const atV = tall(Math.min(Math.max(v, lo), hi), lo, hi);
+        rect(left + j * each, Math.max(0.2, each - thin), Math.min(atV, zero), Math.max(atV, zero), s, si);
       });
       continue;
     }
-    let base = 0;
+    let pos = 0, neg = 0;
     for (const [s, si] of bars) {
       const v = at(s, i);
-      if (v === undefined || v <= 0) continue;
-      rect(left, 10 - 2 * gap, tall(base + v, lo, hi), tall(base, lo, hi) - (base > 0 ? 2 : 0), s, si);
-      base += v;
+      if (v === undefined) continue;
+      if (v > 0) {
+        rect(left, 10 - 2 * gap, tall(pos + v, lo, hi), tall(pos, lo, hi) - (pos > 0 ? 2 : 0), s, si);
+        pos += v;
+      } else if (v < 0) {
+        rect(left, 10 - 2 * gap, tall(neg, lo, hi) + (neg < 0 ? 2 : 0), tall(neg + v, lo, hi), s, si);
+        neg += v;
+      }
     }
   }
   return out;

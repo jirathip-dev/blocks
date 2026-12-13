@@ -1,0 +1,114 @@
+{
+  "action": "open-option",
+  "id": "tabs",
+  "name": "option",
+  "options": [
+    {
+      "acts": [
+        {
+          "action": "mark-final",
+          "icon": "☆",
+          "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+          "values": {
+            "option": "a"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+          "values": {
+            "option": "a"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option A?"
+          },
+          "icon": "×",
+          "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+          "values": {
+            "option": "a"
+          }
+        }
+      ],
+      "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+      "value": "a"
+    },
+    {
+      "acts": [
+        {
+          "action": "unmark-final",
+          "icon": "★",
+          "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+          "values": {
+            "option": "b"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+          "values": {
+            "option": "b"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option B?"
+          },
+          "icon": "×",
+          "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+          "values": {
+            "option": "b"
+          }
+        }
+      ],
+      "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+      "value": "b"
+    },
+    {
+      "acts": [
+        {
+          "action": "mark-final",
+          "icon": "☆",
+          "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+          "values": {
+            "option": "c"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+          "values": {
+            "option": "c"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option C?"
+          },
+          "icon": "×",
+          "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+          "values": {
+            "option": "c"
+          }
+        }
+      ],
+      "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+      "value": "c"
+    }
+  ],
+  "selected": "a",
+  "type": "choice"
+}

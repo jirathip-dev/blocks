@@ -2,12 +2,13 @@ import { createElement, type ReactNode, useMemo, useRef, useSyncExternalStore } 
 import { type Built, hooks, type Kind, type Look, share } from "../../src/core/index.ts";
 import { Cx, type KindProps, type Props, useCx } from "./act.ts";
 import { Block } from "./block.ts";
+import { type Command, Palette } from "./command.ts";
 import { views } from "./gen/views.ts";
 import { h } from "./h.ts";
 
 /// An app's own kinds; a core kind's name here does not compile, as in the HTML shell's `AppBlocks`.
 export type AppKinds = Record<string, (p: KindProps) => ReactNode> & { [K in Kind]?: never };
-export type BlocksViewProps = Props & { screen: Built; kinds?: AppKinds; look?: Look; mode?: "auto" | "light" | "dark" };
+export type BlocksViewProps = Props & { screen: Built; kinds?: AppKinds; look?: Look; mode?: "auto" | "light" | "dark"; command?: Command };
 
 /// The kinds this adapter draws natively; the others draw their fallback.
 export const native: readonly Kind[] = Object.keys(hooks).filter((k): k is Kind => Object.prototype.hasOwnProperty.call(views, k));
@@ -27,5 +28,5 @@ export function BlocksView(p: BlocksViewProps): ReactNode {
   const dark = useSyncExternalStore(watch, () => matchMedia(DARK).matches, () => false);
   const s = p.look?.[p.mode === "dark" || (p.mode !== "light" && dark) ? "dark" : "light"];
   const style = s ? { ...s.tokens, colorScheme: s["color-scheme"] } : undefined;
-  return h("div", "b-view", { style }, createElement(Cx.Provider, { value: cx }, createElement(Block, { b: screen })), ask);
+  return h("div", "b-view", { style }, createElement(Cx.Provider, { value: cx }, createElement(Block, { b: screen })), ask, p.command ? createElement(Palette, { p, c: p.command }) : null);
 }

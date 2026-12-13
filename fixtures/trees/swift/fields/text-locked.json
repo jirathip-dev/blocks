@@ -1,0 +1,63 @@
+{
+  "kind": "screen",
+  "id": "fields-text-locked",
+  "variant": null,
+  "drawn": "native",
+  "role": "group",
+  "name": "fields-text-locked",
+  "children": [
+    {
+      "kind": "form",
+      "id": "text-locked",
+      "variant": null,
+      "drawn": "native",
+      "role": "form",
+      "name": "text-locked",
+      "fields": [
+        {
+          "name": "link-empty",
+          "type": "text",
+          "drawn": "native",
+          "role": "textbox",
+          "label": "Share link"
+        },
+        {
+          "name": "link",
+          "type": "text",
+          "drawn": "native",
+          "role": "textbox",
+          "label": "Share link"
+        },
+        {
+          "name": "link-error",
+          "type": "text",
+          "drawn": "native",
+          "role": "textbox",
+          "label": "Share link"
+        },
+        {
+          "name": "link-was",
+          "type": "text",
+          "drawn": "native",
+          "role": "textbox",
+          "label": "Share link"
+        },
+        {
+          "name": "link-doc",
+          "type": "text",
+          "drawn": "native",
+          "role": "textbox",
+          "label": "Share link"
+        },
+        {
+          "name": "link-label",
+          "type": "text",
+          "drawn": "native",
+          "role": "textbox",
+          "label": "A label long enough to wrap onto a second line on a phone held upright"
+        }
+      ],
+      "children": []
+    }
+  ]
+}

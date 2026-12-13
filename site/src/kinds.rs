@@ -2,12 +2,12 @@ use std::collections::BTreeMap;
 
 use blocks::site::fragment;
 use blocks::{
-    Accept, Act, Bar, Block, Built, Button, ButtonStyle, Card, CardKind, Choice, ChoiceOption, Composer, ComposerChip,
-    Diagram, Diff, Editor, Fallback, Field, FieldValue, Form, Hero, Hunk, Image, Images, Island, IslandSize, Keyboard,
-    Label, Lane, LaneState, LineError, List, Mark, MarkKind, Media, Modal, NavItem, Node, Other, Pages, Part,
-    PickerField, Queued, Row, Run, ScanField, Scene, Screen, SearchField, Secret, SecretField, Section, Shown,
-    SliderField, Span, Stage, Stat, Steps, Submit, Tap, Text, TextField, TickField, Tile, ToggleField, Tone, Toned,
-    UploadField, Web,
+    Accept, Act, Bar, Block, Built, Button, ButtonStyle, Card, CardKind, Choice, ChoiceOption, ColourField, Composer,
+    ComposerChip, DateField, Diagram, Diff, Editor, Face, FaceName, Fallback, Field, FieldValue, Form, Hero, Hunk,
+    Image, Images, Island, IslandSize, Keyboard, Label, Lane, LaneState, LineError, List, Mark, MarkKind, Media, Modal,
+    NavItem, Node, Other, Pages, Part, PickerField, Queued, Row, Run, ScanField, Scene, Screen, SearchField, Secret,
+    SecretField, Section, Shown, SignatureField, SliderField, Span, Stage, Stat, Steps, Submit, Tap, Text, TextField,
+    TickField, Tile, ToggleField, Tone, Toned, UploadField, Web,
 };
 use serde_json::{Number, Value};
 
@@ -21,7 +21,7 @@ const GROUPS: [(&str, &[&str]); 4] = [
     (
         "Words and pictures",
         &[
-            "text", "prose", "message", "tool", "hero", "nav", "sidebar", "media", "images", "pages", "diagram",
+            "text", "prose", "message", "face", "tool", "hero", "nav", "sidebar", "media", "images", "pages", "diagram",
         ],
     ),
     (
@@ -34,10 +34,26 @@ const GROUPS: [(&str, &[&str]); 4] = [
     (
         "Input",
         &[
-            "button", "choice", "form", "lines", "composer", "run", "toast", "import",
+            "button", "choice", "form", "lines", "composer", "tokens", "keyrow", "run", "toast", "import",
         ],
     ),
 ];
+
+fn faces() -> Vec<Block> {
+    let face = |id: &str, name: &str, face: FaceName, state: LaneState| {
+        b!(Face(Face::new(name).id(id).face(face).state(state)))
+    };
+    vec![
+        face("face-kook", "kook", FaceName::Kook, LaneState::Idle),
+        face("face-owo", "owo", FaceName::Owo, LaneState::Working),
+        face("face-zap", "zap", FaceName::Zap, LaneState::Done),
+        face("face-tin", "tin", FaceName::Tin, LaneState::Needs),
+        face("face-bit", "bit", FaceName::Bit, LaneState::Fail),
+        face("face-dj", "dj", FaceName::Dj, LaneState::Idle),
+        face("face-moss", "moss", FaceName::Moss, LaneState::Working),
+        face("face-cat", "cat", FaceName::Cat, LaneState::Done),
+    ]
+}
 
 fn place(x: f64, y: f64) -> Vec<Number> {
     [x, y].into_iter().filter_map(Number::from_f64).collect()
@@ -105,6 +121,7 @@ pub fn about(kind: &str) -> &'static str {
         "choice" => "Options to pick: a question's buttons with a free answer, a grid of pictures, or chips kept under a name.",
         "form" => "Fields and a submit.",
         "composer" => "A message box, its pickers and its send action.",
+        "tokens" => "A To: bar: picked recipients as tokens with a remove, and a filtered pick list of rows under it.",
         "run" => "A command someone approves to run.",
         "config" => "Settings as fields.",
         "secret" => "A secret's input; its value is never sent back.",
@@ -114,6 +131,8 @@ pub fn about(kind: &str) -> &'static str {
         "web" => "A web view of a fixed height.",
         "scene" => "Workers at work, each in its state.",
         "island" => "An app's own component, its props in and events out.",
+        "face" => "An ASCII face as an avatar: one of eight, each in its own colour, with a loop for idle, working, done, needs you and failed.",
+        "keyrow" => "Terminal keys over a phone's keyboard: esc, tab, ctrl, the arrows, / | ~ and -; ctrl latches for the next key. It hides on a wide screen.",
         "terminal" => "A live terminal: rows of coloured text and a cursor in, keys, text and resizes out.",
         "table" => "Typed columns: sort, filter, totals, row select and export; rows on a phone.",
         "toast" => "A short line after an action, in a tone, with an optional undo.",
@@ -163,6 +182,7 @@ fn sample_svg(alt: &str) -> Image {
         src: "media/sample.svg".into(),
         alt: Some(alt.into()),
         caption: None,
+        badge: None,
     }
 }
 
@@ -194,6 +214,7 @@ fn holders() -> Vec<Block> {
         .badge(Label {
             text: "needs you".into(),
             tone: Some(Tone::Needs),
+            ..Label::default()
         })
         .buttons(vec![
             button("ship", "ship", ButtonStyle::Primary),
@@ -453,6 +474,7 @@ fn input() -> Vec<Block> {
         name: name.into(),
         cur: all.first().map(|s| (*s).to_string()),
         all: all.iter().map(|s| (*s).to_string()).collect(),
+        icon: None,
     };
     let composer = Composer::new("say")
         .id("say")
@@ -595,6 +617,7 @@ pub fn samples() -> Vec<(String, Vec<Block>)> {
         picked("timeline"),
         picked("import"),
         picked("message"),
+        picked("tokens"),
         picked("tool"),
         picked("modal"),
         picked("sidebar"),
@@ -605,6 +628,8 @@ pub fn samples() -> Vec<(String, Vec<Block>)> {
         picked("glance"),
         picked("gauge"),
         picked("terminal"),
+        faces(),
+        picked("keyrow"),
         vec![paperwork()],
     ]
     .concat();
@@ -847,6 +872,7 @@ fn paperwork() -> Block {
         .many(true)
         .mb(10u32);
     let note = ScanField::new("note").label("Delivery note").max(20u32);
+    let sign = SignatureField::new("sign").label("Received by");
     let pin = SecretField::new("pin").label("Order PIN").placeholder("4 digits");
     let order = SearchField::new("order").label("Order").placeholder("Search orders");
     let hours = TickField::new("hours")
@@ -856,14 +882,28 @@ fn paperwork() -> Block {
         .keyboard(Keyboard::Number)
         .value(FieldValue::Text("8".into()))
         .was("was 7.5 h");
+    let day = DateField::new("day")
+        .label("Delivered on")
+        .max("2026-12-31")
+        .today(true);
+    let tag = ColourField::new("tag").label("Tag colour");
     b!(Form(
-        Form::new(vec![order.into(), hours.into(), photos.into(), note.into(), pin.into()])
-            .id("claim")
-            .submit(Submit {
-                label: "send claim".into(),
-                action: "send-claim".into(),
-                ..Submit::default()
-            })
+        Form::new(vec![
+            order.into(),
+            hours.into(),
+            day.into(),
+            tag.into(),
+            photos.into(),
+            note.into(),
+            sign.into(),
+            pin.into()
+        ])
+        .id("claim")
+        .submit(Submit {
+            label: "send claim".into(),
+            action: "send-claim".into(),
+            ..Submit::default()
+        })
     ))
 }
 

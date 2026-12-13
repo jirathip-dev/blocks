@@ -18,6 +18,7 @@ The Rust type `Choice`; in TS, `choice(fields: Choice)` from `web/src/gen/builde
 | `question` | `string` | optional |
 | `recommended` | `string` | optional |
 | `selected` | `Picked` | optional |
+| `settled` | `Settled` | optional |
 | `show` | `Expr` | optional |
 | `values` | `Record<string, unknown>` | optional |
 

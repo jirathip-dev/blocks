@@ -1,6 +1,6 @@
 # `list`
 
-A list of rows.
+A list of rows; `across` lays them side by side as a scrolling top row of avatar tiles, each its figure over its title.
 
 The Rust type `List`; in TS, `list(fields: List)` from `web/src/gen/builders.ts`.
 
@@ -8,6 +8,7 @@ The Rust type `List`; in TS, `list(fields: List)` from `web/src/gen/builders.ts`
 
 | field | type | |
 |---|---|---|
+| `across` | `boolean` | optional |
 | `empty` | `string` | optional |
 | `id` | `string` | optional |
 | `more` | `More` | optional |

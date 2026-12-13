@@ -1,0 +1,63 @@
+{
+  "type": "screen",
+  "id": "six",
+  "title": "Launch team",
+  "figure": {
+    "avatars": [
+      {
+        "name": "Ana"
+      },
+      {
+        "name": "Ben"
+      },
+      {
+        "name": "Chai"
+      },
+      {
+        "name": "Dao"
+      },
+      {
+        "name": "Eve"
+      },
+      {
+        "name": "Fah"
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "type": "list",
+      "id": "six-rows",
+      "rows": [
+        {
+          "type": "row",
+          "id": "six-row",
+          "title": "Launch team",
+          "figure": {
+            "avatars": [
+              {
+                "name": "Ana"
+              },
+              {
+                "name": "Ben"
+              },
+              {
+                "name": "Chai"
+              },
+              {
+                "name": "Dao"
+              },
+              {
+                "name": "Eve"
+              },
+              {
+                "name": "Fah"
+              }
+            ]
+          },
+          "value": "9:41"
+        }
+      ]
+    }
+  ]
+}

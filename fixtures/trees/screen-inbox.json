@@ -1,0 +1,47 @@
+{
+  "kind": "screen",
+  "id": "inbox",
+  "variant": null,
+  "drawn": "native",
+  "role": "group",
+  "name": "Chats",
+  "children": [
+    {
+      "kind": "list",
+      "id": "inbox-list",
+      "variant": null,
+      "drawn": "native",
+      "role": "group",
+      "name": "inbox-list",
+      "children": [
+        {
+          "kind": "row",
+          "id": "in-pip",
+          "variant": null,
+          "drawn": "native",
+          "role": "button",
+          "name": "Pip",
+          "children": []
+        },
+        {
+          "kind": "row",
+          "id": "in-crew",
+          "variant": null,
+          "drawn": "native",
+          "role": "button",
+          "name": "Crew",
+          "children": []
+        },
+        {
+          "kind": "row",
+          "id": "in-ana",
+          "variant": null,
+          "drawn": "native",
+          "role": "button",
+          "name": "Ana",
+          "children": []
+        }
+      ]
+    }
+  ]
+}

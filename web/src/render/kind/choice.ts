@@ -2,10 +2,15 @@ import type { Choice } from "../../gen/types.ts";
 import { linkable, sends, urlOf } from "../act.ts";
 import { type Ctx, draft, sent } from "../ctx.ts";
 import { btn, el, h } from "../dom.ts";
+import { settled } from "../settled.ts";
 import { ticked } from "../text.ts";
 import { chips } from "./chips.ts";
 
 export function choice(b: Choice, c: Ctx): HTMLElement {
+  return settled(drawn(b, c), b.settled, c, b.id);
+}
+
+function drawn(b: Choice, c: Ctx): HTMLElement {
   const tiled = b.options.some((o) => o.src != null);
   if (b.name && !tiled) return chips(b, c);
   const picked = Array.isArray(b.selected) ? b.selected[0] : b.selected;
@@ -13,10 +18,9 @@ export function choice(b: Choice, c: Ctx): HTMLElement {
   const opts = [...b.options].sort((x, y) => Number(y.value === b.recommended) - Number(x.value === b.recommended));
   for (const o of opts) {
     const on = o.value === picked;
-    const x = btn(`${o.label}${o.value === b.recommended ? " · recommended" : ""}`, on ? "pick on as-tint" : "pick", urlOf(o.tap), sends(o.tap, b.action));
+    const x = btn(`${o.label}${o.value === b.recommended ? " · recommended" : ""}`, on ? "pick on as-tint" : "pick", urlOf(o.tap), sends(o.tap, b.action), on ? "as-picked-label" : undefined);
     x.name = "choice";
     if (b.selected != null) x.setAttribute("aria-pressed", String(on));
-    if (on) x.firstElementChild?.classList.add("as-picked-label");
     if (tiled) x.prepend(pic(o.src));
     x.onclick = () => (o.tap ? c.tap(o.tap) : b.action && c.act({ action: b.action, block: b.id, values: { ...b.values, ...o.values, [b.name ?? "choice"]: o.value }, confirm: o.confirm }, x));
     s.append(x);

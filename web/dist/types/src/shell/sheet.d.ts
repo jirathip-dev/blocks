@@ -11,7 +11,4 @@ export declare function sheet(closed: () => void): {
     frame: (title: string, prev?: Back, own?: boolean) => void;
     show: (title: string, kids: HTMLElement[], prev?: Back) => void;
 };
-export declare function confirmer(): {
-    box: HTMLDivElement;
-    ask: (c: Blk) => Promise<boolean>;
-};
+export declare const confirmer: (host: HTMLElement) => (c: Blk) => Promise<boolean>;

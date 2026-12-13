@@ -9,6 +9,7 @@
       "button-label"
     ],
     "card": [
+      "button",
       "surface",
       "title-label"
     ],
@@ -23,6 +24,7 @@
     ],
     "choice": [
       "button",
+      "button-label",
       "chip-label",
       "picked-label",
       "surface",
@@ -30,16 +32,21 @@
     ],
     "composer": [
       "button",
-      "button-label"
+      "button-label",
+      "surface"
     ],
     "config": [
       "surface"
     ],
-    "diagram": [],
+    "diagram": [
+      "picked-label"
+    ],
     "diff": [],
     "editor": [],
+    "face": [],
     "form": [
       "button",
+      "button-label",
       "surface"
     ],
     "gauge": [
@@ -55,30 +62,46 @@
       "surface"
     ],
     "hero": [
-      "button"
+      "button",
+      "button-label"
     ],
     "images": [],
     "import": [
       "button",
+      "button-label",
       "section-label"
     ],
     "island": [
       "title-label"
     ],
+    "keyrow": [
+      "button",
+      "button-label"
+    ],
     "lines": [
-      "button"
+      "button",
+      "button-label",
+      "surface"
     ],
     "list": [],
-    "media": [],
-    "message": [],
-    "modal": [
+    "media": [
       "button"
+    ],
+    "message": [
+      "button",
+      "button-label",
+      "surface"
+    ],
+    "modal": [
+      "button",
+      "button-label"
     ],
     "nav": [
       "button"
     ],
     "pages": [
-      "button"
+      "button",
+      "button-label"
     ],
     "plot": [
       "surface"
@@ -92,6 +115,7 @@
     ],
     "run": [
       "button",
+      "button-label",
       "surface"
     ],
     "scene": [
@@ -105,14 +129,17 @@
     ],
     "secret": [
       "button",
+      "button-label",
       "surface"
     ],
     "section": [
       "button",
+      "button-label",
       "header-label"
     ],
     "sheet": [
-      "button"
+      "button",
+      "button-label"
     ],
     "sidebar": [
       "button"
@@ -126,13 +153,20 @@
       "tint"
     ],
     "table": [
+      "button",
+      "button-label",
       "surface"
     ],
     "terminal": [],
     "text": [],
     "timeline": [],
     "toast": [
-      "button"
+      "button",
+      "button-label"
+    ],
+    "tokens": [
+      "button",
+      "button-label"
     ],
     "tool": [],
     "web": []
@@ -140,6 +174,9 @@
   "values": {
     "buttons": {
       "filled": [
+        "button"
+      ],
+      "pill": [
         "button"
       ],
       "plain": []

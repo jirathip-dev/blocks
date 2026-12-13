@@ -18,6 +18,7 @@ export const row = (label: string, f: () => void, on = false) => {
 };
 
 const has = (o: object, k: string) => Object.prototype.hasOwnProperty.call(o, k);
+const older: Record<string, string> = { console: "terminal" };
 
 /// The page's look style and how to wear one of `schemes` by name or a look code, kept in `keep` when given; none wears `own look`.
 export function wearer(schemes: Record<string, Worn>, theme: Theme, own: Element | null = null, ownLook: string | null = null) {
@@ -26,9 +27,11 @@ export function wearer(schemes: Record<string, Worn>, theme: Theme, own: Element
   document.head.append(look);
   const base = own?.textContent ?? "";
   let worn = "";
+  const real = (name: string) => (has(schemes, name) || !has(older, name) ? name : (older[name] ?? name));
   const coded = (code: string) => {
     try {
-      const { style, scheme } = decode(code);
+      const { style, scheme: given } = decode(code);
+      const scheme = given === null ? null : real(given);
       const w = scheme !== null && has(schemes, scheme) ? schemes[scheme] : undefined;
       const pair = w && !("tokens" in w) ? w : defaultPair;
       return { light: pair.light, dark: pair.dark, style, name: w && scheme !== null ? scheme : "default" };
@@ -45,7 +48,8 @@ export function wearer(schemes: Record<string, Worn>, theme: Theme, own: Element
   };
   const wear = (name: string | null, keep?: Store) => {
     keep?.put("b:look", name);
-    const pick = name ?? ownLook;
+    const asked = name ?? ownLook;
+    const pick = asked === null ? null : real(asked);
     const dark = typeof matchMedia === "function" && matchMedia("(prefers-color-scheme: dark)").matches;
     const named = pick !== null && has(schemes, pick) ? schemes[pick] : undefined;
     const c = !named && pick !== null ? coded(pick) : null;

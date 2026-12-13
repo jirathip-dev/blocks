@@ -15,10 +15,17 @@ export const h = <K extends keyof HTMLElementTagNameMap>(tag: K, cls: string, ..
   return e;
 };
 export const href = (a: HTMLAnchorElement, url: string) => Object.assign(a, { href: url, target: "_blank", rel: "noopener" });
-export const btn = (label: unknown, cls = "", url?: string, action?: unknown) => {
+export const btn = (label: unknown, cls = "", url?: string, action?: unknown, part = "as-button-label") => {
   const b = url ? href(el("a", `btn ${cls}`), url) : Object.assign(el("button", cls), { type: "button" });
-  b.append(h("span", "", String(label ?? "")));
+  b.append(h("span", part, String(label ?? "")));
   return acts(b, action);
 };
-/// The button `b` with its label wearing the `as-button-label` finish, so a style's button label case reaches it.
-export const labelled = <T extends Element>(b: T): T => (b.firstElementChild?.classList.add("as-button-label"), b);
+/// The button `b` with `hint` as its description and the tip it shows on hover, keyboard focus or a long press.
+export const hinted = <T extends Element>(b: T, hint?: string | null): T => {
+  if (!hint) return b;
+  const tip = h("small", "b-hint", hint);
+  tip.setAttribute("aria-hidden", "true");
+  b.setAttribute("aria-description", hint);
+  b.append(tip);
+  return b;
+};

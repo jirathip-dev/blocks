@@ -3,7 +3,7 @@ use std::path::Path;
 
 use blocks::theme::Mode;
 use blocks::tree::{Shot, Step};
-use blocks_desk::{Desk, Echo, Want, ECHO};
+use blocks_desk::{echo, Desk, Want};
 use blocks_desktop::{Kit, Look};
 use serde::de::DeserializeOwned;
 use serde::Serialize;
@@ -85,7 +85,7 @@ fn run(mut args: impl Iterator<Item = String>) -> Result<Vec<String>, String> {
     };
     let mut desk = Desk::new(read(screen)?)
         .size(width, height)
-        .kit(Kit::new(look).island(ECHO, || Box::new(Echo)));
+        .kit(Kit::new(look).extensions(echo()));
     for f in &fonts {
         desk = desk.font(std::fs::read(f).map_err(|e| format!("{f}: {e}"))?);
     }

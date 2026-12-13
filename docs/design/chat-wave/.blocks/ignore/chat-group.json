@@ -1,0 +1,22 @@
+[
+  {
+    "rule": "lint/empty-state",
+    "at": "screen#chat-group/message#d1",
+    "reason": "#913 lifts this for a system message: its `name` is the divider's label, drawn as visible text, so a divider needs no blocks"
+  },
+  {
+    "rule": "lint/empty-state",
+    "at": "screen#chat-group/message#d2",
+    "reason": "#913 lifts this for a system message: its `name` is the divider's label, drawn as visible text, so a divider needs no blocks"
+  },
+  {
+    "rule": "lint/label-long",
+    "at": "screen#chat-group/message#d2",
+    "reason": "#913 lifts this for a system message's `name`: a divider label may run to 80 characters (Cooee's \"Fresh start · earlier summarized\" is 32)"
+  },
+  {
+    "rule": "lint/empty-state",
+    "at": "screen#chat-group/message#act",
+    "reason": "#953's multi-sender activity row is a system message that carries only `activity` (#908); #953 counts `activity` as its content"
+  }
+]

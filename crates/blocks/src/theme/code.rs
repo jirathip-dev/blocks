@@ -9,9 +9,10 @@ use super::{
 
 const B64: &str = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
 const STEPS: u32 = 17;
-const SPAN: u32 = 3 * STEPS * STEPS * STEPS * 3 * 3 * 3 * 2 * 2 * 2 * 2 * 2 * 2 * 2 * 2 * 2 * 2 * 2;
+const SPAN: u32 = 3 * STEPS * STEPS * STEPS * 3 * 3 * 3 * 2 * 2 * 2 * 2 * 2 * 2 * 2 * 2 * 2 * 2 * 2 * 2;
 const CURVES: u32 = 3;
 const TYPES: u32 = 3;
+const BUTTONS: u32 = 2;
 
 /// Why a look code was refused.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -171,7 +172,7 @@ impl LookCode {
             (place(Easing::ALL, &style.easing) % CURVES, CURVES),
             (place(Surface::ALL, &style.surface), 3),
             (place(Fills::ALL, &style.fills), 3),
-            (place(Buttons::ALL, &style.buttons), 2),
+            (place(Buttons::ALL, &style.buttons) % BUTTONS, BUTTONS),
             (place(Marks::ALL, &style.marks), 2),
             (place(Sections::ALL, &style.sections), 2),
             (place(Figures::ALL, &style.figures), 2),
@@ -182,6 +183,7 @@ impl LookCode {
             (place(Frames::ALL, &style.frames), 2),
             (place(Corners::ALL, &style.corners), 2),
             (place(Sizes::ALL, &style.sizes), 2),
+            (place(Buttons::ALL, &style.buttons) / BUTTONS, 2),
         ];
         let mut n = digits.iter().rev().fold(0, |n, (d, radix)| n * radix + d);
         let mut axes = vec![];
@@ -268,13 +270,18 @@ fn decode(mut n: u32, labels: BTreeMap<LabelRole, StyleLabel>) -> Result<Style, 
     let curve = digit(&mut n, CURVES);
     let surface = pick(Surface::ALL, &mut n)?;
     let fills = pick(Fills::ALL, &mut n)?;
-    let buttons = pick(Buttons::ALL, &mut n)?;
+    let button = digit(&mut n, BUTTONS);
     let marks = pick(Marks::ALL, &mut n)?;
     let sections = pick(Sections::ALL, &mut n)?;
     let figures = pick(Figures::ALL, &mut n)?;
     let curve = usize::try_from(curve + CURVES * digit(&mut n, 2)).map_err(|_| CodeError::Newer)?;
     let page = pick(Backdrop::ALL, &mut n)?;
     let type_ = usize::try_from(type_ + TYPES * digit(&mut n, 2)).map_err(|_| CodeError::Newer)?;
+    let current = pick(Current::ALL, &mut n)?;
+    let frames = pick(Frames::ALL, &mut n)?;
+    let corners = pick(Corners::ALL, &mut n)?;
+    let sizes = pick(Sizes::ALL, &mut n)?;
+    let button = usize::try_from(button + BUTTONS * digit(&mut n, 2)).map_err(|_| CodeError::Newer)?;
     Ok(Style {
         format: Format::try_from(2).map_err(|_| CodeError::Newer)?,
         type_: TypeDesign::ALL.get(type_).copied().ok_or(CodeError::Newer)?,
@@ -284,15 +291,15 @@ fn decode(mut n: u32, labels: BTreeMap<LabelRole, StyleLabel>) -> Result<Style, 
         easing: Easing::ALL.get(curve).copied().ok_or(CodeError::Newer)?,
         surface,
         fills,
-        buttons,
+        buttons: Buttons::ALL.get(button).copied().ok_or(CodeError::Newer)?,
         marks,
         sections,
         figures,
         page,
-        current: pick(Current::ALL, &mut n)?,
-        frames: pick(Frames::ALL, &mut n)?,
-        corners: pick(Corners::ALL, &mut n)?,
-        sizes: pick(Sizes::ALL, &mut n)?,
+        current,
+        frames,
+        corners,
+        sizes,
         labels,
     })
 }

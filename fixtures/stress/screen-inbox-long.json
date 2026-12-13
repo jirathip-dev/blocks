@@ -1,0 +1,53 @@
+{
+  "blocks": [
+    {
+      "id": "inbox-list",
+      "rows": [
+        {
+          "id": "in-pip",
+          "subtitle": "On it. I will ping you from the first stop.",
+          "tap": {
+            "action": "open",
+            "values": {
+              "chat": "in-pip"
+            }
+          },
+          "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+          "type": "row"
+        },
+        {
+          "id": "in-crew",
+          "subtitle": "Thanks both.",
+          "tap": {
+            "action": "open",
+            "values": {
+              "chat": "in-crew"
+            }
+          },
+          "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+          "type": "row"
+        },
+        {
+          "id": "in-ana",
+          "subtitle": "Van 7 is back from the depot.",
+          "tap": {
+            "action": "open",
+            "values": {
+              "chat": "in-ana"
+            }
+          },
+          "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+          "type": "row"
+        }
+      ],
+      "type": "list"
+    }
+  ],
+  "id": "inbox",
+  "search": {
+    "action": "find",
+    "placeholder": "Search chats and messages"
+  },
+  "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+  "type": "screen"
+}

@@ -1,0 +1,29 @@
+{
+  "bar": false,
+  "blocks": [
+    {
+      "id": "chats",
+      "rows": [
+        {
+          "id": "chat-1",
+          "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+          "type": "row"
+        },
+        {
+          "id": "chat-2",
+          "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+          "type": "row"
+        },
+        {
+          "id": "chat-3",
+          "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+          "type": "row"
+        }
+      ],
+      "type": "list"
+    }
+  ],
+  "id": "bare",
+  "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+  "type": "screen"
+}

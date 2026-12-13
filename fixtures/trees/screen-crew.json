@@ -1,0 +1,76 @@
+{
+  "kind": "screen",
+  "id": "crew",
+  "variant": null,
+  "drawn": "native",
+  "role": "group",
+  "name": "Crew",
+  "children": [
+    {
+      "kind": "message",
+      "id": "crew-m16",
+      "variant": "agent",
+      "drawn": "native",
+      "role": "article",
+      "name": "Ana",
+      "children": [
+        {
+          "kind": "text",
+          "id": "crew-m16-text",
+          "variant": null,
+          "drawn": "native",
+          "role": "group",
+          "name": "crew-m16-text",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "message",
+      "id": "crew-m17",
+      "variant": "agent",
+      "drawn": "native",
+      "role": "article",
+      "name": "Ben",
+      "children": [
+        {
+          "kind": "text",
+          "id": "crew-m17-text",
+          "variant": null,
+          "drawn": "native",
+          "role": "group",
+          "name": "crew-m17-text",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "message",
+      "id": "crew-m18",
+      "variant": "owner",
+      "drawn": "native",
+      "role": "article",
+      "name": "Me",
+      "children": [
+        {
+          "kind": "text",
+          "id": "crew-m18-text",
+          "variant": null,
+          "drawn": "native",
+          "role": "group",
+          "name": "crew-m18-text",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "composer",
+      "id": "crew-say",
+      "variant": "pill",
+      "drawn": "native",
+      "role": "group",
+      "name": "Message",
+      "children": []
+    }
+  ]
+}

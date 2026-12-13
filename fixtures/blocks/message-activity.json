@@ -1,0 +1,11 @@
+{
+  "type": "message",
+  "id": "activity",
+  "role": "agent",
+  "name": "Scout",
+  "avatar": "media/sample.svg",
+  "activity": {
+    "phrase": "Reading both files",
+    "since": "2026-01-01T09:00:00Z"
+  }
+}

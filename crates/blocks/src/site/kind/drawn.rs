@@ -10,6 +10,7 @@ kinds! {
     "diagram" => diagram,
     "diff" => diff,
     "editor" => editor,
+    "face" => face,
     "form" => form,
     "gauge" => gauge,
     "heat" => heat,
@@ -17,6 +18,7 @@ kinds! {
     "images" => images,
     "import" => import,
     "island" => island,
+    "keyrow" => keyrow,
     "lines" => lines,
     "list" => list,
     "media" => media,
@@ -41,6 +43,7 @@ kinds! {
     "text" => text,
     "timeline" => timeline,
     "toast" => toast,
+    "tokens" => tokens,
     "tool" => tool,
     "web" => web,
 }

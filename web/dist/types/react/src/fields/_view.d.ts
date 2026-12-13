@@ -15,6 +15,7 @@ export type FieldCx = {
     send?: ((value: unknown) => unknown) | undefined;
     found?: Seek | undefined;
     note?: ReactNode;
+    badge?: ReactNode;
 };
 export type FieldView<F = Field> = {
     row?: string;
@@ -22,7 +23,7 @@ export type FieldView<F = Field> = {
     waits?: boolean;
     whole?: boolean;
     draw(field: F, c: FieldCx, attrs: Record<string, unknown>): ReactNode;
-    sent?(field: F, value: Lit): unknown;
+    sent?(field: F, value: Lit, locale: Locale): unknown;
     held?(field: F, value: Lit): boolean;
 };
 export declare const word: (c: {

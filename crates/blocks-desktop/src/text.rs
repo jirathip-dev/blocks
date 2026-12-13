@@ -39,6 +39,13 @@ pub(crate) fn age(t: &Time, now: f64) -> String {
     }
 }
 
+pub(crate) fn clock(secs: f64) -> String {
+    let s = secs.max(0.0).floor();
+    let m = (s / 60.0).floor();
+    let min = if m > 0.0 { format!("{m:.0}m ") } else { String::new() };
+    format!("{min}{:.0}s", s % 60.0)
+}
+
 pub(crate) fn unix(s: &str) -> Option<f64> {
     let (date, time) = s.split_once('T')?;
     let mut d = date.splitn(3, '-').map(str::parse::<i32>);

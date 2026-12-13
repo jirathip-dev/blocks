@@ -1,0 +1,19 @@
+{
+  "kind": "screen",
+  "id": "call",
+  "variant": null,
+  "drawn": "native",
+  "role": "group",
+  "name": "Scout",
+  "children": [
+    {
+      "kind": "text",
+      "id": "cp-say",
+      "variant": null,
+      "drawn": "native",
+      "role": "group",
+      "name": "cp-say",
+      "children": []
+    }
+  ]
+}

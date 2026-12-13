@@ -1,0 +1,28 @@
+{
+  "type": "composer",
+  "id": "pill",
+  "action": "say",
+  "placeholder": "Message",
+  "acts": {
+    "call": "call",
+    "mic": "dictate"
+  },
+  "look": "pill",
+  "add": {
+    "label": "More",
+    "menu": [
+      {
+        "label": "Photo",
+        "action": "photo"
+      },
+      {
+        "label": "File",
+        "action": "file"
+      },
+      {
+        "label": "Poll",
+        "action": "poll"
+      }
+    ]
+  }
+}

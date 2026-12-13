@@ -24,7 +24,7 @@ test("a screen title keeps its case in the markup and the look sets it: lowercas
     const ctx = { screen: "s", act: async () => true, tap: () => {}, open: new Set(), theme: window.H.plain, store: { get: () => null, put: () => {} }, held: new Map() };
     document.getElementById("html").replaceChildren(window.H.render(b, ctx));
     window.R.boot(document.getElementById("react"), b, { sent: () => true, dropped: () => {} });
-    await new Promise((t) => setTimeout(t));
+    await new Promise((t) => requestAnimationFrame(t));
   }, sheet);
   const titles = (look) =>
     p.evaluate((l) => {
@@ -121,5 +121,65 @@ for (const [width, height, cap] of [
       } else strictEqual(b.width, b.host);
     }
     await p.close();
+  });
+}
+
+const read = (name) => JSON.parse(readFileSync(new URL(`../../../fixtures/blocks/${name}.json`, import.meta.url), "utf8"));
+
+async function both(p, b, drawn) {
+  await boot(p, b, drawn);
+  await p.evaluate((b) => {
+    const ctx = { screen: b.id, act: async () => true, tap: () => {}, open: new Set(), theme: window.H.plain, store: { get: () => null, put: () => {} }, held: new Map() };
+    document.getElementById("html").replaceChildren(window.H.render(b, ctx));
+  }, b);
+}
+
+for (const [width, height] of [
+  [390, 844],
+  [1440, 900],
+]) {
+  test(`a bar: false screen at ${width} draws no title bar, starts with its first block and keeps its title as the screen's name, in HTML and React`, async () => {
+    const p = await open(width, height);
+    await both(p, read("screen-bare"), "chat-1");
+    const got = await p.evaluate(() =>
+      ["#html", "#react"].map((r) => {
+        const s = document.querySelector(`${r} .scr`);
+        return { bars: s.querySelectorAll(".tabh").length, name: s.getAttribute("aria-label"), first: s.firstElementChild.dataset.id };
+      }),
+    );
+    deepStrictEqual(got, [
+      { bars: 0, name: "Home", first: "chats" },
+      { bars: 0, name: "Home", first: "chats" },
+    ]);
+    await p.close();
+  });
+
+  test(`a medium-width screen at ${width} ${width > 900 ? "centres its blocks in an 880 px column" : "keeps its blocks at full width"} while its bar and side nav keep theirs, in HTML and React`, async () => {
+    const measure = async (b) => {
+      const p = await open(width, height);
+      await both(p, b, "profile");
+      const got = await p.evaluate(() =>
+        ["#html", "#react"].map((r) => {
+          const s = document.querySelector(`${r} .scr`);
+          const cs = getComputedStyle(s);
+          const box = s.getBoundingClientRect();
+          const inner = { left: box.left + parseFloat(cs.paddingLeft), right: box.right - parseFloat(cs.paddingRight) };
+          const form = s.querySelector('[data-id="profile"]').getBoundingClientRect();
+          const rect = (q) => JSON.stringify(s.querySelector(q).getBoundingClientRect());
+          return { inner: inner.right - inner.left, form: form.width, gap: [form.left - inner.left, inner.right - form.right], bar: rect(".tabh"), nav: rect(".sd") };
+        }),
+      );
+      await p.close();
+      return got;
+    };
+    const fixture = read("screen-column");
+    const [capped, plain] = [await measure(fixture), await measure({ ...fixture, width: undefined })];
+    for (const [i, g] of capped.entries()) {
+      deepStrictEqual([g.bar, g.nav], [plain[i].bar, plain[i].nav], "the bar and the side nav are not narrowed");
+      if (width > 900) {
+        strictEqual(g.form, 880);
+        ok(Math.abs(g.gap[0] - g.gap[1]) < 1, `the column is centred: ${JSON.stringify(g)}`);
+      } else ok(Math.abs(g.form - g.inner) < 1, `full width below the cap: ${JSON.stringify(g)}`);
+    }
   });
 }

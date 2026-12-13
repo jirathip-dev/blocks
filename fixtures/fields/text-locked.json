@@ -1,0 +1,73 @@
+{
+  "blocks": [
+    {
+      "fallback": {
+        "title": "form"
+      },
+      "fields": [
+        {
+          "label": "Share link",
+          "name": "link-empty",
+          "type": "text"
+        },
+        {
+          "enabled": false,
+          "keyboard": "url",
+          "label": "Share link",
+          "name": "link",
+          "type": "text",
+          "value": "https://blocks-ui.pages.dev/s/8f2k"
+        },
+        {
+          "enabled": false,
+          "error": "Check this one",
+          "keyboard": "url",
+          "label": "Share link",
+          "name": "link-error",
+          "type": "text",
+          "value": "https://blocks-ui.pages.dev/s/8f2k"
+        },
+        {
+          "enabled": false,
+          "keyboard": "url",
+          "label": "Share link",
+          "name": "link-was",
+          "type": "text",
+          "value": "https://blocks-ui.pages.dev/s/8f2k",
+          "was": "the old value"
+        },
+        {
+          "doc": "A line that says what it is for",
+          "enabled": false,
+          "keyboard": "url",
+          "label": "Share link",
+          "name": "link-doc",
+          "type": "text",
+          "value": "https://blocks-ui.pages.dev/s/8f2k"
+        },
+        {
+          "enabled": false,
+          "keyboard": "url",
+          "label": "A label long enough to wrap onto a second line on a phone held upright",
+          "name": "link-label",
+          "type": "text",
+          "value": "https://blocks-ui.pages.dev/s/8f2k"
+        }
+      ],
+      "id": "text-locked",
+      "submit": {
+        "action": "send",
+        "label": "send"
+      },
+      "type": "form"
+    }
+  ],
+  "fallback": {
+    "title": "screen"
+  },
+  "id": "fields-text-locked",
+  "locale": {
+    "lang": "en"
+  },
+  "type": "screen"
+}

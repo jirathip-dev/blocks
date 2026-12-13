@@ -14,8 +14,15 @@
 .lqc input:focus-visible,.lqc select:focus-visible{outline:2px solid var(--l);outline-offset:-1px}
 .lqr.err{box-shadow:inset 3px 0 0 var(--r)}
 .lqr.err .lqn{color:var(--r)}
-.lqx{justify-self:end}
-.lqe{margin:2px 0 var(--s1) calc(3ch + var(--s2));color:var(--r);font-size:var(--fs-meta);font-weight:600}
+.lqo{display:flex;gap:var(--s1);justify-content:flex-end;align-items:center}
+.lqr.sub>.lqc:first-of-type{padding-inline-start:var(--s3)}
+.lqr.note .lqnote{grid-column:2/-2;flex-direction:row;align-items:center;gap:var(--s2);padding:var(--s1) var(--s2);border:1px solid var(--line)}
+.lqtag{flex:none;color:var(--mute);font-size:var(--fs-meta);font-weight:600}
+.lqc.warn input,.lqc.warn select,.lqc.warn .lqv{box-shadow:inset 0 0 0 1px var(--a);border-color:var(--a)}
+.lqd{display:grid;gap:var(--s2);padding:var(--s2) 0 var(--s2) var(--s4);border-bottom:1px solid var(--line)}
+.lqd[hidden]{display:none}
+.lqd .lqk{display:block}
+.lqe{margin:2px 0 var(--s1) calc(3ch + var(--s2));color:var(--r);font-size:var(--fs-meta);font-weight:600}.lqe.warn{color:var(--a)}
 .lqa{padding:var(--s2) 0}
 .lqt{padding:var(--s2) 0;border-top:1px solid var(--edge);font-variant-numeric:tabular-nums;font-weight:600}
 .lqt .tk{display:none;color:var(--mute);font-weight:400}
@@ -29,7 +36,9 @@
 .lqh{display:none}
 .lqr{grid-template-columns:1fr 1fr;row-gap:var(--s2);padding:var(--s2) 0 var(--s3)}
 .lqn{text-align:left;grid-column:1}.lqn::before{content:"line "}
-.lqx{grid-column:2;grid-row:1}
+.lqo{grid-column:2;grid-row:1}
+.lqr.note .lqnote{grid-column:1/-1}
+.lqd{padding-left:var(--s3)}
 .lqc{grid-column:1/-1}.lqc.num{grid-column:auto}
 .lqk{display:block}
 .lqc.num .lqk{text-align:right}

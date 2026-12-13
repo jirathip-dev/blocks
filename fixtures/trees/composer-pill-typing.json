@@ -1,0 +1,9 @@
+{
+  "kind": "composer",
+  "id": "pill-typing",
+  "variant": "pill",
+  "drawn": "native",
+  "role": "group",
+  "name": "Message",
+  "children": []
+}

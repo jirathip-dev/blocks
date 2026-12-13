@@ -135,7 +135,7 @@ function holds(e: unknown, s: State): boolean | undefined {
 }
 
 export const list = (v: unknown): Rec[] => (Array.isArray(v) ? v.filter(rec) : []);
-const kids = (b: Rec): Rec[] => [...list(b["blocks"]), ...list(b["rows"]), ...list(b["buttons"]), ...list(b["rounds"]).flatMap((r) => list(r["blocks"]))];
+const kids = (b: Rec): Rec[] => [...list(b["blocks"]), ...list(b["rows"]), ...(b["type"] === "row" ? [] : list(b["buttons"])), ...[...list(b["rounds"]), ...list(b["items"])].flatMap((r) => list(r["blocks"]))];
 const named = (b: Rec) => list(b["fields"]).filter((f) => typeof f["name"] === "string");
 /// The action an act sends, which its `enabled` turns off: its own, else its tap's.
 export const actionOf = (a: Rec): string | undefined => {
@@ -143,7 +143,7 @@ export const actionOf = (a: Rec): string | undefined => {
   return typeof k === "string" ? k : undefined;
 };
 const acts = (b: Rec): Rec[] => {
-  const all = [...list(b["actions"]), ...list(b["swipe"]), ...list(b["menu"]), ...[b["button"], ...WORDS.map((w) => b[w])].filter(rec)];
+  const all = [...list(b["actions"]), ...list(b["swipe"]), ...list(b["menu"]), ...(b["type"] === "row" ? list(b["buttons"]) : []), ...[b["button"], ...WORDS.map((w) => b[w])].filter(rec)];
   return [...all, ...all.flatMap((a) => list(a["menu"]))];
 };
 const plain = (v: unknown): Lit => (v === null || typeof v === "boolean" || typeof v === "number" || typeof v === "string" ? v : null);
@@ -154,7 +154,7 @@ export const lit = (_field: unknown, held: unknown): Lit => (Array.isArray(held)
 export function start(screen: unknown): State {
   const s: State = {};
   const seed = (b: Rec) => {
-    const held = (f: Rec) => (f["type"] === "tick" ? (f["on"] === true ? (f["value"] ?? "") : false) : (f["value"] ?? f["files"] ?? (rec(f["file"]) ? [f["file"]] : f["type"] === "slider" ? f["min"] : null)));
+    const held = (f: Rec) => (f["type"] === "tick" ? (f["on"] === true ? (f["value"] ?? "") : false) : (f["value"] ?? f["values"] ?? f["files"] ?? (rec(f["file"]) ? [f["file"]] : f["type"] === "slider" ? f["min"] : null)));
     for (const f of named(b)) s[String(f["name"])] = lit(f, held(f));
     if ((b["type"] === "chips" || b["type"] === "choice") && typeof b["name"] === "string") s[b["name"]] = plain(Array.isArray(b["selected"]) ? b["selected"][0] : (b["selected"] ?? null));
     kids(b).forEach(seed);

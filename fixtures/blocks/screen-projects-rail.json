@@ -1,0 +1,135 @@
+{
+  "type": "screen",
+  "id": "projects-rail",
+  "title": "Service costing",
+  "blocks": [
+    {
+      "type": "nav",
+      "id": "pf-nav",
+      "label": "main",
+      "brand": {
+        "label": "Workspace",
+        "href": "#home",
+        "icon": "◈"
+      },
+      "groups": [
+        {
+          "links": [
+            {
+              "label": "Home",
+              "href": "#home",
+              "image": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAAAFklEQVR42mOQz39NEmIY1TCqYfhqAACg0HkQHKvk/AAAAABJRU5ErkJggg=="
+            },
+            {
+              "label": "Inbox",
+              "href": "#inbox",
+              "icon": "✉",
+              "current": true,
+              "badge": {
+                "count": 12
+              }
+            }
+          ]
+        },
+        {
+          "title": "Work",
+          "links": [
+            {
+              "label": "Projects",
+              "icon": "◆",
+              "open": true,
+              "children": [
+                {
+                  "label": "Spring launch",
+                  "href": "#spring"
+                },
+                {
+                  "label": "Archive",
+                  "href": "#archive"
+                }
+              ]
+            },
+            {
+              "label": "Alerts",
+              "href": "#alerts",
+              "icon": "⚑",
+              "badge": {
+                "count": 3,
+                "tone": "bad"
+              }
+            }
+          ]
+        }
+      ],
+      "footer": [
+        {
+          "label": "Settings",
+          "href": "#settings",
+          "icon": "⚙"
+        }
+      ],
+      "empty": "No pages yet",
+      "phone": "drawer"
+    },
+    {
+      "type": "section",
+      "id": "pf-projects",
+      "header": "Projects",
+      "blocks": [
+        {
+          "type": "list",
+          "id": "pf-list",
+          "rows": [
+            {
+              "type": "row",
+              "id": "pf-1",
+              "title": "Harbour Road resurfacing, phase two",
+              "value": "12 May",
+              "button": {
+                "label": "Open",
+                "action": "open"
+              }
+            },
+            {
+              "type": "row",
+              "id": "pf-2",
+              "title": "Dock Street lighting",
+              "value": "3 Jun",
+              "button": {
+                "label": "Open",
+                "action": "open"
+              }
+            },
+            {
+              "type": "row",
+              "id": "pf-3",
+              "title": "Depot roof",
+              "value": "28 Jun",
+              "button": {
+                "label": "Open",
+                "action": "open"
+              }
+            }
+          ]
+        }
+      ],
+      "side": "start",
+      "drawer": "☰ 3 projects",
+      "fold": {
+        "open": false
+      }
+    },
+    {
+      "type": "section",
+      "id": "pf-main",
+      "header": "Costing",
+      "blocks": [
+        {
+          "type": "text",
+          "id": "pf-note",
+          "markdown": "Costs for **Harbour Road resurfacing, phase two**."
+        }
+      ]
+    }
+  ]
+}

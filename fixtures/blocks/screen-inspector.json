@@ -1,0 +1,104 @@
+{
+  "type": "screen",
+  "id": "inspector",
+  "blocks": [
+    {
+      "type": "section",
+      "id": "si-start",
+      "header": "Chats",
+      "blocks": [
+        {
+          "type": "list",
+          "id": "si-chats",
+          "rows": [
+            {
+              "type": "row",
+              "id": "si-c0",
+              "title": "Scout",
+              "current": true
+            },
+            {
+              "type": "row",
+              "id": "si-c1",
+              "title": "Harbour Rd crew"
+            },
+            {
+              "type": "row",
+              "id": "si-c2",
+              "title": "Invoices"
+            }
+          ]
+        }
+      ],
+      "side": "start",
+      "drawer": "☰ Chats",
+      "bar": [
+        {
+          "label": "Search",
+          "icon": "search",
+          "action": "search"
+        },
+        {
+          "label": "New chat",
+          "icon": "chat",
+          "action": "new-chat"
+        }
+      ],
+      "foot": {
+        "profile": {
+          "label": "Ana Marlow",
+          "icon": "user",
+          "action": "profile"
+        },
+        "quick": {
+          "label": "Quick create",
+          "icon": "plus",
+          "action": "quick"
+        }
+      }
+    },
+    {
+      "type": "text",
+      "id": "si-say",
+      "markdown": "Done. Five shifts, Ana on Monday and Thursday."
+    },
+    {
+      "type": "section",
+      "id": "si-end",
+      "header": "Details",
+      "blocks": [
+        {
+          "type": "hero",
+          "id": "si-hero",
+          "title": "Scout",
+          "subtitle": "Your crew's assistant"
+        },
+        {
+          "type": "list",
+          "id": "si-shared",
+          "rows": [
+            {
+              "type": "row",
+              "id": "si-files",
+              "title": "Files"
+            },
+            {
+              "type": "row",
+              "id": "si-links",
+              "title": "Links"
+            }
+          ]
+        }
+      ],
+      "side": "end",
+      "drawer": "Details"
+    }
+  ],
+  "pill": {
+    "title": "Scout",
+    "avatars": [
+      "S"
+    ],
+    "open": true
+  }
+}

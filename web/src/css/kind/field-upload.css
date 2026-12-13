@@ -27,7 +27,8 @@
 .say-busy.bad{color:var(--r)}
 .fub:has(.sf){flex-wrap:nowrap}.fub:has(.sf) .fuh{flex:none}
 .fu input[type=file].sf{margin:0;position:static;flex:0 1 auto;min-width:0;width:auto;height:var(--ctl);opacity:1;pointer-events:auto;font:inherit;font-size:var(--fs-meta);color:var(--mute);background:none;border:0;padding:0;max-width:100%}
-.fu input[type=file].sf::file-selector-button{font:inherit;font-size:var(--fs);color:var(--l);background:none;border:1px solid var(--edge);border-radius:var(--radius);height:var(--ctl);padding:0 var(--sep);margin-right:var(--s2);text-transform:lowercase}
+.fu input[type=file].sf::file-selector-button{font:inherit;font-size:var(--fs);color:var(--l);background:none;border:1px solid var(--edge);border-radius:var(--radius);height:var(--ctl);padding:0 var(--sep);margin-right:var(--s2);text-transform:inherit}
+:where(.fu input[type=file].sf){text-transform:lowercase}
 .fpb{width:100%;height:calc(var(--hit) * 2);border:1px dashed var(--edge)}
 .fp .fui{grid-template-columns:calc(var(--hit) * 3) minmax(0,1fr)}
 .fp .fut,.fp .fux{width:calc(var(--hit) * 3)}

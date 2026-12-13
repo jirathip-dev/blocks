@@ -20,6 +20,7 @@
 .sdi{flex:none;width:var(--icon);text-align:center;font-style:normal;font-size:var(--s4);line-height:1;font-variant-emoji:text}
 .sdi.av{height:var(--icon);display:flex;align-items:center;justify-content:center;border:1px solid var(--l);font-size:var(--fs-meta);font-weight:600}
 img.sdi{height:var(--icon);object-fit:contain}
+svg.sdi{height:var(--icon)}
 .sdl{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
 .sdk .tag{flex:none;background:var(--card);font-weight:400}
 .sdk .tag.bad{color:var(--r)}
@@ -34,6 +35,9 @@ img.sdi{height:var(--icon);object-fit:contain}
 .sdb{flex:1;min-width:0;font-weight:700}
 .sdb:hover{background:none}
 .sdtb{display:none}
+.sdp[popover]{inset:0 auto 0 0;height:auto;margin:0;padding:0;border:0;border-right:1px solid var(--edge);color:inherit}
+.sdp::backdrop{background:var(--scrim)}
+.sdo{flex:none}
 @media (min-width:600px){
 .sd:not([data-side=rail]) .sdp{width:var(--side)}
 .sd[data-side=rail] .sdpin{display:none}
@@ -42,6 +46,11 @@ img.sdi{height:var(--icon);object-fit:contain}
 .sd[data-side=rail] .sdsub{display:none}
 .sd[data-side=rail] .sdk .tag{position:absolute;top:var(--s1);left:calc(var(--s3) + var(--icon) - var(--s2));padding:0 calc(var(--s1) / 2);line-height:1.2}
 .sd[data-side=rail] .sdk.in{background:var(--bg);font-weight:600;box-shadow:inset var(--mark) 0 var(--l)}
+.sd[data-side] .sdsub:popover-open{display:block;inset:auto;margin:0 0 0 var(--s1);padding:var(--s1);min-width:calc(var(--hit) * 4);border:1px solid var(--edge);border-radius:var(--radius);background:var(--card);color:var(--fg)}
+.sd[data-side] .sdsub:popover-open .sdk{padding:0 var(--s3)}
+.sd[data-side] .sdsub:popover-open .sdl{position:static;width:auto;height:auto;clip-path:none}
+.sd[data-side] .sdsub:popover-open .sdk .tag{position:static;padding:0 var(--s1)}
+.sdo{display:none}
 }
 .sd[data-side=open] .sdp{border-right-color:var(--l)}
 .scr:has(>.sd){padding-left:calc(4 * var(--s4))}
@@ -54,9 +63,16 @@ img.sdi{height:var(--icon);object-fit:contain}
 .sdtb .sdk{justify-content:center;gap:var(--s1);min-width:var(--hit);padding:0;border-radius:var(--r-pill,var(--radius))}
 .sdtb .sdl{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(100%);white-space:nowrap}
 .sdtb .sdk .tag{padding:0 var(--s1);line-height:1.2}
+.sd[data-phone=labelled] .sdtb .sdk{flex-direction:column;gap:0}
+.sd[data-phone=labelled] .sdtb .sdl{flex:none;position:static;width:auto;height:auto;max-width:100%;clip-path:none;font-size:var(--fs-meta);line-height:1.2}
+.sd[data-phone=labelled] .sdtb .sdk .tag{position:absolute;top:0;right:0}
 .scr>.sd{position:fixed;z-index:4;top:auto;left:var(--tb-gap);right:var(--tb-gap);bottom:max(var(--tb-gap),env(safe-area-inset-bottom))}
 .scr>.sd>.sdtb{position:static}
-.scr:has(>.sd),.scr:has(>.sd[data-side=pinned]){padding-left:0;padding-bottom:calc(var(--hit) + 2 * var(--s1) + 2 * var(--tb-gap))}
+.scr:has(>.sd),.scr:has(>.sd[data-side=pinned]){padding-left:0}
+.scr:has(>.sd:not([data-phone=drawer])){padding-bottom:calc(var(--hit) + 2 * var(--s1) + 2 * var(--tb-gap))}
+.scr>.sd[data-phone=drawer]{position:static;visibility:hidden}
+.sd>.sdp:popover-open{visibility:visible;display:flex;position:fixed;width:min(var(--side),calc(100% - var(--hit)))}
+.sd[data-phone=drawer] .sdpin{display:none}
 :root:has(.sdtb) .b-tabs{display:none}
 }
 :not(.scr)>.sd{position:relative;top:auto;height:calc(24 * var(--s4));align-items:flex-start;contain:layout}

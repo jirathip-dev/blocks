@@ -88,3 +88,34 @@ test("a choice with a name is a row of chips that sends its pick under the name:
     { action: "filter", block: "multi", values: { runs: [] } },
   ]);
 });
+
+test("a toned chip carries its tone, and only its tone, beside its picked state", () => {
+  const e = render(fixture("choice-phases"), ctx());
+  const chips = all(e).filter((x) => x.tagName === "BUTTON");
+  deepStrictEqual(
+    chips.map((x) => [x.textContent, x.className]),
+    [["Prospect", "info"], ["Budgetary", "warn"], ["Quoted", "on as-tint accent"], ["Job", "on as-tint ok"], ["Lost", "bad"], ["Finished", "mute"]],
+  );
+  deepStrictEqual(all(render(fixture("choice-chips"), ctx())).filter((x) => x.tagName === "BUTTON").map((x) => x.className), ["on as-tint", ""]);
+});
+
+test("a tab's acts sit after its label, each named, and a tap on one sends that act with its confirm and never picks the tab", async () => {
+  const posts = [];
+  const e = render(fixture("choice-tabs"), ctx({ act: async (a) => (posts.push(a), true) }));
+  const tabs = all(e).filter((x) => x.classList.contains("tab"));
+  deepStrictEqual(
+    tabs.map((t) => t.children.map((x) => x.getAttribute("aria-label") ?? x.textContent)),
+    [
+      ["Option A", "Mark final", "Copy", "Delete"],
+      ["Option B", "Final", "Copy", "Delete"],
+      ["Option C", "Mark final", "Copy", "Delete"],
+    ],
+  );
+  deepStrictEqual(tabs[2].children.slice(1).map((x) => [x.tagName, x.textContent, x.title]), [["BUTTON", "☆", "Mark final"], ["BUTTON", "⧉", "Copy"], ["BUTTON", "×", "Delete"]]);
+  tabs[2].children[3].onclick();
+  await new Promise((r) => setImmediate(r));
+  deepStrictEqual(posts, [{ action: "delete-option", block: "tabs", values: { option: "c" }, confirm: { title: "Delete Option C?", ok: "Delete", destructive: true }, haptic: undefined }]);
+  tabs[2].children[0].onclick();
+  await new Promise((r) => setImmediate(r));
+  deepStrictEqual(posts[1], { action: "open-option", block: "tabs", values: { option: "c" } });
+});

@@ -1,0 +1,28 @@
+{
+  "blocks": [],
+  "figure": {
+    "avatars": [
+      {
+        "name": "Ana"
+      },
+      {
+        "name": "Ben"
+      },
+      {
+        "name": "Chai"
+      },
+      {
+        "name": "Dao"
+      },
+      {
+        "name": "Eve"
+      },
+      {
+        "name": "Fah"
+      }
+    ]
+  },
+  "id": "six",
+  "title": "Launch team",
+  "type": "screen"
+}

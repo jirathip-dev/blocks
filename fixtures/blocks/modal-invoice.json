@@ -1,0 +1,44 @@
+{
+  "type": "modal",
+  "id": "invoice",
+  "title": "Invoice 12",
+  "variant": "full",
+  "cancel": "cancel",
+  "done": {
+    "label": "send",
+    "action": "send-invoice"
+  },
+  "blocks": [
+    {
+      "type": "section",
+      "id": "invoice-form",
+      "header": "Details",
+      "blocks": [
+        {
+          "type": "text",
+          "id": "invoice-fields",
+          "markdown": "Client, date"
+        }
+      ],
+      "side": true
+    },
+    {
+      "type": "text",
+      "id": "invoice-pages",
+      "markdown": "The invoice as printed"
+    },
+    {
+      "type": "section",
+      "id": "invoice-lines",
+      "header": "Lines",
+      "blocks": [
+        {
+          "type": "text",
+          "id": "invoice-rows",
+          "markdown": "2 lines"
+        }
+      ],
+      "side": true
+    }
+  ]
+}

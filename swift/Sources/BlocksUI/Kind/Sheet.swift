@@ -7,10 +7,9 @@ internal struct SheetBlock: View {
     internal let block: Modal
 
     internal var body: some View {
-        let palette = look.palette
         VStack(alignment: .leading, spacing: 14) {
             HStack {
-                Text(block.cancel ?? "").ui(16, .regular, look).foregroundStyle(palette.link)
+                DismissButton(block: block, changed: !values.isEmpty)
                 Spacer()
                 Text(block.title).ui(16, .semibold, look)
                 Spacer()
@@ -18,8 +17,25 @@ internal struct SheetBlock: View {
                     DoneButton(done: done, values: block.blocks.fieldValues.merging(values) { $1 })
                 }
             }
-            BlockStack(blocks: block.blocks, spacing: 14).environment(\.form, $values)
+            ModalColumns(blocks: block.blocks, spacing: 14).environment(\.form, $values)
                 .environment(\.onSurface, true)
         }
+        .floating(look, pad: Token.s4)
+        .interactiveDismissDisabled(block.busy == true || (block.unsaved != nil && !values.isEmpty))
+    }
+}
+
+/// A modal's dismiss: sends its `close`, asks `unsaved` first once a field inside changed, and does nothing while it is `busy`.
+internal struct DismissButton: View {
+    @Environment(\.look) private var look
+    internal let block: Modal
+    internal let changed: Bool
+
+    internal var body: some View {
+        let ask = changed ? Confirmation(block.unsaved, label: nil) : nil
+        ActButton(source: Source(action: block.close, confirm: ask)) {
+            Text(block.cancel ?? (block.close == nil ? "" : "close")).ui(16, .regular, look).foregroundStyle(look.palette.link)
+        }
+        .disabled(block.busy == true)
     }
 }

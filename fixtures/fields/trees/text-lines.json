@@ -1,0 +1,63 @@
+{
+  "kind": "screen",
+  "id": "fields-text-lines",
+  "variant": null,
+  "drawn": "native",
+  "role": "group",
+  "name": "fields-text-lines",
+  "children": [
+    {
+      "kind": "form",
+      "id": "text-lines",
+      "variant": null,
+      "drawn": "native",
+      "role": "form",
+      "name": "text-lines",
+      "fields": [
+        {
+          "name": "notes-empty",
+          "type": "text",
+          "drawn": "native",
+          "role": "textbox",
+          "label": "Notes"
+        },
+        {
+          "name": "notes",
+          "type": "text",
+          "drawn": "native",
+          "role": "textbox",
+          "label": "Notes"
+        },
+        {
+          "name": "notes-error",
+          "type": "text",
+          "drawn": "native",
+          "role": "textbox",
+          "label": "Notes"
+        },
+        {
+          "name": "notes-was",
+          "type": "text",
+          "drawn": "native",
+          "role": "textbox",
+          "label": "Notes"
+        },
+        {
+          "name": "notes-doc",
+          "type": "text",
+          "drawn": "native",
+          "role": "textbox",
+          "label": "Notes"
+        },
+        {
+          "name": "notes-label",
+          "type": "text",
+          "drawn": "native",
+          "role": "textbox",
+          "label": "A label long enough to wrap onto a second line on a phone held upright"
+        }
+      ],
+      "children": []
+    }
+  ]
+}

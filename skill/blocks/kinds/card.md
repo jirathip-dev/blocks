@@ -1,6 +1,6 @@
 # `card`
 
-A card: an ask, a run, a config or a proposal; `divider` draws a line between its header and its blocks.
+A card: an ask, a run, a config or a proposal; `dot` leads its title, `avatars` sit at its end, `badges` wrap beneath it as chips, each tap running its own `tap`, not the card's, `tone: "bad"` washes its surface and border, and `divider` separates header from blocks.
 
 The Rust type `Card`; in TS, `card(fields: Card)` from `web/src/gen/builders.ts`.
 
@@ -8,11 +8,14 @@ The Rust type `Card`; in TS, `card(fields: Card)` from `web/src/gen/builders.ts`
 
 | field | type | |
 |---|---|---|
+| `avatars` | `string[]` | optional |
 | `badge` | `Label` | optional |
+| `badges` | `Chip[]` | optional |
 | `blocks` | `Block[]` | optional |
 | `buttons` | `Block[]` | optional |
 | `color` | `string` | optional |
 | `divider` | `boolean` | optional |
+| `dot` | `Tone` | optional |
 | `fold` | `Fold` | optional |
 | `id` | `string` | optional |
 | `kind` | `CardKind` | optional |
@@ -32,6 +35,7 @@ The Rust type `Card`; in TS, `card(fields: Card)` from `web/src/gen/builders.ts`
   "type": "card",
   "id": "card",
   "kind": "ask",
+  "dot": "info",
   "title": "q1",
   "subtitle": "waiting",
   "meta": {
@@ -45,6 +49,32 @@ The Rust type `Card`; in TS, `card(fields: Card)` from `web/src/gen/builders.ts`
     },
     "tone": "warn"
   },
+  "badges": [
+    {
+      "text": "Quoted",
+      "tone": "info"
+    },
+    {
+      "text": "CR-2611-09",
+      "mono": true
+    },
+    {
+      "text": "SC",
+      "tone": "ok",
+      "glyph": "✓"
+    },
+    {
+      "text": "bug",
+      "color": "#d73a4a",
+      "tap": {
+        "action": "filter-label"
+      }
+    }
+  ],
+  "avatars": [
+    "JK",
+    "AL"
+  ],
   "blocks": [
     {
       "type": "row",

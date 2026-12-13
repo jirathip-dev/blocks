@@ -9,3 +9,4 @@
 .tiles>:not(.pick){grid-column:1/-1}
 .tiles :is(button,a).pick{flex-direction:column;align-items:stretch;gap:var(--s1);padding:var(--s1);text-align:center}
 .tiles .pic{display:block;width:100%;aspect-ratio:1;border-radius:var(--radius);background:var(--card);object-fit:cover}
+@media (max-width:599px){:is(button,a).pick{--ctl:var(--hit)}}

@@ -1,0 +1,21 @@
+{
+  "type": "form",
+  "id": "contact",
+  "fields": [
+    {
+      "type": "text",
+      "name": "name",
+      "label": "Name"
+    },
+    {
+      "type": "text",
+      "name": "phone",
+      "label": "Phone"
+    }
+  ],
+  "autosave": {
+    "action": "save-contact",
+    "version": "v7",
+    "state": "saved"
+  }
+}

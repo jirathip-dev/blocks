@@ -69,20 +69,19 @@ test("the fixtures/blocks files draw in one --plan launch, each run's PNG, tree 
   }
 });
 
-test("every fixtures/blocks file passes --check against its fixtures/trees tree in WebKit at 390 and 1440", () => {
+test("every fixtures/blocks file passes --check against its fixtures/trees tree in WebKit at 390 and 1440", async () => {
   const kinds = readdirSync(blocks).map((f) => f.replace(/\.json$/, ""));
   for (const k of Object.keys(hooks)) ok(kinds.some((f) => f.split("-")[0] === k), `no fixtures/blocks file for ${k}`);
-  for (const size of ["390x844", "1440x900"])
-    for (const k of kinds) {
-      const dir = join(out, size, k);
-      const r = run("--screen", join(blocks, `${k}.json`), "--size", size, "--expect", join(trees, `${k}.json`), "--check", "--out", dir);
-      strictEqual(r.status, 0, `${k} ${size}: ${r.stderr}`);
-      ok(existsSync(join(dir, `${k}.png`)), k);
-      const tree = JSON.parse(readFileSync(join(dir, `${k}.tree.json`), "utf8"));
-      strictEqual(tree.kind, k.split("-")[0]);
-      ok(tree.role && tree.name, `${k}: ${tree.role} "${tree.name}"`);
-      deepStrictEqual(JSON.parse(readFileSync(join(dir, "report.json"), "utf8")).shots, [k]);
-    }
+  const browser = await webkit.launch();
+  try {
+    for (const size of ["390x844", "1440x900"])
+      for (const k of kinds) {
+        const res = await shot({ screen: JSON.parse(readFileSync(join(blocks, `${k}.json`), "utf8")), name: k, size, expect: JSON.parse(readFileSync(join(trees, `${k}.json`), "utf8")), check: true, browser });
+        deepStrictEqual(res.faults, [], `${k} ${size}: ${res.faults.join("; ")}`);
+        ok(res.pngs[k]?.length > 0 && res.trees[k].kind === k.split("-")[0] && res.trees[k].role && res.trees[k].name, k);
+        deepStrictEqual(res.report.shots, [k]);
+      }
+  } finally { await browser.close(); }
 });
 
 test("every fixtures/stress variant draws at 390 in one --plan launch with each block sized, inside the width and over no sibling", () => {

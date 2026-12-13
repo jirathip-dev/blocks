@@ -1,6 +1,6 @@
 # `form`
 
-A form of fields; also the `config` kind. `beside` draws a second button at the submit's leading side, the two at equal width (the desktop renderer stacks it under the submit).
+A form of fields; also the `config` kind. `beside` draws a second button at the submit's leading side, the two at equal width (the desktop renderer stacks it under the submit). `columns` (2 or more) puts short fields side by side, that many to a line with each label above its value, fewer on a narrow screen (web, React and HTML; the Swift views and the desktop keep one field to a line). `autosave` sends its action once after the edits settle and shows unsaved, saving, saved or a conflict beside the fields.
 
 The Rust type `Form`; in TS, `form(fields: Form)` from `web/src/gen/builders.ts`.
 
@@ -9,9 +9,12 @@ The Rust type `Form`; in TS, `form(fields: Form)` from `web/src/gen/builders.ts`
 | field | type | |
 |---|---|---|
 | `action` | `string` | optional |
+| `autosave` | `Autosave` | optional |
 | `beside` | `Act` | optional |
+| `columns` | `number` | optional |
 | `fields` | `Field[]` | required |
 | `id` | `string` | optional |
+| `inline` | `boolean` | optional |
 | `live` | `boolean` | optional |
 | `more` | `string` | optional |
 | `show` | `Expr` | optional |

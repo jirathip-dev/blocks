@@ -12,7 +12,14 @@ use crate::BASE;
 /// The field table of a kind's skill page, which `just gen` writes from the schema.
 pub fn fields(root: &Path, kind: &str) -> Result<String, String> {
     let file = format!("skill/blocks/kinds/{kind}.md");
-    let page = fs::read_to_string(root.join(&file)).map_err(|e| format!("{file}: {e}"))?;
+    let page = match fs::read_to_string(root.join(&file)) {
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => {
+            return Ok(format!(
+                "A retired name with no skill page: [upgrade.md]({REPO}/blob/main/skill/blocks/upgrade.md) says what to write."
+            ))
+        }
+        page => page.map_err(|e| format!("{file}: {e}"))?,
+    };
     let (_, rest) = page
         .split_once("## Fields\n\n")
         .ok_or_else(|| format!("{file}: no fields"))?;

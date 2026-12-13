@@ -1,0 +1,68 @@
+{
+  "kind": "screen",
+  "id": "inbox-found",
+  "variant": null,
+  "drawn": "native",
+  "role": "group",
+  "name": "Chats",
+  "children": [
+    {
+      "kind": "section",
+      "id": "hit-chats",
+      "variant": null,
+      "drawn": "native",
+      "role": "region",
+      "name": "Chats",
+      "children": [
+        {
+          "kind": "list",
+          "id": "hit-chats-rows",
+          "variant": null,
+          "drawn": "native",
+          "role": "group",
+          "name": "hit-chats-rows",
+          "children": [
+            {
+              "kind": "row",
+              "id": "hit-ship",
+              "variant": null,
+              "drawn": "native",
+              "role": "button",
+              "name": "Shipping desk",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "section",
+      "id": "hit-messages",
+      "variant": null,
+      "drawn": "native",
+      "role": "region",
+      "name": "Messages",
+      "children": [
+        {
+          "kind": "list",
+          "id": "hit-messages-rows",
+          "variant": null,
+          "drawn": "native",
+          "role": "group",
+          "name": "hit-messages-rows",
+          "children": [
+            {
+              "kind": "row",
+              "id": "hit-m19",
+              "variant": null,
+              "drawn": "native",
+              "role": "button",
+              "name": "Pip",
+              "children": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

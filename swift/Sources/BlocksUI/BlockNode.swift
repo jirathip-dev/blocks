@@ -16,6 +16,7 @@ public struct BlockNode: View {
             Color.clear.frame(width: 0, height: 0).modifier(Reported(block: block, hidden: true))
         } else {
             drawn.disabled(!["form", "config"].contains(block.type) && block.id.map(behaved.view.disabled.contains) == true)
+                .hinted(block.buttonHint)
         }
     }
 
@@ -50,8 +51,10 @@ public struct BlockStack: View {
         VStack(alignment: .leading, spacing: spacing ?? look.tiles?.seam ?? 10) {
             ForEach(ChildKey.keyed(blocks, \.id), id: \.key) { child in
                 let speaker = Self.speaker(child.item)
+                let next = child.index + 1 < blocks.count ? Self.speaker(blocks[child.index + 1]) : nil
                 BlockNode(block: child.item)
                     .environment(\.continues, speaker != nil && child.index > 0 && Self.speaker(blocks[child.index - 1]) == speaker)
+                    .environment(\.continued, speaker != nil && next == speaker)
             }
         }
     }
@@ -63,6 +66,7 @@ public struct BlockStack: View {
 
 extension EnvironmentValues {
     @Entry internal var continues = false
+    @Entry internal var continued = false
 }
 
 internal enum ChildKey: Hashable {

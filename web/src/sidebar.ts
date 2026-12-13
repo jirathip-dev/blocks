@@ -3,6 +3,65 @@ import type { Store } from "./render/ctx.ts";
 type Shown = "rail" | "open";
 const HOVER_IN = 150;
 const HOVER_OUT = 300;
+const WIDE = "(min-width: 600px)";
+
+type Fly = { by: HTMLElement; sub: HTMLElement; held: boolean };
+
+function flyouts(root: HTMLElement, signal: AbortSignal, rail: () => boolean, hold: () => void) {
+  let at: Fly | null = null;
+  let wait: ReturnType<typeof setTimeout> | undefined;
+  const o = { signal };
+  const shut = () => {
+    clearTimeout(wait);
+    if (!at) return;
+    if (at.sub.matches(":popover-open")) at.sub.hidePopover();
+    at.by.setAttribute("aria-expanded", String(!at.sub.hidden));
+    at = null;
+  };
+  const lift = (by: HTMLElement, sub: HTMLElement, held: boolean) => {
+    clearTimeout(wait);
+    hold();
+    const keep = at?.sub === sub && at.held;
+    if (at?.sub !== sub) shut();
+    const r = by.getBoundingClientRect();
+    sub.popover = "manual";
+    sub.style.top = `${r.top}px`;
+    sub.style.left = `${r.right}px`;
+    if (!sub.matches(":popover-open")) sub.showPopover();
+    by.setAttribute("aria-expanded", "true");
+    at = { by, sub, held: held || keep };
+  };
+  const later = () => {
+    if (!at || at.held) return;
+    clearTimeout(wait);
+    wait = setTimeout(shut, HOVER_OUT);
+  };
+  for (const by of root.querySelectorAll<HTMLElement>("button.sdk[aria-controls]:not(.sdm)")) {
+    const sub = root.querySelector<HTMLElement>(`#${CSS.escape(by.getAttribute("aria-controls") ?? "")}`);
+    if (!sub) continue;
+    by.addEventListener("click", (e) => {
+      if (!rail()) return;
+      e.stopImmediatePropagation();
+      if (at?.sub === sub && at.held) shut();
+      else lift(by, sub, true);
+    }, o);
+    by.addEventListener("pointerenter", (e) => e.pointerType === "mouse" && rail() && lift(by, sub, false), o);
+    by.addEventListener("pointerleave", later, o);
+    sub.addEventListener("pointerenter", () => clearTimeout(wait), o);
+    sub.addEventListener("pointerleave", later, o);
+  }
+  const outside = (e: PointerEvent) => at && e.target instanceof Node && !at.sub.contains(e.target) && !at.by.contains(e.target) && shut();
+  document.addEventListener("pointerdown", outside, { signal, capture: true });
+  document.addEventListener("keydown", (e) => {
+    if (!at || e.key !== "Escape") return;
+    e.preventDefault();
+    const { by, sub } = at;
+    const back = sub.contains(document.activeElement);
+    shut();
+    if (back) by.focus();
+  }, { signal, capture: true });
+  return { shut, open: () => at !== null };
+}
 
 function toggles(root: HTMLElement, signal: AbortSignal, open?: Set<string>) {
   for (const g of root.querySelectorAll<HTMLElement>("button.sdk[aria-controls]:not(.sdm)")) {
@@ -20,7 +79,7 @@ function toggles(root: HTMLElement, signal: AbortSignal, open?: Set<string>) {
   }
 }
 
-/// Runs a drawn sidebar under `root`: hover and focus open the rail, pin pushes the page and is kept in `store` under `key` (the screen's `asked` pin until then), a phone tab calls `sheet` with itself to open its sheet and with null once that sheet closes; returns its undo.
+/// Runs a drawn sidebar under `root`: hover and focus open the rail, a group in the closed rail flies out beside it on hover or click, pin pushes the page and is kept in `store` under `key` (the screen's `asked` pin until then), a phone tab calls `sheet` with itself to open its sheet and with null once that sheet closes; returns its undo.
 export function behave(root: HTMLElement, key: string, store: Store, asked: boolean, sheet: (by: HTMLElement | null) => void, open?: Set<string>): () => void {
   const q = (s: string) => root.querySelector<HTMLElement>(s);
   const [panel, pin] = [q(".sdp"), q(".sdpin")];
@@ -34,8 +93,10 @@ export function behave(root: HTMLElement, key: string, store: Store, asked: bool
   let pinned = kept === null ? asked : kept === "1";
   let shown: Shown = "rail";
   let timer: ReturnType<typeof setTimeout> | undefined;
+  const fly = flyouts(root, signal, () => shown === "rail" && !pinned && matchMedia(WIDE).matches, () => clearTimeout(timer));
   const to = (s: Shown) => {
     clearTimeout(timer);
+    fly.shut();
     shown = s;
     root.dataset["side"] = shown === "rail" && pinned ? "pinned" : shown;
     pin.setAttribute("aria-pressed", String(pinned));
@@ -48,7 +109,7 @@ export function behave(root: HTMLElement, key: string, store: Store, asked: bool
   const hover = (s: Shown, ms: number) => (e: PointerEvent | FocusEvent) => {
     const mouse = !(e instanceof PointerEvent) || e.pointerType === "mouse";
     const inside = s === "rail" && e instanceof FocusEvent && e.relatedTarget instanceof Node && panel.contains(e.relatedTarget);
-    if (!mouse || inside || pinned || shown !== (s === "open" ? "rail" : "open")) return;
+    if (!mouse || inside || pinned || fly.open() || shown !== (s === "open" ? "rail" : "open")) return;
     clearTimeout(timer);
     timer = setTimeout(() => to(s), ms);
   };
@@ -91,6 +152,7 @@ export function behave(root: HTMLElement, key: string, store: Store, asked: bool
   lit(null);
   to("rail");
   return () => {
+    fly.shut();
     life.abort();
     clearTimeout(timer);
   };

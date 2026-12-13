@@ -48,3 +48,392 @@ fn a_typed_secret_stays_out_of_the_accessible_text_and_the_state_while_a_typed_t
     assert!(values.iter().any(|v| v.starts_with('•')), "{values:?}");
     assert!(!format!("{update:?}").contains("hunter2"));
 }
+
+#[test]
+fn set_merges_new_field_defaults_without_clobbering_existing_edits() {
+    let ctx = egui::Context::default();
+    let mut stage = Stage::default();
+    let first = serde_json::json!({"type": "form", "id": "f", "fields": [
+        {"type": "text", "name": "who", "label": "Who", "value": "init"}
+    ]});
+    stage.set(Some(&serde_json::from_value(first).unwrap()));
+    let mut run = |events: Vec<egui::Event>| {
+        let input = egui::RawInput {
+            events,
+            ..Default::default()
+        };
+        let mut out = ctx.run_ui(input, |ui| {
+            stage.show(ui, &Kit::default(), 0.0);
+        });
+        out.textures_delta.clear();
+        stage.drawn().unwrap().hits.clone()
+    };
+    let hits = run(vec![]);
+    let [x, y, w, h] = hits["who"].field.unwrap();
+    let mid = |a: f64, b: f64| egui::emath::Numeric::from_f64(a + b / 2.0);
+    let pos = egui::pos2(mid(x, w), mid(y, h));
+    let press = |pressed| egui::Event::PointerButton {
+        pos,
+        button: egui::PointerButton::Primary,
+        pressed,
+        modifiers: egui::Modifiers::NONE,
+    };
+    drop(run(vec![egui::Event::PointerMoved(pos), press(true)]));
+    drop(run(vec![press(false)]));
+    drop(run(vec![egui::Event::Text("!".into())]));
+    drop(run(vec![]));
+    let edited = stage.state()["who"].clone();
+    assert_ne!(edited, blocks::expr::Lit::Str("init".into()));
+    let second = serde_json::json!({"type": "form", "id": "f", "fields": [
+        {"type": "text", "name": "who", "label": "Who", "value": "init"},
+        {"type": "toggle", "name": "enabled", "label": "Enabled", "value": true}
+    ]});
+    stage.set(Some(&serde_json::from_value(second).unwrap()));
+    assert_eq!(stage.state()["who"], edited);
+    assert_eq!(stage.state()["enabled"], blocks::expr::Lit::Bool(true));
+}
+
+#[test]
+fn two_forms_sharing_a_field_name_keep_their_own_edits() {
+    let form = |id: &str, notes: &str| {
+        serde_json::json!({"type": "form", "id": id, "submit": {"action": "save", "label": "Save"}, "fields": [
+            {"type": "text", "name": "notes", "label": "Notes", "value": notes}
+        ]})
+    };
+    let mut d =
+        Drive::block(serde_json::json!({"type": "screen", "id": "s", "blocks": [form("a", "one"), form("b", "two")]}));
+    let notes = |seen: Vec<String>| {
+        let mut shown: Vec<String> = seen
+            .into_iter()
+            .filter(|v| v.starts_with("one") || v.starts_with("two"))
+            .collect();
+        shown.sort_unstable();
+        shown.dedup();
+        shown
+    };
+    assert_eq!(notes(d.run(vec![])), ["one", "two"]);
+    d.click("notes", true);
+    let shown = notes(d.typed("!"));
+    assert!(shown == ["one!", "two"] || shown == ["one", "two!"], "{shown:?}");
+}
+
+#[test]
+fn a_fields_optional_badge_draws_beside_its_label() {
+    use crate::support::run::run;
+    let mut r = run(serde_json::json!({
+        "type": "config", "id": "plan", "action": "toggle-plan",
+        "fields": [
+            {"type": "toggle", "as": "check", "name": "pour", "label": "Pour slab B", "doc": "May 12 – May 14", "badge": {"text": "2 days late", "tone": "bad"}, "value": true},
+            {"type": "text", "name": "note", "label": "Note", "badge": {"text": "Docs 1/2", "popover": {"items": [{"text": "Quote", "tone": "ok"}]}}}
+        ]
+    }));
+    assert!(r.has("Pour slab B") && r.has("2 days late") && r.has("May 12 – May 14"));
+    assert!(r.has("Note") && r.has("Docs 1/2") && !r.has("Quote"));
+    r.press("Docs 1/2");
+    assert!(r.has("Quote"));
+}
+
+struct Drive {
+    ctx: egui::Context,
+    stage: Stage,
+    sent: Vec<blocks::Action>,
+}
+
+impl Drive {
+    fn new(fields: &serde_json::Value) -> Self {
+        Self::block(
+            serde_json::json!({"type": "form", "id": "f", "submit": {"action": "save", "label": "Save"}, "fields": fields}),
+        )
+    }
+
+    fn block(block: serde_json::Value) -> Self {
+        let ctx = egui::Context::default();
+        ctx.enable_accesskit();
+        let mut stage = Stage::default();
+        stage.set(Some(&serde_json::from_value(block).unwrap()));
+        let mut d = Self {
+            ctx,
+            stage,
+            sent: vec![],
+        };
+        d.run(vec![]);
+        d
+    }
+
+    fn run(&mut self, events: Vec<egui::Event>) -> Vec<String> {
+        let input = egui::RawInput {
+            events,
+            ..Default::default()
+        };
+        let stage = &mut self.stage;
+        let mut got = vec![];
+        let mut out = self.ctx.run_ui(input, |ui| got = stage.show(ui, &Kit::default(), 0.0));
+        out.textures_delta.clear();
+        for e in got {
+            if let blocks_desktop::Event::Act(a) = e {
+                self.sent.push(a);
+            }
+        }
+        let update = out.platform_output.accesskit_update.unwrap();
+        let mut seen = labels(&update);
+        seen.extend(update.nodes.iter().filter_map(|(_, n)| n.label().map(String::from)));
+        seen
+    }
+
+    fn click(&mut self, key: &str, field: bool) {
+        let hits = &self.stage.drawn().unwrap().hits;
+        let hit = hits
+            .get(key)
+            .unwrap_or_else(|| panic!("{key} {:?}", hits.keys().collect::<Vec<_>>()));
+        assert!(
+            if field { hit.field.is_some() } else { hit.tap.is_some() },
+            "{key} {hits:?}"
+        );
+        let [x, y, w, h] = if field { hit.field.unwrap() } else { hit.tap.unwrap() };
+        let mid = |a: f64, b: f64| egui::emath::Numeric::from_f64(a + b / 2.0);
+        let pos = egui::pos2(mid(x, w), mid(y, h));
+        let press = |pressed| egui::Event::PointerButton {
+            pos,
+            button: egui::PointerButton::Primary,
+            pressed,
+            modifiers: egui::Modifiers::NONE,
+        };
+        self.run(vec![egui::Event::PointerMoved(pos), press(true)]);
+        self.run(vec![press(false)]);
+        self.run(vec![]);
+    }
+
+    fn typed(&mut self, text: &str) -> Vec<String> {
+        self.run(vec![egui::Event::Text(text.into())]);
+        self.run(vec![])
+    }
+
+    fn key(&mut self, key: egui::Key) -> Vec<String> {
+        let at = |pressed| egui::Event::Key {
+            key,
+            physical_key: None,
+            pressed,
+            repeat: false,
+            modifiers: egui::Modifiers::NONE,
+        };
+        self.run(vec![at(true), at(false)]);
+        self.run(vec![])
+    }
+
+    fn save(&mut self) -> serde_json::Value {
+        self.click("f", false);
+        let a = self.sent.iter().rev().find(|a| a.action == "save").unwrap();
+        serde_json::Value::Object(a.values.clone())
+    }
+}
+
+#[test]
+fn a_multi_picker_filters_as_typed_picks_by_key_creates_and_sends_the_list() {
+    let mut d = Drive::new(
+        &serde_json::json!([{"type": "picker", "name": "crew", "label": "Crew", "multi": true, "create": true,
+        "options": ["Anong", "Niran", "Somchai", "Ploy"], "values": ["Anong"]}]),
+    );
+    d.click("crew", true);
+    let seen = d.typed("Ni");
+    assert!(
+        seen.iter().any(|v| v == "Niran") && seen.iter().all(|v| v != "Somchai"),
+        "{seen:?}"
+    );
+    assert!(seen.iter().any(|v| v == "Remove Anong"), "{seen:?}");
+    d.key(egui::Key::Enter);
+    d.typed("o");
+    d.key(egui::Key::ArrowDown);
+    d.key(egui::Key::Enter);
+    let seen = d.typed("Zed");
+    assert!(seen.iter().any(|v| v == "Add “Zed”"), "{seen:?}");
+    d.key(egui::Key::Enter);
+    assert_eq!(d.save(), serde_json::json!({"crew": ["Anong", "Niran", "Ploy", "Zed"]}));
+}
+
+#[test]
+fn a_searchable_picker_picks_the_row_the_arrow_keys_reach() {
+    let mut d = Drive::new(
+        &serde_json::json!([{"type": "picker", "name": "site", "label": "Site", "search": true,
+        "options": ["Bangkok", "Chiang Mai", "Phuket"]}]),
+    );
+    d.click("site", true);
+    d.key(egui::Key::ArrowDown);
+    d.key(egui::Key::ArrowDown);
+    d.key(egui::Key::ArrowUp);
+    d.key(egui::Key::Enter);
+    assert_eq!(d.save(), serde_json::json!({"site": "Chiang Mai"}));
+}
+
+#[test]
+fn a_picker_query_sends_the_typed_text_as_its_action() {
+    let mut d = Drive::new(
+        &serde_json::json!([{"type": "picker", "name": "who", "label": "Who", "query": "find-people", "options": []}]),
+    );
+    d.click("who", true);
+    d.typed("an");
+    let q = d.sent.iter().find(|a| a.action == "find-people").unwrap();
+    assert_eq!(
+        serde_json::Value::Object(q.values.clone()),
+        serde_json::json!({"who": "an"})
+    );
+}
+
+#[test]
+fn a_currency_field_groups_while_typing_and_sends_the_raw_number() {
+    let mut d =
+        Drive::new(&serde_json::json!([{"type": "text", "name": "total", "label": "Total", "currency": "THB"}]));
+    d.click("total", true);
+    let mut seen = vec![];
+    for c in ["1", "2", "5", "0", "0", ".", "5"] {
+        seen = d.typed(c);
+    }
+    assert!(seen.iter().any(|v| v == "12,500.5"), "{seen:?}");
+    assert_eq!(d.save(), serde_json::json!({"total": 12500.5}));
+}
+
+#[test]
+fn a_date_range_sends_its_first_and_last_day_as_an_interval() {
+    let mut d = Drive::new(&serde_json::json!([{"type": "date", "name": "off", "label": "Days off", "range": true}]));
+    d.click("off", true);
+    d.typed("2026-12-24");
+    d.click("off:to", true);
+    d.typed("2026-12-26");
+    assert_eq!(d.save(), serde_json::json!({"off": "2026-12-24/2026-12-26"}));
+}
+
+fn changed_screen() -> serde_json::Value {
+    serde_json::json!({
+        "type": "screen",
+        "id": "s",
+        "blocks": [
+            {"type": "row", "id": "r1", "title": "Safety briefing", "changed": true},
+            {"type": "row", "id": "r2", "title": "Unchanged row"},
+            {
+                "type": "form",
+                "id": "f",
+                "fields": [
+                    {"type": "text", "name": "drift", "label": "Drift", "keyboard": "number", "value": "0.008", "default": {"value": "0.005", "label": "company 0.005 %"}},
+                    {"type": "picker", "name": "mode", "label": "Mode", "options": ["Auto", "Manual"], "value": "Manual", "default": "Auto"},
+                    {"type": "slider", "name": "margin", "label": "Margin", "min": 0, "max": 100, "unit": "%", "value": 30, "default": 15},
+                    {"type": "toggle", "name": "safety", "label": "Safety check", "as": "check", "value": true, "changed": true},
+                    {"type": "toggle", "name": "shutoff", "label": "Auto shutoff", "value": false, "default": {"value": true, "label": "company on"}},
+                    {"type": "text", "name": "steady", "label": "Steady", "value": "same", "default": "same"}
+                ]
+            }
+        ]
+    })
+}
+
+#[test]
+fn changed_row_and_toggles_draw_changed_dot_and_changed_fields_draw_default_notes_and_descriptions() {
+    let mut stage = Stage::default();
+    stage.set(Some(&serde_json::from_value(changed_screen()).unwrap()));
+    let update = crate::support::pass(&mut stage);
+    let shown = labels(&update);
+    for want in ["company 0.005 %", "default Auto", "default 15\u{a0}%", "company on"] {
+        assert!(shown.iter().any(|l| l == want), "{want} not in {shown:?}");
+    }
+    assert!(!shown.iter().any(|l| l == "default same"), "{shown:?}");
+    let dots: Vec<_> = update
+        .nodes
+        .iter()
+        .filter(|(_, n)| n.role() == egui::accesskit::Role::Image && n.label() == Some("changed"))
+        .collect();
+    assert_eq!(dots.len(), 3, "row + check toggle + switch toggle dots: {dots:?}");
+    let descs: Vec<_> = update.nodes.iter().filter_map(|(_, n)| n.description()).collect();
+    for want in [
+        "company 0.005 %",
+        "default Auto",
+        "default 15\u{a0}%",
+        "changed",
+        "company on",
+    ] {
+        assert!(descs.contains(&want), "{want} not in {descs:?}");
+    }
+}
+
+#[test]
+fn a_locked_text_holding_a_value_copies_it_and_says_copied_for_a_moment() {
+    use crate::support::run::run;
+    let link = "https://blocks-ui.pages.dev/s/8f2k";
+    let mut r = run(serde_json::json!({"type": "form", "id": "f", "fields": [
+        {"type": "text", "name": "link", "label": "Share link", "enabled": false, "value": link}
+    ]}));
+    assert!(!r.has("Copied"));
+    r.press("Copy");
+    assert_eq!(r.copied, [link]);
+    assert!(r.has("Copied") && !r.has("Copy"));
+    r.pass_at(vec![], 60.0);
+    assert!(r.has("Copy") && !r.has("Copied"));
+    let r = run(serde_json::json!({"type": "form", "id": "f", "fields": [
+        {"type": "text", "name": "link", "label": "Share link", "enabled": false}
+    ]}));
+    assert!(!r.has("Copy"));
+}
+
+#[test]
+fn a_set_secret_holding_a_value_shows_it_masked_reveals_it_and_copies_it() {
+    use crate::support::run::run;
+    let key = |set: bool, reveal: bool| {
+        run(serde_json::json!({"type": "form", "id": "f", "fields": [
+            {"type": "secret", "name": "key", "label": "API key", "set": set, "reveal": reveal, "value": "sk-test-4f9a2c"}
+        ]}))
+    };
+    let shown = |r: &crate::support::run::Run| {
+        let field = r
+            .tree_nodes()
+            .into_iter()
+            .find(|n| n.role() == egui::accesskit::Role::PasswordInput);
+        field.and_then(|n| n.placeholder().map(String::from)).unwrap()
+    };
+    let mut r = key(true, true);
+    assert!(r.has("Show") && r.has("Copy"));
+    assert_eq!(shown(&r), "•".repeat(14));
+    r.press("Show");
+    assert_eq!(shown(&r), "sk-test-4f9a2c");
+    assert!(r.has("Hide"));
+    r.press("Copy");
+    assert_eq!(r.copied, ["sk-test-4f9a2c"]);
+    for (set, reveal) in [(false, true), (true, false)] {
+        let r = key(set, reveal);
+        assert!(!r.has("Show") && !r.has("Copy"));
+    }
+}
+
+#[test]
+fn a_button_or_act_naming_a_form_sends_its_values_and_an_empty_allowed_submit_sends_empty() {
+    let decide = |id: &str, form: Option<&str>| serde_json::json!({"type": "button", "id": id, "label": id, "action": "decide", "values": {"decision": id}, "form": form});
+    let note = |id: &str, name: &str, submit: serde_json::Value| serde_json::json!({"type": "form", "id": id, "submit": submit, "fields": [{"type": "text", "name": name, "label": name}]});
+    let card = serde_json::json!({"type": "card", "id": "po-7", "title": "PO 7",
+        "blocks": [note("note-7", "note", serde_json::Value::Null)],
+        "buttons": [decide("approve", Some("note-7")), decide("later", None)]});
+    let refused = note(
+        "no",
+        "what",
+        serde_json::json!({"action": "refused", "label": "Refused"}),
+    );
+    let empty = serde_json::json!({"type": "form", "id": "ok",
+        "submit": {"action": "done", "label": "Done", "empty": true},
+        "beside": {"action": "back", "label": "Back", "values": {"decision": "back"}, "form": "note-7"},
+        "fields": [{"type": "text", "name": "why", "label": "why"}]});
+    let mut d = Drive::block(serde_json::json!({"type": "screen", "id": "s", "blocks": [card, refused, empty]}));
+    d.click("note", true);
+    d.typed("late");
+    for key in ["approve", "later", "no", "ok", "back"] {
+        d.click(key, false);
+    }
+    let sent: Vec<(&str, serde_json::Value)> = d
+        .sent
+        .iter()
+        .map(|a| (a.action.as_str(), serde_json::Value::Object(a.values.clone())))
+        .collect();
+    assert_eq!(
+        sent,
+        [
+            ("decide", serde_json::json!({"decision": "approve", "note": "late"})),
+            ("decide", serde_json::json!({"decision": "later"})),
+            ("done", serde_json::json!({"why": ""})),
+            ("back", serde_json::json!({"decision": "back", "note": "late"})),
+        ]
+    );
+}

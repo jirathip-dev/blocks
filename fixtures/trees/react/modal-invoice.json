@@ -1,0 +1,57 @@
+{
+  "kind": "modal",
+  "id": "invoice",
+  "variant": "full",
+  "drawn": "native",
+  "role": "dialog",
+  "name": "Invoice 12",
+  "children": [
+    {
+      "kind": "section",
+      "id": "invoice-form",
+      "variant": null,
+      "drawn": "native",
+      "role": "region",
+      "name": "Details",
+      "children": [
+        {
+          "kind": "text",
+          "id": "invoice-fields",
+          "variant": null,
+          "drawn": "native",
+          "role": "group",
+          "name": "invoice-fields",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "text",
+      "id": "invoice-pages",
+      "variant": null,
+      "drawn": "native",
+      "role": "group",
+      "name": "invoice-pages",
+      "children": []
+    },
+    {
+      "kind": "section",
+      "id": "invoice-lines",
+      "variant": null,
+      "drawn": "native",
+      "role": "region",
+      "name": "Lines",
+      "children": [
+        {
+          "kind": "text",
+          "id": "invoice-rows",
+          "variant": null,
+          "drawn": "native",
+          "role": "group",
+          "name": "invoice-rows",
+          "children": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "kind": "message",
+  "id": "working",
+  "variant": "system",
+  "drawn": "native",
+  "role": "article",
+  "name": "Mira and Scout",
+  "children": []
+}

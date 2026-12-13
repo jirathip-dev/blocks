@@ -1,5 +1,5 @@
 import { createElement, useRef, useState } from "react";
-import { ids, type ScanField, type ScanRow, scanHeld, scanHint, scanLine, scanned, scanner, send, waits } from "../../../src/core/index.ts";
+import { type Field, ids, type ScanField, type ScanRow, scanHeld, scanHint, scanLine, scanned, scanner, send, waits } from "../../../src/core/index.ts";
 import type { Page } from "../../../src/scan/index.ts";
 import { btn } from "../draw.ts";
 import { h } from "../h.ts";
@@ -37,7 +37,7 @@ function Scan({ x, c, attrs }: { x: ScanField; c: FieldCx; attrs: Record<string,
   return h("div", "fu", group, x.error ? h("span", "fe", null, x.error) : null, list.length ? h("ul", "fuf", null, ...list) : null, h("div", "fub", null, named(again, label, () => open(false)), h("span", "fuh", null, scanHint(x, w, !off))));
 }
 
-export const scan: FieldView<ScanField> = {
+export const scan: FieldView<Extract<Field, { type: "scan" }>> = {
   row: " up",
   group: () => true,
   waits: true,

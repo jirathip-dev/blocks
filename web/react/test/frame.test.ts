@@ -6,7 +6,7 @@ import { join } from "node:path";
 import { after, before, test } from "node:test";
 import { fileURLToPath } from "node:url";
 import { webkit } from "playwright";
-import { reactJs } from "../../shot/shot.ts";
+import { reactJs, shot as runShot } from "../../shot/shot.ts";
 
 const at = (p) => fileURLToPath(new URL(p, import.meta.url));
 const out = mkdtempSync(join(process.env.DROVER_SCRATCH_TARGET ?? tmpdir(), "react-"));
@@ -14,13 +14,13 @@ const blocks = at("../../../fixtures/blocks/");
 const trees = at("../../../fixtures/trees/react/");
 const shot = (...args) => spawnSync(process.execPath, ["--no-warnings", at("../../shot/cli.ts"), "--adapter", "react", ...args], { encoding: "utf8" });
 
-test("every fixtures/blocks file passes blocks-shot --adapter react --check against fixtures/trees/react at 390 and 1440", () => {
+test("every fixtures/blocks file passes blocks-shot --adapter react --check against fixtures/trees/react at 390 and 1440", async () => {
   const kinds = readdirSync(blocks).map((f) => f.replace(/\.json$/, ""));
   deepStrictEqual(readdirSync(trees).map((f) => f.replace(/\.json$/, "")), kinds);
   for (const size of ["390x844", "1440x900"])
     for (const k of kinds) {
-      const r = shot("--screen", join(blocks, `${k}.json`), "--size", size, "--expect", join(trees, `${k}.json`), "--check", "--out", join(out, size, k));
-      strictEqual(r.status, 0, `${k} ${size}: ${r.stderr}`);
+      const res = await runShot({ screen: JSON.parse(readFileSync(join(blocks, `${k}.json`), "utf8")), name: k, size, expect: JSON.parse(readFileSync(join(trees, `${k}.json`), "utf8")), check: true, adapter: "react", browser });
+      deepStrictEqual(res.faults, [], `${k} ${size}: ${res.faults.join("; ")}`);
     }
 });
 

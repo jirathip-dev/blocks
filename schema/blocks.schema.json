@@ -30,7 +30,7 @@
       ]
     },
     "Act": {
-      "description": "A labelled action: a screen's button, a swipe, a menu item.",
+      "description": "A labelled action: a screen's button, a swipe, a menu item; its `icon` names a symbol (`plus`, `gear`, `share`, `info`, `filter`, `more`) or is a glyph drawn as it is, and a renderer that draws neither shows the label; its `haptic` plays when it is tapped where the renderer can play one; `form` names a form on the screen whose values its action sends too, over its own `values`.",
       "properties": {
         "action": {
           "type": [
@@ -52,6 +52,22 @@
           "anyOf": [
             {
               "$ref": "#/$defs/Expr"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "form": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "haptic": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Haptic"
             },
             {
               "type": "null"
@@ -132,6 +148,28 @@
       "required": [
         "screen",
         "action"
+      ],
+      "type": "object"
+    },
+    "Activity": {
+      "description": "What a message's speaker is doing now: a short phrase and when it began; `shimmer` draws it as one line a sheen sweeps across, still under reduced motion.",
+      "properties": {
+        "phrase": {
+          "type": "string"
+        },
+        "shimmer": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "since": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "phrase",
+        "since"
       ],
       "type": "object"
     },
@@ -247,7 +285,10 @@
               "plot",
               "glance",
               "gauge",
-              "terminal"
+              "terminal",
+              "face",
+              "keyrow",
+              "tokens"
             ]
           },
           "type": "string"
@@ -277,6 +318,42 @@
       "required": [
         "name",
         "tap"
+      ],
+      "type": "object"
+    },
+    "Autosave": {
+      "description": "Debounced autosave: `action` goes out once, `wait` ms (800 by default) after the last edit, with the values and `version`; `state` is the host's answer, `conflict` when it refused the version, and the renderer shows it instead of saving over it.",
+      "properties": {
+        "action": {
+          "type": "string"
+        },
+        "state": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SaveState"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "wait": {
+          "format": "uint32",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "action"
       ],
       "type": "object"
     },
@@ -366,6 +443,52 @@
       "required": [
         "label",
         "value"
+      ],
+      "type": "object"
+    },
+    "BarSeries": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/SeriesColour"
+        },
+        {
+          "items": {
+            "$ref": "#/$defs/SeriesColour"
+          },
+          "type": "array"
+        }
+      ],
+      "description": "One categorical colour for a bar, or several stacked into bands when the bar belongs to multiple groups."
+    },
+    "BarToken": {
+      "description": "A picked recipient in a token bar: its id, its name and its face.",
+      "properties": {
+        "avatar": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "color": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SeriesColour"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "name"
       ],
       "type": "object"
     },
@@ -965,6 +1088,45 @@
           "type": "object"
         },
         {
+          "$ref": "#/$defs/Face",
+          "properties": {
+            "type": {
+              "const": "face",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "$ref": "#/$defs/Keyrow",
+          "properties": {
+            "type": {
+              "const": "keyrow",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "$ref": "#/$defs/Tokens",
+          "properties": {
+            "type": {
+              "const": "tokens",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "type": "object"
+        },
+        {
           "$ref": "#/$defs/AppBlock"
         }
       ],
@@ -1074,7 +1236,7 @@
     },
     "Button": {
       "additionalProperties": true,
-      "description": "A button.",
+      "description": "A button; `hint` is a short tip shown on hover, keyboard focus or a long press, also while it is disabled (say why); `form` names a form on the screen whose values its action sends too, over its own `values`.",
       "properties": {
         "action": {
           "type": [
@@ -1100,6 +1262,18 @@
             {
               "type": "null"
             }
+          ]
+        },
+        "form": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "hint": {
+          "type": [
+            "string",
+            "null"
           ]
         },
         "id": {
@@ -1183,8 +1357,17 @@
     },
     "Card": {
       "additionalProperties": true,
-      "description": "A card: an ask, a run, a config or a proposal; `divider` draws a line between its header and its blocks.",
+      "description": "A card: an ask, a run, a config or a proposal; `dot` leads its title, `avatars` sit at its end, `badges` wrap beneath it as chips, each tap running its own `tap`, not the card's, `tone: \"bad\"` washes its surface and border, and `divider` separates header from blocks.",
       "properties": {
+        "avatars": {
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
         "badge": {
           "anyOf": [
             {
@@ -1193,6 +1376,15 @@
             {
               "type": "null"
             }
+          ]
+        },
+        "badges": {
+          "items": {
+            "$ref": "#/$defs/Chip"
+          },
+          "type": [
+            "array",
+            "null"
           ]
         },
         "blocks": {
@@ -1223,6 +1415,16 @@
           "type": [
             "boolean",
             "null"
+          ]
+        },
+        "dot": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Tone"
+            },
+            {
+              "type": "null"
+            }
           ]
         },
         "fold": {
@@ -1493,6 +1695,66 @@
       ],
       "description": "What an `insert` adds: a block, a scene's lane, a row's round or a table's row."
     },
+    "Chip": {
+      "description": "A small chip in a row's or card's wrapping line: a label whose `color` (`#rrggbb`) fills it in place of its tone, its text kept readable, and whose `tap` runs on its own, not the row's or card's.",
+      "properties": {
+        "color": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "glyph": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "mono": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "popover": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Popover"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "tap": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Tap"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "text": {
+          "$ref": "#/$defs/Shown"
+        },
+        "tone": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Tone"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "type": "object"
+    },
     "Choice": {
       "additionalProperties": true,
       "description": "Options to pick from: buttons that send an answer, a grid of pictures, or chips kept under a name.",
@@ -1569,6 +1831,16 @@
             }
           ]
         },
+        "settled": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Settled"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "show": {
           "anyOf": [
             {
@@ -1615,8 +1887,17 @@
       "type": "object"
     },
     "ChoiceOption": {
-      "description": "One answer of a choice; `src` is its picture; a `tap` runs instead of the choice's action.",
+      "description": "One answer of a choice; `src` is its picture; a `tap` runs instead of the choice's action; a chip's `tone` colours it and its `acts` (at most 3) sit after its label.",
       "properties": {
+        "acts": {
+          "items": {
+            "$ref": "#/$defs/Act"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
         "confirm": {
           "anyOf": [
             {
@@ -1646,6 +1927,16 @@
             }
           ]
         },
+        "tone": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Tone"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "value": {
           "type": "string"
         },
@@ -1663,8 +1954,131 @@
       ],
       "type": "object"
     },
+    "ColourField": {
+      "additionalProperties": true,
+      "description": "A colour picked from swatches of the theme's twelve series hues, or only those `palette` names; sent as the hue's name (`teal`), as a timeline bar's `series` takes it.",
+      "properties": {
+        "badge": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Label"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "changed": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "checks": {
+          "items": {
+            "$ref": "#/$defs/Check"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "default": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/FieldDefault"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "divider": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "doc": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "enabled": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Expr"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "error": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "label": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "name": {
+          "type": "string"
+        },
+        "open": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "palette": {
+          "items": {
+            "$ref": "#/$defs/SeriesHue"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "show": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Expr"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "value": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SeriesHue"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "was": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "type": "object"
+    },
     "Column": {
-      "description": "A table's column: its id, header, kind, and how it aligns, formats, totals, sizes and shows on a phone.",
+      "description": "A table's column: its id, header, kind, a pick column's `options`, how it aligns, formats, totals, sizes and shows on a phone, a `facet` value filter and a `pin` to an edge.",
       "properties": {
         "align": {
           "anyOf": [
@@ -1707,6 +2121,12 @@
             }
           ]
         },
+        "facet": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
         "hide": {
           "type": [
             "boolean",
@@ -1728,10 +2148,29 @@
             "null"
           ]
         },
+        "options": {
+          "items": {
+            "$ref": "#/$defs/PickOption"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
         "phone": {
           "anyOf": [
             {
               "$ref": "#/$defs/PhonePart"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "pin": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Align"
             },
             {
               "type": "null"
@@ -1787,6 +2226,25 @@
       ],
       "type": "object"
     },
+    "ColumnBand": {
+      "description": "A header band over the columns it names: neighbours in one band share one header cell above theirs.",
+      "properties": {
+        "columns": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "label": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "label",
+        "columns"
+      ],
+      "type": "object"
+    },
     "ColumnKind": {
       "anyOf": [
         {
@@ -1798,7 +2256,8 @@
             "tone",
             "bar",
             "spark",
-            "check"
+            "check",
+            "pick"
           ],
           "type": "string"
         },
@@ -1809,7 +2268,7 @@
     },
     "Composer": {
       "additionalProperties": true,
-      "description": "A message box: its send action, its chips and the messages queued; each send, queue or steer carries `values.nonce`, a fresh random id a retry repeats.",
+      "description": "A message box: its send action, its chips and the messages queued; each send, queue or steer carries `values.nonce`, a fresh random id a retry repeats. `look: \"pill\"` draws a glass pill of +, the field, `acts.mic` and `acts.call`, call turning into send once text is typed, and + opening `add`'s menu. `caret` tints the field's text caret a categorical series colour, as a thread's avatar is; left out, the caret keeps the theme's.",
       "properties": {
         "action": {
           "type": "string"
@@ -1821,6 +2280,26 @@
           "type": [
             "object",
             "null"
+          ]
+        },
+        "add": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Act"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "caret": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SeriesColour"
+            },
+            {
+              "type": "null"
+            }
           ]
         },
         "chips": {
@@ -1842,6 +2321,16 @@
           "type": [
             "string",
             "null"
+          ]
+        },
+        "look": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ComposerLook"
+            },
+            {
+              "type": "null"
+            }
           ]
         },
         "placeholder": {
@@ -1893,7 +2382,7 @@
       "type": "object"
     },
     "ComposerChip": {
-      "description": "A composer's picker: its name, current value and choices.",
+      "description": "A composer's picker: its name, current value and choices, and an `icon` drawn before the value.",
       "properties": {
         "all": {
           "items": {
@@ -1902,6 +2391,12 @@
           "type": "array"
         },
         "cur": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "icon": {
           "type": [
             "string",
             "null"
@@ -1916,6 +2411,20 @@
         "all"
       ],
       "type": "object"
+    },
+    "ComposerLook": {
+      "anyOf": [
+        {
+          "enum": [
+            "box",
+            "pill"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "string"
+        }
+      ]
     },
     "Confirm": {
       "description": "The question asked before an action runs.",
@@ -1962,6 +2471,140 @@
         }
       ]
     },
+    "DateField": {
+      "additionalProperties": true,
+      "description": "A calendar day, sent as an ISO date (`2026-12-09`): the platform's own date picker, the day drawn in the screen's date style; `today` starts an empty one on the screen's today. With `range` it picks a first and a last day, sent as an ISO interval (`2026-12-09/2026-12-12`).",
+      "properties": {
+        "badge": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Label"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "changed": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "checks": {
+          "items": {
+            "$ref": "#/$defs/Check"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "default": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/FieldDefault"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "divider": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "doc": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "enabled": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Expr"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "error": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "label": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "max": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "min": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "name": {
+          "type": "string"
+        },
+        "open": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "range": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "show": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Expr"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "today": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "value": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "was": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "type": "object"
+    },
     "DaySpan": {
       "description": "What a move, a stretch or a draw gives: the bar's `id` for the first two, the `row` for a draw.",
       "properties": {
@@ -1992,7 +2635,7 @@
     },
     "Diagram": {
       "additionalProperties": true,
-      "description": "A diagram from its source, with counts and its nodes.",
+      "description": "A diagram: a state chart from its source, with counts and its nodes; with `layout: layers`, a graph of its nodes and `edges` in layers top to bottom, each cycle's edges marked.",
       "properties": {
         "counts": {
           "additionalProperties": {
@@ -2003,10 +2646,29 @@
             "null"
           ]
         },
+        "edges": {
+          "items": {
+            "$ref": "#/$defs/DiagramEdge"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
         "id": {
           "type": [
             "string",
             "null"
+          ]
+        },
+        "layout": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DiagramLayout"
+            },
+            {
+              "type": "null"
+            }
           ]
         },
         "nodes": {
@@ -2049,6 +2711,36 @@
         "source"
       ],
       "type": "object"
+    },
+    "DiagramEdge": {
+      "description": "A link of a layered diagram: `from` is drawn a layer above `to`, the node it blocks.",
+      "properties": {
+        "from": {
+          "type": "string"
+        },
+        "to": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "from",
+        "to"
+      ],
+      "type": "object"
+    },
+    "DiagramLayout": {
+      "anyOf": [
+        {
+          "enum": [
+            "states",
+            "layers"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "string"
+        }
+      ]
     },
     "Diff": {
       "additionalProperties": true,
@@ -2491,6 +3183,75 @@
       ],
       "description": "The behaviour language: a tree sent like any field, `{\"get\":\"email\"}` or a bare value."
     },
+    "Face": {
+      "additionalProperties": true,
+      "description": "An ASCII face as an avatar: `face` picks one of eight (else `name` does), and `state` plays its loop.",
+      "properties": {
+        "face": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/FaceName"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "name": {
+          "type": "string"
+        },
+        "show": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Expr"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "state": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/LaneState"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "type": "object"
+    },
+    "FaceName": {
+      "anyOf": [
+        {
+          "enum": [
+            "kook",
+            "owo",
+            "zap",
+            "tin",
+            "bit",
+            "dj",
+            "moss",
+            "cat"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "string"
+        }
+      ]
+    },
     "Fallback": {
       "description": "What a client with no view for a block's `type` draws: a plain row.",
       "properties": {
@@ -2639,10 +3400,60 @@
           "type": "object"
         },
         {
+          "$ref": "#/$defs/DateField",
+          "properties": {
+            "type": {
+              "const": "date",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "$ref": "#/$defs/ColourField",
+          "properties": {
+            "type": {
+              "const": "colour",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "$ref": "#/$defs/SignatureField",
+          "properties": {
+            "type": {
+              "const": "signature",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "type": "object"
+        },
+        {
           "$ref": "#/$defs/OtherField"
         }
       ],
-      "description": "A form's field: an object whose `type` names its type; any other `type` is kept whole and drawn as text."
+      "description": "A form's field: an object whose `type` names its type (each may carry an optional `badge` drawn beside its label); any other `type` is kept whole and drawn as text."
+    },
+    "FieldDefault": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/FieldValue"
+        },
+        {
+          "$ref": "#/$defs/NamedDefault"
+        }
+      ],
+      "description": "A field's default: a bare value, or a value paired with a short `label` shown when overridden."
     },
     "FieldDrawn": {
       "description": "How a renderer drew a field: its type's own view, a plain text input, or not at all.",
@@ -2696,7 +3507,7 @@
       "description": "A field's value: text, a number or a switch."
     },
     "Figure": {
-      "description": "A row's figure: its state, tool, icon or avatar.",
+      "description": "A row's figure: its state, tool, icon or avatar; `avatars` draws a stack of up to `limit` (default 3) overlapped faces, the last a `+N` circle past it, with `count` the whole group's size.",
       "properties": {
         "act": {
           "type": [
@@ -2710,9 +3521,26 @@
             "null"
           ]
         },
+        "avatars": {
+          "items": {
+            "$ref": "#/$defs/Person"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
         "coat": {
           "type": [
             "string",
+            "null"
+          ]
+        },
+        "count": {
+          "format": "uint32",
+          "minimum": 0,
+          "type": [
+            "integer",
             "null"
           ]
         },
@@ -2730,6 +3558,15 @@
         },
         "issue": {
           "format": "uint64",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "limit": {
+          "format": "uint8",
+          "maximum": 255,
           "minimum": 0,
           "type": [
             "integer",
@@ -2912,12 +3749,22 @@
     },
     "Form": {
       "additionalProperties": true,
-      "description": "A form of fields; also the `config` kind. `beside` draws a second button at the submit's leading side, the two at equal width (the desktop renderer stacks it under the submit).",
+      "description": "A form of fields; also the `config` kind. `beside` draws a second button at the submit's leading side, the two at equal width (the desktop renderer stacks it under the submit). `columns` (2 or more) puts short fields side by side, that many to a line with each label above its value, fewer on a narrow screen (web, React and HTML; the Swift views and the desktop keep one field to a line). `autosave` sends its action once after the edits settle and shows unsaved, saving, saved or a conflict beside the fields.",
       "properties": {
         "action": {
           "type": [
             "string",
             "null"
+          ]
+        },
+        "autosave": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Autosave"
+            },
+            {
+              "type": "null"
+            }
           ]
         },
         "beside": {
@@ -2930,6 +3777,15 @@
             }
           ]
         },
+        "columns": {
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
         "fields": {
           "items": {
             "$ref": "#/$defs/Field"
@@ -2939,6 +3795,12 @@
         "id": {
           "type": [
             "string",
+            "null"
+          ]
+        },
+        "inline": {
+          "type": [
+            "boolean",
             "null"
           ]
         },
@@ -3429,6 +4291,22 @@
       ],
       "type": "string"
     },
+    "Haptic": {
+      "anyOf": [
+        {
+          "enum": [
+            "light",
+            "success",
+            "warning",
+            "heavy"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "string"
+        }
+      ]
+    },
     "Have": {
       "description": "A key a client opens, with the rev of its copy when that copy came from the same epoch.",
       "properties": {
@@ -3448,6 +4326,20 @@
         "k"
       ],
       "type": "object"
+    },
+    "HeaderLook": {
+      "anyOf": [
+        {
+          "enum": [
+            "bar",
+            "floating"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "string"
+        }
+      ]
     },
     "Heat": {
       "additionalProperties": true,
@@ -3782,12 +4674,22 @@
       "type": "object"
     },
     "Image": {
-      "description": "One image.",
+      "description": "One image: its caption drawn under it, its badge on its corner.",
       "properties": {
         "alt": {
           "type": [
             "string",
             "null"
+          ]
+        },
+        "badge": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Label"
+            },
+            {
+              "type": "null"
+            }
           ]
         },
         "caption": {
@@ -4342,9 +5244,76 @@
         }
       ]
     },
-    "Label": {
-      "description": "A short text and its tone: a badge, or a toned subtitle.",
+    "Keyrow": {
+      "additionalProperties": true,
+      "description": "Terminal keys over the on-screen keyboard: esc, tab, ctrl, the arrows, / | ~ and -; `ctrl` latches for the next key, and each tap sends `action` with `values.key`, the key's name, and `values.ctrl`.",
       "properties": {
+        "action": {
+          "type": "string"
+        },
+        "id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "show": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Expr"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "action"
+      ],
+      "type": "object"
+    },
+    "Label": {
+      "description": "A short text and its tone: a badge, or a toned subtitle; `mono` sets a fixed-width face, `glyph` draws a mark before it, `popover` makes a badge open an anchored preview and `hits` marks a row subtitle's matched words, each `[from, to)` in Unicode characters.",
+      "properties": {
+        "glyph": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "hits": {
+          "items": {
+            "items": {
+              "format": "uint32",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "maxItems": 2,
+            "minItems": 2,
+            "type": "array"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "mono": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "popover": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Popover"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "text": {
           "$ref": "#/$defs/Shown"
         },
@@ -4462,10 +5431,50 @@
       "type": "object"
     },
     "LineItem": {
-      "description": "One row of a `lines` block: its id and its values by column name.",
+      "description": "One row of a `lines` block: its id and values by column name; a `note` row draws `values.note` across the row and is left out of `calc`, `sum` and `balance`; `parent` names the row it sits under, listed after it, drawn indented and removed with it; `menu` sends each act with `row`, the row's id; `blocks` fold out under the row with the block's `detail` fields, `open` at first.",
       "properties": {
+        "blocks": {
+          "items": {
+            "$ref": "#/$defs/Block"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
         "id": {
           "type": "string"
+        },
+        "kind": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/LineKind"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "menu": {
+          "items": {
+            "$ref": "#/$defs/Act"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "open": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "parent": {
+          "type": [
+            "string",
+            "null"
+          ]
         },
         "values": {
           "additionalProperties": true,
@@ -4478,9 +5487,23 @@
       ],
       "type": "object"
     },
+    "LineKind": {
+      "anyOf": [
+        {
+          "enum": [
+            "item",
+            "note"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "string"
+        }
+      ]
+    },
     "Lines": {
       "additionalProperties": true,
-      "description": "Repeating rows of fields with add and remove, running totals and a balance check.",
+      "description": "Repeating rows of fields with add and remove, running totals and a balance check; `autosave` sends the rows once after the edits settle and shows their save state; `detail` fields fold out under a row behind its chevron, edited into its values.",
       "properties": {
         "action": {
           "type": [
@@ -4492,6 +5515,16 @@
           "type": [
             "string",
             "null"
+          ]
+        },
+        "autosave": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Autosave"
+            },
+            {
+              "type": "null"
+            }
           ]
         },
         "balance": {
@@ -4519,6 +5552,15 @@
             "$ref": "#/$defs/Field"
           },
           "type": "array"
+        },
+        "detail": {
+          "items": {
+            "$ref": "#/$defs/Field"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
         },
         "empty": {
           "type": [
@@ -4636,8 +5678,14 @@
     },
     "List": {
       "additionalProperties": true,
-      "description": "A list of rows.",
+      "description": "A list of rows; `across` lays them side by side as a scrolling top row of avatar tiles, each its figure over its title.",
       "properties": {
+        "across": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
         "empty": {
           "type": [
             "string",
@@ -5003,8 +6051,24 @@
     },
     "Message": {
       "additionalProperties": true,
-      "description": "One message of a conversation: who said it, what was said as blocks, and its attachments.",
+      "description": "One message of a conversation: who said it, what was said as blocks, its attachments, what its speaker is doing now and its reactions; a tap or a chip sends `react` with `values.emoji` and `values.on`, and `menu` holds its long-press acts. A `system` message is a centred labelled divider that `tap` opens. `look: \"group\"` draws a group chat: the sender's name in `color` (else a colour from the name) above the bubble and a small face once per run; `arriving` fades its avatar in once.",
       "properties": {
+        "activity": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Activity"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "arriving": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
         "avatar": {
           "type": [
             "string",
@@ -5018,6 +6082,16 @@
           "type": [
             "array",
             "null"
+          ]
+        },
+        "color": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SeriesColour"
+            },
+            {
+              "type": "null"
+            }
           ]
         },
         "files": {
@@ -5035,8 +6109,42 @@
             "null"
           ]
         },
+        "look": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/MessageLook"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "menu": {
+          "items": {
+            "$ref": "#/$defs/Act"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
         "name": {
           "type": "string"
+        },
+        "react": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "reactions": {
+          "items": {
+            "$ref": "#/$defs/Reaction"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
         },
         "role": {
           "$ref": "#/$defs/Role"
@@ -5045,6 +6153,16 @@
           "anyOf": [
             {
               "$ref": "#/$defs/Expr"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "tap": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Tap"
             },
             {
               "type": "null"
@@ -5064,17 +6182,52 @@
       ],
       "type": "object"
     },
+    "MessageLook": {
+      "anyOf": [
+        {
+          "enum": [
+            "default",
+            "group"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "string"
+        }
+      ]
+    },
     "Modal": {
       "additionalProperties": true,
-      "description": "A box over a screen: a dialog dragged by its header, a fixed confirm or alert, or a tool window that resizes and folds to a pill.",
+      "description": "A box over a screen: a dialog (dragged by its header with `drag: true`), a fixed confirm or alert, a tool window that resizes and folds to a pill, a `side` drawer at the trailing edge (full screen on a phone, a bottom sheet with `phone: \"sheet\"`) or a `full` near-full-screen modal. The header draws `meta` and `actions`, the footer a `status` line before its buttons; a `side` section before the other blocks is a start column, one after them an end column (a `full` modal folds them, and its end column resizes); `tab` draws an edge tab that opens it, and the app keeps it open or closed. Every dismiss (Escape, a tap outside, the close or cancel button, a swipe) sends `close`; nothing dismisses it while `busy`, and `unsaved` is asked first once a field inside it changed.",
       "properties": {
+        "actions": {
+          "items": {
+            "$ref": "#/$defs/Act"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
         "blocks": {
           "items": {
             "$ref": "#/$defs/Block"
           },
           "type": "array"
         },
+        "busy": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
         "cancel": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "close": {
           "type": [
             "string",
             "null"
@@ -5094,6 +6247,12 @@
             {
               "type": "null"
             }
+          ]
+        },
+        "drag": {
+          "type": [
+            "boolean",
+            "null"
           ]
         },
         "id": {
@@ -5118,10 +6277,26 @@
             "null"
           ]
         },
+        "meta": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
         "ok": {
           "type": [
             "string",
             "null"
+          ]
+        },
+        "phone": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ModalPhone"
+            },
+            {
+              "type": "null"
+            }
           ]
         },
         "show": {
@@ -5134,8 +6309,48 @@
             }
           ]
         },
+        "size": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ModalSize"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "status": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Label"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "tab": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ModalTab"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "title": {
           "type": "string"
+        },
+        "unsaved": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Confirm"
+            },
+            {
+              "type": "null"
+            }
+          ]
         },
         "variant": {
           "anyOf": [
@@ -5154,13 +6369,109 @@
       ],
       "type": "object"
     },
+    "ModalEdge": {
+      "anyOf": [
+        {
+          "enum": [
+            "start",
+            "end"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "string"
+        }
+      ]
+    },
+    "ModalPhone": {
+      "anyOf": [
+        {
+          "enum": [
+            "full",
+            "sheet"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "string"
+        }
+      ]
+    },
+    "ModalSize": {
+      "description": "How big a modal opens: `w` and `h` px (`tall` the viewport's height), a tool window at its `at` edge; the person's own move or resize wins.",
+      "properties": {
+        "at": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ModalEdge"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "h": {
+          "format": "uint32",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "tall": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "w": {
+          "format": "uint32",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "ModalTab": {
+      "description": "An edge tab that opens a closed modal: a toned strip at the screen's trailing edge, a pill at the bottom centre on a phone; `flag` is a chip beside its label.",
+      "properties": {
+        "flag": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "label": {
+          "type": "string"
+        },
+        "tone": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Tone"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "label"
+      ],
+      "type": "object"
+    },
     "ModalVariant": {
       "anyOf": [
         {
           "enum": [
             "dialog",
             "alert",
-            "tool"
+            "tool",
+            "side",
+            "full"
           ],
           "type": "string"
         },
@@ -5291,6 +6602,24 @@
       ],
       "type": "object"
     },
+    "NamedDefault": {
+      "description": "A field's default value paired with the short note shown when overridden (e.g. \"company 0.005 %\").",
+      "properties": {
+        "label": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "value": {
+          "$ref": "#/$defs/FieldValue"
+        }
+      },
+      "required": [
+        "value"
+      ],
+      "type": "object"
+    },
     "NamedTool": {
       "description": "A tool in the app's words: its mark kind, the word on its button and an icon beside it.",
       "properties": {
@@ -5317,7 +6646,7 @@
     },
     "Nav": {
       "additionalProperties": true,
-      "description": "Navigation: a side nav (an icon rail that opens on hover or pin, a drawer on a phone; `pinned` starts it pinned on wide screens until the user's own pin), or with `variant` \"bar\" one row of links.",
+      "description": "Navigation: a side nav (an icon rail that opens on hover or pin, on a phone a bottom tab bar of icons, with `phone` \"labelled\" each icon over its label, or with `phone` \"drawer\" a ☰ in the screen's top bar that opens its groups and footer in a left drawer; `pinned` starts it pinned on wide screens until the user's own pin), or with `variant` \"bar\" one row of links.",
       "properties": {
         "brand": {
           "anyOf": [
@@ -5358,6 +6687,16 @@
         },
         "label": {
           "type": "string"
+        },
+        "phone": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/NavPhone"
+            },
+            {
+              "type": "null"
+            }
+          ]
         },
         "pinned": {
           "type": [
@@ -5542,6 +6881,21 @@
       ],
       "type": "object"
     },
+    "NavPhone": {
+      "anyOf": [
+        {
+          "enum": [
+            "tabs",
+            "labelled",
+            "drawer"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "string"
+        }
+      ]
+    },
     "NavVariant": {
       "anyOf": [
         {
@@ -5559,6 +6913,15 @@
     "Node": {
       "description": "A node of a diagram.",
       "properties": {
+        "chips": {
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
         "coat": {
           "type": [
             "string",
@@ -5581,6 +6944,16 @@
           "type": [
             "string",
             "null"
+          ]
+        },
+        "look": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/NodeLook"
+            },
+            {
+              "type": "null"
+            }
           ]
         },
         "state": {
@@ -5611,6 +6984,20 @@
         }
       },
       "type": "object"
+    },
+    "NodeLook": {
+      "anyOf": [
+        {
+          "enum": [
+            "ghost",
+            "dim"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "string"
+        }
+      ]
     },
     "Nodes": {
       "anyOf": [
@@ -5930,12 +7317,44 @@
       "additionalProperties": true,
       "description": "A field of a type this version does not know: kept whole, drawn as a one-line text input.",
       "properties": {
+        "badge": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Label"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "changed": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
         "checks": {
           "items": {
             "$ref": "#/$defs/Check"
           },
           "type": [
             "array",
+            "null"
+          ]
+        },
+        "default": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/FieldDefault"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "divider": {
+          "type": [
+            "boolean",
             "null"
           ]
         },
@@ -6432,6 +7851,30 @@
       ],
       "type": "object"
     },
+    "Person": {
+      "description": "One face in an avatar stack: the person's name (read aloud, its first letter drawn with no `image`), and `arriving` to fade it in once.",
+      "properties": {
+        "arriving": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "image": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "type": "object"
+    },
     "PhonePart": {
       "anyOf": [
         {
@@ -6449,6 +7892,22 @@
         }
       ]
     },
+    "PickOption": {
+      "description": "One choice of a pick column: the value a cell holds and sends, and the label it draws.",
+      "properties": {
+        "label": {
+          "type": "string"
+        },
+        "value": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "value",
+        "label"
+      ],
+      "type": "object"
+    },
     "Picked": {
       "anyOf": [
         {
@@ -6465,7 +7924,7 @@
     },
     "PickerField": {
       "additionalProperties": true,
-      "description": "One of a list of options; `as: \"segmented\"` draws up to four as a segmented control.",
+      "description": "One of a list of options; `as: \"segmented\"` draws up to four as a segmented control. `clear` adds an empty choice and a ✕ that picks it, sent as `\"\"`. `search` draws a box that filters the options as typed, the arrow keys and Return picking one; `multi` picks several, drawn as chips and sent as a list, `values` the ones picked at the start; `create` offers the typed text as a new option; `query` sends the typed text as that action, under the field's name, and the host answers with new `options`. `multi`, `create` and `query` draw the search box too.",
       "properties": {
         "as": {
           "anyOf": [
@@ -6477,12 +7936,56 @@
             }
           ]
         },
+        "badge": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Label"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "changed": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
         "checks": {
           "items": {
             "$ref": "#/$defs/Check"
           },
           "type": [
             "array",
+            "null"
+          ]
+        },
+        "clear": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "create": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "default": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/FieldDefault"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "divider": {
+          "type": [
+            "boolean",
             "null"
           ]
         },
@@ -6514,6 +8017,12 @@
             "null"
           ]
         },
+        "multi": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
         "name": {
           "type": "string"
         },
@@ -6529,6 +8038,18 @@
           },
           "type": [
             "array",
+            "null"
+          ]
+        },
+        "query": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "search": {
+          "type": [
+            "boolean",
             "null"
           ]
         },
@@ -6550,6 +8071,15 @@
             {
               "type": "null"
             }
+          ]
+        },
+        "values": {
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "array",
+            "null"
           ]
         },
         "was": {
@@ -6905,6 +8435,27 @@
       ],
       "type": "object"
     },
+    "Popover": {
+      "description": "A badge's anchored preview: hover or tap opens it beside the badge without dimming the screen, an outside tap or Escape closes it; each item is a line.",
+      "properties": {
+        "items": {
+          "items": {
+            "$ref": "#/$defs/Label"
+          },
+          "type": "array"
+        },
+        "title": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "items"
+      ],
+      "type": "object"
+    },
     "Queued": {
       "description": "A message queued for the turn's end.",
       "properties": {
@@ -6920,6 +8471,30 @@
       "required": [
         "q",
         "text"
+      ],
+      "type": "object"
+    },
+    "Reaction": {
+      "description": "One emoji reaction on a message: the emoji, how many reacted with it and whether I did.",
+      "properties": {
+        "count": {
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "emoji": {
+          "type": "string"
+        },
+        "mine": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "emoji",
+        "count"
       ],
       "type": "object"
     },
@@ -7139,7 +8714,7 @@
     },
     "Row": {
       "additionalProperties": true,
-      "description": "One row of a list; `bar` draws a thin progress bar under its title and subtitle, its count shown in `value`.",
+      "description": "One row of a list; `key` (an issue ID) leads its title in muted text, `meta` adds up to two more muted lines under the subtitle, `bar` draws a thin progress bar under its title and subtitle, its count shown in `value`; `current` marks the row whose page is in view, drawn highlighted; `unread` draws one accent dot at its trailing edge; `tick` draws a checkbox before its title; `badges` wrap in a line of chips under its subtitle, each tap running its own `tap`, not the row's; `buttons` draws up to three acts as buttons, at the row's end on a wide screen and under its subtitle on a phone, folding into its ⋯ menu when they do not fit; `peek` is the preview a long press or right-click lifts above its `menu`, a tap on it running `tap`.",
       "properties": {
         "accessory": {
           "anyOf": [
@@ -7159,6 +8734,15 @@
             {
               "type": "null"
             }
+          ]
+        },
+        "badges": {
+          "items": {
+            "$ref": "#/$defs/Chip"
+          },
+          "type": [
+            "array",
+            "null"
           ]
         },
         "bar": {
@@ -7181,7 +8765,22 @@
             }
           ]
         },
+        "buttons": {
+          "items": {
+            "$ref": "#/$defs/Act"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
         "changed": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "current": {
           "type": [
             "boolean",
             "null"
@@ -7218,6 +8817,12 @@
             "null"
           ]
         },
+        "key": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
         "lifted": {
           "type": [
             "boolean",
@@ -7227,6 +8832,24 @@
         "menu": {
           "items": {
             "$ref": "#/$defs/Act"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "meta": {
+          "items": {
+            "$ref": "#/$defs/Toned"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "peek": {
+          "items": {
+            "$ref": "#/$defs/Block"
           },
           "type": [
             "array",
@@ -7297,9 +8920,25 @@
             }
           ]
         },
+        "tick": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RowTick"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "title": {
           "default": "",
           "type": "string"
+        },
+        "unread": {
+          "type": [
+            "boolean",
+            "null"
+          ]
         },
         "value": {
           "anyOf": [
@@ -7315,9 +8954,10 @@
       "type": "object"
     },
     "RowError": {
-      "description": "An app's check on a `lines` block: on a row and a column, or on the whole block.",
+      "description": "An app's check on a `lines` block: on a row and a column, or on the whole block; a `warn` mark draws the cell in the warn tone and never holds the submit, and an empty `message` adds no line.",
       "properties": {
         "message": {
+          "default": "",
           "type": "string"
         },
         "name": {
@@ -7331,11 +8971,18 @@
             "string",
             "null"
           ]
+        },
+        "tone": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RowTone"
+            },
+            {
+              "type": "null"
+            }
+          ]
         }
       },
-      "required": [
-        "message"
-      ],
       "type": "object"
     },
     "RowStyle": {
@@ -7344,6 +8991,51 @@
           "enum": [
             "link",
             "destructive"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "string"
+        }
+      ]
+    },
+    "RowTick": {
+      "description": "A row's leading checkbox, ticked while `checked`; a tap sends `action` with `values` and `checked` set to its new state, and `disabled` or no `action` draws it read-only.",
+      "properties": {
+        "action": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "checked": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "disabled": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "values": {
+          "additionalProperties": true,
+          "type": [
+            "object",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "RowTone": {
+      "anyOf": [
+        {
+          "enum": [
+            "bad",
+            "warn"
           ],
           "type": "string"
         },
@@ -7372,6 +9064,16 @@
           "type": [
             "string",
             "null"
+          ]
+        },
+        "settled": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Settled"
+            },
+            {
+              "type": "null"
+            }
           ]
         },
         "sha": {
@@ -7407,16 +9109,64 @@
       ],
       "type": "object"
     },
+    "SaveState": {
+      "anyOf": [
+        {
+          "enum": [
+            "saved",
+            "dirty",
+            "saving",
+            "conflict"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "string"
+        }
+      ]
+    },
     "ScanField": {
       "additionalProperties": true,
       "description": "Paper pages from the camera or picked photos: each is cornered, corrected to A4 and reviewed, then sent as one PDF's id.",
       "properties": {
+        "badge": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Label"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "changed": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
         "checks": {
           "items": {
             "$ref": "#/$defs/Check"
           },
           "type": [
             "array",
+            "null"
+          ]
+        },
+        "default": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/FieldDefault"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "divider": {
+          "type": [
+            "boolean",
             "null"
           ]
         },
@@ -7681,7 +9431,7 @@
     },
     "Screen": {
       "additionalProperties": true,
-      "description": "A whole screen; on the web (HTML and React) its `title`, a Back control for `back` (it sends the action `back`) and its `actions` draw as one top bar that stays at the top while the blocks scroll, and no bar when all three are unset; `narrow` keeps the bar and blocks in one centred column of a capped width on wide screens (web); the Swift views and the desktop draw the title and actions and leave Back to the host app.",
+      "description": "A whole screen; on the web (HTML and React) its `title`, a Back control for `back` (it sends the action `back`) and its `actions` draw as one top bar that stays at the top while the blocks scroll, and no bar when all three are unset; `at` names a message to open at: on first draw it sits a quarter of the view below the bar and its row is lit for 2 s, and no `at` or an id that is no message opens as before; `narrow` keeps the bar and blocks in one centred column of a capped width on wide screens (web); `width` (narrow, medium or wide) centres the blocks in a column of that width on wide screens, full width below it, and leaves the bar and a side nav at full width; `bar: false` draws no top bar, the title still naming the screen for screen readers; the Swift views and the desktop draw the title and actions and leave Back to the host app. Around the title: `figure` is an avatar stack before it, `mark` is a short badge before it (a project's initials), `trail` the muted crumbs that lead to it, each followed by a `/`, `aside` muted words after it, and `status` a light at the bar's end (a dot in its tone, then its text). Floating glass over the blocks: `chrome` (a corner button and a bottom search pill), `pill` (a centred header pill toggling the end column) and `call` (a voice call pill under the header). `header` swaps the bar for a floating chat header, and `search` adds a search field hidden at the top of the scroll.",
       "properties": {
         "actions": {
           "items": {
@@ -7689,6 +9439,18 @@
           },
           "type": [
             "array",
+            "null"
+          ]
+        },
+        "aside": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "at": {
+          "type": [
+            "string",
             "null"
           ]
         },
@@ -7706,6 +9468,12 @@
             "null"
           ]
         },
+        "bar": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
         "blocks": {
           "items": {
             "$ref": "#/$defs/Block"
@@ -7713,6 +9481,26 @@
           "type": [
             "array",
             "null"
+          ]
+        },
+        "call": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ScreenCall"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "chrome": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ScreenChrome"
+            },
+            {
+              "type": "null"
+            }
           ]
         },
         "done": {
@@ -7725,10 +9513,30 @@
             }
           ]
         },
+        "figure": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Figure"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "focus": {
           "type": [
             "boolean",
             "null"
+          ]
+        },
+        "header": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ScreenHeader"
+            },
+            {
+              "type": "null"
+            }
           ]
         },
         "id": {
@@ -7751,6 +9559,12 @@
             {
               "type": "null"
             }
+          ]
+        },
+        "mark": {
+          "type": [
+            "string",
+            "null"
           ]
         },
         "narrow": {
@@ -7779,10 +9593,30 @@
             "null"
           ]
         },
+        "pill": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ScreenPill"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "refresh": {
           "type": [
             "boolean",
             "null"
+          ]
+        },
+        "search": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ScreenSearch"
+            },
+            {
+              "type": "null"
+            }
           ]
         },
         "show": {
@@ -7818,6 +9652,16 @@
             "null"
           ]
         },
+        "status": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Label"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "stream": {
           "type": [
             "string",
@@ -7840,25 +9684,234 @@
             "null"
           ]
         },
+        "trail": {
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
         "url": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "width": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ScreenWidth"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "ScreenCall": {
+      "description": "A floating glass voice call pill under the header: the `avatar`, a live audio waveform (a steady dot under reduced motion), the time counting up as mm:ss from `since` seconds and an End button doing `end`; a tap on the rest does `tap`, and its name is `title`, the time and the tap's label.",
+      "properties": {
+        "avatar": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "end": {
+          "$ref": "#/$defs/Act"
+        },
+        "since": {
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "tap": {
+          "$ref": "#/$defs/Act"
+        },
+        "title": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "title",
+        "since",
+        "tap",
+        "end"
+      ],
+      "type": "object"
+    },
+    "ScreenChrome": {
+      "description": "A titleless screen's floating glass chrome: `corner` a round icon button at the top end, `search` a search pill pinned to the bottom that the blocks scroll under.",
+      "properties": {
+        "corner": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Act"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "search": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SearchField"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "ScreenHeader": {
+      "description": "A screen's header: `bar` (the default) is the top bar; `floating` draws no bar but round Back and action buttons and the `figures` (one avatar, or two or more as an overlapping group) pinned at the centre over a top fade the scrolled blocks dissolve into, with the title in a pill under them that hides while the blocks scroll and returns once they stop.",
+      "properties": {
+        "figures": {
+          "items": {
+            "$ref": "#/$defs/Figure"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "look": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/HeaderLook"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "ScreenPill": {
+      "description": "A centred floating glass pill over the main column, its `avatars` then its `title`: a tap shows or hides the screen's end column (the inspector, shown when `open`), which opens as a sheet at phone widths.",
+      "properties": {
+        "avatars": {
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "open": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "title": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "title"
+      ],
+      "type": "object"
+    },
+    "ScreenSearch": {
+      "description": "A screen's search: a field at the very top of the scroll, hidden on a phone until a pull-down reveals it and opened on a wide screen by a round search button, ⌘K or ⌘F; typing sends `action` with `q`, and a non-empty `value` draws `results` (a `Chats` section of name hits over a `Messages` section of message hits) in place of the blocks, or one line saying nothing matches.",
+      "properties": {
+        "action": {
+          "type": "string"
+        },
+        "placeholder": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "results": {
+          "items": {
+            "$ref": "#/$defs/Block"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "value": {
           "type": [
             "string",
             "null"
           ]
         }
       },
+      "required": [
+        "action"
+      ],
       "type": "object"
+    },
+    "ScreenWidth": {
+      "anyOf": [
+        {
+          "enum": [
+            "narrow",
+            "medium",
+            "wide"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "string"
+        }
+      ]
     },
     "SearchField": {
       "additionalProperties": true,
       "description": "A search box: filters a list or table on the screen, or sends its text in a live form.",
       "properties": {
+        "badge": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Label"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "changed": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
         "checks": {
           "items": {
             "$ref": "#/$defs/Check"
           },
           "type": [
             "array",
+            "null"
+          ]
+        },
+        "default": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/FieldDefault"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "divider": {
+          "type": [
+            "boolean",
             "null"
           ]
         },
@@ -7973,6 +10026,16 @@
             "null"
           ]
         },
+        "settled": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Settled"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "show": {
           "anyOf": [
             {
@@ -7999,14 +10062,46 @@
     },
     "SecretField": {
       "additionalProperties": true,
-      "description": "A password input: its value is never drawn back, and an empty one is not sent.",
+      "description": "A password input: an empty one is not sent and its value is never drawn back, but a `set` one with `reveal` draws its `value` masked, with reveal and copy buttons inside its trailing edge.",
       "properties": {
+        "badge": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Label"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "changed": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
         "checks": {
           "items": {
             "$ref": "#/$defs/Check"
           },
           "type": [
             "array",
+            "null"
+          ]
+        },
+        "default": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/FieldDefault"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "divider": {
+          "type": [
+            "boolean",
             "null"
           ]
         },
@@ -8053,6 +10148,12 @@
             "null"
           ]
         },
+        "reveal": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
         "set": {
           "type": [
             "boolean",
@@ -8089,18 +10190,59 @@
     },
     "Section": {
       "additionalProperties": true,
-      "description": "A titled group of blocks; with `fold`, its header folds it and the app keeps whether it is open.",
+      "description": "A titled group of blocks; with `fold`, its header folds it and the app keeps whether it is open; with `columns`, its blocks sit side by side; with `side` (`true` or \"end\", or \"start\") a screen's own section sits in a column beside the main one (web, React and HTML), which folds to a rail with its header drawn upright when every section there is shut, and with `drawer` leaves the page at phone widths for a drawer its labelled button opens; a side section's `bar` is a top row of round glass icon actions with no title and its `foot` a footer pinned to the column's bottom, and its current row is a soft pill; with `move` it is a board: its sections are lanes side by side, each with its header, its count and its cards (its lists' card rows), and a card drags to another lane or steps there by keys or named actions, sending a `CardMove`.",
       "properties": {
+        "bar": {
+          "items": {
+            "$ref": "#/$defs/Act"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
         "blocks": {
           "items": {
             "$ref": "#/$defs/Block"
           },
           "type": "array"
         },
+        "column": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SectionColumn"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "columns": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "drawer": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
         "fold": {
           "anyOf": [
             {
               "$ref": "#/$defs/SectionFold"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "foot": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SectionFoot"
             },
             {
               "type": "null"
@@ -8125,6 +10267,16 @@
             "null"
           ]
         },
+        "move": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Gesture"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "show": {
           "anyOf": [
             {
@@ -8136,9 +10288,23 @@
           ]
         },
         "side": {
-          "type": [
-            "boolean",
-            "null"
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SectionSide"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "stretch": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Gesture"
+            },
+            {
+              "type": "null"
+            }
           ]
         }
       },
@@ -8146,6 +10312,58 @@
         "blocks"
       ],
       "type": "object"
+    },
+    "SectionColumn": {
+      "description": "A section's place in a `columns` section: `width` px, else a `fill` share of the width left (1); never under `min` or over `max` px, a drag on its `stretch` included.",
+      "properties": {
+        "fill": {
+          "format": "uint32",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "max": {
+          "format": "uint32",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "min": {
+          "format": "uint32",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "width": {
+          "format": "uint32",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "SectionEdge": {
+      "anyOf": [
+        {
+          "enum": [
+            "end",
+            "start"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "string"
+        }
+      ]
     },
     "SectionFold": {
       "description": "A section that folds: whether the screen draws it open; a tap on its header sends `fold` with the other state.",
@@ -8158,6 +10376,33 @@
         "open"
       ],
       "type": "object"
+    },
+    "SectionFoot": {
+      "description": "A start column's footer pinned to its bottom: the `profile` button at the start and one round `quick` action at the end.",
+      "properties": {
+        "profile": {
+          "$ref": "#/$defs/Act"
+        },
+        "quick": {
+          "$ref": "#/$defs/Act"
+        }
+      },
+      "required": [
+        "profile",
+        "quick"
+      ],
+      "type": "object"
+    },
+    "SectionSide": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "$ref": "#/$defs/SectionEdge"
+        }
+      ],
+      "description": "Which side a side section sits on: `true` or \"end\" the end (right) side, \"start\" the start (left) side."
     },
     "Seen": {
       "description": "What a rule or a probe measured, with no severity and no fix: only `guard::finding` makes a `Finding`.",
@@ -8262,6 +10507,44 @@
       ],
       "type": "object"
     },
+    "SeriesColour": {
+      "anyOf": [
+        {
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "$ref": "#/$defs/SeriesHue"
+        }
+      ],
+      "description": "A categorical series colour: a palette index (modulo twelve) or one of the twelve named hues."
+    },
+    "SeriesHue": {
+      "anyOf": [
+        {
+          "enum": [
+            "blue",
+            "teal",
+            "green",
+            "olive",
+            "amber",
+            "orange",
+            "red",
+            "rose",
+            "purple",
+            "indigo",
+            "brown",
+            "slate"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "string"
+        }
+      ]
+    },
     "SeriesMark": {
       "anyOf": [
         {
@@ -8292,6 +10575,34 @@
       ],
       "type": "object"
     },
+    "Settled": {
+      "description": "An acted-on block's one-line result: its mark's tone, its text, and the label of the action that opens the full block again.",
+      "properties": {
+        "reopen": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "text": {
+          "type": "string"
+        },
+        "tone": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Tone"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "type": "object"
+    },
     "Severity": {
       "description": "How a finding counts: an error fails when it is new, a warning is printed and never fails.",
       "enum": [
@@ -8317,6 +10628,126 @@
       ],
       "description": "A shown value (a row's or tile's value, a card's meta, a label's text): a string, a number, a state key's value, or a time."
     },
+    "SignatureField": {
+      "additionalProperties": true,
+      "description": "A signature drawn by finger, pen or mouse on a pad, or the signer's typed name drawn in a script face (`typed: false` turns that off): sent through the file handler as a transparent PNG with black ink, as a list of its one id.",
+      "properties": {
+        "badge": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Label"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "changed": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "checks": {
+          "items": {
+            "$ref": "#/$defs/Check"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "default": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/FieldDefault"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "divider": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "doc": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "enabled": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Expr"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "error": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "file": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/FileRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "label": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "name": {
+          "type": "string"
+        },
+        "open": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "show": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Expr"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "typed": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "was": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "type": "object"
+    },
     "Sky": {
       "anyOf": [
         {
@@ -8337,12 +10768,44 @@
       "additionalProperties": true,
       "description": "A number on a track from `min` to `max`: the label over the thumb shows it with its `unit`, and a live form sends it on let go.",
       "properties": {
+        "badge": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Label"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "changed": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
         "checks": {
           "items": {
             "$ref": "#/$defs/Check"
           },
           "type": [
             "array",
+            "null"
+          ]
+        },
+        "default": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/FieldDefault"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "divider": {
+          "type": [
+            "boolean",
             "null"
           ]
         },
@@ -9072,10 +11535,16 @@
       ]
     },
     "Submit": {
-      "description": "A form's or a sheet's submit button.",
+      "description": "A form's or a sheet's submit button; a form refuses to send with every field empty unless `empty` is true.",
       "properties": {
         "action": {
           "type": "string"
+        },
+        "empty": {
+          "type": [
+            "boolean",
+            "null"
+          ]
         },
         "label": {
           "type": "string"
@@ -9139,8 +11608,17 @@
     },
     "Table": {
       "additionalProperties": true,
-      "description": "A data table: typed columns, rows by id, sort, filter, totals, row select and export.",
+      "description": "A data table: typed columns, rows by id, sort, filter, totals, row select and export, header bands and pinned columns; `hide` drops the rows count or the columns menu; `phone` `\"grid\"` keeps the sideways-scrolling grid with its first column fixed on a phone.",
       "properties": {
+        "bands": {
+          "items": {
+            "$ref": "#/$defs/ColumnBand"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
         "calc": {
           "additionalProperties": {
             "$ref": "#/$defs/Expr"
@@ -9187,6 +11665,15 @@
             "null"
           ]
         },
+        "hide": {
+          "items": {
+            "$ref": "#/$defs/TablePart"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
         "id": {
           "type": [
             "string",
@@ -9197,6 +11684,16 @@
           "anyOf": [
             {
               "$ref": "#/$defs/Page"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "phone": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TablePhone"
             },
             {
               "type": "null"
@@ -9262,8 +11759,36 @@
       ],
       "type": "object"
     },
+    "TablePart": {
+      "anyOf": [
+        {
+          "enum": [
+            "count",
+            "columns"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "string"
+        }
+      ]
+    },
+    "TablePhone": {
+      "anyOf": [
+        {
+          "enum": [
+            "cards",
+            "grid"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "string"
+        }
+      ]
+    },
     "TableRow": {
-      "description": "One row of a table: its id, its cells by column id, what a tap on it does, whether it stays put, or heads a group.",
+      "description": "One row of a table: its id, its cells by column id, what a tap on it does, whether it stays put, heads a group (that may fold), its tint and its estimated cells' column ids.",
       "properties": {
         "cells": {
           "additionalProperties": {
@@ -9271,10 +11796,29 @@
           },
           "type": "object"
         },
+        "estimated": {
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
         "fixed": {
           "type": [
             "boolean",
             "null"
+          ]
+        },
+        "fold": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SectionFold"
+            },
+            {
+              "type": "null"
+            }
           ]
         },
         "group": {
@@ -9290,6 +11834,16 @@
           "anyOf": [
             {
               "$ref": "#/$defs/Tap"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "tone": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Tone"
             },
             {
               "type": "null"
@@ -9898,14 +12452,52 @@
     },
     "TextField": {
       "additionalProperties": true,
-      "description": "A one-line text input.",
+      "description": "A text input: one line, or with `lines` a box of several where Return adds a line. With `currency` (a code such as `THB`) it takes a number, drawn after the code and grouped as typed (`12,500.50`), and sends the raw number. A locked one (`enabled` false) holding a value draws a copy button inside its trailing edge.",
       "properties": {
+        "badge": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Label"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "changed": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
         "checks": {
           "items": {
             "$ref": "#/$defs/Check"
           },
           "type": [
             "array",
+            "null"
+          ]
+        },
+        "currency": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "default": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/FieldDefault"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "divider": {
+          "type": [
+            "boolean",
             "null"
           ]
         },
@@ -9944,6 +12536,23 @@
         "label": {
           "type": [
             "string",
+            "null"
+          ]
+        },
+        "lines": {
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "max": {
+          "format": "uint32",
+          "minimum": 0,
+          "type": [
+            "integer",
             "null"
           ]
         },
@@ -10012,12 +12621,44 @@
       "additionalProperties": true,
       "description": "A row to tick, its title, `sub` under it and an amount at its end, off while unticked; it sends the amount while ticked, else `false`.",
       "properties": {
+        "badge": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Label"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "changed": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
         "checks": {
           "items": {
             "$ref": "#/$defs/Check"
           },
           "type": [
             "array",
+            "null"
+          ]
+        },
+        "default": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/FieldDefault"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "divider": {
+          "type": [
+            "boolean",
             "null"
           ]
         },
@@ -10184,7 +12825,7 @@
       "type": "object"
     },
     "TimeBar": {
-      "description": "A bar from `start` to `end`, both ISO days and both drawn; `fixed` takes no gesture.",
+      "description": "A bar from `start` to `end`, both ISO days and both drawn; `series` colours it categorically and `fixed` takes no gesture.",
       "properties": {
         "end": {
           "type": "string"
@@ -10211,6 +12852,16 @@
           "type": [
             "integer",
             "null"
+          ]
+        },
+        "series": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/BarSeries"
+            },
+            {
+              "type": "null"
+            }
           ]
         },
         "start": {
@@ -10438,6 +13089,16 @@
             }
           ]
         },
+        "haptic": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Haptic"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "id": {
           "type": [
             "string",
@@ -10497,12 +13158,44 @@
             }
           ]
         },
+        "badge": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Label"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "changed": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
         "checks": {
           "items": {
             "$ref": "#/$defs/Check"
           },
           "type": [
             "array",
+            "null"
+          ]
+        },
+        "default": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/FieldDefault"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "divider": {
+          "type": [
+            "boolean",
             "null"
           ]
         },
@@ -10589,6 +13282,77 @@
         }
       ]
     },
+    "Tokens": {
+      "additionalProperties": true,
+      "description": "A To: bar: picked tokens with ×, then a field whose text filters `rows`, ordinary rows, in a pick list with ⌘1–⌘9; each pick or removal sends `action` with `values.tokens`, the ids left, and `values.picked` or `values.removed`, and with `filter` set the typed text is sent as `values.query`.",
+      "properties": {
+        "action": {
+          "type": "string"
+        },
+        "empty": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "filter": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "label": {
+          "type": "string"
+        },
+        "placeholder": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "query": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "rows": {
+          "items": {
+            "$ref": "#/$defs/Block"
+          },
+          "type": "array"
+        },
+        "show": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Expr"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "tokens": {
+          "items": {
+            "$ref": "#/$defs/BarToken"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "label",
+        "action",
+        "tokens",
+        "rows"
+      ],
+      "type": "object"
+    },
     "Tone": {
       "anyOf": [
         {
@@ -10650,6 +13414,16 @@
         },
         "name": {
           "type": "string"
+        },
+        "settled": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Settled"
+            },
+            {
+              "type": "null"
+            }
+          ]
         },
         "show": {
           "anyOf": [
@@ -10870,7 +13644,23 @@
             "null"
           ]
         },
+        "badge": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Label"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "capture": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "changed": {
           "type": [
             "boolean",
             "null"
@@ -10882,6 +13672,22 @@
           },
           "type": [
             "array",
+            "null"
+          ]
+        },
+        "default": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/FieldDefault"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "divider": {
+          "type": [
+            "boolean",
             "null"
           ]
         },

@@ -59,3 +59,66 @@ fn posting_sends_every_line_once_balanced_and_nothing_while_out_of_balance() {
         [("journal".into(), "post-journal".into(), lines)]
     );
 }
+
+fn quote() -> Value {
+    let mut v = fixture("lines-quotation.json");
+    v["action"] = json!("check-quote");
+    v
+}
+
+#[test]
+fn a_row_menu_sends_its_action_with_the_row_id() {
+    let mut r = run(quote());
+    r.press("More, line 1");
+    assert_eq!(
+        sent(&r.press("Split line")),
+        [("quotation".into(), "split".into(), json!({"row": "q1"}))]
+    );
+}
+
+#[test]
+fn removing_a_row_removes_its_child_and_sends_a_note_as_its_text_only() {
+    let mut r = run(quote());
+    let rows = json!({"items": [
+        {"id": "q2", "kind": "note", "values": {"note": "Delivery within two weeks of the order."}},
+    ]});
+    assert_eq!(
+        sent(&r.press("remove line 1")),
+        [("quotation".into(), "check-quote".into(), rows)]
+    );
+    assert!(!r.has("Item, line 2"));
+}
+
+#[test]
+fn the_chevron_folds_the_detail_fields_under_its_row() {
+    let mut r = run(quote());
+    assert!(r.has("Specification, line 1"));
+    assert!(!r.has("Specification, line 2"));
+    r.press("details, line 1");
+    r.pass(vec![]);
+    assert!(!r.has("Specification, line 1"));
+    r.press("details, line 1");
+    r.pass(vec![]);
+    assert!(r.has("Specification, line 1"));
+}
+
+#[test]
+fn a_warn_mark_and_a_note_row_never_hold_the_post() {
+    let mut v = balanced();
+    v["errors"] = json!([{"row": "l2", "name": "account", "tone": "warn"}]);
+    v["items"]
+        .as_array_mut()
+        .unwrap()
+        .push(json!({"id": "n", "kind": "note", "values": {"note": "paid", "debit": "5"}}));
+    let mut r = run(v);
+    let lines = json!({"lines": [
+        row("l1", "6100 Rent", "office rent", "2400", ""),
+        row("l2", "6200 Utilities", "power and water", "268.50", ""),
+        row("l3", "2100 Payables", "landlord", "", "2668.50"),
+        {"id": "n", "kind": "note", "values": {"note": "paid"}},
+    ]});
+    assert_eq!(
+        sent(&r.press("post entry")),
+        [("journal".into(), "post-journal".into(), lines)]
+    );
+}

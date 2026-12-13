@@ -1,0 +1,45 @@
+{
+  "type": "screen",
+  "id": "three",
+  "title": "Launch team",
+  "figure": {
+    "avatars": [
+      {
+        "name": "Ana"
+      },
+      {
+        "name": "Ben"
+      },
+      {
+        "name": "Chai"
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "type": "list",
+      "id": "three-rows",
+      "rows": [
+        {
+          "type": "row",
+          "id": "three-row",
+          "title": "Launch team",
+          "figure": {
+            "avatars": [
+              {
+                "name": "Ana"
+              },
+              {
+                "name": "Ben"
+              },
+              {
+                "name": "Chai"
+              }
+            ]
+          },
+          "value": "9:41"
+        }
+      ]
+    }
+  ]
+}

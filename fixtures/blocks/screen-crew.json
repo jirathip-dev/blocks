@@ -1,0 +1,106 @@
+{
+  "type": "screen",
+  "id": "crew",
+  "title": "Crew",
+  "actions": [
+    {
+      "label": "Call",
+      "icon": "phone",
+      "action": "call"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "message",
+      "id": "crew-m16",
+      "role": "agent",
+      "name": "Ana",
+      "time": "14:16",
+      "blocks": [
+        {
+          "type": "text",
+          "id": "crew-m16-text",
+          "parts": [
+            {
+              "part": "para",
+              "spans": [
+                {
+                  "text": "Van 7 is back from the depot."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "message",
+      "id": "crew-m17",
+      "role": "agent",
+      "name": "Ben",
+      "time": "14:17",
+      "blocks": [
+        {
+          "type": "text",
+          "id": "crew-m17-text",
+          "parts": [
+            {
+              "part": "para",
+              "spans": [
+                {
+                  "text": "I can take the evening run."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "message",
+      "id": "crew-m18",
+      "role": "owner",
+      "name": "Me",
+      "time": "14:18",
+      "blocks": [
+        {
+          "type": "text",
+          "id": "crew-m18-text",
+          "parts": [
+            {
+              "part": "para",
+              "spans": [
+                {
+                  "text": "Thanks both. Ben, the trailer needs its lights checked first."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "composer",
+      "id": "crew-say",
+      "action": "say",
+      "placeholder": "Message",
+      "look": "pill"
+    }
+  ],
+  "back": "Chats",
+  "focus": true,
+  "header": {
+    "look": "floating",
+    "figures": [
+      {
+        "avatar": "Ana"
+      },
+      {
+        "avatar": "Ben"
+      },
+      {
+        "avatar": "Cy"
+      }
+    ]
+  }
+}

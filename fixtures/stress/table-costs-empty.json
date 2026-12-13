@@ -1,0 +1,31 @@
+{
+  "columns": [
+    {
+      "id": "code",
+      "kind": "text",
+      "label": "Cost code"
+    },
+    {
+      "currency": "THB",
+      "id": "budget",
+      "kind": "money",
+      "label": "Budget",
+      "total": "sum"
+    },
+    {
+      "currency": "THB",
+      "id": "actual",
+      "kind": "money",
+      "label": "Actual",
+      "total": "sum"
+    }
+  ],
+  "hide": [
+    "count",
+    "columns"
+  ],
+  "id": "costs",
+  "rows": [],
+  "title": "Cost by code",
+  "type": "table"
+}

@@ -71,6 +71,55 @@ fn pull<T: Id>(list: &mut Vec<T>, id: &str) -> bool {
     true
 }
 
+#[cfg(kani)]
+mod proofs {
+    use super::*;
+
+    #[derive(Clone, Copy, PartialEq, Eq)]
+    struct Item(u8);
+
+    const KEYS: [&str; 4] = ["a", "b", "c", "d"];
+
+    impl Id for Item {
+        fn key(&self) -> Option<&str> {
+            KEYS.get(usize::from(self.0)).copied()
+        }
+    }
+
+    #[kani::proof]
+    #[kani::unwind(8)]
+    fn place_and_pull_round_trip() {
+        let a: u8 = kani::any();
+        let b: u8 = kani::any();
+        let before_idx: u8 = kani::any();
+        let after_idx: u8 = kani::any();
+        kani::assume(a < 3 && b < 3 && a != b);
+        kani::assume(before_idx <= 3 && after_idx <= 3);
+        let before = (before_idx < 3).then(|| KEYS[usize::from(before_idx)]);
+        let after = (after_idx < 3).then(|| KEYS[usize::from(after_idx)]);
+
+        let base = vec![Item(a), Item(b)];
+        let mut list = base.clone();
+        place(&mut list, Item(3), before, after);
+        assert_eq!(list.len(), 3);
+        let pos = list.iter().position(|x| *x == Item(3)).unwrap();
+        if let Some(bk) = before {
+            if let Some(bi) = base.iter().position(|x| x.key() == Some(bk)) {
+                assert_eq!(pos, bi);
+            }
+        } else if let Some(ak) = after {
+            if let Some(ai) = base.iter().position(|x| x.key() == Some(ak)) {
+                assert_eq!(pos, ai + 1);
+            }
+        } else {
+            assert_eq!(pos, 2);
+        }
+        assert!(pull(&mut list, "d"));
+        assert_eq!(list, base);
+        assert!(!pull(&mut list, "d"));
+    }
+}
+
 pub(crate) enum Spot<'a> {
     Block(&'a mut Block),
     Lane(&'a mut Lane),
@@ -79,7 +128,7 @@ pub(crate) enum Spot<'a> {
 }
 
 #[cfg(any(test, feature = "schema"))]
-pub(crate) const HOSTS: [(&str, &str); 11] = [
+pub(crate) const HOSTS: [(&str, &str); 12] = [
     ("screen", "blocks"),
     ("modal", "blocks"),
     ("sheet", "blocks"),
@@ -91,6 +140,7 @@ pub(crate) const HOSTS: [(&str, &str); 11] = [
     ("scene", "lanes"),
     ("row", "rounds"),
     ("table", "rows"),
+    ("tokens", "rows"),
 ];
 
 #[cfg(any(test, feature = "schema"))]
@@ -110,6 +160,7 @@ impl Block {
             Self::Modal(b) | Self::Sheet(b) => Some(&b.blocks),
             Self::Section(b) => Some(&b.blocks),
             Self::List(b) => Some(&b.rows),
+            Self::Tokens(b) => Some(&b.rows),
             Self::Card(b) => b.blocks.as_ref(),
             Self::Message(b) => b.blocks.as_ref(),
             Self::Tool(b) => b.blocks.as_ref(),
@@ -124,6 +175,7 @@ impl Block {
             (Self::Modal(a), Self::Modal(o)) | (Self::Sheet(a), Self::Sheet(o)) => a.blocks.clone_from(&o.blocks),
             (Self::Section(a), Self::Section(o)) => a.blocks.clone_from(&o.blocks),
             (Self::List(a), Self::List(o)) => a.rows.clone_from(&o.rows),
+            (Self::Tokens(a), Self::Tokens(o)) => a.rows.clone_from(&o.rows),
             (Self::Card(a), Self::Card(o)) => a.blocks.clone_from(&o.blocks),
             (Self::Message(a), Self::Message(o)) => a.blocks.clone_from(&o.blocks),
             (Self::Tool(a), Self::Tool(o)) => a.blocks.clone_from(&o.blocks),
@@ -147,6 +199,7 @@ impl Block {
             Self::Modal(b) | Self::Sheet(b) => Kids::Blocks(&mut b.blocks),
             Self::Section(b) => Kids::Blocks(&mut b.blocks),
             Self::List(b) => Kids::Blocks(&mut b.rows),
+            Self::Tokens(b) => Kids::Blocks(&mut b.rows),
             Self::Card(b) => Kids::Blocks(b.blocks.get_or_insert_with(Vec::new)),
             Self::Message(b) => Kids::Blocks(b.blocks.get_or_insert_with(Vec::new)),
             Self::Tool(b) => Kids::Blocks(b.blocks.get_or_insert_with(Vec::new)),
@@ -163,6 +216,7 @@ impl Block {
             Self::Modal(b) | Self::Sheet(b) => vec![&mut b.blocks],
             Self::Section(b) => vec![&mut b.blocks],
             Self::List(b) => vec![&mut b.rows],
+            Self::Tokens(b) => vec![&mut b.rows],
             Self::Card(b) => b.blocks.iter_mut().chain(b.buttons.iter_mut()).collect(),
             Self::Message(b) => b.blocks.iter_mut().collect(),
             Self::Tool(b) => b.blocks.iter_mut().collect(),

@@ -12,6 +12,7 @@ The Rust type `Run`; in TS, `run(fields: Run)` from `web/src/gen/builders.ts`.
 | `command` | `string` | required |
 | `dir` | `string` | optional |
 | `id` | `string` | optional |
+| `settled` | `Settled` | optional |
 | `sha` | `string` | required |
 | `show` | `Expr` | optional |
 | `touches` | `string` | optional |

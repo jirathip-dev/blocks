@@ -5,5 +5,6 @@ export declare function box(b: Modal, inner: HTMLElement[], o: {
     done: Done;
     store?: Kept | undefined;
     lead?: HTMLElement | undefined;
+    acts?: HTMLElement[];
 }): HTMLDialogElement;
 export declare function modal(b: Modal, c: Ctx): HTMLElement;

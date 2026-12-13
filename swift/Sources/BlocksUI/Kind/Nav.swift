@@ -33,7 +33,9 @@ internal struct NavBlock: View {
             ForEach(Array(items.enumerated()), id: \.offset) { _, item in
                 let current = item.current == true
                 HStack(spacing: Scale.pad) {
-                    if let icon = item.icon, !icon.isEmpty { Text(icon).accessibilityHidden(true) }
+                    if let symbol = item.icon.flatMap({ blocksIconSymbols[$0] }) {
+                        Image(systemName: symbol).font(.system(size: Token.s4, weight: .light)).accessibilityHidden(true)
+                    } else if let icon = item.icon, !icon.isEmpty { Text(icon).accessibilityHidden(true) }
                     link(item.label, href: item.href).underline(current)
                     if let badge = item.badge {
                         Text(badge.count > 99 ? "99+" : String(badge.count)).ui(Token.meta, .regular, look)

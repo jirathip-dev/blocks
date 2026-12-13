@@ -1,0 +1,77 @@
+{
+  "type": "row",
+  "id": "peek",
+  "title": "Design crit",
+  "figure": {
+    "avatars": [
+      {
+        "name": "Ana"
+      },
+      {
+        "name": "Ben"
+      },
+      {
+        "name": "Chai"
+      },
+      {
+        "name": "Dao"
+      },
+      {
+        "name": "Eve"
+      },
+      {
+        "name": "Fah"
+      }
+    ]
+  },
+  "value": "9:41",
+  "tap": {
+    "action": "open-crit"
+  },
+  "menu": [
+    {
+      "label": "Mark unread",
+      "action": "mark-unread-crit"
+    },
+    {
+      "label": "Pin",
+      "action": "pin-crit"
+    },
+    {
+      "label": "Rename",
+      "action": "rename-crit"
+    },
+    {
+      "label": "Hide",
+      "action": "hide-crit"
+    }
+  ],
+  "peek": [
+    {
+      "type": "message",
+      "id": "crit-1",
+      "role": "agent",
+      "name": "Ana",
+      "blocks": [
+        {
+          "type": "text",
+          "id": "crit-1-t",
+          "markdown": "Pushed the new header."
+        }
+      ]
+    },
+    {
+      "type": "message",
+      "id": "crit-2",
+      "role": "agent",
+      "name": "Ben",
+      "blocks": [
+        {
+          "type": "text",
+          "id": "crit-2-t",
+          "markdown": "Looks good on the phone."
+        }
+      ]
+    }
+  ]
+}

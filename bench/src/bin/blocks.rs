@@ -59,6 +59,7 @@ fn drawn() -> io::Result<String> {
             description: "The 200-row bench screen, drawn on the server",
             canonical: KEY,
             image: None,
+            icon: None,
             lang: "en",
         },
         look: &look,

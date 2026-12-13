@@ -97,6 +97,7 @@ extension Column {
         case .label(let l): label(l.text)
         case .number(let n): number(n)
         case .string(let s) where kind == .date: date(s, thai: thai)
+        case .string(let s) where kind == .pick: option(s)?.label ?? s
         case .string(let s): s
         case .list(let ns): ns.map(number).joined(separator: ", ")
         case .bool(let b): b ? "yes" : "no"
@@ -117,7 +118,10 @@ extension Column {
         return "\(p[2]) \(names[p[1] - 1]) \(p[0] + (be ? 543 : 0))"
     }
 
-    /// The cell a typed text or a tick gives, as the crate's `Column::parse`; nil when the column can't take it.
+    /// The option of a pick column whose value is `value`, as the crate's `Column::option`.
+    public func option(_ value: String) -> PickOption? { options?.first { $0.value == value } }
+
+    /// The cell a typed text, a tick or a pick gives, as the crate's `Column::parse`; nil when the column can't take it.
     public func parse(_ text: String) -> Cell? {
         switch kind {
         case .number, .money:
@@ -131,19 +135,51 @@ extension Column {
         case .check:
             let t = text.trimmingCharacters(in: .whitespaces)
             return t == "true" ? .bool(true) : t == "false" ? .bool(false) : nil
+        case .pick: return option(text.trimmingCharacters(in: .whitespaces)).map { .string($0.value) }
         default: return nil
         }
     }
 }
 
+extension TableRow {
+    /// Whether the row is a group row folded shut: only it is drawn, not its items.
+    public var shut: Bool { group == true && fold?.open == false }
+}
+
 extension Table {
     private func row(_ id: String) -> TableRow? { rows.first { $0.id == id } }
     private func head(_ id: String) -> Bool { row(id)?.group == true }
+
+    private func folded(_ from: [String], _ g: String) -> (seen: [String], hid: [String: [String]]) {
+        var seen: [String] = []
+        var hid: [String: [String]] = [:]
+        var under: String?
+        for id in from {
+            if head(id) {
+                under = row(id).map(\.shut) == true ? id : nil
+                seen.append(id)
+            } else if let u = under, id != g {
+                hid[u, default: []].append(id)
+            } else {
+                seen.append(id)
+            }
+        }
+        return (seen, hid)
+    }
+
+    private func unfolded(_ out: [String]?, _ hid: [String: [String]]) -> [String]? {
+        out?.flatMap { [$0] + (hid[$0] ?? []) }
+    }
+
+    private func dragged(_ from: [String], _ g: String, _ n: Int) -> [String]? {
+        let (seen, hid) = folded(from, g)
+        return unfolded(rowsTo(seen, g, n), hid)
+    }
     private func column(_ id: String) -> Column? { columns.first { $0.id == id } }
 
-    /// Whether a column's cells are set through `edit`: `edit`, not worked out by `calc`, and a kind a text or a tick can give.
+    /// Whether a column's cells are set through `edit`: `edit`, not worked out by `calc`, and a kind a text, a tick or a pick can give.
     public func editable(_ c: Column) -> Bool {
-        c.edit == true && calc?[c.id] == nil && [.text, .number, .money, .date, .check].contains(c.kind)
+        c.edit == true && calc?[c.id] == nil && [.text, .number, .money, .date, .check, .pick].contains(c.kind)
     }
 
     /// A row's name: its first column's cell as drawn, else its id.
@@ -254,7 +290,7 @@ extension Table: Rules {
         switch grab {
         case .row(let id): reorder != nil && free(id) != nil ? .reorder : nil
         case .cell(let r, let c):
-            edit != nil && free(r).map { $0.group != true } == true && column(c).map(editable) == true ? .edit : nil
+            edit != nil && free(r) != nil && column(c).map(editable) == true ? .edit : nil
         }
     }
 
@@ -268,7 +304,7 @@ extension Table: Rules {
 
     public func candidate(_ grab: GridGrab, _ reach: GridReach) -> GridChange? {
         switch (grab, start(grab), reach) {
-        case (.row(let id), .order(let o)?, .rows(let n)): rowsTo(o, id, n).map(GridChange.order)
+        case (.row(let id), .order(let o)?, .rows(let n)): dragged(o, id, n).map(GridChange.order)
         case (.cell(let r, let c), .cell?, .text(let t)):
             column(c)?.parse(t).map { .cell(CellEdit(row: r, column: c, value: $0)) }
         default: nil
@@ -277,7 +313,8 @@ extension Table: Rules {
 
     public func nudge(_ grab: GridGrab, from: GridChange, by: Nudge) -> GridChange? {
         guard word(grab) != nil, case .row(let id) = grab, case .order(let o) = from else { return nil }
-        return nudged(o, id, by).map(GridChange.order)
+        let (seen, hid) = folded(o, id)
+        return unfolded(nudged(seen, id, by), hid).map(GridChange.order)
     }
 
     public func steps(_ grab: GridGrab) -> [(String, Nudge)] {

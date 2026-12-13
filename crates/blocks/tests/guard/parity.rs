@@ -26,7 +26,7 @@ const RENDERERS: &[Renderer] = &[
     Renderer {
         name: "react",
         draws: "web/react/src/kinds",
-        reads: &["web/react/src", "web/src/core"],
+        reads: &["web/react/src", "web/src/core", "web/src/modal.ts"],
         shell: &[],
         aliases: &[],
         renamed: &[],

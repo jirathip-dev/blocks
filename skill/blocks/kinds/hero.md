@@ -33,7 +33,8 @@ The Rust type `Hero`; in TS, `hero(fields: Hero)` from `web/src/gen/builders.ts`
   "actions": [
     {
       "label": "Start",
-      "action": "start"
+      "action": "start",
+      "haptic": "light"
     }
   ]
 }

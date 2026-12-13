@@ -3,6 +3,8 @@ import type { Gesture, Mark, MarkKind, Media } from "../../gen/types.ts";
 import { gestured, held, zoomed } from "../../gesture.ts";
 import type { Ctx } from "../ctx.ts";
 import { btn, el, h } from "../dom.ts";
+import { openable } from "../../full.ts";
+import { loupe } from "../../loupe.ts";
 
 const NS = "http://www.w3.org/2000/svg";
 const TONES = ["ok", "warn", "bad", "info", "accent", "ink"];
@@ -40,6 +42,7 @@ function label(m: Drawn): HTMLElement | null {
   if (m.kind !== "pin" && m.kind !== "text") return null;
   const l = el("span", `mkla${tone(m)}`);
   l.setAttribute("aria-hidden", "true");
+  if (m.id) l.dataset["mark"] = m.id;
   Object.assign(l.style, { left: pc(m.at[0]), top: pc(m.at[1]) });
   if (m.kind === "pin") l.append(el("i", "mkpd"), ...(m.text ? [h("span", "mkn", m.text)] : []));
   else l.append(h("span", "mkt", m.text ?? ""));
@@ -105,7 +108,7 @@ const isChange = (v: unknown): v is MarkChange => typeof v === "object" && v !==
 
 /// A picture whose marks take gestures: the tools over it, a focus stop per mark, grips on the picked one.
 export function media(b: Media, c: Ctx): HTMLElement {
-  if (b.video || b.id == null || !(b.draw ?? b.move ?? b.stretch ?? b.remove)) return figure(b);
+  if (b.video || b.id == null || !(b.draw ?? b.move ?? b.stretch ?? b.remove)) return b.video || b.tools?.length || b.draw ? figure(b) : openable(figure(b), b);
   const f = el("figure", "media mkm");
   const v = c.view?.get(b.id) ?? {};
   c.view?.set(b.id, v);
@@ -154,13 +157,13 @@ function marked(b: Media, c: Ctx, v: Record<string, unknown>, again: Again): HTM
     const g: MarkGrab | undefined = [{ body: m.id }, { end: m.id }, { remove: m.id }].find((x) => rules.word(b, x));
     const h0 = g ? held(c, { block: b, rules, grab: g, item: m.id }) : undefined;
     const p = painted(art, top, b, merged(m, isChange(h0) ? h0 : null), isChange(h0) ? " sent" : "");
-    if (!m.fixed) stops(b, c, { m, p, sel: m.id === sel?.id, top, reach, faint: faint(), again, v });
+    if (!m.fixed) stops(b, c, { m, p, sel: m.id === sel?.id, w, z, top, reach, faint: faint(), again, v });
   }
   if (isChange(out) && out.kind) painted(art, top, b, { id: "", kind: out.kind, at: out.at ?? [], to: out.to ?? null, text: out.text ?? null }, " sent");
   const parts: HTMLElement[] = [];
   const tools = b.draw && b.tools?.length ? bar(b, c, { tool, groups, into, sel, v, redraw, reach, draft, pen }) : null;
   if (tools) parts.push(tools);
-  if (b.draw && tool) surface(b, c, { z, tool, pen: pen(tool), reach, show: draft, v, redraw });
+  if (b.draw && tool) surface(b, c, { w, z, tool, pen: pen(tool), reach, show: draft, v, redraw });
   if (b.draw && tool === "text" && Array.isArray(v["typing"])) typing(b, c, { top, at: v["typing"], pen: pen("text"), v, redraw });
   if (tool === "pin" && b.tools?.length === 1) tools?.querySelector(".mkr")?.append(...zoom(w, z, v));
   parts.push(w);
@@ -173,6 +176,8 @@ type Stop = {
   m: Mark;
   p: ReturnType<typeof painted>;
   sel: boolean;
+  w: HTMLElement;
+  z: HTMLElement;
   top: HTMLElement;
   reach: Reach;
   faint: Painter;
@@ -193,7 +198,10 @@ function stops(b: Media, c: Ctx, o: Stop) {
     over(stop, merged(o.m, d));
   };
   mirror(stop, o.p.g);
-  if (b.move) gestured(stop, c, { block: b, gesture: b.move, rules, grab: { body: o.m.id }, item: o.m.id, reach: o.reach, show: follow });
+  if (b.move) {
+    gestured(stop, c, { block: b, gesture: b.move, rules, grab: { body: o.m.id }, item: o.m.id, reach: o.reach, show: follow });
+    if (o.m.kind === "pin") loupe(stop, o.w, o.z, { at: [o.m.at[0] ?? 0, o.m.at[1] ?? 0], skip: o.m.id });
+  }
   const pick = () => {
     if (stop.dataset["phase"] && stop.dataset["phase"] !== "idle") return;
     o.v["sel"] = o.sel ? undefined : o.m.id;
@@ -290,6 +298,7 @@ function bar(b: Media, c: Ctx, o: Bar): HTMLElement {
 }
 
 type Surface = {
+  w: HTMLElement;
   z: HTMLElement;
   tool: MarkKind;
   pen: { tool: MarkKind; group?: string; at?: Spot };
@@ -305,6 +314,7 @@ function surface(b: Media, c: Ctx, o: Surface) {
   o.z.querySelector(".mko")?.before(s);
   const show = (d: MarkChange | null) => o.show({ id: "", kind: o.tool, at: [] }, d);
   const run = gestured(s, c, { block: b, gesture: b.draw, rules, grab: { draw: o.pen }, item: "draw", reach: o.reach, show });
+  if (o.tool === "pin") loupe(s, o.w, o.z);
   s.addEventListener("click", (e) => {
     if ((s.dataset["phase"] ?? "idle") !== "idle") return;
     const { to } = o.reach(0, 0, e.clientX, e.clientY);

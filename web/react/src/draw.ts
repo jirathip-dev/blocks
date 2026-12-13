@@ -1,7 +1,12 @@
-import type { ReactNode } from "react";
+import { createElement, type MouseEvent, type ReactNode, useEffect } from "react";
 import { type Act, actionOf, type Figure, figured, type Label, linkable, type Tap, toneGlyph, value } from "../../src/core/index.ts";
+import { fill, hueClass } from "../../src/core/chip.ts";
 import type { Ctx } from "./act.ts";
 import { type Attrs, h } from "./h.ts";
+import { peeked } from "./menu.ts";
+import { hue, initial } from "../../src/core/kind/message.ts";
+import { arrival, arriving, said, stack } from "../../src/core/stack.ts";
+import type { Chip, Person } from "../../src/gen/types.ts";
 
 /// A kind's view props: its block and the hooks for its root.
 export type V<T> = { b: T; hooks: Attrs };
@@ -16,17 +21,18 @@ export const out = (url: string) => ({ href: url, target: "_blank", rel: "noopen
 /// What makes a non-button element pressable, by click or Enter.
 export const press = (go: () => void) => ({ role: "button", tabIndex: 0, onClick: go, onKeyDown: (e: { key: string }) => e.key === "Enter" && go() });
 
-/// A button as the HTML renderer's `btn` draws one: a link when it has a url, its label in a span; `off` disables a button.
-export const btn = (label: unknown, cls: string, url: string | undefined, action: unknown, attrs: Attrs, off = false, part = "") => {
-  const own = { "data-action": typeof action === "string" && action ? action : undefined, ...attrs };
+/// A button as the HTML renderer's `btn` draws one: a link when it has a url, its label in a span, then its `hint` tip; `off` disables a button.
+export const btn = (label: unknown, cls: string, url: string | undefined, action: unknown, attrs: Attrs, off = false, part = "as-button-label", hint?: string | null) => {
+  const own = { "data-action": typeof action === "string" && action ? action : undefined, "aria-description": hint || undefined, ...attrs };
   const span = h("span", part, null, String(label ?? ""));
-  return url ? h("a", `btn ${cls}`, { ...own, ...out(url) }, span) : h("button", cls, { type: "button", ...own, disabled: off || undefined }, span);
+  const tip = hint ? h("small", "b-hint", { "aria-hidden": "true" }, hint) : null;
+  return url ? h("a", `btn ${cls}`, { ...own, ...out(url) }, span, tip) : h("button", cls, { type: "button", ...own, disabled: off || undefined }, span, tip);
 };
 
 /// An act's button, marked with the action its `enabled` turns off and off while it does.
-export const act = (a: Act, cls: string, cx: Ctx, url: string | undefined, go: (() => void) | undefined, part = "") => {
+export const act = (a: Act, cls: string, cx: Ctx, url: string | undefined, go: (() => void) | undefined) => {
   const k = actionOf(a);
-  return btn(a.label, cls, url, sends(a.tap, a.action), { "data-act": k || undefined, onClick: go }, k !== undefined && cx.v.acts.has(k), part);
+  return btn(a.label, cls, url, sends(a.tap, a.action), { "data-act": k || undefined, onClick: go }, k !== undefined && cx.v.acts.has(k));
 };
 
 const rec = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null;
@@ -37,11 +43,54 @@ export function ticked(v: unknown, cx: Ctx): ReactNode {
   return rec(v) && ("since" in v || "until" in v) ? h("span", "", { "data-tick": JSON.stringify(v) }, value(v)) : value(v);
 }
 
-/// A row's or card's badge: its tone's glyph, hidden from a screen reader, then its text.
-export function badge(cls: string, l: Label, cx: Ctx): ReactNode {
-  const g = toneGlyph.get(l.tone ?? "");
-  return h("span", `tag ${cls} ${l.tone ?? ""}`, null, g ? h("i", "tgg", { "aria-hidden": "true" }, g) : null, ticked(l.text, cx));
+/// A row's or card's badge: its glyph (explicit or its tone's), hidden from a screen reader, then its text; with a preview, a button that opens it anchored beside it.
+export function badge(cls: string, l: Label, cx: Ctx, attrs: Attrs = {}): ReactNode {
+  const marked = (m: Label) => {
+    const g = m.glyph || toneGlyph.get(m.tone ?? "");
+    return [g ? h("i", "tgg", { key: "g", "aria-hidden": "true" }, g) : null, ticked(m.text, cx)];
+  };
+  const all = ["tag", cls, l.tone ?? "", l.mono ? "mono" : ""].filter(Boolean).join(" ");
+  return peeked(all, l, marked, attrs) ?? h("span", all, attrs, ...marked(l));
 }
+
+const stop = (e: MouseEvent) => e.stopPropagation();
+
+function chip(cls: string, b: Chip, cx: Ctx): ReactNode {
+  const f = fill(b.color);
+  const hued = [cls, hueClass(f)].filter(Boolean).join(" ");
+  const style = f ? { "--hue": f.hue } : undefined;
+  const tap = b.tap;
+  if (!tap) return badge(hued, b, cx, { style });
+  const g = b.glyph || toneGlyph.get(b.tone ?? "");
+  const kids = [g ? h("i", "tgg", { "aria-hidden": "true" }, g) : null, ticked(b.text, cx)];
+  const all = ["tag", hued, b.tone ?? "", b.mono ? "mono" : "", "tgp"].filter(Boolean).join(" ");
+  const url = urlOf(tap);
+  if (url) return h("a", all, { ...out(url), style, onClick: stop }, ...kids);
+  const go = (e: MouseEvent) => (e.stopPropagation(), cx.tap(tap));
+  return h("button", all, { type: "button", "data-action": sends(tap), style, onClick: go }, ...kids);
+}
+
+/// A wrapping line of chips in `tag`: each a badge filled with its valid `color`, its text kept readable, and a button or link of its own when it has a `tap`.
+export const chips = (tag: "div" | "span", wrap: string, cls: string, items: Chip[] | null | undefined, cx: Ctx): ReactNode =>
+  items?.length ? h(tag, wrap, null, ...items.map((b) => chip(cls, b, cx))) : null;
+
+/// Whether the avatar under `at` arrives on this draw, counted once React commits it so a repeated render draws the same.
+export function useArrival(at: string, on: boolean): "playing" | "done" | undefined {
+  useEffect(() => {
+    arrival(at, on);
+  }, [at, on]);
+  return arriving(at, on) ?? undefined;
+}
+
+function Face({ p, at }: { p: Person; at: string }) {
+  return h("span", "b-avatar", { "aria-hidden": "true", style: { "--who": `var(--cat-${hue(p.name)})` }, "data-arriving": useArrival(at, !!p.arriving) }, p.image != null && linkable(p.image) ? h("img", "", { src: p.image, alt: "" }) : initial(p.name));
+}
+
+/// A figure's avatars as one stack named for all of them, as the HTML renderer draws it; each face keyed under `key` for its arrival.
+export const avatars = (f: Figure, key: string, th: boolean, cls = "") => {
+  const { faces, more } = stack(f);
+  return h("span", `b-stack${cls}`, { role: "img", "aria-label": said(f, th) }, ...faces.map((p) => createElement(Face, { key: p.name, p, at: `${key}:${p.name}` })), more == null ? null : h("span", "b-avatar more", { "aria-hidden": "true" }, `+${more}`));
+};
 
 /// A figure as the plain theme draws it: the state's glyph, named by its word.
 export const figure = (f: Figure, cls: string) => {

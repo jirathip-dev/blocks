@@ -18,6 +18,7 @@ pub(super) fn view(w: &mut W<'_>, x: &Value, attrs: &[(&str, &str)]) {
     let nums = [lo, hi, now, f.step.as_ref().map_or(1.0, crate::Num::get)].map(SliderField::number);
     let [min, max, value, step] = &nums;
     let mut attrs = attrs.to_vec();
+    attrs.retain(|a| a.0 != "aria-label");
     attrs.extend([
         ("type", "range"),
         ("min", min.as_str()),

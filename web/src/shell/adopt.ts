@@ -1,9 +1,11 @@
 import type { Answer, Block, Op } from "../gen/types.ts";
 import { behave } from "../behave.ts";
+import { find } from "../core/eval.ts";
+import { render } from "../render/block.ts";
 import { apply } from "../core/apply.ts";
 import { type Blk, blks, isBlk } from "../core/tree.ts";
 import { linkable } from "../render/act.ts";
-import { obj, type Post, posted, type Store } from "../render/ctx.ts";
+import { type Ctx, obj, type Post, posted, type Store } from "../render/ctx.ts";
 import { type Drawn, stream } from "../stream.ts";
 import { plain, type Theme } from "../theme.ts";
 import { type AppBlocks, host } from "./host.ts";
@@ -11,7 +13,12 @@ import { looks, type Worn, wearer } from "./look.ts";
 import { sheet } from "./sheet.ts";
 import { local } from "./store.ts";
 import { decode } from "../core/code.ts";
+import { haptic } from "../core/haptic.ts";
+import { peek } from "../menu.ts";
+import { fold } from "../fold.ts";
+import { words } from "../gen/words.ts";
 import { toasts } from "../toasts.ts";
+import { land } from "../opened.ts";
 
 const drawn = (b: Blk): [string, string][] =>
   [...(typeof b["id"] === "string" ? [[b["id"], String(b["type"])] satisfies [string, string]] : []), ...["blocks", "rows", "buttons"].flatMap((k) => (Array.isArray(b[k]) ? b[k].filter(isBlk).flatMap(drawn) : []))];
@@ -32,6 +39,13 @@ const held = (data: HTMLElement, screen: Block): Drawn | undefined => {
   const { epoch, rev } = data.dataset;
   return epoch !== undefined && /^\d+$/.test(rev ?? "") ? { epoch, rev: Number(rev), screen } : undefined;
 };
+
+const live = (root: HTMLElement, model: Block, c: Ctx) =>
+  root.querySelectorAll<HTMLElement>(":is([data-block=keyrow], [data-block=tokens], [data-block=message]:is(.grp, .dv, :has(> .rxr, > .mma, > .mmo)))[data-id]").forEach((e) => {
+    const b = find(obj(model), e.dataset["id"] ?? "");
+    const d = b && render(b, c);
+    if (d) e.replaceWith(d);
+  });
 
 type Wearer = ReturnType<typeof wearer>;
 
@@ -58,6 +72,53 @@ function worn(sheet: unknown, store: Store, wear: (name: string | null, keep?: S
   return true;
 }
 
+function landed(j: Answer, take: (ops: Op[]) => void) {
+  haptic(j.toast?.haptic);
+  if (j.ops?.length) take(j.ops);
+  if (j.open && linkable(j.open)) location.assign(j.open);
+}
+
+function rows(root: HTMLElement) {
+  if (typeof ResizeObserver !== "function") return;
+  for (const s of root.querySelectorAll<HTMLElement>(".rbs")) {
+    const r = s.parentElement;
+    if (r instanceof HTMLElement && r.classList.contains("row")) new ResizeObserver(() => fold(r)).observe(r);
+  }
+}
+
+function fields(root: HTMLElement, th: 0 | 1) {
+  const say = (k: string) => words[k]?.[th] ?? "";
+  for (const box of root.querySelectorAll<HTMLElement>(".fed")) {
+    const t = box.querySelector<HTMLInputElement>("input");
+    for (const b of box.querySelectorAll<HTMLButtonElement>("button.fet")) {
+      const label = b.firstElementChild ?? b;
+      if (t && b.hasAttribute("aria-pressed")) {
+        b.onclick = () => {
+          const shown = t.type === "password";
+          t.type = shown ? "text" : "password";
+          b.setAttribute("aria-pressed", String(shown));
+          label.textContent = say(shown ? "conceal" : "reveal");
+        };
+      } else if (b.dataset["copy"] !== undefined) {
+        b.onclick = (e) => {
+          e.stopPropagation();
+          const text = t?.value ?? t?.getAttribute("value") ?? b.dataset["copy"] ?? "";
+          void navigator.clipboard?.writeText(text).then(() => {
+            label.textContent = say("copied");
+            setTimeout(() => (label.textContent = say("copy")), 1500);
+          });
+        };
+      }
+    }
+  }
+}
+
+function wire(root: HTMLElement, model: Block) {
+  for (const b of root.querySelectorAll<HTMLElement>(".pvo")) if (b.nextElementSibling instanceof HTMLElement) peek(b, b.nextElementSibling);
+  rows(root);
+  fields(root, obj(obj(model)["locale"])["lang"] === "th" ? 1 : 0);
+}
+
 /// Takes over a page `site` wrote without redrawing it: its forms post in place and the stream patches it; false: it stays static.
 export function adopt(o: { theme?: Theme; store?: Store; blocks?: AppBlocks } = {}): boolean {
   const data = document.getElementById("blocks-screen");
@@ -65,7 +126,9 @@ export function adopt(o: { theme?: Theme; store?: Store; blocks?: AppBlocks } = 
   if (!data || !root) return false;
   let model: Block = JSON.parse(data.textContent ?? "null");
   if (!fits(model, root)) return false;
+  land(root);
   const screen = String(obj(model)["id"] ?? "");
+  wire(root, model);
   const theme = o.theme ?? plain;
   const store = o.store ?? local();
   const schemes: Record<string, Worn> = JSON.parse(data.dataset["looks"] || "{}");
@@ -87,15 +150,13 @@ export function adopt(o: { theme?: Theme; store?: Store; blocks?: AppBlocks } = 
   };
   document.addEventListener("click", (e) => {
     const s = e.target instanceof Element ? e.target.closest<HTMLElement>("[data-sheet],[data-copy]") : null;
-    if (s) tap({ sheet: s.dataset["sheet"], copy: s.dataset["copy"] });
+    if (s && !s.classList.contains("fet")) tap({ sheet: s.dataset["sheet"], copy: s.dataset["copy"] });
   });
   const act = async (a: Post): Promise<boolean> => {
     if (isBlk(a.confirm) && !confirm(String(a.confirm["title"] ?? ""))) return false;
-    const body = posted(screen, a);
-    const r = await fetch(data.dataset["action"] ?? "", { method: "POST", headers: { "content-type": "application/json" }, body }).catch(() => undefined);
-    const j: Answer = (await r?.json().catch(() => undefined)) ?? {};
-    if (j.ops?.length) take(j.ops);
-    if (j.open && linkable(j.open)) location.assign(j.open);
+    haptic(a.haptic);
+    const r = await fetch(data.dataset["action"] ?? "", { method: "POST", headers: { "content-type": "application/json" }, body: posted(screen, a) }).catch(() => undefined);
+    landed((await r?.json().catch(() => undefined)) ?? {}, take);
     return !!r?.ok;
   };
   const tap = (t: unknown) => {
@@ -113,6 +174,7 @@ export function adopt(o: { theme?: Theme; store?: Store; blocks?: AppBlocks } = 
     } else if (!worn(x["sheet"], store, wear) && typeof x["copy"] === "string") void navigator.clipboard?.writeText(x["copy"]);
   };
   const page = host({ theme, store, apps: o.blocks }, { screen: () => screen, act, tap });
+  live(root, model, page.ctx());
   const p = page.patch(root, () => model);
   behave(root, () => model);
   const take = (ops: Op[]) => {

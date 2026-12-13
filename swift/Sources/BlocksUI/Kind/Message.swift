@@ -4,25 +4,63 @@ import SwiftUI
 internal struct MessageBlock: View {
     @Environment(\.look) private var look
     @Environment(\.continues) private var continues
+    @Environment(\.appBlocks) private var appBlocks
     internal let block: Blocks.Message
 
+    @Environment(\.arrived) private var arrived
+    @Environment(\.screenID) private var screen
+    @Environment(\.litMessage) private var lit
+
+    @State private var picking = false
+    @State private var pending: Source?
+    private let fire = Fire()
+
     internal var body: some View {
-        if block.role == .system { system } else { spoken }
+        Group {
+            if block.role == .system {
+                if let activity = block.activity { Shimmer(activity: activity) } else { Divided(block: block) }
+            } else if block.look == .group {
+                menued(Grouped(block: block) { bubble } chips: { reactions })
+            } else {
+                menued(spoken)
+            }
+        }
+        .background(lit != nil && lit == block.id ? look.palette.edge : .clear)
+        .modifier(Arrives(fresh: block.id.map(arrived.contains) ?? false))
+        .id(block.id)
     }
 
-    private var system: some View {
-        let edge = Rectangle().fill(look.palette.line).frame(height: 1)
-        return VStack(alignment: .leading, spacing: Scale.pad) {
-            HStack(alignment: .firstTextBaseline, spacing: Scale.gap) {
-                Text(block.name).ui(Scale.meta, .bold, look).lineLimit(1)
-                if let time = block.time, !time.isEmpty { Text(time).ui(Scale.meta, .regular, look).fixedSize() }
-            }
-            BlockStack(blocks: block.blocks ?? [], spacing: Scale.pad)
+    @ViewBuilder private var reactions: some View {
+        if block.react != nil || !(block.reactions ?? []).isEmpty { Reactions(picking: $picking, block: block) }
+    }
+
+    private var bubble: some View {
+        VStack(alignment: .leading, spacing: Scale.gap) {
+            BlockStack(blocks: block.blocks ?? [])
             files
+            if let activity = block.activity { Doing(name: block.name, activity: activity) }
         }
-        .foregroundStyle(look.palette.mute).padding(.vertical, Token.s2)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .overlay(alignment: .top) { edge }.overlay(alignment: .bottom) { edge }
+    }
+
+    @ViewBuilder private func menued(_ content: some View) -> some View {
+        let menu = block.menu ?? []
+        let react = block.react != nil
+        if menu.isEmpty, !react {
+            content
+        } else {
+            content
+                #if !os(watchOS)
+                    .contextMenu {
+                        if react { Button("Add reaction…") { picking = true } }
+                        MenuItems(acts: menu) { item in
+                            let source = Source(item)
+                            if source.confirm == nil { fire(source) } else { pending = source }
+                        }
+                    }
+                #endif
+                .accessibilityActions { if react { Button("Add reaction") { picking = true } } }
+                .modifier(Confirming(pending: $pending) { fire($0) })
+        }
     }
 
     private var spoken: some View {
@@ -36,8 +74,15 @@ internal struct MessageBlock: View {
                         if owner { Rectangle().fill(look.palette.foreground).frame(width: Scale.mark) }
                     }
                 files
+                if let activity = block.activity {
+                    Doing(name: block.name, activity: activity).transition(.opacity)
+                }
+                reactions
             }
             .frame(maxWidth: .infinity, alignment: .leading)
+            .animation(
+                look.motion == 0 ? nil : eased(look.easing, (look.tiles ?? .default).enter * look.motion),
+                value: block.activity == nil)
         }
     }
 
@@ -54,9 +99,27 @@ internal struct MessageBlock: View {
     }
 
     @ViewBuilder private func avatar(_ owner: Bool) -> some View {
+        if look.terminal, block.avatar == nil, appBlocks?.avatar == nil {
+            FaceGlyph(mask: Mask.of(nil, seed: block.name), state: "idle").accessibilityHidden(true)
+        } else {
+            drawn(owner)
+        }
+    }
+
+    private func drawn(_ owner: Bool) -> some View {
         let palette = look.palette
+        let key = "\(screen ?? ""):\(block.id ?? ""):\(block.name)"
+        return ArrivingSlot(key: key, name: block.name, arriving: block.arriving == true, size: Scale.avatar) {
+            face(owner, palette)
+        }
+        .accessibilityHidden(true)
+    }
+
+    private func face(_ owner: Bool, _ palette: Palette) -> some View {
         Group {
-            if let src = block.avatar {
+            if let draw = appBlocks?.avatar, let json = try? JSONValue(block) {
+                draw(json)
+            } else if let src = block.avatar {
                 Picture(src: src, alt: nil)
             } else {
                 Text(block.name.first.map { String($0).uppercased() } ?? "").ui(Scale.cell, .bold, look)
@@ -92,6 +155,46 @@ internal struct MessageBlock: View {
     }
 }
 
+private struct Doing: View {
+    @Environment(\.look) private var look
+    @Environment(\.accessibilityReduceMotion) private var reduce
+    fileprivate let name: String
+    fileprivate let activity: Activity
+
+    fileprivate var body: some View {
+        let tiles = look.tiles ?? .default
+        let since = activity.since.date
+        HStack(alignment: .firstTextBaseline, spacing: Scale.pad) {
+            ZStack(alignment: .leading) {
+                Text(activity.phrase).ui(Scale.cell, .regular, look).lineLimit(1).truncationMode(.tail)
+                    .help(activity.phrase).id(activity.phrase)
+                    .transition(
+                        reduce
+                            ? .opacity
+                            : .asymmetric(
+                                insertion: .offset(y: tiles.rise).combined(with: .opacity),
+                                removal: .offset(y: -tiles.rise).combined(with: .opacity)))
+            }
+            .clipped()
+            Clocked(every: 1) { now in
+                let seconds = Int(max(0, now.timeIntervalSince(since ?? now)))
+                if seconds >= 10 {
+                    Text("· \(clock(seconds))").ui(Scale.meta, .regular, look).monospacedDigit().fixedSize()
+                }
+            }
+            .accessibilityHidden(true)
+        }
+        .foregroundStyle(look.palette.mute)
+        .animation(look.motion == 0 ? nil : eased(look.easing, tiles.enter * look.motion), value: activity.phrase)
+        .task(id: activity.phrase) {
+            guard (try? await Task.sleep(for: .seconds(Scale.settled))) != nil else { return }
+            var said = AttributedString("\(name): \(activity.phrase)")
+            said.accessibilitySpeechAnnouncementPriority = .low
+            AccessibilityNotification.Announcement(said).post()
+        }
+    }
+}
+
 private struct Attached<Label: View>: View {
     fileprivate let file: Attachment
     @ViewBuilder fileprivate let label: Label
@@ -118,4 +221,98 @@ private struct FileLine: View {
         .padding(.horizontal, Token.s2).frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
         .overlay(Rectangle().strokeBorder(look.palette.edge, lineWidth: 1))
     }
+}
+
+/// Which messages came after the screen first drew: those past the last one already seen, so neither the first draw nor a scroll-back load moves.
+internal final class Arrivals {
+    private var said: [String]?
+    private var screen: String?
+    private(set) var fresh: Set<String> = []
+
+    internal func saw(_ ids: [String], in screen: String? = nil) -> Set<String> {
+        if screen != self.screen { (said, fresh, self.screen) = (nil, [], screen) }
+        if let said {
+            let known = Set(said)
+            let last = ids.lastIndex(where: known.contains).map { $0 + 1 } ?? 0
+            fresh.formUnion(ids[last...].filter { !known.contains($0) })
+        }
+        fresh.formIntersection(ids)
+        said = ids
+        return fresh
+    }
+
+    internal static func messages(_ v: JSONValue) -> [String] {
+        switch v {
+        case .object(let o):
+            let own = o["type"] == .string("message") ? o["id"]?.string : nil
+            return (own.map { [$0] } ?? []) + o.keys.sorted().flatMap { messages(o[$0] ?? .null) }
+        case .array(let a): return a.flatMap(messages)
+        default: return []
+        }
+    }
+}
+
+/// How a new message comes in: a fade, and a rise from below unless motion is reduced.
+internal struct MessageMotion {
+    internal let still: Bool
+    internal let rise: CGFloat
+    internal func offset(shown: Bool) -> CGFloat { shown || still ? 0 : rise }
+    internal func opacity(shown: Bool) -> Double { shown ? 1 : 0 }
+}
+
+private struct Arrives: ViewModifier {
+    @Environment(\.look) private var look
+    @Environment(\.accessibilityReduceMotion) private var reduce
+    @State private var shown = false
+    let fresh: Bool
+
+    func body(content: Content) -> some View {
+        let tiles = look.tiles ?? .default
+        let motion = MessageMotion(still: reduce || look.still, rise: tiles.rise)
+        let seen = shown || !fresh || look.motion == 0
+        content.opacity(motion.opacity(shown: seen)).offset(y: motion.offset(shown: seen))
+            .onAppear {
+                guard fresh, !shown else { return }
+                withAnimation(eased(look.easing, tiles.enter * look.motion)) { shown = true }
+            }
+    }
+}
+
+/// A screen's messages: which arrived after it first drew, for each message's `Arrives`.
+internal struct MessagesArrive: ViewModifier {
+    @State private var arrivals = Arrivals()
+    let screen: Screen
+
+    func body(content: Content) -> some View {
+        let json = (try? JSONValue(screen)) ?? .null
+        content.environment(\.arrived, arrivals.saw(Arrivals.messages(json), in: screen.id))
+    }
+}
+
+/// A screen's `at`: scrolled a quarter of the view down on first draw, then lit for 2 s and faded, or turned off at once under Reduce Motion.
+internal struct OpensAt: ViewModifier {
+    private static let held: Double = 2
+    private static let quarter: CGFloat = 0.25
+    @Environment(\.look) private var look
+    @Environment(\.accessibilityReduceMotion) private var reduce
+    @State private var lit = true
+    let at: String?
+
+    func body(content: Content) -> some View {
+        ScrollViewReader { proxy in
+            content.environment(\.litMessage, lit ? at : nil)
+                .onAppear { if let at { proxy.scrollTo(at, anchor: UnitPoint(x: 0, y: Self.quarter)) } }
+                .task {
+                    guard at != nil else { return }
+                    try? await Task.sleep(for: .seconds(Self.held))
+                    let fade = reduce || look.motion == 0 ? nil : eased(look.easing, (look.tiles ?? .default).enter * look.motion)
+                    withAnimation(fade) { lit = false }
+                }
+        }
+    }
+}
+
+extension EnvironmentValues {
+    @Entry internal var arrived: Set<String> = []
+    @Entry internal var litMessage: String?
 }

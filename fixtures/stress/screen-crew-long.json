@@ -1,0 +1,106 @@
+{
+  "actions": [
+    {
+      "action": "call",
+      "icon": "phone",
+      "label": "Call"
+    }
+  ],
+  "back": "Chats",
+  "blocks": [
+    {
+      "blocks": [
+        {
+          "id": "crew-m16-text",
+          "parts": [
+            {
+              "part": "para",
+              "spans": [
+                {
+                  "text": "Van 7 is back from the depot."
+                }
+              ]
+            }
+          ],
+          "type": "text"
+        }
+      ],
+      "id": "crew-m16",
+      "name": "Ana",
+      "role": "agent",
+      "time": "14:16",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "crew-m17-text",
+          "parts": [
+            {
+              "part": "para",
+              "spans": [
+                {
+                  "text": "I can take the evening run."
+                }
+              ]
+            }
+          ],
+          "type": "text"
+        }
+      ],
+      "id": "crew-m17",
+      "name": "Ben",
+      "role": "agent",
+      "time": "14:17",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "crew-m18-text",
+          "parts": [
+            {
+              "part": "para",
+              "spans": [
+                {
+                  "text": "Thanks both. Ben, the trailer needs its lights checked first."
+                }
+              ]
+            }
+          ],
+          "type": "text"
+        }
+      ],
+      "id": "crew-m18",
+      "name": "Me",
+      "role": "owner",
+      "time": "14:18",
+      "type": "message"
+    },
+    {
+      "action": "say",
+      "id": "crew-say",
+      "look": "pill",
+      "placeholder": "Message",
+      "type": "composer"
+    }
+  ],
+  "focus": true,
+  "header": {
+    "figures": [
+      {
+        "avatar": "Ana"
+      },
+      {
+        "avatar": "Ben"
+      },
+      {
+        "avatar": "Cy"
+      }
+    ],
+    "look": "floating"
+  },
+  "id": "crew",
+  "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+  "type": "screen"
+}

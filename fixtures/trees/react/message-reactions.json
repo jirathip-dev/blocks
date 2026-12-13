@@ -1,0 +1,19 @@
+{
+  "kind": "message",
+  "id": "reactions",
+  "variant": "agent",
+  "drawn": "native",
+  "role": "article",
+  "name": "Mira",
+  "children": [
+    {
+      "kind": "text",
+      "id": "reactions-t",
+      "variant": null,
+      "drawn": "native",
+      "role": "group",
+      "name": "reactions-t",
+      "children": []
+    }
+  ]
+}

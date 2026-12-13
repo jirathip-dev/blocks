@@ -34,20 +34,9 @@ fn at(s: &Series, i: usize) -> Option<f64> {
     s.values.get(i).and_then(serde_json::Number::as_f64)
 }
 
-fn svg(c: &Named, (lo, hi): (f64, f64)) -> String {
+fn svg_bars(c: &Named, (lo, hi): (f64, f64)) -> String {
     let n = c.x.len();
-    let w = num(f(n) * 10.0);
     let y = |v: f64| H - (v - lo) / (hi - lo) * H;
-    let mut out = format!(
-        "<svg viewBox=\"0 0 {w} {}\" preserveAspectRatio=\"none\" aria-hidden=\"true\">",
-        num(H)
-    );
-    for t in [0.5, 1.0] {
-        out.push_str(&format!(
-            "<line class=\"grid\" x1=\"0\" x2=\"{w}\" y1=\"{0}\" y2=\"{0}\"/>",
-            num(H - t * H)
-        ));
-    }
     let gap = if n > 16 { 1.5 } else { 2.5 };
     let bars: Vec<(usize, &Series)> = c.series.iter().enumerate().filter(|(_, s)| !c.is_line(s)).collect();
     let rect = |x: f64, width: f64, top: f64, bottom: f64, k: &str| {
@@ -59,6 +48,8 @@ fn svg(c: &Named, (lo, hi): (f64, f64)) -> String {
             num((bottom - top).max(0.0))
         )
     };
+    let zero = y(lo.max(0.0));
+    let mut out = String::new();
     for i in 0..n {
         let left = f(i) * 10.0 + gap;
         if c.chart == ChartKind::Bar {
@@ -67,25 +58,61 @@ fn svg(c: &Named, (lo, hi): (f64, f64)) -> String {
             for (j, (si, s)) in bars.iter().enumerate() {
                 if let Some(v) = at(s, i) {
                     let k = colour(s.tone.as_ref(), *si);
-                    out.push_str(&rect(left + f(j) * each, (each - thin).max(0.2), y(v.max(lo)), H, &k));
+                    let at_v = y(v.clamp(lo, hi));
+                    out.push_str(&rect(
+                        left + f(j) * each,
+                        (each - thin).max(0.2),
+                        at_v.min(zero),
+                        at_v.max(zero),
+                        &k,
+                    ));
                 }
             }
         } else {
-            let mut base = 0.0;
+            let (mut pos, mut neg) = (0.0, 0.0);
             for (si, s) in &bars {
-                let Some(v) = at(s, i).filter(|v| *v > 0.0) else {
+                let Some(v) = at(s, i) else {
                     continue;
                 };
                 let k = colour(s.tone.as_ref(), *si);
-                let cut = if base > 0.0 { 2.0 } else { 0.0 };
-                out.push_str(&rect(left, 10.0 - 2.0 * gap, y(base + v), y(base) - cut, &k));
-                base += v;
+                if v > 0.0 {
+                    let cut = if pos > 0.0 { 2.0 } else { 0.0 };
+                    out.push_str(&rect(left, 10.0 - 2.0 * gap, y(pos + v), y(pos) - cut, &k));
+                    pos += v;
+                } else if v < 0.0 {
+                    let cut = if neg < 0.0 { 2.0 } else { 0.0 };
+                    out.push_str(&rect(left, 10.0 - 2.0 * gap, y(neg) + cut, y(neg + v), &k));
+                    neg += v;
+                }
             }
         }
     }
+    out
+}
+
+fn svg(c: &Named, (lo, hi): (f64, f64)) -> String {
+    let n = c.x.len();
+    let w = num(f(n) * 10.0);
+    let y = |v: f64| H - (v - lo) / (hi - lo) * H;
+    let has_zero = lo < 0.0 && hi >= 0.0;
+    let base_y = if has_zero { y(0.0) } else { H };
+    let mut out = format!(
+        "<svg viewBox=\"0 0 {w} {}\" preserveAspectRatio=\"none\" aria-hidden=\"true\">",
+        num(H)
+    );
+    for t in [0.0, 0.5, 1.0] {
+        let gy = H - t * H;
+        if (has_zero || t > 0.0) && (gy - base_y).abs() > 0.01 {
+            out.push_str(&format!(
+                "<line class=\"grid\" x1=\"0\" x2=\"{w}\" y1=\"{0}\" y2=\"{0}\"/>",
+                num(gy)
+            ));
+        }
+    }
+    out.push_str(&svg_bars(c, (lo, hi)));
     out.push_str(&format!(
         "<line class=\"base\" x1=\"0\" x2=\"{w}\" y1=\"{0}\" y2=\"{0}\"/>",
-        num(H)
+        num(base_y)
     ));
     for (si, s) in c.series.iter().enumerate().filter(|(_, s)| c.is_line(s)) {
         let pts: Vec<String> = (0..n)
@@ -241,13 +268,9 @@ fn plot(w: &mut W<'_>, c: &Named, b: &Value) {
 
 fn ticks(w: &mut W<'_>, c: &Named, empty: bool, (lo, hi): (f64, f64)) {
     w.open("div", "chy", &[]);
-    for t in [0.0, 0.5, 1.0] {
+    for (t, v) in Named::y_ticks(lo, hi) {
         let top = format!("top:{}%", num(100.0 - t * 100.0));
-        let text = if empty {
-            String::new()
-        } else {
-            value(Some(lo + (hi - lo) * t), c)
-        };
+        let text = if empty { String::new() } else { value(Some(v), c) };
         w.open("span", "", &[("style", &top)]);
         w.text(&text);
         w.close("span");

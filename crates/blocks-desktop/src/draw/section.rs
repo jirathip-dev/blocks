@@ -1,6 +1,8 @@
 use blocks::theme::LabelRole;
-use blocks::Section;
-use egui::{Button, RichText, Ui};
+use blocks::gesture::{Dir, Nudge, Rules};
+use blocks::{Block, Gesture, Section, SectionColumn};
+use egui::accesskit::Role;
+use egui::{vec2, Align, Button, Id, Key, Layout, Rect, RichText, ScrollArea, Sense, Ui, UiBuilder, WidgetInfo};
 use serde_json::Value;
 
 use crate::act;
@@ -9,23 +11,45 @@ use crate::cx::{Cx, Draw};
 
 pub(super) const DRAW: Option<Draw<Section>> = Some(draw);
 
+const WIDE: f32 = 720.0;
+const GAP: f32 = 12.0;
+const STRIP: f32 = 36.0;
+const LEAST: f32 = 240.0;
+const GRIP: f32 = 8.0;
+
 fn draw(b: &Section, ui: &mut Ui, cx: &mut Cx<'_>) {
     let look = cx.look;
     let open = b.fold.as_ref().map(|f| f.open);
+    if let (Some(edge), Some(_)) = (cx.column, &b.column) {
+        return column(b, edge, ui, cx);
+    }
+    if std::mem::take(&mut cx.lane) {
+        return super::board::lane(b, ui, cx);
+    }
+    if let Some(bar) = b.bar.as_deref().filter(|a| !a.is_empty()) {
+        ui.horizontal(|ui| {
+            let gaps = ui.spacing().item_spacing.x * f32::from(u16::try_from(bar.len()).unwrap_or(u16::MAX));
+            let each = (ui.available_width() - gaps).max(0.0) / f32::from(u16::try_from(bar.len()).unwrap_or(1));
+            for a in bar {
+                ui.scope(|ui| {
+                    ui.set_max_width(each);
+                    act::short(ui, cx, a);
+                });
+            }
+        });
+    }
     if let Some(h) = &b.header {
         let plain = look.label(LabelRole::Section, h);
         let key = h.split(' ').next().unwrap_or_default();
         let said = cx.art.word(key).map_or(plain.clone(), |w| format!("{w} · {plain}"));
+        ui.add_space(6.0);
         match open {
             None => {
-                bidi::label(ui, RichText::new(said).color(look.mute(ui)));
+                bidi::label(ui, RichText::new(said).small().color(look.mute(ui)));
             }
-            Some(open) => {
-                let mark = if open { "▾" } else { "▸" };
-                let text = RichText::new(format!("{mark} {said}")).color(look.mute(ui));
-                let head = Button::new(bidi::text(ui, text)).frame(false);
-                if act::press(ui, cx, Some("fold"), head) {
-                    let values = [("open".to_string(), Value::Bool(!open))].into_iter().collect();
+            Some(is_open) => {
+                if fold_header(ui, cx, &said, is_open) {
+                    let values = [("open".to_string(), Value::Bool(!is_open))].into_iter().collect();
                     act::send(cx, "fold", values);
                 }
             }
@@ -34,8 +58,204 @@ fn draw(b: &Section, ui: &mut Ui, cx: &mut Cx<'_>) {
     if open == Some(false) {
         return;
     }
-    cx.blocks(ui, &b.blocks);
+    if let Some(g) = &b.moves {
+        super::board::draw(b, g, ui, cx);
+    } else if b.columns == Some(true) {
+        columns(&b.blocks, ui, cx);
+    } else {
+        cx.blocks(ui, &b.blocks);
+    }
     if let Some(f) = &b.footer {
         bidi::para(ui, RichText::new(f).small().color(look.mute(ui)));
+    }
+    if let Some(f) = &b.foot {
+        ui.horizontal(|ui| {
+            let room = (ui.available_width() - ui.spacing().interact_size.y * 2.0).max(0.0);
+            ui.scope(|ui| {
+                ui.set_max_width(room);
+                act::short(ui, cx, &f.profile);
+            });
+            ui.with_layout(Layout::right_to_left(Align::Center), |ui| act::short(ui, cx, &f.quick));
+        });
+    }
+}
+
+fn fold(ui: &mut Ui, cx: &mut Cx<'_>, text: RichText, open: bool) {
+    let head = Button::new(bidi::text(ui, text)).frame(false);
+    if act::press(ui, cx, Some("fold"), head) {
+        let values = [("open".to_string(), Value::Bool(!open))].into_iter().collect();
+        act::send(cx, "fold", values);
+    }
+}
+
+fn fold_header(ui: &mut Ui, cx: &mut Cx<'_>, said: &str, open: bool) -> bool {
+    let look = cx.look;
+    let mark = if open { "▾" } else { "▸" };
+    let sense = if cx.on { Sense::click() } else { Sense::hover() };
+    let r = ui
+        .scope_builder(UiBuilder::new().sense(sense), |ui| {
+            ui.set_min_width(ui.available_width());
+            ui.set_min_height(20.0);
+            ui.style_mut().interaction.selectable_labels = false;
+            ui.with_layout(Layout::right_to_left(Align::Min), |ui| {
+                ui.add_enabled(false, Button::new(RichText::new(mark).small().color(look.mute(ui))).frame(false));
+                ui.with_layout(Layout::top_down(Align::Min), |ui| {
+                    ui.style_mut().wrap_mode = Some(egui::TextWrapMode::Wrap);
+                    bidi::label(ui, RichText::new(said).small().color(look.mute(ui)));
+                });
+            });
+        })
+        .response;
+    cx.rec.action("fold");
+    ui.ctx()
+        .accesskit_node_builder(r.id, |n| n.set_author_id("action:fold".to_owned()));
+    if let Some(k) = cx.me {
+        cx.rec.tap(k, r.rect, cx.on);
+    }
+    cx.on && r.on_hover_cursor(egui::CursorIcon::PointingHand).clicked()
+}
+
+fn dragged(ui: &Ui, id: &str) -> f32 {
+    ui.data(|d| d.get_temp::<f32>(Id::unique(("column-drag", id))).unwrap_or_default())
+}
+
+fn px(n: Option<u32>) -> Option<f32> {
+    n.and_then(|n| u16::try_from(n).ok()).map(f32::from)
+}
+
+fn whole(x: f32) -> i64 {
+    format!("{x:.0}").parse().unwrap_or_default()
+}
+
+fn live(ui: &Ui, s: &Section) -> Option<u32> {
+    let id = s.id.as_ref()?;
+    s.candidate(id, &whole(dragged(ui, id)))
+}
+
+fn fixed(ui: &Ui, s: &Section, c: &SectionColumn) -> Option<f32> {
+    if s.fold.as_ref().is_some_and(|f| !f.open) {
+        return Some(STRIP);
+    }
+    px(live(ui, s).or(c.width))
+}
+
+fn columns(blocks: &[Block], ui: &mut Ui, cx: &mut Cx<'_>) {
+    let room = ui.available_width();
+    if room < WIDE {
+        return cx.blocks(ui, blocks);
+    }
+    let cols: Vec<(Option<&Section>, Option<&SectionColumn>)> = blocks
+        .iter()
+        .map(|b| match b {
+            Block::Section(s) => (Some(&**s), s.column.as_ref()),
+            _ => (None, None),
+        })
+        .collect();
+    let width = |(s, c): &(Option<&Section>, Option<&SectionColumn>)| s.zip(*c).and_then(|(s, c)| fixed(ui, s, c));
+    let share = |c: Option<&SectionColumn>| px(c.map_or(Some(1), |c| c.fill.or(Some(1)))).unwrap_or(1.0);
+    let set: f32 = cols.iter().filter_map(width).sum();
+    let shares: f32 = cols.iter().filter(|c| width(c).is_none()).map(|c| share(c.1)).sum();
+    let gaps = GAP * f32::from(u16::try_from(blocks.len().saturating_sub(1)).unwrap_or(u16::MAX));
+    let left = (room - set - gaps).max(0.0);
+    let widths: Vec<f32> = cols
+        .iter()
+        .map(|c| {
+            width(c).unwrap_or_else(|| {
+                let least = px(c.1.and_then(|c| c.min)).unwrap_or(LEAST);
+                let most = px(c.1.and_then(|c| c.max)).unwrap_or(f32::INFINITY).max(least);
+                (left * share(c.1) / shares.max(1.0)).clamp(least, most)
+            })
+        })
+        .collect();
+    let last = blocks.len().saturating_sub(1);
+    ScrollArea::horizontal().id_salt("columns").show(ui, |ui| {
+        ui.horizontal_top(|ui| {
+            ui.spacing_mut().item_spacing.x = GAP;
+            for (i, (b, w)) in blocks.iter().zip(widths).enumerate() {
+                ui.allocate_ui_with_layout(vec2(w, ui.available_height()), Layout::top_down(Align::Min), |ui| {
+                    ui.set_width(w);
+                    cx.column = Some(if i == last && i > 0 { Align::Min } else { Align::Max });
+                    cx.block(ui, b);
+                });
+            }
+        });
+    });
+}
+
+fn column(b: &Section, edge: Align, ui: &mut Ui, cx: &mut Cx<'_>) {
+    ui.set_min_width(ui.available_width());
+    let look = cx.look;
+    let open = b.fold.as_ref().map(|f| f.open);
+    let head = b.header.as_deref().unwrap_or_default();
+    let back = (edge == Align::Max) == (open != Some(false));
+    let mark = if back { "◀" } else { "▶" };
+    if open == Some(false) {
+        let down: String = head.chars().flat_map(|ch| [ch, '\n']).collect();
+        let text = RichText::new(format!("{mark}\n{}", down.trim_end())).color(look.mute(ui));
+        return fold(ui, cx, text, false);
+    }
+    match open {
+        Some(open) => fold(ui, cx, RichText::new(format!("{mark} {head}")).color(look.mute(ui)), open),
+        None if !head.is_empty() => {
+            bidi::label(ui, RichText::new(head).color(look.mute(ui)));
+        }
+        None => {}
+    }
+    ScrollArea::vertical().id_salt("column").show(ui, |ui| cx.blocks(ui, &b.blocks));
+    if let Some(f) = &b.footer {
+        bidi::para(ui, RichText::new(f).small().color(look.mute(ui)));
+    }
+    if let (Some(g), Some(id)) = (&b.stretch, &b.id) {
+        if b.word(id).is_some() {
+            grip(b, g, id, edge, ui, cx);
+        }
+    }
+}
+
+fn grip(b: &Section, g: &Gesture, id: &String, edge: Align, ui: &mut Ui, cx: &mut Cx<'_>) {
+    let all = ui.min_rect();
+    let x = if edge == Align::Max { all.right() - GRIP } else { all.left() };
+    let rect = Rect::from_min_size(egui::pos2(x, all.top()), vec2(GRIP, all.height()));
+    let key = Id::unique(("column-drag", id.as_str()));
+    let r = ui.interact(rect, key.with("grip"), Sense::click_and_drag());
+    let sign = if edge == Align::Max { 1.0 } else { -1.0 };
+    let from = b.start(id).unwrap_or_default();
+    let now = live(ui, b).unwrap_or(from);
+    let said = format!("resize {}", b.says(id, &now));
+    r.widget_info(|| WidgetInfo::labeled(Role::Slider, cx.on, &said));
+    cx.rec.action(&g.action);
+    let author = format!("action:{}", g.action);
+    ui.ctx().accesskit_node_builder(r.id, |n| n.set_author_id(author));
+    if r.hovered() || r.dragged() {
+        ui.ctx().set_cursor_icon(egui::CursorIcon::ResizeHorizontal);
+        ui.painter()
+            .rect_filled(rect, 0.0, ui.visuals().widgets.hovered.bg_stroke.color);
+    }
+    if r.dragged() {
+        let d = dragged(ui, id) + sign * r.drag_delta().x;
+        ui.data_mut(|m| m.insert_temp(key, d));
+    }
+    let dir = r
+        .has_focus()
+        .then(|| {
+            ui.input(|i| {
+                if i.key_pressed(Key::ArrowRight) {
+                    Some(Dir::Right)
+                } else if i.key_pressed(Key::ArrowLeft) {
+                    Some(Dir::Left)
+                } else {
+                    None
+                }
+            })
+        })
+        .flatten();
+    let to = if r.drag_stopped() {
+        ui.data_mut(|m| m.remove::<f32>(key));
+        Some(now)
+    } else {
+        dir.and_then(|dir| b.nudge(id, &from, Nudge { dir, big: false }))
+    };
+    if let Some(w) = to.filter(|w| *w != from) {
+        act::send(cx, &g.action, [(g.name.clone(), Value::from(w))].into_iter().collect());
     }
 }

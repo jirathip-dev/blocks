@@ -1,0 +1,28 @@
+{
+  "type": "row",
+  "id": "tick",
+  "tick": {
+    "checked": true,
+    "action": "tick-doc"
+  },
+  "title": "Technical",
+  "subtitle": "spec.pdf, site-plan.pdf",
+  "badge": {
+    "text": "ready",
+    "tone": "ok"
+  },
+  "menu": [
+    {
+      "label": "Rename",
+      "action": "rename-doc"
+    },
+    {
+      "label": "Remove",
+      "action": "remove-doc"
+    }
+  ],
+  "button": {
+    "label": "Attach",
+    "action": "attach-doc"
+  }
+}

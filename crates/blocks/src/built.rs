@@ -4,7 +4,7 @@ use serde::Serialize;
 use serde_json::{Map, Value};
 
 use crate::gesture::Word;
-use crate::kind::{linkable, Block, Fallback, Fields, Screen, Tap};
+use crate::kind::{astray, linkable, stray, Block, Fallback, Fields, Row, Screen, Tap};
 
 /// What makes a screen unfit to send: a server checks its own before it serves it.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize)]
@@ -59,14 +59,15 @@ pub enum Fault {
 pub struct Built(Value);
 
 pub(crate) const LISTS: [&str; 3] = ["blocks", "rows", "buttons"];
+const PLACED: [&str; 4] = ["blocks", "rows", "buttons", "peek"];
 const DRAWN: [&str; 3] = ["row", "text", "island"];
 const LINKS: [&str; 5] = ["url", "href", "link", "open", "src"];
 
 fn placed(o: &Fields) -> impl Iterator<Item = (String, &Value)> {
     let rows = !matches!(kind(o), "table" | "terminal");
-    let lists = LISTS
+    let lists = PLACED
         .iter()
-        .filter(move |k| rows || **k != "rows")
+        .filter(move |k| (rows || **k != "rows") && !Row::holds_acts(o, k))
         .filter_map(|k| Some(((*k).to_string(), o.get(*k)?)));
     let rounds = o.get("rounds").and_then(Value::as_array).into_iter().flatten();
     let in_rounds = rounds
@@ -79,12 +80,12 @@ fn placed(o: &Fields) -> impl Iterator<Item = (String, &Value)> {
 }
 
 pub(crate) fn children(o: &Fields) -> impl Iterator<Item = &Value> {
-    let rounds = o.get("rounds").and_then(Value::as_array).into_iter().flatten();
-    let in_rounds = rounds.filter_map(|r| r.get("blocks"));
+    let rounds = ["rounds", "items"].iter().filter_map(|k| o.get(*k)?.as_array());
+    let in_rounds = rounds.flatten().filter_map(|r| r.get("blocks"));
     let rows = !matches!(kind(o), "table" | "terminal");
     LISTS
         .iter()
-        .filter(move |k| rows || **k != "rows")
+        .filter(move |k| (rows || **k != "rows") && !Row::holds_acts(o, k))
         .filter_map(|k| o.get(*k))
         .chain(in_rounds)
         .filter_map(Value::as_array)
@@ -122,7 +123,7 @@ fn write_fallbacks(v: &mut Value) {
             o.insert("fallback".into(), f);
         }
     }
-    for key in LISTS {
+    for key in PLACED {
         o.get_mut(key).into_iter().for_each(each_block);
     }
     for r in o.get_mut("rounds").and_then(Value::as_array_mut).into_iter().flatten() {
@@ -153,7 +154,7 @@ pub(crate) fn shallow(o: &Fields) -> Value {
     }
     let cut: Vec<&str> = LISTS
         .into_iter()
-        .filter(|k| kind(o) != "terminal" || *k != "rows")
+        .filter(|k| (kind(o) != "terminal" || *k != "rows") && !Row::holds_acts(o, k))
         .collect();
     bare(o, &cut, true)
 }
@@ -209,6 +210,10 @@ impl Walk<'_> {
             }
             None if k == "island"
                 || (k == "section" && o.get("fold").is_some_and(Value::is_object))
+                || (k == "section"
+                    && o.get("column")
+                        .and_then(|c| c.get("resize"))
+                        .is_some_and(Value::is_object))
                 || Word::ALL.iter().any(|w| o.get(*w).is_some_and(Value::is_object)) =>
             {
                 self.out.push(Fault::Unnamed { kind: k.clone() });
@@ -229,16 +234,8 @@ impl Walk<'_> {
             let top = shallow(o);
             self.sends(sent_once(&top).as_ref().unwrap_or(&top), at, scope);
             self.core(&k, o, top);
-            let own = k == "screen" && o.get("focus") != Some(&Value::Bool(true));
             for (p, c) in placed(o) {
-                let side = c.get("type") == Some(&"section".into()) && c.get("side") == Some(&Value::Bool(true));
-                if side && !(own && p.starts_with("blocks/")) {
-                    let why = "side is set on a section that is not a non-focus screen's own block".into();
-                    self.out.push(Fault::Shape {
-                        kind: "section".into(),
-                        why,
-                    });
-                }
+                self.placement(&k, o, &p, c);
                 self.block(c, &format!("{at}/{p}"), scope);
             }
         } else if !self.app.contains(&k.as_str()) {
@@ -246,19 +243,38 @@ impl Walk<'_> {
         }
     }
 
+    fn placement(&mut self, k: &str, o: &Fields, p: &str, c: &Value) {
+        let section = c.get("type") == Some(&"section".into());
+        let modal = k == "modal" || k == "sheet";
+        let own = (modal || (k == "screen" && o.get("focus") != Some(&Value::Bool(true)))) && p.starts_with("blocks/");
+        let cols = k == "section" && o.get("columns") == Some(&Value::Bool(true));
+        let side = c.get("side").is_some_and(|s| s == true || s == "start" || s == "end");
+        let why = if section && side && !own {
+            "side is set on a section that is not a non-focus screen's or a modal's own block"
+        } else if section && !cols && c.get("column").is_some_and(Value::is_object) {
+            "column is set on a section that is not a columns section's own block"
+        } else {
+            return;
+        };
+        self.out.push(Fault::Shape {
+            kind: "section".into(),
+            why: why.into(),
+        });
+    }
+
     fn sends(&mut self, v: &Value, at: &str, scope: &str) {
         let inner = |x: &Value, k: &dyn std::fmt::Display| (x.is_object() || x.is_array()).then(|| format!("{at}/{k}"));
         match v {
             Value::Object(o) => {
+                let row = o.get("values").and(o.get("menu")).and(o.get("id"));
+                let scope = &row.map_or(scope.into(), |r| format!("{scope}/{r}"));
                 let links = LINKS.iter().filter_map(|k| o.get(*k).and_then(Value::as_str));
-                let bad = links.filter(|u| !linkable(u)).map(|u| Fault::Link {
+                self.out.extend(links.filter(|u| !linkable(u)).map(|u| Fault::Link {
                     at: at.into(),
                     url: u.into(),
-                });
-                self.out.extend(bad.collect::<Vec<_>>());
+                }));
                 if let Some(a) = o.get("action").and_then(Value::as_str) {
-                    let key = (scope.to_string(), a.to_string());
-                    if let Some(first) = self.acts.insert(key, at.into()) {
+                    if let Some(first) = self.acts.insert((scope.clone(), a.to_string()), at.into()) {
                         self.out.push(Fault::ActTwice {
                             block: scope.into(),
                             action: a.into(),
@@ -266,9 +282,10 @@ impl Walk<'_> {
                         });
                     }
                 }
+                let own = o.get("value").and_then(Value::as_str).map(|v| format!("{scope}/{v}"));
                 for (k, x) in o.iter().filter(|(k, _)| *k != "fallback") {
                     if let Some(p) = inner(x, k) {
-                        self.sends(x, &p, scope);
+                        self.sends(x, &p, own.as_deref().filter(|_| k == "acts").unwrap_or(scope));
                     }
                 }
             }
@@ -291,13 +308,12 @@ impl Walk<'_> {
             }),
             Ok(b) => {
                 let extra = b.more().into_iter().flat_map(Map::keys).filter(|f| *f != "fallback");
-                let faults = extra.map(|f| Fault::Extra {
+                self.out.extend(extra.map(|f| Fault::Extra {
                     kind: k.into(),
                     field: f.clone(),
-                });
-                self.out.extend(faults.collect::<Vec<_>>());
-                self.out
-                    .extend(b.unfit().map(|why| Fault::Shape { kind: k.into(), why }));
+                }));
+                let why = b.unfit().or_else(|| stray(k, o)).into_iter().chain(astray(k, o));
+                self.out.extend(why.map(|why| Fault::Shape { kind: k.into(), why }));
             }
         }
         let chip = o.get("name").and_then(Value::as_str);
@@ -363,11 +379,10 @@ impl Built {
         w.keys.extend(state.map(|(k, _)| k.clone()));
         w.block(&self.0, "", "");
         let aims = w.aims.iter().filter(|(_, id)| !w.rows.contains(id));
-        let aims = aims.map(|(field, id)| Fault::Aim {
+        w.out.extend(aims.map(|(field, id)| Fault::Aim {
             field: field.clone(),
             id: id.clone(),
-        });
-        w.out.extend(aims.collect::<Vec<_>>());
+        }));
         let mut declared = BTreeSet::new();
         let twice: Vec<String> = w
             .keys

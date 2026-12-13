@@ -1,0 +1,18 @@
+{
+  "action": "to",
+  "id": "to",
+  "label": "To:",
+  "query": "ki",
+  "rows": [],
+  "tokens": [
+    {
+      "id": "mira",
+      "name": "Mira"
+    },
+    {
+      "id": "scout",
+      "name": "Scout"
+    }
+  ],
+  "type": "tokens"
+}

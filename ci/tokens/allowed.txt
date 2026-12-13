@@ -2,6 +2,7 @@ css 0 zero needs no token, in any unit
 css 1px a 1 px hairline
 css 44px the 44 px tap minimum
 css 100% the whole of the container
+css 2s the fixed time a message opened at stays lit
 swift 0 zero needs no token
 swift 1 a 1 pt hairline
 swift 44 the 44 pt tap minimum

@@ -1,0 +1,26 @@
+{
+  "type": "screen",
+  "id": "call",
+  "title": "Scout",
+  "blocks": [
+    {
+      "type": "text",
+      "id": "cp-say",
+      "markdown": "Van 7 is back in service, so the Tuesday run is covered."
+    }
+  ],
+  "back": "Chats",
+  "call": {
+    "title": "Call with Scout",
+    "since": 134,
+    "tap": {
+      "label": "Call settings",
+      "action": "call-settings"
+    },
+    "end": {
+      "label": "End",
+      "action": "end-call"
+    },
+    "avatar": "🐦"
+  }
+}

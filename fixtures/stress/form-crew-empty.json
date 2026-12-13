@@ -1,0 +1,10 @@
+{
+  "columns": 4,
+  "fields": [],
+  "id": "crew",
+  "submit": {
+    "action": "set-crew",
+    "label": "Apply"
+  },
+  "type": "form"
+}

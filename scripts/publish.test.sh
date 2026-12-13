@@ -15,7 +15,7 @@ NPM
 cat > "$t/bin/cargo" <<'CARGO'
 #!/bin/sh
 case "$*" in
-"publish -p blocks-macros --locked --token cio-short" | "publish -p blocks --locked --token cio-short" | "publish -p blocks-cli --locked --token cio-short") echo "cargo $*" >> "$FAKE/calls" ;;
+"publish -p blocks-macros --locked --token cio-short" | "publish -p blocks --locked --token cio-short" | "publish -p blocks-desktop --locked --token cio-short" | "publish -p blocks-cli --locked --token cio-short") echo "cargo $*" >> "$FAKE/calls" ;;
 *) echo "fake cargo: $*" >&2; exit 1 ;;
 esac
 CARGO
@@ -24,26 +24,32 @@ cat > "$t/bin/curl" <<'CURL'
 case "$*" in
 "-sfL https://index.crates.io/bl/oc/blocks-macros") cat "$FAKE/crate-blocks-macros" 2>/dev/null || exit 22 ;;
 "-sfL https://index.crates.io/bl/oc/blocks") cat "$FAKE/crate-blocks" 2>/dev/null || exit 22 ;;
+"-sfL https://index.crates.io/bl/oc/blocks-desktop") cat "$FAKE/crate-blocks-desktop" 2>/dev/null || exit 22 ;;
 "-sfL https://index.crates.io/bl/oc/blocks-cli") cat "$FAKE/crate-blocks-cli" 2>/dev/null || exit 22 ;;
-"-sf -X POST -H Content-Type: application/json -d {\"jwt\":\"gitlab-jwt\"} https://crates.io/api/v1/trusted_publishing/tokens") echo "exchange" >> "$FAKE/calls"; echo '{"token":"cio-short"}' ;;
+"-sS -A blocks-publish (github.com/jirathip-dev/blocks) -w \n%{http_code} -X POST -H Content-Type: application/json -d {\"jwt\":\"gitlab-jwt\"} https://crates.io/api/v1/trusted_publishing/tokens") echo "exchange" >> "$FAKE/calls"; if [ -e "$FAKE/exchange-refused" ]; then cat "$FAKE/exchange-refused"; printf '\n403'; else printf '{"token":"cio-short"}\n200'; fi ;;
 *) echo "fake curl: $*" >&2; exit 1 ;;
 esac
 CURL
 chmod +x "$t/bin/npm" "$t/bin/cargo" "$t/bin/curl"
 run() {
   rm -f "$t/calls"
-  printf '[workspace]\nmembers = ["crates/*"]\n\n[workspace.package]\nversion = "%s"\nedition = "2021"\n\n[workspace.lints.rust]\nversion = "9.9.9"\n' "$2" > "$t/Cargo.toml"
+  bv=${4-=$2}
+  mv=${5-=$2}
+  bline="blocks = { path = \"crates/blocks\", version = \"$bv\" }"
+  [ "$bv" != NONE ] || bline='blocks = { path = "crates/blocks" }'
+  printf '[workspace]\nmembers = ["crates/*"]\n\n[workspace.package]\nversion = "%s"\nedition = "2021"\n\n[workspace.lints.rust]\nversion = "9.9.9"\n\n[workspace.dependencies]\n%s\nblocks-macros = { path = "crates/blocks-macros", version = "%s" }\nserde = "1"\n' "$2" "$bline" "$mv" > "$t/Cargo.toml"
   printf '{\n  "name": "@jirathip-dev/blocks",\n  "version": "%s",\n  "type": "module"\n}\n' "$3" > "$t/package.json"
   (cd "$t" && FAKE="$t" CRATES_IO_ID_TOKEN="${ID-gitlab-jwt}" CI_PROJECT_VISIBILITY="$vis" PATH="$t/bin:$PATH" sh "$here/scripts/publish.sh" $1 > "$t/out.log" 2> "$t/err.log")
 }
 vis=
 fail() { echo "$1" >&2; cat "$t/out.log" "$t/err.log" >&2; exit 1; }
-rm -f "$t/npm-has" "$t/crate-blocks-macros" "$t/crate-blocks" "$t/crate-blocks-cli"
+rm -f "$t/npm-has" "$t/crate-blocks-macros" "$t/crate-blocks" "$t/crate-blocks-desktop" "$t/crate-blocks-cli"
 run v3.2 3.2.0 3.2.0 || fail "a fresh v3.2 failed"
 want='npm publish --access public
 exchange
 cargo publish -p blocks-macros --locked --token cio-short
 cargo publish -p blocks --locked --token cio-short
+cargo publish -p blocks-desktop --locked --token cio-short
 cargo publish -p blocks-cli --locked --token cio-short'
 test "$(cat "$t/calls")" = "$want" || fail "fresh v3.2 published: $(cat "$t/calls" 2>/dev/null)"
 vis=private
@@ -60,12 +66,20 @@ grep -qx 'publish: v3.0.1 needs version 3.0.1; Cargo.toml has 3.0.0, package.jso
 printf '3.2.0\n' > "$t/npm-has"
 printf '{"name":"blocks-macros","vers":"3.2.0"}\n' > "$t/crate-blocks-macros"
 printf '{"name":"blocks","vers":"3.1.0"}\n{"name":"blocks","vers":"3.2.0"}\n' > "$t/crate-blocks"
+printf '{"name":"blocks-desktop","vers":"3.2.0"}\n' > "$t/crate-blocks-desktop"
 printf '{"name":"blocks-cli","vers":"3.1.0"}\n' > "$t/crate-blocks-cli"
 run v3.2 3.2.0 3.2.0 || fail "a partial publish failed"
 test "$(cat "$t/calls")" = "exchange
 cargo publish -p blocks-cli --locked --token cio-short" || fail "partial publish: $(cat "$t/calls" 2>/dev/null)"
 grep -qx 'publish: @jirathip-dev/blocks@3.2.0 is on npm already' "$t/out.log" || fail "no npm no-op line"
 grep -qx 'publish: blocks 3.2.0 is on crates.io already' "$t/out.log" || fail "no crates.io no-op line"
+grep -qx 'publish: blocks-desktop 3.2.0 is on crates.io already' "$t/out.log" || fail "no blocks-desktop no-op line"
+printf '{"errors":[{"detail":"No Trusted Publishing config found for repository `guyjrt/blocks`."}]}' > "$t/exchange-refused"
+if run v3.2 3.2.0 3.2.0; then fail "a refused token exchange published"; fi
+test "$(cat "$t/calls")" = exchange || fail "a refused exchange still published: $(cat "$t/calls")"
+grep -qx 'publish: crates.io refused the trusted-publishing token exchange: HTTP 403: {"errors":\[{"detail":"No Trusted Publishing config found for repository `guyjrt/blocks`."}\]}' "$t/err.log" || fail "no refused-exchange line"
+if grep -q gitlab-jwt "$t/out.log" "$t/err.log"; then fail "the JWT reached the log"; fi
+rm -f "$t/exchange-refused"
 if ID= run v3.2 3.2.0 3.2.0; then fail "a crate published with no ID token"; fi
 test ! -e "$t/calls" || fail "no ID token still called: $(cat "$t/calls")"
 grep -qx 'publish: no CRATES_IO_ID_TOKEN: crates.io publishes from the GitLab tag job' "$t/err.log" || fail "no ID-token line"
@@ -81,4 +95,12 @@ run --check 3.2.0 3.2.0 || fail "agreeing manifests failed the check"
 test ! -e "$t/calls" || fail "the check published: $(cat "$t/calls")"
 if run --check 3.2.0 3.1.0; then fail "disagreeing manifests passed the check"; fi
 grep -qx 'publish: Cargo.toml has 3.2.0, package.json has 3.1.0: one version everywhere' "$t/err.log" || fail "disagree line"
+if run --check 3.2.0 3.2.0 =3.1.0; then fail "a mismatched workspace.dependencies.blocks passed --check"; fi
+grep -qx 'publish: Cargo.toml workspace.dependencies.blocks has =3.1.0, expected =3.2.0' "$t/err.log" || fail "blocks dep mismatch line"
+if run "--check v3.2" 3.2.0 3.2.0 =3.2.0 =3.1.0; then fail "a mismatched workspace.dependencies.blocks-macros passed --check tag"; fi
+grep -qx 'publish: Cargo.toml workspace.dependencies.blocks-macros has =3.1.0, expected =3.2.0' "$t/err.log" || fail "blocks-macros dep mismatch line"
+if run --check 3.2.0 3.2.0 3.2.0; then fail "a non-exact workspace.dependencies.blocks passed --check"; fi
+grep -qx 'publish: Cargo.toml workspace.dependencies.blocks has 3.2.0, expected =3.2.0' "$t/err.log" || fail "non-exact dep line"
+if run --check 3.2.0 3.2.0 NONE; then fail "a versionless workspace.dependencies.blocks passed --check"; fi
+grep -qx 'publish: Cargo.toml workspace.dependencies.blocks has no version, expected =3.2.0' "$t/err.log" || fail "versionless dep line"
 echo "publish tests pass"

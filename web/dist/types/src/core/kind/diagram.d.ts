@@ -25,6 +25,7 @@ export type Place = {
             text: string;
         } | null;
     } | null;
+    chips: string[];
 };
 export type Plan = {
     cls: string;
@@ -34,6 +35,7 @@ export type Plan = {
         cx: number;
         cy: number;
     } | null;
+    flag: string | null;
     paths: {
         d: string;
         cls: string;

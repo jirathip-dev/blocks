@@ -1,6 +1,7 @@
 use serde_json::Value;
 
 use crate::site::write::{get, link, list, on, shown, W};
+use crate::theme::icon;
 
 fn nav_link(w: &mut W<'_>, l: &Value, cls: &str) {
     let href = link(l, "href");
@@ -10,7 +11,9 @@ fn nav_link(w: &mut W<'_>, l: &Value, cls: &str) {
         at.push(("aria-current", "page"));
     }
     w.open(tag, cls, &at);
-    if let Some(icon) = get(l, "icon").filter(|i| !i.is_empty()) {
+    if let Some(i) = get(l, "icon").and_then(icon) {
+        w.raw(&i.svg(""));
+    } else if let Some(icon) = get(l, "icon").filter(|i| !i.is_empty()) {
         w.open("i", "", &[("aria-hidden", "true")]);
         w.text(icon);
         w.close("i");

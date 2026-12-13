@@ -1,0 +1,33 @@
+{
+  "type": "row",
+  "id": "order",
+  "title": "PO-2291 Cement, 40 bags",
+  "subtitle": {
+    "text": "awaiting approval",
+    "tone": "warn"
+  },
+  "meta": [
+    "Due 14 Dec",
+    "Siam Cement, Bang Na yard"
+  ],
+  "value": "฿12,400",
+  "buttons": [
+    {
+      "label": "Copy",
+      "tap": {
+        "copy": "PO-2291"
+      }
+    },
+    {
+      "label": "Add to my sheet",
+      "icon": "plus",
+      "action": "sheet-po"
+    },
+    {
+      "label": "Cancel order",
+      "action": "cancel-po",
+      "tone": "bad"
+    }
+  ],
+  "unread": true
+}

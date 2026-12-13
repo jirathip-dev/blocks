@@ -1,0 +1,29 @@
+{
+  "type": "screen",
+  "id": "bare",
+  "title": "Home",
+  "blocks": [
+    {
+      "type": "list",
+      "id": "chats",
+      "rows": [
+        {
+          "type": "row",
+          "id": "chat-1",
+          "title": "Pip · the build is green"
+        },
+        {
+          "type": "row",
+          "id": "chat-2",
+          "title": "Ada · two new replies"
+        },
+        {
+          "type": "row",
+          "id": "chat-3",
+          "title": "Kit · lunch?"
+        }
+      ]
+    }
+  ],
+  "bar": false
+}

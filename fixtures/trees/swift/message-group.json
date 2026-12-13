@@ -1,0 +1,19 @@
+{
+  "kind": "message",
+  "id": "group",
+  "variant": "agent",
+  "drawn": "native",
+  "role": "article",
+  "name": "Mira",
+  "children": [
+    {
+      "kind": "text",
+      "id": "group-t",
+      "variant": null,
+      "drawn": "native",
+      "role": "group",
+      "name": "group-t",
+      "children": []
+    }
+  ]
+}

@@ -1,3 +1,4 @@
 [
-  {"type":"composer","id":"cm","action":"say","label":"Send","acts":{"steer":"steer","unqueue":"unq"},"queued":[{"q":1,"text":"later"}],"chips":[{"name":"model","all":["m1","m2"],"cur":"m2"},{"name":"effort","all":["lo","hi"]}]}
+  {"type":"composer","id":"cm","action":"say","label":"Send","acts":{"steer":"steer","unqueue":"unq"},"queued":[{"q":1,"text":"later"}],"chips":[{"name":"model","all":["m1","m2"],"cur":"m2"},{"name":"effort","all":["lo","hi"]}]},
+  {"type":"composer","id":"ci","action":"say","chips":[{"name":"model","icon":"◆","all":["m1","m2"],"cur":"m1"},{"name":"effort","all":["lo","hi"]}]}
 ]

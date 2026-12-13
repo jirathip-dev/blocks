@@ -6,3 +6,24 @@
 .form.say:has(>.foot){flex-wrap:wrap}
 .foot{display:flex;flex:1 0 100%;gap:var(--s3)}
 .foot>button,.foot>a.btn{flex:1 1 0;min-width:0}
+.form.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(max(calc(var(--hit) * 3),calc((100% - (var(--cols) - 1) * var(--s4)) / var(--cols))),1fr));gap:var(--s2) var(--s4);align-items:end}
+.form.cols>.fd{display:flex;flex-direction:column;align-items:stretch;gap:var(--s1);min-height:0;padding:0;border:0}
+.form.cols>.fd>.fl{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 var(--s2);min-width:0}
+.form.cols>:not(.fd){grid-column:1/-1}
+.form.cols>button,.form.cols>a.btn{justify-self:end}
+.form.inline{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s4)}
+.form.inline>.fd{flex:0 1 auto;gap:var(--s2);border:0;min-width:0}
+.form.inline>.fd>.fl{flex:none;display:flex;align-items:center;gap:var(--s2)}
+.form.inline>.fd>.fl:has(>.fn.def:not(:empty)){flex-direction:column;align-items:flex-start}
+.form.inline .fk{flex:none;white-space:nowrap;color:var(--mute)}
+.form.inline .fn:empty{display:none}
+.form.inline>.fd>select,.form.inline>.fd>input:not([type=checkbox]),.form.inline .pk,.form.inline .dtr,.form.inline .dtf,.form.inline>.fd>.sg,.form.inline>.fd>.swb{flex:none}
+.form.inline>.fd.dv{border-inline-start:1px solid var(--line);padding-inline-start:var(--s4)}
+.form.inline>:not(.fd){flex:1 0 100%}
+.save{margin:var(--s1) 0 0;font-size:var(--fs-meta);color:var(--mute)}
+.save:empty{display:none}
+.save[data-state=conflict]{color:var(--r)}
+.fed{display:flex;align-items:center;min-width:0;border:1px solid var(--edge);border-radius:var(--radius);background:var(--card)}
+.fed>input{flex:1;min-width:0;border:0;background:none}
+.fed:focus-within{outline:var(--ring) solid var(--l);outline-offset:calc(-1 * var(--ring))}.fed>input:focus{outline:0}
+.fet{flex:none;color:var(--mute);font-size:var(--fs-meta)}

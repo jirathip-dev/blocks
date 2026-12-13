@@ -42,7 +42,7 @@ pub(super) fn view(w: &mut W<'_>, x: &Value, attrs: &[(&str, &str)]) {
     let hint: Vec<String> = types.into_iter().chain(mb).collect();
     w.open("span", "fu", &[]);
     w.open("span", "fub", &[]);
-    w.open("input", "sf", &attrs);
+    w.open("input", "sf as-button-label", &attrs);
     w.el("span", "fuh", &hint.join(" · "));
     w.close("span");
     w.close("span");

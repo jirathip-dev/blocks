@@ -20,6 +20,8 @@ const STEPS: [string, Nudge][] = [
 const MON = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ");
 const THAI = "ม.ค. ก.พ. มี.ค. เม.ย. พ.ค. มิ.ย. ก.ค. ส.ค. ก.ย. ต.ค. พ.ย. ธ.ค.".split(" ");
 
+const option = (c: Column, value: string) => c.options?.find((o) => o.value === value);
+
 /// A cell as drawn text, as the crate's `Column::shown`; `thai` writes a Buddhist-Era date's month in Thai.
 export function shown(c: Column, v: Cell | undefined, thai = false): string {
   if (v === undefined) return "";
@@ -27,11 +29,15 @@ export function shown(c: Column, v: Cell | undefined, thai = false): string {
   if (Array.isArray(v)) return v.map((n) => number(c, n)).join(", ");
   if (typeof v === "object") return typeof v.text === "string" ? v.text : typeof v.text === "number" ? String(v.text) : "";
   if (typeof v === "number") return number(c, v);
+  if (c.kind === "pick") return option(c, v)?.label ?? v;
+  return c.kind === "date" ? dated(v, c.era === "be", thai) : v;
+}
+
+/// An ISO day in the date style, as the crate's `date`: `9 Dec 2026`; `be` adds 543 to the year and with `thai` writes the month in Thai.
+export function dated(v: string, be: boolean, thai: boolean): string {
   const d = /^(\d+)-(\d+)-(\d+)$/.exec(v);
-  if (c.kind !== "date" || !d) return v;
-  const be = c.era === "be";
-  const month = (be && thai ? THAI : MON)[Number(d[2]) - 1];
-  return month ? `${Number(d[3])} ${month} ${Number(d[1]) + (be ? 543 : 0)}` : v;
+  const month = d && (be && thai ? THAI : MON)[Number(d[2]) - 1];
+  return d && month ? `${Number(d[3])} ${month} ${Number(d[1]) + (be ? 543 : 0)}` : v;
 }
 
 /// The cell a typed text gives, as the crate's `Column::parse`; null when the column can't take it.
@@ -42,11 +48,12 @@ export function parse(c: Column, text: string): Cell | null {
   }
   if (c.kind === "date") return /^\d{4}-\d{2}-\d{2}$/.test(text.trim()) ? text.trim() : null;
   if (c.kind === "check") return text.trim() === "true" ? true : text.trim() === "false" ? false : null;
+  if (c.kind === "pick") return option(c, text.trim())?.value ?? null;
   return c.kind === "text" ? text : null;
 }
 
-/// Whether a column's cells are set through `edit`: `edit`, not worked out by `calc`, and a kind a text or a tick can give.
-export const editable = (b: Table, c: Column) => c.edit === true && b.calc?.[c.id] == null && ["text", "number", "money", "date", "check"].includes(c.kind);
+/// Whether a column's cells are set through `edit`: `edit`, not worked out by `calc`, and a kind a text, a tick or a pick can give.
+export const editable = (b: Table, c: Column) => c.edit === true && b.calc?.[c.id] == null && ["text", "number", "money", "date", "check", "pick"].includes(c.kind);
 /// A row's name: its first column's cell as drawn, else its id.
 export const named = (b: Table, r: TableRow) => {
   const c = b.columns[0];
@@ -69,6 +76,31 @@ export function worked(b: Table, r: TableRow): TableRow {
 }
 
 const head = (b: Table, id: string) => b.rows.some((r) => r.id === id && r.group === true);
+const shut = (r: TableRow) => r.group === true && r.fold?.open === false;
+
+function folded(b: Table, from: string[], g: string): [string[], Map<string, string[]>] {
+  const seen: string[] = [];
+  const hid = new Map<string, string[]>();
+  let under: string | null = null;
+  for (const id of from) {
+    const r = b.rows.find((x) => x.id === id);
+    if (head(b, id)) (under = r && shut(r) ? id : null), seen.push(id);
+    else if (under !== null && id !== g) hid.set(under, [...(hid.get(under) ?? []), id]);
+    else seen.push(id);
+  }
+  return [seen, hid];
+}
+
+const unfolded = (out: string[] | null, hid: Map<string, string[]>) => out && out.flatMap((id) => [id, ...(hid.get(id) ?? [])]);
+/// A row's tint classes: `tn tn-<tone>`, else none.
+export const tone = (r: TableRow) => (r.tone ? `tn tn-${r.tone}` : "");
+/// The rows a view draws: a folded group's items left out.
+export const drawn = (rows: TableRow[]) => {
+  let off = false;
+  return rows.filter((r) => (r.group ? ((off = shut(r)), true) : !off));
+};
+/// The ids of the drawn rows a cursor walks in a column: items, and group rows with a cell there.
+export const along = (rows: TableRow[], col: string) => drawn(rows).flatMap((r) => (!r.group || r.cells[col] !== undefined ? [r.id] : []));
 const row = (b: Table, id: string) => b.rows.find((r) => r.id === id);
 const column = (b: Table, id: string) => b.columns.find((c) => c.id === id);
 
@@ -158,7 +190,7 @@ export const grid: Rules<Table, GridGrab, string | number, GridChange> = {
     if (typeof g === "string") return b.reorder != null && free(b, g) ? "reorder" : null;
     const c = column(b, g.column);
     const r = free(b, g.row);
-    return b.edit != null && r && !r.group && c && editable(b, c) ? "edit" : null;
+    return b.edit != null && r && c && editable(b, c) ? "edit" : null;
   },
   start: (b, g) => {
     if (!grid.word(b, g)) return null;
@@ -168,12 +200,20 @@ export const grid: Rules<Table, GridGrab, string | number, GridChange> = {
   candidate: (b, g, reach) => {
     const s = grid.start(b, g);
     if (s === null) return null;
-    if (typeof g === "string") return Array.isArray(s) && typeof reach === "number" ? rowsTo(b, s, g, reach) : null;
+    if (typeof g === "string") {
+      if (!Array.isArray(s) || typeof reach !== "number") return null;
+      const [seen, hid] = folded(b, s, g);
+      return unfolded(rowsTo(b, seen, g, reach), hid);
+    }
     const c = column(b, g.column);
     const value = c && typeof reach === "string" ? parse(c, reach) : null;
     return value === null ? null : { row: g.row, column: g.column, value };
   },
-  nudge: (b, g, from, by) => (grid.word(b, g) && typeof g === "string" && Array.isArray(from) ? nudged(b, from, g, by) : null),
+  nudge: (b, g, from, by) => {
+    if (!grid.word(b, g) || typeof g !== "string" || !Array.isArray(from)) return null;
+    const [seen, hid] = folded(b, from, g);
+    return unfolded(nudged(b, seen, g, by), hid);
+  },
   steps: (b, g) => {
     const s = grid.start(b, g);
     return s ? STEPS.filter(([, n]) => grid.nudge(b, g, s, n) !== null) : [];
@@ -225,7 +265,7 @@ export const itemsOf = (rows: TableRow[], i: number) => {
   return rows.slice(i + 1, n < 0 ? undefined : i + 1 + n);
 };
 
-/// Each column's part of a phone row: its own `phone`, else the first text the title, the first tone the tag, the totalled number the value.
+/// Each column's part of a phone row: its own `phone`, else the first text the title, the first tone (else pick) the tag, the totalled number the value.
 export function roles(cols: Column[]): string[] {
   const r: (string | undefined)[] = cols.map((c) => c.phone ?? undefined);
   const claim = (part: string, ok: (c: Column) => boolean, pick: (free: number[]) => number | undefined) => {
@@ -234,9 +274,87 @@ export function roles(cols: Column[]): string[] {
   };
   claim("title", (c) => c.kind === "text", (f) => f[0]);
   claim("tag", (c) => c.kind === "tone", (f) => f[0]);
+  claim("tag", (c) => c.kind === "pick", (f) => f[0]);
   claim("value", (c) => c.kind === "number" || c.kind === "money", (f) => f.filter((i) => cols[i]?.total).pop() ?? f.pop());
   return r.map((x) => x ?? "meta");
 }
 
 /// What a column's cells are to a view: typed into, worked out, the app's numbers, or none of those.
 export const cellRole = (b: Table, x: Column) => (b.edit && editable(b, x) ? "ed" : b.calc?.[x.id] != null ? "fx" : x.kind === "number" || x.kind === "money" ? "app" : "");
+
+/// A table's column layout a view keeps in its store: the columns hidden and the order set, by id.
+export type Layout = { hidden: string[]; order: string[] };
+/// The values a facet filter keeps, by column id; a column with none set keeps every row.
+export type Facets = Map<string, Set<string>>;
+
+const edge = (c: Column) => (c.pin === "start" ? 0 : c.pin === "end" ? 2 : 1);
+
+/// The layout as sent, as the crate's `Table::layout`: the columns marked `hide` hidden, no order set.
+export const layoutOf = (b: Table): Layout => ({ hidden: b.columns.filter((x) => x.hide).map((x) => x.id), order: [] });
+
+/// A layout as a store keeps it, or null when it holds none.
+export function readLayout(s: string | null): Layout | null {
+  try {
+    const v: unknown = s ? JSON.parse(s) : null;
+    if (typeof v !== "object" || v === null) return null;
+    const ids = (k: string) => {
+      const x: unknown = Reflect.get(v, k);
+      return Array.isArray(x) ? x.filter((i) => typeof i === "string") : [];
+    };
+    return { hidden: ids("hidden"), order: ids("order") };
+  } catch {
+    return null;
+  }
+}
+
+/// Every column in `l`'s order, as the crate's `Table::arranged`: the first first, then those `order` names, then the rest as sent.
+export function arranged(b: Table, l: Layout): Column[] {
+  const rank = (c: Column) => {
+    const i = l.order.indexOf(c.id);
+    return i < 0 ? Infinity : i;
+  };
+  return b.columns.map((c, i) => ({ c, k: i === 0 ? -1 : rank(c), i })).sort((x, y) => x.k - y.k || x.i - y.i).map((x) => x.c);
+}
+
+/// The columns a view draws, as the crate's `Table::laid`: the first always and the rest unless hidden, start pins first and end pins last.
+export function laid(b: Table, l: Layout): Column[] {
+  const first = b.columns[0]?.id;
+  const cols = arranged(b, l).filter((c) => c.id === first || !l.hidden.includes(c.id));
+  return cols.map((c, i) => ({ c, i })).sort((x, y) => edge(x.c) - edge(y.c) || x.i - y.i).map((x) => x.c);
+}
+
+/// `l` with column `id` moved `by` places in the arranged order, as the crate's `Table::moved`; the first column stays first.
+export function moved(b: Table, l: Layout, id: string, by: number): Layout {
+  const ids = arranged(b, l).map((c) => c.id);
+  const at = ids.indexOf(id), to = at + by;
+  if (at > 0 && to > 0 && to < ids.length) ids.splice(to, 0, ...ids.splice(at, 1));
+  return { ...l, order: ids };
+}
+
+/// The header bands over `cols`, as the crate's `Table::banded`: each run of neighbours in one band is its label and span.
+export function banded(b: Table, cols: Column[]): [string | null, number][] {
+  if (!b.bands?.length) return [];
+  const out: [string | null, number][] = [];
+  for (const c of cols) {
+    const band = b.bands.find((x) => x.columns.includes(c.id))?.label ?? null;
+    const last = out[out.length - 1];
+    if (last && band !== null && last[0] === band) last[1] += 1;
+    else out.push([band, 1]);
+  }
+  return out;
+}
+
+/// A facet column's values, as the crate's `Table::facets`: each item row's cell as drawn, once, in the column's sort order.
+export function facets(b: Table, c: Column): string[] {
+  const cells = b.rows.flatMap((r) => (r.group || r.cells[c.id] === undefined ? [] : [r.cells[c.id]])).filter((v): v is Cell => v !== undefined);
+  return [...new Set(cells.sort((x, y) => cmp(c, x, y)).map((v) => cellText(c, v, false)))];
+}
+
+/// Whether a row holds, in each column `chosen` sets values for, one of them as drawn, as the crate's `Table::faceted`.
+export function faceted(b: Table, r: TableRow, chosen: Facets): boolean {
+  return [...chosen].every(([id, vs]) => {
+    const c = column(b, id);
+    const v = r.cells[id];
+    return !vs.size || !c || (v !== undefined && vs.has(cellText(c, v, false)));
+  });
+}

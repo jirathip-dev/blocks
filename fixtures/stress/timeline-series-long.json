@@ -1,0 +1,191 @@
+{
+  "from": "2026-12-01",
+  "id": "series",
+  "off": [
+    "2026-12-05",
+    "2026-12-06",
+    "2026-12-12",
+    "2026-12-13",
+    "2026-12-19",
+    "2026-12-20"
+  ],
+  "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+  "to": "2026-12-21",
+  "tracks": [
+    {
+      "bars": [
+        {
+          "end": "2026-12-04",
+          "fixed": true,
+          "id": "s01",
+          "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+          "progress": 100,
+          "series": 0,
+          "start": "2026-12-01"
+        },
+        {
+          "end": "2026-12-10",
+          "id": "s02",
+          "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+          "progress": 70,
+          "series": "teal",
+          "start": "2026-12-07"
+        },
+        {
+          "end": "2026-12-14",
+          "id": "s03",
+          "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+          "series": 2,
+          "start": "2026-12-14"
+        }
+      ],
+      "id": "g0",
+      "subtitle": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+      "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-08",
+          "id": "s11",
+          "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+          "progress": 60,
+          "series": "olive",
+          "start": "2026-12-02"
+        },
+        {
+          "end": "2026-12-16",
+          "id": "s12",
+          "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+          "series": 4,
+          "start": "2026-12-10"
+        }
+      ],
+      "id": "g1",
+      "subtitle": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+      "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-11",
+          "id": "s21",
+          "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+          "progress": 40,
+          "series": "orange",
+          "start": "2026-12-04"
+        },
+        {
+          "end": "2026-12-18",
+          "id": "s22",
+          "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+          "series": 6,
+          "start": "2026-12-14"
+        }
+      ],
+      "id": "g2",
+      "subtitle": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+      "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-09",
+          "id": "s31",
+          "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+          "series": "rose",
+          "start": "2026-12-03"
+        },
+        {
+          "end": "2026-12-17",
+          "id": "s32",
+          "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+          "progress": 25,
+          "series": 8,
+          "start": "2026-12-11"
+        }
+      ],
+      "id": "g3",
+      "subtitle": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+      "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-11",
+          "id": "s41",
+          "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+          "series": "indigo",
+          "start": "2026-12-07"
+        },
+        {
+          "end": "2026-12-17",
+          "id": "s42",
+          "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+          "series": 10,
+          "start": "2026-12-14"
+        },
+        {
+          "end": "2026-12-21",
+          "id": "s43",
+          "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+          "series": "slate",
+          "start": "2026-12-18"
+        }
+      ],
+      "id": "g4",
+      "subtitle": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+      "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-08",
+          "id": "s51",
+          "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+          "progress": 50,
+          "series": [
+            "blue",
+            "rose"
+          ],
+          "start": "2026-12-01"
+        },
+        {
+          "end": "2026-12-18",
+          "id": "s52",
+          "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+          "series": [
+            1,
+            4,
+            8
+          ],
+          "start": "2026-12-10"
+        }
+      ],
+      "id": "g5",
+      "subtitle": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+      "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it"
+    },
+    {
+      "bars": [
+        {
+          "end": "2026-12-17",
+          "fixed": true,
+          "id": "s61",
+          "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+          "series": [
+            "green",
+            "orange",
+            "purple",
+            "slate"
+          ],
+          "start": "2026-12-07"
+        }
+      ],
+      "id": "g6",
+      "subtitle": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+      "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it"
+    }
+  ],
+  "type": "timeline"
+}

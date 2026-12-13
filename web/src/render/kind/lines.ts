@@ -1,9 +1,12 @@
 import type { Field, LineItem, Lines } from "../../gen/types.ts";
-import { balance, errors, fixed, hint, holds, label, minor, money, num, ro, rows, shown, total } from "../../core/kind/lines.ts";
+import { balance, drop, errors, fixed, folds, hint, holds, label, mark, minor, money, note, num, ro, rows, shown, tools, total } from "../../core/kind/lines.ts";
+import { kids } from "../block.ts";
 import type { Ctx } from "../ctx.ts";
 import { btn, el, h } from "../dom.ts";
+import { menu } from "../menu.ts";
+import { autosave } from "../autosave.ts";
 
-type Draft = { base: string; rows: LineItem[] };
+type Draft = { base: string; rows: LineItem[]; open: Set<string> };
 const drafts = new Map<string, Draft>();
 const timers = new Map<string, ReturnType<typeof setTimeout>>();
 
@@ -18,9 +21,10 @@ const off = (e: HTMLElement, on: boolean) => {
   if (on) e.setAttribute("disabled", "");
 };
 
-type K = { b: Lines; c: Ctx; d: Draft; key: string; scale: number; sums: Set<string>; root: HTMLElement; foot: HTMLElement };
+type K = { b: Lines; c: Ctx; d: Draft; key: string; scale: number; sums: Set<string>; root: HTMLElement; foot: HTMLElement; save?: ReturnType<typeof autosave> };
 
 function check(k: K) {
+  k.save?.edited();
   const a = k.b.action;
   if (!a) return;
   clearTimeout(timers.get(k.key));
@@ -37,7 +41,7 @@ function totals(k: K): HTMLElement {
       named = true;
     }
   }
-  if (!fixed(k)) t.append(el("span"));
+  if (tools(k)) t.append(el("span"));
   return t;
 }
 
@@ -69,14 +73,14 @@ function paint(k: K) {
   foot.append(h("div", "ra", ...(note ? [h("p", "m lqw", `${note} to ${s.label}`)] : []), go));
 }
 
-function input(k: K, r: LineItem, i: number, x: Field, bad: boolean): HTMLElement {
+function input(k: K, r: LineItem, i: number, x: Field, bad: string): HTMLElement {
   const f = x.type === "picker" ? picker(x) : Object.assign(el("input"), { type: "text", autocomplete: "off", placeholder: hint(x) ?? "", inputMode: num(k, x) ? "decimal" : "text" });
   const v = r.values[x.name];
   const m = k.sums.has(x.name) ? minor(v, k.scale) : null;
   f.name = `${k.b.name}.${i}.${x.name}`;
   f.value = m !== null ? money(m, k.scale) : typeof v === "string" || typeof v === "number" ? String(v) : "";
   f.setAttribute("aria-label", `${label(x)}, line ${i + 1}`);
-  if (bad) f.setAttribute("aria-invalid", "true");
+  if (bad === "err") f.setAttribute("aria-invalid", "true");
   f.oninput = f.onchange = () => {
     r.values[x.name] = f.value;
     paint(k);
@@ -85,41 +89,85 @@ function input(k: K, r: LineItem, i: number, x: Field, bad: boolean): HTMLElemen
   return f;
 }
 
-function line(k: K, r: LineItem, i: number): HTMLElement[] {
-  const mine = errors(k).filter((e) => e.row === r.id);
-  const row = h("div", mine.length ? "lqr err" : "lqr", h("i", "lqn", String(i + 1)));
-  row.setAttribute("role", "group");
-  row.setAttribute("aria-label", `line ${i + 1}`);
-  for (const x of k.b.columns) {
-    const bad = mine.some((e) => e.name === x.name);
-    const box = h("label", `lqc${num(k, x) ? " num" : ""}${ro(k, x) ? " ro" : ""}${bad ? " err" : ""}`, h("span", "lqk", label(x)));
-    const v = h("span", "lqv");
-    Object.assign(v.dataset, { row: r.id, cell: x.name });
-    box.append(ro(k, x) ? v : input(k, r, i, x, bad));
-    row.append(box);
+function box(k: K, r: LineItem, i: number, x: Field, bad: string): HTMLElement {
+  const b = h("label", `lqc${num(k, x) ? " num" : ""}${ro(k, x) ? " ro" : ""}${bad ? ` ${bad}` : ""}`, h("span", "lqk", label(x)));
+  const v = h("span", "lqv");
+  Object.assign(v.dataset, { row: r.id, cell: x.name });
+  b.append(ro(k, x) ? v : input(k, r, i, x, bad));
+  return b;
+}
+
+function noted(k: K, r: LineItem, i: number): HTMLElement {
+  const f = Object.assign(el("input"), { type: "text", autocomplete: "off", name: `${k.b.name}.${i}.note`, value: typeof r.values["note"] === "string" ? r.values["note"] : "" });
+  f.setAttribute("aria-label", `Note, line ${i + 1}`);
+  f.oninput = () => {
+    r.values["note"] = f.value;
+    check(k);
+  };
+  return h("label", "lqc lqnote", h("span", "lqtag", "Note"), f);
+}
+
+function tail(k: K, r: LineItem, i: number, fold: string): HTMLElement {
+  const t = h("span", "lqo");
+  if (folds(k, r)) {
+    const open = k.d.open.has(r.id);
+    const c = btn(open ? "▾" : "▸", "lqch");
+    c.setAttribute("aria-expanded", String(open));
+    c.setAttribute("aria-controls", fold);
+    c.setAttribute("aria-label", `details, line ${i + 1}`);
+    c.onclick = () => {
+      if (open) k.d.open.delete(r.id);
+      else k.d.open.add(r.id);
+      draw(k, (e) => e.querySelectorAll<HTMLElement>(".lqch")[[...k.d.rows].filter((x) => folds(k, x)).indexOf(r)] ?? null);
+    };
+    t.append(c);
   }
+  const acts = (r.menu ?? []).map((a) => ({ ...a, values: { ...a.values, row: r.id } }));
+  t.append(...menu(`row-${r.id}`, "⋯", acts, "lqm", k.c, { block: k.b.id, said: `More, line ${i + 1}` }));
   if (!fixed(k)) {
     const x = btn("×", "lqx");
     x.setAttribute("aria-label", `remove line ${i + 1}`);
     off(x, k.d.rows.length <= (k.b.min ?? 0));
     x.onclick = () => {
-      k.d.rows.splice(i, 1);
+      k.d.rows = drop(k.d.rows, r.id);
       draw(k, (e) => e.querySelectorAll<HTMLElement>(".lqx")[i] ?? e.querySelector<HTMLElement>(".lqa button"));
       check(k);
     };
-    row.append(x);
+    t.append(x);
   }
-  return [row, ...mine.map((e) => h("p", "lqe", e.message))];
+  return t;
+}
+
+function detail(k: K, r: LineItem, i: number, id: string): HTMLElement {
+  const d = h("div", "lqd", ...(k.b.detail ?? []).map((x) => box(k, r, i, x, "")), ...kids(r.blocks ?? [], k.c));
+  Object.assign(d, { id, hidden: !k.d.open.has(r.id) });
+  d.setAttribute("role", "group");
+  d.setAttribute("aria-label", `details, line ${i + 1}`);
+  return d;
+}
+
+function line(k: K, r: LineItem, i: number): HTMLElement[] {
+  const mine = errors(k).filter((e) => e.row === r.id);
+  const fold = `${k.c.screen}-${String(k.b.id)}-${r.id}-detail`.replace(/[^\w-]/g, "-");
+  const cls = ["lqr", mark(mine), note(r) ? "note" : "", r.parent == null ? "" : "sub"].filter(Boolean).join(" ");
+  const row = h("div", cls, h("i", "lqn", String(i + 1)));
+  row.setAttribute("role", "group");
+  row.setAttribute("aria-label", `line ${i + 1}`);
+  if (note(r)) row.append(noted(k, r, i));
+  else for (const x of k.b.columns) row.append(box(k, r, i, x, mark(mine, x.name)));
+  if (tools(k)) row.append(tail(k, r, i, fold));
+  const said = mine.filter((e) => e.message).map((e) => h("p", e.tone === "warn" ? "lqe warn" : "lqe", e.message ?? ""));
+  return [row, ...said, ...(folds(k, r) ? [detail(k, r, i, fold)] : [])];
 }
 
 function draw(k: K, focus?: (e: HTMLElement) => HTMLElement | null) {
   const { b, d, root } = k;
-  const head = h("div", "lqh", el("span"), ...b.columns.map((x) => h("span", num(k, x) ? "num" : "", label(x))), ...(fixed(k) ? [] : [el("span")]));
+  const head = h("div", "lqh", el("span"), ...b.columns.map((x) => h("span", num(k, x) ? "num" : "", label(x))), ...(tools(k) ? [el("span")] : []));
   head.setAttribute("aria-hidden", "true");
   root.replaceChildren(head);
   if (!d.rows.length) root.append(h("p", "empty", b.empty ?? "no lines yet"));
   d.rows.forEach((r, i) => root.append(...line(k, r, i)));
-  root.append(...errors(k).filter((e) => e.row == null).map((e) => h("p", "lqe", e.message)));
+  root.append(...errors(k).filter((e) => e.row == null && e.message).map((e) => h("p", e.tone === "warn" ? "lqe warn" : "lqe", e.message ?? "")));
   if (!fixed(k)) {
     const add = btn(b.add ?? "");
     off(add, b.max != null && d.rows.length >= b.max);
@@ -132,7 +180,7 @@ function draw(k: K, focus?: (e: HTMLElement) => HTMLElement | null) {
     };
     root.append(h("div", "lqa", add));
   }
-  root.append(k.foot);
+  root.append(k.foot, ...(k.save ? [k.save.status] : []));
   paint(k);
   focus?.(root)?.focus();
 }
@@ -141,11 +189,12 @@ export function lines(b: Lines, c: Ctx): HTMLElement {
   const key = `${c.screen}:${String(b.id)}`;
   const base = JSON.stringify(b.items);
   const was = drafts.get(key);
-  const d: Draft = was?.base === base ? was : { base, rows: b.items.map((r) => ({ id: r.id, values: { ...r.values } })) };
+  const d: Draft = was?.base === base ? was : { base, rows: b.items.map((r) => ({ ...r, values: { ...r.values } })), open: new Set(b.items.filter((r) => r.open).map((r) => r.id)) };
   drafts.set(key, d);
   const k: K = { b, c, d, key, scale: b.scale ?? 2, sums: new Set(b.sum ?? []), root: el("div", "lq"), foot: el("div", "lqf") };
+  if (b.autosave) k.save = autosave(b.autosave, c, b.id, () => ({ [b.name]: rows(k) }));
   const width = (x: Field) => (k.sums.has(x.name) ? "14ch" : num(k, x) ? "10ch" : x.type === "picker" ? "minmax(0,1.4fr)" : "minmax(0,2fr)");
-  const cols = ["3ch", ...b.columns.map(width), ...(fixed(k) ? [] : ["32px"])];
+  const cols = ["3ch", ...b.columns.map(width), ...(tools(k) ? [d.rows.some((r) => folds(k, r) || r.menu?.length) ? "auto" : "32px"] : [])];
   k.root.setAttribute("style", `--lq-cols: ${cols.join(" ")};`);
   draw(k);
   return k.root;

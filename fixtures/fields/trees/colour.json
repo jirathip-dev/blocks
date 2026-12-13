@@ -1,0 +1,63 @@
+{
+  "kind": "screen",
+  "id": "fields-colour",
+  "variant": null,
+  "drawn": "native",
+  "role": "group",
+  "name": "fields-colour",
+  "children": [
+    {
+      "kind": "form",
+      "id": "colour",
+      "variant": null,
+      "drawn": "native",
+      "role": "form",
+      "name": "colour",
+      "fields": [
+        {
+          "name": "group-empty",
+          "type": "colour",
+          "drawn": "native",
+          "role": "radiogroup",
+          "label": "Group colour"
+        },
+        {
+          "name": "group",
+          "type": "colour",
+          "drawn": "native",
+          "role": "radiogroup",
+          "label": "Group colour"
+        },
+        {
+          "name": "group-error",
+          "type": "colour",
+          "drawn": "native",
+          "role": "radiogroup",
+          "label": "Group colour"
+        },
+        {
+          "name": "group-was",
+          "type": "colour",
+          "drawn": "native",
+          "role": "radiogroup",
+          "label": "Group colour"
+        },
+        {
+          "name": "group-doc",
+          "type": "colour",
+          "drawn": "native",
+          "role": "radiogroup",
+          "label": "Group colour"
+        },
+        {
+          "name": "group-label",
+          "type": "colour",
+          "drawn": "native",
+          "role": "radiogroup",
+          "label": "A label long enough to wrap onto a second line on a phone held upright"
+        }
+      ],
+      "children": []
+    }
+  ]
+}

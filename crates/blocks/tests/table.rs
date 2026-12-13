@@ -1,6 +1,8 @@
+use blocks::gesture::{Rules, Word};
 use blocks::site::{self, Head, Look, Site};
 use blocks::{
-    apply, diff, samples, theme, Block, Built, Cell, Child, Column, ColumnKind, Op, Screen, Table, TableRow, Total,
+    apply, diff, samples, theme, Block, Built, Cell, CellEdit, Child, Column, ColumnKind, GridChange, GridGrab,
+    GridReach, Op, Screen, Table, TablePart, TablePhone, TableRow, Total,
 };
 
 fn invoices() -> Table {
@@ -25,6 +27,7 @@ fn page(t: Table, lang: &str) -> String {
         description: "d",
         canonical: "https://x.test/",
         image: None,
+        icon: None,
         lang,
     };
     let s = Site {
@@ -211,4 +214,174 @@ fn a_check_cell_is_a_bool_on_the_wire_drawn_as_a_named_tick_box_the_static_page_
     );
     assert!(html.contains(r#"aria-label="Rigger ×1, Medical check" disabled="" checked=""></td>"#));
     assert!(html.contains(r#"<td class="start k-check p-meta nil" data-l="Site lead ×1"></td>"#));
+}
+
+#[test]
+fn a_pick_cell_holds_its_value_draws_its_label_takes_only_its_values_and_a_calc_reads_the_value() {
+    let (_, b) = samples()
+        .into_iter()
+        .find(|(_, b)| matches!(b, Block::Table(t) if t.id.as_deref() == Some("lines")))
+        .unwrap();
+    let Block::Table(mut t) = b else { unreachable!() };
+    let json = serde_json::to_value(&*t).unwrap();
+    assert_eq!(json["columns"][2]["kind"], "pick");
+    assert_eq!(
+        json["columns"][2]["options"][1],
+        serde_json::json!({"value": "m", "label": "metre"})
+    );
+    assert_eq!(json["rows"][0]["cells"]["unit"], "m");
+    let unit = t.columns[2].clone();
+    assert_eq!(unit.shown(&Cell::Text("m".into()), false), "metre");
+    assert_eq!(unit.parse(" day "), Some(Cell::Text("day".into())));
+    assert_eq!(unit.parse("metre"), None);
+    assert_eq!(unit.parse("kg"), None);
+    assert!(t.editable(&unit));
+    let cols: Vec<&Column> = t.columns.iter().collect();
+    assert_eq!(Table::roles(&cols)[2], blocks::PhonePart::Tag);
+    let mut old = json["columns"][2].clone();
+    old["kind"] = "a-kind-from-later".into();
+    let old: Column = serde_json::from_value(old).unwrap();
+    assert_eq!(old.shown(&Cell::Text("m".into()), false), "m");
+    let html = page((*t).clone(), "en");
+    assert!(
+        html.contains(r#"<td class="start k-pick p-tag" data-l="Unit">metre</td>"#),
+        "{html}"
+    );
+    assert!(html.contains(r#"<td class="start k-pick p-meta" data-l="Currency">US dollar</td>"#));
+    t.columns.push(Column {
+        id: "code".into(),
+        label: "Code".into(),
+        ..Column::default()
+    });
+    let code = serde_json::json!({"cat": [{"get": "qty"}, " ", {"get": "unit"}]});
+    t.calc = Some([("code".to_string(), serde_json::from_value(code).unwrap())].into());
+    assert_eq!(t.worked(&t.rows[3]).cells["code"], Cell::Text("6 day".into()));
+    t.rows[3].cells.insert("unit".into(), Cell::Text("m".into()));
+    assert_eq!(t.worked(&t.rows[3]).cells["code"], Cell::Text("6 m".into()));
+}
+
+fn sample(id: &str) -> Table {
+    let tables = samples().into_iter().filter_map(|(_, b)| match b {
+        Block::Table(t) => Some(*t),
+        _ => None,
+    });
+    tables.into_iter().find(|t| t.id.as_deref() == Some(id)).unwrap()
+}
+
+#[test]
+fn a_group_row_draws_its_own_cells_over_its_subtotal_and_a_folded_group_only_its_header() {
+    let grid = sample("grid");
+    let html = page(grid.clone(), "en");
+    let pipe = html
+        .split("data-id=\"g-pipe\"")
+        .nth(1)
+        .unwrap()
+        .split("</tr>")
+        .next()
+        .unwrap();
+    assert!(
+        pipe.contains("aria-label=\"Collapse Pipework\" aria-expanded=\"true\""),
+        "{pipe}"
+    );
+    assert!(pipe.contains(">▾<"));
+    assert!(pipe.contains(">26,500.00</td>"), "{pipe}");
+    assert!(!pipe.contains(">24,100.00<"), "{pipe}");
+    let valve = html
+        .split("data-id=\"g-valve\"")
+        .nth(1)
+        .unwrap()
+        .split("</tr>")
+        .next()
+        .unwrap();
+    assert!(
+        valve.contains("aria-label=\"Expand Valves\" aria-expanded=\"false\""),
+        "{valve}"
+    );
+    assert!(valve.contains("<span class=\"tbgn\">2</span>"));
+    assert!(!html.contains("data-id=\"v1\""));
+    assert!(html.contains("data-id=\"p1\"") && html.contains("data-id=\"l1\""));
+    let lab = html
+        .split("data-id=\"g-lab\"")
+        .nth(1)
+        .unwrap()
+        .split("</tr>")
+        .next()
+        .unwrap();
+    assert!(!lab.contains("<button"), "{lab}");
+    let cell = |row: &str| GridGrab::Cell {
+        row: row.into(),
+        column: "margin".into(),
+    };
+    assert_eq!(grid.word(&cell("g-pipe")), Some(Word::Edit));
+    assert_eq!(grid.word(&cell("l2")), None);
+    let sent = grid.candidate(&cell("g-pipe"), &GridReach::Text("25".into()));
+    assert_eq!(
+        sent,
+        Some(GridChange::Cell(Box::new(CellEdit {
+            row: "g-pipe".into(),
+            column: "margin".into(),
+            value: Cell::Number(25.into()),
+        })))
+    );
+}
+
+#[test]
+fn a_toned_row_an_estimated_cell_and_a_hidden_count_draw_as_designed() {
+    let costs = sample("costs");
+    let html = page(costs.clone(), "en");
+    assert!(html.contains("<tr class=\"tn tn-warn\" data-id=\"c200\">"), "{html}");
+    assert!(html.contains("<tr data-id=\"c100\">"));
+    let est = html
+        .split("data-id=\"c300\"")
+        .nth(1)
+        .unwrap()
+        .split("</tr>")
+        .next()
+        .unwrap();
+    assert!(est.contains("class=\"end k-money p-value est\""), "{est}");
+    assert_eq!(est.matches(" est\"").count(), 1);
+    assert!(!html.contains("class=\"tbn\""));
+    assert!(page(invoices(), "en").contains("<span class=\"tbn\">5 rows</span>"));
+    assert!(!costs.shows(&TablePart::Count) && !costs.shows(&TablePart::Columns));
+    assert!(invoices().shows(&TablePart::Columns));
+    let grid = sample("grid");
+    let p2 = html_row(&page(grid, "en"), "p2");
+    assert_eq!(p2.matches(" est\"").count(), 1, "{p2}");
+}
+
+#[test]
+fn phone_grid_emits_data_phone_and_renders_toned_cells_while_default_omits_it() {
+    let matrix = sample("matrix");
+    assert_eq!(matrix.phone, Some(TablePhone::Grid));
+    let json = serde_json::to_value(&matrix).unwrap();
+    assert_eq!(json["phone"], "grid");
+    let back: Table = serde_json::from_value(json).unwrap();
+    assert_eq!(back.phone, Some(TablePhone::Grid));
+    let html = page(matrix.clone(), "en");
+    assert!(
+        html.contains(r#"data-block="table" data-id="matrix" data-phone="grid""#),
+        "{html}"
+    );
+    assert!(html.contains(r#"<span class="tag warn">~26.65</span>"#), "{html}");
+    for other in [None, Some(TablePhone::Cards)] {
+        let plain = page(
+            Table {
+                phone: other,
+                ..matrix.clone()
+            },
+            "en",
+        );
+        assert!(!plain.contains("data-phone="), "{plain}");
+    }
+}
+
+fn html_row(html: &str, id: &str) -> String {
+    let at = format!("data-id=\"{id}\"");
+    html.split(at.as_str())
+        .nth(1)
+        .unwrap()
+        .split("</tr>")
+        .next()
+        .unwrap()
+        .into()
 }

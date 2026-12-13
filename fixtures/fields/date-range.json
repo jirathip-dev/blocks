@@ -1,0 +1,78 @@
+{
+  "blocks": [
+    {
+      "fallback": {
+        "title": "form"
+      },
+      "fields": [
+        {
+          "label": "Days off",
+          "name": "off-empty",
+          "type": "date"
+        },
+        {
+          "label": "Days off",
+          "max": "2026-12-31",
+          "min": "2026-01-01",
+          "name": "off",
+          "range": true,
+          "type": "date",
+          "value": "2026-12-24/2026-12-26"
+        },
+        {
+          "error": "Check this one",
+          "label": "Days off",
+          "max": "2026-12-31",
+          "min": "2026-01-01",
+          "name": "off-error",
+          "range": true,
+          "type": "date",
+          "value": "2026-12-24/2026-12-26"
+        },
+        {
+          "label": "Days off",
+          "max": "2026-12-31",
+          "min": "2026-01-01",
+          "name": "off-was",
+          "range": true,
+          "type": "date",
+          "value": "2026-12-24/2026-12-26",
+          "was": "the old value"
+        },
+        {
+          "doc": "A line that says what it is for",
+          "label": "Days off",
+          "max": "2026-12-31",
+          "min": "2026-01-01",
+          "name": "off-doc",
+          "range": true,
+          "type": "date",
+          "value": "2026-12-24/2026-12-26"
+        },
+        {
+          "label": "A label long enough to wrap onto a second line on a phone held upright",
+          "max": "2026-12-31",
+          "min": "2026-01-01",
+          "name": "off-label",
+          "range": true,
+          "type": "date",
+          "value": "2026-12-24/2026-12-26"
+        }
+      ],
+      "id": "date-range",
+      "submit": {
+        "action": "send",
+        "label": "send"
+      },
+      "type": "form"
+    }
+  ],
+  "fallback": {
+    "title": "screen"
+  },
+  "id": "fields-date-range",
+  "locale": {
+    "lang": "en"
+  },
+  "type": "screen"
+}

@@ -1,0 +1,77 @@
+{
+  "add": "add line",
+  "autosave": {
+    "action": "save-quote",
+    "version": "q3"
+  },
+  "calc": {
+    "amount": {
+      "mul": [
+        {
+          "get": "qty"
+        },
+        {
+          "get": "price"
+        }
+      ]
+    }
+  },
+  "columns": [
+    {
+      "label": "Item",
+      "name": "item",
+      "type": "text"
+    },
+    {
+      "keyboard": "number",
+      "label": "Qty",
+      "name": "qty",
+      "type": "text"
+    },
+    {
+      "keyboard": "number",
+      "label": "Price",
+      "name": "price",
+      "type": "text"
+    },
+    {
+      "label": "Amount",
+      "name": "amount",
+      "type": "text"
+    }
+  ],
+  "detail": [
+    {
+      "label": "Specification",
+      "name": "spec",
+      "type": "text"
+    },
+    {
+      "label": "Finish",
+      "name": "finish",
+      "type": "text"
+    }
+  ],
+  "errors": [
+    {
+      "message": "",
+      "name": "price",
+      "row": "q1",
+      "tone": "warn"
+    },
+    {
+      "message": "",
+      "name": "amount",
+      "row": "q1",
+      "tone": "warn"
+    }
+  ],
+  "id": "quotation",
+  "items": [],
+  "label": "quotation lines",
+  "name": "items",
+  "sum": [
+    "amount"
+  ],
+  "type": "lines"
+}

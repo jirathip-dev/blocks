@@ -1,0 +1,46 @@
+{
+  "type": "screen",
+  "id": "activity",
+  "title": "Activity",
+  "blocks": [
+    {
+      "type": "section",
+      "id": "log",
+      "blocks": [
+        {
+          "type": "message",
+          "id": "ask",
+          "role": "owner",
+          "name": "Mira",
+          "blocks": [
+            {
+              "type": "text",
+              "id": "ask-t",
+              "parts": [
+                {
+                  "part": "para",
+                  "spans": [
+                    {
+                      "text": "Both patches fail on the CI host. Can you look?"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "message",
+          "id": "reply",
+          "role": "agent",
+          "name": "Scout",
+          "avatar": "media/sample.svg",
+          "activity": {
+            "phrase": "Reading both files",
+            "since": "2026-01-01T09:00:00Z"
+          }
+        }
+      ]
+    }
+  ]
+}

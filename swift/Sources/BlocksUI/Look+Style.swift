@@ -23,6 +23,9 @@ internal enum Scale {
     static let pad: CGFloat = 4
     static let mark: CGFloat = 3
     static let avatar: CGFloat = 28
+    static let faces: (head: CGFloat, row: CGFloat, top: CGFloat) = (28, 36, 56)
+    static let tile: (width: CGFloat, height: CGFloat, dot: CGFloat) = (72, 88, 12)
+    static let peek: CGFloat = 380
     static let icon: CGFloat = 24
     static let rail: CGFloat = 64
     static let side: CGFloat = 224
@@ -32,8 +35,15 @@ internal enum Scale {
     static let toast: CGFloat = 520
     static let face: CGFloat = 160
     static let figure: CGFloat = 40
+    static let fade: CGFloat = 72
+    static let pull: CGFloat = 52
+    static let dip: CGFloat = 0.92
+    static let rest = 0.24
     static let blink = 0.5
+    static let tick = 0.05
     static let held = 0.6
+    static let settled = 1.0
+    static let copied = 1.5
     static let caret = "▍"
 }
 

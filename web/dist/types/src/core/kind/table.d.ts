@@ -11,10 +11,14 @@ export type CellEdit = {
 };
 export type GridChange = CellEdit | string[];
 export declare function shown(c: Column, v: Cell | undefined, thai?: boolean): string;
+export declare function dated(v: string, be: boolean, thai: boolean): string;
 export declare function parse(c: Column, text: string): Cell | null;
 export declare const editable: (b: Table, c: Column) => boolean;
 export declare const named: (b: Table, r: TableRow) => string;
 export declare function worked(b: Table, r: TableRow): TableRow;
+export declare const tone: (r: TableRow) => string;
+export declare const drawn: (rows: TableRow[]) => TableRow[];
+export declare const along: (rows: TableRow[], col: string) => string[];
 export declare function chunks(order: string[], isHead: (id: string) => boolean): [string[], string[][]];
 export declare const grid: Rules<Table, GridGrab, string | number, GridChange>;
 export declare const atEnd: (c: Column) => boolean;
@@ -24,3 +28,16 @@ export declare function sorted(rows: TableRow[], c?: Column, dir?: SortDir): Tab
 export declare const itemsOf: (rows: TableRow[], i: number) => TableRow[];
 export declare function roles(cols: Column[]): string[];
 export declare const cellRole: (b: Table, x: Column) => "" | "app" | "ed" | "fx";
+export type Layout = {
+    hidden: string[];
+    order: string[];
+};
+export type Facets = Map<string, Set<string>>;
+export declare const layoutOf: (b: Table) => Layout;
+export declare function readLayout(s: string | null): Layout | null;
+export declare function arranged(b: Table, l: Layout): Column[];
+export declare function laid(b: Table, l: Layout): Column[];
+export declare function moved(b: Table, l: Layout, id: string, by: number): Layout;
+export declare function banded(b: Table, cols: Column[]): [string | null, number][];
+export declare function facets(b: Table, c: Column): string[];
+export declare function faceted(b: Table, r: TableRow, chosen: Facets): boolean;

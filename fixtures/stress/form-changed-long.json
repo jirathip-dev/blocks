@@ -1,0 +1,58 @@
+{
+  "action": "recalc",
+  "fields": [
+    {
+      "default": {
+        "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+        "value": "0.005"
+      },
+      "keyboard": "number",
+      "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+      "name": "drift",
+      "type": "text",
+      "value": "0.008"
+    },
+    {
+      "default": "Auto",
+      "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+      "name": "mode",
+      "options": [
+        "Auto",
+        "Manual"
+      ],
+      "type": "picker",
+      "value": "Manual"
+    },
+    {
+      "default": 15,
+      "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+      "max": 100,
+      "min": 0,
+      "name": "margin",
+      "step": 5,
+      "type": "slider",
+      "unit": "%",
+      "value": 30
+    },
+    {
+      "as": "check",
+      "changed": true,
+      "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+      "name": "safety",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "default": {
+        "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+        "value": true
+      },
+      "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+      "name": "override",
+      "type": "toggle",
+      "value": false
+    }
+  ],
+  "id": "changed",
+  "type": "form"
+}

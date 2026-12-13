@@ -1,0 +1,28 @@
+{
+  "kind": "screen",
+  "id": "column",
+  "variant": null,
+  "drawn": "native",
+  "role": "group",
+  "name": "Profile",
+  "children": [
+    {
+      "kind": "sidebar",
+      "id": "column-nav",
+      "variant": null,
+      "drawn": "native",
+      "role": "navigation",
+      "name": "main",
+      "children": []
+    },
+    {
+      "kind": "form",
+      "id": "profile",
+      "variant": null,
+      "drawn": "native",
+      "role": "form",
+      "name": "profile",
+      "children": []
+    }
+  ]
+}

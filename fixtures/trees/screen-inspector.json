@@ -1,0 +1,113 @@
+{
+  "kind": "screen",
+  "id": "inspector",
+  "variant": null,
+  "drawn": "native",
+  "role": "group",
+  "name": "inspector",
+  "children": [
+    {
+      "kind": "section",
+      "id": "si-start",
+      "variant": null,
+      "drawn": "native",
+      "role": "region",
+      "name": "Chats",
+      "children": [
+        {
+          "kind": "list",
+          "id": "si-chats",
+          "variant": null,
+          "drawn": "native",
+          "role": "group",
+          "name": "si-chats",
+          "children": [
+            {
+              "kind": "row",
+              "id": "si-c0",
+              "variant": null,
+              "drawn": "native",
+              "role": "group",
+              "name": "Scout",
+              "children": []
+            },
+            {
+              "kind": "row",
+              "id": "si-c1",
+              "variant": null,
+              "drawn": "native",
+              "role": "group",
+              "name": "Harbour Rd crew",
+              "children": []
+            },
+            {
+              "kind": "row",
+              "id": "si-c2",
+              "variant": null,
+              "drawn": "native",
+              "role": "group",
+              "name": "Invoices",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "text",
+      "id": "si-say",
+      "variant": null,
+      "drawn": "native",
+      "role": "group",
+      "name": "si-say",
+      "children": []
+    },
+    {
+      "kind": "section",
+      "id": "si-end",
+      "variant": null,
+      "drawn": "native",
+      "role": "region",
+      "name": "Details",
+      "children": [
+        {
+          "kind": "hero",
+          "id": "si-hero",
+          "variant": null,
+          "drawn": "native",
+          "role": "group",
+          "name": "Scout",
+          "children": []
+        },
+        {
+          "kind": "list",
+          "id": "si-shared",
+          "variant": null,
+          "drawn": "native",
+          "role": "group",
+          "name": "si-shared",
+          "children": [
+            {
+              "kind": "row",
+              "id": "si-files",
+              "variant": null,
+              "drawn": "native",
+              "role": "group",
+              "name": "Files",
+              "children": []
+            },
+            {
+              "kind": "row",
+              "id": "si-links",
+              "variant": null,
+              "drawn": "native",
+              "role": "group",
+              "name": "Links",
+              "children": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

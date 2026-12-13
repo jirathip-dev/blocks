@@ -3,7 +3,8 @@ import { toggle } from "../act.ts";
 import { kids } from "../block.ts";
 import type { Ctx } from "../ctx.ts";
 import { btn, el, h } from "../dom.ts";
-import { badge } from "../badge.ts";
+import { menu } from "../menu.ts";
+import { badge, chips } from "../badge.ts";
 import { ticked, tone } from "../text.ts";
 
 export function card(b: Card, c: Ctx): HTMLElement {
@@ -29,15 +30,32 @@ export function card(b: Card, c: Ctx): HTMLElement {
     k.append(line);
     if (shut) return k;
   }
-  const head = h("div", "ch", h("b", "b-card__title as-title-label", b.title ?? ""));
+  const avatars = (b.avatars ?? []).filter(Boolean);
+  const badges = b.badges ?? [];
+  const head = el("div", "ch");
+  if (b.dot) {
+    const dot = el("i", `b-card__dot ${b.dot}`);
+    dot.setAttribute("aria-hidden", "true");
+    head.append(dot);
+  }
+  head.append(h("b", "b-card__title as-title-label", b.title ?? ""));
   if (b.badge) head.append(" ", badge("b-card__badge", b.badge));
   if (b.meta) head.append(" ", h("span", "m", ticked(b.meta)));
-  if (b.title || b.badge) k.append(head);
+  if (avatars.length) {
+    const row = el("div", "b-card__avatars");
+    for (const a of avatars) row.append(h("span", "b-card__avatar", a));
+    head.append(row);
+  }
+  const more = menu("menu", "⋯", b.menu ?? [], "", c, { block: b.id, said: `More ${b.title ?? ""}`.trim() });
+  head.append(...more);
+  if (b.title || b.badge || b.dot || avatars.length || more.length) k.append(head);
+  k.append(...chips("div", "b-card__badges", "b-card__badge", badges, c));
   if (b.subtitle) {
     const s = tone(b.subtitle);
     k.append(h("p", `m b-card__subtitle ${s.tone ?? ""}`.trimEnd(), ticked(s.text)));
   }
-  if (b.divider && (b.title || b.badge || b.subtitle) && b.blocks?.length) k.append(el("hr", "b-card__divider"));
+  const headed = Boolean(b.title || b.badge || b.dot || avatars.length || badges.length || b.subtitle);
+  if (b.divider && headed && b.blocks?.length) k.append(el("hr", "b-card__divider"));
   k.append(...kids(b.blocks, c));
   const buttons = b.buttons ?? [];
   if (buttons.length) {

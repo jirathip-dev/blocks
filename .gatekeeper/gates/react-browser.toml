@@ -1,0 +1,13 @@
+about = "full WebKit React adapter sweep: all fixtures/blocks against fixtures/trees/react at 390 and 1440 plus all WebKit React parity tests"
+fix = "fix the React adapter or tree the failing test names; rerun just gen when a generated tree is behind"
+budget_secs = 600
+when = "nightly"
+leg = "web"
+setup = ["node"]
+paths = ["web/**", "fixtures/append/**", "fixtures/blocks/**", "fixtures/css/**", "fixtures/fields/**", "fixtures/gesture/**", "fixtures/ids/**", "fixtures/layouts/**", "fixtures/screens/**", "fixtures/trees/react/**", "scripts/web-install.sh", "scripts/web-test.mjs", ".gatekeeper/gates/react-browser.toml"]
+run = """
+set -e
+sh scripts/web-install.sh
+if [ "${GATEKEEPER_HOST:-}" = ci ]; then npx --prefix web playwright install --with-deps webkit; fi
+node --no-warnings scripts/web-test.mjs react-browser
+"""

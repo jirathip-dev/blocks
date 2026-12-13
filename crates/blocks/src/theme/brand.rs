@@ -4,7 +4,10 @@ use std::fmt;
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 
-use super::{default, Hex, Miss, Mode, PerMode, Scale, SchemeName, Tokens, TypeDesign};
+use super::{
+    default, Backdrop, Buttons, Figures, Fills, Hex, LabelRole, Marks, Miss, Mode, PerMode, Scale, SchemeName,
+    Sections, StyleLabel, Surface, Tokens, TypeDesign,
+};
 
 /// A brand's or a variant's name: `[a-z0-9][a-z0-9-]{0,31}` and never `default`, as a scheme name.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -104,6 +107,26 @@ pub struct Fonts {
     pub code: Option<Family>,
 }
 
+pick!(
+    /// What the accent tokens `--l` and `--fk-l` are: the colours' own, or each mode's `--fg` for a monochrome look.
+    pub Accent { Brand, Neutral }
+);
+
+/// A brand's or a variant's style: the accent, the style axes and the labels, each its brand's, else the default, when left out.
+#[derive(Debug, Clone, Default, PartialEq, Eq, Deserialize)]
+#[serde(deny_unknown_fields, default)]
+pub struct StyleOver {
+    pub accent: Option<Accent>,
+    pub buttons: Option<Buttons>,
+    pub page: Option<Backdrop>,
+    pub figures: Option<Figures>,
+    pub surface: Option<Surface>,
+    pub fills: Option<Fills>,
+    pub marks: Option<Marks>,
+    pub sections: Option<Sections>,
+    pub labels: BTreeMap<LabelRole, StyleLabel>,
+}
+
 /// A brand file, `themes/<brand>/theme.json`: every value a theme sets.
 #[derive(Debug, Clone, PartialEq, Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -114,6 +137,8 @@ pub struct Brand {
     pub fonts: Fonts,
     pub radius: Scale,
     pub space: Scale,
+    #[serde(default)]
+    pub style: StyleOver,
 }
 
 /// A variant's colours: any tokens of either mode, by their CSS names.
@@ -150,6 +175,8 @@ pub struct ThemeVariant {
     pub radius: Option<Scale>,
     #[serde(default)]
     pub space: Option<Scale>,
+    #[serde(default)]
+    pub style: StyleOver,
 }
 
 /// Why a theme was refused.
@@ -219,7 +246,8 @@ impl ThemeVariant {
             || fonts.text.is_some()
             || fonts.code.is_some()
             || v.radius.is_some()
-            || v.space.is_some();
+            || v.space.is_some()
+            || v.style != StyleOver::default();
         if set {
             Ok(v)
         } else {

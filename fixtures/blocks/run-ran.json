@@ -1,0 +1,13 @@
+{
+  "type": "run",
+  "id": "ran",
+  "action": "approve",
+  "command": "cargo test",
+  "sha": "4f2a9c1",
+  "dir": "crates",
+  "settled": {
+    "text": "ran, exit 0",
+    "tone": "ok",
+    "reopen": "show output"
+  }
+}

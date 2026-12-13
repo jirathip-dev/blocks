@@ -1,0 +1,175 @@
+import { deepStrictEqual, ok, strictEqual } from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { after, before, test } from "node:test";
+import { webkit } from "playwright";
+import { drawn } from "./pair.ts";
+
+const budget = JSON.parse(readFileSync(new URL("../../../fixtures/blocks/table-budget.json", import.meta.url), "utf8"));
+const matrix = JSON.parse(readFileSync(new URL("../../../fixtures/blocks/table-matrix.json", import.meta.url), "utf8"));
+const WIDE = { width: 1440, height: 900 };
+const PHONE = { width: 390, height: 844 };
+let browser;
+before(async () => (browser = await webkit.launch()));
+after(() => browser.close());
+
+const rows = (p) => p.$$eval(".tbl tbody tr[data-id]", (rs) => rs.map((r) => r.dataset.id));
+const heads = (p) => p.$$eval(".tbl thead tr:last-child th", (ths) => ths.map((t) => t.dataset.l));
+const settle = (p) => p.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
+
+const gridMetrics = (p) =>
+  p.evaluate(() => {
+    const box = document.querySelector(".tbl"), tbl = box.querySelector("table"), head = box.querySelector("thead");
+    const tr = box.querySelector("tbody tr"), sort = box.querySelector(".tbs"), wrap = box.querySelector(".tbw");
+    const ths = [...head.querySelectorAll("th")].map((e) => e.getBoundingClientRect());
+    const tds = [...tr.querySelectorAll("td")].map((e) => e.getBoundingClientRect());
+    const tag = box.querySelector(".tag.warn");
+    const ts = getComputedStyle(tag);
+    return {
+      phone: box.dataset.phone,
+      tableDisplay: getComputedStyle(tbl).display,
+      headDisplay: getComputedStyle(head).display,
+      rowDisplay: getComputedStyle(tr).display,
+      sortDisplay: sort ? getComputedStyle(sort).display : "none",
+      pageWidth: document.documentElement.scrollWidth,
+      over: wrap.scrollWidth - wrap.clientWidth,
+      aligned: ths.every((h, i) => Math.abs(h.left - tds[i].left) <= 1 && Math.abs(h.right - tds[i].right) <= 1 && h.bottom <= tds[i].top + 1),
+      tagText: tag.textContent,
+      tagLook: [ts.color, ts.borderTopColor],
+    };
+  });
+
+const colOffsets = (p) =>
+  p.evaluate(() => {
+    const w = document.querySelector(".tbw").getBoundingClientRect();
+    const th = (i) => document.querySelector(`.tbl thead th:nth-child(${i})`).getBoundingClientRect().left - w.left;
+    const td = (i) => document.querySelector(`.tbl tbody tr td:nth-child(${i})`).getBoundingClientRect().left - w.left;
+    return { h1: th(1), c1: td(1), h2: th(2), c2: td(2) };
+  });
+
+for (const r of ["html", "react"] as const) {
+  test(`${r}: header bands span their columns in a row above the headers`, async () => {
+    const p = await drawn(browser, r, budget, WIDE);
+    const bands = await p.$$eval(".tbl thead tr.tbbd th", (ths) => ths.map((t) => [t.textContent, t.colSpan]));
+    deepStrictEqual(bands, [["", 1], ["", 1], ["", 1], ["Q1", 3], ["Q2", 3], ["Q3", 3], ["Q4", 3], ["", 1]]);
+    await p.close();
+  });
+
+  test(`${r}: a column's facet filter keeps the rows holding a ticked value, and the search narrows them further`, async () => {
+    const p = await drawn(browser, r, budget, WIDE);
+    await p.locator(".tbh button", { hasText: "department" }).click();
+    await p.getByLabel("Department Engineering").check();
+    deepStrictEqual(await rows(p), ["cloud", "laptops"]);
+    ok((await p.locator(".tbh").innerText()).includes("2 of 6 rows"));
+    await p.locator(".tbq").fill("cloud");
+    deepStrictEqual(await rows(p), ["cloud"]);
+    await p.locator(".tbq").fill("payroll");
+    deepStrictEqual(await rows(p), []);
+    await p.close();
+  });
+
+  test(`${r}: at 1440 a pinned column stays put while the table scrolls sideways, an end pin stays at the right edge`, async () => {
+    const p = await drawn(browser, r, budget, WIDE);
+    await settle(p);
+    const at = () =>
+      p.evaluate(() => {
+        const w = document.querySelector(".tbw").getBoundingClientRect();
+        const row = document.querySelector('.tbl tbody tr[data-id="rent"]');
+        const x = (s) => row.querySelector(s).getBoundingClientRect();
+        return { start: x("td.pin-s").left - w.left, jan: x('td[data-l="Jan"]').left - w.left, end: w.right - x("td.pin-e").right };
+      });
+    const wide = await p.$eval(".tbw", (w) => w.scrollWidth - w.clientWidth);
+    ok(wide > 200, `the table overflows by ${wide}px`);
+    const was = await at();
+    await p.$eval(".tbw", (w) => (w.scrollLeft = 200));
+    await settle(p);
+    const now = await at();
+    strictEqual(Math.round(now.start), Math.round(was.start));
+    strictEqual(Math.round(now.end), Math.round(was.end));
+    ok(Math.abs(now.end) <= 1, `end pin ${now.end}px from the edge`);
+    ok(was.jan - now.jan > 150, `Jan moved ${was.jan - now.jan}px`);
+    await p.close();
+  });
+
+  test(`${r}: phone: grid keeps a 4-column numeric matrix as a sideways-scrolling grid at 390 with the first column fixed and toned labels intact`, async () => {
+    const p = await drawn(browser, r, matrix, PHONE);
+    await settle(p);
+    const check = await gridMetrics(p);
+    strictEqual(check.phone, "grid");
+    strictEqual(check.tableDisplay, "table");
+    strictEqual(check.headDisplay, "table-header-group");
+    strictEqual(check.rowDisplay, "table-row");
+    strictEqual(check.sortDisplay, "none");
+    ok(check.pageWidth <= 390, `page overflowed to ${check.pageWidth}px`);
+    ok(check.over > 40, `matrix overflows .tbw by ${check.over}px`);
+    ok(check.aligned, "each header cell sits directly above its column");
+    strictEqual(check.tagText, "~26.65");
+    const was = await colOffsets(p);
+    const dx = Math.min(80, check.over);
+    await p.$eval(".tbw", (w, x) => (w.scrollLeft = x), dx);
+    await settle(p);
+    const now = await colOffsets(p);
+    strictEqual(Math.round(now.h1), Math.round(was.h1));
+    strictEqual(Math.round(now.c1), Math.round(was.c1));
+    ok(was.h2 - now.h2 > dx - 5, `second header moved ${was.h2 - now.h2}px`);
+    ok(was.c2 - now.c2 > dx - 5, `second column moved ${was.c2 - now.c2}px`);
+    await p.close();
+    const wide = await drawn(browser, r, matrix, WIDE);
+    const wideLook = await wide.$eval(".tbl .tag.warn", (e) => {
+      const s = getComputedStyle(e);
+      return [s.color, s.borderTopColor];
+    });
+    deepStrictEqual(check.tagLook, wideLook);
+    await wide.close();
+    const cards = await drawn(browser, r, { ...matrix, phone: undefined }, PHONE);
+    const stacked = await cards.evaluate(() => [
+      getComputedStyle(document.querySelector(".tbl thead")).display,
+      getComputedStyle(document.querySelector(".tbl tbody tr")).display,
+    ]);
+    deepStrictEqual(stacked, ["none", "flex"]);
+    await cards.close();
+  });
+}
+
+test("html: the column layout goes through the store, and a fresh render from that store draws it again", async () => {
+  const first = await drawn(browser, "html", budget, WIDE);
+  const ctx = (p, kept) =>
+    p.evaluate(
+      ([b, kept]) => {
+        window.kept = kept;
+        const store = { get: (k) => window.kept[k] ?? null, put: (k, v) => (v === null ? delete window.kept[k] : (window.kept[k] = v)) };
+        const screen = { type: "screen", id: "s", title: "S", blocks: [b] };
+        document.getElementById("root").replaceChildren(window.H.render(screen, { screen: "s", act: async () => true, tap: () => {}, open: new Set(), theme: window.H.plain, store, held: new Map() }));
+      },
+      [budget, kept],
+    );
+  await ctx(first, {});
+  await first.locator(".tbh button", { hasText: "columns" }).click();
+  await first.getByLabel("Show Department").uncheck();
+  await first.getByLabel("Move Status earlier").click();
+  const kept = await first.evaluate(() => window.kept);
+  deepStrictEqual(Object.keys(kept), ["b:table:s:budget"]);
+  await first.close();
+  const again = await drawn(browser, "html", { ...budget, id: "other" }, WIDE);
+  await ctx(again, kept);
+  deepStrictEqual((await heads(again)).slice(0, 3), ["Line", "Status", "Jan"]);
+  ok(!(await heads(again)).includes("Department"));
+  await again.close();
+});
+
+test("react: the column layout set before a remount comes back after it", async () => {
+  const p = await drawn(browser, "react", budget, WIDE);
+  await p.locator(".tbh button", { hasText: "columns" }).click();
+  await p.getByLabel("Show Department").uncheck();
+  await p.getByLabel("Move Status earlier").click();
+  deepStrictEqual((await heads(p)).slice(0, 3), ["Line", "Status", "Jan"]);
+  await p.evaluate((b) => {
+    const old = document.getElementById("root");
+    const root = document.createElement("div");
+    old.replaceWith(root);
+    root.id = "root";
+    window.R.boot(root, { type: "screen", id: "s", title: "S", blocks: [b] }, { sent: () => true, dropped: () => {} });
+  }, budget);
+  deepStrictEqual((await heads(p)).slice(0, 3), ["Line", "Status", "Jan"]);
+  ok(!(await heads(p)).includes("Department"));
+  await p.close();
+});

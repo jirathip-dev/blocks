@@ -37,6 +37,8 @@ public struct Act: Codable, Equatable, Sendable {
     public var action: String?
     public var confirm: Confirm?
     public var enabled: Expr?
+    public var form: String?
+    public var haptic: Haptic?
     public var icon: String?
     public var label: String
     public var menu: [Act]?
@@ -44,10 +46,12 @@ public struct Act: Codable, Equatable, Sendable {
     public var tone: Tone?
     public var values: [String: JSONValue]?
 
-    public init(action: String? = nil, confirm: Confirm? = nil, enabled: Expr? = nil, icon: String? = nil, label: String, menu: [Act]? = nil, tap: Tap? = nil, tone: Tone? = nil, values: [String: JSONValue]? = nil) {
+    public init(action: String? = nil, confirm: Confirm? = nil, enabled: Expr? = nil, form: String? = nil, haptic: Haptic? = nil, icon: String? = nil, label: String, menu: [Act]? = nil, tap: Tap? = nil, tone: Tone? = nil, values: [String: JSONValue]? = nil) {
         self.action = action
         self.confirm = confirm
         self.enabled = enabled
+        self.form = form
+        self.haptic = haptic
         self.icon = icon
         self.label = label
         self.menu = menu
@@ -68,6 +72,18 @@ public struct Action: Codable, Equatable, Sendable {
         self.block = block
         self.screen = screen
         self.values = values
+    }
+}
+
+public struct Activity: Codable, Equatable, Sendable {
+    public var phrase: String
+    public var shimmer: Bool?
+    public var since: String
+
+    public init(phrase: String, shimmer: Bool? = nil, since: String) {
+        self.phrase = phrase
+        self.shimmer = shimmer
+        self.since = since
     }
 }
 
@@ -117,6 +133,20 @@ public struct Attachment: Codable, Equatable, Sendable {
     }
 }
 
+public struct Autosave: Codable, Equatable, Sendable {
+    public var action: String
+    public var state: SaveState?
+    public var version: String?
+    public var wait: UInt32?
+
+    public init(action: String, state: SaveState? = nil, version: String? = nil, wait: UInt32? = nil) {
+        self.action = action
+        self.state = state
+        self.version = version
+        self.wait = wait
+    }
+}
+
 public struct AxisScale: RawRepresentable, Hashable, Codable, Equatable, Sendable {
     public let rawValue: String
     public init(rawValue: String) { self.rawValue = rawValue }
@@ -152,6 +182,36 @@ public struct Bar: Codable, Equatable, Sendable {
         self.sub = sub
         self.tone = tone
         self.value = value
+    }
+}
+
+public enum BarSeries: Codable, Equatable, Sendable {
+    case seriesColour(SeriesColour)
+    case list([SeriesColour])
+
+    public init(from decoder: any Decoder) throws {
+        if let v = try? SeriesColour(from: decoder) { self = .seriesColour(v) } else if let v = try? [SeriesColour](from: decoder) { self = .list(v) } else { throw DecodingError.dataCorrupted(.init(codingPath: decoder.codingPath, debugDescription: "no BarSeries")) }
+    }
+
+    public func encode(to encoder: any Encoder) throws {
+        switch self {
+        case .seriesColour(let v): try v.encode(to: encoder)
+        case .list(let v): try v.encode(to: encoder)
+        }
+    }
+}
+
+public struct BarToken: Codable, Equatable, Sendable {
+    public var avatar: String?
+    public var color: SeriesColour?
+    public var id: String
+    public var name: String
+
+    public init(avatar: String? = nil, color: SeriesColour? = nil, id: String, name: String) {
+        self.avatar = avatar
+        self.color = color
+        self.id = id
+        self.name = name
     }
 }
 
@@ -201,9 +261,12 @@ public enum Block: Codable, Equatable, Sendable {
     case glance(Glance)
     case gauge(Gauge)
     case terminal(Terminal)
+    case face(Face)
+    case keyrow(Keyrow)
+    case tokens(Tokens)
     case appBlock(JSONValue)
 
-    public static let tags: Set<String> = ["screen", "modal", "sheet", "section", "list", "row", "card", "choice", "form", "config", "secret", "run", "button", "chips", "stat", "text", "images", "web", "diff", "editor", "scene", "diagram", "composer", "lines", "prose", "hero", "media", "nav", "sidebar", "island", "table", "steps", "chart", "toast", "pages", "timeline", "import", "message", "tool", "boxplot", "heat", "plot", "glance", "gauge", "terminal"]
+    public static let tags: Set<String> = ["screen", "modal", "sheet", "section", "list", "row", "card", "choice", "form", "config", "secret", "run", "button", "chips", "stat", "text", "images", "web", "diff", "editor", "scene", "diagram", "composer", "lines", "prose", "hero", "media", "nav", "sidebar", "island", "table", "steps", "chart", "toast", "pages", "timeline", "import", "message", "tool", "boxplot", "heat", "plot", "glance", "gauge", "terminal", "face", "keyrow", "tokens"]
 
     private enum Tag: String, CodingKey { case tag = "type" }
 
@@ -254,6 +317,9 @@ public enum Block: Codable, Equatable, Sendable {
         case "glance": self = try (try? Glance(from: decoder)).map(Self.glance) ?? .appBlock(JSONValue(from: decoder))
         case "gauge": self = try (try? Gauge(from: decoder)).map(Self.gauge) ?? .appBlock(JSONValue(from: decoder))
         case "terminal": self = try (try? Terminal(from: decoder)).map(Self.terminal) ?? .appBlock(JSONValue(from: decoder))
+        case "face": self = try (try? Face(from: decoder)).map(Self.face) ?? .appBlock(JSONValue(from: decoder))
+        case "keyrow": self = try (try? Keyrow(from: decoder)).map(Self.keyrow) ?? .appBlock(JSONValue(from: decoder))
+        case "tokens": self = try (try? Tokens(from: decoder)).map(Self.tokens) ?? .appBlock(JSONValue(from: decoder))
         default: self = .appBlock(try JSONValue(from: decoder))
         }
     }
@@ -305,6 +371,9 @@ public enum Block: Codable, Equatable, Sendable {
         case .glance(let v): try v.encode(to: encoder); var c = encoder.container(keyedBy: Tag.self); try c.encode("glance", forKey: .tag)
         case .gauge(let v): try v.encode(to: encoder); var c = encoder.container(keyedBy: Tag.self); try c.encode("gauge", forKey: .tag)
         case .terminal(let v): try v.encode(to: encoder); var c = encoder.container(keyedBy: Tag.self); try c.encode("terminal", forKey: .tag)
+        case .face(let v): try v.encode(to: encoder); var c = encoder.container(keyedBy: Tag.self); try c.encode("face", forKey: .tag)
+        case .keyrow(let v): try v.encode(to: encoder); var c = encoder.container(keyedBy: Tag.self); try c.encode("keyrow", forKey: .tag)
+        case .tokens(let v): try v.encode(to: encoder); var c = encoder.container(keyedBy: Tag.self); try c.encode("tokens", forKey: .tag)
         case .appBlock(let v): try v.encode(to: encoder)
         }
     }
@@ -358,6 +427,8 @@ public struct Button: Codable, Equatable, Sendable {
     public var action: String?
     public var confirm: Confirm?
     public var enabled: Expr?
+    public var form: String?
+    public var hint: String?
     public var id: String?
     public var label: String
     public var show: Expr?
@@ -365,10 +436,12 @@ public struct Button: Codable, Equatable, Sendable {
     public var tap: Tap?
     public var values: [String: JSONValue]?
 
-    public init(action: String? = nil, confirm: Confirm? = nil, enabled: Expr? = nil, id: String? = nil, label: String, show: Expr? = nil, style: ButtonStyle? = nil, tap: Tap? = nil, values: [String: JSONValue]? = nil) {
+    public init(action: String? = nil, confirm: Confirm? = nil, enabled: Expr? = nil, form: String? = nil, hint: String? = nil, id: String? = nil, label: String, show: Expr? = nil, style: ButtonStyle? = nil, tap: Tap? = nil, values: [String: JSONValue]? = nil) {
         self.action = action
         self.confirm = confirm
         self.enabled = enabled
+        self.form = form
+        self.hint = hint
         self.id = id
         self.label = label
         self.show = show
@@ -396,11 +469,14 @@ public struct Bye: Codable, Equatable, Sendable {
 }
 
 public struct Card: Codable, Equatable, Sendable {
+    public var avatars: [String]?
     public var badge: Label?
+    public var badges: [Chip]?
     public var blocks: [Block]?
     public var buttons: [Block]?
     public var color: String?
     public var divider: Bool?
+    public var dot: Tone?
     public var fold: Fold?
     public var id: String?
     public var kind: CardKind?
@@ -413,12 +489,15 @@ public struct Card: Codable, Equatable, Sendable {
     public var title: String?
     public var tone: Tone?
 
-    public init(badge: Label? = nil, blocks: [Block]? = nil, buttons: [Block]? = nil, color: String? = nil, divider: Bool? = nil, fold: Fold? = nil, id: String? = nil, kind: CardKind? = nil, menu: [Act]? = nil, meta: Shown? = nil, push: Bool? = nil, show: Expr? = nil, subtitle: Toned? = nil, tap: Tap? = nil, title: String? = nil, tone: Tone? = nil) {
+    public init(avatars: [String]? = nil, badge: Label? = nil, badges: [Chip]? = nil, blocks: [Block]? = nil, buttons: [Block]? = nil, color: String? = nil, divider: Bool? = nil, dot: Tone? = nil, fold: Fold? = nil, id: String? = nil, kind: CardKind? = nil, menu: [Act]? = nil, meta: Shown? = nil, push: Bool? = nil, show: Expr? = nil, subtitle: Toned? = nil, tap: Tap? = nil, title: String? = nil, tone: Tone? = nil) {
+        self.avatars = avatars
         self.badge = badge
+        self.badges = badges
         self.blocks = blocks
         self.buttons = buttons
         self.color = color
         self.divider = divider
+        self.dot = dot
         self.fold = fold
         self.id = id
         self.kind = kind
@@ -553,6 +632,26 @@ public enum Child: Codable, Equatable, Sendable {
     }
 }
 
+public struct Chip: Codable, Equatable, Sendable {
+    public var color: String?
+    public var glyph: String?
+    public var mono: Bool?
+    public var popover: Popover?
+    public var tap: Tap?
+    public var text: Shown
+    public var tone: Tone?
+
+    public init(color: String? = nil, glyph: String? = nil, mono: Bool? = nil, popover: Popover? = nil, tap: Tap? = nil, text: Shown, tone: Tone? = nil) {
+        self.color = color
+        self.glyph = glyph
+        self.mono = mono
+        self.popover = popover
+        self.tap = tap
+        self.text = text
+        self.tone = tone
+    }
+}
+
 public struct Choice: Codable, Equatable, Sendable {
     public var action: String?
     public var `default`: ChoiceDefault?
@@ -564,10 +663,11 @@ public struct Choice: Codable, Equatable, Sendable {
     public var question: String?
     public var recommended: String?
     public var selected: Picked?
+    public var settled: Settled?
     public var show: Expr?
     public var values: [String: JSONValue]?
 
-    public init(action: String? = nil, `default`: ChoiceDefault? = nil, id: String? = nil, multi: Bool? = nil, name: String? = nil, options: [ChoiceOption], other: Other? = nil, question: String? = nil, recommended: String? = nil, selected: Picked? = nil, show: Expr? = nil, values: [String: JSONValue]? = nil) {
+    public init(action: String? = nil, `default`: ChoiceDefault? = nil, id: String? = nil, multi: Bool? = nil, name: String? = nil, options: [ChoiceOption], other: Other? = nil, question: String? = nil, recommended: String? = nil, selected: Picked? = nil, settled: Settled? = nil, show: Expr? = nil, values: [String: JSONValue]? = nil) {
         self.action = action
         self.`default` = `default`
         self.id = id
@@ -578,6 +678,7 @@ public struct Choice: Codable, Equatable, Sendable {
         self.question = question
         self.recommended = recommended
         self.selected = selected
+        self.settled = settled
         self.show = show
         self.values = values
     }
@@ -596,20 +697,60 @@ public struct ChoiceDefault: Codable, Equatable, Sendable {
 }
 
 public struct ChoiceOption: Codable, Equatable, Sendable {
+    public var acts: [Act]?
     public var confirm: Confirm?
     public var label: String
     public var src: String?
     public var tap: Tap?
+    public var tone: Tone?
     public var value: String
     public var values: [String: JSONValue]?
 
-    public init(confirm: Confirm? = nil, label: String, src: String? = nil, tap: Tap? = nil, value: String, values: [String: JSONValue]? = nil) {
+    public init(acts: [Act]? = nil, confirm: Confirm? = nil, label: String, src: String? = nil, tap: Tap? = nil, tone: Tone? = nil, value: String, values: [String: JSONValue]? = nil) {
+        self.acts = acts
         self.confirm = confirm
         self.label = label
         self.src = src
         self.tap = tap
+        self.tone = tone
         self.value = value
         self.values = values
+    }
+}
+
+public struct ColourField: Codable, Equatable, Sendable {
+    public var badge: Label?
+    public var changed: Bool?
+    public var checks: [Check]?
+    public var `default`: FieldDefault?
+    public var divider: Bool?
+    public var doc: String?
+    public var enabled: Expr?
+    public var error: String?
+    public var label: String?
+    public var name: String
+    public var open: Bool?
+    public var palette: [SeriesHue]?
+    public var show: Expr?
+    public var value: SeriesHue?
+    public var was: String?
+
+    public init(badge: Label? = nil, changed: Bool? = nil, checks: [Check]? = nil, `default`: FieldDefault? = nil, divider: Bool? = nil, doc: String? = nil, enabled: Expr? = nil, error: String? = nil, label: String? = nil, name: String, open: Bool? = nil, palette: [SeriesHue]? = nil, show: Expr? = nil, value: SeriesHue? = nil, was: String? = nil) {
+        self.badge = badge
+        self.changed = changed
+        self.checks = checks
+        self.`default` = `default`
+        self.divider = divider
+        self.doc = doc
+        self.enabled = enabled
+        self.error = error
+        self.label = label
+        self.name = name
+        self.open = open
+        self.palette = palette
+        self.show = show
+        self.value = value
+        self.was = was
     }
 }
 
@@ -619,35 +760,51 @@ public struct Column: Codable, Equatable, Sendable {
     public var digits: UInt8?
     public var edit: Bool?
     public var era: Era?
+    public var facet: Bool?
     public var hide: Bool?
     public var id: String
     public var kind: ColumnKind
     public var label: String
     public var max: Double?
+    public var options: [PickOption]?
     public var phone: PhonePart?
+    public var pin: Align?
     public var sort: Bool?
     public var tone: Tone?
     public var total: Total?
     public var unit: String?
     public var width: Int?
 
-    public init(align: Align? = nil, currency: String? = nil, digits: UInt8? = nil, edit: Bool? = nil, era: Era? = nil, hide: Bool? = nil, id: String, kind: ColumnKind, label: String, max: Double? = nil, phone: PhonePart? = nil, sort: Bool? = nil, tone: Tone? = nil, total: Total? = nil, unit: String? = nil, width: Int? = nil) {
+    public init(align: Align? = nil, currency: String? = nil, digits: UInt8? = nil, edit: Bool? = nil, era: Era? = nil, facet: Bool? = nil, hide: Bool? = nil, id: String, kind: ColumnKind, label: String, max: Double? = nil, options: [PickOption]? = nil, phone: PhonePart? = nil, pin: Align? = nil, sort: Bool? = nil, tone: Tone? = nil, total: Total? = nil, unit: String? = nil, width: Int? = nil) {
         self.align = align
         self.currency = currency
         self.digits = digits
         self.edit = edit
         self.era = era
+        self.facet = facet
         self.hide = hide
         self.id = id
         self.kind = kind
         self.label = label
         self.max = max
+        self.options = options
         self.phone = phone
+        self.pin = pin
         self.sort = sort
         self.tone = tone
         self.total = total
         self.unit = unit
         self.width = width
+    }
+}
+
+public struct ColumnBand: Codable, Equatable, Sendable {
+    public var columns: [String]
+    public var label: String
+
+    public init(columns: [String], label: String) {
+        self.columns = columns
+        self.label = label
     }
 }
 
@@ -662,27 +819,34 @@ public struct ColumnKind: RawRepresentable, Hashable, Codable, Equatable, Sendab
     public static let bar = Self(rawValue: "bar")
     public static let spark = Self(rawValue: "spark")
     public static let check = Self(rawValue: "check")
-    public static let all: [Self] = [.text, .number, .money, .date, .tone, .bar, .spark, .check]
+    public static let pick = Self(rawValue: "pick")
+    public static let all: [Self] = [.text, .number, .money, .date, .tone, .bar, .spark, .check, .pick]
 }
 
 public struct Composer: Codable, Equatable, Sendable {
     public var action: String
     public var acts: [String: String]?
+    public var add: Act?
+    public var caret: SeriesColour?
     public var chips: [ComposerChip]?
     public var id: String?
     public var label: String?
+    public var look: ComposerLook?
     public var placeholder: String?
     public var queued: [Queued]?
     public var show: Expr?
     public var values: [String: JSONValue]?
     public var working: Working?
 
-    public init(action: String, acts: [String: String]? = nil, chips: [ComposerChip]? = nil, id: String? = nil, label: String? = nil, placeholder: String? = nil, queued: [Queued]? = nil, show: Expr? = nil, values: [String: JSONValue]? = nil, working: Working? = nil) {
+    public init(action: String, acts: [String: String]? = nil, add: Act? = nil, caret: SeriesColour? = nil, chips: [ComposerChip]? = nil, id: String? = nil, label: String? = nil, look: ComposerLook? = nil, placeholder: String? = nil, queued: [Queued]? = nil, show: Expr? = nil, values: [String: JSONValue]? = nil, working: Working? = nil) {
         self.action = action
         self.acts = acts
+        self.add = add
+        self.caret = caret
         self.chips = chips
         self.id = id
         self.label = label
+        self.look = look
         self.placeholder = placeholder
         self.queued = queued
         self.show = show
@@ -694,13 +858,23 @@ public struct Composer: Codable, Equatable, Sendable {
 public struct ComposerChip: Codable, Equatable, Sendable {
     public var all: [String]
     public var cur: String?
+    public var icon: String?
     public var name: String
 
-    public init(all: [String], cur: String? = nil, name: String) {
+    public init(all: [String], cur: String? = nil, icon: String? = nil, name: String) {
         self.all = all
         self.cur = cur
+        self.icon = icon
         self.name = name
     }
+}
+
+public struct ComposerLook: RawRepresentable, Hashable, Codable, Equatable, Sendable {
+    public let rawValue: String
+    public init(rawValue: String) { self.rawValue = rawValue }
+    public static let box = Self(rawValue: "box")
+    public static let pill = Self(rawValue: "pill")
+    public static let all: [Self] = [.box, .pill]
 }
 
 public struct Confirm: Codable, Equatable, Sendable {
@@ -726,6 +900,48 @@ public struct CursorShape: RawRepresentable, Hashable, Codable, Equatable, Senda
     public static let all: [Self] = [.block, .bar, .underline]
 }
 
+public struct DateField: Codable, Equatable, Sendable {
+    public var badge: Label?
+    public var changed: Bool?
+    public var checks: [Check]?
+    public var `default`: FieldDefault?
+    public var divider: Bool?
+    public var doc: String?
+    public var enabled: Expr?
+    public var error: String?
+    public var label: String?
+    public var max: String?
+    public var min: String?
+    public var name: String
+    public var open: Bool?
+    public var range: Bool?
+    public var show: Expr?
+    public var today: Bool?
+    public var value: String?
+    public var was: String?
+
+    public init(badge: Label? = nil, changed: Bool? = nil, checks: [Check]? = nil, `default`: FieldDefault? = nil, divider: Bool? = nil, doc: String? = nil, enabled: Expr? = nil, error: String? = nil, label: String? = nil, max: String? = nil, min: String? = nil, name: String, open: Bool? = nil, range: Bool? = nil, show: Expr? = nil, today: Bool? = nil, value: String? = nil, was: String? = nil) {
+        self.badge = badge
+        self.changed = changed
+        self.checks = checks
+        self.`default` = `default`
+        self.divider = divider
+        self.doc = doc
+        self.enabled = enabled
+        self.error = error
+        self.label = label
+        self.max = max
+        self.min = min
+        self.name = name
+        self.open = open
+        self.range = range
+        self.show = show
+        self.today = today
+        self.value = value
+        self.was = was
+    }
+}
+
 public struct DaySpan: Codable, Equatable, Sendable {
     public var end: String
     public var id: String?
@@ -742,22 +958,44 @@ public struct DaySpan: Codable, Equatable, Sendable {
 
 public struct Diagram: Codable, Equatable, Sendable {
     public var counts: [String: Double]?
+    public var edges: [DiagramEdge]?
     public var id: String?
+    public var layout: DiagramLayout?
     public var nodes: Nodes?
     public var selected: String?
     public var show: Expr?
     public var source: String
     public var title: String?
 
-    public init(counts: [String: Double]? = nil, id: String? = nil, nodes: Nodes? = nil, selected: String? = nil, show: Expr? = nil, source: String, title: String? = nil) {
+    public init(counts: [String: Double]? = nil, edges: [DiagramEdge]? = nil, id: String? = nil, layout: DiagramLayout? = nil, nodes: Nodes? = nil, selected: String? = nil, show: Expr? = nil, source: String, title: String? = nil) {
         self.counts = counts
+        self.edges = edges
         self.id = id
+        self.layout = layout
         self.nodes = nodes
         self.selected = selected
         self.show = show
         self.source = source
         self.title = title
     }
+}
+
+public struct DiagramEdge: Codable, Equatable, Sendable {
+    public var from: String
+    public var to: String
+
+    public init(from: String, to: String) {
+        self.from = from
+        self.to = to
+    }
+}
+
+public struct DiagramLayout: RawRepresentable, Hashable, Codable, Equatable, Sendable {
+    public let rawValue: String
+    public init(rawValue: String) { self.rawValue = rawValue }
+    public static let states = Self(rawValue: "states")
+    public static let layers = Self(rawValue: "layers")
+    public static let all: [Self] = [.states, .layers]
 }
 
 public struct Diff: Codable, Equatable, Sendable {
@@ -919,6 +1157,36 @@ public indirect enum Expr: Codable, Equatable, Sendable {
     }
 }
 
+public struct Face: Codable, Equatable, Sendable {
+    public var face: FaceName?
+    public var id: String?
+    public var name: String
+    public var show: Expr?
+    public var state: LaneState?
+
+    public init(face: FaceName? = nil, id: String? = nil, name: String, show: Expr? = nil, state: LaneState? = nil) {
+        self.face = face
+        self.id = id
+        self.name = name
+        self.show = show
+        self.state = state
+    }
+}
+
+public struct FaceName: RawRepresentable, Hashable, Codable, Equatable, Sendable {
+    public let rawValue: String
+    public init(rawValue: String) { self.rawValue = rawValue }
+    public static let kook = Self(rawValue: "kook")
+    public static let owo = Self(rawValue: "owo")
+    public static let zap = Self(rawValue: "zap")
+    public static let tin = Self(rawValue: "tin")
+    public static let bit = Self(rawValue: "bit")
+    public static let dj = Self(rawValue: "dj")
+    public static let moss = Self(rawValue: "moss")
+    public static let cat = Self(rawValue: "cat")
+    public static let all: [Self] = [.kook, .owo, .zap, .tin, .bit, .dj, .moss, .cat]
+}
+
 public struct Fallback: Codable, Equatable, Sendable {
     public var subtitle: String?
     public var tap: Tap?
@@ -941,9 +1209,12 @@ public enum Field: Codable, Equatable, Sendable {
     case scan(ScanField)
     case slider(SliderField)
     case tick(TickField)
+    case date(DateField)
+    case colour(ColourField)
+    case signature(SignatureField)
     case otherField(JSONValue)
 
-    public static let tags: Set<String> = ["text", "toggle", "picker", "secret", "search", "upload", "scan", "slider", "tick"]
+    public static let tags: Set<String> = ["text", "toggle", "picker", "secret", "search", "upload", "scan", "slider", "tick", "date", "colour", "signature"]
 
     private enum Tag: String, CodingKey { case tag = "type" }
 
@@ -958,6 +1229,9 @@ public enum Field: Codable, Equatable, Sendable {
         case "scan": self = try (try? ScanField(from: decoder)).map(Self.scan) ?? .otherField(JSONValue(from: decoder))
         case "slider": self = try (try? SliderField(from: decoder)).map(Self.slider) ?? .otherField(JSONValue(from: decoder))
         case "tick": self = try (try? TickField(from: decoder)).map(Self.tick) ?? .otherField(JSONValue(from: decoder))
+        case "date": self = try (try? DateField(from: decoder)).map(Self.date) ?? .otherField(JSONValue(from: decoder))
+        case "colour": self = try (try? ColourField(from: decoder)).map(Self.colour) ?? .otherField(JSONValue(from: decoder))
+        case "signature": self = try (try? SignatureField(from: decoder)).map(Self.signature) ?? .otherField(JSONValue(from: decoder))
         default: self = .otherField(try JSONValue(from: decoder))
         }
     }
@@ -973,7 +1247,26 @@ public enum Field: Codable, Equatable, Sendable {
         case .scan(let v): try v.encode(to: encoder); var c = encoder.container(keyedBy: Tag.self); try c.encode("scan", forKey: .tag)
         case .slider(let v): try v.encode(to: encoder); var c = encoder.container(keyedBy: Tag.self); try c.encode("slider", forKey: .tag)
         case .tick(let v): try v.encode(to: encoder); var c = encoder.container(keyedBy: Tag.self); try c.encode("tick", forKey: .tag)
+        case .date(let v): try v.encode(to: encoder); var c = encoder.container(keyedBy: Tag.self); try c.encode("date", forKey: .tag)
+        case .colour(let v): try v.encode(to: encoder); var c = encoder.container(keyedBy: Tag.self); try c.encode("colour", forKey: .tag)
+        case .signature(let v): try v.encode(to: encoder); var c = encoder.container(keyedBy: Tag.self); try c.encode("signature", forKey: .tag)
         case .otherField(let v): try v.encode(to: encoder)
+        }
+    }
+}
+
+public enum FieldDefault: Codable, Equatable, Sendable {
+    case fieldValue(FieldValue)
+    case namedDefault(NamedDefault)
+
+    public init(from decoder: any Decoder) throws {
+        if let v = try? FieldValue(from: decoder) { self = .fieldValue(v) } else if let v = try? NamedDefault(from: decoder) { self = .namedDefault(v) } else { throw DecodingError.dataCorrupted(.init(codingPath: decoder.codingPath, debugDescription: "no FieldDefault")) }
+    }
+
+    public func encode(to encoder: any Encoder) throws {
+        switch self {
+        case .fieldValue(let v): try v.encode(to: encoder)
+        case .namedDefault(let v): try v.encode(to: encoder)
         }
     }
 }
@@ -1024,22 +1317,28 @@ public enum FieldValue: Codable, Equatable, Sendable {
 public struct Figure: Codable, Equatable, Sendable {
     public var act: String?
     public var avatar: String?
+    public var avatars: [Person]?
     public var coat: String?
+    public var count: UInt32?
     public var grow: String?
     public var icon: String?
     public var issue: UInt64?
+    public var limit: UInt8?
     public var load: String?
     public var moment: String?
     public var state: Tone?
     public var tool: String?
 
-    public init(act: String? = nil, avatar: String? = nil, coat: String? = nil, grow: String? = nil, icon: String? = nil, issue: UInt64? = nil, load: String? = nil, moment: String? = nil, state: Tone? = nil, tool: String? = nil) {
+    public init(act: String? = nil, avatar: String? = nil, avatars: [Person]? = nil, coat: String? = nil, count: UInt32? = nil, grow: String? = nil, icon: String? = nil, issue: UInt64? = nil, limit: UInt8? = nil, load: String? = nil, moment: String? = nil, state: Tone? = nil, tool: String? = nil) {
         self.act = act
         self.avatar = avatar
+        self.avatars = avatars
         self.coat = coat
+        self.count = count
         self.grow = grow
         self.icon = icon
         self.issue = issue
+        self.limit = limit
         self.load = load
         self.moment = moment
         self.state = state
@@ -1119,19 +1418,25 @@ public struct FoldMain: Codable, Equatable, Sendable {
 
 public struct Form: Codable, Equatable, Sendable {
     public var action: String?
+    public var autosave: Autosave?
     public var beside: Act?
+    public var columns: UInt8?
     public var fields: [Field]
     public var id: String?
+    public var inline: Bool?
     public var live: Bool?
     public var more: String?
     public var show: Expr?
     public var submit: Submit?
 
-    public init(action: String? = nil, beside: Act? = nil, fields: [Field], id: String? = nil, live: Bool? = nil, more: String? = nil, show: Expr? = nil, submit: Submit? = nil) {
+    public init(action: String? = nil, autosave: Autosave? = nil, beside: Act? = nil, columns: UInt8? = nil, fields: [Field], id: String? = nil, inline: Bool? = nil, live: Bool? = nil, more: String? = nil, show: Expr? = nil, submit: Submit? = nil) {
         self.action = action
+        self.autosave = autosave
         self.beside = beside
+        self.columns = columns
         self.fields = fields
         self.id = id
+        self.inline = inline
         self.live = live
         self.more = more
         self.show = show
@@ -1280,6 +1585,16 @@ public struct Handler: RawRepresentable, Hashable, Codable, Equatable, Sendable 
     public static let all: [Self] = [.answers, .fails, .waits]
 }
 
+public struct Haptic: RawRepresentable, Hashable, Codable, Equatable, Sendable {
+    public let rawValue: String
+    public init(rawValue: String) { self.rawValue = rawValue }
+    public static let light = Self(rawValue: "light")
+    public static let success = Self(rawValue: "success")
+    public static let warning = Self(rawValue: "warning")
+    public static let heavy = Self(rawValue: "heavy")
+    public static let all: [Self] = [.light, .success, .warning, .heavy]
+}
+
 public struct Have: Codable, Equatable, Sendable {
     public var k: String
     public var rev: UInt64?
@@ -1288,6 +1603,14 @@ public struct Have: Codable, Equatable, Sendable {
         self.k = k
         self.rev = rev
     }
+}
+
+public struct HeaderLook: RawRepresentable, Hashable, Codable, Equatable, Sendable {
+    public let rawValue: String
+    public init(rawValue: String) { self.rawValue = rawValue }
+    public static let bar = Self(rawValue: "bar")
+    public static let floating = Self(rawValue: "floating")
+    public static let all: [Self] = [.bar, .floating]
 }
 
 public struct Heat: Codable, Equatable, Sendable {
@@ -1430,11 +1753,13 @@ public struct Hunk: Codable, Equatable, Sendable {
 
 public struct Image: Codable, Equatable, Sendable {
     public var alt: String?
+    public var badge: Label?
     public var caption: String?
     public var src: String
 
-    public init(alt: String? = nil, caption: String? = nil, src: String) {
+    public init(alt: String? = nil, badge: Label? = nil, caption: String? = nil, src: String) {
         self.alt = alt
+        self.badge = badge
         self.caption = caption
         self.src = src
     }
@@ -1646,11 +1971,31 @@ public struct Keyboard: RawRepresentable, Hashable, Codable, Equatable, Sendable
     public static let all: [Self] = [.`default`, .url, .number]
 }
 
+public struct Keyrow: Codable, Equatable, Sendable {
+    public var action: String
+    public var id: String?
+    public var show: Expr?
+
+    public init(action: String, id: String? = nil, show: Expr? = nil) {
+        self.action = action
+        self.id = id
+        self.show = show
+    }
+}
+
 public struct Label: Codable, Equatable, Sendable {
+    public var glyph: String?
+    public var hits: [[UInt32]]?
+    public var mono: Bool?
+    public var popover: Popover?
     public var text: Shown
     public var tone: Tone?
 
-    public init(text: Shown, tone: Tone? = nil) {
+    public init(glyph: String? = nil, hits: [[UInt32]]? = nil, mono: Bool? = nil, popover: Popover? = nil, text: Shown, tone: Tone? = nil) {
+        self.glyph = glyph
+        self.hits = hits
+        self.mono = mono
+        self.popover = popover
         self.text = text
         self.tone = tone
     }
@@ -1707,21 +2052,41 @@ public struct LineError: Codable, Equatable, Sendable {
 }
 
 public struct LineItem: Codable, Equatable, Sendable {
+    public var blocks: [Block]?
     public var id: String
+    public var kind: LineKind?
+    public var menu: [Act]?
+    public var open: Bool?
+    public var parent: String?
     public var values: [String: JSONValue]
 
-    public init(id: String, values: [String: JSONValue]) {
+    public init(blocks: [Block]? = nil, id: String, kind: LineKind? = nil, menu: [Act]? = nil, open: Bool? = nil, parent: String? = nil, values: [String: JSONValue]) {
+        self.blocks = blocks
         self.id = id
+        self.kind = kind
+        self.menu = menu
+        self.open = open
+        self.parent = parent
         self.values = values
     }
+}
+
+public struct LineKind: RawRepresentable, Hashable, Codable, Equatable, Sendable {
+    public let rawValue: String
+    public init(rawValue: String) { self.rawValue = rawValue }
+    public static let item = Self(rawValue: "item")
+    public static let note = Self(rawValue: "note")
+    public static let all: [Self] = [.item, .note]
 }
 
 public struct Lines: Codable, Equatable, Sendable {
     public var action: String?
     public var add: String?
+    public var autosave: Autosave?
     public var balance: [String]?
     public var calc: [String: Expr]?
     public var columns: [Field]
+    public var detail: [Field]?
     public var empty: String?
     public var errors: [RowError]?
     public var id: String?
@@ -1735,12 +2100,14 @@ public struct Lines: Codable, Equatable, Sendable {
     public var submit: Submit?
     public var sum: [String]?
 
-    public init(action: String? = nil, add: String? = nil, balance: [String]? = nil, calc: [String: Expr]? = nil, columns: [Field], empty: String? = nil, errors: [RowError]? = nil, id: String? = nil, items: [LineItem], label: String? = nil, max: UInt32? = nil, min: UInt32? = nil, name: String, scale: UInt8? = nil, show: Expr? = nil, submit: Submit? = nil, sum: [String]? = nil) {
+    public init(action: String? = nil, add: String? = nil, autosave: Autosave? = nil, balance: [String]? = nil, calc: [String: Expr]? = nil, columns: [Field], detail: [Field]? = nil, empty: String? = nil, errors: [RowError]? = nil, id: String? = nil, items: [LineItem], label: String? = nil, max: UInt32? = nil, min: UInt32? = nil, name: String, scale: UInt8? = nil, show: Expr? = nil, submit: Submit? = nil, sum: [String]? = nil) {
         self.action = action
         self.add = add
+        self.autosave = autosave
         self.balance = balance
         self.calc = calc
         self.columns = columns
+        self.detail = detail
         self.empty = empty
         self.errors = errors
         self.id = id
@@ -1767,6 +2134,7 @@ public struct Link: Codable, Equatable, Sendable {
 }
 
 public struct List: Codable, Equatable, Sendable {
+    public var across: Bool?
     public var empty: String?
     public var id: String?
     public var more: More?
@@ -1774,7 +2142,8 @@ public struct List: Codable, Equatable, Sendable {
     public var rows: [Block]
     public var show: Expr?
 
-    public init(empty: String? = nil, id: String? = nil, more: More? = nil, reorder: Gesture? = nil, rows: [Block], show: Expr? = nil) {
+    public init(across: Bool? = nil, empty: String? = nil, id: String? = nil, more: More? = nil, reorder: Gesture? = nil, rows: [Block], show: Expr? = nil) {
+        self.across = across
         self.empty = empty
         self.id = id
         self.more = more
@@ -1927,52 +2296,138 @@ public struct Media: Codable, Equatable, Sendable {
 }
 
 public struct Message: Codable, Equatable, Sendable {
+    public var activity: Activity?
+    public var arriving: Bool?
     public var avatar: String?
     public var blocks: [Block]?
+    public var color: SeriesColour?
     public var files: [Attachment]?
     public var id: String?
+    public var look: MessageLook?
+    public var menu: [Act]?
     public var name: String
+    public var react: String?
+    public var reactions: [Reaction]?
     public var role: Role
     public var show: Expr?
+    public var tap: Tap?
     public var time: String?
 
-    public init(avatar: String? = nil, blocks: [Block]? = nil, files: [Attachment]? = nil, id: String? = nil, name: String, role: Role, show: Expr? = nil, time: String? = nil) {
+    public init(activity: Activity? = nil, arriving: Bool? = nil, avatar: String? = nil, blocks: [Block]? = nil, color: SeriesColour? = nil, files: [Attachment]? = nil, id: String? = nil, look: MessageLook? = nil, menu: [Act]? = nil, name: String, react: String? = nil, reactions: [Reaction]? = nil, role: Role, show: Expr? = nil, tap: Tap? = nil, time: String? = nil) {
+        self.activity = activity
+        self.arriving = arriving
         self.avatar = avatar
         self.blocks = blocks
+        self.color = color
         self.files = files
         self.id = id
+        self.look = look
+        self.menu = menu
         self.name = name
+        self.react = react
+        self.reactions = reactions
         self.role = role
         self.show = show
+        self.tap = tap
         self.time = time
     }
 }
 
+public struct MessageLook: RawRepresentable, Hashable, Codable, Equatable, Sendable {
+    public let rawValue: String
+    public init(rawValue: String) { self.rawValue = rawValue }
+    public static let `default` = Self(rawValue: "default")
+    public static let group = Self(rawValue: "group")
+    public static let all: [Self] = [.`default`, .group]
+}
+
 public struct Modal: Codable, Equatable, Sendable {
+    public var actions: [Act]?
     public var blocks: [Block]
+    public var busy: Bool?
     public var cancel: String?
+    public var close: String?
     public var destructive: Bool?
     public var done: Submit?
+    public var drag: Bool?
     public var id: String?
     public var locale: Locale?
     public var message: String?
+    public var meta: String?
     public var ok: String?
+    public var phone: ModalPhone?
     public var show: Expr?
+    public var size: ModalSize?
+    public var status: Label?
+    public var tab: ModalTab?
     public var title: String
+    public var unsaved: Confirm?
     public var variant: ModalVariant?
 
-    public init(blocks: [Block], cancel: String? = nil, destructive: Bool? = nil, done: Submit? = nil, id: String? = nil, locale: Locale? = nil, message: String? = nil, ok: String? = nil, show: Expr? = nil, title: String, variant: ModalVariant? = nil) {
+    public init(actions: [Act]? = nil, blocks: [Block], busy: Bool? = nil, cancel: String? = nil, close: String? = nil, destructive: Bool? = nil, done: Submit? = nil, drag: Bool? = nil, id: String? = nil, locale: Locale? = nil, message: String? = nil, meta: String? = nil, ok: String? = nil, phone: ModalPhone? = nil, show: Expr? = nil, size: ModalSize? = nil, status: Label? = nil, tab: ModalTab? = nil, title: String, unsaved: Confirm? = nil, variant: ModalVariant? = nil) {
+        self.actions = actions
         self.blocks = blocks
+        self.busy = busy
         self.cancel = cancel
+        self.close = close
         self.destructive = destructive
         self.done = done
+        self.drag = drag
         self.id = id
         self.locale = locale
         self.message = message
+        self.meta = meta
         self.ok = ok
+        self.phone = phone
         self.show = show
+        self.size = size
+        self.status = status
+        self.tab = tab
         self.title = title
+        self.unsaved = unsaved
         self.variant = variant
+    }
+}
+
+public struct ModalEdge: RawRepresentable, Hashable, Codable, Equatable, Sendable {
+    public let rawValue: String
+    public init(rawValue: String) { self.rawValue = rawValue }
+    public static let start = Self(rawValue: "start")
+    public static let end = Self(rawValue: "end")
+    public static let all: [Self] = [.start, .end]
+}
+
+public struct ModalPhone: RawRepresentable, Hashable, Codable, Equatable, Sendable {
+    public let rawValue: String
+    public init(rawValue: String) { self.rawValue = rawValue }
+    public static let full = Self(rawValue: "full")
+    public static let sheet = Self(rawValue: "sheet")
+    public static let all: [Self] = [.full, .sheet]
+}
+
+public struct ModalSize: Codable, Equatable, Sendable {
+    public var at: ModalEdge?
+    public var h: UInt32?
+    public var tall: Bool?
+    public var w: UInt32?
+
+    public init(at: ModalEdge? = nil, h: UInt32? = nil, tall: Bool? = nil, w: UInt32? = nil) {
+        self.at = at
+        self.h = h
+        self.tall = tall
+        self.w = w
+    }
+}
+
+public struct ModalTab: Codable, Equatable, Sendable {
+    public var flag: String?
+    public var label: String
+    public var tone: Tone?
+
+    public init(flag: String? = nil, label: String, tone: Tone? = nil) {
+        self.flag = flag
+        self.label = label
+        self.tone = tone
     }
 }
 
@@ -1982,7 +2437,9 @@ public struct ModalVariant: RawRepresentable, Hashable, Codable, Equatable, Send
     public static let dialog = Self(rawValue: "dialog")
     public static let alert = Self(rawValue: "alert")
     public static let tool = Self(rawValue: "tool")
-    public static let all: [Self] = [.dialog, .alert, .tool]
+    public static let side = Self(rawValue: "side")
+    public static let full = Self(rawValue: "full")
+    public static let all: [Self] = [.dialog, .alert, .tool, .side, .full]
 }
 
 public enum More: Codable, Equatable, Sendable {
@@ -2035,6 +2492,16 @@ public struct Named: Codable, Equatable, Sendable {
     }
 }
 
+public struct NamedDefault: Codable, Equatable, Sendable {
+    public var label: String?
+    public var value: FieldValue
+
+    public init(label: String? = nil, value: FieldValue) {
+        self.label = label
+        self.value = value
+    }
+}
+
 public struct NamedTool: Codable, Equatable, Sendable {
     public var icon: String?
     public var kind: MarkKind
@@ -2054,17 +2521,19 @@ public struct Nav: Codable, Equatable, Sendable {
     public var groups: [NavGroup]
     public var id: String?
     public var label: String
+    public var phone: NavPhone?
     public var pinned: Bool?
     public var show: Expr?
     public var variant: NavVariant?
 
-    public init(brand: NavLink? = nil, empty: String? = nil, footer: [NavLink]? = nil, groups: [NavGroup], id: String? = nil, label: String, pinned: Bool? = nil, show: Expr? = nil, variant: NavVariant? = nil) {
+    public init(brand: NavLink? = nil, empty: String? = nil, footer: [NavLink]? = nil, groups: [NavGroup], id: String? = nil, label: String, phone: NavPhone? = nil, pinned: Bool? = nil, show: Expr? = nil, variant: NavVariant? = nil) {
         self.brand = brand
         self.empty = empty
         self.footer = footer
         self.groups = groups
         self.id = id
         self.label = label
+        self.phone = phone
         self.pinned = pinned
         self.show = show
         self.variant = variant
@@ -2131,6 +2600,15 @@ public struct NavLink: Codable, Equatable, Sendable {
     }
 }
 
+public struct NavPhone: RawRepresentable, Hashable, Codable, Equatable, Sendable {
+    public let rawValue: String
+    public init(rawValue: String) { self.rawValue = rawValue }
+    public static let tabs = Self(rawValue: "tabs")
+    public static let labelled = Self(rawValue: "labelled")
+    public static let drawer = Self(rawValue: "drawer")
+    public static let all: [Self] = [.tabs, .labelled, .drawer]
+}
+
 public struct NavVariant: RawRepresentable, Hashable, Codable, Equatable, Sendable {
     public let rawValue: String
     public init(rawValue: String) { self.rawValue = rawValue }
@@ -2140,23 +2618,35 @@ public struct NavVariant: RawRepresentable, Hashable, Codable, Equatable, Sendab
 }
 
 public struct Node: Codable, Equatable, Sendable {
+    public var chips: [String]?
     public var coat: String?
     public var id: String?
     public var label: String?
     public var limit: String?
+    public var look: NodeLook?
     public var state: Tone?
     public var tap: Tap?
     public var value: String?
 
-    public init(coat: String? = nil, id: String? = nil, label: String? = nil, limit: String? = nil, state: Tone? = nil, tap: Tap? = nil, value: String? = nil) {
+    public init(chips: [String]? = nil, coat: String? = nil, id: String? = nil, label: String? = nil, limit: String? = nil, look: NodeLook? = nil, state: Tone? = nil, tap: Tap? = nil, value: String? = nil) {
+        self.chips = chips
         self.coat = coat
         self.id = id
         self.label = label
         self.limit = limit
+        self.look = look
         self.state = state
         self.tap = tap
         self.value = value
     }
+}
+
+public struct NodeLook: RawRepresentable, Hashable, Codable, Equatable, Sendable {
+    public let rawValue: String
+    public init(rawValue: String) { self.rawValue = rawValue }
+    public static let ghost = Self(rawValue: "ghost")
+    public static let dim = Self(rawValue: "dim")
+    public static let all: [Self] = [.ghost, .dim]
 }
 
 public enum Nodes: Codable, Equatable, Sendable {
@@ -2355,7 +2845,11 @@ public struct Other: Codable, Equatable, Sendable {
 }
 
 public struct OtherField: Codable, Equatable, Sendable {
+    public var badge: Label?
+    public var changed: Bool?
     public var checks: [Check]?
+    public var `default`: FieldDefault?
+    public var divider: Bool?
     public var doc: String?
     public var enabled: Expr?
     public var error: String?
@@ -2366,8 +2860,12 @@ public struct OtherField: Codable, Equatable, Sendable {
     public var type: String
     public var was: String?
 
-    public init(checks: [Check]? = nil, doc: String? = nil, enabled: Expr? = nil, error: String? = nil, label: String? = nil, name: String, open: Bool? = nil, show: Expr? = nil, type: String, was: String? = nil) {
+    public init(badge: Label? = nil, changed: Bool? = nil, checks: [Check]? = nil, `default`: FieldDefault? = nil, divider: Bool? = nil, doc: String? = nil, enabled: Expr? = nil, error: String? = nil, label: String? = nil, name: String, open: Bool? = nil, show: Expr? = nil, type: String, was: String? = nil) {
+        self.badge = badge
+        self.changed = changed
         self.checks = checks
+        self.`default` = `default`
+        self.divider = divider
         self.doc = doc
         self.enabled = enabled
         self.error = error
@@ -2595,6 +3093,18 @@ public struct Pending: Codable, Equatable, Sendable {
     }
 }
 
+public struct Person: Codable, Equatable, Sendable {
+    public var arriving: Bool?
+    public var image: String?
+    public var name: String
+
+    public init(arriving: Bool? = nil, image: String? = nil, name: String) {
+        self.arriving = arriving
+        self.image = image
+        self.name = name
+    }
+}
+
 public struct PhonePart: RawRepresentable, Hashable, Codable, Equatable, Sendable {
     public let rawValue: String
     public init(rawValue: String) { self.rawValue = rawValue }
@@ -2604,6 +3114,16 @@ public struct PhonePart: RawRepresentable, Hashable, Codable, Equatable, Sendabl
     public static let meta = Self(rawValue: "meta")
     public static let hide = Self(rawValue: "hide")
     public static let all: [Self] = [.title, .tag, .value, .meta, .hide]
+}
+
+public struct PickOption: Codable, Equatable, Sendable {
+    public var label: String
+    public var value: String
+
+    public init(label: String, value: String) {
+        self.label = label
+        self.value = value
+    }
 }
 
 public enum Picked: Codable, Equatable, Sendable {
@@ -2624,30 +3144,50 @@ public enum Picked: Codable, Equatable, Sendable {
 
 public struct PickerField: Codable, Equatable, Sendable {
     public var `as`: PickerLook?
+    public var badge: Label?
+    public var changed: Bool?
     public var checks: [Check]?
+    public var clear: Bool?
+    public var create: Bool?
+    public var `default`: FieldDefault?
+    public var divider: Bool?
     public var doc: String?
     public var enabled: Expr?
     public var error: String?
     public var label: String?
+    public var multi: Bool?
     public var name: String
     public var open: Bool?
     public var options: [String]?
+    public var query: String?
+    public var search: Bool?
     public var show: Expr?
     public var value: FieldValue?
+    public var values: [String]?
     public var was: String?
 
-    public init(`as`: PickerLook? = nil, checks: [Check]? = nil, doc: String? = nil, enabled: Expr? = nil, error: String? = nil, label: String? = nil, name: String, open: Bool? = nil, options: [String]? = nil, show: Expr? = nil, value: FieldValue? = nil, was: String? = nil) {
+    public init(`as`: PickerLook? = nil, badge: Label? = nil, changed: Bool? = nil, checks: [Check]? = nil, clear: Bool? = nil, create: Bool? = nil, `default`: FieldDefault? = nil, divider: Bool? = nil, doc: String? = nil, enabled: Expr? = nil, error: String? = nil, label: String? = nil, multi: Bool? = nil, name: String, open: Bool? = nil, options: [String]? = nil, query: String? = nil, search: Bool? = nil, show: Expr? = nil, value: FieldValue? = nil, values: [String]? = nil, was: String? = nil) {
         self.`as` = `as`
+        self.badge = badge
+        self.changed = changed
         self.checks = checks
+        self.clear = clear
+        self.create = create
+        self.`default` = `default`
+        self.divider = divider
         self.doc = doc
         self.enabled = enabled
         self.error = error
         self.label = label
+        self.multi = multi
         self.name = name
         self.open = open
         self.options = options
+        self.query = query
+        self.search = search
         self.show = show
         self.value = value
+        self.values = values
         self.was = was
     }
 }
@@ -2794,6 +3334,16 @@ public struct PointMove: Codable, Equatable, Sendable {
     }
 }
 
+public struct Popover: Codable, Equatable, Sendable {
+    public var items: [Label]
+    public var title: String?
+
+    public init(items: [Label], title: String? = nil) {
+        self.items = items
+        self.title = title
+    }
+}
+
 public struct Queued: Codable, Equatable, Sendable {
     public var q: UInt64
     public var text: String
@@ -2801,6 +3351,18 @@ public struct Queued: Codable, Equatable, Sendable {
     public init(q: UInt64, text: String) {
         self.q = q
         self.text = text
+    }
+}
+
+public struct Reaction: Codable, Equatable, Sendable {
+    public var count: UInt64
+    public var emoji: String
+    public var mine: Bool?
+
+    public init(count: UInt64, emoji: String, mine: Bool? = nil) {
+        self.count = count
+        self.emoji = emoji
+        self.mine = mine
     }
 }
 
@@ -2888,15 +3450,21 @@ public struct RoundLane: Codable, Equatable, Sendable {
 public struct Row: Codable, Equatable, Sendable {
     public var accessory: Accessory?
     public var badge: Label?
+    public var badges: [Chip]?
     public var bar: Bar?
     public var button: Act?
+    public var buttons: [Act]?
     public var changed: Bool?
+    public var current: Bool?
     public var figure: Figure?
     public var handle: Bool?
     public var id: String?
     public var indent: UInt8?
+    public var key: String?
     public var lifted: Bool?
     public var menu: [Act]?
+    public var meta: [Toned]?
+    public var peek: [Block]?
     public var rounds: [Round]?
     public var show: Expr?
     public var sticky: Bool?
@@ -2904,21 +3472,29 @@ public struct Row: Codable, Equatable, Sendable {
     public var subtitle: Toned?
     public var swipe: [Act]?
     public var tap: Tap?
+    public var tick: RowTick?
     public var title: String?
+    public var unread: Bool?
     public var value: Shown?
 
-    public init(accessory: Accessory? = nil, badge: Label? = nil, bar: Bar? = nil, button: Act? = nil, changed: Bool? = nil, figure: Figure? = nil, handle: Bool? = nil, id: String? = nil, indent: UInt8? = nil, lifted: Bool? = nil, menu: [Act]? = nil, rounds: [Round]? = nil, show: Expr? = nil, sticky: Bool? = nil, style: RowStyle? = nil, subtitle: Toned? = nil, swipe: [Act]? = nil, tap: Tap? = nil, title: String? = nil, value: Shown? = nil) {
+    public init(accessory: Accessory? = nil, badge: Label? = nil, badges: [Chip]? = nil, bar: Bar? = nil, button: Act? = nil, buttons: [Act]? = nil, changed: Bool? = nil, current: Bool? = nil, figure: Figure? = nil, handle: Bool? = nil, id: String? = nil, indent: UInt8? = nil, key: String? = nil, lifted: Bool? = nil, menu: [Act]? = nil, meta: [Toned]? = nil, peek: [Block]? = nil, rounds: [Round]? = nil, show: Expr? = nil, sticky: Bool? = nil, style: RowStyle? = nil, subtitle: Toned? = nil, swipe: [Act]? = nil, tap: Tap? = nil, tick: RowTick? = nil, title: String? = nil, unread: Bool? = nil, value: Shown? = nil) {
         self.accessory = accessory
         self.badge = badge
+        self.badges = badges
         self.bar = bar
         self.button = button
+        self.buttons = buttons
         self.changed = changed
+        self.current = current
         self.figure = figure
         self.handle = handle
         self.id = id
         self.indent = indent
+        self.key = key
         self.lifted = lifted
         self.menu = menu
+        self.meta = meta
+        self.peek = peek
         self.rounds = rounds
         self.show = show
         self.sticky = sticky
@@ -2926,20 +3502,24 @@ public struct Row: Codable, Equatable, Sendable {
         self.subtitle = subtitle
         self.swipe = swipe
         self.tap = tap
+        self.tick = tick
         self.title = title
+        self.unread = unread
         self.value = value
     }
 }
 
 public struct RowError: Codable, Equatable, Sendable {
-    public var message: String
+    public var message: String?
     public var name: String?
     public var row: String?
+    public var tone: RowTone?
 
-    public init(message: String, name: String? = nil, row: String? = nil) {
+    public init(message: String? = nil, name: String? = nil, row: String? = nil, tone: RowTone? = nil) {
         self.message = message
         self.name = name
         self.row = row
+        self.tone = tone
     }
 }
 
@@ -2951,21 +3531,45 @@ public struct RowStyle: RawRepresentable, Hashable, Codable, Equatable, Sendable
     public static let all: [Self] = [.link, .destructive]
 }
 
+public struct RowTick: Codable, Equatable, Sendable {
+    public var action: String?
+    public var checked: Bool?
+    public var disabled: Bool?
+    public var values: [String: JSONValue]?
+
+    public init(action: String? = nil, checked: Bool? = nil, disabled: Bool? = nil, values: [String: JSONValue]? = nil) {
+        self.action = action
+        self.checked = checked
+        self.disabled = disabled
+        self.values = values
+    }
+}
+
+public struct RowTone: RawRepresentable, Hashable, Codable, Equatable, Sendable {
+    public let rawValue: String
+    public init(rawValue: String) { self.rawValue = rawValue }
+    public static let bad = Self(rawValue: "bad")
+    public static let warn = Self(rawValue: "warn")
+    public static let all: [Self] = [.bad, .warn]
+}
+
 public struct Run: Codable, Equatable, Sendable {
     public var action: String
     public var command: String
     public var dir: String?
     public var id: String?
+    public var settled: Settled?
     public var sha: String
     public var show: Expr?
     public var touches: String?
     public var until: String?
 
-    public init(action: String, command: String, dir: String? = nil, id: String? = nil, sha: String, show: Expr? = nil, touches: String? = nil, until: String? = nil) {
+    public init(action: String, command: String, dir: String? = nil, id: String? = nil, settled: Settled? = nil, sha: String, show: Expr? = nil, touches: String? = nil, until: String? = nil) {
         self.action = action
         self.command = command
         self.dir = dir
         self.id = id
+        self.settled = settled
         self.sha = sha
         self.show = show
         self.touches = touches
@@ -2973,8 +3577,22 @@ public struct Run: Codable, Equatable, Sendable {
     }
 }
 
+public struct SaveState: RawRepresentable, Hashable, Codable, Equatable, Sendable {
+    public let rawValue: String
+    public init(rawValue: String) { self.rawValue = rawValue }
+    public static let saved = Self(rawValue: "saved")
+    public static let dirty = Self(rawValue: "dirty")
+    public static let saving = Self(rawValue: "saving")
+    public static let conflict = Self(rawValue: "conflict")
+    public static let all: [Self] = [.saved, .dirty, .saving, .conflict]
+}
+
 public struct ScanField: Codable, Equatable, Sendable {
+    public var badge: Label?
+    public var changed: Bool?
     public var checks: [Check]?
+    public var `default`: FieldDefault?
+    public var divider: Bool?
     public var doc: String?
     public var enabled: Expr?
     public var error: String?
@@ -2986,8 +3604,12 @@ public struct ScanField: Codable, Equatable, Sendable {
     public var show: Expr?
     public var was: String?
 
-    public init(checks: [Check]? = nil, doc: String? = nil, enabled: Expr? = nil, error: String? = nil, file: FileRef? = nil, label: String? = nil, max: UInt32? = nil, name: String, open: Bool? = nil, show: Expr? = nil, was: String? = nil) {
+    public init(badge: Label? = nil, changed: Bool? = nil, checks: [Check]? = nil, `default`: FieldDefault? = nil, divider: Bool? = nil, doc: String? = nil, enabled: Expr? = nil, error: String? = nil, file: FileRef? = nil, label: String? = nil, max: UInt32? = nil, name: String, open: Bool? = nil, show: Expr? = nil, was: String? = nil) {
+        self.badge = badge
+        self.changed = changed
         self.checks = checks
+        self.`default` = `default`
+        self.divider = divider
         self.doc = doc
         self.enabled = enabled
         self.error = error
@@ -3065,54 +3687,155 @@ public struct SceneRow: Codable, Equatable, Sendable {
 
 public struct Screen: Codable, Equatable, Sendable {
     public var actions: [Act]?
+    public var aside: String?
+    public var at: String?
     public var back: String?
     public var badge: UInt64?
+    public var bar: Bool?
     public var blocks: [Block]?
+    public var call: ScreenCall?
+    public var chrome: ScreenChrome?
     public var done: Submit?
+    public var figure: Figure?
     public var focus: Bool?
+    public var header: ScreenHeader?
     public var id: String?
     public var large: Bool?
     public var locale: Locale?
+    public var mark: String?
     public var narrow: Bool?
     public var pending: Pending?
     public var personas: [[String: JSONValue]]?
+    public var pill: ScreenPill?
     public var refresh: Bool?
+    public var search: ScreenSearch?
     public var show: Expr?
     public var sites: UInt64?
     public var source: String?
     public var state: [String: Lit]?
+    public var status: Label?
     public var stream: String?
     public var threads: [[String: JSONValue]]?
     public var title: String?
+    public var trail: [String]?
     public var url: String?
+    public var width: ScreenWidth?
 
-    public init(actions: [Act]? = nil, back: String? = nil, badge: UInt64? = nil, blocks: [Block]? = nil, done: Submit? = nil, focus: Bool? = nil, id: String? = nil, large: Bool? = nil, locale: Locale? = nil, narrow: Bool? = nil, pending: Pending? = nil, personas: [[String: JSONValue]]? = nil, refresh: Bool? = nil, show: Expr? = nil, sites: UInt64? = nil, source: String? = nil, state: [String: Lit]? = nil, stream: String? = nil, threads: [[String: JSONValue]]? = nil, title: String? = nil, url: String? = nil) {
+    public init(actions: [Act]? = nil, aside: String? = nil, at: String? = nil, back: String? = nil, badge: UInt64? = nil, bar: Bool? = nil, blocks: [Block]? = nil, call: ScreenCall? = nil, chrome: ScreenChrome? = nil, done: Submit? = nil, figure: Figure? = nil, focus: Bool? = nil, header: ScreenHeader? = nil, id: String? = nil, large: Bool? = nil, locale: Locale? = nil, mark: String? = nil, narrow: Bool? = nil, pending: Pending? = nil, personas: [[String: JSONValue]]? = nil, pill: ScreenPill? = nil, refresh: Bool? = nil, search: ScreenSearch? = nil, show: Expr? = nil, sites: UInt64? = nil, source: String? = nil, state: [String: Lit]? = nil, status: Label? = nil, stream: String? = nil, threads: [[String: JSONValue]]? = nil, title: String? = nil, trail: [String]? = nil, url: String? = nil, width: ScreenWidth? = nil) {
         self.actions = actions
+        self.aside = aside
+        self.at = at
         self.back = back
         self.badge = badge
+        self.bar = bar
         self.blocks = blocks
+        self.call = call
+        self.chrome = chrome
         self.done = done
+        self.figure = figure
         self.focus = focus
+        self.header = header
         self.id = id
         self.large = large
         self.locale = locale
+        self.mark = mark
         self.narrow = narrow
         self.pending = pending
         self.personas = personas
+        self.pill = pill
         self.refresh = refresh
+        self.search = search
         self.show = show
         self.sites = sites
         self.source = source
         self.state = state
+        self.status = status
         self.stream = stream
         self.threads = threads
         self.title = title
+        self.trail = trail
         self.url = url
+        self.width = width
     }
 }
 
+public struct ScreenCall: Codable, Equatable, Sendable {
+    public var avatar: String?
+    public var end: Act
+    public var since: UInt64
+    public var tap: Act
+    public var title: String
+
+    public init(avatar: String? = nil, end: Act, since: UInt64, tap: Act, title: String) {
+        self.avatar = avatar
+        self.end = end
+        self.since = since
+        self.tap = tap
+        self.title = title
+    }
+}
+
+public struct ScreenChrome: Codable, Equatable, Sendable {
+    public var corner: Act?
+    public var search: SearchField?
+
+    public init(corner: Act? = nil, search: SearchField? = nil) {
+        self.corner = corner
+        self.search = search
+    }
+}
+
+public struct ScreenHeader: Codable, Equatable, Sendable {
+    public var figures: [Figure]?
+    public var look: HeaderLook?
+
+    public init(figures: [Figure]? = nil, look: HeaderLook? = nil) {
+        self.figures = figures
+        self.look = look
+    }
+}
+
+public struct ScreenPill: Codable, Equatable, Sendable {
+    public var avatars: [String]?
+    public var open: Bool?
+    public var title: String
+
+    public init(avatars: [String]? = nil, open: Bool? = nil, title: String) {
+        self.avatars = avatars
+        self.open = open
+        self.title = title
+    }
+}
+
+public struct ScreenSearch: Codable, Equatable, Sendable {
+    public var action: String
+    public var placeholder: String?
+    public var results: [Block]?
+    public var value: String?
+
+    public init(action: String, placeholder: String? = nil, results: [Block]? = nil, value: String? = nil) {
+        self.action = action
+        self.placeholder = placeholder
+        self.results = results
+        self.value = value
+    }
+}
+
+public struct ScreenWidth: RawRepresentable, Hashable, Codable, Equatable, Sendable {
+    public let rawValue: String
+    public init(rawValue: String) { self.rawValue = rawValue }
+    public static let narrow = Self(rawValue: "narrow")
+    public static let medium = Self(rawValue: "medium")
+    public static let wide = Self(rawValue: "wide")
+    public static let all: [Self] = [.narrow, .medium, .wide]
+}
+
 public struct SearchField: Codable, Equatable, Sendable {
+    public var badge: Label?
+    public var changed: Bool?
     public var checks: [Check]?
+    public var `default`: FieldDefault?
+    public var divider: Bool?
     public var doc: String?
     public var enabled: Expr?
     public var error: String?
@@ -3125,8 +3848,12 @@ public struct SearchField: Codable, Equatable, Sendable {
     public var value: String?
     public var was: String?
 
-    public init(checks: [Check]? = nil, doc: String? = nil, enabled: Expr? = nil, error: String? = nil, filters: String? = nil, label: String? = nil, name: String, open: Bool? = nil, placeholder: String? = nil, show: Expr? = nil, value: String? = nil, was: String? = nil) {
+    public init(badge: Label? = nil, changed: Bool? = nil, checks: [Check]? = nil, `default`: FieldDefault? = nil, divider: Bool? = nil, doc: String? = nil, enabled: Expr? = nil, error: String? = nil, filters: String? = nil, label: String? = nil, name: String, open: Bool? = nil, placeholder: String? = nil, show: Expr? = nil, value: String? = nil, was: String? = nil) {
+        self.badge = badge
+        self.changed = changed
         self.checks = checks
+        self.`default` = `default`
+        self.divider = divider
         self.doc = doc
         self.enabled = enabled
         self.error = error
@@ -3148,23 +3875,29 @@ public struct Secret: Codable, Equatable, Sendable {
     public var name: String
     public var placeholder: String?
     public var set: Bool?
+    public var settled: Settled?
     public var show: Expr?
     public var values: [String: JSONValue]?
 
-    public init(action: String, id: String? = nil, label: String? = nil, name: String, placeholder: String? = nil, set: Bool? = nil, show: Expr? = nil, values: [String: JSONValue]? = nil) {
+    public init(action: String, id: String? = nil, label: String? = nil, name: String, placeholder: String? = nil, set: Bool? = nil, settled: Settled? = nil, show: Expr? = nil, values: [String: JSONValue]? = nil) {
         self.action = action
         self.id = id
         self.label = label
         self.name = name
         self.placeholder = placeholder
         self.set = set
+        self.settled = settled
         self.show = show
         self.values = values
     }
 }
 
 public struct SecretField: Codable, Equatable, Sendable {
+    public var badge: Label?
+    public var changed: Bool?
     public var checks: [Check]?
+    public var `default`: FieldDefault?
+    public var divider: Bool?
     public var doc: String?
     public var enabled: Expr?
     public var error: String?
@@ -3172,13 +3905,18 @@ public struct SecretField: Codable, Equatable, Sendable {
     public var name: String
     public var open: Bool?
     public var placeholder: String?
+    public var reveal: Bool?
     public var set: Bool?
     public var show: Expr?
     public var value: String?
     public var was: String?
 
-    public init(checks: [Check]? = nil, doc: String? = nil, enabled: Expr? = nil, error: String? = nil, label: String? = nil, name: String, open: Bool? = nil, placeholder: String? = nil, set: Bool? = nil, show: Expr? = nil, value: String? = nil, was: String? = nil) {
+    public init(badge: Label? = nil, changed: Bool? = nil, checks: [Check]? = nil, `default`: FieldDefault? = nil, divider: Bool? = nil, doc: String? = nil, enabled: Expr? = nil, error: String? = nil, label: String? = nil, name: String, open: Bool? = nil, placeholder: String? = nil, reveal: Bool? = nil, set: Bool? = nil, show: Expr? = nil, value: String? = nil, was: String? = nil) {
+        self.badge = badge
+        self.changed = changed
         self.checks = checks
+        self.`default` = `default`
+        self.divider = divider
         self.doc = doc
         self.enabled = enabled
         self.error = error
@@ -3186,6 +3924,7 @@ public struct SecretField: Codable, Equatable, Sendable {
         self.name = name
         self.open = open
         self.placeholder = placeholder
+        self.reveal = reveal
         self.set = set
         self.show = show
         self.value = value
@@ -3194,23 +3933,59 @@ public struct SecretField: Codable, Equatable, Sendable {
 }
 
 public struct Section: Codable, Equatable, Sendable {
+    public var bar: [Act]?
     public var blocks: [Block]
+    public var column: SectionColumn?
+    public var columns: Bool?
+    public var drawer: String?
     public var fold: SectionFold?
+    public var foot: SectionFoot?
     public var footer: String?
     public var header: String?
     public var id: String?
+    public var move: Gesture?
     public var show: Expr?
-    public var side: Bool?
+    public var side: SectionSide?
+    public var stretch: Gesture?
 
-    public init(blocks: [Block], fold: SectionFold? = nil, footer: String? = nil, header: String? = nil, id: String? = nil, show: Expr? = nil, side: Bool? = nil) {
+    public init(bar: [Act]? = nil, blocks: [Block], column: SectionColumn? = nil, columns: Bool? = nil, drawer: String? = nil, fold: SectionFold? = nil, foot: SectionFoot? = nil, footer: String? = nil, header: String? = nil, id: String? = nil, move: Gesture? = nil, show: Expr? = nil, side: SectionSide? = nil, stretch: Gesture? = nil) {
+        self.bar = bar
         self.blocks = blocks
+        self.column = column
+        self.columns = columns
+        self.drawer = drawer
         self.fold = fold
+        self.foot = foot
         self.footer = footer
         self.header = header
         self.id = id
+        self.move = move
         self.show = show
         self.side = side
+        self.stretch = stretch
     }
+}
+
+public struct SectionColumn: Codable, Equatable, Sendable {
+    public var fill: UInt32?
+    public var max: UInt32?
+    public var min: UInt32?
+    public var width: UInt32?
+
+    public init(fill: UInt32? = nil, max: UInt32? = nil, min: UInt32? = nil, width: UInt32? = nil) {
+        self.fill = fill
+        self.max = max
+        self.min = min
+        self.width = width
+    }
+}
+
+public struct SectionEdge: RawRepresentable, Hashable, Codable, Equatable, Sendable {
+    public let rawValue: String
+    public init(rawValue: String) { self.rawValue = rawValue }
+    public static let end = Self(rawValue: "end")
+    public static let start = Self(rawValue: "start")
+    public static let all: [Self] = [.end, .start]
 }
 
 public struct SectionFold: Codable, Equatable, Sendable {
@@ -3218,6 +3993,32 @@ public struct SectionFold: Codable, Equatable, Sendable {
 
     public init(open: Bool) {
         self.open = open
+    }
+}
+
+public struct SectionFoot: Codable, Equatable, Sendable {
+    public var profile: Act
+    public var quick: Act
+
+    public init(profile: Act, quick: Act) {
+        self.profile = profile
+        self.quick = quick
+    }
+}
+
+public enum SectionSide: Codable, Equatable, Sendable {
+    case bool(Bool)
+    case sectionEdge(SectionEdge)
+
+    public init(from decoder: any Decoder) throws {
+        if let v = try? Bool(from: decoder) { self = .bool(v) } else if let v = try? SectionEdge(from: decoder) { self = .sectionEdge(v) } else { throw DecodingError.dataCorrupted(.init(codingPath: decoder.codingPath, debugDescription: "no SectionSide")) }
+    }
+
+    public func encode(to encoder: any Encoder) throws {
+        switch self {
+        case .bool(let v): try v.encode(to: encoder)
+        case .sectionEdge(let v): try v.encode(to: encoder)
+        }
     }
 }
 
@@ -3261,6 +4062,40 @@ public struct Series: Codable, Equatable, Sendable {
     }
 }
 
+public enum SeriesColour: Codable, Equatable, Sendable {
+    case int(UInt8)
+    case seriesHue(SeriesHue)
+
+    public init(from decoder: any Decoder) throws {
+        if let v = try? UInt8(from: decoder) { self = .int(v) } else if let v = try? SeriesHue(from: decoder) { self = .seriesHue(v) } else { throw DecodingError.dataCorrupted(.init(codingPath: decoder.codingPath, debugDescription: "no SeriesColour")) }
+    }
+
+    public func encode(to encoder: any Encoder) throws {
+        switch self {
+        case .int(let v): try v.encode(to: encoder)
+        case .seriesHue(let v): try v.encode(to: encoder)
+        }
+    }
+}
+
+public struct SeriesHue: RawRepresentable, Hashable, Codable, Equatable, Sendable {
+    public let rawValue: String
+    public init(rawValue: String) { self.rawValue = rawValue }
+    public static let blue = Self(rawValue: "blue")
+    public static let teal = Self(rawValue: "teal")
+    public static let green = Self(rawValue: "green")
+    public static let olive = Self(rawValue: "olive")
+    public static let amber = Self(rawValue: "amber")
+    public static let orange = Self(rawValue: "orange")
+    public static let red = Self(rawValue: "red")
+    public static let rose = Self(rawValue: "rose")
+    public static let purple = Self(rawValue: "purple")
+    public static let indigo = Self(rawValue: "indigo")
+    public static let brown = Self(rawValue: "brown")
+    public static let slate = Self(rawValue: "slate")
+    public static let all: [Self] = [.blue, .teal, .green, .olive, .amber, .orange, .red, .rose, .purple, .indigo, .brown, .slate]
+}
+
 public struct SeriesMark: RawRepresentable, Hashable, Codable, Equatable, Sendable {
     public let rawValue: String
     public init(rawValue: String) { self.rawValue = rawValue }
@@ -3276,6 +4111,18 @@ public struct SetState: Codable, Equatable, Sendable {
     public init(key: String, to: Expr) {
         self.key = key
         self.to = to
+    }
+}
+
+public struct Settled: Codable, Equatable, Sendable {
+    public var reopen: String?
+    public var text: String
+    public var tone: Tone?
+
+    public init(reopen: String? = nil, text: String, tone: Tone? = nil) {
+        self.reopen = reopen
+        self.text = text
+        self.tone = tone
     }
 }
 
@@ -3307,6 +4154,42 @@ public enum Shown: Codable, Equatable, Sendable {
     }
 }
 
+public struct SignatureField: Codable, Equatable, Sendable {
+    public var badge: Label?
+    public var changed: Bool?
+    public var checks: [Check]?
+    public var `default`: FieldDefault?
+    public var divider: Bool?
+    public var doc: String?
+    public var enabled: Expr?
+    public var error: String?
+    public var file: FileRef?
+    public var label: String?
+    public var name: String
+    public var open: Bool?
+    public var show: Expr?
+    public var typed: Bool?
+    public var was: String?
+
+    public init(badge: Label? = nil, changed: Bool? = nil, checks: [Check]? = nil, `default`: FieldDefault? = nil, divider: Bool? = nil, doc: String? = nil, enabled: Expr? = nil, error: String? = nil, file: FileRef? = nil, label: String? = nil, name: String, open: Bool? = nil, show: Expr? = nil, typed: Bool? = nil, was: String? = nil) {
+        self.badge = badge
+        self.changed = changed
+        self.checks = checks
+        self.`default` = `default`
+        self.divider = divider
+        self.doc = doc
+        self.enabled = enabled
+        self.error = error
+        self.file = file
+        self.label = label
+        self.name = name
+        self.open = open
+        self.show = show
+        self.typed = typed
+        self.was = was
+    }
+}
+
 public struct Sky: RawRepresentable, Hashable, Codable, Equatable, Sendable {
     public let rawValue: String
     public init(rawValue: String) { self.rawValue = rawValue }
@@ -3318,7 +4201,11 @@ public struct Sky: RawRepresentable, Hashable, Codable, Equatable, Sendable {
 }
 
 public struct SliderField: Codable, Equatable, Sendable {
+    public var badge: Label?
+    public var changed: Bool?
     public var checks: [Check]?
+    public var `default`: FieldDefault?
+    public var divider: Bool?
     public var doc: String?
     public var enabled: Expr?
     public var error: String?
@@ -3333,8 +4220,12 @@ public struct SliderField: Codable, Equatable, Sendable {
     public var value: Double?
     public var was: String?
 
-    public init(checks: [Check]? = nil, doc: String? = nil, enabled: Expr? = nil, error: String? = nil, label: String? = nil, max: Double, min: Double, name: String, open: Bool? = nil, show: Expr? = nil, step: Double? = nil, unit: String? = nil, value: Double? = nil, was: String? = nil) {
+    public init(badge: Label? = nil, changed: Bool? = nil, checks: [Check]? = nil, `default`: FieldDefault? = nil, divider: Bool? = nil, doc: String? = nil, enabled: Expr? = nil, error: String? = nil, label: String? = nil, max: Double, min: Double, name: String, open: Bool? = nil, show: Expr? = nil, step: Double? = nil, unit: String? = nil, value: Double? = nil, was: String? = nil) {
+        self.badge = badge
+        self.changed = changed
         self.checks = checks
+        self.`default` = `default`
+        self.divider = divider
         self.doc = doc
         self.enabled = enabled
         self.error = error
@@ -3632,12 +4523,14 @@ public struct StepsStyle: RawRepresentable, Hashable, Codable, Equatable, Sendab
 
 public struct Submit: Codable, Equatable, Sendable {
     public var action: String
+    public var empty: Bool?
     public var label: String
     public var off: Bool?
     public var values: [String: JSONValue]?
 
-    public init(action: String, label: String, off: Bool? = nil, values: [String: JSONValue]? = nil) {
+    public init(action: String, empty: Bool? = nil, label: String, off: Bool? = nil, values: [String: JSONValue]? = nil) {
         self.action = action
+        self.empty = empty
         self.label = label
         self.off = off
         self.values = values
@@ -3663,14 +4556,17 @@ public struct Synced: Codable, Equatable, Sendable {
 }
 
 public struct Table: Codable, Equatable, Sendable {
+    public var bands: [ColumnBand]?
     public var calc: [String: Expr]?
     public var columns: [Column]
     public var edit: Gesture?
     public var empty: String?
     public var export: [ExportFormat]?
     public var filter: Bool?
+    public var hide: [TablePart]?
     public var id: String?
     public var more: Page?
+    public var phone: TablePhone?
     public var reorder: Gesture?
     public var rows: [TableRow]
     public var select: TableSelect?
@@ -3678,15 +4574,18 @@ public struct Table: Codable, Equatable, Sendable {
     public var sort: TableSort?
     public var title: String?
 
-    public init(calc: [String: Expr]? = nil, columns: [Column], edit: Gesture? = nil, empty: String? = nil, export: [ExportFormat]? = nil, filter: Bool? = nil, id: String? = nil, more: Page? = nil, reorder: Gesture? = nil, rows: [TableRow], select: TableSelect? = nil, show: Expr? = nil, sort: TableSort? = nil, title: String? = nil) {
+    public init(bands: [ColumnBand]? = nil, calc: [String: Expr]? = nil, columns: [Column], edit: Gesture? = nil, empty: String? = nil, export: [ExportFormat]? = nil, filter: Bool? = nil, hide: [TablePart]? = nil, id: String? = nil, more: Page? = nil, phone: TablePhone? = nil, reorder: Gesture? = nil, rows: [TableRow], select: TableSelect? = nil, show: Expr? = nil, sort: TableSort? = nil, title: String? = nil) {
+        self.bands = bands
         self.calc = calc
         self.columns = columns
         self.edit = edit
         self.empty = empty
         self.export = export
         self.filter = filter
+        self.hide = hide
         self.id = id
         self.more = more
+        self.phone = phone
         self.reorder = reorder
         self.rows = rows
         self.select = select
@@ -3696,19 +4595,41 @@ public struct Table: Codable, Equatable, Sendable {
     }
 }
 
+public struct TablePart: RawRepresentable, Hashable, Codable, Equatable, Sendable {
+    public let rawValue: String
+    public init(rawValue: String) { self.rawValue = rawValue }
+    public static let count = Self(rawValue: "count")
+    public static let columns = Self(rawValue: "columns")
+    public static let all: [Self] = [.count, .columns]
+}
+
+public struct TablePhone: RawRepresentable, Hashable, Codable, Equatable, Sendable {
+    public let rawValue: String
+    public init(rawValue: String) { self.rawValue = rawValue }
+    public static let cards = Self(rawValue: "cards")
+    public static let grid = Self(rawValue: "grid")
+    public static let all: [Self] = [.cards, .grid]
+}
+
 public struct TableRow: Codable, Equatable, Sendable {
     public var cells: [String: Cell]
+    public var estimated: [String]?
     public var fixed: Bool?
+    public var fold: SectionFold?
     public var group: Bool?
     public var id: String
     public var tap: Tap?
+    public var tone: Tone?
 
-    public init(cells: [String: Cell], fixed: Bool? = nil, group: Bool? = nil, id: String, tap: Tap? = nil) {
+    public init(cells: [String: Cell], estimated: [String]? = nil, fixed: Bool? = nil, fold: SectionFold? = nil, group: Bool? = nil, id: String, tap: Tap? = nil, tone: Tone? = nil) {
         self.cells = cells
+        self.estimated = estimated
         self.fixed = fixed
+        self.fold = fold
         self.group = group
         self.id = id
         self.tap = tap
+        self.tone = tone
     }
 }
 
@@ -3985,12 +4906,19 @@ public struct Text: Codable, Equatable, Sendable {
 }
 
 public struct TextField: Codable, Equatable, Sendable {
+    public var badge: Label?
+    public var changed: Bool?
     public var checks: [Check]?
+    public var currency: String?
+    public var `default`: FieldDefault?
+    public var divider: Bool?
     public var doc: String?
     public var enabled: Expr?
     public var error: String?
     public var keyboard: Keyboard?
     public var label: String?
+    public var lines: UInt8?
+    public var max: UInt32?
     public var name: String
     public var open: Bool?
     public var placeholder: String?
@@ -3998,13 +4926,20 @@ public struct TextField: Codable, Equatable, Sendable {
     public var value: FieldValue?
     public var was: String?
 
-    public init(checks: [Check]? = nil, doc: String? = nil, enabled: Expr? = nil, error: String? = nil, keyboard: Keyboard? = nil, label: String? = nil, name: String, open: Bool? = nil, placeholder: String? = nil, show: Expr? = nil, value: FieldValue? = nil, was: String? = nil) {
+    public init(badge: Label? = nil, changed: Bool? = nil, checks: [Check]? = nil, currency: String? = nil, `default`: FieldDefault? = nil, divider: Bool? = nil, doc: String? = nil, enabled: Expr? = nil, error: String? = nil, keyboard: Keyboard? = nil, label: String? = nil, lines: UInt8? = nil, max: UInt32? = nil, name: String, open: Bool? = nil, placeholder: String? = nil, show: Expr? = nil, value: FieldValue? = nil, was: String? = nil) {
+        self.badge = badge
+        self.changed = changed
         self.checks = checks
+        self.currency = currency
+        self.`default` = `default`
+        self.divider = divider
         self.doc = doc
         self.enabled = enabled
         self.error = error
         self.keyboard = keyboard
         self.label = label
+        self.lines = lines
+        self.max = max
         self.name = name
         self.open = open
         self.placeholder = placeholder
@@ -4023,7 +4958,11 @@ public struct TextStyle: RawRepresentable, Hashable, Codable, Equatable, Sendabl
 }
 
 public struct TickField: Codable, Equatable, Sendable {
+    public var badge: Label?
+    public var changed: Bool?
     public var checks: [Check]?
+    public var `default`: FieldDefault?
+    public var divider: Bool?
     public var doc: String?
     public var enabled: Expr?
     public var error: String?
@@ -4038,8 +4977,12 @@ public struct TickField: Codable, Equatable, Sendable {
     public var value: FieldValue?
     public var was: String?
 
-    public init(checks: [Check]? = nil, doc: String? = nil, enabled: Expr? = nil, error: String? = nil, keyboard: Keyboard? = nil, label: String? = nil, name: String, on: Bool? = nil, open: Bool? = nil, placeholder: String? = nil, show: Expr? = nil, sub: String? = nil, value: FieldValue? = nil, was: String? = nil) {
+    public init(badge: Label? = nil, changed: Bool? = nil, checks: [Check]? = nil, `default`: FieldDefault? = nil, divider: Bool? = nil, doc: String? = nil, enabled: Expr? = nil, error: String? = nil, keyboard: Keyboard? = nil, label: String? = nil, name: String, on: Bool? = nil, open: Bool? = nil, placeholder: String? = nil, show: Expr? = nil, sub: String? = nil, value: FieldValue? = nil, was: String? = nil) {
+        self.badge = badge
+        self.changed = changed
         self.checks = checks
+        self.`default` = `default`
+        self.divider = divider
         self.doc = doc
         self.enabled = enabled
         self.error = error
@@ -4090,16 +5033,18 @@ public struct TimeBar: Codable, Equatable, Sendable {
     public var id: String
     public var label: String?
     public var progress: UInt8?
+    public var series: BarSeries?
     public var start: String
     public var tap: Tap?
     public var tone: Tone?
 
-    public init(end: String, fixed: Bool? = nil, id: String, label: String? = nil, progress: UInt8? = nil, start: String, tap: Tap? = nil, tone: Tone? = nil) {
+    public init(end: String, fixed: Bool? = nil, id: String, label: String? = nil, progress: UInt8? = nil, series: BarSeries? = nil, start: String, tap: Tap? = nil, tone: Tone? = nil) {
         self.end = end
         self.fixed = fixed
         self.id = id
         self.label = label
         self.progress = progress
+        self.series = series
         self.start = start
         self.tap = tap
         self.tone = tone
@@ -4170,14 +5115,16 @@ public struct Timings: Codable, Equatable, Sendable {
 
 public struct Toast: Codable, Equatable, Sendable {
     public var fallback: Fallback?
+    public var haptic: Haptic?
     public var id: String?
     public var show: Expr?
     public var title: String
     public var tone: Tone?
     public var undo: Undo?
 
-    public init(fallback: Fallback? = nil, id: String? = nil, show: Expr? = nil, title: String, tone: Tone? = nil, undo: Undo? = nil) {
+    public init(fallback: Fallback? = nil, haptic: Haptic? = nil, id: String? = nil, show: Expr? = nil, title: String, tone: Tone? = nil, undo: Undo? = nil) {
         self.fallback = fallback
+        self.haptic = haptic
         self.id = id
         self.show = show
         self.title = title
@@ -4188,7 +5135,11 @@ public struct Toast: Codable, Equatable, Sendable {
 
 public struct ToggleField: Codable, Equatable, Sendable {
     public var `as`: ToggleLook?
+    public var badge: Label?
+    public var changed: Bool?
     public var checks: [Check]?
+    public var `default`: FieldDefault?
+    public var divider: Bool?
     public var doc: String?
     public var enabled: Expr?
     public var error: String?
@@ -4199,9 +5150,13 @@ public struct ToggleField: Codable, Equatable, Sendable {
     public var value: FieldValue?
     public var was: String?
 
-    public init(`as`: ToggleLook? = nil, checks: [Check]? = nil, doc: String? = nil, enabled: Expr? = nil, error: String? = nil, label: String? = nil, name: String, open: Bool? = nil, show: Expr? = nil, value: FieldValue? = nil, was: String? = nil) {
+    public init(`as`: ToggleLook? = nil, badge: Label? = nil, changed: Bool? = nil, checks: [Check]? = nil, `default`: FieldDefault? = nil, divider: Bool? = nil, doc: String? = nil, enabled: Expr? = nil, error: String? = nil, label: String? = nil, name: String, open: Bool? = nil, show: Expr? = nil, value: FieldValue? = nil, was: String? = nil) {
         self.`as` = `as`
+        self.badge = badge
+        self.changed = changed
         self.checks = checks
+        self.`default` = `default`
+        self.divider = divider
         self.doc = doc
         self.enabled = enabled
         self.error = error
@@ -4220,6 +5175,32 @@ public struct ToggleLook: RawRepresentable, Hashable, Codable, Equatable, Sendab
     public static let `switch` = Self(rawValue: "switch")
     public static let check = Self(rawValue: "check")
     public static let all: [Self] = [.`switch`, .check]
+}
+
+public struct Tokens: Codable, Equatable, Sendable {
+    public var action: String
+    public var empty: String?
+    public var filter: String?
+    public var id: String?
+    public var label: String
+    public var placeholder: String?
+    public var query: String?
+    public var rows: [Block]
+    public var show: Expr?
+    public var tokens: [BarToken]
+
+    public init(action: String, empty: String? = nil, filter: String? = nil, id: String? = nil, label: String, placeholder: String? = nil, query: String? = nil, rows: [Block], show: Expr? = nil, tokens: [BarToken]) {
+        self.action = action
+        self.empty = empty
+        self.filter = filter
+        self.id = id
+        self.label = label
+        self.placeholder = placeholder
+        self.query = query
+        self.rows = rows
+        self.show = show
+        self.tokens = tokens
+    }
 }
 
 public struct Tone: RawRepresentable, Hashable, Codable, Equatable, Sendable {
@@ -4260,15 +5241,17 @@ public struct Tool: Codable, Equatable, Sendable {
     public var body: String?
     public var id: String?
     public var name: String
+    public var settled: Settled?
     public var show: Expr?
     public var state: ToolState
     public var summary: String?
 
-    public init(blocks: [Block]? = nil, body: String? = nil, id: String? = nil, name: String, show: Expr? = nil, state: ToolState, summary: String? = nil) {
+    public init(blocks: [Block]? = nil, body: String? = nil, id: String? = nil, name: String, settled: Settled? = nil, show: Expr? = nil, state: ToolState, summary: String? = nil) {
         self.blocks = blocks
         self.body = body
         self.id = id
         self.name = name
+        self.settled = settled
         self.show = show
         self.state = state
         self.summary = summary
@@ -4358,8 +5341,12 @@ public struct Undo: Codable, Equatable, Sendable {
 
 public struct UploadField: Codable, Equatable, Sendable {
     public var accept: [Accept]?
+    public var badge: Label?
     public var capture: Bool?
+    public var changed: Bool?
     public var checks: [Check]?
+    public var `default`: FieldDefault?
+    public var divider: Bool?
     public var doc: String?
     public var enabled: Expr?
     public var error: String?
@@ -4373,10 +5360,14 @@ public struct UploadField: Codable, Equatable, Sendable {
     public var style: UploadStyle?
     public var was: String?
 
-    public init(accept: [Accept]? = nil, capture: Bool? = nil, checks: [Check]? = nil, doc: String? = nil, enabled: Expr? = nil, error: String? = nil, files: [FileRef]? = nil, label: String? = nil, many: Bool? = nil, mb: UInt32? = nil, name: String, open: Bool? = nil, show: Expr? = nil, style: UploadStyle? = nil, was: String? = nil) {
+    public init(accept: [Accept]? = nil, badge: Label? = nil, capture: Bool? = nil, changed: Bool? = nil, checks: [Check]? = nil, `default`: FieldDefault? = nil, divider: Bool? = nil, doc: String? = nil, enabled: Expr? = nil, error: String? = nil, files: [FileRef]? = nil, label: String? = nil, many: Bool? = nil, mb: UInt32? = nil, name: String, open: Bool? = nil, show: Expr? = nil, style: UploadStyle? = nil, was: String? = nil) {
         self.accept = accept
+        self.badge = badge
         self.capture = capture
+        self.changed = changed
         self.checks = checks
+        self.`default` = `default`
+        self.divider = divider
         self.doc = doc
         self.enabled = enabled
         self.error = error

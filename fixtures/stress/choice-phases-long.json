@@ -1,0 +1,43 @@
+{
+  "action": "filter",
+  "id": "phases",
+  "multi": true,
+  "name": "phase",
+  "options": [
+    {
+      "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+      "tone": "info",
+      "value": "prospect"
+    },
+    {
+      "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+      "tone": "warn",
+      "value": "budgetary"
+    },
+    {
+      "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+      "tone": "accent",
+      "value": "quoted"
+    },
+    {
+      "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+      "tone": "ok",
+      "value": "job"
+    },
+    {
+      "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+      "tone": "bad",
+      "value": "lost"
+    },
+    {
+      "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+      "tone": "mute",
+      "value": "finished"
+    }
+  ],
+  "selected": [
+    "quoted",
+    "job"
+  ],
+  "type": "choice"
+}

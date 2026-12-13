@@ -34,23 +34,32 @@ internal struct SliderRow: View {
     @Binding internal var edits: [String: JSONValue]
 
     private var now: Double {
-        let held = behaved.edited.contains(field.name) ? behaved.state[field.name]?.json.number : nil
+        let held = behaved.set.contains(field.name) ? behaved.state[field.name]?.json.number : nil
         return moving ?? edits[field.name]?.number ?? held ?? field.value ?? field.min
     }
 
     internal var body: some View {
         let palette = look.palette
         let (n, off) = (now, behaved.view.disabled.contains(field.name))
-        let (ink, at) = (off ? palette.mute : palette.lead, field.along(now))
+        let changed = field.isChanged(.number(n))
+        let def = field.defaultNote(.number(n))
+        let warn = changed && field.error == nil
+        let (ink, at) = (off ? palette.mute : (warn ? palette.amber : palette.lead), field.along(now))
         VStack(alignment: .leading, spacing: Scale.gap) {
-            Text(field.label ?? field.name).ui(Scale.cell, .regular, look).foregroundStyle(palette.mute)
-            if let doc = field.doc { Text(doc).ui(Scale.count, .regular, look).foregroundStyle(palette.mute) }
+            FieldBadgeRow(badge: field.badge) {
+                Text(field.label ?? field.name).ui(Scale.cell, .regular, look).foregroundStyle(palette.mute)
+            }
+            if let def, field.error == nil {
+                Text(def).ui(Scale.count, .regular, look).foregroundStyle(palette.amber)
+            } else if let doc = field.doc {
+                Text(doc).ui(Scale.count, .regular, look).foregroundStyle(palette.mute)
+            }
             GeometryReader { g in
                 let width = g.size.width
                 ZStack(alignment: .leading) {
                     Color.clear
                     Text(field.said(n)).ui(Scale.cell, pressed ? .semibold : .regular, look).fixedSize()
-                        .foregroundStyle(off ? palette.mute : palette.foreground)
+                        .foregroundStyle(off ? palette.mute : (warn ? palette.amber : palette.foreground))
                         .alignmentGuide(.leading) { d in -(width - d.width) * at }
                 }
             }
@@ -64,7 +73,7 @@ internal struct SliderRow: View {
                 }
                 .frame(maxHeight: .infinity).accessibilityHidden(true)
             }
-            .overlay { thumb(n).opacity(0.02) }
+            .overlay { thumb(n, hint: changed ? (def ?? fieldWord("changed")) : "").opacity(0.02) }
             .frame(height: Scale.glyph)
             HStack {
                 Text(field.said(field.min))
@@ -77,7 +86,7 @@ internal struct SliderRow: View {
         .disabled(off)
     }
 
-    private func thumb(_ n: Double) -> some View {
+    private func thumb(_ n: Double, hint: String) -> some View {
         let step = (field.step ?? 0) > 0 ? field.step ?? 1 : 1
         let held = Binding { n } set: { v in if pressed { moving = v } else { set(field.snapped(v)) } }
         return Slider(value: held, in: field.min...Swift.max(field.min, field.max), step: step) { on in
@@ -85,7 +94,7 @@ internal struct SliderRow: View {
             if !on, let m = moving { set(m) }
             if !on { moving = nil }
         }
-        .accessibilityLabel(field.label ?? field.name).accessibilityValue(field.said(n))
+        .accessibilityLabel(field.label ?? field.name).accessibilityValue(field.said(n)).accessibilityHint(hint)
     }
 
     private func set(_ n: Double) {

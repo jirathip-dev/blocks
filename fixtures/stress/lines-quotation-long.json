@@ -1,0 +1,136 @@
+{
+  "add": "add line",
+  "autosave": {
+    "action": "save-quote",
+    "version": "q3"
+  },
+  "calc": {
+    "amount": {
+      "mul": [
+        {
+          "get": "qty"
+        },
+        {
+          "get": "price"
+        }
+      ]
+    }
+  },
+  "columns": [
+    {
+      "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+      "name": "item",
+      "type": "text"
+    },
+    {
+      "keyboard": "number",
+      "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+      "name": "qty",
+      "type": "text"
+    },
+    {
+      "keyboard": "number",
+      "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+      "name": "price",
+      "type": "text"
+    },
+    {
+      "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+      "name": "amount",
+      "type": "text"
+    }
+  ],
+  "detail": [
+    {
+      "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+      "name": "spec",
+      "type": "text"
+    },
+    {
+      "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+      "name": "finish",
+      "type": "text"
+    }
+  ],
+  "errors": [
+    {
+      "message": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+      "name": "price",
+      "row": "q1",
+      "tone": "warn"
+    },
+    {
+      "message": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+      "name": "amount",
+      "row": "q1",
+      "tone": "warn"
+    }
+  ],
+  "id": "quotation",
+  "items": [
+    {
+      "blocks": [
+        {
+          "id": "q1-photos",
+          "items": [
+            {
+              "alt": "the desk as fitted",
+              "src": "media/sample.svg"
+            }
+          ],
+          "type": "images"
+        }
+      ],
+      "id": "q1",
+      "menu": [
+        {
+          "action": "split",
+          "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it"
+        },
+        {
+          "action": "to-note",
+          "confirm": {
+            "message": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+            "ok": "Turn into note",
+            "title": "Turn line 1 into a note?"
+          },
+          "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it"
+        }
+      ],
+      "open": true,
+      "values": {
+        "item": "Oak desk",
+        "price": "380",
+        "qty": "2"
+      }
+    },
+    {
+      "id": "q1a",
+      "parent": "q1",
+      "values": {
+        "item": "Fitting",
+        "price": "60",
+        "qty": "1"
+      }
+    },
+    {
+      "id": "q2",
+      "kind": "note",
+      "menu": [
+        {
+          "action": "to-item",
+          "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it"
+        }
+      ],
+      "values": {
+        "note": "Delivery within two weeks of the order."
+      }
+    }
+  ],
+  "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+  "name": "items",
+  "sum": [
+    "amount"
+  ],
+  "type": "lines"
+}

@@ -12,6 +12,10 @@ internal struct ChoiceBlock: View {
     }
 
     internal var body: some View {
+        SettledBlock(settled: block.settled) { full }
+    }
+
+    @ViewBuilder private var full: some View {
         if block.name != nil, !block.options.contains(where: { $0.src != nil }) {
             ChipsBlock(block: block)
         } else {

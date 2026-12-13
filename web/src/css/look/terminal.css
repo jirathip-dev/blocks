@@ -1,0 +1,41 @@
+:root{--term-blink:1060ms;--term-idle:2400ms;--term-working:700ms;--term-done:1200ms;--term-needs:840ms;--term-fail:1800ms;--term-track:.04em}
+html[data-look=terminal] .tabh{position:relative;border:1px solid var(--edge);padding:var(--s2) var(--s3)}
+html[data-look=terminal] .tabh::before,html[data-look=terminal] .tabh::after{position:absolute;line-height:1;color:var(--a);background:var(--bg)}
+html[data-look=terminal] .tabh::before{content:"┌";top:calc(var(--fs) / -2);left:calc(var(--s1) * -1)}
+html[data-look=terminal] .tabh::after{content:"┘";bottom:calc(var(--fs) / -2);right:calc(var(--s1) * -1)}
+html[data-look=terminal] .tabh>.tw::before{content:"> ";color:var(--a)}
+html[data-look=terminal] .sec:not([data-id=looks])>.sh{display:flex;align-items:center;color:var(--a);font-size:var(--fs-meta);letter-spacing:var(--term-track);margin:var(--s3) 0 var(--s2)}
+html[data-look=terminal] .sec:not([data-id=looks])>.sh::before{content:"┌─ ";white-space:pre}
+html[data-look=terminal] .sec:not([data-id=looks])>.sh.as-header-label::before{content:"┌─ // "!important}
+html[data-look=terminal] .sec:not([data-id=looks])>.sh::after{content:"";flex:1;min-width:var(--s3);align-self:flex-end;height:calc(var(--s2) - 1px);margin-left:var(--s2);border:solid var(--edge);border-width:1px 1px 0 0}
+html[data-look=terminal] .txc{background:var(--a);opacity:1;animation:b-caret var(--term-blink) step-end infinite}
+html[data-look=terminal] .term:not(:focus-within) .txc:not([data-shape]){background:var(--a);box-shadow:none}
+html[data-look=terminal] .cmp .cr::before{content:"$";align-self:center;color:var(--a);font-weight:700}
+html[data-look=terminal] .rsg{--term:var(--term-idle);width:auto;min-width:var(--ctl);font-weight:700;white-space:pre}
+html[data-look=terminal] .rsg:is(.idle,.working,.done,.merged,.needs,.fail)>.gl{display:none}
+html[data-look=terminal] .rsg::before,html[data-look=terminal] .rsg::after{grid-area:1/1;animation:term-a var(--term) step-end infinite}
+html[data-look=terminal] .rsg::after{opacity:0;animation-name:term-b}
+html[data-look=terminal] .rsg.idle::before{animation-name:term-ia}html[data-look=terminal] .rsg.idle::after{animation-name:term-ib}
+html[data-look=terminal] .rsg.idle{--term:var(--term-idle);color:var(--mute)}html[data-look=terminal] .rsg.idle::before{content:"-.-"}html[data-look=terminal] .rsg.idle::after{content:"-_-"}
+html[data-look=terminal] .rsg.working{--term:var(--term-working);color:var(--g)}html[data-look=terminal] .rsg.working::before{content:"~o="}html[data-look=terminal] .rsg.working::after{content:"=o~"}
+html[data-look=terminal] .rsg.done{--term:var(--term-done);color:var(--g)}html[data-look=terminal] .rsg.done::before{content:"\\o/"}html[data-look=terminal] .rsg.done::after{content:"|o|"}
+html[data-look=terminal] .rsg.merged{--term:var(--term-done);color:var(--g)}html[data-look=terminal] .rsg.merged::before{content:"\\o/"}html[data-look=terminal] .rsg.merged::after{content:"|o|"}
+html[data-look=terminal] .rsg.needs{--term:var(--term-needs);color:var(--a)}html[data-look=terminal] .rsg.needs::before{content:"(!)"}html[data-look=terminal] .rsg.needs::after{content:"[!]"}
+html[data-look=terminal] .rsg.fail{--term:var(--term-fail);color:var(--r)}html[data-look=terminal] .rsg.fail::before{content:"x_x"}html[data-look=terminal] .rsg.fail::after{content:"x.x"}
+html[data-look=terminal] .row:nth-child(5n+2) .rsg::before,html[data-look=terminal] .row:nth-child(5n+2) .rsg::after{animation-delay:calc(var(--term) * -.37)}
+html[data-look=terminal] .row:nth-child(5n+3) .rsg::before,html[data-look=terminal] .row:nth-child(5n+3) .rsg::after{animation-delay:calc(var(--term) * -.73)}
+html[data-look=terminal] .row:nth-child(5n+4) .rsg::before,html[data-look=terminal] .row:nth-child(5n+4) .rsg::after{animation-delay:calc(var(--term) * -.19)}
+html[data-look=terminal] .row:nth-child(5n+5) .rsg::before,html[data-look=terminal] .row:nth-child(5n+5) .rsg::after{animation-delay:calc(var(--term) * -.58)}
+@keyframes term-a{50%{opacity:0}}@keyframes term-b{50%{opacity:1}}@keyframes term-ia{83.33%{opacity:0}}@keyframes term-ib{83.33%{opacity:1}}
+html[data-look=terminal] .mav.ini[data-face]{display:inline-grid;place-items:center;width:auto;min-width:var(--ctl);padding:0 var(--s1);font-size:0;text-transform:none;background:none;border:1px solid currentColor}
+html[data-look=terminal] .mav.ini[data-face]::before,html[data-look=terminal] .mav.ini[data-face]::after{grid-area:1/1;font-size:var(--fs-meta);white-space:pre;animation:term-ia var(--term-idle) step-end infinite}
+html[data-look=terminal] .mav.ini[data-face]::after{opacity:0;animation-name:term-ib}
+html[data-look=terminal] .mav.ini[data-face=kook]{color:var(--a)}html[data-look=terminal] .mav.ini[data-face=kook]::before{content:"(°v°)"}html[data-look=terminal] .mav.ini[data-face=kook]::after{content:"(-v-)"}
+html[data-look=terminal] .mav.ini[data-face=owo]{color:var(--p)}html[data-look=terminal] .mav.ini[data-face=owo]::before{content:"|owo|"}html[data-look=terminal] .mav.ini[data-face=owo]::after{content:"|-w-|"}
+html[data-look=terminal] .mav.ini[data-face=zap]{color:var(--c)}html[data-look=terminal] .mav.ini[data-face=zap]::before{content:"<0_0>"}html[data-look=terminal] .mav.ini[data-face=zap]::after{content:"<-_->"}
+html[data-look=terminal] .mav.ini[data-face=tin]{color:var(--fg)}html[data-look=terminal] .mav.ini[data-face=tin]::before{content:"/o-o\\"}html[data-look=terminal] .mav.ini[data-face=tin]::after{content:"/---\\"}
+html[data-look=terminal] .mav.ini[data-face=bit]{color:var(--link)}html[data-look=terminal] .mav.ini[data-face=bit]::before{content:"[o_o]"}html[data-look=terminal] .mav.ini[data-face=bit]::after{content:"[-_-]"}
+html[data-look=terminal] .mav.ini[data-face=dj]{color:var(--l)}html[data-look=terminal] .mav.ini[data-face=dj]::before{content:"d·_·b"}html[data-look=terminal] .mav.ini[data-face=dj]::after{content:"d-_-b"}
+html[data-look=terminal] .mav.ini[data-face=moss]{color:var(--g)}html[data-look=terminal] .mav.ini[data-face=moss]::before{content:"{•.•}"}html[data-look=terminal] .mav.ini[data-face=moss]::after{content:"{-.-}"}
+html[data-look=terminal] .mav.ini[data-face=cat]{color:color-mix(in srgb,var(--link),var(--p))}html[data-look=terminal] .mav.ini[data-face=cat]::before{content:"=o.o="}html[data-look=terminal] .mav.ini[data-face=cat]::after{content:"=-.-="}
+@media (prefers-reduced-motion:reduce){html[data-look=terminal] .rsg::before,html[data-look=terminal] .rsg::after,html[data-look=terminal] .mav.ini[data-face]::before,html[data-look=terminal] .mav.ini[data-face]::after{animation:none}}

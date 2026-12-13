@@ -8,7 +8,7 @@ extension SearchField: FieldKind {
 
 /// A search box: with `filters` it hides the rows of that list or table; in a live form it sends its text 250 ms after the last key, and at once on clear and on Enter.
 internal struct SearchRow: View {
-    private static let quiet = 250
+    internal static let quiet = 250
     @Environment(\.look) private var look
     @Environment(\.behaved) private var behaved
     @Environment(\.edit) private var edit
@@ -31,17 +31,31 @@ internal struct SearchRow: View {
 
     internal var body: some View {
         let palette = look.palette
+        let changed = field.isChanged(.string(text))
+        let def = field.defaultNote(.string(text))
+        let warn = changed && field.error == nil
         VStack(alignment: .leading, spacing: Scale.pad) {
-            Text(field.label ?? field.name).ui(Scale.cell, .regular, look).foregroundStyle(palette.mute)
+            FieldBadgeRow(badge: field.badge) {
+                Text(field.label ?? field.name).ui(Scale.cell, .regular, look).foregroundStyle(palette.mute)
+            }
             HStack(spacing: Scale.gap) {
                 SwiftUI.TextField(field.placeholder ?? field.name, text: $text)
-                    .ui(Scale.cell, .regular, look).accessibilityLabel(field.label ?? field.name)
+                    .ui(Scale.cell, .regular, look).foregroundStyle(warn ? palette.amber : palette.foreground)
+                    .accessibilityLabel(field.label ?? field.name)
+                    .accessibilityHint(changed ? (def ?? fieldWord("changed")) : "")
                     .accessibilityAddTraits(.isSearchField).onSubmit { commit(text) }
                 if !line.isEmpty { Text(line).ui(Scale.meta, .regular, look).foregroundStyle(palette.mute) }
                 if !text.isEmpty { Button(fieldWord("clear")) { (text = ""); commit("") }.accessibilityLabel(fieldWord("clear")) }
             }
             .padding(Scale.gap).background(palette.background.opacity(Scale.blink), in: .rect(cornerRadius: look.radius(Scale.cell)))
-            if let error = field.error { Text(error).ui(Scale.count, .regular, look).foregroundStyle(palette.red) }
+            .overlay {
+                if warn { RoundedRectangle(cornerRadius: look.radius(Scale.cell)).strokeBorder(palette.amber, lineWidth: 1) }
+            }
+            if let error = field.error {
+                Text(error).ui(Scale.count, .regular, look).foregroundStyle(palette.red)
+            } else if let def {
+                Text(def).ui(Scale.count, .regular, look).foregroundStyle(palette.amber)
+            }
         }
         .disabled(behaved.view.disabled.contains(field.name))
         .task(id: text) {

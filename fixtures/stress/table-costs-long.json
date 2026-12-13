@@ -1,0 +1,68 @@
+{
+  "columns": [
+    {
+      "id": "code",
+      "kind": "text",
+      "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it"
+    },
+    {
+      "currency": "THB",
+      "id": "budget",
+      "kind": "money",
+      "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+      "total": "sum"
+    },
+    {
+      "currency": "THB",
+      "id": "actual",
+      "kind": "money",
+      "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+      "total": "sum"
+    }
+  ],
+  "hide": [
+    "count",
+    "columns"
+  ],
+  "id": "costs",
+  "rows": [
+    {
+      "cells": {
+        "actual": 98500,
+        "budget": 120000,
+        "code": "100 · Site prep"
+      },
+      "id": "c100"
+    },
+    {
+      "cells": {
+        "actual": 912400,
+        "budget": 860000,
+        "code": "200 · Structure"
+      },
+      "id": "c200",
+      "tone": "warn"
+    },
+    {
+      "cells": {
+        "actual": 402000,
+        "budget": 540000,
+        "code": "300 · MEP"
+      },
+      "estimated": [
+        "actual"
+      ],
+      "id": "c300"
+    },
+    {
+      "cells": {
+        "actual": 120500,
+        "budget": 310000,
+        "code": "400 · Finishes"
+      },
+      "id": "c400"
+    }
+  ],
+  "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+  "type": "table"
+}

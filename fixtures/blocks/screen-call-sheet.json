@@ -1,0 +1,114 @@
+{
+  "type": "screen",
+  "id": "call-sheet",
+  "title": "Scout",
+  "blocks": [
+    {
+      "type": "modal",
+      "id": "cs-settings",
+      "title": "Call settings",
+      "variant": "side",
+      "blocks": [
+        {
+          "type": "section",
+          "id": "cs-mic-s",
+          "header": "Microphone",
+          "blocks": [
+            {
+              "type": "choice",
+              "id": "cs-mic",
+              "name": "cs-mic",
+              "action": "cs-mic",
+              "selected": "on",
+              "options": [
+                {
+                  "value": "on",
+                  "label": "On"
+                },
+                {
+                  "value": "muted",
+                  "label": "Muted"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "id": "cs-out-s",
+          "header": "Audio output",
+          "blocks": [
+            {
+              "type": "choice",
+              "id": "cs-out",
+              "name": "cs-out",
+              "action": "cs-out",
+              "selected": "speaker",
+              "options": [
+                {
+                  "value": "speaker",
+                  "label": "Speaker"
+                },
+                {
+                  "value": "phone",
+                  "label": "iPhone"
+                },
+                {
+                  "value": "airpods",
+                  "label": "AirPods"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "id": "cs-noise-s",
+          "header": "Noise isolation",
+          "blocks": [
+            {
+              "type": "choice",
+              "id": "cs-noise",
+              "name": "cs-noise",
+              "action": "cs-noise",
+              "selected": "voice",
+              "options": [
+                {
+                  "value": "standard",
+                  "label": "Standard"
+                },
+                {
+                  "value": "voice",
+                  "label": "Voice isolation"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "button",
+          "id": "cs-end",
+          "label": "End call",
+          "style": "plain",
+          "action": "end-call"
+        }
+      ],
+      "phone": "sheet",
+      "close": "call-settings-close"
+    }
+  ],
+  "back": "Chats",
+  "call": {
+    "title": "Call with Scout",
+    "since": 134,
+    "tap": {
+      "label": "Call settings",
+      "action": "call-settings"
+    },
+    "end": {
+      "label": "End",
+      "action": "end-call"
+    },
+    "avatar": "🐦"
+  }
+}

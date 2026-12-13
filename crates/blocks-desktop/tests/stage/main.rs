@@ -1,22 +1,35 @@
+mod avatar;
+mod board;
+mod card;
 mod chart;
 mod choice;
+mod chrome;
+mod composer;
 mod diff;
 mod form;
+mod hint;
 mod island;
 mod lines;
+mod media;
+mod message;
+mod modal;
 mod nav;
+mod palette;
+mod peek;
 mod pictures;
 mod row;
+mod screen;
 mod section;
+mod settled;
 mod support;
 mod table;
 mod text;
 mod toast;
+mod tokens;
 
 use blocks::behave::{start, view};
-use blocks::theme::Theme;
 use blocks::tree::{check, expect, Drawn as Way};
-use blocks::{Block, Built, Frame, Have, Hello, Mirror, Synced};
+use blocks::{Block, Built, Frame, Have, Mirror, Synced};
 use blocks_desktop::{kinds, Kit, Pack, Stage};
 use support::{every, json, labels, pass, pass_with, root, staged};
 
@@ -141,7 +154,7 @@ fn ages_read_the_clock_the_app_hands_the_pass() {
 
 #[test]
 fn a_pack_says_its_words_and_plain_says_the_plain_ones() {
-    let theme: Theme = serde_json::from_value(json("packs/plain/theme.json")).unwrap();
+    let theme: blocks::theme::Theme = serde_json::from_value(json("packs/plain/theme.json")).unwrap();
     let section = serde_json::json!({"type": "section", "id": "s", "header": "working now", "blocks": []});
     let mut stage = Stage::default();
     stage.set(Some(&serde_json::from_value(section).unwrap()));
@@ -159,7 +172,7 @@ fn each_control_names_its_block_and_its_actions_as_swiftui_does() {
         ("run", vec!["approve", "approve"]),
         ("chips", vec![]),
         ("stat", vec![]),
-        ("card", vec![]),
+        ("card", vec!["filter-label"]),
     ] {
         let v = json(&format!("blocks/{file}.json"));
         let id = v["id"].as_str().unwrap().to_owned();
@@ -178,9 +191,8 @@ fn each_control_names_its_block_and_its_actions_as_swiftui_does() {
 fn mirror(case: &serde_json::Value, stages: &mut [(String, Stage)]) {
     let mut m = Mirror::new(u8::try_from(case["v"].as_u64().unwrap()).unwrap());
     for step in case["steps"].as_array().unwrap() {
-        if step.get("hello").is_some() {
-            let h: Hello = serde_json::from_value(step["hello"].clone()).unwrap();
-            m.hello(&h).ok();
+        if let Some(h) = step.get("hello") {
+            m.hello(&serde_json::from_value(h.clone()).unwrap()).ok();
         } else if let Some(k) = step.get("open") {
             m.open(k.as_str().unwrap());
         } else if let Some(k) = step.get("close") {

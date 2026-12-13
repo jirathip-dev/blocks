@@ -1,3 +1,2 @@
 confirm #492
 enabled #492
-style #492

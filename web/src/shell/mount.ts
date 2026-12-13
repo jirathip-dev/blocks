@@ -3,6 +3,7 @@ import type { Action, Block, Toast } from "../gen/types.ts";
 import { type Editing, editor } from "../arrange.ts";
 import { behave } from "../behave.ts";
 import { apply } from "../core/apply.ts";
+import { haptic } from "../core/haptic.ts";
 import type { OnFile } from "../core/field/files.ts";
 import { type Blk, isBlk } from "../core/tree.ts";
 import { settle } from "../motion.ts";
@@ -245,6 +246,7 @@ function tap(s: Shell, from: View, t: unknown) {
 
 async function act(s: Shell, v: View, a: Post, b?: HTMLElement, first = false): Promise<boolean> {
   if (isBlk(a.confirm) && !(await s.ask(a.confirm))) return false;
+  haptic(a.haptic);
   b?.setAttribute("aria-busy", "true");
   const settle = first ? undefined : s.notes.pend();
   try {
@@ -257,6 +259,7 @@ async function act(s: Shell, v: View, a: Post, b?: HTMLElement, first = false): 
     }
     if (j.close && v === s.sheetView) s.sheet.close();
     if (j.open) tap(s, v, { open: j.open });
+    haptic(j.toast?.haptic);
     say(s, v, j.toast, first, settle);
     return true;
   } catch (e) {
@@ -364,14 +367,13 @@ function draw(o: Mount, store: Store, theme: Theme, wear: Wear, wide: boolean, e
   const every = walk(resolved(o.layout.root, wide));
   const keyed = every.find((n) => isScreen(n) && typeof n.config?.["key"] === "string");
   const nodes = every.filter((n) => n.place !== "hidden" && n !== keyed);
-  const ask = confirmer();
   const s: Shell = {
     o,
     store,
     theme,
     live: sources(o),
     notes: toasts(),
-    ask: ask.ask,
+    ask: confirmer(o.root),
     sheet: sheet(() => {
       hide(s.sheetView);
       s.sheetView = undefined;
@@ -399,7 +401,7 @@ function draw(o: Mount, store: Store, theme: Theme, wear: Wear, wide: boolean, e
   more.onclick = m.all;
   s.menu = m.rows;
   tabsBar.append(more, ...extra);
-  o.root.append(...parts, tabsBar, main, s.sheet.box, ask.box, s.notes.box, ...(s.cmd ? [s.cmd.box] : []));
+  o.root.append(...parts, tabsBar, main, s.sheet.box, s.notes.box, ...(s.cmd ? [s.cmd.box] : []));
   const first = tabs.find((t) => `#${t.node.id}` === location.hash) ?? tabs[0];
   if (first) pick(first);
   return {
@@ -407,7 +409,7 @@ function draw(o: Mount, store: Store, theme: Theme, wear: Wear, wide: boolean, e
       s.split?.close();
       s.cmd?.end();
       for (const v of [...tabs.map((t) => t.view), ...always, s.sheetView, s.cmdView]) hide(v);
-      for (const e of [...parts, tabsBar, main, s.sheet.box, ask.box]) e.remove();
+      for (const e of [...parts, tabsBar, main, s.sheet.box]) e.remove();
       s.notes.close();
     },
   };

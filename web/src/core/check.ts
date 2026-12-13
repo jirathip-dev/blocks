@@ -12,11 +12,11 @@ const isObj = (v: unknown): v is Obj => typeof v === "object" && v !== null && !
 const str = (v: unknown) => (typeof v === "string" ? v : undefined);
 const sorted = (o: Obj) => Object.keys(o).sort();
 
-/// Whether a link may be written or opened: http, https, mailto or relative, as the crate's `linkable`.
+/// Whether a link may be written or opened: http, https, mailto, tel, sms or relative, as the crate's `linkable`.
 export const linkable = (url: string): boolean => {
   const head = url.replace(/[\u0000-\u0020\u007f-\u009f]/g, "").split(/[/?#]/, 1)[0] ?? "";
   const at = head.indexOf(":");
-  return at < 0 || ["http", "https", "mailto"].includes(head.slice(0, at).toLowerCase());
+  return at < 0 || ["http", "https", "mailto", "tel", "sms"].includes(head.slice(0, at).toLowerCase());
 };
 
 const typed = (t: string, v: unknown) =>
@@ -53,7 +53,7 @@ function props(s: Shape, v: unknown): Record<string, Shape> {
 
 function shallow(o: Obj): Obj {
   const top: Obj = { ...o };
-  for (const k of LISTS) if (k in top) top[k] = [];
+  for (const k of LISTS) if (k in top && !(k === "buttons" && top["type"] === "row")) top[k] = [];
   if (Array.isArray(top["rounds"])) top["rounds"] = top["rounds"].map((r) => (isObj(r) && "blocks" in r ? { ...r, blocks: [] } : r));
   return top;
 }
@@ -71,10 +71,34 @@ function sentOnce(top: Obj): Obj {
 }
 
 function placed(o: Obj): [string, unknown][] {
-  const lists: [string, unknown][] = LISTS.filter((k) => ((o["type"] !== "table" && o["type"] !== "terminal") || k !== "rows") && k in o).map((k) => [k, o[k]]);
+  const lists: [string, unknown][] = LISTS.filter((k) => ((o["type"] !== "table" && o["type"] !== "terminal") || k !== "rows") && (o["type"] !== "row" || k !== "buttons") && k in o).map((k) => [k, o[k]]);
   const rounds = Array.isArray(o["rounds"]) ? o["rounds"] : [];
   rounds.forEach((r, i) => isObj(r) && "blocks" in r && lists.push([`rounds/${i}/blocks`, r["blocks"]]));
   return lists.flatMap(([at, l]) => (Array.isArray(l) ? l.map((v, i): [string, unknown] => [`${at}/${i}`, v]) : []));
+}
+
+const hit = (v: unknown): boolean => (Array.isArray(v) ? v.some(hit) : isObj(v) && !("type" in v) && (("hits" in v && "text" in v) || Object.values(v).some(hit)));
+
+function unrow(s: Obj): string | undefined {
+  if (Array.isArray(s["meta"]) && s["meta"].length > 2) return "more than two `meta` lines";
+  if (Array.isArray(s["buttons"]) && s["buttons"].length > 3) return "more than three `buttons`";
+  if (s["button"] != null && s["buttons"] != null) return "both `button` and `buttons`";
+  return unhit(s);
+}
+
+function unhit(s: Obj): string | undefined {
+  const l = s["subtitle"];
+  if (!isObj(l) || !Array.isArray(l["hits"])) return undefined;
+  const text = l["text"];
+  if (typeof text !== "string") return "hits on a subtitle whose text is not a plain string";
+  const n = Array.from(text).length;
+  for (const r of l["hits"]) {
+    const [from, to] = Array.isArray(r) ? r : [];
+    if (typeof from !== "number" || typeof to !== "number") continue;
+    if (from >= to) return `a hit [${from}, ${to}) that is empty or reversed`;
+    if (to > n) return `a hit [${from}, ${to}) past the subtitle's ${n} characters`;
+  }
+  return undefined;
 }
 
 function unplaced(s: Obj): string | undefined {
@@ -122,10 +146,10 @@ class Walk {
       const top = shallow(v);
       this.sends(sentOnce(top), at, inner);
       this.core(kind, v, top);
-      const own = kind === "screen" && v["focus"] !== true;
+      const own = (kind === "screen" && v["focus"] !== true) || kind === "modal" || kind === "sheet";
       for (const [p, c] of placed(v)) {
         if (isObj(c) && c["type"] === "section" && c["side"] === true && !(own && p.startsWith("blocks/")))
-          this.out.push({ fault: "shape", kind: "section", why: "side is set on a section that is not a non-focus screen's own block" });
+          this.out.push({ fault: "shape", kind: "section", why: "side is set on a section that is not a non-focus screen's or a modal's own block" });
         this.block(c, `${at}/${p}`, inner);
       }
     } else if (!this.app.includes(kind)) this.out.push({ fault: "unknown", kind });
@@ -134,6 +158,7 @@ class Walk {
   sends(v: unknown, at: string, scope: string) {
     if (Array.isArray(v)) return v.forEach((x, i) => (isObj(x) || Array.isArray(x)) && this.sends(x, `${at}/${i}`, scope));
     if (!isObj(v)) return;
+    if ("values" in v && "menu" in v && "id" in v) scope = `${scope}/${JSON.stringify(v["id"])}`;
     for (const k of LINKS) {
       const url = str(v[k]);
       if (url !== undefined && !linkable(url)) this.out.push({ fault: "link", at, url });
@@ -145,7 +170,8 @@ class Walk {
       this.acts.set(key, at);
       if (first !== undefined) this.out.push({ fault: "act-twice", block: scope, action, at: [first, at] });
     }
-    for (const k of sorted(v)) if (k !== "fallback" && (isObj(v[k]) || Array.isArray(v[k]))) this.sends(v[k], `${at}/${k}`, scope);
+    const value = str(v["value"]);
+    for (const k of sorted(v)) if (k !== "fallback" && (isObj(v[k]) || Array.isArray(v[k]))) this.sends(v[k], `${at}/${k}`, k === "acts" && value !== undefined ? `${scope}/${value}` : scope);
   }
 
   core(kind: string, o: Obj, top: Obj) {
@@ -155,8 +181,9 @@ class Walk {
     } else {
       const known = props(def, top);
       for (const field of sorted(top)) if (!(field in known) && field !== "type" && field !== "fallback") this.out.push({ fault: "extra", kind, field });
-      const why = kind === "steps" ? unplaced(top) : undefined;
+      const why = kind === "steps" ? unplaced(top) : kind === "row" ? unrow(top) : undefined;
       if (why !== undefined) this.out.push({ fault: "shape", kind, why });
+      if (Object.entries(o).some(([f, v]) => (kind !== "row" || f !== "subtitle") && hit(v))) this.out.push({ fault: "shape", kind, why: "hits on a label that is not a row's subtitle" });
     }
     const fields = kind === "form" || kind === "config" ? (Array.isArray(o["fields"]) ? o["fields"] : []) : [];
     const names = kind === "chips" || kind === "choice" ? [o["name"]] : fields.map((f) => (isObj(f) ? f["name"] : undefined));

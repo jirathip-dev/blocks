@@ -1,0 +1,10 @@
+{
+  "blocks": [],
+  "header": "Deals",
+  "id": "board",
+  "move": {
+    "action": "move-card",
+    "name": "to"
+  },
+  "type": "section"
+}

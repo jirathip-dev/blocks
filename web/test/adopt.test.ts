@@ -36,7 +36,7 @@ document.getElementById = (id) => (id === "blocks-screen" ? data : null);
 document.querySelector = (s) => (s === "main" ? main : null);
 
 const { adopt } = await import("../src/shell.ts");
-const tick = () => new Promise((r) => setTimeout(r, 5));
+const tick = () => new Promise((r) => setImmediate(r));
 const all = (e) => [e, ...e.children.flatMap(all)];
 const button = (id) => all(main).find((x) => x.dataset.id === id && x.dataset.block);
 
@@ -53,4 +53,84 @@ test("an adopted page opens a tap's or an answer's relative link and never a jav
   button("go").onclick();
   await tick();
   deepStrictEqual(assigned, ["/next"]);
+});
+
+const mk = (tag, cls, attrs = {}) => {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+  return e;
+};
+
+test("adopt wires SSR secret Show/Hide and trailing Copy -> Copied confirmation", async () => {
+  const copied = [];
+  const timers = [];
+  const origSetTimeout = globalThis.setTimeout;
+  Object.defineProperty(globalThis, "navigator", { configurable: true, value: { clipboard: { writeText: async (t) => void copied.push(t) } } });
+  globalThis.setTimeout = (f, ms) => (timers.push([f, ms]), 0);
+  try {
+    data.textContent = JSON.stringify({ type: "screen", blocks: [] });
+    delete data.dataset.stream;
+    const box = mk("span", "fed");
+    const inp = Object.assign(mk("input", "", { name: "key" }), { type: "password", value: "sk-test-4f9a2c" });
+    const eye = mk("button", "fet", { type: "button", "aria-pressed": "false" });
+    const eyeLbl = mk("span", "as-button-label");
+    eyeLbl.textContent = "Show";
+    eye.append(eyeLbl);
+    const cpy = mk("button", "fet", { type: "button", "data-copy": "sk-test-4f9a2c" });
+    const cpyLbl = mk("span", "as-button-label");
+    cpyLbl.textContent = "Copy";
+    cpy.append(cpyLbl);
+    box.append(inp, eye, cpy);
+    main.replaceChildren(box);
+
+    deepStrictEqual(adopt(), true);
+    eye.onclick();
+    deepStrictEqual([inp.type, eye.getAttribute("aria-pressed"), eyeLbl.textContent], ["text", "true", "Hide"]);
+    eye.onclick();
+    deepStrictEqual([inp.type, eye.getAttribute("aria-pressed"), eyeLbl.textContent], ["password", "false", "Show"]);
+
+    let stopped = false;
+    cpy.onclick({ stopPropagation: () => (stopped = true) });
+    await tick();
+    deepStrictEqual([stopped, copied, cpyLbl.textContent], [true, ["sk-test-4f9a2c"], "Copied"]);
+    deepStrictEqual(timers.map(([, ms]) => ms), [1500]);
+    timers[0][0]();
+    deepStrictEqual(cpyLbl.textContent, "Copy");
+  } finally {
+    globalThis.setTimeout = origSetTimeout;
+  }
+});
+
+test("adopt wires SSR row.buttons ResizeObserver folding", () => {
+  const observed = [];
+  const origRO = globalThis.ResizeObserver;
+  globalThis.ResizeObserver = class {
+    constructor(cb) { this.cb = cb; }
+    observe(el) { observed.push([el, this.cb]); }
+  };
+  try {
+    data.textContent = JSON.stringify({ type: "screen", blocks: [] });
+    delete data.dataset.stream;
+    const row = mk("div", "row b b-row", { "data-block": "row", "data-id": "order" });
+    const rbs = mk("span", "rbs b-row__buttons");
+    const b1 = mk("button", "");
+    b1.getBoundingClientRect = () => ({ left: 0, right: 200 });
+    rbs.append(b1);
+    rbs.clientWidth = 100;
+    row.append(rbs);
+    row.querySelector = (s) => (s === ":scope>.rbs" ? rbs : null);
+    main.replaceChildren(row);
+
+    deepStrictEqual(adopt(), true);
+    deepStrictEqual(observed.length, 1);
+    deepStrictEqual(observed[0][0], row);
+    observed[0][1]();
+    deepStrictEqual(row.classList.contains("fold"), true);
+    rbs.clientWidth = 300;
+    observed[0][1]();
+    deepStrictEqual(row.classList.contains("fold"), false);
+  } finally {
+    globalThis.ResizeObserver = origRO;
+  }
 });

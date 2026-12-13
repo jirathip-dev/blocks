@@ -1,6 +1,6 @@
 # `row`
 
-One row of a list; `bar` draws a thin progress bar under its title and subtitle, its count shown in `value`.
+One row of a list; `key` (an issue ID) leads its title in muted text, `meta` adds up to two more muted lines under the subtitle, `bar` draws a thin progress bar under its title and subtitle, its count shown in `value`; `current` marks the row whose page is in view, drawn highlighted; `unread` draws one accent dot at its trailing edge; `tick` draws a checkbox before its title; `badges` wrap in a line of chips under its subtitle, each tap running its own `tap`, not the row's; `buttons` draws up to three acts as buttons, at the row's end on a wide screen and under its subtitle on a phone, folding into its ⋯ menu when they do not fit; `peek` is the preview a long press or right-click lifts above its `menu`, a tap on it running `tap`.
 
 The Rust type `Row`; in TS, `row(fields: Row)` from `web/src/gen/builders.ts`.
 
@@ -10,15 +10,21 @@ The Rust type `Row`; in TS, `row(fields: Row)` from `web/src/gen/builders.ts`.
 |---|---|---|
 | `accessory` | `Accessory` | optional |
 | `badge` | `Label` | optional |
+| `badges` | `Chip[]` | optional |
 | `bar` | `Bar` | optional |
 | `button` | `Act` | optional |
+| `buttons` | `Act[]` | optional |
 | `changed` | `boolean` | optional |
+| `current` | `boolean` | optional |
 | `figure` | `Figure` | optional |
 | `handle` | `boolean` | optional |
 | `id` | `string` | optional |
 | `indent` | `number` | optional |
+| `key` | `string` | optional |
 | `lifted` | `boolean` | optional |
 | `menu` | `Act[]` | optional |
+| `meta` | `Toned[]` | optional |
+| `peek` | `Block[]` | optional |
 | `rounds` | `Round[]` | optional |
 | `show` | `Expr` | optional |
 | `sticky` | `boolean` | optional |
@@ -26,7 +32,9 @@ The Rust type `Row`; in TS, `row(fields: Row)` from `web/src/gen/builders.ts`.
 | `subtitle` | `Toned` | optional |
 | `swipe` | `Act[]` | optional |
 | `tap` | `Tap` | optional |
+| `tick` | `RowTick` | optional |
 | `title` | `string` | optional |
+| `unread` | `boolean` | optional |
 | `value` | `Shown` | optional |
 
 ## A sample
@@ -35,6 +43,7 @@ The Rust type `Row`; in TS, `row(fields: Row)` from `web/src/gen/builders.ts`.
 {
   "type": "row",
   "id": "build",
+  "key": "#686",
   "title": "Build",
   "subtitle": "green",
   "badge": {

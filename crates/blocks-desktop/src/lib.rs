@@ -8,6 +8,7 @@ mod fallback;
 mod island;
 mod look;
 mod menu;
+mod palette;
 mod picture;
 mod stage;
 mod text;
@@ -17,7 +18,11 @@ pub use act::Event;
 pub use art::{Art, Pack, Plain};
 pub use draw::kinds;
 pub use drawn::{Drawn, Hit};
-pub use island::{Island, Out, Styled};
+pub use island::{Clash, Extensions, Island, Out, Styled};
 pub use look::Look;
+pub use palette::Palette;
 pub use picture::Pictures;
-pub use stage::{Clash, Kit, Stage};
+pub use stage::{Kit, Stage};
+
+/// The font family an app registers its bold face under; a text whose `weight` asks for bold draws in it.
+pub const BOLD_FAMILY: &str = "bold";

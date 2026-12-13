@@ -16,6 +16,11 @@
     }
   },
   {
+    "key": {
+      "key": "Escape"
+    }
+  },
+  {
     "tap": {
       "id": "pack",
       "menu": "menu"
@@ -24,6 +29,11 @@
   {
     "shot": {
       "name": "card"
+    }
+  },
+  {
+    "key": {
+      "key": "Escape"
     }
   },
   {
@@ -38,6 +48,11 @@
     }
   },
   {
+    "key": {
+      "key": "Escape"
+    }
+  },
+  {
     "tap": {
       "id": "say",
       "menu": "model"
@@ -46,6 +61,11 @@
   {
     "shot": {
       "name": "model"
+    }
+  },
+  {
+    "key": {
+      "key": "Escape"
     }
   },
   {

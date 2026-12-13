@@ -1,3 +1,4 @@
+import { haptic } from "../../core/haptic.ts";
 import { toneGlyph } from "../../core/text.ts";
 import type { Toast } from "../../gen/types.ts";
 import { fallback } from "../block.ts";
@@ -26,6 +27,11 @@ export function undoing(b: HTMLElement, send: (b: HTMLElement) => Promise<boolea
 
 export function toast(b: Toast, c: Ctx): HTMLElement {
   if (!b.title) return fallback({ ...b, fallback: b.fallback ?? { title: "Done" } }, c);
+  const felt = `haptic:${String(b.id)}`;
+  if (b.haptic && b.id != null && !c.open.has(felt)) {
+    c.open.add(felt);
+    haptic(b.haptic);
+  }
   const e = line(b, "inl");
   const u = b.undo;
   if (!u) return e;

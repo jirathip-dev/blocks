@@ -11,8 +11,34 @@ keywords = ["ui", "server-driven-ui", "schema", "diff", "renderer"]
 categories = ["gui", "web-programming"]
 readme = "README.md"
 include = ["src/**", "README.md", "LICENSE"]
+autotests = false
+
+[[test]]
+name = "all"
+path = "tests/all.rs"
+
+[[test]]
+name = "behave"
+path = "tests/behave.rs"
+
+[[test]]
+name = "perf"
+path = "tests/perf.rs"
+
+[[test]]
+name = "protocol"
+path = "tests/protocol.rs"
+
+[[test]]
+name = "sim"
+path = "tests/sim.rs"
+
+[[test]]
+name = "soak"
+path = "tests/soak.rs"
 
 [features]
+default = []
 schema = ["dep:schemars"]
 input = ["dep:blocks-macros"]
 testing = []

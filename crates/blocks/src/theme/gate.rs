@@ -153,3 +153,46 @@ pub fn gate(s: &Scheme, fills: Fills) -> Vec<Miss> {
         .map(|(what, got, min)| Miss { what, got, min })
         .collect()
 }
+
+fn hex_rgb(s: &str) -> Rgb {
+    let n = s
+        .get(1..7)
+        .and_then(|d| u32::from_str_radix(d, 16).ok())
+        .unwrap_or_default();
+    [n >> 16, (n >> 8) & 255, n & 255].map(f64::from)
+}
+
+/// The contrast gate for the twelve categorical series colours on `s`: 3:1 on `--bg` and `--card`, 4.5:1 `--fg` on 16% wash, ΔE2000 12 apart.
+pub fn gate_series(s: &Scheme) -> Vec<Miss> {
+    let all = s.tokens.all();
+    let tok = |k: &str| {
+        all.iter()
+            .find(|(name, _)| *name == k)
+            .map(|(_, v)| Hex::rgb(v))
+            .unwrap_or_default()
+    };
+    let (bg, card, fg) = (tok("--bg"), tok("--card"), tok("--fg"));
+    let pal: Vec<(&str, Rgb)> = super::SERIES_NAMES
+        .iter()
+        .zip(super::series(s.mode))
+        .map(|(n, h)| (*n, hex_rgb(h)))
+        .collect();
+    let mut checks: Vec<(String, f64, f64)> = Vec::new();
+    for (i, (name, rgb)) in pal.iter().enumerate() {
+        checks.push((format!("series {name} on --bg"), ratio(*rgb, bg), 3.0));
+        checks.push((format!("series {name} on --card"), ratio(*rgb, card), 3.0));
+        checks.push((
+            format!("--fg on series {name} wash"),
+            ratio(fg, over(*rgb, card, 0.16)),
+            4.5,
+        ));
+        for (other, orgb) in pal.iter().skip(i + 1) {
+            checks.push((format!("ΔE2000 series {name} ↔ {other}"), de(*rgb, *orgb), 12.0));
+        }
+    }
+    checks
+        .into_iter()
+        .filter(|(_, got, min)| got < min)
+        .map(|(what, got, min)| Miss { what, got, min })
+        .collect()
+}

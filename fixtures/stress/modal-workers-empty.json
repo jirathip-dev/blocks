@@ -1,0 +1,26 @@
+{
+  "actions": [
+    {
+      "action": "edit-crew",
+      "label": "Edit crew"
+    }
+  ],
+  "blocks": [],
+  "cancel": "close",
+  "done": {
+    "action": "save-crew",
+    "label": "save"
+  },
+  "id": "workers",
+  "meta": "Job 14 · 3 workers",
+  "size": {
+    "w": 720
+  },
+  "status": {
+    "text": "2 unsaved",
+    "tone": "warn"
+  },
+  "title": "Workers & rates",
+  "type": "modal",
+  "variant": "side"
+}

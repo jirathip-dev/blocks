@@ -1,7 +1,6 @@
-# Was release.yml. Each merge into main runs what the release used to wait for (compat, desktop, the egui demo) and
-# the scan perf budget at that sha; scripts/release.sh names the tag it would make or fails on a version mismatch.
-# Then the owner's run card: the approved step tags v<SCHEMA_VERSION>.<n> in the forge and publishes nothing; the mirror
-# push carries the tag to GitLab, whose release job publishes it to npm and crates.io (docs/consume.md).
+# Release tagging on main: scripts/release.sh validates the version and names the tag; the approved step tags
+# v<SCHEMA_VERSION>.<n> in the forge and pushes to the GitLab mirror, whose release job publishes to npm and crates.io.
+# Code checks (compat, desktop, egui-demo, scan perf) live in .gatekeeper/gates/ (when = "nightly").
 on = ["merge"]
 branch = ["main"]
 
@@ -9,25 +8,6 @@ branch = ["main"]
 name = "tag-rule"
 heavy = false
 run = "sh scripts/release.sh"
-
-[[step]]
-name = "compat"
-run = 'sh scripts/compat.sh "$PWD/target/compat"'
-
-[[step]]
-name = "desktop"
-needs = ["mac"]
-timeout = "60m"
-run = "sh scripts/desktop.sh"
-
-[[step]]
-name = "egui-demo"
-needs = ["mac"]
-run = "cd demo/egui && cargo build --locked && cargo test --locked"
-
-[[step]]
-name = "scan-perf"
-run = "npm --prefix web ci --no-audit --no-fund && cd web && BLOCKS_SCAN_BUDGET_MS=400 GATEKEEPER_HOST=ci node --no-warnings --test --test-name-pattern='shutter to corrected image' test/scan.test.ts"
 
 [[step]]
 name = "tag"

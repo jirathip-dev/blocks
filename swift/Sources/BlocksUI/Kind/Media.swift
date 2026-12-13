@@ -5,12 +5,16 @@
 
     internal struct MediaBlock: View {
         @Environment(\.look) private var look
+        @Environment(\.pictures) private var pictures
         @State private var zoomed = false
         @State private var playing = false
         internal let block: Media
+        internal var centered = true
 
-        private var takes: Bool {
-            block.id != nil && block.video != true && ((block.draw ?? block.move ?? block.stretch) != nil || block.remove != nil)
+        private var takes: Bool { Pictures.takes(block) }
+
+        private var set: (all: [Media], at: Int) {
+            pictures.firstIndex(of: block).map { (pictures, $0) } ?? ([block], 0)
         }
 
         private var named: String {
@@ -21,7 +25,8 @@
 
         internal var body: some View {
             let ratio = Double(block.width) / max(Double(block.height), 1)
-            VStack(alignment: .leading, spacing: 6) {
+            let own: CGFloat = block.width > 0 ? CGFloat(block.width) : .infinity
+            VStack(alignment: centered ? .center : .leading, spacing: 6) {
                 if takes {
                     Marked(block: block)
                 } else {
@@ -31,14 +36,16 @@
                         Color.clear.aspectRatio(ratio, contentMode: .fit)
                             .overlay { picture }.overlay { MarkLayer(marks: block.video == true ? [] : block.marks ?? []) }.clipped()
                     }
+                    .frame(maxWidth: own)
                     .buttonStyle(.plain).accessibilityLabel(named)
                 }
                 if let caption = block.caption {
                     Text(caption).ui(13, .regular, look).foregroundStyle(look.palette.mute)
+                        .multilineTextAlignment(centered ? .center : .leading)
                 }
             }
-            .frame(maxWidth: 720, alignment: .leading)
-            .sheet(isPresented: $zoomed) { ZoomedPicture(src: block.src, alt: block.alt) }
+            .frame(maxWidth: .infinity, alignment: centered ? .center : .leading)
+            .fullPicture($zoomed, set: set.all, at: set.at)
         }
 
         @ViewBuilder private var picture: some View {

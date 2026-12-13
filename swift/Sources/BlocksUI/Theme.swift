@@ -45,9 +45,7 @@ public struct Palette: Sendable, Equatable {
 extension Palette {
     /// A pack's scheme, from its `--bg`, `--fg`, … tokens; nil when one is missing or not `#rrggbb`.
     public init?(tokens: [String: String], dark: Bool) {
-        let keys = [
-            "--bg", "--card", "--edge", "--line", "--fg", "--mute", "--l", "--link", "--g", "--a", "--r", "--p", "--c",
-        ]
+        let keys = ["--bg", "--card", "--edge", "--line", "--fg", "--mute", "--l", "--link", "--g", "--a", "--r", "--p", "--c"]
         let colors = keys.compactMap { key in tokens[key].flatMap(Color.hex) }
         guard colors.count == keys.count else { return nil }
         self.init(
@@ -60,12 +58,10 @@ extension Palette {
 
 extension Color {
     internal static func hex(_ value: UInt32) -> Color {
-        Color(
-            red: Double((value >> 16) & 0xff) / 255,
-            green: Double((value >> 8) & 0xff) / 255,
-            blue: Double(value & 0xff) / 255
-        )
+        Color(red: Double((value >> 16) & 0xff) / 255, green: Double((value >> 8) & 0xff) / 255, blue: Double(value & 0xff) / 255)
     }
+
+    internal static func chip(_ chip: Blocks.Chip) -> Color? { chip.fill.map { hex($0.rgb) } }
 
     internal static func hex(_ token: String) -> Color? {
         token.count == 7 && token.hasPrefix("#") ? UInt32(token.dropFirst(), radix: 16).map(hex) : nil
@@ -78,6 +74,9 @@ public struct Look: Sendable {
     public var still: Bool
     public var tiles: Tiles?
     public var family: String?
+    /// The look's name, as a web page's `data-look` names it: `terminal` (or its older name `console`) draws box headers, a blinking cursor, ASCII status glyphs and a face for an avatar.
+    public var name: String?
+    public var opaque = false
 
     public init(palette: Palette = .defaultDark, style: Style = .bundled, still: Bool = false, tiles: Tiles? = .default) {
         self.palette = palette
@@ -122,6 +121,11 @@ extension Palette {
         default: nil
         }
     }
+
+    internal func series(_ index: Int) -> Color {
+        let hexes = dark ? blocksSeriesDark : blocksSeriesLight
+        return Color.hex(hexes[((index % hexes.count) + hexes.count) % hexes.count]) ?? lead
+    }
 }
 
 internal enum Token {
@@ -131,5 +135,6 @@ internal enum Token {
     internal static let fs: CGFloat = 13
     internal static let meta: CGFloat = 12
     internal static let rule: CGFloat = 3
+    internal static let wash: Double = 0.16
     internal static let paper = Color.white
 }

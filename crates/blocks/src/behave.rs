@@ -30,9 +30,14 @@ fn checks(f: &Value) -> Vec<Check> {
 }
 
 fn acts(o: &serde_json::Map<String, Value>) -> Vec<&Value> {
+    let row_buttons = o
+        .get("buttons")
+        .filter(|_| crate::kind::Row::holds_acts(o, "buttons"))
+        .and_then(Value::as_array);
     let mut all: Vec<&Value> = ["actions", "swipe", "menu"]
         .iter()
         .filter_map(|k| o.get(*k)?.as_array())
+        .chain(row_buttons)
         .flatten()
         .chain(std::iter::once("button").chain(Word::ALL).filter_map(|k| o.get(k)))
         .collect();
@@ -76,6 +81,29 @@ pub fn start(screen: &Built) -> State {
     start_of(screen.value())
 }
 
+/// Each block with `fields` and an id, by its id, with what its own fields hold at the start as JSON, whatever another form on the screen holds under the same names.
+pub fn forms(screen: &Built) -> BTreeMap<String, Fields> {
+    let mut out = BTreeMap::new();
+    gather(screen.value(), &mut out);
+    out
+}
+
+fn gather(v: &Value, out: &mut BTreeMap<String, Fields>) {
+    match v {
+        Value::Object(o) => {
+            if let (Some(Value::String(id)), Some(Value::Array(_))) = (o.get("id"), o.get("fields")) {
+                let own = start_of(v)
+                    .into_iter()
+                    .map(|(k, l)| (k, serde_json::to_value(l).unwrap_or_default()));
+                out.insert(id.clone(), own.collect());
+            }
+            o.values().for_each(|x| gather(x, out));
+        }
+        Value::Array(a) => a.iter().for_each(|x| gather(x, out)),
+        _ => {}
+    }
+}
+
 fn start_of(v: &Value) -> State {
     let mut s: State = v
         .get("state")
@@ -105,6 +133,7 @@ fn seed(b: &Value, s: &mut State) {
         let tick = (kind == Some("tick")).then(|| if ticked { f.get("value").unwrap_or(&blank) } else { &off });
         let held = tick
             .or_else(|| f.get("value"))
+            .or_else(|| f.get("values"))
             .or_else(|| f.get("files"))
             .or(one.as_ref())
             .or(low);

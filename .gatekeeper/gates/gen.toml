@@ -6,6 +6,6 @@ run = """
 built=$(git ls-files | grep -E '^(swift/)?(debug|manifest\\.pif|workspace-state\\.json|\\.buildSystem_debug|\\.lock|CACHEDIR\\.TAG)$|(^|/)(out|DerivedData)/|\\.xcresult(/|$)' || true)
 if [ -n "$built" ]; then printf '%s\\n' "$built"; echo "build output is tracked"; exit 1; fi
 if [ "${GATEKEEPER_HOST:-}" != ci ]; then echo "gen: core/arch runs scripts/gen.sh on this host"; exit 0; fi
-sh scripts/gen.sh
+NEXTEST="{tool:cargo-nextest}" sh scripts/gen.sh
 if [ -n "$(git status --porcelain)" ]; then git status --short; git diff --stat; echo "a generated file differs from what scripts/gen.sh writes"; exit 1; fi
 """

@@ -1,11 +1,11 @@
 import type { Button } from "../../gen/types.ts";
-import { sends, urlOf } from "../act.ts";
+import { fire, sends, urlOf } from "../act.ts";
 import type { Ctx } from "../ctx.ts";
-import { btn, labelled } from "../dom.ts";
+import { btn, hinted } from "../dom.ts";
 
 export function button(b: Button, c: Ctx): HTMLElement {
-  const x = labelled(btn(b.label, b.style ?? "", urlOf(b.tap), sends(b.tap, b.action)));
+  const x = hinted(btn(b.label, b.style ?? "", urlOf(b.tap), sends(b.tap, b.action)), b.hint);
   x.dataset["id"] = b.id ?? "";
-  x.onclick = () => (b.tap ? c.tap(b.tap) : c.act({ action: b.action, block: b.id, values: b.values ?? {}, confirm: b.confirm }, x));
+  x.onclick = () => fire({ action: b.action, tap: b.tap, values: b.values, confirm: b.confirm, form: b.form }, x, c, b.id);
   return x;
 }

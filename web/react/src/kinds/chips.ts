@@ -1,8 +1,10 @@
 import { useContext } from "react";
-import type { Choice } from "../../../src/core/index.ts";
-import { Cx } from "../act.ts";
-import { btn, type V } from "../draw.ts";
+import { type Act, actionOf, type Choice, haptic } from "../../../src/core/index.ts";
+import { Cx, type Ctx } from "../act.ts";
+import { btn, out, sends, urlOf, type V } from "../draw.ts";
 import { h } from "../h.ts";
+import { svgIcon } from "../icon.ts";
+import { settled } from "../settled.ts";
 
 export function chips({ b, hooks }: V<Choice>) {
   const cx = useContext(Cx);
@@ -12,6 +14,22 @@ export function chips({ b, hooks }: V<Choice>) {
     const next = v === "all" ? [v] : sel.includes(v) ? sel.filter((x) => x !== v) : [...sel.filter((x) => x !== "all"), v];
     if (b.action) void cx.act({ action: b.action, block: b.id, values: { ...b.values, ...o.values, [b.name ?? "choice"]: b.multi ? next : v } });
   };
-  const chip = (o: Choice["options"][number]) => btn(o.label, sel.includes(o.value) ? "on as-tint" : "", undefined, b.action, { key: o.value, "aria-pressed": String(sel.includes(o.value)), onClick: () => pick(o) }, false, "as-chip-label");
-  return h("div", "chips", hooks, ...b.options.map(chip));
+  const chip = (o: Choice["options"][number]) => {
+    const cls = [sel.includes(o.value) ? "on as-tint" : "", o.tone ?? ""].join(" ").trim();
+    const x = btn(o.label, cls, undefined, b.action, { key: o.value, "aria-pressed": String(sel.includes(o.value)), onClick: () => pick(o) }, false, "as-chip-label");
+    return o.acts?.length ? h("span", "tab", { key: o.value }, x, ...o.acts.map((a, i) => act(a, i, b, cx))) : x;
+  };
+  return h("div", "chips", hooks, ...settled(b.settled, b.options.map(chip)));
+}
+
+const word = /^[\w-]+$/;
+
+function act(a: Act, i: number, b: Choice, cx: Ctx) {
+  const url = urlOf(a.tap);
+  const go = () => (a.tap ? (haptic(a.haptic), cx.tap(a.tap)) : void cx.act({ action: a.action ?? "", block: b.id, values: a.values ?? {}, confirm: a.confirm, haptic: a.haptic, form: a.form }));
+  const k = actionOf(a);
+  const face = svgIcon(a.icon) ?? h("span", "", null, a.icon && !word.test(a.icon) ? a.icon : a.label);
+  const own = { key: i, "aria-label": a.label, title: a.label, "data-action": sends(a.tap, a.action), "data-act": k || undefined };
+  if (url) return h("a", "btn ia", { ...own, ...out(url) }, face);
+  return h("button", "ia", { ...own, type: "button", disabled: (k !== undefined && cx.v.acts.has(k)) || undefined, onClick: go }, face);
 }

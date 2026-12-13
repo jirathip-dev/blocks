@@ -54,7 +54,8 @@ public struct Buttons: RawRepresentable, Hashable, Codable, Equatable, Sendable 
     public init(rawValue: String) { self.rawValue = rawValue }
     public static let plain = Self(rawValue: "plain")
     public static let filled = Self(rawValue: "filled")
-    public static let all: [Self] = [.plain, .filled]
+    public static let pill = Self(rawValue: "pill")
+    public static let all: [Self] = [.plain, .filled, .pill]
 }
 
 public struct Corners: RawRepresentable, Hashable, Codable, Equatable, Sendable {

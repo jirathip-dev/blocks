@@ -1,0 +1,10 @@
+{
+  "autosave": {
+    "action": "save-contact",
+    "state": "saved",
+    "version": "v7"
+  },
+  "fields": [],
+  "id": "contact",
+  "type": "form"
+}

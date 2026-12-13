@@ -10,16 +10,18 @@ public struct AppBlocks: Sendable {
     internal let views: [String: Draw]
     internal let figure: Draw?
     internal let poster: Draw?
+    internal let avatar: Draw?
     internal let unknown: Unknown
 
-    /// `figure` draws a lane's or a row's figure from its JSON; `poster` draws a card's poster in its header (`card` holds who posted).
+    /// `figure` draws a lane's or a row's figure, `poster` a card's poster (`card` holds who posted), `avatar` a message's avatar slot, each from its JSON.
     public init(
-        _ views: [String: Draw], figure: Draw? = nil, poster: Draw? = nil, unknown: Unknown = .fallback
+        _ views: [String: Draw], figure: Draw? = nil, poster: Draw? = nil, avatar: Draw? = nil,
+        unknown: Unknown = .fallback
     ) throws(AppBlocksError) {
         if let clash = views.keys.sorted().first(where: { Self.isCore($0) && !Self.stages.contains($0) }) {
             throw .clash(clash)
         }
-        (self.views, self.figure, self.poster, self.unknown) = (views, figure, poster, unknown)
+        (self.views, self.figure, self.poster, self.avatar, self.unknown) = (views, figure, poster, avatar, unknown)
     }
 
     /// Whether `type` is a core kind: the generated decoder takes it for one of its own.

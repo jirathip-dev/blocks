@@ -238,3 +238,20 @@ fn steps_with_bars_reads_as_a_section_of_rows_each_with_its_bar_and_a_stepper_st
     );
     assert_eq!(warned(serde_json::to_value(&stepper).unwrap()), Vec::<String>::new());
 }
+
+#[test]
+fn an_action_reads_null_values_as_empty_and_keeps_a_null_inside_them() {
+    let read = |v: Value| serde_json::from_value::<Action>(v).map(|a| a.values);
+    let empty = serde_json::Map::new();
+    assert_eq!(
+        read(json!({"screen": "s", "action": "a", "block": null, "values": null})).unwrap(),
+        empty
+    );
+    assert_eq!(read(json!({"screen": "s", "action": "a"})).unwrap(), empty);
+    assert_eq!(
+        read(json!({"screen": "s", "action": "a", "values": {}})).unwrap(),
+        empty
+    );
+    let kept = read(json!({"screen": "s", "action": "a", "values": {"note": null}})).unwrap();
+    assert_eq!(kept.get("note"), Some(&Value::Null));
+}

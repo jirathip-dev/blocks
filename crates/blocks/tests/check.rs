@@ -1,13 +1,11 @@
 use std::path::{Path, PathBuf};
 
-use blocks::Built;
+use blocks::{Built, Fault};
 use serde_json::{json, Value};
 
-#[path = "check/choice.rs"]
 mod choice;
-#[path = "check/gauge.rs"]
+mod extensions;
 mod gauge;
-#[path = "check/nav.rs"]
 mod nav;
 
 fn root() -> PathBuf {
@@ -86,6 +84,8 @@ fn faulty() -> Vec<(&'static str, Value, Vec<&'static str>)> {
                 {"type": "row", "id": "a", "title": "a", "tap": {"url": "javascript:alert(1)"}},
                 {"type": "row", "id": "b", "title": "b", "tap": {"open": " JaVa\tscript:x"}},
                 {"type": "row", "id": "c", "title": "c", "tap": {"url": "mailto:a@b.c"}},
+                {"type": "row", "id": "p", "title": "p", "tap": {"url": "tel:+66812345678"}},
+                {"type": "row", "id": "m", "title": "m", "tap": {"url": "sms:+66812345678"}},
                 {"type": "row", "id": "d", "title": "d", "tap": {"open": "/next?x=a:b"}},
                 {"type": "nav", "id": "n", "label": "n", "variant": "bar", "groups": [{"links": [{"label": "x", "href": "data:text/html,hi"}, {"label": "y", "href": "https://x.y"}]}]}
             ]}),
@@ -161,13 +161,38 @@ fn faulty() -> Vec<(&'static str, Value, Vec<&'static str>)> {
                     {"type": "section", "id": "b", "side": true, "blocks": []}
                 ]},
                 {"type": "section", "id": "c", "side": false, "blocks": []},
-                {"type": "sheet", "id": "d", "title": "D", "blocks": [{"type": "section", "id": "e", "side": true, "blocks": []}]}
+                {"type": "sheet", "id": "d", "title": "D", "blocks": [
+                    {"type": "section", "id": "e", "side": true, "blocks": []},
+                    {"type": "section", "id": "f", "blocks": [{"type": "section", "id": "g", "side": true, "blocks": []}]}
+                ]}
             ]}),
             vec![],
         ),
         (
             "side-focus",
             json!({"type": "screen", "id": "s", "focus": true, "blocks": [{"type": "section", "id": "a", "side": true, "blocks": []}]}),
+            vec![],
+        ),
+        (
+            "option-acts",
+            json!({"type": "screen", "id": "s", "blocks": [
+                {"type": "choice", "id": "t", "name": "tab", "action": "open", "options": [
+                    {"value": "a", "label": "A", "acts": [{"label": "Copy", "action": "copy"}, {"label": "Again", "action": "copy"}]},
+                    {"value": "b", "label": "B", "acts": [{"label": "Copy", "action": "copy"}, {"label": "Open", "action": "open"}]}
+                ]}
+            ]}),
+            vec![],
+        ),
+        (
+            "row-hits",
+            json!({"type": "screen", "id": "s", "blocks": [
+                {"type": "row", "id": "a", "title": "A", "subtitle": {"text": "🚗 drive way", "hits": [[2, 7], [8, 11]]}},
+                {"type": "row", "id": "b", "title": "B", "subtitle": {"text": 3, "hits": [[0, 1]]}},
+                {"type": "row", "id": "c", "title": "C", "subtitle": {"text": "ab", "hits": [[1, 1]]}},
+                {"type": "row", "id": "d", "title": "D", "subtitle": {"text": "🚗ab", "hits": [[1, 4]]}},
+                {"type": "row", "id": "e", "title": "E", "badge": {"text": "x", "hits": [[0, 1]]}},
+                {"type": "card", "id": "f", "title": "F", "subtitle": {"text": "x", "hits": [[0, 1]]}}
+            ]}),
             vec![],
         ),
         ("no-object", json!("screen"), vec![]),
@@ -255,7 +280,7 @@ fn a_search_aimed_at_no_list_or_table_is_an_aim_fault() {
 }
 
 #[test]
-fn side_counts_only_on_a_non_focus_screens_own_section() {
+fn side_counts_only_on_a_non_focus_screens_or_a_modals_own_section() {
     let sides = |name: &str| {
         let (_, screen, _) = faulty().into_iter().find(|(n, ..)| *n == name).unwrap();
         let faults = serde_json::to_value(Built::new(screen).check(&[])).unwrap();
@@ -264,4 +289,76 @@ fn side_counts_only_on_a_non_focus_screens_own_section() {
     };
     assert_eq!(sides("side"), 2);
     assert_eq!(sides("side-focus"), 1);
+}
+
+#[test]
+fn a_column_counts_only_in_a_columns_section_and_a_stretch_needs_an_id_and_a_width() {
+    let stretch = json!({"action": "resize", "name": "width"});
+    let lane = |id: Option<&str>, column: Value, stretches: bool| {
+        let mut s = json!({"type": "section", "header": "Lane", "column": column, "blocks": []});
+        if let Some(id) = id {
+            s["id"] = id.into();
+        }
+        if stretches {
+            s["stretch"] = stretch.clone();
+        }
+        s
+    };
+    let screen = |blocks: Vec<Value>| json!({"type": "screen", "id": "s", "blocks": [{"type": "section", "id": "board", "columns": true, "blocks": blocks}]});
+    let faults = |v: Value| serde_json::to_value(Built::new(v).check(&[])).unwrap();
+    let fine = screen(vec![
+        lane(Some("a"), json!({"width": 300}), false),
+        lane(Some("b"), json!({"fill": 2, "min": 240}), false),
+        lane(Some("c"), json!({"width": 500, "min": 280, "max": 900}), true),
+    ]);
+    assert_eq!(faults(fine), json!([]));
+    let stray = json!({"type": "screen", "id": "s", "blocks": [{"type": "section", "id": "board", "blocks": [lane(Some("a"), json!({"width": 300}), false)]}]});
+    let why = "column is set on a section that is not a columns section's own block";
+    assert_eq!(
+        faults(stray),
+        json!([{"fault": "shape", "kind": "section", "why": why}])
+    );
+    let bad = screen(vec![
+        lane(None, json!({"width": 500}), true),
+        lane(Some("b"), json!({"min": 280}), true),
+        lane(Some("c"), json!({"width": 500, "min": 900, "max": 280}), false),
+    ]);
+    assert_eq!(
+        faults(bad),
+        json!([
+            {"fault": "unnamed", "kind": "section"},
+            {"fault": "shape", "kind": "section", "why": "stretch is set on a section with no column width to start from"},
+            {"fault": "shape", "kind": "section", "why": "a column from 900 px up to 280 px"},
+        ])
+    );
+}
+
+#[test]
+fn a_message_with_one_emoji_twice_and_a_token_bar_with_one_id_twice_or_a_non_row_are_shape_faults() {
+    let faults = |b: Value| Built::new(json!({"type": "screen", "id": "s", "blocks": [b]})).check(&[]);
+    let shape = |kind: &str, why: &str| {
+        vec![Fault::Shape {
+            kind: kind.into(),
+            why: why.into(),
+        }]
+    };
+    let chip = |emoji: &str| json!({"emoji": emoji, "count": 1});
+    let message = |reactions: Value| json!({"type": "message", "id": "m", "role": "agent", "name": "Mira", "reactions": reactions});
+    assert_eq!(faults(message(json!([chip("👍"), chip("🎉")]))), vec![]);
+    assert_eq!(
+        faults(message(json!([chip("👍"), chip("👍")]))),
+        shape("message", "two reactions with the emoji 👍")
+    );
+    let token = |id: &str| json!({"id": id, "name": id});
+    let bar = |tokens: Value, rows: Value| json!({"type": "tokens", "id": "to", "label": "To:", "action": "to", "tokens": tokens, "rows": rows});
+    assert_eq!(faults(bar(json!([token("a"), token("b")]), json!([row("k")]))), vec![]);
+    assert_eq!(
+        faults(bar(json!([token("a"), token("a")]), json!([]))),
+        shape("tokens", "two tokens with the id a")
+    );
+    let text = json!({"type": "text", "id": "t", "markdown": "x"});
+    assert_eq!(
+        faults(bar(json!([]), json!([text]))),
+        shape("tokens", "a block other than a `row` in `rows`")
+    );
 }

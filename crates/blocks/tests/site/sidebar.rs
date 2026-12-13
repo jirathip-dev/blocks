@@ -36,7 +36,7 @@ fn the_phone_bar_holds_every_link_up_to_five_else_four_and_more() {
         assert_eq!(bar(&h), want, "{n}: {h}");
     }
     let more = side(9, 99);
-    assert!(more.contains("<a class=\"sdk sdm\" href=\"#sd-side\" aria-label=\"More\" title=\"More\" aria-controls=\"sd-side\" aria-haspopup=\"dialog\"><i class=\"sdi\" aria-hidden=\"true\">•••</i></a>"), "{more}");
+    assert!(more.contains("<a class=\"sdk sdm\" href=\"#sd-side\" aria-label=\"More\" title=\"More\" aria-controls=\"sd-side\" aria-haspopup=\"dialog\"><i class=\"sdi\" aria-hidden=\"true\">•••</i><span class=\"sdl\">More</span></a>"), "{more}");
     assert!(
         !more.contains("≡") && !more.contains("class=\"sdn\"") && !more.contains("×"),
         "{more}"
@@ -59,4 +59,69 @@ fn the_current_tab_is_marked_and_a_current_page_behind_more_fills_more() {
         h.contains("<a class=\"sdk sdm in\" href=\"#sd-side\" aria-label=\"More\""),
         "{h}"
     );
+}
+
+#[test]
+fn a_named_icon_writes_inline_line_svg_in_the_rail_bar_and_tab_and_an_unknown_name_its_text() {
+    let b = Built::new(
+        serde_json::json!({"type": "sidebar", "id": "side", "label": "main", "groups": [{"links": [
+            {"label": "Inbox", "href": "#inbox", "icon": "inbox", "current": true},
+            {"label": "Mail", "href": "#mail", "icon": "mailbox"}
+        ]}]}),
+    );
+    let h = site::fragment(&b, "/act");
+    let inbox = "<svg class=\"sdi b-ic\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><polyline points=\"2.25,9.5 5.25,9.5 6.25,11.25 9.75,11.25 10.75,9.5 13.75,9.5\"></polyline><polygon points=\"3.5,3.25 12.5,3.25 13.75,9.5 13.75,13.75 2.25,13.75 2.25,9.5\"></polygon></svg>";
+    assert_eq!(h.matches(inbox).count(), 2, "the rail and the tab: {h}");
+    assert_eq!(
+        h.matches("<i class=\"sdi\" aria-hidden=\"true\">mailbox</i>").count(),
+        2,
+        "{h}"
+    );
+    let bar = Built::new(
+        serde_json::json!({"type": "nav", "id": "n", "label": "site", "variant": "bar", "groups": [{"links": [
+            {"label": "Docs", "href": "/docs", "icon": "search"}
+        ]}]}),
+    );
+    let h = site::fragment(&bar, "/act");
+    assert!(h.contains("<a href=\"/docs\"><svg class=\"b-ic\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><circle cx=\"7\" cy=\"7\" r=\"4.25\"></circle><polyline points=\"10.25,10.25 13.75,13.75\"></polyline></svg>Docs</a>"), "{h}");
+}
+
+#[test]
+fn mic_phone_and_send_are_built_in_line_icons_not_their_words() {
+    let bar = Built::new(
+        serde_json::json!({"type": "nav", "id": "n", "label": "site", "variant": "bar", "groups": [{"links": [
+            {"label": "Dictate", "href": "#mic", "icon": "mic"},
+            {"label": "Call", "href": "#call", "icon": "phone"},
+            {"label": "Send", "href": "#send", "icon": "send"}
+        ]}]}),
+    );
+    let h = site::fragment(&bar, "/act");
+    assert_eq!(
+        h.matches("<svg class=\"b-ic\" viewBox=\"0 0 16 16\" aria-hidden=\"true\">")
+            .count(),
+        3,
+        "{h}"
+    );
+    assert!(h.contains("<a href=\"#send\"><svg class=\"b-ic\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><polyline points=\"8,13.75 8,2.5\"></polyline><polyline points=\"3.75,6.75 8,2.5 12.25,6.75\"></polyline></svg>Send</a>"), "{h}");
+    for word in [">mic<", ">phone<", ">send<"] {
+        assert!(!h.contains(word), "{word} drawn as text: {h}");
+    }
+}
+
+#[test]
+fn phone_labelled_marks_the_nav_so_the_tab_bar_shows_labels_and_tabs_or_none_mark_nothing() {
+    let nav = |phone: serde_json::Value| {
+        let mut b = serde_json::json!({"type": "nav", "id": "side", "label": "main", "groups": [{"links": [{"label": "Inbox", "href": "#inbox"}]}]});
+        if !phone.is_null() {
+            b["phone"] = phone;
+        }
+        site::fragment(&Built::new(b), "/act")
+    };
+    let h = nav("labelled".into());
+    assert!(h.contains("data-phone=\"labelled\""), "{h}");
+    assert!(h.contains("<ul class=\"sdtb\">"), "{h}");
+    for phone in [serde_json::Value::Null, "tabs".into()] {
+        let h = nav(phone);
+        assert!(!h.contains("data-phone"), "{h}");
+    }
 }

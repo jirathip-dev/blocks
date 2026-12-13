@@ -4,12 +4,15 @@ use serde_json::{Number, Value};
 
 use crate::expr::{eval, Expr, Lit};
 use crate::kind::sample::field;
-use crate::kind::{Block, Field, Fields, Keyboard, LineItem, PickerField, RowError, Submit, TextField};
+use crate::kind::{
+    Act, Autosave, Block, Confirm, Field, Fields, Image, Images, Keyboard, LineItem, LineKind, PickerField, RowError, RowTone,
+    Submit, TextField,
+};
 
 listed! { 22: Lines(Lines) = "lines" }
 
 kind! {
-    /// Repeating rows of fields with add and remove, running totals and a balance check.
+    /// Repeating rows of fields with add and remove, running totals and a balance check; `autosave` sends the rows once after the edits settle and shows their save state; `detail` fields fold out under a row behind its chevron, edited into its values.
     pub struct Lines {
         id: Option<String>,
         name: String,
@@ -28,6 +31,24 @@ kind! {
         empty: Option<String>,
         errors: Option<Vec<RowError>>,
         submit: Option<Submit>,
+        detail: Option<Vec<Field>>,
+        autosave: Option<Autosave>,
+    }
+}
+
+impl LineItem {
+    /// Whether the row is a note: text across the row, out of `calc`, `sum` and `balance`.
+    #[must_use]
+    pub fn is_note(&self) -> bool {
+        self.kind == Some(LineKind::Note)
+    }
+}
+
+impl RowError {
+    /// Whether the mark holds the submit back: every tone but `warn`.
+    #[must_use]
+    pub fn holds(&self) -> bool {
+        self.tone != Some(RowTone::Warn)
     }
 }
 
@@ -123,6 +144,7 @@ fn lines() -> Lines {
     let row = |id: &str, values: &[(&str, &str)]| LineItem {
         id: id.into(),
         values: values.iter().map(|(k, v)| ((*k).to_string(), (*v).into())).collect(),
+        ..LineItem::default()
     };
     let rows = vec![
         row(
@@ -152,6 +174,7 @@ fn lines() -> Lines {
         row: Some("l2".into()),
         name: Some("account".into()),
         message: "pick an account for line 2".into(),
+        ..RowError::default()
     };
     Lines::new("lines", columns, rows)
         .id("journal")
@@ -169,6 +192,82 @@ fn lines() -> Lines {
         })
 }
 
+fn act(label: &str, action: &str) -> Act {
+    Act {
+        label: label.into(),
+        action: Some(action.into()),
+        ..Act::default()
+    }
+}
+
+fn quote_items() -> Vec<LineItem> {
+    let values = |pairs: &[(&str, &str)]| pairs.iter().map(|(k, v)| ((*k).to_string(), (*v).into())).collect();
+    let to_note = Act {
+        confirm: Some(Confirm {
+            title: "Turn line 1 into a note?".into(),
+            message: Some("Its quantity and price are cleared.".into()),
+            ok: Some("Turn into note".into()),
+            ..Confirm::default()
+        }),
+        ..act("Turn into note", "to-note")
+    };
+    let photo = Image {
+        src: "media/sample.svg".into(),
+        alt: Some("the desk as fitted".into()),
+        ..Image::default()
+    };
+    let item = LineItem {
+        id: "q1".into(),
+        values: values(&[("item", "Oak desk"), ("qty", "2"), ("price", "380")]),
+        menu: Some(vec![act("Split line", "split"), to_note]),
+        blocks: Some(vec![Block::Images(Box::new(Images::new(vec![photo]).id("q1-photos")))]),
+        open: Some(true),
+        ..LineItem::default()
+    };
+    let split = LineItem {
+        id: "q1a".into(),
+        values: values(&[("item", "Fitting"), ("qty", "1"), ("price", "60")]),
+        parent: Some("q1".into()),
+        ..LineItem::default()
+    };
+    let note = LineItem {
+        id: "q2".into(),
+        values: values(&[("note", "Delivery within two weeks of the order.")]),
+        kind: Some(LineKind::Note),
+        menu: Some(vec![act("Turn into item", "to-item")]),
+        ..LineItem::default()
+    };
+    vec![item, split, note]
+}
+
+fn quote() -> Lines {
+    let num = |name: &str, label: &str| -> Field { TextField::new(name).label(label).keyboard(Keyboard::Number).into() };
+    let floor = |name: &str| RowError {
+        row: Some("q1".into()),
+        name: Some(name.into()),
+        tone: Some(RowTone::Warn),
+        ..RowError::default()
+    };
+    let amount = Expr::Mul(Box::new([Expr::Get("qty".into()), Expr::Get("price".into())]));
+    Lines::new(
+        "items",
+        vec![field("item", "Item"), num("qty", "Qty"), num("price", "Price"), field("amount", "Amount")],
+        quote_items(),
+    )
+    .id("quotation")
+    .label("quotation lines")
+    .calc(BTreeMap::from([("amount".to_string(), amount)]))
+    .sum(vec!["amount".to_string()])
+    .adds("add line")
+    .errors(vec![floor("price"), floor("amount")])
+    .detail(vec![field("spec", "Specification"), field("finish", "Finish")])
+    .autosave(Autosave {
+        action: "save-quote".into(),
+        version: Some("q3".into()),
+        ..Autosave::default()
+    })
+}
+
 pub(super) fn sample() -> Vec<Block> {
-    vec![Block::Lines(Box::new(lines()))]
+    vec![Block::Lines(Box::new(lines())), Block::Lines(Box::new(quote()))]
 }

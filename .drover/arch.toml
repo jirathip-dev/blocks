@@ -178,6 +178,12 @@ mods = ["crate::kind"]
 may_use = ["expr", "gesture"]
 
 [[layer]]
+name = "extensions"
+paths = ["crates/blocks/src/extensions.rs"]
+mods = ["crate::extensions"]
+may_use = ["kind"]
+
+[[layer]]
 name = "built"
 paths = ["crates/blocks/src/built.rs"]
 mods = ["crate::built"]
@@ -325,8 +331,8 @@ may_use = ["desktop-bidi", "desktop-look", "desktop-picture", "desktop-cx", "ges
 
 [[layer]]
 name = "desktop-stage"
-paths = ["crates/blocks-desktop/src/stage.rs", "crates/blocks-desktop/src/lib.rs"]
-mods = ["crate::stage", "blocks_desktop"]
+paths = ["crates/blocks-desktop/src/stage.rs", "crates/blocks-desktop/src/palette.rs", "crates/blocks-desktop/src/lib.rs"]
+mods = ["crate::stage", "crate::palette", "blocks_desktop"]
 may_use = ["desktop-bidi", "desktop-look", "desktop-picture", "desktop-cx", "expr", "behave", "tree"]
 
 [[layer]]

@@ -1,0 +1,30 @@
+about = "nightly 2000 random simulation seeds across Rust, TS (and Swift on macOS), plus 1440 stress checks"
+fix = "add the failing seed to SEEDS or fixtures/behave with the fix"
+budget_secs = 1800
+when = "nightly"
+leg = "web"
+setup = ["rust", "node"]
+paths = ["crates/blocks/**", "web/**", "swift/**", "fixtures/stress/**", "scripts/web-install.sh", ".gatekeeper/gates/sim.toml"]
+run = """
+set -e
+sh scripts/web-install.sh
+if [ "${GATEKEEPER_HOST:-}" = ci ]; then npx --prefix web playwright install --with-deps webkit; fi
+export BLOCKS_SIM_FROM=$(( $(date +%s) / 86400 * 2000 ))
+export BLOCKS_SIM_N=2000
+export BLOCKS_SIM_CORPUS="$PWD/target/sim-corpus.json"
+{tool:cargo-nextest} nextest run --release --locked -p blocks --test sim --run-ignored only
+node --no-warnings --test web/test/sim.test.ts
+if [ "$(uname)" = Darwin ]; then
+  export BLOCKS_STRICT=1
+  swift test --filter SimTests
+  swift build --product blocks-snap
+  snap="$(swift build --show-bin-path)/blocks-snap"
+fi
+for f in fixtures/stress/*-*.json; do
+  k=$(basename "$f" .json)
+  node --no-warnings web/shot/cli.ts --screen "$f" --size 1440x900 --check --out "shots/web/$k"
+  if [ "$(uname)" = Darwin ]; then
+    "$snap" --screen "$f" --size 1440x900 --check --out "shots/swift/$k"
+  fi
+done
+"""

@@ -13,7 +13,8 @@
   "actions": [
     {
       "label": "Start",
-      "action": "start"
+      "action": "start",
+      "haptic": "light"
     }
   ]
 }

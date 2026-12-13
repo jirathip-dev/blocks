@@ -1,4 +1,8 @@
 {
+  "avatars": [
+    "JK",
+    "AL"
+  ],
   "badge": {
     "text": {
       "label": "lapses in {rel}",
@@ -6,6 +10,28 @@
     },
     "tone": "warn"
   },
+  "badges": [
+    {
+      "text": "Quoted",
+      "tone": "info"
+    },
+    {
+      "mono": true,
+      "text": "CR-2611-09"
+    },
+    {
+      "glyph": "✓",
+      "text": "SC",
+      "tone": "ok"
+    },
+    {
+      "color": "#d73a4a",
+      "tap": {
+        "action": "filter-label"
+      },
+      "text": "bug"
+    }
+  ],
   "blocks": [
     {
       "badge": {
@@ -36,6 +62,7 @@
       }
     }
   ],
+  "dot": "info",
   "id": "card",
   "kind": "ask",
   "meta": {

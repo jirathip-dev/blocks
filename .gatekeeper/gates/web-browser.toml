@@ -1,0 +1,13 @@
+about = "full WebKit browser sweep over all fixtures/blocks at 390 and 1440, fixtures/stress, guard render/css probes, and all WebKit web tests"
+fix = "fix the browser test or layout fault the WebKit run names; rerun just gen when a generated tree is behind"
+budget_secs = 600
+when = "nightly"
+leg = "web"
+setup = ["node"]
+paths = ["web/**", "fixtures/**", "scripts/web-install.sh", "scripts/web-test.mjs", ".gatekeeper/gates/web-browser.toml"]
+run = """
+set -e
+sh scripts/web-install.sh
+if [ "${GATEKEEPER_HOST:-}" = ci ]; then npx --prefix web playwright install --with-deps webkit; fi
+node --no-warnings scripts/web-test.mjs browser
+"""

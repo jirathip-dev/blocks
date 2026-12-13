@@ -5,6 +5,8 @@ import { Cx } from "../act.ts";
 import { kids } from "../block.ts";
 import type { V } from "../draw.ts";
 import { h } from "../h.ts";
+import { svgIcon } from "../icon.ts";
+import { asDrawer } from "../menu.ts";
 
 const shelf = (): Storage | null => {
   try {
@@ -29,6 +31,8 @@ const badge = (b: NavBadge | null | undefined) => {
 
 const icon = (l: NavLink | NavItem) => {
   if (l.image) return h("img", "sdi", { src: l.image, alt: "", "aria-hidden": "true" });
+  const line = svgIcon(l.icon, "sdi");
+  if (line) return line;
   const [g, initials] = sideIcon(l);
   return h("i", initials ? "sdi av" : "sdi", { "aria-hidden": "true" }, g);
 };
@@ -92,16 +96,17 @@ export function sidebar({ b, hooks }: V<Nav>) {
         ]
       : [],
   );
+  const phone = b.phone === "drawer";
   const foot = b.footer?.length ? h("div", "sdf", null, h("ul", "", null, ...b.footer.map((l) => h("li", "", null, link(l, false))))) : null;
   return h(
     "div",
     "sd",
-    { ...hooks, ref },
-    h("ul", "sdtb", null, ...tabs.map((l) => h("li", "", null, tab(l))), more ? h("li", "", null, opener(here ? "sdk sdm in" : "sdk sdm", "More", h("i", "sdi", { "aria-hidden": "true" }, "•••"))) : null),
+    { ...hooks, ref, "data-phone": b.phone === "tabs" ? undefined : (b.phone ?? undefined) },
+    phone ? null : h("ul", "sdtb", null, ...tabs.map((l) => h("li", "", null, tab(l))), more ? h("li", "", null, opener(here ? "sdk sdm in" : "sdk sdm", "More", h("i", "sdi", { "aria-hidden": "true" }, "•••"), h("span", "sdl", null, "More"))) : null),
     h(
       "div",
       "sdp",
-      { id },
+      { id, ...asDrawer(phone) },
       h("div", "sdh", null, b.brand ? link(b.brand, false, "sdk sdb") : null, button("sdpin", "pin sidebar", "pin", "unpin")),
       h("div", "sdg", null, ...(groups.length ? groups : [h("p", "empty", null, b.empty ?? "No pages yet")])),
       foot,

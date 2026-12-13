@@ -8,3 +8,12 @@ button.bad,button.destructive,a.btn.bad{color:var(--r)}
 button[aria-busy=true]>span::after,.tbmw::after{content:" ↻";display:inline-block;animation:s calc(1s * var(--motion,1)) linear infinite}
 input,select{font:inherit;font-size:var(--fs-input);color:var(--fg);background:var(--card);border:1px solid var(--edge);border-radius:var(--radius);padding:var(--s1) var(--s2);min-width:0}
 input[type=checkbox]{width:var(--s4);height:var(--s4);accent-color:var(--l)}
+@media (max-width:599px){button,a.btn{height:auto;min-width:44px;min-height:44px}button:not(.pick)::after,a.btn:not(.pick)::after{inset:0;padding-right:0}input:not([type=checkbox]):not([type=radio]):not([type=file]),select{min-height:44px;box-sizing:border-box}}
+:root{--hover:10%}
+:is(button,a.btn,select,[role=button],summary,.row.tap,a.row):not(:disabled){cursor:pointer}
+button:disabled{cursor:not-allowed}
+@media (hover:hover){:where(button:not(:disabled,.on),a.btn):hover{background:color-mix(in oklab,var(--l) var(--hover),transparent)}:where(.row.tap,a.row,.fold):hover{background:color-mix(in oklab,var(--fg) var(--hover),transparent)}:where(input,select):not(:disabled):hover{border-color:var(--mute)}}
+:is(button,a.btn,a.row,.row.tap,[role=button],summary,input,select):focus-visible{outline:var(--ring) solid var(--l);outline-offset:var(--ring)}
+:is(button,a.btn,a.row,.row.tap,[role=button],summary):focus:not(:focus-visible){outline:0}
+.b-hint{position:absolute;inset-block-end:calc(100% + var(--s1));inset-inline-start:0;z-index:3;display:none;width:max-content;max-width:calc(6 * var(--hit));padding:var(--s1) var(--s2);border-radius:var(--radius);background:var(--fg);color:var(--bg);font-size:var(--fs-meta);line-height:1.35;white-space:normal;text-align:start;text-transform:none;pointer-events:none}
+:is(button,a.btn):is(:hover,:focus-visible,:active)>.b-hint{display:block}

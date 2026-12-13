@@ -1,0 +1,63 @@
+{
+  "kind": "screen",
+  "id": "fields-date-range",
+  "variant": null,
+  "drawn": "native",
+  "role": "group",
+  "name": "fields-date-range",
+  "children": [
+    {
+      "kind": "form",
+      "id": "date-range",
+      "variant": null,
+      "drawn": "native",
+      "role": "form",
+      "name": "date-range",
+      "fields": [
+        {
+          "name": "off-empty",
+          "type": "date",
+          "drawn": "native",
+          "role": "button",
+          "label": "Days off"
+        },
+        {
+          "name": "off",
+          "type": "date",
+          "drawn": "native",
+          "role": "button",
+          "label": "Days off"
+        },
+        {
+          "name": "off-error",
+          "type": "date",
+          "drawn": "native",
+          "role": "button",
+          "label": "Days off"
+        },
+        {
+          "name": "off-was",
+          "type": "date",
+          "drawn": "native",
+          "role": "button",
+          "label": "Days off"
+        },
+        {
+          "name": "off-doc",
+          "type": "date",
+          "drawn": "native",
+          "role": "button",
+          "label": "Days off"
+        },
+        {
+          "name": "off-label",
+          "type": "date",
+          "drawn": "native",
+          "role": "button",
+          "label": "A label long enough to wrap onto a second line on a phone held upright"
+        }
+      ],
+      "children": []
+    }
+  ]
+}

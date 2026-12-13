@@ -25,6 +25,7 @@ fn page(critical: &str, live: bool) -> String {
             description: "d",
             canonical: "/",
             image: None,
+            icon: None,
             lang: "en",
         },
         look: &look,

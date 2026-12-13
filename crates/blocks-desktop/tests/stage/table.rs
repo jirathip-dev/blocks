@@ -29,6 +29,7 @@ fn export_sends_the_format_shown_columns_sort_filter_and_ticked_rows() {
         "columns": ["inv", "client", "status", "due", "late", "amount"],
         "sort": {"by": "due", "dir": "asc"},
         "q": "",
+        "facets": {},
         "rows": ["INV-0133"]
     });
     assert_eq!(sent(&events), [("invoices".into(), "export".into(), want)]);
@@ -77,4 +78,250 @@ fn a_check_cells_tick_box_sends_the_opposite_tick_as_a_cell_edit() {
     let events = r.press("Rigger ×1, Medical check");
     let cell = json!({"cell": {"row": "med", "column": "rigger", "value": false}});
     assert_eq!(sent(&events), [("requirements".into(), "set-need".into(), cell)]);
+}
+
+#[test]
+fn a_pick_cell_draws_its_options_label_and_a_picked_option_sends_its_value_as_a_cell_edit() {
+    let mut drawn = fixture("table-lines.json");
+    drawn.as_object_mut().unwrap().remove("edit");
+    let r = run(drawn);
+    for label in ["piece", "metre", "US dollar", "Thai baht", "Euro"] {
+        r.node(label);
+    }
+    let mut r = run(fixture("table-lines.json"));
+    assert_eq!(
+        sent(&r.press("Currency, Gate valve 3in")),
+        Vec::<(String, String, Value)>::new()
+    );
+    let events = r.press(" Euro");
+    let cell = json!({"cell": {"row": "valve", "column": "ccy", "value": "EUR"}});
+    assert_eq!(sent(&events), [("lines".into(), "set-line".into(), cell)]);
+}
+
+fn budget() -> crate::support::run::Run {
+    let wide = egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(1440.0, 900.0));
+    crate::support::run::sized(fixture("table-budget.json"), Some(wide))
+}
+
+#[test]
+fn header_bands_name_their_quarters() {
+    let r = budget();
+    assert!(["Q1", "Q2", "Q3", "Q4"].iter().all(|q| r.has(q)));
+}
+
+#[test]
+fn a_facet_keeps_the_rows_with_a_ticked_value_and_the_filter_narrows_them_further() {
+    let mut r = budget();
+    r.press("department");
+    r.press("Department Engineering");
+    assert!(r.has("Cloud hosting") && r.has("Laptops") && !r.has("Office rent"));
+    assert!(r.has("2 of 6 rows"));
+    r.press("Filter Budget 2027");
+    r.pass(vec![egui::Event::Text("lap".into())]);
+    r.pass(vec![]);
+    assert!(r.has("Laptops") && !r.has("Cloud hosting"));
+}
+
+#[test]
+fn at_1440_a_pinned_column_stays_put_while_the_middle_scrolls_sideways() {
+    let mut v = fixture("table-budget.json");
+    for c in v["columns"]
+        .as_array_mut()
+        .unwrap()
+        .iter_mut()
+        .filter(|c| c.get("pin").is_none())
+    {
+        c["label"] = json!(format!("{} spent against plan", c["label"].as_str().unwrap()));
+    }
+    let wide = egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(1440.0, 900.0));
+    let mut r = crate::support::run::sized(v, Some(wide));
+    let x = |r: &crate::support::run::Run, name: &str| r.node(name).bounds().unwrap().x0;
+    let (line, jan, year) = (x(&r, "Office rent"), x(&r, "85,000.00"), x(&r, "1,020,066.00"));
+    scroll_x(&mut r, egui::pos2(720.0, 200.0), -400.0);
+    assert!((x(&r, "Office rent") - line).abs() < 0.5);
+    assert!((x(&r, "1,020,066.00") - year).abs() < 0.5);
+    assert!(
+        jan - x(&r, "85,000.00") > 100.0,
+        "Jan moved {}",
+        jan - x(&r, "85,000.00")
+    );
+    assert!(year > 1200.0, "the year column sits at the right edge: {year}");
+}
+
+#[test]
+fn a_column_layout_set_before_a_remount_comes_back_after_it() {
+    let mut r = budget();
+    r.press("columns");
+    r.press("Show Department");
+    r.press("Move Status earlier");
+    r.press("columns · 1 hidden");
+    assert!(!r.has("Department"));
+    let moved =
+        json!({"type": "section", "id": "elsewhere", "header": "Elsewhere", "blocks": [fixture("table-budget.json")]});
+    r.stage.set(Some(&serde_json::from_value(moved).unwrap()));
+    r.pass(vec![]);
+    r.pass(vec![]);
+    assert!(r.has("Status") && !r.has("Department"));
+    let x = |name: &str| r.node(name).bounds().unwrap().x0;
+    assert!(x("Status") < x("85,000.00"));
+}
+
+fn painted(v: Value) -> Vec<egui::Shape> {
+    fn flat(s: egui::Shape, all: &mut Vec<egui::Shape>) {
+        match s {
+            egui::Shape::Vec(v) => v.into_iter().for_each(|s| flat(s, all)),
+            s => all.push(s),
+        }
+    }
+    let ctx = egui::Context::default();
+    let mut stage = blocks_desktop::Stage::default();
+    stage.set(Some(&serde_json::from_value(v).unwrap()));
+    let mut all = vec![];
+    for _ in 0..2 {
+        let mut out = ctx.run_ui(egui::RawInput::default(), |ui| {
+            stage.show(ui, &blocks_desktop::Kit::default(), 0.0);
+        });
+        out.textures_delta.clear();
+        all.clear();
+        out.shapes.into_iter().for_each(|c| flat(c.shape, &mut all));
+    }
+    all
+}
+
+fn text<'a>(shapes: &'a [egui::Shape], said: &str) -> &'a egui::epaint::TextShape {
+    shapes
+        .iter()
+        .find_map(|s| match s {
+            egui::Shape::Text(t) if t.galley.text() == said => Some(t),
+            _ => None,
+        })
+        .unwrap_or_else(|| {
+            let all: Vec<_> = shapes
+                .iter()
+                .filter_map(|s| match s {
+                    egui::Shape::Text(t) => Some(t.galley.text()),
+                    _ => None,
+                })
+                .collect();
+            panic!("no text {said} in {all:?}")
+        })
+}
+
+fn fills(shapes: &[egui::Shape], y: f32) -> Vec<(egui::Rect, egui::Color32)> {
+    shapes
+        .iter()
+        .filter_map(|s| match s {
+            egui::Shape::Rect(r) if r.fill.a() > 0 && r.rect.y_range().contains(y) => Some((r.rect, r.fill)),
+            _ => None,
+        })
+        .collect()
+}
+
+#[test]
+fn a_folded_group_hides_its_items_and_its_toggle_sends_fold_with_the_row_and_the_flipped_state() {
+    let mut r = run(fixture("table-grid.json"));
+    assert!(r.has("Steel pipe 2in, sch 40"));
+    assert!(!r.has("Gate valve 3in") && !r.has("Ball valve 2in"));
+    assert!(r.has("Valves  2"));
+    assert_eq!(r.node("Collapse Pipework").is_expanded(), Some(true));
+    assert_eq!(r.node("Expand Valves").is_expanded(), Some(false));
+    assert!(!r.has("Expand Labour") && !r.has("Collapse Labour"));
+    let events = r.press("Expand Valves");
+    let want = json!({"row": "g-valve", "open": true});
+    assert_eq!(sent(&events), [("grid".into(), "fold".into(), want)]);
+    let events = r.press("Collapse Pipework");
+    let want = json!({"row": "g-pipe", "open": false});
+    assert_eq!(sent(&events), [("grid".into(), "fold".into(), want)]);
+}
+
+#[test]
+fn a_group_rows_own_cell_replaces_its_subtotal_and_an_editable_one_sends_the_groups_cell_edit() {
+    let mut grid = fixture("table-grid.json");
+    let shapes = painted(grid.clone());
+    let said: Vec<String> = shapes
+        .iter()
+        .filter_map(|s| match s {
+            egui::Shape::Text(t) => Some(t.galley.text().to_owned()),
+            _ => None,
+        })
+        .collect();
+    assert!(said.iter().any(|s| s.contains("26,500")), "{said:?}");
+    assert!(!said.iter().any(|s| s.contains("24,100")), "{said:?}");
+    grid["rows"][0]["cells"].as_object_mut().unwrap().remove("final");
+    let said = painted(grid);
+    assert!(said
+        .iter()
+        .any(|s| matches!(s, egui::Shape::Text(t) if t.galley.text().contains("24,100"))));
+    let mut r = run(fixture("table-grid.json"));
+    r.press("20");
+    let all = key(egui::Key::A, egui::Modifiers::COMMAND);
+    r.pass(vec![all, egui::Event::Text("21".into())]);
+    let events = r.pass(vec![key(egui::Key::Enter, egui::Modifiers::NONE)]);
+    let cell = json!({"cell": {"row": "g-pipe", "column": "margin", "value": 21}});
+    assert_eq!(sent(&events), [("grid".into(), "set-cell".into(), cell)]);
+}
+
+#[test]
+fn an_estimated_cell_is_italic_in_another_ink_and_a_toned_row_is_tinted_with_a_leading_bar() {
+    let shapes = painted(fixture("table-costs.json"));
+    let guess = text(&shapes, "402,000.00");
+    let plain = text(&shapes, "98,500.00");
+    let (g, p) = (
+        &guess.galley.job.sections[0].format,
+        &plain.galley.job.sections[0].format,
+    );
+    assert!(g.italics && !p.italics);
+    assert_ne!(g.color, p.color);
+    let toned = fills(&shapes, text(&shapes, "200 · Structure").pos.y + 2.0);
+    let plain = fills(&shapes, text(&shapes, "100 · Site prep").pos.y + 2.0);
+    let wash = toned
+        .iter()
+        .any(|(r, c)| r.width() > 200.0 && r.width() < 1000.0 && plain.iter().all(|(_, p)| p != c));
+    let edge = toned.iter().any(|(r, c)| r.width() < 6.0 && c != &p.color);
+    assert!(wash && edge, "{toned:?} {plain:?}");
+    assert!(plain.iter().all(|(r, _)| r.width() >= 6.0), "{plain:?}");
+}
+
+#[test]
+fn hide_drops_the_row_count_and_the_columns_menu_from_the_bar() {
+    let mut costs = fixture("table-costs.json");
+    let r = run(costs.clone());
+    assert!(!r.has("4 rows") && !r.has("columns"));
+    assert!(r.has("Cost by code"));
+    costs.as_object_mut().unwrap().remove("hide");
+    let r = run(costs);
+    assert!(r.has("4 rows") && r.has("columns"));
+}
+
+fn scroll_x(r: &mut crate::support::run::Run, over: egui::Pos2, dx: f32) {
+    let wheel = egui::Event::MouseWheel {
+        unit: egui::MouseWheelUnit::Point,
+        delta: egui::vec2(dx, 0.0),
+        phase: egui::TouchPhase::Move,
+        source: egui::MouseWheelSource::Unknown,
+        modifiers: egui::Modifiers::NONE,
+    };
+    r.pass(vec![egui::Event::PointerMoved(over), wheel]);
+    for _ in 0..30 {
+        r.pass(vec![egui::Event::PointerMoved(over)]);
+    }
+}
+
+#[test]
+fn at_390_a_phone_grid_table_pins_its_first_column_while_the_rest_scrolls_sideways() {
+    let phone = egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(390.0, 844.0));
+    let mut r = crate::support::run::sized(fixture("table-matrix.json"), Some(phone));
+    assert!(r.has("~26.65"));
+    let x = |r: &crate::support::run::Run, name: &str| r.node(name).bounds().unwrap().x0;
+    let (wb, f90) = (x(&r, "24"), x(&r, "26.8"));
+    let over = egui::pos2(260.0, 100.0);
+    scroll_x(&mut r, over, -200.0);
+    assert!((x(&r, "24") - wb).abs() < 0.5, "first column moved");
+    assert!(f90 - x(&r, "26.8") > 20.0, "body moved {}", f90 - x(&r, "26.8"));
+    let mut plain = fixture("table-matrix.json");
+    plain.as_object_mut().unwrap().remove("phone");
+    let mut p = crate::support::run::sized(plain, Some(phone));
+    let wb2 = x(&p, "24");
+    scroll_x(&mut p, over, -200.0);
+    assert!(wb2 - x(&p, "24") > 20.0, "unpinned first column stayed put");
 }

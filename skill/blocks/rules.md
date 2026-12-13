@@ -1,6 +1,6 @@
 # The guard's rules
 
-Guard version 14. A new error fails `blocks check`; a warning never fails.
+Guard version 15. A new error fails `blocks check`; a warning never fails.
 
 | rule | severity | since | fires on | fix |
 |---|---|---|---|---|
@@ -24,7 +24,7 @@ Guard version 14. A new error fails `blocks check`; a warning never fails.
 | `lint/depth` | error | 1 | blocks nested deeper than 6 | Flatten it: open the inner part as a sheet or a screen of its own with `tap.open`. |
 | `lint/destructive-unconfirmed` | error | 1 | a destructive button or act sends an action with no confirm | Add a `confirm` whose title names what is lost. |
 | `render/dropped` | warn | 2 | an island sent an event its `events` does not name | Name the event in the island's `events`, or stop sending it. |
-| `lint/empty-state` | error | 1 | a list with no rows, a section with no blocks or a message with no blocks and no files, and no visible text, prose, hero or card beside it | Add a `text` beside it that says what will appear here. |
+| `lint/empty-state` | error | 1 | a list with no rows and no `empty` text, a section with no blocks or a message with no blocks, no files and no activity that is no system divider, and no visible text, prose, hero or card beside it | Add a `text` beside it, or give a list its `empty` text, that says what will appear here. |
 | `explore/error-screen` | error | 1 | an answer is an error, its ops do not apply, or the screen they give has a fault | Answer with ops that apply to the screen as it is; `Built::check` the result. |
 | `lint/fault` | error | 1 | Built::check returns a fault | Build the block with its typed constructor; `Built::check` must return nothing. |
 | `css/fixed-width` | error | 2 | a `width` or `min-width` over 390 px | Use `max-width`, or a width in `%`. |
@@ -33,15 +33,16 @@ Guard version 14. A new error fails `blocks check`; a warning never fails.
 | `lint/glance-heavy` | warn | 5 | a glance whose JSON is over 3,000 bytes | Send fewer rows or shorter lines: a Live Activity's state is at most 4 KB, and a form draws two rows. |
 | `guard/handlers-unlisted` | warn | 7 | no `handlers` declared: `lint/dead-control` does not check that an action names a handler | List the actions the host handles in `.blocks/guard.json`'s `handlers`; a name ending in `*` is a prefix. |
 | `guard/hatch-grew` | error | 12 | an escape hatch new since base with no reason in the baseline | Draw it with core kinds, or run `blocks check --tighten` and give its `hatches` entry in the baseline a `reason`. |
+| `lint/icon-unknown` | warn | 15 | a nav link's `icon` written as a name the built-in line icons lack, drawn as its text instead | Write a built-in icon name, as the finding lists, or a one-character glyph. |
 | `lint/island-unsized` | warn | 1 | an island with no size | Reserve its box with `size`, so the page does not jump when it loads. |
 | `lint/label-empty` | error | 1 | a blank button, act, chip, option or field label, row title, or message, tool or attachment name | Give it a label of one to three words. |
-| `lint/label-long` | error | 1 | a button, act or chip label, or a message's or tool's name, over 30 characters, or a badge over 20 | Shorten it to a verb and its object; move the rest to a `confirm` or a `text` block. |
+| `lint/label-long` | error | 1 | a button, act or chip label, or a message's or tool's name, over 30 characters, a system message's divider label over 80, or a badge over 20 | Shorten it to a verb and its object; move the rest to a `confirm` or a `text` block. |
 | `lint/label-twice` | error | 1 | two buttons or acts in one group with one label and different actions | Rename one so that each says what it does. |
 | `lint/level-blocks` | warn | 1 | more than 12 blocks in one level, rows not counted | Group them into sections, or split the screen. |
 | `lint/menu-nested` | error | 9 | a menu entry with a menu of its own | List its entries in the one menu, or open a sheet with `tap.sheet`. |
 | `css/motion` | error | 2 | a transition or keyframe of anything but `transform` and `opacity` | Animate `transform` or `opacity` only. |
 | `lint/nav-depth` | error | 8 | a 3rd navigation level: a `nav` or `sidebar` in the panel beside another, itself beside a third | Keep 2 navigation levels: drop the middle bar, or open the inner part as a screen of its own with `tap.open`. |
-| `lint/nesting` | error | 8 | a card or section inside a card or section, or a wrapper with no effect: a card or section below the root with one child and no field but its `type`, `id` and `blocks` | Keep the screen to screen, section, row: lift the inner card or section to the screen's level, and put the wrapper's one child in its place. |
+| `lint/nesting` | error | 8 | a card or section inside a card or section, but a lane of a `columns` or `move` section and a card row of such a lane's list, or a wrapper with no effect: a card or section below the root with one child and no field but its `type`, `id` and `blocks` | Keep the screen to screen, section, row: lift the inner card or section to the screen's level, and put the wrapper's one child in its place. |
 | `render/no-name` | error | 2 | an actionable element or image with no accessible name | Give it a label, or an `alt` for an image. |
 | `render/no-size` | error | 2 | a drawn block has no width or no height | Give the block content, or hide it with `show`. |
 | `lint/old-kind` | warn | 14 | a block under a kind's older name, read and drawn until the version that retires it | Write the kind that took it, as the finding names. |
@@ -1627,6 +1628,101 @@ Correct:
 }
 ```
 
+### `lint/icon-unknown`
+
+Incorrect:
+
+```json
+{
+  "blocks": [
+    {
+      "groups": [
+        {
+          "links": [
+            {
+              "current": true,
+              "href": "#inbox",
+              "icon": "mailbox",
+              "label": "Inbox"
+            },
+            {
+              "href": "#settings",
+              "icon": "gear",
+              "label": "Settings"
+            }
+          ]
+        }
+      ],
+      "id": "side",
+      "label": "main",
+      "type": "nav"
+    },
+    {
+      "id": "empty",
+      "markdown": "Nothing new.",
+      "type": "text"
+    }
+  ],
+  "id": "s",
+  "title": "Inbox",
+  "type": "screen"
+}
+```
+
+Correct:
+
+```json
+{
+  "blocks": [
+    {
+      "groups": [
+        {
+          "links": [
+            {
+              "current": true,
+              "href": "#inbox",
+              "icon": "inbox",
+              "label": "Inbox"
+            },
+            {
+              "href": "#settings",
+              "icon": "gear",
+              "label": "Settings"
+            },
+            {
+              "href": "#dictate",
+              "icon": "mic",
+              "label": "Dictate"
+            },
+            {
+              "href": "#call",
+              "icon": "phone",
+              "label": "Call"
+            },
+            {
+              "href": "#send",
+              "icon": "send",
+              "label": "Send"
+            }
+          ]
+        }
+      ],
+      "id": "side",
+      "label": "main",
+      "type": "nav"
+    },
+    {
+      "id": "empty",
+      "markdown": "Nothing new.",
+      "type": "text"
+    }
+  ],
+  "id": "s",
+  "title": "Inbox",
+  "type": "screen"
+}
+```
+
 ### `lint/island-unsized`
 
 Incorrect:
@@ -3086,6 +3182,9 @@ Incorrect:
   "title": "Bad",
   "type": "screen"
 }
+```
+```css
+.b-button{min-width:0;min-height:0;height:28px}
 ```
 
 Correct:

@@ -1,0 +1,18 @@
+{
+  "format": 1,
+  "brand": "acme",
+  "label": "Acme app",
+  "style": {
+    "buttons": "filled",
+    "page": "plain",
+    "figures": "tabular",
+    "labels": {
+      "button": {
+        "case": "as-is"
+      },
+      "title": {
+        "case": "as-is"
+      }
+    }
+  }
+}

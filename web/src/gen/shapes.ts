@@ -14,6 +14,7 @@ export const kinds: Record<string, string> = {
   "diagram": "Diagram",
   "diff": "Diff",
   "editor": "Editor",
+  "face": "Face",
   "form": "Form",
   "gauge": "Gauge",
   "glance": "Glance",
@@ -22,6 +23,7 @@ export const kinds: Record<string, string> = {
   "images": "Images",
   "import": "Import",
   "island": "Island",
+  "keyrow": "Keyrow",
   "lines": "Lines",
   "list": "List",
   "media": "Media",
@@ -46,6 +48,7 @@ export const kinds: Record<string, string> = {
   "text": "Text",
   "timeline": "Timeline",
   "toast": "Toast",
+  "tokens": "Tokens",
   "tool": "Tool",
   "web": "Web"
 };
@@ -108,6 +111,22 @@ export const defs: Record<string, Shape> = {
           }
         ]
       },
+      "form": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "haptic": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Haptic"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "icon": {
         "type": [
           "string",
@@ -156,6 +175,27 @@ export const defs: Record<string, Shape> = {
     },
     "required": [
       "label"
+    ],
+    "type": "object"
+  },
+  "Activity": {
+    "properties": {
+      "phrase": {
+        "type": "string"
+      },
+      "shimmer": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "since": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "phrase",
+      "since"
     ],
     "type": "object"
   },
@@ -239,7 +279,10 @@ export const defs: Record<string, Shape> = {
             "plot",
             "glance",
             "gauge",
-            "terminal"
+            "terminal",
+            "face",
+            "keyrow",
+            "tokens"
           ]
         },
         "type": "string"
@@ -268,6 +311,40 @@ export const defs: Record<string, Shape> = {
     "required": [
       "name",
       "tap"
+    ],
+    "type": "object"
+  },
+  "Autosave": {
+    "properties": {
+      "action": {
+        "type": "string"
+      },
+      "state": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/SaveState"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "version": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "wait": {
+        "minimum": 0,
+        "type": [
+          "integer",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "action"
     ],
     "type": "object"
   },
@@ -354,6 +431,50 @@ export const defs: Record<string, Shape> = {
     "required": [
       "label",
       "value"
+    ],
+    "type": "object"
+  },
+  "BarSeries": {
+    "anyOf": [
+      {
+        "$ref": "#/$defs/SeriesColour"
+      },
+      {
+        "items": {
+          "$ref": "#/$defs/SeriesColour"
+        },
+        "type": "array"
+      }
+    ]
+  },
+  "BarToken": {
+    "properties": {
+      "avatar": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "color": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/SeriesColour"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "id": {
+        "type": "string"
+      },
+      "name": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "id",
+      "name"
     ],
     "type": "object"
   },
@@ -945,6 +1066,45 @@ export const defs: Record<string, Shape> = {
         "type": "object"
       },
       {
+        "$ref": "#/$defs/Face",
+        "properties": {
+          "type": {
+            "const": "face",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type"
+        ],
+        "type": "object"
+      },
+      {
+        "$ref": "#/$defs/Keyrow",
+        "properties": {
+          "type": {
+            "const": "keyrow",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type"
+        ],
+        "type": "object"
+      },
+      {
+        "$ref": "#/$defs/Tokens",
+        "properties": {
+          "type": {
+            "const": "tokens",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type"
+        ],
+        "type": "object"
+      },
+      {
         "$ref": "#/$defs/AppBlock"
       }
     ]
@@ -1077,6 +1237,18 @@ export const defs: Record<string, Shape> = {
           }
         ]
       },
+      "form": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "hint": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
       "id": {
         "type": [
           "string",
@@ -1147,6 +1319,15 @@ export const defs: Record<string, Shape> = {
   "Card": {
     "additionalProperties": true,
     "properties": {
+      "avatars": {
+        "items": {
+          "type": "string"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
       "badge": {
         "anyOf": [
           {
@@ -1155,6 +1336,15 @@ export const defs: Record<string, Shape> = {
           {
             "type": "null"
           }
+        ]
+      },
+      "badges": {
+        "items": {
+          "$ref": "#/$defs/Chip"
+        },
+        "type": [
+          "array",
+          "null"
         ]
       },
       "blocks": {
@@ -1185,6 +1375,16 @@ export const defs: Record<string, Shape> = {
         "type": [
           "boolean",
           "null"
+        ]
+      },
+      "dot": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Tone"
+          },
+          {
+            "type": "null"
+          }
         ]
       },
       "fold": {
@@ -1435,6 +1635,65 @@ export const defs: Record<string, Shape> = {
     ],
     "type": "object"
   },
+  "Chip": {
+    "properties": {
+      "color": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "glyph": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "mono": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "popover": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Popover"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "tap": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Tap"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "text": {
+        "$ref": "#/$defs/Shown"
+      },
+      "tone": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Tone"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "required": [
+      "text"
+    ],
+    "type": "object"
+  },
   "Choice": {
     "additionalProperties": true,
     "properties": {
@@ -1510,6 +1769,16 @@ export const defs: Record<string, Shape> = {
           }
         ]
       },
+      "settled": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Settled"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "show": {
         "anyOf": [
           {
@@ -1556,6 +1825,15 @@ export const defs: Record<string, Shape> = {
   },
   "ChoiceOption": {
     "properties": {
+      "acts": {
+        "items": {
+          "$ref": "#/$defs/Act"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
       "confirm": {
         "anyOf": [
           {
@@ -1585,6 +1863,16 @@ export const defs: Record<string, Shape> = {
           }
         ]
       },
+      "tone": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Tone"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "value": {
         "type": "string"
       },
@@ -1599,6 +1887,128 @@ export const defs: Record<string, Shape> = {
     "required": [
       "value",
       "label"
+    ],
+    "type": "object"
+  },
+  "ColourField": {
+    "additionalProperties": true,
+    "properties": {
+      "badge": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Label"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "changed": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "checks": {
+        "items": {
+          "$ref": "#/$defs/Check"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "default": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/FieldDefault"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "divider": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "doc": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "enabled": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Expr"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "error": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "label": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "name": {
+        "type": "string"
+      },
+      "open": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "palette": {
+        "items": {
+          "$ref": "#/$defs/SeriesHue"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "show": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Expr"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "value": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/SeriesHue"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "was": {
+        "type": [
+          "string",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "name"
     ],
     "type": "object"
   },
@@ -1644,6 +2054,12 @@ export const defs: Record<string, Shape> = {
           }
         ]
       },
+      "facet": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
       "hide": {
         "type": [
           "boolean",
@@ -1665,10 +2081,29 @@ export const defs: Record<string, Shape> = {
           "null"
         ]
       },
+      "options": {
+        "items": {
+          "$ref": "#/$defs/PickOption"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
       "phone": {
         "anyOf": [
           {
             "$ref": "#/$defs/PhonePart"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "pin": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Align"
           },
           {
             "type": "null"
@@ -1723,6 +2158,24 @@ export const defs: Record<string, Shape> = {
     ],
     "type": "object"
   },
+  "ColumnBand": {
+    "properties": {
+      "columns": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "label": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "label",
+      "columns"
+    ],
+    "type": "object"
+  },
   "ColumnKind": {
     "anyOf": [
       {
@@ -1734,7 +2187,8 @@ export const defs: Record<string, Shape> = {
           "tone",
           "bar",
           "spark",
-          "check"
+          "check",
+          "pick"
         ],
         "type": "string"
       },
@@ -1758,6 +2212,26 @@ export const defs: Record<string, Shape> = {
           "null"
         ]
       },
+      "add": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Act"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "caret": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/SeriesColour"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "chips": {
         "items": {
           "$ref": "#/$defs/ComposerChip"
@@ -1777,6 +2251,16 @@ export const defs: Record<string, Shape> = {
         "type": [
           "string",
           "null"
+        ]
+      },
+      "look": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/ComposerLook"
+          },
+          {
+            "type": "null"
+          }
         ]
       },
       "placeholder": {
@@ -1841,6 +2325,12 @@ export const defs: Record<string, Shape> = {
           "null"
         ]
       },
+      "icon": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
       "name": {
         "type": "string"
       }
@@ -1850,6 +2340,20 @@ export const defs: Record<string, Shape> = {
       "all"
     ],
     "type": "object"
+  },
+  "ComposerLook": {
+    "anyOf": [
+      {
+        "enum": [
+          "box",
+          "pill"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
+      }
+    ]
   },
   "Confirm": {
     "properties": {
@@ -1895,6 +2399,139 @@ export const defs: Record<string, Shape> = {
       }
     ]
   },
+  "DateField": {
+    "additionalProperties": true,
+    "properties": {
+      "badge": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Label"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "changed": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "checks": {
+        "items": {
+          "$ref": "#/$defs/Check"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "default": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/FieldDefault"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "divider": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "doc": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "enabled": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Expr"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "error": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "label": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "max": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "min": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "name": {
+        "type": "string"
+      },
+      "open": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "range": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "show": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Expr"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "today": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "value": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "was": {
+        "type": [
+          "string",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "name"
+    ],
+    "type": "object"
+  },
   "Diagram": {
     "additionalProperties": true,
     "properties": {
@@ -1907,10 +2544,29 @@ export const defs: Record<string, Shape> = {
           "null"
         ]
       },
+      "edges": {
+        "items": {
+          "$ref": "#/$defs/DiagramEdge"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
       "id": {
         "type": [
           "string",
           "null"
+        ]
+      },
+      "layout": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/DiagramLayout"
+          },
+          {
+            "type": "null"
+          }
         ]
       },
       "nodes": {
@@ -1953,6 +2609,35 @@ export const defs: Record<string, Shape> = {
       "source"
     ],
     "type": "object"
+  },
+  "DiagramEdge": {
+    "properties": {
+      "from": {
+        "type": "string"
+      },
+      "to": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "from",
+      "to"
+    ],
+    "type": "object"
+  },
+  "DiagramLayout": {
+    "anyOf": [
+      {
+        "enum": [
+          "states",
+          "layers"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
+      }
+    ]
   },
   "Diff": {
     "additionalProperties": true,
@@ -2389,6 +3074,74 @@ export const defs: Record<string, Shape> = {
       }
     ]
   },
+  "Face": {
+    "additionalProperties": true,
+    "properties": {
+      "face": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/FaceName"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "id": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "name": {
+        "type": "string"
+      },
+      "show": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Expr"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "state": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/LaneState"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "required": [
+      "name"
+    ],
+    "type": "object"
+  },
+  "FaceName": {
+    "anyOf": [
+      {
+        "enum": [
+          "kook",
+          "owo",
+          "zap",
+          "tin",
+          "bit",
+          "dj",
+          "moss",
+          "cat"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
+      }
+    ]
+  },
   "Fallback": {
     "properties": {
       "subtitle": {
@@ -2536,7 +3289,56 @@ export const defs: Record<string, Shape> = {
         "type": "object"
       },
       {
+        "$ref": "#/$defs/DateField",
+        "properties": {
+          "type": {
+            "const": "date",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type"
+        ],
+        "type": "object"
+      },
+      {
+        "$ref": "#/$defs/ColourField",
+        "properties": {
+          "type": {
+            "const": "colour",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type"
+        ],
+        "type": "object"
+      },
+      {
+        "$ref": "#/$defs/SignatureField",
+        "properties": {
+          "type": {
+            "const": "signature",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type"
+        ],
+        "type": "object"
+      },
+      {
         "$ref": "#/$defs/OtherField"
+      }
+    ]
+  },
+  "FieldDefault": {
+    "anyOf": [
+      {
+        "$ref": "#/$defs/FieldValue"
+      },
+      {
+        "$ref": "#/$defs/NamedDefault"
       }
     ]
   },
@@ -2567,9 +3369,25 @@ export const defs: Record<string, Shape> = {
           "null"
         ]
       },
+      "avatars": {
+        "items": {
+          "$ref": "#/$defs/Person"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
       "coat": {
         "type": [
           "string",
+          "null"
+        ]
+      },
+      "count": {
+        "minimum": 0,
+        "type": [
+          "integer",
           "null"
         ]
       },
@@ -2586,6 +3404,14 @@ export const defs: Record<string, Shape> = {
         ]
       },
       "issue": {
+        "minimum": 0,
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "limit": {
+        "maximum": 255,
         "minimum": 0,
         "type": [
           "integer",
@@ -2725,6 +3551,16 @@ export const defs: Record<string, Shape> = {
           "null"
         ]
       },
+      "autosave": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Autosave"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "beside": {
         "anyOf": [
           {
@@ -2733,6 +3569,14 @@ export const defs: Record<string, Shape> = {
           {
             "type": "null"
           }
+        ]
+      },
+      "columns": {
+        "maximum": 255,
+        "minimum": 0,
+        "type": [
+          "integer",
+          "null"
         ]
       },
       "fields": {
@@ -2744,6 +3588,12 @@ export const defs: Record<string, Shape> = {
       "id": {
         "type": [
           "string",
+          "null"
+        ]
+      },
+      "inline": {
+        "type": [
+          "boolean",
           "null"
         ]
       },
@@ -3169,6 +4019,36 @@ export const defs: Record<string, Shape> = {
     },
     "type": "object"
   },
+  "Haptic": {
+    "anyOf": [
+      {
+        "enum": [
+          "light",
+          "success",
+          "warning",
+          "heavy"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
+      }
+    ]
+  },
+  "HeaderLook": {
+    "anyOf": [
+      {
+        "enum": [
+          "bar",
+          "floating"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
+      }
+    ]
+  },
   "Heat": {
     "additionalProperties": true,
     "properties": {
@@ -3469,6 +4349,16 @@ export const defs: Record<string, Shape> = {
         "type": [
           "string",
           "null"
+        ]
+      },
+      "badge": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Label"
+          },
+          {
+            "type": "null"
+          }
         ]
       },
       "caption": {
@@ -3950,8 +4840,73 @@ export const defs: Record<string, Shape> = {
       }
     ]
   },
+  "Keyrow": {
+    "additionalProperties": true,
+    "properties": {
+      "action": {
+        "type": "string"
+      },
+      "id": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "show": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Expr"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "required": [
+      "action"
+    ],
+    "type": "object"
+  },
   "Label": {
     "properties": {
+      "glyph": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "hits": {
+        "items": {
+          "items": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "mono": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "popover": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Popover"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "text": {
         "$ref": "#/$defs/Shown"
       },
@@ -4067,8 +5022,48 @@ export const defs: Record<string, Shape> = {
   },
   "LineItem": {
     "properties": {
+      "blocks": {
+        "items": {
+          "$ref": "#/$defs/Block"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
       "id": {
         "type": "string"
+      },
+      "kind": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/LineKind"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "menu": {
+        "items": {
+          "$ref": "#/$defs/Act"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "open": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "parent": {
+        "type": [
+          "string",
+          "null"
+        ]
       },
       "values": {
         "additionalProperties": true,
@@ -4080,6 +5075,20 @@ export const defs: Record<string, Shape> = {
       "values"
     ],
     "type": "object"
+  },
+  "LineKind": {
+    "anyOf": [
+      {
+        "enum": [
+          "item",
+          "note"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
+      }
+    ]
   },
   "Lines": {
     "additionalProperties": true,
@@ -4094,6 +5103,16 @@ export const defs: Record<string, Shape> = {
         "type": [
           "string",
           "null"
+        ]
+      },
+      "autosave": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Autosave"
+          },
+          {
+            "type": "null"
+          }
         ]
       },
       "balance": {
@@ -4121,6 +5140,15 @@ export const defs: Record<string, Shape> = {
           "$ref": "#/$defs/Field"
         },
         "type": "array"
+      },
+      "detail": {
+        "items": {
+          "$ref": "#/$defs/Field"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
       },
       "empty": {
         "type": [
@@ -4235,6 +5263,12 @@ export const defs: Record<string, Shape> = {
   "List": {
     "additionalProperties": true,
     "properties": {
+      "across": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
       "empty": {
         "type": [
           "string",
@@ -4593,6 +5627,22 @@ export const defs: Record<string, Shape> = {
   "Message": {
     "additionalProperties": true,
     "properties": {
+      "activity": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Activity"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "arriving": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
       "avatar": {
         "type": [
           "string",
@@ -4606,6 +5656,16 @@ export const defs: Record<string, Shape> = {
         "type": [
           "array",
           "null"
+        ]
+      },
+      "color": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/SeriesColour"
+          },
+          {
+            "type": "null"
+          }
         ]
       },
       "files": {
@@ -4623,8 +5683,42 @@ export const defs: Record<string, Shape> = {
           "null"
         ]
       },
+      "look": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/MessageLook"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "menu": {
+        "items": {
+          "$ref": "#/$defs/Act"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
       "name": {
         "type": "string"
+      },
+      "react": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "reactions": {
+        "items": {
+          "$ref": "#/$defs/Reaction"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
       },
       "role": {
         "$ref": "#/$defs/Role"
@@ -4633,6 +5727,16 @@ export const defs: Record<string, Shape> = {
         "anyOf": [
           {
             "$ref": "#/$defs/Expr"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "tap": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Tap"
           },
           {
             "type": "null"
@@ -4652,16 +5756,51 @@ export const defs: Record<string, Shape> = {
     ],
     "type": "object"
   },
+  "MessageLook": {
+    "anyOf": [
+      {
+        "enum": [
+          "default",
+          "group"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
+      }
+    ]
+  },
   "Modal": {
     "additionalProperties": true,
     "properties": {
+      "actions": {
+        "items": {
+          "$ref": "#/$defs/Act"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
       "blocks": {
         "items": {
           "$ref": "#/$defs/Block"
         },
         "type": "array"
       },
+      "busy": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
       "cancel": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "close": {
         "type": [
           "string",
           "null"
@@ -4681,6 +5820,12 @@ export const defs: Record<string, Shape> = {
           {
             "type": "null"
           }
+        ]
+      },
+      "drag": {
+        "type": [
+          "boolean",
+          "null"
         ]
       },
       "id": {
@@ -4705,10 +5850,26 @@ export const defs: Record<string, Shape> = {
           "null"
         ]
       },
+      "meta": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
       "ok": {
         "type": [
           "string",
           "null"
+        ]
+      },
+      "phone": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/ModalPhone"
+          },
+          {
+            "type": "null"
+          }
         ]
       },
       "show": {
@@ -4721,8 +5882,48 @@ export const defs: Record<string, Shape> = {
           }
         ]
       },
+      "size": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/ModalSize"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "status": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Label"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "tab": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/ModalTab"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "title": {
         "type": "string"
+      },
+      "unsaved": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Confirm"
+          },
+          {
+            "type": "null"
+          }
+        ]
       },
       "variant": {
         "anyOf": [
@@ -4741,13 +5942,105 @@ export const defs: Record<string, Shape> = {
     ],
     "type": "object"
   },
+  "ModalEdge": {
+    "anyOf": [
+      {
+        "enum": [
+          "start",
+          "end"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
+      }
+    ]
+  },
+  "ModalPhone": {
+    "anyOf": [
+      {
+        "enum": [
+          "full",
+          "sheet"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
+      }
+    ]
+  },
+  "ModalSize": {
+    "properties": {
+      "at": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/ModalEdge"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "h": {
+        "minimum": 0,
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "tall": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "w": {
+        "minimum": 0,
+        "type": [
+          "integer",
+          "null"
+        ]
+      }
+    },
+    "type": "object"
+  },
+  "ModalTab": {
+    "properties": {
+      "flag": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "label": {
+        "type": "string"
+      },
+      "tone": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Tone"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "required": [
+      "label"
+    ],
+    "type": "object"
+  },
   "ModalVariant": {
     "anyOf": [
       {
         "enum": [
           "dialog",
           "alert",
-          "tool"
+          "tool",
+          "side",
+          "full"
         ],
         "type": "string"
       },
@@ -4876,6 +6169,23 @@ export const defs: Record<string, Shape> = {
     ],
     "type": "object"
   },
+  "NamedDefault": {
+    "properties": {
+      "label": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "value": {
+        "$ref": "#/$defs/FieldValue"
+      }
+    },
+    "required": [
+      "value"
+    ],
+    "type": "object"
+  },
   "NamedTool": {
     "properties": {
       "icon": {
@@ -4941,6 +6251,16 @@ export const defs: Record<string, Shape> = {
       },
       "label": {
         "type": "string"
+      },
+      "phone": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/NavPhone"
+          },
+          {
+            "type": "null"
+          }
+        ]
       },
       "pinned": {
         "type": [
@@ -5120,6 +6440,21 @@ export const defs: Record<string, Shape> = {
     ],
     "type": "object"
   },
+  "NavPhone": {
+    "anyOf": [
+      {
+        "enum": [
+          "tabs",
+          "labelled",
+          "drawer"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
+      }
+    ]
+  },
   "NavVariant": {
     "anyOf": [
       {
@@ -5136,6 +6471,15 @@ export const defs: Record<string, Shape> = {
   },
   "Node": {
     "properties": {
+      "chips": {
+        "items": {
+          "type": "string"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
       "coat": {
         "type": [
           "string",
@@ -5158,6 +6502,16 @@ export const defs: Record<string, Shape> = {
         "type": [
           "string",
           "null"
+        ]
+      },
+      "look": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/NodeLook"
+          },
+          {
+            "type": "null"
+          }
         ]
       },
       "state": {
@@ -5188,6 +6542,20 @@ export const defs: Record<string, Shape> = {
       }
     },
     "type": "object"
+  },
+  "NodeLook": {
+    "anyOf": [
+      {
+        "enum": [
+          "ghost",
+          "dim"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
+      }
+    ]
   },
   "Nodes": {
     "anyOf": [
@@ -5225,12 +6593,44 @@ export const defs: Record<string, Shape> = {
   "OtherField": {
     "additionalProperties": true,
     "properties": {
+      "badge": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Label"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "changed": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
       "checks": {
         "items": {
           "$ref": "#/$defs/Check"
         },
         "type": [
           "array",
+          "null"
+        ]
+      },
+      "default": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/FieldDefault"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "divider": {
+        "type": [
+          "boolean",
           "null"
         ]
       },
@@ -5640,6 +7040,29 @@ export const defs: Record<string, Shape> = {
     ],
     "type": "object"
   },
+  "Person": {
+    "properties": {
+      "arriving": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "image": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "name": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "name"
+    ],
+    "type": "object"
+  },
   "PhonePart": {
     "anyOf": [
       {
@@ -5656,6 +7079,21 @@ export const defs: Record<string, Shape> = {
         "type": "string"
       }
     ]
+  },
+  "PickOption": {
+    "properties": {
+      "label": {
+        "type": "string"
+      },
+      "value": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "value",
+      "label"
+    ],
+    "type": "object"
   },
   "Picked": {
     "anyOf": [
@@ -5683,12 +7121,56 @@ export const defs: Record<string, Shape> = {
           }
         ]
       },
+      "badge": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Label"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "changed": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
       "checks": {
         "items": {
           "$ref": "#/$defs/Check"
         },
         "type": [
           "array",
+          "null"
+        ]
+      },
+      "clear": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "create": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "default": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/FieldDefault"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "divider": {
+        "type": [
+          "boolean",
           "null"
         ]
       },
@@ -5720,6 +7202,12 @@ export const defs: Record<string, Shape> = {
           "null"
         ]
       },
+      "multi": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
       "name": {
         "type": "string"
       },
@@ -5735,6 +7223,18 @@ export const defs: Record<string, Shape> = {
         },
         "type": [
           "array",
+          "null"
+        ]
+      },
+      "query": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "search": {
+        "type": [
+          "boolean",
           "null"
         ]
       },
@@ -5756,6 +7256,15 @@ export const defs: Record<string, Shape> = {
           {
             "type": "null"
           }
+        ]
+      },
+      "values": {
+        "items": {
+          "type": "string"
+        },
+        "type": [
+          "array",
+          "null"
         ]
       },
       "was": {
@@ -5960,6 +7469,26 @@ export const defs: Record<string, Shape> = {
     ],
     "type": "object"
   },
+  "Popover": {
+    "properties": {
+      "items": {
+        "items": {
+          "$ref": "#/$defs/Label"
+        },
+        "type": "array"
+      },
+      "title": {
+        "type": [
+          "string",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "items"
+    ],
+    "type": "object"
+  },
   "Queued": {
     "properties": {
       "q": {
@@ -5973,6 +7502,28 @@ export const defs: Record<string, Shape> = {
     "required": [
       "q",
       "text"
+    ],
+    "type": "object"
+  },
+  "Reaction": {
+    "properties": {
+      "count": {
+        "minimum": 0,
+        "type": "integer"
+      },
+      "emoji": {
+        "type": "string"
+      },
+      "mine": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "emoji",
+      "count"
     ],
     "type": "object"
   },
@@ -6165,6 +7716,15 @@ export const defs: Record<string, Shape> = {
           }
         ]
       },
+      "badges": {
+        "items": {
+          "$ref": "#/$defs/Chip"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
       "bar": {
         "anyOf": [
           {
@@ -6185,7 +7745,22 @@ export const defs: Record<string, Shape> = {
           }
         ]
       },
+      "buttons": {
+        "items": {
+          "$ref": "#/$defs/Act"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
       "changed": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "current": {
         "type": [
           "boolean",
           "null"
@@ -6221,6 +7796,12 @@ export const defs: Record<string, Shape> = {
           "null"
         ]
       },
+      "key": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
       "lifted": {
         "type": [
           "boolean",
@@ -6230,6 +7811,24 @@ export const defs: Record<string, Shape> = {
       "menu": {
         "items": {
           "$ref": "#/$defs/Act"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "meta": {
+        "items": {
+          "$ref": "#/$defs/Toned"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "peek": {
+        "items": {
+          "$ref": "#/$defs/Block"
         },
         "type": [
           "array",
@@ -6300,8 +7899,24 @@ export const defs: Record<string, Shape> = {
           }
         ]
       },
+      "tick": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/RowTick"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "title": {
         "type": "string"
+      },
+      "unread": {
+        "type": [
+          "boolean",
+          "null"
+        ]
       },
       "value": {
         "anyOf": [
@@ -6332,11 +7947,18 @@ export const defs: Record<string, Shape> = {
           "string",
           "null"
         ]
+      },
+      "tone": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/RowTone"
+          },
+          {
+            "type": "null"
+          }
+        ]
       }
     },
-    "required": [
-      "message"
-    ],
     "type": "object"
   },
   "RowStyle": {
@@ -6345,6 +7967,50 @@ export const defs: Record<string, Shape> = {
         "enum": [
           "link",
           "destructive"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
+      }
+    ]
+  },
+  "RowTick": {
+    "properties": {
+      "action": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "checked": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "disabled": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "values": {
+        "additionalProperties": true,
+        "type": [
+          "object",
+          "null"
+        ]
+      }
+    },
+    "type": "object"
+  },
+  "RowTone": {
+    "anyOf": [
+      {
+        "enum": [
+          "bad",
+          "warn"
         ],
         "type": "string"
       },
@@ -6372,6 +8038,16 @@ export const defs: Record<string, Shape> = {
         "type": [
           "string",
           "null"
+        ]
+      },
+      "settled": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Settled"
+          },
+          {
+            "type": "null"
+          }
         ]
       },
       "sha": {
@@ -6407,15 +8083,63 @@ export const defs: Record<string, Shape> = {
     ],
     "type": "object"
   },
+  "SaveState": {
+    "anyOf": [
+      {
+        "enum": [
+          "saved",
+          "dirty",
+          "saving",
+          "conflict"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
+      }
+    ]
+  },
   "ScanField": {
     "additionalProperties": true,
     "properties": {
+      "badge": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Label"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "changed": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
       "checks": {
         "items": {
           "$ref": "#/$defs/Check"
         },
         "type": [
           "array",
+          "null"
+        ]
+      },
+      "default": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/FieldDefault"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "divider": {
+        "type": [
+          "boolean",
           "null"
         ]
       },
@@ -6684,6 +8408,18 @@ export const defs: Record<string, Shape> = {
           "null"
         ]
       },
+      "aside": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "at": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
       "back": {
         "type": [
           "string",
@@ -6697,6 +8433,12 @@ export const defs: Record<string, Shape> = {
           "null"
         ]
       },
+      "bar": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
       "blocks": {
         "items": {
           "$ref": "#/$defs/Block"
@@ -6704,6 +8446,26 @@ export const defs: Record<string, Shape> = {
         "type": [
           "array",
           "null"
+        ]
+      },
+      "call": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/ScreenCall"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "chrome": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/ScreenChrome"
+          },
+          {
+            "type": "null"
+          }
         ]
       },
       "done": {
@@ -6716,10 +8478,30 @@ export const defs: Record<string, Shape> = {
           }
         ]
       },
+      "figure": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Figure"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "focus": {
         "type": [
           "boolean",
           "null"
+        ]
+      },
+      "header": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/ScreenHeader"
+          },
+          {
+            "type": "null"
+          }
         ]
       },
       "id": {
@@ -6742,6 +8524,12 @@ export const defs: Record<string, Shape> = {
           {
             "type": "null"
           }
+        ]
+      },
+      "mark": {
+        "type": [
+          "string",
+          "null"
         ]
       },
       "narrow": {
@@ -6770,10 +8558,30 @@ export const defs: Record<string, Shape> = {
           "null"
         ]
       },
+      "pill": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/ScreenPill"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "refresh": {
         "type": [
           "boolean",
           "null"
+        ]
+      },
+      "search": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/ScreenSearch"
+          },
+          {
+            "type": "null"
+          }
         ]
       },
       "show": {
@@ -6808,6 +8616,16 @@ export const defs: Record<string, Shape> = {
           "null"
         ]
       },
+      "status": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Label"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "stream": {
         "type": [
           "string",
@@ -6830,24 +8648,227 @@ export const defs: Record<string, Shape> = {
           "null"
         ]
       },
+      "trail": {
+        "items": {
+          "type": "string"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
       "url": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "width": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/ScreenWidth"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "type": "object"
+  },
+  "ScreenCall": {
+    "properties": {
+      "avatar": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "end": {
+        "$ref": "#/$defs/Act"
+      },
+      "since": {
+        "minimum": 0,
+        "type": "integer"
+      },
+      "tap": {
+        "$ref": "#/$defs/Act"
+      },
+      "title": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "title",
+      "since",
+      "tap",
+      "end"
+    ],
+    "type": "object"
+  },
+  "ScreenChrome": {
+    "properties": {
+      "corner": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Act"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "search": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/SearchField"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "type": "object"
+  },
+  "ScreenHeader": {
+    "properties": {
+      "figures": {
+        "items": {
+          "$ref": "#/$defs/Figure"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "look": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/HeaderLook"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "type": "object"
+  },
+  "ScreenPill": {
+    "properties": {
+      "avatars": {
+        "items": {
+          "type": "string"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "open": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "title": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "title"
+    ],
+    "type": "object"
+  },
+  "ScreenSearch": {
+    "properties": {
+      "action": {
+        "type": "string"
+      },
+      "placeholder": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "results": {
+        "items": {
+          "$ref": "#/$defs/Block"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "value": {
         "type": [
           "string",
           "null"
         ]
       }
     },
+    "required": [
+      "action"
+    ],
     "type": "object"
+  },
+  "ScreenWidth": {
+    "anyOf": [
+      {
+        "enum": [
+          "narrow",
+          "medium",
+          "wide"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
+      }
+    ]
   },
   "SearchField": {
     "additionalProperties": true,
     "properties": {
+      "badge": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Label"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "changed": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
       "checks": {
         "items": {
           "$ref": "#/$defs/Check"
         },
         "type": [
           "array",
+          "null"
+        ]
+      },
+      "default": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/FieldDefault"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "divider": {
+        "type": [
+          "boolean",
           "null"
         ]
       },
@@ -6961,6 +8982,16 @@ export const defs: Record<string, Shape> = {
           "null"
         ]
       },
+      "settled": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Settled"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "show": {
         "anyOf": [
           {
@@ -6988,12 +9019,44 @@ export const defs: Record<string, Shape> = {
   "SecretField": {
     "additionalProperties": true,
     "properties": {
+      "badge": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Label"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "changed": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
       "checks": {
         "items": {
           "$ref": "#/$defs/Check"
         },
         "type": [
           "array",
+          "null"
+        ]
+      },
+      "default": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/FieldDefault"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "divider": {
+        "type": [
+          "boolean",
           "null"
         ]
       },
@@ -7040,6 +9103,12 @@ export const defs: Record<string, Shape> = {
           "null"
         ]
       },
+      "reveal": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
       "set": {
         "type": [
           "boolean",
@@ -7077,16 +9146,57 @@ export const defs: Record<string, Shape> = {
   "Section": {
     "additionalProperties": true,
     "properties": {
+      "bar": {
+        "items": {
+          "$ref": "#/$defs/Act"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
       "blocks": {
         "items": {
           "$ref": "#/$defs/Block"
         },
         "type": "array"
       },
+      "column": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/SectionColumn"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "columns": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "drawer": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
       "fold": {
         "anyOf": [
           {
             "$ref": "#/$defs/SectionFold"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "foot": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/SectionFoot"
           },
           {
             "type": "null"
@@ -7111,6 +9221,16 @@ export const defs: Record<string, Shape> = {
           "null"
         ]
       },
+      "move": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Gesture"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "show": {
         "anyOf": [
           {
@@ -7122,9 +9242,23 @@ export const defs: Record<string, Shape> = {
         ]
       },
       "side": {
-        "type": [
-          "boolean",
-          "null"
+        "anyOf": [
+          {
+            "$ref": "#/$defs/SectionSide"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "stretch": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Gesture"
+          },
+          {
+            "type": "null"
+          }
         ]
       }
     },
@@ -7132,6 +9266,53 @@ export const defs: Record<string, Shape> = {
       "blocks"
     ],
     "type": "object"
+  },
+  "SectionColumn": {
+    "properties": {
+      "fill": {
+        "minimum": 0,
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "max": {
+        "minimum": 0,
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "min": {
+        "minimum": 0,
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "width": {
+        "minimum": 0,
+        "type": [
+          "integer",
+          "null"
+        ]
+      }
+    },
+    "type": "object"
+  },
+  "SectionEdge": {
+    "anyOf": [
+      {
+        "enum": [
+          "end",
+          "start"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
+      }
+    ]
   },
   "SectionFold": {
     "properties": {
@@ -7143,6 +9324,31 @@ export const defs: Record<string, Shape> = {
       "open"
     ],
     "type": "object"
+  },
+  "SectionFoot": {
+    "properties": {
+      "profile": {
+        "$ref": "#/$defs/Act"
+      },
+      "quick": {
+        "$ref": "#/$defs/Act"
+      }
+    },
+    "required": [
+      "profile",
+      "quick"
+    ],
+    "type": "object"
+  },
+  "SectionSide": {
+    "anyOf": [
+      {
+        "type": "boolean"
+      },
+      {
+        "$ref": "#/$defs/SectionEdge"
+      }
+    ]
   },
   "Series": {
     "properties": {
@@ -7200,6 +9406,42 @@ export const defs: Record<string, Shape> = {
     ],
     "type": "object"
   },
+  "SeriesColour": {
+    "anyOf": [
+      {
+        "maximum": 255,
+        "minimum": 0,
+        "type": "integer"
+      },
+      {
+        "$ref": "#/$defs/SeriesHue"
+      }
+    ]
+  },
+  "SeriesHue": {
+    "anyOf": [
+      {
+        "enum": [
+          "blue",
+          "teal",
+          "green",
+          "olive",
+          "amber",
+          "orange",
+          "red",
+          "rose",
+          "purple",
+          "indigo",
+          "brown",
+          "slate"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
+      }
+    ]
+  },
   "SeriesMark": {
     "anyOf": [
       {
@@ -7229,6 +9471,33 @@ export const defs: Record<string, Shape> = {
     ],
     "type": "object"
   },
+  "Settled": {
+    "properties": {
+      "reopen": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "text": {
+        "type": "string"
+      },
+      "tone": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Tone"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "required": [
+      "text"
+    ],
+    "type": "object"
+  },
   "Shown": {
     "anyOf": [
       {
@@ -7244,6 +9513,125 @@ export const defs: Record<string, Shape> = {
         "$ref": "#/$defs/Time"
       }
     ]
+  },
+  "SignatureField": {
+    "additionalProperties": true,
+    "properties": {
+      "badge": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Label"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "changed": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "checks": {
+        "items": {
+          "$ref": "#/$defs/Check"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "default": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/FieldDefault"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "divider": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "doc": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "enabled": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Expr"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "error": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "file": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/FileRef"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "label": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "name": {
+        "type": "string"
+      },
+      "open": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "show": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Expr"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "typed": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "was": {
+        "type": [
+          "string",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "name"
+    ],
+    "type": "object"
   },
   "Sky": {
     "anyOf": [
@@ -7264,12 +9652,44 @@ export const defs: Record<string, Shape> = {
   "SliderField": {
     "additionalProperties": true,
     "properties": {
+      "badge": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Label"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "changed": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
       "checks": {
         "items": {
           "$ref": "#/$defs/Check"
         },
         "type": [
           "array",
+          "null"
+        ]
+      },
+      "default": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/FieldDefault"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "divider": {
+        "type": [
+          "boolean",
           "null"
         ]
       },
@@ -7625,6 +10045,12 @@ export const defs: Record<string, Shape> = {
       "action": {
         "type": "string"
       },
+      "empty": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
       "label": {
         "type": "string"
       },
@@ -7651,6 +10077,15 @@ export const defs: Record<string, Shape> = {
   "Table": {
     "additionalProperties": true,
     "properties": {
+      "bands": {
+        "items": {
+          "$ref": "#/$defs/ColumnBand"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
       "calc": {
         "additionalProperties": {
           "$ref": "#/$defs/Expr"
@@ -7697,6 +10132,15 @@ export const defs: Record<string, Shape> = {
           "null"
         ]
       },
+      "hide": {
+        "items": {
+          "$ref": "#/$defs/TablePart"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
       "id": {
         "type": [
           "string",
@@ -7707,6 +10151,16 @@ export const defs: Record<string, Shape> = {
         "anyOf": [
           {
             "$ref": "#/$defs/Page"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "phone": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/TablePhone"
           },
           {
             "type": "null"
@@ -7772,6 +10226,34 @@ export const defs: Record<string, Shape> = {
     ],
     "type": "object"
   },
+  "TablePart": {
+    "anyOf": [
+      {
+        "enum": [
+          "count",
+          "columns"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
+      }
+    ]
+  },
+  "TablePhone": {
+    "anyOf": [
+      {
+        "enum": [
+          "cards",
+          "grid"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
+      }
+    ]
+  },
   "TableRow": {
     "properties": {
       "cells": {
@@ -7780,10 +10262,29 @@ export const defs: Record<string, Shape> = {
         },
         "type": "object"
       },
+      "estimated": {
+        "items": {
+          "type": "string"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
       "fixed": {
         "type": [
           "boolean",
           "null"
+        ]
+      },
+      "fold": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/SectionFold"
+          },
+          {
+            "type": "null"
+          }
         ]
       },
       "group": {
@@ -7799,6 +10300,16 @@ export const defs: Record<string, Shape> = {
         "anyOf": [
           {
             "$ref": "#/$defs/Tap"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "tone": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Tone"
           },
           {
             "type": "null"
@@ -8240,12 +10751,50 @@ export const defs: Record<string, Shape> = {
   "TextField": {
     "additionalProperties": true,
     "properties": {
+      "badge": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Label"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "changed": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
       "checks": {
         "items": {
           "$ref": "#/$defs/Check"
         },
         "type": [
           "array",
+          "null"
+        ]
+      },
+      "currency": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "default": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/FieldDefault"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "divider": {
+        "type": [
+          "boolean",
           "null"
         ]
       },
@@ -8284,6 +10833,21 @@ export const defs: Record<string, Shape> = {
       "label": {
         "type": [
           "string",
+          "null"
+        ]
+      },
+      "lines": {
+        "maximum": 255,
+        "minimum": 0,
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "max": {
+        "minimum": 0,
+        "type": [
+          "integer",
           "null"
         ]
       },
@@ -8351,12 +10915,44 @@ export const defs: Record<string, Shape> = {
   "TickField": {
     "additionalProperties": true,
     "properties": {
+      "badge": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Label"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "changed": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
       "checks": {
         "items": {
           "$ref": "#/$defs/Check"
         },
         "type": [
           "array",
+          "null"
+        ]
+      },
+      "default": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/FieldDefault"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "divider": {
+        "type": [
+          "boolean",
           "null"
         ]
       },
@@ -8548,6 +11144,16 @@ export const defs: Record<string, Shape> = {
           "null"
         ]
       },
+      "series": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/BarSeries"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "start": {
         "type": "string"
       },
@@ -8720,6 +11326,16 @@ export const defs: Record<string, Shape> = {
           }
         ]
       },
+      "haptic": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Haptic"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "id": {
         "type": [
           "string",
@@ -8778,12 +11394,44 @@ export const defs: Record<string, Shape> = {
           }
         ]
       },
+      "badge": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Label"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "changed": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
       "checks": {
         "items": {
           "$ref": "#/$defs/Check"
         },
         "type": [
           "array",
+          "null"
+        ]
+      },
+      "default": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/FieldDefault"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "divider": {
+        "type": [
+          "boolean",
           "null"
         ]
       },
@@ -8870,6 +11518,76 @@ export const defs: Record<string, Shape> = {
       }
     ]
   },
+  "Tokens": {
+    "additionalProperties": true,
+    "properties": {
+      "action": {
+        "type": "string"
+      },
+      "empty": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "filter": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "id": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "label": {
+        "type": "string"
+      },
+      "placeholder": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "query": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "rows": {
+        "items": {
+          "$ref": "#/$defs/Block"
+        },
+        "type": "array"
+      },
+      "show": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Expr"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "tokens": {
+        "items": {
+          "$ref": "#/$defs/BarToken"
+        },
+        "type": "array"
+      }
+    },
+    "required": [
+      "label",
+      "action",
+      "tokens",
+      "rows"
+    ],
+    "type": "object"
+  },
   "Tone": {
     "anyOf": [
       {
@@ -8929,6 +11647,16 @@ export const defs: Record<string, Shape> = {
       },
       "name": {
         "type": "string"
+      },
+      "settled": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Settled"
+          },
+          {
+            "type": "null"
+          }
+        ]
       },
       "show": {
         "anyOf": [
@@ -9067,7 +11795,23 @@ export const defs: Record<string, Shape> = {
           "null"
         ]
       },
+      "badge": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Label"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "capture": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "changed": {
         "type": [
           "boolean",
           "null"
@@ -9079,6 +11823,22 @@ export const defs: Record<string, Shape> = {
         },
         "type": [
           "array",
+          "null"
+        ]
+      },
+      "default": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/FieldDefault"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "divider": {
+        "type": [
+          "boolean",
           "null"
         ]
       },

@@ -93,3 +93,47 @@ fn a_money_chart_writes_its_currency_sign_or_code_and_scales_to_thousands_and_mi
         "a currency other than THB draws no baht"
     );
 }
+
+#[test]
+fn a_combo_chart_with_a_negative_line_extends_its_axis_below_zero_and_keeps_marks_inside_the_plot() {
+    let raw = serde_json::json!({
+        "type": "chart", "id": "cash", "title": "Monthly cash flow", "chart": "combo",
+        "x": ["2026-01", "2026-02", "2026-03", "2026-04", "2026-05", "2026-06"],
+        "format": "money", "currency": "THB", "selected": "2026-04",
+        "series": [
+            {"name": "Revenue", "values": [820_000, 740_000, 620_000, 680_000, 880_000, 940_000]},
+            {"name": "Balance", "as": "line", "tone": "bad", "values": [250_000, 80_000, -180_000, -320_000, -140_000, 120_000]}
+        ]
+    });
+    let named: blocks::Named = serde_json::from_value(raw.clone()).unwrap();
+    let (lo, hi) = named.axis();
+    assert!(lo <= -320_000.0, "axis lo {lo} must cover -320_000");
+    assert!(hi >= 940_000.0, "axis hi {hi} must cover 940_000");
+    let html = chart(raw);
+    assert!(html.contains(">-฿"), "expected negative y tick in {html}");
+    assert!(html.contains(">฿0</span>"), "expected zero y tick in {html}");
+    let base_at = html.split("<line class=\"base\"").nth(1).expect("base line");
+    let base_y: f64 = base_at
+        .split("y1=\"")
+        .nth(1)
+        .and_then(|s| s.split('"').next())
+        .expect("base y1")
+        .parse()
+        .expect("numeric base y1");
+    assert!(
+        base_y > 0.0 && base_y < 180.0,
+        "zero line y={base_y} must sit inside plot"
+    );
+    let path = html
+        .split("<path class=\"s\" d=\"M")
+        .nth(1)
+        .and_then(|s| s.split('"').next())
+        .expect("line path");
+    for pt in path.split('L') {
+        let y: f64 = pt.split_whitespace().nth(1).expect("y").parse().expect("numeric y");
+        assert!(
+            (0.0..=180.0).contains(&y),
+            "line point y={y} outside [0, 180] in {path}"
+        );
+    }
+}

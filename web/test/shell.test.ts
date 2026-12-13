@@ -63,7 +63,7 @@ const done = { type: "screen", id: "done", title: "Done", blocks: [{ type: "row"
 const all = (e) => [e, ...e.children.flatMap(all)];
 const find = (e, f) => all(e).find(f);
 const byId = (e, id) => find(e, (x) => x.dataset.id === id && x.dataset.block);
-const tick = () => new Promise((r) => setTimeout(r, 5));
+const tick = () => new Promise((r) => setImmediate(r));
 const url = (source, path) => `http://app.test/${source}${path}`;
 
 function fresh() {
@@ -140,11 +140,16 @@ test("an action posts to its source; its answer's ops patch the screen, its toas
   byId(root, "go").onclick();
   await tick();
   deepStrictEqual([text("tsx"), text("tsn")], ["back", "+1"]);
-  find(shown(), (x) => x.getAttribute("aria-label") === "dismiss").onclick();
-  strictEqual(shown(), undefined);
-  await new Promise((r) => setTimeout(r, 200));
-  deepStrictEqual([text("tsx"), shown().getAttribute("role"), shown().className], ["action failed: 500", "alert", "tst bad"]);
-  strictEqual(find(shown(), (x) => x.classList.contains("tsk")), undefined);
+  mock.timers.enable({ apis: ["setTimeout"] });
+  try {
+    find(shown(), (x) => x.getAttribute("aria-label") === "dismiss").onclick();
+    strictEqual(shown(), undefined);
+    mock.timers.tick(200);
+    deepStrictEqual([text("tsx"), shown().getAttribute("role"), shown().className], ["action failed: 500", "alert", "tst bad"]);
+    strictEqual(find(shown(), (x) => x.classList.contains("tsk")), undefined);
+  } finally {
+    mock.timers.reset();
+  }
   shell.close();
   strictEqual(find(root, (x) => x.classList.contains("tsts")), undefined);
 });
@@ -214,6 +219,17 @@ test("mount's look code is the app's own look, worn until the owner picks a sche
   find(sheet, (x) => x.classList.contains("rt") && x.textContent === "the app's own").parentNode.parentNode.onclick();
   deepStrictEqual([kept.get("b:look"), worn().includes("--radius:24px;")], [undefined, true]);
   shell.close();
+});
+
+test("the older look name console, by name or in a code, wears the terminal look when the app offers it", () => {
+  for (const look of ["console", "10lspy~BAMvLyAAEAFbAV0.console"]) {
+    const root = fresh();
+    kept.delete("b:look");
+    const schemes = { terminal: { light: { ...defaultPair.light, label: "Terminal light" }, dark: { ...defaultPair.dark, label: "Terminal dark" }, style: { type: "mono" } } };
+    const shell = mount({ root, layout, url, schemes, look });
+    strictEqual(document.documentElement.dataset.look, "terminal", look);
+    shell.close();
+  }
 });
 
 const fire = (e, type, ev = {}) => e.listeners.filter(([t]) => t === type).forEach(([, f]) => f({ preventDefault() {}, ...ev }));
@@ -359,5 +375,41 @@ test("a screen's sidebar folds the shell's menu into its More: the menu-placed s
   find(sheet0, (x) => x.classList.contains("rt") && x.textContent === "look").parentNode.parentNode.onclick();
   const sheet = find(root, (x) => x.classList.contains("b-sheet"));
   ok(!sheet.hidden && find(sheet, (x) => x.textContent === "look"), "the look row opens the shell's look sheet");
+  shell.close();
+});
+
+test("an act's haptic plays on its tap and posts the same action as without it; an answer's toast's plays when it lands", async () => {
+  const buzz = [];
+  Object.defineProperty(g.navigator, "vibrate", { value: (p) => (buzz.push(p), true), configurable: true });
+  try {
+    const root = fresh();
+    const acts = [{ label: "Start", action: "start", haptic: "light" }, { label: "Again", action: "start" }];
+    kept.set("b:core/screens/queue", JSON.stringify({ type: "screen", id: "queue", title: "Queue", blocks: [{ type: "hero", id: "h", title: "Go", actions: acts }] }));
+    const shell = mount({ root, layout, url });
+    const press = (label) => find(byId(root, "h"), (x) => x.tagName === "BUTTON" && x.textContent === label).onclick();
+    answers.push({ status: 200, body: { toast: { title: "done", haptic: "success" } } }, { status: 200, body: { toast: { title: "late", haptic: "warning" } } });
+    press("Start");
+    await tick();
+    deepStrictEqual(buzz, [[10], [10, 60, 10]]);
+    press("Again");
+    await tick();
+    deepStrictEqual(posts[0], posts[1]);
+    deepStrictEqual(posts[0].body, { action: "start", block: "h", values: {}, screen: "queue" });
+    deepStrictEqual(buzz, [[10], [10, 60, 10], [30, 60, 30]]);
+    shell.close();
+  } finally {
+    delete g.navigator.vibrate;
+  }
+});
+
+test("an act's haptic on a platform with no vibration still posts its action", async () => {
+  strictEqual(typeof g.navigator.vibrate, "undefined");
+  const root = fresh();
+  kept.set("b:core/screens/queue", JSON.stringify({ type: "screen", id: "queue", title: "Queue", blocks: [{ type: "hero", id: "h", title: "Go", actions: [{ label: "Start", action: "start", haptic: "heavy" }] }] }));
+  const shell = mount({ root, layout, url });
+  answers.push({ status: 200, body: { toast: { title: "done", haptic: "heavy" } } });
+  find(byId(root, "h"), (x) => x.tagName === "BUTTON").onclick();
+  await tick();
+  deepStrictEqual(posts[0].body, { action: "start", block: "h", values: {}, screen: "queue" });
   shell.close();
 });

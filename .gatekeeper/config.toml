@@ -1,27 +1,26 @@
 packs = ["core", "rust", "ts"]
 integration = "staging"
-
+[cache]
+[scope]
+graphs = ["cargo"]
+ignore = ["docs/**", "**/*.md"]
 [budgets]
 "core/arch" = 600
 "rust/dead-code" = 180
-
 [pin]
-version = "1.10.1"
-x86_64-unknown-linux-gnu = "7113cda6fa7a3943b11d80997b19a567a878abb96f8bfaf2263e9f8f7b91d408"
-aarch64-apple-darwin = "64726e38cf1a352a356dfb903704a12804114355d027ccc1fee7345b91f250a1"
-
+version = "1.12.0"
+x86_64-unknown-linux-gnu = "f34ec2a02ce7a9541914b611b88f5ce108983aa44bf92a0c10ae14c81dc07722"
+aarch64-apple-darwin = "2cc3ca108bf69892dbb4417e5574b353c1a69d26fb998183dfb0e1d9029711d9"
 [ts]
 projects = ["web"]
-install = "npm --prefix web ci --no-audit --no-fund"
-
+install = "sh scripts/web-install.sh"
+[tests]
+soak = ["crates/blocks/tests/perf.rs", "crates/blocks/tests/soak.rs", "web/test/scan.test.ts"]
 [legs.web]
 platform = "linux"
-
 [legs.apple]
 platform = "macos"
-
 [docs]
 skip = [".drover/**"]
-
 [off]
 "core/actionlint" = "no GitHub workflows: CI is the GitLab mirror's .gitlab-ci.yml"

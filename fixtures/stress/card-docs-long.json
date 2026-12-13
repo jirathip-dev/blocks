@@ -1,0 +1,37 @@
+{
+  "badges": [
+    {
+      "popover": {
+        "items": [
+          {
+            "text": "Quotation",
+            "tone": "ok"
+          },
+          {
+            "text": "Company certificate",
+            "tone": "ok"
+          },
+          {
+            "text": "Purchase order",
+            "tone": "mute"
+          },
+          {
+            "text": "Tax invoice",
+            "tone": "mute"
+          }
+        ],
+        "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it"
+      },
+      "text": "Docs 2/4",
+      "tone": "warn"
+    },
+    {
+      "text": "Quoted",
+      "tone": "info"
+    }
+  ],
+  "id": "docs",
+  "subtitle": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+  "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+  "type": "card"
+}

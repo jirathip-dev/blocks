@@ -15,12 +15,22 @@ internal struct ListBlock: View {
         return held.compactMap { id in all.first { $0.key == id } } + all.filter { !held.contains($0.key) }
     }
 
+    private var column: CGFloat? {
+        let widths = block.rows.compactMap { row -> CGFloat? in
+            guard case .row(let line) = row, let figure = line.figure, figure.avatars?.isEmpty == false else { return nil }
+            return Faces.width(figure, Scale.faces.row)
+        }
+        return widths.max()
+    }
+
     private var page: Page? { if case .page(let p) = block.more { p } else { nil } }
 
     internal var body: some View {
         Group {
             if block.rows.isEmpty, let empty = block.empty {
                 EmptyText(text: empty)
+            } else if block.across == true {
+                AcrossRow(rows: rows)
             } else if let tiles = look.tiles {
                 VStack(spacing: tiles.seam) {
                     ForEach(rows, id: \.key) { item in
@@ -37,6 +47,7 @@ internal struct ListBlock: View {
                 lines(rows)
             }
         }
+        .environment(\.figureColumn, column)
         .animation(still ? nil : .snappy, value: held)
         .modifier(PageSaid(count: block.rows.count, paging: page != nil))
     }

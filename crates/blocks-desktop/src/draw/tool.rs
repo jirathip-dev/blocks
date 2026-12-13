@@ -14,6 +14,10 @@ const LINES: f32 = 12.0;
 const NAME_SHARE: f32 = 0.4;
 
 fn draw(b: &Tool, ui: &mut Ui, cx: &mut Cx<'_>) {
+    super::settle::or(ui, cx, b.settled.as_ref(), b.id.as_deref(), |ui, cx| full(b, ui, cx));
+}
+
+fn full(b: &Tool, ui: &mut Ui, cx: &mut Cx<'_>) {
     let look = cx.look;
     let key =
         b.id.as_deref()
@@ -27,7 +31,7 @@ fn draw(b: &Tool, ui: &mut Ui, cx: &mut Cx<'_>) {
     } else {
         look.line(ui)
     };
-    Frame::new().stroke(Stroke::new(1.0, edge)).show(ui, |ui| {
+    Frame::new().fill(look.card(ui)).stroke(Stroke::new(1.0, edge)).corner_radius(look.radius()).show(ui, |ui| {
         ui.set_width(ui.available_width());
         if head(b, ui, cx, open) {
             ui.data_mut(|d| d.insert_temp(key, !open));
@@ -98,6 +102,9 @@ fn head(b: &Tool, ui: &mut Ui, cx: &mut Cx<'_>, open: bool) -> bool {
     let r = ui
         .interact(rect, ui.scope_id().with("head"), Sense::click())
         .on_hover_cursor(CursorIcon::PointingHand);
+    if cx.on && r.hovered() {
+        ui.painter().rect_filled(rect, look.radius(), look.hover(ui).gamma_multiply(0.35));
+    }
     r.widget_info(|| WidgetInfo::selected(Role::Button, cx.on, open, &b.name));
     if let Some(me) = cx.me {
         cx.rec.tap(me, rect, cx.on);

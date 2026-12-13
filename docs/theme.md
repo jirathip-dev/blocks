@@ -101,7 +101,8 @@ A theme repo is any git repo with a folder per brand: `themes/<brand>/theme.json
   "colours": { "light": { "--bg": "#f3f0e8", "…": "all 19 tokens" }, "dark": { "--bg": "#121418", "…": "all 19" } },
   "fonts": { "type": "default", "text": "Inter", "code": "Fira Code" },
   "radius": 1,
-  "space": 1
+  "space": 1,
+  "style": { "buttons": "filled", "page": "plain", "labels": { "button": { "case": "as-is" } } }
 }
 ```
 
@@ -109,8 +110,12 @@ A theme repo is any git repo with a folder per brand: `themes/<brand>/theme.json
 - `fonts`: `type` is style.json's (`default`, `mono` or `serif`); `text` and `code` are optional family names set
   first in the label and code stacks. Fonts go by name only: each app ships its own font files.
 - `radius` and `space`: style.json's scales, 0 to 4; radius 1 is 12px.
+- `style` (optional): style.json's `buttons`, `page`, `figures`, `surface`, `fills`, `marks` and `sections` axes and
+  its `labels`, each with style.json's values, plus `accent`: `brand` (the default) or `neutral`, which sets `--l` and
+  `--fk-l` to each mode's `--fg` for a monochrome accent. `fills: solid` holds the theme to the solid gate.
 
-A theme sets only these: a key outside them (a `shadow`, a `motion`, a `fills`) is refused with an error naming it.
+A theme sets only these: a key outside them (a `shadow`, a `motion`, a top-level `fills`) is refused with an error
+naming it.
 Every other style value is the default look's. `blocks theme gate [<dir>]`, run in a theme repo's CI, holds every
 brand and variant to the format and the contrast gate in both modes and prints each one's checksum; it exits 0 when
 all pass, 1 on a gate miss and 2 on a file that does not read.
@@ -118,7 +123,8 @@ all pass, 1 on a gate miss and 2 on a file that does not read.
 ### Variants
 
 A variant names its brand and sets any part of it: `label`, any tokens of either mode, any of the three font keys,
-`radius`, `space`. Every value it leaves out is the brand's. It sits under its brand's folder and its `brand` must be
+`radius`, `space`, any `style` key (a label role replaces the brand's for that role). Every value it leaves out is the
+brand's. It sits under its brand's folder and its `brand` must be
 that folder's name; a variant of a variant, or one that sets nothing, is refused. The gate runs on the result.
 
 ```json
@@ -151,8 +157,8 @@ The command fetches that one commit with git (no prompts) into a cache keyed by 
 outside the format or a gate miss is exit 2 with one line naming the pin. A private theme repo needs a read
 credential wherever `blocks check` runs.
 
-`css` is the app's `tokens.css`: the 19 tokens of each mode, `--space`, `--radius` and the font stacks, following the
-device's mode unless `data-mode="light"` or `"dark"` on the root forces one. `json` is the resolved theme for code
+`css` is the app's `tokens.css`: the 19 tokens of each mode, `--space`, `--radius`, the font stacks and the rules of
+each `style` value that is not the default, following the device's mode unless `data-mode="light"` or `"dark"` on the root forces one. `json` is the resolved theme for code
 that cannot read CSS: `theme::Pinned::read` in Rust, `Look(pinned:dark:)` in SwiftUI. Both are generated: `blocks
 check` fails with `theme/stale` when a committed one is not what the pin writes, so never edit them.
 

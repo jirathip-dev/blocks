@@ -1,9 +1,10 @@
 use std::collections::BTreeMap;
+use std::ops::Range;
 
 use serde::{Deserialize, Serialize};
 use serde_json::{Map, Number, Value};
 
-use super::Block;
+use super::{Block, SeriesColour};
 use crate::expr::Expr;
 
 /// A field sent as `null` when it has no value, rather than left out.
@@ -33,7 +34,23 @@ words!(LaneState {
     Fail,
     Merged
 });
+words!(FaceName {
+    Kook,
+    Owo,
+    Zap,
+    Tin,
+    Bit,
+    Dj,
+    Moss,
+    Cat
+});
 words!(Keyboard { Default, Url, Number });
+words!(Haptic {
+    Light,
+    Success,
+    Warning,
+    Heavy
+});
 words!(Accessory { Chevron, None });
 words!(RowStyle { Link, Destructive });
 words!(CardKind {
@@ -57,6 +74,8 @@ words!(Sky {
     Storm
 });
 words!(ImageSize { Small, Large });
+words!(LineKind { Item, Note });
+words!(RowTone { Bad, Warn });
 
 wire! {
     /// A moment a value counts from or to; `label` shows it, `{}` the age since `since`, `{rel}` what is left until `until`.
@@ -110,10 +129,128 @@ impl From<Time> for Shown {
 }
 
 wire! {
-    /// A short text and its tone: a badge, or a toned subtitle.
+    /// A short text and its tone: a badge, or a toned subtitle; `mono` sets a fixed-width face, `glyph` draws a mark before it, `popover` makes a badge open an anchored preview and `hits` marks a row subtitle's matched words, each `[from, to)` in Unicode characters.
     pub struct Label {
         text: Shown,
         tone: Option<Tone>,
+        mono: Option<bool>,
+        glyph: Option<String>,
+        popover: Option<Popover>,
+        hits: Option<Vec<[u32; 2]>>,
+    }
+}
+
+fn hit(v: &Value) -> bool {
+    match v {
+        Value::Object(o) if o.contains_key("type") => false,
+        Value::Object(o) => (o.contains_key("hits") && o.contains_key("text")) || o.values().any(hit),
+        Value::Array(a) => a.iter().any(hit),
+        _ => false,
+    }
+}
+
+pub(crate) fn astray(kind: &str, block: &Fields) -> Option<String> {
+    let mut fields = block.iter();
+    fields
+        .any(|(f, v)| (kind != "row" || f != "subtitle") && hit(v))
+        .then(|| "hits on a label that is not a row's subtitle".into())
+}
+
+/// Splits `0..len` into runs, each `true` inside the sorted union of the hit `spans`.
+pub fn hit_runs(mut spans: Vec<(usize, usize)>, len: usize) -> Vec<(Range<usize>, bool)> {
+    spans.retain(|(a, b)| a < b);
+    spans.sort_unstable();
+    let mut merged: Vec<(usize, usize)> = vec![];
+    for (a, b) in spans {
+        match merged.last_mut() {
+            Some(last) if a <= last.1 => last.1 = last.1.max(b),
+            _ => merged.push((a, b)),
+        }
+    }
+    let mut out = vec![];
+    let mut done = 0;
+    for (a, b) in merged {
+        if a > done {
+            out.push((done..a, false));
+        }
+        out.push((a..b, true));
+        done = b;
+    }
+    if done < len {
+        out.push((done..len, false));
+    }
+    out
+}
+
+impl Chip {
+    /// The chip's `color` as RGB when it is `#rrggbb`, and whether that fill reads better under light text than dark.
+    #[must_use]
+    pub fn fill(&self) -> Option<([u8; 3], bool)> {
+        let digits = self.color.as_deref()?.strip_prefix('#').filter(|d| d.len() == 6)?;
+        let n = u32::from_str_radix(digits, 16).ok()?;
+        let [_, r, g, b] = n.to_be_bytes();
+        let linear = |c: u8| {
+            let v = f64::from(c) / 255.0;
+            if v <= 0.040_45 {
+                v / 12.92
+            } else {
+                ((v + 0.055) / 1.055).powf(2.4)
+            }
+        };
+        let lum = 0.2126 * linear(r) + 0.7152 * linear(g) + 0.0722 * linear(b);
+        Some(([r, g, b], lum < 0.19))
+    }
+
+    pub(crate) fn unfit_all(chips: Option<&Vec<Chip>>) -> Option<String> {
+        chips?
+            .iter()
+            .find(|c| c.color.is_some() && c.fill().is_none())
+            .map(|c| {
+                format!(
+                    "a chip colour {:?} that is not #rrggbb",
+                    c.color.as_deref().unwrap_or_default()
+                )
+            })
+    }
+}
+
+impl Label {
+    pub(crate) fn unfit_hits(&self) -> Option<String> {
+        let hits = self.hits.as_ref()?;
+        let Shown::Text(text) = &self.text else {
+            return Some("hits on a subtitle whose text is not a plain string".into());
+        };
+        let n = text.chars().count();
+        hits.iter().find_map(|&[from, to]| {
+            if from >= to {
+                Some(format!("a hit [{from}, {to}) that is empty or reversed"))
+            } else if usize::try_from(to).map_or(true, |to| to > n) {
+                Some(format!("a hit [{from}, {to}) past the subtitle's {n} characters"))
+            } else {
+                None
+            }
+        })
+    }
+}
+
+wire! {
+    /// A small chip in a row's or card's wrapping line: a label whose `color` (`#rrggbb`) fills it in place of its tone, its text kept readable, and whose `tap` runs on its own, not the row's or card's.
+    pub struct Chip {
+        text: Shown,
+        tone: Option<Tone>,
+        color: Option<String>,
+        mono: Option<bool>,
+        glyph: Option<String>,
+        popover: Option<Popover>,
+        tap: Option<Tap>,
+    }
+}
+
+wire! {
+    /// A badge's anchored preview: hover or tap opens it beside the badge without dimming the screen, an outside tap or Escape closes it; each item is a line.
+    pub struct Popover {
+        title: Option<String>,
+        items: Vec<Label>,
     }
 }
 
@@ -193,7 +330,7 @@ wire! {
 }
 
 wire! {
-    /// A labelled action: a screen's button, a swipe, a menu item.
+    /// A labelled action: a screen's button, a swipe, a menu item; its `icon` names a symbol (`plus`, `gear`, `share`, `info`, `filter`, `more`) or is a glyph drawn as it is, and a renderer that draws neither shows the label; its `haptic` plays when it is tapped where the renderer can play one; `form` names a form on the screen whose values its action sends too, over its own `values`.
     pub struct Act {
         label: String,
         icon: Option<String>,
@@ -204,16 +341,28 @@ wire! {
         confirm: Option<Confirm>,
         menu: Option<Vec<Act>>,
         enabled: Option<Expr>,
+        haptic: Option<Haptic>,
+        form: Option<String>,
     }
 }
 
 wire! {
-    /// A form's or a sheet's submit button.
+    /// An acted-on block's one-line result: its mark's tone, its text, and the label of the action that opens the full block again.
+    pub struct Settled {
+        text: String,
+        tone: Option<Tone>,
+        reopen: Option<String>,
+    }
+}
+
+wire! {
+    /// A form's or a sheet's submit button; a form refuses to send with every field empty unless `empty` is true.
     pub struct Submit {
         label: String,
         action: String,
         off: Option<bool>,
         values: Option<Fields>,
+        empty: Option<bool>,
     }
 }
 
@@ -227,6 +376,89 @@ pub enum FieldValue {
     Flag(bool),
 }
 
+impl Default for FieldValue {
+    fn default() -> Self {
+        Self::Text(String::new())
+    }
+}
+
+wire! {
+    /// A field's default value paired with the short note shown when overridden (e.g. "company 0.005 %").
+    pub struct NamedDefault {
+        value: FieldValue,
+        label: Option<String>,
+    }
+}
+
+/// A field's default: a bare value, or a value paired with a short `label` shown when overridden.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[serde(untagged)]
+pub enum FieldDefault {
+    Value(FieldValue),
+    Named(NamedDefault),
+}
+
+impl FieldDefault {
+    /// The underlying default value the field is compared against.
+    #[must_use]
+    pub fn value(&self) -> &FieldValue {
+        match self {
+            Self::Value(v) => v,
+            Self::Named(n) => &n.value,
+        }
+    }
+
+    /// The custom short note naming the default, when supplied.
+    #[must_use]
+    pub fn label(&self) -> Option<&str> {
+        match self {
+            Self::Value(_) => None,
+            Self::Named(n) => n.label.as_deref().filter(|s| !s.is_empty()),
+        }
+    }
+
+    /// The underlying default value formatted as plain text.
+    #[must_use]
+    pub fn shown(&self) -> String {
+        match self.value() {
+            FieldValue::Text(s) => s.clone(),
+            FieldValue::Number(n) => n.to_string(),
+            FieldValue::Flag(b) => if *b { "on" } else { "off" }.into(),
+        }
+    }
+}
+
+impl From<FieldValue> for FieldDefault {
+    fn from(v: FieldValue) -> Self {
+        Self::Value(v)
+    }
+}
+
+impl From<NamedDefault> for FieldDefault {
+    fn from(n: NamedDefault) -> Self {
+        Self::Named(n)
+    }
+}
+
+impl From<&str> for FieldDefault {
+    fn from(s: &str) -> Self {
+        Self::Value(FieldValue::Text(s.into()))
+    }
+}
+
+impl From<String> for FieldDefault {
+    fn from(s: String) -> Self {
+        Self::Value(FieldValue::Text(s))
+    }
+}
+
+impl From<bool> for FieldDefault {
+    fn from(b: bool) -> Self {
+        Self::Value(FieldValue::Flag(b))
+    }
+}
+
 wire! {
     /// A screen's bar of unsaved changes.
     pub struct Pending {
@@ -238,18 +470,67 @@ wire! {
 }
 
 wire! {
-    /// A row's figure: its state, tool, icon or avatar.
+    /// A row's figure: its state, tool, icon or avatar; `avatars` draws a stack of up to `limit` (default 3) overlapped faces, the last a `+N` circle past it, with `count` the whole group's size.
     pub struct Figure {
         state: Option<Tone>,
         tool: Option<String>,
         icon: Option<String>,
         avatar: Option<String>,
+        avatars: Option<Vec<Person>>,
+        limit: Option<u8>,
+        count: Option<u32>,
         coat: Option<String>,
         grow: Option<String>,
         act: Option<String>,
         issue: Option<u64>,
         moment: Option<String>,
         load: Option<String>,
+    }
+}
+
+wire! {
+    /// One face in an avatar stack: the person's name (read aloud, its first letter drawn with no `image`), and `arriving` to fade it in once.
+    pub struct Person {
+        name: String,
+        image: Option<String>,
+        arriving: Option<bool>,
+    }
+}
+
+impl Person {
+    /// The face's palette slot from `0` to `11`, the same one a group message from this name gets.
+    #[must_use]
+    pub fn hue(&self) -> usize {
+        super::slot(&self.name)
+    }
+}
+
+impl Figure {
+    /// The faces the stack draws and the `+N` count past its `limit`: three people show all three, six show two and `+4`.
+    pub fn stack(&self) -> (&[Person], Option<u32>) {
+        let all = self.avatars.as_deref().unwrap_or_default();
+        let limit = usize::from(self.limit.unwrap_or(3).max(2));
+        let total = self
+            .count
+            .map_or(all.len(), |c| usize::try_from(c).unwrap_or(usize::MAX).max(all.len()));
+        if total <= limit {
+            return (all, None);
+        }
+        let shown = all.get(..limit - 1).unwrap_or(all);
+        (shown, u32::try_from(total - shown.len()).ok())
+    }
+
+    /// The stack read as one name in `locale`'s words: "Ana and Ben", "Ana, Ben and Chai", "Ana, Ben and 4 more".
+    pub fn said(&self, locale: &super::Locale) -> String {
+        let (faces, more) = self.stack();
+        let names: Vec<&str> = faces.iter().map(|p| p.name.as_str()).collect();
+        if let Some(n) = more {
+            return names.join(", ") + &locale.word("more").replace("{n}", &n.to_string());
+        }
+        match names.split_last() {
+            Some((last, rest)) if !rest.is_empty() => rest.join(", ") + locale.word("and") + last,
+            _ => names.join(""),
+        }
     }
 }
 
@@ -387,8 +668,12 @@ wire! {
         limit: Option<String>,
         label: Option<String>,
         value: Option<String>,
+        look: Option<NodeLook>,
+        chips: Option<Vec<String>>,
     }
 }
+
+words!(NodeLook { Ghost, Dim });
 
 wire! {
     /// A folded card's main action.
@@ -416,8 +701,43 @@ wire! {
     }
 }
 
+words!(SaveState {
+    Saved,
+    Dirty,
+    Saving,
+    Conflict
+});
+
 wire! {
-    /// One answer of a choice; `src` is its picture; a `tap` runs instead of the choice's action.
+    /// Debounced autosave: `action` goes out once, `wait` ms (800 by default) after the last edit, with the values and `version`; `state` is the host's answer, `conflict` when it refused the version, and the renderer shows it instead of saving over it.
+    pub struct Autosave {
+        action: String,
+        wait: Option<u32>,
+        version: Option<String>,
+        state: Option<SaveState>,
+    }
+}
+
+wire! {
+    /// What a board's `move` sends: the moved card's id and the id of the lane it goes to.
+    pub struct CardMove {
+        card: String,
+        lane: String,
+    }
+}
+
+wire! {
+    /// A section's place in a `columns` section: `width` px, else a `fill` share of the width left (1); never under `min` or over `max` px, a drag on its `stretch` included.
+    pub struct SectionColumn {
+        width: Option<u32>,
+        fill: Option<u32>,
+        min: Option<u32>,
+        max: Option<u32>,
+    }
+}
+
+wire! {
+    /// One answer of a choice; `src` is its picture; a `tap` runs instead of the choice's action; a chip's `tone` colours it and its `acts` (at most 3) sit after its label.
     pub struct ChoiceOption {
         value: String,
         label: String,
@@ -425,6 +745,8 @@ wire! {
         values: Option<Fields>,
         confirm: Option<Confirm>,
         tap: Option<Tap>,
+        tone: Option<Tone>,
+        acts: Option<Vec<Act>>,
     }
 }
 
@@ -477,11 +799,22 @@ wire! {
 }
 
 wire! {
-    /// One image.
+    /// A row's leading checkbox, ticked while `checked`; a tap sends `action` with `values` and `checked` set to its new state, and `disabled` or no `action` draws it read-only.
+    pub struct RowTick {
+        checked: Option<bool>,
+        action: Option<String>,
+        values: Option<Fields>,
+        disabled: Option<bool>,
+    }
+}
+
+wire! {
+    /// One image: its caption drawn under it, its badge on its corner.
     pub struct Image {
         src: String,
         alt: Option<String>,
         caption: Option<String>,
+        badge: Option<Label>,
     }
 }
 
@@ -504,28 +837,36 @@ wire! {
 }
 
 wire! {
-    /// One row of a `lines` block: its id and its values by column name.
+    /// One row of a `lines` block: its id and values by column name; a `note` row draws `values.note` across the row and is left out of `calc`, `sum` and `balance`; `parent` names the row it sits under, listed after it, drawn indented and removed with it; `menu` sends each act with `row`, the row's id; `blocks` fold out under the row with the block's `detail` fields, `open` at first.
     pub struct LineItem {
         id: String,
         values: Fields,
+        kind: Option<LineKind>,
+        parent: Option<String>,
+        menu: Option<Vec<Act>>,
+        blocks: Option<Vec<Block>>,
+        open: Option<bool>,
     }
 }
 
 wire! {
-    /// An app's check on a `lines` block: on a row and a column, or on the whole block.
+    /// An app's check on a `lines` block: on a row and a column, or on the whole block; a `warn` mark draws the cell in the warn tone and never holds the submit, and an empty `message` adds no line.
     pub struct RowError {
         row: Option<String>,
         name: Option<String>,
+        #[serde(default)]
         message: String,
+        tone: Option<RowTone>,
     }
 }
 
 wire! {
-    /// A composer's picker: its name, current value and choices.
+    /// A composer's picker: its name, current value and choices, and an `icon` drawn before the value.
     pub struct ComposerChip {
         name: String,
         cur: Nullable<String>,
         all: Vec<String>,
+        icon: Option<String>,
     }
 }
 
@@ -541,6 +882,34 @@ wire! {
     /// A composer's turn in progress: when it started.
     pub struct Working {
         since: String,
+    }
+}
+
+wire! {
+    /// What a message's speaker is doing now: a short phrase and when it began; `shimmer` draws it as one line a sheen sweeps across, still under reduced motion.
+    pub struct Activity {
+        phrase: String,
+        since: String,
+        shimmer: Option<bool>,
+    }
+}
+
+wire! {
+    /// One emoji reaction on a message: the emoji, how many reacted with it and whether I did.
+    pub struct Reaction {
+        emoji: String,
+        count: u64,
+        mine: Option<bool>,
+    }
+}
+
+wire! {
+    /// A picked recipient in a token bar: its id, its name and its face.
+    pub struct BarToken {
+        id: String,
+        name: String,
+        avatar: Option<String>,
+        color: Option<SeriesColour>,
     }
 }
 

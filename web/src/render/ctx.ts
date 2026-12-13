@@ -4,7 +4,7 @@ import type { Held } from "../gesture.ts";
 import type { Locale } from "../gen/types.ts";
 import type { Theme } from "../theme.ts";
 
-export type Post = { action: unknown; block?: unknown; values?: unknown; confirm?: unknown };
+export type Post = { action: unknown; block?: unknown; values?: unknown; confirm?: unknown; haptic?: unknown };
 export type Store = { get(key: string): string | null; put(key: string, value: string | null): void };
 export type Renderer = (b: Blk, c: Ctx) => HTMLElement | null;
 export type Ctx = {
@@ -26,7 +26,7 @@ export type Ctx = {
 /// The body a post sends from `screen`: the wire's action.
 export const posted = (screen: string, a: Post): string => JSON.stringify({ screen, action: a.action, block: a.block ?? undefined, values: a.values ?? undefined });
 export const obj = (v: unknown): Blk => (isBlk(v) ? v : {});
-export const draft = (i: HTMLInputElement, key: string, store: Store) => {
+export const draft = (i: HTMLInputElement | HTMLTextAreaElement, key: string, store: Store) => {
   i.dataset["draft"] = key;
   i.value = store.get(key) ?? i.value;
   i.addEventListener("input", () => store.put(key, i.value || null));

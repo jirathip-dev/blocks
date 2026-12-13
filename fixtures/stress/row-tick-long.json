@@ -1,0 +1,28 @@
+{
+  "badge": {
+    "text": "ready",
+    "tone": "ok"
+  },
+  "button": {
+    "action": "attach-doc",
+    "label": "Attach"
+  },
+  "id": "tick",
+  "menu": [
+    {
+      "action": "rename-doc",
+      "label": "Rename"
+    },
+    {
+      "action": "remove-doc",
+      "label": "Remove"
+    }
+  ],
+  "subtitle": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+  "tick": {
+    "action": "tick-doc",
+    "checked": true
+  },
+  "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+  "type": "row"
+}

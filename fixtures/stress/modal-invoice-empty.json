@@ -1,0 +1,12 @@
+{
+  "blocks": [],
+  "cancel": "cancel",
+  "done": {
+    "action": "send-invoice",
+    "label": "send"
+  },
+  "id": "invoice",
+  "title": "Invoice 12",
+  "type": "modal",
+  "variant": "full"
+}

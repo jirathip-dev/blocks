@@ -1,0 +1,47 @@
+{
+  "kind": "screen",
+  "id": "projects-rail",
+  "variant": null,
+  "drawn": "native",
+  "role": "group",
+  "name": "Service costing",
+  "children": [
+    {
+      "kind": "nav",
+      "id": "pf-nav",
+      "variant": null,
+      "drawn": "native",
+      "role": "navigation",
+      "name": "main",
+      "children": []
+    },
+    {
+      "kind": "section",
+      "id": "pf-projects",
+      "variant": null,
+      "drawn": "native",
+      "role": "region",
+      "name": "Projects",
+      "children": []
+    },
+    {
+      "kind": "section",
+      "id": "pf-main",
+      "variant": null,
+      "drawn": "native",
+      "role": "region",
+      "name": "Costing",
+      "children": [
+        {
+          "kind": "text",
+          "id": "pf-note",
+          "variant": null,
+          "drawn": "native",
+          "role": "group",
+          "name": "pf-note",
+          "children": []
+        }
+      ]
+    }
+  ]
+}

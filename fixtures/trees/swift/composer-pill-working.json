@@ -1,0 +1,9 @@
+{
+  "kind": "composer",
+  "id": "pill-working",
+  "variant": "pill",
+  "drawn": "fallback",
+  "role": "group",
+  "name": "Message",
+  "children": []
+}

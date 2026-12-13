@@ -8,6 +8,8 @@ pub(crate) struct Run {
     ctx: egui::Context,
     pub(crate) stage: Stage,
     tree: Option<TreeUpdate>,
+    screen: Option<egui::Rect>,
+    pub(crate) copied: Vec<String>,
 }
 
 pub(crate) fn fixture(name: &str) -> Value {
@@ -18,11 +20,21 @@ pub(crate) fn fixture(name: &str) -> Value {
 }
 
 pub(crate) fn run(v: Value) -> Run {
+    sized(v, None)
+}
+
+pub(crate) fn sized(v: Value, screen: Option<egui::Rect>) -> Run {
     let ctx = egui::Context::default();
     ctx.enable_accesskit();
     let mut stage = Stage::default();
     stage.set(Some(&serde_json::from_value(v).unwrap()));
-    let mut r = Run { ctx, stage, tree: None };
+    let mut r = Run {
+        ctx,
+        stage,
+        tree: None,
+        screen,
+        copied: vec![],
+    };
     r.pass(vec![]);
     r.pass(vec![]);
     r
@@ -40,8 +52,18 @@ pub(crate) fn key(key: egui::Key, modifiers: egui::Modifiers) -> egui::Event {
 
 impl Run {
     pub(crate) fn pass(&mut self, events: Vec<egui::Event>) -> Vec<Event> {
+        self.timed(events, None)
+    }
+
+    pub(crate) fn pass_at(&mut self, events: Vec<egui::Event>, time: f64) -> Vec<Event> {
+        self.timed(events, Some(time))
+    }
+
+    fn timed(&mut self, events: Vec<egui::Event>, time: Option<f64>) -> Vec<Event> {
         let input = egui::RawInput {
             events,
+            time,
+            screen_rect: self.screen,
             ..Default::default()
         };
         let mut sent = vec![];
@@ -49,6 +71,11 @@ impl Run {
         let mut out = self.ctx.run_ui(input, |ui| sent = stage.show(ui, &Kit::default(), 0.0));
         out.textures_delta.clear();
         self.tree = out.platform_output.accesskit_update;
+        for c in out.platform_output.commands {
+            if let egui::OutputCommand::CopyText(t) = c {
+                self.copied.push(t);
+            }
+        }
         sent
     }
 
@@ -56,6 +83,39 @@ impl Run {
         let said = |n: &&Node| n.value() == Some(name) || n.label() == Some(name);
         let found = self.tree.as_ref().unwrap().nodes.iter().map(|(_, n)| n).find(said);
         found.unwrap_or_else(|| panic!("no node {name}"))
+    }
+
+    pub(crate) fn text(&self, text: &str) -> Rect {
+        let nodes = self.tree.as_ref().unwrap().nodes.iter().map(|(_, n)| n);
+        let found = nodes.filter(|n| n.value() == Some(text)).find_map(Node::bounds);
+        found.unwrap_or_else(|| panic!("no text {text}"))
+    }
+
+    pub(crate) fn tap(&self, id: &str) -> Rect {
+        let [x, y, w, h] = self.stage.drawn().unwrap().hits[id].tap.unwrap();
+        Rect::new(x, y, x + w, y + h)
+    }
+
+    pub(crate) fn has(&self, name: &str) -> bool {
+        let said = |n: &&Node| n.value() == Some(name) || n.label() == Some(name);
+        self.tree
+            .as_ref()
+            .unwrap()
+            .nodes
+            .iter()
+            .map(|(_, n)| n)
+            .any(|n| said(&n))
+    }
+
+    pub(crate) fn tree_nodes(&self) -> Vec<&Node> {
+        self.tree.as_ref().unwrap().nodes.iter().map(|(_, n)| n).collect()
+    }
+
+    pub(crate) fn dialog(&self) -> Option<&str> {
+        let nodes = self.tree.as_ref().unwrap().nodes.iter().map(|(_, n)| n);
+        nodes
+            .filter(|n| n.role() == egui::accesskit::Role::Dialog)
+            .find_map(|n| n.label())
     }
 
     pub(crate) fn click(&mut self, at: Rect) -> Vec<Event> {

@@ -1,6 +1,7 @@
 about = "every Swift library target builds for the iOS simulator, so an #if os(iOS) branch cannot break unseen"
 fix = "fix the error the iOS build names; qualify a SwiftUI type the generated Blocks types shadow (SwiftUI.Gesture)"
 budget_secs = 900
+when = "nightly"
 leg = "apple"
 paths = ["Package.swift", "swift/**", ".gatekeeper/gates/swift-ios.toml"]
 run = """

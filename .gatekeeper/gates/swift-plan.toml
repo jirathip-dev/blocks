@@ -1,8 +1,8 @@
 about = "blocks-snap --plan on every fixtures/blocks file at 390 in one process: seen.json has no tree rule (truncated, clipped-text and tap-target are an app's findings, as on web)"
 fix = "fix the view the run names in shots/plan/seen.json"
-budget_secs = 600
+budget_secs = 300
 leg = "apple"
-paths = ["Package.swift", "swift/**", "schema/sample.json", "fixtures/**", ".gatekeeper/gates/swift-plan.toml"]
+paths = ["Package.swift", "swift/**", "schema/sample.json", "fixtures/blocks/**", ".gatekeeper/gates/swift-plan.toml"]
 run = """
 if [ "${GATEKEEPER_HOST:-}" != ci ]; then echo "swift-plan: CI's apple leg runs it"; exit 0; fi
 set -e

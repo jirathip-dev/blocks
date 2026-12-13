@@ -1,0 +1,9 @@
+about = "patch::place inserts at the exact before/after/tail position and patch::pull removes by id to restore the original list"
+fix = "fix patch::place or patch::pull in crates/blocks/src/patch.rs to satisfy the counterexample Kani printed"
+run = "{tool:kani} kani -p blocks --lib --exact --harness patch::proofs::place_and_pull_round_trip"
+setup = ["rust"]
+paths = ["crates/blocks/src/patch.rs", "Cargo.toml", "Cargo.lock"]
+budget_secs = 300
+
+[law]
+holds = ["crates/blocks/src/patch.rs"]

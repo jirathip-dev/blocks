@@ -211,7 +211,6 @@ swift/Sources/BlocksUI/Kind/List.swift .padding(.leading, 12
 swift/Sources/BlocksUI/Kind/List.swift height: 0.5
 swift/Sources/BlocksUI/Kind/List.swift radius: 16
 swift/Sources/BlocksUI/Kind/Media.swift .ui(13
-swift/Sources/BlocksUI/Kind/Media.swift maxWidth: 720
 swift/Sources/BlocksUI/Kind/Media.swift spacing: 6
 swift/Sources/BlocksUI/Kind/Prose.swift .padding(.leading, 12
 swift/Sources/BlocksUI/Kind/Prose.swift .padding(12
@@ -228,20 +227,21 @@ swift/Sources/BlocksUI/Kind/Prose.swift spacing: 4
 swift/Sources/BlocksUI/Kind/Prose.swift spacing: 8
 swift/Sources/BlocksUI/Kind/Prose.swift width: 18
 swift/Sources/BlocksUI/Kind/Prose.swift width: 3
-swift/Sources/BlocksUI/Kind/Row.swift .black
+swift/Sources/BlocksUI/Kind/Row+Parts.swift .black
+swift/Sources/BlocksUI/Kind/Row+Parts.swift .padding(.horizontal, 12
+swift/Sources/BlocksUI/Kind/Row+Parts.swift .ui(13
+swift/Sources/BlocksUI/Kind/Row+Parts.swift minHeight: 30
+swift/Sources/BlocksUI/Kind/Row+Parts.swift radius: 12
+swift/Sources/BlocksUI/Kind/Row+Parts.swift y: -6
+swift/Sources/BlocksUI/Kind/Row+Parts.swift y: 8
 swift/Sources/BlocksUI/Kind/Row.swift .padding(.horizontal, 12
-swift/Sources/BlocksUI/Kind/Row.swift .padding(.horizontal, 12
-swift/Sources/BlocksUI/Kind/Row.swift .padding(.vertical, 10
 swift/Sources/BlocksUI/Kind/Row.swift .ui(12
 swift/Sources/BlocksUI/Kind/Row.swift .ui(12
-swift/Sources/BlocksUI/Kind/Row.swift .ui(13
 swift/Sources/BlocksUI/Kind/Row.swift .ui(13
 swift/Sources/BlocksUI/Kind/Row.swift .ui(15
 swift/Sources/BlocksUI/Kind/Row.swift height: 10
 swift/Sources/BlocksUI/Kind/Row.swift height: 28
-swift/Sources/BlocksUI/Kind/Row.swift minHeight: 30
 swift/Sources/BlocksUI/Kind/Row.swift minLength: 4
-swift/Sources/BlocksUI/Kind/Row.swift radius: 12
 swift/Sources/BlocksUI/Kind/Row.swift size: 11
 swift/Sources/BlocksUI/Kind/Row.swift size: 14
 swift/Sources/BlocksUI/Kind/Row.swift size: 15
@@ -251,9 +251,6 @@ swift/Sources/BlocksUI/Kind/Row.swift width: 10
 swift/Sources/BlocksUI/Kind/Row.swift width: 28
 swift/Sources/BlocksUI/Kind/Row.swift width: 28
 swift/Sources/BlocksUI/Kind/Row.swift width: 28
-swift/Sources/BlocksUI/Kind/Row.swift width: 3
-swift/Sources/BlocksUI/Kind/Row.swift y: -6
-swift/Sources/BlocksUI/Kind/Row.swift y: 8
 swift/Sources/BlocksUI/Kind/Run.swift .padding(10
 swift/Sources/BlocksUI/Kind/Run.swift .ui(12
 swift/Sources/BlocksUI/Kind/Run.swift .ui(12
@@ -378,7 +375,6 @@ swift/Sources/BlocksUI/Kind/Timeline.swift spacing: 2
 swift/Sources/BlocksUI/Kind/Timeline.swift spacing: 4
 swift/Sources/BlocksUI/Kind/Timeline.swift width: 2
 swift/Sources/BlocksUI/Kind/Timeline.swift width: 22
-swift/Sources/BlocksUI/Kind/Timeline.swift width: 3
 swift/Sources/BlocksUI/Kind/Timeline.swift y: 8
 swift/Sources/BlocksUI/Kind/Timeline.swift y: 8
 swift/Sources/BlocksUI/Kind/Toast.swift .padding(.leading, 12
@@ -396,7 +392,6 @@ swift/Sources/BlocksUI/Part/Fields.swift spacing: 10
 swift/Sources/BlocksUI/Part/Picture.swift .ui(12
 swift/Sources/BlocksUI/Part/Pill.swift .padding(.horizontal, 8
 swift/Sources/BlocksUI/Part/Pill.swift .padding(.vertical, 3
-swift/Sources/BlocksUI/Part/Pill.swift .ui(11
 swift/Sources/BlocksUI/Part/RoundButton.swift size: 15
 web/lint-fixtures/stale.css padding 6px
 web/src/css/base/control.css animation 1s
@@ -404,7 +399,6 @@ web/src/css/base/control.css min-width 28px
 web/src/css/base/control.css padding 1ch
 web/src/css/base/root.css background 25%
 web/src/css/kind/card.css border-top 3px
-web/src/css/kind/card.css box-shadow 3px
 web/src/css/kind/card.css box-shadow 3px
 web/src/css/kind/card.css max-width 40%
 web/src/css/kind/chart.css --chh 150px
@@ -600,7 +594,6 @@ web/src/css/kind/toast.css width 100vw
 web/src/css/kind/toast.css width 3px
 web/src/css/kind/toast.css width 520px
 web/src/css/kind/web.css max-height 80svh
-web/src/css/shell/notice.css top 30%
 web/src/css/shell/sheet.css max-height 90%
 web/src/css/shell/sheet.css max-width 640px
 web/src/css/shell/tabs.css box-shadow -2px

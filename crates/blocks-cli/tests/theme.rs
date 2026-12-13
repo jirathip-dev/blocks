@@ -46,8 +46,9 @@ struct Themes {
 impl Themes {
     fn new(name: &str) -> Themes {
         let dir = fresh(&format!("{name}-repo"));
-        let fixture = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../fixtures/theme-repo/themes");
-        copy(&fixture, &dir.join("themes"));
+        let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
+        copy(&root.join("fixtures/theme-repo/themes"), &dir.join("themes"));
+        copy(&root.join("themes"), &dir.join("themes"));
         git(&dir, &["init", "-q", "-b", "main"]);
         git(&dir, &["config", "user.email", "t@example.com"]);
         git(&dir, &["config", "user.name", "t"]);
@@ -181,6 +182,46 @@ fn a_bump_sets_the_files_checksum_and_writes_the_outputs_and_a_second_bump_chang
         rules(&json["warned"]).is_empty() && rules(&json["new"]).is_empty(),
         "{json}"
     );
+}
+
+#[test]
+fn a_pin_of_clean_neutral_or_neutral_pill_from_blocks_own_themes_writes_the_goldens() {
+    let themes = Themes::new("clean");
+    for variant in ["neutral", "neutral-pill"] {
+        let app = App::bumped(&format!("clean-{variant}"), &themes, "clean", Some(variant));
+        let want = themes.shasum(&["clean/theme.json", &format!("clean/variants/{variant}.json")]);
+        let config: Value = serde_json::from_str(&app.read(".blocks/guard.json")).unwrap();
+        assert_eq!(config["theme"]["sha256"], want.as_str());
+        let golden = |f: &str| {
+            std::fs::read_to_string(format!(
+                "{}/../../fixtures/theme-repo/gen/clean.{variant}.{f}",
+                env!("CARGO_MANIFEST_DIR")
+            ))
+            .unwrap()
+        };
+        assert_eq!(app.read("web/tokens.css"), golden("css"));
+        assert_eq!(app.read("apple/theme.json"), golden("json"));
+        assert_eq!(app.check().0, 0);
+    }
+}
+
+#[test]
+fn a_variant_with_style_axes_writes_their_rules_into_tokens_css_and_its_style_into_the_json() {
+    let themes = Themes::new("axes");
+    let app = App::bumped("axes", &themes, "acme", Some("app"));
+    let css = app.read("web/tokens.css");
+    assert!(css.contains("--dot:transparent}:root{--glass-tint:"), "{css}");
+    assert!(css.ends_with(".mdf>.mdo:not(.bad){color:var(--bg);background:var(--l);font-weight:600}button::before,a.btn::before{content:none}button::after,a.btn::after{content:\"\"}button.primary,a.btn.primary{background:var(--l);color:var(--bg);padding:0 var(--s3);font-weight:600}.as-title-label{text-transform:none}.as-button-label{text-transform:none}\n"), "{css}");
+    let json: Value = serde_json::from_str(&app.read("apple/theme.json")).unwrap();
+    assert_eq!(
+        (
+            &json["style"]["buttons"],
+            &json["style"]["page"],
+            &json["style"]["labels"]["button"]["case"]
+        ),
+        (&json!("filled"), &json!("plain"), &json!("as-is"))
+    );
+    assert_eq!(app.check().0, 0);
 }
 
 #[test]
@@ -343,6 +384,17 @@ fn theme_gate_lists_every_brand_and_variant_with_its_checksum_and_fails_on_a_gat
         text.contains(&format!("ok    {:<24} sha256 {night}\n", "acme/night")),
         "{text}"
     );
+    for (name, files) in [
+        ("acme/app", ["acme/theme.json", "acme/variants/app.json"]),
+        ("clean/neutral", ["clean/theme.json", "clean/variants/neutral.json"]),
+        (
+            "clean/neutral-pill",
+            ["clean/theme.json", "clean/variants/neutral-pill.json"],
+        ),
+    ] {
+        let sum = themes.shasum(&files);
+        assert!(text.contains(&format!("ok    {name:<24} sha256 {sum}\n")), "{text}");
+    }
     assert!(
         text.contains(&format!("FAIL  {:<24} fails the gate: dark: --fg on --bg", "acme/dim")),
         "{text}"

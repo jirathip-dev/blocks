@@ -19,12 +19,13 @@ internal struct TickRow: View {
     @Binding internal var edits: [String: JSONValue]
 
     private var now: JSONValue? {
-        edits[field.name] ?? (behaved.edited.contains(field.name) ? behaved.state[field.name]?.json : nil) ?? field.start
+        edits[field.name] ?? (behaved.set.contains(field.name) ? behaved.state[field.name]?.json : nil) ?? field.start
     }
 
     private var note: (text: String, tint: Color)? {
         let palette = look.palette
         if let error = field.error { return (error, palette.red) }
+        if let def = field.defaultNote(now) { return (def, palette.amber) }
         if let was = field.was { return ("\(fieldWords["was"]?.en ?? "was") \(was)", palette.lead) }
         return field.doc.map { ($0, palette.mute) }
     }
@@ -32,19 +33,22 @@ internal struct TickRow: View {
     internal var body: some View {
         let palette = look.palette
         let on = now?.bool != false
+        let warn = field.isChanged(now) && field.error == nil
         let typed = Binding { on ? now?.string ?? "" : field.value?.json.string ?? "" } set: { set(.string($0)) }
         HStack(alignment: .top, spacing: Scale.gap) {
             Button { set(on ? .bool(false) : field.value?.json ?? .string("")) } label: {
-                Image(systemName: on ? "checkmark.square.fill" : "square").foregroundStyle(palette.lead)
+                Image(systemName: on ? "checkmark.square.fill" : "square").foregroundStyle(warn ? palette.amber : palette.lead)
             }
             .buttonStyle(.plain).accessibilityLabel(field.label ?? field.name).accessibilityAddTraits(on ? .isSelected : [])
             VStack(alignment: .leading, spacing: Scale.pad) {
-                Text(field.label ?? field.name).ui(Scale.cell, .regular, look).foregroundStyle(palette.foreground)
+                FieldBadgeRow(badge: field.badge) {
+                    Text(field.label ?? field.name).ui(Scale.cell, .regular, look).foregroundStyle(palette.foreground)
+                }
                 if let sub = field.sub { Text(sub).ui(Scale.count, .regular, look).foregroundStyle(palette.mute) }
             }
             Spacer(minLength: 0)
             VStack(alignment: .trailing, spacing: Scale.pad) {
-                amount(typed).disabled(!on).foregroundStyle(on ? palette.foreground : palette.mute)
+                amount(typed).disabled(!on).foregroundStyle(on ? (warn ? palette.amber : palette.foreground) : palette.mute)
                 if let note { Text(note.text).ui(Scale.count, .regular, look).foregroundStyle(note.tint).multilineTextAlignment(.trailing) }
             }
             .frame(width: Scale.strip, alignment: .trailing)

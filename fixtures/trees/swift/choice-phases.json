@@ -1,0 +1,9 @@
+{
+  "kind": "choice",
+  "id": "phases",
+  "variant": null,
+  "drawn": "native",
+  "role": "group",
+  "name": "phase",
+  "children": []
+}

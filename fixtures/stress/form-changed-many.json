@@ -1,0 +1,2047 @@
+{
+  "action": "recalc",
+  "fields": [
+    {
+      "default": {
+        "label": "company 0.005 %",
+        "value": "0.005-0"
+      },
+      "keyboard": "number",
+      "label": "Drift %",
+      "name": "drift-0",
+      "type": "text",
+      "value": "0.008-0"
+    },
+    {
+      "default": "Auto",
+      "label": "Mode",
+      "name": "mode-1",
+      "options": [
+        "Auto",
+        "Manual"
+      ],
+      "type": "picker",
+      "value": "Manual-1"
+    },
+    {
+      "default": 15,
+      "label": "Margin",
+      "max": 100,
+      "min": 0,
+      "name": "margin-2",
+      "step": 5,
+      "type": "slider",
+      "unit": "%",
+      "value": 30
+    },
+    {
+      "as": "check",
+      "changed": true,
+      "label": "Safety briefing",
+      "name": "safety-3",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "default": {
+        "label": "company on",
+        "value": true
+      },
+      "label": "Auto-adjust",
+      "name": "override-4",
+      "type": "toggle",
+      "value": false
+    },
+    {
+      "default": {
+        "label": "company 0.005 %",
+        "value": "0.005-5"
+      },
+      "keyboard": "number",
+      "label": "Drift %",
+      "name": "drift-5",
+      "type": "text",
+      "value": "0.008-5"
+    },
+    {
+      "default": "Auto",
+      "label": "Mode",
+      "name": "mode-6",
+      "options": [
+        "Auto",
+        "Manual"
+      ],
+      "type": "picker",
+      "value": "Manual-6"
+    },
+    {
+      "default": 15,
+      "label": "Margin",
+      "max": 100,
+      "min": 0,
+      "name": "margin-7",
+      "step": 5,
+      "type": "slider",
+      "unit": "%",
+      "value": 30
+    },
+    {
+      "as": "check",
+      "changed": true,
+      "label": "Safety briefing",
+      "name": "safety-8",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "default": {
+        "label": "company on",
+        "value": true
+      },
+      "label": "Auto-adjust",
+      "name": "override-9",
+      "type": "toggle",
+      "value": false
+    },
+    {
+      "default": {
+        "label": "company 0.005 %",
+        "value": "0.005-10"
+      },
+      "keyboard": "number",
+      "label": "Drift %",
+      "name": "drift-10",
+      "type": "text",
+      "value": "0.008-10"
+    },
+    {
+      "default": "Auto",
+      "label": "Mode",
+      "name": "mode-11",
+      "options": [
+        "Auto",
+        "Manual"
+      ],
+      "type": "picker",
+      "value": "Manual-11"
+    },
+    {
+      "default": 15,
+      "label": "Margin",
+      "max": 100,
+      "min": 0,
+      "name": "margin-12",
+      "step": 5,
+      "type": "slider",
+      "unit": "%",
+      "value": 30
+    },
+    {
+      "as": "check",
+      "changed": true,
+      "label": "Safety briefing",
+      "name": "safety-13",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "default": {
+        "label": "company on",
+        "value": true
+      },
+      "label": "Auto-adjust",
+      "name": "override-14",
+      "type": "toggle",
+      "value": false
+    },
+    {
+      "default": {
+        "label": "company 0.005 %",
+        "value": "0.005-15"
+      },
+      "keyboard": "number",
+      "label": "Drift %",
+      "name": "drift-15",
+      "type": "text",
+      "value": "0.008-15"
+    },
+    {
+      "default": "Auto",
+      "label": "Mode",
+      "name": "mode-16",
+      "options": [
+        "Auto",
+        "Manual"
+      ],
+      "type": "picker",
+      "value": "Manual-16"
+    },
+    {
+      "default": 15,
+      "label": "Margin",
+      "max": 100,
+      "min": 0,
+      "name": "margin-17",
+      "step": 5,
+      "type": "slider",
+      "unit": "%",
+      "value": 30
+    },
+    {
+      "as": "check",
+      "changed": true,
+      "label": "Safety briefing",
+      "name": "safety-18",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "default": {
+        "label": "company on",
+        "value": true
+      },
+      "label": "Auto-adjust",
+      "name": "override-19",
+      "type": "toggle",
+      "value": false
+    },
+    {
+      "default": {
+        "label": "company 0.005 %",
+        "value": "0.005-20"
+      },
+      "keyboard": "number",
+      "label": "Drift %",
+      "name": "drift-20",
+      "type": "text",
+      "value": "0.008-20"
+    },
+    {
+      "default": "Auto",
+      "label": "Mode",
+      "name": "mode-21",
+      "options": [
+        "Auto",
+        "Manual"
+      ],
+      "type": "picker",
+      "value": "Manual-21"
+    },
+    {
+      "default": 15,
+      "label": "Margin",
+      "max": 100,
+      "min": 0,
+      "name": "margin-22",
+      "step": 5,
+      "type": "slider",
+      "unit": "%",
+      "value": 30
+    },
+    {
+      "as": "check",
+      "changed": true,
+      "label": "Safety briefing",
+      "name": "safety-23",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "default": {
+        "label": "company on",
+        "value": true
+      },
+      "label": "Auto-adjust",
+      "name": "override-24",
+      "type": "toggle",
+      "value": false
+    },
+    {
+      "default": {
+        "label": "company 0.005 %",
+        "value": "0.005-25"
+      },
+      "keyboard": "number",
+      "label": "Drift %",
+      "name": "drift-25",
+      "type": "text",
+      "value": "0.008-25"
+    },
+    {
+      "default": "Auto",
+      "label": "Mode",
+      "name": "mode-26",
+      "options": [
+        "Auto",
+        "Manual"
+      ],
+      "type": "picker",
+      "value": "Manual-26"
+    },
+    {
+      "default": 15,
+      "label": "Margin",
+      "max": 100,
+      "min": 0,
+      "name": "margin-27",
+      "step": 5,
+      "type": "slider",
+      "unit": "%",
+      "value": 30
+    },
+    {
+      "as": "check",
+      "changed": true,
+      "label": "Safety briefing",
+      "name": "safety-28",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "default": {
+        "label": "company on",
+        "value": true
+      },
+      "label": "Auto-adjust",
+      "name": "override-29",
+      "type": "toggle",
+      "value": false
+    },
+    {
+      "default": {
+        "label": "company 0.005 %",
+        "value": "0.005-30"
+      },
+      "keyboard": "number",
+      "label": "Drift %",
+      "name": "drift-30",
+      "type": "text",
+      "value": "0.008-30"
+    },
+    {
+      "default": "Auto",
+      "label": "Mode",
+      "name": "mode-31",
+      "options": [
+        "Auto",
+        "Manual"
+      ],
+      "type": "picker",
+      "value": "Manual-31"
+    },
+    {
+      "default": 15,
+      "label": "Margin",
+      "max": 100,
+      "min": 0,
+      "name": "margin-32",
+      "step": 5,
+      "type": "slider",
+      "unit": "%",
+      "value": 30
+    },
+    {
+      "as": "check",
+      "changed": true,
+      "label": "Safety briefing",
+      "name": "safety-33",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "default": {
+        "label": "company on",
+        "value": true
+      },
+      "label": "Auto-adjust",
+      "name": "override-34",
+      "type": "toggle",
+      "value": false
+    },
+    {
+      "default": {
+        "label": "company 0.005 %",
+        "value": "0.005-35"
+      },
+      "keyboard": "number",
+      "label": "Drift %",
+      "name": "drift-35",
+      "type": "text",
+      "value": "0.008-35"
+    },
+    {
+      "default": "Auto",
+      "label": "Mode",
+      "name": "mode-36",
+      "options": [
+        "Auto",
+        "Manual"
+      ],
+      "type": "picker",
+      "value": "Manual-36"
+    },
+    {
+      "default": 15,
+      "label": "Margin",
+      "max": 100,
+      "min": 0,
+      "name": "margin-37",
+      "step": 5,
+      "type": "slider",
+      "unit": "%",
+      "value": 30
+    },
+    {
+      "as": "check",
+      "changed": true,
+      "label": "Safety briefing",
+      "name": "safety-38",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "default": {
+        "label": "company on",
+        "value": true
+      },
+      "label": "Auto-adjust",
+      "name": "override-39",
+      "type": "toggle",
+      "value": false
+    },
+    {
+      "default": {
+        "label": "company 0.005 %",
+        "value": "0.005-40"
+      },
+      "keyboard": "number",
+      "label": "Drift %",
+      "name": "drift-40",
+      "type": "text",
+      "value": "0.008-40"
+    },
+    {
+      "default": "Auto",
+      "label": "Mode",
+      "name": "mode-41",
+      "options": [
+        "Auto",
+        "Manual"
+      ],
+      "type": "picker",
+      "value": "Manual-41"
+    },
+    {
+      "default": 15,
+      "label": "Margin",
+      "max": 100,
+      "min": 0,
+      "name": "margin-42",
+      "step": 5,
+      "type": "slider",
+      "unit": "%",
+      "value": 30
+    },
+    {
+      "as": "check",
+      "changed": true,
+      "label": "Safety briefing",
+      "name": "safety-43",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "default": {
+        "label": "company on",
+        "value": true
+      },
+      "label": "Auto-adjust",
+      "name": "override-44",
+      "type": "toggle",
+      "value": false
+    },
+    {
+      "default": {
+        "label": "company 0.005 %",
+        "value": "0.005-45"
+      },
+      "keyboard": "number",
+      "label": "Drift %",
+      "name": "drift-45",
+      "type": "text",
+      "value": "0.008-45"
+    },
+    {
+      "default": "Auto",
+      "label": "Mode",
+      "name": "mode-46",
+      "options": [
+        "Auto",
+        "Manual"
+      ],
+      "type": "picker",
+      "value": "Manual-46"
+    },
+    {
+      "default": 15,
+      "label": "Margin",
+      "max": 100,
+      "min": 0,
+      "name": "margin-47",
+      "step": 5,
+      "type": "slider",
+      "unit": "%",
+      "value": 30
+    },
+    {
+      "as": "check",
+      "changed": true,
+      "label": "Safety briefing",
+      "name": "safety-48",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "default": {
+        "label": "company on",
+        "value": true
+      },
+      "label": "Auto-adjust",
+      "name": "override-49",
+      "type": "toggle",
+      "value": false
+    },
+    {
+      "default": {
+        "label": "company 0.005 %",
+        "value": "0.005-50"
+      },
+      "keyboard": "number",
+      "label": "Drift %",
+      "name": "drift-50",
+      "type": "text",
+      "value": "0.008-50"
+    },
+    {
+      "default": "Auto",
+      "label": "Mode",
+      "name": "mode-51",
+      "options": [
+        "Auto",
+        "Manual"
+      ],
+      "type": "picker",
+      "value": "Manual-51"
+    },
+    {
+      "default": 15,
+      "label": "Margin",
+      "max": 100,
+      "min": 0,
+      "name": "margin-52",
+      "step": 5,
+      "type": "slider",
+      "unit": "%",
+      "value": 30
+    },
+    {
+      "as": "check",
+      "changed": true,
+      "label": "Safety briefing",
+      "name": "safety-53",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "default": {
+        "label": "company on",
+        "value": true
+      },
+      "label": "Auto-adjust",
+      "name": "override-54",
+      "type": "toggle",
+      "value": false
+    },
+    {
+      "default": {
+        "label": "company 0.005 %",
+        "value": "0.005-55"
+      },
+      "keyboard": "number",
+      "label": "Drift %",
+      "name": "drift-55",
+      "type": "text",
+      "value": "0.008-55"
+    },
+    {
+      "default": "Auto",
+      "label": "Mode",
+      "name": "mode-56",
+      "options": [
+        "Auto",
+        "Manual"
+      ],
+      "type": "picker",
+      "value": "Manual-56"
+    },
+    {
+      "default": 15,
+      "label": "Margin",
+      "max": 100,
+      "min": 0,
+      "name": "margin-57",
+      "step": 5,
+      "type": "slider",
+      "unit": "%",
+      "value": 30
+    },
+    {
+      "as": "check",
+      "changed": true,
+      "label": "Safety briefing",
+      "name": "safety-58",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "default": {
+        "label": "company on",
+        "value": true
+      },
+      "label": "Auto-adjust",
+      "name": "override-59",
+      "type": "toggle",
+      "value": false
+    },
+    {
+      "default": {
+        "label": "company 0.005 %",
+        "value": "0.005-60"
+      },
+      "keyboard": "number",
+      "label": "Drift %",
+      "name": "drift-60",
+      "type": "text",
+      "value": "0.008-60"
+    },
+    {
+      "default": "Auto",
+      "label": "Mode",
+      "name": "mode-61",
+      "options": [
+        "Auto",
+        "Manual"
+      ],
+      "type": "picker",
+      "value": "Manual-61"
+    },
+    {
+      "default": 15,
+      "label": "Margin",
+      "max": 100,
+      "min": 0,
+      "name": "margin-62",
+      "step": 5,
+      "type": "slider",
+      "unit": "%",
+      "value": 30
+    },
+    {
+      "as": "check",
+      "changed": true,
+      "label": "Safety briefing",
+      "name": "safety-63",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "default": {
+        "label": "company on",
+        "value": true
+      },
+      "label": "Auto-adjust",
+      "name": "override-64",
+      "type": "toggle",
+      "value": false
+    },
+    {
+      "default": {
+        "label": "company 0.005 %",
+        "value": "0.005-65"
+      },
+      "keyboard": "number",
+      "label": "Drift %",
+      "name": "drift-65",
+      "type": "text",
+      "value": "0.008-65"
+    },
+    {
+      "default": "Auto",
+      "label": "Mode",
+      "name": "mode-66",
+      "options": [
+        "Auto",
+        "Manual"
+      ],
+      "type": "picker",
+      "value": "Manual-66"
+    },
+    {
+      "default": 15,
+      "label": "Margin",
+      "max": 100,
+      "min": 0,
+      "name": "margin-67",
+      "step": 5,
+      "type": "slider",
+      "unit": "%",
+      "value": 30
+    },
+    {
+      "as": "check",
+      "changed": true,
+      "label": "Safety briefing",
+      "name": "safety-68",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "default": {
+        "label": "company on",
+        "value": true
+      },
+      "label": "Auto-adjust",
+      "name": "override-69",
+      "type": "toggle",
+      "value": false
+    },
+    {
+      "default": {
+        "label": "company 0.005 %",
+        "value": "0.005-70"
+      },
+      "keyboard": "number",
+      "label": "Drift %",
+      "name": "drift-70",
+      "type": "text",
+      "value": "0.008-70"
+    },
+    {
+      "default": "Auto",
+      "label": "Mode",
+      "name": "mode-71",
+      "options": [
+        "Auto",
+        "Manual"
+      ],
+      "type": "picker",
+      "value": "Manual-71"
+    },
+    {
+      "default": 15,
+      "label": "Margin",
+      "max": 100,
+      "min": 0,
+      "name": "margin-72",
+      "step": 5,
+      "type": "slider",
+      "unit": "%",
+      "value": 30
+    },
+    {
+      "as": "check",
+      "changed": true,
+      "label": "Safety briefing",
+      "name": "safety-73",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "default": {
+        "label": "company on",
+        "value": true
+      },
+      "label": "Auto-adjust",
+      "name": "override-74",
+      "type": "toggle",
+      "value": false
+    },
+    {
+      "default": {
+        "label": "company 0.005 %",
+        "value": "0.005-75"
+      },
+      "keyboard": "number",
+      "label": "Drift %",
+      "name": "drift-75",
+      "type": "text",
+      "value": "0.008-75"
+    },
+    {
+      "default": "Auto",
+      "label": "Mode",
+      "name": "mode-76",
+      "options": [
+        "Auto",
+        "Manual"
+      ],
+      "type": "picker",
+      "value": "Manual-76"
+    },
+    {
+      "default": 15,
+      "label": "Margin",
+      "max": 100,
+      "min": 0,
+      "name": "margin-77",
+      "step": 5,
+      "type": "slider",
+      "unit": "%",
+      "value": 30
+    },
+    {
+      "as": "check",
+      "changed": true,
+      "label": "Safety briefing",
+      "name": "safety-78",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "default": {
+        "label": "company on",
+        "value": true
+      },
+      "label": "Auto-adjust",
+      "name": "override-79",
+      "type": "toggle",
+      "value": false
+    },
+    {
+      "default": {
+        "label": "company 0.005 %",
+        "value": "0.005-80"
+      },
+      "keyboard": "number",
+      "label": "Drift %",
+      "name": "drift-80",
+      "type": "text",
+      "value": "0.008-80"
+    },
+    {
+      "default": "Auto",
+      "label": "Mode",
+      "name": "mode-81",
+      "options": [
+        "Auto",
+        "Manual"
+      ],
+      "type": "picker",
+      "value": "Manual-81"
+    },
+    {
+      "default": 15,
+      "label": "Margin",
+      "max": 100,
+      "min": 0,
+      "name": "margin-82",
+      "step": 5,
+      "type": "slider",
+      "unit": "%",
+      "value": 30
+    },
+    {
+      "as": "check",
+      "changed": true,
+      "label": "Safety briefing",
+      "name": "safety-83",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "default": {
+        "label": "company on",
+        "value": true
+      },
+      "label": "Auto-adjust",
+      "name": "override-84",
+      "type": "toggle",
+      "value": false
+    },
+    {
+      "default": {
+        "label": "company 0.005 %",
+        "value": "0.005-85"
+      },
+      "keyboard": "number",
+      "label": "Drift %",
+      "name": "drift-85",
+      "type": "text",
+      "value": "0.008-85"
+    },
+    {
+      "default": "Auto",
+      "label": "Mode",
+      "name": "mode-86",
+      "options": [
+        "Auto",
+        "Manual"
+      ],
+      "type": "picker",
+      "value": "Manual-86"
+    },
+    {
+      "default": 15,
+      "label": "Margin",
+      "max": 100,
+      "min": 0,
+      "name": "margin-87",
+      "step": 5,
+      "type": "slider",
+      "unit": "%",
+      "value": 30
+    },
+    {
+      "as": "check",
+      "changed": true,
+      "label": "Safety briefing",
+      "name": "safety-88",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "default": {
+        "label": "company on",
+        "value": true
+      },
+      "label": "Auto-adjust",
+      "name": "override-89",
+      "type": "toggle",
+      "value": false
+    },
+    {
+      "default": {
+        "label": "company 0.005 %",
+        "value": "0.005-90"
+      },
+      "keyboard": "number",
+      "label": "Drift %",
+      "name": "drift-90",
+      "type": "text",
+      "value": "0.008-90"
+    },
+    {
+      "default": "Auto",
+      "label": "Mode",
+      "name": "mode-91",
+      "options": [
+        "Auto",
+        "Manual"
+      ],
+      "type": "picker",
+      "value": "Manual-91"
+    },
+    {
+      "default": 15,
+      "label": "Margin",
+      "max": 100,
+      "min": 0,
+      "name": "margin-92",
+      "step": 5,
+      "type": "slider",
+      "unit": "%",
+      "value": 30
+    },
+    {
+      "as": "check",
+      "changed": true,
+      "label": "Safety briefing",
+      "name": "safety-93",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "default": {
+        "label": "company on",
+        "value": true
+      },
+      "label": "Auto-adjust",
+      "name": "override-94",
+      "type": "toggle",
+      "value": false
+    },
+    {
+      "default": {
+        "label": "company 0.005 %",
+        "value": "0.005-95"
+      },
+      "keyboard": "number",
+      "label": "Drift %",
+      "name": "drift-95",
+      "type": "text",
+      "value": "0.008-95"
+    },
+    {
+      "default": "Auto",
+      "label": "Mode",
+      "name": "mode-96",
+      "options": [
+        "Auto",
+        "Manual"
+      ],
+      "type": "picker",
+      "value": "Manual-96"
+    },
+    {
+      "default": 15,
+      "label": "Margin",
+      "max": 100,
+      "min": 0,
+      "name": "margin-97",
+      "step": 5,
+      "type": "slider",
+      "unit": "%",
+      "value": 30
+    },
+    {
+      "as": "check",
+      "changed": true,
+      "label": "Safety briefing",
+      "name": "safety-98",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "default": {
+        "label": "company on",
+        "value": true
+      },
+      "label": "Auto-adjust",
+      "name": "override-99",
+      "type": "toggle",
+      "value": false
+    },
+    {
+      "default": {
+        "label": "company 0.005 %",
+        "value": "0.005-100"
+      },
+      "keyboard": "number",
+      "label": "Drift %",
+      "name": "drift-100",
+      "type": "text",
+      "value": "0.008-100"
+    },
+    {
+      "default": "Auto",
+      "label": "Mode",
+      "name": "mode-101",
+      "options": [
+        "Auto",
+        "Manual"
+      ],
+      "type": "picker",
+      "value": "Manual-101"
+    },
+    {
+      "default": 15,
+      "label": "Margin",
+      "max": 100,
+      "min": 0,
+      "name": "margin-102",
+      "step": 5,
+      "type": "slider",
+      "unit": "%",
+      "value": 30
+    },
+    {
+      "as": "check",
+      "changed": true,
+      "label": "Safety briefing",
+      "name": "safety-103",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "default": {
+        "label": "company on",
+        "value": true
+      },
+      "label": "Auto-adjust",
+      "name": "override-104",
+      "type": "toggle",
+      "value": false
+    },
+    {
+      "default": {
+        "label": "company 0.005 %",
+        "value": "0.005-105"
+      },
+      "keyboard": "number",
+      "label": "Drift %",
+      "name": "drift-105",
+      "type": "text",
+      "value": "0.008-105"
+    },
+    {
+      "default": "Auto",
+      "label": "Mode",
+      "name": "mode-106",
+      "options": [
+        "Auto",
+        "Manual"
+      ],
+      "type": "picker",
+      "value": "Manual-106"
+    },
+    {
+      "default": 15,
+      "label": "Margin",
+      "max": 100,
+      "min": 0,
+      "name": "margin-107",
+      "step": 5,
+      "type": "slider",
+      "unit": "%",
+      "value": 30
+    },
+    {
+      "as": "check",
+      "changed": true,
+      "label": "Safety briefing",
+      "name": "safety-108",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "default": {
+        "label": "company on",
+        "value": true
+      },
+      "label": "Auto-adjust",
+      "name": "override-109",
+      "type": "toggle",
+      "value": false
+    },
+    {
+      "default": {
+        "label": "company 0.005 %",
+        "value": "0.005-110"
+      },
+      "keyboard": "number",
+      "label": "Drift %",
+      "name": "drift-110",
+      "type": "text",
+      "value": "0.008-110"
+    },
+    {
+      "default": "Auto",
+      "label": "Mode",
+      "name": "mode-111",
+      "options": [
+        "Auto",
+        "Manual"
+      ],
+      "type": "picker",
+      "value": "Manual-111"
+    },
+    {
+      "default": 15,
+      "label": "Margin",
+      "max": 100,
+      "min": 0,
+      "name": "margin-112",
+      "step": 5,
+      "type": "slider",
+      "unit": "%",
+      "value": 30
+    },
+    {
+      "as": "check",
+      "changed": true,
+      "label": "Safety briefing",
+      "name": "safety-113",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "default": {
+        "label": "company on",
+        "value": true
+      },
+      "label": "Auto-adjust",
+      "name": "override-114",
+      "type": "toggle",
+      "value": false
+    },
+    {
+      "default": {
+        "label": "company 0.005 %",
+        "value": "0.005-115"
+      },
+      "keyboard": "number",
+      "label": "Drift %",
+      "name": "drift-115",
+      "type": "text",
+      "value": "0.008-115"
+    },
+    {
+      "default": "Auto",
+      "label": "Mode",
+      "name": "mode-116",
+      "options": [
+        "Auto",
+        "Manual"
+      ],
+      "type": "picker",
+      "value": "Manual-116"
+    },
+    {
+      "default": 15,
+      "label": "Margin",
+      "max": 100,
+      "min": 0,
+      "name": "margin-117",
+      "step": 5,
+      "type": "slider",
+      "unit": "%",
+      "value": 30
+    },
+    {
+      "as": "check",
+      "changed": true,
+      "label": "Safety briefing",
+      "name": "safety-118",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "default": {
+        "label": "company on",
+        "value": true
+      },
+      "label": "Auto-adjust",
+      "name": "override-119",
+      "type": "toggle",
+      "value": false
+    },
+    {
+      "default": {
+        "label": "company 0.005 %",
+        "value": "0.005-120"
+      },
+      "keyboard": "number",
+      "label": "Drift %",
+      "name": "drift-120",
+      "type": "text",
+      "value": "0.008-120"
+    },
+    {
+      "default": "Auto",
+      "label": "Mode",
+      "name": "mode-121",
+      "options": [
+        "Auto",
+        "Manual"
+      ],
+      "type": "picker",
+      "value": "Manual-121"
+    },
+    {
+      "default": 15,
+      "label": "Margin",
+      "max": 100,
+      "min": 0,
+      "name": "margin-122",
+      "step": 5,
+      "type": "slider",
+      "unit": "%",
+      "value": 30
+    },
+    {
+      "as": "check",
+      "changed": true,
+      "label": "Safety briefing",
+      "name": "safety-123",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "default": {
+        "label": "company on",
+        "value": true
+      },
+      "label": "Auto-adjust",
+      "name": "override-124",
+      "type": "toggle",
+      "value": false
+    },
+    {
+      "default": {
+        "label": "company 0.005 %",
+        "value": "0.005-125"
+      },
+      "keyboard": "number",
+      "label": "Drift %",
+      "name": "drift-125",
+      "type": "text",
+      "value": "0.008-125"
+    },
+    {
+      "default": "Auto",
+      "label": "Mode",
+      "name": "mode-126",
+      "options": [
+        "Auto",
+        "Manual"
+      ],
+      "type": "picker",
+      "value": "Manual-126"
+    },
+    {
+      "default": 15,
+      "label": "Margin",
+      "max": 100,
+      "min": 0,
+      "name": "margin-127",
+      "step": 5,
+      "type": "slider",
+      "unit": "%",
+      "value": 30
+    },
+    {
+      "as": "check",
+      "changed": true,
+      "label": "Safety briefing",
+      "name": "safety-128",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "default": {
+        "label": "company on",
+        "value": true
+      },
+      "label": "Auto-adjust",
+      "name": "override-129",
+      "type": "toggle",
+      "value": false
+    },
+    {
+      "default": {
+        "label": "company 0.005 %",
+        "value": "0.005-130"
+      },
+      "keyboard": "number",
+      "label": "Drift %",
+      "name": "drift-130",
+      "type": "text",
+      "value": "0.008-130"
+    },
+    {
+      "default": "Auto",
+      "label": "Mode",
+      "name": "mode-131",
+      "options": [
+        "Auto",
+        "Manual"
+      ],
+      "type": "picker",
+      "value": "Manual-131"
+    },
+    {
+      "default": 15,
+      "label": "Margin",
+      "max": 100,
+      "min": 0,
+      "name": "margin-132",
+      "step": 5,
+      "type": "slider",
+      "unit": "%",
+      "value": 30
+    },
+    {
+      "as": "check",
+      "changed": true,
+      "label": "Safety briefing",
+      "name": "safety-133",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "default": {
+        "label": "company on",
+        "value": true
+      },
+      "label": "Auto-adjust",
+      "name": "override-134",
+      "type": "toggle",
+      "value": false
+    },
+    {
+      "default": {
+        "label": "company 0.005 %",
+        "value": "0.005-135"
+      },
+      "keyboard": "number",
+      "label": "Drift %",
+      "name": "drift-135",
+      "type": "text",
+      "value": "0.008-135"
+    },
+    {
+      "default": "Auto",
+      "label": "Mode",
+      "name": "mode-136",
+      "options": [
+        "Auto",
+        "Manual"
+      ],
+      "type": "picker",
+      "value": "Manual-136"
+    },
+    {
+      "default": 15,
+      "label": "Margin",
+      "max": 100,
+      "min": 0,
+      "name": "margin-137",
+      "step": 5,
+      "type": "slider",
+      "unit": "%",
+      "value": 30
+    },
+    {
+      "as": "check",
+      "changed": true,
+      "label": "Safety briefing",
+      "name": "safety-138",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "default": {
+        "label": "company on",
+        "value": true
+      },
+      "label": "Auto-adjust",
+      "name": "override-139",
+      "type": "toggle",
+      "value": false
+    },
+    {
+      "default": {
+        "label": "company 0.005 %",
+        "value": "0.005-140"
+      },
+      "keyboard": "number",
+      "label": "Drift %",
+      "name": "drift-140",
+      "type": "text",
+      "value": "0.008-140"
+    },
+    {
+      "default": "Auto",
+      "label": "Mode",
+      "name": "mode-141",
+      "options": [
+        "Auto",
+        "Manual"
+      ],
+      "type": "picker",
+      "value": "Manual-141"
+    },
+    {
+      "default": 15,
+      "label": "Margin",
+      "max": 100,
+      "min": 0,
+      "name": "margin-142",
+      "step": 5,
+      "type": "slider",
+      "unit": "%",
+      "value": 30
+    },
+    {
+      "as": "check",
+      "changed": true,
+      "label": "Safety briefing",
+      "name": "safety-143",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "default": {
+        "label": "company on",
+        "value": true
+      },
+      "label": "Auto-adjust",
+      "name": "override-144",
+      "type": "toggle",
+      "value": false
+    },
+    {
+      "default": {
+        "label": "company 0.005 %",
+        "value": "0.005-145"
+      },
+      "keyboard": "number",
+      "label": "Drift %",
+      "name": "drift-145",
+      "type": "text",
+      "value": "0.008-145"
+    },
+    {
+      "default": "Auto",
+      "label": "Mode",
+      "name": "mode-146",
+      "options": [
+        "Auto",
+        "Manual"
+      ],
+      "type": "picker",
+      "value": "Manual-146"
+    },
+    {
+      "default": 15,
+      "label": "Margin",
+      "max": 100,
+      "min": 0,
+      "name": "margin-147",
+      "step": 5,
+      "type": "slider",
+      "unit": "%",
+      "value": 30
+    },
+    {
+      "as": "check",
+      "changed": true,
+      "label": "Safety briefing",
+      "name": "safety-148",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "default": {
+        "label": "company on",
+        "value": true
+      },
+      "label": "Auto-adjust",
+      "name": "override-149",
+      "type": "toggle",
+      "value": false
+    },
+    {
+      "default": {
+        "label": "company 0.005 %",
+        "value": "0.005-150"
+      },
+      "keyboard": "number",
+      "label": "Drift %",
+      "name": "drift-150",
+      "type": "text",
+      "value": "0.008-150"
+    },
+    {
+      "default": "Auto",
+      "label": "Mode",
+      "name": "mode-151",
+      "options": [
+        "Auto",
+        "Manual"
+      ],
+      "type": "picker",
+      "value": "Manual-151"
+    },
+    {
+      "default": 15,
+      "label": "Margin",
+      "max": 100,
+      "min": 0,
+      "name": "margin-152",
+      "step": 5,
+      "type": "slider",
+      "unit": "%",
+      "value": 30
+    },
+    {
+      "as": "check",
+      "changed": true,
+      "label": "Safety briefing",
+      "name": "safety-153",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "default": {
+        "label": "company on",
+        "value": true
+      },
+      "label": "Auto-adjust",
+      "name": "override-154",
+      "type": "toggle",
+      "value": false
+    },
+    {
+      "default": {
+        "label": "company 0.005 %",
+        "value": "0.005-155"
+      },
+      "keyboard": "number",
+      "label": "Drift %",
+      "name": "drift-155",
+      "type": "text",
+      "value": "0.008-155"
+    },
+    {
+      "default": "Auto",
+      "label": "Mode",
+      "name": "mode-156",
+      "options": [
+        "Auto",
+        "Manual"
+      ],
+      "type": "picker",
+      "value": "Manual-156"
+    },
+    {
+      "default": 15,
+      "label": "Margin",
+      "max": 100,
+      "min": 0,
+      "name": "margin-157",
+      "step": 5,
+      "type": "slider",
+      "unit": "%",
+      "value": 30
+    },
+    {
+      "as": "check",
+      "changed": true,
+      "label": "Safety briefing",
+      "name": "safety-158",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "default": {
+        "label": "company on",
+        "value": true
+      },
+      "label": "Auto-adjust",
+      "name": "override-159",
+      "type": "toggle",
+      "value": false
+    },
+    {
+      "default": {
+        "label": "company 0.005 %",
+        "value": "0.005-160"
+      },
+      "keyboard": "number",
+      "label": "Drift %",
+      "name": "drift-160",
+      "type": "text",
+      "value": "0.008-160"
+    },
+    {
+      "default": "Auto",
+      "label": "Mode",
+      "name": "mode-161",
+      "options": [
+        "Auto",
+        "Manual"
+      ],
+      "type": "picker",
+      "value": "Manual-161"
+    },
+    {
+      "default": 15,
+      "label": "Margin",
+      "max": 100,
+      "min": 0,
+      "name": "margin-162",
+      "step": 5,
+      "type": "slider",
+      "unit": "%",
+      "value": 30
+    },
+    {
+      "as": "check",
+      "changed": true,
+      "label": "Safety briefing",
+      "name": "safety-163",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "default": {
+        "label": "company on",
+        "value": true
+      },
+      "label": "Auto-adjust",
+      "name": "override-164",
+      "type": "toggle",
+      "value": false
+    },
+    {
+      "default": {
+        "label": "company 0.005 %",
+        "value": "0.005-165"
+      },
+      "keyboard": "number",
+      "label": "Drift %",
+      "name": "drift-165",
+      "type": "text",
+      "value": "0.008-165"
+    },
+    {
+      "default": "Auto",
+      "label": "Mode",
+      "name": "mode-166",
+      "options": [
+        "Auto",
+        "Manual"
+      ],
+      "type": "picker",
+      "value": "Manual-166"
+    },
+    {
+      "default": 15,
+      "label": "Margin",
+      "max": 100,
+      "min": 0,
+      "name": "margin-167",
+      "step": 5,
+      "type": "slider",
+      "unit": "%",
+      "value": 30
+    },
+    {
+      "as": "check",
+      "changed": true,
+      "label": "Safety briefing",
+      "name": "safety-168",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "default": {
+        "label": "company on",
+        "value": true
+      },
+      "label": "Auto-adjust",
+      "name": "override-169",
+      "type": "toggle",
+      "value": false
+    },
+    {
+      "default": {
+        "label": "company 0.005 %",
+        "value": "0.005-170"
+      },
+      "keyboard": "number",
+      "label": "Drift %",
+      "name": "drift-170",
+      "type": "text",
+      "value": "0.008-170"
+    },
+    {
+      "default": "Auto",
+      "label": "Mode",
+      "name": "mode-171",
+      "options": [
+        "Auto",
+        "Manual"
+      ],
+      "type": "picker",
+      "value": "Manual-171"
+    },
+    {
+      "default": 15,
+      "label": "Margin",
+      "max": 100,
+      "min": 0,
+      "name": "margin-172",
+      "step": 5,
+      "type": "slider",
+      "unit": "%",
+      "value": 30
+    },
+    {
+      "as": "check",
+      "changed": true,
+      "label": "Safety briefing",
+      "name": "safety-173",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "default": {
+        "label": "company on",
+        "value": true
+      },
+      "label": "Auto-adjust",
+      "name": "override-174",
+      "type": "toggle",
+      "value": false
+    },
+    {
+      "default": {
+        "label": "company 0.005 %",
+        "value": "0.005-175"
+      },
+      "keyboard": "number",
+      "label": "Drift %",
+      "name": "drift-175",
+      "type": "text",
+      "value": "0.008-175"
+    },
+    {
+      "default": "Auto",
+      "label": "Mode",
+      "name": "mode-176",
+      "options": [
+        "Auto",
+        "Manual"
+      ],
+      "type": "picker",
+      "value": "Manual-176"
+    },
+    {
+      "default": 15,
+      "label": "Margin",
+      "max": 100,
+      "min": 0,
+      "name": "margin-177",
+      "step": 5,
+      "type": "slider",
+      "unit": "%",
+      "value": 30
+    },
+    {
+      "as": "check",
+      "changed": true,
+      "label": "Safety briefing",
+      "name": "safety-178",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "default": {
+        "label": "company on",
+        "value": true
+      },
+      "label": "Auto-adjust",
+      "name": "override-179",
+      "type": "toggle",
+      "value": false
+    },
+    {
+      "default": {
+        "label": "company 0.005 %",
+        "value": "0.005-180"
+      },
+      "keyboard": "number",
+      "label": "Drift %",
+      "name": "drift-180",
+      "type": "text",
+      "value": "0.008-180"
+    },
+    {
+      "default": "Auto",
+      "label": "Mode",
+      "name": "mode-181",
+      "options": [
+        "Auto",
+        "Manual"
+      ],
+      "type": "picker",
+      "value": "Manual-181"
+    },
+    {
+      "default": 15,
+      "label": "Margin",
+      "max": 100,
+      "min": 0,
+      "name": "margin-182",
+      "step": 5,
+      "type": "slider",
+      "unit": "%",
+      "value": 30
+    },
+    {
+      "as": "check",
+      "changed": true,
+      "label": "Safety briefing",
+      "name": "safety-183",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "default": {
+        "label": "company on",
+        "value": true
+      },
+      "label": "Auto-adjust",
+      "name": "override-184",
+      "type": "toggle",
+      "value": false
+    },
+    {
+      "default": {
+        "label": "company 0.005 %",
+        "value": "0.005-185"
+      },
+      "keyboard": "number",
+      "label": "Drift %",
+      "name": "drift-185",
+      "type": "text",
+      "value": "0.008-185"
+    },
+    {
+      "default": "Auto",
+      "label": "Mode",
+      "name": "mode-186",
+      "options": [
+        "Auto",
+        "Manual"
+      ],
+      "type": "picker",
+      "value": "Manual-186"
+    },
+    {
+      "default": 15,
+      "label": "Margin",
+      "max": 100,
+      "min": 0,
+      "name": "margin-187",
+      "step": 5,
+      "type": "slider",
+      "unit": "%",
+      "value": 30
+    },
+    {
+      "as": "check",
+      "changed": true,
+      "label": "Safety briefing",
+      "name": "safety-188",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "default": {
+        "label": "company on",
+        "value": true
+      },
+      "label": "Auto-adjust",
+      "name": "override-189",
+      "type": "toggle",
+      "value": false
+    },
+    {
+      "default": {
+        "label": "company 0.005 %",
+        "value": "0.005-190"
+      },
+      "keyboard": "number",
+      "label": "Drift %",
+      "name": "drift-190",
+      "type": "text",
+      "value": "0.008-190"
+    },
+    {
+      "default": "Auto",
+      "label": "Mode",
+      "name": "mode-191",
+      "options": [
+        "Auto",
+        "Manual"
+      ],
+      "type": "picker",
+      "value": "Manual-191"
+    },
+    {
+      "default": 15,
+      "label": "Margin",
+      "max": 100,
+      "min": 0,
+      "name": "margin-192",
+      "step": 5,
+      "type": "slider",
+      "unit": "%",
+      "value": 30
+    },
+    {
+      "as": "check",
+      "changed": true,
+      "label": "Safety briefing",
+      "name": "safety-193",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "default": {
+        "label": "company on",
+        "value": true
+      },
+      "label": "Auto-adjust",
+      "name": "override-194",
+      "type": "toggle",
+      "value": false
+    },
+    {
+      "default": {
+        "label": "company 0.005 %",
+        "value": "0.005-195"
+      },
+      "keyboard": "number",
+      "label": "Drift %",
+      "name": "drift-195",
+      "type": "text",
+      "value": "0.008-195"
+    },
+    {
+      "default": "Auto",
+      "label": "Mode",
+      "name": "mode-196",
+      "options": [
+        "Auto",
+        "Manual"
+      ],
+      "type": "picker",
+      "value": "Manual-196"
+    },
+    {
+      "default": 15,
+      "label": "Margin",
+      "max": 100,
+      "min": 0,
+      "name": "margin-197",
+      "step": 5,
+      "type": "slider",
+      "unit": "%",
+      "value": 30
+    },
+    {
+      "as": "check",
+      "changed": true,
+      "label": "Safety briefing",
+      "name": "safety-198",
+      "type": "toggle",
+      "value": true
+    },
+    {
+      "default": {
+        "label": "company on",
+        "value": true
+      },
+      "label": "Auto-adjust",
+      "name": "override-199",
+      "type": "toggle",
+      "value": false
+    }
+  ],
+  "id": "changed",
+  "type": "form"
+}

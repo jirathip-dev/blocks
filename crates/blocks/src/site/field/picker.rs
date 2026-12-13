@@ -23,7 +23,29 @@ pub(super) fn view(w: &mut W<'_>, x: &Value, attrs: &[(&str, &str)]) {
         w.close("span");
         return;
     }
+    if crate::site::write::on(x, "multi") {
+        let picked: Vec<String> = list(x, "values").iter().map(|v| shown(Some(v))).collect();
+        let mut at = attrs.to_vec();
+        at.push(("multiple", ""));
+        w.open("select", "", &at);
+        let mut seen: Vec<String> = vec![];
+        for o in picked
+            .iter()
+            .cloned()
+            .chain(list(x, "options").iter().map(|o| shown(Some(o))))
+        {
+            if !o.is_empty() && !seen.contains(&o) {
+                w.option(&o, &o, picked.contains(&o));
+                seen.push(o);
+            }
+        }
+        w.close("select");
+        return;
+    }
     w.open("select", "", attrs);
+    if crate::site::write::on(x, "clear") {
+        w.option("", "", value.is_empty());
+    }
     let mut seen: Vec<String> = vec![];
     for o in std::iter::once(x.get("value")).chain(list(x, "options").iter().map(Some)) {
         let o = shown(o);

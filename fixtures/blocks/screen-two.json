@@ -1,0 +1,39 @@
+{
+  "type": "screen",
+  "id": "two",
+  "title": "Launch team",
+  "figure": {
+    "avatars": [
+      {
+        "name": "Ana"
+      },
+      {
+        "name": "Ben"
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "type": "list",
+      "id": "two-rows",
+      "rows": [
+        {
+          "type": "row",
+          "id": "two-row",
+          "title": "Launch team",
+          "figure": {
+            "avatars": [
+              {
+                "name": "Ana"
+              },
+              {
+                "name": "Ben"
+              }
+            ]
+          },
+          "value": "9:41"
+        }
+      ]
+    }
+  ]
+}

@@ -4,7 +4,12 @@
   "items": [
     {
       "src": "/media/a.png",
-      "alt": "a"
+      "alt": "a",
+      "caption": "before",
+      "badge": {
+        "text": "✎ 4",
+        "tone": "warn"
+      }
     }
   ]
 }

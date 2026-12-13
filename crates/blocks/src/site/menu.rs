@@ -8,7 +8,7 @@ pub(crate) struct On<'a> {
 }
 
 pub(crate) fn menu(w: &mut W<'_>, name: &str, label: &str, acts: &[Value], cls: &str, on: &On<'_>) {
-    let part = std::mem::take(&mut w.label);
+    let part = w.part();
     if acts.is_empty() {
         return;
     }

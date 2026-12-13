@@ -12,6 +12,7 @@ The Rust type `Tool`; in TS, `tool(fields: Tool)` from `web/src/gen/builders.ts`
 | `body` | `string` | optional |
 | `id` | `string` | optional |
 | `name` | `string` | required |
+| `settled` | `Settled` | optional |
 | `show` | `Expr` | optional |
 | `state` | `ToolState` | required |
 | `summary` | `string` | optional |

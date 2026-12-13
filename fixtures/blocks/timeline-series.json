@@ -1,0 +1,191 @@
+{
+  "type": "timeline",
+  "id": "series",
+  "title": "Activity breakdown",
+  "from": "2026-12-01",
+  "to": "2026-12-21",
+  "off": [
+    "2026-12-05",
+    "2026-12-06",
+    "2026-12-12",
+    "2026-12-13",
+    "2026-12-19",
+    "2026-12-20"
+  ],
+  "tracks": [
+    {
+      "id": "g0",
+      "title": "Site prep",
+      "subtitle": "Earthworks",
+      "bars": [
+        {
+          "id": "s01",
+          "start": "2026-12-01",
+          "end": "2026-12-04",
+          "label": "Clear",
+          "series": 0,
+          "progress": 100,
+          "fixed": true
+        },
+        {
+          "id": "s02",
+          "start": "2026-12-07",
+          "end": "2026-12-10",
+          "label": "Grade",
+          "series": "teal",
+          "progress": 70
+        },
+        {
+          "id": "s03",
+          "start": "2026-12-14",
+          "end": "2026-12-14",
+          "label": "Test",
+          "series": 2
+        }
+      ]
+    },
+    {
+      "id": "g1",
+      "title": "Structure",
+      "subtitle": "Frame & core",
+      "bars": [
+        {
+          "id": "s11",
+          "start": "2026-12-02",
+          "end": "2026-12-08",
+          "label": "Footings",
+          "series": "olive",
+          "progress": 60
+        },
+        {
+          "id": "s12",
+          "start": "2026-12-10",
+          "end": "2026-12-16",
+          "label": "Steel",
+          "series": 4
+        }
+      ]
+    },
+    {
+      "id": "g2",
+      "title": "Envelope",
+      "subtitle": "Façade & roof",
+      "bars": [
+        {
+          "id": "s21",
+          "start": "2026-12-04",
+          "end": "2026-12-11",
+          "label": "Cladding",
+          "series": "orange",
+          "progress": 40
+        },
+        {
+          "id": "s22",
+          "start": "2026-12-14",
+          "end": "2026-12-18",
+          "label": "Glazing",
+          "series": 6
+        }
+      ]
+    },
+    {
+      "id": "g3",
+      "title": "Services",
+      "subtitle": "MEP",
+      "bars": [
+        {
+          "id": "s31",
+          "start": "2026-12-03",
+          "end": "2026-12-09",
+          "label": "HVAC",
+          "series": "rose"
+        },
+        {
+          "id": "s32",
+          "start": "2026-12-11",
+          "end": "2026-12-17",
+          "label": "Electrical",
+          "series": 8,
+          "progress": 25
+        }
+      ]
+    },
+    {
+      "id": "g4",
+      "title": "Finishes",
+      "subtitle": "Interior",
+      "bars": [
+        {
+          "id": "s41",
+          "start": "2026-12-07",
+          "end": "2026-12-11",
+          "label": "Drywall",
+          "series": "indigo"
+        },
+        {
+          "id": "s42",
+          "start": "2026-12-14",
+          "end": "2026-12-17",
+          "label": "Joinery",
+          "series": 10
+        },
+        {
+          "id": "s43",
+          "start": "2026-12-18",
+          "end": "2026-12-21",
+          "label": "Snag",
+          "series": "slate"
+        }
+      ]
+    },
+    {
+      "id": "g5",
+      "title": "Shared crews",
+      "subtitle": "Multi-group",
+      "bars": [
+        {
+          "id": "s51",
+          "start": "2026-12-01",
+          "end": "2026-12-08",
+          "label": "Core & MEP",
+          "series": [
+            "blue",
+            "rose"
+          ],
+          "progress": 50
+        },
+        {
+          "id": "s52",
+          "start": "2026-12-10",
+          "end": "2026-12-18",
+          "label": "Commissioning",
+          "series": [
+            1,
+            4,
+            8
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g6",
+      "title": "Handover",
+      "subtitle": "All trades",
+      "bars": [
+        {
+          "id": "s61",
+          "start": "2026-12-07",
+          "end": "2026-12-17",
+          "label": "Joint sign-off",
+          "series": [
+            "green",
+            "orange",
+            "purple",
+            "slate"
+          ],
+          "fixed": true
+        }
+      ]
+    }
+  ]
+}

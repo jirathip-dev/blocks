@@ -1,5 +1,5 @@
 import { createContext, createElement, useContext, useLayoutEffect, useRef } from "react";
-import { fill, hits, type List, said } from "../../../src/core/index.ts";
+import { type Block, fill, hits, type List, type Row, said } from "../../../src/core/index.ts";
 import { list as rules } from "../../../src/core/kind/list.ts";
 import { gestured } from "../../../src/gesture.ts";
 import { Cx } from "../act.ts";
@@ -7,10 +7,13 @@ import { kids } from "../block.ts";
 import { btn, type V } from "../draw.ts";
 import { word } from "../fields/_view.ts";
 import { h } from "../h.ts";
+import { drawn } from "../../../src/core/stack.ts";
 
 const rec = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null;
 /// The rows a list draws as its own tiles: a row among them wears the surface finish.
 export const Tiles = createContext<readonly unknown[]>([]);
+/// Whether the rows drawn are a top row's tiles.
+export const Across = createContext(false);
 
 export function list({ b, hooks }: V<List>) {
   const cx = useContext(Cx);
@@ -54,5 +57,8 @@ export function list({ b, hooks }: V<List>) {
   const rows = s?.q ? b.rows.filter((r) => hits(said(r), s.q)) : b.rows;
   const none = s?.q && !s.n ? h("div", "lsm sm", null, fill(word(cx, "nomatch"), { q: s.q }), " ", btn(word(cx, "clear"), "", undefined, undefined, { onClick: () => cx.put(s.name, "") })) : null;
   const empty = !b.rows.length && b.empty ? h("p", "empty", null, b.empty) : null;
-  return h("div", "list", { ...hooks, ref }, empty, createElement(Tiles.Provider, { value: rows }, ...kids(rows)), none);
+  const wide = Math.max(0, ...b.rows.filter((r): r is Block & Row => r.type === "row").map((r) => drawn(r.figure)));
+  const style = wide > 1 ? { "--faces": String(wide) } : undefined;
+  const tiles = createElement(Across.Provider, { value: !!b.across }, createElement(Tiles.Provider, { value: rows }, ...kids(rows)));
+  return h("div", b.across ? "list across" : "list", { ...hooks, ref, style }, empty, tiles, none);
 }

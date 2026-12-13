@@ -1,53 +1,95 @@
-import { type KeyboardEvent, type ReactNode, useContext, useRef, useState } from "react";
-import { type Field, fill, type Form, type Lit, lit } from "../../../src/core/index.ts";
+import { isValidElement, type KeyboardEvent, type ReactNode, useContext, useEffect, useRef, useState } from "react";
+import { defaultNote, type Field, fill, type Form, formColumns, haptic, isChanged, type Lit, lit } from "../../../src/core/index.ts";
 import { type Ctx, Cx } from "../act.ts";
-import { act, btn, urlOf, type V } from "../draw.ts";
+import { act, badge, btn, urlOf, type V } from "../draw.ts";
 import { type FieldView, word } from "../fields/_view.ts";
 import { text } from "../fields/text.ts";
 import { views } from "../gen/fields.ts";
 import { h } from "../h.ts";
+import { useAutosave } from "../save.ts";
 
 const viewOf = (x: Field): FieldView => views[x.type] ?? text;
-const note = (x: Field, was: string): [string, string] => (x.error ? ["fn err", x.error] : x.was != null ? ["fn was", `${was} ${x.was}`] : ["fn", x.doc ?? ""]);
+const note = (x: Field, def: string | null, was: string): [string, string] =>
+  x.error ? ["fn err", x.error] : def != null ? ["fn def", def] : x.was != null ? ["fn was", `${was} ${x.was}`] : ["fn", x.doc ?? ""];
 
 type Wait = { up: number; failed: number };
 /// Where a form's fields put what they send and the files they wait on.
-export type Held = { sent: Record<string, unknown>; wait(name: string, w: Wait): void; block?: string | undefined; send?: ((name: string, v: unknown) => unknown) | undefined; solo?: boolean };
+export type Held = { sent: Record<string, unknown>; wait(name: string, w: Wait): void; form: string; block?: string | undefined; send?: ((name: string, v: unknown) => unknown) | undefined; solo?: boolean };
 
 function controlCx(x: Field, key: string, cx: Ctx, held: Held) {
   const hold = (sent: unknown, w: Wait) => {
     held.sent[x.name] = sent;
     held.wait(x.name, w);
-    cx.put(x.name, lit(x, sent));
+    cx.put(x.name, lit(x, sent), held.form);
   };
-  return { locale: cx.locale, key, value: cx.state[x.name] ?? null, put: (to: Lit) => cx.put(x.name, to), screen: cx.screen, block: held.block, file: cx.file, hold, send: held.send && ((v: unknown) => held.send?.(x.name, v)), found: "filters" in x && typeof x.filters === "string" ? cx.seek[x.filters] : undefined };
+  return { locale: cx.locale, key, value: cx.held(x.name, held.form), put: (to: Lit) => cx.put(x.name, to, held.form), screen: cx.screen, block: held.block, file: cx.file, hold, send: held.send && ((v: unknown) => held.send?.(x.name, v)), found: "filters" in x && typeof x.filters === "string" ? cx.seek[x.filters] : undefined };
 }
+
+const rowClass = (x: Field, row: string | undefined, solo: boolean | undefined, chg: boolean) =>
+  `fd${row ?? ""}${solo ? " solo" : ""}${x.error ? " err" : ""}${chg ? " chg" : ""}${x.open ? " open" : ""}${x.divider ? " dv" : ""}`;
+
+function fieldHead(x: Field, cx: Ctx, label: string, chg: boolean, changedWord: string, cls: string, say: string, whole?: boolean): [ReactNode, boolean, ReactNode] {
+  const tag = x.badge ? badge("b-field__badge", x.badge, cx) : null;
+  const pop = isValidElement(tag) && tag.type !== "span";
+  if (whole) return [tag, pop, null];
+  const dot = x.type === "toggle" && chg ? h("span", "b-changed", { role: "img", "aria-label": changedWord, title: changedWord }) : null;
+  return [tag, pop, h("span", "fl", null, h("span", "fk", null, label, dot), tag ? " " : null, tag, h("span", cls, null, say))];
+}
+
+const fieldAttrs = (x: Field, cx: Ctx, label: string, nameIt: boolean, desc: string | undefined) => ({
+  name: x.name,
+  disabled: cx.v.disabled.has(x.name) || undefined,
+  "aria-invalid": x.error ? "true" : undefined,
+  "aria-label": nameIt ? label : undefined,
+  "aria-description": desc,
+});
 
 /// A field as a `.fd` label: its name and note (`shown` over it), then the control its type's view draws.
 export function field(x: Field, key: string, cx: Ctx, held: Held, shown?: [string, string]) {
   const v = viewOf(x);
-  const [cls, say] = shown ?? note(v.group?.(x) ? { ...x, error: null } : x, word(cx, "was"));
-  const said = Object.prototype.hasOwnProperty.call(cx.edits, x.name) ? cx.v.says[x.name] : undefined;
-  const attrs = { name: x.name, disabled: cx.v.disabled.has(x.name) || undefined, "aria-invalid": x.error ? "true" : undefined };
-  const c = controlCx(x, key, cx, held);
-  const control = v.draw(x, { ...c, note: h("span", cls, null, say) }, attrs);
-  const l = `fd${v.row ?? ""}${held.solo ? " solo" : ""}${x.error ? " err" : ""}${x.open ? " open" : ""}`;
-  const head = v.whole ? null : h("span", "fl", null, h("span", "fk", null, x.label ?? x.name), h("span", cls, null, say));
-  return h(v.group?.(x) || v.whole ? "div" : "label", l, { key: x.name, hidden: cx.v.hidden.has(x.name) || undefined }, head, control, said ? h("span", "fe", null, said) : null);
+  const w = (k: string) => word(cx, k);
+  const now = cx.held(x.name, held.form);
+  const chg = isChanged(x, now);
+  const def = defaultNote(x, now, w);
+  const group = Boolean(v.group?.(x));
+  const label = x.label ?? x.name;
+  const [cls, say] = shown ?? note(group ? { ...x, error: null } : x, def, w("was"));
+  const said = Object.prototype.hasOwnProperty.call(cx.edits[held.form] ?? {}, x.name) ? cx.v.says[x.name] : undefined;
+  const [tag, pop, head] = fieldHead(x, cx, label, chg, w("changed"), cls, say, v.whole);
+  const desc = chg ? (def ?? w("changed")) : undefined;
+  const attrs = fieldAttrs(x, cx, label, !group && pop, desc);
+  const control = v.draw(x, { ...controlCx(x, key, cx, held), note: h("span", cls, null, say), badge: tag }, attrs);
+  return h(group || v.whole || pop ? "div" : "label", rowClass(x, v.row, held.solo, chg), { key: x.name, hidden: cx.v.hidden.has(x.name) || undefined }, head, control, said ? h("span", "fe", null, said) : null);
 }
 
 /// Whether a field's view holds the submit at its value in local state.
-export const holding = (fields: Field[], cx: Ctx): boolean => fields.some((x) => viewOf(x).held?.(x, cx.state[x.name] ?? null) === true);
+export const holding = (fields: Field[], cx: Ctx, form: string): boolean => fields.some((x) => viewOf(x).held?.(x, cx.held(x.name, form)) === true);
 
 /// The values the fields send, as an action's `values` (a toggle is a bool, an upload its ids, an empty secret is left out).
-export function values(fields: Field[], sent: Record<string, unknown>, cx: Ctx): Record<string, unknown> {
+export function values(fields: Field[], sent: Record<string, unknown>, cx: Ctx, form: string): Record<string, unknown> {
   const v: Record<string, unknown> = {};
   for (const x of fields) {
     const own = viewOf(x).sent;
-    const got = Object.prototype.hasOwnProperty.call(sent, x.name) ? sent[x.name] : own ? own(x, cx.state[x.name] ?? null) : cx.state[x.name];
+    const now = cx.held(x.name, form);
+    const got = Object.prototype.hasOwnProperty.call(sent, x.name) ? sent[x.name] : own ? own(x, now, cx.locale) : now;
     if (typeof got === "string" || typeof got === "boolean" || typeof got === "number" || Array.isArray(got)) v[x.name] = got;
   }
   return v;
+}
+
+/// Registers a mounted form under `id` so a button or act naming it reads the same values its submit sends.
+export function useFormRef(id: string | null | undefined, read: () => Record<string, unknown> | null, clear: () => void) {
+  const cx = useContext(Cx);
+  const now = useRef({ read, clear });
+  now.current = { read, clear };
+  useEffect(() => {
+    if (!id) return;
+    const ref = { read: () => now.current.read(), clear: () => now.current.clear() };
+    cx.forms.set(id, ref);
+    return () => {
+      if (cx.forms.get(id) === ref) cx.forms.delete(id);
+    };
+  }, [cx.forms, id]);
 }
 
 export function form({ b, hooks }: V<Form>) {
@@ -55,16 +97,23 @@ export function form({ b, hooks }: V<Form>) {
   const s = b.submit;
   const sent = useRef<Record<string, unknown>>({});
   const [waits, setWaits] = useState<Record<string, Wait>>({});
-  const live = s ? undefined : b.action;
+  const live = s || b.autosave ? undefined : b.action;
+  const form = b.id ?? "";
+  const [stop, wait] = waiting(b, cx, waits);
+  useFormRef(b.id, () => (stop ? null : values(b.fields, sent.current, cx, form)), () => b.fields.forEach((x) => cx.put(x.name, undefined, form)));
+  const [saved, edited] = useAutosave(b.autosave, cx, b.id, () => values(b.fields, sent.current, cx, form));
+  const heard = b.autosave ? { onInput: edited, onChange: edited } : null;
   const out = live ? (name: string, v: unknown) => cx.act({ action: live, block: b.id, values: { [name]: v } }) : undefined;
-  const held: Held = { sent: sent.current, wait: (n, w) => setWaits((o) => ({ ...o, [n]: w })), block: b.id ?? undefined, send: out, solo: !s && b.fields.length === 1 };
+  const held: Held = { sent: sent.current, wait: (n, w) => setWaits((o) => ({ ...o, [n]: w })), form, block: b.id ?? undefined, send: out, solo: !s && b.fields.length === 1 };
   const rows = b.fields.map((x) => field(x, `draft:${cx.screen}:${String(b.id)}:`, cx, held));
-  if (!s) return h("div", "form as-surface", { ...hooks, "data-id": b.id ?? "" }, ...rows);
+  const [cls, grid] = cols(b);
+  const wide = `${cls}${b.inline ? " inline" : ""}`;
+  if (!s) return h("div", `form as-surface${wide}`, { ...hooks, ...heard, "data-id": b.id ?? "", style: grid }, ...rows, saved);
   const send = () => {
-    const v = values(b.fields, sent.current, cx);
-    if (holding(b.fields, cx)) return;
-    if (Object.values(v).every((x) => !String(x || "").trim())) return;
-    void cx.act({ action: s.action, block: b.id, values: { ...s.values, ...v } }).then((ok) => ok && b.fields.forEach((x) => cx.put(x.name, undefined)));
+    const v = values(b.fields, sent.current, cx, form);
+    if (holding(b.fields, cx, form)) return;
+    if (!s.empty && Object.values(v).every((x) => !String(x || "").trim())) return;
+    void cx.act({ action: s.action, block: b.id, values: { ...s.values, ...v } }).then((ok) => ok && b.fields.forEach((x) => cx.put(x.name, undefined, form)));
   };
   const enter = (e: KeyboardEvent) => {
     if (e.key !== "Enter" || !(e.target instanceof HTMLInputElement) || e.target.type === "checkbox") return;
@@ -72,20 +121,29 @@ export function form({ b, hooks }: V<Form>) {
     send();
   };
   const busy = cx.busy.has(b.id ?? s.action);
-  const all = Object.values(waits), up = all.reduce((n, w) => n + w.up, 0), bad = all.some((w) => w.failed > 0);
-  const stop = up > 0 || bad || holding(b.fields, cx);
   const off = (b.id != null && cx.v.disabled.has(b.id)) || stop;
   const go = btn(busy ? "sending…" : s.label, "", undefined, s.action, { "data-submit": "", onClick: send }, off);
+  return h("div", wide ? `form as-surface${wide}` : "form say", { ...hooks, ...heard, "data-id": b.id ?? "", style: grid, "data-busy": stop ? "" : undefined, onKeyDown: enter }, ...rows, wait, saved, footer(b, cx, go));
+}
+
+function waiting(b: Form, cx: Ctx, waits: Record<string, Wait>): [boolean, ReactNode] {
+  const all = Object.values(waits), up = all.reduce((n, w) => n + w.up, 0), bad = all.some((w) => w.failed > 0);
   const line = bad ? word(cx, "stuck") : up ? fill(word(cx, up > 1 ? "waitN" : "wait1"), { n: up }) : "";
   const wait = b.fields.some((x) => viewOf(x).waits) ? h("span", `say-busy${bad ? " bad" : ""}`, null, line) : null;
-  return h("div", "form say", { ...hooks, "data-id": b.id ?? "", "data-busy": stop ? "" : undefined, onKeyDown: enter }, ...rows, wait, footer(b, cx, go));
+  return [up > 0 || bad || holding(b.fields, cx, b.id ?? ""), wait];
 }
+
+/// The class and style that draw a form's `columns` fields to a line, or none.
+export const cols = (b: Form): [string, { "--cols": number } | undefined] => {
+  const n = formColumns(b);
+  return n ? [" cols", { "--cols": n }] : ["", undefined];
+};
 
 /// The submit button, or a `.foot` of the form's `beside` act then the submit, side by side at equal width.
 export function footer(b: Form, cx: Ctx, go: ReactNode, cls = "") {
   const a = b.beside;
   if (!a) return cls ? h("div", cls, null, go) : go;
   const url = urlOf(a.tap);
-  const run = () => (a.tap ? cx.tap(a.tap) : void cx.act({ action: a.action ?? "", values: a.values, confirm: a.confirm }));
+  const run = () => (a.tap ? (haptic(a.haptic), cx.tap(a.tap)) : void cx.act({ action: a.action ?? "", values: a.values, confirm: a.confirm, haptic: a.haptic, form: a.form }));
   return h("div", `${cls} foot`.trim(), null, act(a, a.tone === "bad" ? "bad" : "", cx, url, url ? undefined : run), go);
 }

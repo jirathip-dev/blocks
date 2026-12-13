@@ -17,7 +17,7 @@ private struct Pressable: ViewModifier {
     let act: String?
 
     @ViewBuilder func body(content: Content) -> some View {
-        if paintsGround { content.buttonStyle(Pressed(act: act)) } else { content.buttonStyle(.plain) }
+        if paintsGround { content.buttonStyle(Pressed(act: act)).pointer() } else { content.buttonStyle(.plain).pointer() }
     }
 }
 

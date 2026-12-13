@@ -1,0 +1,98 @@
+{
+  "blocks": [
+    {
+      "fallback": {
+        "title": "form"
+      },
+      "fields": [
+        {
+          "label": "Group colour",
+          "name": "group-empty",
+          "type": "colour"
+        },
+        {
+          "label": "Group colour",
+          "name": "group",
+          "palette": [
+            "blue",
+            "teal",
+            "green",
+            "amber",
+            "rose"
+          ],
+          "type": "colour",
+          "value": "teal"
+        },
+        {
+          "error": "Check this one",
+          "label": "Group colour",
+          "name": "group-error",
+          "palette": [
+            "blue",
+            "teal",
+            "green",
+            "amber",
+            "rose"
+          ],
+          "type": "colour",
+          "value": "teal"
+        },
+        {
+          "label": "Group colour",
+          "name": "group-was",
+          "palette": [
+            "blue",
+            "teal",
+            "green",
+            "amber",
+            "rose"
+          ],
+          "type": "colour",
+          "value": "teal",
+          "was": "the old value"
+        },
+        {
+          "doc": "A line that says what it is for",
+          "label": "Group colour",
+          "name": "group-doc",
+          "palette": [
+            "blue",
+            "teal",
+            "green",
+            "amber",
+            "rose"
+          ],
+          "type": "colour",
+          "value": "teal"
+        },
+        {
+          "label": "A label long enough to wrap onto a second line on a phone held upright",
+          "name": "group-label",
+          "palette": [
+            "blue",
+            "teal",
+            "green",
+            "amber",
+            "rose"
+          ],
+          "type": "colour",
+          "value": "teal"
+        }
+      ],
+      "id": "colour",
+      "submit": {
+        "action": "send",
+        "label": "send"
+      },
+      "type": "form"
+    }
+  ],
+  "fallback": {
+    "title": "screen"
+  },
+  "id": "fields-colour",
+  "locale": {
+    "lang": "en"
+  },
+  "type": "screen"
+}

@@ -11,6 +11,7 @@ extension Block {
         case .button(let b): b.style?.rawValue
         case .text(let b): b.style?.rawValue
         case .images(let b): b.size?.rawValue
+        case .composer(let b): b.look?.rawValue
         case .message(let b): b.role.rawValue
         case .tool(let b): b.state.rawValue
         default: nil
@@ -33,9 +34,12 @@ extension Block {
         case .lines(let b): Source(action: b.action)
         case .chart(let b): Source(tap: b.tap)
         case .import(let b): Source(action: b.action)
+        case .message(let b): Source(tap: b.tap)
         case .boxplot(let b): Source(tap: b.tap)
         case .heat(let b): Source(tap: b.tap)
         case .glance(let b): Source(tap: b.tap)
+        case .keyrow(let b): Source(action: b.action)
+        case .tokens(let b): Source(action: b.action)
         default: Source()
         }
     }
@@ -80,11 +84,13 @@ extension Block {
         case .glance(let b): [b.title]
         case .gauge(let b): [b.title]
         case .terminal(let b): [b.title]
+        case .face(let b): [b.name]
+        case .tokens(let b): [b.label, b.placeholder]
         default: []
         }
     }
 
-    internal static let roles = ["modal": "dialog", "sheet": "dialog", "section": "region", "form": "form", "config": "form", "nav": "navigation", "chart": "figure", "plot": "figure", "toast": "status", "message": "article", "sidebar": "navigation", "heat": "figure", "boxplot": "figure", "glance": "status", "terminal": "log"]
+    internal static let roles = ["modal": "dialog", "sheet": "dialog", "section": "region", "form": "form", "config": "form", "nav": "navigation", "chart": "figure", "plot": "figure", "toast": "status", "message": "article", "sidebar": "navigation", "heat": "figure", "boxplot": "figure", "glance": "status", "terminal": "log", "face": "img", "keyrow": "toolbar"]
     internal static let names = ["label", "title", "header", "question", "alt", "file", "command", "placeholder", "name"]
 }
 
@@ -103,6 +109,7 @@ internal struct KindView: View {
         case .config(let block): ConfigBlock(block: block)
         case .diagram(let block): DiagramBlock(block: block)
         case .diff(let block): DiffBlock(block: block)
+        case .face(let block): FaceBlock(block: block)
         case .form(let block): FormBlock(block: block)
         case .gauge(let block): GaugeBlock(block: block)
         case .glance(let block): GlanceBlock(block: block)
@@ -110,6 +117,7 @@ internal struct KindView: View {
         case .hero(let block): HeroBlock(block: block)
         case .images(let block): ImagesBlock(block: block)
         case .island(let block): IslandBlock(block: block)
+        case .keyrow(let block): KeyrowBlock(block: block)
         case .lines(let block): LinesBlock(block: block)
         case .list(let block): ListBlock(block: block)
         case .message(let block): MessageBlock(block: block)
@@ -133,6 +141,7 @@ internal struct KindView: View {
         case .text(let block): TextBlock(block: block)
         case .timeline(let block): TimelineBlock(block: block)
         case .toast(let block): ToastBlock(block: block)
+        case .tokens(let block): TokensBlock(block: block)
         case .tool(let block): ToolBlock(block: block)
         case .appBlock(let block): AppBlockView(block: block)
         #if !os(watchOS)

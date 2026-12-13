@@ -19,12 +19,12 @@ const settings = (more = {}) => ({
   ...more,
 });
 const rows = (e) => e.children.filter((x) => x.classList.contains("fd"));
-const ctl = (r) => r.querySelector("input, select");
+const ctl = (r) => r.querySelector("input, select, textarea");
 const later = () => new Promise((r) => setImmediate(r));
 
 test("each fixtures/fields form draws every field with its type's view, its words in the screen's language", () => {
   const at = new URL("../../../fixtures/fields/", import.meta.url);
-  const want = { text: ["text", null], toggle: ["checkbox", "switch"], check: ["checkbox", null], segmented: ["radio", null], picker: [undefined, null], secret: ["password", null], search: ["search", null], upload: ["file", null], slider: ["range", null] };
+  const want = { text: ["text", null], toggle: ["checkbox", "switch"], check: ["checkbox", null], segmented: ["radio", null], picker: [undefined, null], secret: ["password", null], search: ["search", null], upload: ["file", null], slider: ["range", null], date: ["date", null], colour: ["radio", null], lines: [undefined, null] };
   for (const f of readdirSync(at).filter((n) => n.endsWith(".json"))) {
     const screen = JSON.parse(readFileSync(new URL(f, at), "utf8"));
     const form = screen.blocks[0];
@@ -36,12 +36,16 @@ test("each fixtures/fields form draws every field with its type's view, its word
         deepStrictEqual([tick.type, tick.name || "", typed.name, typed.type, typed.disabled, part(r[i], "ta").children.at(-1).className.split(" ")[0]], ["checkbox", "", x.name, "text", x.on !== true, "fn"], `${f} ${x.name}`);
         continue;
       }
-      if (x.type === "scan") {
-        deepStrictEqual([part(r[i], "fu").dataset.field, ctl(r[i])], [x.name, null], `${f} ${x.name}: the scanner holds the file input`);
+      if (x.type === "scan" || x.type === "signature") {
+        deepStrictEqual([part(r[i], "fu").dataset.field, ctl(r[i])], [x.name, null], `${f} ${x.name}: no file input: the scanner or the pad makes the file`);
+        continue;
+      }
+      if (x.type === "picker" && x.multi) {
+        deepStrictEqual([part(r[i], "cb").dataset.field, ctl(r[i]).getAttribute("role"), ctl(r[i]).getAttribute("aria-label")], [x.name, "combobox", x.label], `${f} ${x.name}: the search box picks; its picks send under the field's name`);
         continue;
       }
       const name = x.type === "upload" ? part(r[i], "fu").dataset.field : ctl(r[i]).name;
-      deepStrictEqual([name, ctl(r[i]).type, ctl(r[i]).getAttribute("role")], [x.name, ...want[x.as ?? x.type]], `${f} ${x.name}`);
+      deepStrictEqual([name, ctl(r[i]).type, ctl(r[i]).getAttribute("role")], [x.name, ...(x.keyboard === "url" ? ["url", null] : want[x.as ?? (x.lines ? "lines" : x.type)])], `${f} ${x.name}`);
     }
   }
   const secret = { type: "form", id: "keys", fields: [{ type: "secret", name: "key" }, { type: "text", name: "who", was: "Ada" }] };
@@ -64,6 +68,22 @@ test("a slider's label follows the thumb with nothing sent, keeps a draft, and a
   i.onchange();
   await later();
   deepStrictEqual(sent, [{ action: "text-size", block: "text-size", values: { size: 120 } }]);
+});
+
+test("a date field shows its day in the screen's date style over the native picker, starts on today and sends the ISO day it picks", async () => {
+  const sent = [];
+  const day = (more, locale) => rows(render({ type: "config", id: "visit", action: "visit", fields: [{ type: "date", name: "on", label: "Inspected on", min: "2026-01-01", max: "2026-12-31", ...more }] }, ctx({ locale, act: async (a) => (sent.push(a), true) })))[0];
+  const r = day({ value: "2026-12-09" }, { lang: "en" });
+  const i = ctl(r);
+  deepStrictEqual([r.className, i.type, i.name, i.min, i.max, i.value, part(r, "dtv").textContent], ["fd dt", "date", "on", "2026-01-01", "2026-12-31", "2026-12-09", "9 Dec 2026"]);
+  deepStrictEqual(part(day({ value: "2026-12-09" }, { lang: "th", era: "be" }), "dtv").textContent, "9 ธ.ค. 2569");
+  deepStrictEqual([ctl(day({ today: true }, { today: "2026-03-05" })).value, part(day({ today: true }, { today: "2026-03-05" }), "dtv").textContent], ["2026-03-05", "5 Mar 2026"]);
+  const empty = day({}, { lang: "th" });
+  deepStrictEqual([ctl(empty).value, part(empty, "dtv").className, part(empty, "dtv").textContent], ["", "dtv none", "เลือกวัน"]);
+  i.value = "2026-06-01";
+  i.onchange();
+  await later();
+  deepStrictEqual([part(r, "dtv").textContent, sent], ["1 Jun 2026", [{ action: "visit", block: "visit", values: { on: "2026-06-01" } }]]);
 });
 
 test("a config draws every field as a settings row: name, one note, its control", () => {
@@ -181,4 +201,120 @@ test("a form sends on its own field rules whatever their names, and not while a 
   say.querySelector("button").onclick();
   await later();
   strictEqual(sent.length, 1);
+});
+
+test("a button in a card sends the form it names over its own values, an empty note too, and a button naming none sends only its own", async () => {
+  const sent = [];
+  const c = ctx({ act: async (a) => (sent.push(a), true) });
+  const decide = (id, label, form) => ({ type: "button", id, label, action: "decide", values: { decision: id }, ...(form ? { form } : {}) });
+  const card = {
+    type: "card",
+    id: "po-7",
+    title: "PO 7",
+    blocks: [{ type: "form", id: "note-7", fields: [{ type: "text", name: "note", label: "Note" }] }],
+    buttons: [decide("approve", "Approve", "note-7"), decide("reject", "Reject", "note-7"), decide("later", "Later")],
+  };
+  const e = render(card, c);
+  const press = async (label) => (e.querySelectorAll("button").find((b) => b.textContent === label).onclick(), await later());
+  await press("Approve");
+  ctl(rows(e.querySelector(".form"))[0]).value = "over budget";
+  await press("Reject");
+  await press("Later");
+  deepStrictEqual(sent, [
+    { action: "decide", block: "approve", values: { decision: "approve", note: "" }, confirm: undefined, haptic: undefined },
+    { action: "decide", block: "reject", values: { decision: "reject", note: "over budget" }, confirm: undefined, haptic: undefined },
+    { action: "decide", block: "later", values: { decision: "later" }, confirm: undefined, haptic: undefined },
+  ]);
+});
+
+test("an act on form.beside or modal.actions sends the form it names over its own values", async () => {
+  const sent = [];
+  const c = ctx({ act: async (a) => (sent.push(a), true) });
+  const f = render(
+    {
+      type: "form",
+      id: "review",
+      fields: [{ type: "text", name: "note", label: "Note" }],
+      submit: { label: "Approve", action: "approve", empty: true },
+      beside: { label: "Reject", action: "reject", values: { decision: "reject" }, form: "review" },
+    },
+    c,
+  );
+  ctl(rows(f)[0]).value = "needs quote";
+  f.querySelectorAll("button").find((b) => b.textContent === "Reject").onclick();
+  await later();
+  const m = render(
+    {
+      type: "modal",
+      id: "dlg",
+      title: "Decide",
+      actions: [{ label: "Send back", action: "back", values: { decision: "back" }, form: "m-note" }],
+      blocks: [{ type: "form", id: "m-note", fields: [{ type: "text", name: "note", label: "Note", value: "missing po" }] }],
+    },
+    c,
+  );
+  m.querySelectorAll("button").find((b) => b.textContent === "Send back").onclick();
+  await later();
+  deepStrictEqual(sent, [
+    { action: "reject", values: { decision: "reject", note: "needs quote" }, confirm: undefined, haptic: undefined },
+    { action: "back", block: "dlg", values: { decision: "back", note: "missing po" }, confirm: undefined, haptic: undefined },
+  ]);
+});
+
+test("a form whose submit allows empty sends with every field empty unless a check fails", async () => {
+  const sent = [];
+  const c = ctx({ act: async (a) => (sent.push(a), true) });
+  const note = (empty, checks) => ({
+    type: "form",
+    id: "note",
+    fields: [{ type: "text", name: "note", ...(checks ? { checks } : {}) }],
+    submit: { label: "Approve", action: "approve", ...(empty ? { empty } : {}) },
+  });
+  render(note(false), c).querySelector("button").onclick();
+  await later();
+  deepStrictEqual(sent, []);
+  render(note(true, [{ ok: { is: { value: { get: "note" }, pattern: "filled" } }, say: "required" }]), c).querySelector("button").onclick();
+  await later();
+  deepStrictEqual(sent, []);
+  render(note(true), c).querySelector("button").onclick();
+  await later();
+  deepStrictEqual(sent, [{ action: "approve", block: "note", values: { note: "" } }]);
+});
+
+test("a field's optional badge draws as a toned chip beside its label and a popover badge keeps the input labelled", () => {
+  const c = ctx();
+  const block = {
+    type: "config",
+    id: "plan",
+    action: "toggle-plan",
+    fields: [
+      { type: "toggle", as: "check", name: "pour", label: "Pour slab B", doc: "May 12 – May 14", badge: { text: "2 days late", tone: "bad" }, value: true },
+      { type: "toggle", as: "check", name: "rebar", label: "Inspect rebar", doc: "May 15", badge: { text: "Tomorrow", tone: "ok" }, value: true },
+      { type: "toggle", as: "check", name: "curb", label: "Form north curb", doc: "May 17 – May 18", badge: { text: "In 2 days", tone: "mute" }, value: false },
+      { type: "toggle", as: "check", name: "plain", label: "No badge", doc: "May 19", value: false },
+      { type: "toggle", as: "check", name: "peek", label: "Docs check", badge: { text: "1/2", tone: "info", popover: { title: "Docs", items: [{ text: "Quote", tone: "ok" }] } }, value: false },
+      { type: "tick", name: "ada", label: "Ada", badge: { text: "New", tone: "warn" }, on: true, value: "4" },
+    ],
+  };
+  const e = render(block, c);
+  const r = rows(e);
+  deepStrictEqual(
+    r.slice(0, 4).map((x) => {
+      const b = x.querySelector(".b-field__badge");
+      return [x.tagName, part(x, "fk").textContent, b?.className ?? null, b?.textContent ?? null, part(x, "fn").textContent];
+    }),
+    [
+      ["LABEL", "Pour slab B", "tag b-field__badge bad", "×2 days late", "May 12 – May 14"],
+      ["LABEL", "Inspect rebar", "tag b-field__badge ok", "✓Tomorrow", "May 15"],
+      ["LABEL", "Form north curb", "tag b-field__badge mute", "In 2 days", "May 17 – May 18"],
+      ["LABEL", "No badge", null, null, "May 19"],
+    ],
+  );
+  const pop = r[4];
+  strictEqual(pop.tagName, "DIV");
+  strictEqual(pop.querySelector(".b-field__badge").tagName, "BUTTON");
+  strictEqual(ctl(pop).getAttribute("aria-label"), "Docs check");
+  const tk = r[5];
+  strictEqual(tk.querySelector(".b-field__badge").className, "tag b-field__badge warn");
+  strictEqual(tk.querySelector(".b-field__badge").textContent, "!New");
 });

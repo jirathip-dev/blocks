@@ -1,0 +1,7009 @@
+{
+  "action": "open-option",
+  "id": "tabs",
+  "name": "option",
+  "options": [
+    {
+      "acts": [
+        {
+          "action": "mark-final",
+          "icon": "☆",
+          "label": "Mark final",
+          "values": {
+            "option": "a"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "a"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option A?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "a"
+          }
+        }
+      ],
+      "label": "Option A",
+      "value": "a-0"
+    },
+    {
+      "acts": [
+        {
+          "action": "unmark-final",
+          "icon": "★",
+          "label": "Final",
+          "values": {
+            "option": "b"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "b"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option B?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "b"
+          }
+        }
+      ],
+      "label": "Option B",
+      "value": "b-1"
+    },
+    {
+      "acts": [
+        {
+          "action": "mark-final",
+          "icon": "☆",
+          "label": "Mark final",
+          "values": {
+            "option": "c"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "c"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option C?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "c"
+          }
+        }
+      ],
+      "label": "Option C",
+      "value": "c-2"
+    },
+    {
+      "acts": [
+        {
+          "action": "mark-final",
+          "icon": "☆",
+          "label": "Mark final",
+          "values": {
+            "option": "a"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "a"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option A?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "a"
+          }
+        }
+      ],
+      "label": "Option A",
+      "value": "a-3"
+    },
+    {
+      "acts": [
+        {
+          "action": "unmark-final",
+          "icon": "★",
+          "label": "Final",
+          "values": {
+            "option": "b"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "b"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option B?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "b"
+          }
+        }
+      ],
+      "label": "Option B",
+      "value": "b-4"
+    },
+    {
+      "acts": [
+        {
+          "action": "mark-final",
+          "icon": "☆",
+          "label": "Mark final",
+          "values": {
+            "option": "c"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "c"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option C?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "c"
+          }
+        }
+      ],
+      "label": "Option C",
+      "value": "c-5"
+    },
+    {
+      "acts": [
+        {
+          "action": "mark-final",
+          "icon": "☆",
+          "label": "Mark final",
+          "values": {
+            "option": "a"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "a"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option A?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "a"
+          }
+        }
+      ],
+      "label": "Option A",
+      "value": "a-6"
+    },
+    {
+      "acts": [
+        {
+          "action": "unmark-final",
+          "icon": "★",
+          "label": "Final",
+          "values": {
+            "option": "b"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "b"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option B?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "b"
+          }
+        }
+      ],
+      "label": "Option B",
+      "value": "b-7"
+    },
+    {
+      "acts": [
+        {
+          "action": "mark-final",
+          "icon": "☆",
+          "label": "Mark final",
+          "values": {
+            "option": "c"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "c"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option C?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "c"
+          }
+        }
+      ],
+      "label": "Option C",
+      "value": "c-8"
+    },
+    {
+      "acts": [
+        {
+          "action": "mark-final",
+          "icon": "☆",
+          "label": "Mark final",
+          "values": {
+            "option": "a"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "a"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option A?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "a"
+          }
+        }
+      ],
+      "label": "Option A",
+      "value": "a-9"
+    },
+    {
+      "acts": [
+        {
+          "action": "unmark-final",
+          "icon": "★",
+          "label": "Final",
+          "values": {
+            "option": "b"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "b"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option B?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "b"
+          }
+        }
+      ],
+      "label": "Option B",
+      "value": "b-10"
+    },
+    {
+      "acts": [
+        {
+          "action": "mark-final",
+          "icon": "☆",
+          "label": "Mark final",
+          "values": {
+            "option": "c"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "c"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option C?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "c"
+          }
+        }
+      ],
+      "label": "Option C",
+      "value": "c-11"
+    },
+    {
+      "acts": [
+        {
+          "action": "mark-final",
+          "icon": "☆",
+          "label": "Mark final",
+          "values": {
+            "option": "a"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "a"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option A?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "a"
+          }
+        }
+      ],
+      "label": "Option A",
+      "value": "a-12"
+    },
+    {
+      "acts": [
+        {
+          "action": "unmark-final",
+          "icon": "★",
+          "label": "Final",
+          "values": {
+            "option": "b"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "b"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option B?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "b"
+          }
+        }
+      ],
+      "label": "Option B",
+      "value": "b-13"
+    },
+    {
+      "acts": [
+        {
+          "action": "mark-final",
+          "icon": "☆",
+          "label": "Mark final",
+          "values": {
+            "option": "c"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "c"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option C?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "c"
+          }
+        }
+      ],
+      "label": "Option C",
+      "value": "c-14"
+    },
+    {
+      "acts": [
+        {
+          "action": "mark-final",
+          "icon": "☆",
+          "label": "Mark final",
+          "values": {
+            "option": "a"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "a"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option A?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "a"
+          }
+        }
+      ],
+      "label": "Option A",
+      "value": "a-15"
+    },
+    {
+      "acts": [
+        {
+          "action": "unmark-final",
+          "icon": "★",
+          "label": "Final",
+          "values": {
+            "option": "b"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "b"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option B?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "b"
+          }
+        }
+      ],
+      "label": "Option B",
+      "value": "b-16"
+    },
+    {
+      "acts": [
+        {
+          "action": "mark-final",
+          "icon": "☆",
+          "label": "Mark final",
+          "values": {
+            "option": "c"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "c"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option C?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "c"
+          }
+        }
+      ],
+      "label": "Option C",
+      "value": "c-17"
+    },
+    {
+      "acts": [
+        {
+          "action": "mark-final",
+          "icon": "☆",
+          "label": "Mark final",
+          "values": {
+            "option": "a"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "a"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option A?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "a"
+          }
+        }
+      ],
+      "label": "Option A",
+      "value": "a-18"
+    },
+    {
+      "acts": [
+        {
+          "action": "unmark-final",
+          "icon": "★",
+          "label": "Final",
+          "values": {
+            "option": "b"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "b"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option B?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "b"
+          }
+        }
+      ],
+      "label": "Option B",
+      "value": "b-19"
+    },
+    {
+      "acts": [
+        {
+          "action": "mark-final",
+          "icon": "☆",
+          "label": "Mark final",
+          "values": {
+            "option": "c"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "c"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option C?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "c"
+          }
+        }
+      ],
+      "label": "Option C",
+      "value": "c-20"
+    },
+    {
+      "acts": [
+        {
+          "action": "mark-final",
+          "icon": "☆",
+          "label": "Mark final",
+          "values": {
+            "option": "a"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "a"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option A?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "a"
+          }
+        }
+      ],
+      "label": "Option A",
+      "value": "a-21"
+    },
+    {
+      "acts": [
+        {
+          "action": "unmark-final",
+          "icon": "★",
+          "label": "Final",
+          "values": {
+            "option": "b"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "b"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option B?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "b"
+          }
+        }
+      ],
+      "label": "Option B",
+      "value": "b-22"
+    },
+    {
+      "acts": [
+        {
+          "action": "mark-final",
+          "icon": "☆",
+          "label": "Mark final",
+          "values": {
+            "option": "c"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "c"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option C?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "c"
+          }
+        }
+      ],
+      "label": "Option C",
+      "value": "c-23"
+    },
+    {
+      "acts": [
+        {
+          "action": "mark-final",
+          "icon": "☆",
+          "label": "Mark final",
+          "values": {
+            "option": "a"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "a"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option A?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "a"
+          }
+        }
+      ],
+      "label": "Option A",
+      "value": "a-24"
+    },
+    {
+      "acts": [
+        {
+          "action": "unmark-final",
+          "icon": "★",
+          "label": "Final",
+          "values": {
+            "option": "b"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "b"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option B?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "b"
+          }
+        }
+      ],
+      "label": "Option B",
+      "value": "b-25"
+    },
+    {
+      "acts": [
+        {
+          "action": "mark-final",
+          "icon": "☆",
+          "label": "Mark final",
+          "values": {
+            "option": "c"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "c"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option C?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "c"
+          }
+        }
+      ],
+      "label": "Option C",
+      "value": "c-26"
+    },
+    {
+      "acts": [
+        {
+          "action": "mark-final",
+          "icon": "☆",
+          "label": "Mark final",
+          "values": {
+            "option": "a"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "a"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option A?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "a"
+          }
+        }
+      ],
+      "label": "Option A",
+      "value": "a-27"
+    },
+    {
+      "acts": [
+        {
+          "action": "unmark-final",
+          "icon": "★",
+          "label": "Final",
+          "values": {
+            "option": "b"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "b"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option B?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "b"
+          }
+        }
+      ],
+      "label": "Option B",
+      "value": "b-28"
+    },
+    {
+      "acts": [
+        {
+          "action": "mark-final",
+          "icon": "☆",
+          "label": "Mark final",
+          "values": {
+            "option": "c"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "c"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option C?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "c"
+          }
+        }
+      ],
+      "label": "Option C",
+      "value": "c-29"
+    },
+    {
+      "acts": [
+        {
+          "action": "mark-final",
+          "icon": "☆",
+          "label": "Mark final",
+          "values": {
+            "option": "a"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "a"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option A?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "a"
+          }
+        }
+      ],
+      "label": "Option A",
+      "value": "a-30"
+    },
+    {
+      "acts": [
+        {
+          "action": "unmark-final",
+          "icon": "★",
+          "label": "Final",
+          "values": {
+            "option": "b"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "b"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option B?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "b"
+          }
+        }
+      ],
+      "label": "Option B",
+      "value": "b-31"
+    },
+    {
+      "acts": [
+        {
+          "action": "mark-final",
+          "icon": "☆",
+          "label": "Mark final",
+          "values": {
+            "option": "c"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "c"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option C?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "c"
+          }
+        }
+      ],
+      "label": "Option C",
+      "value": "c-32"
+    },
+    {
+      "acts": [
+        {
+          "action": "mark-final",
+          "icon": "☆",
+          "label": "Mark final",
+          "values": {
+            "option": "a"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "a"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option A?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "a"
+          }
+        }
+      ],
+      "label": "Option A",
+      "value": "a-33"
+    },
+    {
+      "acts": [
+        {
+          "action": "unmark-final",
+          "icon": "★",
+          "label": "Final",
+          "values": {
+            "option": "b"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "b"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option B?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "b"
+          }
+        }
+      ],
+      "label": "Option B",
+      "value": "b-34"
+    },
+    {
+      "acts": [
+        {
+          "action": "mark-final",
+          "icon": "☆",
+          "label": "Mark final",
+          "values": {
+            "option": "c"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "c"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option C?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "c"
+          }
+        }
+      ],
+      "label": "Option C",
+      "value": "c-35"
+    },
+    {
+      "acts": [
+        {
+          "action": "mark-final",
+          "icon": "☆",
+          "label": "Mark final",
+          "values": {
+            "option": "a"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "a"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option A?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "a"
+          }
+        }
+      ],
+      "label": "Option A",
+      "value": "a-36"
+    },
+    {
+      "acts": [
+        {
+          "action": "unmark-final",
+          "icon": "★",
+          "label": "Final",
+          "values": {
+            "option": "b"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "b"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option B?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "b"
+          }
+        }
+      ],
+      "label": "Option B",
+      "value": "b-37"
+    },
+    {
+      "acts": [
+        {
+          "action": "mark-final",
+          "icon": "☆",
+          "label": "Mark final",
+          "values": {
+            "option": "c"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "c"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option C?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "c"
+          }
+        }
+      ],
+      "label": "Option C",
+      "value": "c-38"
+    },
+    {
+      "acts": [
+        {
+          "action": "mark-final",
+          "icon": "☆",
+          "label": "Mark final",
+          "values": {
+            "option": "a"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "a"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option A?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "a"
+          }
+        }
+      ],
+      "label": "Option A",
+      "value": "a-39"
+    },
+    {
+      "acts": [
+        {
+          "action": "unmark-final",
+          "icon": "★",
+          "label": "Final",
+          "values": {
+            "option": "b"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "b"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option B?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "b"
+          }
+        }
+      ],
+      "label": "Option B",
+      "value": "b-40"
+    },
+    {
+      "acts": [
+        {
+          "action": "mark-final",
+          "icon": "☆",
+          "label": "Mark final",
+          "values": {
+            "option": "c"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "c"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option C?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "c"
+          }
+        }
+      ],
+      "label": "Option C",
+      "value": "c-41"
+    },
+    {
+      "acts": [
+        {
+          "action": "mark-final",
+          "icon": "☆",
+          "label": "Mark final",
+          "values": {
+            "option": "a"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "a"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option A?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "a"
+          }
+        }
+      ],
+      "label": "Option A",
+      "value": "a-42"
+    },
+    {
+      "acts": [
+        {
+          "action": "unmark-final",
+          "icon": "★",
+          "label": "Final",
+          "values": {
+            "option": "b"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "b"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option B?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "b"
+          }
+        }
+      ],
+      "label": "Option B",
+      "value": "b-43"
+    },
+    {
+      "acts": [
+        {
+          "action": "mark-final",
+          "icon": "☆",
+          "label": "Mark final",
+          "values": {
+            "option": "c"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "c"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option C?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "c"
+          }
+        }
+      ],
+      "label": "Option C",
+      "value": "c-44"
+    },
+    {
+      "acts": [
+        {
+          "action": "mark-final",
+          "icon": "☆",
+          "label": "Mark final",
+          "values": {
+            "option": "a"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "a"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option A?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "a"
+          }
+        }
+      ],
+      "label": "Option A",
+      "value": "a-45"
+    },
+    {
+      "acts": [
+        {
+          "action": "unmark-final",
+          "icon": "★",
+          "label": "Final",
+          "values": {
+            "option": "b"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "b"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option B?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "b"
+          }
+        }
+      ],
+      "label": "Option B",
+      "value": "b-46"
+    },
+    {
+      "acts": [
+        {
+          "action": "mark-final",
+          "icon": "☆",
+          "label": "Mark final",
+          "values": {
+            "option": "c"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "c"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option C?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "c"
+          }
+        }
+      ],
+      "label": "Option C",
+      "value": "c-47"
+    },
+    {
+      "acts": [
+        {
+          "action": "mark-final",
+          "icon": "☆",
+          "label": "Mark final",
+          "values": {
+            "option": "a"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "a"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option A?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "a"
+          }
+        }
+      ],
+      "label": "Option A",
+      "value": "a-48"
+    },
+    {
+      "acts": [
+        {
+          "action": "unmark-final",
+          "icon": "★",
+          "label": "Final",
+          "values": {
+            "option": "b"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "b"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option B?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "b"
+          }
+        }
+      ],
+      "label": "Option B",
+      "value": "b-49"
+    },
+    {
+      "acts": [
+        {
+          "action": "mark-final",
+          "icon": "☆",
+          "label": "Mark final",
+          "values": {
+            "option": "c"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "c"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option C?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "c"
+          }
+        }
+      ],
+      "label": "Option C",
+      "value": "c-50"
+    },
+    {
+      "acts": [
+        {
+          "action": "mark-final",
+          "icon": "☆",
+          "label": "Mark final",
+          "values": {
+            "option": "a"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "a"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option A?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "a"
+          }
+        }
+      ],
+      "label": "Option A",
+      "value": "a-51"
+    },
+    {
+      "acts": [
+        {
+          "action": "unmark-final",
+          "icon": "★",
+          "label": "Final",
+          "values": {
+            "option": "b"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "b"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option B?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "b"
+          }
+        }
+      ],
+      "label": "Option B",
+      "value": "b-52"
+    },
+    {
+      "acts": [
+        {
+          "action": "mark-final",
+          "icon": "☆",
+          "label": "Mark final",
+          "values": {
+            "option": "c"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "c"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option C?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "c"
+          }
+        }
+      ],
+      "label": "Option C",
+      "value": "c-53"
+    },
+    {
+      "acts": [
+        {
+          "action": "mark-final",
+          "icon": "☆",
+          "label": "Mark final",
+          "values": {
+            "option": "a"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "a"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option A?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "a"
+          }
+        }
+      ],
+      "label": "Option A",
+      "value": "a-54"
+    },
+    {
+      "acts": [
+        {
+          "action": "unmark-final",
+          "icon": "★",
+          "label": "Final",
+          "values": {
+            "option": "b"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "b"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option B?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "b"
+          }
+        }
+      ],
+      "label": "Option B",
+      "value": "b-55"
+    },
+    {
+      "acts": [
+        {
+          "action": "mark-final",
+          "icon": "☆",
+          "label": "Mark final",
+          "values": {
+            "option": "c"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "c"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option C?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "c"
+          }
+        }
+      ],
+      "label": "Option C",
+      "value": "c-56"
+    },
+    {
+      "acts": [
+        {
+          "action": "mark-final",
+          "icon": "☆",
+          "label": "Mark final",
+          "values": {
+            "option": "a"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "a"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option A?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "a"
+          }
+        }
+      ],
+      "label": "Option A",
+      "value": "a-57"
+    },
+    {
+      "acts": [
+        {
+          "action": "unmark-final",
+          "icon": "★",
+          "label": "Final",
+          "values": {
+            "option": "b"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "b"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option B?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "b"
+          }
+        }
+      ],
+      "label": "Option B",
+      "value": "b-58"
+    },
+    {
+      "acts": [
+        {
+          "action": "mark-final",
+          "icon": "☆",
+          "label": "Mark final",
+          "values": {
+            "option": "c"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "c"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option C?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "c"
+          }
+        }
+      ],
+      "label": "Option C",
+      "value": "c-59"
+    },
+    {
+      "acts": [
+        {
+          "action": "mark-final",
+          "icon": "☆",
+          "label": "Mark final",
+          "values": {
+            "option": "a"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "a"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option A?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "a"
+          }
+        }
+      ],
+      "label": "Option A",
+      "value": "a-60"
+    },
+    {
+      "acts": [
+        {
+          "action": "unmark-final",
+          "icon": "★",
+          "label": "Final",
+          "values": {
+            "option": "b"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "b"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option B?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "b"
+          }
+        }
+      ],
+      "label": "Option B",
+      "value": "b-61"
+    },
+    {
+      "acts": [
+        {
+          "action": "mark-final",
+          "icon": "☆",
+          "label": "Mark final",
+          "values": {
+            "option": "c"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "c"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option C?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "c"
+          }
+        }
+      ],
+      "label": "Option C",
+      "value": "c-62"
+    },
+    {
+      "acts": [
+        {
+          "action": "mark-final",
+          "icon": "☆",
+          "label": "Mark final",
+          "values": {
+            "option": "a"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "a"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option A?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "a"
+          }
+        }
+      ],
+      "label": "Option A",
+      "value": "a-63"
+    },
+    {
+      "acts": [
+        {
+          "action": "unmark-final",
+          "icon": "★",
+          "label": "Final",
+          "values": {
+            "option": "b"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "b"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option B?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "b"
+          }
+        }
+      ],
+      "label": "Option B",
+      "value": "b-64"
+    },
+    {
+      "acts": [
+        {
+          "action": "mark-final",
+          "icon": "☆",
+          "label": "Mark final",
+          "values": {
+            "option": "c"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "c"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option C?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "c"
+          }
+        }
+      ],
+      "label": "Option C",
+      "value": "c-65"
+    },
+    {
+      "acts": [
+        {
+          "action": "mark-final",
+          "icon": "☆",
+          "label": "Mark final",
+          "values": {
+            "option": "a"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "a"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option A?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "a"
+          }
+        }
+      ],
+      "label": "Option A",
+      "value": "a-66"
+    },
+    {
+      "acts": [
+        {
+          "action": "unmark-final",
+          "icon": "★",
+          "label": "Final",
+          "values": {
+            "option": "b"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "b"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option B?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "b"
+          }
+        }
+      ],
+      "label": "Option B",
+      "value": "b-67"
+    },
+    {
+      "acts": [
+        {
+          "action": "mark-final",
+          "icon": "☆",
+          "label": "Mark final",
+          "values": {
+            "option": "c"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "c"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option C?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "c"
+          }
+        }
+      ],
+      "label": "Option C",
+      "value": "c-68"
+    },
+    {
+      "acts": [
+        {
+          "action": "mark-final",
+          "icon": "☆",
+          "label": "Mark final",
+          "values": {
+            "option": "a"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "a"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option A?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "a"
+          }
+        }
+      ],
+      "label": "Option A",
+      "value": "a-69"
+    },
+    {
+      "acts": [
+        {
+          "action": "unmark-final",
+          "icon": "★",
+          "label": "Final",
+          "values": {
+            "option": "b"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "b"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option B?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "b"
+          }
+        }
+      ],
+      "label": "Option B",
+      "value": "b-70"
+    },
+    {
+      "acts": [
+        {
+          "action": "mark-final",
+          "icon": "☆",
+          "label": "Mark final",
+          "values": {
+            "option": "c"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "c"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option C?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "c"
+          }
+        }
+      ],
+      "label": "Option C",
+      "value": "c-71"
+    },
+    {
+      "acts": [
+        {
+          "action": "mark-final",
+          "icon": "☆",
+          "label": "Mark final",
+          "values": {
+            "option": "a"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "a"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option A?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "a"
+          }
+        }
+      ],
+      "label": "Option A",
+      "value": "a-72"
+    },
+    {
+      "acts": [
+        {
+          "action": "unmark-final",
+          "icon": "★",
+          "label": "Final",
+          "values": {
+            "option": "b"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "b"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option B?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "b"
+          }
+        }
+      ],
+      "label": "Option B",
+      "value": "b-73"
+    },
+    {
+      "acts": [
+        {
+          "action": "mark-final",
+          "icon": "☆",
+          "label": "Mark final",
+          "values": {
+            "option": "c"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "c"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option C?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "c"
+          }
+        }
+      ],
+      "label": "Option C",
+      "value": "c-74"
+    },
+    {
+      "acts": [
+        {
+          "action": "mark-final",
+          "icon": "☆",
+          "label": "Mark final",
+          "values": {
+            "option": "a"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "a"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option A?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "a"
+          }
+        }
+      ],
+      "label": "Option A",
+      "value": "a-75"
+    },
+    {
+      "acts": [
+        {
+          "action": "unmark-final",
+          "icon": "★",
+          "label": "Final",
+          "values": {
+            "option": "b"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "b"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option B?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "b"
+          }
+        }
+      ],
+      "label": "Option B",
+      "value": "b-76"
+    },
+    {
+      "acts": [
+        {
+          "action": "mark-final",
+          "icon": "☆",
+          "label": "Mark final",
+          "values": {
+            "option": "c"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "c"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option C?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "c"
+          }
+        }
+      ],
+      "label": "Option C",
+      "value": "c-77"
+    },
+    {
+      "acts": [
+        {
+          "action": "mark-final",
+          "icon": "☆",
+          "label": "Mark final",
+          "values": {
+            "option": "a"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "a"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option A?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "a"
+          }
+        }
+      ],
+      "label": "Option A",
+      "value": "a-78"
+    },
+    {
+      "acts": [
+        {
+          "action": "unmark-final",
+          "icon": "★",
+          "label": "Final",
+          "values": {
+            "option": "b"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "b"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option B?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "b"
+          }
+        }
+      ],
+      "label": "Option B",
+      "value": "b-79"
+    },
+    {
+      "acts": [
+        {
+          "action": "mark-final",
+          "icon": "☆",
+          "label": "Mark final",
+          "values": {
+            "option": "c"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "c"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option C?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "c"
+          }
+        }
+      ],
+      "label": "Option C",
+      "value": "c-80"
+    },
+    {
+      "acts": [
+        {
+          "action": "mark-final",
+          "icon": "☆",
+          "label": "Mark final",
+          "values": {
+            "option": "a"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "a"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option A?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "a"
+          }
+        }
+      ],
+      "label": "Option A",
+      "value": "a-81"
+    },
+    {
+      "acts": [
+        {
+          "action": "unmark-final",
+          "icon": "★",
+          "label": "Final",
+          "values": {
+            "option": "b"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "b"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option B?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "b"
+          }
+        }
+      ],
+      "label": "Option B",
+      "value": "b-82"
+    },
+    {
+      "acts": [
+        {
+          "action": "mark-final",
+          "icon": "☆",
+          "label": "Mark final",
+          "values": {
+            "option": "c"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "c"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option C?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "c"
+          }
+        }
+      ],
+      "label": "Option C",
+      "value": "c-83"
+    },
+    {
+      "acts": [
+        {
+          "action": "mark-final",
+          "icon": "☆",
+          "label": "Mark final",
+          "values": {
+            "option": "a"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "a"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option A?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "a"
+          }
+        }
+      ],
+      "label": "Option A",
+      "value": "a-84"
+    },
+    {
+      "acts": [
+        {
+          "action": "unmark-final",
+          "icon": "★",
+          "label": "Final",
+          "values": {
+            "option": "b"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "b"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option B?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "b"
+          }
+        }
+      ],
+      "label": "Option B",
+      "value": "b-85"
+    },
+    {
+      "acts": [
+        {
+          "action": "mark-final",
+          "icon": "☆",
+          "label": "Mark final",
+          "values": {
+            "option": "c"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "c"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option C?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "c"
+          }
+        }
+      ],
+      "label": "Option C",
+      "value": "c-86"
+    },
+    {
+      "acts": [
+        {
+          "action": "mark-final",
+          "icon": "☆",
+          "label": "Mark final",
+          "values": {
+            "option": "a"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "a"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option A?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "a"
+          }
+        }
+      ],
+      "label": "Option A",
+      "value": "a-87"
+    },
+    {
+      "acts": [
+        {
+          "action": "unmark-final",
+          "icon": "★",
+          "label": "Final",
+          "values": {
+            "option": "b"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "b"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option B?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "b"
+          }
+        }
+      ],
+      "label": "Option B",
+      "value": "b-88"
+    },
+    {
+      "acts": [
+        {
+          "action": "mark-final",
+          "icon": "☆",
+          "label": "Mark final",
+          "values": {
+            "option": "c"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "c"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option C?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "c"
+          }
+        }
+      ],
+      "label": "Option C",
+      "value": "c-89"
+    },
+    {
+      "acts": [
+        {
+          "action": "mark-final",
+          "icon": "☆",
+          "label": "Mark final",
+          "values": {
+            "option": "a"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "a"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option A?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "a"
+          }
+        }
+      ],
+      "label": "Option A",
+      "value": "a-90"
+    },
+    {
+      "acts": [
+        {
+          "action": "unmark-final",
+          "icon": "★",
+          "label": "Final",
+          "values": {
+            "option": "b"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "b"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option B?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "b"
+          }
+        }
+      ],
+      "label": "Option B",
+      "value": "b-91"
+    },
+    {
+      "acts": [
+        {
+          "action": "mark-final",
+          "icon": "☆",
+          "label": "Mark final",
+          "values": {
+            "option": "c"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "c"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option C?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "c"
+          }
+        }
+      ],
+      "label": "Option C",
+      "value": "c-92"
+    },
+    {
+      "acts": [
+        {
+          "action": "mark-final",
+          "icon": "☆",
+          "label": "Mark final",
+          "values": {
+            "option": "a"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "a"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option A?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "a"
+          }
+        }
+      ],
+      "label": "Option A",
+      "value": "a-93"
+    },
+    {
+      "acts": [
+        {
+          "action": "unmark-final",
+          "icon": "★",
+          "label": "Final",
+          "values": {
+            "option": "b"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "b"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option B?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "b"
+          }
+        }
+      ],
+      "label": "Option B",
+      "value": "b-94"
+    },
+    {
+      "acts": [
+        {
+          "action": "mark-final",
+          "icon": "☆",
+          "label": "Mark final",
+          "values": {
+            "option": "c"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "c"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option C?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "c"
+          }
+        }
+      ],
+      "label": "Option C",
+      "value": "c-95"
+    },
+    {
+      "acts": [
+        {
+          "action": "mark-final",
+          "icon": "☆",
+          "label": "Mark final",
+          "values": {
+            "option": "a"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "a"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option A?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "a"
+          }
+        }
+      ],
+      "label": "Option A",
+      "value": "a-96"
+    },
+    {
+      "acts": [
+        {
+          "action": "unmark-final",
+          "icon": "★",
+          "label": "Final",
+          "values": {
+            "option": "b"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "b"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option B?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "b"
+          }
+        }
+      ],
+      "label": "Option B",
+      "value": "b-97"
+    },
+    {
+      "acts": [
+        {
+          "action": "mark-final",
+          "icon": "☆",
+          "label": "Mark final",
+          "values": {
+            "option": "c"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "c"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option C?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "c"
+          }
+        }
+      ],
+      "label": "Option C",
+      "value": "c-98"
+    },
+    {
+      "acts": [
+        {
+          "action": "mark-final",
+          "icon": "☆",
+          "label": "Mark final",
+          "values": {
+            "option": "a"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "a"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option A?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "a"
+          }
+        }
+      ],
+      "label": "Option A",
+      "value": "a-99"
+    },
+    {
+      "acts": [
+        {
+          "action": "unmark-final",
+          "icon": "★",
+          "label": "Final",
+          "values": {
+            "option": "b"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "b"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option B?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "b"
+          }
+        }
+      ],
+      "label": "Option B",
+      "value": "b-100"
+    },
+    {
+      "acts": [
+        {
+          "action": "mark-final",
+          "icon": "☆",
+          "label": "Mark final",
+          "values": {
+            "option": "c"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "c"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option C?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "c"
+          }
+        }
+      ],
+      "label": "Option C",
+      "value": "c-101"
+    },
+    {
+      "acts": [
+        {
+          "action": "mark-final",
+          "icon": "☆",
+          "label": "Mark final",
+          "values": {
+            "option": "a"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "a"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option A?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "a"
+          }
+        }
+      ],
+      "label": "Option A",
+      "value": "a-102"
+    },
+    {
+      "acts": [
+        {
+          "action": "unmark-final",
+          "icon": "★",
+          "label": "Final",
+          "values": {
+            "option": "b"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "b"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option B?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "b"
+          }
+        }
+      ],
+      "label": "Option B",
+      "value": "b-103"
+    },
+    {
+      "acts": [
+        {
+          "action": "mark-final",
+          "icon": "☆",
+          "label": "Mark final",
+          "values": {
+            "option": "c"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "c"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option C?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "c"
+          }
+        }
+      ],
+      "label": "Option C",
+      "value": "c-104"
+    },
+    {
+      "acts": [
+        {
+          "action": "mark-final",
+          "icon": "☆",
+          "label": "Mark final",
+          "values": {
+            "option": "a"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "a"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option A?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "a"
+          }
+        }
+      ],
+      "label": "Option A",
+      "value": "a-105"
+    },
+    {
+      "acts": [
+        {
+          "action": "unmark-final",
+          "icon": "★",
+          "label": "Final",
+          "values": {
+            "option": "b"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "b"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option B?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "b"
+          }
+        }
+      ],
+      "label": "Option B",
+      "value": "b-106"
+    },
+    {
+      "acts": [
+        {
+          "action": "mark-final",
+          "icon": "☆",
+          "label": "Mark final",
+          "values": {
+            "option": "c"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "c"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option C?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "c"
+          }
+        }
+      ],
+      "label": "Option C",
+      "value": "c-107"
+    },
+    {
+      "acts": [
+        {
+          "action": "mark-final",
+          "icon": "☆",
+          "label": "Mark final",
+          "values": {
+            "option": "a"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "a"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option A?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "a"
+          }
+        }
+      ],
+      "label": "Option A",
+      "value": "a-108"
+    },
+    {
+      "acts": [
+        {
+          "action": "unmark-final",
+          "icon": "★",
+          "label": "Final",
+          "values": {
+            "option": "b"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "b"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option B?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "b"
+          }
+        }
+      ],
+      "label": "Option B",
+      "value": "b-109"
+    },
+    {
+      "acts": [
+        {
+          "action": "mark-final",
+          "icon": "☆",
+          "label": "Mark final",
+          "values": {
+            "option": "c"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "c"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option C?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "c"
+          }
+        }
+      ],
+      "label": "Option C",
+      "value": "c-110"
+    },
+    {
+      "acts": [
+        {
+          "action": "mark-final",
+          "icon": "☆",
+          "label": "Mark final",
+          "values": {
+            "option": "a"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "a"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option A?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "a"
+          }
+        }
+      ],
+      "label": "Option A",
+      "value": "a-111"
+    },
+    {
+      "acts": [
+        {
+          "action": "unmark-final",
+          "icon": "★",
+          "label": "Final",
+          "values": {
+            "option": "b"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "b"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option B?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "b"
+          }
+        }
+      ],
+      "label": "Option B",
+      "value": "b-112"
+    },
+    {
+      "acts": [
+        {
+          "action": "mark-final",
+          "icon": "☆",
+          "label": "Mark final",
+          "values": {
+            "option": "c"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "c"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option C?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "c"
+          }
+        }
+      ],
+      "label": "Option C",
+      "value": "c-113"
+    },
+    {
+      "acts": [
+        {
+          "action": "mark-final",
+          "icon": "☆",
+          "label": "Mark final",
+          "values": {
+            "option": "a"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "a"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option A?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "a"
+          }
+        }
+      ],
+      "label": "Option A",
+      "value": "a-114"
+    },
+    {
+      "acts": [
+        {
+          "action": "unmark-final",
+          "icon": "★",
+          "label": "Final",
+          "values": {
+            "option": "b"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "b"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option B?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "b"
+          }
+        }
+      ],
+      "label": "Option B",
+      "value": "b-115"
+    },
+    {
+      "acts": [
+        {
+          "action": "mark-final",
+          "icon": "☆",
+          "label": "Mark final",
+          "values": {
+            "option": "c"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "c"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option C?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "c"
+          }
+        }
+      ],
+      "label": "Option C",
+      "value": "c-116"
+    },
+    {
+      "acts": [
+        {
+          "action": "mark-final",
+          "icon": "☆",
+          "label": "Mark final",
+          "values": {
+            "option": "a"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "a"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option A?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "a"
+          }
+        }
+      ],
+      "label": "Option A",
+      "value": "a-117"
+    },
+    {
+      "acts": [
+        {
+          "action": "unmark-final",
+          "icon": "★",
+          "label": "Final",
+          "values": {
+            "option": "b"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "b"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option B?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "b"
+          }
+        }
+      ],
+      "label": "Option B",
+      "value": "b-118"
+    },
+    {
+      "acts": [
+        {
+          "action": "mark-final",
+          "icon": "☆",
+          "label": "Mark final",
+          "values": {
+            "option": "c"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "c"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option C?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "c"
+          }
+        }
+      ],
+      "label": "Option C",
+      "value": "c-119"
+    },
+    {
+      "acts": [
+        {
+          "action": "mark-final",
+          "icon": "☆",
+          "label": "Mark final",
+          "values": {
+            "option": "a"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "a"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option A?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "a"
+          }
+        }
+      ],
+      "label": "Option A",
+      "value": "a-120"
+    },
+    {
+      "acts": [
+        {
+          "action": "unmark-final",
+          "icon": "★",
+          "label": "Final",
+          "values": {
+            "option": "b"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "b"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option B?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "b"
+          }
+        }
+      ],
+      "label": "Option B",
+      "value": "b-121"
+    },
+    {
+      "acts": [
+        {
+          "action": "mark-final",
+          "icon": "☆",
+          "label": "Mark final",
+          "values": {
+            "option": "c"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "c"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option C?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "c"
+          }
+        }
+      ],
+      "label": "Option C",
+      "value": "c-122"
+    },
+    {
+      "acts": [
+        {
+          "action": "mark-final",
+          "icon": "☆",
+          "label": "Mark final",
+          "values": {
+            "option": "a"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "a"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option A?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "a"
+          }
+        }
+      ],
+      "label": "Option A",
+      "value": "a-123"
+    },
+    {
+      "acts": [
+        {
+          "action": "unmark-final",
+          "icon": "★",
+          "label": "Final",
+          "values": {
+            "option": "b"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "b"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option B?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "b"
+          }
+        }
+      ],
+      "label": "Option B",
+      "value": "b-124"
+    },
+    {
+      "acts": [
+        {
+          "action": "mark-final",
+          "icon": "☆",
+          "label": "Mark final",
+          "values": {
+            "option": "c"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "c"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option C?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "c"
+          }
+        }
+      ],
+      "label": "Option C",
+      "value": "c-125"
+    },
+    {
+      "acts": [
+        {
+          "action": "mark-final",
+          "icon": "☆",
+          "label": "Mark final",
+          "values": {
+            "option": "a"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "a"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option A?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "a"
+          }
+        }
+      ],
+      "label": "Option A",
+      "value": "a-126"
+    },
+    {
+      "acts": [
+        {
+          "action": "unmark-final",
+          "icon": "★",
+          "label": "Final",
+          "values": {
+            "option": "b"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "b"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option B?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "b"
+          }
+        }
+      ],
+      "label": "Option B",
+      "value": "b-127"
+    },
+    {
+      "acts": [
+        {
+          "action": "mark-final",
+          "icon": "☆",
+          "label": "Mark final",
+          "values": {
+            "option": "c"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "c"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option C?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "c"
+          }
+        }
+      ],
+      "label": "Option C",
+      "value": "c-128"
+    },
+    {
+      "acts": [
+        {
+          "action": "mark-final",
+          "icon": "☆",
+          "label": "Mark final",
+          "values": {
+            "option": "a"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "a"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option A?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "a"
+          }
+        }
+      ],
+      "label": "Option A",
+      "value": "a-129"
+    },
+    {
+      "acts": [
+        {
+          "action": "unmark-final",
+          "icon": "★",
+          "label": "Final",
+          "values": {
+            "option": "b"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "b"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option B?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "b"
+          }
+        }
+      ],
+      "label": "Option B",
+      "value": "b-130"
+    },
+    {
+      "acts": [
+        {
+          "action": "mark-final",
+          "icon": "☆",
+          "label": "Mark final",
+          "values": {
+            "option": "c"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "c"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option C?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "c"
+          }
+        }
+      ],
+      "label": "Option C",
+      "value": "c-131"
+    },
+    {
+      "acts": [
+        {
+          "action": "mark-final",
+          "icon": "☆",
+          "label": "Mark final",
+          "values": {
+            "option": "a"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "a"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option A?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "a"
+          }
+        }
+      ],
+      "label": "Option A",
+      "value": "a-132"
+    },
+    {
+      "acts": [
+        {
+          "action": "unmark-final",
+          "icon": "★",
+          "label": "Final",
+          "values": {
+            "option": "b"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "b"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option B?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "b"
+          }
+        }
+      ],
+      "label": "Option B",
+      "value": "b-133"
+    },
+    {
+      "acts": [
+        {
+          "action": "mark-final",
+          "icon": "☆",
+          "label": "Mark final",
+          "values": {
+            "option": "c"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "c"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option C?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "c"
+          }
+        }
+      ],
+      "label": "Option C",
+      "value": "c-134"
+    },
+    {
+      "acts": [
+        {
+          "action": "mark-final",
+          "icon": "☆",
+          "label": "Mark final",
+          "values": {
+            "option": "a"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "a"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option A?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "a"
+          }
+        }
+      ],
+      "label": "Option A",
+      "value": "a-135"
+    },
+    {
+      "acts": [
+        {
+          "action": "unmark-final",
+          "icon": "★",
+          "label": "Final",
+          "values": {
+            "option": "b"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "b"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option B?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "b"
+          }
+        }
+      ],
+      "label": "Option B",
+      "value": "b-136"
+    },
+    {
+      "acts": [
+        {
+          "action": "mark-final",
+          "icon": "☆",
+          "label": "Mark final",
+          "values": {
+            "option": "c"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "c"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option C?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "c"
+          }
+        }
+      ],
+      "label": "Option C",
+      "value": "c-137"
+    },
+    {
+      "acts": [
+        {
+          "action": "mark-final",
+          "icon": "☆",
+          "label": "Mark final",
+          "values": {
+            "option": "a"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "a"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option A?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "a"
+          }
+        }
+      ],
+      "label": "Option A",
+      "value": "a-138"
+    },
+    {
+      "acts": [
+        {
+          "action": "unmark-final",
+          "icon": "★",
+          "label": "Final",
+          "values": {
+            "option": "b"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "b"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option B?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "b"
+          }
+        }
+      ],
+      "label": "Option B",
+      "value": "b-139"
+    },
+    {
+      "acts": [
+        {
+          "action": "mark-final",
+          "icon": "☆",
+          "label": "Mark final",
+          "values": {
+            "option": "c"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "c"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option C?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "c"
+          }
+        }
+      ],
+      "label": "Option C",
+      "value": "c-140"
+    },
+    {
+      "acts": [
+        {
+          "action": "mark-final",
+          "icon": "☆",
+          "label": "Mark final",
+          "values": {
+            "option": "a"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "a"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option A?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "a"
+          }
+        }
+      ],
+      "label": "Option A",
+      "value": "a-141"
+    },
+    {
+      "acts": [
+        {
+          "action": "unmark-final",
+          "icon": "★",
+          "label": "Final",
+          "values": {
+            "option": "b"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "b"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option B?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "b"
+          }
+        }
+      ],
+      "label": "Option B",
+      "value": "b-142"
+    },
+    {
+      "acts": [
+        {
+          "action": "mark-final",
+          "icon": "☆",
+          "label": "Mark final",
+          "values": {
+            "option": "c"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "c"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option C?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "c"
+          }
+        }
+      ],
+      "label": "Option C",
+      "value": "c-143"
+    },
+    {
+      "acts": [
+        {
+          "action": "mark-final",
+          "icon": "☆",
+          "label": "Mark final",
+          "values": {
+            "option": "a"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "a"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option A?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "a"
+          }
+        }
+      ],
+      "label": "Option A",
+      "value": "a-144"
+    },
+    {
+      "acts": [
+        {
+          "action": "unmark-final",
+          "icon": "★",
+          "label": "Final",
+          "values": {
+            "option": "b"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "b"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option B?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "b"
+          }
+        }
+      ],
+      "label": "Option B",
+      "value": "b-145"
+    },
+    {
+      "acts": [
+        {
+          "action": "mark-final",
+          "icon": "☆",
+          "label": "Mark final",
+          "values": {
+            "option": "c"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "c"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option C?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "c"
+          }
+        }
+      ],
+      "label": "Option C",
+      "value": "c-146"
+    },
+    {
+      "acts": [
+        {
+          "action": "mark-final",
+          "icon": "☆",
+          "label": "Mark final",
+          "values": {
+            "option": "a"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "a"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option A?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "a"
+          }
+        }
+      ],
+      "label": "Option A",
+      "value": "a-147"
+    },
+    {
+      "acts": [
+        {
+          "action": "unmark-final",
+          "icon": "★",
+          "label": "Final",
+          "values": {
+            "option": "b"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "b"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option B?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "b"
+          }
+        }
+      ],
+      "label": "Option B",
+      "value": "b-148"
+    },
+    {
+      "acts": [
+        {
+          "action": "mark-final",
+          "icon": "☆",
+          "label": "Mark final",
+          "values": {
+            "option": "c"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "c"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option C?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "c"
+          }
+        }
+      ],
+      "label": "Option C",
+      "value": "c-149"
+    },
+    {
+      "acts": [
+        {
+          "action": "mark-final",
+          "icon": "☆",
+          "label": "Mark final",
+          "values": {
+            "option": "a"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "a"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option A?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "a"
+          }
+        }
+      ],
+      "label": "Option A",
+      "value": "a-150"
+    },
+    {
+      "acts": [
+        {
+          "action": "unmark-final",
+          "icon": "★",
+          "label": "Final",
+          "values": {
+            "option": "b"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "b"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option B?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "b"
+          }
+        }
+      ],
+      "label": "Option B",
+      "value": "b-151"
+    },
+    {
+      "acts": [
+        {
+          "action": "mark-final",
+          "icon": "☆",
+          "label": "Mark final",
+          "values": {
+            "option": "c"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "c"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option C?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "c"
+          }
+        }
+      ],
+      "label": "Option C",
+      "value": "c-152"
+    },
+    {
+      "acts": [
+        {
+          "action": "mark-final",
+          "icon": "☆",
+          "label": "Mark final",
+          "values": {
+            "option": "a"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "a"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option A?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "a"
+          }
+        }
+      ],
+      "label": "Option A",
+      "value": "a-153"
+    },
+    {
+      "acts": [
+        {
+          "action": "unmark-final",
+          "icon": "★",
+          "label": "Final",
+          "values": {
+            "option": "b"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "b"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option B?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "b"
+          }
+        }
+      ],
+      "label": "Option B",
+      "value": "b-154"
+    },
+    {
+      "acts": [
+        {
+          "action": "mark-final",
+          "icon": "☆",
+          "label": "Mark final",
+          "values": {
+            "option": "c"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "c"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option C?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "c"
+          }
+        }
+      ],
+      "label": "Option C",
+      "value": "c-155"
+    },
+    {
+      "acts": [
+        {
+          "action": "mark-final",
+          "icon": "☆",
+          "label": "Mark final",
+          "values": {
+            "option": "a"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "a"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option A?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "a"
+          }
+        }
+      ],
+      "label": "Option A",
+      "value": "a-156"
+    },
+    {
+      "acts": [
+        {
+          "action": "unmark-final",
+          "icon": "★",
+          "label": "Final",
+          "values": {
+            "option": "b"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "b"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option B?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "b"
+          }
+        }
+      ],
+      "label": "Option B",
+      "value": "b-157"
+    },
+    {
+      "acts": [
+        {
+          "action": "mark-final",
+          "icon": "☆",
+          "label": "Mark final",
+          "values": {
+            "option": "c"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "c"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option C?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "c"
+          }
+        }
+      ],
+      "label": "Option C",
+      "value": "c-158"
+    },
+    {
+      "acts": [
+        {
+          "action": "mark-final",
+          "icon": "☆",
+          "label": "Mark final",
+          "values": {
+            "option": "a"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "a"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option A?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "a"
+          }
+        }
+      ],
+      "label": "Option A",
+      "value": "a-159"
+    },
+    {
+      "acts": [
+        {
+          "action": "unmark-final",
+          "icon": "★",
+          "label": "Final",
+          "values": {
+            "option": "b"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "b"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option B?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "b"
+          }
+        }
+      ],
+      "label": "Option B",
+      "value": "b-160"
+    },
+    {
+      "acts": [
+        {
+          "action": "mark-final",
+          "icon": "☆",
+          "label": "Mark final",
+          "values": {
+            "option": "c"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "c"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option C?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "c"
+          }
+        }
+      ],
+      "label": "Option C",
+      "value": "c-161"
+    },
+    {
+      "acts": [
+        {
+          "action": "mark-final",
+          "icon": "☆",
+          "label": "Mark final",
+          "values": {
+            "option": "a"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "a"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option A?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "a"
+          }
+        }
+      ],
+      "label": "Option A",
+      "value": "a-162"
+    },
+    {
+      "acts": [
+        {
+          "action": "unmark-final",
+          "icon": "★",
+          "label": "Final",
+          "values": {
+            "option": "b"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "b"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option B?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "b"
+          }
+        }
+      ],
+      "label": "Option B",
+      "value": "b-163"
+    },
+    {
+      "acts": [
+        {
+          "action": "mark-final",
+          "icon": "☆",
+          "label": "Mark final",
+          "values": {
+            "option": "c"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "c"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option C?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "c"
+          }
+        }
+      ],
+      "label": "Option C",
+      "value": "c-164"
+    },
+    {
+      "acts": [
+        {
+          "action": "mark-final",
+          "icon": "☆",
+          "label": "Mark final",
+          "values": {
+            "option": "a"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "a"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option A?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "a"
+          }
+        }
+      ],
+      "label": "Option A",
+      "value": "a-165"
+    },
+    {
+      "acts": [
+        {
+          "action": "unmark-final",
+          "icon": "★",
+          "label": "Final",
+          "values": {
+            "option": "b"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "b"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option B?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "b"
+          }
+        }
+      ],
+      "label": "Option B",
+      "value": "b-166"
+    },
+    {
+      "acts": [
+        {
+          "action": "mark-final",
+          "icon": "☆",
+          "label": "Mark final",
+          "values": {
+            "option": "c"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "c"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option C?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "c"
+          }
+        }
+      ],
+      "label": "Option C",
+      "value": "c-167"
+    },
+    {
+      "acts": [
+        {
+          "action": "mark-final",
+          "icon": "☆",
+          "label": "Mark final",
+          "values": {
+            "option": "a"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "a"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option A?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "a"
+          }
+        }
+      ],
+      "label": "Option A",
+      "value": "a-168"
+    },
+    {
+      "acts": [
+        {
+          "action": "unmark-final",
+          "icon": "★",
+          "label": "Final",
+          "values": {
+            "option": "b"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "b"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option B?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "b"
+          }
+        }
+      ],
+      "label": "Option B",
+      "value": "b-169"
+    },
+    {
+      "acts": [
+        {
+          "action": "mark-final",
+          "icon": "☆",
+          "label": "Mark final",
+          "values": {
+            "option": "c"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "c"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option C?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "c"
+          }
+        }
+      ],
+      "label": "Option C",
+      "value": "c-170"
+    },
+    {
+      "acts": [
+        {
+          "action": "mark-final",
+          "icon": "☆",
+          "label": "Mark final",
+          "values": {
+            "option": "a"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "a"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option A?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "a"
+          }
+        }
+      ],
+      "label": "Option A",
+      "value": "a-171"
+    },
+    {
+      "acts": [
+        {
+          "action": "unmark-final",
+          "icon": "★",
+          "label": "Final",
+          "values": {
+            "option": "b"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "b"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option B?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "b"
+          }
+        }
+      ],
+      "label": "Option B",
+      "value": "b-172"
+    },
+    {
+      "acts": [
+        {
+          "action": "mark-final",
+          "icon": "☆",
+          "label": "Mark final",
+          "values": {
+            "option": "c"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "c"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option C?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "c"
+          }
+        }
+      ],
+      "label": "Option C",
+      "value": "c-173"
+    },
+    {
+      "acts": [
+        {
+          "action": "mark-final",
+          "icon": "☆",
+          "label": "Mark final",
+          "values": {
+            "option": "a"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "a"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option A?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "a"
+          }
+        }
+      ],
+      "label": "Option A",
+      "value": "a-174"
+    },
+    {
+      "acts": [
+        {
+          "action": "unmark-final",
+          "icon": "★",
+          "label": "Final",
+          "values": {
+            "option": "b"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "b"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option B?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "b"
+          }
+        }
+      ],
+      "label": "Option B",
+      "value": "b-175"
+    },
+    {
+      "acts": [
+        {
+          "action": "mark-final",
+          "icon": "☆",
+          "label": "Mark final",
+          "values": {
+            "option": "c"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "c"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option C?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "c"
+          }
+        }
+      ],
+      "label": "Option C",
+      "value": "c-176"
+    },
+    {
+      "acts": [
+        {
+          "action": "mark-final",
+          "icon": "☆",
+          "label": "Mark final",
+          "values": {
+            "option": "a"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "a"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option A?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "a"
+          }
+        }
+      ],
+      "label": "Option A",
+      "value": "a-177"
+    },
+    {
+      "acts": [
+        {
+          "action": "unmark-final",
+          "icon": "★",
+          "label": "Final",
+          "values": {
+            "option": "b"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "b"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option B?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "b"
+          }
+        }
+      ],
+      "label": "Option B",
+      "value": "b-178"
+    },
+    {
+      "acts": [
+        {
+          "action": "mark-final",
+          "icon": "☆",
+          "label": "Mark final",
+          "values": {
+            "option": "c"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "c"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option C?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "c"
+          }
+        }
+      ],
+      "label": "Option C",
+      "value": "c-179"
+    },
+    {
+      "acts": [
+        {
+          "action": "mark-final",
+          "icon": "☆",
+          "label": "Mark final",
+          "values": {
+            "option": "a"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "a"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option A?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "a"
+          }
+        }
+      ],
+      "label": "Option A",
+      "value": "a-180"
+    },
+    {
+      "acts": [
+        {
+          "action": "unmark-final",
+          "icon": "★",
+          "label": "Final",
+          "values": {
+            "option": "b"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "b"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option B?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "b"
+          }
+        }
+      ],
+      "label": "Option B",
+      "value": "b-181"
+    },
+    {
+      "acts": [
+        {
+          "action": "mark-final",
+          "icon": "☆",
+          "label": "Mark final",
+          "values": {
+            "option": "c"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "c"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option C?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "c"
+          }
+        }
+      ],
+      "label": "Option C",
+      "value": "c-182"
+    },
+    {
+      "acts": [
+        {
+          "action": "mark-final",
+          "icon": "☆",
+          "label": "Mark final",
+          "values": {
+            "option": "a"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "a"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option A?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "a"
+          }
+        }
+      ],
+      "label": "Option A",
+      "value": "a-183"
+    },
+    {
+      "acts": [
+        {
+          "action": "unmark-final",
+          "icon": "★",
+          "label": "Final",
+          "values": {
+            "option": "b"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "b"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option B?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "b"
+          }
+        }
+      ],
+      "label": "Option B",
+      "value": "b-184"
+    },
+    {
+      "acts": [
+        {
+          "action": "mark-final",
+          "icon": "☆",
+          "label": "Mark final",
+          "values": {
+            "option": "c"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "c"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option C?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "c"
+          }
+        }
+      ],
+      "label": "Option C",
+      "value": "c-185"
+    },
+    {
+      "acts": [
+        {
+          "action": "mark-final",
+          "icon": "☆",
+          "label": "Mark final",
+          "values": {
+            "option": "a"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "a"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option A?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "a"
+          }
+        }
+      ],
+      "label": "Option A",
+      "value": "a-186"
+    },
+    {
+      "acts": [
+        {
+          "action": "unmark-final",
+          "icon": "★",
+          "label": "Final",
+          "values": {
+            "option": "b"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "b"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option B?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "b"
+          }
+        }
+      ],
+      "label": "Option B",
+      "value": "b-187"
+    },
+    {
+      "acts": [
+        {
+          "action": "mark-final",
+          "icon": "☆",
+          "label": "Mark final",
+          "values": {
+            "option": "c"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "c"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option C?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "c"
+          }
+        }
+      ],
+      "label": "Option C",
+      "value": "c-188"
+    },
+    {
+      "acts": [
+        {
+          "action": "mark-final",
+          "icon": "☆",
+          "label": "Mark final",
+          "values": {
+            "option": "a"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "a"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option A?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "a"
+          }
+        }
+      ],
+      "label": "Option A",
+      "value": "a-189"
+    },
+    {
+      "acts": [
+        {
+          "action": "unmark-final",
+          "icon": "★",
+          "label": "Final",
+          "values": {
+            "option": "b"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "b"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option B?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "b"
+          }
+        }
+      ],
+      "label": "Option B",
+      "value": "b-190"
+    },
+    {
+      "acts": [
+        {
+          "action": "mark-final",
+          "icon": "☆",
+          "label": "Mark final",
+          "values": {
+            "option": "c"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "c"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option C?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "c"
+          }
+        }
+      ],
+      "label": "Option C",
+      "value": "c-191"
+    },
+    {
+      "acts": [
+        {
+          "action": "mark-final",
+          "icon": "☆",
+          "label": "Mark final",
+          "values": {
+            "option": "a"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "a"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option A?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "a"
+          }
+        }
+      ],
+      "label": "Option A",
+      "value": "a-192"
+    },
+    {
+      "acts": [
+        {
+          "action": "unmark-final",
+          "icon": "★",
+          "label": "Final",
+          "values": {
+            "option": "b"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "b"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option B?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "b"
+          }
+        }
+      ],
+      "label": "Option B",
+      "value": "b-193"
+    },
+    {
+      "acts": [
+        {
+          "action": "mark-final",
+          "icon": "☆",
+          "label": "Mark final",
+          "values": {
+            "option": "c"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "c"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option C?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "c"
+          }
+        }
+      ],
+      "label": "Option C",
+      "value": "c-194"
+    },
+    {
+      "acts": [
+        {
+          "action": "mark-final",
+          "icon": "☆",
+          "label": "Mark final",
+          "values": {
+            "option": "a"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "a"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option A?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "a"
+          }
+        }
+      ],
+      "label": "Option A",
+      "value": "a-195"
+    },
+    {
+      "acts": [
+        {
+          "action": "unmark-final",
+          "icon": "★",
+          "label": "Final",
+          "values": {
+            "option": "b"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "b"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option B?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "b"
+          }
+        }
+      ],
+      "label": "Option B",
+      "value": "b-196"
+    },
+    {
+      "acts": [
+        {
+          "action": "mark-final",
+          "icon": "☆",
+          "label": "Mark final",
+          "values": {
+            "option": "c"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "c"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option C?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "c"
+          }
+        }
+      ],
+      "label": "Option C",
+      "value": "c-197"
+    },
+    {
+      "acts": [
+        {
+          "action": "mark-final",
+          "icon": "☆",
+          "label": "Mark final",
+          "values": {
+            "option": "a"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "a"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option A?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "a"
+          }
+        }
+      ],
+      "label": "Option A",
+      "value": "a-198"
+    },
+    {
+      "acts": [
+        {
+          "action": "unmark-final",
+          "icon": "★",
+          "label": "Final",
+          "values": {
+            "option": "b"
+          }
+        },
+        {
+          "action": "copy-option",
+          "icon": "⧉",
+          "label": "Copy",
+          "values": {
+            "option": "b"
+          }
+        },
+        {
+          "action": "delete-option",
+          "confirm": {
+            "destructive": true,
+            "ok": "Delete",
+            "title": "Delete Option B?"
+          },
+          "icon": "×",
+          "label": "Delete",
+          "values": {
+            "option": "b"
+          }
+        }
+      ],
+      "label": "Option B",
+      "value": "b-199"
+    }
+  ],
+  "selected": "a",
+  "type": "choice"
+}

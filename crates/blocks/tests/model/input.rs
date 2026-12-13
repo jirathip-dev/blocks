@@ -2,8 +2,9 @@
 
 use blocks::input::Read;
 use blocks::{
-    Action, Field, FieldValue, Fields, FromField, FromValues, Invalid, Keyboard, Misfit, PickerField, SecretField,
-    SliderField, Sometimes, TextField, TickField, ToggleField, UploadField,
+    Action, ColourField, DateField, Field, FieldValue, Fields, FromField, FromValues, Invalid, Keyboard, Misfit,
+    PickerField, SecretField, SeriesHue, SignatureField, SliderField, Sometimes, TextField, TickField, ToggleField,
+    UploadField,
 };
 use serde_json::{json, Value};
 
@@ -276,5 +277,137 @@ fn an_apps_own_finding_reads_like_a_misfit() {
     assert_eq!(
         misfits(&no),
         [("email".to_string(), Misfit::Other("That email is taken".into()))]
+    );
+}
+
+#[test]
+fn a_date_reads_an_iso_day_and_refuses_one_outside_min_and_max() {
+    let day = DateField::new("x").min("2026-01-01").max("2026-12-31");
+    assert_eq!(
+        one::<String, _>(json!({"x": "2026-12-09"}), &day),
+        Ok("2026-12-09".into())
+    );
+    let range = Err(vec![("x".to_string(), Misfit::Range)]);
+    assert_eq!(one::<String, _>(json!({"x": "2027-01-01"}), &day), range);
+    assert_eq!(one::<String, _>(json!({"x": "2025-12-31"}), &day), range);
+    let shape = Err(vec![("x".to_string(), Misfit::Shape)]);
+    for bad in [json!("9 Dec 2026"), json!("2026-02-30"), json!(20_261_209)] {
+        assert_eq!(one::<String, _>(json!({"x": bad}), &day), shape, "{bad}");
+    }
+    assert_eq!(one::<Option<String>, _>(json!({"x": ""}), &day), Ok(None));
+    assert_eq!(one::<String, _>(json!({"x": "2026-12-09/2026-12-12"}), &day), shape);
+}
+
+#[test]
+fn a_date_range_reads_an_iso_interval_in_order_inside_min_and_max() {
+    let days = DateField::new("x").min("2026-01-01").max("2026-12-31").range(true);
+    assert_eq!(
+        one::<String, _>(json!({"x": "2026-12-09/2026-12-12"}), &days),
+        Ok("2026-12-09/2026-12-12".into())
+    );
+    let range = Err(vec![("x".to_string(), Misfit::Range)]);
+    for bad in ["2026-12-12/2026-12-09", "2026-12-30/2027-01-02"] {
+        assert_eq!(one::<String, _>(json!({"x": bad}), &days), range, "{bad}");
+    }
+    let shape = Err(vec![("x".to_string(), Misfit::Shape)]);
+    for bad in ["2026-12-09", "2026-12-09/", "2026-12-09/2026-02-30"] {
+        assert_eq!(one::<String, _>(json!({"x": bad}), &days), shape, "{bad}");
+    }
+}
+
+#[test]
+fn a_colour_reads_one_of_its_palettes_hue_names() {
+    let any = ColourField::new("x");
+    let some = ColourField::new("x").palette(vec![SeriesHue::Teal, SeriesHue::Rose]);
+    assert_eq!(one::<String, _>(json!({"x": "slate"}), &any), Ok("slate".into()));
+    assert_eq!(one::<String, _>(json!({"x": "rose"}), &some), Ok("rose".into()));
+    let choice = Err(vec![("x".to_string(), Misfit::Choice)]);
+    for (bad, field) in [("slate", &some), ("#ff0000", &any), ("pink", &any)] {
+        assert_eq!(one::<String, _>(json!({"x": bad}), field), choice, "{bad}");
+    }
+    assert_eq!(some.swatches(), vec![(1, "teal".to_string()), (7, "rose".to_string())]);
+}
+
+#[test]
+fn a_signature_reads_its_one_png_id_and_an_empty_pad_as_none() {
+    let pad = SignatureField::new("x");
+    assert_eq!(
+        one::<Vec<String>, _>(json!({"x": ["png-1"]}), &pad),
+        Ok(vec!["png-1".to_string()])
+    );
+    assert_eq!(one::<Vec<String>, _>(json!({"x": []}), &pad), Ok(vec![]));
+    assert_eq!(one::<Vec<String>, _>(json!({}), &pad), Ok(vec![]));
+    let shape = Err(vec![("x".to_string(), Misfit::Shape)]);
+    assert_eq!(
+        one::<Vec<String>, _>(json!({"x": "data:image/png;base64,AA"}), &pad),
+        shape
+    );
+}
+
+#[test]
+fn a_multi_picker_reads_a_list_of_its_options_and_create_or_query_lets_new_ones_in() {
+    let crew = PickerField::new("x")
+        .options(vec!["Anong".into(), "Niran".into()])
+        .multi(true);
+    assert_eq!(
+        one::<Vec<String>, _>(json!({"x": ["Niran", "Anong"]}), &crew),
+        Ok(vec!["Niran".to_string(), "Anong".to_string()])
+    );
+    let choice = Err(vec![("x".to_string(), Misfit::Choice)]);
+    assert_eq!(one::<Vec<String>, _>(json!({"x": ["Niran", "Zed"]}), &crew), choice);
+    let shape = Err(vec![("x".to_string(), Misfit::Shape)]);
+    assert_eq!(one::<Vec<String>, _>(json!({"x": "Niran"}), &crew), shape);
+    let open = crew.clone().create(true);
+    assert_eq!(
+        one::<Vec<String>, _>(json!({"x": ["Zed"]}), &open),
+        Ok(vec!["Zed".to_string()])
+    );
+    let asked = PickerField::new("x").options(vec!["Anong".into()]).query("find");
+    assert_eq!(one::<String, _>(json!({"x": "Ploy"}), &asked), Ok("Ploy".into()));
+}
+
+#[test]
+fn a_picker_shortlists_the_options_holding_every_typed_word_and_offers_new_text_to_create() {
+    let crew = PickerField::new("x")
+        .options(vec!["Anong Srisuk".into(), "Niran".into(), "Ploy".into()])
+        .multi(true)
+        .create(true);
+    let picked = vec!["Ploy".to_string()];
+    assert_eq!(
+        crew.shortlist("", &picked),
+        (vec!["Anong Srisuk".into(), "Niran".into()], None)
+    );
+    assert_eq!(
+        crew.shortlist("srisuk an", &picked),
+        (vec!["Anong Srisuk".into()], Some("srisuk an".into()))
+    );
+    assert_eq!(crew.shortlist(" zed ", &picked), (vec![], Some("zed".into())));
+    assert_eq!(crew.shortlist("niran", &picked).1, None);
+    assert_eq!(crew.shortlist("PLOY", &picked).1, None);
+    assert!(crew.searched() && !PickerField::new("x").searched());
+}
+
+#[test]
+fn a_currency_field_groups_what_is_typed_and_reads_back_the_raw_number() {
+    for (typed, shown) in [
+        ("1234567.5", "1,234,567.5"),
+        ("12,50,0", "12,500"),
+        ("-9876", "-9,876"),
+        ("007", "7"),
+        ("0.25", "0.25"),
+        (".5", "0.5"),
+        ("1.2.3", "1.23"),
+        ("", ""),
+        ("abc", ""),
+    ] {
+        assert_eq!(TextField::grouped(typed), shown, "{typed}");
+    }
+    assert_eq!(TextField::ungrouped("1,234,567.5"), Some(1_234_567.5));
+    assert_eq!(TextField::ungrouped(""), None);
+    let total = TextField::new("x").currency("THB");
+    assert_eq!(one::<f64, _>(json!({"x": 12500.5}), &total), Ok(12500.5));
+    assert_eq!(
+        one::<String, _>(json!({"x": "lots"}), &total),
+        Err(vec![("x".to_string(), Misfit::Number)])
     );
 }

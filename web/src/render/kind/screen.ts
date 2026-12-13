@@ -1,47 +1,231 @@
-import { columns } from "../../core/tree.ts";
-import type { Act, Screen } from "../../gen/types.ts";
-import { offable, sends, urlOf } from "../act.ts";
+import { typing } from "../../core/field/match.ts";
+import { faceName } from "../../core/kind/face.ts";
+import { initial } from "../../core/kind/message.ts";
+import { apple, pressed } from "../../core/keys.ts";
+import { type Blk, columns, navDrawer, sideColumn } from "../../core/tree.ts";
+import type { Act, Block, Figure, Nav, Screen, ScreenSearch } from "../../gen/types.ts";
+import { fire, linkable, offable, sends, urlOf } from "../act.ts";
 import { kids } from "../block.ts";
 import type { Ctx } from "../ctx.ts";
-import { btn, el, labelled } from "../dom.ts";
-import { menu } from "../menu.ts";
+import { btn, el, h } from "../dom.ts";
+import { svgIcon } from "../icon.ts";
+import { asDrawer, drawerOpener, menu } from "../menu.ts";
+import { avatars } from "../stack.ts";
+import { ticked } from "../text.ts";
+import { call, corner, find, pill } from "../chrome.ts";
+import { openAt } from "../../opened.ts";
+
+const PULL = 36;
+const IDLE = 240;
+const widths = new Set(["narrow", "medium", "wide"]);
+
+function navOpener(b: Screen): HTMLElement | null {
+  const nav = (b.blocks ?? []).find((x): x is Block & Nav => navDrawer(x));
+  return nav ? drawerOpener("sdo", `sd-${nav.id ?? "side"}`, nav.label, "\u2630") : null;
+}
+
+function face(f: Figure): HTMLElement {
+  const a = f.avatar ?? "";
+  if (/[/.]/.test(a) && linkable(a)) return Object.assign(el("img", "mav"), { src: a, alt: "" });
+  const i = h("span", "mav ini", initial(a));
+  i.dataset["face"] = faceName(null, a);
+  return i;
+}
+
+function faces(b: Screen): HTMLElement[] {
+  const fs = (b.header?.figures ?? []).slice(0, 3);
+  if (!fs.length) return [];
+  const box = h("span", fs.length > 1 ? "shf grp" : "shf", ...fs.map(face));
+  box.setAttribute("aria-hidden", "true");
+  return [box];
+}
+
+function buttons(b: Screen, c: Ctx, float: boolean): { back: HTMLElement[]; acts: HTMLElement[] } {
+  const button = (a: Act, cls: string) => {
+    const x = btn(a.label, cls, urlOf(a.tap), sends(a.tap, a.action));
+    x.onclick = () => fire(a, x, c);
+    return offable(x, a);
+  };
+  const iconic = (x: HTMLElement, a: Act) => {
+    const svg = float ? svgIcon(a.icon) : null;
+    if (svg) {
+      x.replaceChildren(svg);
+      x.setAttribute("aria-label", a.label);
+    }
+    return x;
+  };
+  const said = b.back ?? "";
+  const prev: Act = float ? { label: said, action: "back", icon: "chevron-left" } : { label: `‹ ${said}`, action: "back" };
+  const back = b.back ? [iconic(button(prev, "b-back"), prev)] : [];
+  const acts = (b.actions ?? []).flatMap((a) => (a.menu ? menu(a.label, a.label, a.menu, "b-screen__actions", c) : [iconic(button(a, "b-screen__actions"), a)]));
+  return { back, acts: float && acts.length ? [h("span", "sha", ...acts)] : acts };
+}
+
+function trail(b: Screen, c: Ctx): HTMLElement[] {
+  const out = (b.trail ?? []).flatMap((t) => {
+    const sl = h("span", "sbs", "/");
+    sl.setAttribute("aria-hidden", "true");
+    return [h("span", "sbc", t), sl];
+  });
+  if (b.figure?.avatars?.length) out.push(avatars(b.figure, `${c.screen}:${String(b.id)}`, c.locale?.lang === "th"));
+  return out;
+}
+
+function bar(b: Screen, c: Ctx): HTMLElement[] {
+  const float = b.header?.look === "floating";
+  const title = el("span", float ? "tw b-screen__title as-screen-label as-surface" : "tw b-screen__title as-screen-label");
+  title.append(c.theme.word(`tab-${b.id}`, b.title ?? ""));
+  const head = el("p", float ? "tabh float" : "tabh");
+  const { back, acts } = buttons(b, c, float);
+  const ham = navOpener(b);
+  const mark = b.mark ? [h("span", "sbm", b.mark)] : [];
+  const aside = b.aside ? [h("span", "sba", b.aside)] : [];
+  const status = b.status ? [h("span", `sbl ${b.status.tone ?? ""}`.trim(), el("i", "sbd"), ticked(b.status.text))] : [];
+  head.append(...(ham ? [ham] : []), ...back, ...mark, ...trail(b, c), ...faces(b), title, ...aside, ...acts, ...status, ...(b.search ? [opener()] : []));
+  return b.bar !== false && (b.title || b.back || b.actions?.length || ham || b.search) ? [head] : [];
+}
+
+function opener(): HTMLElement {
+  const o = Object.assign(el("button", "sfo"), { type: "button", title: "Search (⌘K / ⌘F)" });
+  o.setAttribute("aria-label", "Search");
+  const i = svgIcon("search");
+  if (i) o.append(i);
+  return o;
+}
+
+function finder(f: ScreenSearch, c: Ctx): { box: HTMLFormElement; open: (focus: boolean) => void; shut: () => void; empty: () => boolean } {
+  const said = f.placeholder ?? "Search";
+  const i = Object.assign(el("input"), { type: "search", name: "q", value: f.value ?? "", placeholder: said, autocomplete: "off" });
+  i.setAttribute("aria-label", said);
+  const clear = btn("Clear", "sbx");
+  const cancel = btn("Cancel", "sfc");
+  const box = h("form", "sfind", h("span", "sb", ...[svgIcon("search")].filter((x) => x !== null), i, clear), cancel);
+  box.setAttribute("role", "search");
+  const send = typing((q) => c.act({ action: f.action, values: { q } }), (on) => box.toggleAttribute("aria-busy", on));
+  const shown = () => (clear.hidden = !i.value);
+  const open = (focus: boolean) => {
+    box.toggleAttribute("data-open", true);
+    if (focus) i.focus();
+  };
+  const shut = () => {
+    box.toggleAttribute("data-open", false);
+    if (i.value) send.now((i.value = ""));
+    shown();
+  };
+  i.addEventListener("input", () => (shown(), send.key(i.value)));
+  i.addEventListener("keydown", (e) => e.key === "Escape" && (e.preventDefault(), shut()));
+  box.addEventListener("submit", (e) => (e.preventDefault(), send.now(i.value)));
+  clear.addEventListener("click", () => (send.now((i.value = "")), shown(), i.focus()));
+  cancel.addEventListener("click", shut);
+  shown();
+  box.toggleAttribute("data-open", !!i.value);
+  return { box, open, shut, empty: () => !i.value };
+}
+
+function found(f: ScreenSearch, c: Ctx): HTMLElement[] {
+  const hits = kids(f.results, c);
+  return hits.length ? hits : [h("p", "sfn", `No chats or messages match “${f.value ?? ""}”.`)];
+}
+
+function scrolled(s: HTMLElement, m: HTMLElement | null, on: (y: number) => void) {
+  const go = (e: Event) => {
+    if (!s.isConnected) return document.removeEventListener("scroll", go, true);
+    if (m && e.target === m) on(m.scrollTop);
+    else if (e.target === document) on(scrollY);
+  };
+  document.addEventListener("scroll", go, { capture: true, passive: true });
+}
+
+function settles(s: HTMLElement, m: HTMLElement | null) {
+  let wait: ReturnType<typeof setTimeout> | undefined;
+  scrolled(s, m, (y) => {
+    clearTimeout(wait);
+    if (y <= 8) return void s.classList.remove("moving");
+    if (y > 16) s.classList.add("moving");
+    wait = setTimeout(() => s.classList.remove("moving"), IDLE);
+  });
+}
+
+function pulls(s: HTMLElement, m: HTMLElement | null, find: ReturnType<typeof finder>) {
+  const top = () => (m?.scrollTop ?? 0) <= 0 && scrollY <= 0;
+  let [from, pulled] = [0, 0];
+  s.addEventListener("touchstart", (e) => (from = top() ? (e.touches[0]?.clientY ?? 0) : Infinity), { passive: true });
+  s.addEventListener("touchmove", (e) => (e.touches[0]?.clientY ?? 0) - from >= PULL && find.open(false), { passive: true });
+  s.addEventListener("wheel", (e) => {
+    pulled = top() && e.deltaY < 0 ? pulled - e.deltaY : 0;
+    if (pulled >= PULL) find.open(false);
+  }, { passive: true });
+  scrolled(s, m, (y) => y > find.box.offsetHeight && find.box.hasAttribute("data-open") && find.empty() && find.shut());
+  const key = (e: KeyboardEvent) => {
+    if (!s.isConnected) return document.removeEventListener("keydown", key);
+    if (e.defaultPrevented || !["mod+f", "mod+k"].some((k) => pressed(k, e, apple()))) return;
+    e.preventDefault();
+    find.open(true);
+  };
+  document.addEventListener("keydown", key);
+  s.querySelector(":scope > .tabh > .sfo")?.addEventListener("click", () => find.open(true));
+}
+
+function cols(b: Screen, [start, mains, end]: [Blk[], Blk[], Blk[]], c: Ctx): HTMLElement {
+  const main = el("div", "scr-main");
+  main.dataset["kids"] = "";
+  main.append(...kids(mains, c));
+  const opens: HTMLElement[] = [];
+  const side = (bs: Blk[], at: boolean): HTMLElement[] => {
+    if (!bs.length) return [];
+    const k = sideColumn(bs, at, String(b.id ?? "screen"), at ? undefined : b.pill);
+    const col = el("aside", k.cls);
+    col.setAttribute("aria-label", k.label);
+    col.append(...kids(bs, c));
+    if (k.drawer === null) return [col];
+    if (k.drawer) opens.push(drawerOpener("scr-open", k.id, null, k.drawer));
+    return [asDrawer(col, k.id)];
+  };
+  const box = el("div", "scr-cols");
+  const [left, right] = [side(start, true), side(end, false)];
+  if (b.pill) main.prepend(pill(b.pill, right[0] ?? null));
+  box.append(...opens, ...left, main, ...right);
+  return box;
+}
+
+function drawn(b: Screen, s: HTMLElement, c: Ctx): HTMLElement | null {
+  const head = bar(b, c);
+  if (b.chrome?.corner) head.push(corner(b.chrome.corner, c));
+  if (b.call) head.push(call(b.call, c));
+  const foot = b.chrome?.search ? [find(b.chrome.search, c)] : [];
+  const hit = b.search?.value ? b.search : null;
+  const split = hit ? null : columns(b);
+  if (split) {
+    const [rails, start, mains, end] = split;
+    s.classList.add("split");
+    s.append(...head, ...kids(rails, c), cols(b, [start, mains, end], c), ...foot);
+    return null;
+  }
+  if (b.pill) head.push(pill(b.pill, null));
+  s.append(...head, ...(hit ? found(hit, c) : kids(b.blocks, c)), ...foot);
+  if (!b.focus && b.header?.look !== "floating") return null;
+  const pinned = new Set<Element>(s.querySelector(":scope > .tkb") ? head : []);
+  const m = el("div", "msgs");
+  m.append(...Array.from(s.children).filter((e) => !pinned.has(e) && !e.matches(".row.sticky, .cmp, .tabh.float, .tkb")));
+  s.insertBefore(m, s.querySelector(":scope > .cmp"));
+  return m;
+}
 
 export function screen(b: Screen, c: Ctx): HTMLElement {
   const s = el("div", "scr");
   s.dataset["id"] = String(b.id);
   if (b.narrow) s.classList.add("narrow");
-  const title = el("span", "tw b-screen__title as-screen-label");
-  title.append(c.theme.word(`tab-${b.id}`, b.title ?? ""));
-  const head = el("p", "tabh");
-  const button = (a: Act, cls: string) => {
-    const x = btn(a.label, cls, urlOf(a.tap), sends(a.tap, a.action));
-    x.onclick = () => (a.tap ? c.tap(a.tap) : c.act({ action: a.action, values: a.values, confirm: a.confirm }, x));
-    return offable(x, a);
-  };
-  if (b.back) head.append(button({ label: `‹ ${b.back}`, action: "back" }, "b-back"));
-  head.append(title);
-  for (const a of b.actions ?? []) head.append(...(a.menu ? menu(a.label, a.label, a.menu, "b-screen__actions", c, { part: "as-button-label" }) : [labelled(button(a, "b-screen__actions"))]));
-  const bar = b.title || b.back || b.actions?.length ? [head] : [];
-  const split = columns(b);
-  if (split) {
-    const [rails, mains, side] = split;
-    const main = el("div", "scr-main");
-    main.dataset["kids"] = "";
-    main.append(...kids(mains, c));
-    const col = el("aside", "scr-side");
-    col.setAttribute("aria-label", side.map((x) => String(x["header"] ?? "")).join(", "));
-    col.append(...kids(side, c));
-    const cols = el("div", "scr-cols");
-    cols.append(main, col);
-    s.classList.add("split");
-    s.append(...bar, ...kids(rails, c), cols);
-    return s;
-  }
-  s.append(...bar, ...kids(b.blocks, c));
-  if (b.focus) {
-    const m = el("div", "msgs");
-    m.append(...Array.from(s.children).filter((e) => !e.matches(".row.sticky, .cmp")));
-    s.insertBefore(m, s.querySelector(":scope > .cmp"));
-  }
+  if (b.width && widths.has(b.width)) s.dataset["width"] = b.width;
+  const float = b.header?.look === "floating";
+  if (float) s.classList.add("float");
+  const seek = b.search ? finder(b.search, c) : null;
+  if (seek) s.append(seek.box);
+  const m = drawn(b, s, c);
+  if (seek && m) m.prepend(seek.box);
+  if (float) settles(s, m);
+  if (seek) pulls(s, m, seek);
+  if (b.at && !onPage(b)) openAt(s, b.at);
   return s;
 }
+
+const onPage = (b: Screen) => Array.from(document.querySelectorAll<HTMLElement>(".scr")).some((x) => x.dataset["id"] === String(b.id));

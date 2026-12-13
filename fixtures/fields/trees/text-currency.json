@@ -1,0 +1,63 @@
+{
+  "kind": "screen",
+  "id": "fields-text-currency",
+  "variant": null,
+  "drawn": "native",
+  "role": "group",
+  "name": "fields-text-currency",
+  "children": [
+    {
+      "kind": "form",
+      "id": "text-currency",
+      "variant": null,
+      "drawn": "native",
+      "role": "form",
+      "name": "text-currency",
+      "fields": [
+        {
+          "name": "total-empty",
+          "type": "text",
+          "drawn": "native",
+          "role": "textbox",
+          "label": "Total"
+        },
+        {
+          "name": "total",
+          "type": "text",
+          "drawn": "native",
+          "role": "textbox",
+          "label": "Total"
+        },
+        {
+          "name": "total-error",
+          "type": "text",
+          "drawn": "native",
+          "role": "textbox",
+          "label": "Total"
+        },
+        {
+          "name": "total-was",
+          "type": "text",
+          "drawn": "native",
+          "role": "textbox",
+          "label": "Total"
+        },
+        {
+          "name": "total-doc",
+          "type": "text",
+          "drawn": "native",
+          "role": "textbox",
+          "label": "Total"
+        },
+        {
+          "name": "total-label",
+          "type": "text",
+          "drawn": "native",
+          "role": "textbox",
+          "label": "A label long enough to wrap onto a second line on a phone held upright"
+        }
+      ],
+      "children": []
+    }
+  ]
+}

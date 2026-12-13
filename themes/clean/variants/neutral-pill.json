@@ -1,0 +1,10 @@
+{
+  "format": 1,
+  "brand": "clean",
+  "label": "Clean neutral pill",
+  "style": {
+    "accent": "neutral",
+    "surface": "glass",
+    "buttons": "pill"
+  }
+}

@@ -81,3 +81,217 @@ fn tab_focuses_the_first_tappable_row_and_enter_sends_its_tap() {
     let acts: Vec<_> = sent.into_iter().map(|(_, a, _)| a).collect();
     assert_eq!(acts, ["open-thread"]);
 }
+
+#[test]
+fn a_rows_key_draws_before_its_title_on_its_line() {
+    let mut stage = crate::support::staged(serde_json::json!({"type": "screen", "id": "s", "blocks": [
+        {"type": "row", "id": "r", "key": "#686", "title": "Build"}
+    ]}));
+    let update = crate::support::pass(&mut stage);
+    let at = |text: &str| {
+        update
+            .nodes
+            .iter()
+            .find(|(_, n)| n.label() == Some(text) || n.value() == Some(text))
+            .and_then(|(_, n)| n.bounds())
+            .unwrap_or_else(|| panic!("{text} not drawn: {:?}", crate::support::labels(&update)))
+    };
+    let (key, title) = (at("#686"), at("Build"));
+    assert!(key.x1 <= title.x0, "key {key:?} not before title {title:?}");
+    assert!(
+        (key.y0 - title.y0).abs() < 1.0,
+        "key {key:?} off title {title:?}'s line"
+    );
+}
+
+#[test]
+fn a_rows_badge_with_a_popover_opens_it_on_a_click() {
+    use crate::support::run::run;
+    let mut r = run(serde_json::json!({
+        "type": "row", "id": "p", "title": "Siam Steel",
+        "badge": {"text": "Docs 1/2", "popover": {"items": [{"text": "Quotation", "tone": "ok"}, {"text": "Tax invoice"}]}}
+    }));
+    assert!(!r.has("Tax invoice"));
+    r.press("Docs 1/2");
+    assert!(r.has("Quotation") && r.has("Tax invoice"));
+}
+
+#[test]
+fn a_rows_tick_is_a_named_checkbox_whose_click_sends_its_action_with_its_values_and_the_new_state_and_a_disabled_one_sends_nothing(
+) {
+    let box_at = |tick: serde_json::Value| {
+        let ctx = egui::Context::default();
+        ctx.enable_accesskit();
+        let mut stage = Stage::default();
+        let screen = serde_json::json!({"type": "screen", "id": "s", "blocks": [
+            {"type": "row", "id": "doc", "title": "Technical", "tick": tick,
+             "button": {"label": "Attach", "action": "attach"}, "menu": [{"label": "Remove", "action": "remove"}]}
+        ]});
+        stage.set(Some(&serde_json::from_value(screen).unwrap()));
+        let (update, _) = crate::support::frame(&ctx, &mut stage, vec![]);
+        let (_, n) = update
+            .nodes
+            .iter()
+            .find(|(_, n)| n.role() == egui::accesskit::Role::CheckBox)
+            .expect("a checkbox");
+        assert_eq!(n.label(), Some("Technical"));
+        let b = n.bounds().unwrap();
+        let mid = |a: f64, b: f64| egui::emath::Numeric::from_f64(f64::midpoint(a, b));
+        let at = egui::pos2(mid(b.x0, b.x1), mid(b.y0, b.y1));
+        (ctx, stage, at)
+    };
+    let (ctx, mut stage, at) =
+        box_at(serde_json::json!({"checked": true, "action": "tick-doc", "values": {"doc": "tech"}}));
+    let values = serde_json::from_value(serde_json::json!({"doc": "tech", "checked": false})).unwrap();
+    assert_eq!(
+        click_at(&ctx, &mut stage, at),
+        [("doc".to_owned(), "tick-doc".to_owned(), values)]
+    );
+    let (ctx, mut stage, at) = box_at(serde_json::json!({"action": "tick-doc"}));
+    let values = serde_json::from_value(serde_json::json!({"checked": true})).unwrap();
+    assert_eq!(
+        click_at(&ctx, &mut stage, at),
+        [("doc".to_owned(), "tick-doc".to_owned(), values)]
+    );
+    for tick in [
+        serde_json::json!({"checked": true, "action": "tick-doc", "disabled": true}),
+        serde_json::json!({"checked": true}),
+    ] {
+        let (ctx, mut stage, at) = box_at(tick);
+        assert_eq!(click_at(&ctx, &mut stage, at), []);
+    }
+}
+
+#[test]
+fn a_rows_meta_lines_unread_dot_and_actions_draw_named_and_an_action_sends_its_own() {
+    use crate::support::run::{fixture, run, sent};
+    let mut r = run(fixture("row-order.json"));
+    for name in [
+        "Due 14 Dec",
+        "Siam Cement, Bang Na yard",
+        "Unread",
+        "Copy",
+        "Add to my sheet",
+        "Cancel order",
+    ] {
+        assert!(r.has(name), "{name} not drawn");
+    }
+    let order = |a: &str| vec![("order".to_owned(), a.to_owned(), serde_json::json!({}))];
+    assert_eq!(sent(&r.press("Add to my sheet")), order("sheet-po"));
+    assert_eq!(sent(&r.press("Cancel order")), order("cancel-po"));
+    assert_eq!(sent(&r.press("Copy")), Vec::new());
+    assert_eq!(r.copied, ["PO-2291"]);
+}
+
+#[test]
+fn on_a_phone_a_rows_actions_sit_under_its_meta_at_tap_height_and_fold_into_its_menu_when_they_do_not_fit() {
+    use crate::support::run::{fixture, sent, sized};
+    let phone = Some(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(390.0, 844.0)));
+    let r = sized(fixture("row-order.json"), phone);
+    let (meta, copy) = (r.text("Siam Cement, Bang Na yard"), r.node("Copy").bounds().unwrap());
+    assert!(copy.y0 >= meta.y1, "Copy {copy:?} not under the meta {meta:?}");
+    assert!(copy.y1 - copy.y0 >= 44.0, "Copy {copy:?} under tap height");
+    let long = |label: &str, action: &str| serde_json::json!({"label": label, "action": action});
+    let row = serde_json::json!({"type": "row", "id": "po", "title": "PO-2291", "subtitle": "awaiting approval",
+        "buttons": [long("Approve this purchase order now", "approve"), long("Send it back to the site office", "back"),
+                    long("Cancel the whole order", "cancel")]});
+    let mut r = sized(row, phone);
+    assert!(
+        !r.has("Approve this purchase order now"),
+        "a long action stays on the row"
+    );
+    r.press("More PO-2291");
+    assert!(r.has("Send it back to the site office"));
+    let sent = sent(&r.press("Approve this purchase order now"));
+    assert_eq!(sent, [("po".to_owned(), "approve".to_owned(), serde_json::json!({}))]);
+}
+
+#[test]
+fn a_click_on_a_rows_chip_sends_the_chips_tap_not_the_rows_and_a_click_on_its_title_still_sends_the_rows() {
+    use crate::support::run::{run, sent};
+    let mut r = run(serde_json::json!({
+        "type": "row", "id": "issue", "title": "Checkout fails", "subtitle": "opened 2d ago",
+        "tap": {"action": "open-issue"},
+        "badges": [
+            {"text": "bug", "color": "#d73a4a", "tap": {"action": "filter-bug", "values": {"label": "bug"}}},
+            {"text": "ui", "color": "#c5def5", "tap": {"action": "filter-ui"}}
+        ]
+    }));
+    let bug = serde_json::json!({"label": "bug"});
+    assert_eq!(
+        sent(&r.press("bug")),
+        [("issue".to_owned(), "filter-bug".to_owned(), bug)]
+    );
+    assert_eq!(
+        sent(&r.press("ui")),
+        [("issue".to_owned(), "filter-ui".to_owned(), serde_json::json!({}))]
+    );
+    let title = r.text("Checkout fails");
+    assert_eq!(
+        sent(&r.click(title)),
+        [("issue".to_owned(), "open-issue".to_owned(), serde_json::json!({}))]
+    );
+}
+
+#[test]
+fn an_unread_dot_paints_in_the_lead_colour_and_takes_the_text_colour_in_a_monochrome_theme() {
+    use blocks::theme::{resolve, Brand, Mode, Name, ThemeVariant};
+    use blocks_desktop::{Kit, Look};
+
+    fn circles(shapes: &[egui::epaint::ClippedShape]) -> Vec<egui::Color32> {
+        fn walk(s: &egui::Shape, out: &mut Vec<egui::Color32>) {
+            match s {
+                egui::Shape::Circle(c) => out.push(c.fill),
+                egui::Shape::Vec(v) => v.iter().for_each(|x| walk(x, out)),
+                _ => {}
+            }
+        }
+        let mut out = vec![];
+        for c in shapes {
+            walk(&c.shape, &mut out);
+        }
+        out
+    }
+
+    let dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../themes/clean");
+    let brand = Brand::read(&std::fs::read(dir.join("theme.json")).unwrap()).unwrap();
+    let neutral = ThemeVariant::read(&std::fs::read(dir.join("variants/neutral.json")).unwrap()).unwrap();
+    let pinned = resolve(brand, &Name::try_from("clean".to_owned()).unwrap(), Some(neutral)).unwrap();
+    let tokens = &pinned.schemes().light.tokens;
+    assert_eq!(tokens.l, tokens.fg, "clean/neutral sets --l to --fg");
+    assert_ne!(tokens.link, tokens.fg, "clean/neutral keeps --link coloured");
+
+    let parse = |hex: &str| {
+        let byte = |i| u8::from_str_radix(&hex[i..i + 2], 16).unwrap();
+        egui::Color32::from_rgb(byte(1), byte(3), byte(5))
+    };
+    let fg = parse(tokens.fg.as_str());
+    let link = parse(tokens.link.as_str());
+
+    let kit = Kit::new(Look {
+        schemes: pinned.schemes().clone(),
+        mode: Some(Mode::Light),
+        ..Look::default()
+    });
+    let paint = |unread: bool| {
+        let ctx = egui::Context::default();
+        let mut stage = Stage::default();
+        let screen = serde_json::json!({"type": "screen", "id": "s", "blocks": [
+            {"type": "row", "id": "r", "title": "Inbox", "unread": unread}
+        ]});
+        stage.set(Some(&serde_json::from_value(screen).unwrap()));
+        let mut out = ctx.run_ui(egui::RawInput::default(), |ui| {
+            stage.show(ui, &kit, 0.0);
+        });
+        out.textures_delta.clear();
+        circles(&out.shapes)
+    };
+    let read = paint(false);
+    let unread = paint(true);
+    let added: Vec<_> = unread.iter().filter(|c| !read.contains(c)).copied().collect();
+    assert!(added.contains(&fg), "dot fill {added:?} should match --fg/--l {fg:?}");
+    assert!(
+        !added.contains(&link),
+        "dot fill {added:?} must not use --link {link:?}"
+    );
+}

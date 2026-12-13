@@ -58,7 +58,46 @@ fn skill_to_on_this_repo_is_the_generated_skill_plus_its_examples() {
     let generated = tree(&root().join("skill/blocks"));
     assert!(generated.contains_key("SKILL.md") && generated.contains_key("rules.md"));
     assert!(generated.contains_key("examples/ok-queue.md") && generated.contains_key("kinds/button.md"));
+    assert!(generated.contains_key("upgrade.md") && generated.contains_key("upgrading-blocks.md"));
     assert_eq!(got, generated, "skill/blocks/ is not what `just gen` writes: rerun it");
+}
+
+#[test]
+fn skill_links_the_upgrade_pages_and_no_retired_kind() {
+    let to = tmp("skill-upgrade");
+    assert_eq!(skill(&root(), &to), (0, String::new()));
+    let index = std::fs::read_to_string(to.join("SKILL.md")).unwrap();
+    assert!(
+        index.contains("](upgrade.md)") && index.contains("](upgrading-blocks.md)"),
+        "{index}"
+    );
+    let upgrade = std::fs::read_to_string(to.join("upgrade.md")).unwrap();
+    assert!(upgrade.contains("## 2.x → 3.0.0 · `SCHEMA_VERSION` 2 → 3"), "{upgrade}");
+    let pages = tree(&to);
+    for (old, new) in [
+        ("prose", "text"),
+        ("sidebar", "nav"),
+        ("sheet", "modal"),
+        ("boxplot", "chart"),
+        ("heat", "chart"),
+        ("plot", "chart"),
+        ("chips", "choice"),
+    ] {
+        assert!(
+            upgrade.contains(&format!("### `{old}` → `{new}`")),
+            "upgrade.md: no {old}"
+        );
+        assert!(
+            !pages.contains_key(&format!("kinds/{old}.md")),
+            "kinds/{old}.md is back"
+        );
+        for (path, page) in &pages {
+            assert!(
+                !page.contains(&format!("kinds/{old}.md")),
+                "{path} links kinds/{old}.md"
+            );
+        }
+    }
 }
 
 #[test]
@@ -101,5 +140,111 @@ fn each_kind_in_the_skill_index_has_its_own_description() {
             panic!("{other} and {kind} share the description {about:?}");
         }
     }
-    assert!(seen.len() > 40, "{index}");
+    assert!(seen.len() > 30, "{index}");
+}
+
+fn skill_in_app(name: &str, files: &[(&str, &str)]) -> String {
+    let app = tmp(name);
+    for (file, text) in files {
+        std::fs::write(app.join(file), text).unwrap();
+    }
+    let to = app.join("out");
+    let out = Command::new(env!("CARGO_BIN_EXE_blocks"))
+        .args(["skill", "--to"])
+        .arg(&to)
+        .current_dir(&app)
+        .output()
+        .unwrap();
+    let err = String::from_utf8_lossy(&out.stderr).into_owned();
+    assert_eq!(out.status.code(), Some(0), "{err}");
+    assert_eq!(String::from_utf8_lossy(&out.stdout), "");
+    assert_eq!(tree(&to), tree(&root().join("skill/blocks")), "{name}: the skill moved");
+    err
+}
+
+const CLI: &str = env!("CARGO_PKG_VERSION");
+const SHA: &str = "0123456789abcdef0123456789abcdef01234567";
+
+fn cargo_lock(version: &str) -> String {
+    format!("version = 4\n\n[[package]]\nname = \"blocks-cli\"\nversion = \"0.1.0\"\n\n[[package]]\nname = \"blocks\"\nversion = \"{version}\"\nsource = \"registry+https://github.com/rust-lang/crates.io-index\"\n")
+}
+
+fn one_line(err: &str) -> &str {
+    assert_eq!(err.lines().count(), 1, "{err}");
+    err.trim_end()
+}
+
+#[test]
+fn skill_says_nothing_when_the_app_pins_the_cli_version_or_nothing() {
+    assert_eq!(skill_in_app("pin-match-cargo", &[("Cargo.lock", &cargo_lock(CLI))]), "");
+    let resolved = format!(
+        r#"{{ "pins": [{{ "identity": "blocks", "state": {{ "revision": "{SHA}", "version": "{CLI}" }} }}], "version": 3 }}"#
+    );
+    assert_eq!(skill_in_app("pin-match-swift", &[("Package.resolved", &resolved)]), "");
+    assert_eq!(skill_in_app("pin-none", &[]), "");
+    let other = "[[package]]\nname = \"serde\"\nversion = \"1.0.0\"\n";
+    let package = r#"{ "dependencies": { "react": "19.0.0" } }"#;
+    assert_eq!(
+        skill_in_app("pin-none-other", &[("Cargo.lock", other), ("package.json", package)]),
+        ""
+    );
+}
+
+#[test]
+fn skill_warns_once_naming_both_versions_and_the_install_when_the_pin_differs() {
+    let err = skill_in_app("pin-cargo", &[("Cargo.lock", &cargo_lock("2.0.0"))]);
+    let line = one_line(&err);
+    assert!(
+        line.contains("pins blocks 2.0.0") && line.contains(&format!("this CLI is {CLI}")),
+        "{line}"
+    );
+    assert!(
+        line.ends_with("cargo install blocks-cli --version 2.0.0 --locked"),
+        "{line}"
+    );
+    let package = r#"{ "dependencies": { "@jirathip-dev/blocks": "^2.1.0" } }"#;
+    let err = skill_in_app("pin-npm", &[("package.json", package)]);
+    assert!(one_line(&err).contains("pins blocks 2.1.0"), "{err}");
+    let resolved = format!(
+        r#"{{ "pins": [{{ "identity": "blocks", "state": {{ "revision": "{SHA}", "version": "2.2.0" }} }}] }}"#
+    );
+    let err = skill_in_app("pin-swift", &[("Package.resolved", &resolved)]);
+    assert!(one_line(&err).contains("pins blocks 2.2.0"), "{err}");
+    let both = [
+        ("Cargo.lock", cargo_lock("2.3.0")),
+        ("package.json", package.to_string()),
+    ];
+    let both: Vec<(&str, &str)> = both.iter().map(|(f, t)| (*f, t.as_str())).collect();
+    let err = skill_in_app("pin-cargo-first", &both);
+    assert!(one_line(&err).contains("pins blocks 2.3.0"), "{err}");
+}
+
+#[test]
+fn skill_compares_a_sha_pin_by_its_resolved_version_or_says_it_is_unresolved() {
+    let package = format!(r#"{{ "dependencies": {{ "@jirathip-dev/blocks": "github:jirathip-dev/blocks#{SHA}" }} }}"#);
+    let lock = r#"{ "packages": { "node_modules/@jirathip-dev/blocks": { "version": "2.4.0", "resolved": "git+ssh://git@github.com/jirathip-dev/blocks.git#0123" } } }"#;
+    let err = skill_in_app(
+        "pin-npm-sha-locked",
+        &[("package.json", &package), ("package-lock.json", lock)],
+    );
+    assert!(one_line(&err).contains("pins blocks 2.4.0"), "{err}");
+    let matched = lock.replace("2.4.0", CLI);
+    assert_eq!(
+        skill_in_app(
+            "pin-npm-sha-match",
+            &[("package.json", &package), ("package-lock.json", &matched)]
+        ),
+        ""
+    );
+    let err = skill_in_app("pin-npm-sha", &[("package.json", &package)]);
+    let line = one_line(&err);
+    assert!(line.contains(&format!("pins blocks at {SHA}, unresolved")), "{line}");
+    assert!(line.ends_with(&format!("--rev {SHA} --locked")), "{line}");
+    let resolved =
+        format!(r#"{{ "pins": [{{ "identity": "blocks", "state": {{ "branch": null, "revision": "{SHA}" }} }}] }}"#);
+    let err = skill_in_app("pin-swift-sha", &[("Package.resolved", &resolved)]);
+    assert!(
+        one_line(&err).contains(&format!("pins blocks at {SHA}, unresolved")),
+        "{err}"
+    );
 }

@@ -24,12 +24,15 @@ fn llms_txt_links_every_kind_to_its_markdown_twin_and_the_copy_button_carries_it
         assert!(llms.contains(&link), "llms.txt: no entry for {k}");
         let md = fs::read_to_string(out.join(format!("kind-{k}.md"))).unwrap();
         assert!(md.starts_with(&format!("# `{k}`\n\n")), "kind-{k}.md");
-        for part in [
-            "\n## Rust\n\n",
-            "```rust\n",
-            "\n## JSON\n\n```json\n",
-            "\n## Fields\n\n| field | type | |\n",
-        ] {
+        let fields = if Path::new(env!("CARGO_MANIFEST_DIR"))
+            .join(format!("../skill/blocks/kinds/{k}.md"))
+            .exists()
+        {
+            "\n## Fields\n\n| field | type | |\n"
+        } else {
+            "\n## Fields\n\nA retired name with no skill page: [upgrade.md]("
+        };
+        for part in ["\n## Rust\n\n", "```rust\n", "\n## JSON\n\n```json\n", fields] {
             assert!(md.contains(part), "kind-{k}.md: no {part:?}");
         }
         let html = fs::read_to_string(out.join(format!("kind-{k}.html"))).unwrap();
@@ -149,5 +152,15 @@ fn the_new_style_axes_draw_no_control_that_does_nothing() {
             assert!(!s.contains(&format!("data-block=\"{kind}\"")), "{axis}: draws {kind}");
         }
         assert!(s.contains("data-block=\"card\""), "{axis}: no sample card");
+    }
+}
+
+#[test]
+fn every_page_names_the_tab_icon_the_site_ships() {
+    let out = build("icon");
+    assert!(out.join("media/icon.svg").is_file());
+    for f in ["index.html", "examples.html", "kind-button.html"] {
+        let html = fs::read_to_string(out.join(f)).unwrap();
+        assert!(html.contains("<link rel=\"icon\" href=\"media/icon.svg\">"), "{f}");
     }
 }

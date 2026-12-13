@@ -1,6 +1,6 @@
 # `nav`
 
-Navigation: a side nav (an icon rail that opens on hover or pin, a drawer on a phone; `pinned` starts it pinned on wide screens until the user's own pin), or with `variant` "bar" one row of links.
+Navigation: a side nav (an icon rail that opens on hover or pin, on a phone a bottom tab bar of icons, with `phone` "labelled" each icon over its label, or with `phone` "drawer" a ☰ in the screen's top bar that opens its groups and footer in a left drawer; `pinned` starts it pinned on wide screens until the user's own pin), or with `variant` "bar" one row of links.
 
 The Rust type `Nav`; in TS, `nav(fields: Nav)` from `web/src/gen/builders.ts`.
 
@@ -14,6 +14,7 @@ The Rust type `Nav`; in TS, `nav(fields: Nav)` from `web/src/gen/builders.ts`.
 | `groups` | `NavGroup[]` | required |
 | `id` | `string` | optional |
 | `label` | `string` | required |
+| `phone` | `NavPhone` | optional |
 | `pinned` | `boolean` | optional |
 | `show` | `Expr` | optional |
 | `variant` | `NavVariant` | optional |

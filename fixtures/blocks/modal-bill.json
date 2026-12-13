@@ -1,0 +1,22 @@
+{
+  "type": "modal",
+  "id": "bill",
+  "title": "To bill",
+  "variant": "side",
+  "blocks": [
+    {
+      "type": "text",
+      "id": "bill-note",
+      "markdown": "3 jobs ready"
+    }
+  ],
+  "size": {
+    "w": 360
+  },
+  "phone": "sheet",
+  "tab": {
+    "label": "To bill 3",
+    "tone": "accent",
+    "flag": "1 overdue"
+  }
+}

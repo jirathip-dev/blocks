@@ -1,8 +1,8 @@
 use std::collections::BTreeMap;
 
-use super::{Cell, Column, ColumnKind, ExportFormat, PhonePart, Table, TableRow, TableSelect, BulkAction, TableSort, SortDir, Total};
+use super::{Align, Cell, Column, ColumnBand, ColumnKind, ExportFormat, PhonePart, PickOption, Table, TablePart, TableRow, TableSelect, BulkAction, TableSort, SortDir, Total};
 use crate::expr::{Expr, Lit};
-use crate::kind::{Block, Era, Gesture, Label, Page, Tap, Tone};
+use crate::kind::{Block, Era, Gesture, Label, Page, SectionFold, Tap, Tone};
 
 fn invoice(id: &str, client: &str, status: Cell, due: Option<&str>, late: Option<u32>, amount: u32) -> TableRow {
     let mut cells = std::collections::BTreeMap::from([
@@ -128,16 +128,30 @@ fn grid() -> Block {
         group: Some(true),
         ..TableRow::default()
     };
+    let own = |row: TableRow, open: bool, margin: u32, fin: u32| TableRow {
+        cells: [
+            ("margin".to_string(), Cell::Number(margin.into())),
+            ("final".into(), Cell::Number(fin.into())),
+        ]
+        .into_iter()
+        .chain(row.cells.clone())
+        .collect(),
+        fold: Some(SectionFold { open }),
+        ..row
+    };
     let get = |k: &str| Expr::Get(k.into());
     let cost = Expr::Mul(Box::new([Expr::Mul(Box::new([get("qty"), get("price")])), get("mult")]));
     let share = Expr::Div(Box::new([get("margin"), Expr::Lit(Lit::Num(100.into()))]));
     let keep = Expr::Sub(Box::new([Expr::Lit(Lit::Num(1.into())), share]));
     let sell = Expr::Div(Box::new([get("cost"), keep]));
     let rows = vec![
-        group("g-pipe", "Pipework"),
+        own(group("g-pipe", "Pipework"), true, 20, 26_500),
         item("p1", "Steel pipe 2in, sch 40", [40.0, 410.0, 1.05, 18.0, 21_000.0]),
-        item("p2", "Elbow 2in 90°", [24.0, 95.0, 1.05, 22.0, 3_100.0]),
-        group("g-valve", "Valves"),
+        TableRow {
+            estimated: Some(vec!["price".into()]),
+            ..item("p2", "Elbow 2in 90°", [24.0, 95.0, 1.05, 22.0, 3_100.0])
+        },
+        own(group("g-valve", "Valves"), false, 15, 36_000),
         item("v1", "Gate valve 3in", [4.0, 4_200.0, 1.1, 15.0, 21_800.0]),
         item("v2", "Ball valve 2in", [6.0, 1_650.0, 1.1, 15.0, 12_800.0]),
         group("g-lab", "Labour"),
@@ -186,6 +200,7 @@ fn paged() -> Block {
                 Cell::Label(Label {
                     text: status.into(),
                     tone: Some(tone),
+                    ..Label::default()
                 }),
             ),
             ("hours".into(), Cell::Number(hours.into())),
@@ -211,6 +226,7 @@ fn invoices() -> Vec<TableRow> {
         Cell::Label(Label {
             text: text.into(),
             tone: Some(tone),
+            ..Label::default()
         })
     };
     vec![
@@ -349,6 +365,220 @@ fn needs() -> Block {
     Block::Table(Box::new(table))
 }
 
+fn lines() -> Block {
+    let pick = |id: &str, label: &str, options: &[(&str, &str)]| Column {
+        edit: Some(true),
+        options: Some(
+            options
+                .iter()
+                .map(|(value, label)| PickOption {
+                    value: (*value).into(),
+                    label: (*label).into(),
+                })
+                .collect(),
+        ),
+        ..col(id, label, ColumnKind::Pick)
+    };
+    let columns = vec![
+        col("item", "Item", ColumnKind::Text),
+        Column {
+            edit: Some(true),
+            digits: Some(0),
+            ..col("qty", "Qty", ColumnKind::Number)
+        },
+        pick("unit", "Unit", &[("pc", "piece"), ("m", "metre"), ("day", "day")]),
+        Column {
+            edit: Some(true),
+            ..col("rate", "Rate", ColumnKind::Number)
+        },
+        pick("ccy", "Currency", &[("THB", "Thai baht"), ("USD", "US dollar"), ("EUR", "Euro")]),
+    ];
+    let row = |id: &str, item: &str, qty: u32, unit: &str, rate: u32, ccy: &str| TableRow {
+        id: id.into(),
+        cells: BTreeMap::from([
+            ("item".to_string(), Cell::Text(item.into())),
+            ("qty".into(), Cell::Number(qty.into())),
+            ("unit".into(), Cell::Text(unit.into())),
+            ("rate".into(), Cell::Number(rate.into())),
+            ("ccy".into(), Cell::Text(ccy.into())),
+        ]),
+        ..TableRow::default()
+    };
+    let rows = vec![
+        row("pipe", "Steel pipe 2in", 40, "m", 410, "THB"),
+        row("valve", "Gate valve 3in", 4, "pc", 120, "USD"),
+        row("crane", "Crane hire", 2, "day", 900, "EUR"),
+        row("fitter", "Fitter", 6, "day", 2_400, "THB"),
+    ];
+    let edit = Gesture {
+        action: "set-line".into(),
+        name: "cell".into(),
+        enabled: None,
+    };
+    let table = Table::new(columns, rows).id("lines").title("Costing lines").edit(edit);
+    Block::Table(Box::new(table))
+}
+
+const MONTH_IDS: [&str; 12] = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
+
+fn budget() -> Block {
+    let money = |id: &str, label: &str| Column {
+        currency: Some("THB".into()),
+        total: Some(Total::Sum),
+        ..col(id, label, ColumnKind::Money)
+    };
+    let mut columns = vec![
+        Column {
+            pin: Some(Align::Start),
+            ..col("line", "Line", ColumnKind::Text)
+        },
+        Column {
+            facet: Some(true),
+            ..col("dept", "Department", ColumnKind::Text)
+        },
+        Column {
+            facet: Some(true),
+            ..col("status", "Status", ColumnKind::Tone)
+        },
+    ];
+    columns.extend(MONTH_IDS.iter().zip(super::MONTHS).map(|(id, label)| money(id, label)));
+    columns.push(Column {
+        pin: Some(Align::End),
+        currency: Some("THB".into()),
+        total: Some(Total::Sum),
+        ..col("year", "Year", ColumnKind::Money)
+    });
+    let quarter = |label: &str, at: usize| ColumnBand {
+        label: label.into(),
+        columns: MONTH_IDS.iter().skip(at).take(3).map(|m| (*m).to_string()).collect(),
+    };
+    let rows = budget_rows();
+    let bands = vec![quarter("Q1", 0), quarter("Q2", 3), quarter("Q3", 6), quarter("Q4", 9)];
+    let table = Table::new(columns, rows).id("budget").title("Budget 2027").bands(bands);
+    Block::Table(Box::new(table))
+}
+
+fn budget_rows() -> Vec<TableRow> {
+    let label = |text: &str, tone: Tone| {
+        Cell::Label(Label {
+            text: text.into(),
+            tone: Some(tone),
+            ..Label::default()
+        })
+    };
+    let row = |id: &str, line: &str, dept: &str, status: Cell, base: u32| {
+        let mut cells = BTreeMap::from([
+            ("line".to_string(), Cell::Text(line.into())),
+            ("dept".into(), Cell::Text(dept.into())),
+            ("status".into(), status),
+            ("year".into(), Cell::Number((base * 12 + 66).into())),
+        ]);
+        cells.extend((0u32..).zip(MONTH_IDS).map(|(i, m)| (m.to_string(), Cell::Number((base + i).into()))));
+        TableRow {
+            id: id.into(),
+            cells,
+            ..TableRow::default()
+        }
+    };
+    vec![
+        row("rent", "Office rent", "Admin", label("on plan", Tone::Ok), 85_000),
+        row("payroll", "Payroll", "People", label("on plan", Tone::Ok), 640_000),
+        row("cloud", "Cloud hosting", "Engineering", label("over", Tone::Bad), 120_000),
+        row("ads", "Search ads", "Marketing", label("under", Tone::Warn), 95_000),
+        row("travel", "Travel", "Sales", label("over", Tone::Bad), 40_000),
+        row("laptops", "Laptops", "Engineering", label("on plan", Tone::Ok), 60_000),
+    ]
+}
+
+fn costs() -> Block {
+    let money = |id: &str, label: &str| Column {
+        currency: Some("THB".into()),
+        total: Some(Total::Sum),
+        ..col(id, label, ColumnKind::Money)
+    };
+    let columns = vec![
+        col("code", "Cost code", ColumnKind::Text),
+        money("budget", "Budget"),
+        money("actual", "Actual"),
+    ];
+    let row = |id: &str, name: &str, budget: u32, actual: u32| TableRow {
+        id: id.into(),
+        cells: BTreeMap::from([
+            ("code".to_string(), Cell::Text(name.into())),
+            ("budget".into(), Cell::Number(budget.into())),
+            ("actual".into(), Cell::Number(actual.into())),
+        ]),
+        ..TableRow::default()
+    };
+    let rows = vec![
+        row("c100", "100 · Site prep", 120_000, 98_500),
+        TableRow {
+            tone: Some(Tone::Warn),
+            ..row("c200", "200 · Structure", 860_000, 912_400)
+        },
+        TableRow {
+            estimated: Some(vec!["actual".into()]),
+            ..row("c300", "300 · MEP", 540_000, 402_000)
+        },
+        row("c400", "400 · Finishes", 310_000, 120_500),
+    ];
+    let table = Table::new(columns, rows)
+        .id("costs")
+        .title("Cost by code")
+        .hide(vec![TablePart::Count, TablePart::Columns]);
+    Block::Table(Box::new(table))
+}
+
+fn matrix() -> Block {
+    let metric = |id: &str, label: &str| Column {
+        unit: Some("°C".into()),
+        digits: Some(2),
+        ..col(id, label, ColumnKind::Number)
+    };
+    let columns = vec![
+        Column {
+            align: Some(Align::Start),
+            unit: Some("°C".into()),
+            digits: Some(1),
+            ..col("wb", "Wet bulb", ColumnKind::Number)
+        },
+        metric("f90", "Design 90% flow"),
+        metric("f100", "Design 100% flow"),
+        metric("f110", "Design 110% flow"),
+    ];
+    let n = |v: f64| Cell::Number(serde_json::from_str(&v.to_string()).unwrap_or(0.into()));
+    let warn = |text: &str| {
+        Cell::Label(Label {
+            text: text.into(),
+            tone: Some(Tone::Warn),
+            ..Label::default()
+        })
+    };
+    let row = |id: &str, wb: f64, f90: Cell, f100: Cell, f110: Cell| TableRow {
+        id: id.into(),
+        cells: BTreeMap::from([
+            ("wb".to_string(), n(wb)),
+            ("f90".into(), f90),
+            ("f100".into(), f100),
+            ("f110".into(), f110),
+        ]),
+        ..TableRow::default()
+    };
+    let rows = vec![
+        row("wb24", 24.0, n(26.8), n(27.6), n(28.35)),
+        row("wb26", 26.0, warn("~26.65"), n(29.1), n(29.85)),
+        row("wb28", 28.0, n(30.4), n(31.05), n(31.7)),
+        row("wb30", 30.0, n(32.15), n(32.75), n(33.3)),
+    ];
+    let table = Table::new(columns, rows)
+        .id("matrix")
+        .title("Cold-water curve")
+        .filter(false)
+        .hide(vec![TablePart::Count, TablePart::Columns])
+        .phone(super::TablePhone::Grid);
+    Block::Table(Box::new(table))
+}
+
 pub(in crate::kind::core) fn sample() -> Vec<Block> {
-    vec![table(), grid(), paged(), trend(), needs()]
+    vec![table(), grid(), paged(), trend(), needs(), lines(), costs(), budget(), matrix()]
 }

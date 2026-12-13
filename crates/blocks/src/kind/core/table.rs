@@ -1,12 +1,12 @@
 use std::cmp::Ordering;
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 
 use serde::{Deserialize, Serialize};
 use serde_json::Number;
 
 use crate::expr::{eval, Expr, Lit};
 use crate::gesture::{Dir, Nudge, Rules, Word};
-use crate::kind::{Era, Fallback, Fit, Gesture, Label, Page, Shown, Tap, Tone};
+use crate::kind::{Era, Fallback, Fit, Gesture, Label, Page, SectionFold, Shown, Tap, Tone};
 
 listed! { 28: Table(Table) = "table" }
 
@@ -21,7 +21,8 @@ words!(ColumnKind {
     Tone,
     Bar,
     Spark,
-    Check
+    Check,
+    Pick
 });
 words!(Align { Start, End });
 words!(Total { Sum, Avg, Count });
@@ -34,6 +35,8 @@ words!(PhonePart {
 });
 words!(SortDir { Asc, Desc });
 words!(ExportFormat { Csv, Xlsx });
+words!(TablePart { Count, Columns });
+words!(TablePhone { Cards, Grid });
 
 /// A table cell: text (an ISO date's too), a number, a spark column's numbers, a toned label, or a check column's tick; a missing cell is blank.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
@@ -48,7 +51,15 @@ pub enum Cell {
 }
 
 wire! {
-    /// A table's column: its id, header, kind, and how it aligns, formats, totals, sizes and shows on a phone.
+    /// One choice of a pick column: the value a cell holds and sends, and the label it draws.
+    pub struct PickOption {
+        value: String,
+        label: String,
+    }
+}
+
+wire! {
+    /// A table's column: its id, header, kind, a pick column's `options`, how it aligns, formats, totals, sizes and shows on a phone, a `facet` value filter and a `pin` to an edge.
     pub struct Column {
         id: String,
         label: String,
@@ -66,17 +77,31 @@ wire! {
         width: Option<u16>,
         phone: Option<PhonePart>,
         edit: Option<bool>,
+        options: Option<Vec<PickOption>>,
+        facet: Option<bool>,
+        pin: Option<Align>,
     }
 }
 
 wire! {
-    /// One row of a table: its id, its cells by column id, what a tap on it does, whether it stays put, or heads a group.
+    /// A header band over the columns it names: neighbours in one band share one header cell above theirs.
+    pub struct ColumnBand {
+        label: String,
+        columns: Vec<String>,
+    }
+}
+
+wire! {
+    /// One row of a table: its id, its cells by column id, what a tap on it does, whether it stays put, heads a group (that may fold), its tint and its estimated cells' column ids.
     pub struct TableRow {
         id: String,
         cells: BTreeMap<String, Cell>,
         tap: Option<Tap>,
         fixed: Option<bool>,
         group: Option<bool>,
+        fold: Option<SectionFold>,
+        tone: Option<Tone>,
+        estimated: Option<Vec<String>>,
     }
 }
 
@@ -105,7 +130,7 @@ wire! {
 }
 
 kind! {
-    /// A data table: typed columns, rows by id, sort, filter, totals, row select and export.
+    /// A data table: typed columns, rows by id, sort, filter, totals, row select and export, header bands and pinned columns; `hide` drops the rows count or the columns menu; `phone` `"grid"` keeps the sideways-scrolling grid with its first column fixed on a phone.
     pub struct Table {
         id: Option<String>,
         title: Option<String>,
@@ -119,6 +144,9 @@ kind! {
         edit: Option<Gesture>,
         reorder: Option<Gesture>,
         calc: Option<BTreeMap<String, Expr>>,
+        bands: Option<Vec<ColumnBand>>,
+        hide: Option<Vec<TablePart>>,
+        phone: Option<TablePhone>,
         #[serde(rename = "more")]
         next: Option<Page>,
     }
@@ -163,7 +191,7 @@ fn grouped(v: f64, digits: usize, fixed: bool) -> String {
     out
 }
 
-fn date(iso: &str, be: bool, thai: bool) -> String {
+pub(crate) fn date(iso: &str, be: bool, thai: bool) -> String {
     let mut p = iso.splitn(3, '-').map(|x| x.parse::<u32>().ok());
     let (Some(Some(y)), Some(Some(m)), Some(Some(d))) = (p.next(), p.next(), p.next()) else {
         return iso.into();
@@ -232,6 +260,7 @@ impl Column {
             },
             Cell::Number(n) => self.number(n.as_f64().unwrap_or_default()),
             Cell::Text(s) if self.kind == ColumnKind::Date => date(s, self.era == Some(Era::Be), thai),
+            Cell::Text(s) if self.kind == ColumnKind::Pick => self.option(s).map_or_else(|| s.clone(), |o| o.label.clone()),
             Cell::Text(s) => s.clone(),
             Cell::Points(ps) => {
                 let each = ps.iter().map(|n| self.number(n.as_f64().unwrap_or_default()));
@@ -270,7 +299,12 @@ impl Column {
         }
     }
 
-    /// The cell a typed text gives: a number (commas allowed), an ISO date, text or a check's `true`/`false`; none when the column can't take it.
+    /// The option of a pick column whose value is `value`.
+    pub fn option(&self, value: &str) -> Option<&PickOption> {
+        self.options.iter().flatten().find(|o| o.value == value)
+    }
+
+    /// The cell a typed text gives: a number (commas allowed), an ISO date, text, a check's `true`/`false` or a pick's option value; none when the column can't take it.
     pub fn parse(&self, text: &str) -> Option<Cell> {
         match self.kind {
             ColumnKind::Number | ColumnKind::Money => {
@@ -288,6 +322,7 @@ impl Column {
                 "false" => Some(Cell::Bool(false)),
                 _ => None,
             },
+            ColumnKind::Pick => self.option(text.trim()).map(|o| Cell::Text(o.value.clone())),
             _ => None,
         }
     }
@@ -337,11 +372,16 @@ impl Table {
             .unwrap_or_else(|| top.fold(1.0, f64::max))
     }
 
-    /// Each column's part of a phone row: its `phone`, else a first text title, tone tag, (totalled) number value.
+    /// Each column's part of a phone row: its `phone`, else a first text title, tone (else pick) tag, (totalled) number value.
     pub fn roles(cols: &[&Column]) -> Vec<PhonePart> {
         let mut r: Vec<Option<PhonePart>> = cols.iter().map(|c| c.phone.clone()).collect();
         let has = |r: &[Option<PhonePart>], p: &PhonePart| r.iter().any(|x| x.as_ref() == Some(p));
-        for (kind, part) in [(ColumnKind::Text, PhonePart::Title), (ColumnKind::Tone, PhonePart::Tag)] {
+        let parts = [
+            (ColumnKind::Text, PhonePart::Title),
+            (ColumnKind::Tone, PhonePart::Tag),
+            (ColumnKind::Pick, PhonePart::Tag),
+        ];
+        for (kind, part) in parts {
             let free = cols.iter().zip(&r).position(|(c, x)| x.is_none() && c.kind == kind);
             if let (false, Some(i)) = (has(&r, &part), free) {
                 r.get_mut(i).into_iter().for_each(|x| *x = Some(part.clone()));
@@ -392,6 +432,96 @@ impl Table {
     }
 }
 
+/// A table's column layout a view keeps in its store: the columns hidden and the order set, by id.
+#[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+pub struct ColumnLayout {
+    #[serde(default)]
+    pub hidden: Vec<String>,
+    #[serde(default)]
+    pub order: Vec<String>,
+}
+
+/// The values a facet filter keeps, by column id; a column with none set keeps every row.
+pub type Facets = BTreeMap<String, BTreeSet<String>>;
+
+fn edge(c: &Column) -> u8 {
+    match c.pin {
+        Some(Align::Start) => 0,
+        Some(Align::End) => 2,
+        _ => 1,
+    }
+}
+
+impl Table {
+    /// Every column in `l`'s order: the first column first, then those `order` names, then the rest as sent.
+    pub fn arranged(&self, l: &ColumnLayout) -> Vec<&Column> {
+        let rank = |c: &Column| l.order.iter().position(|i| *i == c.id).unwrap_or(usize::MAX);
+        let mut all: Vec<(usize, &Column)> = self.columns.iter().enumerate().collect();
+        all.sort_by_key(|(i, c)| (*i != 0, rank(c)));
+        all.into_iter().map(|(_, c)| c).collect()
+    }
+
+    /// The columns a view draws: the first always and the rest unless hidden, in `l`'s order, start pins first and end pins last.
+    pub fn laid(&self, l: &ColumnLayout) -> Vec<&Column> {
+        let first = self.columns.first().map(|c| c.id.as_str());
+        let mut cols: Vec<&Column> = self.arranged(l);
+        cols.retain(|c| Some(c.id.as_str()) == first || !l.hidden.contains(&c.id));
+        cols.sort_by_key(|c| edge(c));
+        cols
+    }
+
+    /// `l` with column `id` moved `by` places in the arranged order; the first column stays first.
+    pub fn moved(&self, l: &ColumnLayout, id: &str, by: isize) -> ColumnLayout {
+        let mut ids: Vec<String> = self.arranged(l).iter().map(|c| c.id.clone()).collect();
+        let at = ids.iter().position(|i| i == id);
+        let to = at.and_then(|a| a.checked_add_signed(by)).filter(|t| *t > 0 && *t < ids.len());
+        if let (Some(a), Some(t), true) = (at, to, at != Some(0)) {
+            let it = ids.remove(a);
+            ids.insert(t, it);
+        }
+        ColumnLayout { order: ids, ..l.clone() }
+    }
+
+    /// The header bands over `cols`: each run of neighbours in one band is its label and span, a column in none spans one with no label; none without bands.
+    pub fn banded(bands: &[ColumnBand], cols: &[&Column]) -> Vec<(Option<String>, usize)> {
+        if bands.is_empty() {
+            return vec![];
+        }
+        let of = |c: &Column| bands.iter().find(|b| b.columns.contains(&c.id)).map(|b| b.label.clone());
+        let mut out: Vec<(Option<String>, usize)> = vec![];
+        for c in cols {
+            let band = of(c);
+            match out.last_mut() {
+                Some((last, n)) if band.is_some() && *last == band => *n += 1,
+                _ => out.push((band, 1)),
+            }
+        }
+        out
+    }
+
+    /// A facet column's values: each item row's cell as drawn, once, in the column's sort order.
+    pub fn facets(&self, c: &Column) -> Vec<String> {
+        let mut cells: Vec<&Cell> = self.rows.iter().filter(|r| !r.is_group()).filter_map(|r| r.cells.get(&c.id)).collect();
+        cells.sort_by(|a, b| c.order(a, b));
+        let mut out: Vec<String> = vec![];
+        for s in cells.into_iter().map(|v| c.shown(v, false)) {
+            if !out.contains(&s) {
+                out.push(s);
+            }
+        }
+        out
+    }
+
+    /// Whether a row holds, in each column `chosen` sets values for, one of them as drawn.
+    pub fn faceted(&self, r: &TableRow, chosen: &Facets) -> bool {
+        chosen.iter().filter(|(_, vs)| !vs.is_empty()).all(|(id, vs)| {
+            let c = self.column(id);
+            let v = c.and_then(|c| Some(c.shown(r.cells.get(&c.id)?, false)));
+            c.is_none() || v.is_some_and(|v| vs.contains(&v))
+        })
+    }
+}
+
 /// What a cell edit gives: the row, the column and the cell's new value.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
@@ -421,7 +551,7 @@ pub enum GridReach {
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum GridChange {
-    Cell(CellEdit),
+    Cell(Box<CellEdit>),
     Order(Vec<String>),
 }
 
@@ -463,7 +593,26 @@ impl TableRow {
     pub fn is_group(&self) -> bool {
         self.group == Some(true)
     }
+
+    /// Whether the row is a group row folded shut: only it is drawn, not its items.
+    pub fn is_shut(&self) -> bool {
+        self.is_group() && self.fold.as_ref().is_some_and(|f| !f.open)
+    }
+
+    /// Whether the cell in a column is marked an estimate.
+    pub fn is_estimated(&self, column: &str) -> bool {
+        self.estimated.iter().flatten().any(|c| c == column)
+    }
 }
+
+impl Table {
+    /// Whether the table draws `part` of its bar: not in `hide`.
+    pub fn shows(&self, part: &TablePart) -> bool {
+        !self.hide.iter().flatten().any(|p| p == part)
+    }
+}
+
+type Hidden = BTreeMap<String, Vec<String>>;
 
 fn chunks(order: &[String], head: impl Fn(&str) -> bool) -> (Vec<String>, Vec<Vec<String>>) {
     let mut prefix = vec![];
@@ -487,16 +636,43 @@ impl Table {
         self.row(id).is_some_and(TableRow::is_group)
     }
 
+    fn folded(&self, from: &[String], grab: &str) -> (Vec<String>, Hidden) {
+        let mut seen = vec![];
+        let mut hid = Hidden::new();
+        let mut under: Option<&String> = None;
+        for id in from {
+            if self.head(id) {
+                under = self.row(id).filter(|r| r.is_shut()).map(|_| id);
+                seen.push(id.clone());
+            } else if let Some(g) = under.filter(|_| id != grab) {
+                hid.entry(g.clone()).or_default().push(id.clone());
+            } else {
+                seen.push(id.clone());
+            }
+        }
+        (seen, hid)
+    }
+
+    fn unfolded(seen: Vec<String>, hid: &Hidden) -> Vec<String> {
+        let more = |id: &String| hid.get(id).cloned().unwrap_or_default();
+        seen.into_iter().flat_map(|id| [vec![id.clone()], more(&id)].concat()).collect()
+    }
+
     fn column(&self, id: &str) -> Option<&Column> {
         self.columns.iter().find(|c| c.id == id)
     }
 
-    /// Whether a column's cells are set through `edit`: `edit`, not worked out by `calc`, and a kind a text or a tick can give.
+    /// Whether a column's cells are set through `edit`: `edit`, not worked out by `calc`, and a kind a text, a tick or a pick can give.
     pub fn editable(&self, c: &Column) -> bool {
         let worked = self.calc.as_ref().is_some_and(|m| m.contains_key(&c.id));
         let typed = matches!(
             c.kind,
-            ColumnKind::Text | ColumnKind::Number | ColumnKind::Money | ColumnKind::Date | ColumnKind::Check
+            ColumnKind::Text
+                | ColumnKind::Number
+                | ColumnKind::Money
+                | ColumnKind::Date
+                | ColumnKind::Check
+                | ColumnKind::Pick
         );
         c.edit == Some(true) && !worked && typed
     }
@@ -626,7 +802,7 @@ impl Rules for Table {
         let free = |id: &str| self.row(id).filter(|r| r.fixed != Some(true));
         match grab {
             GridGrab::Cell { row, column } => {
-                let cell = free(row).filter(|r| !r.is_group()).and(self.column(column));
+                let cell = free(row).and(self.column(column));
                 (self.edit.is_some() && cell.is_some_and(|c| self.editable(c))).then_some(Word::Edit)
             }
             GridGrab::Row(id) => (self.reorder.is_some() && free(id).is_some()).then_some(Word::Reorder),
@@ -636,7 +812,7 @@ impl Rules for Table {
     fn start(&self, grab: &GridGrab) -> Option<GridChange> {
         self.word(grab)?;
         Some(match grab {
-            GridGrab::Cell { row, column } => GridChange::Cell(CellEdit {
+            GridGrab::Cell { row, column } => GridChange::Cell(Box::new(CellEdit {
                 row: row.clone(),
                 column: column.clone(),
                 value: self
@@ -645,20 +821,22 @@ impl Rules for Table {
                     .get(column)
                     .cloned()
                     .unwrap_or(Cell::Text(String::new())),
-            }),
+            })),
             GridGrab::Row(_) => GridChange::Order(self.order()),
         })
     }
 
     fn candidate(&self, grab: &GridGrab, reach: &GridReach) -> Option<GridChange> {
         match (self.start(grab)?, reach) {
-            (GridChange::Cell(e), GridReach::Text(t)) => Some(GridChange::Cell(CellEdit {
+            (GridChange::Cell(e), GridReach::Text(t)) => Some(GridChange::Cell(Box::new(CellEdit {
                 value: self.column(&e.column)?.parse(t)?,
-                ..e
-            })),
+                ..*e
+            }))),
             (GridChange::Order(o), GridReach::Rows(n)) => {
                 let GridGrab::Row(id) = grab else { return None };
-                self.rows_to(&o, id, *n).map(GridChange::Order)
+                let (seen, hid) = self.folded(&o, id);
+                let out = self.rows_to(&seen, id, *n)?;
+                Some(GridChange::Order(Self::unfolded(out, &hid)))
             }
             _ => None,
         }
@@ -667,7 +845,11 @@ impl Rules for Table {
     fn nudge(&self, grab: &GridGrab, from: &GridChange, by: Nudge) -> Option<GridChange> {
         self.word(grab)?;
         match (grab, from) {
-            (GridGrab::Row(id), GridChange::Order(o)) => self.nudged(o, id, by).map(GridChange::Order),
+            (GridGrab::Row(id), GridChange::Order(o)) => {
+                let (seen, hid) = self.folded(o, id);
+                let out = self.nudged(&seen, id, by)?;
+                Some(GridChange::Order(Self::unfolded(out, &hid)))
+            }
             _ => None,
         }
     }

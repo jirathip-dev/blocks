@@ -3,7 +3,7 @@ members = ["crates/*", "site"]
 resolver = "2"
 
 [workspace.package]
-version = "3.1.1"
+version = "3.2.0"
 edition = "2021"
 license = "MIT"
 publish = false
@@ -37,9 +37,11 @@ let_underscore_must_use = "deny"
 
 [workspace.lints.rust]
 unsafe_code = "forbid"
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)'] }
 
 [workspace.dependencies]
-blocks-macros = { path = "crates/blocks-macros", version = "=3.1.1" }
+blocks = { path = "crates/blocks", version = "=3.2.0" }
+blocks-macros = { path = "crates/blocks-macros", version = "=3.2.0" }
 egui = "0.37"                  # blocks-desk adds `features = ["default_fonts"]`; blocks-desktop adds none
 icu_segmenter = { version = "2.4", default-features = false, features = ["compiled_data"] }   # blocks-desktop only
 unicode-bidi = "0.3"           # blocks-desktop only
@@ -60,3 +62,4 @@ debug = "line-tables-only"
 
 [profile.dev.package."*"]
 debug = false
+opt-level = 2

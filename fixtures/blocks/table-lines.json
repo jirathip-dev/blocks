@@ -1,0 +1,111 @@
+{
+  "type": "table",
+  "id": "lines",
+  "title": "Costing lines",
+  "columns": [
+    {
+      "id": "item",
+      "label": "Item",
+      "kind": "text"
+    },
+    {
+      "id": "qty",
+      "label": "Qty",
+      "kind": "number",
+      "digits": 0,
+      "edit": true
+    },
+    {
+      "id": "unit",
+      "label": "Unit",
+      "kind": "pick",
+      "edit": true,
+      "options": [
+        {
+          "value": "pc",
+          "label": "piece"
+        },
+        {
+          "value": "m",
+          "label": "metre"
+        },
+        {
+          "value": "day",
+          "label": "day"
+        }
+      ]
+    },
+    {
+      "id": "rate",
+      "label": "Rate",
+      "kind": "number",
+      "edit": true
+    },
+    {
+      "id": "ccy",
+      "label": "Currency",
+      "kind": "pick",
+      "edit": true,
+      "options": [
+        {
+          "value": "THB",
+          "label": "Thai baht"
+        },
+        {
+          "value": "USD",
+          "label": "US dollar"
+        },
+        {
+          "value": "EUR",
+          "label": "Euro"
+        }
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "id": "pipe",
+      "cells": {
+        "ccy": "THB",
+        "item": "Steel pipe 2in",
+        "qty": 40,
+        "rate": 410,
+        "unit": "m"
+      }
+    },
+    {
+      "id": "valve",
+      "cells": {
+        "ccy": "USD",
+        "item": "Gate valve 3in",
+        "qty": 4,
+        "rate": 120,
+        "unit": "pc"
+      }
+    },
+    {
+      "id": "crane",
+      "cells": {
+        "ccy": "EUR",
+        "item": "Crane hire",
+        "qty": 2,
+        "rate": 900,
+        "unit": "day"
+      }
+    },
+    {
+      "id": "fitter",
+      "cells": {
+        "ccy": "THB",
+        "item": "Fitter",
+        "qty": 6,
+        "rate": 2400,
+        "unit": "day"
+      }
+    }
+  ],
+  "edit": {
+    "action": "set-line",
+    "name": "cell"
+  }
+}

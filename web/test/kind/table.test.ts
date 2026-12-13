@@ -102,7 +102,7 @@ test("ticked rows turn the bar into the bulk bar, whose action sends their ids; 
   deepStrictEqual((await page.evaluate(() => window.sent))[1], {
     action: "export",
     block: "invoices",
-    values: { format: "csv", columns: ["inv", "client", "status", "due", "late", "amount"], sort: { by: "due", dir: "asc" }, q: "bluepeak", rows: ["INV-0136"] },
+    values: { format: "csv", columns: ["inv", "client", "status", "due", "late", "amount"], sort: { by: "due", dir: "asc" }, q: "bluepeak", facets: {}, rows: ["INV-0136"] },
   });
   await page.close();
 });
@@ -158,6 +158,7 @@ test("a Buddhist-Era date has Thai month names on a Thai page, English ones othe
 });
 
 const grid = JSON.parse(read("../../../fixtures/blocks/table-grid.json"));
+const opened = { ...grid, rows: grid.rows.map((r) => (r.fold ? { ...r, fold: { open: true } } : r)) };
 const at = (page, row, col) => page.locator(`tr[data-id="${row}"] > td[data-c="${col}"]`);
 const said = (page, sel) => page.$eval(sel, (e) => e.innerText.replace(/\s+/g, " ").trim());
 
@@ -183,7 +184,7 @@ test("typing into a grid cell works out its row, its group and the totals before
 });
 
 test("a value the column can't take sends nothing and puts the cell back; a refused edit shows the data's value with a red edge", async () => {
-  const { page } = await open({ block: grid });
+  const { page } = await open({ block: opened });
   await at(page, "v1", "qty").click();
   await at(page, "v1", "qty").locator("input").fill("8x");
   ok((await at(page, "v1", "qty").getAttribute("class")).includes("bad"));
@@ -202,7 +203,7 @@ test("a value the column can't take sends nothing and puts the cell back; a refu
 });
 
 test("a sorted grid sorts items within their groups, takes the handles away and says why; as sent puts them back", async () => {
-  const { page, ids, bar } = await open({ block: grid });
+  const { page, ids, bar } = await open({ block: opened });
   strictEqual(await page.locator(".tbg .b-hd").count(), 8);
   await page.getByRole("button", { name: "Cost ฿", exact: true }).click();
   deepStrictEqual(await ids(), ["g-pipe", "p2", "p1", "g-valve", "v2", "v1", "g-lab", "l2", "l1"]);
@@ -215,7 +216,7 @@ test("a sorted grid sorts items within their groups, takes the handles away and 
 });
 
 test("on a phone a grid row opens its sheet, whose field sends its own cell edit when it is left", async () => {
-  const { page } = await open({ block: grid, width: 390 });
+  const { page } = await open({ block: opened, width: 390 });
   await page.locator('tr[data-id="v2"] .tbo button').click();
   const sheet = page.locator(".tbsh [role=dialog]");
   strictEqual(await sheet.getAttribute("aria-label"), "Edit Ball valve 2in");
@@ -223,6 +224,70 @@ test("on a phone a grid row opens its sheet, whose field sends its own cell edit
   ok((await sheet.innerText()).includes("14,520.00"), await sheet.innerText());
   await page.keyboard.press("Tab");
   deepStrictEqual(await page.evaluate(() => window.sent), [{ action: "set-cell", block: "grid", values: { cell: { row: "v2", column: "qty", value: 8 } } }]);
+  await page.close();
+});
+
+test("a folded group draws only its own row, with its count, subtotals and own figures; its named toggle sends fold by click or key", async () => {
+  const { page, ids } = await open({ block: grid });
+  deepStrictEqual(await ids(), ["g-pipe", "p1", "p2", "g-valve", "g-lab", "l1", "l2"]);
+  deepStrictEqual(await page.$$eval(".tbfd", (bs) => bs.map((b) => [b.closest("tr").dataset.id, b.getAttribute("aria-label"), b.getAttribute("aria-expanded"), b.textContent])), [
+    ["g-pipe", "Collapse Pipework", "true", "▾"],
+    ["g-valve", "Expand Valves", "false", "▸"],
+  ]);
+  strictEqual(await said(page, 'tr[data-id="g-valve"] > td[data-l="Item"]'), "▸ Valves 2");
+  strictEqual(await said(page, 'tr[data-id="g-valve"] > td[data-l="Cost"]'), "29,370.00");
+  strictEqual(await said(page, 'tr[data-id="g-valve"] > td[data-l="Final"]'), "36,000.00");
+  strictEqual(await said(page, 'tr[data-id="g-valve"] > td[data-l="Margin"]'), "15");
+  strictEqual(await said(page, 'tr[data-id="g-lab"] > td[data-l="Final"]'), "24,800.00");
+  await page.getByRole("button", { name: "Expand Valves" }).click();
+  await page.getByRole("button", { name: "Collapse Pipework" }).focus();
+  await page.keyboard.press("Enter");
+  deepStrictEqual(await page.evaluate(() => window.sent), [
+    { action: "fold", block: "grid", values: { row: "g-valve", open: true } },
+    { action: "fold", block: "grid", values: { row: "g-pipe", open: false } },
+  ]);
+  strictEqual(await page.locator(".tbl .tbi").count(), 0);
+  await page.fill(".tbq", "ball");
+  deepStrictEqual(await ids(), ["g-valve"]);
+  await page.close();
+});
+
+test("a group row's own editable cell edits like an item's and sends its cell edit with the group's id", async () => {
+  const { page } = await open({ block: grid, flags: { hold: true } });
+  strictEqual(await at(page, "g-pipe", "margin").getAttribute("aria-label"), "Margin, Pipework, 20");
+  strictEqual(await at(page, "g-pipe", "margin").getAttribute("data-act"), "set-cell");
+  await at(page, "g-pipe", "margin").click();
+  await at(page, "g-pipe", "margin").locator("input").fill("22");
+  await page.keyboard.press("Enter");
+  deepStrictEqual(await page.evaluate(() => window.sent), [{ action: "set-cell", block: "grid", values: { cell: { row: "g-pipe", column: "margin", value: 22 } } }]);
+  strictEqual(await at(page, "g-pipe", "margin").getAttribute("aria-busy"), "true");
+  strictEqual(await at(page, "g-pipe", "margin").innerText(), "22");
+  await at(page, "p1", "margin").focus();
+  await page.keyboard.press("ArrowUp");
+  deepStrictEqual(await page.evaluate(() => [document.activeElement.parentElement.dataset.id, document.activeElement.dataset.c]), ["g-pipe", "margin"]);
+  await page.close();
+});
+
+const costs = JSON.parse(read("../../../fixtures/blocks/table-costs.json"));
+
+test("a toned row is tinted with an edge bar, an estimated cell is italic in the warn colour, and hide drops the bar's count and columns menu", async () => {
+  const { page, bar } = await open({ block: costs });
+  const look = (sel) => page.$eval(sel, (e) => { const s = getComputedStyle(e); return { bg: s.backgroundColor, edge: s.boxShadow, italic: s.fontStyle, color: s.color }; });
+  ok((await page.getAttribute('tr[data-id="c200"]', "class")).split(" ").includes("tn-warn"));
+  const [warm, plain] = [await look('tr[data-id="c200"] > td:first-child'), await look('tr[data-id="c100"] > td:first-child')];
+  ok(warm.bg !== plain.bg, `${warm.bg} tints past ${plain.bg}`);
+  ok(warm.edge !== plain.edge, warm.edge);
+  const [guess, known] = [await look('tr[data-id="c300"] > td[data-l="Actual"]'), await look('tr[data-id="c100"] > td[data-l="Actual"]')];
+  ok(guess.italic === "italic" && known.italic === "normal");
+  ok(guess.color !== known.color, guess.color);
+  strictEqual(await page.locator('tr[data-id="c300"] > td.est').count(), 1);
+  ok(!(await bar()).includes("rows"), await bar());
+  strictEqual(await page.locator(".tbh .tbn").count(), 0);
+  strictEqual(await page.getByRole("button", { name: "columns" }).count(), 0);
+  const shown = await open({ block: { ...costs, hide: null } });
+  ok((await shown.bar()).includes("4 rows"), await shown.bar());
+  strictEqual(await shown.page.getByRole("button", { name: "columns" }).count(), 1);
+  await shown.page.close();
   await page.close();
 });
 
@@ -324,7 +389,7 @@ test("a list with more shows a quiet loading row under its last row, asks once, 
 });
 
 test("while a cell editor is open, scrolling the loading row into view holds the load and says so; nothing is sent", async () => {
-  const { page } = await open({ block: { ...grid, rows: grid.rows.slice(0, -1), more: { action: "more-grid", cursor: "g1" } }, height: 300, flags: { hold: true } });
+  const { page } = await open({ block: { ...opened, rows: opened.rows.slice(0, -1), more: { action: "more-grid", cursor: "g1" } }, height: 300, flags: { hold: true } });
   const frames = () => page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
   await frames();
   strictEqual(await page.evaluate(() => window.sent.length), 0);
@@ -421,5 +486,60 @@ test("on a phone a check cell's sheet field is a tick box that sends its own cel
   const sheet = page.locator(".tbsh [role=dialog]");
   await sheet.getByLabel("Welder ×2, Welding licence").click();
   deepStrictEqual(await page.evaluate(() => window.sent.map((a) => a.values.cell)), [{ row: "weld", column: "welder", value: false }]);
+  await page.close();
+});
+
+const lines = JSON.parse(read("../../../fixtures/blocks/table-lines.json"));
+
+test("a pick cell draws its option's label; Enter opens its options, ArrowDown and Enter send one cell edit with the new value", async () => {
+  const { page } = await open({ block: lines });
+  deepStrictEqual([await at(page, "valve", "unit").innerText(), await at(page, "valve", "ccy").innerText()], ["piece", "US dollar"]);
+  await at(page, "pipe", "unit").focus();
+  await page.keyboard.press("ArrowDown");
+  await page.keyboard.press("Enter");
+  const menu = page.getByRole("menu", { name: "Unit, Gate valve 3in" });
+  strictEqual(await menu.getByRole("menuitemradio", { checked: true }).innerText(), "piece");
+  await page.keyboard.press("ArrowDown");
+  await page.keyboard.press("Enter");
+  deepStrictEqual(await page.evaluate(() => window.sent), [{ action: "set-line", block: "lines", values: { cell: { row: "valve", column: "unit", value: "m" } } }]);
+  strictEqual(await menu.count(), 0);
+  await page.close();
+});
+
+test("Esc closes a pick cell's options and sends nothing; a typed value outside the options sends nothing and shows the cell's error", async () => {
+  const { page } = await open({ block: lines });
+  await at(page, "crane", "ccy").click();
+  await page.keyboard.press("Escape");
+  strictEqual(await page.getByRole("menu").count(), 0);
+  await at(page, "crane", "ccy").focus();
+  await page.keyboard.press("G");
+  await at(page, "crane", "ccy").locator("input").fill("GBP");
+  ok((await at(page, "crane", "ccy").getAttribute("class")).includes("bad"));
+  strictEqual(await at(page, "crane", "ccy").locator(".tbx").innerText(), "not an option");
+  await page.keyboard.press("Enter");
+  strictEqual(await at(page, "crane", "ccy").innerText(), "Euro");
+  deepStrictEqual(await page.evaluate(() => window.sent), []);
+  await page.close();
+});
+
+test("a calc reads a pick cell's value and works it out again when a pick changes it", async () => {
+  const code = { id: "code", label: "Code", kind: "text" };
+  const block = { ...lines, columns: [...lines.columns, code], calc: { code: { cat: [{ get: "qty" }, " ", { get: "unit" }] } } };
+  const { page } = await open({ block, flags: { hold: true } });
+  strictEqual(await at(page, "fitter", "code").innerText(), "6 day");
+  await at(page, "fitter", "unit").click();
+  await page.getByRole("menuitemradio", { name: "metre" }).click();
+  strictEqual(await at(page, "fitter", "code").innerText(), "6 m");
+  await page.close();
+});
+
+test("on a phone a pick cell is the row's tag, and its sheet field opens the same options", async () => {
+  const { page } = await open({ block: lines, width: 390 });
+  ok((await at(page, "pipe", "unit").getAttribute("class")).includes("p-tag"));
+  await page.locator('tr[data-id="crane"] .tbo button').click();
+  const sheet = page.locator(".tbsh [role=dialog]");
+  await sheet.locator("button", { hasText: "Euro" }).click();
+  await page.getByRole("menuitemradio", { name: "Thai baht" }).click();
+  deepStrictEqual(await page.evaluate(() => window.sent.map((a) => a.values.cell)), [{ row: "crane", column: "ccy", value: "THB" }]);
   await page.close();
 });

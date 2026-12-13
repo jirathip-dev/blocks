@@ -3,9 +3,9 @@ import type { Kind } from "./types.ts";
 export type Hook = { variant: string | null; parts: readonly string[] };
 
 export const hooks: Record<Kind, Hook> = {
-    screen: { variant: null, parts: ["title", "badge", "actions"] },
-    modal: { variant: "variant", parts: ["title"] },
-    sheet: { variant: "variant", parts: ["title"] },
+    screen: { variant: null, parts: ["title", "badge", "figure", "actions"] },
+    modal: { variant: "variant", parts: ["title", "actions"] },
+    sheet: { variant: "variant", parts: ["title", "actions"] },
     section: { variant: null, parts: [] },
     list: { variant: null, parts: [] },
     row: { variant: "style", parts: ["title", "subtitle", "badge", "value", "figure", "actions"] },
@@ -25,7 +25,7 @@ export const hooks: Record<Kind, Hook> = {
     editor: { variant: null, parts: [] },
     scene: { variant: null, parts: [] },
     diagram: { variant: null, parts: ["title"] },
-    composer: { variant: null, parts: [] },
+    composer: { variant: "look", parts: [] },
     lines: { variant: null, parts: [] },
     prose: { variant: null, parts: [] },
     hero: { variant: null, parts: ["title", "subtitle", "actions"] },
@@ -40,7 +40,7 @@ export const hooks: Record<Kind, Hook> = {
     pages: { variant: null, parts: ["title"] },
     timeline: { variant: null, parts: ["title"] },
     import: { variant: null, parts: ["title"] },
-    message: { variant: "role", parts: [] },
+    message: { variant: "role", parts: ["actions"] },
     tool: { variant: "state", parts: [] },
     boxplot: { variant: null, parts: ["title"] },
     heat: { variant: null, parts: ["title"] },
@@ -48,13 +48,16 @@ export const hooks: Record<Kind, Hook> = {
     glance: { variant: null, parts: ["title", "subtitle", "value", "figure"] },
     gauge: { variant: null, parts: ["title", "value"] },
     terminal: { variant: null, parts: ["title"] },
+    face: { variant: null, parts: [] },
+    keyrow: { variant: null, parts: [] },
+    tokens: { variant: null, parts: [] },
 };
 
-export const roles: Record<string, string> = { modal: "dialog", sheet: "dialog", section: "region", form: "form", config: "form", nav: "navigation", chart: "figure", plot: "figure", toast: "status", message: "article", sidebar: "navigation", heat: "figure", boxplot: "figure", glance: "status", terminal: "log" };
+export const roles: Record<string, string> = { modal: "dialog", sheet: "dialog", section: "region", form: "form", config: "form", nav: "navigation", chart: "figure", plot: "figure", toast: "status", message: "article", sidebar: "navigation", heat: "figure", boxplot: "figure", glance: "status", terminal: "log", face: "img", keyrow: "toolbar" };
 
 export const names = ["label", "title", "header", "question", "alt", "file", "command", "placeholder", "name"] as const;
 
-export const hosts: Record<string, string> = { screen: "blocks", modal: "blocks", sheet: "blocks", section: "blocks", card: "blocks", message: "blocks", tool: "blocks", list: "rows", scene: "lanes", row: "rounds", table: "rows" };
+export const hosts: Record<string, string> = { screen: "blocks", modal: "blocks", sheet: "blocks", section: "blocks", card: "blocks", message: "blocks", tool: "blocks", list: "rows", scene: "lanes", row: "rounds", table: "rows", tokens: "rows" };
 
 export const walked = ["blocks", "rows", "buttons", "rounds", "lanes"] as const;
 

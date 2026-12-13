@@ -1,0 +1,20 @@
+{
+  "brand": {
+    "href": "#home",
+    "icon": "◈",
+    "label": "Workspace"
+  },
+  "empty": "No pages yet",
+  "footer": [
+    {
+      "href": "#settings",
+      "icon": "⚙",
+      "label": "Settings"
+    }
+  ],
+  "groups": [],
+  "id": "drawer",
+  "label": "main",
+  "phone": "drawer",
+  "type": "nav"
+}

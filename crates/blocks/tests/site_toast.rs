@@ -5,7 +5,7 @@ use blocks::{Block, Built, Screen};
 fn a_toast_writes_one_quiet_line_with_its_undo_posting_and_an_empty_one_its_fallback_done() {
     let toast = blocks::samples().into_iter().find(|(k, _)| *k == "toast").unwrap().1;
     let h = site::fragment(&Built::of(&Screen::new().id("s").blocks(vec![toast])), "/act");
-    assert!(h.contains("<div class=\"tst inl ok b b-toast\" data-block=\"toast\" data-id=\"archived\" data-tone=\"ok\" role=\"status\" aria-label=\"Archived 3 orders\"><i class=\"tsg\" aria-hidden=\"true\">✓</i><span class=\"tsx\">Archived 3 orders</span><button type=\"submit\" form=\"b-f1\" data-action=\"unarchive\"><span>undo</span></button></div>"), "{h}");
+    assert!(h.contains("<div class=\"tst inl ok b b-toast\" data-block=\"toast\" data-id=\"archived\" data-tone=\"ok\" role=\"status\" aria-label=\"Archived 3 orders\"><i class=\"tsg\" aria-hidden=\"true\">✓</i><span class=\"tsx\">Archived 3 orders</span><button type=\"submit\" form=\"b-f1\" data-action=\"unarchive\"><span class=\"as-button-label\">undo</span></button></div>"), "{h}");
     assert!(
         h.contains("<input type=\"hidden\" name=\"_action\" value=\"unarchive\">")
             && h.contains("name=\"ids\" value=\"[&#34;o-4821&#34;,&#34;o-4822&#34;,&#34;o-4825&#34;]\""),

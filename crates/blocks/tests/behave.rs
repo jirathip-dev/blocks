@@ -165,3 +165,35 @@ fn a_tick_row_holds_the_submit_only_with_an_error_while_ticked_and_its_amount_un
         assert!(!row(note).holds(&Value::from("7.5")));
     }
 }
+
+#[test]
+fn a_rows_buttons_enabled_expression_disables_its_action_in_the_view() {
+    let screen = Built::new(serde_json::json!({
+        "type": "screen",
+        "id": "s",
+        "state": { "ok": false },
+        "blocks": [{
+            "type": "row",
+            "id": "r",
+            "title": "Order",
+            "buttons": [
+                { "label": "Approve", "action": "approve", "enabled": { "get": "ok" } },
+                { "label": "Cancel", "action": "cancel", "enabled": { "not": { "get": "ok" } } }
+            ]
+        }]
+    }));
+    let off = view(&screen, &start(&screen));
+    assert!(
+        off.acts.contains("approve") && !off.acts.contains("cancel"),
+        "{:?}",
+        off.acts
+    );
+    let mut on_state = start(&screen);
+    on_state.insert("ok".into(), Lit::Bool(true));
+    let on = view(&screen, &on_state);
+    assert!(
+        !on.acts.contains("approve") && on.acts.contains("cancel"),
+        "{:?}",
+        on.acts
+    );
+}

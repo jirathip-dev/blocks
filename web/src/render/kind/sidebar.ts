@@ -3,10 +3,12 @@ import type { NavBadge, Nav, NavItem, NavLink } from "../../gen/types.ts";
 import { linkable } from "../act.ts";
 import type { Ctx } from "../ctx.ts";
 import { el, h } from "../dom.ts";
+import { asDrawer } from "../menu.ts";
 import { behave } from "../../sidebar.ts";
 import { sheet } from "./sheet.ts";
+import { svgIcon } from "../icon.ts";
 
-const hidden = <E extends HTMLElement>(e: E) => (e.setAttribute("aria-hidden", "true"), e);
+const hidden = <E extends Element>(e: E) => (e.setAttribute("aria-hidden", "true"), e);
 
 function badge(b: NavBadge | null | undefined): HTMLElement[] {
   if (!b) return [];
@@ -14,8 +16,10 @@ function badge(b: NavBadge | null | undefined): HTMLElement[] {
   return [h("span", b.tone === "bad" ? "tag bad" : "tag", hidden(h("span", "", shown)), h("span", "b-sr", said))];
 }
 
-const icon = (l: NavLink | NavItem) => {
+const icon = (l: NavLink | NavItem): Element => {
   if (l.image) return hidden(Object.assign(el("img", "sdi"), { src: l.image, alt: "" }));
+  const line = svgIcon(l.icon, "sdi");
+  if (line) return line;
   const [g, initials] = sideIcon(l);
   return hidden(h("i", initials ? "sdi av" : "sdi", g));
 };
@@ -41,7 +45,7 @@ export function sidebar(b: Nav, c: Ctx): HTMLElement {
   panel.id = id;
   const shell = c.menu ?? [];
   const { tabs, more, here } = sideTabs(b, shell.length > 0);
-  const opener = (cls: string, name: string, ...kids: HTMLElement[]) => {
+  const opener = (cls: string, name: string, ...kids: Node[]) => {
     const o = Object.assign(h("button", cls, ...kids), { type: "button" as const, title: name });
     o.setAttribute("aria-label", name);
     o.setAttribute("aria-haspopup", "dialog");
@@ -83,8 +87,13 @@ export function sidebar(b: Nav, c: Ctx): HTMLElement {
   });
   panel.append(h("div", "sdh", ...brand, button("sdpin", "pin sidebar", "pin", "unpin")), h("div", "sdg", ...(groups.length ? groups : [h("p", "empty", b.empty ?? "No pages yet")])));
   if (b.footer?.length) panel.append(h("div", "sdf", h("ul", "", ...b.footer.map((l) => h("li", "", link(l, false))))));
-  const bar = h("ul", "sdtb", ...tabs.map((l) => h("li", "", tab(l))), ...(more ? [h("li", "", opener(here ? "sdk sdm in" : "sdk sdm", "More", hidden(h("i", "sdi", "•••"))))] : []));
-  root.append(bar, panel);
+  const phone = b.phone === "drawer";
+  if (phone) {
+    root.dataset["phone"] = "drawer";
+    asDrawer(panel);
+  } else if (b.phone === "labelled") root.dataset["phone"] = "labelled";
+  const bar = h("ul", "sdtb", ...tabs.map((l) => h("li", "", tab(l))), ...(more ? [h("li", "", opener(here ? "sdk sdm in" : "sdk sdm", "More", hidden(h("i", "sdi", "•••")), h("span", "sdl", "More")))] : []));
+  root.append(...(phone ? [] : [bar]), panel);
   behave(root, `sidebar-pin:${b.id ?? "side"}`, c.store, b.pinned === true, show, c.open);
   return root;
 }

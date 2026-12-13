@@ -1,0 +1,114 @@
+{
+  "back": "Chats",
+  "blocks": [
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "action": "cs-mic",
+              "id": "cs-mic",
+              "name": "cs-mic",
+              "options": [
+                {
+                  "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+                  "value": "on"
+                },
+                {
+                  "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+                  "value": "muted"
+                }
+              ],
+              "selected": "on",
+              "type": "choice"
+            }
+          ],
+          "header": "Microphone",
+          "id": "cs-mic-s",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "action": "cs-out",
+              "id": "cs-out",
+              "name": "cs-out",
+              "options": [
+                {
+                  "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+                  "value": "speaker"
+                },
+                {
+                  "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+                  "value": "phone"
+                },
+                {
+                  "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+                  "value": "airpods"
+                }
+              ],
+              "selected": "speaker",
+              "type": "choice"
+            }
+          ],
+          "header": "Audio output",
+          "id": "cs-out-s",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "action": "cs-noise",
+              "id": "cs-noise",
+              "name": "cs-noise",
+              "options": [
+                {
+                  "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+                  "value": "standard"
+                },
+                {
+                  "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+                  "value": "voice"
+                }
+              ],
+              "selected": "voice",
+              "type": "choice"
+            }
+          ],
+          "header": "Noise isolation",
+          "id": "cs-noise-s",
+          "type": "section"
+        },
+        {
+          "action": "end-call",
+          "id": "cs-end",
+          "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+          "style": "plain",
+          "type": "button"
+        }
+      ],
+      "close": "call-settings-close",
+      "id": "cs-settings",
+      "phone": "sheet",
+      "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+      "type": "modal",
+      "variant": "side"
+    }
+  ],
+  "call": {
+    "avatar": "🐦",
+    "end": {
+      "action": "end-call",
+      "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it"
+    },
+    "since": 134,
+    "tap": {
+      "action": "call-settings",
+      "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it"
+    },
+    "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it"
+  },
+  "id": "call-sheet",
+  "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+  "type": "screen"
+}

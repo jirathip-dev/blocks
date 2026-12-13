@@ -6,9 +6,9 @@ var __export = (target, all) => {
 
 // src/gen/hooks.ts
 var hooks = {
-  screen: { variant: null, parts: ["title", "badge", "actions"] },
-  modal: { variant: "variant", parts: ["title"] },
-  sheet: { variant: "variant", parts: ["title"] },
+  screen: { variant: null, parts: ["title", "badge", "figure", "actions"] },
+  modal: { variant: "variant", parts: ["title", "actions"] },
+  sheet: { variant: "variant", parts: ["title", "actions"] },
   section: { variant: null, parts: [] },
   list: { variant: null, parts: [] },
   row: { variant: "style", parts: ["title", "subtitle", "badge", "value", "figure", "actions"] },
@@ -28,7 +28,7 @@ var hooks = {
   editor: { variant: null, parts: [] },
   scene: { variant: null, parts: [] },
   diagram: { variant: null, parts: ["title"] },
-  composer: { variant: null, parts: [] },
+  composer: { variant: "look", parts: [] },
   lines: { variant: null, parts: [] },
   prose: { variant: null, parts: [] },
   hero: { variant: null, parts: ["title", "subtitle", "actions"] },
@@ -43,18 +43,21 @@ var hooks = {
   pages: { variant: null, parts: ["title"] },
   timeline: { variant: null, parts: ["title"] },
   import: { variant: null, parts: ["title"] },
-  message: { variant: "role", parts: [] },
+  message: { variant: "role", parts: ["actions"] },
   tool: { variant: "state", parts: [] },
   boxplot: { variant: null, parts: ["title"] },
   heat: { variant: null, parts: ["title"] },
   plot: { variant: null, parts: ["title"] },
   glance: { variant: null, parts: ["title", "subtitle", "value", "figure"] },
   gauge: { variant: null, parts: ["title", "value"] },
-  terminal: { variant: null, parts: ["title"] }
+  terminal: { variant: null, parts: ["title"] },
+  face: { variant: null, parts: [] },
+  keyrow: { variant: null, parts: [] },
+  tokens: { variant: null, parts: [] }
 };
-var roles = { modal: "dialog", sheet: "dialog", section: "region", form: "form", config: "form", nav: "navigation", chart: "figure", plot: "figure", toast: "status", message: "article", sidebar: "navigation", heat: "figure", boxplot: "figure", glance: "status", terminal: "log" };
+var roles = { modal: "dialog", sheet: "dialog", section: "region", form: "form", config: "form", nav: "navigation", chart: "figure", plot: "figure", toast: "status", message: "article", sidebar: "navigation", heat: "figure", boxplot: "figure", glance: "status", terminal: "log", face: "img", keyrow: "toolbar" };
 var names = ["label", "title", "header", "question", "alt", "file", "command", "placeholder", "name"];
-var hosts = { screen: "blocks", modal: "blocks", sheet: "blocks", section: "blocks", card: "blocks", message: "blocks", tool: "blocks", list: "rows", scene: "lanes", row: "rounds", table: "rows" };
+var hosts = { screen: "blocks", modal: "blocks", sheet: "blocks", section: "blocks", card: "blocks", message: "blocks", tool: "blocks", list: "rows", scene: "lanes", row: "rounds", table: "rows", tokens: "rows" };
 var walked = ["blocks", "rows", "buttons", "rounds", "lanes"];
 var finishes = ["surface", "tint", "button", "mark", "gauge", "kind-label", "header-label", "group-label", "section-label", "title-label", "button-label", "chip-label", "back-label", "said-label", "picked-label", "screen-label"];
 
@@ -128,13 +131,13 @@ var rules = {
   type: { "default": ':root{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}', "mono": "", "serif": ":root{font-family:ui-serif,Georgia,Cambria,serif}", "inter": ':root{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-feature-settings:"cv11";-webkit-font-smoothing:antialiased}:is(h1,h2,h3,.b-screen__title,.st b,.sdh .sdl){font-weight:600;letter-spacing:-.011em}.rt{font-weight:500}' },
   figures: { "default": "", "tabular": ".b-stat,.b-table,.b-lines,.b-chart{font-variant-numeric:tabular-nums}" },
   page: { "dots": "", "plain": ":root{--dot:transparent}" },
-  current: { "bar": "", "fill": '.sd{--icon:16px}.sdp{border-right-color:transparent}:is(.sdh,.sdf,.sdgr+.sdgr){border-color:transparent}.sdgt{color:var(--mute);font-size:var(--fs-meta);font-weight:500}.sdk{color:var(--fg);font-weight:500}.sdk:hover{background:var(--line)}.sdi{color:var(--mute)}img.sdi{width:var(--icon);height:var(--icon)}.sdk[aria-current=page],.sd[data-side=rail] .sdk.in,.sdtb .sdk:is(.in,[aria-expanded=true]){box-shadow:none;background:var(--edge);color:var(--fg);font-weight:500}.sdk .tag{border:0;padding:0;background:none;color:var(--mute);font-size:var(--fs-meta);font-weight:500}.sdk .tag.bad::before{content:"";display:inline-block;width:6px;height:6px;margin-right:5px;border-radius:50%;background:var(--r);vertical-align:1px}.chips{gap:var(--s2);padding:0}.chips button{padding:0 var(--s3);border:0;background:none;color:var(--mute);font-weight:500}.chips button.on,.b-tab.on{box-shadow:none;background:var(--edge);color:var(--fg)}@media (min-width:600px){.sdk{min-height:28px;gap:var(--s2);padding:0 var(--s2);font-size:13px}.sdgr{padding:var(--s1) 0}.sdgr+.sdgr{margin-top:var(--s3)}.sdgt{padding:var(--s1) var(--s2);min-height:0;font-size:12px}.sd[data-side=rail] .sdk .tag{position:static}}' },
-  frames: { "line": "", "fill": ':is(.as-surface,.sp,.pg,.im,.tm,.dcs,.empty,.mkbar,.rdb,.b-confirm,.st){border-color:transparent;box-shadow:none}.sdtb{border-color:transparent}.st{background:var(--card)}.stats{gap:var(--s1);margin-inline:var(--s3)}.list{gap:0}.list>:is(.row,.rw){background:linear-gradient(var(--line),var(--line)) 50% 100%/calc(100% - 2 * var(--s3)) 1px no-repeat;border:0;box-shadow:none}.list>:is(.row,.rw):last-child{background:none}.list>.row.tap:hover{background:var(--card)}.sh{color:var(--mute);font-size:var(--fs-meta);font-weight:500}.sec>.sh{margin:var(--s4) 0 var(--s1);padding:0 var(--s3)}.list>.row{gap:10px;padding:0 var(--s3)}.rm{flex:0 1 auto;flex-wrap:nowrap;gap:0 10px}.rt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rs{flex-basis:auto;flex-shrink:0}:is(.rs,.rs.bad,.rs.warn,.rv){color:var(--mute);font-size:var(--fs-meta)}.rv{margin-right:auto;font-variant-numeric:tabular-nums}.rv::before{content:"\xB7";margin-right:10px}.rsg{width:16px;height:16px}.rsg .gl{display:block;box-sizing:border-box;width:13px;height:13px;padding:2px;border:1.5px solid var(--mute);border-radius:50%;font-size:0;background-clip:content-box}.rsg.working .gl{border-color:var(--g);background:conic-gradient(var(--g) 0 50%,transparent 0) content-box}.rsg.needs .gl{border-color:var(--a);background:var(--a) content-box;padding:3px}.rsg.fail .gl{border-color:var(--r);padding:1px;background:linear-gradient(45deg,transparent 42%,var(--r) 42% 58%,transparent 58%) content-box,linear-gradient(-45deg,transparent 42%,var(--r) 42% 58%,transparent 58%) content-box}.rsg.done .gl{background:conic-gradient(var(--mute) 0 75%,transparent 0) content-box}.rsg.merged .gl{border-color:var(--l)}.rsg.idle .gl{border-style:dashed}.st .m{color:var(--mute)}:is(.st.warn,.st.bad) .m::before{content:"";display:inline-block;width:7px;height:7px;margin-right:6px;border-radius:50%;background:var(--a);vertical-align:1px}.st.bad .m::before{background:var(--r)}@media (max-width:599px){.list>.row{padding:var(--s2) var(--s3)}.rm{flex:1 1 auto;flex-wrap:wrap;gap:2px var(--s2)}.rs{flex-basis:100%}.rv{margin:0}.rv::before{content:none}.rsg{align-self:flex-start;margin-top:4px}}' },
-  corners: { "one": "", "nested": ":root{--r-row:calc(var(--radius) * 2 / 3);--r-pill:999px}:is(button,a.btn,input,select,.row,.rw,.sdk,.tag){border-radius:var(--r-row)}:is(.chips button,.b-tab,.sdk .tag){border-radius:var(--r-pill)}" },
-  sizes: { "fit": "", "readable": ":root{--fs:14px;--fs-meta:12px;--hit:36px;--ctl:30px}.st{flex-direction:row;flex-wrap:wrap;align-items:baseline;column-gap:4px;gap:2px 4px;padding:var(--s3) var(--s4)}.st b{font-size:calc(1.6 * var(--fs));line-height:1.2;color:var(--fg)}.st :is(.m,.spark){flex-basis:100%}.st small{color:var(--mute);font-size:var(--fs-meta)}.spark{height:var(--s4);margin-top:var(--s2);overflow:visible}.spark>polyline{fill:none;stroke-width:1.5px;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}:is(.df,.dff,.dfb){font-size:var(--fs-meta)}@media (max-width:599px){:root{--fs:16px;--fs-meta:13px;--fs-input:16px;--hit:52px;--ctl:44px}:is(button,a.btn,select,summary,input:not([type=checkbox]):not([type=radio])){min-height:var(--ctl)}:is(label:has(>input[type=checkbox]),label:has(>input[type=radio])){display:inline-flex;align-items:center;min-height:var(--ctl)}input:is([type=checkbox],[type=radio]):not(label>*){height:var(--ctl);margin-block:0}:is(.b-nav a,.web .wm a){display:inline-flex;align-items:center;min-height:var(--ctl)}.ed,:is(.sdm,.sdx){min-height:var(--ctl)}:is(.sdm,.sdx){min-width:var(--ctl);justify-content:center}.cmp .pk select{height:var(--ctl)}.tmw{--pitch:54px;--bh:46px}.mdk{height:var(--ctl)}.st{box-sizing:border-box;flex:1 1 40%;min-width:0}.scr>.tabh{margin:var(--s4) 0 var(--s3);padding:0 var(--s3)}.scr>.tabh>.b-screen__title{font-weight:600;letter-spacing:-.022em}}" },
-  surface: { "glass": "", "dashed": ".as-surface{border-style:dashed}", "solid": ".as-surface{border-width:2px}" },
+  current: { "bar": "", "fill": '.sd{--icon:16px}.sdp{border-right-color:transparent}:is(.sdh,.sdf,.sdgr+.sdgr){border-color:transparent}.sdgt{color:var(--mute);font-size:var(--fs-meta);font-weight:500}.sdk{color:var(--fg);font-weight:500}.sdk:hover{background:var(--line)}.sdi{color:var(--mute)}.sdk:is([aria-current=page],.in) .sdi{color:var(--fg)}img.sdi{width:var(--icon);height:var(--icon)}.sdk[aria-current=page],.sd[data-side=rail] .sdk.in,.sdtb .sdk:is(.in,[aria-expanded=true]){box-shadow:none;background:var(--edge);color:var(--fg);font-weight:500}.sdk .tag{border:0;padding:0;background:none;color:var(--mute);font-size:var(--fs-meta);font-weight:500}.sdk .tag.bad::before{content:"";display:inline-block;width:6px;height:6px;margin-right:5px;border-radius:50%;background:var(--r);vertical-align:1px}.chips{gap:var(--s2);padding:0}.chips button{padding:0 var(--s3);border:0;background:none;color:var(--mute);font-weight:500}:root{--tab-mark:none;--tab-fill:var(--edge)}.chips button.on{box-shadow:none;background:var(--edge);color:var(--fg)}@media (min-width:600px){.sdk{min-height:28px;gap:var(--s2);padding:0 var(--s2);font-size:13px}.sdgr{padding:var(--s1) 0}.sdgr+.sdgr{margin-top:var(--s3)}.sdgt{padding:var(--s1) var(--s2);min-height:0;font-size:12px}.sd[data-side=rail] .sdk .tag{position:static}}' },
+  frames: { "line": "", "fill": ':is(.as-surface,.sp,.pg,.im,.tm,.dcs,.empty,.mkbar,.rdb,.st){border-color:transparent;box-shadow:none}.sdtb{border-color:transparent}.st{background:var(--card)}.stats{gap:var(--s1);margin-inline:var(--s3)}.list{gap:0}.list>:is(.row,.rw){background:linear-gradient(var(--line),var(--line)) 50% 100%/calc(100% - 2 * var(--s3)) 1px no-repeat;border:0;box-shadow:none}.list>:is(.row,.rw):last-child{background:none}.list>.row.tap:hover{background:var(--card)}.list>.row[aria-current=page]{background:var(--edge)}.sh{color:var(--mute);font-size:var(--fs-meta);font-weight:500}.sec>.sh{margin:var(--s4) 0 var(--s1);padding:0 var(--s3)}.list>.row{gap:10px;padding:0 var(--s3)}.rm{flex:0 1 auto;flex-wrap:nowrap;gap:0 10px}.rt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rs{flex-basis:auto;flex-shrink:0}:is(.rs,.rs.bad,.rs.warn,.rv){color:var(--mute);font-size:var(--fs-meta)}.rv{margin-right:auto;font-variant-numeric:tabular-nums}.rv::before{content:"\xB7";margin-right:10px}.rsg{width:16px;height:16px}.rsg .gl{display:block;box-sizing:border-box;width:13px;height:13px;padding:2px;border:1.5px solid var(--mute);border-radius:50%;font-size:0;background-clip:content-box}.rsg.working .gl{border-color:var(--g);background:conic-gradient(var(--g) 0 50%,transparent 0) content-box}.rsg.needs .gl{border-color:var(--a);background:var(--a) content-box;padding:3px}.rsg.fail .gl{border-color:var(--r);padding:1px;background:linear-gradient(45deg,transparent 42%,var(--r) 42% 58%,transparent 58%) content-box,linear-gradient(-45deg,transparent 42%,var(--r) 42% 58%,transparent 58%) content-box}.rsg.done .gl{background:conic-gradient(var(--mute) 0 75%,transparent 0) content-box}.rsg.merged .gl{border-color:var(--l)}.rsg.idle .gl{border-style:dashed}.st .m{color:var(--mute)}:is(.st.warn,.st.bad) .m::before{content:"";display:inline-block;width:7px;height:7px;margin-right:6px;border-radius:50%;background:var(--a);vertical-align:1px}.st.bad .m::before{background:var(--r)}@media (max-width:599px){.list>.row{padding:var(--s2) var(--s3)}.rm{flex:1 1 auto;flex-wrap:wrap;gap:2px var(--s2)}.rs{flex-basis:100%}.rv{margin:0}.rv::before{content:none}.rsg{align-self:flex-start;margin-top:4px}}' },
+  corners: { "one": "", "nested": ":root{--r-row:calc(var(--radius) * 2 / 3);--r-pill:999px}:is(button,a.btn,input,select,.row,.rw,.sdk,.tag){border-radius:var(--r-row)}:is(.chips button,.sdk .tag,.tabh.float>[data-action=back],.sha>.b-screen__actions,.sfo,.sfind>.sb,.scr-rnd,.scr-pill,.scr-call,.scr-end,.scr-side .row[aria-current=page]){border-radius:var(--r-pill)}" },
+  sizes: { "fit": "", "readable": ":root{--fs:14px;--fs-meta:12px;--hit:36px;--ctl:30px}.st{flex-direction:row;flex-wrap:wrap;align-items:baseline;column-gap:4px;gap:2px 4px;padding:var(--s3) var(--s4);color:var(--fg)}.st b{font-size:calc(1.6 * var(--fs));line-height:1.2}.st :is(.m,.spark){flex-basis:100%}.st small{color:var(--mute);font-size:var(--fs-meta)}.spark{height:var(--s4);margin-top:var(--s2);overflow:visible}.spark>polyline{fill:none;stroke-width:1.5px;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}:is(.df,.dff,.dfb){font-size:var(--fs-meta)}@media (max-width:599px){:root{--fs:16px;--fs-meta:13px;--fs-input:16px;--hit:52px;--ctl:44px}:is(button,a.btn,select,summary,input:not([type=checkbox]):not([type=radio])){min-height:var(--ctl)}label:has(>input:is([type=checkbox],[type=radio])){min-height:var(--ctl)}label:not(.fd):has(>input:is([type=checkbox],[type=radio])){display:inline-flex;align-items:center}input:is([type=checkbox],[type=radio]):not(label>*){height:var(--ctl);margin-block:0}:is(.b-nav a,.web .wm a){display:inline-flex;align-items:center;min-height:var(--ctl)}.ed,:is(.sdm,.sdx){min-height:var(--ctl)}:is(.sdm,.sdx){min-width:var(--ctl);justify-content:center}.cmp .pk select{height:var(--ctl)}.tmw{--pitch:54px;--bh:46px}.mdk{height:var(--ctl)}.st{box-sizing:border-box;flex:1 1 40%;min-width:0}:is(.scr-corner,.sbar,.sfoot)>button.scr-rnd{min-height:0}.scr>.tabh{margin:var(--s4) 0 var(--s3);padding:0 var(--s3)}.scr>.tabh>.b-screen__title{font-weight:600;letter-spacing:-.022em}}" },
+  surface: { "glass": ":root{--glass-tint:color-mix(in oklab,var(--card) 92%,transparent);--glass-blur:none;--glass-rim:light-dark(color-mix(in oklab,var(--fg) 10%,transparent),color-mix(in oklab,var(--fg) 16%,transparent));--glass-shine:light-dark(color-mix(in oklab,var(--paper) 75%,transparent),color-mix(in oklab,var(--paper) 20%,transparent));--glass-lift:0 12px 32px light-dark(rgb(0 0 0/.1),rgb(0 0 0/.42))}@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){:root{--glass-tint:color-mix(in oklab,var(--card) 78%,transparent);--glass-blur:blur(20px) saturate(160%)}.tabh:not(.float){background:color-mix(in oklab,var(--bg) 78%,transparent);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}}@media (prefers-reduced-transparency:reduce){:root{--glass-tint:var(--card);--glass-blur:none;--glass-rim:var(--edge);--glass-shine:transparent;--glass-lift:0 4px 12px light-dark(rgb(0 0 0/.08),rgb(0 0 0/.28))}.tabh:not(.float){background:var(--bg)}}:is(.cmp .cpr,.sdtb,.fd.sr.solo .sb,.sfind>.sb,.tabh>:is(button,a.btn):not(.primary),.sha>.b-screen__actions,.tabh>.b-screen__title,.mdh .mdx,.mdp>button,.mnu,dialog.md,.tst,.scr-rnd,.scr-pill,.scr-call){background:var(--glass-tint);border:1px solid var(--glass-rim);box-shadow:inset 0 1px 0 var(--glass-shine),var(--glass-lift);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}:is(.cmp .cpr,.sdtb,.fd.sr.solo .sb,.sfind>.sb,.tabh>:is(button,a.btn):not(.primary),.sha>.b-screen__actions,.tabh>.b-screen__title,.mdh .mdx,.mdp>button,.cmp .cpr>button,.mdf>button,.sdtb .sdk){border-radius:var(--r-pill,999px)}.tabh>:is(button,a.btn):not(.primary){min-width:var(--hit);min-height:var(--hit);color:var(--fg);font-size:var(--fs-input)}.tabh:not(.float)>:is(button,a.btn):not(.primary,.sfo){padding:0 var(--s3)}.mdh .mdx{min-width:var(--hit);min-height:var(--hit);padding:0}.tabh:not(.float)>.b-screen__title,.scr>.tabh:not(.float)>.b-screen__title{display:inline-flex;align-items:center;min-height:var(--hit);padding:0 var(--s4);font-size:calc(var(--fs) * 1.15);line-height:1}.tabh>[role=img]~.tw.b-screen__title.as-screen-label{display:block;padding:0;border:0;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;line-height:var(--hit)}.fd.sr.solo .fl{display:block}.form:has(>.fd.sr.solo){position:sticky;top:calc(var(--hit) + var(--s4) + var(--s1));z-index:1;background:transparent;border:0;box-shadow:none}:is(.cmp .cpr>button:not(.primary),.mdf>.mdc,.sdtb .sdk[aria-current=page],.sdtb .sdk:is(.in,[aria-expanded=true])){background:light-dark(color-mix(in oklab,var(--fg) 6%,transparent),color-mix(in oklab,var(--fg) 12%,transparent));border:1px solid var(--glass-rim);box-shadow:inset 0 1px 0 var(--glass-shine);color:var(--fg)}.mdf>button{min-height:var(--hit);padding:0 var(--s4)}.mdf>.mdo:not(.bad){color:var(--bg);background:var(--l);font-weight:600}", "dashed": ".as-surface{border-style:dashed}", "solid": ".as-surface{border-width:2px}" },
   fills: { "tint": "", "outline": ".as-tint{background:none;color:var(--l);box-shadow:inset 0 0 0 1px var(--l)}", "solid": "" },
-  buttons: { "plain": "", "filled": 'button::before,a.btn::before{content:none}button::after,a.btn::after{content:""}button.primary,a.btn.primary{background:var(--l);color:var(--bg);padding:0 var(--s3);font-weight:600}' },
+  buttons: { "plain": "", "filled": 'button::before,a.btn::before{content:none}button::after,a.btn::after{content:""}button.primary,a.btn.primary{background:var(--l);color:var(--bg);padding:0 var(--s3);font-weight:600}', "pill": 'button::before,a.btn::before{content:none}button::after,a.btn::after{content:""}button.primary,a.btn.primary{background:var(--l);color:var(--bg);padding:0 var(--s3);font-weight:600}button,a.btn{border-radius:999px}' },
   marks: { "symbols": "", "text": ".as-mark{width:auto;font-size:0}.as-mark::after{content:attr(data-mark);font-size:var(--fs-meta)}" },
   sections: { "title": "", "quiet": ".as-header-label{font-size:var(--fs-meta);font-weight:400}.as-section-label{font-size:var(--fs-meta);font-weight:400}" }
 };
@@ -142,6 +145,10 @@ var curves = { "standard": "cubic-bezier(0.2, 0, 0, 1)", "calm": "cubic-bezier(0
 var cases = { "as-is": "none", "lower": "lowercase", "upper": "uppercase" };
 var drawn = { "header": ".as-header-label", "section": ".as-section-label", "title": ".as-title-label", "button": ".as-button-label", "chip": ".as-chip-label", "picked": ".as-picked-label", "screen": ".as-screen-label" };
 var termColours = ["--bg", "--r", "--g", "--a", "--link", "--p", "--c", "--fg", "--mute", "--r", "--g", "--a", "--link", "--p", "--c", "--fg", "#000000", "#00005f", "#000087", "#0000af", "#0000d7", "#0000ff", "#005f00", "#005f5f", "#005f87", "#005faf", "#005fd7", "#005fff", "#008700", "#00875f", "#008787", "#0087af", "#0087d7", "#0087ff", "#00af00", "#00af5f", "#00af87", "#00afaf", "#00afd7", "#00afff", "#00d700", "#00d75f", "#00d787", "#00d7af", "#00d7d7", "#00d7ff", "#00ff00", "#00ff5f", "#00ff87", "#00ffaf", "#00ffd7", "#00ffff", "#5f0000", "#5f005f", "#5f0087", "#5f00af", "#5f00d7", "#5f00ff", "#5f5f00", "#5f5f5f", "#5f5f87", "#5f5faf", "#5f5fd7", "#5f5fff", "#5f8700", "#5f875f", "#5f8787", "#5f87af", "#5f87d7", "#5f87ff", "#5faf00", "#5faf5f", "#5faf87", "#5fafaf", "#5fafd7", "#5fafff", "#5fd700", "#5fd75f", "#5fd787", "#5fd7af", "#5fd7d7", "#5fd7ff", "#5fff00", "#5fff5f", "#5fff87", "#5fffaf", "#5fffd7", "#5fffff", "#870000", "#87005f", "#870087", "#8700af", "#8700d7", "#8700ff", "#875f00", "#875f5f", "#875f87", "#875faf", "#875fd7", "#875fff", "#878700", "#87875f", "#878787", "#8787af", "#8787d7", "#8787ff", "#87af00", "#87af5f", "#87af87", "#87afaf", "#87afd7", "#87afff", "#87d700", "#87d75f", "#87d787", "#87d7af", "#87d7d7", "#87d7ff", "#87ff00", "#87ff5f", "#87ff87", "#87ffaf", "#87ffd7", "#87ffff", "#af0000", "#af005f", "#af0087", "#af00af", "#af00d7", "#af00ff", "#af5f00", "#af5f5f", "#af5f87", "#af5faf", "#af5fd7", "#af5fff", "#af8700", "#af875f", "#af8787", "#af87af", "#af87d7", "#af87ff", "#afaf00", "#afaf5f", "#afaf87", "#afafaf", "#afafd7", "#afafff", "#afd700", "#afd75f", "#afd787", "#afd7af", "#afd7d7", "#afd7ff", "#afff00", "#afff5f", "#afff87", "#afffaf", "#afffd7", "#afffff", "#d70000", "#d7005f", "#d70087", "#d700af", "#d700d7", "#d700ff", "#d75f00", "#d75f5f", "#d75f87", "#d75faf", "#d75fd7", "#d75fff", "#d78700", "#d7875f", "#d78787", "#d787af", "#d787d7", "#d787ff", "#d7af00", "#d7af5f", "#d7af87", "#d7afaf", "#d7afd7", "#d7afff", "#d7d700", "#d7d75f", "#d7d787", "#d7d7af", "#d7d7d7", "#d7d7ff", "#d7ff00", "#d7ff5f", "#d7ff87", "#d7ffaf", "#d7ffd7", "#d7ffff", "#ff0000", "#ff005f", "#ff0087", "#ff00af", "#ff00d7", "#ff00ff", "#ff5f00", "#ff5f5f", "#ff5f87", "#ff5faf", "#ff5fd7", "#ff5fff", "#ff8700", "#ff875f", "#ff8787", "#ff87af", "#ff87d7", "#ff87ff", "#ffaf00", "#ffaf5f", "#ffaf87", "#ffafaf", "#ffafd7", "#ffafff", "#ffd700", "#ffd75f", "#ffd787", "#ffd7af", "#ffd7d7", "#ffd7ff", "#ffff00", "#ffff5f", "#ffff87", "#ffffaf", "#ffffd7", "#ffffff", "#080808", "#121212", "#1c1c1c", "#262626", "#303030", "#3a3a3a", "#444444", "#4e4e4e", "#585858", "#626262", "#6c6c6c", "#767676", "#808080", "#8a8a8a", "#949494", "#9e9e9e", "#a8a8a8", "#b2b2b2", "#bcbcbc", "#c6c6c6", "#d0d0d0", "#dadada", "#e4e4e4", "#eeeeee"];
+var seriesNames = ["blue", "teal", "green", "olive", "amber", "orange", "red", "rose", "purple", "indigo", "brown", "slate"];
+var seriesLight = ["#1d64bd", "#0f7c78", "#2a7f3e", "#6b7514", "#966706", "#be4e10", "#b82830", "#b3327c", "#843aa8", "#3b40ba", "#7b4d32", "#5a636a"];
+var seriesDark = ["#5ca4f8", "#36c2be", "#52c870", "#a8bd38", "#e6b632", "#f57e36", "#f05b62", "#ee6cb8", "#be7ee8", "#787ef2", "#a87c64", "#98a2ab"];
+var icons = { "chat": [{ "rect": { "x": 2.25, "y": 2.75, "w": 11.5, "h": 8.5, "r": 3 } }, { "line": [[5, 11.25], [3.5, 13.75], [8, 11.25]] }], "chevron-left": [{ "line": [[10.25, 2.75], [5, 8], [10.25, 13.25]] }], "folder": [{ "shape": [[2.25, 3.25], [6.25, 3.25], [7.75, 4.75], [13.75, 4.75], [13.75, 12.75], [2.25, 12.75]] }], "gear": [{ "circle": { "x": 8, "y": 8, "r": 2 } }, { "circle": { "x": 8, "y": 8, "r": 4.5 } }, { "line": [[8, 1.75], [8, 3.25]] }, { "line": [[8, 12.75], [8, 14.25]] }, { "line": [[1.75, 8], [3.25, 8]] }, { "line": [[12.75, 8], [14.25, 8]] }, { "line": [[3.6, 3.6], [4.65, 4.65]] }, { "line": [[11.35, 11.35], [12.4, 12.4]] }, { "line": [[3.6, 12.4], [4.65, 11.35]] }, { "line": [[11.35, 4.65], [12.4, 3.6]] }], "grid": [{ "rect": { "x": 2.25, "y": 2.25, "w": 4.75, "h": 4.75, "r": 1.25 } }, { "rect": { "x": 9, "y": 2.25, "w": 4.75, "h": 4.75, "r": 1.25 } }, { "rect": { "x": 2.25, "y": 9, "w": 4.75, "h": 4.75, "r": 1.25 } }, { "rect": { "x": 9, "y": 9, "w": 4.75, "h": 4.75, "r": 1.25 } }], "home": [{ "shape": [[2.25, 7], [8, 2.25], [13.75, 7], [13.75, 13.75], [2.25, 13.75]] }, { "line": [[6.25, 13.75], [6.25, 10], [9.75, 10], [9.75, 13.75]] }], "inbox": [{ "line": [[2.25, 9.5], [5.25, 9.5], [6.25, 11.25], [9.75, 11.25], [10.75, 9.5], [13.75, 9.5]] }, { "shape": [[3.5, 3.25], [12.5, 3.25], [13.75, 9.5], [13.75, 13.75], [2.25, 13.75], [2.25, 9.5]] }], "list": [{ "line": [[2.25, 4], [2.75, 4]] }, { "line": [[2.25, 8], [2.75, 8]] }, { "line": [[2.25, 12], [2.75, 12]] }, { "line": [[5.75, 4], [13.75, 4]] }, { "line": [[5.75, 8], [13.75, 8]] }, { "line": [[5.75, 12], [13.75, 12]] }], "mic": [{ "rect": { "x": 5.75, "y": 1.75, "w": 4.5, "h": 7.75, "r": 2.25 } }, { "line": [[3.5, 7.5], [3.75, 9.25], [5, 10.75], [8, 11.75], [11, 10.75], [12.25, 9.25], [12.5, 7.5]] }, { "line": [[8, 11.75], [8, 14.25]] }, { "line": [[5.75, 14.25], [10.25, 14.25]] }], "phone": [{ "shape": [[3.25, 2.25], [5.75, 2.25], [6.75, 5.25], [5.25, 6.75], [9.25, 10.75], [10.75, 9.25], [13.75, 10.25], [13.75, 12.75], [12.75, 13.75], [10.5, 13.75], [6.5, 12], [4, 9.5], [2.25, 5.5], [2.25, 3.25]] }], "plus": [{ "rect": { "x": 2.25, "y": 2.25, "w": 11.5, "h": 11.5, "r": 3 } }, { "line": [[5.5, 8], [10.5, 8]] }, { "line": [[8, 5.5], [8, 10.5]] }], "search": [{ "circle": { "x": 7, "y": 7, "r": 4.25 } }, { "line": [[10.25, 10.25], [13.75, 13.75]] }], "send": [{ "line": [[8, 13.75], [8, 2.5]] }, { "line": [[3.75, 6.75], [8, 2.5], [12.25, 6.75]] }], "user": [{ "circle": { "x": 8, "y": 5.5, "r": 2.75 } }, { "line": [[2.75, 13.75], [3.5, 11.25], [5.5, 9.75], [10.5, 9.75], [12.5, 11.25], [13.25, 13.75]] }] };
 
 // src/core/gesture.ts
 var WORDS = ["reorder", "move", "stretch", "edit", "draw", "remove"];
@@ -263,14 +270,14 @@ function holds(e, s) {
   return x === void 0 || !sound(x) ? void 0 : ev(x, s) === true;
 }
 var list = (v) => Array.isArray(v) ? v.filter(rec) : [];
-var kids = (b) => [...list(b["blocks"]), ...list(b["rows"]), ...list(b["buttons"]), ...list(b["rounds"]).flatMap((r) => list(r["blocks"]))];
+var kids = (b) => [...list(b["blocks"]), ...list(b["rows"]), ...b["type"] === "row" ? [] : list(b["buttons"]), ...[...list(b["rounds"]), ...list(b["items"])].flatMap((r) => list(r["blocks"]))];
 var named = (b) => list(b["fields"]).filter((f) => typeof f["name"] === "string");
 var actionOf = (a) => {
   const k = a["action"] ?? (rec(a["tap"]) ? a["tap"]["action"] : void 0);
   return typeof k === "string" ? k : void 0;
 };
 var acts = (b) => {
-  const all = [...list(b["actions"]), ...list(b["swipe"]), ...list(b["menu"]), ...[b["button"], ...WORDS.map((w) => b[w])].filter(rec)];
+  const all = [...list(b["actions"]), ...list(b["swipe"]), ...list(b["menu"]), ...b["type"] === "row" ? list(b["buttons"]) : [], ...[b["button"], ...WORDS.map((w) => b[w])].filter(rec)];
   return [...all, ...all.flatMap((a) => list(a["menu"]))];
 };
 var plain = (v) => v === null || typeof v === "boolean" || typeof v === "number" || typeof v === "string" ? v : null;
@@ -278,7 +285,7 @@ var lit = (_field, held2) => Array.isArray(held2) ? held2.length || null : plain
 function start(screen2) {
   const s = {};
   const seed = (b) => {
-    const held2 = (f) => f["type"] === "tick" ? f["on"] === true ? f["value"] ?? "" : false : f["value"] ?? f["files"] ?? (rec(f["file"]) ? [f["file"]] : f["type"] === "slider" ? f["min"] : null);
+    const held2 = (f) => f["type"] === "tick" ? f["on"] === true ? f["value"] ?? "" : false : f["value"] ?? f["values"] ?? f["files"] ?? (rec(f["file"]) ? [f["file"]] : f["type"] === "slider" ? f["min"] : null);
     for (const f of named(b)) s[String(f["name"])] = lit(f, held2(f));
     if ((b["type"] === "chips" || b["type"] === "choice") && typeof b["name"] === "string") s[b["name"]] = plain(Array.isArray(b["selected"]) ? b["selected"][0] : b["selected"] ?? null);
     kids(b).forEach(seed);
@@ -326,6 +333,7 @@ function view(screen2, s) {
   if (rec(screen2)) walk(screen2);
   return v;
 }
+var find = (b, id) => b["id"] === id ? b : kids(b).reduce((got, c) => got ?? find(c, id), void 0);
 
 // src/core/clock.ts
 var now = () => Date.now();
@@ -337,25 +345,40 @@ var named2 = (b, t) => String(names.map((k) => b[k]).find((v) => typeof v === "s
 var isLit = (v) => v === null || ["boolean", "number", "string"].includes(typeof v);
 var isExpr = (v) => v !== void 0 && !Array.isArray(v);
 var str = (b, k) => typeof b[k] === "string" && b[k] !== "" ? String(b[k]) : null;
-var aside = (x) => x["type"] === "section" && x["side"] === true;
+var edge = (x) => x["type"] !== "section" ? null : x["side"] === true || x["side"] === "end" ? "end" : x["side"] === "start" ? "start" : null;
 function columns(b) {
   if (b["type"] !== "screen" || b["focus"] === true) return null;
   const all = blks(b["blocks"]);
-  const side = all.filter(aside);
-  const rest = all.filter((x) => !aside(x));
-  const rail = (x) => x["type"] === "sidebar";
+  const rest = all.filter((x) => !edge(x));
+  const rail = (x) => x["type"] === "sidebar" || x["type"] === "nav" && x["variant"] !== "bar";
   const main = rest.filter((x) => !rail(x));
-  return side.length && main.length ? [rest.filter(rail), main, side] : null;
+  const [start2, end] = ["start", "end"].map((e) => all.filter((x) => edge(x) === e));
+  return (start2?.length || end?.length) && main.length ? [rest.filter(rail), start2 ?? [], main, end ?? []] : null;
+}
+function sideColumn(bs, start2, screen2, pill) {
+  const shut = (x) => isBlk(x["fold"]) && x["fold"]["open"] === false;
+  const rail = bs.length > 0 && bs.every(shut);
+  const insp = pill ? ["insp", ...pill.open === true ? [] : ["shut"]] : [];
+  const cls = ["scr-side", ...start2 ? ["start"] : [], ...rail ? ["rail"] : [], ...insp].join(" ");
+  const drawer = pill ? "" : bs.map((x) => str(x, "drawer")).find((d) => d !== null) ?? null;
+  return { cls, id: `scr-${screen2}-${start2 ? "start" : "end"}`, drawer, label: bs.map((x) => String(x["header"] ?? "")).join(", ") };
+}
+var navDrawer = (b) => (b["type"] === "nav" || b["type"] === "sidebar") && b["variant"] !== "bar" && b["phone"] === "drawer";
+function found(b) {
+  const s = b["type"] === "screen" && isBlk(b["search"]) ? b["search"] : null;
+  return s && typeof s["value"] === "string" && s["value"] ? blks(s["results"]) : null;
 }
 function under(b, drawn2) {
   if (drawn2 === "fallback") return Array.isArray(b["blocks"]) ? b["blocks"] : [];
   if (drawn2 === "hidden") return [];
   const fold = b["type"] === "section" && isBlk(b["fold"]) ? b["fold"] : null;
   if (b["type"] === "tool" || fold?.["open"] === false) return [];
+  const hits2 = found(b);
+  if (hits2) return hits2;
   const split = columns(b);
   if (split) return split.flat();
-  const lists = ["blocks", b["type"] === "table" || b["type"] === "terminal" ? "" : "rows", "buttons"].flatMap((k) => Array.isArray(b[k]) ? b[k] : []);
-  return lists.concat(blks(b["rounds"]).flatMap((r) => Array.isArray(r["blocks"]) ? r["blocks"] : []));
+  const lists = ["blocks", b["type"] === "table" || b["type"] === "terminal" ? "" : "rows", b["type"] === "row" ? "" : "buttons"].flatMap((k) => Array.isArray(b[k]) ? b[k] : []);
+  return lists.concat([...blks(b["rounds"]), ...blks(b["items"])].flatMap((r) => Array.isArray(r["blocks"]) ? r["blocks"] : []));
 }
 function role(b, kind) {
   const tap = isBlk(b["tap"]) ? b["tap"] : null;
@@ -373,7 +396,13 @@ function node(v, kinds3, state) {
   const shown2 = "show" in b && isExpr(b["show"]) ? evaluate(b["show"], state) : true;
   const off2 = shown2 === null || shown2 === false;
   const drawn2 = off2 ? "hidden" : kinds3.includes(kind) ? "native" : "fallback";
-  return { kind, id: str(b, "id"), variant, drawn: drawn2, role: role(b, kind), name: named2(b, kind), children: under(b, drawn2).map((c) => node(c, kinds3, state)) };
+  const split = drawn2 === "native" ? columns(b) : null;
+  const veiled = split && isBlk(b["pill"]) && b["pill"]["open"] !== true ? split[3] : [];
+  const kid = (c) => {
+    const n = node(c, kinds3, state);
+    return veiled.some((x) => x === c) ? { ...n, drawn: "hidden", children: [] } : n;
+  };
+  return { kind, id: str(b, "id"), variant, drawn: drawn2, role: role(b, kind), name: named2(b, kind), children: under(b, drawn2).map(kid) };
 }
 function tree(screen2, kinds3, state) {
   const b = screen2;
@@ -412,6 +441,34 @@ function value(v) {
     return s < 60 ? "now" : s < 3600 ? `${Math.floor(s / 60)}m` : s < 86400 ? `${Math.floor(s / 3600)}h ${Math.floor(s / 60) % 60}m` : `${Math.floor(s / 86400)}d`;
   }
   return String(v ?? "");
+}
+function hitRuns(text5, hits2) {
+  const cps = Array.from(text5);
+  const edges = [0];
+  for (const g of new Intl.Segmenter(void 0, { granularity: "grapheme" }).segment(text5)) edges.push((edges[edges.length - 1] ?? 0) + Array.from(g.segment).length);
+  const down = (i) => [...edges].reverse().find((e) => e <= i) ?? 0;
+  const up = (i) => edges.find((e) => e >= i) ?? cps.length;
+  const spans = hits2.map(([from = 0, to = 0]) => [down(Math.max(0, from)), up(Math.min(cps.length, to))]).filter(([a, b]) => a < b);
+  spans.sort((x, y) => x[0] - y[0]);
+  const out = [];
+  let at2 = 0;
+  let open = null;
+  const flush = () => {
+    if (!open) return;
+    if (open[0] > at2) out.push({ text: cps.slice(at2, open[0]).join(""), hit: false });
+    out.push({ text: cps.slice(open[0], open[1]).join(""), hit: true });
+    at2 = open[1];
+  };
+  for (const [a, b] of spans) {
+    if (open && a <= open[1]) open[1] = Math.max(open[1], b);
+    else {
+      flush();
+      open = [a, b];
+    }
+  }
+  flush();
+  if (at2 < cps.length) out.push({ text: cps.slice(at2).join(""), hit: false });
+  return out;
 }
 
 // src/core/gate.ts
@@ -489,11 +546,11 @@ function gate(s, fills) {
 
 // src/core/look.ts
 var passed = /* @__PURE__ */ Symbol("look");
-function gated(pair) {
-  const misses = ["light", "dark"].flatMap((m) => gate(pair[m], "tint").map((x) => `${m}: ${x.what} is ${x.got.toFixed(2)}, under ${x.min}`));
+function gated(pair2) {
+  const misses = ["light", "dark"].flatMap((m) => gate(pair2[m], "tint").map((x) => `${m}: ${x.what} is ${x.got.toFixed(2)}, under ${x.min}`));
   if (misses.length) throw new Error(`the look fails the gate:
 ${misses.join("\n")}`);
-  return { light: pair.light, dark: pair.dark, [passed]: true };
+  return { light: pair2.light, dark: pair2.dark, [passed]: true };
 }
 var quote = (t) => `"${t.replace(/[\\"]/g, "\\$&")}"`;
 var isAxis = (k) => k in rules;
@@ -538,7 +595,7 @@ var FIGURES = ["default", "tabular"];
 var PAGES = ["dots", "plain"];
 var SURFACES = ["glass", "dashed", "solid"];
 var FILLS = ["tint", "outline", "solid"];
-var BUTTONS = ["plain", "filled"];
+var BUTTONS = ["plain", "filled", "pill"];
 var MARKS = ["symbols", "text"];
 var SECTIONS = ["title", "quiet"];
 var CURRENTS = ["bar", "fill"];
@@ -548,7 +605,8 @@ var SIZES = ["fit", "readable"];
 var CASES = ["as-is", "lower", "upper"];
 var ROLES = ["kind", "header", "group", "section", "title", "button", "chip", "back", "said", "picked", "screen"];
 var STEPS = Array.from({ length: 17 }, (_, i) => i / 4);
-var SPAN = 3 * 17 ** 3 * 3 ** 3 * 2 ** 11;
+var SPAN = 3 * 17 ** 3 * 3 ** 3 * 2 ** 12;
+var PRESSES = 2;
 var MARK = /^[!-/:-@[-`{-~ ‹›·•]{0,4}$/u;
 var b64 = (bytes) => btoa(String.fromCharCode(...bytes)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
 var unb64 = (t) => Array.from(atob(t.replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0));
@@ -566,7 +624,7 @@ function encode(style, scheme = null) {
     [EASINGS.indexOf(style.easing ?? "standard") % CURVES, CURVES],
     [SURFACES.indexOf(style.surface ?? "glass"), 3],
     [FILLS.indexOf(style.fills ?? "tint"), 3],
-    [BUTTONS.indexOf(style.buttons ?? "plain"), 2],
+    [BUTTONS.indexOf(style.buttons ?? "plain") % PRESSES, PRESSES],
     [MARKS.indexOf(style.marks ?? "symbols"), 2],
     [SECTIONS.indexOf(style.sections ?? "title"), 2],
     [FIGURES.indexOf(style.figures ?? "default"), 2],
@@ -576,7 +634,8 @@ function encode(style, scheme = null) {
     [CURRENTS.indexOf(style.current ?? "bar"), 2],
     [FRAMES.indexOf(style.frames ?? "line"), 2],
     [CORNERS.indexOf(style.corners ?? "one"), 2],
-    [SIZES.indexOf(style.sizes ?? "fit"), 2]
+    [SIZES.indexOf(style.sizes ?? "fit"), 2],
+    [Math.floor(BUTTONS.indexOf(style.buttons ?? "plain") / PRESSES), 2]
   ];
   let out = "1" + digits.reduceRight((n, [d, radix]) => n * radix + d, 0).toString(36).padStart(5, "0");
   const bytes = [];
@@ -636,13 +695,17 @@ function decode(code) {
   const radius = take(STEPS);
   const motion = take(STEPS);
   const curve = digit(CURVES);
-  const rest = { surface: take(SURFACES), fills: take(FILLS), buttons: take(BUTTONS), marks: take(MARKS), sections: take(SECTIONS), figures: take(FIGURES) };
+  const surface = take(SURFACES);
+  const fills = take(FILLS);
+  const press = digit(PRESSES);
+  const rest = { marks: take(MARKS), sections: take(SECTIONS), figures: take(FIGURES) };
   const easing = EASINGS[curve + CURVES * digit(2)];
   const page = take(PAGES);
   const type = TYPES[kind + KINDS * digit(2)];
   const more = { page, current: take(CURRENTS), frames: take(FRAMES), corners: take(CORNERS), sizes: take(SIZES) };
-  if (easing === void 0 || type === void 0) throw new Error("an axis value this reader does not know: made by a newer blocks");
-  const style = { type, space, radius, motion, easing, ...rest, ...more, labels: {} };
+  const buttons = BUTTONS[press + PRESSES * digit(2)];
+  if (easing === void 0 || type === void 0 || buttons === void 0) throw new Error("an axis value this reader does not know: made by a newer blocks");
+  const style = { type, space, radius, motion, easing, surface, fills, buttons, ...rest, ...more, labels: {} };
   const bad = new Error("the labels part does not decode");
   try {
     if (m[3]) style.labels = labels(unb64(m[3]));
@@ -699,6 +762,9 @@ var plot = (fields) => ({ type: "plot", ...fields });
 var glance = (fields) => ({ type: "glance", ...fields });
 var gauge = (fields) => ({ type: "gauge", ...fields });
 var terminal = (fields) => ({ type: "terminal", ...fields });
+var face = (fields) => ({ type: "face", ...fields });
+var keyrow = (fields) => ({ type: "keyrow", ...fields });
+var tokens = (fields) => ({ type: "tokens", ...fields });
 var expr = {
   get: (v) => ({ get: v }),
   not: (v) => ({ not: v }),
@@ -870,9 +936,9 @@ function place(root, into, child, before2, after) {
   if (!host || !key) return false;
   const list3 = host[key] ?? (host[key] = []);
   if (!Array.isArray(list3)) return false;
-  const find = (id) => id ? list3.findIndex((x) => isRec(x) && x["id"] === id) : -1;
-  const b = find(before2);
-  const a = find(after);
+  const find2 = (id) => id ? list3.findIndex((x) => isRec(x) && x["id"] === id) : -1;
+  const b = find2(before2);
+  const a = find2(after);
   list3.splice(b >= 0 ? b : a >= 0 ? a + 1 : list3.length, 0, child);
   return true;
 }
@@ -938,6 +1004,37 @@ function apply(screen2, ops) {
   return out;
 }
 
+// src/core/kind/emoji.ts
+var quickEmoji = ["\u{1F44D}", "\u2764\uFE0F", "\u{1F602}", "\u{1F389}", "\u{1F62E}", "\u{1F64F}"];
+var groups = [
+  ["Smileys & people", "\u{1F600} grinning face|\u{1F603} grinning face with big eyes|\u{1F604} grinning face with smiling eyes|\u{1F601} beaming face with smiling eyes|\u{1F606} grinning squinting face|\u{1F979} face holding back tears|\u{1F605} grinning face with sweat|\u{1F923} rolling on the floor laughing|\u{1F602} face with tears of joy|\u{1F642} slightly smiling face|\u{1F609} winking face|\u{1F60A} smiling face with smiling eyes|\u{1F607} smiling face with halo|\u{1F970} smiling face with hearts|\u{1F60D} smiling face with heart-eyes|\u{1F929} star-struck|\u{1F618} face blowing a kiss|\u{1F60B} face savoring food|\u{1F61B} face with tongue|\u{1F914} thinking face|\u{1FAE1} saluting face|\u{1F917} smiling face with open hands|\u{1F610} neutral face|\u{1F636} face without mouth|\u{1F644} face with rolling eyes|\u{1F60F} smirking face|\u{1F634} sleeping face|\u{1F913} nerd face|\u{1F60E} smiling face with sunglasses|\u{1F973} partying face|\u{1F60C} relieved face|\u{1F92F} exploding head|\u{1F62D} loudly crying face|\u{1F62E} face with open mouth|\u{1F622} crying face|\u{1F621} enraged face|\u{1F44D} thumbs up|\u{1F44E} thumbs down|\u{1F44F} clapping hands|\u{1F64C} raising hands|\u{1F64F} folded hands|\u{1F44B} waving hand|\u{1F4AA} flexed biceps|\u{1F440} eyes"],
+  ["Animals & nature", "\u{1F436} dog face|\u{1F431} cat face|\u{1F98A} fox|\u{1F43B} bear|\u{1F43C} panda|\u{1F438} frog|\u{1F435} monkey face|\u{1F984} unicorn|\u{1F41D} honeybee|\u{1F98B} butterfly|\u{1F331} seedling|\u{1F338} cherry blossom|\u{1F33B} sunflower|\u{1F308} rainbow|\u2600\uFE0F sun|\u{1F319} crescent moon"],
+  ["Food & drink", "\u2615 hot beverage|\u{1F355} pizza|\u{1F354} hamburger|\u{1F32E} taco|\u{1F363} sushi|\u{1F369} doughnut|\u{1F36A} cookie|\u{1F382} birthday cake|\u{1F34E} red apple|\u{1F34C} banana|\u{1F353} strawberry|\u{1F951} avocado|\u{1F37F} popcorn|\u{1F37A} beer mug|\u{1F377} wine glass|\u{1F942} clinking glasses"],
+  ["Activities", "\u{1F389} party popper|\u{1F38A} confetti ball|\u{1F388} balloon|\u{1F381} wrapped gift|\u{1F3C6} trophy|\u{1F947} 1st place medal|\u26BD soccer ball|\u{1F3AE} video game"],
+  ["Objects", "\u{1F4A1} light bulb|\u{1F4CC} pushpin|\u{1F4CE} paperclip|\u{1F512} locked|\u{1F511} key|\u{1F6E0}\uFE0F hammer and wrench|\u{1F4BB} laptop|\u{1F680} rocket"],
+  ["Symbols", "\u2764\uFE0F red heart|\u{1F4AF} hundred points|\u{1F525} fire|\u2728 sparkles|\u2B50 star|\u2705 check mark button|\u274C cross mark|\u26A0\uFE0F warning|\u2753 red question mark|\u2795 plus"]
+];
+var pair = (s) => {
+  const at2 = s.indexOf(" ");
+  return [s.slice(0, at2), s.slice(at2 + 1)];
+};
+var emojiGroups = groups.map(([name, all]) => ({ name, emoji: all.split("|").map(pair) }));
+var names2 = new Map(emojiGroups.flatMap((g) => g.emoji));
+var emojiName = (e) => names2.get(e) ?? "";
+var emojiFound = (q) => {
+  const k = q.trim().toLowerCase();
+  if (!k) return emojiGroups;
+  return emojiGroups.map((g) => ({ name: g.name, emoji: g.emoji.filter(([e, n]) => n.includes(k) || e === k) })).filter((g) => g.emoji.length > 0);
+};
+
+// src/core/kind/timeline.ts
+var slot = (c) => {
+  if (typeof c === "number") return Number.isFinite(c) ? (Math.trunc(c) % seriesNames.length + seriesNames.length) % seriesNames.length : null;
+  const i = seriesNames.indexOf(c);
+  return i < 0 ? null : i;
+};
+var barSeries = (s) => s == null ? [] : (Array.isArray(s) ? s : [s]).flatMap((c) => slot(c) ?? []);
+
 // src/core/kind/message.ts
 var glyph = (state) => ({ running: "\u21BB", done: "\u2713", failed: "\u2715" })[state] ?? "\u2022";
 var roleWord = (role2) => ["agent", "owner", "system"].includes(role2) ? role2 : "agent";
@@ -946,6 +1043,117 @@ var ext = (name) => {
   return dot > 0 ? [name.slice(dot + 1), name.slice(0, dot)] : ["", name];
 };
 var initial = (name) => [...name.trim()][0] ?? "";
+var hue = (name, color) => barSeries(color)[0] ?? [...name].reduce((a, ch) => (a + (ch.codePointAt(0) ?? 0) % 12) % 12, 0);
+function counted(n) {
+  if (n < 1e3) return String(n);
+  return n < 1e4 ? `${Math.floor(n / 100) / 10}k` : `${Math.floor(n / 1e3)}k`;
+}
+var reactionName = (r) => [`${r.emoji} ${emojiName(r.emoji)}`.trim(), String(r.count), ...r.mine ? ["you reacted"] : []].join(", ");
+var shownReactions = (rs) => (rs ?? []).filter((r) => r.count > 0);
+function reacted(rs, emoji, on) {
+  const was = rs.find((r) => r.emoji === emoji);
+  if (!was) return on ? [...rs, { emoji, count: 1, mine: true }] : rs;
+  if (!!was.mine === on) return rs;
+  return rs.map((r) => r === was ? { ...r, count: r.count + (on ? 1 : -1), mine: on } : r).filter((r) => r.count > 0);
+}
+
+// src/core/keys.ts
+var apple = () => typeof navigator !== "undefined" && /Mac|iPhone|iPad/.test(navigator.platform);
+function pressed(key, e, mac) {
+  const mod = key.startsWith("mod+");
+  const k = mod ? key.slice(4) : key;
+  const held2 = mac ? e.metaKey : e.ctrlKey;
+  return e.key.toLowerCase() === k.toLowerCase() && held2 === mod && !e.altKey && (mac ? !e.ctrlKey : !e.metaKey);
+}
+
+// src/core/kind/tokens.ts
+var tokenRows = (b) => b.rows.filter((r) => r.type === "row");
+var subtitleText = (r) => {
+  if (r.subtitle == null) return "";
+  return typeof r.subtitle === "string" ? r.subtitle : value(r.subtitle.text);
+};
+var tokenMatch = (r, q) => {
+  const k = q.trim().toLowerCase();
+  return !k || [r.title ?? "", subtitleText(r)].some((t) => t.toLowerCase().includes(k));
+};
+var tokenListId = (screen2, id) => `tk-${screen2}-${id ?? "tokens"}`.replace(/[^\w-]/g, "-");
+var tokenShortcut = (n, mac) => n < 0 || n > 8 ? null : { keys: `${mac ? "Meta" : "Control"}+${n + 1}`, cap: `${mac ? "\u2318" : "Ctrl "}${n + 1}` };
+function tokenKey(k, o) {
+  const n = Array.from({ length: 9 }, (_, i) => i).find((i) => pressed(`mod+${i + 1}`, k, o.mac));
+  if (n != null) return n < o.shown ? { pick: n } : null;
+  if (k.key === "ArrowDown" || k.key === "ArrowUp") return { move: k.key === "ArrowDown" ? 1 : -1 };
+  if (k.key === "Enter") return o.open && o.at < o.shown ? { pick: o.at } : null;
+  if (k.key === "Escape") return o.open ? { shut: true } : null;
+  return k.key === "Backspace" && o.typed === "" && o.tokens > 0 ? { drop: true } : null;
+}
+
+// src/core/kind/face.ts
+var kook = { name: "kook", left: "(", right: ")", eye: "\xB0", mouth: "v" };
+var masks = [
+  kook,
+  { name: "owo", left: "|", right: "|", eye: "o", mouth: "w" },
+  { name: "zap", left: "<", right: ">", eye: "0", mouth: "_" },
+  { name: "tin", left: "/", right: "\\", eye: "o", mouth: "-" },
+  { name: "bit", left: "[", right: "]", eye: "o", mouth: "_" },
+  { name: "dj", left: "d", right: "b", eye: "\xB7", mouth: "_" },
+  { name: "moss", left: "{", right: "}", eye: "\u2022", mouth: "." },
+  { name: "cat", left: "=", right: "=", eye: "o", mouth: "." }
+];
+var faceStates = ["idle", "working", "done", "needs", "fail"];
+var fnv = (seed) => {
+  let h = 2166136261;
+  for (const b of new TextEncoder().encode(seed)) h = Math.imul(h ^ b, 16777619) >>> 0;
+  return h;
+};
+var mask = (name, seed) => masks.find((m) => m.name === name) ?? masks[fnv(seed) % masks.length] ?? kook;
+var faceName = (face2, seed) => mask(face2, seed).name;
+var faceState = (state) => state === "merged" ? "done" : faceStates.find((s) => s === state) ?? "idle";
+function faceFrames(face2, seed, state) {
+  const m = mask(face2, seed);
+  const at2 = (eye, mouth, left = m.left, right = m.right) => `${left}${eye}${mouth}${eye}${right}`;
+  switch (state) {
+    case "working":
+      return ["-", "\\", "|", "/", "-", "\\", "|", "/"].map((s, i) => at2(i < 4 ? m.eye : "\xB0", s));
+    case "done":
+      return [at2("^", m.mouth), at2("^", "v", "\\", "/"), at2("^", m.mouth), at2("^", "v", "\\", "/"), at2("^", m.mouth)];
+    case "needs":
+      return [at2("O", "o", "!"), at2("O", "o", m.left, "!"), at2("O", "o"), at2("O", "o", "!")];
+    case "fail":
+      return [at2("x", m.mouth), at2("x", ".")];
+    case "idle":
+      return [at2(m.eye, m.mouth), at2("-", m.mouth), at2(m.eye, m.mouth), at2("-", m.mouth), at2(m.eye, m.mouth), at2(".", m.mouth)];
+  }
+}
+
+// src/core/kind/keyrow.ts
+var keyrowKeys = [
+  ["esc", "esc"],
+  ["tab", "tab"],
+  ["ctrl", "ctrl"],
+  ["\u2190", "left"],
+  ["\u2191", "up"],
+  ["\u2193", "down"],
+  ["\u2192", "right"],
+  ["/", "/"],
+  ["|", "|"],
+  ["~", "~"],
+  ["-", "-"]
+];
+
+// src/core/kind/form.ts
+var formColumns = (b) => (b.columns ?? 0) > 1 ? b.columns ?? 0 : 0;
+
+// src/core/icon.ts
+var points2 = (p) => p.map((xy) => xy.join(",")).join(" ");
+function lineIcon(name) {
+  if (!name || !Object.prototype.hasOwnProperty.call(icons, name)) return null;
+  return (icons[name] ?? []).map((m) => {
+    if ("line" in m) return ["polyline", { points: points2(m.line) }];
+    if ("shape" in m) return ["polygon", { points: points2(m.shape) }];
+    if ("rect" in m) return ["rect", { x: String(m.rect.x), y: String(m.rect.y), width: String(m.rect.w), height: String(m.rect.h), rx: String(m.rect.r) }];
+    return ["circle", { cx: String(m.circle.x), cy: String(m.circle.y), r: String(m.circle.r) }];
+  });
+}
 
 // src/gen/shapes.ts
 var kinds = {
@@ -960,6 +1168,7 @@ var kinds = {
   "diagram": "Diagram",
   "diff": "Diff",
   "editor": "Editor",
+  "face": "Face",
   "form": "Form",
   "gauge": "Gauge",
   "glance": "Glance",
@@ -968,6 +1177,7 @@ var kinds = {
   "images": "Images",
   "import": "Import",
   "island": "Island",
+  "keyrow": "Keyrow",
   "lines": "Lines",
   "list": "List",
   "media": "Media",
@@ -992,6 +1202,7 @@ var kinds = {
   "text": "Text",
   "timeline": "Timeline",
   "toast": "Toast",
+  "tokens": "Tokens",
   "tool": "Tool",
   "web": "Web"
 };
@@ -1053,6 +1264,22 @@ var defs = {
           }
         ]
       },
+      "form": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "haptic": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Haptic"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "icon": {
         "type": [
           "string",
@@ -1101,6 +1328,27 @@ var defs = {
     },
     "required": [
       "label"
+    ],
+    "type": "object"
+  },
+  "Activity": {
+    "properties": {
+      "phrase": {
+        "type": "string"
+      },
+      "shimmer": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "since": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "phrase",
+      "since"
     ],
     "type": "object"
   },
@@ -1184,7 +1432,10 @@ var defs = {
             "plot",
             "glance",
             "gauge",
-            "terminal"
+            "terminal",
+            "face",
+            "keyrow",
+            "tokens"
           ]
         },
         "type": "string"
@@ -1213,6 +1464,40 @@ var defs = {
     "required": [
       "name",
       "tap"
+    ],
+    "type": "object"
+  },
+  "Autosave": {
+    "properties": {
+      "action": {
+        "type": "string"
+      },
+      "state": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/SaveState"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "version": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "wait": {
+        "minimum": 0,
+        "type": [
+          "integer",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "action"
     ],
     "type": "object"
   },
@@ -1299,6 +1584,50 @@ var defs = {
     "required": [
       "label",
       "value"
+    ],
+    "type": "object"
+  },
+  "BarSeries": {
+    "anyOf": [
+      {
+        "$ref": "#/$defs/SeriesColour"
+      },
+      {
+        "items": {
+          "$ref": "#/$defs/SeriesColour"
+        },
+        "type": "array"
+      }
+    ]
+  },
+  "BarToken": {
+    "properties": {
+      "avatar": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "color": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/SeriesColour"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "id": {
+        "type": "string"
+      },
+      "name": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "id",
+      "name"
     ],
     "type": "object"
   },
@@ -1890,6 +2219,45 @@ var defs = {
         "type": "object"
       },
       {
+        "$ref": "#/$defs/Face",
+        "properties": {
+          "type": {
+            "const": "face",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type"
+        ],
+        "type": "object"
+      },
+      {
+        "$ref": "#/$defs/Keyrow",
+        "properties": {
+          "type": {
+            "const": "keyrow",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type"
+        ],
+        "type": "object"
+      },
+      {
+        "$ref": "#/$defs/Tokens",
+        "properties": {
+          "type": {
+            "const": "tokens",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type"
+        ],
+        "type": "object"
+      },
+      {
         "$ref": "#/$defs/AppBlock"
       }
     ]
@@ -2022,6 +2390,18 @@ var defs = {
           }
         ]
       },
+      "form": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "hint": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
       "id": {
         "type": [
           "string",
@@ -2092,6 +2472,15 @@ var defs = {
   "Card": {
     "additionalProperties": true,
     "properties": {
+      "avatars": {
+        "items": {
+          "type": "string"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
       "badge": {
         "anyOf": [
           {
@@ -2100,6 +2489,15 @@ var defs = {
           {
             "type": "null"
           }
+        ]
+      },
+      "badges": {
+        "items": {
+          "$ref": "#/$defs/Chip"
+        },
+        "type": [
+          "array",
+          "null"
         ]
       },
       "blocks": {
@@ -2130,6 +2528,16 @@ var defs = {
         "type": [
           "boolean",
           "null"
+        ]
+      },
+      "dot": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Tone"
+          },
+          {
+            "type": "null"
+          }
         ]
       },
       "fold": {
@@ -2380,6 +2788,65 @@ var defs = {
     ],
     "type": "object"
   },
+  "Chip": {
+    "properties": {
+      "color": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "glyph": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "mono": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "popover": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Popover"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "tap": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Tap"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "text": {
+        "$ref": "#/$defs/Shown"
+      },
+      "tone": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Tone"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "required": [
+      "text"
+    ],
+    "type": "object"
+  },
   "Choice": {
     "additionalProperties": true,
     "properties": {
@@ -2455,6 +2922,16 @@ var defs = {
           }
         ]
       },
+      "settled": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Settled"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "show": {
         "anyOf": [
           {
@@ -2501,6 +2978,15 @@ var defs = {
   },
   "ChoiceOption": {
     "properties": {
+      "acts": {
+        "items": {
+          "$ref": "#/$defs/Act"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
       "confirm": {
         "anyOf": [
           {
@@ -2530,6 +3016,16 @@ var defs = {
           }
         ]
       },
+      "tone": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Tone"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "value": {
         "type": "string"
       },
@@ -2544,6 +3040,128 @@ var defs = {
     "required": [
       "value",
       "label"
+    ],
+    "type": "object"
+  },
+  "ColourField": {
+    "additionalProperties": true,
+    "properties": {
+      "badge": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Label"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "changed": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "checks": {
+        "items": {
+          "$ref": "#/$defs/Check"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "default": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/FieldDefault"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "divider": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "doc": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "enabled": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Expr"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "error": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "label": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "name": {
+        "type": "string"
+      },
+      "open": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "palette": {
+        "items": {
+          "$ref": "#/$defs/SeriesHue"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "show": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Expr"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "value": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/SeriesHue"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "was": {
+        "type": [
+          "string",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "name"
     ],
     "type": "object"
   },
@@ -2589,6 +3207,12 @@ var defs = {
           }
         ]
       },
+      "facet": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
       "hide": {
         "type": [
           "boolean",
@@ -2610,10 +3234,29 @@ var defs = {
           "null"
         ]
       },
+      "options": {
+        "items": {
+          "$ref": "#/$defs/PickOption"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
       "phone": {
         "anyOf": [
           {
             "$ref": "#/$defs/PhonePart"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "pin": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Align"
           },
           {
             "type": "null"
@@ -2668,6 +3311,24 @@ var defs = {
     ],
     "type": "object"
   },
+  "ColumnBand": {
+    "properties": {
+      "columns": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "label": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "label",
+      "columns"
+    ],
+    "type": "object"
+  },
   "ColumnKind": {
     "anyOf": [
       {
@@ -2679,7 +3340,8 @@ var defs = {
           "tone",
           "bar",
           "spark",
-          "check"
+          "check",
+          "pick"
         ],
         "type": "string"
       },
@@ -2703,6 +3365,26 @@ var defs = {
           "null"
         ]
       },
+      "add": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Act"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "caret": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/SeriesColour"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "chips": {
         "items": {
           "$ref": "#/$defs/ComposerChip"
@@ -2722,6 +3404,16 @@ var defs = {
         "type": [
           "string",
           "null"
+        ]
+      },
+      "look": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/ComposerLook"
+          },
+          {
+            "type": "null"
+          }
         ]
       },
       "placeholder": {
@@ -2786,6 +3478,12 @@ var defs = {
           "null"
         ]
       },
+      "icon": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
       "name": {
         "type": "string"
       }
@@ -2795,6 +3493,20 @@ var defs = {
       "all"
     ],
     "type": "object"
+  },
+  "ComposerLook": {
+    "anyOf": [
+      {
+        "enum": [
+          "box",
+          "pill"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
+      }
+    ]
   },
   "Confirm": {
     "properties": {
@@ -2840,6 +3552,139 @@ var defs = {
       }
     ]
   },
+  "DateField": {
+    "additionalProperties": true,
+    "properties": {
+      "badge": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Label"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "changed": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "checks": {
+        "items": {
+          "$ref": "#/$defs/Check"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "default": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/FieldDefault"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "divider": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "doc": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "enabled": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Expr"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "error": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "label": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "max": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "min": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "name": {
+        "type": "string"
+      },
+      "open": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "range": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "show": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Expr"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "today": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "value": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "was": {
+        "type": [
+          "string",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "name"
+    ],
+    "type": "object"
+  },
   "Diagram": {
     "additionalProperties": true,
     "properties": {
@@ -2852,10 +3697,29 @@ var defs = {
           "null"
         ]
       },
+      "edges": {
+        "items": {
+          "$ref": "#/$defs/DiagramEdge"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
       "id": {
         "type": [
           "string",
           "null"
+        ]
+      },
+      "layout": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/DiagramLayout"
+          },
+          {
+            "type": "null"
+          }
         ]
       },
       "nodes": {
@@ -2898,6 +3762,35 @@ var defs = {
       "source"
     ],
     "type": "object"
+  },
+  "DiagramEdge": {
+    "properties": {
+      "from": {
+        "type": "string"
+      },
+      "to": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "from",
+      "to"
+    ],
+    "type": "object"
+  },
+  "DiagramLayout": {
+    "anyOf": [
+      {
+        "enum": [
+          "states",
+          "layers"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
+      }
+    ]
   },
   "Diff": {
     "additionalProperties": true,
@@ -3334,6 +4227,74 @@ var defs = {
       }
     ]
   },
+  "Face": {
+    "additionalProperties": true,
+    "properties": {
+      "face": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/FaceName"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "id": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "name": {
+        "type": "string"
+      },
+      "show": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Expr"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "state": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/LaneState"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "required": [
+      "name"
+    ],
+    "type": "object"
+  },
+  "FaceName": {
+    "anyOf": [
+      {
+        "enum": [
+          "kook",
+          "owo",
+          "zap",
+          "tin",
+          "bit",
+          "dj",
+          "moss",
+          "cat"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
+      }
+    ]
+  },
   "Fallback": {
     "properties": {
       "subtitle": {
@@ -3481,7 +4442,56 @@ var defs = {
         "type": "object"
       },
       {
+        "$ref": "#/$defs/DateField",
+        "properties": {
+          "type": {
+            "const": "date",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type"
+        ],
+        "type": "object"
+      },
+      {
+        "$ref": "#/$defs/ColourField",
+        "properties": {
+          "type": {
+            "const": "colour",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type"
+        ],
+        "type": "object"
+      },
+      {
+        "$ref": "#/$defs/SignatureField",
+        "properties": {
+          "type": {
+            "const": "signature",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type"
+        ],
+        "type": "object"
+      },
+      {
         "$ref": "#/$defs/OtherField"
+      }
+    ]
+  },
+  "FieldDefault": {
+    "anyOf": [
+      {
+        "$ref": "#/$defs/FieldValue"
+      },
+      {
+        "$ref": "#/$defs/NamedDefault"
       }
     ]
   },
@@ -3512,9 +4522,25 @@ var defs = {
           "null"
         ]
       },
+      "avatars": {
+        "items": {
+          "$ref": "#/$defs/Person"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
       "coat": {
         "type": [
           "string",
+          "null"
+        ]
+      },
+      "count": {
+        "minimum": 0,
+        "type": [
+          "integer",
           "null"
         ]
       },
@@ -3531,6 +4557,14 @@ var defs = {
         ]
       },
       "issue": {
+        "minimum": 0,
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "limit": {
+        "maximum": 255,
         "minimum": 0,
         "type": [
           "integer",
@@ -3670,6 +4704,16 @@ var defs = {
           "null"
         ]
       },
+      "autosave": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Autosave"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "beside": {
         "anyOf": [
           {
@@ -3678,6 +4722,14 @@ var defs = {
           {
             "type": "null"
           }
+        ]
+      },
+      "columns": {
+        "maximum": 255,
+        "minimum": 0,
+        "type": [
+          "integer",
+          "null"
         ]
       },
       "fields": {
@@ -3689,6 +4741,12 @@ var defs = {
       "id": {
         "type": [
           "string",
+          "null"
+        ]
+      },
+      "inline": {
+        "type": [
+          "boolean",
           "null"
         ]
       },
@@ -4114,6 +5172,36 @@ var defs = {
     },
     "type": "object"
   },
+  "Haptic": {
+    "anyOf": [
+      {
+        "enum": [
+          "light",
+          "success",
+          "warning",
+          "heavy"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
+      }
+    ]
+  },
+  "HeaderLook": {
+    "anyOf": [
+      {
+        "enum": [
+          "bar",
+          "floating"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
+      }
+    ]
+  },
   "Heat": {
     "additionalProperties": true,
     "properties": {
@@ -4414,6 +5502,16 @@ var defs = {
         "type": [
           "string",
           "null"
+        ]
+      },
+      "badge": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Label"
+          },
+          {
+            "type": "null"
+          }
         ]
       },
       "caption": {
@@ -4895,8 +5993,73 @@ var defs = {
       }
     ]
   },
+  "Keyrow": {
+    "additionalProperties": true,
+    "properties": {
+      "action": {
+        "type": "string"
+      },
+      "id": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "show": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Expr"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "required": [
+      "action"
+    ],
+    "type": "object"
+  },
   "Label": {
     "properties": {
+      "glyph": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "hits": {
+        "items": {
+          "items": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "mono": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "popover": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Popover"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "text": {
         "$ref": "#/$defs/Shown"
       },
@@ -5012,8 +6175,48 @@ var defs = {
   },
   "LineItem": {
     "properties": {
+      "blocks": {
+        "items": {
+          "$ref": "#/$defs/Block"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
       "id": {
         "type": "string"
+      },
+      "kind": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/LineKind"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "menu": {
+        "items": {
+          "$ref": "#/$defs/Act"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "open": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "parent": {
+        "type": [
+          "string",
+          "null"
+        ]
       },
       "values": {
         "additionalProperties": true,
@@ -5025,6 +6228,20 @@ var defs = {
       "values"
     ],
     "type": "object"
+  },
+  "LineKind": {
+    "anyOf": [
+      {
+        "enum": [
+          "item",
+          "note"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
+      }
+    ]
   },
   "Lines": {
     "additionalProperties": true,
@@ -5039,6 +6256,16 @@ var defs = {
         "type": [
           "string",
           "null"
+        ]
+      },
+      "autosave": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Autosave"
+          },
+          {
+            "type": "null"
+          }
         ]
       },
       "balance": {
@@ -5066,6 +6293,15 @@ var defs = {
           "$ref": "#/$defs/Field"
         },
         "type": "array"
+      },
+      "detail": {
+        "items": {
+          "$ref": "#/$defs/Field"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
       },
       "empty": {
         "type": [
@@ -5180,6 +6416,12 @@ var defs = {
   "List": {
     "additionalProperties": true,
     "properties": {
+      "across": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
       "empty": {
         "type": [
           "string",
@@ -5538,6 +6780,22 @@ var defs = {
   "Message": {
     "additionalProperties": true,
     "properties": {
+      "activity": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Activity"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "arriving": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
       "avatar": {
         "type": [
           "string",
@@ -5551,6 +6809,16 @@ var defs = {
         "type": [
           "array",
           "null"
+        ]
+      },
+      "color": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/SeriesColour"
+          },
+          {
+            "type": "null"
+          }
         ]
       },
       "files": {
@@ -5568,8 +6836,42 @@ var defs = {
           "null"
         ]
       },
+      "look": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/MessageLook"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "menu": {
+        "items": {
+          "$ref": "#/$defs/Act"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
       "name": {
         "type": "string"
+      },
+      "react": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "reactions": {
+        "items": {
+          "$ref": "#/$defs/Reaction"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
       },
       "role": {
         "$ref": "#/$defs/Role"
@@ -5578,6 +6880,16 @@ var defs = {
         "anyOf": [
           {
             "$ref": "#/$defs/Expr"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "tap": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Tap"
           },
           {
             "type": "null"
@@ -5597,16 +6909,51 @@ var defs = {
     ],
     "type": "object"
   },
+  "MessageLook": {
+    "anyOf": [
+      {
+        "enum": [
+          "default",
+          "group"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
+      }
+    ]
+  },
   "Modal": {
     "additionalProperties": true,
     "properties": {
+      "actions": {
+        "items": {
+          "$ref": "#/$defs/Act"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
       "blocks": {
         "items": {
           "$ref": "#/$defs/Block"
         },
         "type": "array"
       },
+      "busy": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
       "cancel": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "close": {
         "type": [
           "string",
           "null"
@@ -5626,6 +6973,12 @@ var defs = {
           {
             "type": "null"
           }
+        ]
+      },
+      "drag": {
+        "type": [
+          "boolean",
+          "null"
         ]
       },
       "id": {
@@ -5650,10 +7003,26 @@ var defs = {
           "null"
         ]
       },
+      "meta": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
       "ok": {
         "type": [
           "string",
           "null"
+        ]
+      },
+      "phone": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/ModalPhone"
+          },
+          {
+            "type": "null"
+          }
         ]
       },
       "show": {
@@ -5666,8 +7035,48 @@ var defs = {
           }
         ]
       },
+      "size": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/ModalSize"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "status": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Label"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "tab": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/ModalTab"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "title": {
         "type": "string"
+      },
+      "unsaved": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Confirm"
+          },
+          {
+            "type": "null"
+          }
+        ]
       },
       "variant": {
         "anyOf": [
@@ -5686,13 +7095,105 @@ var defs = {
     ],
     "type": "object"
   },
+  "ModalEdge": {
+    "anyOf": [
+      {
+        "enum": [
+          "start",
+          "end"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
+      }
+    ]
+  },
+  "ModalPhone": {
+    "anyOf": [
+      {
+        "enum": [
+          "full",
+          "sheet"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
+      }
+    ]
+  },
+  "ModalSize": {
+    "properties": {
+      "at": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/ModalEdge"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "h": {
+        "minimum": 0,
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "tall": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "w": {
+        "minimum": 0,
+        "type": [
+          "integer",
+          "null"
+        ]
+      }
+    },
+    "type": "object"
+  },
+  "ModalTab": {
+    "properties": {
+      "flag": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "label": {
+        "type": "string"
+      },
+      "tone": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Tone"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "required": [
+      "label"
+    ],
+    "type": "object"
+  },
   "ModalVariant": {
     "anyOf": [
       {
         "enum": [
           "dialog",
           "alert",
-          "tool"
+          "tool",
+          "side",
+          "full"
         ],
         "type": "string"
       },
@@ -5821,6 +7322,23 @@ var defs = {
     ],
     "type": "object"
   },
+  "NamedDefault": {
+    "properties": {
+      "label": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "value": {
+        "$ref": "#/$defs/FieldValue"
+      }
+    },
+    "required": [
+      "value"
+    ],
+    "type": "object"
+  },
   "NamedTool": {
     "properties": {
       "icon": {
@@ -5886,6 +7404,16 @@ var defs = {
       },
       "label": {
         "type": "string"
+      },
+      "phone": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/NavPhone"
+          },
+          {
+            "type": "null"
+          }
+        ]
       },
       "pinned": {
         "type": [
@@ -6065,6 +7593,21 @@ var defs = {
     ],
     "type": "object"
   },
+  "NavPhone": {
+    "anyOf": [
+      {
+        "enum": [
+          "tabs",
+          "labelled",
+          "drawer"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
+      }
+    ]
+  },
   "NavVariant": {
     "anyOf": [
       {
@@ -6081,6 +7624,15 @@ var defs = {
   },
   "Node": {
     "properties": {
+      "chips": {
+        "items": {
+          "type": "string"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
       "coat": {
         "type": [
           "string",
@@ -6103,6 +7655,16 @@ var defs = {
         "type": [
           "string",
           "null"
+        ]
+      },
+      "look": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/NodeLook"
+          },
+          {
+            "type": "null"
+          }
         ]
       },
       "state": {
@@ -6133,6 +7695,20 @@ var defs = {
       }
     },
     "type": "object"
+  },
+  "NodeLook": {
+    "anyOf": [
+      {
+        "enum": [
+          "ghost",
+          "dim"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
+      }
+    ]
   },
   "Nodes": {
     "anyOf": [
@@ -6170,12 +7746,44 @@ var defs = {
   "OtherField": {
     "additionalProperties": true,
     "properties": {
+      "badge": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Label"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "changed": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
       "checks": {
         "items": {
           "$ref": "#/$defs/Check"
         },
         "type": [
           "array",
+          "null"
+        ]
+      },
+      "default": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/FieldDefault"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "divider": {
+        "type": [
+          "boolean",
           "null"
         ]
       },
@@ -6585,6 +8193,29 @@ var defs = {
     ],
     "type": "object"
   },
+  "Person": {
+    "properties": {
+      "arriving": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "image": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "name": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "name"
+    ],
+    "type": "object"
+  },
   "PhonePart": {
     "anyOf": [
       {
@@ -6601,6 +8232,21 @@ var defs = {
         "type": "string"
       }
     ]
+  },
+  "PickOption": {
+    "properties": {
+      "label": {
+        "type": "string"
+      },
+      "value": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "value",
+      "label"
+    ],
+    "type": "object"
   },
   "Picked": {
     "anyOf": [
@@ -6628,12 +8274,56 @@ var defs = {
           }
         ]
       },
+      "badge": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Label"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "changed": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
       "checks": {
         "items": {
           "$ref": "#/$defs/Check"
         },
         "type": [
           "array",
+          "null"
+        ]
+      },
+      "clear": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "create": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "default": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/FieldDefault"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "divider": {
+        "type": [
+          "boolean",
           "null"
         ]
       },
@@ -6665,6 +8355,12 @@ var defs = {
           "null"
         ]
       },
+      "multi": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
       "name": {
         "type": "string"
       },
@@ -6680,6 +8376,18 @@ var defs = {
         },
         "type": [
           "array",
+          "null"
+        ]
+      },
+      "query": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "search": {
+        "type": [
+          "boolean",
           "null"
         ]
       },
@@ -6701,6 +8409,15 @@ var defs = {
           {
             "type": "null"
           }
+        ]
+      },
+      "values": {
+        "items": {
+          "type": "string"
+        },
+        "type": [
+          "array",
+          "null"
         ]
       },
       "was": {
@@ -6905,6 +8622,26 @@ var defs = {
     ],
     "type": "object"
   },
+  "Popover": {
+    "properties": {
+      "items": {
+        "items": {
+          "$ref": "#/$defs/Label"
+        },
+        "type": "array"
+      },
+      "title": {
+        "type": [
+          "string",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "items"
+    ],
+    "type": "object"
+  },
   "Queued": {
     "properties": {
       "q": {
@@ -6918,6 +8655,28 @@ var defs = {
     "required": [
       "q",
       "text"
+    ],
+    "type": "object"
+  },
+  "Reaction": {
+    "properties": {
+      "count": {
+        "minimum": 0,
+        "type": "integer"
+      },
+      "emoji": {
+        "type": "string"
+      },
+      "mine": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "emoji",
+      "count"
     ],
     "type": "object"
   },
@@ -7110,6 +8869,15 @@ var defs = {
           }
         ]
       },
+      "badges": {
+        "items": {
+          "$ref": "#/$defs/Chip"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
       "bar": {
         "anyOf": [
           {
@@ -7130,7 +8898,22 @@ var defs = {
           }
         ]
       },
+      "buttons": {
+        "items": {
+          "$ref": "#/$defs/Act"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
       "changed": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "current": {
         "type": [
           "boolean",
           "null"
@@ -7166,6 +8949,12 @@ var defs = {
           "null"
         ]
       },
+      "key": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
       "lifted": {
         "type": [
           "boolean",
@@ -7175,6 +8964,24 @@ var defs = {
       "menu": {
         "items": {
           "$ref": "#/$defs/Act"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "meta": {
+        "items": {
+          "$ref": "#/$defs/Toned"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "peek": {
+        "items": {
+          "$ref": "#/$defs/Block"
         },
         "type": [
           "array",
@@ -7245,8 +9052,24 @@ var defs = {
           }
         ]
       },
+      "tick": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/RowTick"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "title": {
         "type": "string"
+      },
+      "unread": {
+        "type": [
+          "boolean",
+          "null"
+        ]
       },
       "value": {
         "anyOf": [
@@ -7277,11 +9100,18 @@ var defs = {
           "string",
           "null"
         ]
+      },
+      "tone": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/RowTone"
+          },
+          {
+            "type": "null"
+          }
+        ]
       }
     },
-    "required": [
-      "message"
-    ],
     "type": "object"
   },
   "RowStyle": {
@@ -7290,6 +9120,50 @@ var defs = {
         "enum": [
           "link",
           "destructive"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
+      }
+    ]
+  },
+  "RowTick": {
+    "properties": {
+      "action": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "checked": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "disabled": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "values": {
+        "additionalProperties": true,
+        "type": [
+          "object",
+          "null"
+        ]
+      }
+    },
+    "type": "object"
+  },
+  "RowTone": {
+    "anyOf": [
+      {
+        "enum": [
+          "bad",
+          "warn"
         ],
         "type": "string"
       },
@@ -7317,6 +9191,16 @@ var defs = {
         "type": [
           "string",
           "null"
+        ]
+      },
+      "settled": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Settled"
+          },
+          {
+            "type": "null"
+          }
         ]
       },
       "sha": {
@@ -7352,15 +9236,63 @@ var defs = {
     ],
     "type": "object"
   },
+  "SaveState": {
+    "anyOf": [
+      {
+        "enum": [
+          "saved",
+          "dirty",
+          "saving",
+          "conflict"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
+      }
+    ]
+  },
   "ScanField": {
     "additionalProperties": true,
     "properties": {
+      "badge": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Label"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "changed": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
       "checks": {
         "items": {
           "$ref": "#/$defs/Check"
         },
         "type": [
           "array",
+          "null"
+        ]
+      },
+      "default": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/FieldDefault"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "divider": {
+        "type": [
+          "boolean",
           "null"
         ]
       },
@@ -7629,6 +9561,18 @@ var defs = {
           "null"
         ]
       },
+      "aside": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "at": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
       "back": {
         "type": [
           "string",
@@ -7642,6 +9586,12 @@ var defs = {
           "null"
         ]
       },
+      "bar": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
       "blocks": {
         "items": {
           "$ref": "#/$defs/Block"
@@ -7649,6 +9599,26 @@ var defs = {
         "type": [
           "array",
           "null"
+        ]
+      },
+      "call": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/ScreenCall"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "chrome": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/ScreenChrome"
+          },
+          {
+            "type": "null"
+          }
         ]
       },
       "done": {
@@ -7661,10 +9631,30 @@ var defs = {
           }
         ]
       },
+      "figure": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Figure"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "focus": {
         "type": [
           "boolean",
           "null"
+        ]
+      },
+      "header": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/ScreenHeader"
+          },
+          {
+            "type": "null"
+          }
         ]
       },
       "id": {
@@ -7687,6 +9677,12 @@ var defs = {
           {
             "type": "null"
           }
+        ]
+      },
+      "mark": {
+        "type": [
+          "string",
+          "null"
         ]
       },
       "narrow": {
@@ -7715,10 +9711,30 @@ var defs = {
           "null"
         ]
       },
+      "pill": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/ScreenPill"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "refresh": {
         "type": [
           "boolean",
           "null"
+        ]
+      },
+      "search": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/ScreenSearch"
+          },
+          {
+            "type": "null"
+          }
         ]
       },
       "show": {
@@ -7753,6 +9769,16 @@ var defs = {
           "null"
         ]
       },
+      "status": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Label"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "stream": {
         "type": [
           "string",
@@ -7775,24 +9801,227 @@ var defs = {
           "null"
         ]
       },
+      "trail": {
+        "items": {
+          "type": "string"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
       "url": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "width": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/ScreenWidth"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "type": "object"
+  },
+  "ScreenCall": {
+    "properties": {
+      "avatar": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "end": {
+        "$ref": "#/$defs/Act"
+      },
+      "since": {
+        "minimum": 0,
+        "type": "integer"
+      },
+      "tap": {
+        "$ref": "#/$defs/Act"
+      },
+      "title": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "title",
+      "since",
+      "tap",
+      "end"
+    ],
+    "type": "object"
+  },
+  "ScreenChrome": {
+    "properties": {
+      "corner": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Act"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "search": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/SearchField"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "type": "object"
+  },
+  "ScreenHeader": {
+    "properties": {
+      "figures": {
+        "items": {
+          "$ref": "#/$defs/Figure"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "look": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/HeaderLook"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "type": "object"
+  },
+  "ScreenPill": {
+    "properties": {
+      "avatars": {
+        "items": {
+          "type": "string"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "open": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "title": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "title"
+    ],
+    "type": "object"
+  },
+  "ScreenSearch": {
+    "properties": {
+      "action": {
+        "type": "string"
+      },
+      "placeholder": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "results": {
+        "items": {
+          "$ref": "#/$defs/Block"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "value": {
         "type": [
           "string",
           "null"
         ]
       }
     },
+    "required": [
+      "action"
+    ],
     "type": "object"
+  },
+  "ScreenWidth": {
+    "anyOf": [
+      {
+        "enum": [
+          "narrow",
+          "medium",
+          "wide"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
+      }
+    ]
   },
   "SearchField": {
     "additionalProperties": true,
     "properties": {
+      "badge": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Label"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "changed": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
       "checks": {
         "items": {
           "$ref": "#/$defs/Check"
         },
         "type": [
           "array",
+          "null"
+        ]
+      },
+      "default": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/FieldDefault"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "divider": {
+        "type": [
+          "boolean",
           "null"
         ]
       },
@@ -7906,6 +10135,16 @@ var defs = {
           "null"
         ]
       },
+      "settled": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Settled"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "show": {
         "anyOf": [
           {
@@ -7933,12 +10172,44 @@ var defs = {
   "SecretField": {
     "additionalProperties": true,
     "properties": {
+      "badge": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Label"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "changed": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
       "checks": {
         "items": {
           "$ref": "#/$defs/Check"
         },
         "type": [
           "array",
+          "null"
+        ]
+      },
+      "default": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/FieldDefault"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "divider": {
+        "type": [
+          "boolean",
           "null"
         ]
       },
@@ -7985,6 +10256,12 @@ var defs = {
           "null"
         ]
       },
+      "reveal": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
       "set": {
         "type": [
           "boolean",
@@ -8022,16 +10299,57 @@ var defs = {
   "Section": {
     "additionalProperties": true,
     "properties": {
+      "bar": {
+        "items": {
+          "$ref": "#/$defs/Act"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
       "blocks": {
         "items": {
           "$ref": "#/$defs/Block"
         },
         "type": "array"
       },
+      "column": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/SectionColumn"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "columns": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "drawer": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
       "fold": {
         "anyOf": [
           {
             "$ref": "#/$defs/SectionFold"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "foot": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/SectionFoot"
           },
           {
             "type": "null"
@@ -8056,6 +10374,16 @@ var defs = {
           "null"
         ]
       },
+      "move": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Gesture"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "show": {
         "anyOf": [
           {
@@ -8067,9 +10395,23 @@ var defs = {
         ]
       },
       "side": {
-        "type": [
-          "boolean",
-          "null"
+        "anyOf": [
+          {
+            "$ref": "#/$defs/SectionSide"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "stretch": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Gesture"
+          },
+          {
+            "type": "null"
+          }
         ]
       }
     },
@@ -8077,6 +10419,53 @@ var defs = {
       "blocks"
     ],
     "type": "object"
+  },
+  "SectionColumn": {
+    "properties": {
+      "fill": {
+        "minimum": 0,
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "max": {
+        "minimum": 0,
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "min": {
+        "minimum": 0,
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "width": {
+        "minimum": 0,
+        "type": [
+          "integer",
+          "null"
+        ]
+      }
+    },
+    "type": "object"
+  },
+  "SectionEdge": {
+    "anyOf": [
+      {
+        "enum": [
+          "end",
+          "start"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
+      }
+    ]
   },
   "SectionFold": {
     "properties": {
@@ -8088,6 +10477,31 @@ var defs = {
       "open"
     ],
     "type": "object"
+  },
+  "SectionFoot": {
+    "properties": {
+      "profile": {
+        "$ref": "#/$defs/Act"
+      },
+      "quick": {
+        "$ref": "#/$defs/Act"
+      }
+    },
+    "required": [
+      "profile",
+      "quick"
+    ],
+    "type": "object"
+  },
+  "SectionSide": {
+    "anyOf": [
+      {
+        "type": "boolean"
+      },
+      {
+        "$ref": "#/$defs/SectionEdge"
+      }
+    ]
   },
   "Series": {
     "properties": {
@@ -8145,6 +10559,42 @@ var defs = {
     ],
     "type": "object"
   },
+  "SeriesColour": {
+    "anyOf": [
+      {
+        "maximum": 255,
+        "minimum": 0,
+        "type": "integer"
+      },
+      {
+        "$ref": "#/$defs/SeriesHue"
+      }
+    ]
+  },
+  "SeriesHue": {
+    "anyOf": [
+      {
+        "enum": [
+          "blue",
+          "teal",
+          "green",
+          "olive",
+          "amber",
+          "orange",
+          "red",
+          "rose",
+          "purple",
+          "indigo",
+          "brown",
+          "slate"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
+      }
+    ]
+  },
   "SeriesMark": {
     "anyOf": [
       {
@@ -8174,6 +10624,33 @@ var defs = {
     ],
     "type": "object"
   },
+  "Settled": {
+    "properties": {
+      "reopen": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "text": {
+        "type": "string"
+      },
+      "tone": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Tone"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "required": [
+      "text"
+    ],
+    "type": "object"
+  },
   "Shown": {
     "anyOf": [
       {
@@ -8189,6 +10666,125 @@ var defs = {
         "$ref": "#/$defs/Time"
       }
     ]
+  },
+  "SignatureField": {
+    "additionalProperties": true,
+    "properties": {
+      "badge": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Label"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "changed": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "checks": {
+        "items": {
+          "$ref": "#/$defs/Check"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "default": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/FieldDefault"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "divider": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "doc": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "enabled": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Expr"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "error": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "file": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/FileRef"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "label": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "name": {
+        "type": "string"
+      },
+      "open": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "show": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Expr"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "typed": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "was": {
+        "type": [
+          "string",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "name"
+    ],
+    "type": "object"
   },
   "Sky": {
     "anyOf": [
@@ -8209,12 +10805,44 @@ var defs = {
   "SliderField": {
     "additionalProperties": true,
     "properties": {
+      "badge": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Label"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "changed": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
       "checks": {
         "items": {
           "$ref": "#/$defs/Check"
         },
         "type": [
           "array",
+          "null"
+        ]
+      },
+      "default": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/FieldDefault"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "divider": {
+        "type": [
+          "boolean",
           "null"
         ]
       },
@@ -8570,6 +11198,12 @@ var defs = {
       "action": {
         "type": "string"
       },
+      "empty": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
       "label": {
         "type": "string"
       },
@@ -8596,6 +11230,15 @@ var defs = {
   "Table": {
     "additionalProperties": true,
     "properties": {
+      "bands": {
+        "items": {
+          "$ref": "#/$defs/ColumnBand"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
       "calc": {
         "additionalProperties": {
           "$ref": "#/$defs/Expr"
@@ -8642,6 +11285,15 @@ var defs = {
           "null"
         ]
       },
+      "hide": {
+        "items": {
+          "$ref": "#/$defs/TablePart"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
       "id": {
         "type": [
           "string",
@@ -8652,6 +11304,16 @@ var defs = {
         "anyOf": [
           {
             "$ref": "#/$defs/Page"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "phone": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/TablePhone"
           },
           {
             "type": "null"
@@ -8717,6 +11379,34 @@ var defs = {
     ],
     "type": "object"
   },
+  "TablePart": {
+    "anyOf": [
+      {
+        "enum": [
+          "count",
+          "columns"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
+      }
+    ]
+  },
+  "TablePhone": {
+    "anyOf": [
+      {
+        "enum": [
+          "cards",
+          "grid"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
+      }
+    ]
+  },
   "TableRow": {
     "properties": {
       "cells": {
@@ -8725,10 +11415,29 @@ var defs = {
         },
         "type": "object"
       },
+      "estimated": {
+        "items": {
+          "type": "string"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
       "fixed": {
         "type": [
           "boolean",
           "null"
+        ]
+      },
+      "fold": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/SectionFold"
+          },
+          {
+            "type": "null"
+          }
         ]
       },
       "group": {
@@ -8744,6 +11453,16 @@ var defs = {
         "anyOf": [
           {
             "$ref": "#/$defs/Tap"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "tone": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Tone"
           },
           {
             "type": "null"
@@ -9185,12 +11904,50 @@ var defs = {
   "TextField": {
     "additionalProperties": true,
     "properties": {
+      "badge": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Label"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "changed": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
       "checks": {
         "items": {
           "$ref": "#/$defs/Check"
         },
         "type": [
           "array",
+          "null"
+        ]
+      },
+      "currency": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "default": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/FieldDefault"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "divider": {
+        "type": [
+          "boolean",
           "null"
         ]
       },
@@ -9229,6 +11986,21 @@ var defs = {
       "label": {
         "type": [
           "string",
+          "null"
+        ]
+      },
+      "lines": {
+        "maximum": 255,
+        "minimum": 0,
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "max": {
+        "minimum": 0,
+        "type": [
+          "integer",
           "null"
         ]
       },
@@ -9296,12 +12068,44 @@ var defs = {
   "TickField": {
     "additionalProperties": true,
     "properties": {
+      "badge": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Label"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "changed": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
       "checks": {
         "items": {
           "$ref": "#/$defs/Check"
         },
         "type": [
           "array",
+          "null"
+        ]
+      },
+      "default": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/FieldDefault"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "divider": {
+        "type": [
+          "boolean",
           "null"
         ]
       },
@@ -9493,6 +12297,16 @@ var defs = {
           "null"
         ]
       },
+      "series": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/BarSeries"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "start": {
         "type": "string"
       },
@@ -9665,6 +12479,16 @@ var defs = {
           }
         ]
       },
+      "haptic": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Haptic"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "id": {
         "type": [
           "string",
@@ -9723,12 +12547,44 @@ var defs = {
           }
         ]
       },
+      "badge": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Label"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "changed": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
       "checks": {
         "items": {
           "$ref": "#/$defs/Check"
         },
         "type": [
           "array",
+          "null"
+        ]
+      },
+      "default": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/FieldDefault"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "divider": {
+        "type": [
+          "boolean",
           "null"
         ]
       },
@@ -9815,6 +12671,76 @@ var defs = {
       }
     ]
   },
+  "Tokens": {
+    "additionalProperties": true,
+    "properties": {
+      "action": {
+        "type": "string"
+      },
+      "empty": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "filter": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "id": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "label": {
+        "type": "string"
+      },
+      "placeholder": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "query": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "rows": {
+        "items": {
+          "$ref": "#/$defs/Block"
+        },
+        "type": "array"
+      },
+      "show": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Expr"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "tokens": {
+        "items": {
+          "$ref": "#/$defs/BarToken"
+        },
+        "type": "array"
+      }
+    },
+    "required": [
+      "label",
+      "action",
+      "tokens",
+      "rows"
+    ],
+    "type": "object"
+  },
   "Tone": {
     "anyOf": [
       {
@@ -9874,6 +12800,16 @@ var defs = {
       },
       "name": {
         "type": "string"
+      },
+      "settled": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Settled"
+          },
+          {
+            "type": "null"
+          }
+        ]
       },
       "show": {
         "anyOf": [
@@ -10012,7 +12948,23 @@ var defs = {
           "null"
         ]
       },
+      "badge": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Label"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "capture": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "changed": {
         "type": [
           "boolean",
           "null"
@@ -10024,6 +12976,22 @@ var defs = {
         },
         "type": [
           "array",
+          "null"
+        ]
+      },
+      "default": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/FieldDefault"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "divider": {
+        "type": [
+          "boolean",
           "null"
         ]
       },
@@ -10225,7 +13193,7 @@ var sorted = (o) => Object.keys(o).sort();
 var linkable = (url2) => {
   const head = url2.replace(/[\u0000-\u0020\u007f-\u009f]/g, "").split(/[/?#]/, 1)[0] ?? "";
   const at2 = head.indexOf(":");
-  return at2 < 0 || ["http", "https", "mailto"].includes(head.slice(0, at2).toLowerCase());
+  return at2 < 0 || ["http", "https", "mailto", "tel", "sms"].includes(head.slice(0, at2).toLowerCase());
 };
 var typed = (t, v) => t === "null" ? v === null : t === "array" ? Array.isArray(v) : t === "object" ? isObj(v) : t === "integer" ? Number.isInteger(v) : typeof v === t;
 function fits2(s, v) {
@@ -10257,7 +13225,7 @@ function props(s, v) {
 }
 function shallow(o) {
   const top = { ...o };
-  for (const k of LISTS) if (k in top) top[k] = [];
+  for (const k of LISTS) if (k in top && !(k === "buttons" && top["type"] === "row")) top[k] = [];
   if (Array.isArray(top["rounds"])) top["rounds"] = top["rounds"].map((r) => isObj(r) && "blocks" in r ? { ...r, blocks: [] } : r);
   return top;
 }
@@ -10273,10 +13241,31 @@ function sentOnce(top) {
   return v;
 }
 function placed(o) {
-  const lists = LISTS.filter((k) => (o["type"] !== "table" && o["type"] !== "terminal" || k !== "rows") && k in o).map((k) => [k, o[k]]);
+  const lists = LISTS.filter((k) => (o["type"] !== "table" && o["type"] !== "terminal" || k !== "rows") && (o["type"] !== "row" || k !== "buttons") && k in o).map((k) => [k, o[k]]);
   const rounds = Array.isArray(o["rounds"]) ? o["rounds"] : [];
   rounds.forEach((r, i) => isObj(r) && "blocks" in r && lists.push([`rounds/${i}/blocks`, r["blocks"]]));
   return lists.flatMap(([at2, l]) => Array.isArray(l) ? l.map((v, i) => [`${at2}/${i}`, v]) : []);
+}
+var hit = (v) => Array.isArray(v) ? v.some(hit) : isObj(v) && !("type" in v) && ("hits" in v && "text" in v || Object.values(v).some(hit));
+function unrow(s) {
+  if (Array.isArray(s["meta"]) && s["meta"].length > 2) return "more than two `meta` lines";
+  if (Array.isArray(s["buttons"]) && s["buttons"].length > 3) return "more than three `buttons`";
+  if (s["button"] != null && s["buttons"] != null) return "both `button` and `buttons`";
+  return unhit(s);
+}
+function unhit(s) {
+  const l = s["subtitle"];
+  if (!isObj(l) || !Array.isArray(l["hits"])) return void 0;
+  const text5 = l["text"];
+  if (typeof text5 !== "string") return "hits on a subtitle whose text is not a plain string";
+  const n = Array.from(text5).length;
+  for (const r of l["hits"]) {
+    const [from, to] = Array.isArray(r) ? r : [];
+    if (typeof from !== "number" || typeof to !== "number") continue;
+    if (from >= to) return `a hit [${from}, ${to}) that is empty or reversed`;
+    if (to > n) return `a hit [${from}, ${to}) past the subtitle's ${n} characters`;
+  }
+  return void 0;
 }
 function unplaced(s) {
   const steps2 = Array.isArray(s["steps"]) ? s["steps"] : [];
@@ -10320,10 +13309,10 @@ var Walk = class {
       const top = shallow(v);
       this.sends(sentOnce(top), at2, inner);
       this.core(kind, v, top);
-      const own2 = kind === "screen" && v["focus"] !== true;
+      const own2 = kind === "screen" && v["focus"] !== true || kind === "modal" || kind === "sheet";
       for (const [p, c] of placed(v)) {
         if (isObj(c) && c["type"] === "section" && c["side"] === true && !(own2 && p.startsWith("blocks/")))
-          this.out.push({ fault: "shape", kind: "section", why: "side is set on a section that is not a non-focus screen's own block" });
+          this.out.push({ fault: "shape", kind: "section", why: "side is set on a section that is not a non-focus screen's or a modal's own block" });
         this.block(c, `${at2}/${p}`, inner);
       }
     } else if (!this.app.includes(kind)) this.out.push({ fault: "unknown", kind });
@@ -10331,6 +13320,7 @@ var Walk = class {
   sends(v, at2, scope) {
     if (Array.isArray(v)) return v.forEach((x, i) => (isObj(x) || Array.isArray(x)) && this.sends(x, `${at2}/${i}`, scope));
     if (!isObj(v)) return;
+    if ("values" in v && "menu" in v && "id" in v) scope = `${scope}/${JSON.stringify(v["id"])}`;
     for (const k of LINKS) {
       const url2 = str2(v[k]);
       if (url2 !== void 0 && !linkable(url2)) this.out.push({ fault: "link", at: at2, url: url2 });
@@ -10342,7 +13332,8 @@ var Walk = class {
       this.acts.set(key, at2);
       if (first !== void 0) this.out.push({ fault: "act-twice", block: scope, action, at: [first, at2] });
     }
-    for (const k of sorted(v)) if (k !== "fallback" && (isObj(v[k]) || Array.isArray(v[k]))) this.sends(v[k], `${at2}/${k}`, scope);
+    const value2 = str2(v["value"]);
+    for (const k of sorted(v)) if (k !== "fallback" && (isObj(v[k]) || Array.isArray(v[k]))) this.sends(v[k], `${at2}/${k}`, k === "acts" && value2 !== void 0 ? `${scope}/${value2}` : scope);
   }
   core(kind, o, top) {
     const def = defs[kinds[kind] ?? ""];
@@ -10351,12 +13342,13 @@ var Walk = class {
     } else {
       const known = props(def, top);
       for (const field of sorted(top)) if (!(field in known) && field !== "type" && field !== "fallback") this.out.push({ fault: "extra", kind, field });
-      const why = kind === "steps" ? unplaced(top) : void 0;
+      const why = kind === "steps" ? unplaced(top) : kind === "row" ? unrow(top) : void 0;
       if (why !== void 0) this.out.push({ fault: "shape", kind, why });
+      if (Object.entries(o).some(([f, v]) => (kind !== "row" || f !== "subtitle") && hit(v))) this.out.push({ fault: "shape", kind, why: "hits on a label that is not a row's subtitle" });
     }
     const fields = kind === "form" || kind === "config" ? Array.isArray(o["fields"]) ? o["fields"] : [] : [];
-    const names2 = kind === "chips" || kind === "choice" ? [o["name"]] : fields.map((f) => isObj(f) ? f["name"] : void 0);
-    for (const n of names2) if (typeof n === "string") this.keys.push(n);
+    const names3 = kind === "chips" || kind === "choice" ? [o["name"]] : fields.map((f) => isObj(f) ? f["name"] : void 0);
+    for (const n of names3) if (typeof n === "string") this.keys.push(n);
     const id = str2(o["id"]);
     if ((kind === "list" || kind === "table") && id !== void 0) this.rows.add(id);
     for (const f of fields) if (isObj(f) && f["type"] === "search" && typeof f["name"] === "string" && typeof f["filters"] === "string") this.aims.push([f["name"], f["filters"]]);
@@ -10418,7 +13410,7 @@ function sideSheet(b, only, extra = [], word = "More") {
     const tap = go === null ? {} : { tap: { action: "side", values: { at: to.push(go) - 1 } }, accessory: "chevron" };
     return { type: "row", id: rid, title, ...badge ? { badge: { text: sideCount(badge)[0], tone: badge.tone === "bad" ? "bad" : null } } : {}, ...tap };
   };
-  const named4 = (l) => l.icon && !sideIcon(l)[1] ? `${l.icon}  ${l.label}` : l.label;
+  const named4 = (l) => l.icon && !sideIcon(l)[1] && !lineIcon(l.icon) ? `${l.icon}  ${l.label}` : l.label;
   const list3 = (k, ls) => ls.length ? [{ type: "list", id: `${id}-${k}`, rows: ls.map((l) => row2(named4(l), l.href && linkable(l.href) ? l.href : null, l.current, l.badge)) }] : [];
   if (only) return { sheet: { id: `${id}-sheet`, title: only.label, blocks: list3("only", only.children ?? []) }, to, here };
   const { tabs } = sideTabs(b, extra.length > 0);
@@ -10513,6 +13505,11 @@ function gaugeFallback(g) {
 // src/core/kind/table.ts
 var MON = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ");
 var THAI = "\u0E21.\u0E04. \u0E01.\u0E1E. \u0E21\u0E35.\u0E04. \u0E40\u0E21.\u0E22. \u0E1E.\u0E04. \u0E21\u0E34.\u0E22. \u0E01.\u0E04. \u0E2A.\u0E04. \u0E01.\u0E22. \u0E15.\u0E04. \u0E1E.\u0E22. \u0E18.\u0E04.".split(" ");
+function dated(v, be, thai) {
+  const d = /^(\d+)-(\d+)-(\d+)$/.exec(v);
+  const month = d && (be && thai ? THAI : MON)[Number(d[2]) - 1];
+  return d && month ? `${Number(d[3])} ${month} ${Number(d[1]) + (be ? 543 : 0)}` : v;
+}
 function worked(b, r) {
   if (!b.calc || r.group) return r;
   const cells = { ...r.cells };
@@ -10530,7 +13527,7 @@ function worked(b, r) {
 // src/core/built.ts
 var checked = /* @__PURE__ */ Symbol("built");
 var KINDS3 = Object.keys(hooks);
-var LISTS2 = ["blocks", "rows", "buttons"];
+var LISTS2 = ["blocks", "rows", "buttons", "peek"];
 var DRAWN = ["row", "text", "island"];
 var NAMED = ["title", "label", "header", "question", "name", "file", "command", "source", "src"];
 var isObj2 = (v) => typeof v === "object" && v !== null && !Array.isArray(v);
@@ -10565,7 +13562,7 @@ var each = (l) => Array.isArray(l) ? l.map(copy) : l;
 function fill(o) {
   const kind = typeof o["type"] === "string" ? o["type"] : "";
   if (KINDS3.includes(kind) && !DRAWN.includes(kind) && o["fallback"] === void 0) o["fallback"] = plain2(o, kind);
-  for (const k of LISTS2) if (k in o) o[k] = each(o[k]);
+  for (const k of LISTS2) if (k in o && !(k === "buttons" && kind === "row")) o[k] = each(o[k]);
   if (Array.isArray(o["rounds"])) o["rounds"] = o["rounds"].map((r) => isObj2(r) && "blocks" in r ? { ...r, blocks: each(r["blocks"]) } : r);
   return o;
 }
@@ -10589,6 +13586,25 @@ function share(prev, next) {
   }
   return same ? prev : next;
 }
+
+// src/core/haptic.ts
+var PATTERNS2 = /* @__PURE__ */ new Map([
+  ["light", [10]],
+  ["success", [10, 60, 10]],
+  ["warning", [30, 60, 30]],
+  ["heavy", [40]]
+]);
+function haptic(h) {
+  const p = typeof h === "string" ? PATTERNS2.get(h) : void 0;
+  if (p && typeof navigator !== "undefined" && typeof navigator.vibrate === "function") navigator.vibrate(p);
+}
+
+// src/core/settled.ts
+var settledGlyph = (tone) => {
+  if (tone === "bad" || tone === "fail") return "\u2715";
+  if (tone === "warn" || tone === "needs") return "!";
+  return "\u2713";
+};
 
 // src/core/nonce.ts
 var nonce = () => Array.from(crypto.getRandomValues(new Uint8Array(16)), (n) => n.toString(16).padStart(2, "0")).join("");
@@ -10645,7 +13661,8 @@ function seeks(screen2, state) {
   const aims = [];
   each2(screen2, (b) => {
     if ((b["type"] === "list" || b["type"] === "table") && typeof b["id"] === "string" && Array.isArray(b["rows"])) rows[b["id"]] = b["rows"];
-    const fields = b["type"] === "form" || b["type"] === "config" ? b["fields"] : [];
+    const chrome = b["type"] === "screen" && rec2(b["chrome"]) && rec2(b["chrome"]["search"]) ? [{ ...b["chrome"]["search"], type: "search" }] : [];
+    const fields = b["type"] === "form" || b["type"] === "config" ? b["fields"] : chrome;
     for (const x of Array.isArray(fields) ? fields : []) if (rec2(x) && x["type"] === "search" && typeof x["name"] === "string" && typeof x["filters"] === "string") aims.push([x["name"], x["filters"]]);
   });
   const out = {};
@@ -10666,6 +13683,39 @@ var segments = (x) => {
   const all = once([...x.options ?? [], x.value]);
   return all.length <= SEGMENTS ? all : null;
 };
+var searched = (x) => !!(x.search || x.multi || x.create || x.query);
+function shortlist(x, q, picked2) {
+  const all = choices(x);
+  const words = q.toLowerCase().split(/\s+/).filter(Boolean);
+  const typed2 = q.trim();
+  const known = [...all, ...picked2].some((o) => o.toLowerCase() === typed2.toLowerCase());
+  const hits2 = all.filter((o) => words.every((w) => o.toLowerCase().includes(w)) && !(x.multi && picked2.includes(o)));
+  return { hits: hits2, add: x.create && typed2 && !known ? typed2 : null };
+}
+
+// src/core/field/currency.ts
+function grouped2(text5) {
+  const minus = text5.trimStart().startsWith("-") ? "-" : "";
+  const kept2 = text5.replace(/[^\d.]/g, "");
+  const at2 = kept2.indexOf(".");
+  const whole = (at2 < 0 ? kept2 : kept2.slice(0, at2)).replace(/^0+/, "") || (/^[0.]/.test(kept2) ? "0" : "");
+  const part = at2 < 0 ? "" : `.${kept2.slice(at2 + 1).replace(/\./g, "")}`;
+  return minus + whole.replace(/\B(?=(\d{3})+(?!\d))/g, ",") + part;
+}
+function ungrouped(shown2) {
+  const raw = shown2.replace(/,/g, "").trim();
+  const n = Number(raw);
+  return raw && raw !== "-" && raw !== "." && Number.isFinite(n) ? n : null;
+}
+var kept = (typed2, at2) => typed2.slice(0, at2).replace(/[^\d.]/g, "").length;
+function caret(shown2, count) {
+  let seen = 0;
+  for (let i = 0; i < shown2.length; i++) {
+    if (seen === count) return i;
+    if (/[\d.]/.test(shown2.charAt(i))) seen++;
+  }
+  return shown2.length;
+}
 
 // src/core/field/slider.ts
 var reads = (x, n) => {
@@ -10676,6 +13726,20 @@ var along = (x, n) => x.max > x.min ? Math.min(1, Math.max(0, (n - x.min) / (x.m
 
 // src/core/field/tick.ts
 var tickHeld = (x, v) => !!x.error && v !== false && String(v ?? "") === String(x.value ?? "");
+
+// src/core/field/date.ts
+var dayStart = (x, locale) => x.value ?? (x.today === true ? locale.today ?? "" : "");
+var dayShown = (day, locale) => dated(day, locale.era === "be", locale.lang === "th");
+
+// src/core/field/colour.ts
+var swatches = (x) => {
+  const out = [];
+  for (const n of x.palette ?? seriesNames) {
+    const k = seriesNames.indexOf(n);
+    if (k >= 0) out.push([k, n]);
+  }
+  return out;
+};
 
 // src/core/field/files.ts
 var OWN = {
@@ -10712,11 +13776,11 @@ function status(x, r, w) {
 var held = (x) => (x.files ?? []).map((f) => ({ name: f.name ?? f.id, size: 0, mime: "", state: "done", part: 1, id: f.id, src: f.src ?? void 0 }));
 var ids = (rows) => rows.flatMap((r) => r.state === "done" && r.id != null ? [r.id] : []);
 var waits = (rows) => ({ up: rows.filter((r) => r.state === "uploading").length, failed: rows.filter((r) => r.state === "failed").length });
-function picked(x, rows, files, names2) {
+function picked(x, rows, files, names3) {
   const keep = x.many ? rows.filter((r) => r.state !== "refused") : [];
   for (const r of x.many ? [] : rows) r.stop?.abort();
   const fresh = (x.many ? files : files.slice(0, 1)).map((blob, i) => {
-    const name = names2[i] ?? "", why = refused(x, name, blob.type, blob.size);
+    const name = names3[i] ?? "", why = refused(x, name, blob.type, blob.size);
     return { name, size: blob.size, mime: blob.type, state: why ? "refused" : "uploading", part: 0, why, blob: why ? void 0 : blob };
   });
   return { rows: [...keep, ...fresh], send: fresh.filter((r) => r.state === "uploading") };
@@ -10732,9 +13796,10 @@ function send(r, file, about, again) {
   );
 }
 var scanner = () => import(new URL("./scan.js", import.meta.url).href);
+var slug = (label, or2) => label.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-|-$/g, "") || or2;
 var scanHeld = (x) => x.file ? held({ name: x.name, files: [x.file] }) : [];
 var scanned = (x, pdf, pages2, first) => {
-  const name = `${(x.label ?? x.name).toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-|-$/g, "") || "scan"}.pdf`;
+  const name = `${slug(x.label ?? x.name, "scan")}.pdf`;
   return { name, size: pdf.size, mime: "application/pdf", state: "uploading", part: 0, blob: pdf, pages: pages2, src: first };
 };
 function scanLine(r, w) {
@@ -10742,16 +13807,80 @@ function scanLine(r, w) {
   return [head, r.pages ? fill2(w(r.pages > 1 ? "scannedN" : "scanned1"), { n: r.pages, kb: Math.max(1, Math.round(r.size / 1024)) }) : ""].filter(Boolean).join(" \xB7 ");
 }
 var scanHint = (x, w, on) => on ? fill2(w("scanHint"), { max: x.max ?? 20 }) : w("scanOff");
+
+// src/core/field/changed.ts
+function defaultValue(d) {
+  return typeof d === "object" && d !== null && "value" in d ? d.value : d;
+}
+function defaultLabel(d) {
+  return typeof d === "object" && d !== null && "label" in d && typeof d.label === "string" && d.label.length > 0 ? d.label : null;
+}
+function initialValue(x) {
+  if (x.type === "toggle") return x.value === true;
+  if (x.type === "slider") return x.value ?? x.min;
+  if (x.type === "tick") return x.on === true ? x.value ?? "" : false;
+  if (x.type === "text" || x.type === "picker" || x.type === "secret" || x.type === "search" || x.type === "date" || x.type === "colour") return x.value ?? null;
+  return null;
+}
+function asText(now2) {
+  if (typeof now2 === "string") return now2;
+  if (typeof now2 === "number" || typeof now2 === "boolean") return String(now2);
+  return "";
+}
+function matchesDefault(now2, want, currency) {
+  if (typeof want === "boolean") return now2 === true === want;
+  if (typeof want === "number") {
+    let got = null;
+    if (typeof now2 === "number") got = now2;
+    else if (typeof now2 === "string") {
+      if (currency) got = ungrouped(now2);
+      else {
+        const t = now2.trim();
+        got = t.length > 0 ? Number(t) : null;
+      }
+    }
+    return got != null && Number.isFinite(got) && got === want;
+  }
+  return asText(now2) === want;
+}
+function isSlider(x) {
+  return x.type === "slider" && "min" in x && typeof x.min === "number" && "max" in x && typeof x.max === "number";
+}
+function currencyOf(x) {
+  return x.type === "text" && "currency" in x && typeof x.currency === "string" ? x.currency : null;
+}
+function isChanged(x, current) {
+  if (x.changed === true) return true;
+  if (x.changed === false) return false;
+  if (x.default == null) return false;
+  const now2 = current !== void 0 && current !== null ? current : initialValue(x);
+  return !matchesDefault(now2, defaultValue(x.default), currencyOf(x) != null);
+}
+function defaultNote(x, current, word) {
+  if (!isChanged(x, current) || x.default == null) return null;
+  const label = defaultLabel(x.default);
+  if (label != null) return label;
+  const v = defaultValue(x.default);
+  const code = currencyOf(x);
+  let shown2;
+  if (isSlider(x) && typeof v === "number") shown2 = reads(x, v);
+  else if (code != null && typeof v === "number") shown2 = `${code} ${grouped2(String(v))}`;
+  else if (typeof v === "boolean") shown2 = v ? "on" : "off";
+  else shown2 = String(v);
+  return `${word("default")} ${shown2}`;
+}
 export {
   accepts,
   actionOf,
   actions,
   along,
+  apple,
   apply,
   boxplot,
   built,
   button,
   card,
+  caret,
   cases,
   chart,
   check,
@@ -10762,8 +13891,12 @@ export {
   columns,
   composer,
   config,
+  counted,
   css,
   curves,
+  dayShown,
+  dayStart,
+  defaultNote,
   defaultPair,
   defaultStyle,
   diagram,
@@ -10774,31 +13907,51 @@ export {
   diffNumbers,
   drawn,
   editor,
+  emojiFound,
+  emojiGroups,
+  emojiName,
   evaluate,
   expect,
   expr,
   ext,
+  face,
+  faceFrames,
+  faceName,
+  faceState,
+  faceStates,
   figured,
   fill2 as fill,
+  find,
   finishes,
   form,
+  formColumns,
   gate,
   gated,
   gauge,
   glance,
   glyph,
+  grouped2 as grouped,
+  haptic,
   heat,
   held,
   hero,
   hint,
+  hitRuns,
   hits,
   hooks,
   hosts,
+  hue,
+  icons,
   ids,
   images,
   import_,
   initial,
+  isChanged,
   island,
+  kept,
+  keyrow,
+  keyrowKeys,
+  lineIcon,
   lines,
   linkable,
   list2 as list,
@@ -10810,12 +13963,17 @@ export {
   named2 as named,
   names,
   nav,
+  navDrawer,
   nonce,
   pages,
   pick,
   picked,
   plot,
+  pressed,
   prose,
+  quickEmoji,
+  reacted,
+  reactionName,
   reads,
   refused,
   role,
@@ -10832,13 +13990,21 @@ export {
   scanner,
   scene,
   screen,
+  searched,
   secret,
   section,
   seeks,
   segments,
   send,
+  seriesDark,
+  seriesLight,
+  seriesNames,
+  settledGlyph,
   share,
   sheet,
+  shortlist,
+  shownReactions,
+  sideColumn,
   sideCount,
   sideIcon,
   sideSheet,
@@ -10849,6 +14015,7 @@ export {
   stat,
   status,
   steps,
+  swatches,
   table,
   termColours,
   terminal,
@@ -10857,10 +14024,17 @@ export {
   tiles,
   timeline,
   toast,
+  tokenKey,
+  tokenListId,
+  tokenMatch,
+  tokenRows,
+  tokenShortcut,
+  tokens,
   toneGlyph,
   tool,
   tree,
   typing,
+  ungrouped,
   value,
   view,
   waits,

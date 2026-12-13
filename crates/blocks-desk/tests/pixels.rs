@@ -223,3 +223,171 @@ fn an_svg_icon_source_falls_back_to_the_glyph() {
     let svg = side_px(sidebar(Some(&format!("data:image/svg+xml;base64,{FIXTURE_PNG}")), "✉"));
     assert_eq!(svg, side_px(sidebar(None, "✉")));
 }
+
+fn clean_dark(surface: &str, opaque: bool) -> (Look, [u8; 3], [u8; 3]) {
+    let path = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../site/looks.json");
+    let file: serde_json::Value = serde_json::from_str(&std::fs::read_to_string(path).unwrap()).unwrap();
+    let mut style = file["clean"]["style"].clone();
+    style["surface"] = json!(surface);
+    let hex = |k: &str| {
+        let h = file["clean"]["schemes"]["dark"]["tokens"][k]
+            .as_str()
+            .unwrap()
+            .to_owned();
+        [1, 3, 5].map(|i| u8::from_str_radix(&h[i..i + 2], 16).unwrap())
+    };
+    let look = Look {
+        schemes: serde_json::from_value(file["clean"]["schemes"].clone()).unwrap(),
+        mode: Some(Mode::Dark),
+        style: Some(serde_json::from_value(style).unwrap()),
+        still: true,
+        opaque,
+        ..Look::default()
+    };
+    (look, hex("--card"), hex("--fg"))
+}
+
+fn grounds(look: Look, width: u16) -> Vec<[u8; 3]> {
+    let path = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../fixtures/screens/glass.json");
+    let screen: Block = serde_json::from_str(&std::fs::read_to_string(path).unwrap()).unwrap();
+    let s = shot(Desk::new(screen).kit(Kit::new(look)).size(width, 4000));
+    let (w, _, px) = decode(&s.png);
+    ["ask-pill", "appearance-sheet"]
+        .iter()
+        .map(|id| {
+            let [x, y, _, h] = find(&s.tree, id).rect.unwrap();
+            let [r, g, b, _] = px[usize::from_f64(y + h / 2.0) * w + usize::from_f64(x + 4.0)];
+            [r, g, b]
+        })
+        .collect()
+}
+
+fn contrast(a: [u8; 3], b: [u8; 3]) -> f64 {
+    let lum = |c: [u8; 3]| {
+        let l = c.map(|v| {
+            let v = f64::from(v) / 255.0;
+            if v <= 0.039_28 {
+                v / 12.92
+            } else {
+                ((v + 0.055) / 1.055).powf(2.4)
+            }
+        });
+        0.2126 * l[0] + 0.7152 * l[1] + 0.0722 * l[2]
+    };
+    let (x, y) = (lum(a), lum(b));
+    (x.max(y) + 0.05) / (x.min(y) + 0.05)
+}
+
+#[test]
+fn clean_darks_pill_and_sheet_wear_the_translucent_glass_at_390_and_1440_and_go_opaque_with_reduced_transparency() {
+    for width in [390, 1440] {
+        let (look, card, fg) = clean_dark("glass", false);
+        for got in grounds(look, width) {
+            assert_ne!(got, card, "{width}: glass draws the opaque card");
+            assert!(contrast(got, fg) >= 4.5, "{width}: {got:?}");
+        }
+        for (surface, opaque) in [("glass", true), ("solid", false)] {
+            let (look, card, _) = clean_dark(surface, opaque);
+            let got = grounds(look, width);
+            assert_eq!(got[0], card, "{width} {surface} opaque={opaque}: the pill");
+            if opaque {
+                assert_eq!(got[1], card, "{width}: the sheet with reduced transparency");
+            }
+        }
+    }
+}
+
+fn fixture(name: &str) -> serde_json::Value {
+    let path = Path::new(env!("CARGO_MANIFEST_DIR")).join(format!("../../fixtures/blocks/{name}.json"));
+    serde_json::from_str(&std::fs::read_to_string(path).unwrap()).unwrap()
+}
+
+fn sized(v: &serde_json::Value, w: u16) -> Shot {
+    shot(Desk::new(serde_json::from_value(v.clone()).unwrap()).size(w, 844))
+}
+
+#[test]
+fn a_bar_false_screen_starts_with_its_first_block_and_keeps_its_title_as_its_name_at_390_and_1440() {
+    let bare = fixture("screen-bare");
+    let mut barred = bare.clone();
+    barred.as_object_mut().unwrap().remove("bar");
+    for w in [390, 1440] {
+        let (off, on) = (sized(&bare, w), sized(&barred, w));
+        assert_eq!(off.tree.name, "Home");
+        let [_, y_off, _, _] = find(&off.tree, "chats").rect.unwrap();
+        let [_, y_on, _, _] = find(&on.tree, "chats").rect.unwrap();
+        assert!(
+            y_off + 10.0 < y_on,
+            "at {w} the list starts at {y_off} without the bar, {y_on} under it"
+        );
+    }
+}
+
+#[test]
+fn a_medium_width_screen_centres_its_blocks_in_880_at_1440_and_fills_390_and_its_nav_keeps_its_width() {
+    let capped = fixture("screen-column");
+    let mut plain = capped.clone();
+    plain.as_object_mut().unwrap().remove("width");
+    for w in [390, 1440] {
+        let (c, p) = (sized(&capped, w), sized(&plain, w));
+        assert_eq!(
+            find(&c.tree, "column-nav").rect,
+            find(&p.tree, "column-nav").rect,
+            "at {w}"
+        );
+        let [x, _, fw, _] = find(&c.tree, "profile").rect.unwrap();
+        let [px, _, pw, _] = find(&p.tree, "profile").rect.unwrap();
+        if w == 1440 {
+            assert!(fw <= 880.0 && fw > 800.0 && pw > 1000.0, "{fw} capped, {pw} plain");
+            assert!(
+                ((x - px) - (px + pw - x - fw)).abs() <= 2.0,
+                "centred: {x},{fw} in {px},{pw}"
+            );
+        } else {
+            assert_eq!((x, fw), (px, pw));
+        }
+    }
+}
+
+#[test]
+fn a_narrow_media_picture_is_centred_in_a_wide_column_and_scales_down_in_a_narrower_one() {
+    use blocks_desktop::Pictures;
+    let src = Path::new(env!("CARGO_MANIFEST_DIR"))
+        .join("../blocks-desktop/tests/pictures/red.png")
+        .to_string_lossy()
+        .into_owned();
+    let screen: Block = serde_json::from_value(json!({
+        "type": "screen", "id": "s", "width": "narrow",
+        "blocks": [{"type": "media", "id": "card", "src": src, "alt": "Name card", "width": 240, "height": 360}]
+    }))
+    .unwrap();
+    let render = |w: u16, h: u16| {
+        let look = Look {
+            mode: Some(Mode::Light),
+            ..Look::default()
+        };
+        let kit = Kit::new(look).pictures(Pictures::new(|s| std::fs::read(s).ok()));
+        let s = shot(Desk::new(screen.clone()).kit(kit).size(w, h));
+        let (pw, _, px) = decode(&s.png);
+        let xs: Vec<usize> = px
+            .iter()
+            .enumerate()
+            .filter(|(_, [r, g, b, _])| *r > 200 && *g < 60 && *b < 60)
+            .map(|(i, _)| i % pw)
+            .collect();
+        let min_x = *xs.iter().min().unwrap();
+        let max_x = *xs.iter().max().unwrap() + 1;
+        (find(&s.tree, "card").rect.unwrap(), max_x - min_x, min_x, max_x)
+    };
+    let f = |n: usize| f64::from(u32::try_from(n).unwrap());
+    let ([bx, _, bw, bh], rw, min_x, max_x) = render(1440, 900);
+    assert!((f(rw) - 240.0).abs() <= 2.0 && (bh - 360.0).abs() <= 2.0, "{rw}x{bh}");
+    let (left, right) = (f(min_x) - bx, bx + bw - f(max_x));
+    assert!(left > 100.0 && (left - right).abs() <= 2.0, "left={left} right={right}");
+
+    let ([_, _, tw, tbh], nrw, _, _) = render(200, 600);
+    assert!(
+        nrw <= 200 && (f(nrw) - tw).abs() <= 2.0 && tbh < 320.0,
+        "{nrw}/{tw} h={tbh}"
+    );
+}

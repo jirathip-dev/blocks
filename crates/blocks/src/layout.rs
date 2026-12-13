@@ -25,6 +25,10 @@ pub struct Route {
     pub detail: Option<String>,
 }
 
+fn whole_segment_under(rest: &str, at: &str) -> bool {
+    at.is_empty() || rest == at || rest.strip_prefix(at).is_some_and(|r| r.starts_with('/'))
+}
+
 impl Route {
     /// `hash` read at its first `~`, then its first `?`, then its first `/`; a bare node id is `{ node }`.
     pub fn parse(hash: &str) -> Self {
@@ -62,11 +66,40 @@ impl Route {
         let score = |href: &str| {
             let l = Self::parse(href.strip_prefix('#')?);
             let at = l.rest.as_deref().unwrap_or_default();
-            let under = at.is_empty() || rest == at || rest.strip_prefix(at).is_some_and(|r| r.starts_with('/'));
-            (l.node == self.node && under).then_some(at.len())
+            (l.node == self.node && whole_segment_under(rest, at)).then_some(at.len())
         };
         let found = hrefs.iter().enumerate().filter_map(|(i, h)| Some((score(h)?, i)));
         found.rev().max_by_key(|&(s, _)| s).map(|(_, i)| i)
+    }
+}
+
+#[cfg(kani)]
+mod proofs {
+    use super::*;
+
+    const RESTS: [&str; 6] = ["", "a", "a/b", "a/b/c", "ab", "ab/c"];
+
+    #[kani::proof]
+    #[kani::unwind(8)]
+    fn route_current_whole_segment() {
+        let i: usize = kani::any();
+        let j: usize = kani::any();
+        kani::assume(i < RESTS.len() && j < RESTS.len());
+        let rest = RESTS[i];
+        let at = RESTS[j];
+        let matched = whole_segment_under(rest, at);
+        if at.is_empty() || rest == at {
+            assert!(matched);
+        }
+        if matched && !at.is_empty() && rest.len() > at.len() {
+            assert_eq!(rest.as_bytes()[at.len()], b'/');
+        }
+        if rest == "ab" && at == "a" {
+            assert!(!matched);
+        }
+        if rest == "ab/c" && at == "a" {
+            assert!(!matched);
+        }
     }
 }
 

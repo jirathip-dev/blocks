@@ -1,6 +1,7 @@
 import { createElement, type KeyboardEvent, type MouseEvent, type ReactNode, useContext, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { type Composer, type FileRow, nonce as mint, type Queued, send as upload } from "../../../src/core/index.ts";
-import { now } from "../../../src/core/clock.ts";
+import { clock, secs } from "../../../src/core/clock.ts";
+import { barSeries } from "../../../src/core/kind/timeline.ts";
 import { type Ctx, Cx } from "../act.ts";
 import { btn, figure, type V } from "../draw.ts";
 import { h } from "../h.ts";
@@ -22,8 +23,7 @@ function Pill({ b, post }: { b: Composer; post: Post }) {
     if (await post(stop, {})) setStopping(true);
   };
   if (!navigator.onLine) return h("div", "pill", { onClick: () => tick((n) => n + 1) }, h("span", "r", null, "offline · tap to retry"));
-  const s = Math.max(0, Math.floor((now() - Date.parse(String(b.working?.since))) / 1000));
-  const said = stopping ? "stopping…" : `working ${s >= 60 ? `${Math.floor(s / 60)}m ` : ""}${s % 60}s`;
+  const said = stopping ? "stopping…" : `working ${clock(secs(String(b.working?.since)))}`;
   return h("div", "pill", null, figure({ state: "working" }, ""), h("span", "pt", null, said), stop && !stopping ? btn("stop", "bad", undefined, stop, { onClick: halt }) : null);
 }
 
@@ -43,7 +43,8 @@ function chips(b: Composer, picks: Blk, pick: (n: string, v: string) => void): R
   const all = (b.chips ?? []).map(({ name: n, ...ch }) => {
     const cur = String(picks[n] ?? ch.cur ?? "");
     const opts = [...(cur ? [] : [h("option", "", { key: "", value: "" }, n)]), ...ch.all.map((o) => h("option", "", { key: o, value: o }, o))];
-    return h("select", "", { key: n, "aria-label": n, value: cur, onChange: (e: { target: { value: string } }) => pick(n, e.target.value) }, ...opts);
+    const s = h("select", "", { key: n, "aria-label": n, value: cur, onChange: (e: { target: { value: string } }) => pick(n, e.target.value) }, ...opts);
+    return ch.icon ? h("span", "pkc", { key: n }, h("span", "pki", { "aria-hidden": "true" }, ch.icon), s) : s;
   });
   return all.length ? h("div", "pk", null, ...all) : null;
 }
@@ -129,7 +130,7 @@ export function composer({ b, hooks }: V<Composer>) {
     ta.current?.focus();
   };
   const said = q != null ? "save" : b.working ? "queue" : (b.label ?? "");
-  const go = btn(said, "primary", undefined, b.action, { "aria-label": said || "send", "aria-busy": st === "sending" || undefined, ...held }, false, "as-button-label");
+  const go = btn(said, "primary", undefined, b.action, { "aria-label": said || "send", "aria-busy": st === "sending" || undefined, ...held });
   const typed = (e: { target: { value: string } }) => {
     setText(e.target.value);
     nonce.current = undefined;
@@ -141,13 +142,14 @@ export function composer({ b, hooks }: V<Composer>) {
     nonce.current = undefined;
     setSt("");
   };
+  const [caret] = barSeries(b.caret);
   const row = h(
     "div",
-    "cr",
+    b.look === "pill" ? "cr cpr as-surface" : "cr",
     { key: "cr" },
     btn("+", "", undefined, undefined, { "aria-label": "attach", onClick: () => pick.current?.click() }, !cx.file),
     h("input", "", { ref: pick, type: "file", multiple: true, hidden: true, onChange: took }),
-    h("textarea", "", { ref: ta, name: "text", rows: 1, value: text, placeholder: b.placeholder ?? "", onChange: typed, onKeyDown: key }),
+    h("textarea", "", { ref: ta, name: "text", rows: 1, value: text, placeholder: b.placeholder ?? "", "aria-label": b.placeholder || "Message", onChange: typed, onKeyDown: key, ...(caret == null ? {} : { style: { caretColor: `var(--cat-${caret})` } }) }),
     go,
     b.working && steering ? btn("steer", "", undefined, undefined, { onClick: () => void send(true) }) : null,
   );

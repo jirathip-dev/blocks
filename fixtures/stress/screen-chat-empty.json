@@ -1,0 +1,23 @@
+{
+  "actions": [
+    {
+      "action": "call",
+      "icon": "phone",
+      "label": "Call"
+    }
+  ],
+  "back": "Chats",
+  "blocks": [],
+  "focus": true,
+  "header": {
+    "figures": [
+      {
+        "avatar": "media/sample.svg"
+      }
+    ],
+    "look": "floating"
+  },
+  "id": "chat",
+  "title": "Pip",
+  "type": "screen"
+}

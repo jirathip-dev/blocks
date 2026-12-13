@@ -17,13 +17,8 @@ internal struct DiagramBlock: View {
     }
 
     internal var body: some View {
-        let diagram = Chart(source: block.source)
-        let map = { (metrics: DiagramMetrics) in
-            DiagramMap(diagram: diagram, nodes: nodes, counts: counts, was: was, metrics: metrics)
-        }
-        ViewThatFits(in: .horizontal) {
-            map(.wide)
-            map(.phone)
+        Group {
+            if block.layout == .layers { LayersBlock(block: block) } else { states }
         }
         .frame(maxWidth: .infinity).padding(.vertical, 6)
         .background(
@@ -31,6 +26,17 @@ internal struct DiagramBlock: View {
         )
         .onChange(of: counts) { old, _ in was = old }
         .accessibilityElement(children: .contain).accessibilityLabel(block.title ?? "Workflow")
+    }
+
+    private var states: some View {
+        let diagram = Chart(source: block.source)
+        let map = { (metrics: DiagramMetrics) in
+            DiagramMap(diagram: diagram, nodes: nodes, counts: counts, was: was, metrics: metrics)
+        }
+        return ViewThatFits(in: .horizontal) {
+            map(.wide)
+            map(.phone)
+        }
     }
 }
 

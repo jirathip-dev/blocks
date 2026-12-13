@@ -108,3 +108,86 @@ pub trait Rules {
     fn steps(&self, grab: &Self::Grab) -> Vec<(String, Nudge)>;
     fn says(&self, grab: &Self::Grab, change: &Self::Change) -> String;
 }
+
+#[cfg(kani)]
+mod proofs {
+    use super::*;
+
+    fn any_phase() -> Phase<u8> {
+        match kani::any::<u8>() % 7 {
+            0 => Phase::Idle,
+            1 => Phase::Pressed,
+            2 => Phase::Dragging,
+            3 => Phase::Previewing { c: kani::any() },
+            4 => Phase::Sent { c: kani::any() },
+            5 => Phase::Confirmed,
+            _ => Phase::Refused { why: String::new() },
+        }
+    }
+
+    fn any_event() -> Event<u8> {
+        match kani::any::<u8>() % 6 {
+            0 => Event::Press,
+            1 => Event::Move {
+                c: if kani::any() { Some(kani::any()) } else { None },
+            },
+            2 => Event::Release,
+            3 => Event::Cancel,
+            4 => Event::Answer {
+                ok: kani::any(),
+                why: None,
+            },
+            _ => Event::Settled,
+        }
+    }
+
+    #[kani::proof]
+    #[kani::unwind(4)]
+    fn step_invariants() {
+        let phase = any_phase();
+        let event = any_event();
+        let start: u8 = kani::any();
+        let sent_val = match phase {
+            Phase::Sent { c } => Some(c),
+            _ => None,
+        };
+        let was_active = matches!(phase, Phase::Pressed | Phase::Dragging | Phase::Previewing { .. });
+        let was_pressed = matches!(phase, Phase::Pressed);
+        let preview_val = match phase {
+            Phase::Previewing { c } => Some(c),
+            _ => None,
+        };
+        let is_release = matches!(event, Event::Release);
+        let is_cancel = matches!(event, Event::Cancel);
+        let is_answer = matches!(event, Event::Answer { .. });
+
+        let (next, effect) = step(phase, event, &start);
+
+        if let Some(Effect::Send(sent)) = effect {
+            assert!(is_release);
+            assert_eq!(preview_val, Some(sent));
+            assert_ne!(sent, start);
+            assert!(matches!(next, Phase::Sent { c } if c == sent));
+        }
+        if matches!(effect, Some(Effect::Tap)) {
+            assert!(was_pressed && is_release);
+            assert!(matches!(next, Phase::Idle));
+        }
+        if let Some(c) = preview_val {
+            if is_release && c == start {
+                assert!(matches!(next, Phase::Idle));
+                assert!(effect.is_none());
+            }
+        }
+        if was_active && is_cancel {
+            assert!(matches!(next, Phase::Idle));
+            assert!(effect.is_none());
+        }
+        if let Some(orig_c) = sent_val {
+            if !is_answer {
+                assert!(matches!(next, Phase::Sent { c } if c == orig_c));
+                assert!(effect.is_none());
+            }
+        }
+    }
+}

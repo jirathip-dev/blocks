@@ -1,0 +1,49 @@
+{
+  "type": "screen",
+  "id": "s",
+  "title": "Inbox",
+  "blocks": [
+    {
+      "type": "nav",
+      "id": "side",
+      "label": "main",
+      "groups": [
+        {
+          "links": [
+            {
+              "label": "Inbox",
+              "href": "#inbox",
+              "icon": "inbox",
+              "current": true
+            },
+            {
+              "label": "Settings",
+              "href": "#settings",
+              "icon": "gear"
+            },
+            {
+              "label": "Dictate",
+              "href": "#dictate",
+              "icon": "mic"
+            },
+            {
+              "label": "Call",
+              "href": "#call",
+              "icon": "phone"
+            },
+            {
+              "label": "Send",
+              "href": "#send",
+              "icon": "send"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "empty",
+      "markdown": "Nothing new."
+    }
+  ]
+}

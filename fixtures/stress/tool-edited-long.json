@@ -1,0 +1,33 @@
+{
+  "blocks": [
+    {
+      "added": 1,
+      "file": "src/run.rs",
+      "hunks": [
+        {
+          "at": "@@ -1 +1 @@",
+          "lines": [
+            "-fn main() {}",
+            "+fn main() { warm(); }"
+          ],
+          "new": 1,
+          "old": 1
+        }
+      ],
+      "id": "edited-diff",
+      "removed": 1,
+      "type": "diff"
+    }
+  ],
+  "body": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+  "id": "edited",
+  "name": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+  "settled": {
+    "reopen": "show diff",
+    "text": "edited src/run.rs",
+    "tone": "ok"
+  },
+  "state": "done",
+  "summary": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+  "type": "tool"
+}

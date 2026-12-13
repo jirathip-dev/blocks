@@ -1,0 +1,29 @@
+{
+  "actions": [
+    {
+      "action": "call",
+      "icon": "phone",
+      "label": "Call"
+    }
+  ],
+  "back": "Chats",
+  "blocks": [],
+  "focus": true,
+  "header": {
+    "figures": [
+      {
+        "avatar": "Ana"
+      },
+      {
+        "avatar": "Ben"
+      },
+      {
+        "avatar": "Cy"
+      }
+    ],
+    "look": "floating"
+  },
+  "id": "crew",
+  "title": "Crew",
+  "type": "screen"
+}

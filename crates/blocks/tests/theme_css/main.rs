@@ -5,7 +5,7 @@ mod axis_figures;
 mod axis_labels;
 mod axis_page;
 mod axis_type;
-mod theme;
+pub(crate) mod theme;
 
 use blocks::theme::{css, default, Mode, PerMode, Scheme, AXES, DEFAULT_STYLE};
 use theme::{fixture, root, style_of, walk, with};

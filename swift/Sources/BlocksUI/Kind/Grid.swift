@@ -22,7 +22,6 @@ internal struct GridState: Equatable {
     }
 
     internal func live(_ b: Blocks.Table, _ row: Blocks.TableRow) -> Blocks.TableRow {
-        guard row.group != true else { return row }
         var r = row
         for c in b.columns { if let v = out[Self.key(r.id, c.id)] { r.cells[c.id] = v } }
         if let t = typed, t.row == r.id { r.cells[t.column] = t.value }
@@ -81,9 +80,12 @@ internal struct GroupCell: View {
         let items = GridState.items(rows, at)
         if first, rows.indices.contains(at) {
             HStack(spacing: Scale.gap) {
+                RowFold(block: block, row: rows[at])
                 Text(block.name(rows[at])).ui(Scale.cell, .semibold, look)
                 Text("\(items.count)").ui(Scale.count, .regular, look).foregroundStyle(look.palette.mute)
             }
+        } else if rows.indices.contains(at), let own = rows[at].cells[col.id] {
+            TableCell(block: block, col: col, cell: own, thai: thai, est: rows[at].estimated?.contains(col.id) == true)
         } else if col.total != nil, col.total != .count, let t = col.total(items) {
             Text(t.value).ui(Scale.cell, .semibold, look).opacity(grid.waits(block, col, items) ? 0.5 : 1)
         } else {
@@ -104,10 +106,18 @@ internal struct GridCell: View {
 
     internal var body: some View {
         let k = GridState.key(row.id, col.id)
+        let est = row.estimated?.contains(col.id) == true
         if block.edit != nil, block.editable(col), row.fixed != true, col.kind == .check {
             Ticked(
                 table: block, row: row.id, column: col, label: "\(col.label), \(block.name(row))",
                 on: row.cells[col.id] == .bool(true), out: GridState.typed($grid, k) {}
+            )
+            .overlay(alignment: .leading) { if grid.refused == k { Rectangle().fill(look.palette.red).frame(width: Scale.mark) } }
+            .opacity(grid.out[k] != nil ? 0.5 : 1)
+        } else if block.edit != nil, block.editable(col), row.fixed != true, col.kind == .pick {
+            PickedCell(
+                table: block, row: row.id, column: col, label: "\(col.label), \(block.name(row))",
+                value: row.cells[col.id].flatMap { if case .string(let s) = $0 { s } else { nil } } ?? "", out: GridState.typed($grid, k) {}
             )
             .overlay(alignment: .leading) { if grid.refused == k { Rectangle().fill(look.palette.red).frame(width: Scale.mark) } }
             .opacity(grid.out[k] != nil ? 0.5 : 1)
@@ -117,15 +127,15 @@ internal struct GridCell: View {
                 out: GridState.typed($grid, k) { cursor.wrappedValue = next.map { GridState.key($0, col.id) } },
                 cursor: cursor, key: k
             )
-            .ui(Scale.cell, .regular, look).textFieldStyle(.plain)
+            .ui(Scale.cell, .regular, look).textFieldStyle(.plain).italic(est).foregroundStyle(est ? AnyShapeStyle(look.palette.amber) : AnyShapeStyle(.foreground))
             .frame(maxWidth: col.width.map { CGFloat($0) * 8 })
             .overlay(alignment: .bottom) { Rectangle().fill(look.palette.edge).frame(height: 1) }
             .overlay(alignment: .leading) { if grid.refused == k { Rectangle().fill(look.palette.red).frame(width: Scale.mark) } }
             .opacity(grid.out[k] != nil ? 0.5 : 1)
         } else if block.calc?[col.id] != nil {
-            TableCell(block: block, col: col, cell: row.cells[col.id], thai: thai).accessibilityValue("worked out")
+            TableCell(block: block, col: col, cell: row.cells[col.id], thai: thai, est: est).accessibilityValue("worked out")
         } else {
-            TableCell(block: block, col: col, cell: row.cells[col.id], thai: thai).opacity(grid.waits(block, col, [row]) ? 0.5 : 1)
+            TableCell(block: block, col: col, cell: row.cells[col.id], thai: thai, est: est).opacity(grid.waits(block, col, [row]) ? 0.5 : 1)
         }
     }
 }

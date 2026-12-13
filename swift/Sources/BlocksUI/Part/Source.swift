@@ -7,13 +7,18 @@ public struct Source {
     internal var tap: Tap?
     internal var values: [String: JSONValue]?
     internal var confirm: Confirmation?
+    internal var haptic: Haptic?
+    internal var form: String?
 
     public init(action: String? = nil, tap: Tap? = nil, values: [String: JSONValue]? = nil) {
         (self.action, self.tap, self.values) = (action, tap, values)
     }
 
-    internal init(action: String? = nil, tap: Tap? = nil, values: [String: JSONValue]? = nil, confirm: Confirmation?) {
-        (self.action, self.tap, self.values, self.confirm) = (action, tap, values, confirm)
+    internal init(
+        action: String? = nil, tap: Tap? = nil, values: [String: JSONValue]? = nil,
+        confirm: Confirmation?, form: String? = nil
+    ) {
+        (self.action, self.tap, self.values, self.confirm, self.form) = (action, tap, values, confirm, form)
     }
 
     internal func sent(_ action: String? = nil, values: [String: JSONValue] = [:]) -> BlockAction? {
@@ -28,6 +33,8 @@ extension Source {
     public init(_ act: Act) {
         self.init(
             action: act.action, tap: act.tap, values: act.values,
-            confirm: Confirmation(act.confirm, label: act.label, destructive: act.tone?.rawValue == "bad"))
+            confirm: Confirmation(act.confirm, label: act.label, destructive: act.tone?.rawValue == "bad"),
+            form: act.form)
+        haptic = act.haptic
     }
 }

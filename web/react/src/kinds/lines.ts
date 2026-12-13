@@ -1,11 +1,14 @@
 import { type ReactNode, useContext, useLayoutEffect, useReducer, useRef } from "react";
 import type { Field, LineItem, Lines } from "../../../src/core/index.ts";
-import { balance, errors, fixed, hint, holds, label, minor, money, num, ro, rows, type Sheet, shown, total } from "../../../src/core/kind/lines.ts";
+import { balance, drop, errors, fixed, folds, hint, holds, label, mark, minor, money, note, num, ro, rows, type Sheet, shown, tools, total } from "../../../src/core/kind/lines.ts";
 import { type Ctx, Cx } from "../act.ts";
+import { kids } from "../block.ts";
 import { btn, type V } from "../draw.ts";
 import { h } from "../h.ts";
+import { useAutosave } from "../save.ts";
+import { menu } from "../menu.ts";
 
-type Draft = { base: string; rows: LineItem[]; gen: number };
+type Draft = { base: string; rows: LineItem[]; gen: number; open: Set<string> };
 type K = Sheet & { cx: Ctx; d: Draft };
 
 const drafts = new Map<string, Draft>();
@@ -19,7 +22,7 @@ function totals(k: K) {
     named = true;
     return first ? h("span", "tl", null, "total") : h("span", "", null);
   });
-  return h("div", "lqt", null, h("span", "", null), ...each, fixed(k) ? null : h("span", "", null));
+  return h("div", "lqt", null, h("span", "", null), ...each, tools(k) ? h("span", "", null) : null);
 }
 
 
@@ -28,7 +31,7 @@ type Live = K & { key: string; redraw: () => void; check: () => void; change: (t
 
 const text = (v: unknown) => (typeof v === "string" || typeof v === "number" ? String(v) : "");
 
-function input(k: Live, r: LineItem, i: number, x: Field, bad: boolean) {
+function input(k: Live, r: LineItem, i: number, x: Field, bad: string) {
   const v = r.values[x.name];
   const m = k.sums.has(x.name) ? minor(v, k.scale) : null;
   const put = (e: { currentTarget: { value: string } }) => {
@@ -41,7 +44,7 @@ function input(k: Live, r: LineItem, i: number, x: Field, bad: boolean) {
     name: `${k.b.name}.${i}.${x.name}`,
     defaultValue: m === null ? text(v) : money(m, k.scale),
     "aria-label": `${label(x)}, line ${i + 1}`,
-    "aria-invalid": bad ? "true" : undefined,
+    "aria-invalid": bad === "err" ? "true" : undefined,
     onChange: put,
   };
   if (x.type !== "picker") return h("input", "", { ...own, type: "text", autoComplete: "off", placeholder: hint(x) ?? "", inputMode: num(k, x) ? "decimal" : "text" });
@@ -49,20 +52,48 @@ function input(k: Live, r: LineItem, i: number, x: Field, bad: boolean) {
   return h("select", "", own, ...["", ...options].map((o) => h("option", "", { key: o, value: o }, o || (hint(x) ?? "choose…"))));
 }
 
-function line(k: Live, r: LineItem, i: number): ReactNode[] {
-  const mine = errors(k).filter((e) => e.row === r.id);
-  const cols = k.b.columns.map((x) => {
-    const bad = mine.some((e) => e.name === x.name);
-    const v = ro(k, x) ? h("span", "lqv", { "data-row": r.id, "data-cell": x.name }, shown(k, r, x)) : input(k, r, i, x, bad);
-    return h("label", `lqc${num(k, x) ? " num" : ""}${ro(k, x) ? " ro" : ""}${bad ? " err" : ""}`, null, h("span", "lqk", null, label(x)), v);
-  });
-  const drop = () => {
-    k.d.rows.splice(i, 1);
+function box(k: Live, r: LineItem, i: number, x: Field, bad: string) {
+  const v = ro(k, x) ? h("span", "lqv", { "data-row": r.id, "data-cell": x.name }, shown(k, r, x)) : input(k, r, i, x, bad);
+  return h("label", `lqc${num(k, x) ? " num" : ""}${ro(k, x) ? " ro" : ""}${bad ? ` ${bad}` : ""}`, { key: x.name }, h("span", "lqk", null, label(x)), v);
+}
+
+function noted(k: Live, r: LineItem, i: number) {
+  const put = (e: { currentTarget: { value: string } }) => {
+    r.values["note"] = e.currentTarget.value;
+    k.check();
+  };
+  const f = h("input", "", { key: `${k.d.gen}:note`, type: "text", autoComplete: "off", name: `${k.b.name}.${i}.note`, defaultValue: text(r.values["note"]), "aria-label": `Note, line ${i + 1}`, onChange: put });
+  return h("label", "lqc lqnote", null, h("span", "lqtag", null, "Note"), f);
+}
+
+function tail(k: Live, r: LineItem, i: number, fold: string) {
+  const open = k.d.open.has(r.id);
+  const flip = () => {
+    if (open) k.d.open.delete(r.id);
+    else k.d.open.add(r.id);
+    k.redraw();
+  };
+  const chev = folds(k, r) ? btn(open ? "▾" : "▸", "lqch", undefined, undefined, { "aria-expanded": String(open), "aria-controls": fold, "aria-label": `details, line ${i + 1}`, onClick: flip }) : null;
+  const acts = (r.menu ?? []).map((a) => ({ ...a, values: { ...a.values, row: r.id } }));
+  const more = menu(`row-${r.id}`, "⋯", acts, "lqm", { block: k.b.id, said: `More, line ${i + 1}` });
+  const gone = () => {
+    k.d.rows = drop(k.d.rows, r.id);
     k.change((e) => e.querySelectorAll<HTMLElement>(".lqx")[i] ?? e.querySelector<HTMLElement>(".lqa button"));
   };
-  const x = fixed(k) ? null : btn("×", "lqx", undefined, undefined, { "aria-label": `remove line ${i + 1}`, onClick: drop }, k.d.rows.length <= (k.b.min ?? 0));
-  const row = h("div", mine.length ? "lqr err" : "lqr", { key: r.id, role: "group", "aria-label": `line ${i + 1}` }, h("i", "lqn", null, String(i + 1)), ...cols, x);
-  return [row, ...mine.map((e, j) => h("p", "lqe", { key: `${r.id}:e${j}` }, e.message))];
+  const x = fixed(k) ? null : btn("×", "lqx", undefined, undefined, { "aria-label": `remove line ${i + 1}`, onClick: gone }, k.d.rows.length <= (k.b.min ?? 0));
+  return h("span", "lqo", null, chev, more, x);
+}
+
+function line(k: Live, r: LineItem, i: number): ReactNode[] {
+  const mine = errors(k).filter((e) => e.row === r.id);
+  const fold = `${k.cx.screen}-${String(k.b.id)}-${r.id}-detail`.replace(/[^\w-]/g, "-");
+  const cls = ["lqr", mark(mine), note(r) ? "note" : "", r.parent == null ? "" : "sub"].filter(Boolean).join(" ");
+  const cols = note(r) ? [noted(k, r, i)] : k.b.columns.map((x) => box(k, r, i, x, mark(mine, x.name)));
+  const row = h("div", cls, { key: r.id, role: "group", "aria-label": `line ${i + 1}` }, h("i", "lqn", null, String(i + 1)), ...cols, tools(k) ? tail(k, r, i, fold) : null);
+  const said = mine.filter((e) => e.message).map((e, j) => h("p", e.tone === "warn" ? "lqe warn" : "lqe", { key: `${r.id}:e${j}` }, e.message));
+  if (!folds(k, r)) return [row, ...said];
+  const more = h("div", "lqd", { key: `${r.id}:d`, id: fold, hidden: !k.d.open.has(r.id), role: "group", "aria-label": `details, line ${i + 1}` }, ...(k.b.detail ?? []).map((x) => box(k, r, i, x, "")), ...kids(r.blocks ?? []));
+  return [row, ...said, more];
 }
 
 function foot(k: Live) {
@@ -86,14 +117,16 @@ export function lines({ b, hooks }: V<Lines>) {
   const key = `${cx.screen}:${String(b.id)}`;
   const base = JSON.stringify(b.items);
   const was = drafts.get(key);
-  const d: Draft = was?.base === base ? was : { base, rows: b.items.map((r) => ({ id: r.id, values: { ...r.values } })), gen: 0 };
+  const d: Draft = was?.base === base ? was : { base, rows: b.items.map((r) => ({ ...r, values: { ...r.values } })), gen: 0, open: new Set(b.items.filter((r) => r.open).map((r) => r.id)) };
   drafts.set(key, d);
   useLayoutEffect(() => {
     const f = focus.current;
     focus.current = null;
     if (f && root.current) f(root.current)?.focus();
   });
+  const [saved, edited] = useAutosave(b.autosave, cx, b.id, () => ({ [b.name]: rows(k) }));
   const check = () => {
+    edited();
     const a = b.action;
     if (!a) return;
     clearTimeout(timers.get(key));
@@ -112,15 +145,15 @@ export function lines({ b, hooks }: V<Lines>) {
     d.rows.push({ id: `new-${n}`, values: {} });
     change((e) => [...e.querySelectorAll<HTMLElement>(".lqr")].pop()?.querySelector<HTMLElement>("input, select"));
   };
-  const head = h("div", "lqh", { "aria-hidden": "true" }, h("span", "", null), ...b.columns.map((x) => h("span", num(k, x) ? "num" : "", null, label(x))), fixed(k) ? null : h("span", "", null));
+  const head = h("div", "lqh", { "aria-hidden": "true" }, h("span", "", null), ...b.columns.map((x) => h("span", num(k, x) ? "num" : "", null, label(x))), tools(k) ? h("span", "", null) : null);
   const width = (x: Field) => {
     if (k.sums.has(x.name)) return "14ch";
     if (num(k, x)) return "10ch";
     return x.type === "picker" ? "minmax(0,1.4fr)" : "minmax(0,2fr)";
   };
-  const cols = ["3ch", ...b.columns.map(width), ...(fixed(k) ? [] : ["32px"])];
+  const cols = ["3ch", ...b.columns.map(width), ...(tools(k) ? [d.rows.some((r) => folds(k, r) || r.menu?.length) ? "auto" : "32px"] : [])];
   const adder = fixed(k) ? null : h("div", "lqa", null, btn(b.add ?? "", "", undefined, undefined, { onClick: add }, b.max != null && d.rows.length >= b.max));
-  const loose = errors(k).filter((e) => e.row == null).map((e) => h("p", "lqe", null, e.message));
+  const loose = errors(k).filter((e) => e.row == null && e.message).map((e, j) => h("p", e.tone === "warn" ? "lqe warn" : "lqe", { key: `e${j}` }, e.message));
   const empty = d.rows.length ? null : h("p", "empty", null, b.empty ?? "no lines yet");
-  return h("div", "lq", { ...hooks, ref: root, style: { "--lq-cols": cols.join(" ") } }, head, empty, ...d.rows.flatMap((r, i) => line(k, r, i)), ...loose, adder, foot(k));
+  return h("div", "lq", { ...hooks, ref: root, style: { "--lq-cols": cols.join(" ") } }, head, empty, ...d.rows.flatMap((r, i) => line(k, r, i)), ...loose, adder, foot(k), saved);
 }

@@ -1,6 +1,7 @@
 about = "blocks-snap --form: every form of every glance fixture and its long-text variants, light and dark, inside its box"
 fix = "fix the form the check names so it draws inside its box: drop or cut a part, never shrink the type"
 budget_secs = 600
+when = "nightly"
 leg = "apple"
 paths = ["Package.swift", "swift/**", "fixtures/blocks/glance*.json", "fixtures/stress/glance*.json", ".gatekeeper/gates/swift-glance.toml"]
 run = """

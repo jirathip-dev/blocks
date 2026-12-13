@@ -1,0 +1,40 @@
+{
+  "type": "row",
+  "id": "chips",
+  "key": "#52",
+  "title": "Checkout fails on a saved card",
+  "subtitle": "opened 2d ago",
+  "badges": [
+    {
+      "text": "#49",
+      "glyph": "⛓",
+      "tap": {
+        "url": "https://tracker.example/shop/49"
+      }
+    },
+    {
+      "text": "shop-api#12",
+      "glyph": "⛓",
+      "tap": {
+        "url": "https://tracker.example/shop-api/12"
+      }
+    },
+    {
+      "text": "bug",
+      "color": "#d73a4a",
+      "tap": {
+        "action": "filter-bug"
+      }
+    },
+    {
+      "text": "ui",
+      "color": "#5319e7",
+      "tap": {
+        "action": "filter-ui"
+      }
+    }
+  ],
+  "tap": {
+    "action": "open-issue"
+  }
+}

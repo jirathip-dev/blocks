@@ -1,0 +1,44 @@
+{
+  "blocks": [
+    {
+      "blocks": [
+        {
+          "id": "invoice-fields",
+          "markdown": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+          "type": "text"
+        }
+      ],
+      "header": "Details",
+      "id": "invoice-form",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "invoice-pages",
+      "markdown": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "invoice-rows",
+          "markdown": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+          "type": "text"
+        }
+      ],
+      "header": "Lines",
+      "id": "invoice-lines",
+      "side": true,
+      "type": "section"
+    }
+  ],
+  "cancel": "cancel",
+  "done": {
+    "action": "send-invoice",
+    "label": "send"
+  },
+  "id": "invoice",
+  "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+  "type": "modal",
+  "variant": "full"
+}

@@ -33,14 +33,155 @@ wire! {
     }
 }
 
+words!(
+    SeriesHue {
+        Blue,
+        Teal,
+        Green,
+        Olive,
+        Amber,
+        Orange,
+        Red,
+        Rose,
+        Purple,
+        Indigo,
+        Brown,
+        Slate,
+    }
+);
+
+/// A categorical series colour: a palette index (modulo twelve) or one of the twelve named hues.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[serde(untagged)]
+pub enum SeriesColour {
+    Index(u8),
+    Name(SeriesHue),
+}
+
+/// One categorical colour for a bar, or several stacked into bands when the bar belongs to multiple groups.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[serde(untagged)]
+pub enum BarSeries {
+    One(SeriesColour),
+    Stack(Vec<SeriesColour>),
+}
+
+impl SeriesHue {
+    /// The twelve named hues, in palette order.
+    pub const ALL: [Self; 12] = [
+        Self::Blue,
+        Self::Teal,
+        Self::Green,
+        Self::Olive,
+        Self::Amber,
+        Self::Orange,
+        Self::Red,
+        Self::Rose,
+        Self::Purple,
+        Self::Indigo,
+        Self::Brown,
+        Self::Slate,
+    ];
+
+    /// The hue's name as sent: `teal`.
+    #[must_use]
+    pub fn name(&self) -> String {
+        match serde_json::to_value(self) {
+            Ok(serde_json::Value::String(s)) => s,
+            _ => String::new(),
+        }
+    }
+
+    /// The hue's palette slot from `0` to `11`, or `None` for an unknown name.
+    #[must_use]
+    pub const fn index(&self) -> Option<usize> {
+        match self {
+            Self::Blue => Some(0),
+            Self::Teal => Some(1),
+            Self::Green => Some(2),
+            Self::Olive => Some(3),
+            Self::Amber => Some(4),
+            Self::Orange => Some(5),
+            Self::Red => Some(6),
+            Self::Rose => Some(7),
+            Self::Purple => Some(8),
+            Self::Indigo => Some(9),
+            Self::Brown => Some(10),
+            Self::Slate => Some(11),
+            Self::Other(_) => None,
+        }
+    }
+}
+
+impl SeriesColour {
+    /// The palette slot from `0` to `11`, wrapping indices modulo twelve.
+    #[must_use]
+    pub fn index(&self) -> Option<usize> {
+        match self {
+            Self::Index(i) => Some(usize::from(*i) % 12),
+            Self::Name(h) => h.index(),
+        }
+    }
+}
+
+impl BarSeries {
+    /// The resolved palette slots (`0` to `11`) in display order; empty when no colour resolves.
+    #[must_use]
+    pub fn indices(&self) -> Vec<usize> {
+        match self {
+            Self::One(c) => c.index().into_iter().collect(),
+            Self::Stack(cs) => cs.iter().filter_map(SeriesColour::index).collect(),
+        }
+    }
+}
+
+impl From<u8> for SeriesColour {
+    fn from(i: u8) -> Self {
+        Self::Index(i)
+    }
+}
+
+impl From<SeriesHue> for SeriesColour {
+    fn from(h: SeriesHue) -> Self {
+        Self::Name(h)
+    }
+}
+
+impl From<SeriesColour> for BarSeries {
+    fn from(c: SeriesColour) -> Self {
+        Self::One(c)
+    }
+}
+
+impl From<u8> for BarSeries {
+    fn from(i: u8) -> Self {
+        Self::One(SeriesColour::Index(i))
+    }
+}
+
+impl From<SeriesHue> for BarSeries {
+    fn from(h: SeriesHue) -> Self {
+        Self::One(SeriesColour::Name(h))
+    }
+}
+
+impl From<Vec<SeriesColour>> for BarSeries {
+    fn from(cs: Vec<SeriesColour>) -> Self {
+        Self::Stack(cs)
+    }
+}
+
 wire! {
-    /// A bar from `start` to `end`, both ISO days and both drawn; `fixed` takes no gesture.
+    /// A bar from `start` to `end`, both ISO days and both drawn; `series` colours it categorically and `fixed` takes no gesture.
     pub struct TimeBar {
         id: String,
         start: String,
         end: String,
         label: Option<String>,
         tone: Option<Tone>,
+        series: Option<BarSeries>,
         progress: Option<u8>,
         fixed: Option<bool>,
         tap: Option<Tap>,
@@ -405,6 +546,7 @@ fn timeline() -> Block {
         tone: serde_json::from_value(serde_json::Value::from(*tone))
             .ok()
             .filter(|_| !tone.is_empty()),
+        series: None,
         progress: *progress,
         fixed: fixed.then_some(true),
         tap: None,
@@ -433,13 +575,159 @@ fn timeline() -> Block {
     ))
 }
 
+fn sbar(
+    id: &str,
+    start: &str,
+    end: &str,
+    label: &str,
+    series: BarSeries,
+    progress: Option<u8>,
+    fixed: bool,
+) -> TimeBar {
+    TimeBar {
+        id: id.into(),
+        start: start.into(),
+        end: end.into(),
+        label: Some(label.into()),
+        tone: None,
+        series: Some(series),
+        progress,
+        fixed: fixed.then_some(true),
+        tap: None,
+    }
+}
+
+fn srow(id: &str, title: &str, subtitle: &str, bars: Vec<TimeBar>) -> TimeRow {
+    TimeRow {
+        id: id.into(),
+        title: title.into(),
+        subtitle: Some(subtitle.into()),
+        bars,
+        tap: None,
+    }
+}
+
+fn series_tracks_a() -> Vec<TimeRow> {
+    vec![
+        srow(
+            "g0",
+            "Site prep",
+            "Earthworks",
+            vec![
+                sbar("s01", "2026-12-01", "2026-12-04", "Clear", 0u8.into(), Some(100), true),
+                sbar("s02", "2026-12-07", "2026-12-10", "Grade", SeriesHue::Teal.into(), Some(70), false),
+                sbar("s03", "2026-12-14", "2026-12-14", "Test", 2u8.into(), None, false),
+            ],
+        ),
+        srow(
+            "g1",
+            "Structure",
+            "Frame & core",
+            vec![
+                sbar("s11", "2026-12-02", "2026-12-08", "Footings", SeriesHue::Olive.into(), Some(60), false),
+                sbar("s12", "2026-12-10", "2026-12-16", "Steel", 4u8.into(), None, false),
+            ],
+        ),
+        srow(
+            "g2",
+            "Envelope",
+            "Façade & roof",
+            vec![
+                sbar("s21", "2026-12-04", "2026-12-11", "Cladding", SeriesHue::Orange.into(), Some(40), false),
+                sbar("s22", "2026-12-14", "2026-12-18", "Glazing", 6u8.into(), None, false),
+            ],
+        ),
+        srow(
+            "g3",
+            "Services",
+            "MEP",
+            vec![
+                sbar("s31", "2026-12-03", "2026-12-09", "HVAC", SeriesHue::Rose.into(), None, false),
+                sbar("s32", "2026-12-11", "2026-12-17", "Electrical", 8u8.into(), Some(25), false),
+            ],
+        ),
+    ]
+}
+
+fn series_tracks_b() -> Vec<TimeRow> {
+    let all_trades = vec![
+        SeriesHue::Green.into(),
+        SeriesHue::Orange.into(),
+        SeriesHue::Purple.into(),
+        SeriesHue::Slate.into(),
+    ];
+    vec![
+        srow(
+            "g4",
+            "Finishes",
+            "Interior",
+            vec![
+                sbar("s41", "2026-12-07", "2026-12-11", "Drywall", SeriesHue::Indigo.into(), None, false),
+                sbar("s42", "2026-12-14", "2026-12-17", "Joinery", 10u8.into(), None, false),
+                sbar("s43", "2026-12-18", "2026-12-21", "Snag", SeriesHue::Slate.into(), None, false),
+            ],
+        ),
+        srow(
+            "g5",
+            "Shared crews",
+            "Multi-group",
+            vec![
+                sbar(
+                    "s51",
+                    "2026-12-01",
+                    "2026-12-08",
+                    "Core & MEP",
+                    vec![SeriesHue::Blue.into(), SeriesHue::Rose.into()].into(),
+                    Some(50),
+                    false,
+                ),
+                sbar(
+                    "s52",
+                    "2026-12-10",
+                    "2026-12-18",
+                    "Commissioning",
+                    vec![1u8.into(), 4u8.into(), 8u8.into()].into(),
+                    None,
+                    false,
+                ),
+            ],
+        ),
+        srow(
+            "g6",
+            "Handover",
+            "All trades",
+            vec![sbar(
+                "s61",
+                "2026-12-07",
+                "2026-12-17",
+                "Joint sign-off",
+                all_trades.into(),
+                None,
+                true,
+            )],
+        ),
+    ]
+}
+
+fn series_timeline() -> Block {
+    let mut tracks = series_tracks_a();
+    tracks.extend(series_tracks_b());
+    let off = ["05", "06", "12", "13", "19", "20"].map(|d| format!("2026-12-{d}"));
+    Block::Timeline(Box::new(
+        Timeline::new("2026-12-01", "2026-12-21", tracks)
+            .id("series")
+            .title("Activity breakdown")
+            .off(off.to_vec()),
+    ))
+}
+
 pub(super) fn sample() -> Vec<Block> {
-    vec![timeline()]
+    vec![timeline(), series_timeline()]
 }
 
 #[cfg(test)]
 mod tests {
-    use super::{day, iso};
+    use super::{day, iso, BarSeries, SeriesColour, SeriesHue};
 
     #[test]
     fn a_day_number_and_its_iso_day_turn_into_each_other() {
@@ -454,5 +742,26 @@ mod tests {
         for bad in ["2026-02-30", "2026-13-01", "26-12-01", "2026-12-1", "x"] {
             assert_eq!(day(bad), None, "{bad}");
         }
+    }
+
+    #[test]
+    fn bar_series_parses_index_name_and_stack_and_wraps_indices() {
+        let a: BarSeries = serde_json::from_str("0").unwrap();
+        assert_eq!(a, BarSeries::One(SeriesColour::Index(0)));
+        assert_eq!(a.indices(), vec![0]);
+
+        let b: BarSeries = serde_json::from_str("\"teal\"").unwrap();
+        assert_eq!(b, BarSeries::One(SeriesColour::Name(SeriesHue::Teal)));
+        assert_eq!(b.indices(), vec![1]);
+
+        let c: BarSeries = serde_json::from_str("14").unwrap();
+        assert_eq!(c.indices(), vec![2]);
+
+        let d: BarSeries = serde_json::from_str("[\"blue\", 5, \"unknown\", \"slate\"]").unwrap();
+        assert_eq!(d.indices(), vec![0, 5, 11]);
+        assert_eq!(
+            serde_json::to_string(&d).unwrap(),
+            "[\"blue\",5,\"unknown\",\"slate\"]"
+        );
     }
 }

@@ -1,12 +1,13 @@
 import type { Form } from "../../gen/types.ts";
-import { type Drawn, field, footer, values } from "./form.ts";
+import { readable } from "../act.ts";
+import { blocked, columns, type Drawn, field, footer, saving, values } from "./form.ts";
 import { type Ctx, sent } from "../ctx.ts";
 import { btn, el } from "../dom.ts";
 
 const focused = new Set<string>();
 
 export function config(b: Form, c: Ctx): HTMLElement {
-  const f = el("div", "form cfg as-surface");
+  const f = columns(b, el("div", "form cfg as-surface"));
   f.dataset["id"] = b.id ?? "";
   const key = `draft:${c.screen}:${String(b.id)}:`;
   const live = (d: Drawn) => {
@@ -19,7 +20,7 @@ export function config(b: Form, c: Ctx): HTMLElement {
     void c.act({ action: a, block: b.id, values: v }).then((ok) => (ok ? (say(was, said), sent(d.row, c.store)) : say("fn err", "not saved")));
   };
   const all = b.fields.map((x) => {
-    const d: Drawn = field(x, key, c, b.action ? () => live(d) : undefined);
+    const d: Drawn = field(x, key, c, b.action && !b.autosave ? () => live(d) : undefined);
     const i = d.row.querySelector<HTMLElement>("input, select");
     if (i && x.open && !focused.has(key + x.name)) {
       focused.add(key + x.name);
@@ -28,6 +29,8 @@ export function config(b: Form, c: Ctx): HTMLElement {
     return d;
   });
   f.append(...all.map((d) => d.row));
+  readable(f, () => (blocked(all) ? null : values(all)));
+  saving(f, b, c, all);
   const s = b.submit;
   if (!s) return f;
   const go = btn(s.label, "", undefined, s.action);

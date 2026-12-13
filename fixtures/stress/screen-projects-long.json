@@ -1,0 +1,135 @@
+{
+  "blocks": [
+    {
+      "brand": {
+        "href": "#home",
+        "icon": "◈",
+        "label": "Workspace"
+      },
+      "empty": "No pages yet",
+      "footer": [
+        {
+          "href": "#settings",
+          "icon": "⚙",
+          "label": "Settings"
+        }
+      ],
+      "groups": [
+        {
+          "links": [
+            {
+              "href": "#home",
+              "image": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAAAFklEQVR42mOQz39NEmIY1TCqYfhqAACg0HkQHKvk/AAAAABJRU5ErkJggg==",
+              "label": "Home"
+            },
+            {
+              "badge": {
+                "count": 12
+              },
+              "current": true,
+              "href": "#inbox",
+              "icon": "✉",
+              "label": "Inbox"
+            }
+          ]
+        },
+        {
+          "links": [
+            {
+              "children": [
+                {
+                  "href": "#spring",
+                  "label": "Spring launch"
+                },
+                {
+                  "href": "#archive",
+                  "label": "Archive"
+                }
+              ],
+              "icon": "◆",
+              "label": "Projects",
+              "open": true
+            },
+            {
+              "badge": {
+                "count": 3,
+                "tone": "bad"
+              },
+              "href": "#alerts",
+              "icon": "⚑",
+              "label": "Alerts"
+            }
+          ],
+          "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it"
+        }
+      ],
+      "id": "pr-nav",
+      "label": "main",
+      "phone": "drawer",
+      "type": "nav"
+    },
+    {
+      "blocks": [
+        {
+          "id": "pr-list",
+          "rows": [
+            {
+              "button": {
+                "action": "open",
+                "label": "Open"
+              },
+              "id": "pr-1",
+              "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+              "type": "row",
+              "value": "12 May"
+            },
+            {
+              "button": {
+                "action": "open",
+                "label": "Open"
+              },
+              "id": "pr-2",
+              "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+              "type": "row",
+              "value": "3 Jun"
+            },
+            {
+              "button": {
+                "action": "open",
+                "label": "Open"
+              },
+              "id": "pr-3",
+              "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+              "type": "row",
+              "value": "28 Jun"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "drawer": "☰ 3 projects",
+      "fold": {
+        "open": true
+      },
+      "header": "Projects",
+      "id": "pr-projects",
+      "side": "start",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "id": "pr-note",
+          "markdown": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+          "type": "text"
+        }
+      ],
+      "header": "Costing",
+      "id": "pr-main",
+      "type": "section"
+    }
+  ],
+  "id": "projects",
+  "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+  "type": "screen"
+}

@@ -1,7 +1,7 @@
 use serde_json::Value;
 
 use crate::behave;
-use crate::site::write::{get, shown, W};
+use crate::site::write::{get, on, shown, W};
 
 pub(super) fn view(w: &mut W<'_>, x: &Value, attrs: &[(&str, &str)]) {
     input(w, x, attrs, false, get(x, "placeholder").unwrap_or_default());
@@ -32,8 +32,27 @@ pub(super) fn input(w: &mut W<'_>, x: &Value, attrs: &[(&str, &str)], password: 
     }
     attrs.push(("placeholder", placeholder));
     let value = shown(x.get("value"));
-    if !password && !value.is_empty() {
+    let kept = password && on(x, "set") && on(x, "reveal");
+    if (!password || kept) && !value.is_empty() {
         attrs.push(("value", &value));
     }
+    if value.is_empty() || !(kept || (!password && locked(x))) {
+        w.open("input", "", &attrs);
+        return;
+    }
+    w.open("span", "fed", &[]);
     w.open("input", "", &attrs);
+    if kept {
+        w.open("button", "fet", &[("type", "button"), ("aria-pressed", "false")]);
+        w.el("span", "as-button-label", w.locale.word("reveal"));
+        w.close("button");
+    }
+    w.open("button", "fet", &[("type", "button"), ("data-copy", &value)]);
+    w.el("span", "as-button-label", w.locale.word("copy"));
+    w.close("button");
+    w.close("span");
+}
+
+fn locked(x: &Value) -> bool {
+    x.get("enabled") == Some(&Value::Bool(false))
 }

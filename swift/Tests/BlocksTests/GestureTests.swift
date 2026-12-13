@@ -91,6 +91,47 @@ final class GestureTests: XCTestCase {
         }
     }
 
+    func testSectionRulesGiveEveryCaseTheCratesWidthWordsAndSteps() throws {
+        let f = try read("section.json")
+        let s = try XCTUnwrap(f["block"]).decode(Blocks.Section.self)
+        for c in f.list("cases") {
+            let grab = c.string("grab") ?? ""
+            let got: UInt32? =
+                if let r = number(c["reach"]) {
+                    s.candidate(grab, r)
+                } else {
+                    c.list("nudges").reduce(s.start(grab)) { from, n in from.flatMap { s.nudge(grab, from: $0, by: nudge(n)) } }
+                }
+            XCTAssertEqual(got, number(c["want"]).map { UInt32($0) }, grab)
+            XCTAssertEqual(got.map { s.says(grab, $0) }, c.string("says"), grab)
+        }
+        for (grab, want) in f["steps"]?.fields ?? [:] {
+            XCTAssertEqual(s.steps(grab).map(\.0), want.items.compactMap(\.string), grab)
+        }
+    }
+
+    func testBoardRulesGiveEachFixtureCaseItsLaneItsWordsAndItsSteps() throws {
+        let f = try read("board.json")
+        let b = Board(try XCTUnwrap(f["block"]).decode(Blocks.Section.self))
+        XCTAssertEqual(f.list("cases").count, 13)
+        for c in f.list("cases") {
+            let grab = c.string("grab") ?? ""
+            let got: CardMove? =
+                if let r = number(c["reach"]) {
+                    b.candidate(grab, r)
+                } else {
+                    c.list("nudges").reduce(b.start(grab)) { from, n in from.flatMap { b.nudge(grab, from: $0, by: nudge(n)) } }
+                }
+            let want = c["want"].flatMap { w in w.string("card").map { CardMove(card: $0, lane: w.string("lane") ?? "") } }
+            XCTAssertEqual(got, want, grab)
+            XCTAssertEqual(got.map { b.says(grab, $0) }, c.string("says"), grab)
+        }
+        XCTAssertEqual(f["steps"]?.fields.count, 3)
+        for (grab, want) in f["steps"]?.fields ?? [:] {
+            XCTAssertEqual(b.steps(grab).map(\.0), want.items.compactMap(\.string), grab)
+        }
+    }
+
     private func cell(_ v: JSONValue?) -> GridGrab {
         if let id = v?.string { return .row(id) }
         return .cell(row: v?.string("row") ?? "", column: v?.string("column") ?? "")
@@ -101,7 +142,9 @@ final class GestureTests: XCTestCase {
         let t = try XCTUnwrap(f["block"]).decode(Blocks.Table.self)
         let cases = f.list("cases")
         XCTAssertGreaterThanOrEqual(cases.count, 20)
-        for c in cases {
+        let folded = try XCTUnwrap(f["folded"]?["block"]).decode(Blocks.Table.self)
+        let all = cases.map { (t, $0) } + (f["folded"]?.list("cases") ?? []).map { (folded, $0) }
+        for (t, c) in all {
             let g = cell(c["grab"])
             let got: GridChange? =
                 if let r = c["reach"] {

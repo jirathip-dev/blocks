@@ -1,4 +1,4 @@
-import type { Field, LineItem, Lines, Lit } from "../../gen/types.ts";
+import type { Field, LineItem, Lines, Lit, RowError } from "../../gen/types.ts";
 import { evaluate } from "../eval.ts";
 
 /// A decimal as a whole count of minor units, rounded half up, as the crate's site writer: never a float sum.
@@ -33,6 +33,21 @@ export const num = (k: Sheet, x: Field) => k.sums.has(x.name) || ("keyboard" in 
 export const ro = (k: Sheet, x: Field) => x.enabled === false || k.b.calc?.[x.name] != null;
 export const fixed = (k: Sheet) => k.b.add == null;
 export const errors = (k: Sheet) => (k.b.errors ?? []).filter((e) => e.row == null || k.d.rows.some((r) => r.id === e.row));
+export const note = (r: LineItem) => r.kind === "note";
+export const folds = (k: Sheet, r: LineItem) => !note(r) && Boolean(k.b.detail?.length || r.blocks?.length);
+export const tools = (k: Sheet) => !fixed(k) || k.d.rows.some((r) => note(r) || folds(k, r) || Boolean(r.menu?.length));
+/// A cell's mark: `err` for an error that holds the submit, `warn` for a warn mark, else none.
+export const mark = (es: RowError[], name?: string) => {
+  const on = es.filter((e) => name == null || e.name === name);
+  if (on.some((e) => e.tone !== "warn")) return "err";
+  return on.length ? "warn" : "";
+};
+/// The rows left once the row `id` and every row under it are removed.
+export function drop(rows: LineItem[], id: string): LineItem[] {
+  const gone = new Set([id]);
+  for (const r of rows) if (r.parent != null && gone.has(r.parent)) gone.add(r.id);
+  return rows.filter((r) => !gone.has(r.id));
+}
 
 function cell(k: Sheet, r: LineItem, x: Field): unknown {
   const calc = k.b.calc?.[x.name];
@@ -50,8 +65,15 @@ export function shown(k: Sheet, r: LineItem, x: Field): string {
   return v == null || v === "" ? "—" : String(v);
 }
 
-export const rows = (k: Sheet) => k.d.rows.map((r) => ({ id: r.id, values: Object.fromEntries(k.b.columns.map((x) => [x.name, cell(k, r, x) ?? ""])) }));
-export const total = (k: Sheet, n: string) => k.d.rows.reduce((t, r) => t + (minor(cell(k, r, k.b.columns.find((x) => x.name === n) ?? { type: "text", name: n }), k.scale) ?? 0), 0);
+function sent(k: Sheet, r: LineItem) {
+  const own = { id: r.id, ...(r.parent == null ? {} : { parent: r.parent }) };
+  if (note(r)) return { ...own, kind: "note", values: { note: r.values["note"] ?? "" } };
+  return { ...own, values: Object.fromEntries([...k.b.columns, ...(k.b.detail ?? [])].map((x) => [x.name, cell(k, r, x) ?? ""])) };
+}
+
+export const rows = (k: Sheet) => k.d.rows.map((r) => sent(k, r));
+export const total = (k: Sheet, n: string) =>
+  k.d.rows.filter((r) => !note(r)).reduce((t, r) => t + (minor(cell(k, r, k.b.columns.find((x) => x.name === n) ?? { type: "text", name: n }), k.scale) ?? 0), 0);
 
 /// Whether the debit and credit columns balance, and what the entry says of it.
 export function balance(k: Sheet, [dr = "", cr = ""]: string[]): { off: boolean; say: string } {
@@ -62,7 +84,7 @@ export function balance(k: Sheet, [dr = "", cr = ""]: string[]): { off: boolean;
 
 /// What holds the submit back: lines to fix, an error, an entry out of balance; empty when nothing does.
 export function holds(k: Sheet, off: boolean): string {
-  const errs = errors(k);
+  const errs = errors(k).filter((e) => e.tone !== "warn");
   const bad = new Set(errs.flatMap((e) => (e.row == null ? [] : [e.row]))).size;
   const fix = bad === 1 ? "fix 1 line" : `fix ${bad} lines`;
   const err = errs.length ? "fix the error" : "";

@@ -1,0 +1,45 @@
+{
+  "actions": [
+    {
+      "action": "report",
+      "label": "Report"
+    }
+  ],
+  "aside": "today",
+  "blocks": [
+    {
+      "id": "runs",
+      "rows": [
+        {
+          "id": "r-1",
+          "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+          "type": "row"
+        },
+        {
+          "current": true,
+          "id": "r-2",
+          "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+          "type": "row"
+        },
+        {
+          "id": "r-3",
+          "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+          "type": "row"
+        }
+      ],
+      "type": "list"
+    }
+  ],
+  "id": "crumbs",
+  "mark": "HB",
+  "status": {
+    "text": "online",
+    "tone": "ok"
+  },
+  "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+  "trail": [
+    "Harbour",
+    "Runs"
+  ],
+  "type": "screen"
+}

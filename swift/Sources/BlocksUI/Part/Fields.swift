@@ -6,6 +6,7 @@ internal struct FieldsBlock: View {
     @Environment(\.card) private var context
     @Environment(\.behaved) private var behaved
     @Environment(\.form) private var shared
+    @Environment(\.forms) private var forms
     @Environment(\.act) private var act
     @Environment(\.fileRows) private var given
     @State private var own: [String: JSONValue] = [:]
@@ -26,7 +27,7 @@ internal struct FieldsBlock: View {
     }
 
     private var live: Binding<[String: JSONValue]>? {
-        guard let action = block.action else { return nil }
+        guard block.autosave == nil, let action = block.action else { return nil }
         return Binding {
             own
         } set: { edits in
@@ -44,25 +45,37 @@ internal struct FieldsBlock: View {
         }
     }
 
-    private var fields: some View {
-        let edits = live ?? (block.submit == nil ? shared ?? $own : $own)
-        return VStack(alignment: .leading, spacing: 10) {
-            ForEach(Array(block.fields.enumerated()), id: \.offset) { _, field in
-                if !behaved.view.hidden.contains(field.kind.name) { FieldRow(field: field.kind, edits: edits) }
+    @ViewBuilder private func rows(_ edits: Binding<[String: JSONValue]>) -> some View {
+        ForEach(Array(block.fields.enumerated()), id: \.offset) { _, field in
+            if !behaved.view.hidden.contains(field.kind.name) {
+                if (try? JSONValue(field))?["divider"]?.bool == true { Divider() }
+                FieldRow(field: field.kind, edits: edits)
             }
+        }
+    }
+
+    private var fields: some View {
+        let edits = live ?? (block.submit == nil && block.autosave == nil ? shared ?? $own : $own)
+        return VStack(alignment: .leading, spacing: 10) {
+            if block.inline == true {
+                ViewThatFits(in: .horizontal) {
+                    HStack(spacing: Token.s2) { rows(edits) }
+                    VStack(alignment: .leading, spacing: Token.s2) { rows(edits) }
+                }
+            } else {
+                rows(edits)
+            }
+            if let save = block.autosave { Autosaved(save: save, values: block.fieldValues.merging(own) { $1 }) }
             if let submit = block.submit {
                 let source = Source(action: submit.action, values: submit.values)
-                let sent = block.fields.reduce(into: [String: JSONValue]()) { out, f in
-                    if let rows = uploads.wrappedValue[f.kind.name] { out[f.kind.name] = .array(rows.ids.map(JSONValue.string)) }
-                }
                 if let waits { Text(waits).ui(Scale.count, .regular, look).foregroundStyle(look.palette.mute) }
                 HStack(spacing: Token.s2) {
                     if let beside = block.beside {
-                        ActButton(source: Source(action: beside.action, tap: beside.tap, values: beside.values)) {
+                        ActButton(source: Source(beside)) {
                             CardButton(title: beside.label, tint: context.tint)
                         }
                     }
-                    ActButton(source: source, values: block.fieldValues.merging(own) { $1 }.merging(sent) { $1 }) {
+                    ActButton(source: source, values: block.fieldValues.merging(own) { $1 }.merging(uploadValues) { $1 }) {
                         CardButton(title: submit.label, primary: true, tint: context.tint)
                     }
                     .disabled(block.id.map(behaved.view.disabled.contains) == true || waits != nil || held)
@@ -70,5 +83,19 @@ internal struct FieldsBlock: View {
             }
         }
         .environment(\.uploads, uploads).environment(\.formId, block.id)
+        .onChange(of: edits.wrappedValue, initial: true) { _, now in publish(now) }
+        .onChange(of: uploads.wrappedValue) { _, _ in publish(edits.wrappedValue) }
+    }
+
+    private var uploadValues: [String: JSONValue] {
+        block.fields.reduce(into: [String: JSONValue]()) { out, f in
+            if let rows = uploads.wrappedValue[f.kind.name] { out[f.kind.name] = .array(rows.ids.map(JSONValue.string)) }
+        }
+    }
+
+    private func publish(_ now: [String: JSONValue]) {
+        guard let id = block.id else { return }
+        forms?.values[id] = block.fieldValues.merging(now) { $1 }.merging(uploadValues) { $1 }
+        if waits != nil || held { forms?.busy.insert(id) } else { forms?.busy.remove(id) }
     }
 }

@@ -6,10 +6,10 @@ pick!(
 );
 
 const FILL: &[Rule] = &[Rule::sheet(concat!(
-                ":is(.as-surface,.sp,.pg,.im,.tm,.dcs,.empty,.mkbar,.rdb,.b-confirm,.st){border-color:transparent;box-shadow:none}.sdtb{border-color:transparent}",
+                ":is(.as-surface,.sp,.pg,.im,.tm,.dcs,.empty,.mkbar,.rdb,.st){border-color:transparent;box-shadow:none}.sdtb{border-color:transparent}",
                 ".st{background:var(--card)}.stats{gap:var(--s1);margin-inline:var(--s3)}",
                 ".list{gap:0}.list>:is(.row,.rw){background:linear-gradient(var(--line),var(--line)) 50% 100%/calc(100% - 2 * var(--s3)) 1px no-repeat;border:0;box-shadow:none}",
-                ".list>:is(.row,.rw):last-child{background:none}.list>.row.tap:hover{background:var(--card)}",
+                ".list>:is(.row,.rw):last-child{background:none}.list>.row.tap:hover{background:var(--card)}.list>.row[aria-current=page]{background:var(--edge)}",
                 ".sh{color:var(--mute);font-size:var(--fs-meta);font-weight:500}.sec>.sh{margin:var(--s4) 0 var(--s1);padding:0 var(--s3)}",
                 ".list>.row{gap:10px;padding:0 var(--s3)}.rm{flex:0 1 auto;flex-wrap:nowrap;gap:0 10px}.rt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
                 ".rs{flex-basis:auto;flex-shrink:0}:is(.rs,.rs.bad,.rs.warn,.rv){color:var(--mute);font-size:var(--fs-meta)}",

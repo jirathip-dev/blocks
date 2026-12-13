@@ -16,5 +16,7 @@
 .fs:has(input:disabled) .fsv{color:var(--mute)}
 .fs:has(input:disabled) input{cursor:default}
 .fd.sl.err .fs{box-shadow:inset var(--mark) 0 0 var(--r);padding-left:var(--s3)}
+.fd.sl.chg:not(.err) .fsv{color:var(--fk-a)}
+.fd.sl.chg:not(.err) .fst>b,.fd.sl.chg:not(.err) .fsb{background:var(--a)}
 .fs>.fe{padding:0;box-shadow:none;border:0}
 @media (max-width:600px){.fd.sl{flex-direction:column;align-items:stretch}}

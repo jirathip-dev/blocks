@@ -1,0 +1,136 @@
+{
+  "type": "lines",
+  "id": "quotation",
+  "name": "items",
+  "label": "quotation lines",
+  "columns": [
+    {
+      "type": "text",
+      "name": "item",
+      "label": "Item"
+    },
+    {
+      "type": "text",
+      "name": "qty",
+      "label": "Qty",
+      "keyboard": "number"
+    },
+    {
+      "type": "text",
+      "name": "price",
+      "label": "Price",
+      "keyboard": "number"
+    },
+    {
+      "type": "text",
+      "name": "amount",
+      "label": "Amount"
+    }
+  ],
+  "items": [
+    {
+      "id": "q1",
+      "values": {
+        "item": "Oak desk",
+        "price": "380",
+        "qty": "2"
+      },
+      "menu": [
+        {
+          "label": "Split line",
+          "action": "split"
+        },
+        {
+          "label": "Turn into note",
+          "action": "to-note",
+          "confirm": {
+            "title": "Turn line 1 into a note?",
+            "message": "Its quantity and price are cleared.",
+            "ok": "Turn into note"
+          }
+        }
+      ],
+      "blocks": [
+        {
+          "type": "images",
+          "id": "q1-photos",
+          "items": [
+            {
+              "src": "media/sample.svg",
+              "alt": "the desk as fitted"
+            }
+          ]
+        }
+      ],
+      "open": true
+    },
+    {
+      "id": "q1a",
+      "values": {
+        "item": "Fitting",
+        "price": "60",
+        "qty": "1"
+      },
+      "parent": "q1"
+    },
+    {
+      "id": "q2",
+      "values": {
+        "note": "Delivery within two weeks of the order."
+      },
+      "kind": "note",
+      "menu": [
+        {
+          "label": "Turn into item",
+          "action": "to-item"
+        }
+      ]
+    }
+  ],
+  "calc": {
+    "amount": {
+      "mul": [
+        {
+          "get": "qty"
+        },
+        {
+          "get": "price"
+        }
+      ]
+    }
+  },
+  "sum": [
+    "amount"
+  ],
+  "add": "add line",
+  "errors": [
+    {
+      "row": "q1",
+      "name": "price",
+      "message": "",
+      "tone": "warn"
+    },
+    {
+      "row": "q1",
+      "name": "amount",
+      "message": "",
+      "tone": "warn"
+    }
+  ],
+  "detail": [
+    {
+      "type": "text",
+      "name": "spec",
+      "label": "Specification"
+    },
+    {
+      "type": "text",
+      "name": "finish",
+      "label": "Finish"
+    }
+  ],
+  "autosave": {
+    "action": "save-quote",
+    "version": "q3"
+  }
+}

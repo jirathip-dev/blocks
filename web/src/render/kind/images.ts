@@ -1,30 +1,36 @@
 import type { Images } from "../../gen/types.ts";
 import { zoomed } from "../../gesture.ts";
 import { linkable } from "../act.ts";
+import { badge } from "../badge.ts";
 import { btn, el, h, href } from "../dom.ts";
 
 export function images(b: Images): HTMLElement {
   const s = el("div", "imgs");
   for (const i of b.items) {
-    if (!linkable(i.src)) {
-      s.append(h("span", "", i.alt ?? ""));
-      continue;
-    }
-    const a = href(el("a"), new URL(i.src.replace(/^[/]/, ""), document.baseURI).href);
-    a.onclick = (e) => {
-      e.preventDefault();
-      const all = Array.from(document.querySelectorAll<HTMLAnchorElement>("main .imgs a"));
-      viewer(
-        all.map((x) => [x.href, x.querySelector("img")?.alt ?? ""]),
-        Math.max(0, all.indexOf(a)),
-      );
-    };
-    const im = el("img");
-    Object.assign(im, { src: a.href, alt: i.alt ?? "", loading: "lazy" });
-    a.append(im);
-    s.append(a);
+    const f = el("figure", "b-images__item");
+    s.append(f);
+    if (linkable(i.src)) f.append(picture(i.src, i.alt ?? ""));
+    else f.append(h("span", "", i.alt ?? ""));
+    if (i.badge) f.append(" ", badge("b-images__badge", i.badge));
+    if (i.caption) f.append(h("figcaption", "m b-images__caption", i.caption));
   }
   return s;
+}
+
+function picture(src: string, alt: string): HTMLElement {
+  const a = href(el("a"), new URL(src.replace(/^[/]/, ""), document.baseURI).href);
+  a.onclick = (e) => {
+    e.preventDefault();
+    const all = Array.from(document.querySelectorAll<HTMLAnchorElement>("main .imgs a"));
+    viewer(
+      all.map((x) => [x.href, x.querySelector("img")?.alt ?? ""]),
+      Math.max(0, all.indexOf(a)),
+    );
+  };
+  const im = el("img");
+  Object.assign(im, { src: a.href, alt, loading: "lazy" });
+  a.append(im);
+  return a;
 }
 
 /// The image viewer over the page: fitted; the one zoom (a pinch, Ctrl and wheel, a double tap, + and -), a swipe goes to the next, [save].

@@ -4,6 +4,7 @@ mod explore;
 mod fetch;
 mod files;
 mod new;
+mod pin;
 mod read;
 mod skill;
 mod skill_eval;

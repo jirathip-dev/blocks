@@ -1,0 +1,49 @@
+{
+  "type": "screen",
+  "id": "chats",
+  "blocks": [
+    {
+      "type": "list",
+      "id": "home-chats",
+      "rows": [
+        {
+          "type": "row",
+          "id": "home-c1",
+          "title": "Scout",
+          "value": "14:32"
+        },
+        {
+          "type": "row",
+          "id": "home-c2",
+          "title": "Harbour Rd crew",
+          "value": "13:05"
+        },
+        {
+          "type": "row",
+          "id": "home-c3",
+          "title": "Invoices",
+          "value": "Tue"
+        },
+        {
+          "type": "row",
+          "id": "home-c4",
+          "title": "Bird watch",
+          "value": "Mon"
+        }
+      ]
+    }
+  ],
+  "chrome": {
+    "corner": {
+      "label": "Settings",
+      "icon": "gear",
+      "action": "settings"
+    },
+    "search": {
+      "name": "q",
+      "label": "Search chats",
+      "placeholder": "Search chats",
+      "filters": "home-chats"
+    }
+  }
+}

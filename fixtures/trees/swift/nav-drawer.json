@@ -1,0 +1,9 @@
+{
+  "kind": "nav",
+  "id": "drawer",
+  "variant": null,
+  "drawn": "native",
+  "role": "navigation",
+  "name": "main",
+  "children": []
+}

@@ -1,6 +1,9 @@
 use std::path::{Path, PathBuf};
 
-use blocks::theme::{default, gate, Fills, Scheme, DEFAULT_STYLE};
+use blocks::theme::{
+    default, gate, gate_series, Fills, Scheme, DEFAULT_STYLE, SERIES_DARK, SERIES_LIGHT, SERIES_NAMES,
+};
+use blocks::SeriesHue;
 
 const TOKENS: [&str; 19] = [
     "--bg", "--card", "--edge", "--line", "--scrim", "--fg", "--mute", "--l", "--link", "--g", "--a", "--r", "--p",
@@ -99,4 +102,27 @@ fn solid_fills_gate_the_background_on_each_full_accent_in_light_and_dark() {
         .collect();
     assert_eq!(light, [("--bg on --a".to_owned(), 4.5)]);
     assert_eq!(gate(&default().light, Fills::Outline), []);
+}
+
+#[test]
+fn the_series_palette_passes_the_gate_in_both_modes_and_matches_hues_and_css() {
+    assert_eq!(gate_series(&default().light), []);
+    assert_eq!(gate_series(&default().dark), []);
+    let bad_light = serde_json::to_string(&default().light)
+        .unwrap()
+        .replace("#ffffff", "#555555");
+    let misses = gate_series(&serde_json::from_str::<Scheme>(&bad_light).unwrap());
+    assert!(misses.iter().any(|m| m.got < m.min), "{misses:?}");
+    let root_css = std::fs::read_to_string(root().join("web/src/css/base/root.css")).unwrap();
+    for (i, ((name, light), dark)) in SERIES_NAMES
+        .iter()
+        .zip(SERIES_LIGHT.iter())
+        .zip(SERIES_DARK.iter())
+        .enumerate()
+    {
+        let hue: SeriesHue = serde_json::from_value(serde_json::Value::from(*name)).unwrap();
+        assert_eq!(hue.index(), Some(i), "{name}");
+        let decl = format!("--cat-{i}:light-dark({light},{dark})");
+        assert!(root_css.contains(&decl), "missing {decl}");
+    }
 }

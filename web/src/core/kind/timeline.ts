@@ -1,4 +1,5 @@
-import type { DaySpan, TimeBar, Timeline, TimeRow } from "../../gen/types.ts";
+import { seriesNames } from "../../gen/schemes.ts";
+import type { BarSeries, DaySpan, SeriesColour, TimeBar, Timeline, TimeRow } from "../../gen/types.ts";
 import type { Nudge, Rules } from "../gesture.ts";
 
 /// What a timeline's gesture grabs, as the crate's `BarGrab`: a bar's part, or a row to draw on.
@@ -150,3 +151,13 @@ export function lanes(bars: TimeBar[]): { of: Map<string, number>; n: number } {
 
 /// A bar's accessible name: its label, its span in words, how far along and whether it is fixed.
 export const barName = (x: TimeBar) => `${x.label ?? "Bar"}, ${words(x.start, x.end)}${x.progress != null ? `, ${x.progress} % done` : ""}${x.fixed ? ", fixed" : ""}`;
+
+const slot = (c: SeriesColour): number | null => {
+  if (typeof c === "number") return Number.isFinite(c) ? ((Math.trunc(c) % seriesNames.length) + seriesNames.length) % seriesNames.length : null;
+  const i = seriesNames.indexOf(c);
+  return i < 0 ? null : i;
+};
+
+/// A bar's resolved categorical palette slots (`0` to `11`) in display order; empty when unset or unknown.
+export const barSeries = (s: BarSeries | null | undefined): number[] =>
+  s == null ? [] : (Array.isArray(s) ? s : [s]).flatMap((c) => slot(c) ?? []);

@@ -1,0 +1,79 @@
+[
+  {
+    "shot": {
+      "name": "first"
+    }
+  },
+  {
+    "frame": {
+      "k": "/activity",
+      "from": 1,
+      "rev": 2,
+      "ops": [
+        {
+          "op": "merge",
+          "id": "reply",
+          "fields": {
+            "activity": {
+              "phrase": "Writing the fix",
+              "since": "2026-01-01T09:00:00Z"
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "clock": {
+      "ms": 160
+    }
+  },
+  {
+    "shot": {
+      "name": "change"
+    }
+  },
+  {
+    "frame": {
+      "k": "/activity",
+      "from": 2,
+      "rev": 3,
+      "ops": [
+        {
+          "op": "merge",
+          "id": "reply",
+          "fields": {
+            "activity": null,
+            "blocks": [
+              {
+                "type": "text",
+                "id": "reply-t",
+                "parts": [
+                  {
+                    "part": "para",
+                    "spans": [
+                      {
+                        "text": "Both fail on the same line: the lockfile pins serde twice."
+                      }
+                    ]
+                  }
+                ],
+                "streaming": true
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "clock": {
+      "ms": 160
+    }
+  },
+  {
+    "shot": {
+      "name": "handoff"
+    }
+  }
+]

@@ -15,7 +15,7 @@ export type Built = Of<"screen"> & { readonly [checked]: true };
 type Obj = Record<string, unknown>;
 
 const KINDS = Object.keys(hooks);
-const LISTS = ["blocks", "rows", "buttons"];
+const LISTS = ["blocks", "rows", "buttons", "peek"];
 const DRAWN = ["row", "text", "island"];
 const NAMED = ["title", "label", "header", "question", "name", "file", "command", "source", "src"];
 
@@ -55,7 +55,7 @@ const each = (l: unknown) => (Array.isArray(l) ? l.map(copy) : l);
 function fill(o: Obj): Obj {
   const kind = typeof o["type"] === "string" ? o["type"] : "";
   if (KINDS.includes(kind) && !DRAWN.includes(kind) && o["fallback"] === undefined) o["fallback"] = plain(o, kind);
-  for (const k of LISTS) if (k in o) o[k] = each(o[k]);
+  for (const k of LISTS) if (k in o && !(k === "buttons" && kind === "row")) o[k] = each(o[k]);
   if (Array.isArray(o["rounds"])) o["rounds"] = o["rounds"].map((r) => (isObj(r) && "blocks" in r ? { ...r, blocks: each(r["blocks"]) } : r));
   return o;
 }

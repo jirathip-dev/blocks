@@ -1,0 +1,70 @@
+{
+  "kind": "screen",
+  "id": "fields-signature",
+  "variant": null,
+  "drawn": "native",
+  "role": "group",
+  "name": "fields-signature",
+  "children": [
+    {
+      "kind": "form",
+      "id": "signature",
+      "variant": null,
+      "drawn": "native",
+      "role": "form",
+      "name": "signature",
+      "fields": [
+        {
+          "name": "sign-empty",
+          "type": "signature",
+          "drawn": "native",
+          "role": "group",
+          "label": "Received by"
+        },
+        {
+          "name": "sign",
+          "type": "signature",
+          "drawn": "native",
+          "role": "group",
+          "label": "Received by"
+        },
+        {
+          "name": "sign-error",
+          "type": "signature",
+          "drawn": "native",
+          "role": "group",
+          "label": "Received by"
+        },
+        {
+          "name": "sign-was",
+          "type": "signature",
+          "drawn": "native",
+          "role": "group",
+          "label": "Received by"
+        },
+        {
+          "name": "sign-doc",
+          "type": "signature",
+          "drawn": "native",
+          "role": "group",
+          "label": "Received by"
+        },
+        {
+          "name": "sign-label",
+          "type": "signature",
+          "drawn": "native",
+          "role": "group",
+          "label": "A label long enough to wrap onto a second line on a phone held upright"
+        },
+        {
+          "name": "sign-drawn",
+          "type": "signature",
+          "drawn": "native",
+          "role": "group",
+          "label": "Received by"
+        }
+      ],
+      "children": []
+    }
+  ]
+}

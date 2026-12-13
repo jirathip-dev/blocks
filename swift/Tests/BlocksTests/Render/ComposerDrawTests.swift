@@ -17,4 +17,21 @@ extension RenderTests {
         XCTAssertEqual(try pixels(BlocksView(block(idle), source: .core), red), 0)
         XCTAssertGreaterThan(try pixels(BlocksView(block(busy), source: .core), red), 0)
     }
+
+    func testAPillIsOneRowATapTallAndItsTypingFixtureDrawsItsText() throws {
+        let empty = try fixture("composer-pill"), typed = try fixture("composer-pill-typing")
+        XCTAssertGreaterThanOrEqual(height(BlocksView(empty, source: .core)), 52)
+        let fg = try near(Look(still: true).palette.foreground)
+        let ink = { (b: Block) in try self.pixels(BlocksView(b, source: .core), fg) }
+        XCTAssertGreaterThan(try ink(typed), try ink(empty))
+    }
+
+    func testAChipsIconIsDrawnBeforeItsValue() throws {
+        let ink = try near(Look(still: true).palette.foreground)
+        let chip = { (icon: String) in
+            try self.block(#"{"type": "composer", "action": "say", "chips": [{"name": "model", "cur": "fable", "all": ["fable"]\#(icon)}]}"#)
+        }
+        let (plain, marked) = (try pixels(BlocksView(chip(""), source: .core), ink), try pixels(BlocksView(chip(#", "icon": "◆""#), source: .core), ink))
+        XCTAssertGreaterThan(marked, plain + 20, "the glyph in the chip")
+    }
 }

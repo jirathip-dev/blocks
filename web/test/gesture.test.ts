@@ -5,6 +5,7 @@ import { view } from "../src/core/eval.ts";
 import { step } from "../src/core/gesture.ts";
 import { list } from "../src/core/kind/list.ts";
 import { asks, media, named } from "../src/core/kind/media.ts";
+import { board, section } from "../src/core/kind/section.ts";
 import { timeline } from "../src/core/kind/timeline.ts";
 
 const read = (f) => JSON.parse(readFileSync(new URL(`../../fixtures/gesture/${f}`, import.meta.url), "utf8"));
@@ -35,6 +36,17 @@ test("list rules give fixtures/gesture/list.json the crate's orders, words and s
   for (const [g, want] of Object.entries(steps)) deepStrictEqual(list.steps(block, g).map(([n]) => n), want, g);
 });
 
+test("section rules give fixtures/gesture/section.json the crate's widths, words and steps", () => {
+  const { block, cases, steps } = read("section.json");
+  ok(cases.length >= 10);
+  for (const c of cases) {
+    const got = c.reach !== undefined ? section.candidate(block, c.grab, c.reach) : c.nudges.reduce((from, n) => from && section.nudge(block, c.grab, from, n), section.start(block, c.grab));
+    deepStrictEqual(got, c.want, `${c.grab} ${JSON.stringify(c.reach ?? c.nudges)}`);
+    deepStrictEqual(got && section.says(block, c.grab, got), c.says ?? null, c.grab);
+  }
+  for (const [g, want] of Object.entries(steps)) deepStrictEqual(section.steps(block, g).map(([n]) => n), want, g);
+});
+
 test("media rules give fixtures/gesture/media.json the crate's changes, words, steps and names", () => {
   const { block, cases, steps, names, asks: asked } = read("media.json");
   ok(cases.length >= 20);
@@ -46,6 +58,51 @@ test("media rules give fixtures/gesture/media.json the crate's changes, words, s
   for (const s of steps) deepStrictEqual(media.steps(block, s.grab).map(([n]) => n), s.want, JSON.stringify(s.grab));
   for (const [id, want] of Object.entries(names)) deepStrictEqual(named(block, id), want, id);
   for (const [id, want] of Object.entries(asked)) deepStrictEqual(asks(block, id)?.title ?? null, want, id);
+});
+
+test("board rules give fixtures/gesture/board.json the crate's lanes, words and steps", () => {
+  const { block, cases, steps } = read("board.json");
+  ok(cases.length >= 10);
+  for (const c of cases) {
+    const got = c.reach !== undefined ? board.candidate(block, c.grab, c.reach) : c.nudges.reduce((from, n) => from && board.nudge(block, c.grab, from, n), board.start(block, c.grab));
+    deepStrictEqual(got, c.want, `${c.grab} ${JSON.stringify(c.reach ?? c.nudges)}`);
+    deepStrictEqual(got && board.says(block, c.grab, got), c.says ?? null, c.grab);
+  }
+  for (const [g, want] of Object.entries(steps)) deepStrictEqual(board.steps(block, g).map(([n]) => n), want, g);
+});
+
+const deals = { type: "screen", id: "deals", title: "Deals", blocks: [JSON.parse(readFileSync(new URL("../../fixtures/blocks/section-board.json", import.meta.url), "utf8"))] };
+const moved = (card, lane) => [{ screen: "deals", action: "move-card", block: "board", values: { to: { card, lane } } }];
+
+test("a board draws its lanes with headers and counts, and a card's move sends the same one action by pointer, keys and named action, at 390 and 1440, in the web and React views", async () => {
+  const { shot: draw } = await import("../shot/shot.ts");
+  const { webkit } = await import("playwright");
+  const browser = await webkit.launch();
+  const shot = (o) => draw({ ...o, browser, size: `${o.width}x900` });
+  const moves = [
+    { via: "pointer", reach: [[-20, 0], [-60, 0]], to: null },
+    { via: "keys", reach: [{ dir: "right" }], to: "doing" },
+    { via: "keys", reach: [{ dir: "right", big: true }], to: "done" },
+    { via: "action", reach: ["Move to next stage"], to: "doing" },
+  ];
+  try {
+    for (const adapter of ["html", "react"])
+      for (const width of [390, 1440]) {
+        const drawn = await shot({ screen: deals, css, adapter, width, check: true, steps: [{ shot: { name: "board" } }] });
+        deepStrictEqual(drawn.faults, [], `${adapter} ${width}`);
+        const text = JSON.stringify(drawn.trees.board);
+        for (const said of ["To do2", "Doing1", "Done0No cards"]) ok(text.includes(said), `${adapter} ${width} draws ${said}`);
+        for (const m of moves) {
+          const { report } = await shot({ screen: deals, css, adapter, width, steps: [{ gesture: { id: "board", grab: "c1", via: m.via, reach: m.reach } }] });
+          deepStrictEqual(report.sent, m.to ? moved("c1", m.to) : [], `${adapter} ${width} ${m.via}`);
+        }
+        const reach = width > 700 ? [[0, 10], [400, 10]] : [[0, 10], [0, 120]];
+        const lane = await shot({ screen: deals, css, adapter, width, steps: [{ gesture: { id: "board", grab: "c3", via: "pointer", reach } }] });
+        deepStrictEqual(lane.report.sent, moved("c3", "done"), `${adapter} ${width} drag`);
+      }
+  } finally {
+    await browser.close();
+  }
 });
 
 test("timeline rules give fixtures/gesture/timeline.json the crate's spans, words and steps", () => {
@@ -144,13 +201,14 @@ test("the one zoom: Ctrl and wheel live then settled, + and 0, and a double tap,
 
 test("table rules give fixtures/gesture/table.json the crate's cells, orders, words, steps and worked cells", async () => {
   const { grid, worked } = await import("../src/core/kind/table.ts");
-  const { block, cases, steps, worked: want } = read("table.json");
+  const { block: quote, cases, steps, worked: want, folded } = read("table.json");
   ok(cases.length >= 20);
-  for (const c of cases) {
+  for (const [block, c] of [...cases.map((c) => [quote, c]), ...folded.cases.map((c) => [folded.block, c])]) {
     const got = c.reach !== undefined ? grid.candidate(block, c.grab, c.reach) : c.nudges.reduce((from, n) => from && grid.nudge(block, c.grab, from, n), grid.start(block, c.grab));
     deepStrictEqual(got, c.want, `${JSON.stringify(c.grab)} ${JSON.stringify(c.reach ?? c.nudges)}`);
     deepStrictEqual(got && grid.says(block, c.grab, got), c.says ?? null, JSON.stringify(c.grab));
   }
+  const block = quote;
   for (const [g, w] of Object.entries(steps)) deepStrictEqual(grid.steps(block, g).map(([n]) => n), w, g);
   for (const [id, cells] of Object.entries(want)) {
     const r = worked(block, block.rows.find((x) => x.id === id));

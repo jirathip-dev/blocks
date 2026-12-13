@@ -31,7 +31,7 @@ async function markup(p, b) {
     a.replaceChildren(window.H.render(b, ctx));
     if (window.view) window.view.set(b);
     else window.view = window.R.boot(r, b, { sent: (a) => (window.sent.push(a), true), dropped: () => {} });
-    await new Promise((t) => setTimeout(t));
+    await new Promise((t) => requestAnimationFrame(t));
     const kept = (n) => n === "role" || n.startsWith("data-") || n.startsWith("aria-");
     const seen = (e) => [e.tagName, [...e.classList].sort().join(" "), e.getAttributeNames().filter(kept).sort().map((n) => `${n}=${e.getAttribute(n)}`), [...e.childNodes].filter((t) => t.nodeType === 3).map((t) => t.textContent).join("")];
     const all = (root) => (root ? [root, ...root.querySelectorAll("*")].map(seen) : []);
@@ -41,7 +41,7 @@ async function markup(p, b) {
 
 test("each kind React draws natively writes the HTML renderer's markup: tags, classes, data-*, role, aria-* and own text, in order", async () => {
   const p = await page();
-  for (const b of [...native.map(fixture), fixture("table-grid"), ...fields, ...more]) {
+  for (const b of [...native.map(fixture), ...["config-tomorrow-plan", "table-grid", "table-matrix", "list-across", "row-peek", "row-chips", "message-arriving", "screen-two", "screen-six"].map(fixture), ...fields, ...more]) {
     const [want, got] = await markup(p, b);
     ok(want.length > 1, `${b.type} ${b.id}: drew nothing`);
     deepStrictEqual(got, want, `${b.type} ${b.id}`);

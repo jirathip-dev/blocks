@@ -1,56 +1,246 @@
-use blocks::{Bar, Row, Toned};
-use egui::{vec2, Rect, RichText, Sense, Ui};
+use std::borrow::Cow;
+use std::ops::Range;
+
+use blocks::{Act, Bar, Row, RowTick, Shown, Tone, Toned};
+use egui::text::{LayoutJob, TextFormat};
+use egui::{
+    vec2, Align, Button, Checkbox, Id, Layout, Rect, Response, RichText, Sense, TextStyle, TextWrapMode, Ui, UiBuilder,
+    WidgetInfo,
+};
 
 use crate::act;
 use crate::bidi;
 use crate::cx::{Cx, Draw};
+use crate::look::{FACE, FACE_ROW, FACE_TOP, RING, TAP, TILE, TILE_TALL};
 use crate::menu;
+use crate::picture::{Crop, Fit, Frame as PicFrame, Have, Size};
 use crate::text::shown;
 
 pub(super) const DRAW: Option<Draw<Row>> = Some(draw);
 
+const NARROW: f32 = 600.0;
+
 fn draw(b: &Row, ui: &mut Ui, cx: &mut Cx<'_>) {
-    let list = b.menu.as_deref().unwrap_or_default();
-    menu::beside(ui, cx, &b.title, list, |ui, cx| {
-        act::whole(ui, cx, b.tap.as_ref(), &b.title, |ui, cx| head(b, ui, cx));
-    });
+    if cx.tile {
+        return tile(b, ui, cx);
+    }
+    let acts = b.buttons.as_deref().unwrap_or_default();
+    let narrow = ui.ctx().content_rect().width() < NARROW;
+    let fold = (narrow && !acts.is_empty()).then(|| ui.make_persistent_id(("row-fold", b.id.as_deref(), &b.title)));
+    let folded = fold.is_some_and(|id| ui.data(|d| d.get_temp(id)).unwrap_or(false));
+    let own = b.menu.as_deref().unwrap_or_default();
+    let list: Cow<'_, [Act]> = if folded { acts.iter().chain(own).cloned().collect() } else { Cow::Borrowed(own) };
+    let list = list.as_ref();
+    let under = ui.painter().add(egui::Shape::Noop);
+    let was = cx.on;
+    cx.on &= !super::peek::open(b, false, ui);
+    let r = ui
+        .scope(|ui| {
+            menu::beside(ui, cx, &b.title, list, b.peek.is_none(), |ui, cx| {
+                act::whole(ui, cx, b.tap.as_ref(), &b.title, |ui, cx| head(b, fold, ui, cx));
+            });
+        })
+        .response;
+    cx.on = was;
+    super::peek::watch(b, false, r.rect, ui, cx);
+    super::peek::draw(b, false, ui, cx);
+    if b.current == Some(true) {
+        let fill = cx.look.hover(ui);
+        let stroke = egui::Stroke::new(1.0, cx.look.line(ui));
+        ui.painter().set(
+            under,
+            egui::epaint::RectShape::new(r.rect, cx.look.radius(), fill, stroke, egui::StrokeKind::Inside),
+        );
+        ui.ctx().accesskit_node_builder(r.id, |n| n.set_selected(true));
+    }
     for r in b.rounds.iter().flatten() {
         cx.blocks(ui, r.blocks.as_deref().unwrap_or_default());
     }
 }
 
-fn head(b: &Row, ui: &mut Ui, cx: &mut Cx<'_>) {
+fn head(b: &Row, fold: Option<Id>, ui: &mut Ui, cx: &mut Cx<'_>) {
     let (look, values, now) = (cx.look, cx.values(), cx.now);
     let text = |s| shown(s, values, now);
-    ui.horizontal_wrapped(|ui| {
+    ui.horizontal(|ui| {
         ui.set_min_width(ui.available_width());
-        if let Some(f) = &b.figure {
-            cx.art.figure(f, ui);
+        if let Some(t) = &b.tick {
+            tick(t, &b.title, ui, cx);
         }
-        ui.vertical(|ui| {
-            bidi::label(ui, RichText::new(&b.title).color(look.fg(ui)));
-            if let Some(s) = &b.subtitle {
-                toned(ui, cx, s);
+        if let Some(f) = &b.figure {
+            draw_figure(f, b.id.as_deref().unwrap_or_default(), ui, cx);
+        }
+        let unread = b.unread == Some(true);
+        let wide = if fold.is_none() { b.buttons.as_deref().unwrap_or_default() } else { &[] };
+        let has_right = b.value.is_some()
+            || b.badge.is_some()
+            || b.button.is_some()
+            || unread
+            || !wide.is_empty()
+            || b.swipe.as_ref().is_some_and(|s| !s.is_empty());
+        if !has_right {
+            left_col(b, fold, ui, cx);
+            return;
+        }
+        ui.with_layout(Layout::right_to_left(Align::Min), |ui| {
+            if unread {
+                dot(ui, cx);
             }
-            if let Some(r) = &b.bar {
-                bar(ui, cx, r);
+            let tall = ui.spacing().interact_size.y;
+            for a in wide.iter().rev() {
+                action(ui, cx, a, tall);
+            }
+            for a in b.button.iter().chain(b.swipe.iter().flatten()) {
+                menu::act(ui, cx, a);
+            }
+            if let Some(l) = &b.badge {
+                if l.popover.is_some() {
+                    super::card::pill(l, ui, cx);
+                } else {
+                    look.badge_pill(ui, &text(&l.text), l.tone.as_ref());
+                }
+            }
+            if let Some(v) = &b.value {
+                side(ui, RichText::new(text(v)).small().color(look.mute(ui)));
+            }
+            ui.with_layout(Layout::top_down(Align::Min), |ui| {
+                ui.set_width(ui.available_width().max(0.0));
+                left_col(b, fold, ui, cx);
+            });
+        });
+    });
+}
+
+fn tick(t: &RowTick, title: &str, ui: &mut Ui, cx: &mut Cx<'_>) {
+    let live = cx.on && t.action.is_some() && t.disabled != Some(true);
+    let mut on = t.checked == Some(true);
+    let r = ui.add_enabled(live, Checkbox::without_text(&mut on));
+    r.widget_info(|| WidgetInfo::selected(egui::Role::CheckBox, live, on, title));
+    if let Some(a) = t.action.as_deref().filter(|_| r.clicked()) {
+        let mut values = t.values.clone().unwrap_or_default();
+        values.insert("checked".into(), on.into());
+        act::send(cx, a, values);
+    }
+}
+
+fn side(ui: &mut Ui, text: RichText) {
+    let width = (ui.available_width() * 0.4).max(48.0).floor();
+    ui.allocate_ui_with_layout(vec2(width, 0.0), Layout::top_down(Align::Max), |ui| {
+        ui.style_mut().wrap_mode = Some(TextWrapMode::Wrap);
+        bidi::label(ui, text);
+    });
+}
+
+pub(super) fn changed_dot(ui: &mut Ui, cx: &Cx<'_>) -> Response {
+    let (rect, r) = ui.allocate_exact_size(vec2(6.0, 6.0), Sense::hover());
+    ui.painter().circle_filled(rect.center(), 3.0, cx.look.lead(ui));
+    let name = cx.locale().word("changed");
+    r.widget_info(|| WidgetInfo::labeled(egui::Role::Image, true, name));
+    r.on_hover_text(name)
+}
+
+fn dot(ui: &mut Ui, cx: &Cx<'_>) {
+    let tall = ui.text_style_height(&TextStyle::Body);
+    let (at, r) = ui.allocate_exact_size(vec2(RING * 4.0, tall), Sense::hover());
+    ui.painter().circle_filled(at.center(), RING * 2.0, cx.look.lead(ui));
+    r.widget_info(|| WidgetInfo::labeled(egui::Role::Image, true, super::form::word("dot")));
+}
+
+fn action(ui: &mut Ui, cx: &mut Cx<'_>, a: &Act, tall: f32) {
+    let sends = act::sends(a);
+    let on = cx.act_on(sends);
+    let glyph = a.icon.as_deref().map(|i| act::glyph(i).unwrap_or(i));
+    let mut text = RichText::new(glyph.unwrap_or(&a.label));
+    if a.tone == Some(Tone::Bad) {
+        text = text.color(cx.look.tone(ui, Some(&Tone::Bad)));
+    }
+    let side = if glyph.is_some() { tall } else { 0.0 };
+    let b = Button::new(bidi::text(ui, text)).min_size(vec2(side, tall));
+    let mut r = act::pressed(ui, cx, Some(sends.unwrap_or(&a.label)), on, sends, b);
+    if glyph.is_some() {
+        let said = a.label.clone();
+        ui.ctx().accesskit_node_builder(r.id, |n| n.set_label(said));
+        r = r.on_hover_text(bidi::text(ui, &a.label));
+    }
+    if r.clicked() {
+        act::run(ui, cx, a);
+    }
+}
+
+fn line_width(ui: &Ui, acts: &[Act]) -> f32 {
+    let pad = ui.spacing().button_padding.x * 2.0;
+    let gap = ui.spacing().item_spacing.x;
+    let one = |a: &Act| {
+        if a.icon.is_some() {
+            return TAP;
+        }
+        let text = bidi::text(ui, &a.label);
+        text.into_galley(ui, Some(TextWrapMode::Extend), f32::INFINITY, TextStyle::Button).size().x + pad
+    };
+    acts.iter().map(|a| one(a) + gap).sum::<f32>() - gap
+}
+
+fn under(b: &Row, id: Id, ui: &mut Ui, cx: &mut Cx<'_>) {
+    let acts = b.buttons.as_deref().unwrap_or_default();
+    let fits = line_width(ui, acts) <= ui.available_width();
+    if ui.data(|d| d.get_temp(id)) != Some(!fits) {
+        ui.data_mut(|d| d.insert_temp(id, !fits));
+        ui.ctx().request_repaint();
+    }
+    if fits {
+        ui.add_space(4.0);
+        ui.horizontal(|ui| {
+            for a in acts {
+                action(ui, cx, a, TAP);
             }
         });
-        if let Some(v) = &b.value {
-            bidi::label(ui, RichText::new(text(v)).color(look.mute(ui)));
+    }
+}
+
+fn left_col(b: &Row, fold: Option<Id>, ui: &mut Ui, cx: &mut Cx<'_>) {
+    let look = cx.look;
+    ui.vertical(|ui| {
+        ui.style_mut().wrap_mode = Some(TextWrapMode::Wrap);
+        let title = RichText::new(&b.title).color(look.fg(ui));
+        let changed = b.changed == Some(true);
+        if b.key.is_some() || changed {
+            ui.horizontal(|ui| {
+                ui.style_mut().wrap_mode = Some(TextWrapMode::Wrap);
+                if let Some(k) = &b.key {
+                    bidi::label(ui, RichText::new(k).color(look.mute(ui)));
+                }
+                bidi::label(ui, title);
+                if changed {
+                    changed_dot(ui, cx);
+                }
+            });
+        } else {
+            bidi::label(ui, title);
         }
-        if let Some(l) = &b.badge {
-            bidi::label(ui, RichText::new(text(&l.text)).color(look.tone(ui, l.tone.as_ref())));
+        if let Some(s) = &b.subtitle {
+            ui.add_space(2.0);
+            toned(ui, cx, s);
         }
-        for a in b.button.iter().chain(b.swipe.iter().flatten()) {
-            menu::act(ui, cx, a);
+        for m in b.meta.iter().flatten() {
+            ui.scope(|ui| {
+                ui.style_mut().wrap_mode = Some(TextWrapMode::Truncate);
+                toned(ui, cx, m);
+            });
+        }
+        if let Some(c) = b.badges.as_deref().filter(|c| !c.is_empty()) {
+            ui.add_space(2.0);
+            super::card::chips(c, ui, cx);
+        }
+        if let Some(id) = fold {
+            under(b, id, ui, cx);
+        }
+        if let Some(r) = &b.bar {
+            bar(ui, cx, r);
         }
     });
 }
 
-const TRACK: f32 = 4.0;
+const TRACK: f32 = 5.0;
 const ABOVE: f32 = 6.0;
-const TICK: f32 = 3.0;
 
 fn bar(ui: &mut Ui, cx: &Cx<'_>, r: &Bar) {
     let look = cx.look;
@@ -59,20 +249,125 @@ fn bar(ui: &mut Ui, cx: &Cx<'_>, r: &Bar) {
     let (track, _) = ui.allocate_exact_size(vec2(ui.available_width(), TRACK), Sense::hover());
     let fill = track.width() * v;
     let p = ui.painter();
-    p.rect_filled(track, 0.0, look.line(ui));
-    p.rect_filled(Rect::from_min_size(track.min, vec2(fill, TRACK)), 0.0, look.lead(ui));
-    if let Some(t) = r.tone.as_ref().filter(|_| r.value > 0) {
-        let at = track.min + vec2((fill - TICK).max(0.0), -TRACK / 2.0);
-        p.rect_filled(Rect::from_min_size(at, vec2(TICK, TRACK * 2.0)), 0.0, look.tone(ui, Some(t)));
+    let rad = egui::CornerRadius::same(3);
+    p.rect_filled(track, rad, look.line(ui));
+    if fill > 0.5 {
+        let ink = r.tone.as_ref().map_or_else(|| look.lead(ui), |t| look.tone(ui, Some(t)));
+        p.rect_filled(Rect::from_min_size(track.min, vec2(fill.max(TRACK), TRACK)), rad, ink);
     }
 }
 
 pub(super) fn toned(ui: &mut Ui, cx: &Cx<'_>, s: &Toned) {
     let look = cx.look;
     match s {
-        Toned::Text(s) => bidi::label(ui, RichText::new(s).color(look.mute(ui))),
-        Toned::Label(l) => {
-            bidi::label(ui, RichText::new(shown(&l.text, cx.values(), cx.now)).color(look.tone(ui, l.tone.as_ref())))
-        }
+        Toned::Text(s) => bidi::label(ui, RichText::new(s).small().color(look.mute(ui))),
+        Toned::Label(l) => match (&l.text, l.hits.as_deref()) {
+            (Shown::Text(t), Some(hits)) if !hits.is_empty() => marked(ui, cx, t, hits, l.tone.as_ref()),
+            _ => bidi::label(ui, RichText::new(shown(&l.text, cx.values(), cx.now)).small().color(look.tone(ui, l.tone.as_ref()))),
+        },
     };
+}
+
+fn marked(ui: &mut Ui, cx: &Cx<'_>, text: &str, hits: &[[u32; 2]], tone: Option<&Tone>) -> Response {
+    let look = cx.look;
+    let (font, heavy) = super::text::small_and_bold(ui);
+    let rest = tone.map_or_else(|| look.mute(ui), |t| look.tone(ui, Some(t)));
+    let ink = tone.map_or_else(|| look.fg(ui), |t| look.tone(ui, Some(t)));
+    let mut job = LayoutJob::default();
+    job.wrap.max_rows = 2;
+    job.wrap.max_width = ui.available_width();
+    for (range, hit) in hit_runs(text, hits) {
+        let format = if hit { TextFormat::simple(heavy.clone(), ink) } else { TextFormat::simple(font.clone(), rest) };
+        job.append(text.get(range).unwrap_or_default(), 0.0, format);
+    }
+    bidi::label(ui, job)
+}
+
+fn hit_runs(text: &str, hits: &[[u32; 2]]) -> Vec<(Range<usize>, bool)> {
+    let at: Vec<usize> = text.char_indices().map(|(i, _)| i).chain([text.len()]).collect();
+    let byte = |c: u32| usize::try_from(c).ok().and_then(|c| at.get(c).copied()).unwrap_or(text.len());
+    let edges: Vec<usize> = bidi::letters(text);
+    let spans = hits
+        .iter()
+        .map(|&[from, to]| {
+            let (from, to) = (byte(from), byte(to));
+            let a = edges.iter().rev().find(|&&e| e <= from).copied().unwrap_or(0);
+            let b = edges.iter().find(|&&e| e >= to).copied().unwrap_or(text.len());
+            (a, b)
+        })
+        .collect();
+    blocks::hit_runs(spans, text.len())
+}
+
+fn tile(b: &Row, ui: &mut Ui, cx: &mut Cx<'_>) {
+    let was = cx.on;
+    cx.on &= !super::peek::open(b, true, ui);
+    let sense = if cx.on { Sense::click() } else { Sense::hover() };
+    let look = cx.look;
+    let id = b.id.as_deref().unwrap_or_default();
+    let r = ui
+        .allocate_ui_with_layout(vec2(TILE, TILE_TALL), Layout::top_down(Align::Center), |ui| {
+            ui.scope_builder(UiBuilder::new().sense(sense), |ui| {
+                ui.set_width(TILE);
+                ui.set_min_height(TILE_TALL);
+                ui.style_mut().interaction.selectable_labels = false;
+                let (spot, _) = ui.allocate_exact_size(vec2(FACE_TOP, FACE_TOP), Sense::hover());
+                if let Some(f) = b.figure.as_ref().filter(|f| super::stack::has(f)) {
+                    let one = f.count.is_none() && f.avatars.as_ref().is_some_and(|a| a.len() == 1);
+                    let size = if one { FACE_TOP } else { FACE };
+                    let wide = super::stack::width(f, size);
+                    let at = Rect::from_center_size(spot.center(), vec2(wide, size));
+                    ui.scope_builder(UiBuilder::new().max_rect(at), |ui| {
+                        super::stack::draw(f, size, look.bg(ui), ui, cx, id);
+                    });
+                }
+                if b.badge.is_some() {
+                    let dot = spot.right_top() + vec2(-RING * 3.0, RING * 3.0);
+                    ui.painter().circle_filled(dot, RING * 3.0, look.lead(ui));
+                }
+                ui.style_mut().wrap_mode = Some(TextWrapMode::Truncate);
+                bidi::label(ui, RichText::new(&b.title).small().color(look.fg(ui)));
+            })
+            .response
+        })
+        .inner;
+    r.widget_info(|| WidgetInfo::labeled(egui::Role::Button, cx.on, &b.title));
+    if let Some(t) = &b.tap {
+        act::tapped(ui, cx, t, &r);
+    }
+    cx.on = was;
+    super::peek::watch(b, true, r.rect, ui, cx);
+    super::peek::draw(b, true, ui, cx);
+}
+
+fn draw_figure(f: &blocks::Figure, id: &str, ui: &mut Ui, cx: &Cx<'_>) {
+    if super::stack::has(f) {
+        let own = super::stack::draw(f, FACE_ROW, cx.look.bg(ui), ui, cx, id).width();
+        ui.add_space((cx.slot - own).max(0.0));
+        return;
+    }
+    if let Some(src) = f.icon.as_deref().filter(|s| crate::art::is_picture_src(s)) {
+        let pic = PicFrame {
+            size: Size::Exact(vec2(18.0, 18.0)),
+            fit: Fit::Thumb,
+            crop: Crop::Contain,
+        };
+        if let Have::Ready(t) = cx.have(ui, src, &pic) {
+            ui.add(pic.image(t, vec2(18.0, 18.0)));
+            return;
+        }
+    }
+    cx.art.figure(f, ui);
+}
+
+#[cfg(test)]
+mod tests {
+    use super::hit_runs;
+
+    #[test]
+    fn hits_count_characters_sort_merge_and_widen_to_whole_letters() {
+        let text = "ab 🚗 e\u{301}xyz";
+        let runs: Vec<(&str, bool)> = hit_runs(text, &[[7, 9], [6, 7], [4, 5]]).into_iter().map(|(r, h)| (&text[r], h)).collect();
+        assert_eq!(runs, [("ab 🚗", false), (" e\u{301}xy", true), ("z", false)]);
+    }
 }

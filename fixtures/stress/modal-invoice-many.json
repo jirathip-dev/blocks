@@ -1,0 +1,2077 @@
+{
+  "blocks": [
+    {
+      "blocks": [
+        {
+          "id": "invoice-fields-0",
+          "markdown": "Client, date",
+          "type": "text"
+        }
+      ],
+      "header": "Details",
+      "id": "invoice-form-0",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "invoice-pages-1",
+      "markdown": "The invoice as printed",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "invoice-rows-2",
+          "markdown": "2 lines",
+          "type": "text"
+        }
+      ],
+      "header": "Lines",
+      "id": "invoice-lines-2",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "id": "invoice-fields-3",
+          "markdown": "Client, date",
+          "type": "text"
+        }
+      ],
+      "header": "Details",
+      "id": "invoice-form-3",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "invoice-pages-4",
+      "markdown": "The invoice as printed",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "invoice-rows-5",
+          "markdown": "2 lines",
+          "type": "text"
+        }
+      ],
+      "header": "Lines",
+      "id": "invoice-lines-5",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "id": "invoice-fields-6",
+          "markdown": "Client, date",
+          "type": "text"
+        }
+      ],
+      "header": "Details",
+      "id": "invoice-form-6",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "invoice-pages-7",
+      "markdown": "The invoice as printed",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "invoice-rows-8",
+          "markdown": "2 lines",
+          "type": "text"
+        }
+      ],
+      "header": "Lines",
+      "id": "invoice-lines-8",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "id": "invoice-fields-9",
+          "markdown": "Client, date",
+          "type": "text"
+        }
+      ],
+      "header": "Details",
+      "id": "invoice-form-9",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "invoice-pages-10",
+      "markdown": "The invoice as printed",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "invoice-rows-11",
+          "markdown": "2 lines",
+          "type": "text"
+        }
+      ],
+      "header": "Lines",
+      "id": "invoice-lines-11",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "id": "invoice-fields-12",
+          "markdown": "Client, date",
+          "type": "text"
+        }
+      ],
+      "header": "Details",
+      "id": "invoice-form-12",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "invoice-pages-13",
+      "markdown": "The invoice as printed",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "invoice-rows-14",
+          "markdown": "2 lines",
+          "type": "text"
+        }
+      ],
+      "header": "Lines",
+      "id": "invoice-lines-14",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "id": "invoice-fields-15",
+          "markdown": "Client, date",
+          "type": "text"
+        }
+      ],
+      "header": "Details",
+      "id": "invoice-form-15",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "invoice-pages-16",
+      "markdown": "The invoice as printed",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "invoice-rows-17",
+          "markdown": "2 lines",
+          "type": "text"
+        }
+      ],
+      "header": "Lines",
+      "id": "invoice-lines-17",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "id": "invoice-fields-18",
+          "markdown": "Client, date",
+          "type": "text"
+        }
+      ],
+      "header": "Details",
+      "id": "invoice-form-18",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "invoice-pages-19",
+      "markdown": "The invoice as printed",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "invoice-rows-20",
+          "markdown": "2 lines",
+          "type": "text"
+        }
+      ],
+      "header": "Lines",
+      "id": "invoice-lines-20",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "id": "invoice-fields-21",
+          "markdown": "Client, date",
+          "type": "text"
+        }
+      ],
+      "header": "Details",
+      "id": "invoice-form-21",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "invoice-pages-22",
+      "markdown": "The invoice as printed",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "invoice-rows-23",
+          "markdown": "2 lines",
+          "type": "text"
+        }
+      ],
+      "header": "Lines",
+      "id": "invoice-lines-23",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "id": "invoice-fields-24",
+          "markdown": "Client, date",
+          "type": "text"
+        }
+      ],
+      "header": "Details",
+      "id": "invoice-form-24",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "invoice-pages-25",
+      "markdown": "The invoice as printed",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "invoice-rows-26",
+          "markdown": "2 lines",
+          "type": "text"
+        }
+      ],
+      "header": "Lines",
+      "id": "invoice-lines-26",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "id": "invoice-fields-27",
+          "markdown": "Client, date",
+          "type": "text"
+        }
+      ],
+      "header": "Details",
+      "id": "invoice-form-27",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "invoice-pages-28",
+      "markdown": "The invoice as printed",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "invoice-rows-29",
+          "markdown": "2 lines",
+          "type": "text"
+        }
+      ],
+      "header": "Lines",
+      "id": "invoice-lines-29",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "id": "invoice-fields-30",
+          "markdown": "Client, date",
+          "type": "text"
+        }
+      ],
+      "header": "Details",
+      "id": "invoice-form-30",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "invoice-pages-31",
+      "markdown": "The invoice as printed",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "invoice-rows-32",
+          "markdown": "2 lines",
+          "type": "text"
+        }
+      ],
+      "header": "Lines",
+      "id": "invoice-lines-32",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "id": "invoice-fields-33",
+          "markdown": "Client, date",
+          "type": "text"
+        }
+      ],
+      "header": "Details",
+      "id": "invoice-form-33",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "invoice-pages-34",
+      "markdown": "The invoice as printed",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "invoice-rows-35",
+          "markdown": "2 lines",
+          "type": "text"
+        }
+      ],
+      "header": "Lines",
+      "id": "invoice-lines-35",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "id": "invoice-fields-36",
+          "markdown": "Client, date",
+          "type": "text"
+        }
+      ],
+      "header": "Details",
+      "id": "invoice-form-36",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "invoice-pages-37",
+      "markdown": "The invoice as printed",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "invoice-rows-38",
+          "markdown": "2 lines",
+          "type": "text"
+        }
+      ],
+      "header": "Lines",
+      "id": "invoice-lines-38",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "id": "invoice-fields-39",
+          "markdown": "Client, date",
+          "type": "text"
+        }
+      ],
+      "header": "Details",
+      "id": "invoice-form-39",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "invoice-pages-40",
+      "markdown": "The invoice as printed",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "invoice-rows-41",
+          "markdown": "2 lines",
+          "type": "text"
+        }
+      ],
+      "header": "Lines",
+      "id": "invoice-lines-41",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "id": "invoice-fields-42",
+          "markdown": "Client, date",
+          "type": "text"
+        }
+      ],
+      "header": "Details",
+      "id": "invoice-form-42",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "invoice-pages-43",
+      "markdown": "The invoice as printed",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "invoice-rows-44",
+          "markdown": "2 lines",
+          "type": "text"
+        }
+      ],
+      "header": "Lines",
+      "id": "invoice-lines-44",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "id": "invoice-fields-45",
+          "markdown": "Client, date",
+          "type": "text"
+        }
+      ],
+      "header": "Details",
+      "id": "invoice-form-45",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "invoice-pages-46",
+      "markdown": "The invoice as printed",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "invoice-rows-47",
+          "markdown": "2 lines",
+          "type": "text"
+        }
+      ],
+      "header": "Lines",
+      "id": "invoice-lines-47",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "id": "invoice-fields-48",
+          "markdown": "Client, date",
+          "type": "text"
+        }
+      ],
+      "header": "Details",
+      "id": "invoice-form-48",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "invoice-pages-49",
+      "markdown": "The invoice as printed",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "invoice-rows-50",
+          "markdown": "2 lines",
+          "type": "text"
+        }
+      ],
+      "header": "Lines",
+      "id": "invoice-lines-50",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "id": "invoice-fields-51",
+          "markdown": "Client, date",
+          "type": "text"
+        }
+      ],
+      "header": "Details",
+      "id": "invoice-form-51",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "invoice-pages-52",
+      "markdown": "The invoice as printed",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "invoice-rows-53",
+          "markdown": "2 lines",
+          "type": "text"
+        }
+      ],
+      "header": "Lines",
+      "id": "invoice-lines-53",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "id": "invoice-fields-54",
+          "markdown": "Client, date",
+          "type": "text"
+        }
+      ],
+      "header": "Details",
+      "id": "invoice-form-54",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "invoice-pages-55",
+      "markdown": "The invoice as printed",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "invoice-rows-56",
+          "markdown": "2 lines",
+          "type": "text"
+        }
+      ],
+      "header": "Lines",
+      "id": "invoice-lines-56",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "id": "invoice-fields-57",
+          "markdown": "Client, date",
+          "type": "text"
+        }
+      ],
+      "header": "Details",
+      "id": "invoice-form-57",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "invoice-pages-58",
+      "markdown": "The invoice as printed",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "invoice-rows-59",
+          "markdown": "2 lines",
+          "type": "text"
+        }
+      ],
+      "header": "Lines",
+      "id": "invoice-lines-59",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "id": "invoice-fields-60",
+          "markdown": "Client, date",
+          "type": "text"
+        }
+      ],
+      "header": "Details",
+      "id": "invoice-form-60",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "invoice-pages-61",
+      "markdown": "The invoice as printed",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "invoice-rows-62",
+          "markdown": "2 lines",
+          "type": "text"
+        }
+      ],
+      "header": "Lines",
+      "id": "invoice-lines-62",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "id": "invoice-fields-63",
+          "markdown": "Client, date",
+          "type": "text"
+        }
+      ],
+      "header": "Details",
+      "id": "invoice-form-63",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "invoice-pages-64",
+      "markdown": "The invoice as printed",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "invoice-rows-65",
+          "markdown": "2 lines",
+          "type": "text"
+        }
+      ],
+      "header": "Lines",
+      "id": "invoice-lines-65",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "id": "invoice-fields-66",
+          "markdown": "Client, date",
+          "type": "text"
+        }
+      ],
+      "header": "Details",
+      "id": "invoice-form-66",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "invoice-pages-67",
+      "markdown": "The invoice as printed",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "invoice-rows-68",
+          "markdown": "2 lines",
+          "type": "text"
+        }
+      ],
+      "header": "Lines",
+      "id": "invoice-lines-68",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "id": "invoice-fields-69",
+          "markdown": "Client, date",
+          "type": "text"
+        }
+      ],
+      "header": "Details",
+      "id": "invoice-form-69",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "invoice-pages-70",
+      "markdown": "The invoice as printed",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "invoice-rows-71",
+          "markdown": "2 lines",
+          "type": "text"
+        }
+      ],
+      "header": "Lines",
+      "id": "invoice-lines-71",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "id": "invoice-fields-72",
+          "markdown": "Client, date",
+          "type": "text"
+        }
+      ],
+      "header": "Details",
+      "id": "invoice-form-72",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "invoice-pages-73",
+      "markdown": "The invoice as printed",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "invoice-rows-74",
+          "markdown": "2 lines",
+          "type": "text"
+        }
+      ],
+      "header": "Lines",
+      "id": "invoice-lines-74",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "id": "invoice-fields-75",
+          "markdown": "Client, date",
+          "type": "text"
+        }
+      ],
+      "header": "Details",
+      "id": "invoice-form-75",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "invoice-pages-76",
+      "markdown": "The invoice as printed",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "invoice-rows-77",
+          "markdown": "2 lines",
+          "type": "text"
+        }
+      ],
+      "header": "Lines",
+      "id": "invoice-lines-77",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "id": "invoice-fields-78",
+          "markdown": "Client, date",
+          "type": "text"
+        }
+      ],
+      "header": "Details",
+      "id": "invoice-form-78",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "invoice-pages-79",
+      "markdown": "The invoice as printed",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "invoice-rows-80",
+          "markdown": "2 lines",
+          "type": "text"
+        }
+      ],
+      "header": "Lines",
+      "id": "invoice-lines-80",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "id": "invoice-fields-81",
+          "markdown": "Client, date",
+          "type": "text"
+        }
+      ],
+      "header": "Details",
+      "id": "invoice-form-81",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "invoice-pages-82",
+      "markdown": "The invoice as printed",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "invoice-rows-83",
+          "markdown": "2 lines",
+          "type": "text"
+        }
+      ],
+      "header": "Lines",
+      "id": "invoice-lines-83",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "id": "invoice-fields-84",
+          "markdown": "Client, date",
+          "type": "text"
+        }
+      ],
+      "header": "Details",
+      "id": "invoice-form-84",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "invoice-pages-85",
+      "markdown": "The invoice as printed",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "invoice-rows-86",
+          "markdown": "2 lines",
+          "type": "text"
+        }
+      ],
+      "header": "Lines",
+      "id": "invoice-lines-86",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "id": "invoice-fields-87",
+          "markdown": "Client, date",
+          "type": "text"
+        }
+      ],
+      "header": "Details",
+      "id": "invoice-form-87",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "invoice-pages-88",
+      "markdown": "The invoice as printed",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "invoice-rows-89",
+          "markdown": "2 lines",
+          "type": "text"
+        }
+      ],
+      "header": "Lines",
+      "id": "invoice-lines-89",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "id": "invoice-fields-90",
+          "markdown": "Client, date",
+          "type": "text"
+        }
+      ],
+      "header": "Details",
+      "id": "invoice-form-90",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "invoice-pages-91",
+      "markdown": "The invoice as printed",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "invoice-rows-92",
+          "markdown": "2 lines",
+          "type": "text"
+        }
+      ],
+      "header": "Lines",
+      "id": "invoice-lines-92",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "id": "invoice-fields-93",
+          "markdown": "Client, date",
+          "type": "text"
+        }
+      ],
+      "header": "Details",
+      "id": "invoice-form-93",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "invoice-pages-94",
+      "markdown": "The invoice as printed",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "invoice-rows-95",
+          "markdown": "2 lines",
+          "type": "text"
+        }
+      ],
+      "header": "Lines",
+      "id": "invoice-lines-95",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "id": "invoice-fields-96",
+          "markdown": "Client, date",
+          "type": "text"
+        }
+      ],
+      "header": "Details",
+      "id": "invoice-form-96",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "invoice-pages-97",
+      "markdown": "The invoice as printed",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "invoice-rows-98",
+          "markdown": "2 lines",
+          "type": "text"
+        }
+      ],
+      "header": "Lines",
+      "id": "invoice-lines-98",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "id": "invoice-fields-99",
+          "markdown": "Client, date",
+          "type": "text"
+        }
+      ],
+      "header": "Details",
+      "id": "invoice-form-99",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "invoice-pages-100",
+      "markdown": "The invoice as printed",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "invoice-rows-101",
+          "markdown": "2 lines",
+          "type": "text"
+        }
+      ],
+      "header": "Lines",
+      "id": "invoice-lines-101",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "id": "invoice-fields-102",
+          "markdown": "Client, date",
+          "type": "text"
+        }
+      ],
+      "header": "Details",
+      "id": "invoice-form-102",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "invoice-pages-103",
+      "markdown": "The invoice as printed",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "invoice-rows-104",
+          "markdown": "2 lines",
+          "type": "text"
+        }
+      ],
+      "header": "Lines",
+      "id": "invoice-lines-104",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "id": "invoice-fields-105",
+          "markdown": "Client, date",
+          "type": "text"
+        }
+      ],
+      "header": "Details",
+      "id": "invoice-form-105",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "invoice-pages-106",
+      "markdown": "The invoice as printed",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "invoice-rows-107",
+          "markdown": "2 lines",
+          "type": "text"
+        }
+      ],
+      "header": "Lines",
+      "id": "invoice-lines-107",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "id": "invoice-fields-108",
+          "markdown": "Client, date",
+          "type": "text"
+        }
+      ],
+      "header": "Details",
+      "id": "invoice-form-108",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "invoice-pages-109",
+      "markdown": "The invoice as printed",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "invoice-rows-110",
+          "markdown": "2 lines",
+          "type": "text"
+        }
+      ],
+      "header": "Lines",
+      "id": "invoice-lines-110",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "id": "invoice-fields-111",
+          "markdown": "Client, date",
+          "type": "text"
+        }
+      ],
+      "header": "Details",
+      "id": "invoice-form-111",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "invoice-pages-112",
+      "markdown": "The invoice as printed",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "invoice-rows-113",
+          "markdown": "2 lines",
+          "type": "text"
+        }
+      ],
+      "header": "Lines",
+      "id": "invoice-lines-113",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "id": "invoice-fields-114",
+          "markdown": "Client, date",
+          "type": "text"
+        }
+      ],
+      "header": "Details",
+      "id": "invoice-form-114",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "invoice-pages-115",
+      "markdown": "The invoice as printed",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "invoice-rows-116",
+          "markdown": "2 lines",
+          "type": "text"
+        }
+      ],
+      "header": "Lines",
+      "id": "invoice-lines-116",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "id": "invoice-fields-117",
+          "markdown": "Client, date",
+          "type": "text"
+        }
+      ],
+      "header": "Details",
+      "id": "invoice-form-117",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "invoice-pages-118",
+      "markdown": "The invoice as printed",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "invoice-rows-119",
+          "markdown": "2 lines",
+          "type": "text"
+        }
+      ],
+      "header": "Lines",
+      "id": "invoice-lines-119",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "id": "invoice-fields-120",
+          "markdown": "Client, date",
+          "type": "text"
+        }
+      ],
+      "header": "Details",
+      "id": "invoice-form-120",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "invoice-pages-121",
+      "markdown": "The invoice as printed",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "invoice-rows-122",
+          "markdown": "2 lines",
+          "type": "text"
+        }
+      ],
+      "header": "Lines",
+      "id": "invoice-lines-122",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "id": "invoice-fields-123",
+          "markdown": "Client, date",
+          "type": "text"
+        }
+      ],
+      "header": "Details",
+      "id": "invoice-form-123",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "invoice-pages-124",
+      "markdown": "The invoice as printed",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "invoice-rows-125",
+          "markdown": "2 lines",
+          "type": "text"
+        }
+      ],
+      "header": "Lines",
+      "id": "invoice-lines-125",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "id": "invoice-fields-126",
+          "markdown": "Client, date",
+          "type": "text"
+        }
+      ],
+      "header": "Details",
+      "id": "invoice-form-126",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "invoice-pages-127",
+      "markdown": "The invoice as printed",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "invoice-rows-128",
+          "markdown": "2 lines",
+          "type": "text"
+        }
+      ],
+      "header": "Lines",
+      "id": "invoice-lines-128",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "id": "invoice-fields-129",
+          "markdown": "Client, date",
+          "type": "text"
+        }
+      ],
+      "header": "Details",
+      "id": "invoice-form-129",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "invoice-pages-130",
+      "markdown": "The invoice as printed",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "invoice-rows-131",
+          "markdown": "2 lines",
+          "type": "text"
+        }
+      ],
+      "header": "Lines",
+      "id": "invoice-lines-131",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "id": "invoice-fields-132",
+          "markdown": "Client, date",
+          "type": "text"
+        }
+      ],
+      "header": "Details",
+      "id": "invoice-form-132",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "invoice-pages-133",
+      "markdown": "The invoice as printed",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "invoice-rows-134",
+          "markdown": "2 lines",
+          "type": "text"
+        }
+      ],
+      "header": "Lines",
+      "id": "invoice-lines-134",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "id": "invoice-fields-135",
+          "markdown": "Client, date",
+          "type": "text"
+        }
+      ],
+      "header": "Details",
+      "id": "invoice-form-135",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "invoice-pages-136",
+      "markdown": "The invoice as printed",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "invoice-rows-137",
+          "markdown": "2 lines",
+          "type": "text"
+        }
+      ],
+      "header": "Lines",
+      "id": "invoice-lines-137",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "id": "invoice-fields-138",
+          "markdown": "Client, date",
+          "type": "text"
+        }
+      ],
+      "header": "Details",
+      "id": "invoice-form-138",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "invoice-pages-139",
+      "markdown": "The invoice as printed",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "invoice-rows-140",
+          "markdown": "2 lines",
+          "type": "text"
+        }
+      ],
+      "header": "Lines",
+      "id": "invoice-lines-140",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "id": "invoice-fields-141",
+          "markdown": "Client, date",
+          "type": "text"
+        }
+      ],
+      "header": "Details",
+      "id": "invoice-form-141",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "invoice-pages-142",
+      "markdown": "The invoice as printed",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "invoice-rows-143",
+          "markdown": "2 lines",
+          "type": "text"
+        }
+      ],
+      "header": "Lines",
+      "id": "invoice-lines-143",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "id": "invoice-fields-144",
+          "markdown": "Client, date",
+          "type": "text"
+        }
+      ],
+      "header": "Details",
+      "id": "invoice-form-144",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "invoice-pages-145",
+      "markdown": "The invoice as printed",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "invoice-rows-146",
+          "markdown": "2 lines",
+          "type": "text"
+        }
+      ],
+      "header": "Lines",
+      "id": "invoice-lines-146",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "id": "invoice-fields-147",
+          "markdown": "Client, date",
+          "type": "text"
+        }
+      ],
+      "header": "Details",
+      "id": "invoice-form-147",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "invoice-pages-148",
+      "markdown": "The invoice as printed",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "invoice-rows-149",
+          "markdown": "2 lines",
+          "type": "text"
+        }
+      ],
+      "header": "Lines",
+      "id": "invoice-lines-149",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "id": "invoice-fields-150",
+          "markdown": "Client, date",
+          "type": "text"
+        }
+      ],
+      "header": "Details",
+      "id": "invoice-form-150",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "invoice-pages-151",
+      "markdown": "The invoice as printed",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "invoice-rows-152",
+          "markdown": "2 lines",
+          "type": "text"
+        }
+      ],
+      "header": "Lines",
+      "id": "invoice-lines-152",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "id": "invoice-fields-153",
+          "markdown": "Client, date",
+          "type": "text"
+        }
+      ],
+      "header": "Details",
+      "id": "invoice-form-153",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "invoice-pages-154",
+      "markdown": "The invoice as printed",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "invoice-rows-155",
+          "markdown": "2 lines",
+          "type": "text"
+        }
+      ],
+      "header": "Lines",
+      "id": "invoice-lines-155",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "id": "invoice-fields-156",
+          "markdown": "Client, date",
+          "type": "text"
+        }
+      ],
+      "header": "Details",
+      "id": "invoice-form-156",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "invoice-pages-157",
+      "markdown": "The invoice as printed",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "invoice-rows-158",
+          "markdown": "2 lines",
+          "type": "text"
+        }
+      ],
+      "header": "Lines",
+      "id": "invoice-lines-158",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "id": "invoice-fields-159",
+          "markdown": "Client, date",
+          "type": "text"
+        }
+      ],
+      "header": "Details",
+      "id": "invoice-form-159",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "invoice-pages-160",
+      "markdown": "The invoice as printed",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "invoice-rows-161",
+          "markdown": "2 lines",
+          "type": "text"
+        }
+      ],
+      "header": "Lines",
+      "id": "invoice-lines-161",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "id": "invoice-fields-162",
+          "markdown": "Client, date",
+          "type": "text"
+        }
+      ],
+      "header": "Details",
+      "id": "invoice-form-162",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "invoice-pages-163",
+      "markdown": "The invoice as printed",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "invoice-rows-164",
+          "markdown": "2 lines",
+          "type": "text"
+        }
+      ],
+      "header": "Lines",
+      "id": "invoice-lines-164",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "id": "invoice-fields-165",
+          "markdown": "Client, date",
+          "type": "text"
+        }
+      ],
+      "header": "Details",
+      "id": "invoice-form-165",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "invoice-pages-166",
+      "markdown": "The invoice as printed",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "invoice-rows-167",
+          "markdown": "2 lines",
+          "type": "text"
+        }
+      ],
+      "header": "Lines",
+      "id": "invoice-lines-167",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "id": "invoice-fields-168",
+          "markdown": "Client, date",
+          "type": "text"
+        }
+      ],
+      "header": "Details",
+      "id": "invoice-form-168",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "invoice-pages-169",
+      "markdown": "The invoice as printed",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "invoice-rows-170",
+          "markdown": "2 lines",
+          "type": "text"
+        }
+      ],
+      "header": "Lines",
+      "id": "invoice-lines-170",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "id": "invoice-fields-171",
+          "markdown": "Client, date",
+          "type": "text"
+        }
+      ],
+      "header": "Details",
+      "id": "invoice-form-171",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "invoice-pages-172",
+      "markdown": "The invoice as printed",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "invoice-rows-173",
+          "markdown": "2 lines",
+          "type": "text"
+        }
+      ],
+      "header": "Lines",
+      "id": "invoice-lines-173",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "id": "invoice-fields-174",
+          "markdown": "Client, date",
+          "type": "text"
+        }
+      ],
+      "header": "Details",
+      "id": "invoice-form-174",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "invoice-pages-175",
+      "markdown": "The invoice as printed",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "invoice-rows-176",
+          "markdown": "2 lines",
+          "type": "text"
+        }
+      ],
+      "header": "Lines",
+      "id": "invoice-lines-176",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "id": "invoice-fields-177",
+          "markdown": "Client, date",
+          "type": "text"
+        }
+      ],
+      "header": "Details",
+      "id": "invoice-form-177",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "invoice-pages-178",
+      "markdown": "The invoice as printed",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "invoice-rows-179",
+          "markdown": "2 lines",
+          "type": "text"
+        }
+      ],
+      "header": "Lines",
+      "id": "invoice-lines-179",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "id": "invoice-fields-180",
+          "markdown": "Client, date",
+          "type": "text"
+        }
+      ],
+      "header": "Details",
+      "id": "invoice-form-180",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "invoice-pages-181",
+      "markdown": "The invoice as printed",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "invoice-rows-182",
+          "markdown": "2 lines",
+          "type": "text"
+        }
+      ],
+      "header": "Lines",
+      "id": "invoice-lines-182",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "id": "invoice-fields-183",
+          "markdown": "Client, date",
+          "type": "text"
+        }
+      ],
+      "header": "Details",
+      "id": "invoice-form-183",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "invoice-pages-184",
+      "markdown": "The invoice as printed",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "invoice-rows-185",
+          "markdown": "2 lines",
+          "type": "text"
+        }
+      ],
+      "header": "Lines",
+      "id": "invoice-lines-185",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "id": "invoice-fields-186",
+          "markdown": "Client, date",
+          "type": "text"
+        }
+      ],
+      "header": "Details",
+      "id": "invoice-form-186",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "invoice-pages-187",
+      "markdown": "The invoice as printed",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "invoice-rows-188",
+          "markdown": "2 lines",
+          "type": "text"
+        }
+      ],
+      "header": "Lines",
+      "id": "invoice-lines-188",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "id": "invoice-fields-189",
+          "markdown": "Client, date",
+          "type": "text"
+        }
+      ],
+      "header": "Details",
+      "id": "invoice-form-189",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "invoice-pages-190",
+      "markdown": "The invoice as printed",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "invoice-rows-191",
+          "markdown": "2 lines",
+          "type": "text"
+        }
+      ],
+      "header": "Lines",
+      "id": "invoice-lines-191",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "id": "invoice-fields-192",
+          "markdown": "Client, date",
+          "type": "text"
+        }
+      ],
+      "header": "Details",
+      "id": "invoice-form-192",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "invoice-pages-193",
+      "markdown": "The invoice as printed",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "invoice-rows-194",
+          "markdown": "2 lines",
+          "type": "text"
+        }
+      ],
+      "header": "Lines",
+      "id": "invoice-lines-194",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "id": "invoice-fields-195",
+          "markdown": "Client, date",
+          "type": "text"
+        }
+      ],
+      "header": "Details",
+      "id": "invoice-form-195",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "invoice-pages-196",
+      "markdown": "The invoice as printed",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "invoice-rows-197",
+          "markdown": "2 lines",
+          "type": "text"
+        }
+      ],
+      "header": "Lines",
+      "id": "invoice-lines-197",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "id": "invoice-fields-198",
+          "markdown": "Client, date",
+          "type": "text"
+        }
+      ],
+      "header": "Details",
+      "id": "invoice-form-198",
+      "side": true,
+      "type": "section"
+    },
+    {
+      "id": "invoice-pages-199",
+      "markdown": "The invoice as printed",
+      "type": "text"
+    }
+  ],
+  "cancel": "cancel",
+  "done": {
+    "action": "send-invoice",
+    "label": "send"
+  },
+  "id": "invoice",
+  "title": "Invoice 12",
+  "type": "modal",
+  "variant": "full"
+}

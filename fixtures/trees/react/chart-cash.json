@@ -1,0 +1,9 @@
+{
+  "kind": "chart",
+  "id": "cash",
+  "variant": null,
+  "drawn": "native",
+  "role": "figure",
+  "name": "Monthly cash flow",
+  "children": []
+}

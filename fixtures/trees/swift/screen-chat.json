@@ -1,0 +1,114 @@
+{
+  "kind": "screen",
+  "id": "chat",
+  "variant": null,
+  "drawn": "native",
+  "role": "group",
+  "name": "Pip",
+  "children": [
+    {
+      "kind": "message",
+      "id": "chat-m16",
+      "variant": "agent",
+      "drawn": "native",
+      "role": "article",
+      "name": "Pip",
+      "children": [
+        {
+          "kind": "text",
+          "id": "chat-m16-text",
+          "variant": null,
+          "drawn": "native",
+          "role": "group",
+          "name": "chat-m16-text",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "message",
+      "id": "chat-m17",
+      "variant": "owner",
+      "drawn": "native",
+      "role": "article",
+      "name": "Me",
+      "children": [
+        {
+          "kind": "text",
+          "id": "chat-m17-text",
+          "variant": null,
+          "drawn": "native",
+          "role": "group",
+          "name": "chat-m17-text",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "message",
+      "id": "chat-m18",
+      "variant": "agent",
+      "drawn": "native",
+      "role": "article",
+      "name": "Pip",
+      "children": [
+        {
+          "kind": "text",
+          "id": "chat-m18-text",
+          "variant": null,
+          "drawn": "native",
+          "role": "group",
+          "name": "chat-m18-text",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "message",
+      "id": "chat-m19",
+      "variant": "owner",
+      "drawn": "native",
+      "role": "article",
+      "name": "Me",
+      "children": [
+        {
+          "kind": "text",
+          "id": "chat-m19-text",
+          "variant": null,
+          "drawn": "native",
+          "role": "group",
+          "name": "chat-m19-text",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "message",
+      "id": "chat-m20",
+      "variant": "agent",
+      "drawn": "native",
+      "role": "article",
+      "name": "Pip",
+      "children": [
+        {
+          "kind": "text",
+          "id": "chat-m20-text",
+          "variant": null,
+          "drawn": "native",
+          "role": "group",
+          "name": "chat-m20-text",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "composer",
+      "id": "chat-say",
+      "variant": "pill",
+      "drawn": "fallback",
+      "role": "group",
+      "name": "Message",
+      "children": []
+    }
+  ]
+}

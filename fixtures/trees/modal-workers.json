@@ -1,0 +1,38 @@
+{
+  "kind": "modal",
+  "id": "workers",
+  "variant": "side",
+  "drawn": "native",
+  "role": "dialog",
+  "name": "Workers & rates",
+  "children": [
+    {
+      "kind": "section",
+      "id": "crew-list",
+      "variant": null,
+      "drawn": "native",
+      "role": "region",
+      "name": "Crew",
+      "children": [
+        {
+          "kind": "text",
+          "id": "crew-rows",
+          "variant": null,
+          "drawn": "native",
+          "role": "group",
+          "name": "crew-rows",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "text",
+      "id": "crew-detail",
+      "variant": null,
+      "drawn": "native",
+      "role": "group",
+      "name": "crew-detail",
+      "children": []
+    }
+  ]
+}

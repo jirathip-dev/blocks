@@ -1,0 +1,51 @@
+{
+  "type": "message",
+  "id": "reactions",
+  "role": "agent",
+  "name": "Mira",
+  "time": "09:12",
+  "blocks": [
+    {
+      "type": "text",
+      "id": "reactions-t",
+      "parts": [
+        {
+          "part": "para",
+          "spans": [
+            {
+              "text": "Can someone check 390 px before standup?"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "reactions": [
+    {
+      "emoji": "👍",
+      "count": 3,
+      "mine": true
+    },
+    {
+      "emoji": "🎉",
+      "count": 2
+    },
+    {
+      "emoji": "👀",
+      "count": 1
+    }
+  ],
+  "react": "react",
+  "menu": [
+    {
+      "label": "Reply",
+      "action": "reply"
+    },
+    {
+      "label": "Copy",
+      "action": "copy"
+    }
+  ],
+  "look": "group",
+  "color": 7
+}

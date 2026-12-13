@@ -1,0 +1,2071 @@
+{
+  "columns": [
+    {
+      "id": "item",
+      "kind": "text",
+      "label": "Item"
+    },
+    {
+      "digits": 0,
+      "edit": true,
+      "id": "qty",
+      "kind": "number",
+      "label": "Qty"
+    },
+    {
+      "edit": true,
+      "id": "unit",
+      "kind": "pick",
+      "label": "Unit",
+      "options": [
+        {
+          "label": "piece",
+          "value": "pc"
+        },
+        {
+          "label": "metre",
+          "value": "m"
+        },
+        {
+          "label": "day",
+          "value": "day"
+        }
+      ]
+    },
+    {
+      "edit": true,
+      "id": "rate",
+      "kind": "number",
+      "label": "Rate"
+    },
+    {
+      "edit": true,
+      "id": "ccy",
+      "kind": "pick",
+      "label": "Currency",
+      "options": [
+        {
+          "label": "Thai baht",
+          "value": "THB"
+        },
+        {
+          "label": "US dollar",
+          "value": "USD"
+        },
+        {
+          "label": "Euro",
+          "value": "EUR"
+        }
+      ]
+    }
+  ],
+  "edit": {
+    "action": "set-line",
+    "name": "cell"
+  },
+  "id": "lines",
+  "rows": [
+    {
+      "cells": {
+        "ccy": "THB",
+        "item": "Steel pipe 2in",
+        "qty": 40,
+        "rate": 410,
+        "unit": "m"
+      },
+      "id": "pipe-0"
+    },
+    {
+      "cells": {
+        "ccy": "USD",
+        "item": "Gate valve 3in",
+        "qty": 4,
+        "rate": 120,
+        "unit": "pc"
+      },
+      "id": "valve-1"
+    },
+    {
+      "cells": {
+        "ccy": "EUR",
+        "item": "Crane hire",
+        "qty": 2,
+        "rate": 900,
+        "unit": "day"
+      },
+      "id": "crane-2"
+    },
+    {
+      "cells": {
+        "ccy": "THB",
+        "item": "Fitter",
+        "qty": 6,
+        "rate": 2400,
+        "unit": "day"
+      },
+      "id": "fitter-3"
+    },
+    {
+      "cells": {
+        "ccy": "THB",
+        "item": "Steel pipe 2in",
+        "qty": 40,
+        "rate": 410,
+        "unit": "m"
+      },
+      "id": "pipe-4"
+    },
+    {
+      "cells": {
+        "ccy": "USD",
+        "item": "Gate valve 3in",
+        "qty": 4,
+        "rate": 120,
+        "unit": "pc"
+      },
+      "id": "valve-5"
+    },
+    {
+      "cells": {
+        "ccy": "EUR",
+        "item": "Crane hire",
+        "qty": 2,
+        "rate": 900,
+        "unit": "day"
+      },
+      "id": "crane-6"
+    },
+    {
+      "cells": {
+        "ccy": "THB",
+        "item": "Fitter",
+        "qty": 6,
+        "rate": 2400,
+        "unit": "day"
+      },
+      "id": "fitter-7"
+    },
+    {
+      "cells": {
+        "ccy": "THB",
+        "item": "Steel pipe 2in",
+        "qty": 40,
+        "rate": 410,
+        "unit": "m"
+      },
+      "id": "pipe-8"
+    },
+    {
+      "cells": {
+        "ccy": "USD",
+        "item": "Gate valve 3in",
+        "qty": 4,
+        "rate": 120,
+        "unit": "pc"
+      },
+      "id": "valve-9"
+    },
+    {
+      "cells": {
+        "ccy": "EUR",
+        "item": "Crane hire",
+        "qty": 2,
+        "rate": 900,
+        "unit": "day"
+      },
+      "id": "crane-10"
+    },
+    {
+      "cells": {
+        "ccy": "THB",
+        "item": "Fitter",
+        "qty": 6,
+        "rate": 2400,
+        "unit": "day"
+      },
+      "id": "fitter-11"
+    },
+    {
+      "cells": {
+        "ccy": "THB",
+        "item": "Steel pipe 2in",
+        "qty": 40,
+        "rate": 410,
+        "unit": "m"
+      },
+      "id": "pipe-12"
+    },
+    {
+      "cells": {
+        "ccy": "USD",
+        "item": "Gate valve 3in",
+        "qty": 4,
+        "rate": 120,
+        "unit": "pc"
+      },
+      "id": "valve-13"
+    },
+    {
+      "cells": {
+        "ccy": "EUR",
+        "item": "Crane hire",
+        "qty": 2,
+        "rate": 900,
+        "unit": "day"
+      },
+      "id": "crane-14"
+    },
+    {
+      "cells": {
+        "ccy": "THB",
+        "item": "Fitter",
+        "qty": 6,
+        "rate": 2400,
+        "unit": "day"
+      },
+      "id": "fitter-15"
+    },
+    {
+      "cells": {
+        "ccy": "THB",
+        "item": "Steel pipe 2in",
+        "qty": 40,
+        "rate": 410,
+        "unit": "m"
+      },
+      "id": "pipe-16"
+    },
+    {
+      "cells": {
+        "ccy": "USD",
+        "item": "Gate valve 3in",
+        "qty": 4,
+        "rate": 120,
+        "unit": "pc"
+      },
+      "id": "valve-17"
+    },
+    {
+      "cells": {
+        "ccy": "EUR",
+        "item": "Crane hire",
+        "qty": 2,
+        "rate": 900,
+        "unit": "day"
+      },
+      "id": "crane-18"
+    },
+    {
+      "cells": {
+        "ccy": "THB",
+        "item": "Fitter",
+        "qty": 6,
+        "rate": 2400,
+        "unit": "day"
+      },
+      "id": "fitter-19"
+    },
+    {
+      "cells": {
+        "ccy": "THB",
+        "item": "Steel pipe 2in",
+        "qty": 40,
+        "rate": 410,
+        "unit": "m"
+      },
+      "id": "pipe-20"
+    },
+    {
+      "cells": {
+        "ccy": "USD",
+        "item": "Gate valve 3in",
+        "qty": 4,
+        "rate": 120,
+        "unit": "pc"
+      },
+      "id": "valve-21"
+    },
+    {
+      "cells": {
+        "ccy": "EUR",
+        "item": "Crane hire",
+        "qty": 2,
+        "rate": 900,
+        "unit": "day"
+      },
+      "id": "crane-22"
+    },
+    {
+      "cells": {
+        "ccy": "THB",
+        "item": "Fitter",
+        "qty": 6,
+        "rate": 2400,
+        "unit": "day"
+      },
+      "id": "fitter-23"
+    },
+    {
+      "cells": {
+        "ccy": "THB",
+        "item": "Steel pipe 2in",
+        "qty": 40,
+        "rate": 410,
+        "unit": "m"
+      },
+      "id": "pipe-24"
+    },
+    {
+      "cells": {
+        "ccy": "USD",
+        "item": "Gate valve 3in",
+        "qty": 4,
+        "rate": 120,
+        "unit": "pc"
+      },
+      "id": "valve-25"
+    },
+    {
+      "cells": {
+        "ccy": "EUR",
+        "item": "Crane hire",
+        "qty": 2,
+        "rate": 900,
+        "unit": "day"
+      },
+      "id": "crane-26"
+    },
+    {
+      "cells": {
+        "ccy": "THB",
+        "item": "Fitter",
+        "qty": 6,
+        "rate": 2400,
+        "unit": "day"
+      },
+      "id": "fitter-27"
+    },
+    {
+      "cells": {
+        "ccy": "THB",
+        "item": "Steel pipe 2in",
+        "qty": 40,
+        "rate": 410,
+        "unit": "m"
+      },
+      "id": "pipe-28"
+    },
+    {
+      "cells": {
+        "ccy": "USD",
+        "item": "Gate valve 3in",
+        "qty": 4,
+        "rate": 120,
+        "unit": "pc"
+      },
+      "id": "valve-29"
+    },
+    {
+      "cells": {
+        "ccy": "EUR",
+        "item": "Crane hire",
+        "qty": 2,
+        "rate": 900,
+        "unit": "day"
+      },
+      "id": "crane-30"
+    },
+    {
+      "cells": {
+        "ccy": "THB",
+        "item": "Fitter",
+        "qty": 6,
+        "rate": 2400,
+        "unit": "day"
+      },
+      "id": "fitter-31"
+    },
+    {
+      "cells": {
+        "ccy": "THB",
+        "item": "Steel pipe 2in",
+        "qty": 40,
+        "rate": 410,
+        "unit": "m"
+      },
+      "id": "pipe-32"
+    },
+    {
+      "cells": {
+        "ccy": "USD",
+        "item": "Gate valve 3in",
+        "qty": 4,
+        "rate": 120,
+        "unit": "pc"
+      },
+      "id": "valve-33"
+    },
+    {
+      "cells": {
+        "ccy": "EUR",
+        "item": "Crane hire",
+        "qty": 2,
+        "rate": 900,
+        "unit": "day"
+      },
+      "id": "crane-34"
+    },
+    {
+      "cells": {
+        "ccy": "THB",
+        "item": "Fitter",
+        "qty": 6,
+        "rate": 2400,
+        "unit": "day"
+      },
+      "id": "fitter-35"
+    },
+    {
+      "cells": {
+        "ccy": "THB",
+        "item": "Steel pipe 2in",
+        "qty": 40,
+        "rate": 410,
+        "unit": "m"
+      },
+      "id": "pipe-36"
+    },
+    {
+      "cells": {
+        "ccy": "USD",
+        "item": "Gate valve 3in",
+        "qty": 4,
+        "rate": 120,
+        "unit": "pc"
+      },
+      "id": "valve-37"
+    },
+    {
+      "cells": {
+        "ccy": "EUR",
+        "item": "Crane hire",
+        "qty": 2,
+        "rate": 900,
+        "unit": "day"
+      },
+      "id": "crane-38"
+    },
+    {
+      "cells": {
+        "ccy": "THB",
+        "item": "Fitter",
+        "qty": 6,
+        "rate": 2400,
+        "unit": "day"
+      },
+      "id": "fitter-39"
+    },
+    {
+      "cells": {
+        "ccy": "THB",
+        "item": "Steel pipe 2in",
+        "qty": 40,
+        "rate": 410,
+        "unit": "m"
+      },
+      "id": "pipe-40"
+    },
+    {
+      "cells": {
+        "ccy": "USD",
+        "item": "Gate valve 3in",
+        "qty": 4,
+        "rate": 120,
+        "unit": "pc"
+      },
+      "id": "valve-41"
+    },
+    {
+      "cells": {
+        "ccy": "EUR",
+        "item": "Crane hire",
+        "qty": 2,
+        "rate": 900,
+        "unit": "day"
+      },
+      "id": "crane-42"
+    },
+    {
+      "cells": {
+        "ccy": "THB",
+        "item": "Fitter",
+        "qty": 6,
+        "rate": 2400,
+        "unit": "day"
+      },
+      "id": "fitter-43"
+    },
+    {
+      "cells": {
+        "ccy": "THB",
+        "item": "Steel pipe 2in",
+        "qty": 40,
+        "rate": 410,
+        "unit": "m"
+      },
+      "id": "pipe-44"
+    },
+    {
+      "cells": {
+        "ccy": "USD",
+        "item": "Gate valve 3in",
+        "qty": 4,
+        "rate": 120,
+        "unit": "pc"
+      },
+      "id": "valve-45"
+    },
+    {
+      "cells": {
+        "ccy": "EUR",
+        "item": "Crane hire",
+        "qty": 2,
+        "rate": 900,
+        "unit": "day"
+      },
+      "id": "crane-46"
+    },
+    {
+      "cells": {
+        "ccy": "THB",
+        "item": "Fitter",
+        "qty": 6,
+        "rate": 2400,
+        "unit": "day"
+      },
+      "id": "fitter-47"
+    },
+    {
+      "cells": {
+        "ccy": "THB",
+        "item": "Steel pipe 2in",
+        "qty": 40,
+        "rate": 410,
+        "unit": "m"
+      },
+      "id": "pipe-48"
+    },
+    {
+      "cells": {
+        "ccy": "USD",
+        "item": "Gate valve 3in",
+        "qty": 4,
+        "rate": 120,
+        "unit": "pc"
+      },
+      "id": "valve-49"
+    },
+    {
+      "cells": {
+        "ccy": "EUR",
+        "item": "Crane hire",
+        "qty": 2,
+        "rate": 900,
+        "unit": "day"
+      },
+      "id": "crane-50"
+    },
+    {
+      "cells": {
+        "ccy": "THB",
+        "item": "Fitter",
+        "qty": 6,
+        "rate": 2400,
+        "unit": "day"
+      },
+      "id": "fitter-51"
+    },
+    {
+      "cells": {
+        "ccy": "THB",
+        "item": "Steel pipe 2in",
+        "qty": 40,
+        "rate": 410,
+        "unit": "m"
+      },
+      "id": "pipe-52"
+    },
+    {
+      "cells": {
+        "ccy": "USD",
+        "item": "Gate valve 3in",
+        "qty": 4,
+        "rate": 120,
+        "unit": "pc"
+      },
+      "id": "valve-53"
+    },
+    {
+      "cells": {
+        "ccy": "EUR",
+        "item": "Crane hire",
+        "qty": 2,
+        "rate": 900,
+        "unit": "day"
+      },
+      "id": "crane-54"
+    },
+    {
+      "cells": {
+        "ccy": "THB",
+        "item": "Fitter",
+        "qty": 6,
+        "rate": 2400,
+        "unit": "day"
+      },
+      "id": "fitter-55"
+    },
+    {
+      "cells": {
+        "ccy": "THB",
+        "item": "Steel pipe 2in",
+        "qty": 40,
+        "rate": 410,
+        "unit": "m"
+      },
+      "id": "pipe-56"
+    },
+    {
+      "cells": {
+        "ccy": "USD",
+        "item": "Gate valve 3in",
+        "qty": 4,
+        "rate": 120,
+        "unit": "pc"
+      },
+      "id": "valve-57"
+    },
+    {
+      "cells": {
+        "ccy": "EUR",
+        "item": "Crane hire",
+        "qty": 2,
+        "rate": 900,
+        "unit": "day"
+      },
+      "id": "crane-58"
+    },
+    {
+      "cells": {
+        "ccy": "THB",
+        "item": "Fitter",
+        "qty": 6,
+        "rate": 2400,
+        "unit": "day"
+      },
+      "id": "fitter-59"
+    },
+    {
+      "cells": {
+        "ccy": "THB",
+        "item": "Steel pipe 2in",
+        "qty": 40,
+        "rate": 410,
+        "unit": "m"
+      },
+      "id": "pipe-60"
+    },
+    {
+      "cells": {
+        "ccy": "USD",
+        "item": "Gate valve 3in",
+        "qty": 4,
+        "rate": 120,
+        "unit": "pc"
+      },
+      "id": "valve-61"
+    },
+    {
+      "cells": {
+        "ccy": "EUR",
+        "item": "Crane hire",
+        "qty": 2,
+        "rate": 900,
+        "unit": "day"
+      },
+      "id": "crane-62"
+    },
+    {
+      "cells": {
+        "ccy": "THB",
+        "item": "Fitter",
+        "qty": 6,
+        "rate": 2400,
+        "unit": "day"
+      },
+      "id": "fitter-63"
+    },
+    {
+      "cells": {
+        "ccy": "THB",
+        "item": "Steel pipe 2in",
+        "qty": 40,
+        "rate": 410,
+        "unit": "m"
+      },
+      "id": "pipe-64"
+    },
+    {
+      "cells": {
+        "ccy": "USD",
+        "item": "Gate valve 3in",
+        "qty": 4,
+        "rate": 120,
+        "unit": "pc"
+      },
+      "id": "valve-65"
+    },
+    {
+      "cells": {
+        "ccy": "EUR",
+        "item": "Crane hire",
+        "qty": 2,
+        "rate": 900,
+        "unit": "day"
+      },
+      "id": "crane-66"
+    },
+    {
+      "cells": {
+        "ccy": "THB",
+        "item": "Fitter",
+        "qty": 6,
+        "rate": 2400,
+        "unit": "day"
+      },
+      "id": "fitter-67"
+    },
+    {
+      "cells": {
+        "ccy": "THB",
+        "item": "Steel pipe 2in",
+        "qty": 40,
+        "rate": 410,
+        "unit": "m"
+      },
+      "id": "pipe-68"
+    },
+    {
+      "cells": {
+        "ccy": "USD",
+        "item": "Gate valve 3in",
+        "qty": 4,
+        "rate": 120,
+        "unit": "pc"
+      },
+      "id": "valve-69"
+    },
+    {
+      "cells": {
+        "ccy": "EUR",
+        "item": "Crane hire",
+        "qty": 2,
+        "rate": 900,
+        "unit": "day"
+      },
+      "id": "crane-70"
+    },
+    {
+      "cells": {
+        "ccy": "THB",
+        "item": "Fitter",
+        "qty": 6,
+        "rate": 2400,
+        "unit": "day"
+      },
+      "id": "fitter-71"
+    },
+    {
+      "cells": {
+        "ccy": "THB",
+        "item": "Steel pipe 2in",
+        "qty": 40,
+        "rate": 410,
+        "unit": "m"
+      },
+      "id": "pipe-72"
+    },
+    {
+      "cells": {
+        "ccy": "USD",
+        "item": "Gate valve 3in",
+        "qty": 4,
+        "rate": 120,
+        "unit": "pc"
+      },
+      "id": "valve-73"
+    },
+    {
+      "cells": {
+        "ccy": "EUR",
+        "item": "Crane hire",
+        "qty": 2,
+        "rate": 900,
+        "unit": "day"
+      },
+      "id": "crane-74"
+    },
+    {
+      "cells": {
+        "ccy": "THB",
+        "item": "Fitter",
+        "qty": 6,
+        "rate": 2400,
+        "unit": "day"
+      },
+      "id": "fitter-75"
+    },
+    {
+      "cells": {
+        "ccy": "THB",
+        "item": "Steel pipe 2in",
+        "qty": 40,
+        "rate": 410,
+        "unit": "m"
+      },
+      "id": "pipe-76"
+    },
+    {
+      "cells": {
+        "ccy": "USD",
+        "item": "Gate valve 3in",
+        "qty": 4,
+        "rate": 120,
+        "unit": "pc"
+      },
+      "id": "valve-77"
+    },
+    {
+      "cells": {
+        "ccy": "EUR",
+        "item": "Crane hire",
+        "qty": 2,
+        "rate": 900,
+        "unit": "day"
+      },
+      "id": "crane-78"
+    },
+    {
+      "cells": {
+        "ccy": "THB",
+        "item": "Fitter",
+        "qty": 6,
+        "rate": 2400,
+        "unit": "day"
+      },
+      "id": "fitter-79"
+    },
+    {
+      "cells": {
+        "ccy": "THB",
+        "item": "Steel pipe 2in",
+        "qty": 40,
+        "rate": 410,
+        "unit": "m"
+      },
+      "id": "pipe-80"
+    },
+    {
+      "cells": {
+        "ccy": "USD",
+        "item": "Gate valve 3in",
+        "qty": 4,
+        "rate": 120,
+        "unit": "pc"
+      },
+      "id": "valve-81"
+    },
+    {
+      "cells": {
+        "ccy": "EUR",
+        "item": "Crane hire",
+        "qty": 2,
+        "rate": 900,
+        "unit": "day"
+      },
+      "id": "crane-82"
+    },
+    {
+      "cells": {
+        "ccy": "THB",
+        "item": "Fitter",
+        "qty": 6,
+        "rate": 2400,
+        "unit": "day"
+      },
+      "id": "fitter-83"
+    },
+    {
+      "cells": {
+        "ccy": "THB",
+        "item": "Steel pipe 2in",
+        "qty": 40,
+        "rate": 410,
+        "unit": "m"
+      },
+      "id": "pipe-84"
+    },
+    {
+      "cells": {
+        "ccy": "USD",
+        "item": "Gate valve 3in",
+        "qty": 4,
+        "rate": 120,
+        "unit": "pc"
+      },
+      "id": "valve-85"
+    },
+    {
+      "cells": {
+        "ccy": "EUR",
+        "item": "Crane hire",
+        "qty": 2,
+        "rate": 900,
+        "unit": "day"
+      },
+      "id": "crane-86"
+    },
+    {
+      "cells": {
+        "ccy": "THB",
+        "item": "Fitter",
+        "qty": 6,
+        "rate": 2400,
+        "unit": "day"
+      },
+      "id": "fitter-87"
+    },
+    {
+      "cells": {
+        "ccy": "THB",
+        "item": "Steel pipe 2in",
+        "qty": 40,
+        "rate": 410,
+        "unit": "m"
+      },
+      "id": "pipe-88"
+    },
+    {
+      "cells": {
+        "ccy": "USD",
+        "item": "Gate valve 3in",
+        "qty": 4,
+        "rate": 120,
+        "unit": "pc"
+      },
+      "id": "valve-89"
+    },
+    {
+      "cells": {
+        "ccy": "EUR",
+        "item": "Crane hire",
+        "qty": 2,
+        "rate": 900,
+        "unit": "day"
+      },
+      "id": "crane-90"
+    },
+    {
+      "cells": {
+        "ccy": "THB",
+        "item": "Fitter",
+        "qty": 6,
+        "rate": 2400,
+        "unit": "day"
+      },
+      "id": "fitter-91"
+    },
+    {
+      "cells": {
+        "ccy": "THB",
+        "item": "Steel pipe 2in",
+        "qty": 40,
+        "rate": 410,
+        "unit": "m"
+      },
+      "id": "pipe-92"
+    },
+    {
+      "cells": {
+        "ccy": "USD",
+        "item": "Gate valve 3in",
+        "qty": 4,
+        "rate": 120,
+        "unit": "pc"
+      },
+      "id": "valve-93"
+    },
+    {
+      "cells": {
+        "ccy": "EUR",
+        "item": "Crane hire",
+        "qty": 2,
+        "rate": 900,
+        "unit": "day"
+      },
+      "id": "crane-94"
+    },
+    {
+      "cells": {
+        "ccy": "THB",
+        "item": "Fitter",
+        "qty": 6,
+        "rate": 2400,
+        "unit": "day"
+      },
+      "id": "fitter-95"
+    },
+    {
+      "cells": {
+        "ccy": "THB",
+        "item": "Steel pipe 2in",
+        "qty": 40,
+        "rate": 410,
+        "unit": "m"
+      },
+      "id": "pipe-96"
+    },
+    {
+      "cells": {
+        "ccy": "USD",
+        "item": "Gate valve 3in",
+        "qty": 4,
+        "rate": 120,
+        "unit": "pc"
+      },
+      "id": "valve-97"
+    },
+    {
+      "cells": {
+        "ccy": "EUR",
+        "item": "Crane hire",
+        "qty": 2,
+        "rate": 900,
+        "unit": "day"
+      },
+      "id": "crane-98"
+    },
+    {
+      "cells": {
+        "ccy": "THB",
+        "item": "Fitter",
+        "qty": 6,
+        "rate": 2400,
+        "unit": "day"
+      },
+      "id": "fitter-99"
+    },
+    {
+      "cells": {
+        "ccy": "THB",
+        "item": "Steel pipe 2in",
+        "qty": 40,
+        "rate": 410,
+        "unit": "m"
+      },
+      "id": "pipe-100"
+    },
+    {
+      "cells": {
+        "ccy": "USD",
+        "item": "Gate valve 3in",
+        "qty": 4,
+        "rate": 120,
+        "unit": "pc"
+      },
+      "id": "valve-101"
+    },
+    {
+      "cells": {
+        "ccy": "EUR",
+        "item": "Crane hire",
+        "qty": 2,
+        "rate": 900,
+        "unit": "day"
+      },
+      "id": "crane-102"
+    },
+    {
+      "cells": {
+        "ccy": "THB",
+        "item": "Fitter",
+        "qty": 6,
+        "rate": 2400,
+        "unit": "day"
+      },
+      "id": "fitter-103"
+    },
+    {
+      "cells": {
+        "ccy": "THB",
+        "item": "Steel pipe 2in",
+        "qty": 40,
+        "rate": 410,
+        "unit": "m"
+      },
+      "id": "pipe-104"
+    },
+    {
+      "cells": {
+        "ccy": "USD",
+        "item": "Gate valve 3in",
+        "qty": 4,
+        "rate": 120,
+        "unit": "pc"
+      },
+      "id": "valve-105"
+    },
+    {
+      "cells": {
+        "ccy": "EUR",
+        "item": "Crane hire",
+        "qty": 2,
+        "rate": 900,
+        "unit": "day"
+      },
+      "id": "crane-106"
+    },
+    {
+      "cells": {
+        "ccy": "THB",
+        "item": "Fitter",
+        "qty": 6,
+        "rate": 2400,
+        "unit": "day"
+      },
+      "id": "fitter-107"
+    },
+    {
+      "cells": {
+        "ccy": "THB",
+        "item": "Steel pipe 2in",
+        "qty": 40,
+        "rate": 410,
+        "unit": "m"
+      },
+      "id": "pipe-108"
+    },
+    {
+      "cells": {
+        "ccy": "USD",
+        "item": "Gate valve 3in",
+        "qty": 4,
+        "rate": 120,
+        "unit": "pc"
+      },
+      "id": "valve-109"
+    },
+    {
+      "cells": {
+        "ccy": "EUR",
+        "item": "Crane hire",
+        "qty": 2,
+        "rate": 900,
+        "unit": "day"
+      },
+      "id": "crane-110"
+    },
+    {
+      "cells": {
+        "ccy": "THB",
+        "item": "Fitter",
+        "qty": 6,
+        "rate": 2400,
+        "unit": "day"
+      },
+      "id": "fitter-111"
+    },
+    {
+      "cells": {
+        "ccy": "THB",
+        "item": "Steel pipe 2in",
+        "qty": 40,
+        "rate": 410,
+        "unit": "m"
+      },
+      "id": "pipe-112"
+    },
+    {
+      "cells": {
+        "ccy": "USD",
+        "item": "Gate valve 3in",
+        "qty": 4,
+        "rate": 120,
+        "unit": "pc"
+      },
+      "id": "valve-113"
+    },
+    {
+      "cells": {
+        "ccy": "EUR",
+        "item": "Crane hire",
+        "qty": 2,
+        "rate": 900,
+        "unit": "day"
+      },
+      "id": "crane-114"
+    },
+    {
+      "cells": {
+        "ccy": "THB",
+        "item": "Fitter",
+        "qty": 6,
+        "rate": 2400,
+        "unit": "day"
+      },
+      "id": "fitter-115"
+    },
+    {
+      "cells": {
+        "ccy": "THB",
+        "item": "Steel pipe 2in",
+        "qty": 40,
+        "rate": 410,
+        "unit": "m"
+      },
+      "id": "pipe-116"
+    },
+    {
+      "cells": {
+        "ccy": "USD",
+        "item": "Gate valve 3in",
+        "qty": 4,
+        "rate": 120,
+        "unit": "pc"
+      },
+      "id": "valve-117"
+    },
+    {
+      "cells": {
+        "ccy": "EUR",
+        "item": "Crane hire",
+        "qty": 2,
+        "rate": 900,
+        "unit": "day"
+      },
+      "id": "crane-118"
+    },
+    {
+      "cells": {
+        "ccy": "THB",
+        "item": "Fitter",
+        "qty": 6,
+        "rate": 2400,
+        "unit": "day"
+      },
+      "id": "fitter-119"
+    },
+    {
+      "cells": {
+        "ccy": "THB",
+        "item": "Steel pipe 2in",
+        "qty": 40,
+        "rate": 410,
+        "unit": "m"
+      },
+      "id": "pipe-120"
+    },
+    {
+      "cells": {
+        "ccy": "USD",
+        "item": "Gate valve 3in",
+        "qty": 4,
+        "rate": 120,
+        "unit": "pc"
+      },
+      "id": "valve-121"
+    },
+    {
+      "cells": {
+        "ccy": "EUR",
+        "item": "Crane hire",
+        "qty": 2,
+        "rate": 900,
+        "unit": "day"
+      },
+      "id": "crane-122"
+    },
+    {
+      "cells": {
+        "ccy": "THB",
+        "item": "Fitter",
+        "qty": 6,
+        "rate": 2400,
+        "unit": "day"
+      },
+      "id": "fitter-123"
+    },
+    {
+      "cells": {
+        "ccy": "THB",
+        "item": "Steel pipe 2in",
+        "qty": 40,
+        "rate": 410,
+        "unit": "m"
+      },
+      "id": "pipe-124"
+    },
+    {
+      "cells": {
+        "ccy": "USD",
+        "item": "Gate valve 3in",
+        "qty": 4,
+        "rate": 120,
+        "unit": "pc"
+      },
+      "id": "valve-125"
+    },
+    {
+      "cells": {
+        "ccy": "EUR",
+        "item": "Crane hire",
+        "qty": 2,
+        "rate": 900,
+        "unit": "day"
+      },
+      "id": "crane-126"
+    },
+    {
+      "cells": {
+        "ccy": "THB",
+        "item": "Fitter",
+        "qty": 6,
+        "rate": 2400,
+        "unit": "day"
+      },
+      "id": "fitter-127"
+    },
+    {
+      "cells": {
+        "ccy": "THB",
+        "item": "Steel pipe 2in",
+        "qty": 40,
+        "rate": 410,
+        "unit": "m"
+      },
+      "id": "pipe-128"
+    },
+    {
+      "cells": {
+        "ccy": "USD",
+        "item": "Gate valve 3in",
+        "qty": 4,
+        "rate": 120,
+        "unit": "pc"
+      },
+      "id": "valve-129"
+    },
+    {
+      "cells": {
+        "ccy": "EUR",
+        "item": "Crane hire",
+        "qty": 2,
+        "rate": 900,
+        "unit": "day"
+      },
+      "id": "crane-130"
+    },
+    {
+      "cells": {
+        "ccy": "THB",
+        "item": "Fitter",
+        "qty": 6,
+        "rate": 2400,
+        "unit": "day"
+      },
+      "id": "fitter-131"
+    },
+    {
+      "cells": {
+        "ccy": "THB",
+        "item": "Steel pipe 2in",
+        "qty": 40,
+        "rate": 410,
+        "unit": "m"
+      },
+      "id": "pipe-132"
+    },
+    {
+      "cells": {
+        "ccy": "USD",
+        "item": "Gate valve 3in",
+        "qty": 4,
+        "rate": 120,
+        "unit": "pc"
+      },
+      "id": "valve-133"
+    },
+    {
+      "cells": {
+        "ccy": "EUR",
+        "item": "Crane hire",
+        "qty": 2,
+        "rate": 900,
+        "unit": "day"
+      },
+      "id": "crane-134"
+    },
+    {
+      "cells": {
+        "ccy": "THB",
+        "item": "Fitter",
+        "qty": 6,
+        "rate": 2400,
+        "unit": "day"
+      },
+      "id": "fitter-135"
+    },
+    {
+      "cells": {
+        "ccy": "THB",
+        "item": "Steel pipe 2in",
+        "qty": 40,
+        "rate": 410,
+        "unit": "m"
+      },
+      "id": "pipe-136"
+    },
+    {
+      "cells": {
+        "ccy": "USD",
+        "item": "Gate valve 3in",
+        "qty": 4,
+        "rate": 120,
+        "unit": "pc"
+      },
+      "id": "valve-137"
+    },
+    {
+      "cells": {
+        "ccy": "EUR",
+        "item": "Crane hire",
+        "qty": 2,
+        "rate": 900,
+        "unit": "day"
+      },
+      "id": "crane-138"
+    },
+    {
+      "cells": {
+        "ccy": "THB",
+        "item": "Fitter",
+        "qty": 6,
+        "rate": 2400,
+        "unit": "day"
+      },
+      "id": "fitter-139"
+    },
+    {
+      "cells": {
+        "ccy": "THB",
+        "item": "Steel pipe 2in",
+        "qty": 40,
+        "rate": 410,
+        "unit": "m"
+      },
+      "id": "pipe-140"
+    },
+    {
+      "cells": {
+        "ccy": "USD",
+        "item": "Gate valve 3in",
+        "qty": 4,
+        "rate": 120,
+        "unit": "pc"
+      },
+      "id": "valve-141"
+    },
+    {
+      "cells": {
+        "ccy": "EUR",
+        "item": "Crane hire",
+        "qty": 2,
+        "rate": 900,
+        "unit": "day"
+      },
+      "id": "crane-142"
+    },
+    {
+      "cells": {
+        "ccy": "THB",
+        "item": "Fitter",
+        "qty": 6,
+        "rate": 2400,
+        "unit": "day"
+      },
+      "id": "fitter-143"
+    },
+    {
+      "cells": {
+        "ccy": "THB",
+        "item": "Steel pipe 2in",
+        "qty": 40,
+        "rate": 410,
+        "unit": "m"
+      },
+      "id": "pipe-144"
+    },
+    {
+      "cells": {
+        "ccy": "USD",
+        "item": "Gate valve 3in",
+        "qty": 4,
+        "rate": 120,
+        "unit": "pc"
+      },
+      "id": "valve-145"
+    },
+    {
+      "cells": {
+        "ccy": "EUR",
+        "item": "Crane hire",
+        "qty": 2,
+        "rate": 900,
+        "unit": "day"
+      },
+      "id": "crane-146"
+    },
+    {
+      "cells": {
+        "ccy": "THB",
+        "item": "Fitter",
+        "qty": 6,
+        "rate": 2400,
+        "unit": "day"
+      },
+      "id": "fitter-147"
+    },
+    {
+      "cells": {
+        "ccy": "THB",
+        "item": "Steel pipe 2in",
+        "qty": 40,
+        "rate": 410,
+        "unit": "m"
+      },
+      "id": "pipe-148"
+    },
+    {
+      "cells": {
+        "ccy": "USD",
+        "item": "Gate valve 3in",
+        "qty": 4,
+        "rate": 120,
+        "unit": "pc"
+      },
+      "id": "valve-149"
+    },
+    {
+      "cells": {
+        "ccy": "EUR",
+        "item": "Crane hire",
+        "qty": 2,
+        "rate": 900,
+        "unit": "day"
+      },
+      "id": "crane-150"
+    },
+    {
+      "cells": {
+        "ccy": "THB",
+        "item": "Fitter",
+        "qty": 6,
+        "rate": 2400,
+        "unit": "day"
+      },
+      "id": "fitter-151"
+    },
+    {
+      "cells": {
+        "ccy": "THB",
+        "item": "Steel pipe 2in",
+        "qty": 40,
+        "rate": 410,
+        "unit": "m"
+      },
+      "id": "pipe-152"
+    },
+    {
+      "cells": {
+        "ccy": "USD",
+        "item": "Gate valve 3in",
+        "qty": 4,
+        "rate": 120,
+        "unit": "pc"
+      },
+      "id": "valve-153"
+    },
+    {
+      "cells": {
+        "ccy": "EUR",
+        "item": "Crane hire",
+        "qty": 2,
+        "rate": 900,
+        "unit": "day"
+      },
+      "id": "crane-154"
+    },
+    {
+      "cells": {
+        "ccy": "THB",
+        "item": "Fitter",
+        "qty": 6,
+        "rate": 2400,
+        "unit": "day"
+      },
+      "id": "fitter-155"
+    },
+    {
+      "cells": {
+        "ccy": "THB",
+        "item": "Steel pipe 2in",
+        "qty": 40,
+        "rate": 410,
+        "unit": "m"
+      },
+      "id": "pipe-156"
+    },
+    {
+      "cells": {
+        "ccy": "USD",
+        "item": "Gate valve 3in",
+        "qty": 4,
+        "rate": 120,
+        "unit": "pc"
+      },
+      "id": "valve-157"
+    },
+    {
+      "cells": {
+        "ccy": "EUR",
+        "item": "Crane hire",
+        "qty": 2,
+        "rate": 900,
+        "unit": "day"
+      },
+      "id": "crane-158"
+    },
+    {
+      "cells": {
+        "ccy": "THB",
+        "item": "Fitter",
+        "qty": 6,
+        "rate": 2400,
+        "unit": "day"
+      },
+      "id": "fitter-159"
+    },
+    {
+      "cells": {
+        "ccy": "THB",
+        "item": "Steel pipe 2in",
+        "qty": 40,
+        "rate": 410,
+        "unit": "m"
+      },
+      "id": "pipe-160"
+    },
+    {
+      "cells": {
+        "ccy": "USD",
+        "item": "Gate valve 3in",
+        "qty": 4,
+        "rate": 120,
+        "unit": "pc"
+      },
+      "id": "valve-161"
+    },
+    {
+      "cells": {
+        "ccy": "EUR",
+        "item": "Crane hire",
+        "qty": 2,
+        "rate": 900,
+        "unit": "day"
+      },
+      "id": "crane-162"
+    },
+    {
+      "cells": {
+        "ccy": "THB",
+        "item": "Fitter",
+        "qty": 6,
+        "rate": 2400,
+        "unit": "day"
+      },
+      "id": "fitter-163"
+    },
+    {
+      "cells": {
+        "ccy": "THB",
+        "item": "Steel pipe 2in",
+        "qty": 40,
+        "rate": 410,
+        "unit": "m"
+      },
+      "id": "pipe-164"
+    },
+    {
+      "cells": {
+        "ccy": "USD",
+        "item": "Gate valve 3in",
+        "qty": 4,
+        "rate": 120,
+        "unit": "pc"
+      },
+      "id": "valve-165"
+    },
+    {
+      "cells": {
+        "ccy": "EUR",
+        "item": "Crane hire",
+        "qty": 2,
+        "rate": 900,
+        "unit": "day"
+      },
+      "id": "crane-166"
+    },
+    {
+      "cells": {
+        "ccy": "THB",
+        "item": "Fitter",
+        "qty": 6,
+        "rate": 2400,
+        "unit": "day"
+      },
+      "id": "fitter-167"
+    },
+    {
+      "cells": {
+        "ccy": "THB",
+        "item": "Steel pipe 2in",
+        "qty": 40,
+        "rate": 410,
+        "unit": "m"
+      },
+      "id": "pipe-168"
+    },
+    {
+      "cells": {
+        "ccy": "USD",
+        "item": "Gate valve 3in",
+        "qty": 4,
+        "rate": 120,
+        "unit": "pc"
+      },
+      "id": "valve-169"
+    },
+    {
+      "cells": {
+        "ccy": "EUR",
+        "item": "Crane hire",
+        "qty": 2,
+        "rate": 900,
+        "unit": "day"
+      },
+      "id": "crane-170"
+    },
+    {
+      "cells": {
+        "ccy": "THB",
+        "item": "Fitter",
+        "qty": 6,
+        "rate": 2400,
+        "unit": "day"
+      },
+      "id": "fitter-171"
+    },
+    {
+      "cells": {
+        "ccy": "THB",
+        "item": "Steel pipe 2in",
+        "qty": 40,
+        "rate": 410,
+        "unit": "m"
+      },
+      "id": "pipe-172"
+    },
+    {
+      "cells": {
+        "ccy": "USD",
+        "item": "Gate valve 3in",
+        "qty": 4,
+        "rate": 120,
+        "unit": "pc"
+      },
+      "id": "valve-173"
+    },
+    {
+      "cells": {
+        "ccy": "EUR",
+        "item": "Crane hire",
+        "qty": 2,
+        "rate": 900,
+        "unit": "day"
+      },
+      "id": "crane-174"
+    },
+    {
+      "cells": {
+        "ccy": "THB",
+        "item": "Fitter",
+        "qty": 6,
+        "rate": 2400,
+        "unit": "day"
+      },
+      "id": "fitter-175"
+    },
+    {
+      "cells": {
+        "ccy": "THB",
+        "item": "Steel pipe 2in",
+        "qty": 40,
+        "rate": 410,
+        "unit": "m"
+      },
+      "id": "pipe-176"
+    },
+    {
+      "cells": {
+        "ccy": "USD",
+        "item": "Gate valve 3in",
+        "qty": 4,
+        "rate": 120,
+        "unit": "pc"
+      },
+      "id": "valve-177"
+    },
+    {
+      "cells": {
+        "ccy": "EUR",
+        "item": "Crane hire",
+        "qty": 2,
+        "rate": 900,
+        "unit": "day"
+      },
+      "id": "crane-178"
+    },
+    {
+      "cells": {
+        "ccy": "THB",
+        "item": "Fitter",
+        "qty": 6,
+        "rate": 2400,
+        "unit": "day"
+      },
+      "id": "fitter-179"
+    },
+    {
+      "cells": {
+        "ccy": "THB",
+        "item": "Steel pipe 2in",
+        "qty": 40,
+        "rate": 410,
+        "unit": "m"
+      },
+      "id": "pipe-180"
+    },
+    {
+      "cells": {
+        "ccy": "USD",
+        "item": "Gate valve 3in",
+        "qty": 4,
+        "rate": 120,
+        "unit": "pc"
+      },
+      "id": "valve-181"
+    },
+    {
+      "cells": {
+        "ccy": "EUR",
+        "item": "Crane hire",
+        "qty": 2,
+        "rate": 900,
+        "unit": "day"
+      },
+      "id": "crane-182"
+    },
+    {
+      "cells": {
+        "ccy": "THB",
+        "item": "Fitter",
+        "qty": 6,
+        "rate": 2400,
+        "unit": "day"
+      },
+      "id": "fitter-183"
+    },
+    {
+      "cells": {
+        "ccy": "THB",
+        "item": "Steel pipe 2in",
+        "qty": 40,
+        "rate": 410,
+        "unit": "m"
+      },
+      "id": "pipe-184"
+    },
+    {
+      "cells": {
+        "ccy": "USD",
+        "item": "Gate valve 3in",
+        "qty": 4,
+        "rate": 120,
+        "unit": "pc"
+      },
+      "id": "valve-185"
+    },
+    {
+      "cells": {
+        "ccy": "EUR",
+        "item": "Crane hire",
+        "qty": 2,
+        "rate": 900,
+        "unit": "day"
+      },
+      "id": "crane-186"
+    },
+    {
+      "cells": {
+        "ccy": "THB",
+        "item": "Fitter",
+        "qty": 6,
+        "rate": 2400,
+        "unit": "day"
+      },
+      "id": "fitter-187"
+    },
+    {
+      "cells": {
+        "ccy": "THB",
+        "item": "Steel pipe 2in",
+        "qty": 40,
+        "rate": 410,
+        "unit": "m"
+      },
+      "id": "pipe-188"
+    },
+    {
+      "cells": {
+        "ccy": "USD",
+        "item": "Gate valve 3in",
+        "qty": 4,
+        "rate": 120,
+        "unit": "pc"
+      },
+      "id": "valve-189"
+    },
+    {
+      "cells": {
+        "ccy": "EUR",
+        "item": "Crane hire",
+        "qty": 2,
+        "rate": 900,
+        "unit": "day"
+      },
+      "id": "crane-190"
+    },
+    {
+      "cells": {
+        "ccy": "THB",
+        "item": "Fitter",
+        "qty": 6,
+        "rate": 2400,
+        "unit": "day"
+      },
+      "id": "fitter-191"
+    },
+    {
+      "cells": {
+        "ccy": "THB",
+        "item": "Steel pipe 2in",
+        "qty": 40,
+        "rate": 410,
+        "unit": "m"
+      },
+      "id": "pipe-192"
+    },
+    {
+      "cells": {
+        "ccy": "USD",
+        "item": "Gate valve 3in",
+        "qty": 4,
+        "rate": 120,
+        "unit": "pc"
+      },
+      "id": "valve-193"
+    },
+    {
+      "cells": {
+        "ccy": "EUR",
+        "item": "Crane hire",
+        "qty": 2,
+        "rate": 900,
+        "unit": "day"
+      },
+      "id": "crane-194"
+    },
+    {
+      "cells": {
+        "ccy": "THB",
+        "item": "Fitter",
+        "qty": 6,
+        "rate": 2400,
+        "unit": "day"
+      },
+      "id": "fitter-195"
+    },
+    {
+      "cells": {
+        "ccy": "THB",
+        "item": "Steel pipe 2in",
+        "qty": 40,
+        "rate": 410,
+        "unit": "m"
+      },
+      "id": "pipe-196"
+    },
+    {
+      "cells": {
+        "ccy": "USD",
+        "item": "Gate valve 3in",
+        "qty": 4,
+        "rate": 120,
+        "unit": "pc"
+      },
+      "id": "valve-197"
+    },
+    {
+      "cells": {
+        "ccy": "EUR",
+        "item": "Crane hire",
+        "qty": 2,
+        "rate": 900,
+        "unit": "day"
+      },
+      "id": "crane-198"
+    },
+    {
+      "cells": {
+        "ccy": "THB",
+        "item": "Fitter",
+        "qty": 6,
+        "rate": 2400,
+        "unit": "day"
+      },
+      "id": "fitter-199"
+    }
+  ],
+  "title": "Costing lines",
+  "type": "table"
+}

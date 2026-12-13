@@ -51,6 +51,7 @@ export declare const rules: {
     buttons: {
         plain: string;
         filled: string;
+        pill: string;
     };
     marks: {
         symbols: string;
@@ -97,4 +98,27 @@ export type Scale = Axes & {
     labels?: Record<string, Label>;
 };
 export declare const termColours: readonly string[];
+export declare const seriesNames: readonly string[];
+export declare const seriesLight: readonly string[];
+export declare const seriesDark: readonly string[];
+export type IconMark = {
+    line: [number, number][];
+} | {
+    shape: [number, number][];
+} | {
+    rect: {
+        x: number;
+        y: number;
+        w: number;
+        h: number;
+        r: number;
+    };
+} | {
+    circle: {
+        x: number;
+        y: number;
+        r: number;
+    };
+};
+export declare const icons: Record<string, readonly IconMark[]>;
 export {};

@@ -1,15 +1,14 @@
-about = "web/lint.mjs on web/src and react/src, node --test (fixtures/protocol, stream, patch, blocks-shot --check on every fixtures/blocks file in WebKit), each web/lint-fixtures file refused, and ci/tokens/baseline.txt only shrinks"
+about = "fast PR web checks: web/lint.mjs on web/src and react/src, pure-JS unit/protocol/stream/patch/fast-check tests (no WebKit), lint-fixtures, and ci/tokens/baseline.txt only shrinks"
 fix = "fix what the lint or the test names; use a scheme or style token, never grow ci/tokens/baseline.txt"
-budget_secs = 600
+budget_secs = 120
 leg = "web"
 setup = ["node"]
-paths = ["web/**", "fixtures/append/**", "fixtures/behave/**", "fixtures/blocks/**", "fixtures/built/**", "fixtures/check/**", "fixtures/client/**", "fixtures/css/**", "fixtures/fields/**", "fixtures/files/**", "fixtures/gesture/**", "fixtures/guard/bad/css/**", "fixtures/guard/bad/render/**", "fixtures/guard/fixed/css/**", "fixtures/guard/fixed/render/**", "fixtures/guard/seen.json", "fixtures/html/**", "fixtures/ids/**", "fixtures/import/**", "fixtures/layouts/**", "fixtures/links/**", "fixtures/look/**", "fixtures/menu/**", "fixtures/packs/**", "fixtures/plot/**", "fixtures/protocol/**", "fixtures/scan/**", "fixtures/schemes/**", "fixtures/sim/**", "fixtures/site/**", "fixtures/slide/**", "fixtures/stress/**", "fixtures/styles/**", "fixtures/terminal/**", "fixtures/theme-repo/**", "fixtures/times/**", "fixtures/trees/**", "ci/tokens/**", "scripts/lint-fixtures.sh", ".gatekeeper/gates/web.toml"]
+paths = ["web/src/**", "web/test/**", "web/lint.mjs", "web/package*.json", "web/tsconfig.json", "fixtures/activity/**", "fixtures/append/**", "fixtures/behave/**", "fixtures/built/**", "fixtures/check/**", "fixtures/css/**", "fixtures/fields/**", "fixtures/files/**", "fixtures/gesture/**", "fixtures/html/**", "fixtures/ids/**", "fixtures/import/**", "fixtures/layouts/**", "fixtures/links/**", "fixtures/menu/**", "fixtures/packs/**", "fixtures/plot/**", "fixtures/protocol/**", "fixtures/scan/**", "fixtures/schemes/**", "fixtures/sim/**", "fixtures/slide/**", "fixtures/styles/**", "fixtures/terminal/**", "fixtures/times/**", "fixtures/trees/**", "ci/tokens/**", "scripts/lint-fixtures.sh", "scripts/web-install.sh", "scripts/web-test.mjs", ".gatekeeper/gates/web.toml"]
 run = """
 set -e
-npm --prefix web ci --no-audit --no-fund
-if [ "${GATEKEEPER_HOST:-}" = ci ]; then npx --prefix web playwright install --with-deps webkit; fi
+sh scripts/web-install.sh
 npm --prefix web run lint
-npm --prefix web run test
+node --no-warnings scripts/web-test.mjs unit
 scripts/lint-fixtures.sh ts
 set -- {--base}
 if [ -n "${2:-}" ] && git cat-file -e "$2:ci/tokens/baseline.txt" 2>/dev/null; then

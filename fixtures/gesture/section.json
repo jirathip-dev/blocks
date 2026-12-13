@@ -1,0 +1,28 @@
+{
+  "block": {
+    "type": "section",
+    "id": "editor",
+    "header": "Editor",
+    "column": { "width": 500, "min": 280, "max": 900 },
+    "stretch": { "action": "resize", "name": "width" },
+    "blocks": []
+  },
+  "cases": [
+    { "grab": "editor", "reach": 100, "want": 600, "says": "Editor, 600 px" },
+    { "grab": "editor", "reach": -100, "want": 400, "says": "Editor, 400 px" },
+    { "grab": "editor", "reach": 1000, "want": 900, "says": "Editor, 900 px" },
+    { "grab": "editor", "reach": -1000, "want": 280, "says": "Editor, 280 px" },
+    { "grab": "editor", "reach": 0, "want": 500, "says": "Editor, 500 px" },
+    { "grab": "other", "reach": 10, "want": null },
+    { "grab": "editor", "nudges": [{ "dir": "right" }], "want": 516, "says": "Editor, 516 px" },
+    { "grab": "editor", "nudges": [{ "dir": "left" }, { "dir": "left" }], "want": 468, "says": "Editor, 468 px" },
+    { "grab": "editor", "nudges": [{ "dir": "right", "big": true }], "want": 564, "says": "Editor, 564 px" },
+    { "grab": "editor", "nudges": [{ "dir": "right", "big": true }, { "dir": "right", "big": true }, { "dir": "right", "big": true }, { "dir": "right", "big": true }, { "dir": "right", "big": true }, { "dir": "right", "big": true }, { "dir": "right", "big": true }], "want": 900, "says": "Editor, 900 px" },
+    { "grab": "editor", "nudges": [{ "dir": "right", "big": true }, { "dir": "right", "big": true }, { "dir": "right", "big": true }, { "dir": "right", "big": true }, { "dir": "right", "big": true }, { "dir": "right", "big": true }, { "dir": "right", "big": true }, { "dir": "right" }], "want": null },
+    { "grab": "editor", "nudges": [{ "dir": "up" }], "want": null }
+  ],
+  "steps": {
+    "editor": ["Wider", "Narrower"],
+    "other": []
+  }
+}

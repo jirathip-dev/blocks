@@ -1,0 +1,63 @@
+{
+  "blocks": [
+    {
+      "id": "six-rows",
+      "rows": [
+        {
+          "figure": {
+            "avatars": [
+              {
+                "name": "Ana"
+              },
+              {
+                "name": "Ben"
+              },
+              {
+                "name": "Chai"
+              },
+              {
+                "name": "Dao"
+              },
+              {
+                "name": "Eve"
+              },
+              {
+                "name": "Fah"
+              }
+            ]
+          },
+          "id": "six-row",
+          "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+          "type": "row",
+          "value": "9:41"
+        }
+      ],
+      "type": "list"
+    }
+  ],
+  "figure": {
+    "avatars": [
+      {
+        "name": "Ana"
+      },
+      {
+        "name": "Ben"
+      },
+      {
+        "name": "Chai"
+      },
+      {
+        "name": "Dao"
+      },
+      {
+        "name": "Eve"
+      },
+      {
+        "name": "Fah"
+      }
+    ]
+  },
+  "id": "six",
+  "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+  "type": "screen"
+}

@@ -137,7 +137,7 @@ extension Act {
 
     internal var bad: Bool { tone?.rawValue == "bad" }
 
-    internal var symbol: String? { Self.symbols[icon ?? ""] }
+    internal var symbol: String? { Self.symbols[icon ?? ""] ?? icon.flatMap { blocksIconSymbols[$0] } }
 
     internal func off(_ disabled: Set<String>, _ pending: Set<String>) -> Bool {
         Source(self).sent().map { disabled.contains($0.action) || pending.contains($0.action) } == true

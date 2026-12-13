@@ -1,0 +1,19 @@
+{
+  "kind": "modal",
+  "id": "bill",
+  "variant": "side",
+  "drawn": "native",
+  "role": "dialog",
+  "name": "To bill",
+  "children": [
+    {
+      "kind": "text",
+      "id": "bill-note",
+      "variant": null,
+      "drawn": "native",
+      "role": "group",
+      "name": "bill-note",
+      "children": []
+    }
+  ]
+}

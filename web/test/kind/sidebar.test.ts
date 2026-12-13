@@ -84,6 +84,37 @@ for (const adapter of ["html", "react"]) {
     await page.close();
   });
 
+  test(`${adapter}: at 1440 a group in the closed rail flies out beside it on hover and on click with no backdrop, and Escape or a click outside closes it`, async () => {
+    const page = await open(1440, adapter);
+    const group = page.locator(".sdp button.sdk[aria-controls]").first();
+    const id = await group.getAttribute("aria-controls");
+    const flown = () => page.$eval(`#${id}`, (e) => e.matches(":popover-open"));
+    const at = await group.boundingBox();
+    await page.mouse.move(at.x + at.width / 2, at.y + at.height / 2);
+    ok(await flown(), "hover flies it out at once");
+    await page.clock.runFor(400);
+    deepStrictEqual([await state(page), await flown(), await group.getAttribute("aria-expanded")], ["rail", true, "true"], "the rail stays closed under it");
+    const fly = await page.locator(`#${id}`).boundingBox();
+    ok(Math.abs(fly.y - at.y) < 2 && fly.x >= at.x + at.width && fly.x - (at.x + at.width) < 12, `beside its group: ${JSON.stringify({ fly, at })}`);
+    deepStrictEqual(await page.$$eval(`#${id} .sdl`, (ls) => ls.map((l) => [l.textContent, l.getBoundingClientRect().width > 8])), [["Spring launch", true], ["Archive", true]]);
+    deepStrictEqual(await page.$eval(`#${id}`, (e) => [getComputedStyle(e, "::backdrop").backgroundColor, document.querySelectorAll("dialog[open]").length]), ["rgba(0, 0, 0, 0)", 0], "no dimmed backdrop");
+    await page.keyboard.press("Escape");
+    strictEqual(await flown(), false, "Escape closes it");
+    await page.mouse.move(900, 300);
+    await page.clock.runFor(400);
+    await group.click();
+    await page.mouse.move(900, 300);
+    await page.clock.runFor(400);
+    ok(await flown(), "a click holds it open after the pointer leaves");
+    await page.mouse.click(900, 300);
+    strictEqual(await flown(), false, "a click outside closes it");
+    await page.mouse.move(at.x + at.width / 2, at.y + at.height / 2);
+    await page.mouse.move(900, 300);
+    await page.clock.runFor(400);
+    strictEqual(await flown(), false, "a hover alone closes after the pointer leaves");
+    await page.close();
+  });
+
   test(`${adapter}: pin pushes the page aside, is remembered across a reload, and unpin goes back to the rail`, async () => {
     const page = await open(1440, adapter);
     await page.mouse.move(30, 300);
@@ -226,6 +257,39 @@ for (const adapter of ["html", "react"]) {
     await page.close();
   });
 
+  test(`${adapter}: at 390 phone "labelled" draws each tab's icon over its label, a long label ellipsised to the tab and More labelled, still 44 px each way; plain tabs hide their labels`, async () => {
+    const screen = many(9);
+    const links = screen.blocks[0].groups[0].links;
+    links[0] = { ...links[0], label: "Quarterly numbers and approvals", badge: { count: 3 } };
+    const labelled = { ...screen, blocks: [{ ...screen.blocks[0], phone: "labelled" }, screen.blocks[1]] };
+    const seen = (page) =>
+      page.$$eval(".sdtb .sdk", (es) =>
+        es.map((e) => {
+          const t = e.getBoundingClientRect();
+          const i = e.querySelector(".sdi").getBoundingClientRect();
+          const l = e.querySelector(".sdl");
+          const b = l.getBoundingClientRect();
+          return { text: l.textContent, below: b.top >= i.bottom - 1, inside: b.left >= t.left - 0.5 && b.right <= t.right + 0.5 && b.bottom <= t.bottom + 0.5, wide: b.width > 8, cut: l.scrollWidth > l.clientWidth, hit: t.width >= 44 && t.height >= 44 };
+        }),
+      );
+    let page = await open(390, adapter, labelled);
+    const tabs = await seen(page);
+    deepStrictEqual(tabs.map((t) => t.text), ["Quarterly numbers and approvals", "P1", "P2", "P3", "More"]);
+    ok(tabs.every((t) => t.below && t.inside && t.wide && t.hit), JSON.stringify(tabs));
+    deepStrictEqual(tabs.map((t) => t.cut), [true, false, false, false, false], "only the long label is ellipsised");
+    const tag = await page.$eval(".sdtb .sdk .tag", (e) => {
+      const t = e.getBoundingClientRect();
+      const k = e.closest(".sdk").getBoundingClientRect();
+      return t.top >= k.top && t.bottom <= k.bottom && t.right <= k.right;
+    });
+    ok(tag, "the badge stays inside its tab");
+    await page.close();
+    page = await open(390, adapter, screen);
+    const plain = await page.$$eval(".sdtb .sdl", (es) => es.map((e) => Math.round(e.getBoundingClientRect().width)));
+    deepStrictEqual(plain, [1, 1, 1, 1, 1], "without it every label is visually hidden");
+    await page.close();
+  });
+
   test(`${adapter}: at 390 the page has one title and no menu bar; at 1440 the rail draws no tab bar`, async () => {
     let page = await open(390, adapter);
     deepStrictEqual([await page.locator(".b-screen__title:visible").count(), await page.getByRole("button", { name: "menu", exact: true }).count(), await page.getByText("≡").count()], [1, 0, 0]);
@@ -266,3 +330,48 @@ for (const adapter of ["html", "react"]) {
     await phone.close();
   });
 }
+
+for (const adapter of ["html", "react"]) {
+  test(`${adapter}: a named icon draws as an inline line icon in its link's colour, the current row and tab recolour it, and an unknown name draws as its text`, async () => {
+    const links = [
+      { label: "Inbox", href: "#inbox", icon: "inbox", current: true },
+      { label: "Settings", href: "#settings", icon: "gear" },
+      { label: "Mail", href: "#mail", icon: "mailbox" },
+    ];
+    const screen = { ...SCREEN, blocks: [{ type: "sidebar", id: "side", label: "main", groups: [{ links }] }, SCREEN.blocks[1]] };
+    const icons = (page, within) =>
+      Promise.all(
+        links.map(({ label }) =>
+          page.locator(within).getByRole("link", { name: label, exact: true }).locator(".sdi").evaluate((e) => {
+            const r = e.getBoundingClientRect();
+            const ink = getComputedStyle(e.closest(".sdk")).color;
+            return [e.tagName, e.getAttribute("aria-hidden"), e.tagName === "svg" ? e.querySelectorAll("polyline,polygon,rect,circle").length > 0 : e.textContent, Math.round(r.width), Math.round(r.height), e.tagName === "svg" ? getComputedStyle(e).stroke === ink && getComputedStyle(e).fill === "none" : null, ink];
+          }),
+        ),
+      );
+    for (const [width, within] of [[1440, ".sdp"], [390, ".sdtb"]]) {
+      const page = await open(width, adapter, screen);
+      const [inbox, gear, mail] = await icons(page, within);
+      deepStrictEqual([inbox.slice(0, 6), gear.slice(0, 6), mail.slice(0, 3)], [["svg", "true", true, 24, 24, true], ["svg", "true", true, 24, 24, true], ["I", "true", "mailbox"]], `${width}`);
+      ok(inbox[6] !== gear[6], `${width}: the current link's icon takes its own colour`);
+      await page.addStyleTag({ content: css(defaultPair, { current: "fill" }) });
+      const strokes = await page.locator(within).locator("svg.sdi").evaluateAll((es) => es.map((e) => [getComputedStyle(e).stroke, getComputedStyle(e.closest(".sdk")).color]));
+      deepStrictEqual(strokes.map(([s, ink]) => s === ink), [true, false], `${width}: with the soft fill the selected icon takes the text colour, the rest stay muted`);
+      ok(strokes[0][0] !== strokes[1][0], `${width}: the selected icon stands out`);
+      await page.close();
+    }
+  });
+}
+
+test("mic, phone and send draw as built-in line icons, not their words", async () => {
+  const links = [
+    { label: "Dictate", href: "#mic", icon: "mic" },
+    { label: "Call", href: "#call", icon: "phone" },
+    { label: "Send", href: "#send", icon: "send" },
+  ];
+  const screen = { ...SCREEN, blocks: [{ type: "sidebar", id: "side", label: "main", groups: [{ links }] }, SCREEN.blocks[1]] };
+  const page = await open(1440, "html", screen);
+  const drawn = await Promise.all(links.map(({ label }) => page.locator(".sdp").getByRole("link", { name: label, exact: true }).locator(".sdi").evaluate((e) => [e.tagName, e.querySelectorAll("polyline,polygon,rect,circle").length > 0, e.textContent])));
+  deepStrictEqual(drawn, [["svg", true, ""], ["svg", true, ""], ["svg", true, ""]]);
+  await page.close();
+});

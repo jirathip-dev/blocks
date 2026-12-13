@@ -134,7 +134,15 @@ pub(crate) fn have(ui: &Ui, pictures: Option<&Pictures>, src: &str, frame: &Fram
         return Have::Missing;
     };
     let size = frame.room(&Have::Loading, ui.available_width());
-    let ask = ui.is_rect_visible(Rect::from_min_size(ui.cursor().min, size));
+    let cur = ui.cursor();
+    let at = if ui.layout().main_dir() == egui::Direction::RightToLeft {
+        pos2(cur.max.x - size.x, cur.min.y)
+    } else if ui.layout().cross_align() == egui::Align::Center {
+        pos2(cur.center().x - size.x / 2.0, cur.min.y)
+    } else {
+        cur.min
+    };
+    let ask = ui.is_rect_visible(Rect::from_min_size(at, size));
     store::have(ui.ctx(), p, src, frame.fit, ask)
 }
 

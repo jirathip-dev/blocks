@@ -16,7 +16,7 @@ fn a_row_with_rounds_writes_its_fold_open_when_the_last_round_needs_you_and_fold
     let open = site::fragment(&row("needs"), "/act");
     assert!(open.starts_with("<div class=\"rr open b b-row\" data-block=\"row\" data-id=\"i\" role=\"group\" aria-label=\"#23\"><div class=\"row tap\" data-id=\"i\" tabindex=\"0\" role=\"button\" aria-expanded=\"true\"><span class=\"rm\"><span class=\"rt b-row__title as-title-label\">#23</span></span><span class=\"rc\">›</span></div><ol class=\"rds\">"), "{open}");
     assert!(open.contains("<li class=\"rd done\"><i class=\"rdm\" aria-label=\"done\"></i><div class=\"rdx\"><div class=\"rdl tap\" tabindex=\"0\" role=\"button\" data-action=\"see\"><span class=\"rdn\">impl</span><span class=\"rdu\"></span><span class=\"rdt\"><span data-tick=\"{&#34;since&#34;:&#34;2026-11-19T12:00:00Z&#34;}\"></span></span><span class=\"rc\">›</span></div></div></li>"), "{open}");
-    assert!(open.contains("<li class=\"rd needs now\"><i class=\"rdm\" aria-label=\"needs\"></i><div class=\"rdx\"><div class=\"rdl\"><span class=\"rdn\">rev</span><span class=\"rdu\">busy</span></div><div class=\"rdb\"><div class=\"rdh\">rev-1 · mini</div><div class=\"rdo\"><div>a</div><div>b</div></div><div class=\"rdk\"><button type=\"submit\" form=\"b-f1\" data-action=\"go\"><span>go</span></button></div></div></div></li></ol></div>"), "{open}");
+    assert!(open.contains("<li class=\"rd needs now\"><i class=\"rdm\" aria-label=\"needs\"></i><div class=\"rdx\"><div class=\"rdl\"><span class=\"rdn\">rev</span><span class=\"rdu\">busy</span></div><div class=\"rdb\"><div class=\"rdh\">rev-1 · mini</div><div class=\"rdo\"><div>a</div><div>b</div></div><div class=\"rdk\"><button type=\"submit\" form=\"b-f1\" data-action=\"go\"><span class=\"as-button-label\">go</span></button></div></div></div></li></ol></div>"), "{open}");
     let live = site::fragment(&row("working"), "/act");
     assert!(live.starts_with("<div class=\"rr b b-row\" data-block=\"row\" data-id=\"i\" role=\"group\" aria-label=\"#23\"><div class=\"row tap\" data-id=\"i\" tabindex=\"0\" role=\"button\" aria-expanded=\"false\"><span class=\"rm\"><span class=\"rt b-row__title as-title-label\">#23</span><span class=\"rs b-row__subtitle \">review</span></span><span class=\"rc\">›</span></div></div>"), "{live}");
 }
@@ -156,4 +156,31 @@ fn a_row_bar_writes_a_clamped_progressbar_after_the_title_and_subtitle_inside_th
 fn a_row_without_bar_writes_no_progressbar() {
     let h = case("none");
     assert!(!h.contains("rpg") && !h.contains("progressbar"), "{h}");
+}
+
+#[test]
+fn a_rows_tick_writes_a_named_checkbox_before_its_title_live_with_its_action_and_read_only_when_disabled_or_actionless()
+{
+    let row = |tick: Value| {
+        site::fragment(
+            &Built::new(
+                serde_json::json!({"type": "row", "id": "doc", "title": "Technical", "tick": tick, "button": {"label": "Attach", "action": "attach"}}),
+            ),
+            "/act",
+        )
+    };
+    let live = row(serde_json::json!({"checked": true, "action": "tick-doc"}));
+    let lead = "<label class=\"rtk b-row__tick\"><input type=\"checkbox\" aria-label=\"Technical\" checked=\"\" data-action=\"tick-doc\"></label><span class=\"rm\"><span class=\"rt b-row__title";
+    assert!(live.contains(lead), "{live}");
+    assert!(live.contains("data-action=\"attach\""), "{live}");
+    for tick in [
+        serde_json::json!({"action": "tick-doc", "disabled": true}),
+        serde_json::json!({}),
+    ] {
+        let off = row(tick);
+        assert!(
+            off.contains("<label class=\"rtk b-row__tick\"><input type=\"checkbox\" aria-label=\"Technical\" disabled=\"\"></label>"),
+            "{off}"
+        );
+    }
 }

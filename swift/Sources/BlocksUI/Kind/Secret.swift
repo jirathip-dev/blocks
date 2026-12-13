@@ -9,6 +9,10 @@ internal struct SecretBlock: View {
     internal let block: Secret
 
     internal var body: some View {
+        SettledBlock(settled: block.settled) { full }
+    }
+
+    @ViewBuilder private var full: some View {
         let palette = look.palette
         let name = block.name
         let poster = context.poster.map { if case .plugin(let name) = $0 { "the \(name) plugin" } else { "the app" } } ?? "its plugin"

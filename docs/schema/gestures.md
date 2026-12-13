@@ -26,8 +26,8 @@ tap and key zoom; the image viewer uses it.
 | Kind | Word | Grab | Reach | Result | Named steps |
 |---|---|---|---|---|---|
 | `list` | `reorder` | a row id whose `handle` is true | places | every child id in the new order | Move up, Move down, Move to top, Move to bottom |
-| `table` | `reorder` | a row id not `fixed`; a `group` row takes its items | rows | every row id in the new order; an item stays below the first group row, a group moves between groups | Move up, Move down, Move to top, Move to bottom |
-| `table` | `edit` | `{row, column}`: a column with `edit`, not in `calc`, of text, number, money or date; not a group or `fixed` row | the typed text | a `CellEdit` `{row, column, value}`; a text the column can't take gives none | none: each cell is a text field |
+| `table` | `reorder` | a row id not `fixed`; a `group` row takes its items | rows | every row id in the new order; an item stays below the first group row, a group moves between groups; a folded group's items are not counted and move with it, a row moved into a folded group lands at its end | Move up, Move down, Move to top, Move to bottom |
+| `table` | `edit` | `{row, column}`: a column with `edit`, not in `calc`, of text, number, money, date, check or pick; not a `fixed` row (a group row's own cells edit too) | the typed text | a `CellEdit` `{row, column, value}`; a text the column can't take gives none | none: each cell is a text field, a tick box or a pick menu |
 | `media` | `move`, `stretch`, `remove`, `draw` | `{"body": id}`, `{"start": id}`, `{"end": id}`, `{"remove": id}`, `{"draw": {tool, at, text, group}}` | `{from, to}`, each `[x, y]` 0 to 1 of the picture | a `MarkChange`: `{id, at, to}`; `{id}` for a remove; the new mark, with no id, for a draw | Move up, down, left, right; Longer, Shorter; Delete; Add arrow, Add pin and so on |
 | `timeline` | `move` | `{bar, part: "body"}` of a bar not `fixed` | `{days}` | `DaySpan` `{id, start, end}`, the same length, inside `from`..`to`, onto no fixed bar | One day earlier, later; One week earlier, later |
 | `timeline` | `stretch` | `{bar, part: "start" or "end"}` | `{days}` | `DaySpan` `{id, start, end}`, at least one day | Start one day earlier, later; End one day earlier, later |
@@ -56,8 +56,12 @@ with no `move` take no gesture. `fixtures/gesture/chart.json` holds the rules eq
 
 A `table`'s `calc` maps a column to an `Expr` over its row's cells, worked out in column order (so one may read an
 earlier one) as the user types, before anything is sent; group rows (`group: true`) head the items under them, carry
-their subtotals, and sort and filter with them; totals and the row count count items only. `fixtures/gesture/table.json`
+their subtotals (a cell the group row gives draws instead of its subtotal), and sort and filter with them; totals and the row count count items only. A group row with `fold` draws a toggle at its start that sends `fold` with `{row, open}` (the other state); a folded one draws only its header. A row's `tone` tints it with a bar at its start, and the columns its `estimated` names draw in the warn colour, italic. A table's `hide` drops its rows count (`count`) or its columns menu (`columns`). `fixtures/gesture/table.json`
 holds the rules equal in Rust, TS and Swift. On a phone a row opens a sheet whose fields each send their own edit.
+A `pick` column's cells hold one of its `options`' `value`s and draw its `label`; sort, filter and `Column::shown`
+(what an app's export writes) use the label, `calc` reads the value. Enter or a tap opens the options as a menu (arrow keys move, Enter picks, Esc cancels), a
+typed value must be one of the values or nothing is sent, and on a phone the cell is the row's tag. A client older than
+the `pick` kind draws the value as a text column.
 
 The harness steps: `gesture` (`id`, `grab`, `via` and `reach`: the typed `[text]` for a cell, `[dx, dy]` px for `pointer`, `{dir, big}` nudges for
 `keys`, step names for `action`) holds the action it sends until the next `answer` (confirms) or `refuse` (fails it).

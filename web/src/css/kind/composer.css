@@ -9,3 +9,20 @@
 .cmp .tb img{height:calc(var(--hit) * 1.5);border-radius:var(--radius)}
 .cmp .pk{display:flex;gap:var(--s3);margin:var(--s2) 0 0}
 .cmp .pk select{flex:1;min-width:0;max-height:var(--hit)}
+.cmp[data-variant=pill]{background:none;border-top:0}
+.cmp .cpr{align-items:center;gap:var(--s1);padding:var(--s1);border-radius:var(--r-pill,var(--radius))}
+.cmp .cpr textarea{border:0;padding:var(--s2) var(--s1)}
+.cmp .cpr>button{flex:none;min-width:var(--hit);min-height:var(--hit);border-radius:var(--r-pill,var(--radius))}
+.cmp .cpa>span{transition:transform calc(var(--enter) * var(--motion,1)) var(--ease)}
+.cmp .cpa[aria-expanded=true]>span{transform:rotate(45deg)}
+.cmp .cpg{display:grid;place-items:center}
+.cmp .cpg>span{grid-area:1/1;transition:transform calc(var(--enter) * var(--motion,1)) var(--ease),opacity calc(var(--enter) * var(--motion,1)) var(--ease)}
+.cmp .cpg[data-morph=call]>.cps,.cmp .cpg[data-morph=send]>.cpc{opacity:0;transform:scale(.6)}
+.cmp[data-variant=pill] .mnu{transform-origin:0 100%}
+.cmp[data-variant=pill] .mnu:dir(rtl){transform-origin:100% 100%}
+.cmp[data-variant=pill] .mnu:popover-open{animation:cpm-grow calc(var(--enter) * var(--motion,1)) var(--ease)}
+@supports (position-area:block-start){.cmp[data-variant=pill] .mnu{position-area:block-start span-inline-end;position-try-fallbacks:flip-block;max-block-size:calc(var(--hit) * 6)}}
+@keyframes cpm-grow{from{opacity:0;transform:scale(.4)}}
+@media (prefers-reduced-motion:reduce){.cmp[data-variant=pill] .mnu:popover-open{animation:b-enter calc(var(--enter) * var(--motion,1)) var(--ease)!important}}
+.cmp .pkc{flex:1;min-width:0;display:flex;align-items:center;gap:var(--s1)}
+.cmp .pki{flex:none;color:var(--mute)}

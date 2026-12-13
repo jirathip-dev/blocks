@@ -1,0 +1,14 @@
+about = "builds the showcase site (blocks-site) and verifies it in WebKit (PNG, tree, links and look sheet)"
+fix = "fix the showcase site build or test failure the log names"
+when = "nightly"
+budget_secs = 900
+leg = "web"
+setup = ["rust", "node"]
+paths = ["crates/**", "site/**", "web/**", "fixtures/**", "scripts/web-install.sh", ".gatekeeper/gates/pages.toml"]
+run = """
+set -e
+cargo run -q --locked -p blocks-site -- _site
+sh scripts/web-install.sh
+if [ "${GATEKEEPER_HOST:-}" = ci ]; then npx --prefix web playwright install --with-deps webkit; fi
+SITE="$PWD/_site" SHOTS="$PWD/shots" node --no-warnings --test web/test/pages/showcase.test.ts
+"""

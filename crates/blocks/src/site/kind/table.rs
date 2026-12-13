@@ -1,8 +1,10 @@
 use serde::Serialize;
-use serde_json::{Number, Value};
+use serde_json::{Map, Number, Value};
 
 use super::fallback;
-use crate::kind::{Cell, Column, ColumnKind, PhonePart, SortDir, Table, TableRow, Total};
+use crate::kind::{
+    Align, Cell, Column, ColumnKind, ColumnLayout, PhonePart, SortDir, Table, TablePart, TablePhone, TableRow, Total,
+};
 use crate::site::write::{esc, W};
 
 fn word<T: Serialize>(t: &T) -> String {
@@ -16,8 +18,18 @@ fn class(c: &Column, role: &PhonePart, blank: bool) -> String {
     let side = if c.end() { "end" } else { "start" };
     let mut out = format!("{side} k-{} p-{}", word(&c.kind), word(role));
     out.push_str(if c.width.is_some() { " w" } else { "" });
+    out.push_str(match c.pin {
+        Some(Align::Start) => " pin-s",
+        Some(Align::End) => " pin-e",
+        _ => "",
+    });
     out.push_str(if blank { " nil" } else { "" });
     out
+}
+
+fn tr(r: &TableRow, base: &str) -> String {
+    let tone = r.tone.as_ref().map(|t| format!(" tn tn-{}", word(t)));
+    format!("{base}{}", tone.unwrap_or_default()).trim().into()
 }
 
 fn width(c: &Column) -> Option<String> {
@@ -44,7 +56,8 @@ fn cell(w: &mut W<'_>, t: &Table, r: &TableRow, c: &Column, role: &PhonePart) {
     let mut attrs = vec![("data-l", c.label.as_str())];
     attrs.extend(style.as_deref().map(|s| ("style", s)));
     attrs.extend(c.width.and(v).map(|_| ("title", text.as_str())));
-    w.open("td", &class(c, role, v.is_none()), &attrs);
+    let est = if r.is_estimated(&c.id) { " est" } else { "" };
+    w.open("td", &format!("{}{est}", class(c, role, v.is_none())), &attrs);
     match v {
         Some(Cell::Label(l)) => w.el(
             "span",
@@ -105,14 +118,34 @@ fn foot(w: &mut W<'_>, cols: &[&Column], roles: &[PhonePart], rows: &[&TableRow]
     w.raw("</tr></tfoot>");
 }
 
-fn group(w: &mut W<'_>, cols: &[&Column], roles: &[PhonePart], rows: &[TableRow], at: usize) {
+fn sent(t: &Table) -> ColumnLayout {
+    let hidden = t.columns.iter().filter(|c| c.hide == Some(true));
+    ColumnLayout {
+        hidden: hidden.map(|c| c.id.clone()).collect(),
+        order: vec![],
+    }
+}
+
+fn group(w: &mut W<'_>, t: &Table, b: &Value, rows: &[TableRow], at: usize) {
     let Some(r) = rows.get(at) else { return };
-    w.open("tr", "grp", &[("data-id", &r.id)]);
-    for (i, (c, role)) in cols.iter().zip(roles).enumerate() {
+    let cols: Vec<&Column> = t.laid(&sent(t));
+    let roles = Table::roles(&cols);
+    w.open("tr", &tr(r, "grp"), &[("data-id", &r.id)]);
+    for (i, (c, role)) in cols.iter().zip(&roles).enumerate() {
+        if i > 0 && r.cells.contains_key(&c.id) {
+            cell(w, t, r, c, role);
+            continue;
+        }
         let sub = Table::subtotal(c, rows, at).filter(|_| c.total != Some(Total::Count) && i > 0);
         let blank = i > 0 && sub.is_none();
         w.open("td", &class(c, role, blank), &[("data-l", &c.label)]);
         if i == 0 {
+            if let Some(open) = r.fold.as_ref().map(|f| f.open) {
+                let v = Map::from_iter([("row".into(), Value::String(r.id.clone())), ("open".into(), Value::Bool(!open))]);
+                let name = format!("{} {}", if open { "Collapse" } else { "Expand" }, t.name(r));
+                let at = [("aria-label", name.as_str()), ("aria-expanded", if open { "true" } else { "false" })];
+                w.submit(if open { "▾" } else { "▸" }, "tbfd", b.get("id"), "fold", &v, &at);
+            }
             let n = rows.iter().skip(at + 1).take_while(|x| !x.is_group()).count();
             w.text(&r.cells.get(&c.id).map(|v| c.shown(v, w.thai)).unwrap_or_default());
             w.el("span", "tbgn", &n.to_string());
@@ -123,24 +156,21 @@ fn group(w: &mut W<'_>, cols: &[&Column], roles: &[PhonePart], rows: &[TableRow]
     w.close("tr");
 }
 
-pub(super) fn draw(w: &mut W<'_>, b: &Value) {
-    let Ok(t) = serde_json::from_value::<Table>(b.clone()) else {
-        return fallback(w, b);
-    };
-    let n = t.rows.iter().filter(|r| !r.is_group()).count();
-    let ed = t.edit.is_some() || t.reorder.is_some();
-    w.open_block("div", if ed { "tbl as-surface ed" } else { "tbl as-surface" }, b, &[]);
-    w.open("div", "tbh", &[]);
-    if let Some(title) = &t.title {
-        w.el("b", "tbt", title);
+fn head(w: &mut W<'_>, t: &Table, cols: &[&Column]) {
+    w.raw("<thead>");
+    let bands = Table::banded(t.bands.as_deref().unwrap_or_default(), cols);
+    if !bands.is_empty() {
+        w.raw("<tr class=\"tbbd\">");
+        for (label, span) in &bands {
+            let span = span.to_string();
+            w.open("th", if label.is_some() { "band" } else { "" }, &[("scope", "colgroup"), ("colspan", &span)]);
+            w.text(label.as_deref().unwrap_or_default());
+            w.close("th");
+        }
+        w.raw("</tr>");
     }
-    w.el("span", "tbn", &format!("{n} row{}", if n == 1 { "" } else { "s" }));
-    w.raw("</div><div class=\"tbw\"><table>");
-    w.el("caption", "", t.title.as_deref().unwrap_or("Table"));
-    let cols: Vec<&Column> = t.columns.iter().collect();
-    let roles = Table::roles(&cols);
-    w.raw("<thead><tr>");
-    for c in &cols {
+    w.raw("<tr>");
+    for c in cols {
         let on = t.sort.as_ref().filter(|s| s.by == c.id).map(|s| s.dir == SortDir::Desc);
         let style = width(c);
         let mut attrs = vec![("scope", "col")];
@@ -155,18 +185,53 @@ pub(super) fn draw(w: &mut W<'_>, b: &Value) {
         w.close("th");
     }
     w.raw("</tr></thead><tbody>");
-    let rows = t.sorted();
+}
+
+fn body(w: &mut W<'_>, t: &Table, b: &Value, rows: &[TableRow], cols: &[&Column], roles: &[PhonePart]) {
+    let mut shut = false;
     for (at, r) in rows.iter().enumerate() {
         if r.is_group() {
-            group(w, &cols, &roles, &rows, at);
+            shut = r.is_shut();
+            group(w, t, b, rows, at);
             continue;
         }
-        w.open("tr", if r.tap.is_some() { "tap" } else { "" }, &[("data-id", &r.id)]);
-        for (c, role) in cols.iter().zip(&roles) {
-            cell(w, &t, r, c, role);
+        if shut {
+            continue;
+        }
+        w.open("tr", &tr(r, if r.tap.is_some() { "tap" } else { "" }), &[("data-id", &r.id)]);
+        for (c, role) in cols.iter().zip(roles) {
+            cell(w, t, r, c, role);
         }
         w.close("tr");
     }
+}
+
+pub(super) fn draw(w: &mut W<'_>, b: &Value) {
+    let Ok(t) = serde_json::from_value::<Table>(b.clone()) else {
+        return fallback(w, b);
+    };
+    let n = t.rows.iter().filter(|r| !r.is_group()).count();
+    let ed = t.edit.is_some() || t.reorder.is_some();
+    let at: &[(&str, &str)] = if t.phone == Some(TablePhone::Grid) {
+        &[("data-phone", "grid")]
+    } else {
+        &[]
+    };
+    w.open_block("div", if ed { "tbl as-surface ed" } else { "tbl as-surface" }, b, at);
+    w.open("div", "tbh", &[]);
+    if let Some(title) = &t.title {
+        w.el("b", "tbt", title);
+    }
+    if t.shows(&TablePart::Count) {
+        w.el("span", "tbn", &format!("{n} row{}", if n == 1 { "" } else { "s" }));
+    }
+    w.raw("</div><div class=\"tbw\"><table>");
+    w.el("caption", "", t.title.as_deref().unwrap_or("Table"));
+    let cols: Vec<&Column> = t.laid(&sent(&t));
+    let roles = Table::roles(&cols);
+    head(w, &t, &cols);
+    let rows = t.sorted();
+    body(w, &t, b, &rows, &cols, &roles);
     let rows: Vec<&TableRow> = rows.iter().filter(|r| !r.is_group()).collect();
     if rows.is_empty() {
         let span = cols.len().to_string();

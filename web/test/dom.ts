@@ -125,10 +125,8 @@ class El extends Parent {
   }
   toggleAttribute(k, on = !this.attrs.has(k)) { return (on ? this.attrs.set(k, "") : this.attrs.delete(k), on); }
   remove() { this.parentNode?.drop(this); }
-  replaceWith(n) {
-    this.before(n);
-    this.remove();
-  }
+  getAnimations() { return []; }
+  replaceWith(n) { this.before(n); this.remove(); }
   before(...ns) {
     ns.forEach((n) => this.parentNode.insertBefore(n, this));
   }
@@ -196,5 +194,6 @@ export function install() {
     createTextNode: (t) => new Text(t),
     createDocumentFragment: () => new Frag(),
     querySelectorAll: () => [],
+    addEventListener: () => {},
   };
 }

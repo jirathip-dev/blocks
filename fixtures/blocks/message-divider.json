@@ -1,0 +1,20 @@
+{
+  "type": "message",
+  "id": "divider",
+  "role": "system",
+  "name": "Fresh start · earlier summarized",
+  "menu": [
+    {
+      "label": "Open summary",
+      "action": "summary"
+    },
+    {
+      "label": "Forget this",
+      "action": "forget",
+      "tone": "bad"
+    }
+  ],
+  "tap": {
+    "action": "open-summary"
+  }
+}

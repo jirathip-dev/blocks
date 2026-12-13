@@ -1,0 +1,7 @@
+about = "bench/ builds its two servers, its React bundle and its runner; numbers stay docs/bench.md's"
+fix = "fix the build error in bench/ so the benchmark suite compiles cleanly"
+budget_secs = 900
+when = "nightly"
+setup = ["rust", "node"]
+paths = ["bench/**", "crates/blocks/**", "Cargo.*", "rust-toolchain.toml", ".gatekeeper/gates/bench-build.toml"]
+run = "cd bench && cargo build --locked && cd .. && npm --prefix bench ci --no-audit --no-fund && npm --prefix bench run build && node --check bench/run.js"

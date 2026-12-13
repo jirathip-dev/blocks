@@ -1,0 +1,2811 @@
+{
+  "at": "at-m4",
+  "back": "Chats",
+  "blocks": [
+    {
+      "blocks": [
+        {
+          "id": "at-m1-t-0",
+          "markdown": "Can the header stay readable while older replies scroll under it?",
+          "type": "text"
+        }
+      ],
+      "id": "at-m1-0",
+      "name": "You-0",
+      "role": "owner",
+      "time": "14:20",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m2-t-1",
+          "markdown": "Yes: the bar keeps its own ground, so text never runs behind the title.",
+          "type": "text"
+        }
+      ],
+      "id": "at-m2-1",
+      "name": "Pip-1",
+      "role": "agent",
+      "time": "14:21",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m3-t-2",
+          "markdown": "How does the top edge read when an older reply slides under the header?",
+          "type": "text"
+        }
+      ],
+      "id": "at-m3-2",
+      "name": "You-2",
+      "role": "owner",
+      "time": "14:22",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m4-t-3",
+          "markdown": "The 72 px top fade mask dissolves each line before it reaches the status bar, so no header slab cuts across the chat.",
+          "type": "text"
+        }
+      ],
+      "id": "at-m4-3",
+      "name": "Pip-3",
+      "role": "agent",
+      "time": "14:23",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m5-t-4",
+          "markdown": "And on a phone in landscape?",
+          "type": "text"
+        }
+      ],
+      "id": "at-m5-4",
+      "name": "You-4",
+      "role": "owner",
+      "time": "14:24",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m6-t-5",
+          "markdown": "The same mask, scaled to the shorter view: it never takes more than an eighth of the height.",
+          "type": "text"
+        }
+      ],
+      "id": "at-m6-5",
+      "name": "Pip-5",
+      "role": "agent",
+      "time": "14:25",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m7-t-6",
+          "markdown": "Does it change under Reduce Motion?",
+          "type": "text"
+        }
+      ],
+      "id": "at-m7-6",
+      "name": "You-6",
+      "role": "owner",
+      "time": "14:26",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m8-t-7",
+          "markdown": "No: the mask is still, only scrolling moves the text under it.",
+          "type": "text"
+        }
+      ],
+      "id": "at-m8-7",
+      "name": "Pip-7",
+      "role": "agent",
+      "time": "14:27",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m9-t-8",
+          "markdown": "Ship it then.",
+          "type": "text"
+        }
+      ],
+      "id": "at-m9-8",
+      "name": "You-8",
+      "role": "owner",
+      "time": "14:28",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m10-t-9",
+          "markdown": "Shipping in the next build.",
+          "type": "text"
+        }
+      ],
+      "id": "at-m10-9",
+      "name": "Pip-9",
+      "role": "agent",
+      "time": "14:29",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m1-t-10",
+          "markdown": "Can the header stay readable while older replies scroll under it?",
+          "type": "text"
+        }
+      ],
+      "id": "at-m1-10",
+      "name": "You-10",
+      "role": "owner",
+      "time": "14:20",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m2-t-11",
+          "markdown": "Yes: the bar keeps its own ground, so text never runs behind the title.",
+          "type": "text"
+        }
+      ],
+      "id": "at-m2-11",
+      "name": "Pip-11",
+      "role": "agent",
+      "time": "14:21",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m3-t-12",
+          "markdown": "How does the top edge read when an older reply slides under the header?",
+          "type": "text"
+        }
+      ],
+      "id": "at-m3-12",
+      "name": "You-12",
+      "role": "owner",
+      "time": "14:22",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m4-t-13",
+          "markdown": "The 72 px top fade mask dissolves each line before it reaches the status bar, so no header slab cuts across the chat.",
+          "type": "text"
+        }
+      ],
+      "id": "at-m4-13",
+      "name": "Pip-13",
+      "role": "agent",
+      "time": "14:23",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m5-t-14",
+          "markdown": "And on a phone in landscape?",
+          "type": "text"
+        }
+      ],
+      "id": "at-m5-14",
+      "name": "You-14",
+      "role": "owner",
+      "time": "14:24",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m6-t-15",
+          "markdown": "The same mask, scaled to the shorter view: it never takes more than an eighth of the height.",
+          "type": "text"
+        }
+      ],
+      "id": "at-m6-15",
+      "name": "Pip-15",
+      "role": "agent",
+      "time": "14:25",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m7-t-16",
+          "markdown": "Does it change under Reduce Motion?",
+          "type": "text"
+        }
+      ],
+      "id": "at-m7-16",
+      "name": "You-16",
+      "role": "owner",
+      "time": "14:26",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m8-t-17",
+          "markdown": "No: the mask is still, only scrolling moves the text under it.",
+          "type": "text"
+        }
+      ],
+      "id": "at-m8-17",
+      "name": "Pip-17",
+      "role": "agent",
+      "time": "14:27",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m9-t-18",
+          "markdown": "Ship it then.",
+          "type": "text"
+        }
+      ],
+      "id": "at-m9-18",
+      "name": "You-18",
+      "role": "owner",
+      "time": "14:28",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m10-t-19",
+          "markdown": "Shipping in the next build.",
+          "type": "text"
+        }
+      ],
+      "id": "at-m10-19",
+      "name": "Pip-19",
+      "role": "agent",
+      "time": "14:29",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m1-t-20",
+          "markdown": "Can the header stay readable while older replies scroll under it?",
+          "type": "text"
+        }
+      ],
+      "id": "at-m1-20",
+      "name": "You-20",
+      "role": "owner",
+      "time": "14:20",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m2-t-21",
+          "markdown": "Yes: the bar keeps its own ground, so text never runs behind the title.",
+          "type": "text"
+        }
+      ],
+      "id": "at-m2-21",
+      "name": "Pip-21",
+      "role": "agent",
+      "time": "14:21",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m3-t-22",
+          "markdown": "How does the top edge read when an older reply slides under the header?",
+          "type": "text"
+        }
+      ],
+      "id": "at-m3-22",
+      "name": "You-22",
+      "role": "owner",
+      "time": "14:22",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m4-t-23",
+          "markdown": "The 72 px top fade mask dissolves each line before it reaches the status bar, so no header slab cuts across the chat.",
+          "type": "text"
+        }
+      ],
+      "id": "at-m4-23",
+      "name": "Pip-23",
+      "role": "agent",
+      "time": "14:23",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m5-t-24",
+          "markdown": "And on a phone in landscape?",
+          "type": "text"
+        }
+      ],
+      "id": "at-m5-24",
+      "name": "You-24",
+      "role": "owner",
+      "time": "14:24",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m6-t-25",
+          "markdown": "The same mask, scaled to the shorter view: it never takes more than an eighth of the height.",
+          "type": "text"
+        }
+      ],
+      "id": "at-m6-25",
+      "name": "Pip-25",
+      "role": "agent",
+      "time": "14:25",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m7-t-26",
+          "markdown": "Does it change under Reduce Motion?",
+          "type": "text"
+        }
+      ],
+      "id": "at-m7-26",
+      "name": "You-26",
+      "role": "owner",
+      "time": "14:26",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m8-t-27",
+          "markdown": "No: the mask is still, only scrolling moves the text under it.",
+          "type": "text"
+        }
+      ],
+      "id": "at-m8-27",
+      "name": "Pip-27",
+      "role": "agent",
+      "time": "14:27",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m9-t-28",
+          "markdown": "Ship it then.",
+          "type": "text"
+        }
+      ],
+      "id": "at-m9-28",
+      "name": "You-28",
+      "role": "owner",
+      "time": "14:28",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m10-t-29",
+          "markdown": "Shipping in the next build.",
+          "type": "text"
+        }
+      ],
+      "id": "at-m10-29",
+      "name": "Pip-29",
+      "role": "agent",
+      "time": "14:29",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m1-t-30",
+          "markdown": "Can the header stay readable while older replies scroll under it?",
+          "type": "text"
+        }
+      ],
+      "id": "at-m1-30",
+      "name": "You-30",
+      "role": "owner",
+      "time": "14:20",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m2-t-31",
+          "markdown": "Yes: the bar keeps its own ground, so text never runs behind the title.",
+          "type": "text"
+        }
+      ],
+      "id": "at-m2-31",
+      "name": "Pip-31",
+      "role": "agent",
+      "time": "14:21",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m3-t-32",
+          "markdown": "How does the top edge read when an older reply slides under the header?",
+          "type": "text"
+        }
+      ],
+      "id": "at-m3-32",
+      "name": "You-32",
+      "role": "owner",
+      "time": "14:22",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m4-t-33",
+          "markdown": "The 72 px top fade mask dissolves each line before it reaches the status bar, so no header slab cuts across the chat.",
+          "type": "text"
+        }
+      ],
+      "id": "at-m4-33",
+      "name": "Pip-33",
+      "role": "agent",
+      "time": "14:23",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m5-t-34",
+          "markdown": "And on a phone in landscape?",
+          "type": "text"
+        }
+      ],
+      "id": "at-m5-34",
+      "name": "You-34",
+      "role": "owner",
+      "time": "14:24",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m6-t-35",
+          "markdown": "The same mask, scaled to the shorter view: it never takes more than an eighth of the height.",
+          "type": "text"
+        }
+      ],
+      "id": "at-m6-35",
+      "name": "Pip-35",
+      "role": "agent",
+      "time": "14:25",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m7-t-36",
+          "markdown": "Does it change under Reduce Motion?",
+          "type": "text"
+        }
+      ],
+      "id": "at-m7-36",
+      "name": "You-36",
+      "role": "owner",
+      "time": "14:26",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m8-t-37",
+          "markdown": "No: the mask is still, only scrolling moves the text under it.",
+          "type": "text"
+        }
+      ],
+      "id": "at-m8-37",
+      "name": "Pip-37",
+      "role": "agent",
+      "time": "14:27",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m9-t-38",
+          "markdown": "Ship it then.",
+          "type": "text"
+        }
+      ],
+      "id": "at-m9-38",
+      "name": "You-38",
+      "role": "owner",
+      "time": "14:28",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m10-t-39",
+          "markdown": "Shipping in the next build.",
+          "type": "text"
+        }
+      ],
+      "id": "at-m10-39",
+      "name": "Pip-39",
+      "role": "agent",
+      "time": "14:29",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m1-t-40",
+          "markdown": "Can the header stay readable while older replies scroll under it?",
+          "type": "text"
+        }
+      ],
+      "id": "at-m1-40",
+      "name": "You-40",
+      "role": "owner",
+      "time": "14:20",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m2-t-41",
+          "markdown": "Yes: the bar keeps its own ground, so text never runs behind the title.",
+          "type": "text"
+        }
+      ],
+      "id": "at-m2-41",
+      "name": "Pip-41",
+      "role": "agent",
+      "time": "14:21",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m3-t-42",
+          "markdown": "How does the top edge read when an older reply slides under the header?",
+          "type": "text"
+        }
+      ],
+      "id": "at-m3-42",
+      "name": "You-42",
+      "role": "owner",
+      "time": "14:22",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m4-t-43",
+          "markdown": "The 72 px top fade mask dissolves each line before it reaches the status bar, so no header slab cuts across the chat.",
+          "type": "text"
+        }
+      ],
+      "id": "at-m4-43",
+      "name": "Pip-43",
+      "role": "agent",
+      "time": "14:23",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m5-t-44",
+          "markdown": "And on a phone in landscape?",
+          "type": "text"
+        }
+      ],
+      "id": "at-m5-44",
+      "name": "You-44",
+      "role": "owner",
+      "time": "14:24",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m6-t-45",
+          "markdown": "The same mask, scaled to the shorter view: it never takes more than an eighth of the height.",
+          "type": "text"
+        }
+      ],
+      "id": "at-m6-45",
+      "name": "Pip-45",
+      "role": "agent",
+      "time": "14:25",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m7-t-46",
+          "markdown": "Does it change under Reduce Motion?",
+          "type": "text"
+        }
+      ],
+      "id": "at-m7-46",
+      "name": "You-46",
+      "role": "owner",
+      "time": "14:26",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m8-t-47",
+          "markdown": "No: the mask is still, only scrolling moves the text under it.",
+          "type": "text"
+        }
+      ],
+      "id": "at-m8-47",
+      "name": "Pip-47",
+      "role": "agent",
+      "time": "14:27",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m9-t-48",
+          "markdown": "Ship it then.",
+          "type": "text"
+        }
+      ],
+      "id": "at-m9-48",
+      "name": "You-48",
+      "role": "owner",
+      "time": "14:28",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m10-t-49",
+          "markdown": "Shipping in the next build.",
+          "type": "text"
+        }
+      ],
+      "id": "at-m10-49",
+      "name": "Pip-49",
+      "role": "agent",
+      "time": "14:29",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m1-t-50",
+          "markdown": "Can the header stay readable while older replies scroll under it?",
+          "type": "text"
+        }
+      ],
+      "id": "at-m1-50",
+      "name": "You-50",
+      "role": "owner",
+      "time": "14:20",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m2-t-51",
+          "markdown": "Yes: the bar keeps its own ground, so text never runs behind the title.",
+          "type": "text"
+        }
+      ],
+      "id": "at-m2-51",
+      "name": "Pip-51",
+      "role": "agent",
+      "time": "14:21",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m3-t-52",
+          "markdown": "How does the top edge read when an older reply slides under the header?",
+          "type": "text"
+        }
+      ],
+      "id": "at-m3-52",
+      "name": "You-52",
+      "role": "owner",
+      "time": "14:22",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m4-t-53",
+          "markdown": "The 72 px top fade mask dissolves each line before it reaches the status bar, so no header slab cuts across the chat.",
+          "type": "text"
+        }
+      ],
+      "id": "at-m4-53",
+      "name": "Pip-53",
+      "role": "agent",
+      "time": "14:23",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m5-t-54",
+          "markdown": "And on a phone in landscape?",
+          "type": "text"
+        }
+      ],
+      "id": "at-m5-54",
+      "name": "You-54",
+      "role": "owner",
+      "time": "14:24",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m6-t-55",
+          "markdown": "The same mask, scaled to the shorter view: it never takes more than an eighth of the height.",
+          "type": "text"
+        }
+      ],
+      "id": "at-m6-55",
+      "name": "Pip-55",
+      "role": "agent",
+      "time": "14:25",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m7-t-56",
+          "markdown": "Does it change under Reduce Motion?",
+          "type": "text"
+        }
+      ],
+      "id": "at-m7-56",
+      "name": "You-56",
+      "role": "owner",
+      "time": "14:26",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m8-t-57",
+          "markdown": "No: the mask is still, only scrolling moves the text under it.",
+          "type": "text"
+        }
+      ],
+      "id": "at-m8-57",
+      "name": "Pip-57",
+      "role": "agent",
+      "time": "14:27",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m9-t-58",
+          "markdown": "Ship it then.",
+          "type": "text"
+        }
+      ],
+      "id": "at-m9-58",
+      "name": "You-58",
+      "role": "owner",
+      "time": "14:28",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m10-t-59",
+          "markdown": "Shipping in the next build.",
+          "type": "text"
+        }
+      ],
+      "id": "at-m10-59",
+      "name": "Pip-59",
+      "role": "agent",
+      "time": "14:29",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m1-t-60",
+          "markdown": "Can the header stay readable while older replies scroll under it?",
+          "type": "text"
+        }
+      ],
+      "id": "at-m1-60",
+      "name": "You-60",
+      "role": "owner",
+      "time": "14:20",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m2-t-61",
+          "markdown": "Yes: the bar keeps its own ground, so text never runs behind the title.",
+          "type": "text"
+        }
+      ],
+      "id": "at-m2-61",
+      "name": "Pip-61",
+      "role": "agent",
+      "time": "14:21",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m3-t-62",
+          "markdown": "How does the top edge read when an older reply slides under the header?",
+          "type": "text"
+        }
+      ],
+      "id": "at-m3-62",
+      "name": "You-62",
+      "role": "owner",
+      "time": "14:22",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m4-t-63",
+          "markdown": "The 72 px top fade mask dissolves each line before it reaches the status bar, so no header slab cuts across the chat.",
+          "type": "text"
+        }
+      ],
+      "id": "at-m4-63",
+      "name": "Pip-63",
+      "role": "agent",
+      "time": "14:23",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m5-t-64",
+          "markdown": "And on a phone in landscape?",
+          "type": "text"
+        }
+      ],
+      "id": "at-m5-64",
+      "name": "You-64",
+      "role": "owner",
+      "time": "14:24",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m6-t-65",
+          "markdown": "The same mask, scaled to the shorter view: it never takes more than an eighth of the height.",
+          "type": "text"
+        }
+      ],
+      "id": "at-m6-65",
+      "name": "Pip-65",
+      "role": "agent",
+      "time": "14:25",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m7-t-66",
+          "markdown": "Does it change under Reduce Motion?",
+          "type": "text"
+        }
+      ],
+      "id": "at-m7-66",
+      "name": "You-66",
+      "role": "owner",
+      "time": "14:26",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m8-t-67",
+          "markdown": "No: the mask is still, only scrolling moves the text under it.",
+          "type": "text"
+        }
+      ],
+      "id": "at-m8-67",
+      "name": "Pip-67",
+      "role": "agent",
+      "time": "14:27",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m9-t-68",
+          "markdown": "Ship it then.",
+          "type": "text"
+        }
+      ],
+      "id": "at-m9-68",
+      "name": "You-68",
+      "role": "owner",
+      "time": "14:28",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m10-t-69",
+          "markdown": "Shipping in the next build.",
+          "type": "text"
+        }
+      ],
+      "id": "at-m10-69",
+      "name": "Pip-69",
+      "role": "agent",
+      "time": "14:29",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m1-t-70",
+          "markdown": "Can the header stay readable while older replies scroll under it?",
+          "type": "text"
+        }
+      ],
+      "id": "at-m1-70",
+      "name": "You-70",
+      "role": "owner",
+      "time": "14:20",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m2-t-71",
+          "markdown": "Yes: the bar keeps its own ground, so text never runs behind the title.",
+          "type": "text"
+        }
+      ],
+      "id": "at-m2-71",
+      "name": "Pip-71",
+      "role": "agent",
+      "time": "14:21",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m3-t-72",
+          "markdown": "How does the top edge read when an older reply slides under the header?",
+          "type": "text"
+        }
+      ],
+      "id": "at-m3-72",
+      "name": "You-72",
+      "role": "owner",
+      "time": "14:22",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m4-t-73",
+          "markdown": "The 72 px top fade mask dissolves each line before it reaches the status bar, so no header slab cuts across the chat.",
+          "type": "text"
+        }
+      ],
+      "id": "at-m4-73",
+      "name": "Pip-73",
+      "role": "agent",
+      "time": "14:23",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m5-t-74",
+          "markdown": "And on a phone in landscape?",
+          "type": "text"
+        }
+      ],
+      "id": "at-m5-74",
+      "name": "You-74",
+      "role": "owner",
+      "time": "14:24",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m6-t-75",
+          "markdown": "The same mask, scaled to the shorter view: it never takes more than an eighth of the height.",
+          "type": "text"
+        }
+      ],
+      "id": "at-m6-75",
+      "name": "Pip-75",
+      "role": "agent",
+      "time": "14:25",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m7-t-76",
+          "markdown": "Does it change under Reduce Motion?",
+          "type": "text"
+        }
+      ],
+      "id": "at-m7-76",
+      "name": "You-76",
+      "role": "owner",
+      "time": "14:26",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m8-t-77",
+          "markdown": "No: the mask is still, only scrolling moves the text under it.",
+          "type": "text"
+        }
+      ],
+      "id": "at-m8-77",
+      "name": "Pip-77",
+      "role": "agent",
+      "time": "14:27",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m9-t-78",
+          "markdown": "Ship it then.",
+          "type": "text"
+        }
+      ],
+      "id": "at-m9-78",
+      "name": "You-78",
+      "role": "owner",
+      "time": "14:28",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m10-t-79",
+          "markdown": "Shipping in the next build.",
+          "type": "text"
+        }
+      ],
+      "id": "at-m10-79",
+      "name": "Pip-79",
+      "role": "agent",
+      "time": "14:29",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m1-t-80",
+          "markdown": "Can the header stay readable while older replies scroll under it?",
+          "type": "text"
+        }
+      ],
+      "id": "at-m1-80",
+      "name": "You-80",
+      "role": "owner",
+      "time": "14:20",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m2-t-81",
+          "markdown": "Yes: the bar keeps its own ground, so text never runs behind the title.",
+          "type": "text"
+        }
+      ],
+      "id": "at-m2-81",
+      "name": "Pip-81",
+      "role": "agent",
+      "time": "14:21",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m3-t-82",
+          "markdown": "How does the top edge read when an older reply slides under the header?",
+          "type": "text"
+        }
+      ],
+      "id": "at-m3-82",
+      "name": "You-82",
+      "role": "owner",
+      "time": "14:22",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m4-t-83",
+          "markdown": "The 72 px top fade mask dissolves each line before it reaches the status bar, so no header slab cuts across the chat.",
+          "type": "text"
+        }
+      ],
+      "id": "at-m4-83",
+      "name": "Pip-83",
+      "role": "agent",
+      "time": "14:23",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m5-t-84",
+          "markdown": "And on a phone in landscape?",
+          "type": "text"
+        }
+      ],
+      "id": "at-m5-84",
+      "name": "You-84",
+      "role": "owner",
+      "time": "14:24",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m6-t-85",
+          "markdown": "The same mask, scaled to the shorter view: it never takes more than an eighth of the height.",
+          "type": "text"
+        }
+      ],
+      "id": "at-m6-85",
+      "name": "Pip-85",
+      "role": "agent",
+      "time": "14:25",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m7-t-86",
+          "markdown": "Does it change under Reduce Motion?",
+          "type": "text"
+        }
+      ],
+      "id": "at-m7-86",
+      "name": "You-86",
+      "role": "owner",
+      "time": "14:26",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m8-t-87",
+          "markdown": "No: the mask is still, only scrolling moves the text under it.",
+          "type": "text"
+        }
+      ],
+      "id": "at-m8-87",
+      "name": "Pip-87",
+      "role": "agent",
+      "time": "14:27",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m9-t-88",
+          "markdown": "Ship it then.",
+          "type": "text"
+        }
+      ],
+      "id": "at-m9-88",
+      "name": "You-88",
+      "role": "owner",
+      "time": "14:28",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m10-t-89",
+          "markdown": "Shipping in the next build.",
+          "type": "text"
+        }
+      ],
+      "id": "at-m10-89",
+      "name": "Pip-89",
+      "role": "agent",
+      "time": "14:29",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m1-t-90",
+          "markdown": "Can the header stay readable while older replies scroll under it?",
+          "type": "text"
+        }
+      ],
+      "id": "at-m1-90",
+      "name": "You-90",
+      "role": "owner",
+      "time": "14:20",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m2-t-91",
+          "markdown": "Yes: the bar keeps its own ground, so text never runs behind the title.",
+          "type": "text"
+        }
+      ],
+      "id": "at-m2-91",
+      "name": "Pip-91",
+      "role": "agent",
+      "time": "14:21",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m3-t-92",
+          "markdown": "How does the top edge read when an older reply slides under the header?",
+          "type": "text"
+        }
+      ],
+      "id": "at-m3-92",
+      "name": "You-92",
+      "role": "owner",
+      "time": "14:22",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m4-t-93",
+          "markdown": "The 72 px top fade mask dissolves each line before it reaches the status bar, so no header slab cuts across the chat.",
+          "type": "text"
+        }
+      ],
+      "id": "at-m4-93",
+      "name": "Pip-93",
+      "role": "agent",
+      "time": "14:23",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m5-t-94",
+          "markdown": "And on a phone in landscape?",
+          "type": "text"
+        }
+      ],
+      "id": "at-m5-94",
+      "name": "You-94",
+      "role": "owner",
+      "time": "14:24",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m6-t-95",
+          "markdown": "The same mask, scaled to the shorter view: it never takes more than an eighth of the height.",
+          "type": "text"
+        }
+      ],
+      "id": "at-m6-95",
+      "name": "Pip-95",
+      "role": "agent",
+      "time": "14:25",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m7-t-96",
+          "markdown": "Does it change under Reduce Motion?",
+          "type": "text"
+        }
+      ],
+      "id": "at-m7-96",
+      "name": "You-96",
+      "role": "owner",
+      "time": "14:26",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m8-t-97",
+          "markdown": "No: the mask is still, only scrolling moves the text under it.",
+          "type": "text"
+        }
+      ],
+      "id": "at-m8-97",
+      "name": "Pip-97",
+      "role": "agent",
+      "time": "14:27",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m9-t-98",
+          "markdown": "Ship it then.",
+          "type": "text"
+        }
+      ],
+      "id": "at-m9-98",
+      "name": "You-98",
+      "role": "owner",
+      "time": "14:28",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m10-t-99",
+          "markdown": "Shipping in the next build.",
+          "type": "text"
+        }
+      ],
+      "id": "at-m10-99",
+      "name": "Pip-99",
+      "role": "agent",
+      "time": "14:29",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m1-t-100",
+          "markdown": "Can the header stay readable while older replies scroll under it?",
+          "type": "text"
+        }
+      ],
+      "id": "at-m1-100",
+      "name": "You-100",
+      "role": "owner",
+      "time": "14:20",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m2-t-101",
+          "markdown": "Yes: the bar keeps its own ground, so text never runs behind the title.",
+          "type": "text"
+        }
+      ],
+      "id": "at-m2-101",
+      "name": "Pip-101",
+      "role": "agent",
+      "time": "14:21",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m3-t-102",
+          "markdown": "How does the top edge read when an older reply slides under the header?",
+          "type": "text"
+        }
+      ],
+      "id": "at-m3-102",
+      "name": "You-102",
+      "role": "owner",
+      "time": "14:22",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m4-t-103",
+          "markdown": "The 72 px top fade mask dissolves each line before it reaches the status bar, so no header slab cuts across the chat.",
+          "type": "text"
+        }
+      ],
+      "id": "at-m4-103",
+      "name": "Pip-103",
+      "role": "agent",
+      "time": "14:23",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m5-t-104",
+          "markdown": "And on a phone in landscape?",
+          "type": "text"
+        }
+      ],
+      "id": "at-m5-104",
+      "name": "You-104",
+      "role": "owner",
+      "time": "14:24",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m6-t-105",
+          "markdown": "The same mask, scaled to the shorter view: it never takes more than an eighth of the height.",
+          "type": "text"
+        }
+      ],
+      "id": "at-m6-105",
+      "name": "Pip-105",
+      "role": "agent",
+      "time": "14:25",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m7-t-106",
+          "markdown": "Does it change under Reduce Motion?",
+          "type": "text"
+        }
+      ],
+      "id": "at-m7-106",
+      "name": "You-106",
+      "role": "owner",
+      "time": "14:26",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m8-t-107",
+          "markdown": "No: the mask is still, only scrolling moves the text under it.",
+          "type": "text"
+        }
+      ],
+      "id": "at-m8-107",
+      "name": "Pip-107",
+      "role": "agent",
+      "time": "14:27",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m9-t-108",
+          "markdown": "Ship it then.",
+          "type": "text"
+        }
+      ],
+      "id": "at-m9-108",
+      "name": "You-108",
+      "role": "owner",
+      "time": "14:28",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m10-t-109",
+          "markdown": "Shipping in the next build.",
+          "type": "text"
+        }
+      ],
+      "id": "at-m10-109",
+      "name": "Pip-109",
+      "role": "agent",
+      "time": "14:29",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m1-t-110",
+          "markdown": "Can the header stay readable while older replies scroll under it?",
+          "type": "text"
+        }
+      ],
+      "id": "at-m1-110",
+      "name": "You-110",
+      "role": "owner",
+      "time": "14:20",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m2-t-111",
+          "markdown": "Yes: the bar keeps its own ground, so text never runs behind the title.",
+          "type": "text"
+        }
+      ],
+      "id": "at-m2-111",
+      "name": "Pip-111",
+      "role": "agent",
+      "time": "14:21",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m3-t-112",
+          "markdown": "How does the top edge read when an older reply slides under the header?",
+          "type": "text"
+        }
+      ],
+      "id": "at-m3-112",
+      "name": "You-112",
+      "role": "owner",
+      "time": "14:22",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m4-t-113",
+          "markdown": "The 72 px top fade mask dissolves each line before it reaches the status bar, so no header slab cuts across the chat.",
+          "type": "text"
+        }
+      ],
+      "id": "at-m4-113",
+      "name": "Pip-113",
+      "role": "agent",
+      "time": "14:23",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m5-t-114",
+          "markdown": "And on a phone in landscape?",
+          "type": "text"
+        }
+      ],
+      "id": "at-m5-114",
+      "name": "You-114",
+      "role": "owner",
+      "time": "14:24",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m6-t-115",
+          "markdown": "The same mask, scaled to the shorter view: it never takes more than an eighth of the height.",
+          "type": "text"
+        }
+      ],
+      "id": "at-m6-115",
+      "name": "Pip-115",
+      "role": "agent",
+      "time": "14:25",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m7-t-116",
+          "markdown": "Does it change under Reduce Motion?",
+          "type": "text"
+        }
+      ],
+      "id": "at-m7-116",
+      "name": "You-116",
+      "role": "owner",
+      "time": "14:26",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m8-t-117",
+          "markdown": "No: the mask is still, only scrolling moves the text under it.",
+          "type": "text"
+        }
+      ],
+      "id": "at-m8-117",
+      "name": "Pip-117",
+      "role": "agent",
+      "time": "14:27",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m9-t-118",
+          "markdown": "Ship it then.",
+          "type": "text"
+        }
+      ],
+      "id": "at-m9-118",
+      "name": "You-118",
+      "role": "owner",
+      "time": "14:28",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m10-t-119",
+          "markdown": "Shipping in the next build.",
+          "type": "text"
+        }
+      ],
+      "id": "at-m10-119",
+      "name": "Pip-119",
+      "role": "agent",
+      "time": "14:29",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m1-t-120",
+          "markdown": "Can the header stay readable while older replies scroll under it?",
+          "type": "text"
+        }
+      ],
+      "id": "at-m1-120",
+      "name": "You-120",
+      "role": "owner",
+      "time": "14:20",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m2-t-121",
+          "markdown": "Yes: the bar keeps its own ground, so text never runs behind the title.",
+          "type": "text"
+        }
+      ],
+      "id": "at-m2-121",
+      "name": "Pip-121",
+      "role": "agent",
+      "time": "14:21",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m3-t-122",
+          "markdown": "How does the top edge read when an older reply slides under the header?",
+          "type": "text"
+        }
+      ],
+      "id": "at-m3-122",
+      "name": "You-122",
+      "role": "owner",
+      "time": "14:22",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m4-t-123",
+          "markdown": "The 72 px top fade mask dissolves each line before it reaches the status bar, so no header slab cuts across the chat.",
+          "type": "text"
+        }
+      ],
+      "id": "at-m4-123",
+      "name": "Pip-123",
+      "role": "agent",
+      "time": "14:23",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m5-t-124",
+          "markdown": "And on a phone in landscape?",
+          "type": "text"
+        }
+      ],
+      "id": "at-m5-124",
+      "name": "You-124",
+      "role": "owner",
+      "time": "14:24",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m6-t-125",
+          "markdown": "The same mask, scaled to the shorter view: it never takes more than an eighth of the height.",
+          "type": "text"
+        }
+      ],
+      "id": "at-m6-125",
+      "name": "Pip-125",
+      "role": "agent",
+      "time": "14:25",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m7-t-126",
+          "markdown": "Does it change under Reduce Motion?",
+          "type": "text"
+        }
+      ],
+      "id": "at-m7-126",
+      "name": "You-126",
+      "role": "owner",
+      "time": "14:26",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m8-t-127",
+          "markdown": "No: the mask is still, only scrolling moves the text under it.",
+          "type": "text"
+        }
+      ],
+      "id": "at-m8-127",
+      "name": "Pip-127",
+      "role": "agent",
+      "time": "14:27",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m9-t-128",
+          "markdown": "Ship it then.",
+          "type": "text"
+        }
+      ],
+      "id": "at-m9-128",
+      "name": "You-128",
+      "role": "owner",
+      "time": "14:28",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m10-t-129",
+          "markdown": "Shipping in the next build.",
+          "type": "text"
+        }
+      ],
+      "id": "at-m10-129",
+      "name": "Pip-129",
+      "role": "agent",
+      "time": "14:29",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m1-t-130",
+          "markdown": "Can the header stay readable while older replies scroll under it?",
+          "type": "text"
+        }
+      ],
+      "id": "at-m1-130",
+      "name": "You-130",
+      "role": "owner",
+      "time": "14:20",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m2-t-131",
+          "markdown": "Yes: the bar keeps its own ground, so text never runs behind the title.",
+          "type": "text"
+        }
+      ],
+      "id": "at-m2-131",
+      "name": "Pip-131",
+      "role": "agent",
+      "time": "14:21",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m3-t-132",
+          "markdown": "How does the top edge read when an older reply slides under the header?",
+          "type": "text"
+        }
+      ],
+      "id": "at-m3-132",
+      "name": "You-132",
+      "role": "owner",
+      "time": "14:22",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m4-t-133",
+          "markdown": "The 72 px top fade mask dissolves each line before it reaches the status bar, so no header slab cuts across the chat.",
+          "type": "text"
+        }
+      ],
+      "id": "at-m4-133",
+      "name": "Pip-133",
+      "role": "agent",
+      "time": "14:23",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m5-t-134",
+          "markdown": "And on a phone in landscape?",
+          "type": "text"
+        }
+      ],
+      "id": "at-m5-134",
+      "name": "You-134",
+      "role": "owner",
+      "time": "14:24",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m6-t-135",
+          "markdown": "The same mask, scaled to the shorter view: it never takes more than an eighth of the height.",
+          "type": "text"
+        }
+      ],
+      "id": "at-m6-135",
+      "name": "Pip-135",
+      "role": "agent",
+      "time": "14:25",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m7-t-136",
+          "markdown": "Does it change under Reduce Motion?",
+          "type": "text"
+        }
+      ],
+      "id": "at-m7-136",
+      "name": "You-136",
+      "role": "owner",
+      "time": "14:26",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m8-t-137",
+          "markdown": "No: the mask is still, only scrolling moves the text under it.",
+          "type": "text"
+        }
+      ],
+      "id": "at-m8-137",
+      "name": "Pip-137",
+      "role": "agent",
+      "time": "14:27",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m9-t-138",
+          "markdown": "Ship it then.",
+          "type": "text"
+        }
+      ],
+      "id": "at-m9-138",
+      "name": "You-138",
+      "role": "owner",
+      "time": "14:28",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m10-t-139",
+          "markdown": "Shipping in the next build.",
+          "type": "text"
+        }
+      ],
+      "id": "at-m10-139",
+      "name": "Pip-139",
+      "role": "agent",
+      "time": "14:29",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m1-t-140",
+          "markdown": "Can the header stay readable while older replies scroll under it?",
+          "type": "text"
+        }
+      ],
+      "id": "at-m1-140",
+      "name": "You-140",
+      "role": "owner",
+      "time": "14:20",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m2-t-141",
+          "markdown": "Yes: the bar keeps its own ground, so text never runs behind the title.",
+          "type": "text"
+        }
+      ],
+      "id": "at-m2-141",
+      "name": "Pip-141",
+      "role": "agent",
+      "time": "14:21",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m3-t-142",
+          "markdown": "How does the top edge read when an older reply slides under the header?",
+          "type": "text"
+        }
+      ],
+      "id": "at-m3-142",
+      "name": "You-142",
+      "role": "owner",
+      "time": "14:22",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m4-t-143",
+          "markdown": "The 72 px top fade mask dissolves each line before it reaches the status bar, so no header slab cuts across the chat.",
+          "type": "text"
+        }
+      ],
+      "id": "at-m4-143",
+      "name": "Pip-143",
+      "role": "agent",
+      "time": "14:23",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m5-t-144",
+          "markdown": "And on a phone in landscape?",
+          "type": "text"
+        }
+      ],
+      "id": "at-m5-144",
+      "name": "You-144",
+      "role": "owner",
+      "time": "14:24",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m6-t-145",
+          "markdown": "The same mask, scaled to the shorter view: it never takes more than an eighth of the height.",
+          "type": "text"
+        }
+      ],
+      "id": "at-m6-145",
+      "name": "Pip-145",
+      "role": "agent",
+      "time": "14:25",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m7-t-146",
+          "markdown": "Does it change under Reduce Motion?",
+          "type": "text"
+        }
+      ],
+      "id": "at-m7-146",
+      "name": "You-146",
+      "role": "owner",
+      "time": "14:26",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m8-t-147",
+          "markdown": "No: the mask is still, only scrolling moves the text under it.",
+          "type": "text"
+        }
+      ],
+      "id": "at-m8-147",
+      "name": "Pip-147",
+      "role": "agent",
+      "time": "14:27",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m9-t-148",
+          "markdown": "Ship it then.",
+          "type": "text"
+        }
+      ],
+      "id": "at-m9-148",
+      "name": "You-148",
+      "role": "owner",
+      "time": "14:28",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m10-t-149",
+          "markdown": "Shipping in the next build.",
+          "type": "text"
+        }
+      ],
+      "id": "at-m10-149",
+      "name": "Pip-149",
+      "role": "agent",
+      "time": "14:29",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m1-t-150",
+          "markdown": "Can the header stay readable while older replies scroll under it?",
+          "type": "text"
+        }
+      ],
+      "id": "at-m1-150",
+      "name": "You-150",
+      "role": "owner",
+      "time": "14:20",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m2-t-151",
+          "markdown": "Yes: the bar keeps its own ground, so text never runs behind the title.",
+          "type": "text"
+        }
+      ],
+      "id": "at-m2-151",
+      "name": "Pip-151",
+      "role": "agent",
+      "time": "14:21",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m3-t-152",
+          "markdown": "How does the top edge read when an older reply slides under the header?",
+          "type": "text"
+        }
+      ],
+      "id": "at-m3-152",
+      "name": "You-152",
+      "role": "owner",
+      "time": "14:22",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m4-t-153",
+          "markdown": "The 72 px top fade mask dissolves each line before it reaches the status bar, so no header slab cuts across the chat.",
+          "type": "text"
+        }
+      ],
+      "id": "at-m4-153",
+      "name": "Pip-153",
+      "role": "agent",
+      "time": "14:23",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m5-t-154",
+          "markdown": "And on a phone in landscape?",
+          "type": "text"
+        }
+      ],
+      "id": "at-m5-154",
+      "name": "You-154",
+      "role": "owner",
+      "time": "14:24",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m6-t-155",
+          "markdown": "The same mask, scaled to the shorter view: it never takes more than an eighth of the height.",
+          "type": "text"
+        }
+      ],
+      "id": "at-m6-155",
+      "name": "Pip-155",
+      "role": "agent",
+      "time": "14:25",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m7-t-156",
+          "markdown": "Does it change under Reduce Motion?",
+          "type": "text"
+        }
+      ],
+      "id": "at-m7-156",
+      "name": "You-156",
+      "role": "owner",
+      "time": "14:26",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m8-t-157",
+          "markdown": "No: the mask is still, only scrolling moves the text under it.",
+          "type": "text"
+        }
+      ],
+      "id": "at-m8-157",
+      "name": "Pip-157",
+      "role": "agent",
+      "time": "14:27",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m9-t-158",
+          "markdown": "Ship it then.",
+          "type": "text"
+        }
+      ],
+      "id": "at-m9-158",
+      "name": "You-158",
+      "role": "owner",
+      "time": "14:28",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m10-t-159",
+          "markdown": "Shipping in the next build.",
+          "type": "text"
+        }
+      ],
+      "id": "at-m10-159",
+      "name": "Pip-159",
+      "role": "agent",
+      "time": "14:29",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m1-t-160",
+          "markdown": "Can the header stay readable while older replies scroll under it?",
+          "type": "text"
+        }
+      ],
+      "id": "at-m1-160",
+      "name": "You-160",
+      "role": "owner",
+      "time": "14:20",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m2-t-161",
+          "markdown": "Yes: the bar keeps its own ground, so text never runs behind the title.",
+          "type": "text"
+        }
+      ],
+      "id": "at-m2-161",
+      "name": "Pip-161",
+      "role": "agent",
+      "time": "14:21",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m3-t-162",
+          "markdown": "How does the top edge read when an older reply slides under the header?",
+          "type": "text"
+        }
+      ],
+      "id": "at-m3-162",
+      "name": "You-162",
+      "role": "owner",
+      "time": "14:22",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m4-t-163",
+          "markdown": "The 72 px top fade mask dissolves each line before it reaches the status bar, so no header slab cuts across the chat.",
+          "type": "text"
+        }
+      ],
+      "id": "at-m4-163",
+      "name": "Pip-163",
+      "role": "agent",
+      "time": "14:23",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m5-t-164",
+          "markdown": "And on a phone in landscape?",
+          "type": "text"
+        }
+      ],
+      "id": "at-m5-164",
+      "name": "You-164",
+      "role": "owner",
+      "time": "14:24",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m6-t-165",
+          "markdown": "The same mask, scaled to the shorter view: it never takes more than an eighth of the height.",
+          "type": "text"
+        }
+      ],
+      "id": "at-m6-165",
+      "name": "Pip-165",
+      "role": "agent",
+      "time": "14:25",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m7-t-166",
+          "markdown": "Does it change under Reduce Motion?",
+          "type": "text"
+        }
+      ],
+      "id": "at-m7-166",
+      "name": "You-166",
+      "role": "owner",
+      "time": "14:26",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m8-t-167",
+          "markdown": "No: the mask is still, only scrolling moves the text under it.",
+          "type": "text"
+        }
+      ],
+      "id": "at-m8-167",
+      "name": "Pip-167",
+      "role": "agent",
+      "time": "14:27",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m9-t-168",
+          "markdown": "Ship it then.",
+          "type": "text"
+        }
+      ],
+      "id": "at-m9-168",
+      "name": "You-168",
+      "role": "owner",
+      "time": "14:28",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m10-t-169",
+          "markdown": "Shipping in the next build.",
+          "type": "text"
+        }
+      ],
+      "id": "at-m10-169",
+      "name": "Pip-169",
+      "role": "agent",
+      "time": "14:29",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m1-t-170",
+          "markdown": "Can the header stay readable while older replies scroll under it?",
+          "type": "text"
+        }
+      ],
+      "id": "at-m1-170",
+      "name": "You-170",
+      "role": "owner",
+      "time": "14:20",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m2-t-171",
+          "markdown": "Yes: the bar keeps its own ground, so text never runs behind the title.",
+          "type": "text"
+        }
+      ],
+      "id": "at-m2-171",
+      "name": "Pip-171",
+      "role": "agent",
+      "time": "14:21",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m3-t-172",
+          "markdown": "How does the top edge read when an older reply slides under the header?",
+          "type": "text"
+        }
+      ],
+      "id": "at-m3-172",
+      "name": "You-172",
+      "role": "owner",
+      "time": "14:22",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m4-t-173",
+          "markdown": "The 72 px top fade mask dissolves each line before it reaches the status bar, so no header slab cuts across the chat.",
+          "type": "text"
+        }
+      ],
+      "id": "at-m4-173",
+      "name": "Pip-173",
+      "role": "agent",
+      "time": "14:23",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m5-t-174",
+          "markdown": "And on a phone in landscape?",
+          "type": "text"
+        }
+      ],
+      "id": "at-m5-174",
+      "name": "You-174",
+      "role": "owner",
+      "time": "14:24",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m6-t-175",
+          "markdown": "The same mask, scaled to the shorter view: it never takes more than an eighth of the height.",
+          "type": "text"
+        }
+      ],
+      "id": "at-m6-175",
+      "name": "Pip-175",
+      "role": "agent",
+      "time": "14:25",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m7-t-176",
+          "markdown": "Does it change under Reduce Motion?",
+          "type": "text"
+        }
+      ],
+      "id": "at-m7-176",
+      "name": "You-176",
+      "role": "owner",
+      "time": "14:26",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m8-t-177",
+          "markdown": "No: the mask is still, only scrolling moves the text under it.",
+          "type": "text"
+        }
+      ],
+      "id": "at-m8-177",
+      "name": "Pip-177",
+      "role": "agent",
+      "time": "14:27",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m9-t-178",
+          "markdown": "Ship it then.",
+          "type": "text"
+        }
+      ],
+      "id": "at-m9-178",
+      "name": "You-178",
+      "role": "owner",
+      "time": "14:28",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m10-t-179",
+          "markdown": "Shipping in the next build.",
+          "type": "text"
+        }
+      ],
+      "id": "at-m10-179",
+      "name": "Pip-179",
+      "role": "agent",
+      "time": "14:29",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m1-t-180",
+          "markdown": "Can the header stay readable while older replies scroll under it?",
+          "type": "text"
+        }
+      ],
+      "id": "at-m1-180",
+      "name": "You-180",
+      "role": "owner",
+      "time": "14:20",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m2-t-181",
+          "markdown": "Yes: the bar keeps its own ground, so text never runs behind the title.",
+          "type": "text"
+        }
+      ],
+      "id": "at-m2-181",
+      "name": "Pip-181",
+      "role": "agent",
+      "time": "14:21",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m3-t-182",
+          "markdown": "How does the top edge read when an older reply slides under the header?",
+          "type": "text"
+        }
+      ],
+      "id": "at-m3-182",
+      "name": "You-182",
+      "role": "owner",
+      "time": "14:22",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m4-t-183",
+          "markdown": "The 72 px top fade mask dissolves each line before it reaches the status bar, so no header slab cuts across the chat.",
+          "type": "text"
+        }
+      ],
+      "id": "at-m4-183",
+      "name": "Pip-183",
+      "role": "agent",
+      "time": "14:23",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m5-t-184",
+          "markdown": "And on a phone in landscape?",
+          "type": "text"
+        }
+      ],
+      "id": "at-m5-184",
+      "name": "You-184",
+      "role": "owner",
+      "time": "14:24",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m6-t-185",
+          "markdown": "The same mask, scaled to the shorter view: it never takes more than an eighth of the height.",
+          "type": "text"
+        }
+      ],
+      "id": "at-m6-185",
+      "name": "Pip-185",
+      "role": "agent",
+      "time": "14:25",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m7-t-186",
+          "markdown": "Does it change under Reduce Motion?",
+          "type": "text"
+        }
+      ],
+      "id": "at-m7-186",
+      "name": "You-186",
+      "role": "owner",
+      "time": "14:26",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m8-t-187",
+          "markdown": "No: the mask is still, only scrolling moves the text under it.",
+          "type": "text"
+        }
+      ],
+      "id": "at-m8-187",
+      "name": "Pip-187",
+      "role": "agent",
+      "time": "14:27",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m9-t-188",
+          "markdown": "Ship it then.",
+          "type": "text"
+        }
+      ],
+      "id": "at-m9-188",
+      "name": "You-188",
+      "role": "owner",
+      "time": "14:28",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m10-t-189",
+          "markdown": "Shipping in the next build.",
+          "type": "text"
+        }
+      ],
+      "id": "at-m10-189",
+      "name": "Pip-189",
+      "role": "agent",
+      "time": "14:29",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m1-t-190",
+          "markdown": "Can the header stay readable while older replies scroll under it?",
+          "type": "text"
+        }
+      ],
+      "id": "at-m1-190",
+      "name": "You-190",
+      "role": "owner",
+      "time": "14:20",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m2-t-191",
+          "markdown": "Yes: the bar keeps its own ground, so text never runs behind the title.",
+          "type": "text"
+        }
+      ],
+      "id": "at-m2-191",
+      "name": "Pip-191",
+      "role": "agent",
+      "time": "14:21",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m3-t-192",
+          "markdown": "How does the top edge read when an older reply slides under the header?",
+          "type": "text"
+        }
+      ],
+      "id": "at-m3-192",
+      "name": "You-192",
+      "role": "owner",
+      "time": "14:22",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m4-t-193",
+          "markdown": "The 72 px top fade mask dissolves each line before it reaches the status bar, so no header slab cuts across the chat.",
+          "type": "text"
+        }
+      ],
+      "id": "at-m4-193",
+      "name": "Pip-193",
+      "role": "agent",
+      "time": "14:23",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m5-t-194",
+          "markdown": "And on a phone in landscape?",
+          "type": "text"
+        }
+      ],
+      "id": "at-m5-194",
+      "name": "You-194",
+      "role": "owner",
+      "time": "14:24",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m6-t-195",
+          "markdown": "The same mask, scaled to the shorter view: it never takes more than an eighth of the height.",
+          "type": "text"
+        }
+      ],
+      "id": "at-m6-195",
+      "name": "Pip-195",
+      "role": "agent",
+      "time": "14:25",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m7-t-196",
+          "markdown": "Does it change under Reduce Motion?",
+          "type": "text"
+        }
+      ],
+      "id": "at-m7-196",
+      "name": "You-196",
+      "role": "owner",
+      "time": "14:26",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m8-t-197",
+          "markdown": "No: the mask is still, only scrolling moves the text under it.",
+          "type": "text"
+        }
+      ],
+      "id": "at-m8-197",
+      "name": "Pip-197",
+      "role": "agent",
+      "time": "14:27",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m9-t-198",
+          "markdown": "Ship it then.",
+          "type": "text"
+        }
+      ],
+      "id": "at-m9-198",
+      "name": "You-198",
+      "role": "owner",
+      "time": "14:28",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "at-m10-t-199",
+          "markdown": "Shipping in the next build.",
+          "type": "text"
+        }
+      ],
+      "id": "at-m10-199",
+      "name": "Pip-199",
+      "role": "agent",
+      "time": "14:29",
+      "type": "message"
+    }
+  ],
+  "focus": true,
+  "id": "message-at",
+  "narrow": true,
+  "title": "Pip",
+  "type": "screen"
+}

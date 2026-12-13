@@ -1,0 +1,152 @@
+{
+  "bands": [
+    {
+      "columns": [
+        "jan",
+        "feb",
+        "mar"
+      ],
+      "label": "Q1"
+    },
+    {
+      "columns": [
+        "apr",
+        "may",
+        "jun"
+      ],
+      "label": "Q2"
+    },
+    {
+      "columns": [
+        "jul",
+        "aug",
+        "sep"
+      ],
+      "label": "Q3"
+    },
+    {
+      "columns": [
+        "oct",
+        "nov",
+        "dec"
+      ],
+      "label": "Q4"
+    }
+  ],
+  "columns": [
+    {
+      "id": "line",
+      "kind": "text",
+      "label": "Line",
+      "pin": "start"
+    },
+    {
+      "facet": true,
+      "id": "dept",
+      "kind": "text",
+      "label": "Department"
+    },
+    {
+      "facet": true,
+      "id": "status",
+      "kind": "tone",
+      "label": "Status"
+    },
+    {
+      "currency": "THB",
+      "id": "jan",
+      "kind": "money",
+      "label": "Jan",
+      "total": "sum"
+    },
+    {
+      "currency": "THB",
+      "id": "feb",
+      "kind": "money",
+      "label": "Feb",
+      "total": "sum"
+    },
+    {
+      "currency": "THB",
+      "id": "mar",
+      "kind": "money",
+      "label": "Mar",
+      "total": "sum"
+    },
+    {
+      "currency": "THB",
+      "id": "apr",
+      "kind": "money",
+      "label": "Apr",
+      "total": "sum"
+    },
+    {
+      "currency": "THB",
+      "id": "may",
+      "kind": "money",
+      "label": "May",
+      "total": "sum"
+    },
+    {
+      "currency": "THB",
+      "id": "jun",
+      "kind": "money",
+      "label": "Jun",
+      "total": "sum"
+    },
+    {
+      "currency": "THB",
+      "id": "jul",
+      "kind": "money",
+      "label": "Jul",
+      "total": "sum"
+    },
+    {
+      "currency": "THB",
+      "id": "aug",
+      "kind": "money",
+      "label": "Aug",
+      "total": "sum"
+    },
+    {
+      "currency": "THB",
+      "id": "sep",
+      "kind": "money",
+      "label": "Sep",
+      "total": "sum"
+    },
+    {
+      "currency": "THB",
+      "id": "oct",
+      "kind": "money",
+      "label": "Oct",
+      "total": "sum"
+    },
+    {
+      "currency": "THB",
+      "id": "nov",
+      "kind": "money",
+      "label": "Nov",
+      "total": "sum"
+    },
+    {
+      "currency": "THB",
+      "id": "dec",
+      "kind": "money",
+      "label": "Dec",
+      "total": "sum"
+    },
+    {
+      "currency": "THB",
+      "id": "year",
+      "kind": "money",
+      "label": "Year",
+      "pin": "end",
+      "total": "sum"
+    }
+  ],
+  "id": "budget",
+  "rows": [],
+  "title": "Budget 2027",
+  "type": "table"
+}

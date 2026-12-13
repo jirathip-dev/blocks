@@ -69,6 +69,7 @@ fn draw(b: &Diff, ui: &mut Ui, cx: &mut Cx<'_>) {
     Frame::new()
         .fill(look.bg(ui))
         .stroke(Stroke::new(1.0, look.line(ui)))
+        .corner_radius(look.radius())
         .show(ui, |ui| {
             ui.set_width(ui.available_width());
             ui.style_mut().wrap_mode = Some(TextWrapMode::Extend);
@@ -126,7 +127,13 @@ fn line(l: &str, at: Option<&(Option<u32>, Option<u32>)>, ui: &mut Ui, cx: &Cx<'
     let (mark, rest) = l.split_at_checked(cut).unwrap_or(("", l));
     let ink = if tone.is_some() { look.fg(ui) } else { look.mute(ui) };
     let mark_ink = tone.as_ref().map_or(ink, |t| look.tone(ui, Some(t)));
-    let row = Frame::new().inner_margin(vec2(pad.x + MARK, 0.0)).show(ui, |ui| {
+    let bg = tone.as_ref().map(|t| look.bg_tint(ui, look.tone(ui, Some(t)), 0.11));
+    let mut frame = Frame::new().inner_margin(vec2(pad.x + MARK, 0.0));
+    if let Some(fill) = bg {
+        frame = frame.fill(fill);
+    }
+    let row = frame.show(ui, |ui| {
+        ui.set_min_width(ui.available_width());
         ui.horizontal(|ui| {
             ui.spacing_mut().item_spacing.x = 0.0;
             if let Some((o, n)) = at {

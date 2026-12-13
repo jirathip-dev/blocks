@@ -1,12 +1,12 @@
-about = "the React adapter's contract: fixtures/trees/react and fixtures/ids through blocks-shot --adapter react --check at 390 and 1440, then the frame's cases in WebKit"
-fix = "fix the adapter or the tree the test names; rerun just gen when a generated tree is behind"
-budget_secs = 600
+about = "fast PR React adapter contract: fast-check & full-fixture SSR property tests plus one-screen HTML/React WebKit smoke check"
+fix = "fix the React adapter or fixture the failing test names; rerun just gen when a generated tree is behind"
+budget_secs = 120
 leg = "web"
 setup = ["node"]
-paths = ["web/**", "fixtures/append/**", "fixtures/blocks/**", "fixtures/css/**", "fixtures/fields/**", "fixtures/gesture/**", "fixtures/ids/**", "fixtures/layouts/**", "fixtures/screens/**", "fixtures/trees/react/**", ".gatekeeper/gates/react.toml"]
+paths = ["web/react/**", "web/src/**", "web/shot/**", "web/package*.json", "fixtures/blocks/screen.json", "fixtures/ids/screen.json", "fixtures/trees/screen.json", "fixtures/trees/react/screen.json", "scripts/web-install.sh", "scripts/web-test.mjs", ".gatekeeper/gates/react.toml"]
 run = """
 set -e
-npm --prefix web ci --no-audit --no-fund
+sh scripts/web-install.sh
 if [ "${GATEKEEPER_HOST:-}" = ci ]; then npx --prefix web playwright install --with-deps webkit; fi
-npm --prefix web run test:react
+node --no-warnings scripts/web-test.mjs react-smoke
 """

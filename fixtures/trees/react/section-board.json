@@ -1,0 +1,96 @@
+{
+  "kind": "section",
+  "id": "board",
+  "variant": null,
+  "drawn": "native",
+  "role": "region",
+  "name": "Deals",
+  "children": [
+    {
+      "kind": "section",
+      "id": "todo",
+      "variant": null,
+      "drawn": "native",
+      "role": "region",
+      "name": "To do",
+      "children": [
+        {
+          "kind": "list",
+          "id": "todo-cards",
+          "variant": null,
+          "drawn": "native",
+          "role": "group",
+          "name": "todo-cards",
+          "children": [
+            {
+              "kind": "card",
+              "id": "c1",
+              "variant": null,
+              "drawn": "native",
+              "role": "group",
+              "name": "Quote for Siam Steel",
+              "children": []
+            },
+            {
+              "kind": "card",
+              "id": "c2",
+              "variant": null,
+              "drawn": "native",
+              "role": "group",
+              "name": "Call back Ann",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "section",
+      "id": "doing",
+      "variant": null,
+      "drawn": "native",
+      "role": "region",
+      "name": "Doing",
+      "children": [
+        {
+          "kind": "list",
+          "id": "doing-cards",
+          "variant": null,
+          "drawn": "native",
+          "role": "group",
+          "name": "doing-cards",
+          "children": [
+            {
+              "kind": "card",
+              "id": "c3",
+              "variant": null,
+              "drawn": "native",
+              "role": "group",
+              "name": "Site survey",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "section",
+      "id": "done",
+      "variant": null,
+      "drawn": "native",
+      "role": "region",
+      "name": "Done",
+      "children": [
+        {
+          "kind": "list",
+          "id": "done-cards",
+          "variant": null,
+          "drawn": "native",
+          "role": "group",
+          "name": "done-cards",
+          "children": []
+        }
+      ]
+    }
+  ]
+}

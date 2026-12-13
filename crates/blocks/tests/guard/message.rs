@@ -38,3 +38,23 @@ fn a_message_widens_label_long_label_empty_and_empty_state() {
         []
     );
 }
+
+#[test]
+fn a_divider_is_its_label_and_may_run_to_80_characters() {
+    let lint = |m: serde_json::Value| {
+        let s = serde_json::json!({"type": "screen", "id": "s", "title": "Thread", "blocks": [m]});
+        guard::lint(&Built::new(s), &[])
+            .into_iter()
+            .map(|x| (x.rule, x.detail))
+            .collect::<Vec<_>>()
+    };
+    let divider = |name: &str| serde_json::json!({"type": "message", "id": "d", "role": "system", "name": name});
+    assert_eq!(lint(divider("Fresh start · earlier summarized")), []);
+    assert_eq!(
+        lint(divider(&"a".repeat(81))),
+        [("lint/label-long".into(), "81 characters".into())]
+    );
+    let working = serde_json::json!({"type": "message", "id": "w", "role": "agent", "name": "Mira",
+        "activity": {"phrase": "Mira and Scout are working…", "since": "2026-01-01T09:00:00Z", "shimmer": true}});
+    assert_eq!(lint(working), []);
+}

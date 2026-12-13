@@ -16,8 +16,21 @@ pub(super) fn draw(b: &Choice, name: &str, ui: &mut Ui, cx: &mut Cx<'_>) {
     ui.horizontal_wrapped(|ui| {
         for o in &b.options {
             let on = now == Some(o.value.as_str());
-            let chip = Button::selectable(on, bidi::text(ui, &o.label));
-            if !act::press(ui, cx, b.action.as_deref(), chip) {
+            let label = if on { format!("✓ {}", o.label) } else { o.label.clone() };
+            let mut chip = Button::selectable(on, bidi::text(ui, label));
+            let tone = o.tone.as_ref().map(|t| cx.look.tone(ui, Some(t)));
+            if on {
+                chip = chip
+                    .fill(tone.map_or_else(|| cx.look.accent_tint(ui), |t| cx.look.tint(ui, t, 0.3)))
+                    .stroke(egui::Stroke::new(1.0, tone.unwrap_or_else(|| cx.look.link(ui))));
+            } else if let Some(t) = tone {
+                chip = chip.stroke(egui::Stroke::new(1.0, t));
+            }
+            let picked = act::press(ui, cx, b.action.as_deref(), chip);
+            for a in o.acts.iter().flatten() {
+                act::act(ui, cx, a);
+            }
+            if !picked {
                 continue;
             }
             act::pick(cx, name, o.value.as_str());

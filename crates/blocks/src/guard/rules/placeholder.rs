@@ -49,7 +49,14 @@ pub(super) fn check(cx: &Cx, out: &mut Vec<Seen>) {
     for b in &cx.blocks {
         let mut texts: Vec<String> = vec![];
         each(b.o, &mut |_, k, v| {
-            texts.extend(v.as_str().filter(|_| TEXTS.contains(&k)).map(str::to_owned));
+            if !TEXTS.contains(&k) {
+                return;
+            }
+            if let Some(s) = v.as_str() {
+                texts.push(s.to_owned());
+            } else if let Some(a) = v.as_array() {
+                texts.extend(a.iter().filter_map(Value::as_str).map(str::to_owned));
+            }
         });
         let cells = list(b.o, "rows").filter_map(|r| r.get("cells")?.as_object());
         texts.extend(cells.flat_map(|c| c.values().filter_map(Value::as_str).map(str::to_owned)));

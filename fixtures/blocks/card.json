@@ -2,6 +2,7 @@
   "type": "card",
   "id": "card",
   "kind": "ask",
+  "dot": "info",
   "title": "q1",
   "subtitle": "waiting",
   "meta": {
@@ -15,6 +16,32 @@
     },
     "tone": "warn"
   },
+  "badges": [
+    {
+      "text": "Quoted",
+      "tone": "info"
+    },
+    {
+      "text": "CR-2611-09",
+      "mono": true
+    },
+    {
+      "text": "SC",
+      "tone": "ok",
+      "glyph": "✓"
+    },
+    {
+      "text": "bug",
+      "color": "#d73a4a",
+      "tap": {
+        "action": "filter-label"
+      }
+    }
+  ],
+  "avatars": [
+    "JK",
+    "AL"
+  ],
   "blocks": [
     {
       "type": "row",

@@ -199,7 +199,7 @@ public struct Behaviour: Equatable, Sendable {
     }
 
     private static func kids(_ b: JSONValue) -> [JSONValue] {
-        b.list("blocks") + b.list("rows") + b.list("buttons") + b.list("rounds").flatMap { $0.list("blocks") }
+        b.list("blocks") + b.list("rows") + (b.type == "row" ? [] : b.list("buttons")) + (b.list("rounds") + b.list("items")).flatMap { $0.list("blocks") }
     }
 
     private static func seed(_ b: JSONValue, _ s: inout BlockState) {
@@ -213,7 +213,7 @@ public struct Behaviour: Equatable, Sendable {
 
     private static func held(_ f: JSONValue) -> JSONValue? {
         if f.type == "tick" { return f["on"]?.bool == true ? f["value"] ?? .string("") : .bool(false) }
-        return f["value"] ?? f["files"] ?? f["file"].flatMap { if case .object = $0 { .array([$0]) } else { nil } } ?? (f.type == "slider" ? f["min"] : nil)
+        return f["value"] ?? f["values"] ?? f["files"] ?? f["file"].flatMap { if case .object = $0 { .array([$0]) } else { nil } } ?? (f.type == "slider" ? f["min"] : nil)
     }
 
     private static func holds(_ v: JSONValue?, _ state: BlockState) -> Bool? {
@@ -244,7 +244,7 @@ public struct Behaviour: Equatable, Sendable {
             }
         }
         if failing, let id { disabled.insert(id) }
-        let all = b.list("actions") + b.list("swipe") + b.list("menu") + (["button"] + Word.all).compactMap { b[$0] }
+        let all = b.list("actions") + b.list("swipe") + b.list("menu") + (b.string("type") == "row" ? b.list("buttons") : []) + (["button"] + Word.all).compactMap { b[$0] }
         for a in all + all.flatMap({ $0.list("menu") }) where Self.holds(a["enabled"], state) == false {
             if let key = a.string("action") ?? a["tap"]?.string("action") { acts.insert(key) }
         }

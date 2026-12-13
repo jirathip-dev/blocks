@@ -257,3 +257,31 @@ fn the_thread_script_applies_to_its_screen() {
     assert_eq!(reply[2].get("streaming"), None);
     assert_eq!(reply[3]["state"], "done");
 }
+
+#[test]
+fn the_activity_script_swaps_the_phrase_then_hands_off_to_the_reply() {
+    let dir = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../fixtures/activity");
+    let read = |f: &str| -> Value { serde_json::from_str(&std::fs::read_to_string(dir.join(f)).unwrap()).unwrap() };
+    let mut s: Block = serde_json::from_value(read("screen.json")).unwrap();
+    assert_eq!(blocks::Built::new(serde_json::to_value(&s).unwrap()).check(&[]), vec![]);
+    let reply = |s: &Block| serde_json::to_value(s).unwrap()["blocks"][0]["blocks"][1].clone();
+    let mut seen = vec![reply(&s)];
+    for step in read("steps.json").as_array().unwrap() {
+        if let Some(ops) = step.get("frame").map(|f| f["ops"].clone()) {
+            let was = s.clone();
+            apply(&mut s, &serde_json::from_value::<Vec<Op>>(ops).unwrap()).unwrap();
+            let mut again = was.clone();
+            apply(&mut again, &diff(&was, &s)).unwrap();
+            assert_eq!(again, s);
+            seen.push(reply(&s));
+        }
+    }
+    let phrases: Vec<&Value> = seen.iter().map(|m| &m["activity"]["phrase"]).collect();
+    assert_eq!(
+        phrases,
+        [&json!("Reading both files"), &json!("Writing the fix"), &Value::Null]
+    );
+    assert_eq!(seen[2].get("activity"), None);
+    assert_eq!(seen[2]["blocks"][0]["id"], "reply-t");
+    assert_eq!(seen[2]["id"], seen[0]["id"]);
+}

@@ -52,7 +52,7 @@ extension Named: Rules {
     /// Whether a series is drawn as a line, as the crate's `Chart::is_line`.
     public func isLine(_ s: Series) -> Bool { chart == .line || (chart == .combo && s.as == .line) }
 
-    /// The value axis, bottom and top, as the crate's `Chart::axis`: a line's spans its values, the others start at zero.
+    /// The value axis, bottom and top, as the crate's `Chart::axis`: a line's spans its values, the others include zero and any negative values.
     public var axis: (lo: Double, hi: Double) {
         let all = series.flatMap(\.values)
         if chart == .line {
@@ -64,13 +64,24 @@ extension Named: Rules {
             return (low, top)
         }
         let at = { (s: Series, i: Int) in s.values.indices.contains(i) ? s.values[i] : nil }
-        let top = x.indices.map { i in
+        var low = 0.0, top = 0.0
+        for i in x.indices {
             let bars = series.filter { !isLine($0) }.compactMap { at($0, i) }
             let lines = series.filter(isLine).compactMap { at($0, i) }
-            return lines.reduce(chart != .bar ? bars.reduce(0, +) : bars.reduce(0, max), max)
+            let bMax = chart != .bar ? bars.filter { $0 > 0 }.reduce(0, +) : bars.reduce(0, max)
+            let bMin = chart != .bar ? bars.filter { $0 < 0 }.reduce(0, +) : bars.reduce(0, min)
+            top = lines.reduce(max(top, bMax), max)
+            low = lines.reduce(min(low, bMin), min)
         }
-        .reduce(0, max)
-        return (0, nice(top * 1.04))
+        if low >= 0 { return (0, nice(top * 1.04)) }
+        let loRaw = low * 1.04, hiRaw = top * 1.04
+        let step = nice((hiRaw - loRaw) / 4)
+        var lo = (loRaw / step).rounded(.down) * step
+        var hi = (hiRaw / step).rounded(.up) * step
+        if Int(((hi - lo) / step).rounded()) % 2 == 1 {
+            if top > 0 { hi += step } else { lo -= step }
+        }
+        return (lo, hi)
     }
 
     /// The step a series' point moves by, as the crate's `Chart::step`: its `step`, else what the format shows.

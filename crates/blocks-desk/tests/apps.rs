@@ -2,9 +2,9 @@ use std::cell::RefCell;
 use std::rc::Rc;
 
 use blocks::tree::{Drawn, Node, Step};
-use blocks::{Action, Block, Tone};
-use blocks_desk::{Desk, Echo, Want, ECHO};
-use blocks_desktop::{Clash, Kit, Look};
+use blocks::{Action, Block, Built, Refused, Tone};
+use blocks_desk::{echo, Desk, Want, ECHO};
+use blocks_desktop::{Extensions, Kit};
 use serde_json::json;
 
 fn screen(blocks: &serde_json::Value) -> Block {
@@ -59,13 +59,14 @@ fn an_app_kind_draws_and_sends_and_one_nobody_registered_or_named_like_a_core_ki
         {"type": "herd", "id": "h", "events": ["go"], "fallback": {"title": "Herd"}},
         {"type": "flock", "id": "k", "fallback": {"title": "Flock"}}
     ]));
-    let kit = Kit::default()
+    let ext = Extensions::new()
         .kind("herd", |ui, b, out| {
             if ui.button(format!("{} herd", b.kind)).clicked() {
                 out.send("go", serde_json::Map::new());
             }
         })
         .unwrap();
+    let kit = Kit::default().extensions(ext);
     let taps = steps(json!([{"tap": {"id": "h"}}, {"tap": {"id": "k"}}]));
     let run = Desk::new(s.clone()).kit(kit).run(&taps);
     let go = Action {
@@ -80,8 +81,8 @@ fn an_app_kind_draws_and_sends_and_one_nobody_registered_or_named_like_a_core_ki
     assert_eq!(plain.report.sent, []);
     assert_eq!(plain.report.dropped, ["tap h", "tap k"]);
     for core in ["card", "island", "row"] {
-        let refused = Kit::new(Look::default()).kind(core, |_, _, _| {}).err();
-        assert_eq!(refused, Some(Clash { kind: core.into() }));
+        let refused = Extensions::new().kind(core, |_, _, _| {}).err();
+        assert_eq!(refused, Some(Refused::Core { kind: core.into() }));
     }
 }
 
@@ -93,8 +94,7 @@ fn a_wrap_frames_every_drawn_block_of_its_kind_and_is_told_its_id_variant_and_to
     ]));
     let seen = Rc::new(RefCell::new(vec![]));
     let log = Rc::clone(&seen);
-    let kit = Kit::default().island(ECHO, || Box::new(Echo));
-    let wrapped = ["text", "hero"].into_iter().fold(kit.clone(), |k, kind| {
+    let wrapped = ["text", "hero"].into_iter().fold(echo(), |k, kind| {
         let log = Rc::clone(&log);
         k.wrap(kind, move |ui, st, content| {
             log.borrow_mut().push((
@@ -107,8 +107,8 @@ fn a_wrap_frames_every_drawn_block_of_its_kind_and_is_told_its_id_variant_and_to
         })
     });
     let shot = steps(json!([{"shot": {"name": "s"}}]));
-    let mut run = Desk::new(s.clone()).kit(wrapped).run(&shot);
-    let bare = Desk::new(s).kit(kit).run(&shot);
+    let mut run = Desk::new(s.clone()).kit(Kit::default().extensions(wrapped)).run(&shot);
+    let bare = Desk::new(s).kit(Kit::default().extensions(echo())).run(&shot);
     let tall = |n: &Node, id| find(n, id).rect.unwrap()[3];
     assert_eq!(tall(&run.shots[0].tree, "t"), tall(&bare.shots[0].tree, "t") + 40.0);
     assert_eq!(find(&run.shots[0].tree, "g").drawn, Drawn::Fallback);
@@ -128,7 +128,7 @@ fn the_check_faults_an_app_kind_s_right_to_left_text_drawn_without_bidi() {
     let s = screen(&json!([{"type": "note", "id": "n", "fallback": {"title": "Note"}}]));
     let shot = steps(json!([{"shot": {"name": "s"}}]));
     let kit = |plain: bool| {
-        Kit::default()
+        let ext = Extensions::new()
             .kind("note", move |ui, _, _| {
                 if plain {
                     ui.label("אב גד");
@@ -136,7 +136,8 @@ fn the_check_faults_an_app_kind_s_right_to_left_text_drawn_without_bidi() {
                     blocks_desktop::bidi::para(ui, "אב גד");
                 }
             })
-            .unwrap()
+            .unwrap();
+        Kit::default().extensions(ext)
     };
     let mut run = Desk::new(s.clone()).kit(kit(true)).run(&shot);
     run.check(&blocks_desk::Want::default());
@@ -207,6 +208,7 @@ fn play_menu(script: &serde_json::Value) -> blocks_desk::Run {
 fn each_menu_of_the_shared_fixture_opens_on_its_own_at_1440_and_its_shots_differ_from_closed() {
     let run = play_menu(&menu_fixture("menu/open.steps.json"));
     assert_eq!(run.report.dropped, Vec::<String>::new());
+    assert_eq!(run.report.sent, Vec::<Action>::new());
     let names: Vec<_> = run.shots.iter().map(|s| s.name.as_str()).collect();
     assert_eq!(names, ["closed", "account", "card", "row", "model", "project"]);
     for (i, a) in run.shots.iter().enumerate() {
@@ -218,7 +220,11 @@ fn each_menu_of_the_shared_fixture_opens_on_its_own_at_1440_and_its_shots_differ
 
 #[test]
 fn a_pick_in_each_menu_sends_its_action_and_an_off_entry_or_the_checked_option_sends_nothing() {
-    let run = play_menu(&menu_fixture("menu/pick.steps.json"));
+    let mut script = menu_fixture("menu/pick.steps.json");
+    let steps = script.as_array_mut().unwrap();
+    let off = steps.iter().position(|s| s["tap"]["entry"] == "Archive").unwrap();
+    steps.insert(off + 1, serde_json::json!({"key": {"key": "Escape"}}));
+    let run = play_menu(&script);
     let want: Vec<Action> = serde_json::from_value(menu_fixture("menu/pick.sent.json")).unwrap();
     assert_eq!(run.report.sent, want);
     assert_eq!(run.report.dropped, ["tap pack menu menu entry Archive"]);
@@ -255,4 +261,27 @@ fn the_arrow_keys_and_enter_pick_in_an_open_menu() {
         .collect();
     assert_eq!(sent[..1], [(Some("brakes"), "up")]);
     assert_eq!(run.report.dropped, ["tap hint"]);
+}
+
+#[test]
+fn two_bundles_merge_into_one_kit_whose_names_are_the_kinds_it_draws_and_a_name_both_take_is_refused() {
+    let herd = || {
+        Extensions::new().kind("herd", |ui, _, _| {
+            ui.label("herd");
+        })
+    };
+    let charts = Extensions::new().kind("candles", |_, _, _| {}).unwrap();
+    let kit = Kit::default().extensions(herd().unwrap().and(charts.clone()).unwrap().and(echo()).unwrap());
+    assert_eq!(kit.names().kinds(), ["candles", "herd"]);
+    let s = screen(
+        &json!([{"type": "herd", "id": "h", "fallback": {"title": "Herd"}}, {"type": "candles", "id": "c", "fallback": {"title": "Candles"}}]),
+    );
+    assert_eq!(
+        Built::new(serde_json::to_value(&s).unwrap()).check(&kit.names().kinds()),
+        []
+    );
+    let twice = |name: &str| Some(Refused::Twice { name: name.into() });
+    assert_eq!(charts.clone().and(charts).err(), twice("candles"));
+    assert_eq!(echo().and(echo()).err(), twice(ECHO));
+    assert_eq!(herd().unwrap().kind("herd", |_, _, _| {}).err(), twice("herd"));
 }

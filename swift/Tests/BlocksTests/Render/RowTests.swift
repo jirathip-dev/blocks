@@ -26,4 +26,19 @@ extension RenderTests {
         let label = (try pixels(drawn(.bundled), columns: 0.7...1, ink), try pixels(drawn(solid), columns: 0.7...1, ink))
         XCTAssertGreaterThan(label.1, label.0, "its label is in the background colour")
     }
+
+    func testARowsKeyLeadsItsTitleInMuteAndALongTitleTruncatesBeforeTheKey() throws {
+        let mute = try near(Look(still: true).palette.mute)
+        func row(_ title: String, key: Bool = true) throws -> some View {
+            let keyed = key ? ##", "key": "#686""## : ""
+            return BlocksView(try block(#"{"type": "row", "title": "\#(title)"\#(keyed)}"#), source: .core)
+        }
+        let long = "Build " + String(repeating: "a much longer title that runs past the row ", count: 8)
+        let lead = 0.0...0.25
+        let short = try pixels(row("Build"), columns: lead, mute)
+        XCTAssertGreaterThan(short, 20, "the key is drawn in mute")
+        XCTAssertEqual(try pixels(row("Build", key: false), columns: lead, mute), 0, "no key, no mute")
+        XCTAssertEqual(try pixels(row(long), columns: lead, mute), short, "a long title leaves the key whole")
+        XCTAssertEqual(height(try row(long)), height(try row("Build")), "the long title truncates on the key's line")
+    }
 }

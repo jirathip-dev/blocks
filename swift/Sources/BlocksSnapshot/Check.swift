@@ -13,7 +13,7 @@ struct Check {
     func faults(_ seen: Drawn, _ tree: TreeNode, _ shot: String) throws -> ([Seen], [String]) {
         var faults: [String] = []
         if let expect { Self.same(expect, tree, shot, &faults) }
-        let probed = try Self.probe(tree, seen.texts, width).map {
+        let probed = try Self.probe(tree, seen.texts, seen.fixed, width).map {
             try JSONValue.object(["rule": .string($0), "at": .string($1), "detail": .string($2), "shot": .string(shot)]).decode(Seen.self)
         }
         faults += probed.filter { !Self.drawn.contains($0.rule) }.map { "\(shot): \($0.rule) \($0.at): \($0.detail)" }
@@ -46,11 +46,15 @@ struct Check {
         }
     }
 
-    private static func probe(_ tree: TreeNode, _ texts: [[(box: CGRect, full: CGRect)]], _ width: CGFloat) -> [(String, String, String)] {
-        func walk(_ n: TreeNode, _ at: String) -> [(TreeNode, String)] {
-            [(n, at)] + n.children.indices.flatMap { walk(n.children[$0], "\(at)/\(step(n.children, $0))") }
+    private static func probe(_ tree: TreeNode, _ texts: [[(box: CGRect, full: CGRect)]], _ fixed: [Bool], _ width: CGFloat) -> [(String, String, String)] {
+        func across(_ n: TreeNode) -> Bool {
+            n.kind == "list" && n.children.count > 1 && Set(n.children.map { rect($0).minY.rounded() }).count == 1
         }
-        let blocks = walk(tree, step([tree], 0))
+        func walk(_ n: TreeNode, _ at: String, _ scrolled: Bool) -> [(TreeNode, String, Bool)] {
+            [(n, at, scrolled)] + n.children.indices.flatMap { walk(n.children[$0], "\(at)/\(step(n.children, $0))", scrolled || across(n)) }
+        }
+        let all = walk(tree, step([tree], 0), false)
+        let blocks = all.map { ($0.0, $0.1) }
         let px = { (v: CGFloat) in String(format: "%g", v) }
         let unnamed = blocks.filter { $0.0.role.isEmpty || $0.0.name.isEmpty }.map {
             ("render/no-name", $0.1, $0.0.role.isEmpty ? "the block has no role" : "the block has no name")
@@ -58,13 +62,14 @@ struct Check {
         let sizeless = blocks.filter { $0.0.drawn != .hidden }.map { ($0.1, rect($0.0)) }.filter { !($1.width > 0 && $1.height > 0) }.map {
             ("render/no-size", $0, "\(px($1.width)) by \(px($1.height)) px")
         }
-        let outside = blocks.map { ($0.1, rect($0.0)) }.filter { $1.minX < -0.5 || $1.maxX > width + 0.5 }.map {
+        let outside = all.filter { !$0.2 }.map { ($0.1, rect($0.0)) }.filter { $1.minX < -0.5 || $1.maxX > width + 0.5 }.map {
             ("render/overflow", $0, "the block spans \(px($1.minX.rounded())) to \(px($1.maxX.rounded())) px in a \(px(width)) px screen")
         }
-        let wide = blocks.map { rect($0.0).maxX }.max() ?? 0
+        let wide = all.filter { !$0.2 }.map { rect($0.0).maxX }.max() ?? 0
         let page = wide > width + 0.5 ? [("render/overflow", "", "the page is \(px(wide.rounded())) px wide in a \(px(width)) px screen")] : []
+        let skip = Set(zip(blocks, fixed).filter(\.1).map(\.0.1))
         let covered = blocks.flatMap { n, at in
-            let kids = n.children.indices.filter { n.children[$0].drawn != .hidden }
+            let kids = n.children.indices.filter { n.children[$0].drawn != .hidden && !skip.contains("\(at)/\(step(n.children, $0))") }
             return kids.enumerated().flatMap { i, a in
                 kids.dropFirst(i + 1).filter { b in
                     let both = rect(n.children[a]).intersection(rect(n.children[b]))

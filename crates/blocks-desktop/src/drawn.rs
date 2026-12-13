@@ -1,6 +1,7 @@
 use std::collections::BTreeMap;
 
 use blocks::tree::Node;
+use blocks::Media;
 use egui::Rect;
 
 use crate::act::Did;
@@ -43,6 +44,8 @@ pub(crate) struct Rec {
     hits: BTreeMap<String, Hit>,
     did: Vec<Did>,
     pub(crate) islands: Live,
+    pub(crate) shown: Vec<Media>,
+    pub(crate) opened: Option<usize>,
 }
 
 pub(crate) fn spot(r: Rect) -> [f64; 4] {
@@ -60,6 +63,16 @@ impl Rec {
 
     pub(crate) fn did(&mut self, d: Did) {
         self.did.push(d);
+    }
+
+    pub(crate) fn mark(&self) -> usize {
+        self.did.len()
+    }
+
+    pub(crate) fn took(&mut self, mark: usize) -> bool {
+        let new = self.did.len() > mark;
+        self.did.truncate(mark);
+        new
     }
 
     pub(crate) fn tap(&mut self, key: &str, r: Rect, live: bool) {
@@ -88,6 +101,10 @@ impl Rec {
             live,
         };
         self.hits.insert(id.into(), hit);
+    }
+
+    pub(crate) fn rect(&self, id: &str) -> Option<[f64; 4]> {
+        self.hits.get(id).map(|h| h.rect)
     }
 
     pub(crate) fn done(self, tree: Node) -> (Drawn, Vec<Did>) {

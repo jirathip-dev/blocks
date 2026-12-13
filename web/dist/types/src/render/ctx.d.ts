@@ -8,6 +8,7 @@ export type Post = {
     block?: unknown;
     values?: unknown;
     confirm?: unknown;
+    haptic?: unknown;
 };
 export type Store = {
     get(key: string): string | null;
@@ -34,5 +35,5 @@ export type Ctx = {
 };
 export declare const posted: (screen: string, a: Post) => string;
 export declare const obj: (v: unknown) => Blk;
-export declare const draft: (i: HTMLInputElement, key: string, store: Store) => void;
+export declare const draft: (i: HTMLInputElement | HTMLTextAreaElement, key: string, store: Store) => void;
 export declare const sent: (box: Element, store: Store) => void;

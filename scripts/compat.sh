@@ -14,7 +14,7 @@ for w in "$v" "$((v - 1))"; do
   rm -rf "${d:?}/fixtures/protocol"
   cp -R fixtures/protocol "$d/fixtures/protocol"
   echo "compat: $t's crate and TS on today's fixtures/protocol"
-  (cd "$d" && cargo test --locked -p blocks --test protocol)
+  (cd "$d" && ${NEXTEST:-cargo} nextest run --locked -p blocks --test protocol)
   (cd "$d/web" && npm ci --no-audit --no-fund && node --no-warnings --test test/protocol.test.ts)
   git worktree remove --force "$d"
 done

@@ -1,11 +1,52 @@
+use serde::Deserialize;
+use std::ops::Range;
+
 use serde_json::Value;
 
 mod rounds;
 
 use crate::site::menu::{menu, On};
-use crate::site::write::{badge, get, list, on, sends, shown, ticked, toned, Go, W};
+use crate::site::write::{badge, chips, get, list, on, sends, shown, ticked, toned, Go, Pic, W};
+
+pub(super) fn avatars(w: &mut W<'_>, f: &Value, cls: &str) {
+    let Ok(fig) = crate::Figure::deserialize(f) else {
+        return;
+    };
+    let said = fig.said(&w.locale);
+    let (faces, more) = fig.stack();
+    w.open("span", &format!("b-stack{cls}"), &[("role", "img"), ("aria-label", &said)]);
+    for p in faces {
+        let who = format!("--who:var(--cat-{})", p.hue());
+        let mut at = vec![("aria-hidden", "true"), ("style", who.as_str())];
+        if p.arriving == Some(true) {
+            at.push(("data-arriving", "true"));
+        }
+        w.open("span", "b-avatar", &at);
+        match p.image.as_deref().filter(|u| crate::kind::linkable(u)) {
+            Some(src) => w.open("img", "", &[("src", src), ("alt", "")]),
+            None => w.text(&p.name.trim().chars().next().map(String::from).unwrap_or_default()),
+        }
+        w.close("span");
+    }
+    if let Some(n) = more {
+        w.open("span", "b-avatar more", &[("aria-hidden", "true")]);
+        w.text(&format!("+{n}"));
+        w.close("span");
+    }
+    w.close("span");
+}
+
+pub(super) fn drawn(f: Option<&Value>) -> usize {
+    let fig = f.and_then(|f| crate::Figure::deserialize(f).ok()).unwrap_or_default();
+    let (faces, more) = fig.stack();
+    faces.len() + usize::from(more.is_some())
+}
 
 fn figure(w: &mut W<'_>, f: &Value) {
+    if !list(f, "avatars").is_empty() {
+        avatars(w, f, " b-row__figure");
+        return;
+    }
     let s = get(f, "state").unwrap_or("undefined");
     let (glyph, word, tone) = match s {
         "working" => ("●", "working", "g"),
@@ -34,22 +75,110 @@ pub(super) fn draw(w: &mut W<'_>, b: &Value) {
     }
 }
 
+fn tick(w: &mut W<'_>, b: &Value, t: &Value) {
+    let title = shown(b.get("title"));
+    let mut attrs = vec![("type", "checkbox"), ("aria-label", title.as_str())];
+    if on(t, "checked") {
+        attrs.push(("checked", ""));
+    }
+    match get(t, "action") {
+        Some(a) if !on(t, "disabled") => attrs.push(("data-action", a)),
+        _ => attrs.push(("disabled", "")),
+    }
+    w.open("label", "rtk b-row__tick", &[]);
+    w.open("input", "", &attrs);
+    w.close("label");
+}
+
+fn joins(c: char) -> bool {
+    matches!(
+        c,
+        '\u{300}'..='\u{36f}'
+            | '\u{483}'..='\u{489}'
+            | '\u{64b}'..='\u{65f}'
+            | '\u{670}'
+            | '\u{e31}'
+            | '\u{e34}'..='\u{e3a}'
+            | '\u{e47}'..='\u{e4e}'
+            | '\u{1ab0}'..='\u{1aff}'
+            | '\u{1dc0}'..='\u{1dff}'
+            | '\u{200d}'
+            | '\u{20d0}'..='\u{20ff}'
+            | '\u{fe00}'..='\u{fe0f}'
+            | '\u{fe20}'..='\u{fe2f}'
+            | '\u{1f3fb}'..='\u{1f3ff}'
+            | '\u{e0020}'..='\u{e007f}'
+    )
+}
+
+fn hit_runs(sub: &Value) -> Option<Vec<(String, bool)>> {
+    let text: Vec<char> = sub.get("text")?.as_str()?.chars().collect();
+    let hits = sub.get("hits")?.as_array().filter(|h| !h.is_empty())?;
+    let n = text.len();
+    let inside = |i: usize| text.get(i).is_some_and(|&c| joins(c)) || (i > 0 && text.get(i - 1) == Some(&'\u{200d}'));
+    let at = |v: Option<&Value>| v.and_then(Value::as_u64).and_then(|x| usize::try_from(x).ok()).map_or(n, |x| x.min(n));
+    let spans = hits
+        .iter()
+        .map(|h| {
+            let (mut a, mut b) = (at(h.get(0)), at(h.get(1)));
+            while a > 0 && a < n && inside(a) {
+                a -= 1;
+            }
+            while b < n && inside(b) {
+                b += 1;
+            }
+            (a, b)
+        })
+        .collect();
+    let piece = |r: Range<usize>| text.get(r).unwrap_or_default().iter().collect::<String>();
+    Some(crate::hit_runs(spans, n).into_iter().map(|(r, hit)| (piece(r), hit)).collect())
+}
+
+fn subtitle(w: &mut W<'_>, sub: &Value) {
+    if let Some(runs) = hit_runs(sub) {
+        w.open("span", &format!("rs b-row__subtitle {} hit", toned(Some(sub)).1), &[]);
+        for (text, hit) in runs {
+            if hit {
+                w.el("b", "", &text);
+            } else {
+                w.text(&text);
+            }
+        }
+        w.close("span");
+    } else {
+        let cls = format!("rs b-row__subtitle {}", toned(Some(sub)).1);
+        ticked(w, "span", &cls, if sub.is_object() { sub.get("text") } else { Some(sub) });
+    }
+}
+
 pub(super) fn face(w: &mut W<'_>, b: &Value, sub: bool) {
+    if let Some(t) = b.get("tick").filter(|t| t.is_object()) {
+        tick(w, b, t);
+    }
     if let Some(f) = b.get("figure").filter(|f| f.is_object()) {
         figure(w, f);
     }
     w.open("span", "rm", &[]);
-    w.el("span", "rt b-row__title as-title-label", &shown(b.get("title")));
-    badge(w, "b-row__badge", b.get("badge"));
-    if let Some(sub) = b.get("subtitle").filter(|v| sub && !v.is_null()) {
-        let cls = format!("rs b-row__subtitle {}", toned(Some(sub)).1);
-        ticked(
-            w,
-            "span",
-            &cls,
-            if sub.is_object() { sub.get("text") } else { Some(sub) },
-        );
+    if let Some(k) = get(b, "key") {
+        w.el("span", "rk b-row__key", k);
     }
+    w.open("span", "rt b-row__title as-title-label", &[]);
+    w.text(&shown(b.get("title")));
+    if on(b, "changed") {
+        let said = w.locale.word("changed");
+        w.open("span", "b-changed", &[("role", "img"), ("aria-label", said), ("title", said)]);
+        w.close("span");
+    }
+    w.close("span");
+    badge(w, "b-row__badge", b.get("badge"));
+    if let Some(s) = b.get("subtitle").filter(|v| sub && !v.is_null()) {
+        subtitle(w, s);
+    }
+    for m in list(b, "meta").iter().filter(|_| sub) {
+        let cls = format!("rs b-row__meta {}", toned(Some(m)).1);
+        ticked(w, "span", &cls, if m.is_object() { m.get("text") } else { Some(m) });
+    }
+    chips(w, "span", "rcp b-row__badges", "b-row__chip", list(b, "badges"), b.get("id"));
     if let Some(r) = b.get("bar").filter(|r| r.is_object()) {
         let v = format!("--v:{}", super::steps::value(r));
         super::steps::meter(w, "span", "rpg", r, &[("style", &v)]);
@@ -60,23 +189,65 @@ pub(super) fn face(w: &mut W<'_>, b: &Value, sub: bool) {
     if let Some(v) = b.get("value").filter(|v| !v.is_null()) {
         ticked(w, "span", "rv b-row__value", Some(v));
     }
+    buttons(w, b);
     trail(w, b);
+    if on(b, "unread") {
+        w.open("i", "rud b-row__unread", &[("role", "img"), ("aria-label", w.locale.word("dot"))]);
+        w.close("i");
+    }
+}
+
+fn buttons(w: &mut W<'_>, b: &Value) {
+    let acts = list(b, "buttons");
+    if acts.is_empty() {
+        return;
+    }
+    w.open("span", "rbs b-row__buttons", &[]);
+    for a in acts.iter().filter(|a| a.is_object()) {
+        pressable(w, a, b.get("id"));
+    }
+    w.close("span");
+}
+
+fn pressable(w: &mut W<'_>, a: &Value, block: Option<&Value>) {
+    let bad = if get(a, "tone") == Some("bad") { "bad" } else { "" };
+    let Some(icon) = get(a, "icon").filter(|i| !i.is_empty()) else {
+        return w.act(a, bad, block, &[]);
+    };
+    let name = shown(a.get("label"));
+    let mut drawn = a.clone();
+    match crate::theme::icon(icon) {
+        Some(i) => w.pic = Some(Pic::Icon(i.svg(""), true)),
+        None if !icon.chars().all(|c| c.is_ascii_alphanumeric() || c == '-' || c == '_') => {
+            if let Some(o) = drawn.as_object_mut() {
+                o.insert("label".into(), icon.into());
+            }
+        }
+        None => {}
+    }
+    let cls = format!("ia {bad}");
+    w.act(&drawn, cls.trim(), block, &[("aria-label", &name), ("title", &name)]);
 }
 
 fn trail(w: &mut W<'_>, b: &Value) {
     let button = b.get("button").filter(|a| a.is_object());
     let acts = list(b, "menu");
-    if button.is_none() && acts.is_empty() {
+    let all = list(b, "buttons");
+    if button.is_none() && acts.is_empty() && all.is_empty() {
         return;
     }
     w.open("span", "rb b-row__trail", &[]);
     if let Some(a) = button {
         let cls = if get(a, "tone") == Some("bad") { "bad" } else { "" };
-        w.label = "as-button-label";
         w.act(a, cls, b.get("id"), &[]);
     }
     let said = format!("More {}", shown(b.get("title"))).trim().to_owned();
-    menu(w, "menu", "⋯", acts, "", &On { block: b.get("id"), said: Some(&said) });
+    let on = On { block: b.get("id"), said: Some(&said) };
+    menu(w, "menu", "⋯", acts, if all.is_empty() { "" } else { "rbm" }, &on);
+    if !all.is_empty() {
+        let folded: Vec<Value> = all.iter().chain(acts).cloned().collect();
+        menu(w, "fold", "⋯", &folded, "rbf", &on);
+    }
     w.close("span");
 }
 
@@ -120,6 +291,13 @@ pub(super) fn row_of(w: &mut W<'_>, b: &Value, root: Option<bool>) {
         attrs.extend([("tabindex", "0"), ("role", "button")]);
         attrs.extend(sends(b.get("tap")).map(|a| ("data-action", a)));
     }
+    if b.get("current").and_then(Value::as_bool) == Some(true) {
+        attrs.push(("aria-current", "page"));
+    }
+    let named = w.tile.take();
+    if let Some(t) = &named {
+        tiled(&mut attrs, b, t);
+    }
     if !swipe.is_empty() && hooked {
         w.open_block("div", &format!("rw{tile}"), b, &[]);
     }
@@ -130,9 +308,20 @@ pub(super) fn row_of(w: &mut W<'_>, b: &Value, root: Option<bool>) {
     }
     face(w, b, true);
     w.close(tag);
-    if swipe.is_empty() {
-        return;
+    if !swipe.is_empty() {
+        swiped(w, b, swipe, hooked);
     }
+}
+
+fn tiled<'a>(attrs: &mut Vec<(&'a str, &'a str)>, b: &Value, t: &'a str) {
+    attrs.push(("aria-description", t));
+    let n = shown(b.get("badge").and_then(|x| x.get("text")));
+    if n.chars().count() < 2 {
+        attrs.push(("data-dot", ""));
+    }
+}
+
+fn swiped(w: &mut W<'_>, b: &Value, swipe: &[Value], hooked: bool) {
     w.open("div", "ra b-row__actions", &[("hidden", "")]);
     for s in swipe {
         let cls = if get(s, "tone") == Some("bad") { "bad" } else { "" };

@@ -48,7 +48,7 @@ const tree = (page) =>
 const files = SITE ? readdirSync(SITE).filter((f) => f.endsWith(".html")).sort() : [];
 
 test("every page is the same PNG and tree before and after blocks.js adopts it, all under /blocks/", async () => {
-  strictEqual(files.length, 56);
+  strictEqual(files.length, 58);
   const warm = await open("index.html", { js: false });
   await warm.page.screenshot({ fullPage: true });
   await warm.close();
@@ -104,7 +104,7 @@ const bg = (page, sel = ":root") => page.evaluate((s) => getComputedStyle(docume
 
 test("JS off: Styles pins each look's colours side by side; JS on: the nav's switcher restyles in place, follows the device and holds across pages", async () => {
   const off = await open("styles.html", { js: false });
-  deepStrictEqual(await Promise.all(["default", "paper", "console", "playful", "clean"].map((s) => bg(off.page, `[data-id="s-${s}"]`))), ["#f6f6f6", "#f4ecdc", "#fbfaf6", "#ffffff", "#ffffff"]);
+  deepStrictEqual(await Promise.all(["default", "paper", "terminal", "playful", "clean"].map((s) => bg(off.page, `[data-id="s-${s}"]`))), ["#f6f6f6", "#f4ecdc", "#fbfaf6", "#ffffff", "#ffffff"]);
   await off.close();
   const on = await open("index.html", { width: 1440 });
   const root = (k) => on.page.evaluate((p) => getComputedStyle(document.documentElement).getPropertyValue(p).trim(), k);
@@ -118,7 +118,7 @@ test("JS off: Styles pins each look's colours side by side; JS on: the nav's swi
     });
   strictEqual(await bg(on.page), "#f6f6f6");
   await on.page.evaluate(() => (window.kept = true));
-  await on.page.click('[data-id="look-console"]');
+  await on.page.click('[data-id="look-terminal"]');
   deepStrictEqual([await bg(on.page), await root("--motion"), await root("--radius")], ["#fbfaf6", "0", "0px"]);
   await on.page.click('[data-id="look-paper"]');
   deepStrictEqual([await bg(on.page), await root("--motion"), await root("--radius")], ["#f4ecdc", "1.75", "0px"]);
@@ -166,6 +166,32 @@ test("home's link row values: the accent in Default, muted grey in Clean", async
   await close();
 });
 
+test("terminal on the real site: a section header draws its ┌─ corner at the meta size with the approved spacing and, under reduced motion, the hero cursor stands still", async () => {
+  const { page, close } = await open("index.html", { width: 1440 });
+  await page.click('[data-id="look-terminal"]');
+  deepStrictEqual(await page.$eval(".sec:not([data-id=looks])>.sh", (h) => [getComputedStyle(h, "::before").content, getComputedStyle(h).fontSize === getComputedStyle(h).getPropertyValue("--fs-meta").trim(), getComputedStyle(h).marginTop, getComputedStyle(h).marginBottom, getComputedStyle(h).letterSpacing, getComputedStyle(h, "::after").height]), ['"┌─ // "', true, "12px", "8px", "0.44px", "7px"]);
+  deepStrictEqual(await page.evaluate(() => document.getAnimations().filter((a) => "animationName" in a).map((a) => a.animationName)), []);
+  await close();
+});
+
+test("the adopted key row: ctrl latches for the next key, which posts its name with ctrl on", async () => {
+  const { page, close } = await open("kind-keyrow.html");
+  const ctrl = '.keys [aria-label="ctrl"]';
+  const sent = async (key) => {
+    const [r] = await Promise.all([page.waitForRequest((r) => r.method() === "POST"), page.click(`.keys [aria-label="${key}"]`)]);
+    return JSON.parse(r.postData() ?? "null")?.values;
+  };
+  const fill = () => page.$$eval('.keys [aria-label="ctrl"], .keys [aria-label="tab"]', (ks) => ks.map((k) => [getComputedStyle(k).backgroundColor, getComputedStyle(k).color]));
+  await page.click(ctrl);
+  deepStrictEqual(await page.getAttribute(ctrl, "aria-pressed"), "true");
+  const [latched, plain] = await fill();
+  ok(latched[0] !== plain[0] && latched[1] !== plain[1], `a latched ctrl draws its own fill over the site's button style: ${latched} vs ${plain}`);
+  deepStrictEqual(await sent("esc"), { key: "esc", ctrl: true });
+  deepStrictEqual(await page.getAttribute(ctrl, "aria-pressed"), "false");
+  deepStrictEqual(await sent("tab"), { key: "tab", ctrl: false });
+  await close();
+});
+
 test("the gallery's go-rows on a phone: at least 44 px tall in Clean", async () => {
   const { page, close } = await open("gallery.html");
   const low = () => page.$$eval('[data-id^="kind-"]>[data-id^="go-"]', (rs) => rs.map((r) => r.getBoundingClientRect().height).filter((h) => h < 44));
@@ -202,12 +228,12 @@ test("Styles shows the worn look's code and copies it or its link; a link with ?
   const state = () => page.evaluate(() => [document.documentElement.dataset.look ?? null, "shared" in document.documentElement.dataset, localStorage.getItem("b:look"), location.search]);
   const toast = () => page.textContent(".tsts .tsx");
   strictEqual((await shown()).trim(), "101yx6");
-  deepStrictEqual(await page.$$eval('[data-id="four"] a', (as) => as.map((a) => a.getAttribute("href"))), ["styles.html?look=101yx6", "styles.html?look=11hioq~BQAA.paper", "styles.html?look=10lspy~BAMvLyAAEAFbAV0.console", "styles.html?look=108bd0.playful", "styles.html?look=1dcscw0~DAAADwAAEgAAHgAA.clean"]);
-  await page.click('[data-id="look-console"]');
-  strictEqual(await shown(), "10lspy~BAMvLyAAEAFbAV0.console");
+  deepStrictEqual(await page.$$eval('[data-id="four"] a', (as) => as.map((a) => a.getAttribute("href"))), ["styles.html?look=101yx6", "styles.html?look=11hioq~BQAA.paper", "styles.html?look=10lspy~BAMvLyAAEAJbIAIgXQ.terminal", "styles.html?look=108bd0.playful", "styles.html?look=1dcqgni~DAAADwAAEgAAHgAA.clean"]);
+  await page.click('[data-id="look-terminal"]');
+  strictEqual(await shown(), "10lspy~BAMvLyAAEAJbIAIgXQ.terminal");
   await page.click('[data-id="copy-code"]');
   await page.click('[data-id="copy-link"]');
-  deepStrictEqual(await page.evaluate(() => window.copied), ["10lspy~BAMvLyAAEAFbAV0.console", `${BASE}styles.html?look=10lspy~BAMvLyAAEAFbAV0.console`]);
+  deepStrictEqual(await page.evaluate(() => window.copied), ["10lspy~BAMvLyAAEAJbIAIgXQ.terminal", `${BASE}styles.html?look=10lspy~BAMvLyAAEAJbIAIgXQ.terminal`]);
   await page.goto(`${BASE}styles.html?look=108bd0.paper`);
   deepStrictEqual(await state(), ["paper", true, "108bd0.paper", ""]);
   deepStrictEqual([await bg(page), await shown(), await toast()], ["#f4ecdc", "108bd0.paper", "Wearing a shared look"]);
@@ -374,7 +400,7 @@ test("playground: look, dark and width switch the preview only; share packs the 
   await page.waitForSelector(".pg-status:not(.bad)");
   const frameBg = () => inFrame(page, () => getComputedStyle(document.documentElement).getPropertyValue("--bg").trim());
   strictEqual(await frameBg(), "#f6f6f6");
-  await page.click('.pg-seg button[value="console"]');
+  await page.click('.pg-seg button[value="terminal"]');
   await page.click('.pg-seg button[value="dark"]');
   await page.click('.pg-seg button[value="1440"]');
   strictEqual(await frameBg(), "#0d0d0c");

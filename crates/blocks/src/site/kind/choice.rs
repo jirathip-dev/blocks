@@ -3,12 +3,9 @@ use serde_json::Value;
 use crate::site::write::{fields, get, link, list, one, shown, ticked, Go, Pic, W};
 
 pub(super) fn draw(w: &mut W<'_>, b: &Value) {
-    let rec = b.get("recommended");
-    let sel = b.get("selected").map(|s| s.as_array().map_or(s, |a| a.first().unwrap_or(&Value::Null)));
-    let sel = sel.filter(|s| !s.is_null());
-    let mut opts: Vec<&Value> = list(b, "options").iter().filter(|o| o.is_object()).collect();
+    let opts: Vec<&Value> = list(b, "options").iter().filter(|o| o.is_object()).collect();
     let tiled = opts.iter().any(|o| o.get("src").is_some_and(|s| !s.is_null()));
-    if !tiled && b.get("name").is_some_and(Value::is_string) {
+    if !tiled && b.get("name").is_some_and(Value::is_string) && b.get("settled").is_none() {
         return super::chips::draw(w, b);
     }
     let key = b.get("name").and_then(Value::as_str).unwrap_or("choice");
@@ -18,6 +15,17 @@ pub(super) fn draw(w: &mut W<'_>, b: &Value) {
         "choice as-surface"
     };
     w.open_block("div", cls, b, &[]);
+    if super::settle::open(w, b) {
+        options(w, b, opts, key, tiled);
+    }
+    super::settle::close(w, b);
+    w.close("div");
+}
+
+fn options(w: &mut W<'_>, b: &Value, mut opts: Vec<&Value>, key: &str, tiled: bool) {
+    let rec = b.get("recommended");
+    let sel = b.get("selected").map(|s| s.as_array().map_or(s, |a| a.first().unwrap_or(&Value::Null)));
+    let sel = sel.filter(|s| !s.is_null());
     opts.sort_by_key(|o| o.get("value") != rec || rec.is_none());
     let action = shown(b.get("action"));
     for o in opts {
@@ -49,7 +57,6 @@ pub(super) fn draw(w: &mut W<'_>, b: &Value) {
         ticked(w, "p", "m", Some(&Value::Object(t)));
     }
     other(w, b, &action);
-    w.close("div");
 }
 
 fn other(w: &mut W<'_>, b: &Value, action: &str) {

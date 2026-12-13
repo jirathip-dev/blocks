@@ -6,9 +6,13 @@ extension Look {
 }
 
 extension View {
-    internal func chip(_ look: Look) -> some View {
+    internal func chip(_ look: Look, floating: Bool = false) -> some View {
         finished(.ground(.tint, radius: look.pillCorner)) {
-            if look.style.fills == .outline { $0 } else { $0.surface(look, radius: FinishPart.pill, interactive: true) }
+            if look.style.fills == .outline {
+                $0
+            } else {
+                $0.surface(look, radius: FinishPart.pill, interactive: true, floating: floating)
+            }
         }
     }
 

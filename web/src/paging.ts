@@ -7,7 +7,7 @@ const MOST = 4;
 
 const calm = (e: Element) => matchMedia("(prefers-reduced-motion: reduce)").matches || getComputedStyle(e).getPropertyValue("--motion").trim() === "0";
 
-const scroller = (e: Element): Element => {
+export const scroller = (e: Element): Element => {
   for (let p = e.parentElement; p; p = p.parentElement) if (/auto|scroll/.test(getComputedStyle(p).overflowY) && p.scrollHeight > p.clientHeight) return p;
   return document.scrollingElement ?? document.documentElement;
 };

@@ -5,8 +5,8 @@ use serde_json::Value;
 use super::Files;
 use crate::kind::Word;
 use crate::{
-    site, tree, Block, Built, Field, Form, Import, Lang, Locale, PickerField, PickerLook, Screen, Submit, ToggleField,
-    ToggleLook,
+    site, tree, Block, Built, DateField, Field, Form, Import, Lang, Locale, PickerField, PickerLook, Screen, Submit,
+    TextField, ToggleField, ToggleLook,
 };
 
 const STATES: [(&str, &str); 4] = [
@@ -31,11 +31,30 @@ pub(super) fn files(root: &Path) -> std::io::Result<Files> {
     let swift: Vec<&str> = swift.iter().map(String::as_str).collect();
     let check = ToggleField::sample().look(ToggleLook::Check);
     let segmented = PickerField::sample().look(PickerLook::Segmented);
-    for f in Field::samples().into_iter().chain([check.into(), segmented.into()]) {
+    let lines = TextField::sample_lines();
+    let range = DateField::sample_range();
+    let multi = PickerField::sample_multi();
+    let currency = TextField::sample_currency();
+    let locked = TextField::sample_locked();
+    for f in Field::samples().into_iter().chain([
+        check.into(),
+        segmented.into(),
+        lines.into(),
+        range.into(),
+        multi.into(),
+        currency.into(),
+        locked.into(),
+    ]) {
         let filled = serde_json::to_value(&f)?;
         let text = |k| filled.get(k).and_then(Value::as_str);
         let kind = text("type").unwrap_or_default();
-        let kind = text("as").map_or_else(|| kind.to_string(), |a| format!("{kind}-{a}"));
+        let look = text("as")
+            .or(filled.get("lines").map(|_| "lines"))
+            .or(filled.get("range").map(|_| "range"))
+            .or(filled.get("multi").map(|_| "multi"))
+            .or(filled.get("currency").map(|_| "currency"))
+            .or(filled.get("enabled").map(|_| "locked"));
+        let kind = look.map_or_else(|| kind.to_string(), |a| format!("{kind}-{a}"));
         let screen = Built::of(&screen(&kind, &filled)?);
         let start = crate::behave::start(&screen);
         let tree = tree::expect_fields(&screen, Block::KINDS, &types, &start);
@@ -59,11 +78,18 @@ fn screen(kind: &str, filled: &Value) -> std::io::Result<Screen> {
     let name = filled.get("name").and_then(Value::as_str).unwrap_or_default();
     let mut empty = filled.clone();
     if let Some(o) = empty.as_object_mut() {
-        let need: &[&str] = if kind == "slider" { &["min", "max"] } else { &[] };
-        o.retain(|k, _| ["type", "name", "label", "options", "as"].contains(&k.as_str()) || need.contains(&k.as_str()));
+        let need: &[&str] = match kind {
+            "slider" => &["min", "max"],
+            "text-lines" => &["lines", "max"],
+            _ => &[],
+        };
+        o.retain(|k, _| {
+            ["type", "name", "label", "options", "as", "multi", "create", "currency"].contains(&k.as_str())
+                || need.contains(&k.as_str())
+        });
         o.insert("name".into(), format!("{name}-empty").into());
     }
-    let mut fields = vec![empty, filled.clone()];
+    let mut fields = vec![empty.clone(), filled.clone()];
     for (key, text) in STATES {
         let mut f = filled.clone();
         if let Some(o) = f.as_object_mut() {
@@ -72,13 +98,22 @@ fn screen(kind: &str, filled: &Value) -> std::io::Result<Screen> {
         }
         fields.push(f);
     }
+    if kind == "signature" {
+        let mut drawn = empty.clone();
+        if let Some(o) = drawn.as_object_mut() {
+            o.insert("name".into(), format!("{name}-drawn").into());
+            o.insert("typed".into(), false.into());
+        }
+        fields.push(drawn);
+    }
     let fields: Vec<Field> = serde_json::from_value(Value::Array(fields))?;
     let send = Submit {
         label: "send".into(),
         action: "send".into(),
         ..Submit::default()
     };
-    let form = Form::new(fields).id(kind).submit(send);
+    let form = Form::new(fields).id(kind);
+    let form = if kind == "signature" { form } else { form.submit(send) };
     let locale = Locale {
         lang: Some(Lang::En),
         ..Locale::default()

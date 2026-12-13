@@ -1,0 +1,9 @@
+{
+  "kind": "choice",
+  "id": "picked",
+  "variant": null,
+  "drawn": "native",
+  "role": "group",
+  "name": "Which issue next?",
+  "children": []
+}

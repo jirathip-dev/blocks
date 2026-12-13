@@ -1,6 +1,7 @@
 {
   "type": "row",
   "id": "build",
+  "key": "#686",
   "title": "Build",
   "subtitle": "green",
   "badge": {

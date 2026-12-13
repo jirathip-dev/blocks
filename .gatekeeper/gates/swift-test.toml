@@ -1,8 +1,8 @@
 about = "the Swift package's tests, warnings as errors: op apply, the generated types, a render test per core kind"
 fix = "fix the code or the fixture the failing test names; rerun just gen when a generated file is behind"
-budget_secs = 600
+budget_secs = 300
 leg = "apple"
-paths = ["Package.swift", "swift/**", "schema/sample.json", "fixtures/**", ".gatekeeper/gates/swift-test.toml"]
+paths = ["Package.swift", "swift/**", "schema/sample.json", "fixtures/blocks/**", "fixtures/protocol/**", "fixtures/behave/**", "fixtures/trees/swift/**", ".gatekeeper/gates/swift-test.toml"]
 run = """
 if [ "${GATEKEEPER_HOST:-}" != ci ]; then echo "swift-test: CI's apple leg runs it"; exit 0; fi
 BLOCKS_STRICT=1 swift test

@@ -33,3 +33,16 @@ test("a toast's undo is a button in the toast: a tap sends the undo's action and
   strictEqual(e.parentElement, null, "a sent undo closes the toast");
   strictEqual(all(render({ type: "toast", title: "x", undo: { action: "u", label: "Restore" } }, ctx())).find((x) => x.tagName === "BUTTON").textContent, "Restore");
 });
+
+test("a toast's haptic plays once when it is first drawn, not on each redraw", () => {
+  const buzz = [];
+  Object.defineProperty(globalThis.navigator, "vibrate", { value: (p) => (buzz.push(p), true), configurable: true });
+  try {
+    const c = ctx();
+    render(fixture("toast"), c);
+    render(fixture("toast"), c);
+    deepStrictEqual(buzz, [[10, 60, 10]]);
+  } finally {
+    delete globalThis.navigator.vibrate;
+  }
+});

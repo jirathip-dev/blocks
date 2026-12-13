@@ -1,0 +1,31 @@
+{
+  "type": "modal",
+  "id": "calc",
+  "title": "Loan",
+  "variant": "tool",
+  "blocks": [
+    {
+      "type": "text",
+      "id": "calc-inputs",
+      "markdown": "Amount, rate, years"
+    },
+    {
+      "type": "section",
+      "id": "calc-results",
+      "header": "Results",
+      "blocks": [
+        {
+          "type": "text",
+          "id": "calc-total",
+          "markdown": "Total 1,200"
+        }
+      ],
+      "side": true
+    }
+  ],
+  "size": {
+    "w": 600,
+    "tall": true,
+    "at": "end"
+  }
+}

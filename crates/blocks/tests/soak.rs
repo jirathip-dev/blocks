@@ -1,6 +1,6 @@
 mod support;
 
-use blocks::{Frame, Hello, Mirror, Put, Shelf, Synced, Took};
+use blocks::{Frame, Hello, Mirror, Put, Shelf, Synced, Took, SCHEMA_VERSION};
 use support::{mutate, screen, Rng};
 
 fn rss_kb() -> u64 {
@@ -20,7 +20,7 @@ fn a_streams_memory_stays_flat() {
     let mut shelf = Shelf::default();
     shelf.put(&0u8, "/s", &truth).unwrap();
     let hello = Hello {
-        v: 1,
+        v: SCHEMA_VERSION,
         sid: "sid".into(),
         epoch: "e".into(),
         keys: 16,

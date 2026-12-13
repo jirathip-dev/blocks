@@ -1,0 +1,10 @@
+{
+  "blocks": [],
+  "id": "inbox",
+  "search": {
+    "action": "find",
+    "placeholder": "Search chats and messages"
+  },
+  "title": "Chats",
+  "type": "screen"
+}

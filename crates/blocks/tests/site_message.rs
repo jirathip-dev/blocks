@@ -29,3 +29,155 @@ fn a_message_draws_its_time_in_the_head_omits_it_unset_and_a_repeat_speaker_hide
         "{html}"
     );
 }
+
+#[test]
+fn a_working_message_draws_its_phrase_still_in_a_polite_status_read_with_its_speaker() {
+    let b: serde_json::Value =
+        serde_json::from_str(include_str!("../../../fixtures/blocks/message-activity.json")).unwrap();
+    let html = site::fragment(&Built::new(b), "/act");
+    let row = r#"<p class="mact" role="status" aria-live="polite" aria-atomic="true"><span class="b-sr">Scout: Reading both files</span><span class="maw"><span class="map" title="Reading both files" aria-hidden="true">Reading both files</span></span></p></div></article>"#;
+    assert!(html.contains(row), "{html}");
+}
+
+fn html(b: serde_json::Value) -> String {
+    site::fragment(&Built::new(b), "/act")
+}
+
+#[test]
+fn reactions_are_plain_text_chips_with_counts_and_mine_and_the_menu_is_a_popover_of_post_buttons() {
+    let b = serde_json::json!({"type": "message", "id": "m", "role": "agent", "name": "Mira", "react": "react",
+        "reactions": [
+            {"emoji": "👍", "count": 3, "mine": true},
+            {"emoji": "🎉", "count": 1234},
+            {"emoji": "👀", "count": 12500},
+            {"emoji": "🙈", "count": 0}
+        ],
+        "menu": [{"label": "Reply", "action": "reply"}, {"label": "Forget", "action": "forget", "tone": "bad"}]});
+    let out = html(b);
+    let chips = out.split(r#"<div class="rxr""#).nth(1).unwrap_or_default();
+    let chips = chips.split("</div>").next().unwrap_or_default();
+    assert!(
+        !chips.contains("<button") && !chips.contains("<form") && !chips.contains("🙈"),
+        "{out}"
+    );
+    let mine = r#"<span class="rxc mine" role="listitem"><span class="rxpill"><span class="rxm" aria-hidden="true">✓</span><span class="rxe">👍</span><span class="rxn">3</span><span class="b-sr">, you reacted</span></span></span>"#;
+    assert!(chips.contains(mine), "{out}");
+    assert!(
+        chips.contains(r#"<span class="rxn">1.2k</span>"#) && chips.contains(r#"<span class="rxn">12k</span>"#),
+        "{out}"
+    );
+    let menu = r#"<button class="mmo mnb" type="button" popovertarget="m-m-m-menu" aria-haspopup="menu" data-menu="menu" aria-label="More: Mira"><span class="as-button-label">⋯</span></button><span class="mnu as-surface" id="m-m-m-menu" popover="" role="menu" aria-label="More: Mira"><button class="mni" role="menuitem" type="submit" form="b-f1" data-action="reply"><span class="as-button-label">Reply</span></button><span class="mnr" role="separator"></span><button class="mni bad" role="menuitem" type="submit" form="b-f2" data-action="forget">"#;
+    assert!(out.contains(menu), "{out}");
+    assert!(
+        out.contains(
+            r#"<input type="hidden" name="_block" value="m"><input type="hidden" name="_action" value="forget">"#
+        ),
+        "{out}"
+    );
+}
+
+#[test]
+fn a_system_message_is_a_labelled_divider_plain_or_with_a_tap_and_menu() {
+    let plain = html(serde_json::json!({"type": "message", "id": "d", "role": "system", "name": "Yesterday"}));
+    assert!(plain.starts_with(r#"<article class="msg dv b b-message""#), "{plain}");
+    assert!(plain.ends_with(r#"aria-label="Yesterday"><span class="dvl" aria-hidden="true"></span><span class="dvt">Yesterday</span><span class="dvl" aria-hidden="true"></span></article>"#), "{plain}");
+    let url = html(
+        serde_json::json!({"type": "message", "id": "d", "role": "system", "name": "Summary",
+        "tap": {"url": "https://example.com/s"}}),
+    );
+    assert!(
+        url.contains(r#"<a class="btn dvt tap" aria-label="Summary" href="https://example.com/s""#),
+        "{url}"
+    );
+    let full = html(
+        serde_json::json!({"type": "message", "id": "d", "role": "system", "name": "Fresh start",
+        "tap": {"action": "open-summary"},
+        "menu": [{"label": "Open summary", "action": "summary"}]}),
+    );
+    assert!(full.contains(r#"<button class="dvt tap" aria-label="Fresh start" type="submit" form="b-f1" data-action="open-summary"><span class="as-button-label">Fresh start ›</span></button>"#), "{full}");
+    assert!(full.contains(r#"<button class="dvm mnb" type="button" popovertarget="m-d-d-menu" aria-haspopup="menu" data-menu="menu" aria-label="More: Fresh start"><span class="as-button-label">⋯</span></button>"#), "{full}");
+    assert!(full.contains(r#"role="menu" aria-label="More: Fresh start"><button class="mni" role="menuitem" type="submit" form="b-f2" data-action="summary">"#), "{full}");
+    assert!(!full.contains(r#"class="mh""#), "{full}");
+}
+
+#[test]
+fn the_group_look_colours_the_sender_shows_one_face_per_run_and_greys_mine_without_a_head() {
+    let said = |id: &str, role: &str, name: &str| serde_json::json!({"type": "message", "id": id, "role": role, "name": name, "look": "group", "time": "09:12"});
+    let mut first = said("a", "agent", "Mira");
+    first["color"] = 7.into();
+    let mut second = said("b", "agent", "Mira");
+    second["color"] = 7.into();
+    let b = serde_json::json!({"type": "section", "id": "s", "blocks": [
+        first, second, said("c", "agent", "Scout"), said("d", "owner", "Me")
+    ]});
+    let out = html(b);
+    let at = |id: &str| {
+        out.split(&format!(r#"data-id="{id}""#))
+            .next()
+            .unwrap_or_default()
+            .rsplit("<article")
+            .next()
+            .unwrap_or_default()
+            .to_owned()
+    };
+    assert_eq!(
+        at("a"),
+        r#" class="msg grp b b-message" data-block="message" "#,
+        "{out}"
+    );
+    assert_eq!(
+        at("b"),
+        r#" class="msg cont grp run-end b b-message" data-block="message" "#,
+        "{out}"
+    );
+    let a = out.split(r#"data-id="a""#).nth(1).unwrap_or_default();
+    assert!(a.starts_with(r#" data-variant="agent" style="--who:var(--cat-7)" role="article" aria-label="Mira"><span class="gav" aria-hidden="true">M</span><div class="mh"><span class="mn b-message__name">Mira</span><time class="mt">09:12</time></div>"#), "{out}");
+    let scout = format!("--who:var(--cat-{})", blocks::slot("Scout"));
+    assert!(
+        out.split(r#"data-id="c""#).nth(1).unwrap_or_default().contains(&scout),
+        "{out}"
+    );
+    let me = out.split(r#"data-id="d""#).nth(1).unwrap_or_default();
+    assert!(
+        me.starts_with(r#" data-variant="owner" role="article" aria-label="Me"><div class="mb">"#),
+        "{out}"
+    );
+}
+
+#[test]
+fn a_shimmer_line_is_drawn_still_with_no_head_and_its_phrase_in_a_polite_status() {
+    let out = html(
+        serde_json::json!({"type": "message", "id": "w", "role": "system", "name": "Mira and Scout", "look": "group",
+        "activity": {"phrase": "Mira and Scout are working…", "shimmer": true}}),
+    );
+    assert!(
+        out.starts_with(r#"<article class="msg grp run-end shimmer b b-message""#),
+        "{out}"
+    );
+    assert!(!out.contains(r#"class="mh""#) && !out.contains("dvl"), "{out}");
+    assert!(
+        out.contains(r#"<p class="mact" role="status" aria-live="polite" aria-atomic="true">"#),
+        "{out}"
+    );
+}
+
+#[test]
+fn a_screen_at_a_message_lights_only_that_message_and_an_unknown_or_unset_at_lights_none() {
+    let said = |id: &str, name: &str| serde_json::json!({"type": "message", "id": id, "role": "agent", "name": name, "blocks": []});
+    let screen = |at: Option<&str>| {
+        let mut s = serde_json::json!({"type": "screen", "id": "chat", "blocks": [said("m1", "Pip"), said("m2", "Pip"), said("m3", "You")]});
+        if let Some(at) = at {
+            s["at"] = at.into();
+        }
+        site::fragment(&Built::new(s), "/act")
+    };
+    let lit = |html: &str| html.matches(" lit ").count();
+    let html = screen(Some("m2"));
+    assert_eq!(lit(&html), 1, "{html}");
+    assert!(
+        html.contains(r#"<article class="msg cont lit b b-message" data-block="message" data-id="m2""#),
+        "{html}"
+    );
+    assert_eq!(lit(&screen(Some("nope"))), 0);
+    assert_eq!(lit(&screen(None)), 0);
+}

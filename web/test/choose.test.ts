@@ -24,12 +24,13 @@ test("choose picks the owner's scheme when it is on offer, else the device's def
 });
 
 test("css writes the crate's theme::css text for the default pair and each scheme in fixtures/schemes", () => {
-  const want = { "default.css": css(defaultPair), "default-serif.css": css(defaultPair, { type: "serif" }) };
+  const glass = { surface: "glass" };
+  const want = { "default.css": css(defaultPair, glass), "default-serif.css": css(defaultPair, { ...glass, type: "serif" }) };
   for (const n of ["filled", "ledger", "modern", "plain-page", "still", "terminal"]) want[`default-${n}.css`] = css(defaultPair, JSON.parse(read(`styles/${n}.json`)));
   for (const f of readdirSync(new URL("../../fixtures/schemes", import.meta.url)).filter((f) => f.endsWith(".json"))) {
     const s = JSON.parse(read(`schemes/${f}`));
     if (Object.keys(s.tokens).length !== Object.keys(defaultPair.light.tokens).length) continue;
-    want[f.replace(".json", ".css")] = css({ ...defaultPair, [s["color-scheme"]]: s });
+    want[f.replace(".json", ".css")] = css({ ...defaultPair, [s["color-scheme"]]: s }, glass);
   }
   strictEqual(Object.keys(want).sort().join(), readdirSync(new URL("../../fixtures/css", import.meta.url)).sort().join());
   for (const [f, text] of Object.entries(want)) strictEqual(`${text}\n`, read(`css/${f}`), f);

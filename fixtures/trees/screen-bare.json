@@ -1,0 +1,47 @@
+{
+  "kind": "screen",
+  "id": "bare",
+  "variant": null,
+  "drawn": "native",
+  "role": "group",
+  "name": "Home",
+  "children": [
+    {
+      "kind": "list",
+      "id": "chats",
+      "variant": null,
+      "drawn": "native",
+      "role": "group",
+      "name": "chats",
+      "children": [
+        {
+          "kind": "row",
+          "id": "chat-1",
+          "variant": null,
+          "drawn": "native",
+          "role": "group",
+          "name": "Pip · the build is green",
+          "children": []
+        },
+        {
+          "kind": "row",
+          "id": "chat-2",
+          "variant": null,
+          "drawn": "native",
+          "role": "group",
+          "name": "Ada · two new replies",
+          "children": []
+        },
+        {
+          "kind": "row",
+          "id": "chat-3",
+          "variant": null,
+          "drawn": "native",
+          "role": "group",
+          "name": "Kit · lunch?",
+          "children": []
+        }
+      ]
+    }
+  ]
+}

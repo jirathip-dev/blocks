@@ -19,6 +19,7 @@ public struct BlocksView: View {
     private let beside: Block?
     private let edits: BlockState
     @State private var own: BlockState = [:]
+    @State private var set: Set<String> = []
     @Environment(\.opened) private var opened
     @Environment(\.open) private var openAbove
     @Environment(\.openThread) private var threadAbove
@@ -41,10 +42,17 @@ public struct BlocksView: View {
         .environment(\.act, act).environment(\.acted, acted).environment(\.open, open ?? openAbove).environment(\.refresh, refresh)
         .environment(\.openBeside, openBeside).environment(\.pending, pending)
         .environment(\.openThread, openThread ?? threadAbove).environment(\.focus, focus).environment(\.picked, picked)
-        .environment(\.card, CardContext(poster: source)).environment(\.screenId, block.id)
-        .environment(\.behaved, Behaved(view: Behaviour(json, state: state), state: state, edited: Set(edited.keys), seek: seeks(json, state: state)))
-        .environment(\.edit) { own.merge($0) { $1 } }
-        .environment(\.folds, Folds(open: opened.symmetricDifference(flipped)) { flipped.formSymmetricDifference([$0]) })
+        .environment(\.card, CardContext(poster: source)).environment(\.screenId, block.id).environment(\.pictures, Pictures.of(json)).environment(\.today, json["locale"]?.string("today"))
+        .environment(\.behaved, Behaved(view: Behaviour(json, state: state), state: state, edited: Set(edited.keys), set: set.union(edits.keys), seek: seeks(json, state: state)))
+        .environment(\.edit) {
+            own.merge($0) { $1 }
+            set.subtract($0.keys)
+        }
+        .environment(\.setState) {
+            own.merge($0) { $1 }
+            set.formUnion($0.keys)
+        }
+        .environment(\.folds, Folds(open: opened.symmetricDifference(flipped)) { flipped.formSymmetricDifference([$0]) }).modifier(WithForms())
     }
 
     public init(
@@ -111,14 +119,6 @@ extension View {
     package func opened(_ ids: Set<String>) -> some View { environment(\.opened, ids) }
 }
 
-/// The local state a screen is drawn in and what it makes of the screen.
-internal struct Behaved {
-    internal var view = Behaviour()
-    internal var state: BlockState = [:]
-    internal var edited: Set<String> = []
-    internal var seek: [String: Seek] = [:]
-}
-
 private struct EditKey: EnvironmentKey {
     fileprivate static var defaultValue: @MainActor (BlockState) -> Void { { _ in } }
 }
@@ -129,6 +129,7 @@ private struct OpenBesideKey: EnvironmentKey {
 
 extension EnvironmentValues {
     @Entry internal var focus: String?
+    @Entry internal var today: String?
     @Entry internal var picked: String?
     /// The card context the blocks below are drawn in.
     @Entry public var card = CardContext()

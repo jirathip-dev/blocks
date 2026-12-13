@@ -65,6 +65,7 @@ pub(crate) fn sends(t: Option<&Value>) -> Option<&str> {
 pub(crate) enum Pic {
     Empty,
     Src(String),
+    Icon(String, bool),
 }
 
 pub(crate) enum Go {
@@ -84,8 +85,11 @@ pub(crate) struct W<'a> {
     pub(super) forms: String,
     pub(crate) multipart: bool,
     pub(crate) listed: bool,
+    pub(crate) tile: Option<String>,
     pub(crate) label: &'static str,
     pub(crate) pic: Option<Pic>,
+    pub(crate) viewed: Vec<Value>,
+    pub(crate) at: Option<String>,
     n: u32,
     screen: String,
     action: &'a str,
@@ -105,8 +109,11 @@ impl<'a> W<'a> {
             forms: String::new(),
             multipart: false,
             listed: false,
+            tile: None,
             label: "",
             pic: None,
+            viewed: Vec::new(),
+            at: get(root, "at").map(str::to_owned),
             n: 0,
             screen,
             action,
@@ -213,37 +220,20 @@ impl<'a> W<'a> {
         id
     }
 
+    pub(crate) fn part(&mut self) -> &'static str {
+        match std::mem::take(&mut self.label) {
+            "" => "as-button-label",
+            p => p,
+        }
+    }
+
     pub(crate) fn btn(&mut self, label: &str, cls: &str, go: &Go, attrs: &[(&str, &str)], hook: Option<&Value>) {
         let mut all: Vec<(&str, &str)> = attrs.to_vec();
-        let a = match go {
-            Go::Url(u) => {
-                all.extend([("href", u.as_str()), ("target", "_blank"), ("rel", "noopener")]);
-                true
-            }
-            Go::Open(u) => {
-                all.push(("href", u.as_str()));
-                true
-            }
-            Go::Post(f, x) => {
-                all.extend([("type", "submit"), ("form", f.as_str())]);
-                if !x.is_empty() {
-                    all.push(("data-action", x.as_str()));
-                }
-                false
-            }
-            Go::Sheet(s) => {
-                all.extend([("type", "button"), ("data-sheet", s.as_str())]);
-                false
-            }
-            Go::Copy(s) => {
-                all.extend([("type", "button"), ("data-copy", s.as_str())]);
-                false
-            }
-            Go::Stay => {
-                all.push(("type", "button"));
-                false
-            }
-        };
+        let a = go_attrs(go, &mut all);
+        let hint = hook.and_then(|b| get(b, "hint"));
+        if let Some(t) = hint {
+            all.push(("aria-description", t));
+        }
         let (tag, cls) = if a {
             ("a", format!("btn {cls}").trim_end().to_string())
         } else {
@@ -253,20 +243,35 @@ impl<'a> W<'a> {
             Some(b) => self.open_block(tag, &cls, b, &all),
             None => self.open(tag, &cls, &all),
         }
-        match self.pic.take() {
-            Some(Pic::Src(src)) => self.open(
-                "img",
-                "pic",
-                &[("src", &src), ("alt", ""), ("aria-hidden", "true"), ("loading", "lazy")],
-            ),
+        let icon = match self.pic.take() {
+            Some(Pic::Src(src)) => {
+                self.open(
+                    "img",
+                    "pic",
+                    &[("src", &src), ("alt", ""), ("aria-hidden", "true"), ("loading", "lazy")],
+                );
+                false
+            }
             Some(Pic::Empty) => {
                 self.open("span", "pic", &[("aria-hidden", "true")]);
                 self.close("span");
+                false
             }
-            None => {}
+            Some(Pic::Icon(svg, alone)) => {
+                self.raw(&svg);
+                alone
+            }
+            None => false,
+        };
+        let part = self.part();
+        if !icon {
+            self.el("span", part, label);
         }
-        let part = std::mem::take(&mut self.label);
-        self.el("span", part, label);
+        if let Some(t) = hint {
+            self.open("small", "b-hint", &[("aria-hidden", "true")]);
+            self.text(t);
+            self.close("small");
+        }
         self.close(tag);
     }
 
@@ -378,18 +383,112 @@ fn tick_text(w: &mut W<'_>, v: Option<&Value>) {
 
 pub(crate) fn badge(w: &mut W<'_>, cls: &str, v: Option<&Value>) {
     if let Some(b) = v.filter(|v| !v.is_null()) {
-        let text = if b.is_object() { b.get("text") } else { Some(b) };
-        let tone = toned(Some(b)).1;
         w.raw(" ");
-        w.open("span", &format!("tag {cls} {tone}"), &[]);
-        if let Some(g) = tone_glyph(&tone) {
-            w.open("i", "tgg", &[("aria-hidden", "true")]);
-            w.text(g);
-            w.close("i");
-        }
-        tick_text(w, text);
+        badge_inline(w, cls, b, &[]);
+    }
+}
+
+pub(crate) fn chips(w: &mut W<'_>, tag: &str, wrap: &str, cls: &str, items: &[Value], block: Option<&Value>) {
+    let items: Vec<&Value> = items.iter().filter(|v| v.is_object()).collect();
+    if items.is_empty() {
+        return;
+    }
+    w.open(tag, wrap, &[]);
+    for c in items {
+        chip(w, cls, c, block);
+    }
+    w.close(tag);
+}
+
+fn chip(w: &mut W<'_>, cls: &str, c: &Value, block: Option<&Value>) {
+    let fill = crate::Chip::deserialize(c).ok().and_then(|c| c.fill());
+    let hue = fill.map(|([r, g, b], _)| format!("--hue:#{r:02x}{g:02x}{b:02x}"));
+    let cls = match fill {
+        Some((_, true)) => format!("{cls} hue dk"),
+        Some(_) => format!("{cls} hue"),
+        None => cls.to_owned(),
+    };
+    let mut at: Vec<(&str, &str)> = hue.iter().map(|h| ("style", h.as_str())).collect();
+    let Some(t) = c.get("tap").filter(|t| t.is_object()) else {
+        badge_inline(w, &cls, c, &at);
+        return;
+    };
+    let go = w.tap(Some(t), block);
+    let tag = if go_attrs(&go, &mut at) { "a" } else { "button" };
+    let tone = toned(Some(c)).1;
+    let mono = if c.get("mono") == Some(&Value::Bool(true)) {
+        "mono"
+    } else {
+        ""
+    };
+    let all = ["tag", cls.as_str(), tone.as_str(), mono, "tgp"]
+        .into_iter()
+        .filter(|s| !s.is_empty())
+        .collect::<Vec<_>>()
+        .join(" ");
+    w.open(tag, &all, &at);
+    marked(w, c, &tone);
+    w.close(tag);
+}
+
+pub(crate) fn badge_inline(w: &mut W<'_>, cls: &str, b: &Value, at: &[(&str, &str)]) {
+    let tone = toned(Some(b)).1;
+    let mono = if b.get("mono") == Some(&Value::Bool(true)) {
+        "mono"
+    } else {
+        ""
+    };
+    let pop = b.get("popover").filter(|p| p.is_object());
+    let all = ["tag", cls, tone.as_str(), mono, if pop.is_some() { "pvo" } else { "" }]
+        .into_iter()
+        .filter(|s| !s.is_empty())
+        .collect::<Vec<_>>()
+        .join(" ");
+    let Some(pop) = pop else {
+        w.open("span", &all, at);
+        marked(w, b, &tone);
+        w.close("span");
+        return;
+    };
+    w.n += 1;
+    let id = format!("b-pv{}", w.n);
+    let mut attrs = vec![
+        ("type", "button"),
+        ("popovertarget", id.as_str()),
+        ("aria-haspopup", "dialog"),
+        ("aria-expanded", "false"),
+    ];
+    attrs.extend_from_slice(at);
+    w.open("button", &all, &attrs);
+    marked(w, b, &tone);
+    w.close("button");
+    let title = get(pop, "title").filter(|t| !t.is_empty());
+    let name = title.map_or_else(|| shown(b.get("text")), str::to_owned);
+    w.open(
+        "span",
+        "pov as-surface",
+        &[("id", &id), ("popover", ""), ("role", "dialog"), ("aria-label", &name)],
+    );
+    if let Some(t) = title {
+        w.el("b", "pvt", t);
+    }
+    for i in pop.get("items").and_then(Value::as_array).into_iter().flatten() {
+        let tone = toned(Some(i)).1;
+        w.open("span", format!("pvi {tone}").trim(), &[]);
+        marked(w, i, &tone);
         w.close("span");
     }
+    w.close("span");
+}
+
+fn marked(w: &mut W<'_>, b: &Value, tone: &str) {
+    let text = if b.is_object() { b.get("text") } else { Some(b) };
+    if let Some(g) = get(b, "glyph").filter(|s| !s.is_empty()).or_else(|| tone_glyph(tone)) {
+        w.open("i", "tgg", &[("aria-hidden", "true")]);
+        w.text(g);
+        w.close("i");
+    }
+    tick_text(w, text);
 }
 
 pub(crate) fn tone_glyph(tone: &str) -> Option<&'static str> {
@@ -398,5 +497,37 @@ pub(crate) fn tone_glyph(tone: &str) -> Option<&'static str> {
         "warn" => Some("!"),
         "bad" => Some("×"),
         _ => None,
+    }
+}
+
+fn go_attrs<'g>(go: &'g Go, all: &mut Vec<(&str, &'g str)>) -> bool {
+    match go {
+        Go::Url(u) => {
+            all.extend([("href", u.as_str()), ("target", "_blank"), ("rel", "noopener")]);
+            true
+        }
+        Go::Open(u) => {
+            all.push(("href", u.as_str()));
+            true
+        }
+        Go::Post(f, x) => {
+            all.extend([("type", "submit"), ("form", f.as_str())]);
+            if !x.is_empty() {
+                all.push(("data-action", x.as_str()));
+            }
+            false
+        }
+        Go::Sheet(s) => {
+            all.extend([("type", "button"), ("data-sheet", s.as_str())]);
+            false
+        }
+        Go::Copy(s) => {
+            all.extend([("type", "button"), ("data-copy", s.as_str())]);
+            false
+        }
+        Go::Stay => {
+            all.push(("type", "button"));
+            false
+        }
     }
 }

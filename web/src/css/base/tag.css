@@ -1,5 +1,22 @@
 .tag{border:1px solid currentColor;border-radius:var(--radius);padding:0 var(--s1);font-size:var(--fs-meta);white-space:nowrap;color:var(--mute)}
-.tag.working,.tag.ok{color:var(--g)}.tag.needs,.tag.warn{color:var(--a)}.tag.fail,.tag.bad{color:var(--r)}.tag.done{color:var(--l)}
+.tag.working,.tag.ok{color:var(--g)}.tag.needs,.tag.warn{color:var(--a)}.tag.fail,.tag.bad{color:var(--r)}.tag.done{color:var(--l)}.tag.info{color:var(--c)}.tag.accent{color:var(--p)}
+.tag.hue{--ink:light-dark(var(--fg),var(--bg));background:var(--hue);border-color:var(--hue);color:var(--ink)}.tag.hue.dk{--ink:light-dark(var(--bg),var(--fg))}
+.tag.mono{font-family:var(--font-code,ui-monospace,SFMono-Regular,Menlo,monospace)}
 .thw{font-weight:700}
 .pw{color:var(--mute);font-size:var(--fs-meta);font-weight:400;white-space:nowrap}
 .tag>.tgg{font-style:normal;font-weight:700;margin-inline-end:var(--s1)}
+button.tag:is(.pvo,.tgp){height:auto;min-width:0;min-height:0;font-size:var(--fs-meta);line-height:inherit;text-transform:none;cursor:pointer}
+button.tag:is(.pvo,.tgp)::before{content:none}
+button.tag:is(.pvo,.tgp)::after{content:"";inset:calc(-1 * var(--s1));padding:0}
+button.tag:is(.pvo,.tgp):active{background:none;color:inherit}
+.pov{flex-direction:column;gap:var(--s1);box-sizing:border-box;min-inline-size:calc(var(--hit) * 3);max-inline-size:min(calc(var(--hit) * 7),calc(100% - 2 * var(--s4)));margin:auto;padding:var(--s2) var(--s3);color:var(--fg);font-size:var(--fs);white-space:normal}
+.pov:popover-open{display:flex}
+@supports (position-area:block-end){.pov{inset:auto;margin:0;position-area:block-end span-inline-end;position-try-fallbacks:flip-inline,flip-block,flip-block flip-inline}}
+.pvt{font-weight:700}
+.pvi{display:flex;align-items:baseline;gap:var(--s1);overflow-wrap:anywhere}
+.pvi>.tgg{font-style:normal;font-weight:700;color:var(--mute)}
+.pvi.ok>.tgg{color:var(--g)}.pvi.warn>.tgg{color:var(--a)}.pvi.bad>.tgg{color:var(--r)}.pvi.mute{color:var(--mute)}
+a.tag.tgp{position:relative;text-decoration:none}
+a.tag.tgp::after{content:"";position:absolute;inset:calc(-1 * var(--s1))}
+button.tag.hue:active{background:var(--hue);color:var(--ink)}
+@media (max-width:599px){:is(button,a).tag.tgp::after{inset:calc((100% - var(--hit)) / 2) min(calc(-1 * var(--s1)),calc((100% - var(--hit)) / 2))}}

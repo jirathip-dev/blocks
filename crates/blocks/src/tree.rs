@@ -8,7 +8,7 @@ use crate::built::{children, Built};
 use crate::expr::State;
 use crate::wire::{Action, Answer, Frame};
 
-pub(crate) const VARIANTS: [(&str, &str); 9] = [
+pub(crate) const VARIANTS: [(&str, &str); 10] = [
     ("modal", "variant"),
     ("sheet", "variant"),
     ("row", "style"),
@@ -18,11 +18,12 @@ pub(crate) const VARIANTS: [(&str, &str); 9] = [
     ("images", "size"),
     ("message", "role"),
     ("tool", "state"),
+    ("composer", "look"),
 ];
 
 const WORDS_DRAWN_AS: [(&str, &str); 3] = [("plot", "plot"), ("box", "boxplot"), ("heat", "heat")];
 
-pub(crate) const ROLES: [(&str, &str); 15] = [
+pub(crate) const ROLES: [(&str, &str); 17] = [
     ("modal", "dialog"),
     ("sheet", "dialog"),
     ("section", "region"),
@@ -38,6 +39,8 @@ pub(crate) const ROLES: [(&str, &str); 15] = [
     ("boxplot", "figure"),
     ("glance", "status"),
     ("terminal", "log"),
+    ("face", "img"),
+    ("keyrow", "toolbar"),
 ];
 pub(crate) const NAMES: [&str; 9] = [
     "label",
@@ -342,8 +345,21 @@ fn field(f: &Value, types: &[&str], hide: &BTreeSet<String>) -> FieldNode {
 
 pub(crate) struct Columns<'a> {
     pub(crate) rails: Vec<&'a Value>,
+    pub(crate) start: Vec<&'a Value>,
     pub(crate) main: Vec<&'a Value>,
     pub(crate) side: Vec<&'a Value>,
+}
+
+fn edge(b: &Value) -> Option<bool> {
+    if text_of(b, "type") != Some("section") {
+        return None;
+    }
+    match b.get("side")? {
+        Value::Bool(true) => Some(false),
+        Value::String(s) if s == "start" => Some(true),
+        Value::String(s) if s == "end" => Some(false),
+        _ => None,
+    }
 }
 
 pub(crate) fn columns(v: &Value) -> Option<Columns<'_>> {
@@ -351,11 +367,22 @@ pub(crate) fn columns(v: &Value) -> Option<Columns<'_>> {
         return None;
     }
     let all = v.get("blocks")?.as_array()?;
-    let aside = |b: &&Value| text_of(b, "type") == Some("section") && b.get("side") == Some(&Value::Bool(true));
-    let (side, rest): (Vec<&Value>, Vec<&Value>) = all.iter().partition(aside);
-    let (rails, main): (Vec<&Value>, Vec<&Value>) =
-        rest.into_iter().partition(|b| text_of(b, "type") == Some("sidebar"));
-    (!side.is_empty() && !main.is_empty()).then_some(Columns { rails, main, side })
+    let start = all.iter().filter(|b| edge(b) == Some(true)).collect::<Vec<_>>();
+    let side = all.iter().filter(|b| edge(b) == Some(false)).collect::<Vec<_>>();
+    let rest = all.iter().filter(|b| edge(b).is_none());
+    let rail = |b: &&Value| match text_of(b, "type") {
+        Some("sidebar") => true,
+        Some("nav") => text_of(b, "variant") != Some("bar"),
+        _ => false,
+    };
+    let (rails, main): (Vec<&Value>, Vec<&Value>) = rest.partition(rail);
+    let split = !start.is_empty() || !side.is_empty();
+    (split && !main.is_empty()).then_some(Columns {
+        rails,
+        start,
+        main,
+        side,
+    })
 }
 
 fn node(v: &Value, kinds: &[&str], types: Option<&[&str]>, hide: &BTreeSet<String>) -> Node {
@@ -375,19 +402,7 @@ fn node(v: &Value, kinds: &[&str], types: Option<&[&str]>, hide: &BTreeSet<Strin
         (false, true) => Drawn::Native,
         (false, false) => Drawn::Fallback,
     };
-    let under: Vec<&Value> = match (drawn, v.as_object()) {
-        (Drawn::Native, Some(_)) if shut(v) => vec![],
-        (Drawn::Native, Some(o)) => {
-            columns(v).map_or_else(|| children(o).collect(), |c| [c.rails, c.main, c.side].concat())
-        }
-        (Drawn::Fallback, _) => v
-            .get("blocks")
-            .and_then(Value::as_array)
-            .into_iter()
-            .flatten()
-            .collect(),
-        _ => vec![],
-    };
+    let (under, veiled) = beneath(v, drawn);
     let (role, name) = a11y(v);
     Node {
         role: role.into(),
@@ -402,8 +417,66 @@ fn node(v: &Value, kinds: &[&str], types: Option<&[&str]>, hide: &BTreeSet<Strin
             let all = v.get("fields").and_then(Value::as_array).into_iter().flatten();
             all.map(|f| field(f, t, hide)).collect()
         }),
-        children: under.into_iter().map(|c| node(c, kinds, types, hide)).collect(),
+        children: under
+            .into_iter()
+            .map(|c| {
+                let n = node(c, kinds, types, hide);
+                if veiled.iter().any(|x| std::ptr::eq(*x, c)) {
+                    veil(n)
+                } else {
+                    n
+                }
+            })
+            .collect(),
     }
+}
+
+fn beneath(v: &Value, drawn: Drawn) -> (Vec<&Value>, Vec<&Value>) {
+    let mut veiled: Vec<&Value> = vec![];
+    let under: Vec<&Value> = match (drawn, v.as_object()) {
+        (Drawn::Native, Some(_)) if shut(v) => vec![],
+        (Drawn::Native, Some(o)) => found(v).unwrap_or_else(|| {
+            columns(v).map_or_else(
+                || children(o).collect(),
+                |c| {
+                    if v.get("pill").is_some_and(|p| p.get("open") != Some(&Value::Bool(true))) {
+                        veiled.clone_from(&c.side);
+                    }
+                    [c.rails, c.start, c.main, c.side].concat()
+                },
+            )
+        }),
+        (Drawn::Fallback, _) => v
+            .get("blocks")
+            .and_then(Value::as_array)
+            .into_iter()
+            .flatten()
+            .collect(),
+        _ => vec![],
+    };
+    (under, veiled)
+}
+
+fn veil(n: Node) -> Node {
+    Node {
+        drawn: Drawn::Hidden,
+        fields: None,
+        children: vec![],
+        ..n
+    }
+}
+
+pub(crate) fn found(v: &Value) -> Option<Vec<&Value>> {
+    let search = v.get("search").filter(|_| text_of(v, "type") == Some("screen"))?;
+    text_of(search, "value").filter(|q| !q.is_empty())?;
+    Some(
+        search
+            .get("results")
+            .and_then(Value::as_array)
+            .into_iter()
+            .flatten()
+            .collect(),
+    )
 }
 
 fn shut(v: &Value) -> bool {

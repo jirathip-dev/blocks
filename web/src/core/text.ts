@@ -25,3 +25,33 @@ export function value(v: unknown): string {
   }
   return String(v ?? "");
 }
+
+/// A subtitle cut into runs at its hits: ranges in Unicode characters, sorted, merged when they overlap or touch, and widened to whole letters.
+export function hitRuns(text: string, hits: readonly (readonly number[])[]): { text: string; hit: boolean }[] {
+  const cps = Array.from(text);
+  const edges = [0];
+  for (const g of new Intl.Segmenter(undefined, { granularity: "grapheme" }).segment(text)) edges.push((edges[edges.length - 1] ?? 0) + Array.from(g.segment).length);
+  const down = (i: number) => [...edges].reverse().find((e) => e <= i) ?? 0;
+  const up = (i: number) => edges.find((e) => e >= i) ?? cps.length;
+  const spans = hits.map(([from = 0, to = 0]) => [down(Math.max(0, from)), up(Math.min(cps.length, to))] as const).filter(([a, b]) => a < b);
+  spans.sort((x, y) => x[0] - y[0]);
+  const out: { text: string; hit: boolean }[] = [];
+  let at = 0;
+  let open: [number, number] | null = null;
+  const flush = () => {
+    if (!open) return;
+    if (open[0] > at) out.push({ text: cps.slice(at, open[0]).join(""), hit: false });
+    out.push({ text: cps.slice(open[0], open[1]).join(""), hit: true });
+    at = open[1];
+  };
+  for (const [a, b] of spans) {
+    if (open && a <= open[1]) open[1] = Math.max(open[1], b);
+    else {
+      flush();
+      open = [a, b];
+    }
+  }
+  flush();
+  if (at < cps.length) out.push({ text: cps.slice(at).join(""), hit: false });
+  return out;
+}

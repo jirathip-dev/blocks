@@ -1,11 +1,16 @@
 use blocks::theme::{default, LabelCase, LabelRole, Mode, PerMode, Scheme, Style, Surface, Tokens};
 use blocks::Tone;
 use egui::emath::Numeric;
-use egui::epaint::text::{FontInsert, FontPriority, InsertFontFamily};
-use egui::{vec2, Color32, CornerRadius, CursorIcon, FontData, FontFamily, Frame, Stroke, TextStyle, Ui};
+use egui::epaint::text::{FontData, FontInsert, FontPriority, InsertFontFamily};
+use egui::{vec2, Color32, CornerRadius, CursorIcon, FontFamily, Frame, Margin, Shadow, Stroke, TextStyle, Ui};
 
 pub(crate) const TAP: f32 = 44.0;
 pub(crate) const FACE: f32 = 28.0;
+pub(crate) const FACE_ROW: f32 = 36.0;
+pub(crate) const FACE_TOP: f32 = 56.0;
+pub(crate) const TILE: f32 = 72.0;
+pub(crate) const TILE_TALL: f32 = 88.0;
+pub(crate) const RING: f32 = 2.0;
 pub(crate) const MARK: f32 = 3.0;
 const FS: f32 = 13.0;
 const FS_META: f32 = 11.0;
@@ -13,8 +18,9 @@ const S2: f32 = 8.0;
 pub(crate) const S4: f32 = 16.0;
 const RADIUS: f32 = 12.0;
 const TITLE: f32 = 1.7;
+const GLASS_FILL: u8 = 214;
 
-/// The look a stage draws with: the scheme pair, a mode or the OS's, the app's style, its faces first to last, and motion off when `still`.
+/// The look a stage draws with: the scheme pair, a mode or the OS's, the app's style, its faces first to last, motion off when `still`, and glass drawn opaque when `opaque`: the app passes its OS's reduce transparency, since egui reports none.
 #[derive(Clone, Debug)]
 pub struct Look {
     pub schemes: PerMode<Scheme>,
@@ -22,6 +28,7 @@ pub struct Look {
     pub style: Option<Style>,
     pub faces: Vec<FontData>,
     pub still: bool,
+    pub opaque: bool,
 }
 
 impl Default for Look {
@@ -32,6 +39,7 @@ impl Default for Look {
             style: None,
             faces: vec![],
             still: false,
+            opaque: false,
         }
     }
 }
@@ -45,18 +53,72 @@ fn color(hex: &str) -> Color32 {
     Color32::from_rgba_unmultiplied(byte(1), byte(3), byte(5), byte(7))
 }
 
+fn mix(a: Color32, b: Color32, t: f32) -> Color32 {
+    let blend = |x: u8, y: u8| -> u8 {
+        let v = (f32::from(x) * (1.0 - t) + f32::from(y) * t).round().clamp(0.0, 255.0);
+        f32_to_u8(v)
+    };
+    Color32::from_rgba_unmultiplied(blend(a.r(), b.r()), blend(a.g(), b.g()), blend(a.b(), b.b()), a.a())
+}
+
+fn f32_to_u8(v: f32) -> u8 {
+    let mut lo = 0u8;
+    let mut hi = 255u8;
+    while lo < hi {
+        let mid = lo + (hi - lo).div_ceil(2);
+        if f32::from(mid) <= v {
+            lo = mid;
+        } else {
+            hi = mid - 1;
+        }
+    }
+    lo
+}
+
 impl Look {
-    fn space(&self) -> f32 {
+    pub(crate) fn space(&self) -> f32 {
         self.style.as_ref().map_or(1.0, |s| f32::from_f64(f64::from(s.space)))
     }
 
-    fn radius(&self) -> CornerRadius {
+    pub(crate) fn radius(&self) -> CornerRadius {
         let scale = self.style.as_ref().map_or(0.0, |s| f32::from_f64(f64::from(s.radius)));
         CornerRadius::from(RADIUS * scale)
     }
 
     pub(crate) fn margin(&self) -> f32 {
-        S4 * self.space()
+        (S4 * self.space()).round()
+    }
+
+    pub(crate) fn hover(&self, ui: &Ui) -> Color32 {
+        mix(self.card(ui), self.fg(ui), 0.08)
+    }
+
+    pub(crate) fn well(&self, ui: &Ui) -> Color32 {
+        if self.mode.map_or(ui.visuals().dark_mode, |m| m == Mode::Dark) {
+            mix(self.bg(ui), Color32::BLACK, 0.3)
+        } else {
+            self.card(ui)
+        }
+    }
+
+    pub(crate) fn cat(&self, ui: &Ui, i: usize) -> Color32 {
+        let mode = self.mode.unwrap_or(if ui.visuals().dark_mode {
+            Mode::Dark
+        } else {
+            Mode::Light
+        });
+        let hues = blocks::theme::series(mode);
+        hues.get(i % hues.len()).map_or_else(|| self.lead(ui), |h| color(h))
+    }
+
+    pub(crate) fn accent_tint(&self, ui: &Ui) -> Color32 {
+        mix(self.card(ui), self.link(ui), 0.18)
+    }
+
+    /// Applies this look's palette, spacing, and widget visuals directly to an egui context.
+    pub fn apply(&self, ctx: &egui::Context) {
+        ctx.style_mut_of(egui::Theme::Dark, |s| self.apply_style(s, true));
+        ctx.style_mut_of(egui::Theme::Light, |s| self.apply_style(s, false));
     }
 
     pub(crate) fn dress(&self, ui: &mut Ui) {
@@ -71,28 +133,45 @@ impl Look {
                 ui.ctx().request_repaint();
             }
         }
-        let gap = S2 * self.space();
-        let (r, card, edge, link) = (self.radius(), self.card(ui), self.edge(ui), self.link(ui));
-        let s = ui.style_mut();
+        let dark = self.mode.map_or(ui.visuals().dark_mode, |m| m == Mode::Dark);
+        self.apply_style(ui.style_mut(), dark);
+    }
+
+    fn apply_style(&self, s: &mut egui::Style, dark: bool) {
+        let t = self.tokens_for(dark);
+        let gap = (S2 * self.space()).round();
+        let (r, bg, fg, card, edge, rule, link) = (
+            self.radius(),
+            color(t.bg.as_str()),
+            color(t.fg.as_str()),
+            color(t.card.as_str()),
+            color(t.edge.as_str()),
+            color(t.line.as_str()),
+            color(t.link.as_str()),
+        );
+        let hover = mix(card, fg, 0.08);
+        let active = mix(card, fg, 0.14);
         s.spacing.item_spacing = vec2(gap, gap);
+        s.spacing.button_padding = vec2((S2 * self.space() + 2.0).round(), (4.0 * self.space()).round());
         s.visuals.interact_cursor = Some(CursorIcon::PointingHand);
         let v = &mut s.visuals;
+        v.panel_fill = bg;
+        v.window_fill = card;
+        v.window_stroke = Stroke::new(1.0, edge);
+        v.window_shadow = Shadow::NONE;
+        if let Some((fill, stroke, shadow)) = self.glass(dark, card, fg, edge) {
+            (v.window_fill, v.window_stroke, v.window_shadow) = (fill, stroke, shadow);
+        }
+        v.faint_bg_color = card;
+        v.extreme_bg_color = bg;
+        v.code_bg_color = mix(card, fg, 0.06);
+        v.hyperlink_color = link;
         v.window_corner_radius = r;
         v.menu_corner_radius = r;
         v.text_edit_bg_color = Some(card);
-        let w = &mut v.widgets;
-        w.inactive.weak_bg_fill = Color32::TRANSPARENT;
-        w.inactive.bg_stroke = Stroke::new(1.0, edge);
-        w.inactive.fg_stroke.color = link;
-        for w in [
-            &mut w.noninteractive,
-            &mut w.inactive,
-            &mut w.hovered,
-            &mut w.active,
-            &mut w.open,
-        ] {
-            w.corner_radius = r;
-        }
+        v.selection.bg_fill = mix(card, link, 0.30);
+        v.selection.stroke = Stroke::new(1.0, link);
+        dress_widgets(&mut v.widgets, (bg, fg, card, edge, rule, link, hover, active), r);
         for (style, font) in &mut s.text_styles {
             font.size = match style {
                 TextStyle::Heading => FS * TITLE,
@@ -102,10 +181,14 @@ impl Look {
         }
     }
 
-    fn tokens(&self, ui: &Ui) -> &Tokens {
-        let dark = self.mode.map_or(ui.visuals().dark_mode, |m| m == Mode::Dark);
+    fn tokens_for(&self, dark: bool) -> &Tokens {
+        let dark = self.mode.map_or(dark, |m| m == Mode::Dark);
         let s = if dark { &self.schemes.dark } else { &self.schemes.light };
         &s.tokens
+    }
+
+    fn tokens(&self, ui: &Ui) -> &Tokens {
+        self.tokens_for(ui.visuals().dark_mode)
     }
 
     pub(crate) fn bg(&self, ui: &Ui) -> Color32 {
@@ -138,10 +221,47 @@ impl Look {
             _ => 1.0,
         };
         let edge = tone.map_or_else(|| self.edge(ui), |t| self.tone(ui, Some(t)));
+        let fill = if matches!(tone, Some(Tone::Bad)) {
+            self.card(ui).lerp_to_gamma(self.tone(ui, tone), 0.08)
+        } else {
+            self.card(ui)
+        };
         Frame::group(ui.style())
-            .fill(self.card(ui))
+            .fill(fill)
             .stroke((width, edge))
             .corner_radius(self.radius())
+            .inner_margin(Margin::symmetric(12, 10))
+    }
+
+    fn glass(&self, dark: bool, card: Color32, fg: Color32, edge: Color32) -> Option<(Color32, Stroke, Shadow)> {
+        if self.style.as_ref().is_none_or(|s| s.surface != Surface::Glass) {
+            return None;
+        }
+        if self.opaque {
+            return Some((card, Stroke::new(1.0, edge), Shadow::NONE));
+        }
+        let (rim, lift) = if dark { (0.16, 92) } else { (0.12, 22) };
+        let shadow = Shadow {
+            offset: [0, 6],
+            blur: 20,
+            spread: 0,
+            color: Color32::from_black_alpha(lift),
+        };
+        let fill = Color32::from_rgba_unmultiplied(card.r(), card.g(), card.b(), GLASS_FILL);
+        Some((fill, Stroke::new(1.0, fg.gamma_multiply(rim)), shadow))
+    }
+
+    pub(crate) fn floating(&self, ui: &Ui) -> Option<Frame> {
+        let dark = self.mode.map_or(ui.visuals().dark_mode, |m| m == Mode::Dark);
+        let (fill, stroke, shadow) = self.glass(dark, self.card(ui), self.fg(ui), self.edge(ui))?;
+        Some(
+            Frame::group(ui.style())
+                .fill(fill)
+                .stroke(stroke)
+                .shadow(shadow)
+                .corner_radius(CornerRadius::from(TAP / 2.0))
+                .inner_margin(Margin::symmetric(12, 10)),
+        )
     }
 
     pub(crate) fn shade(&self, ui: &Ui, shade: &str) -> Color32 {
@@ -169,12 +289,91 @@ impl Look {
         let t = self.tokens(ui);
         let hex = match tone {
             Some(Tone::Ok | Tone::Done) => &t.g,
-            Some(Tone::Warn) => &t.a,
+            Some(Tone::Warn | Tone::Needs) => &t.a,
             Some(Tone::Bad | Tone::Fail) => &t.r,
-            Some(Tone::Mute) => &t.mute,
+            Some(Tone::Info | Tone::Working) => &t.c,
+            Some(Tone::Accent) => &t.p,
+            Some(Tone::Mute | Tone::Idle) => &t.mute,
             _ => &t.fg,
         };
         color(hex.as_str())
+    }
+
+    pub(crate) fn tint(&self, ui: &Ui, ink: Color32, amount: f32) -> Color32 {
+        mix(self.card(ui), ink, amount)
+    }
+
+    pub(crate) fn bg_tint(&self, ui: &Ui, ink: Color32, amount: f32) -> Color32 {
+        mix(self.bg(ui), ink, amount)
+    }
+
+    pub(crate) fn badge_pill(&self, ui: &mut Ui, text: &str, tone: Option<&Tone>) {
+        self.badge_pill_styled(ui, text, tone, false);
+    }
+
+    pub(crate) fn chip_pill(&self, ui: &mut Ui, text: &str, fill: Color32, dark: bool, mono: bool) {
+        let night = self.mode.map_or(ui.visuals().dark_mode, |m| m == Mode::Dark);
+        let ink = if dark == night { self.fg(ui) } else { self.bg(ui) };
+        let mut rt = egui::RichText::new(text).small().color(ink);
+        if mono {
+            rt = rt.monospace();
+        }
+        Frame::new()
+            .fill(fill)
+            .stroke(Stroke::new(1.0, fill))
+            .corner_radius(CornerRadius::same(6))
+            .inner_margin(Margin::symmetric(6, 2))
+            .show(ui, |ui| {
+                crate::bidi::label(ui, rt);
+            });
+    }
+
+    pub(crate) fn badge_pill_styled(&self, ui: &mut Ui, text: &str, tone: Option<&Tone>, mono: bool) {
+        let ink = self.tone(ui, tone);
+        let mut chars = text.chars();
+        let single_icon = chars
+            .next()
+            .is_some_and(|ch| chars.next().is_none() && matches!(ch, '✓' | '✔' | '\u{e000}'..='\u{f8ff}'));
+        if single_icon {
+            crate::bidi::label(ui, egui::RichText::new(text).strong().color(ink));
+            return;
+        }
+        let colored = matches!(
+            tone,
+            Some(
+                Tone::Ok
+                    | Tone::Done
+                    | Tone::Warn
+                    | Tone::Needs
+                    | Tone::Bad
+                    | Tone::Fail
+                    | Tone::Info
+                    | Tone::Working
+                    | Tone::Accent
+            )
+        );
+        let fill = if colored {
+            self.tint(ui, ink, 0.14)
+        } else {
+            self.tint(ui, self.mute(ui), 0.10)
+        };
+        let border = if colored {
+            self.tint(ui, ink, 0.28)
+        } else {
+            self.line(ui)
+        };
+        let mut rt = egui::RichText::new(text).small().color(ink);
+        if mono {
+            rt = rt.monospace();
+        }
+        Frame::new()
+            .fill(fill)
+            .stroke(Stroke::new(1.0, border))
+            .corner_radius(CornerRadius::same(6))
+            .inner_margin(Margin::symmetric(6, 2))
+            .show(ui, |ui| {
+                crate::bidi::label(ui, rt);
+            });
     }
 
     pub(crate) fn lead(&self, ui: &Ui) -> Color32 {
@@ -210,5 +409,50 @@ impl Look {
             String::from(l.prefix.clone()),
             String::from(l.suffix.clone())
         )
+    }
+}
+
+fn dress_widgets(
+    w: &mut egui::style::Widgets,
+    (bg, fg, card, edge, rule, link, hover, active): (
+        Color32,
+        Color32,
+        Color32,
+        Color32,
+        Color32,
+        Color32,
+        Color32,
+        Color32,
+    ),
+    r: CornerRadius,
+) {
+    w.noninteractive.bg_fill = bg;
+    w.noninteractive.weak_bg_fill = Color32::TRANSPARENT;
+    w.noninteractive.bg_stroke = Stroke::new(1.0, rule);
+    w.noninteractive.fg_stroke = Stroke::new(1.0, fg);
+    w.inactive.bg_fill = card;
+    w.inactive.weak_bg_fill = Color32::TRANSPARENT;
+    w.inactive.bg_stroke = Stroke::new(1.0, edge);
+    w.inactive.fg_stroke = Stroke::new(1.0, fg);
+    w.hovered.bg_fill = hover;
+    w.hovered.weak_bg_fill = hover;
+    w.hovered.bg_stroke = Stroke::new(1.0, edge);
+    w.hovered.fg_stroke = Stroke::new(1.0, fg);
+    w.hovered.expansion = 0.0;
+    for s in [&mut w.active, &mut w.open] {
+        s.bg_fill = active;
+        s.weak_bg_fill = active;
+        s.bg_stroke = Stroke::new(1.0, link);
+        s.fg_stroke = Stroke::new(1.0, fg);
+        s.expansion = 0.0;
+    }
+    for s in [
+        &mut w.noninteractive,
+        &mut w.inactive,
+        &mut w.hovered,
+        &mut w.active,
+        &mut w.open,
+    ] {
+        s.corner_radius = r;
     }
 }

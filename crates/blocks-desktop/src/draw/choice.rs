@@ -12,6 +12,10 @@ use crate::text::age;
 pub(super) const DRAW: Option<Draw<Choice>> = Some(draw);
 
 fn draw(b: &Choice, ui: &mut Ui, cx: &mut Cx<'_>) {
+    super::settle::or(ui, cx, b.settled.as_ref(), b.id.as_deref(), |ui, cx| full(b, ui, cx));
+}
+
+fn full(b: &Choice, ui: &mut Ui, cx: &mut Cx<'_>) {
     if let Some(name) = b.name.as_deref().filter(|_| !b.tiled()) {
         return super::chips::draw(b, name, ui, cx);
     }

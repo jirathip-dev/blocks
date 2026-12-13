@@ -1,0 +1,19 @@
+{
+  "kind": "message",
+  "id": "arriving",
+  "variant": "agent",
+  "drawn": "native",
+  "role": "article",
+  "name": "Nori",
+  "children": [
+    {
+      "kind": "text",
+      "id": "arriving-a",
+      "variant": null,
+      "drawn": "native",
+      "role": "group",
+      "name": "arriving-a",
+      "children": []
+    }
+  ]
+}
