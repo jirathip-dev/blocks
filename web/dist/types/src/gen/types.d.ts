@@ -1322,6 +1322,7 @@ export type Row = {
     bar?: Bar | null;
     button?: Act | null;
     buttons?: Act[] | null;
+    cells?: Block[] | null;
     changed?: boolean | null;
     current?: boolean | null;
     figure?: Figure | null;
@@ -1333,6 +1334,7 @@ export type Row = {
     menu?: Act[] | null;
     meta?: Toned[] | null;
     peek?: Block[] | null;
+    rail?: RowRail | null;
     rounds?: Round[] | null;
     show?: Expr | null;
     sticky?: boolean | null;
@@ -1350,6 +1352,10 @@ export type RowError = {
     name?: string | null;
     row?: string | null;
     tone?: RowTone | null;
+};
+export type RowRail = {
+    label: string;
+    sub?: string | null;
 };
 export type RowStyle = "link" | "destructive";
 export type RowTick = {

@@ -184,4 +184,52 @@ test("adopt wires SSR prose and text code Copy buttons to copy full text and res
   }
 });
 
+test("adopt accepts SSR paired rows whose cells carry data-block and data-id", () => {
+  const origQSA = main.querySelectorAll;
+  main.querySelectorAll = (sel) => (sel === "[data-block]" ? all(main).filter((e) => e.attrs?.has("data-block")) : origQSA.call(main, sel));
+  try {
+    const model = {
+      type: "screen",
+      id: "history",
+      blocks: [
+        {
+          type: "list",
+          id: "paired",
+          rows: [
+            {
+              type: "row",
+              id: "d-12",
+              title: "12 Thu",
+              rail: { label: "12", sub: "Thu" },
+              cells: [
+                { type: "row", id: "d-12-req", title: "Request" },
+                { type: "row", id: "d-12-rep", title: "Report", button: { label: "Review", action: "review-rep-12" } },
+              ],
+            },
+          ],
+        },
+      ],
+    };
+    data.textContent = JSON.stringify(model);
+    delete data.dataset.stream;
+    const screen = mk("div", "", { "data-block": "screen", "data-id": "history" });
+    const list = mk("div", "list b b-list", { "data-block": "list", "data-id": "paired" });
+    const row = mk("div", "row paired b b-row", { "data-block": "row", "data-id": "d-12" });
+    const cells = mk("div", "rcs b-row__cells");
+    cells.append(
+      mk("div", "row b b-row", { "data-block": "row", "data-id": "d-12-req" }),
+      mk("div", "row b b-row", { "data-block": "row", "data-id": "d-12-rep" }),
+    );
+    row.append(cells);
+    list.append(row);
+    screen.append(list);
+    main.replaceChildren(screen);
 
+    deepStrictEqual(adopt(), true);
+
+    cells.append(mk("div", "row b b-row", { "data-block": "row", "data-id": "unexpected-cell" }));
+    deepStrictEqual(adopt(), false);
+  } finally {
+    main.querySelectorAll = origQSA;
+  }
+});

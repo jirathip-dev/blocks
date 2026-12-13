@@ -1299,7 +1299,8 @@ dialog.md.side.sheet{top:auto;max-height:var(--md-sheet);transform:translateY(va
 .rs>b{font-weight:600;color:var(--fg)}.rs:is(.bad,.warn)>b{color:inherit}
 .rcp{flex-basis:100%;display:flex;flex-wrap:wrap;align-items:center;gap:var(--s1);margin-top:var(--s1)}
 .rv{flex:none;color:var(--mute);white-space:nowrap}
-.rb{flex:none;display:flex;align-items:center;gap:var(--s2)}
+.rb{flex:0 1 auto;min-width:0;max-width:min(100%,calc(var(--hit) * 4));display:flex;align-items:center;gap:var(--s2)}
+.rb>:is(button,a.btn):not([popovertarget]){flex:0 1 auto;min-width:0}
 .ra{display:flex;justify-content:flex-end;gap:var(--s3);padding:var(--s1) 0}
 .rsg{flex:none;display:inline-grid;place-items:center;width:var(--ctl)}
 .rfv{flex:none;box-sizing:border-box;width:var(--ctl);height:var(--ctl);object-fit:cover;border-radius:var(--r-pill,var(--ctl))}
@@ -1344,6 +1345,15 @@ dialog.md.side.sheet{top:auto;max-height:var(--md-sheet);transform:translateY(va
 .rbf,.row.fold :is(.rbs,.rbm){display:none}.row.fold .rbf{display:inline-flex}
 .rud{flex:none;width:var(--s2);height:var(--s2);border-radius:var(--s2);background:var(--l)}
 @media (max-width:599px){.row:has(>.rbs){flex-wrap:wrap}.rbs{order:1;flex-basis:100%}.rbs>.ia{min-width:var(--hit)}}
+.row.paired,.list>.row.paired{container-type:inline-size;display:flex;flex-wrap:wrap;align-items:stretch;gap:0;padding:0}
+.rrl{flex:none;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;min-width:calc(var(--hit) + var(--s2));max-width:calc(var(--hit) * 3);padding:var(--s1) var(--s2);text-align:center;overflow-wrap:anywhere}
+.row.paired>.rrl{border-inline-end:1px solid var(--line)}
+.rrn{max-width:100%;font-weight:600;line-height:1.1;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.rrs{max-width:100%;color:var(--mute);font-size:var(--fs-meta);line-height:1.2;overflow-wrap:anywhere}
+.rcs{flex:1 1 0;min-width:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+.rcs>.row,.rcs>.rw{min-width:0;border-bottom:0;padding:var(--s1) var(--s3)}
+.rcs>:nth-child(2){border-inline-start:1px solid var(--line)}
+@container (max-width:599px){.row.paired>.rrl{flex-basis:100%;max-width:100%;flex-direction:row;flex-wrap:wrap;justify-content:flex-start;gap:var(--s2);min-width:0;padding:var(--s1) var(--s3);border-inline-end:0;border-bottom:1px solid var(--line);text-align:start}.rcs{flex-basis:100%;grid-template-columns:minmax(0,1fr)}.rcs>:nth-child(2){border-inline-start:0;border-top:1px solid var(--line)}}
 .run .cmd{font-size:var(--fs-meta)}
 .scn{container-type:inline-size;margin:var(--s2) 0 0}
 .scn>.sh{margin-top:0}

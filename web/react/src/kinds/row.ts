@@ -88,6 +88,8 @@ function tick(b: Row, cx: Ctx) {
   return h("label", "rtk b-row__tick", { onClick: (e: MouseEvent) => e.stopPropagation() }, box);
 }
 
+const rail = (b: Row) => (b.rail ? h("span", "rrl b-row__rail", null, h("span", "rrn", null, b.rail.label), b.rail.sub ? h("span", "rrs", null, b.rail.sub) : null) : null);
+
 export function row({ b, hooks }: V<Row>) {
   const cx = useContext(Cx);
   const tile = useContext(Tiles).includes(b) ? " as-surface" : "";
@@ -96,7 +98,7 @@ export function row({ b, hooks }: V<Row>) {
   const across = useContext(Across);
   const me = useRef<HTMLElement>(null);
   const [peeking, setPeeking] = useState(false);
-  const peeks = !b.rounds?.length && (!!b.peek?.length || (across && !!b.menu?.length));
+  const peeks = !b.rounds?.length && !b.cells?.length && (!!b.peek?.length || (across && !!b.menu?.length));
   useEffect(() => (peeks && me.current ? held(me.current, () => setPeeking(true)) : undefined), [peeks]);
   useFold(me, !!b.buttons?.length);
   const lifted = peeking ? createElement(Peek, { key: "peek", b, from: () => me.current, done: () => setPeeking(false) }) : null;
@@ -110,9 +112,12 @@ export function row({ b, hooks }: V<Row>) {
   const changed = fieldWord(cx, "changed");
   const changedDot = b.changed ? h("span", "b-changed", { role: "img", "aria-label": changed, title: changed }) : null;
   const main = h("span", "rm", null, b.key == null ? null : h("span", "rk b-row__key", null, b.key), h("span", "rt b-row__title as-title-label", null, b.title ?? "", changedDot), ...badge, sub ? h("span", `rs b-row__subtitle ${sub.tone ?? ""}${sub.hits?.length ? " hit" : ""}`, null, ...marked(sub, cx)) : null, ...(open ? [] : (b.meta ?? []).map((m) => (typeof m === "string" ? { text: m } : m)).map((m, i) => h("span", `rs b-row__meta ${m.tone ?? ""}`, { key: `m${i}` }, ticked(m.text, cx)))), chips("span", "rcp b-row__badges", "b-row__chip", b.badges, cx), b.bar ? meter("span", "rpg", b.bar, { style: { "--v": percent(b.bar) } }, h("b", "", null)) : null);
-  const parts = [tick(b, cx), b.figure?.avatars?.length ? avatars(b.figure, `${cx.screen}:${String(b.id)}`, cx.locale.lang === "th", " b-row__figure") : b.figure ? figure(b.figure, "b-row__figure") : null, main, b.value != null ? h("span", "rv b-row__value", null, ticked(b.value, cx)) : null, buttons(b, cx), trail(b, cx), dot(b, cx)];
+  const parts = [rail(b), tick(b, cx), b.figure?.avatars?.length ? avatars(b.figure, `${cx.screen}:${String(b.id)}`, cx.locale.lang === "th", " b-row__figure") : b.figure ? figure(b.figure, "b-row__figure") : null, main, b.value != null ? h("span", "rv b-row__value", null, ticked(b.value, cx)) : null, buttons(b, cx), trail(b, cx), dot(b, cx)];
   const told = across && b.id ? unread(b, cx.locale.lang === "th") : "";
   const id = { "data-id": b.id ?? "", "aria-current": b.current ? "page" : undefined, "aria-description": told || undefined };
+  if (b.cells?.length) {
+    return h("div", `${cls} paired${tile}`, { ...hooks, ...id }, rail(b), h("div", "rcs b-row__cells", null, ...kids(b.cells)));
+  }
   if (last) {
     const r = h("div", `${cls} tap`, { ...id, ref: me, "aria-expanded": String(open), ...press(toggle) }, ...parts, h("span", "rc", null, "›"));
     return h("div", `rr${open ? " open" : ""}`, hooks, r, open ? h("ol", "rds", null, ...rounds.map((d) => round(d, d === last, cx))) : null);

@@ -1,6 +1,6 @@
 use crate::gesture::{Dir, Nudge, Rules, Word};
 use crate::kind::sample::{stack, text};
-use crate::kind::{Block, Gesture, Label, LaneState, Link, More, Round, RoundLane, Row, Shown, Tap};
+use crate::kind::{Act, Block, Gesture, Label, LaneState, Link, More, Round, RoundLane, Row, RowRail, Shown, Tap, Tone, Toned};
 
 listed! { 3: List(List) = "list" }
 
@@ -140,6 +140,73 @@ pub(super) fn sample() -> Vec<Block> {
                 .id("across")
                 .across(true),
         )),
+        Block::List(Box::new(
+            List::new(paired_rows().into_iter().map(|r| Block::Row(Box::new(r))).collect::<Vec<_>>())
+                .id("paired"),
+        )),
+    ]
+}
+
+fn paired_rows() -> [Row; 2] {
+    let badge = |text: &str, tone: Tone| Label {
+        text: Shown::Text(text.into()),
+        tone: Some(tone),
+        ..Label::default()
+    };
+    let tap = |action: &str| Tap {
+        action: Some(action.into()),
+        ..Tap::default()
+    };
+    let act = |label: &str, action: &str| Act {
+        label: label.into(),
+        action: Some(action.into()),
+        ..Act::default()
+    };
+    let day = |id: &str, num: &str, dow: &str, cells: Vec<Row>| {
+        Row::new(format!("{num} {dow}"))
+            .id(id)
+            .rail(RowRail {
+                label: num.into(),
+                sub: Some(dow.into()),
+            })
+            .cells(cells.into_iter().map(|r| Block::Row(Box::new(r))).collect::<Vec<_>>())
+    };
+    [
+        day(
+            "d-12",
+            "12",
+            "Thu",
+            vec![
+                Row::new("Request")
+                    .id("d-12-req")
+                    .subtitle(Toned::Text("Pour slab, 40 bags".into()))
+                    .badge(badge("approved", Tone::Ok))
+                    .tap(tap("open-req-12")),
+                Row::new("Report")
+                    .id("d-12-rep")
+                    .subtitle(Toned::Text("Poured 38 bags, 2 left".into()))
+                    .badge(badge("filed", Tone::Info))
+                    .button(act("Review", "review-rep-12"))
+                    .tap(tap("open-rep-12")),
+            ],
+        ),
+        day(
+            "d-13",
+            "13",
+            "Fri",
+            vec![
+                Row::new("Request")
+                    .id("d-13-req")
+                    .subtitle(Toned::Text("Rebar delivery, 2 tons".into()))
+                    .badge(badge("pending", Tone::Warn))
+                    .button(act("Approve", "approve-req-13"))
+                    .tap(tap("open-req-13")),
+                Row::new("Report")
+                    .id("d-13-rep")
+                    .subtitle(Toned::Text("Not filed yet".into()))
+                    .button(act("File", "file-rep-13")),
+            ],
+        ),
     ]
 }
 

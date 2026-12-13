@@ -58,8 +58,8 @@ pub enum Fault {
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Built(Value);
 
-pub(crate) const LISTS: [&str; 3] = ["blocks", "rows", "buttons"];
-const PLACED: [&str; 4] = ["blocks", "rows", "buttons", "peek"];
+pub(crate) const LISTS: [&str; 4] = ["blocks", "rows", "buttons", "cells"];
+const PLACED: [&str; 5] = ["blocks", "rows", "buttons", "peek", "cells"];
 const NESTED: [(&str, &str); 2] = [("rounds", "blocks"), ("tracks", "detail")];
 const DRAWN: [&str; 3] = ["row", "text", "island"];
 const LINKS: [&str; 5] = ["url", "href", "link", "open", "src"];

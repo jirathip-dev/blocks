@@ -210,6 +210,26 @@ fn faulty() -> Vec<(&'static str, Value, Vec<&'static str>)> {
             ]}),
             vec![],
         ),
+        (
+            "row-cells",
+            json!({"type": "screen", "id": "s", "blocks": [
+                {"type": "row", "id": "ok-pair", "rail": {"label": "12", "sub": "Thu"}, "cells": [
+                    {"type": "row", "id": "c1", "title": "Request", "tap": {"action": "open"}},
+                    {"type": "row", "id": "c2", "title": "Report", "tap": {"action": "open"}}
+                ]},
+                {"type": "row", "id": "ok-one", "cells": [{"type": "row", "id": "c3", "title": "Only"}]},
+                {"type": "row", "id": "empty-cells", "cells": []},
+                {"type": "row", "id": "three-cells", "cells": [row("t1"), row("t2"), row("t3")]},
+                {"type": "row", "id": "not-row", "cells": [{"type": "text", "id": "tx", "markdown": "x"}]},
+                {"type": "row", "id": "nested-cells", "cells": [{"type": "row", "id": "nc", "cells": [row("inner")]}]},
+                {"type": "row", "id": "nested-rail", "cells": [{"type": "row", "id": "nr", "title": "R", "rail": {"label": "1"}}]},
+                {"type": "row", "id": "empty-rail", "title": "R", "rail": {"label": "  "}},
+                {"type": "row", "id": "cells-tap", "tap": {"action": "go"}, "cells": [row("ct")]},
+                {"type": "row", "id": "cells-swipe", "swipe": [{"label": "Del", "action": "del"}], "cells": [row("cs")]},
+                {"type": "row", "id": "cells-rounds", "rounds": [{"id": "rd", "name": "n", "state": "done"}], "cells": [row("cr")]}
+            ]}),
+            vec![],
+        ),
         ("no-object", json!("screen"), vec![]),
     ]
 }

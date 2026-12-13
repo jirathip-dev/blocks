@@ -378,9 +378,11 @@ export type Round = { blocks?: Block[] | null; id: string; lane?: RoundLane | nu
 
 export type RoundLane = { harness?: string | null; host?: string | null; lines?: string[] | null; model?: string | null; name?: string | null };
 
-export type Row = { accessory?: Accessory | null; badge?: Label | null; badges?: Chip[] | null; bar?: Bar | null; button?: Act | null; buttons?: Act[] | null; changed?: boolean | null; current?: boolean | null; figure?: Figure | null; handle?: boolean | null; id?: string | null; indent?: number | null; key?: string | null; lifted?: boolean | null; menu?: Act[] | null; meta?: Toned[] | null; peek?: Block[] | null; rounds?: Round[] | null; show?: Expr | null; sticky?: boolean | null; style?: RowStyle | null; subtitle?: Toned | null; swipe?: Act[] | null; tap?: Tap | null; tick?: RowTick | null; title?: string | null; unread?: boolean | null; value?: Shown | null };
+export type Row = { accessory?: Accessory | null; badge?: Label | null; badges?: Chip[] | null; bar?: Bar | null; button?: Act | null; buttons?: Act[] | null; cells?: Block[] | null; changed?: boolean | null; current?: boolean | null; figure?: Figure | null; handle?: boolean | null; id?: string | null; indent?: number | null; key?: string | null; lifted?: boolean | null; menu?: Act[] | null; meta?: Toned[] | null; peek?: Block[] | null; rail?: RowRail | null; rounds?: Round[] | null; show?: Expr | null; sticky?: boolean | null; style?: RowStyle | null; subtitle?: Toned | null; swipe?: Act[] | null; tap?: Tap | null; tick?: RowTick | null; title?: string | null; unread?: boolean | null; value?: Shown | null };
 
 export type RowError = { message?: string | null; name?: string | null; row?: string | null; tone?: RowTone | null };
+
+export type RowRail = { label: string; sub?: string | null };
 
 export type RowStyle = "link" | "destructive";
 

@@ -12,8 +12,12 @@ public func hits(_ text: String, _ q: String) -> Bool {
     return q.lowercased().split(whereSeparator: \.isWhitespace).allSatisfy { t.contains($0) }
 }
 
-/// The text a row is matched on: a table row's cells, else a row's title, subtitle and value.
+/// The text a row is matched on: a table row's cells, a paired row's rail and cells, else a row's title, subtitle and value.
 public func said(_ row: JSONValue) -> String {
+    if case .array(let list) = row["cells"] {
+        let rail = [row["rail"]?.string("label"), row["rail"]?.string("sub")].compactMap { $0 }
+        return (rail + list.map(said)).joined(separator: " ")
+    }
     func text(_ v: JSONValue?) -> String {
         switch v {
         case .string(let s): s

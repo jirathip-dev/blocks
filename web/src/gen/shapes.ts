@@ -7857,6 +7857,15 @@ export const defs: Record<string, Shape> = {
           "null"
         ]
       },
+      "cells": {
+        "items": {
+          "$ref": "#/$defs/Block"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
       "changed": {
         "type": [
           "boolean",
@@ -7936,6 +7945,16 @@ export const defs: Record<string, Shape> = {
         "type": [
           "array",
           "null"
+        ]
+      },
+      "rail": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/RowRail"
+          },
+          {
+            "type": "null"
+          }
         ]
       },
       "rounds": {
@@ -8062,6 +8081,23 @@ export const defs: Record<string, Shape> = {
         ]
       }
     },
+    "type": "object"
+  },
+  "RowRail": {
+    "properties": {
+      "label": {
+        "type": "string"
+      },
+      "sub": {
+        "type": [
+          "string",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "label"
+    ],
     "type": "object"
   },
   "RowStyle": {

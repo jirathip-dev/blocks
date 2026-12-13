@@ -55,14 +55,14 @@ function under(b: Blk, drawn: TreeDrawn): unknown[] {
   if (hits) return hits;
   const split = columns(b);
   if (split) return split.flat();
-  const lists = ["blocks", b["type"] === "table" || b["type"] === "terminal" ? "" : "rows", b["type"] === "row" ? "" : "buttons"].flatMap((k) => (Array.isArray(b[k]) ? b[k] : []));
+  const lists = ["blocks", b["type"] === "table" || b["type"] === "terminal" ? "" : "rows", b["type"] === "row" ? "" : "buttons", "cells"].flatMap((k) => (Array.isArray(b[k]) ? b[k] : []));
   return lists.concat([...blks(b["rounds"]), ...blks(b["items"])].flatMap((r) => (Array.isArray(r["blocks"]) ? r["blocks"] : [])));
 }
 
 /// The role block `b` of `kind` is drawn with, as the crate's `tree::expect` reads it.
 export function role(b: Blk, kind: string): string {
   const tap = isBlk(b["tap"]) ? b["tap"] : null;
-  const wrapped = ["rounds", "swipe"].some((k) => Array.isArray(b[k]) && b[k].length > 0);
+  const wrapped = ["rounds", "swipe", "cells"].some((k) => Array.isArray(b[k]) && b[k].length > 0);
   if ((kind === "button" || kind === "row") && tap?.["url"] != null && !wrapped) return "link";
   if ((kind === "row" && tap && !wrapped) || kind === "button" || kind === "editor") return "button";
   if ((kind === "modal" || kind === "sheet") && b["variant"] === "alert") return "alertdialog";

@@ -5653,7 +5653,7 @@ import { actionOf as actionOf5, haptic as haptic7, linkable as linkable7, sideCo
 var HOVER_IN = 150;
 var HOVER_OUT = 300;
 var WIDE4 = "(min-width: 600px)";
-function flyouts(root, signal, rail, hold) {
+function flyouts(root, signal, rail2, hold) {
   let at3 = null;
   let wait;
   const o = { signal };
@@ -5686,12 +5686,12 @@ function flyouts(root, signal, rail, hold) {
     const sub = root.querySelector(`#${CSS.escape(by.getAttribute("aria-controls") ?? "")}`);
     if (!sub) continue;
     by.addEventListener("click", (e) => {
-      if (!rail()) return;
+      if (!rail2()) return;
       e.stopImmediatePropagation();
       if (at3?.sub === sub && at3.held) shut3();
       else lift(by, sub, true);
     }, o);
-    by.addEventListener("pointerenter", (e) => e.pointerType === "mouse" && rail() && lift(by, sub, false), o);
+    by.addEventListener("pointerenter", (e) => e.pointerType === "mouse" && rail2() && lift(by, sub, false), o);
     by.addEventListener("pointerleave", later, o);
     sub.addEventListener("pointerenter", () => clearTimeout(wait), o);
     sub.addEventListener("pointerleave", later, o);
@@ -6334,6 +6334,7 @@ function tick2(b, cx) {
   const box4 = h("input", "", { type: "checkbox", checked: !!t.checked, disabled: !live3 || void 0, "aria-label": b.title ?? "", "data-action": live3 ? t.action ?? void 0 : void 0, onChange: live3 ? change : void 0, readOnly: !live3 || void 0 });
   return h("label", "rtk b-row__tick", { onClick: (e) => e.stopPropagation() }, box4);
 }
+var rail = (b) => b.rail ? h("span", "rrl b-row__rail", null, h("span", "rrn", null, b.rail.label), b.rail.sub ? h("span", "rrs", null, b.rail.sub) : null) : null;
 function row2({ b, hooks: hooks4 }) {
   const cx = useContext28(Cx);
   const tile = useContext28(Tiles).includes(b) ? " as-surface" : "";
@@ -6342,7 +6343,7 @@ function row2({ b, hooks: hooks4 }) {
   const across2 = useContext28(Across);
   const me = useRef27(null);
   const [peeking, setPeeking] = useState26(false);
-  const peeks = !b.rounds?.length && (!!b.peek?.length || across2 && !!b.menu?.length);
+  const peeks = !b.rounds?.length && !b.cells?.length && (!!b.peek?.length || across2 && !!b.menu?.length);
   useEffect12(() => peeks && me.current ? held4(me.current, () => setPeeking(true)) : void 0, [peeks]);
   useFold(me, !!b.buttons?.length);
   const lifted = peeking ? createElement29(Peek, { key: "peek", b, from: () => me.current, done: () => setPeeking(false) }) : null;
@@ -6356,9 +6357,12 @@ function row2({ b, hooks: hooks4 }) {
   const changed = word2(cx, "changed");
   const changedDot = b.changed ? h("span", "b-changed", { role: "img", "aria-label": changed, title: changed }) : null;
   const main = h("span", "rm", null, b.key == null ? null : h("span", "rk b-row__key", null, b.key), h("span", "rt b-row__title as-title-label", null, b.title ?? "", changedDot), ...badge4, sub ? h("span", `rs b-row__subtitle ${sub.tone ?? ""}${sub.hits?.length ? " hit" : ""}`, null, ...marked2(sub, cx)) : null, ...open2 ? [] : (b.meta ?? []).map((m) => typeof m === "string" ? { text: m } : m).map((m, i) => h("span", `rs b-row__meta ${m.tone ?? ""}`, { key: `m${i}` }, ticked2(m.text, cx))), chips("span", "rcp b-row__badges", "b-row__chip", b.badges, cx), b.bar ? meter("span", "rpg", b.bar, { style: { "--v": percent(b.bar) } }, h("b", "", null)) : null);
-  const parts2 = [tick2(b, cx), b.figure?.avatars?.length ? avatars(b.figure, `${cx.screen}:${String(b.id)}`, cx.locale.lang === "th", " b-row__figure") : b.figure ? figure(b.figure, "b-row__figure") : null, main, b.value != null ? h("span", "rv b-row__value", null, ticked2(b.value, cx)) : null, buttons(b, cx), trail(b, cx), dot(b, cx)];
+  const parts2 = [rail(b), tick2(b, cx), b.figure?.avatars?.length ? avatars(b.figure, `${cx.screen}:${String(b.id)}`, cx.locale.lang === "th", " b-row__figure") : b.figure ? figure(b.figure, "b-row__figure") : null, main, b.value != null ? h("span", "rv b-row__value", null, ticked2(b.value, cx)) : null, buttons(b, cx), trail(b, cx), dot(b, cx)];
   const told = across2 && b.id ? unread(b, cx.locale.lang === "th") : "";
   const id = { "data-id": b.id ?? "", "aria-current": b.current ? "page" : void 0, "aria-description": told || void 0 };
+  if (b.cells?.length) {
+    return h("div", `${cls} paired${tile}`, { ...hooks4, ...id }, rail(b), h("div", "rcs b-row__cells", null, ...kids2(b.cells)));
+  }
   if (last) {
     const r = h("div", `${cls} tap`, { ...id, ref: me, "aria-expanded": String(open2), ...press(toggle2) }, ...parts2, h("span", "rc", null, "\u203A"));
     return h("div", `rr${open2 ? " open" : ""}`, hooks4, r, open2 ? h("ol", "rds", null, ...rounds.map((d3) => round3(d3, d3 === last, cx))) : null);

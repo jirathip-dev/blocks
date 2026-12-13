@@ -3509,6 +3509,7 @@ public struct Row: Codable, Equatable, Sendable {
     public var bar: Bar?
     public var button: Act?
     public var buttons: [Act]?
+    public var cells: [Block]?
     public var changed: Bool?
     public var current: Bool?
     public var figure: Figure?
@@ -3520,6 +3521,7 @@ public struct Row: Codable, Equatable, Sendable {
     public var menu: [Act]?
     public var meta: [Toned]?
     public var peek: [Block]?
+    public var rail: RowRail?
     public var rounds: [Round]?
     public var show: Expr?
     public var sticky: Bool?
@@ -3532,13 +3534,14 @@ public struct Row: Codable, Equatable, Sendable {
     public var unread: Bool?
     public var value: Shown?
 
-    public init(accessory: Accessory? = nil, badge: Label? = nil, badges: [Chip]? = nil, bar: Bar? = nil, button: Act? = nil, buttons: [Act]? = nil, changed: Bool? = nil, current: Bool? = nil, figure: Figure? = nil, handle: Bool? = nil, id: String? = nil, indent: UInt8? = nil, key: String? = nil, lifted: Bool? = nil, menu: [Act]? = nil, meta: [Toned]? = nil, peek: [Block]? = nil, rounds: [Round]? = nil, show: Expr? = nil, sticky: Bool? = nil, style: RowStyle? = nil, subtitle: Toned? = nil, swipe: [Act]? = nil, tap: Tap? = nil, tick: RowTick? = nil, title: String? = nil, unread: Bool? = nil, value: Shown? = nil) {
+    public init(accessory: Accessory? = nil, badge: Label? = nil, badges: [Chip]? = nil, bar: Bar? = nil, button: Act? = nil, buttons: [Act]? = nil, cells: [Block]? = nil, changed: Bool? = nil, current: Bool? = nil, figure: Figure? = nil, handle: Bool? = nil, id: String? = nil, indent: UInt8? = nil, key: String? = nil, lifted: Bool? = nil, menu: [Act]? = nil, meta: [Toned]? = nil, peek: [Block]? = nil, rail: RowRail? = nil, rounds: [Round]? = nil, show: Expr? = nil, sticky: Bool? = nil, style: RowStyle? = nil, subtitle: Toned? = nil, swipe: [Act]? = nil, tap: Tap? = nil, tick: RowTick? = nil, title: String? = nil, unread: Bool? = nil, value: Shown? = nil) {
         self.accessory = accessory
         self.badge = badge
         self.badges = badges
         self.bar = bar
         self.button = button
         self.buttons = buttons
+        self.cells = cells
         self.changed = changed
         self.current = current
         self.figure = figure
@@ -3550,6 +3553,7 @@ public struct Row: Codable, Equatable, Sendable {
         self.menu = menu
         self.meta = meta
         self.peek = peek
+        self.rail = rail
         self.rounds = rounds
         self.show = show
         self.sticky = sticky
@@ -3575,6 +3579,16 @@ public struct RowError: Codable, Equatable, Sendable {
         self.name = name
         self.row = row
         self.tone = tone
+    }
+}
+
+public struct RowRail: Codable, Equatable, Sendable {
+    public var label: String
+    public var sub: String?
+
+    public init(label: String, sub: String? = nil) {
+        self.label = label
+        self.sub = sub
     }
 }
 

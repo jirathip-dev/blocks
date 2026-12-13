@@ -136,8 +136,41 @@ function changedDot(b: Row, c: Ctx): HTMLElement[] {
   return [d];
 }
 
+function rail(b: Row): HTMLElement[] {
+  const l = b.rail;
+  if (!l) return [];
+  return [h("span", "rrl b-row__rail", h("span", "rrn", l.label), ...(l.sub ? [h("span", "rrs", l.sub)] : []))];
+}
+
+function paired(b: Row, cls: string, c: Ctx): HTMLElement {
+  const r = el("div", `${cls} paired`);
+  r.dataset["id"] = b.id ?? "";
+  if (b.current) r.setAttribute("aria-current", "page");
+  r.append(...rail(b), h("div", "rcs b-row__cells", ...kids(b.cells, c)));
+  return r;
+}
+
+function withSwipe(r: HTMLElement, b: Row, c: Ctx): HTMLElement {
+  const swipe = b.swipe ?? [];
+  const w = el("div", "rw");
+  w.append(r);
+  const bar = el("div", "ra b-row__actions");
+  bar.hidden = !c.open.has(`sw:${b.id}`);
+  for (const s of swipe) {
+    const x = btn(s.label, s.tone === "bad" ? "bad" : "", undefined, sends(s.tap, s.action));
+    x.onclick = () => c.act({ action: s.action, block: b.id, values: s.values ?? {}, confirm: s.confirm, haptic: s.haptic }, x);
+    bar.append(offable(x, s));
+  }
+  w.append(bar);
+  let x0 = 0;
+  r.addEventListener("touchstart", (e) => (x0 = e.touches[0]?.clientX ?? x0), { passive: true });
+  r.addEventListener("touchend", (e) => x0 - (e.changedTouches[0]?.clientX ?? x0) > 40 && bar.hidden && toggle(r, b.id, c), { passive: true });
+  return w;
+}
+
 export function row(b: Row, c: Ctx): HTMLElement {
   const cls = `row${b.style === "link" ? " link" : ""}${b.sticky ? " sticky" : ""}${b.indent ? " in" + Math.min(b.indent, 3) : ""}`;
+  if (b.cells?.length) return paired(b, cls, c);
   const rounds = b.rounds ?? [];
   const open = rounds.length > 0 && (rounds[rounds.length - 1]?.state === "needs") !== c.open.has(String(b.id));
   const url = rounds.length ? undefined : urlOf(b.tap);
@@ -159,7 +192,7 @@ export function row(b: Row, c: Ctx): HTMLElement {
     x.setAttribute("style", `--v:${percent(b.bar)}`);
     main.append(x);
   }
-  r.replaceChildren(...tick(b, c), ...(fig ? [fig] : []), main, ...(b.value != null ? [h("span", "rv b-row__value", ticked(b.value))] : []), ...buttons(b, c), ...trail(b, c), ...dot(b, c));
+  r.replaceChildren(...rail(b), ...tick(b, c), ...(fig ? [fig] : []), main, ...(b.value != null ? [h("span", "rv b-row__value", ticked(b.value))] : []), ...buttons(b, c), ...trail(b, c), ...dot(b, c));
   if (b.buttons?.length && typeof ResizeObserver === "function") new ResizeObserver(() => fold(r)).observe(r);
   if (rounds.length) {
     r.classList.add("tap");
@@ -180,19 +213,5 @@ export function row(b: Row, c: Ctx): HTMLElement {
     if (b.tap?.sheet) r.dataset["sheet"] = b.tap.sheet;
     r.onclick = () => (b.tap ? c.tap(b.tap) : toggle(r, b.id, c));
   }
-  if (!swipe.length) return r;
-  const w = el("div", "rw");
-  w.append(r);
-  const bar = el("div", "ra b-row__actions");
-  bar.hidden = !c.open.has(`sw:${b.id}`);
-  for (const s of swipe) {
-    const x = btn(s.label, s.tone === "bad" ? "bad" : "", undefined, sends(s.tap, s.action));
-    x.onclick = () => c.act({ action: s.action, block: b.id, values: s.values ?? {}, confirm: s.confirm, haptic: s.haptic }, x);
-    bar.append(offable(x, s));
-  }
-  w.append(bar);
-  let x0 = 0;
-  r.addEventListener("touchstart", (e) => (x0 = e.touches[0]?.clientX ?? x0), { passive: true });
-  r.addEventListener("touchend", (e) => x0 - (e.changedTouches[0]?.clientX ?? x0) > 40 && bar.hidden && toggle(r, b.id, c), { passive: true });
-  return w;
+  return swipe.length ? withSwipe(r, b, c) : r;
 }

@@ -38,9 +38,12 @@ impl Tokens {
     }
 }
 
-/// Why a token bar's `rows` hold a block other than a `row`, if `kind` is `tokens` and they do.
+/// Why a token bar's `rows` or a row's `cells` fail their block-list rules, if they do.
 #[must_use]
 pub fn stray(kind: &str, o: &crate::kind::Fields) -> Option<String> {
+    if kind == "row" {
+        return Row::stray(o);
+    }
     let rows = o.get("rows").filter(|_| kind == "tokens");
     let rows = rows
         .and_then(serde_json::Value::as_array)

@@ -810,6 +810,14 @@ wire! {
 }
 
 wire! {
+    /// A row's leading rail label (such as a day number and weekday) beside its content or paired cells.
+    pub struct RowRail {
+        label: String,
+        sub: Option<String>,
+    }
+}
+
+wire! {
     /// One image: its caption drawn under it, its badge on its corner.
     pub struct Image {
         src: String,

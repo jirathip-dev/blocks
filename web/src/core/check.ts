@@ -4,7 +4,7 @@ import { WORDS } from "./gesture.ts";
 
 type Obj = Record<string, unknown>;
 
-const LISTS = ["blocks", "rows", "buttons"];
+const LISTS = ["blocks", "rows", "buttons", "cells"];
 const LINKS = ["url", "href", "link", "open", "src"];
 const KINDS = Object.keys(kinds);
 
@@ -95,11 +95,24 @@ function placed(o: Obj): [string, unknown][] {
 
 const hit = (v: unknown): boolean => (Array.isArray(v) ? v.some(hit) : isObj(v) && !("type" in v) && (("hits" in v && "text" in v) || Object.values(v).some(hit)));
 
-function unrow(s: Obj): string | undefined {
+function unrow(s: Obj, o: Obj): string | undefined {
+  if (isObj(s["rail"]) && str(s["rail"]["label"])?.trim() === "") return "empty `rail.label`";
   if (Array.isArray(s["meta"]) && s["meta"].length > 2) return "more than two `meta` lines";
   if (Array.isArray(s["buttons"]) && s["buttons"].length > 3) return "more than three `buttons`";
   if (s["button"] != null && s["buttons"] != null) return "both `button` and `buttons`";
-  return unhit(s);
+  const hitWhy = unhit(s);
+  if (hitWhy !== undefined) return hitWhy;
+  const cv = o["cells"];
+  if (cv != null) {
+    if (!Array.isArray(cv)) return "`cells` must be a list of rows";
+    if (cv.length === 0 || cv.length > 2) return "`cells` must hold one or two rows";
+    if (o["rounds"] != null) return "both `cells` and `rounds`";
+    if (o["swipe"] != null) return "both `cells` and `swipe`";
+    if (o["tap"] != null) return "both `cells` and `tap`";
+    if (cv.some((c) => !isObj(c) || c["type"] !== "row")) return "a block other than a `row` in `cells`";
+    if (cv.some((c) => isObj(c) && (c["cells"] != null || c["rail"] != null))) return "a cell row may not hold `cells` or `rail`";
+  }
+  return undefined;
 }
 
 function unhit(s: Obj): string | undefined {
@@ -224,7 +237,7 @@ class Walk {
     } else {
       const known = props(def, top);
       for (const field of sorted(top)) if (!(field in known) && field !== "type" && field !== "fallback") this.out.push({ fault: "extra", kind, field });
-      const why = kind === "steps" ? unplaced(top) : kind === "row" ? unrow(top) : kind === "stat" ? unstat(top) : kind === "screen" ? unscreen(top) : undefined;
+      const why = kind === "steps" ? unplaced(top) : kind === "row" ? unrow(top, o) : kind === "stat" ? unstat(top) : kind === "screen" ? unscreen(top) : undefined;
       if (why !== undefined) this.out.push({ fault: "shape", kind, why });
       if (Object.entries(o).some(([f, v]) => (kind !== "row" || f !== "subtitle") && hit(v))) this.out.push({ fault: "shape", kind, why: "hits on a label that is not a row's subtitle" });
     }

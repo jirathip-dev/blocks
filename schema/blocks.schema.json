@@ -8819,7 +8819,7 @@
     },
     "Row": {
       "additionalProperties": true,
-      "description": "One row of a list; `key` (an issue ID) leads its title in muted text, `meta` adds up to two more muted lines under the subtitle, `bar` draws a thin progress bar under its title and subtitle, its count shown in `value`; `current` marks the row whose page is in view, drawn highlighted; `unread` draws one accent dot at its trailing edge; `tick` draws a checkbox before its title; `badges` wrap in a line of chips under its subtitle, each tap running its own `tap`, not the row's; `buttons` draws up to three acts as buttons, at the row's end on a wide screen and under its subtitle on a phone, folding into its ⋯ menu when they do not fit; `peek` is the preview a long press or right-click lifts above its `menu`, a tap on it running `tap`.",
+      "description": "One row of a list; `key` (an issue ID) leads its title in muted text, `meta` adds up to two more muted lines under the subtitle, `bar` draws a thin progress bar under its title and subtitle, its count shown in `value`; `current` marks the row whose page is in view, drawn highlighted; `unread` draws one accent dot at its trailing edge; `tick` draws a checkbox before its title; `badges` wrap in a line of chips under its subtitle, each tap running its own `tap`, not the row's; `buttons` draws up to three acts as buttons, at the row's end on a wide screen and under its subtitle on a phone, folding into its ⋯ menu when they do not fit; `peek` is the preview a long press or right-click lifts above its `menu`, a tap on it running `tap`; `rail` adds a leading label (such as a day number and weekday) and `cells` lays one or two child rows side by side at wide widths and stacked on a phone.",
       "properties": {
         "accessory": {
           "anyOf": [
@@ -8873,6 +8873,15 @@
         "buttons": {
           "items": {
             "$ref": "#/$defs/Act"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "cells": {
+          "items": {
+            "$ref": "#/$defs/Block"
           },
           "type": [
             "array",
@@ -8959,6 +8968,16 @@
           "type": [
             "array",
             "null"
+          ]
+        },
+        "rail": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RowRail"
+            },
+            {
+              "type": "null"
+            }
           ]
         },
         "rounds": {
@@ -9088,6 +9107,24 @@
           ]
         }
       },
+      "type": "object"
+    },
+    "RowRail": {
+      "description": "A row's leading rail label (such as a day number and weekday) beside its content or paired cells.",
+      "properties": {
+        "label": {
+          "type": "string"
+        },
+        "sub": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "label"
+      ],
       "type": "object"
     },
     "RowStyle": {

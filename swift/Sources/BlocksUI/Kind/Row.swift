@@ -19,7 +19,9 @@ internal struct RowBlock: View {
 
     internal var body: some View {
         Group {
-            if acts.isEmpty {
+            if let cells = block.cells, !cells.isEmpty {
+                PairedRow(block: block, cells: cells)
+            } else if acts.isEmpty {
                 drawn(.end)
             } else {
                 ViewThatFits(in: .horizontal) {
@@ -79,6 +81,7 @@ internal struct RowBlock: View {
         let style = block.style?.rawValue
         let ideal: CGFloat? = at == .under ? 0 : nil
         return HStack(spacing: 10) {
+            if let rail = block.rail { RowRailView(rail: rail, stacked: false) }
             if let tick = block.tick { RowTickBox(tick: tick, title: block.title ?? "") }
             if let figure = block.figure { Figure(figure: figure, seed: block.id ?? block.title ?? "") }
             VStack(alignment: .leading, spacing: 2) {

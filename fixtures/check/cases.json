@@ -1326,6 +1326,225 @@
     "faults": [
       {
         "fault": "shape",
+        "kind": "row",
+        "why": "`cells` must hold one or two rows"
+      },
+      {
+        "fault": "shape",
+        "kind": "row",
+        "why": "`cells` must hold one or two rows"
+      },
+      {
+        "fault": "shape",
+        "kind": "row",
+        "why": "a block other than a `row` in `cells`"
+      },
+      {
+        "fault": "shape",
+        "kind": "row",
+        "why": "a cell row may not hold `cells` or `rail`"
+      },
+      {
+        "fault": "shape",
+        "kind": "row",
+        "why": "a cell row may not hold `cells` or `rail`"
+      },
+      {
+        "fault": "shape",
+        "kind": "row",
+        "why": "empty `rail.label`"
+      },
+      {
+        "fault": "shape",
+        "kind": "row",
+        "why": "both `cells` and `tap`"
+      },
+      {
+        "fault": "shape",
+        "kind": "row",
+        "why": "both `cells` and `swipe`"
+      },
+      {
+        "fault": "shape",
+        "kind": "row",
+        "why": "both `cells` and `rounds`"
+      }
+    ],
+    "name": "row-cells",
+    "screen": {
+      "blocks": [
+        {
+          "cells": [
+            {
+              "id": "c1",
+              "tap": {
+                "action": "open"
+              },
+              "title": "Request",
+              "type": "row"
+            },
+            {
+              "id": "c2",
+              "tap": {
+                "action": "open"
+              },
+              "title": "Report",
+              "type": "row"
+            }
+          ],
+          "id": "ok-pair",
+          "rail": {
+            "label": "12",
+            "sub": "Thu"
+          },
+          "type": "row"
+        },
+        {
+          "cells": [
+            {
+              "id": "c3",
+              "title": "Only",
+              "type": "row"
+            }
+          ],
+          "id": "ok-one",
+          "type": "row"
+        },
+        {
+          "cells": [],
+          "id": "empty-cells",
+          "type": "row"
+        },
+        {
+          "cells": [
+            {
+              "id": "t1",
+              "title": "t1",
+              "type": "row"
+            },
+            {
+              "id": "t2",
+              "title": "t2",
+              "type": "row"
+            },
+            {
+              "id": "t3",
+              "title": "t3",
+              "type": "row"
+            }
+          ],
+          "id": "three-cells",
+          "type": "row"
+        },
+        {
+          "cells": [
+            {
+              "id": "tx",
+              "markdown": "x",
+              "type": "text"
+            }
+          ],
+          "id": "not-row",
+          "type": "row"
+        },
+        {
+          "cells": [
+            {
+              "cells": [
+                {
+                  "id": "inner",
+                  "title": "inner",
+                  "type": "row"
+                }
+              ],
+              "id": "nc",
+              "type": "row"
+            }
+          ],
+          "id": "nested-cells",
+          "type": "row"
+        },
+        {
+          "cells": [
+            {
+              "id": "nr",
+              "rail": {
+                "label": "1"
+              },
+              "title": "R",
+              "type": "row"
+            }
+          ],
+          "id": "nested-rail",
+          "type": "row"
+        },
+        {
+          "id": "empty-rail",
+          "rail": {
+            "label": "  "
+          },
+          "title": "R",
+          "type": "row"
+        },
+        {
+          "cells": [
+            {
+              "id": "ct",
+              "title": "ct",
+              "type": "row"
+            }
+          ],
+          "id": "cells-tap",
+          "tap": {
+            "action": "go"
+          },
+          "type": "row"
+        },
+        {
+          "cells": [
+            {
+              "id": "cs",
+              "title": "cs",
+              "type": "row"
+            }
+          ],
+          "id": "cells-swipe",
+          "swipe": [
+            {
+              "action": "del",
+              "label": "Del"
+            }
+          ],
+          "type": "row"
+        },
+        {
+          "cells": [
+            {
+              "id": "cr",
+              "title": "cr",
+              "type": "row"
+            }
+          ],
+          "id": "cells-rounds",
+          "rounds": [
+            {
+              "id": "rd",
+              "name": "n",
+              "state": "done"
+            }
+          ],
+          "type": "row"
+        }
+      ],
+      "id": "s",
+      "type": "screen"
+    }
+  },
+  {
+    "app": [],
+    "faults": [
+      {
+        "fault": "shape",
         "kind": "",
         "why": "a block that is no object"
       }
@@ -4551,6 +4770,96 @@
             "action": "open-t-lunch"
           },
           "title": "Lunch plans",
+          "type": "row"
+        }
+      ],
+      "type": "list"
+    }
+  },
+  {
+    "app": [],
+    "faults": [],
+    "name": "fixtures/blocks/list-paired.json",
+    "screen": {
+      "id": "paired",
+      "rows": [
+        {
+          "cells": [
+            {
+              "badge": {
+                "text": "approved",
+                "tone": "ok"
+              },
+              "id": "d-12-req",
+              "subtitle": "Pour slab, 40 bags",
+              "tap": {
+                "action": "open-req-12"
+              },
+              "title": "Request",
+              "type": "row"
+            },
+            {
+              "badge": {
+                "text": "filed",
+                "tone": "info"
+              },
+              "button": {
+                "action": "review-rep-12",
+                "label": "Review"
+              },
+              "id": "d-12-rep",
+              "subtitle": "Poured 38 bags, 2 left",
+              "tap": {
+                "action": "open-rep-12"
+              },
+              "title": "Report",
+              "type": "row"
+            }
+          ],
+          "id": "d-12",
+          "rail": {
+            "label": "12",
+            "sub": "Thu"
+          },
+          "title": "12 Thu",
+          "type": "row"
+        },
+        {
+          "cells": [
+            {
+              "badge": {
+                "text": "pending",
+                "tone": "warn"
+              },
+              "button": {
+                "action": "approve-req-13",
+                "label": "Approve"
+              },
+              "id": "d-13-req",
+              "subtitle": "Rebar delivery, 2 tons",
+              "tap": {
+                "action": "open-req-13"
+              },
+              "title": "Request",
+              "type": "row"
+            },
+            {
+              "button": {
+                "action": "file-rep-13",
+                "label": "File"
+              },
+              "id": "d-13-rep",
+              "subtitle": "Not filed yet",
+              "title": "Report",
+              "type": "row"
+            }
+          ],
+          "id": "d-13",
+          "rail": {
+            "label": "13",
+            "sub": "Fri"
+          },
+          "title": "13 Fri",
           "type": "row"
         }
       ],
@@ -13414,8 +13723,8 @@
       },
       {
         "at": [
-          "/blocks/49",
-          "/blocks/59"
+          "/blocks/50",
+          "/blocks/60"
         ],
         "fault": "twice",
         "id": "chips"
@@ -13423,15 +13732,15 @@
       {
         "at": [
           "/blocks/11",
-          "/blocks/64"
+          "/blocks/65"
         ],
         "fault": "twice",
         "id": "crew"
       },
       {
         "at": [
-          "/blocks/50",
-          "/blocks/67"
+          "/blocks/51",
+          "/blocks/68"
         ],
         "fault": "twice",
         "id": "changed"
@@ -13439,15 +13748,15 @@
       {
         "at": [
           "/blocks/7/blocks/1",
-          "/blocks/77"
+          "/blocks/78"
         ],
         "fault": "twice",
         "id": "hint"
       },
       {
         "at": [
-          "/blocks/68",
-          "/blocks/84"
+          "/blocks/69",
+          "/blocks/85"
         ],
         "fault": "twice",
         "id": "code"
@@ -13455,7 +13764,7 @@
       {
         "at": [
           "/blocks/7/blocks/2",
-          "/blocks/95"
+          "/blocks/96"
         ],
         "fault": "twice",
         "id": "say"
@@ -13464,7 +13773,7 @@
         "action": "say",
         "at": [
           "/blocks/7/blocks/2",
-          "/blocks/95"
+          "/blocks/96"
         ],
         "block": "say",
         "fault": "act-twice"
@@ -13472,7 +13781,7 @@
       {
         "at": [
           "/blocks/8",
-          "/blocks/107"
+          "/blocks/108"
         ],
         "fault": "twice",
         "id": "bar"
@@ -13480,7 +13789,7 @@
       {
         "at": [
           "/blocks/2",
-          "/blocks/109"
+          "/blocks/110"
         ],
         "fault": "twice",
         "id": "side"
@@ -13488,7 +13797,7 @@
       {
         "at": [
           "/blocks/2/blocks/0",
-          "/blocks/116"
+          "/blocks/117"
         ],
         "fault": "twice",
         "id": "lines"
@@ -13496,7 +13805,7 @@
       {
         "at": [
           "/blocks/10",
-          "/blocks/133"
+          "/blocks/134"
         ],
         "fault": "twice",
         "id": "chat"
@@ -13504,7 +13813,7 @@
       {
         "at": [
           "/blocks/16",
-          "/blocks/156"
+          "/blocks/157"
         ],
         "fault": "twice",
         "id": "bare"
@@ -17141,6 +17450,94 @@
                 "action": "open-t-lunch"
               },
               "title": "Lunch plans",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        },
+        {
+          "fallback": {
+            "title": "list"
+          },
+          "id": "paired",
+          "rows": [
+            {
+              "cells": [
+                {
+                  "badge": {
+                    "text": "approved",
+                    "tone": "ok"
+                  },
+                  "id": "d-12-req",
+                  "subtitle": "Pour slab, 40 bags",
+                  "tap": {
+                    "action": "open-req-12"
+                  },
+                  "title": "Request",
+                  "type": "row"
+                },
+                {
+                  "badge": {
+                    "text": "filed",
+                    "tone": "info"
+                  },
+                  "button": {
+                    "action": "review-rep-12",
+                    "label": "Review"
+                  },
+                  "id": "d-12-rep",
+                  "subtitle": "Poured 38 bags, 2 left",
+                  "tap": {
+                    "action": "open-rep-12"
+                  },
+                  "title": "Report",
+                  "type": "row"
+                }
+              ],
+              "id": "d-12",
+              "rail": {
+                "label": "12",
+                "sub": "Thu"
+              },
+              "title": "12 Thu",
+              "type": "row"
+            },
+            {
+              "cells": [
+                {
+                  "badge": {
+                    "text": "pending",
+                    "tone": "warn"
+                  },
+                  "button": {
+                    "action": "approve-req-13",
+                    "label": "Approve"
+                  },
+                  "id": "d-13-req",
+                  "subtitle": "Rebar delivery, 2 tons",
+                  "tap": {
+                    "action": "open-req-13"
+                  },
+                  "title": "Request",
+                  "type": "row"
+                },
+                {
+                  "button": {
+                    "action": "file-rep-13",
+                    "label": "File"
+                  },
+                  "id": "d-13-rep",
+                  "subtitle": "Not filed yet",
+                  "title": "Report",
+                  "type": "row"
+                }
+              ],
+              "id": "d-13",
+              "rail": {
+                "label": "13",
+                "sub": "Fri"
+              },
+              "title": "13 Fri",
               "type": "row"
             }
           ],

@@ -63,7 +63,7 @@ pub fn a11y(v: &Value) -> (&str, &str) {
     let kind = text_of(v, "type").unwrap_or_default();
     let tap = v.get("tap").filter(|t| t.is_object());
     let url = tap.is_some_and(|t| t.get("url").is_some_and(|u| !u.is_null()));
-    let wrapped = ["rounds", "swipe"]
+    let wrapped = ["rounds", "swipe", "cells"]
         .iter()
         .any(|k| v.get(k).and_then(Value::as_array).is_some_and(|a| !a.is_empty()));
     let role = match kind {

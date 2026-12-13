@@ -1,11 +1,11 @@
 use std::borrow::Cow;
 use std::ops::Range;
 
-use blocks::{Act, Bar, Row, RowTick, Shown, Tone, Toned};
+use blocks::{Act, Bar, Block, Row, RowRail, RowTick, Shown, Tone, Toned};
 use egui::text::{LayoutJob, TextFormat};
 use egui::{
-    vec2, Align, Button, Checkbox, Id, Layout, Rect, Response, RichText, Sense, TextStyle, TextWrapMode, Ui, UiBuilder,
-    WidgetInfo,
+    pos2, vec2, Align, Button, Checkbox, Id, Layout, Rect, Response, RichText, Sense, TextStyle, TextWrapMode, Ui,
+    UiBuilder, WidgetInfo,
 };
 
 use crate::act;
@@ -19,13 +19,17 @@ use crate::text::shown;
 pub(super) const DRAW: Option<Draw<Row>> = Some(draw);
 
 const NARROW: f32 = 600.0;
+const RAIL_W: f32 = 52.0;
 
 fn draw(b: &Row, ui: &mut Ui, cx: &mut Cx<'_>) {
+    if let Some(cells) = b.cells.as_deref().filter(|c| !c.is_empty()) {
+        return paired(b, cells, ui, cx);
+    }
     if cx.tile {
         return tile(b, ui, cx);
     }
     let acts = b.buttons.as_deref().unwrap_or_default();
-    let narrow = ui.ctx().content_rect().width() < NARROW;
+    let narrow = ui.available_width().min(ui.ctx().content_rect().width()) < NARROW;
     let fold = (narrow && !acts.is_empty()).then(|| ui.make_persistent_id(("row-fold", b.id.as_deref(), &b.title)));
     let folded = fold.is_some_and(|id| ui.data(|d| d.get_temp(id)).unwrap_or(false));
     let own = b.menu.as_deref().unwrap_or_default();
@@ -58,11 +62,91 @@ fn draw(b: &Row, ui: &mut Ui, cx: &mut Cx<'_>) {
     }
 }
 
+fn rail(r: &RowRail, stacked: bool, ui: &mut Ui, cx: &Cx<'_>) {
+    let label = RichText::new(&r.label).strong().color(cx.look.fg(ui));
+    if stacked {
+        ui.horizontal_wrapped(|ui| {
+            ui.style_mut().wrap_mode = Some(TextWrapMode::Wrap);
+            bidi::label(ui, label);
+            if let Some(sub) = r.sub.as_deref().filter(|s| !s.is_empty()) {
+                bidi::label(ui, RichText::new(sub).small().color(cx.look.mute(ui)));
+            }
+        });
+    } else {
+        ui.allocate_ui_with_layout(vec2(RAIL_W, 0.0), Layout::top_down(Align::Center), |ui| {
+            ui.style_mut().wrap_mode = Some(TextWrapMode::Wrap);
+            bidi::label(ui, label);
+            if let Some(sub) = r.sub.as_deref().filter(|s| !s.is_empty()) {
+                bidi::label(ui, RichText::new(sub).small().color(cx.look.mute(ui)));
+            }
+        });
+    }
+}
+
+fn paired(b: &Row, cells: &[Block], ui: &mut Ui, cx: &mut Cx<'_>) {
+    let was_tile = std::mem::replace(&mut cx.tile, false);
+    let narrow = ui.available_width().min(ui.ctx().content_rect().width()) < NARROW;
+    let under = ui.painter().add(egui::Shape::Noop);
+    let mut splits: Vec<f32> = vec![];
+    let r = ui
+        .scope(|ui| {
+            if narrow {
+                ui.vertical(|ui| {
+                    if let Some(rl) = &b.rail {
+                        rail(rl, true, ui, cx);
+                        ui.separator();
+                    }
+                    for (i, cell) in cells.iter().enumerate() {
+                        if i > 0 {
+                            ui.separator();
+                        }
+                        cx.blocks(ui, std::slice::from_ref(cell));
+                    }
+                });
+            } else {
+                let gap = ui.spacing().item_spacing.x;
+                ui.horizontal_top(|ui| {
+                    if let Some(rl) = &b.rail {
+                        rail(rl, false, ui, cx);
+                        splits.push(ui.cursor().left() - gap * 0.5);
+                    }
+                    let col_w = ((ui.available_width() - gap) / 2.0).max(0.0);
+                    for (i, cell) in cells.iter().enumerate() {
+                        if i > 0 {
+                            splits.push(ui.cursor().left() - gap * 0.5);
+                        }
+                        ui.allocate_ui_with_layout(vec2(col_w, 0.0), Layout::top_down(Align::Min), |ui| {
+                            ui.set_width(col_w);
+                            cx.blocks(ui, std::slice::from_ref(cell));
+                        });
+                    }
+                });
+            }
+        })
+        .response;
+    cx.tile = was_tile;
+    let line = egui::Stroke::new(1.0, cx.look.line(ui));
+    for x in splits {
+        ui.painter().vline(x, r.rect.y_range(), line);
+    }
+    if b.current == Some(true) {
+        let fill = cx.look.hover(ui);
+        ui.painter().set(
+            under,
+            egui::epaint::RectShape::new(r.rect, cx.look.radius(), fill, line, egui::StrokeKind::Inside),
+        );
+        ui.ctx().accesskit_node_builder(r.id, |n| n.set_selected(true));
+    }
+}
+
 fn head(b: &Row, fold: Option<Id>, ui: &mut Ui, cx: &mut Cx<'_>) {
     let (look, values, now) = (cx.look, cx.values(), cx.now);
     let text = |s| shown(s, values, now);
     ui.horizontal(|ui| {
         ui.set_min_width(ui.available_width());
+        if let Some(rl) = &b.rail {
+            rail(rl, false, ui, cx);
+        }
         if let Some(t) = &b.tick {
             tick(t, &b.title, ui, cx);
         }
@@ -89,8 +173,9 @@ fn head(b: &Row, fold: Option<Id>, ui: &mut Ui, cx: &mut Cx<'_>) {
             for a in wide.iter().rev() {
                 action(ui, cx, a, tall);
             }
+            let cap = (ui.available_width() * 0.4).max(48.0).min(ui.available_width()).floor();
             for a in b.button.iter().chain(b.swipe.iter().flatten()) {
-                menu::act(ui, cx, a);
+                row_act(ui, cx, a, cap);
             }
             if let Some(l) = &b.badge {
                 if l.popover.is_some() {
@@ -108,6 +193,18 @@ fn head(b: &Row, fold: Option<Id>, ui: &mut Ui, cx: &mut Cx<'_>) {
             });
         });
     });
+}
+
+fn row_act(ui: &mut Ui, cx: &mut Cx<'_>, a: &Act, cap: f32) {
+    let avail = ui.available_rect_before_wrap();
+    let left = (avail.right() - cap).max(avail.left()).min(avail.right());
+    let max_rect = Rect::from_min_max(pos2(left, avail.top()), avail.right_bottom());
+    ui.scope_builder(
+        UiBuilder::new()
+            .max_rect(max_rect)
+            .layout(Layout::right_to_left(Align::Min)),
+        |ui| menu::short(ui, cx, a),
+    );
 }
 
 fn tick(t: &RowTick, title: &str, ui: &mut Ui, cx: &mut Cx<'_>) {

@@ -43,9 +43,13 @@ function text(v: unknown): string {
   return rec(v) ? text(v["text"]) : "";
 }
 
-/// The text a row is matched on: a table row's cells, else a row's title, subtitle and value.
+/// The text a row is matched on: a table row's cells, a paired row's rail and cells, else a row's title, subtitle and value.
 export function said(r: unknown): string {
   if (!rec(r)) return "";
+  if (Array.isArray(r["cells"])) {
+    const rail = rec(r["rail"]) ? [text(r["rail"]["label"]), text(r["rail"]["sub"])] : [];
+    return [...rail, ...r["cells"].map(said)].join(" ");
+  }
   return (rec(r["cells"]) ? Object.values(r["cells"]) : [r["title"], r["subtitle"], r["value"]]).map(text).join(" ");
 }
 

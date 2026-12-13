@@ -270,7 +270,7 @@ function holds(e, s) {
   return x === void 0 || !sound(x) ? void 0 : ev(x, s) === true;
 }
 var list = (v) => Array.isArray(v) ? v.filter(rec) : [];
-var kids = (b) => [...list(b["blocks"]), ...list(b["rows"]), ...b["type"] === "row" ? [] : list(b["buttons"]), ...[...list(b["rounds"]), ...list(b["items"])].flatMap((r) => list(r["blocks"])), ...list(b["tracks"]).flatMap((r) => list(r["detail"]))];
+var kids = (b) => [...list(b["blocks"]), ...list(b["rows"]), ...list(b["cells"]), ...b["type"] === "row" ? [] : list(b["buttons"]), ...[...list(b["rounds"]), ...list(b["items"])].flatMap((r) => list(r["blocks"])), ...list(b["tracks"]).flatMap((r) => list(r["detail"]))];
 var named = (b) => list(b["fields"]).filter((f) => typeof f["name"] === "string");
 var actionOf = (a) => {
   const k = a["action"] ?? (rec(a["tap"]) ? a["tap"]["action"] : void 0);
@@ -381,12 +381,12 @@ function under(b, drawn2) {
   if (hits2) return hits2;
   const split = columns(b);
   if (split) return split.flat();
-  const lists = ["blocks", b["type"] === "table" || b["type"] === "terminal" ? "" : "rows", b["type"] === "row" ? "" : "buttons"].flatMap((k) => Array.isArray(b[k]) ? b[k] : []);
+  const lists = ["blocks", b["type"] === "table" || b["type"] === "terminal" ? "" : "rows", b["type"] === "row" ? "" : "buttons", "cells"].flatMap((k) => Array.isArray(b[k]) ? b[k] : []);
   return lists.concat([...blks(b["rounds"]), ...blks(b["items"])].flatMap((r) => Array.isArray(r["blocks"]) ? r["blocks"] : []));
 }
 function role(b, kind) {
   const tap = isBlk(b["tap"]) ? b["tap"] : null;
-  const wrapped = ["rounds", "swipe"].some((k) => Array.isArray(b[k]) && b[k].length > 0);
+  const wrapped = ["rounds", "swipe", "cells"].some((k) => Array.isArray(b[k]) && b[k].length > 0);
   if ((kind === "button" || kind === "row") && tap?.["url"] != null && !wrapped) return "link";
   if (kind === "row" && tap && !wrapped || kind === "button" || kind === "editor") return "button";
   if ((kind === "modal" || kind === "sheet") && b["variant"] === "alert") return "alertdialog";
@@ -9021,6 +9021,15 @@ var defs = {
           "null"
         ]
       },
+      "cells": {
+        "items": {
+          "$ref": "#/$defs/Block"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
       "changed": {
         "type": [
           "boolean",
@@ -9100,6 +9109,16 @@ var defs = {
         "type": [
           "array",
           "null"
+        ]
+      },
+      "rail": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/RowRail"
+          },
+          {
+            "type": "null"
+          }
         ]
       },
       "rounds": {
@@ -9226,6 +9245,23 @@ var defs = {
         ]
       }
     },
+    "type": "object"
+  },
+  "RowRail": {
+    "properties": {
+      "label": {
+        "type": "string"
+      },
+      "sub": {
+        "type": [
+          "string",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "label"
+    ],
     "type": "object"
   },
   "RowStyle": {
@@ -13435,7 +13471,7 @@ var defs = {
 };
 
 // src/core/check.ts
-var LISTS = ["blocks", "rows", "buttons"];
+var LISTS = ["blocks", "rows", "buttons", "cells"];
 var LINKS = ["url", "href", "link", "open", "src"];
 var KINDS2 = Object.keys(kinds);
 var isObj = (v) => typeof v === "object" && v !== null && !Array.isArray(v);
@@ -13512,11 +13548,24 @@ function placed(o) {
   return lists.flatMap(([at2, l]) => Array.isArray(l) ? l.map((v, i) => [`${at2}/${i}`, v]) : []);
 }
 var hit = (v) => Array.isArray(v) ? v.some(hit) : isObj(v) && !("type" in v) && ("hits" in v && "text" in v || Object.values(v).some(hit));
-function unrow(s) {
+function unrow(s, o) {
+  if (isObj(s["rail"]) && str2(s["rail"]["label"])?.trim() === "") return "empty `rail.label`";
   if (Array.isArray(s["meta"]) && s["meta"].length > 2) return "more than two `meta` lines";
   if (Array.isArray(s["buttons"]) && s["buttons"].length > 3) return "more than three `buttons`";
   if (s["button"] != null && s["buttons"] != null) return "both `button` and `buttons`";
-  return unhit(s);
+  const hitWhy = unhit(s);
+  if (hitWhy !== void 0) return hitWhy;
+  const cv = o["cells"];
+  if (cv != null) {
+    if (!Array.isArray(cv)) return "`cells` must be a list of rows";
+    if (cv.length === 0 || cv.length > 2) return "`cells` must hold one or two rows";
+    if (o["rounds"] != null) return "both `cells` and `rounds`";
+    if (o["swipe"] != null) return "both `cells` and `swipe`";
+    if (o["tap"] != null) return "both `cells` and `tap`";
+    if (cv.some((c) => !isObj(c) || c["type"] !== "row")) return "a block other than a `row` in `cells`";
+    if (cv.some((c) => isObj(c) && (c["cells"] != null || c["rail"] != null))) return "a cell row may not hold `cells` or `rail`";
+  }
+  return void 0;
 }
 function unhit(s) {
   const l = s["subtitle"];
@@ -13632,7 +13681,7 @@ var Walk = class {
     } else {
       const known = props(def, top);
       for (const field of sorted(top)) if (!(field in known) && field !== "type" && field !== "fallback") this.out.push({ fault: "extra", kind, field });
-      const why = kind === "steps" ? unplaced(top) : kind === "row" ? unrow(top) : kind === "stat" ? unstat(top) : kind === "screen" ? unscreen(top) : void 0;
+      const why = kind === "steps" ? unplaced(top) : kind === "row" ? unrow(top, o) : kind === "stat" ? unstat(top) : kind === "screen" ? unscreen(top) : void 0;
       if (why !== void 0) this.out.push({ fault: "shape", kind, why });
       if (Object.entries(o).some(([f, v]) => (kind !== "row" || f !== "subtitle") && hit(v))) this.out.push({ fault: "shape", kind, why: "hits on a label that is not a row's subtitle" });
     }
@@ -13822,7 +13871,7 @@ function worked(b, r) {
 // src/core/built.ts
 var checked = /* @__PURE__ */ Symbol("built");
 var KINDS3 = Object.keys(hooks);
-var LISTS2 = ["blocks", "rows", "buttons", "peek"];
+var LISTS2 = ["blocks", "rows", "buttons", "peek", "cells"];
 var DRAWN = ["row", "text", "island"];
 var NAMED = ["title", "label", "header", "question", "name", "file", "command", "source", "src"];
 var isObj2 = (v) => typeof v === "object" && v !== null && !Array.isArray(v);
@@ -13944,6 +13993,10 @@ function text4(v) {
 }
 function said(r) {
   if (!rec2(r)) return "";
+  if (Array.isArray(r["cells"])) {
+    const rail = rec2(r["rail"]) ? [text4(r["rail"]["label"]), text4(r["rail"]["sub"])] : [];
+    return [...rail, ...r["cells"].map(said)].join(" ");
+  }
   return (rec2(r["cells"]) ? Object.values(r["cells"]) : [r["title"], r["subtitle"], r["value"]]).map(text4).join(" ");
 }
 function each2(v, f) {

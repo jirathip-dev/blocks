@@ -23,7 +23,7 @@ import { land } from "../opened.ts";
 
 const drawn = (b: Blk): [string, string][] => [
   ...(typeof b["id"] === "string" ? [[b["id"], String(b["type"])] satisfies [string, string]] : []),
-  ...["blocks", "rows", "buttons"].flatMap((k) => blks(b[k]).flatMap(drawn)),
+  ...["blocks", "rows", "cells", "buttons"].flatMap((k) => blks(b[k]).flatMap(drawn)),
   ...blks(b["tracks"]).flatMap((r) => blks(r["detail"]).flatMap(drawn)),
 ];
 

@@ -1,13 +1,17 @@
 use crate::kind::sample::stack;
-use crate::kind::{Accessory, Message, Role, Act, Bar, Block, Chip, Figure, Fit, Label, Round, RowStyle, RowTick, Shown, Tap, Tone, Toned};
+use crate::kind::{
+    Accessory, Act, Bar, Block, Chip, Figure, Fit, Label, Message, Role, Round, RowRail, RowStyle, RowTick, Shown, Tap,
+    Tone, Toned,
+};
 
 listed! { 4: Row(Row) = "row" }
 
 kind! {
-    /// One row of a list; `key` (an issue ID) leads its title in muted text, `meta` adds up to two more muted lines under the subtitle, `bar` draws a thin progress bar under its title and subtitle, its count shown in `value`; `current` marks the row whose page is in view, drawn highlighted; `unread` draws one accent dot at its trailing edge; `tick` draws a checkbox before its title; `badges` wrap in a line of chips under its subtitle, each tap running its own `tap`, not the row's; `buttons` draws up to three acts as buttons, at the row's end on a wide screen and under its subtitle on a phone, folding into its ⋯ menu when they do not fit; `peek` is the preview a long press or right-click lifts above its `menu`, a tap on it running `tap`.
+    /// One row of a list; `key` (an issue ID) leads its title in muted text, `meta` adds up to two more muted lines under the subtitle, `bar` draws a thin progress bar under its title and subtitle, its count shown in `value`; `current` marks the row whose page is in view, drawn highlighted; `unread` draws one accent dot at its trailing edge; `tick` draws a checkbox before its title; `badges` wrap in a line of chips under its subtitle, each tap running its own `tap`, not the row's; `buttons` draws up to three acts as buttons, at the row's end on a wide screen and under its subtitle on a phone, folding into its ⋯ menu when they do not fit; `peek` is the preview a long press or right-click lifts above its `menu`, a tap on it running `tap`; `rail` adds a leading label (such as a day number and weekday) and `cells` lays one or two child rows side by side at wide widths and stacked on a phone.
     pub struct Row {
         id: Option<String>,
         key: Option<String>,
+        rail: Option<RowRail>,
         tick: Option<RowTick>,
         #[serde(default)]
         title: String,
@@ -34,6 +38,7 @@ kind! {
         bar: Option<Bar>,
         current: Option<bool>,
         peek: Option<Vec<Block>>,
+        cells: Option<Vec<Block>>,
     }
 }
 
@@ -41,10 +46,44 @@ impl Row {
     pub(crate) fn holds_acts(o: &crate::kind::Fields, key: &str) -> bool {
         key == "buttons" && o.get("type").and_then(serde_json::Value::as_str) == Some("row")
     }
+
+    pub(crate) fn stray(o: &crate::kind::Fields) -> Option<String> {
+        let v = o.get("cells").filter(|v| !v.is_null())?;
+        let Some(cells) = v.as_array() else {
+            return Some("`cells` must be a list of rows".into());
+        };
+        if cells.is_empty() || cells.len() > 2 {
+            return Some("`cells` must hold one or two rows".into());
+        }
+        if o.get("rounds").is_some_and(|x| !x.is_null()) {
+            return Some("both `cells` and `rounds`".into());
+        }
+        if o.get("swipe").is_some_and(|x| !x.is_null()) {
+            return Some("both `cells` and `swipe`".into());
+        }
+        if o.get("tap").is_some_and(|x| !x.is_null()) {
+            return Some("both `cells` and `tap`".into());
+        }
+        if cells
+            .iter()
+            .any(|c| c.get("type").and_then(serde_json::Value::as_str) != Some("row"))
+        {
+            return Some("a block other than a `row` in `cells`".into());
+        }
+        if cells.iter().any(|c| {
+            c.get("cells").is_some_and(|x| !x.is_null()) || c.get("rail").is_some_and(|x| !x.is_null())
+        }) {
+            return Some("a cell row may not hold `cells` or `rail`".into());
+        }
+        None
+    }
 }
 
 impl Fit for Row {
     const UNFIT: Option<fn(&Self) -> Option<String>> = Some(|r| {
+        if r.rail.as_ref().is_some_and(|rail| rail.label.trim().is_empty()) {
+            return Some("empty `rail.label`".into());
+        }
         if r.meta.as_ref().is_some_and(|m| m.len() > 2) {
             return Some("more than two `meta` lines".into());
         }

@@ -79,11 +79,40 @@ fn figure(w: &mut W<'_>, f: &Value) {
 
 pub(super) fn draw(w: &mut W<'_>, b: &Value) {
     let tile = std::mem::take(&mut w.listed);
-    if list(b, "rounds").is_empty() {
+    if !list(b, "cells").is_empty() {
+        paired(w, b, tile);
+    } else if list(b, "rounds").is_empty() {
         row_of(w, b, Some(tile));
     } else {
         rounds::row(w, b);
     }
+}
+
+fn rail(w: &mut W<'_>, r: &Value) {
+    let label = shown(r.get("label"));
+    w.open("span", "rrl b-row__rail", &[]);
+    w.el("span", "rrn", &label);
+    if let Some(sub) = get(r, "sub").filter(|s| !s.is_empty()) {
+        w.el("span", "rrs", sub);
+    }
+    w.close("span");
+}
+
+fn paired(w: &mut W<'_>, b: &Value, tile: bool) {
+    let surface = if tile { " as-surface" } else { "" };
+    let cls = format!("{} paired{surface}", classes(b));
+    let mut attrs: Vec<(&str, &str)> = vec![];
+    if b.get("current").and_then(Value::as_bool) == Some(true) {
+        attrs.push(("aria-current", "page"));
+    }
+    w.open_block("div", &cls, b, &attrs);
+    if let Some(r) = b.get("rail").filter(|r| r.is_object()) {
+        rail(w, r);
+    }
+    w.open("div", "rcs b-row__cells", &[]);
+    super::kids(w, list(b, "cells"));
+    w.close("div");
+    w.close("div");
 }
 
 fn tick(w: &mut W<'_>, b: &Value, t: &Value) {
@@ -163,6 +192,9 @@ fn subtitle(w: &mut W<'_>, sub: &Value) {
 }
 
 pub(super) fn face(w: &mut W<'_>, b: &Value, sub: bool) {
+    if let Some(r) = b.get("rail").filter(|r| r.is_object()) {
+        rail(w, r);
+    }
     if let Some(t) = b.get("tick").filter(|t| t.is_object()) {
         tick(w, b, t);
     }

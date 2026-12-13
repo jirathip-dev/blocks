@@ -291,3 +291,95 @@ fn a_rows_tick_writes_a_named_checkbox_before_its_title_live_with_its_action_and
         );
     }
 }
+
+#[test]
+fn a_paired_row_writes_its_rail_and_two_independent_cell_rows_with_their_own_taps_badges_and_buttons() {
+    let screen = Built::new(serde_json::json!({
+        "type": "screen",
+        "id": "history",
+        "blocks": [{
+            "type": "list",
+            "id": "days",
+            "rows": [{
+                "type": "row",
+                "id": "d-12",
+                "title": "12 Thu",
+                "rail": {"label": "12", "sub": "Thu"},
+                "cells": [
+                    {
+                        "type": "row",
+                        "id": "d-12-req",
+                        "title": "Request",
+                        "badge": {"text": "approved", "tone": "ok"},
+                        "tap": {"action": "open-req"}
+                    },
+                    {
+                        "type": "row",
+                        "id": "d-12-rep",
+                        "title": "Report",
+                        "badge": {"text": "filed", "tone": "info"},
+                        "button": {"label": "Review", "action": "review-rep"},
+                        "tap": {"action": "open-rep"}
+                    }
+                ]
+            }]
+        }]
+    }));
+    assert_eq!(screen.check(&[]), vec![]);
+    let h = site::fragment(&screen, "/act");
+    assert!(h.contains("class=\"row paired as-surface b b-row\" data-block=\"row\" data-id=\"d-12\" role=\"group\" aria-label=\"12 Thu\""), "{h}");
+    assert!(
+        h.contains(
+            "<span class=\"rrl b-row__rail\"><span class=\"rrn\">12</span><span class=\"rrs\">Thu</span></span>"
+        ),
+        "{h}"
+    );
+    assert!(h.contains("<div class=\"rcs b-row__cells\">"), "{h}");
+    assert!(
+        h.contains("data-id=\"d-12-req\" tabindex=\"0\" data-action=\"open-req\" role=\"button\""),
+        "{h}"
+    );
+    assert!(
+        h.contains("data-id=\"d-12-rep\" tabindex=\"0\" data-action=\"open-rep\" role=\"button\""),
+        "{h}"
+    );
+    assert!(h.contains("data-action=\"review-rep\""), "{h}");
+    assert!(h.contains("name=\"_block\" value=\"d-12-rep\""), "{h}");
+    assert!(!h.contains("data-id=\"d-12-req\" class=\"row tap as-surface"), "{h}");
+}
+
+#[test]
+fn apply_and_diff_update_a_cell_inside_a_paired_row() {
+    let make = |req: &str, rep: &str| -> blocks::Block {
+        serde_json::from_value(serde_json::json!({
+            "type": "screen",
+            "id": "s",
+            "blocks": [{
+                "type": "list",
+                "id": "days",
+                "rows": [{
+                    "type": "row",
+                    "id": "d-12",
+                    "rail": {"label": "12", "sub": "Thu"},
+                    "cells": [
+                        {"type": "row", "id": "d-12-req", "title": "Request", "subtitle": req},
+                        {"type": "row", "id": "d-12-rep", "title": "Report", "subtitle": rep}
+                    ]
+                }]
+            }]
+        }))
+        .unwrap()
+    };
+    let mut screen = make("Pending", "Done");
+    let next = make("Approved", "Reviewed");
+    let ops = blocks::diff(&screen, &next);
+    assert!(
+        matches!(&ops[..], [blocks::Op::Merge { id, .. }] if id == "d-12"),
+        "{ops:?}"
+    );
+    blocks::apply(&mut screen, &ops).unwrap();
+    assert_eq!(screen, next);
+    let json = serde_json::to_value(&screen).unwrap();
+    assert_eq!(json["blocks"][0]["rows"][0]["cells"][0]["subtitle"], "Approved");
+    assert_eq!(json["blocks"][0]["rows"][0]["cells"][1]["subtitle"], "Reviewed");
+}

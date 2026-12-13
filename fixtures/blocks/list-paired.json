@@ -1,0 +1,85 @@
+{
+  "type": "list",
+  "id": "paired",
+  "rows": [
+    {
+      "type": "row",
+      "id": "d-12",
+      "rail": {
+        "label": "12",
+        "sub": "Thu"
+      },
+      "title": "12 Thu",
+      "cells": [
+        {
+          "type": "row",
+          "id": "d-12-req",
+          "title": "Request",
+          "subtitle": "Pour slab, 40 bags",
+          "badge": {
+            "text": "approved",
+            "tone": "ok"
+          },
+          "tap": {
+            "action": "open-req-12"
+          }
+        },
+        {
+          "type": "row",
+          "id": "d-12-rep",
+          "title": "Report",
+          "subtitle": "Poured 38 bags, 2 left",
+          "badge": {
+            "text": "filed",
+            "tone": "info"
+          },
+          "tap": {
+            "action": "open-rep-12"
+          },
+          "button": {
+            "label": "Review",
+            "action": "review-rep-12"
+          }
+        }
+      ]
+    },
+    {
+      "type": "row",
+      "id": "d-13",
+      "rail": {
+        "label": "13",
+        "sub": "Fri"
+      },
+      "title": "13 Fri",
+      "cells": [
+        {
+          "type": "row",
+          "id": "d-13-req",
+          "title": "Request",
+          "subtitle": "Rebar delivery, 2 tons",
+          "badge": {
+            "text": "pending",
+            "tone": "warn"
+          },
+          "tap": {
+            "action": "open-req-13"
+          },
+          "button": {
+            "label": "Approve",
+            "action": "approve-req-13"
+          }
+        },
+        {
+          "type": "row",
+          "id": "d-13-rep",
+          "title": "Report",
+          "subtitle": "Not filed yet",
+          "button": {
+            "label": "File",
+            "action": "file-rep-13"
+          }
+        }
+      ]
+    }
+  ]
+}

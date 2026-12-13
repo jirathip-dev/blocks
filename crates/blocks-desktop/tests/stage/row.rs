@@ -296,6 +296,192 @@ fn an_unread_dot_paints_in_the_lead_colour_and_takes_the_text_colour_in_a_monoch
     );
 }
 
+fn render_at(doc: &serde_json::Value, width: f32, height: f32) -> (egui::Context, Stage) {
+    let ctx = egui::Context::default();
+    let mut stage = Stage::default();
+    stage.set(Some(&serde_json::from_value(doc.clone()).unwrap()));
+    let kit = blocks_desktop::Kit::default();
+    let input = egui::RawInput {
+        screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(width, height))),
+        ..Default::default()
+    };
+    for _ in 0..2 {
+        let mut out = ctx.run_ui(input.clone(), |ui| {
+            stage.show(ui, &kit, 0.0);
+        });
+        out.textures_delta.clear();
+    }
+    (ctx, stage)
+}
+
+fn paired_row_screen() -> serde_json::Value {
+    serde_json::json!({
+        "type": "screen", "id": "s",
+        "blocks": [{
+            "type": "list", "id": "days",
+            "rows": [{
+                "type": "row", "id": "d-12", "title": "12 Thu",
+                "rail": {"label": "12", "sub": "Thu"},
+                "cells": [
+                    {
+                        "type": "row", "id": "d-12-req", "title": "Request", "subtitle": "Pour slab",
+                        "badge": {"text": "approved", "tone": "ok"},
+                        "tap": {"action": "open-req"}
+                    },
+                    {
+                        "type": "row", "id": "d-12-rep", "title": "Report", "subtitle": "Poured 38 bags",
+                        "badge": {"text": "filed", "tone": "info"},
+                        "button": {"label": "Review", "action": "review-rep"},
+                        "tap": {"action": "open-rep"}
+                    }
+                ]
+            }]
+        }]
+    })
+}
+
+#[test]
+fn a_paired_row_lays_cells_side_by_side_at_wide_widths_stacks_on_a_phone_and_fires_each_cell_independently() {
+    let screen = paired_row_screen();
+    let (ctx, mut wide) = render_at(&screen, 900.0, 600.0);
+    let hits = wide.drawn().unwrap().hits.clone();
+    let (left, right) = (hits["d-12-req"].rect, hits["d-12-rep"].rect);
+    assert!(
+        left[0] + left[2] <= right[0] + 2.0,
+        "wide cells must sit side by side: left={left:?} right={right:?}"
+    );
+    assert!(
+        (left[1] - right[1]).abs() < 4.0,
+        "wide cells must share top y: left={left:?} right={right:?}"
+    );
+    let tap_events = tap(&ctx, &mut wide, centre(hits["d-12-req"].tap.unwrap_or(left)));
+    assert!(
+        matches!(&tap_events[..], [blocks_desktop::Event::Act(a)] if a.action == "open-req" && a.block.as_deref() == Some("d-12-req")),
+        "{tap_events:?}"
+    );
+    let button_events = tap(&ctx, &mut wide, centre(hits["review-rep"].tap.unwrap()));
+    assert!(
+        matches!(&button_events[..], [blocks_desktop::Event::Act(a)] if a.action == "review-rep" && a.block.as_deref() == Some("d-12-rep")),
+        "{button_events:?}"
+    );
+    let (_, narrow) = render_at(&screen, 390.0, 600.0);
+    let narrow_hits = &narrow.drawn().unwrap().hits;
+    let (upper, lower) = (narrow_hits["d-12-req"].rect, narrow_hits["d-12-rep"].rect);
+    assert!(
+        upper[1] + upper[3] <= lower[1] + 2.0,
+        "phone cells must stack: upper={upper:?} lower={lower:?}"
+    );
+    assert!(
+        (upper[0] - lower[0]).abs() < 4.0,
+        "phone cells must align on x: upper={upper:?} lower={lower:?}"
+    );
+}
+
+#[test]
+fn a_paired_row_with_a_long_rail_stays_within_wide_bounds() {
+    let long_list: serde_json::Value =
+        serde_json::from_str(include_str!("../../../../fixtures/stress/list-paired-long.json")).unwrap();
+    let long_screen = serde_json::json!({"type": "screen", "id": "s", "blocks": [long_list]});
+    let (_, stage) = render_at(&long_screen, 900.0, 900.0);
+    let hits = &stage.drawn().unwrap().hits;
+    let (outer, first, second) = (hits["d-12"].rect, hits["d-12-req"].rect, hits["d-12-rep"].rect);
+    assert!(
+        second[0] + second[2] <= 901.0 && outer[0] + outer[2] <= 901.0,
+        "long rail must not overflow 900px: row={outer:?} first={first:?} second={second:?}"
+    );
+}
+
+#[test]
+fn a_paired_row_with_long_button_labels_stays_within_phone_bounds_and_stacks() {
+    let long_list: serde_json::Value =
+        serde_json::from_str(include_str!("../../../../fixtures/stress/list-paired-long.json")).unwrap();
+    let long_screen = serde_json::json!({"type": "screen", "id": "s", "blocks": [long_list]});
+    let (_, stage) = render_at(&long_screen, 390.0, 844.0);
+    let hits = &stage.drawn().unwrap().hits;
+    for id in ["d-12", "d-12-req", "d-12-rep", "d-13", "d-13-req", "d-13-rep"] {
+        let r = hits[id].rect;
+        assert!(
+            r[0] >= -0.5 && r[0] + r[2] <= 390.5,
+            "{id} must fit inside 390px: {r:?}"
+        );
+    }
+    let (first, second) = (hits["d-13-req"].rect, hits["d-13-rep"].rect);
+    assert!(
+        first[1] + first[3] <= second[1] + 0.5,
+        "stacked cells must not overlap: first={first:?} second={second:?}"
+    );
+}
+
+#[test]
+fn a_paired_row_in_an_across_list_keeps_its_rail_and_cells() {
+    let screen = serde_json::json!({
+        "type": "screen",
+        "id": "s",
+        "blocks": [{
+            "type": "list",
+            "id": "across-paired",
+            "across": true,
+            "rows": [{
+                "type": "row",
+                "id": "d-12",
+                "title": "12 Thu",
+                "rail": {"label": "12", "sub": "Thu"},
+                "cells": [
+                    {"type": "row", "id": "d-12-req", "title": "Request"},
+                    {"type": "row", "id": "d-12-rep", "title": "Report"}
+                ]
+            }]
+        }]
+    });
+    let (_, stage) = render_at(&screen, 900.0, 600.0);
+    let hits = &stage.drawn().unwrap().hits;
+    assert!(
+        hits.contains_key("d-12-req") && hits.contains_key("d-12-rep"),
+        "cells dropped: {hits:?}"
+    );
+}
+
+#[test]
+fn a_paired_row_folds_wide_cell_buttons_into_its_menu() {
+    use crate::support::run::{sent, sized};
+    let long = |label: &str, action: &str| serde_json::json!({"label": label, "action": action});
+    let paired = serde_json::json!({
+        "type": "list",
+        "id": "paired",
+        "rows": [{
+            "type": "row",
+            "id": "d-14",
+            "title": "14 Sat",
+            "rail": {"label": "14", "sub": "Sat"},
+            "cells": [
+                {"type": "row", "id": "d-14-req", "title": "Request"},
+                {
+                    "type": "row",
+                    "id": "d-14-rep",
+                    "title": "Report",
+                    "buttons": [
+                        long("Approve this daily site report now", "approve"),
+                        long("Send it back to the field engineer", "back"),
+                        long("Cancel and archive the report", "cancel")
+                    ]
+                }
+            ]
+        }]
+    });
+    let wide = Some(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(1024.0, 700.0)));
+    let mut r = sized(paired, wide);
+    assert!(
+        !r.has("Approve this daily site report now"),
+        "long buttons in narrow paired cell must fold"
+    );
+    r.press("More Report");
+    assert!(r.has("Send it back to the field engineer"));
+    assert_eq!(
+        sent(&r.press("Approve this daily site report now")),
+        [("d-14-rep".to_owned(), "approve".to_owned(), serde_json::json!({}))]
+    );
+}
+
 fn walk_shapes(shapes: &[egui::epaint::ClippedShape], f: &mut impl FnMut(&egui::Shape)) {
     fn go(s: &egui::Shape, f: &mut impl FnMut(&egui::Shape)) {
         f(s);

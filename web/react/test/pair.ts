@@ -35,7 +35,7 @@ export async function drawn(browser, r, block, viewport = { width: 1280, height:
       const root = document.getElementById("root");
       const screen = { type: "screen", id: "s", title: "S", blocks: [b] };
       if (r === "react") window.R.boot(root, screen, { sent: (a) => (window.sent.push(a), true), dropped: () => {} });
-      else root.replaceChildren(window.H.render(screen, { screen: "s", act: async (a) => (window.sent.push(a), true), tap: () => {}, open: new Set(), theme: window.H.plain, store: { get: () => null, put: () => {} }, held: new Map() }));
+      else root.replaceChildren(window.H.render(screen, { screen: "s", act: async (a) => (window.sent.push(a), true), tap: (t) => t.action && window.sent.push({ action: t.action, values: t.values ?? {} }), open: new Set(), theme: window.H.plain, store: { get: () => null, put: () => {} }, held: new Map() }));
     },
     [r, block] as const,
   );

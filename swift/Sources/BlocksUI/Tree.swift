@@ -94,7 +94,7 @@ extension Block {
         let role =
             switch self {
             case .button(let b): b.tap?.url == nil ? "button" : "link"
-            case .row(let b) where b.tap != nil && (b.rounds ?? []).isEmpty && (b.swipe ?? []).isEmpty:
+            case .row(let b) where b.tap != nil && (b.rounds ?? []).isEmpty && (b.swipe ?? []).isEmpty && (b.cells ?? []).isEmpty:
                 b.tap?.url == nil ? "button" : "link"
             case .editor: "button"
             case .modal(let b) where b.variant == .alert, .sheet(let b) where b.variant == .alert: "alertdialog"

@@ -37,26 +37,35 @@ struct Entry<'a> {
 }
 
 pub(crate) fn act(ui: &mut Ui, cx: &mut Cx<'_>, a: &Act) {
+    act_as(ui, cx, a, false);
+}
+
+pub(crate) fn short(ui: &mut Ui, cx: &mut Cx<'_>, a: &Act) {
+    act_as(ui, cx, a, true);
+}
+
+fn act_as(ui: &mut Ui, cx: &mut Cx<'_>, a: &Act, short: bool) {
     match a.menu.as_deref() {
         Some(list) if !list.is_empty() => {
-            let b = icon_label_button(ui, cx, a);
+            let b = icon_label_button(ui, cx, a, short);
             acts(ui, cx, &a.label, b, None, list);
         }
         Some([]) if a.icon.as_deref().and_then(act::glyph).is_some() => {
             let action = act::sends(a);
             let key = action.unwrap_or(&a.label);
             let on = cx.act_on(action);
-            let b = icon_label_button(ui, cx, a);
+            let b = icon_label_button(ui, cx, a, short);
             if act::press_as(ui, cx, Some(key), on, action, b) {
                 act::run(ui, cx, a);
             }
         }
+        _ if short => act::short(ui, cx, a),
         _ => act::act(ui, cx, a),
     }
 }
 
-fn icon_label_button<'a>(ui: &Ui, cx: &Cx<'_>, a: &'a Act) -> Button<'a> {
-    match a.icon.as_deref().and_then(act::glyph) {
+fn icon_label_button<'a>(ui: &Ui, cx: &Cx<'_>, a: &'a Act, short: bool) -> Button<'a> {
+    let b = match a.icon.as_deref().and_then(act::glyph) {
         Some(glyph) => {
             let text = RichText::new(format!("{glyph}  {}", a.label)).color(cx.look.mute(ui));
             Button::new(bidi::text(ui, text))
@@ -64,6 +73,11 @@ fn icon_label_button<'a>(ui: &Ui, cx: &Cx<'_>, a: &'a Act) -> Button<'a> {
                 .stroke(Stroke::NONE)
         }
         None => Button::new(bidi::text(ui, &a.label)),
+    };
+    if short {
+        b.truncate()
+    } else {
+        b
     }
 }
 
