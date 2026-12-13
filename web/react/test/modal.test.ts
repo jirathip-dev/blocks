@@ -410,3 +410,40 @@ test("react: a prop update while the modal is open keeps focus where it was", as
   strictEqual(await isOpen(page), true, "the new busy is read");
   await close();
 });
+
+const viewer = fixture("modal-viewer");
+
+for (const adapter of ["react", "html"]) {
+  test(`${adapter}: size standard and unknown sizes draw as the 560 px dialog and phone bottom sheet; wide draws at 860 px up to 92vh and full screen at 390; full fills the viewport less a margin and full screen at 390`, async () => {
+    for (const size of ["standard", "giant"]) {
+      const { page, close } = await open(adapter, { ...dialog, size });
+      near((await box(page)).width, 560, `width for ${size}`);
+      await close();
+      const phone = await open(adapter, { ...dialog, size }, 390, 844);
+      strictEqual(await phone.page.locator("dialog.md .mdk").count(), 1, `bottom sheet handle for ${size}`);
+      ok((await box(phone.page)).y > 0, `bottom sheet at 390 for ${size}`);
+      await phone.close();
+    }
+    const { page, close } = await open(adapter, { ...viewer, blocks: rows(80) });
+    const w = await box(page);
+    near(w.width, 860, "wide width at 1440");
+    near(w.x + w.width / 2, 720, "wide centred at 1440");
+    near(w.height, 900 * 0.92, "wide max height 92vh");
+    ok(await page.evaluate(() => document.querySelector("dialog.md .mdb").scrollHeight > document.querySelector("dialog.md .mdb").clientHeight), "wide body scrolls");
+    await close();
+    const widePhone = await open(adapter, viewer, 390, 844);
+    deepStrictEqual(await box(widePhone.page).then((r) => [r.x, r.y, r.width, r.height]), [0, 0, 390, 844]);
+    strictEqual(await widePhone.page.locator("dialog.md .mdk").count(), 0, "wide has no bottom-sheet handle on phone");
+    await widePhone.close();
+    const full = { ...invoice, variant: undefined, size: "full" };
+    const wideFull = await open(adapter, full);
+    deepStrictEqual(await box(wideFull.page).then((r) => [r.x, r.y, r.width, r.height]), [16, 16, 1440 - 32, 900 - 32]);
+    const [s, m, e] = await Promise.all([".mdq-s", ".mdq-m", ".mdq-e"].map((c) => rect(wideFull.page, `dialog.md ${c}`)));
+    ok(s.right <= m.left && m.right <= e.left, "size full lays columns side by side");
+    await wideFull.close();
+    const fullPhone = await open(adapter, full, 390, 844);
+    deepStrictEqual(await box(fullPhone.page).then((r) => [r.x, r.y, r.width, r.height]), [0, 0, 390, 844]);
+    strictEqual(await fullPhone.page.locator("dialog.md .mdk").count(), 0, "full has no bottom-sheet handle on phone");
+    await fullPhone.close();
+  });
+}

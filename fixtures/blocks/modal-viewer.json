@@ -1,0 +1,14 @@
+{
+  "type": "modal",
+  "id": "viewer",
+  "title": "Document",
+  "cancel": "close",
+  "blocks": [
+    {
+      "type": "text",
+      "id": "viewer-body",
+      "markdown": "Section one"
+    }
+  ],
+  "size": "wide"
+}

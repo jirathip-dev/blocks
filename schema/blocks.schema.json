@@ -6222,7 +6222,7 @@
     },
     "Modal": {
       "additionalProperties": true,
-      "description": "A box over a screen: a dialog (dragged by its header with `drag: true`), a fixed confirm or alert, a tool window that resizes and folds to a pill, a `side` drawer at the trailing edge (full screen on a phone, a bottom sheet with `phone: \"sheet\"`) or a `full` near-full-screen modal. The header draws `meta` and `actions`, the footer a `status` line before its buttons; a `side` section before the other blocks is a start column, one after them an end column (a `full` modal folds them, and its end column resizes); `tab` draws an edge tab that opens it, and the app keeps it open or closed. Every dismiss (Escape, a tap outside, the close or cancel button, a swipe) sends `close`; nothing dismisses it while `busy`, and `unsaved` is asked first once a field inside it changed.",
+      "description": "A box over a screen: a dialog (dragged by its header with `drag: true`; `size` `standard`, `wide` about 860 px, or `full` the viewport less a margin, full screen on a phone for `wide` and `full`), a fixed confirm or alert, a tool window that resizes and folds to a pill, a `side` drawer at the trailing edge (full screen on a phone, a bottom sheet with `phone: \"sheet\"`) or a `full` near-full-screen modal. The header draws `meta` and `actions`, the footer a `status` line before its buttons; a `side` section before the other blocks is a start column, one after them an end column (a `full` modal folds them, and its end column resizes); `tab` draws an edge tab that opens it, and the app keeps it open or closed. Every dismiss (Escape, a tap outside, the close or cancel button, a swipe) sends `close`; nothing dismisses it while `busy`, and `unsaved` is asked first once a field inside it changed.",
       "properties": {
         "actions": {
           "items": {
@@ -6393,36 +6393,8 @@
       ],
       "type": "object"
     },
-    "ModalEdge": {
-      "anyOf": [
-        {
-          "enum": [
-            "start",
-            "end"
-          ],
-          "type": "string"
-        },
-        {
-          "type": "string"
-        }
-      ]
-    },
-    "ModalPhone": {
-      "anyOf": [
-        {
-          "enum": [
-            "full",
-            "sheet"
-          ],
-          "type": "string"
-        },
-        {
-          "type": "string"
-        }
-      ]
-    },
-    "ModalSize": {
-      "description": "How big a modal opens: `w` and `h` px (`tall` the viewport's height), a tool window at its `at` edge; the person's own move or resize wins.",
+    "ModalBox": {
+      "description": "Explicit opening bounds for a modal: `w` and `h` px (`tall` the viewport's height), a tool window at its `at` edge; the person's own move or resize wins.",
       "properties": {
         "at": {
           "anyOf": [
@@ -6458,6 +6430,60 @@
         }
       },
       "type": "object"
+    },
+    "ModalEdge": {
+      "anyOf": [
+        {
+          "enum": [
+            "start",
+            "end"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "string"
+        }
+      ]
+    },
+    "ModalPhone": {
+      "anyOf": [
+        {
+          "enum": [
+            "full",
+            "sheet"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "string"
+        }
+      ]
+    },
+    "ModalScale": {
+      "anyOf": [
+        {
+          "enum": [
+            "standard",
+            "wide",
+            "full"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "string"
+        }
+      ]
+    },
+    "ModalSize": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ModalScale"
+        },
+        {
+          "$ref": "#/$defs/ModalBox"
+        }
+      ],
+      "description": "How big a modal opens: a named size (`standard`, `wide` about 860 px, or `full` the viewport less a margin; `wide` and `full` are full screen on a phone), or explicit `w`/`h` px bounds (`tall` the viewport's height, a tool window at its `at` edge)."
     },
     "ModalTab": {
       "description": "An edge tab that opens a closed modal: a toned strip at the screen's trailing edge, a pill at the bottom centre on a phone; `flag` is a chip beside its label.",

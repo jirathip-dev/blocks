@@ -75,3 +75,54 @@ fn prose_and_markdown_text_code_blocks_write_language_and_copy_button() {
         "{text}"
     );
 }
+
+#[test]
+fn modal_size_round_trips_and_draws_wide_and_full_in_ssr() {
+    use blocks::{Block, ModalBox, ModalScale, ModalSize};
+    for (raw, want) in [
+        (serde_json::json!("standard"), ModalSize::Scale(ModalScale::Standard)),
+        (serde_json::json!("wide"), ModalSize::Scale(ModalScale::Wide)),
+        (serde_json::json!("full"), ModalSize::Scale(ModalScale::Full)),
+        (
+            serde_json::json!("giant"),
+            ModalSize::Scale(ModalScale::Other("giant".into())),
+        ),
+        (
+            serde_json::json!({"w": 720}),
+            ModalSize::Box(ModalBox {
+                w: Some(720),
+                ..ModalBox::default()
+            }),
+        ),
+    ] {
+        let json = serde_json::json!({"type": "modal", "id": "m", "title": "Doc", "size": raw, "blocks": []});
+        let parsed: Block = serde_json::from_value(json.clone()).unwrap();
+        let Block::Modal(m) = &parsed else { panic!("not modal") };
+        assert_eq!(m.size, Some(want));
+        assert_eq!(serde_json::to_value(&parsed).unwrap(), json);
+    }
+    let std = site::fragment(
+        &Built::new(serde_json::json!({"type": "modal", "id": "s", "title": "Doc", "size": "standard", "blocks": []})),
+        "/act",
+    );
+    let wide = site::fragment(
+        &Built::new(serde_json::json!({"type": "modal", "id": "w", "title": "Doc", "size": "wide", "blocks": []})),
+        "/act",
+    );
+    let full = site::fragment(
+        &Built::new(serde_json::json!({"type": "modal", "id": "f", "title": "Doc", "size": "full", "blocks": []})),
+        "/act",
+    );
+    assert!(
+        std.contains("class=\"md dlg b b-modal\"") && std.contains("class=\"mdk\""),
+        "{std}"
+    );
+    assert!(
+        wide.contains("class=\"md dlg wide b b-modal\"") && !wide.contains("class=\"mdk\""),
+        "{wide}"
+    );
+    assert!(
+        full.contains("class=\"md fill b b-modal\"") && !full.contains("class=\"mdk\""),
+        "{full}"
+    );
+}

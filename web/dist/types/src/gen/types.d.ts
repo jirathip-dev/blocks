@@ -928,14 +928,16 @@ export type Modal = {
     unsaved?: Confirm | null;
     variant?: ModalVariant | null;
 };
-export type ModalEdge = "start" | "end";
-export type ModalPhone = "full" | "sheet";
-export type ModalSize = {
+export type ModalBox = {
     at?: ModalEdge | null;
     h?: number | null;
     tall?: boolean | null;
     w?: number | null;
 };
+export type ModalEdge = "start" | "end";
+export type ModalPhone = "full" | "sheet";
+export type ModalScale = "standard" | "wide" | "full";
+export type ModalSize = ModalScale | ModalBox;
 export type ModalTab = {
     flag?: string | null;
     label: string;

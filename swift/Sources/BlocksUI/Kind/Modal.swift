@@ -1,11 +1,22 @@
 import Blocks
 import SwiftUI
 
+extension Modal {
+    fileprivate var effectiveVariant: ModalVariant {
+        let raw = self.variant.flatMap { ModalVariant.all.contains($0) ? $0 : nil } ?? .dialog
+        return raw == .dialog && self.size == .modalScale(.full) ? .full : raw
+    }
+
+    fileprivate var isWideDialog: Bool {
+        effectiveVariant == .dialog && self.size == .modalScale(.wide)
+    }
+}
+
 internal struct ModalBlock: View {
     internal let block: Modal
 
     internal var body: some View {
-        if block.variant == .side || block.variant == .full {
+        if block.effectiveVariant == .side || block.effectiveVariant == .full || block.isWideDialog {
             DrawerBlock(block: block)
         } else {
             SheetBlock(block: block)
@@ -32,14 +43,18 @@ internal struct DrawerBlock: View {
         .background(palette.card)
         .overlay(Rectangle().fill(palette.edge).frame(width: 1), alignment: .leading)
         .frame(maxWidth: width)
-        .frame(maxWidth: .infinity, alignment: .trailing)
+        .frame(maxWidth: .infinity, alignment: block.effectiveVariant == .side ? .trailing : .center)
         .accessibilityElement(children: .contain)
         .accessibilityLabel(block.title)
     }
 
     private var width: CGFloat {
-        guard block.variant == .side else { return .infinity }
-        return CGFloat(block.size?.w ?? 480)
+        if block.effectiveVariant == .side {
+            if case .modalBox(let box) = block.size, let w = box.w { return CGFloat(w) }
+            return 480
+        }
+        if block.isWideDialog { return Scale.modalWide }
+        return .infinity
     }
 
     private var header: some View {

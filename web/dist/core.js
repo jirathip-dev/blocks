@@ -7130,35 +7130,7 @@ var defs = {
     ],
     "type": "object"
   },
-  "ModalEdge": {
-    "anyOf": [
-      {
-        "enum": [
-          "start",
-          "end"
-        ],
-        "type": "string"
-      },
-      {
-        "type": "string"
-      }
-    ]
-  },
-  "ModalPhone": {
-    "anyOf": [
-      {
-        "enum": [
-          "full",
-          "sheet"
-        ],
-        "type": "string"
-      },
-      {
-        "type": "string"
-      }
-    ]
-  },
-  "ModalSize": {
+  "ModalBox": {
     "properties": {
       "at": {
         "anyOf": [
@@ -7192,6 +7164,59 @@ var defs = {
       }
     },
     "type": "object"
+  },
+  "ModalEdge": {
+    "anyOf": [
+      {
+        "enum": [
+          "start",
+          "end"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
+      }
+    ]
+  },
+  "ModalPhone": {
+    "anyOf": [
+      {
+        "enum": [
+          "full",
+          "sheet"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
+      }
+    ]
+  },
+  "ModalScale": {
+    "anyOf": [
+      {
+        "enum": [
+          "standard",
+          "wide",
+          "full"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
+      }
+    ]
+  },
+  "ModalSize": {
+    "anyOf": [
+      {
+        "$ref": "#/$defs/ModalScale"
+      },
+      {
+        "$ref": "#/$defs/ModalBox"
+      }
+    ]
   },
   "ModalTab": {
     "properties": {

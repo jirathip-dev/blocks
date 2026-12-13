@@ -2903,6 +2903,23 @@
     {
       "blocks": [
         {
+          "id": "viewer-body",
+          "markdown": "Section one",
+          "type": "text"
+        }
+      ],
+      "cancel": "close",
+      "fallback": {
+        "title": "Document"
+      },
+      "id": "viewer",
+      "size": "wide",
+      "title": "Document",
+      "type": "modal"
+    },
+    {
+      "blocks": [
+        {
           "blocks": [
             {
               "id": "invoice-fields",

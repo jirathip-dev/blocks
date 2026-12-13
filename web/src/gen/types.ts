@@ -264,11 +264,15 @@ export type MessageLook = "default" | "group";
 
 export type Modal = { actions?: Act[] | null; blocks: Block[]; busy?: boolean | null; cancel?: string | null; close?: string | null; destructive?: boolean | null; done?: Submit | null; drag?: boolean | null; id?: string | null; locale?: Locale | null; message?: string | null; meta?: string | null; ok?: string | null; phone?: ModalPhone | null; show?: Expr | null; size?: ModalSize | null; status?: Label | null; tab?: ModalTab | null; title: string; unsaved?: Confirm | null; variant?: ModalVariant | null };
 
+export type ModalBox = { at?: ModalEdge | null; h?: number | null; tall?: boolean | null; w?: number | null };
+
 export type ModalEdge = "start" | "end";
 
 export type ModalPhone = "full" | "sheet";
 
-export type ModalSize = { at?: ModalEdge | null; h?: number | null; tall?: boolean | null; w?: number | null };
+export type ModalScale = "standard" | "wide" | "full";
+
+export type ModalSize = ModalScale | ModalBox;
 
 export type ModalTab = { flag?: string | null; label: string; tone?: Tone | null };
 

@@ -26,7 +26,7 @@ export function modal({ b, hooks }: V<Modal>) {
   useLayoutEffect(() => {
     const e = d.current;
     return e ? framed(e, now.current, { done: (a) => send.current(a), now: () => now.current }) : undefined;
-  }, [b.id, v, moves(b)]);
+  }, [b.id, v, moves(b), swipes(b)]);
   const mid = `${b.id ?? "modal"}-m`;
   const own = v === "tool" ? { role: "dialog" } : { role: v === "alert" ? "alertdialog" : "dialog", "aria-modal": "true", "aria-describedby": v === "alert" && b.message ? mid : undefined };
   const ok = b.ok ?? b.done?.label ?? (v === "alert" ? "ok" : null);

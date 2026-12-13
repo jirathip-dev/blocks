@@ -5305,6 +5305,25 @@
   {
     "app": [],
     "faults": [],
+    "name": "fixtures/blocks/modal-viewer.json",
+    "screen": {
+      "blocks": [
+        {
+          "id": "viewer-body",
+          "markdown": "Section one",
+          "type": "text"
+        }
+      ],
+      "cancel": "close",
+      "id": "viewer",
+      "size": "wide",
+      "title": "Document",
+      "type": "modal"
+    }
+  },
+  {
+    "app": [],
+    "faults": [],
     "name": "fixtures/blocks/modal-workers.json",
     "screen": {
       "actions": [
@@ -13395,8 +13414,8 @@
       },
       {
         "at": [
-          "/blocks/48",
-          "/blocks/58"
+          "/blocks/49",
+          "/blocks/59"
         ],
         "fault": "twice",
         "id": "chips"
@@ -13404,15 +13423,15 @@
       {
         "at": [
           "/blocks/11",
-          "/blocks/63"
+          "/blocks/64"
         ],
         "fault": "twice",
         "id": "crew"
       },
       {
         "at": [
-          "/blocks/49",
-          "/blocks/66"
+          "/blocks/50",
+          "/blocks/67"
         ],
         "fault": "twice",
         "id": "changed"
@@ -13420,15 +13439,15 @@
       {
         "at": [
           "/blocks/7/blocks/1",
-          "/blocks/76"
+          "/blocks/77"
         ],
         "fault": "twice",
         "id": "hint"
       },
       {
         "at": [
-          "/blocks/67",
-          "/blocks/83"
+          "/blocks/68",
+          "/blocks/84"
         ],
         "fault": "twice",
         "id": "code"
@@ -13436,7 +13455,7 @@
       {
         "at": [
           "/blocks/7/blocks/2",
-          "/blocks/94"
+          "/blocks/95"
         ],
         "fault": "twice",
         "id": "say"
@@ -13445,7 +13464,7 @@
         "action": "say",
         "at": [
           "/blocks/7/blocks/2",
-          "/blocks/94"
+          "/blocks/95"
         ],
         "block": "say",
         "fault": "act-twice"
@@ -13453,7 +13472,7 @@
       {
         "at": [
           "/blocks/8",
-          "/blocks/106"
+          "/blocks/107"
         ],
         "fault": "twice",
         "id": "bar"
@@ -13461,7 +13480,7 @@
       {
         "at": [
           "/blocks/2",
-          "/blocks/108"
+          "/blocks/109"
         ],
         "fault": "twice",
         "id": "side"
@@ -13469,7 +13488,7 @@
       {
         "at": [
           "/blocks/2/blocks/0",
-          "/blocks/115"
+          "/blocks/116"
         ],
         "fault": "twice",
         "id": "lines"
@@ -13477,7 +13496,7 @@
       {
         "at": [
           "/blocks/10",
-          "/blocks/132"
+          "/blocks/133"
         ],
         "fault": "twice",
         "id": "chat"
@@ -13485,7 +13504,7 @@
       {
         "at": [
           "/blocks/16",
-          "/blocks/155"
+          "/blocks/156"
         ],
         "fault": "twice",
         "id": "bare"
@@ -16421,6 +16440,23 @@
           "title": "To bill",
           "type": "modal",
           "variant": "side"
+        },
+        {
+          "blocks": [
+            {
+              "id": "viewer-body",
+              "markdown": "Section one",
+              "type": "text"
+            }
+          ],
+          "cancel": "close",
+          "fallback": {
+            "title": "Document"
+          },
+          "id": "viewer",
+          "size": "wide",
+          "title": "Document",
+          "type": "modal"
         },
         {
           "blocks": [

@@ -22,6 +22,7 @@ export declare const TOOL: {
     h: number;
 };
 export type Variant = "dialog" | "alert" | "tool" | "side" | "full";
+export declare const bounds: (b: Modal) => import("../index.ts").ModalBox | null;
 export declare const variant: (b: Modal) => Variant;
 export declare const boxed: (b: Modal) => string;
 export declare const floats: (b: Modal) => boolean;

@@ -4,9 +4,12 @@ use super::kids;
 use crate::site::write::{get, list, shown, Go, W};
 
 pub(super) fn draw(w: &mut W<'_>, b: &Value) {
-    let v = get(b, "variant")
+    let raw = get(b, "variant")
         .filter(|v| ["alert", "tool", "side", "full"].contains(v))
         .unwrap_or("dialog");
+    let scale = get(b, "size").filter(|s| ["standard", "wide", "full"].contains(s));
+    let v = if raw == "dialog" && scale == Some("full") { "full" } else { raw };
+    let wide = v == "dialog" && scale == Some("wide");
     let sheet = v == "side" && get(b, "phone") == Some("sheet");
     let mid = format!("{}-m", get(b, "id").unwrap_or("modal"));
     let message = get(b, "message");
@@ -18,6 +21,7 @@ pub(super) fn draw(w: &mut W<'_>, b: &Value) {
         at.push(("aria-describedby", &mid));
     }
     let cls = match v {
+        "dialog" if wide => "dlg wide",
         "dialog" => "dlg",
         "full" => "fill",
         "side" if sheet => "side sheet",
@@ -28,7 +32,7 @@ pub(super) fn draw(w: &mut W<'_>, b: &Value) {
     w.open("form", "", &[("method", "dialog"), ("id", &shut)]);
     w.close("form");
     let shut = Go::Post(shut, String::new());
-    head(w, b, v, sheet, &shut);
+    head(w, b, v, wide, sheet, &shut);
     w.open("div", "mdb", &[]);
     if let Some(m) = message {
         w.open("p", "mdm", &[("id", &mid)]);
@@ -79,14 +83,14 @@ fn body(w: &mut W<'_>, b: &Value, v: &str) {
     w.close("div");
 }
 
-fn head(w: &mut W<'_>, b: &Value, v: &str, sheet: bool, shut: &Go) {
+fn head(w: &mut W<'_>, b: &Value, v: &str, wide: bool, sheet: bool, shut: &Go) {
     let moves = v == "dialog" || v == "tool";
     let title = shown(b.get("title"));
     if v == "alert" {
         w.open("header", "mdh", &[]);
         w.el("span", "mdt", &title);
     } else {
-        if moves || sheet {
+        if (moves && !wide) || sheet {
             w.open("div", "mdk", &[("role", "button"), ("tabindex", "0"), ("aria-label", "close")]);
             w.close("div");
         }

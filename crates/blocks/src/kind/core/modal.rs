@@ -11,13 +11,36 @@ words!(ModalPhone { Full, Sheet });
 
 words!(ModalEdge { Start, End });
 
+words!(ModalScale { Standard, Wide, Full });
+
 wire! {
-    /// How big a modal opens: `w` and `h` px (`tall` the viewport's height), a tool window at its `at` edge; the person's own move or resize wins.
-    pub struct ModalSize {
+    /// Explicit opening bounds for a modal: `w` and `h` px (`tall` the viewport's height), a tool window at its `at` edge; the person's own move or resize wins.
+    pub struct ModalBox {
         w: Option<u32>,
         h: Option<u32>,
         tall: Option<bool>,
         at: Option<ModalEdge>,
+    }
+}
+
+/// How big a modal opens: a named size (`standard`, `wide` about 860 px, or `full` the viewport less a margin; `wide` and `full` are full screen on a phone), or explicit `w`/`h` px bounds (`tall` the viewport's height, a tool window at its `at` edge).
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[serde(untagged)]
+pub enum ModalSize {
+    Scale(ModalScale),
+    Box(ModalBox),
+}
+
+impl From<ModalScale> for ModalSize {
+    fn from(s: ModalScale) -> Self {
+        Self::Scale(s)
+    }
+}
+
+impl From<ModalBox> for ModalSize {
+    fn from(b: ModalBox) -> Self {
+        Self::Box(b)
     }
 }
 
@@ -31,7 +54,7 @@ wire! {
 }
 
 kind! {
-    /// A box over a screen: a dialog (dragged by its header with `drag: true`), a fixed confirm or alert, a tool window that resizes and folds to a pill, a `side` drawer at the trailing edge (full screen on a phone, a bottom sheet with `phone: "sheet"`) or a `full` near-full-screen modal. The header draws `meta` and `actions`, the footer a `status` line before its buttons; a `side` section before the other blocks is a start column, one after them an end column (a `full` modal folds them, and its end column resizes); `tab` draws an edge tab that opens it, and the app keeps it open or closed. Every dismiss (Escape, a tap outside, the close or cancel button, a swipe) sends `close`; nothing dismisses it while `busy`, and `unsaved` is asked first once a field inside it changed.
+    /// A box over a screen: a dialog (dragged by its header with `drag: true`; `size` `standard`, `wide` about 860 px, or `full` the viewport less a margin, full screen on a phone for `wide` and `full`), a fixed confirm or alert, a tool window that resizes and folds to a pill, a `side` drawer at the trailing edge (full screen on a phone, a bottom sheet with `phone: "sheet"`) or a `full` near-full-screen modal. The header draws `meta` and `actions`, the footer a `status` line before its buttons; a `side` section before the other blocks is a start column, one after them an end column (a `full` modal folds them, and its end column resizes); `tab` draws an edge tab that opens it, and the app keeps it open or closed. Every dismiss (Escape, a tap outside, the close or cancel button, a swipe) sends `close`; nothing dismisses it while `busy`, and `unsaved` is asked first once a field inside it changed.
     pub struct Modal {
         id: Option<String>,
         title: String,
@@ -86,9 +109,9 @@ fn drawers() -> Vec<Block> {
     .meta("Job 14 · 3 workers")
     .actions(vec![super::screen::act("Edit crew", "edit-crew")])
     .status(status)
-    .size(ModalSize {
+    .size(ModalBox {
         w: Some(720),
-        ..ModalSize::default()
+        ..ModalBox::default()
     })
     .cancel("close")
     .done(save("save", "save-crew"));
@@ -101,15 +124,19 @@ fn drawers() -> Vec<Block> {
         .id("bill")
         .variant(ModalVariant::Side)
         .phone(ModalPhone::Sheet)
-        .size(ModalSize {
+        .size(ModalBox {
             w: Some(360),
-            ..ModalSize::default()
+            ..ModalBox::default()
         })
         .tab(tab);
     vec![Block::Modal(Box::new(crew)), Block::Modal(Box::new(bill))]
 }
 
 fn wide() -> Vec<Block> {
+    let viewer = Modal::new("Document", vec![text("viewer-body", "Section one")])
+        .id("viewer")
+        .size(ModalScale::Wide)
+        .cancel("close");
     let invoice = Modal::new(
         "Invoice 12",
         vec![
@@ -131,13 +158,17 @@ fn wide() -> Vec<Block> {
     )
     .id("calc")
     .variant(ModalVariant::Tool)
-    .size(ModalSize {
+    .size(ModalBox {
         w: Some(600),
         tall: Some(true),
         at: Some(ModalEdge::End),
-        ..ModalSize::default()
+        ..ModalBox::default()
     });
-    vec![Block::Modal(Box::new(invoice)), Block::Modal(Box::new(calc))]
+    vec![
+        Block::Modal(Box::new(viewer)),
+        Block::Modal(Box::new(invoice)),
+        Block::Modal(Box::new(calc)),
+    ]
 }
 
 pub(super) fn sample() -> Vec<Block> {

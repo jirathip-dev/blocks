@@ -1,0 +1,19 @@
+{
+  "kind": "modal",
+  "id": "viewer",
+  "variant": null,
+  "drawn": "native",
+  "role": "dialog",
+  "name": "Document",
+  "children": [
+    {
+      "kind": "text",
+      "id": "viewer-body",
+      "variant": null,
+      "drawn": "native",
+      "role": "group",
+      "name": "viewer-body",
+      "children": []
+    }
+  ]
+}

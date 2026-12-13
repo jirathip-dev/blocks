@@ -1,4 +1,4 @@
-import { clamp, floats, type Framed, gone, moves, opening, modal as rules, type ModalGrab, type Place, tabOf, TOOL, variant } from "./core/kind/modal.ts";
+import { bounds, clamp, floats, type Framed, gone, moves, opening, modal as rules, type ModalGrab, type Place, tabOf, TOOL, variant } from "./core/kind/modal.ts";
 import type { Confirm, Modal } from "./gen/types.ts";
 import { btn, h } from "./render/dom.ts";
 import { steered } from "./gesture.ts";
@@ -363,7 +363,8 @@ export function framed(d: HTMLDialogElement, b: Modal, o: { done: Done; store?: 
   addEventListener("resize", resize);
   if (v === "tool") document.addEventListener("keydown", f6);
   d.dataset["live"] = "";
-  if (v === "side" && b.size?.w) d.style.setProperty("--dw", `${b.size.w}px`);
+  const box = bounds(b);
+  if (v === "side" && box?.w) d.style.setProperty("--dw", `${box.w}px`);
   if (v === "full") folds(s);
   s.tab = tabbed(s);
   const k = opened(s);

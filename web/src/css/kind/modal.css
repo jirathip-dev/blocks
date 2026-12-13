@@ -1,7 +1,8 @@
-:root{--md-side:480px;--md-sheet:78vh;--md-start:310px;--md-end:500px;--md-list:240px;--md-w:560px;--md-alert:400px;--md-alert-phone:320px;--md-tool-w:360px;--md-tool-h:440px;--md-min-w:280px;--md-min-h:200px;--md-grip:36px;--md-bar:4px;--md-edge:6px;--md-half:50%;--md-mid:-50%;--md-lift:0 4px 12px rgb(0 0 0 / .18)}
+:root{--md-side:480px;--md-sheet:78vh;--md-start:310px;--md-end:500px;--md-list:240px;--md-w:560px;--md-wide:860px;--md-wide-h:92vh;--md-alert:400px;--md-alert-phone:320px;--md-tool-w:360px;--md-tool-h:440px;--md-min-w:280px;--md-min-h:200px;--md-grip:36px;--md-bar:4px;--md-edge:6px;--md-half:50%;--md-mid:-50%;--md-lift:0 4px 12px rgb(0 0 0 / .18)}
 .md{box-sizing:border-box;display:flex;flex-direction:column;min-width:0;max-width:100%;margin:0;padding:0;background:var(--bg);border:1px solid var(--l);border-radius:var(--radius);color:var(--fg)}
 .md[hidden],dialog.md:not([open]){display:none}
 dialog.md{position:fixed;z-index:6;inset:auto;left:var(--md-half);top:var(--md-half);width:min(var(--md-w),calc(100% - 2 * var(--s4)));max-height:calc(100% - 2 * var(--s4));overflow:hidden;transform:translate(calc(var(--md-mid) + var(--mx,0px)),calc(var(--md-mid) + var(--my,0px)))}
+dialog.md.wide{width:min(var(--md-wide),calc(100% - 2 * var(--s4)));max-height:min(var(--md-wide-h),calc(100% - 2 * var(--s4)))}
 dialog.md::backdrop{background:var(--scrim)}
 dialog.md.tool{width:var(--tw,var(--md-tool-w));height:var(--th,var(--md-tool-h));min-width:var(--md-min-w);min-height:var(--md-min-h);max-height:none}
 dialog.md.alert{width:min(var(--md-alert),calc(100% - 2 * var(--s4)));transform:translate(var(--md-mid),var(--md-mid))}
@@ -63,7 +64,7 @@ dialog.md.full{top:0;max-height:none;border-top:0}
 .mdh .mdx{min-width:var(--hit);height:var(--hit)}
 .mdg,.mdz,.mde,.mdh .mdn,.mdp{display:none}
 dialog.md.alert{width:min(var(--md-alert-phone),calc(100% - 2 * var(--s4)))}
-dialog.md.side,dialog.md.fill{inset:0;width:auto;height:auto;max-height:none;border:0;border-radius:0}
+dialog.md.side,dialog.md.fill,dialog.md.wide{inset:0;width:auto;height:auto;max-height:none;transform:none;border:0;border-radius:0}
 dialog.md.side.sheet{top:auto;max-height:var(--md-sheet);transform:translateY(var(--sy,0px));border-top:1px solid var(--l);border-radius:var(--radius) var(--radius) 0 0}
 .mdq{flex-direction:column;align-items:stretch}
 .mdq>*,.mdq-s{flex-basis:auto}

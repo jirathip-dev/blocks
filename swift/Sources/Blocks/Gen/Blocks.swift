@@ -2399,6 +2399,20 @@ public struct Modal: Codable, Equatable, Sendable {
     }
 }
 
+public struct ModalBox: Codable, Equatable, Sendable {
+    public var at: ModalEdge?
+    public var h: UInt32?
+    public var tall: Bool?
+    public var w: UInt32?
+
+    public init(at: ModalEdge? = nil, h: UInt32? = nil, tall: Bool? = nil, w: UInt32? = nil) {
+        self.at = at
+        self.h = h
+        self.tall = tall
+        self.w = w
+    }
+}
+
 public struct ModalEdge: RawRepresentable, Hashable, Codable, Equatable, Sendable {
     public let rawValue: String
     public init(rawValue: String) { self.rawValue = rawValue }
@@ -2415,17 +2429,28 @@ public struct ModalPhone: RawRepresentable, Hashable, Codable, Equatable, Sendab
     public static let all: [Self] = [.full, .sheet]
 }
 
-public struct ModalSize: Codable, Equatable, Sendable {
-    public var at: ModalEdge?
-    public var h: UInt32?
-    public var tall: Bool?
-    public var w: UInt32?
+public struct ModalScale: RawRepresentable, Hashable, Codable, Equatable, Sendable {
+    public let rawValue: String
+    public init(rawValue: String) { self.rawValue = rawValue }
+    public static let standard = Self(rawValue: "standard")
+    public static let wide = Self(rawValue: "wide")
+    public static let full = Self(rawValue: "full")
+    public static let all: [Self] = [.standard, .wide, .full]
+}
 
-    public init(at: ModalEdge? = nil, h: UInt32? = nil, tall: Bool? = nil, w: UInt32? = nil) {
-        self.at = at
-        self.h = h
-        self.tall = tall
-        self.w = w
+public enum ModalSize: Codable, Equatable, Sendable {
+    case modalScale(ModalScale)
+    case modalBox(ModalBox)
+
+    public init(from decoder: any Decoder) throws {
+        if let v = try? ModalScale(from: decoder) { self = .modalScale(v) } else if let v = try? ModalBox(from: decoder) { self = .modalBox(v) } else { throw DecodingError.dataCorrupted(.init(codingPath: decoder.codingPath, debugDescription: "no ModalSize")) }
+    }
+
+    public func encode(to encoder: any Encoder) throws {
+        switch self {
+        case .modalScale(let v): try v.encode(to: encoder)
+        case .modalBox(let v): try v.encode(to: encoder)
+        }
     }
 }
 

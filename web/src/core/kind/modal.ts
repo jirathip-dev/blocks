@@ -19,15 +19,24 @@ const BIG = 64;
 
 /// A modal's variant as drawn.
 export type Variant = "dialog" | "alert" | "tool" | "side" | "full";
+type Scale = "standard" | "wide" | "full";
 const VARIANTS: Variant[] = ["dialog", "alert", "tool", "side", "full"];
+const SCALES: Scale[] = ["standard", "wide", "full"];
 const CLS: Record<Variant, string> = { dialog: "dlg", alert: "alert", tool: "tool", side: "side", full: "fill" };
 
-/// The modal's variant: a dialog unless it says one this client draws, so an older client draws a new one as a dialog.
-export const variant = (b: Modal): Variant => VARIANTS.find((v) => v === b.variant) ?? "dialog";
-/// The classes a modal's box wears: its variant's, and `sheet` for a side drawer drawn as a phone sheet.
-export const boxed = (b: Modal) => `md ${CLS[variant(b)]}${sheeted(b) ? " sheet" : ""}`;
-/// Whether it floats over the screen as a box: a dialog or a tool window, a bottom sheet on a phone.
-export const floats = (b: Modal) => variant(b) === "dialog" || variant(b) === "tool";
+const scale = (b: Modal): Scale => (typeof b.size === "string" ? SCALES.find((s) => s === b.size) : undefined) ?? "standard";
+/// Explicit opening bounds when `size` is an object; null when unset or a named size.
+export const bounds = (b: Modal) => (b.size && typeof b.size === "object" ? b.size : null);
+/// The modal's variant: a dialog unless it says one this client draws, so an older client draws a new one as a dialog; a dialog with `size: "full"` draws as `full`.
+export const variant = (b: Modal): Variant => {
+  const v = VARIANTS.find((v) => v === b.variant) ?? "dialog";
+  return v === "dialog" && scale(b) === "full" ? "full" : v;
+};
+const wide = (b: Modal) => variant(b) === "dialog" && scale(b) === "wide";
+/// The classes a modal's box wears: its variant's, `wide` for a wide dialog, and `sheet` for a side drawer drawn as a phone sheet.
+export const boxed = (b: Modal) => `md ${CLS[variant(b)]}${wide(b) ? " wide" : ""}${sheeted(b) ? " sheet" : ""}`;
+/// Whether it floats over the screen as a box: a standard dialog or a tool window, a bottom sheet on a phone.
+export const floats = (b: Modal) => (variant(b) === "dialog" && !wide(b)) || variant(b) === "tool";
 /// Whether its header moves it: a tool window, or a dialog that opts in with `drag`.
 export const moves = (b: Modal) => variant(b) === "tool" || (variant(b) === "dialog" && b.drag === true);
 const sheeted = (b: Modal) => variant(b) === "side" && b.phone === "sheet";
@@ -61,7 +70,7 @@ export function clamp(p: Place, vw: number, vh: number): Place {
 
 /// A tool window's place before the person moves or resizes it: its `size` (`tall` the viewport's height) at its `at` edge, else 360 × 440 in the centre.
 export function opening(b: Modal, vw: number, vh: number): Place {
-  const s = b.size;
+  const s = bounds(b);
   const p = clamp({ x: 0, y: 0, w: s?.w ?? TOOL.w, h: s?.tall ? vh : (s?.h ?? TOOL.h) }, vw, vh);
   const edge = Math.max(0, Math.round((vw - p.w) / 2 - MIN.margin));
   if (s?.at === "start") return { ...p, x: -edge };
