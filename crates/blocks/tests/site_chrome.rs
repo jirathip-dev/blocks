@@ -74,3 +74,45 @@ fn the_call_pill_draws_its_time_as_given_and_is_named_apart_from_its_end_button(
     assert!(at("class=\"scr-ctap\"") < at("class=\"scr-end\""), "{p}");
     assert!(p.contains("call-settings") && p.contains("end-call"), "{p}");
 }
+
+#[test]
+fn a_route_shaped_back_path_renders_as_back_while_a_plain_label_is_kept() {
+    let route = blocks::site::fragment(
+        &blocks::Built::new(serde_json::json!({
+            "type": "screen",
+            "id": "chat",
+            "title": "Chat",
+            "back": "/screens/sessions",
+            "blocks": []
+        })),
+        "/act",
+    );
+    assert!(route.contains("‹ Back"), "{route}");
+    assert!(!route.contains("/screens/sessions"), "{route}");
+
+    let float = blocks::site::fragment(
+        &blocks::Built::new(serde_json::json!({
+            "type": "screen",
+            "id": "chat",
+            "title": "Chat",
+            "back": "/screens/sessions",
+            "header": { "look": "floating" },
+            "blocks": []
+        })),
+        "/act",
+    );
+    assert!(float.contains("aria-label=\"Back\""), "{float}");
+    assert!(!float.contains("/screens/sessions"), "{float}");
+
+    let named = blocks::site::fragment(
+        &blocks::Built::new(serde_json::json!({
+            "type": "screen",
+            "id": "chat",
+            "title": "Chat",
+            "back": "Chats",
+            "blocks": []
+        })),
+        "/act",
+    );
+    assert!(named.contains("‹ Chats"), "{named}");
+}

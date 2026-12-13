@@ -6472,9 +6472,10 @@ function controls(b, cx, float2) {
     return svg2 ? cloneElement(x, { "aria-label": a.label }, svg2) : x;
   };
   const acts2 = (b.actions ?? []).map((a) => a.menu ? menu(a.label, a.label, a.menu, "b-screen__actions") : iconic(a));
-  const back = b.back ? button4({ label: float2 ? b.back : `\u2039 ${b.back}`, action: "back" }, "b-back") : null;
+  const said8 = b.back?.startsWith("/") ? "Back" : b.back ?? "";
+  const back = said8 ? button4({ label: float2 ? said8 : `\u2039 ${said8}`, action: "back" }, "b-back") : null;
   const chevron = float2 ? svgIcon("chevron-left") : null;
-  return { back: back && chevron ? cloneElement(back, { "aria-label": b.back }, chevron) : back, acts: float2 && acts2.length ? [h("span", "sha", null, ...acts2)] : acts2 };
+  return { back: back && chevron ? cloneElement(back, { "aria-label": said8 }, chevron) : back, acts: float2 && acts2.length ? [h("span", "sha", null, ...acts2)] : acts2 };
 }
 function words4(b, cx) {
   const mark4 = b.mark ? h("span", "sbm", null, b.mark) : null;

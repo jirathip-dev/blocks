@@ -301,9 +301,10 @@ fn bar(w: &mut W<'_>, b: &Value, back: Option<&str>, acts: &[Value], float: bool
     w.open("p", if float { "tabh float" } else { "tabh" }, &[]);
     super::sidebar::opener_of(w, list(b, "blocks"));
     if let Some(back) = back {
-        let label = if float { "‹".to_owned() } else { format!("‹ {back}") };
+        let said = if back.starts_with('/') { "Back" } else { back };
+        let label = if float { "‹".to_owned() } else { format!("‹ {said}") };
         let act = Map::from_iter([("label".into(), label.into()), ("action".into(), "back".into())]);
-        let named: &[(&str, &str)] = if float { &[("aria-label", back)] } else { &[] };
+        let named: &[(&str, &str)] = if float { &[("aria-label", said)] } else { &[] };
         if let Some(i) = icon("chevron-left").filter(|_| float) {
             w.pic = Some(Pic::Icon(i.svg(""), true));
         }

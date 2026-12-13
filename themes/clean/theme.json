@@ -57,6 +57,9 @@
       "button": {
         "case": "as-is"
       },
+      "screen": {
+        "case": "as-is"
+      },
       "title": {
         "case": "as-is"
       }

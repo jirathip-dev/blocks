@@ -1,0 +1,54 @@
+{
+  "type": "screen",
+  "id": "attachments",
+  "title": "File attachments",
+  "blocks": [
+    {
+      "type": "message",
+      "id": "m1",
+      "role": "owner",
+      "name": "Me",
+      "time": "9:40",
+      "blocks": [
+        {
+          "type": "text",
+          "id": "m1-t",
+          "markdown": "Here is the failing run log."
+        }
+      ],
+      "files": [
+        {
+          "name": "e2e-log.txt",
+          "tap": {
+            "url": "/files/e2e-log.txt"
+          }
+        }
+      ]
+    },
+    {
+      "type": "message",
+      "id": "m2",
+      "role": "agent",
+      "name": "Coder",
+      "time": "9:41",
+      "blocks": [
+        {
+          "type": "text",
+          "id": "m2-t",
+          "markdown": "Captured the trace for comparison."
+        }
+      ],
+      "files": [
+        {
+          "name": "trace.json",
+          "tap": {
+            "action": "open-file",
+            "values": {
+              "name": "trace.json"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

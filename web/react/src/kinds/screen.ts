@@ -109,9 +109,10 @@ function controls(b: Screen, cx: Ctx, float: boolean) {
     return svg ? cloneElement<Record<string, unknown>>(x, { "aria-label": a.label }, svg) : x;
   };
   const acts = (b.actions ?? []).map((a) => (a.menu ? menu(a.label, a.label, a.menu, "b-screen__actions") : iconic(a)));
-  const back = b.back ? button({ label: float ? b.back : `‹ ${b.back}`, action: "back" }, "b-back") : null;
+  const said = b.back?.startsWith("/") ? "Back" : (b.back ?? "");
+  const back = said ? button({ label: float ? said : `‹ ${said}`, action: "back" }, "b-back") : null;
   const chevron = float ? svgIcon("chevron-left") : null;
-  return { back: back && chevron ? cloneElement<Record<string, unknown>>(back, { "aria-label": b.back }, chevron) : back, acts: float && acts.length ? [h("span", "sha", null, ...acts)] : acts };
+  return { back: back && chevron ? cloneElement<Record<string, unknown>>(back, { "aria-label": said }, chevron) : back, acts: float && acts.length ? [h("span", "sha", null, ...acts)] : acts };
 }
 
 function words(b: Screen, cx: Ctx) {

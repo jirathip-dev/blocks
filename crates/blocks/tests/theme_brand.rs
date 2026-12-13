@@ -121,6 +121,8 @@ fn a_neutral_accent_draws_the_accent_in_each_modes_text_colour_over_its_brands_s
     assert_eq!(neutral.style(), clean.style());
     assert_eq!(neutral.style().buttons, Buttons::Filled);
     assert_eq!(neutral.style().page, Backdrop::Plain);
+    assert_eq!(clean.style().labels[&LabelRole::Screen].case, LabelCase::AsIs);
+    assert!(clean.css().contains(".as-screen-label{text-transform:none}"));
 }
 
 #[test]

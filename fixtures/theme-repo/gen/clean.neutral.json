@@ -81,6 +81,11 @@
         "prefix": "",
         "suffix": "",
         "case": "as-is"
+      },
+      "screen": {
+        "prefix": "",
+        "suffix": "",
+        "case": "as-is"
       }
     }
   }

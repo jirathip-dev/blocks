@@ -8,7 +8,7 @@ button.bad,button.destructive,a.btn.bad{color:var(--r)}
 button[aria-busy=true]>span::after,.tbmw::after{content:" ↻";display:inline-block;animation:s calc(1s * var(--motion,1)) linear infinite}
 input,select{font:inherit;font-size:var(--fs-input);color:var(--fg);background:var(--card);border:1px solid var(--edge);border-radius:var(--radius);padding:var(--s1) var(--s2);min-width:0}
 input[type=checkbox]{width:var(--s4);height:var(--s4);accent-color:var(--l)}
-@media (max-width:599px){button,a.btn{height:auto;min-width:44px;min-height:44px}button:not(.pick)::after,a.btn:not(.pick)::after{inset:0;padding-right:0}input:not([type=checkbox]):not([type=radio]):not([type=file]),select{min-height:44px;box-sizing:border-box}}
+@media (max-width:599px){button,a.btn{height:auto;min-width:44px;min-height:44px}button:not(.pick)::after,a.btn:not(.pick)::after{inset:0;padding-right:0}input:not([type=checkbox]):not([type=radio]):not([type=file]),select{min-height:44px;box-sizing:border-box}select{height:var(--hit)}}
 :root{--hover:10%}
 :is(button,a.btn,select,[role=button],summary,.row.tap,a.row):not(:disabled){cursor:pointer}
 button:disabled{cursor:not-allowed}

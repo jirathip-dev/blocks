@@ -1,4 +1,5 @@
-.cmp{position:sticky;bottom:calc(var(--hit) + var(--s2) + env(safe-area-inset-bottom));padding:var(--s2) 0;background:var(--bg);border-top:1px solid var(--line)}
+.cmp{padding:var(--s2) 0;background:var(--bg);border-top:1px solid var(--line)}
+:root:has(.b-tabs) .cmp,.scr:has(>.sd:not([data-phone=drawer]))>.cmp{position:sticky;bottom:calc(var(--hit) + var(--s2) + env(safe-area-inset-bottom))}
 .cmp .cr{display:flex;align-items:flex-end;gap:var(--s3)}
 .cmp textarea{flex:1;min-width:0;min-height:var(--hit);max-height:calc(8.4em + var(--s2) * 2 + 2px);box-sizing:border-box;resize:none;overflow-y:auto;font:inherit;line-height:1.4;color:inherit;background:none;border:1px solid var(--line);border-radius:var(--radius);padding:var(--s2)}
 .cmp .pill,.cmp .qd,.cmp .cs{display:flex;align-items:center;gap:var(--s2);margin:0 0 var(--s2);font-size:var(--fs-meta)}
@@ -9,7 +10,7 @@
 .cmp .tb img{height:calc(var(--hit) * 1.5);border-radius:var(--radius)}
 .cmp .pk{display:flex;gap:var(--s3);margin:var(--s2) 0 0}
 .cmp .pk select{flex:1;min-width:0;max-height:var(--hit)}
-.cmp[data-variant=pill]{background:none;border-top:0}
+.cmp[data-variant=pill]:not(:has(.pill,.qd,.pk)){background:none;border-top:0}
 .cmp .cpr{align-items:center;gap:var(--s1);padding:var(--s1);border-radius:var(--r-pill,var(--radius))}
 .cmp .cpr textarea{border:0;padding:var(--s2) var(--s1)}
 .cmp .cpr>button{flex:none;min-width:var(--hit);min-height:var(--hit);border-radius:var(--r-pill,var(--radius))}

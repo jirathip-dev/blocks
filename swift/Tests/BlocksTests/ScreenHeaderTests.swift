@@ -269,6 +269,13 @@ final class ScreenHeaderTests: XCTestCase {
             XCTAssertLessThan(restList[1], foundFirst[1] - 40, "resting phone inbox list must not be pushed down by an open search field")
         }
     }
+
+    func testFloatingHeaderFormatsRouteShapedBackPathAsBack() {
+        XCTAssertEqual(FloatingHeader.backLabel("/screens/sessions"), "Back")
+        XCTAssertEqual(FloatingHeader.backLabel("Chats"), "Chats")
+        XCTAssertNil(FloatingHeader.backLabel(""))
+        XCTAssertNil(FloatingHeader.backLabel(nil))
+    }
 }
 
 extension RenderTests {

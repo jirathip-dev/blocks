@@ -1,0 +1,156 @@
+{
+  "type": "screen",
+  "id": "chat",
+  "title": "Flaky e2e on the look sheet",
+  "back": "/screens/sessions",
+  "actions": [
+    {
+      "label": "Archive",
+      "action": "archive"
+    },
+    {
+      "label": "Close",
+      "action": "close"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "section",
+      "id": "log",
+      "blocks": [
+        {
+          "type": "message",
+          "id": "m1",
+          "role": "owner",
+          "name": "Me",
+          "time": "9:40",
+          "blocks": [
+            {
+              "type": "text",
+              "id": "m1-t",
+              "markdown": "The look sheet e2e fails one run in five. Find out why and fix it."
+            }
+          ],
+          "files": [
+            {
+              "name": "e2e-log.txt",
+              "tap": {
+                "url": "/files/e2e-log.txt"
+              }
+            }
+          ]
+        },
+        {
+          "type": "message",
+          "id": "m2",
+          "role": "agent",
+          "name": "Coder",
+          "time": "9:40",
+          "blocks": [
+            {
+              "type": "tool",
+              "id": "t1",
+              "name": "read",
+              "state": "done",
+              "summary": "web/e2e/look.spec.ts"
+            },
+            {
+              "type": "text",
+              "id": "m2-t",
+              "markdown": "It's a race: the sheet animates in for **240 ms**, and the test taps *Scene* before the button is hit-testable.\n\n```\nawait page.getByRole('dialog').waitFor();\nawait expect(sheet).toHaveCSS('opacity', '1');\nawait page.getByText('Scene').click();\n```"
+            },
+            {
+              "type": "tool",
+              "id": "t2",
+              "name": "edit",
+              "state": "done",
+              "summary": "web/e2e/look.spec.ts"
+            },
+            {
+              "type": "tool",
+              "id": "t3",
+              "name": "run",
+              "state": "running",
+              "summary": "npx playwright test look --repeat-each 50"
+            },
+            {
+              "type": "text",
+              "id": "m2-stream",
+              "markdown": "I'm adding the wait and running it 50 times to verify the fix holds across repeated runs.",
+              "streaming": true
+            }
+          ]
+        },
+        {
+          "type": "message",
+          "id": "m3",
+          "role": "owner",
+          "name": "Me",
+          "time": "9:41",
+          "blocks": [
+            {
+              "type": "text",
+              "id": "m3-t",
+              "markdown": "Sounds good — let me know once all 50 passes come back green."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "composer",
+      "id": "say",
+      "action": "send",
+      "look": "pill",
+      "placeholder": "Message Coder",
+      "add": {
+        "label": "Attach",
+        "menu": [
+          {
+            "label": "Photo",
+            "action": "attach-photo"
+          },
+          {
+            "label": "File",
+            "action": "attach-file"
+          }
+        ]
+      },
+      "acts": {
+        "queue": "queue",
+        "steer": "steer",
+        "unqueue": "unqueue",
+        "stop": "stop",
+        "mic": "mic"
+      },
+      "chips": [
+        {
+          "name": "model",
+          "cur": "gpt-5.5",
+          "all": [
+            "gpt-5.5",
+            "gpt-5.5-mini"
+          ]
+        },
+        {
+          "name": "effort",
+          "cur": "high",
+          "all": [
+            "low",
+            "medium",
+            "high"
+          ]
+        }
+      ],
+      "queued": [
+        {
+          "q": 1,
+          "text": "Then open the PR against staging"
+        }
+      ],
+      "working": {
+        "since": "2026-01-01T08:59:18Z"
+      }
+    }
+  ]
+}

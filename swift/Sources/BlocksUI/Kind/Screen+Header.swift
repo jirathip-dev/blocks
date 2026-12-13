@@ -24,10 +24,15 @@ internal struct FloatingHeader: View {
     internal let moving: Bool
     internal let find: (() -> Void)?
 
+    internal static func backLabel(_ back: String?) -> String? {
+        guard let back, !back.isEmpty else { return nil }
+        return back.hasPrefix("/") ? "Back" : back
+    }
+
     internal var body: some View {
         ZStack(alignment: .top) {
             HStack(spacing: Token.s2) {
-                if let back = block.back {
+                if let back = Self.backLabel(block.back) {
                     ActButton(source: Source(action: "back")) { RoundButton(symbol: "chevron.left", ascii: "<", size: 44) }
                         .buttonStyle(.plain).accessibilityLabel(back)
                 }
