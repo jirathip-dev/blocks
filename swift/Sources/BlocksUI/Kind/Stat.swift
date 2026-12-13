@@ -4,23 +4,49 @@ import SwiftUI
 internal struct StatBlock: View {
     @Environment(\.look) private var look
     @Environment(\.behaved) private var behaved
+    @Environment(\.setState) private var setState
     internal let block: Stat
 
     internal var body: some View {
-        TileGrid(seam: look.tiles?.seam ?? 10) {
+        let pick = block.items != nil ? block.pick.flatMap { $0.name.isEmpty ? nil : $0 } : nil
+        let picked: String? = pick.flatMap { p in
+            if let lit = behaved.state[p.name] {
+                if case .string(let s) = lit { return s }
+                return nil
+            }
+            return p.`default`
+        }
+        TileGrid(seam: look.tiles?.seam ?? 10, pick: pick != nil) {
             if let items = block.items {
                 ForEach(Array(items.enumerated()), id: \.offset) { _, item in
-                    tile(item.label, item.value, item.tone, item.unit, item.spark)
+                    if let pick, let id = item.id, !id.isEmpty {
+                        pickTile(item, pick: pick, id: id, on: picked == id)
+                    } else {
+                        tile(item.label, item.value, item.tone, item.unit, item.spark, on: false, interactive: false)
+                    }
                 }
             } else {
-                tile(block.label, block.value, block.tone, block.unit, block.spark)
+                tile(block.label, block.value, block.tone, block.unit, block.spark, on: false, interactive: false)
             }
         }
     }
 
-    private func tile(_ label: String?, _ value: Shown?, _ tone: Tone?, _ unit: String?, _ spark: [Double]?)
-        -> some View
-    {
+    private func pickTile(_ item: Tile, pick: StatPick, id: String, on: Bool) -> some View {
+        Button {
+            setState([pick.name: on ? .null : .string(id)])
+        } label: {
+            tile(item.label, item.value, item.tone, item.unit, item.spark, on: on, interactive: true)
+                .frame(minWidth: 44, minHeight: 44)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain).pointer()
+        .accessibilityAddTraits(on ? .isSelected : [])
+    }
+
+    private func tile(
+        _ label: String?, _ value: Shown?, _ tone: Tone?, _ unit: String?, _ spark: [Double]?, on: Bool,
+        interactive: Bool
+    ) -> some View {
         let palette = look.palette
         return VStack(alignment: .leading, spacing: 4) {
             Text(label ?? "").ui(12, .regular, look).lineLimit(1).foregroundStyle(palette.mute)
@@ -35,17 +61,19 @@ internal struct StatBlock: View {
             }
         }
         .padding(12).frame(maxWidth: .infinity, alignment: .leading)
-        .surface(look, radius: 16)
+        .surface(look, radius: Token.s4, interactive: interactive, current: on)
     }
 }
 
 private struct TileGrid: SwiftUI.Layout {
     let seam: CGFloat
+    var pick = false
 
     private func columns(_ width: CGFloat?, _ tiles: Subviews) -> (count: Int, width: CGFloat) {
-        let widest = tiles.map { $0.sizeThatFits(.unspecified).width }.max() ?? 0
+        let widest = max(tiles.map { $0.sizeThatFits(.unspecified).width }.max() ?? 0, pick ? Scale.strip : 0)
         let fits = { (n: Int) in CGFloat(n) * widest + CGFloat(n - 1) * self.seam <= (width ?? .infinity) }
-        let count = ([tiles.count] + (1...max(min(4, tiles.count), 1)).reversed()).first(where: fits) ?? 1
+        let cap = pick ? 3 : 4
+        let count = ([tiles.count] + (1...max(min(cap, tiles.count), 1)).reversed()).first(where: fits) ?? 1
         let room = width.map { ($0 - CGFloat(count - 1) * seam) / CGFloat(count) } ?? widest
         return (count, room)
     }

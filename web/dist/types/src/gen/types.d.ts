@@ -1636,11 +1636,16 @@ export type Stat = {
     id?: string | null;
     items?: Tile[] | null;
     label?: string | null;
+    pick?: StatPick | null;
     show?: Expr | null;
     spark?: number[] | null;
     tone?: Tone | null;
     unit?: string | null;
     value?: Shown | null;
+};
+export type StatPick = {
+    default?: string | null;
+    name: string;
 };
 export type Step = {
     tap: StepOn;
@@ -1914,6 +1919,7 @@ export type TickField = {
     was?: string | null;
 };
 export type Tile = {
+    id?: string | null;
     label: string;
     spark?: number[] | null;
     tone?: Tone | null;

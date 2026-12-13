@@ -9900,6 +9900,16 @@ export const defs: Record<string, Shape> = {
           "null"
         ]
       },
+      "pick": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/StatPick"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "show": {
         "anyOf": [
           {
@@ -9946,6 +9956,23 @@ export const defs: Record<string, Shape> = {
         ]
       }
     },
+    "type": "object"
+  },
+  "StatPick": {
+    "properties": {
+      "default": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "name": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "name"
+    ],
     "type": "object"
   },
   "Steps": {
@@ -11055,6 +11082,12 @@ export const defs: Record<string, Shape> = {
   },
   "Tile": {
     "properties": {
+      "id": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
       "label": {
         "type": "string"
       },

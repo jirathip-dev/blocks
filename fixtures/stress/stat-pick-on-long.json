@@ -1,0 +1,46 @@
+{
+  "id": "pick-on",
+  "items": [
+    {
+      "id": "expired",
+      "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+      "tone": "bad",
+      "value": 3
+    },
+    {
+      "id": "missing",
+      "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+      "tone": "bad",
+      "value": 2
+    },
+    {
+      "id": "soon30",
+      "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+      "tone": "warn",
+      "value": 4
+    },
+    {
+      "id": "soon90",
+      "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+      "tone": "info",
+      "value": 7
+    },
+    {
+      "id": "valid",
+      "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+      "tone": "ok",
+      "value": 18
+    },
+    {
+      "id": "none",
+      "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+      "tone": "mute",
+      "value": 5
+    }
+  ],
+  "pick": {
+    "default": "expired",
+    "name": "cert-on"
+  },
+  "type": "stat"
+}

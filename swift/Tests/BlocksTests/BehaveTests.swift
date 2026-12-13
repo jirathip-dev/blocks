@@ -113,4 +113,21 @@ final class BehaveTests: XCTestCase {
         let on = Behaviour(screen, state: ["ok": .bool(true)])
         XCTAssertEqual(on.acts, ["cancel"])
     }
+
+    func testStatPickSeedsStateAndFiltersShow() throws {
+        let json = """
+            {"type":"screen","id":"s","blocks":[
+                {"type":"stat","id":"c1","items":[{"id":"expired","label":"Expired","value":3}],"pick":{"name":"cert"}},
+                {"type":"stat","id":"c2","items":[{"id":"expired","label":"Expired","value":3}],"pick":{"name":"preset","default":"expired"}},
+                {"type":"row","id":"r","title":"Ada","show":{"any":[{"eq":[{"get":"cert"},null]},{"eq":[{"get":"cert"},"expired"]}]}}
+            ]}
+            """
+        let screen = try JSONDecoder().decode(JSONValue.self, from: Data(json.utf8))
+        let s = Behaviour.state(screen)
+        XCTAssertEqual(s["cert"], .null)
+        XCTAssertEqual(s["preset"], .string("expired"))
+        XCTAssertEqual(Behaviour(screen, state: s).hidden, [])
+        XCTAssertEqual(Behaviour(screen, state: Behaviour.state(screen, edits: ["cert": .string("valid")])).hidden, ["r"])
+        XCTAssertEqual(Behaviour(screen, state: Behaviour.state(screen, edits: ["cert": .string("expired")])).hidden, [])
+    }
 }

@@ -6718,13 +6718,32 @@ function section2({ b, hooks: hooks4 }) {
 import { useContext as useContext33 } from "react";
 function stat({ b, hooks: hooks4 }) {
   const cx = useContext33(Cx);
+  const pick2 = b.items && b.pick?.name ? b.pick : void 0;
+  let picked3 = null;
+  if (pick2) {
+    if (Object.prototype.hasOwnProperty.call(cx.state, pick2.name)) picked3 = cx.state[pick2.name];
+    else picked3 = pick2.default ?? null;
+  }
   const tile = (i) => {
     const sp = i.spark ?? [];
     const hi = Math.max(1, ...sp);
     const points2 = sp.map((v, x) => `${x},${10 - v / hi * 10}`).join(" ");
     const spark2 = h("svg", "spark", { viewBox: `0 0 ${sp.length - 1} 10`, preserveAspectRatio: "none", "aria-hidden": "true" }, h("polyline", "", { points: points2 }));
     const unit4 = i.unit ? [" ", h("small", "", null, i.unit)] : [];
-    return h("div", `st as-surface ${i.tone ?? ""}`, null, h("b", "b-stat__value", null, ticked2(i.value, cx)), ...unit4, h("span", "m", null, i.label ?? ""), sp.length > 1 ? spark2 : null);
+    const id = pick2 && "id" in i && i.id ? i.id : void 0;
+    const cls = `st as-surface ${i.tone ?? ""}`;
+    if (pick2 && id) {
+      const on = picked3 === id;
+      const props = {
+        type: "button",
+        "data-pick": pick2.name,
+        "data-tile": id,
+        "aria-pressed": on ? "true" : "false",
+        onClick: () => cx.put(pick2.name, on ? null : id)
+      };
+      return h("button", cls, props, h("b", "b-stat__value", null, ticked2(i.value, cx)), ...unit4, h("span", "m", null, i.label ?? ""), sp.length > 1 ? spark2 : null);
+    }
+    return h("div", cls, null, h("b", "b-stat__value", null, ticked2(i.value, cx)), ...unit4, h("span", "m", null, i.label ?? ""), sp.length > 1 ? spark2 : null);
   };
   return h("div", "stats", hooks4, ...(b.items ?? [b]).map(tile));
 }

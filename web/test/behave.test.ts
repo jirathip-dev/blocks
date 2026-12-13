@@ -33,3 +33,20 @@ test("view includes disabled row.buttons acts in view.acts", () => {
   deepStrictEqual([...view(screen, start(screen)).acts], ["approve"]);
   deepStrictEqual([...view(screen, { ok: true }).acts], ["cancel"]);
 });
+
+test("start seeds stat.pick with default or null and show filters on it", () => {
+  const screen = {
+    type: "screen",
+    id: "s",
+    blocks: [
+      { type: "stat", id: "c1", items: [{ id: "expired", label: "Expired", value: 3 }], pick: { name: "cert" } },
+      { type: "stat", id: "c2", items: [{ id: "expired", label: "Expired", value: 3 }], pick: { name: "preset", default: "expired" } },
+      { type: "row", id: "r", title: "Ada", show: { any: [{ eq: [{ get: "cert" }, null] }, { eq: [{ get: "cert" }, "expired"] }] } },
+    ],
+  };
+  const s = start(screen);
+  deepStrictEqual(s, { cert: null, preset: "expired" });
+  deepStrictEqual([...view(screen, s).hidden], []);
+  deepStrictEqual([...view(screen, { ...s, cert: "valid" }).hidden], ["r"]);
+  deepStrictEqual([...view(screen, { ...s, cert: "expired" }).hidden], []);
+});

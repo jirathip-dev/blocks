@@ -290,7 +290,6 @@ swift/Sources/BlocksUI/Kind/Stat.swift .ui(13
 swift/Sources/BlocksUI/Kind/Stat.swift .ui(22
 swift/Sources/BlocksUI/Kind/Stat.swift height: 22
 swift/Sources/BlocksUI/Kind/Stat.swift lineWidth: 1.5
-swift/Sources/BlocksUI/Kind/Stat.swift radius: 16
 swift/Sources/BlocksUI/Kind/Stat.swift spacing: 4
 swift/Sources/BlocksUI/Kind/Stat.swift spacing: 4
 swift/Sources/BlocksUI/Kind/Steps.swift .padding(12

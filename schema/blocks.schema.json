@@ -11000,7 +11000,7 @@
     },
     "Stat": {
       "additionalProperties": true,
-      "description": "Figures: a list of tiles, or one tile inline.",
+      "description": "Figures: a list of tiles, or one tile inline; `pick` turns the tiles into a single-select filter.",
       "properties": {
         "id": {
           "type": [
@@ -11021,6 +11021,16 @@
           "type": [
             "string",
             "null"
+          ]
+        },
+        "pick": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/StatPick"
+            },
+            {
+              "type": "null"
+            }
           ]
         },
         "show": {
@@ -11069,6 +11079,24 @@
           ]
         }
       },
+      "type": "object"
+    },
+    "StatPick": {
+      "description": "Making a stat's tiles a single-select group held in screen state under `name`.",
+      "properties": {
+        "default": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "name"
+      ],
       "type": "object"
     },
     "Step": {
@@ -12762,6 +12790,12 @@
     "Tile": {
       "description": "One figure of a stat.",
       "properties": {
+        "id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
         "label": {
           "type": "string"
         },

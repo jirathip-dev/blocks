@@ -57,6 +57,7 @@ swift lacks secret surface
 swift lacks section button
 swift lacks sheet button
 swift lacks sidebar button
+swift lacks stat button
 swift lacks steps mark
 swift lacks steps tint
 swift lacks toast button

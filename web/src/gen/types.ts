@@ -454,7 +454,9 @@ export type Span = { bold?: boolean | null; check?: boolean | null; code?: boole
 
 export type Stage = { id: string; label: string; sub?: string | null; tap?: Tap | null };
 
-export type Stat = { id?: string | null; items?: Tile[] | null; label?: string | null; show?: Expr | null; spark?: number[] | null; tone?: Tone | null; unit?: string | null; value?: Shown | null };
+export type Stat = { id?: string | null; items?: Tile[] | null; label?: string | null; pick?: StatPick | null; show?: Expr | null; spark?: number[] | null; tone?: Tone | null; unit?: string | null; value?: Shown | null };
+
+export type StatPick = { default?: string | null; name: string };
 
 export type Step = { tap: StepOn } | { key: StepKey } | { type: StepType } | { paste: StepPaste } | { scroll: StepOn } | { frame: Frame } | { answer: Answer } | { shot: StepShot } | { gesture: StepGesture } | { refuse: StepRefuse } | { file: StepFile } | { slide: StepSlide } | { clock: StepClock };
 
@@ -528,7 +530,7 @@ export type TextStyle = "body" | "footnote";
 
 export type TickField = { badge?: Label | null; changed?: boolean | null; checks?: Check[] | null; default?: FieldDefault | null; divider?: boolean | null; doc?: string | null; enabled?: Expr | null; error?: string | null; keyboard?: Keyboard | null; label?: string | null; name: string; on?: boolean | null; open?: boolean | null; placeholder?: string | null; show?: Expr | null; sub?: string | null; value?: FieldValue | null; was?: string | null };
 
-export type Tile = { label: string; spark?: number[] | null; tone?: Tone | null; unit?: string | null; value: Shown };
+export type Tile = { id?: string | null; label: string; spark?: number[] | null; tone?: Tone | null; unit?: string | null; value: Shown };
 
 export type Time = { label?: string | null; since?: string | null; until?: string | null };
 

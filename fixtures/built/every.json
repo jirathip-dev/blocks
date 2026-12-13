@@ -4352,6 +4352,103 @@
       "value": 3
     },
     {
+      "fallback": {
+        "title": "stat"
+      },
+      "id": "pick",
+      "items": [
+        {
+          "id": "expired",
+          "label": "Expired",
+          "tone": "bad",
+          "value": 3
+        },
+        {
+          "id": "missing",
+          "label": "Missing",
+          "tone": "bad",
+          "value": 2
+        },
+        {
+          "id": "soon30",
+          "label": "≤ 30 days",
+          "tone": "warn",
+          "value": 4
+        },
+        {
+          "id": "soon90",
+          "label": "≤ 90 days",
+          "tone": "info",
+          "value": 7
+        },
+        {
+          "id": "valid",
+          "label": "Valid",
+          "tone": "ok",
+          "value": 18
+        },
+        {
+          "id": "none",
+          "label": "No expiry",
+          "tone": "mute",
+          "value": 5
+        }
+      ],
+      "pick": {
+        "name": "cert"
+      },
+      "type": "stat"
+    },
+    {
+      "fallback": {
+        "title": "stat"
+      },
+      "id": "pick-on",
+      "items": [
+        {
+          "id": "expired",
+          "label": "Expired",
+          "tone": "bad",
+          "value": 3
+        },
+        {
+          "id": "missing",
+          "label": "Missing",
+          "tone": "bad",
+          "value": 2
+        },
+        {
+          "id": "soon30",
+          "label": "≤ 30 days",
+          "tone": "warn",
+          "value": 4
+        },
+        {
+          "id": "soon90",
+          "label": "≤ 90 days",
+          "tone": "info",
+          "value": 7
+        },
+        {
+          "id": "valid",
+          "label": "Valid",
+          "tone": "ok",
+          "value": 18
+        },
+        {
+          "id": "none",
+          "label": "No expiry",
+          "tone": "mute",
+          "value": 5
+        }
+      ],
+      "pick": {
+        "default": "expired",
+        "name": "cert-on"
+      },
+      "type": "stat"
+    },
+    {
       "id": "note",
       "markdown": "**Hello**",
       "type": "text"

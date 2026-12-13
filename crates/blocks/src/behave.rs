@@ -151,6 +151,18 @@ fn seed(b: &Value, s: &mut State) {
                 .unwrap_or_default(),
         );
     }
+    if o.get("type").and_then(Value::as_str) == Some("stat") {
+        if let Some(pick) = o.get("pick").and_then(Value::as_object) {
+            if let Some(name) = pick.get("name").and_then(Value::as_str).filter(|n| !n.is_empty()) {
+                s.insert(
+                    name.into(),
+                    pick.get("default")
+                        .and_then(|v| serde_json::from_value(v.clone()).ok())
+                        .unwrap_or_default(),
+                );
+            }
+        }
+    }
     children(o).for_each(|c| seed(c, s));
 }
 

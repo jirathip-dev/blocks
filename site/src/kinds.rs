@@ -363,6 +363,7 @@ fn planner() -> Block {
 
 fn figures() -> Vec<Block> {
     let tile = |label: &str, value: u64, unit: Option<&str>, tone: Option<Tone>| Tile {
+        id: None,
         label: label.into(),
         value: Shown::Number(value.into()),
         unit: unit.map(Into::into),

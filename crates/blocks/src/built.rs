@@ -177,6 +177,7 @@ fn sent_once(top: &Value) -> Option<Value> {
     Some(v)
 }
 
+#[derive(Default)]
 struct Walk<'a> {
     app: &'a [&'a str],
     ids: BTreeMap<String, String>,
@@ -209,25 +210,28 @@ impl Walk<'_> {
                 }
             }
             None if k == "island"
-                || (k == "section" && o.get("fold").is_some_and(Value::is_object))
                 || (k == "section"
-                    && o.get("column")
-                        .and_then(|c| c.get("resize"))
-                        .is_some_and(Value::is_object))
+                    && (o.get("fold").is_some_and(Value::is_object)
+                        || o.get("column")
+                            .and_then(|c| c.get("resize"))
+                            .is_some_and(Value::is_object)))
                 || Word::ALL.iter().any(|w| o.get(*w).is_some_and(Value::is_object)) =>
             {
                 self.out.push(Fault::Unnamed { kind: k.clone() });
             }
             _ => {}
         }
-        let bare = || {
-            let title = o.get("fallback").and_then(|f| f.get("title")).and_then(Value::as_str);
-            title.is_none_or(str::is_empty)
-        };
         let app = self.app.contains(&k.as_str()) && !Block::KINDS.contains(&k.as_str());
-        if (k == "island" || app) && bare() {
-            let id = id.unwrap_or_default().into();
-            self.out.push(Fault::Bare { kind: k.clone(), id });
+        let bare = o
+            .get("fallback")
+            .and_then(|f| f.get("title"))
+            .and_then(Value::as_str)
+            .is_none_or(str::is_empty);
+        if (k == "island" || app) && bare {
+            self.out.push(Fault::Bare {
+                kind: k.clone(),
+                id: id.unwrap_or_default().into(),
+            });
         }
         if Block::KINDS.contains(&k.as_str()) {
             let scope = id.filter(|i| !i.is_empty()).unwrap_or(scope);
@@ -301,6 +305,9 @@ impl Walk<'_> {
     }
 
     fn core(&mut self, k: &str, o: &Fields, top: Value) {
+        fn name(v: &Value) -> Option<&str> {
+            v.get("name").and_then(Value::as_str)
+        }
         match Block::read(k, top) {
             Err(e) => self.out.push(Fault::Shape {
                 kind: k.into(),
@@ -316,20 +323,24 @@ impl Walk<'_> {
                 self.out.extend(why.map(|why| Fault::Shape { kind: k.into(), why }));
             }
         }
-        let chip = o.get("name").and_then(Value::as_str);
-        let fields = o.get("fields").and_then(Value::as_array).into_iter().flatten();
-        let names = fields.filter_map(|f| f.get("name").and_then(Value::as_str));
         match k {
-            "chips" | "choice" => self.keys.extend(chip.map(Into::into)),
-            "form" | "config" => self.keys.extend(names.map(Into::into)),
+            "chips" | "choice" => self.keys.extend(o.get("name").and_then(Value::as_str).map(Into::into)),
+            "stat" => self
+                .keys
+                .extend(o.get("pick").and_then(name).filter(|n| !n.is_empty()).map(Into::into)),
+            "form" | "config" => {
+                if let Some(fields) = o.get("fields").and_then(Value::as_array) {
+                    self.keys.extend(fields.iter().filter_map(name).map(Into::into));
+                    let aims = fields
+                        .iter()
+                        .filter(|f| f.get("type").and_then(Value::as_str) == Some("search"))
+                        .filter_map(|f| Some((name(f)?.into(), f.get("filters")?.as_str()?.into())));
+                    self.aims.extend(aims);
+                }
+            }
             "list" | "table" => self.rows.extend(o.get("id").and_then(Value::as_str).map(Into::into)),
             _ => {}
         }
-        let fields = o.get("fields").and_then(Value::as_array).into_iter().flatten();
-        let fields = fields.filter(|_| matches!(k, "form" | "config"));
-        let aims = fields.filter(|f| f.get("type").and_then(Value::as_str) == Some("search"));
-        let aims = aims.filter_map(|f| Some((f.get("name")?.as_str()?.into(), f.get("filters")?.as_str()?.into())));
-        self.aims.extend(aims.collect::<Vec<_>>());
     }
 }
 
@@ -364,15 +375,7 @@ impl Built {
 
     /// Every fault of the screen, given the app's own kinds.
     pub fn check(&self, app: &[&str]) -> Vec<Fault> {
-        let mut w = Walk {
-            app,
-            ids: BTreeMap::new(),
-            acts: BTreeMap::new(),
-            keys: vec![],
-            rows: BTreeSet::new(),
-            aims: vec![],
-            out: vec![],
-        };
+        let mut w = Walk { app, ..Walk::default() };
         let clash = app.iter().filter(|k| Block::KINDS.contains(k));
         w.out.extend(clash.map(|k| Fault::Clash { kind: (*k).into() }));
         let state = self.0.get("state").and_then(Value::as_object).into_iter().flatten();
@@ -383,17 +386,11 @@ impl Built {
             field: field.clone(),
             id: id.clone(),
         }));
-        let mut declared = BTreeSet::new();
-        let twice: Vec<String> = w
-            .keys
-            .iter()
-            .filter(|k| !declared.insert(k.as_str()))
-            .cloned()
-            .collect();
+        let (mut declared, mut state) = (BTreeSet::new(), BTreeSet::new());
+        state.extend(w.keys.iter().filter(|k| !declared.insert(k.as_str())).cloned());
         let mut used = vec![];
         gets(&self.0, &mut used);
-        let undeclared = used.into_iter().filter(|k| !declared.contains(k)).map(String::from);
-        let state: BTreeSet<String> = twice.into_iter().chain(undeclared).collect();
+        state.extend(used.into_iter().filter(|k| !declared.contains(k)).map(String::from));
         w.out.extend(state.into_iter().map(|key| Fault::State { key }));
         w.out
     }

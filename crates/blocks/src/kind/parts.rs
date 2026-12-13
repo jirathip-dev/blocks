@@ -770,6 +770,7 @@ wire! {
 wire! {
     /// One figure of a stat.
     pub struct Tile {
+        id: Option<String>,
         label: String,
         value: Shown,
         unit: Option<String>,

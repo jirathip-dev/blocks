@@ -157,6 +157,7 @@ export function start(screen: unknown): State {
     const held = (f: Rec) => (f["type"] === "tick" ? (f["on"] === true ? (f["value"] ?? "") : false) : (f["value"] ?? f["values"] ?? f["files"] ?? (rec(f["file"]) ? [f["file"]] : f["type"] === "slider" ? f["min"] : null)));
     for (const f of named(b)) s[String(f["name"])] = lit(f, held(f));
     if ((b["type"] === "chips" || b["type"] === "choice") && typeof b["name"] === "string") s[b["name"]] = plain(Array.isArray(b["selected"]) ? b["selected"][0] : (b["selected"] ?? null));
+    if (b["type"] === "stat" && rec(b["pick"]) && typeof b["pick"]["name"] === "string" && b["pick"]["name"] !== "") s[b["pick"]["name"]] = plain(b["pick"]["default"] ?? null);
     kids(b).forEach(seed);
   };
   if (rec(screen)) {

@@ -4290,21 +4290,33 @@ public struct Stat: Codable, Equatable, Sendable {
     public var id: String?
     public var items: [Tile]?
     public var label: String?
+    public var pick: StatPick?
     public var show: Expr?
     public var spark: [Double]?
     public var tone: Tone?
     public var unit: String?
     public var value: Shown?
 
-    public init(id: String? = nil, items: [Tile]? = nil, label: String? = nil, show: Expr? = nil, spark: [Double]? = nil, tone: Tone? = nil, unit: String? = nil, value: Shown? = nil) {
+    public init(id: String? = nil, items: [Tile]? = nil, label: String? = nil, pick: StatPick? = nil, show: Expr? = nil, spark: [Double]? = nil, tone: Tone? = nil, unit: String? = nil, value: Shown? = nil) {
         self.id = id
         self.items = items
         self.label = label
+        self.pick = pick
         self.show = show
         self.spark = spark
         self.tone = tone
         self.unit = unit
         self.value = value
+    }
+}
+
+public struct StatPick: Codable, Equatable, Sendable {
+    public var `default`: String?
+    public var name: String
+
+    public init(`default`: String? = nil, name: String) {
+        self.`default` = `default`
+        self.name = name
     }
 }
 
@@ -5000,13 +5012,15 @@ public struct TickField: Codable, Equatable, Sendable {
 }
 
 public struct Tile: Codable, Equatable, Sendable {
+    public var id: String?
     public var label: String
     public var spark: [Double]?
     public var tone: Tone?
     public var unit: String?
     public var value: Shown
 
-    public init(label: String, spark: [Double]? = nil, tone: Tone? = nil, unit: String? = nil, value: Shown) {
+    public init(id: String? = nil, label: String, spark: [Double]? = nil, tone: Tone? = nil, unit: String? = nil, value: Shown) {
+        self.id = id
         self.label = label
         self.spark = spark
         self.tone = tone

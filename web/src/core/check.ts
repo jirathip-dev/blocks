@@ -113,6 +113,24 @@ function unplaced(s: Obj): string | undefined {
   return undefined;
 }
 
+function unstat(s: Obj): string | undefined {
+  const pick = s["pick"];
+  if (!isObj(pick)) return undefined;
+  if (str(pick["name"]) === "") return "`pick.name` is empty";
+  const items = s["items"];
+  if (!Array.isArray(items)) return "`pick` requires `items`";
+  const seen = new Set<string>();
+  for (const tile of items) {
+    const id = isObj(tile) ? str(tile["id"]) : undefined;
+    if (!id) return "every tile needs a non-empty `id` when `pick` is set";
+    if (seen.has(id)) return `duplicate tile id \`${id}\``;
+    seen.add(id);
+  }
+  const def = str(pick["default"]);
+  if (def !== undefined && !seen.has(def)) return `\`pick.default\` \`${def}\` names no tile`;
+  return undefined;
+}
+
 class Walk {
   ids = new Map<string, string>();
   acts = new Map<string, string>();
@@ -181,12 +199,13 @@ class Walk {
     } else {
       const known = props(def, top);
       for (const field of sorted(top)) if (!(field in known) && field !== "type" && field !== "fallback") this.out.push({ fault: "extra", kind, field });
-      const why = kind === "steps" ? unplaced(top) : kind === "row" ? unrow(top) : undefined;
+      const why = kind === "steps" ? unplaced(top) : kind === "row" ? unrow(top) : kind === "stat" ? unstat(top) : undefined;
       if (why !== undefined) this.out.push({ fault: "shape", kind, why });
       if (Object.entries(o).some(([f, v]) => (kind !== "row" || f !== "subtitle") && hit(v))) this.out.push({ fault: "shape", kind, why: "hits on a label that is not a row's subtitle" });
     }
     const fields = kind === "form" || kind === "config" ? (Array.isArray(o["fields"]) ? o["fields"] : []) : [];
-    const names = kind === "chips" || kind === "choice" ? [o["name"]] : fields.map((f) => (isObj(f) ? f["name"] : undefined));
+    const pick = kind === "stat" && isObj(o["pick"]) ? str(o["pick"]["name"]) : undefined;
+    const names = kind === "chips" || kind === "choice" ? [o["name"]] : kind === "stat" ? (pick ? [pick] : []) : fields.map((f) => (isObj(f) ? f["name"] : undefined));
     for (const n of names) if (typeof n === "string") this.keys.push(n);
     const id = str(o["id"]);
     if ((kind === "list" || kind === "table") && id !== undefined) this.rows.add(id);

@@ -7,6 +7,7 @@ use crate::ui::{
 
 fn tile(value: &str, unit: &str, label: &str) -> Tile {
     Tile {
+        id: None,
         label: label.into(),
         value: Shown::Text(value.into()),
         unit: (!unit.is_empty()).then(|| unit.into()),

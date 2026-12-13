@@ -208,6 +208,9 @@ public struct Behaviour: Equatable, Sendable {
             let sel = b["selected"]
             s[name] = Lit(sel?.string != nil ? sel : sel?.items.first)
         }
+        if b.type == "stat", let pick = b["pick"], let name = pick.string("name"), !name.isEmpty {
+            s[name] = Lit(pick["default"])
+        }
         for c in kids(b) { seed(c, &s) }
     }
 

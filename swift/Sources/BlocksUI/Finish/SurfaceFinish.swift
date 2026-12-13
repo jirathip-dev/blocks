@@ -4,12 +4,13 @@ import SwiftUI
 extension View {
     internal func surface(
         _ look: Look, radius: CGFloat = 22, interactive: Bool = false, floating: Bool = false, stripe: Color? = nil,
-        wash: Color? = nil
+        wash: Color? = nil, current: Bool = false
     ) -> some View {
         finished(.ground(.surface, radius: Surfaced.corner(look, radius, floating: floating), tint: wash ?? stripe)) {
             $0.modifier(
                 Surfaced(
-                    look: look, radius: radius, interactive: interactive, floating: floating, stripe: stripe, wash: wash))
+                    look: look, radius: radius, interactive: interactive, floating: floating, stripe: stripe, wash: wash,
+                    current: current))
         }
         .modifier(Settled(look: look, still: interactive))
     }
@@ -37,6 +38,7 @@ internal struct Surfaced: ViewModifier {
     internal var floating = false
     internal let stripe: Color?
     internal let wash: Color?
+    internal var current = false
 
     internal static func tiled(_ look: Look, floating: Bool) -> Tiles? {
         floating && look.style.surface == .glass ? nil : look.tiles
@@ -51,21 +53,37 @@ internal struct Surfaced: ViewModifier {
         }
     }
 
-    internal func body(content: Content) -> some View {
+    @ViewBuilder internal func body(content: Content) -> some View {
         let palette = look.palette
-        Group {
-            if let tiles = Self.tiled(look, floating: floating) {
-                content
-                    .background((wash ?? .clear).opacity(0.08), in: .rect(cornerRadius: tiles.radius))
-                    .background(palette.card, in: .rect(cornerRadius: tiles.radius))
-                    .overlay(RoundedRectangle(cornerRadius: tiles.radius).strokeBorder(wash ?? palette.edge, lineWidth: 1))
-            } else {
-                surfaced(content, palette)
+        let corner = Self.corner(look, radius, floating: floating)
+        if current, look.style.current == .fill {
+            content
+                .background(palette.edge, in: .rect(cornerRadius: corner))
+                .overlay(RoundedRectangle(cornerRadius: corner).strokeBorder(palette.edge, lineWidth: 1))
+        } else {
+            let base = Group {
+                if let tiles = Self.tiled(look, floating: floating) {
+                    content
+                        .background((wash ?? .clear).opacity(0.08), in: .rect(cornerRadius: tiles.radius))
+                        .background(palette.card, in: .rect(cornerRadius: tiles.radius))
+                        .overlay(
+                            RoundedRectangle(cornerRadius: tiles.radius).strokeBorder(
+                                wash ?? palette.edge, lineWidth: 1))
+                } else {
+                    surfaced(content, palette)
+                }
             }
-        }
-        .overlay(alignment: .leading) {
-            if let stripe, wash == nil, look.style.surface == .glass {
-                RoundedRectangle(cornerRadius: look.radius(2)).fill(stripe).frame(width: 3).padding(.vertical, 16)
+            if current {
+                base
+                    .overlay(alignment: .leading) { Rectangle().fill(palette.lead).frame(width: Scale.mark) }
+                    .clipShape(.rect(cornerRadius: corner))
+                    .overlay(RoundedRectangle(cornerRadius: corner).strokeBorder(palette.lead, lineWidth: 1))
+            } else {
+                base.overlay(alignment: .leading) {
+                    if let stripe, wash == nil, look.style.surface == .glass {
+                        RoundedRectangle(cornerRadius: look.radius(2)).fill(stripe).frame(width: 3).padding(.vertical, 16)
+                    }
+                }
             }
         }
     }

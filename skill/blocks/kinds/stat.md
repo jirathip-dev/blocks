@@ -1,6 +1,6 @@
 # `stat`
 
-Figures: a list of tiles, or one tile inline.
+Figures: a list of tiles, or one tile inline; `pick` turns the tiles into a single-select filter.
 
 The Rust type `Stat`; in TS, `stat(fields: Stat)` from `web/src/gen/builders.ts`.
 
@@ -11,6 +11,7 @@ The Rust type `Stat`; in TS, `stat(fields: Stat)` from `web/src/gen/builders.ts`
 | `id` | `string` | optional |
 | `items` | `Tile[]` | optional |
 | `label` | `string` | optional |
+| `pick` | `StatPick` | optional |
 | `show` | `Expr` | optional |
 | `spark` | `number[]` | optional |
 | `tone` | `Tone` | optional |

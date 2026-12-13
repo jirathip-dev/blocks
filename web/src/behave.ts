@@ -6,6 +6,35 @@ const typed = (i: HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement): s
   return i.type === "range" ? Number(i.value) : i.value;
 };
 
+const syncPicked = (root: HTMLElement, s: State): void => {
+  root.querySelectorAll<HTMLButtonElement>("button.st[data-pick][data-tile]").forEach((b) => {
+    const k = b.dataset["pick"] ?? "";
+    b.setAttribute("aria-pressed", k !== "" && s[k] === b.dataset["tile"] ? "true" : "false");
+  });
+};
+
+const pickTile = (target: EventTarget | null, state: () => State, edits: State): boolean => {
+  const tile = target instanceof Element ? target.closest<HTMLButtonElement>("button.st[data-pick][data-tile]") : null;
+  if (!tile) return false;
+  const name = tile.dataset["pick"] ?? "";
+  const id = tile.dataset["tile"] ?? "";
+  if (name && id) edits[name] = state()[name] === id ? null : id;
+  return true;
+};
+
+const tapClick = (target: EventTarget | null, model: () => unknown, state: () => State, edits: State): boolean => {
+  if (pickTile(target, state, edits)) return true;
+  const id = target instanceof Element ? target.closest<HTMLElement>("[data-block]")?.dataset["id"] : undefined;
+  const m = model();
+  const tap = id && rec(m) ? find(m, id)?.["tap"] : undefined;
+  const sets = rec(tap) ? list(tap["set"]) : [];
+  for (const x of sets) {
+    const to = read(x["to"]);
+    if (typeof x["key"] === "string" && to !== undefined && sound(to)) edits[x["key"]] = ev(to, state());
+  }
+  return sets.length > 0;
+};
+
 /// Keeps the blocks under `root` in step with local state: typing, a toggle, a pick or a tap's `set` changes it, nothing is sent.
 export function behave(root: HTMLElement, model: () => unknown): () => void {
   const edits: State = {};
@@ -16,7 +45,8 @@ export function behave(root: HTMLElement, model: () => unknown): () => void {
     return s;
   };
   const sync = () => {
-    const v = view(model(), state());
+    const s = state();
+    const v = view(model(), s);
     root.querySelectorAll<HTMLElement>("[data-block][data-id]").forEach((e) => {
       const id = e.dataset["id"] ?? "";
       e.hidden = v.hidden.has(id);
@@ -26,6 +56,7 @@ export function behave(root: HTMLElement, model: () => unknown): () => void {
     root.querySelectorAll<HTMLButtonElement>("button[data-act]").forEach((b) => (b.disabled = v.acts.has(b.dataset["act"] ?? "")));
     root.querySelectorAll<HTMLElement>("td[data-act]").forEach((t) => t.toggleAttribute("aria-disabled", v.acts.has(t.dataset["act"] ?? "")));
     root.querySelectorAll<HTMLElement>("[data-get]").forEach((e) => (e.textContent = v.values[e.dataset["get"] ?? ""] ?? ""));
+    syncPicked(root, s);
     root.querySelectorAll<HTMLElement>(".fd input[name], .fd select[name], .fd textarea[name], .fd [data-field]").forEach((i) => {
       const l = i.closest<HTMLElement>(".fd");
       const name = i.dataset["field"] ?? i.getAttribute("name") ?? "";
@@ -51,15 +82,7 @@ export function behave(root: HTMLElement, model: () => unknown): () => void {
     sync();
   });
   root.addEventListener("click", (e) => {
-    const id = e.target instanceof Element ? e.target.closest<HTMLElement>("[data-block]")?.dataset["id"] : undefined;
-    const m = model();
-    const tap = id && rec(m) ? find(m, id)?.["tap"] : undefined;
-    const sets = rec(tap) ? list(tap["set"]) : [];
-    for (const x of sets) {
-      const to = read(x["to"]);
-      if (typeof x["key"] === "string" && to !== undefined && sound(to)) edits[x["key"]] = ev(to, state());
-    }
-    if (sets.length) sync();
+    if (tapClick(e.target, model, state, edits)) sync();
   });
   return sync;
 }

@@ -197,3 +197,62 @@ fn a_rows_buttons_enabled_expression_disables_its_action_in_the_view() {
         on.acts
     );
 }
+
+#[test]
+fn a_stat_pick_seeds_screen_state_and_filters_blocks_below() {
+    let screen = Built::new(serde_json::json!({
+        "type": "screen",
+        "id": "skills",
+        "blocks": [
+            {
+                "type": "stat",
+                "id": "counts",
+                "items": [
+                    { "id": "expired", "label": "Expired", "value": 3, "tone": "bad" },
+                    { "id": "valid", "label": "Valid", "value": 18, "tone": "ok" }
+                ],
+                "pick": { "name": "cert" }
+            },
+            {
+                "type": "stat",
+                "id": "preset",
+                "items": [
+                    { "id": "expired", "label": "Expired", "value": 3, "tone": "bad" }
+                ],
+                "pick": { "name": "preset-cert", "default": "expired" }
+            },
+            {
+                "type": "row",
+                "id": "r-expired",
+                "title": "Ada",
+                "show": { "any": [{ "eq": [{ "get": "cert" }, null] }, { "eq": [{ "get": "cert" }, "expired"] }] }
+            },
+            {
+                "type": "row",
+                "id": "r-valid",
+                "title": "Ben",
+                "show": { "any": [{ "eq": [{ "get": "cert" }, null] }, { "eq": [{ "get": "cert" }, "valid"] }] }
+            },
+            {
+                "type": "button",
+                "id": "remind",
+                "label": "Remind expired",
+                "action": "remind",
+                "enabled": { "eq": [{ "get": "cert" }, "expired"] }
+            }
+        ]
+    }));
+    let initial = start(&screen);
+    assert_eq!(initial.get("cert"), Some(&Lit::Null));
+    assert_eq!(initial.get("preset-cert"), Some(&Lit::Str("expired".into())));
+    let all = view(&screen, &initial);
+    assert!(all.hidden.is_empty(), "{:?}", all.hidden);
+    assert!(all.disabled.contains("remind"));
+
+    let mut picked = initial.clone();
+    picked.insert("cert".into(), Lit::Str("expired".into()));
+    let only_expired = view(&screen, &picked);
+    assert!(only_expired.hidden.contains("r-valid"));
+    assert!(!only_expired.hidden.contains("r-expired"));
+    assert!(!only_expired.disabled.contains("remind"));
+}

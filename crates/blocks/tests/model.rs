@@ -210,3 +210,14 @@ fn a_refusal_says_at_most_six_lines_and_its_plain_text_holds_no_action_or_link()
     assert_eq!(sends, [("type".to_string(), json!("text"))]);
     assert!(plain.to_string().contains("the plans"));
 }
+
+#[test]
+fn stat_pick_name_is_prefixed_by_mender() {
+    let c = Catalog::read(&json!({"name": "reply", "kinds": {"stat": {}}}).to_string()).unwrap();
+    let ok = json!({"blocks": [{"type": "stat", "items": [{"id": "a", "label": "A", "value": 1}], "pick": {"name": "cert", "default": "a"}}]});
+    let fit = model::read(&c, "r", &ok.to_string()).unwrap();
+    assert_eq!(json!(fit.blocks)[0]["pick"]["name"], json!("r.cert"));
+    let empty =
+        json!({"blocks": [{"type": "stat", "items": [{"id": "a", "label": "A", "value": 1}], "pick": {"name": ""}}]});
+    assert!(model::read(&c, "r", &empty.to_string()).is_err());
+}

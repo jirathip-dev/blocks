@@ -1,0 +1,46 @@
+{
+  "type": "stat",
+  "id": "pick-on",
+  "items": [
+    {
+      "id": "expired",
+      "label": "Expired",
+      "value": 3,
+      "tone": "bad"
+    },
+    {
+      "id": "missing",
+      "label": "Missing",
+      "value": 2,
+      "tone": "bad"
+    },
+    {
+      "id": "soon30",
+      "label": "≤ 30 days",
+      "value": 4,
+      "tone": "warn"
+    },
+    {
+      "id": "soon90",
+      "label": "≤ 90 days",
+      "value": 7,
+      "tone": "info"
+    },
+    {
+      "id": "valid",
+      "label": "Valid",
+      "value": 18,
+      "tone": "ok"
+    },
+    {
+      "id": "none",
+      "label": "No expiry",
+      "value": 5,
+      "tone": "mute"
+    }
+  ],
+  "pick": {
+    "name": "cert-on",
+    "default": "expired"
+  }
+}

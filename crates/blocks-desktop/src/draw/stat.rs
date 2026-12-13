@@ -1,10 +1,13 @@
+use blocks::theme::Current;
 use blocks::{Shown, Stat, Tone};
 use egui::emath::Numeric;
-use egui::{pos2, vec2, RichText, Sense, Stroke, Ui};
-use serde_json::Number;
+use egui::{pos2, vec2, CursorIcon, Rect, RichText, Sense, Stroke, Ui};
+use serde_json::{Number, Value};
 
+use crate::act;
 use crate::bidi;
 use crate::cx::{Cx, Draw};
+use crate::look::{MARK, TAP};
 use crate::text::shown;
 
 pub(super) const DRAW: Option<Draw<Stat>> = Some(draw);
@@ -13,6 +16,7 @@ const MIN_TILE_W: f32 = 124.0;
 const MAX_COLS: usize = 4;
 
 struct Tile<'a> {
+    id: Option<&'a str>,
     label: Option<&'a str>,
     value: Option<&'a Shown>,
     unit: Option<&'a str>,
@@ -37,17 +41,11 @@ fn grid_cols(avail: f32, count: usize, gap: f32) -> usize {
 }
 
 fn draw(b: &Stat, ui: &mut Ui, cx: &mut Cx<'_>) {
-    let one = Tile {
-        label: b.label.as_deref(),
-        value: b.value.as_ref(),
-        unit: b.unit.as_deref(),
-        tone: b.tone.as_ref(),
-        spark: b.spark.as_deref().unwrap_or_default(),
-    };
     let tiles: Vec<Tile<'_>> = match &b.items {
         Some(items) => items
             .iter()
             .map(|i| Tile {
+                id: i.id.as_deref().filter(|id| !id.is_empty()),
                 label: Some(&i.label),
                 value: Some(&i.value),
                 unit: i.unit.as_deref(),
@@ -55,13 +53,23 @@ fn draw(b: &Stat, ui: &mut Ui, cx: &mut Cx<'_>) {
                 spark: i.spark.as_deref().unwrap_or_default(),
             })
             .collect(),
-        None => vec![one],
+        None => vec![Tile {
+            id: None,
+            label: b.label.as_deref(),
+            value: b.value.as_ref(),
+            unit: b.unit.as_deref(),
+            tone: b.tone.as_ref(),
+            spark: b.spark.as_deref().unwrap_or_default(),
+        }],
     };
     if tiles.is_empty() {
         ui.allocate_space(vec2(ui.available_width(), ui.spacing().interact_size.y));
         return;
     }
-    let look = cx.look;
+    let pick = b.items.as_ref().and(b.pick.as_ref()).filter(|p| !p.name.is_empty());
+    let picked = pick
+        .and_then(|p| cx.held(&p.name).map_or(p.default.as_deref(), Value::as_str))
+        .map(str::to_owned);
     let gap = ui.spacing().item_spacing.x.max(8.0);
     let avail = ui.available_width().max(MIN_TILE_W);
     let cols = grid_cols(avail, tiles.len(), gap);
@@ -74,17 +82,58 @@ fn draw(b: &Stat, ui: &mut Ui, cx: &mut Cx<'_>) {
         ui.horizontal_top(|ui| {
             ui.spacing_mut().item_spacing.x = gap;
             for t in chunk {
-                egui::Frame::new()
-                    .fill(look.card(ui))
-                    .stroke(Stroke::new(1.0, look.line(ui)))
-                    .corner_radius(look.radius())
-                    .inner_margin(egui::Margin::symmetric(pad_x, 10))
-                    .show(ui, |ui| {
-                        ui.set_width(inner_w);
-                        ui.vertical(|ui| tile(t, inner_w, ui, cx));
-                    });
+                let target = pick.and_then(|p| Some((p.name.as_str(), t.id?)));
+                card(t, target, picked.as_deref(), pad_x, inner_w, ui, cx);
             }
         });
+    }
+}
+
+fn card(
+    t: &Tile<'_>,
+    target: Option<(&str, &str)>,
+    picked: Option<&str>,
+    pad_x: i8,
+    inner_w: f32,
+    ui: &mut Ui,
+    cx: &mut Cx<'_>,
+) {
+    let look = cx.look;
+    let fill_style = look.style.as_ref().is_some_and(|s| s.current == Current::Fill);
+    let on = target.is_some_and(|(_, id)| picked == Some(id));
+    let fill = if on && fill_style { look.edge(ui) } else { look.card(ui) };
+    let border = if on && !fill_style {
+        look.lead(ui)
+    } else if on {
+        look.edge(ui)
+    } else {
+        look.line(ui)
+    };
+    let framed = egui::Frame::new()
+        .fill(fill)
+        .stroke(Stroke::new(1.0, border))
+        .corner_radius(look.radius())
+        .inner_margin(egui::Margin::symmetric(pad_x, 10))
+        .show(ui, |ui| {
+            ui.set_width(inner_w);
+            if target.is_some() {
+                ui.set_min_height((TAP - 20.0).max(0.0));
+            }
+            ui.vertical(|ui| tile(t, inner_w, ui, cx));
+        });
+    if on && !fill_style {
+        let rect = framed.response.rect;
+        let bar = Rect::from_min_max(rect.min, pos2(rect.min.x + MARK, rect.max.y));
+        ui.painter().rect_filled(bar, 0.0, look.lead(ui));
+    }
+    if let Some((name, id)) = target {
+        let resp = ui
+            .interact(framed.response.rect, ui.scope_id().with(("stat-pick", name, id)), Sense::click())
+            .on_hover_cursor(CursorIcon::PointingHand);
+        if resp.clicked() {
+            let next = if on { Value::Null } else { Value::from(id) };
+            act::pick(cx, name, next);
+        }
     }
 }
 

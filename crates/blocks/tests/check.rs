@@ -195,6 +195,20 @@ fn faulty() -> Vec<(&'static str, Value, Vec<&'static str>)> {
             ]}),
             vec![],
         ),
+        (
+            "stat-pick",
+            json!({"type": "screen", "id": "s", "state": {"dup": null}, "blocks": [
+                {"type": "stat", "id": "ok", "items": [{"id": "a", "label": "A", "value": 1}], "pick": {"name": "cert"}},
+                {"type": "row", "id": "r", "title": "R", "show": {"eq": [{"get": "cert"}, "a"]}},
+                {"type": "stat", "id": "empty-name", "items": [{"id": "a", "label": "A", "value": 1}], "pick": {"name": ""}},
+                {"type": "stat", "id": "no-items", "label": "A", "value": 1, "pick": {"name": "k1"}},
+                {"type": "stat", "id": "no-id", "items": [{"label": "A", "value": 1}], "pick": {"name": "k2"}},
+                {"type": "stat", "id": "dup-id", "items": [{"id": "a", "label": "A", "value": 1}, {"id": "a", "label": "B", "value": 2}], "pick": {"name": "k3"}},
+                {"type": "stat", "id": "bad-default", "items": [{"id": "a", "label": "A", "value": 1}], "pick": {"name": "k4", "default": "missing"}},
+                {"type": "stat", "id": "dup-key", "items": [{"id": "a", "label": "A", "value": 1}], "pick": {"name": "dup", "default": "a"}}
+            ]}),
+            vec![],
+        ),
         ("no-object", json!("screen"), vec![]),
     ]
 }
