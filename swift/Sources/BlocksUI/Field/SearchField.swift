@@ -8,7 +8,7 @@ extension SearchField: FieldKind {
 
 /// A search box: with `filters` it hides the rows of that list or table; in a live form it sends its text 250 ms after the last key, and at once on clear and on Enter.
 internal struct SearchRow: View {
-    private static let quiet = 250
+    internal static let quiet = 250
     @Environment(\.look) private var look
     @Environment(\.behaved) private var behaved
     @Environment(\.edit) private var edit

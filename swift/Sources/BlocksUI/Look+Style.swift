@@ -35,6 +35,10 @@ internal enum Scale {
     static let toast: CGFloat = 520
     static let face: CGFloat = 160
     static let figure: CGFloat = 40
+    static let fade: CGFloat = 72
+    static let pull: CGFloat = 52
+    static let dip: CGFloat = 0.92
+    static let rest = 0.24
     static let blink = 0.5
     static let tick = 0.05
     static let held = 0.6

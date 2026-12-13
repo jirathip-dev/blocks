@@ -164,6 +164,8 @@ export type Haptic = "light" | "success" | "warning" | "heavy";
 
 export type Have = { k: string; rev?: number | null };
 
+export type HeaderLook = "bar" | "floating";
+
 export type Heat = { columns: string[]; edges?: HeatEdges | null; empty?: string | null; grid: HeatRow[]; id?: string | null; lang?: string | null; scale?: HeatScale | null; selected?: HeatPick | null; show?: Expr | null; tap?: Tap | null; title: string; tone?: HeatTone | null };
 
 export type HeatCell = { label?: string | null; value?: number | null };
@@ -386,13 +388,17 @@ export type SceneRepo = { blocks: Band[]; color?: string | null; id: string; sub
 
 export type SceneRow = { blocked_by?: number | null; figure?: Figure | null; host?: string | null; id: string; needs?: number | null; subtitle?: string | null; tap?: Tap | null; title: string; tone?: Tone | null; value?: string | null };
 
-export type Screen = { actions?: Act[] | null; aside?: string | null; at?: string | null; back?: string | null; badge?: number | null; bar?: boolean | null; blocks?: Block[] | null; call?: ScreenCall | null; chrome?: ScreenChrome | null; done?: Submit | null; figure?: Figure | null; focus?: boolean | null; id?: string | null; large?: boolean | null; locale?: Locale | null; mark?: string | null; narrow?: boolean | null; pending?: Pending | null; personas?: Record<string, unknown>[] | null; pill?: ScreenPill | null; refresh?: boolean | null; show?: Expr | null; sites?: number | null; source?: string | null; state?: Record<string, Lit> | null; status?: Label | null; stream?: string | null; threads?: Record<string, unknown>[] | null; title?: string | null; trail?: string[] | null; url?: string | null; width?: ScreenWidth | null };
+export type Screen = { actions?: Act[] | null; aside?: string | null; at?: string | null; back?: string | null; badge?: number | null; bar?: boolean | null; blocks?: Block[] | null; call?: ScreenCall | null; chrome?: ScreenChrome | null; done?: Submit | null; figure?: Figure | null; focus?: boolean | null; header?: ScreenHeader | null; id?: string | null; large?: boolean | null; locale?: Locale | null; mark?: string | null; narrow?: boolean | null; pending?: Pending | null; personas?: Record<string, unknown>[] | null; pill?: ScreenPill | null; refresh?: boolean | null; search?: ScreenSearch | null; show?: Expr | null; sites?: number | null; source?: string | null; state?: Record<string, Lit> | null; status?: Label | null; stream?: string | null; threads?: Record<string, unknown>[] | null; title?: string | null; trail?: string[] | null; url?: string | null; width?: ScreenWidth | null };
 
 export type ScreenCall = { avatar?: string | null; end: Act; since: number; tap: Act; title: string };
 
 export type ScreenChrome = { corner?: Act | null; search?: SearchField | null };
 
+export type ScreenHeader = { figures?: Figure[] | null; look?: HeaderLook | null };
+
 export type ScreenPill = { avatars?: string[] | null; open?: boolean | null; title: string };
+
+export type ScreenSearch = { action: string; placeholder?: string | null; results?: Block[] | null; value?: string | null };
 
 export type ScreenWidth = "narrow" | "medium" | "wide";
 

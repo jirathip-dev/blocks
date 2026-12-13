@@ -4284,6 +4284,20 @@
       ],
       "type": "object"
     },
+    "HeaderLook": {
+      "anyOf": [
+        {
+          "enum": [
+            "bar",
+            "floating"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "string"
+        }
+      ]
+    },
     "Heat": {
       "additionalProperties": true,
       "description": "A grid of cells coloured by value on five steps of one tone, with row and column labels and a legend.",
@@ -9308,7 +9322,7 @@
     },
     "Screen": {
       "additionalProperties": true,
-      "description": "A whole screen; on the web (HTML and React) its `title`, a Back control for `back` (it sends the action `back`) and its `actions` draw as one top bar that stays at the top while the blocks scroll, and no bar when all three are unset; `at` names a message to open at: on first draw it sits a quarter of the view below the bar and its row is lit for 2 s, and no `at` or an id that is no message opens as before; `narrow` keeps the bar and blocks in one centred column of a capped width on wide screens (web); `width` (narrow, medium or wide) centres the blocks in a column of that width on wide screens, full width below it, and leaves the bar and a side nav at full width; `bar: false` draws no top bar, the title still naming the screen for screen readers; the Swift views and the desktop draw the title and actions and leave Back to the host app. Around the title: `figure` is an avatar stack before it, `mark` is a short badge before it (a project's initials), `trail` the muted crumbs that lead to it, each followed by a `/`, `aside` muted words after it, and `status` a light at the bar's end (a dot in its tone, then its text). Floating glass over the blocks: `chrome` (a corner button and a bottom search pill), `pill` (a centred header pill toggling the end column) and `call` (a voice call pill under the header).",
+      "description": "A whole screen; on the web (HTML and React) its `title`, a Back control for `back` (it sends the action `back`) and its `actions` draw as one top bar that stays at the top while the blocks scroll, and no bar when all three are unset; `at` names a message to open at: on first draw it sits a quarter of the view below the bar and its row is lit for 2 s, and no `at` or an id that is no message opens as before; `narrow` keeps the bar and blocks in one centred column of a capped width on wide screens (web); `width` (narrow, medium or wide) centres the blocks in a column of that width on wide screens, full width below it, and leaves the bar and a side nav at full width; `bar: false` draws no top bar, the title still naming the screen for screen readers; the Swift views and the desktop draw the title and actions and leave Back to the host app. Around the title: `figure` is an avatar stack before it, `mark` is a short badge before it (a project's initials), `trail` the muted crumbs that lead to it, each followed by a `/`, `aside` muted words after it, and `status` a light at the bar's end (a dot in its tone, then its text). Floating glass over the blocks: `chrome` (a corner button and a bottom search pill), `pill` (a centred header pill toggling the end column) and `call` (a voice call pill under the header). `header` swaps the bar for a floating chat header, and `search` adds a search field hidden at the top of the scroll.",
       "properties": {
         "actions": {
           "items": {
@@ -9406,6 +9420,16 @@
             "null"
           ]
         },
+        "header": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ScreenHeader"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "id": {
           "type": [
             "string",
@@ -9474,6 +9498,16 @@
           "type": [
             "boolean",
             "null"
+          ]
+        },
+        "search": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ScreenSearch"
+            },
+            {
+              "type": "null"
+            }
           ]
         },
         "show": {
@@ -9627,6 +9661,31 @@
       },
       "type": "object"
     },
+    "ScreenHeader": {
+      "description": "A screen's header: `bar` (the default) is the top bar; `floating` draws no bar but round Back and action buttons and the `figures` (one avatar, or two or more as an overlapping group) pinned at the centre over a top fade the scrolled blocks dissolve into, with the title in a pill under them that hides while the blocks scroll and returns once they stop.",
+      "properties": {
+        "figures": {
+          "items": {
+            "$ref": "#/$defs/Figure"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "look": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/HeaderLook"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "type": "object"
+    },
     "ScreenPill": {
       "description": "A centred floating glass pill over the main column, its `avatars` then its `title`: a tap shows or hides the screen's end column (the inspector, shown when `open`), which opens as a sheet at phone widths.",
       "properties": {
@@ -9651,6 +9710,39 @@
       },
       "required": [
         "title"
+      ],
+      "type": "object"
+    },
+    "ScreenSearch": {
+      "description": "A screen's search: a field at the very top of the scroll, hidden on a phone until a pull-down reveals it and opened on a wide screen by a round search button, ⌘K or ⌘F; typing sends `action` with `q`, and a non-empty `value` draws `results` (a `Chats` section of name hits over a `Messages` section of message hits) in place of the blocks, or one line saying nothing matches.",
+      "properties": {
+        "action": {
+          "type": "string"
+        },
+        "placeholder": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "results": {
+          "items": {
+            "$ref": "#/$defs/Block"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "value": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "action"
       ],
       "type": "object"
     },

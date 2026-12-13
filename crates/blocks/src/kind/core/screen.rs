@@ -5,12 +5,32 @@ use serde::{Deserialize, Serialize};
 use crate::expr::{Expr, Lit, State};
 use crate::kind::sample::field;
 use crate::kind::{
-    Act, Block, Button, ButtonStyle, Card, Figure, Choice, ChoiceOption, Composer, ComposerChip, Confirm, Fields, Form, Hero, Label, List, Locale, Message,
-    Modal, ModalPhone, ModalVariant, NavPhone, Pending, Role, Row, SearchField, Section, SectionEdge, SectionFold, SectionFoot, Shown,
-    Stat, Submit, Tap, Text, Tone, Toned,
+    Act, Block, Button, ButtonStyle, Card, Choice, ChoiceOption, Composer, ComposerChip, ComposerLook, Confirm, Fields, Figure, Form, Hero,
+    Label, List, Locale, Message, Modal, ModalPhone, ModalVariant, NavPhone, Part, Pending, Role, Row, SearchField, Section, SectionEdge,
+    SectionFold, SectionFoot, Shown, Span, Stat, Submit, Tap, Text, Tone, Toned,
 };
 
 listed! { 0: Screen(Screen) = "screen" }
+
+words!(HeaderLook { Bar, Floating });
+
+wire! {
+    /// A screen's header: `bar` (the default) is the top bar; `floating` draws no bar but round Back and action buttons and the `figures` (one avatar, or two or more as an overlapping group) pinned at the centre over a top fade the scrolled blocks dissolve into, with the title in a pill under them that hides while the blocks scroll and returns once they stop.
+    pub struct ScreenHeader {
+        look: Option<HeaderLook>,
+        figures: Option<Vec<Figure>>,
+    }
+}
+
+wire! {
+    /// A screen's search: a field at the very top of the scroll, hidden on a phone until a pull-down reveals it and opened on a wide screen by a round search button, ⌘K or ⌘F; typing sends `action` with `q`, and a non-empty `value` draws `results` (a `Chats` section of name hits over a `Messages` section of message hits) in place of the blocks, or one line saying nothing matches.
+    pub struct ScreenSearch {
+        action: String,
+        placeholder: Option<String>,
+        value: Option<String>,
+        results: Option<Vec<Block>>,
+    }
+}
 
 wire! {
     /// A titleless screen's floating glass chrome: `corner` a round icon button at the top end, `search` a search pill pinned to the bottom that the blocks scroll under.
@@ -42,7 +62,7 @@ wire! {
 words!(ScreenWidth { Narrow, Medium, Wide });
 
 kind! {
-    /// A whole screen; on the web (HTML and React) its `title`, a Back control for `back` (it sends the action `back`) and its `actions` draw as one top bar that stays at the top while the blocks scroll, and no bar when all three are unset; `at` names a message to open at: on first draw it sits a quarter of the view below the bar and its row is lit for 2 s, and no `at` or an id that is no message opens as before; `narrow` keeps the bar and blocks in one centred column of a capped width on wide screens (web); `width` (narrow, medium or wide) centres the blocks in a column of that width on wide screens, full width below it, and leaves the bar and a side nav at full width; `bar: false` draws no top bar, the title still naming the screen for screen readers; the Swift views and the desktop draw the title and actions and leave Back to the host app. Around the title: `figure` is an avatar stack before it, `mark` is a short badge before it (a project's initials), `trail` the muted crumbs that lead to it, each followed by a `/`, `aside` muted words after it, and `status` a light at the bar's end (a dot in its tone, then its text). Floating glass over the blocks: `chrome` (a corner button and a bottom search pill), `pill` (a centred header pill toggling the end column) and `call` (a voice call pill under the header).
+    /// A whole screen; on the web (HTML and React) its `title`, a Back control for `back` (it sends the action `back`) and its `actions` draw as one top bar that stays at the top while the blocks scroll, and no bar when all three are unset; `at` names a message to open at: on first draw it sits a quarter of the view below the bar and its row is lit for 2 s, and no `at` or an id that is no message opens as before; `narrow` keeps the bar and blocks in one centred column of a capped width on wide screens (web); `width` (narrow, medium or wide) centres the blocks in a column of that width on wide screens, full width below it, and leaves the bar and a side nav at full width; `bar: false` draws no top bar, the title still naming the screen for screen readers; the Swift views and the desktop draw the title and actions and leave Back to the host app. Around the title: `figure` is an avatar stack before it, `mark` is a short badge before it (a project's initials), `trail` the muted crumbs that lead to it, each followed by a `/`, `aside` muted words after it, and `status` a light at the bar's end (a dot in its tone, then its text). Floating glass over the blocks: `chrome` (a corner button and a bottom search pill), `pill` (a centred header pill toggling the end column) and `call` (a voice call pill under the header). `header` swaps the bar for a floating chat header, and `search` adds a search field hidden at the top of the scroll.
     pub struct Screen {
         id: Option<String>,
         title: Option<String>,
@@ -72,6 +92,8 @@ kind! {
         personas: Option<Vec<Fields>>,
         threads: Option<Vec<Fields>>,
         locale: Option<Locale>,
+        header: Option<ScreenHeader>,
+        search: Option<ScreenSearch>,
         chrome: Option<ScreenChrome>,
         pill: Option<ScreenPill>,
         call: Option<ScreenCall>,
@@ -86,7 +108,7 @@ pub(super) fn sample() -> Vec<Block> {
         .title("Home")
         .state(state)
         .blocks(vec![Block::Text(Box::new(shown))]);
-    let mut all = vec![Block::Screen(Box::new(screen)), found(), side(), rail(), projects(true), projects(false), taps(), menus(), bar(), crumbs(), opened(), bare(), column(), stacked("two", &["Ana", "Ben"]), stacked("three", &["Ana", "Ben", "Chai"]), stacked("six", &["Ana", "Ben", "Chai", "Dao", "Eve", "Fah"])];
+    let mut all = vec![Block::Screen(Box::new(screen)), found(), side(), rail(), projects(true), projects(false), taps(), menus(), bar(), crumbs(), chat(), crew(), inbox(None), inbox(Some("ship")), inbox(Some("zebra")), opened(), bare(), column(), stacked("two", &["Ana", "Ben"]), stacked("three", &["Ana", "Ben", "Chai"]), stacked("six", &["Ana", "Ben", "Chai", "Dao", "Eve", "Fah"])];
     all.extend([home(), split(true), split(false), call(false), call(true)]);
     all
 }
@@ -531,5 +553,131 @@ fn menus() -> Block {
         .state(state)
         .actions(vec![account, act("New pack", "new")])
         .blocks(blocks);
+    Block::Screen(Box::new(screen))
+}
+
+fn face(avatar: &str) -> Figure {
+    Figure {
+        avatar: Some(avatar.into()),
+        ..Figure::default()
+    }
+}
+
+fn said(id: &str, who: &str, time: &str, text: &str) -> Block {
+    let spans = vec![Span {
+        text: text.into(),
+        ..Span::default()
+    }];
+    let text = Text::new().id(format!("{id}-text")).parts(vec![Part::Para { spans }]);
+    let (role, name) = if who == "me" { (Role::Owner, "Me") } else { (Role::Agent, who) };
+    let message = Message::new(role, name).id(id).time(time).blocks(vec![Block::Text(Box::new(text))]);
+    Block::Message(Box::new(message))
+}
+
+fn floating(id: &str, title: &str, figures: Vec<Figure>, lines: &[(&str, &str)]) -> Block {
+    let mut blocks: Vec<Block> = (16..)
+        .zip(lines)
+        .map(|(n, (who, text))| said(&format!("{id}-m{n}"), who, &format!("14:{n}"), text))
+        .collect();
+    let say = Composer::new("say").id(format!("{id}-say")).placeholder("Message").look(ComposerLook::Pill);
+    blocks.push(Block::Composer(Box::new(say)));
+    let header = ScreenHeader {
+        look: Some(HeaderLook::Floating),
+        figures: Some(figures),
+    };
+    let screen = Screen::new()
+        .id(id)
+        .title(title)
+        .back("Chats")
+        .focus(true)
+        .header(header)
+        .actions(vec![Act {
+            icon: Some("phone".into()),
+            ..act("Call", "call")
+        }])
+        .blocks(blocks);
+    Block::Screen(Box::new(screen))
+}
+
+fn chat() -> Block {
+    let lines = [
+        ("Pip", "Morning! The harbour run is loaded and the van is warming up."),
+        ("me", "Great. Any change to the stops?"),
+        ("Pip", "Two: Dock St moved to 10:25 and Harbour Rd wants the rye first."),
+        ("me", "Fine by me. Ship it."),
+        ("Pip", "On it. I will ping you from the first stop."),
+    ];
+    floating("chat", "Pip", vec![face("media/sample.svg")], &lines)
+}
+
+fn crew() -> Block {
+    let lines = [
+        ("Ana", "Van 7 is back from the depot."),
+        ("Ben", "I can take the evening run."),
+        ("me", "Thanks both. Ben, the trailer needs its lights checked first."),
+    ];
+    floating("crew", "Crew", vec![face("Ana"), face("Ben"), face("Cy")], &lines)
+}
+
+fn opens(action: &str, values: &[(&str, &str)]) -> Tap {
+    Tap {
+        action: Some(action.into()),
+        values: Some(values.iter().map(|(k, v)| ((*k).to_string(), (*v).into())).collect()),
+        ..Tap::default()
+    }
+}
+
+fn hits(id: &str, header: &str, rows: Vec<Row>) -> Block {
+    let rows: Vec<Block> = rows.into_iter().map(|r| Block::Row(Box::new(r))).collect();
+    let list = Block::List(Box::new(List::new(rows).id(format!("{id}-rows"))));
+    Block::Section(Box::new(Section::new(vec![list]).id(id).header(header)))
+}
+
+fn inbox(q: Option<&str>) -> Block {
+    let chat = |id: &str, title: &str, sub: &str| {
+        Row::new(title)
+            .id(id)
+            .subtitle(Toned::Text(sub.into()))
+            .tap(opens("open", &[("chat", id)]))
+    };
+    let chats = vec![
+        chat("in-pip", "Pip", "On it. I will ping you from the first stop."),
+        chat("in-crew", "Crew", "Thanks both."),
+        chat("in-ana", "Ana", "Van 7 is back from the depot."),
+    ];
+    let rows: Vec<Block> = chats.into_iter().map(|r| Block::Row(Box::new(r))).collect();
+    let (id, results) = match q {
+        None => ("inbox", None),
+        Some("ship") => {
+            let snippet = Label {
+                text: Shown::Text("Fine by me. Ship it.".into()),
+                hits: Some(vec![[12, 16]]),
+                ..Label::default()
+            };
+            let said = Row::new("Pip")
+                .id("hit-m19")
+                .figure(crate::kind::sample::stack(&["Pip"]))
+                .subtitle(Toned::Label(snippet))
+                .value(Shown::Text("14:19".into()))
+                .tap(opens("jump", &[("chat", "in-pip"), ("message", "chat-m19")]));
+            let results = vec![
+                hits("hit-chats", "Chats", vec![chat("hit-ship", "Shipping desk", "Pallets for Dock St.")]),
+                hits("hit-messages", "Messages", vec![said]),
+            ];
+            ("inbox-found", Some(results))
+        }
+        Some(_) => ("inbox-none", Some(vec![])),
+    };
+    let search = ScreenSearch {
+        action: "find".into(),
+        placeholder: Some("Search chats and messages".into()),
+        value: q.map(Into::into),
+        results,
+    };
+    let screen = Screen::new()
+        .id(id)
+        .title("Chats")
+        .search(search)
+        .blocks(vec![Block::List(Box::new(List::new(rows).id(format!("{id}-list"))))]);
     Block::Screen(Box::new(screen))
 }

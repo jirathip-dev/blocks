@@ -7346,6 +7346,157 @@
   {
     "app": [],
     "faults": [],
+    "name": "fixtures/blocks/screen-chat.json",
+    "screen": {
+      "actions": [
+        {
+          "action": "call",
+          "icon": "phone",
+          "label": "Call"
+        }
+      ],
+      "back": "Chats",
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "chat-m16-text",
+              "parts": [
+                {
+                  "part": "para",
+                  "spans": [
+                    {
+                      "text": "Morning! The harbour run is loaded and the van is warming up."
+                    }
+                  ]
+                }
+              ],
+              "type": "text"
+            }
+          ],
+          "id": "chat-m16",
+          "name": "Pip",
+          "role": "agent",
+          "time": "14:16",
+          "type": "message"
+        },
+        {
+          "blocks": [
+            {
+              "id": "chat-m17-text",
+              "parts": [
+                {
+                  "part": "para",
+                  "spans": [
+                    {
+                      "text": "Great. Any change to the stops?"
+                    }
+                  ]
+                }
+              ],
+              "type": "text"
+            }
+          ],
+          "id": "chat-m17",
+          "name": "Me",
+          "role": "owner",
+          "time": "14:17",
+          "type": "message"
+        },
+        {
+          "blocks": [
+            {
+              "id": "chat-m18-text",
+              "parts": [
+                {
+                  "part": "para",
+                  "spans": [
+                    {
+                      "text": "Two: Dock St moved to 10:25 and Harbour Rd wants the rye first."
+                    }
+                  ]
+                }
+              ],
+              "type": "text"
+            }
+          ],
+          "id": "chat-m18",
+          "name": "Pip",
+          "role": "agent",
+          "time": "14:18",
+          "type": "message"
+        },
+        {
+          "blocks": [
+            {
+              "id": "chat-m19-text",
+              "parts": [
+                {
+                  "part": "para",
+                  "spans": [
+                    {
+                      "text": "Fine by me. Ship it."
+                    }
+                  ]
+                }
+              ],
+              "type": "text"
+            }
+          ],
+          "id": "chat-m19",
+          "name": "Me",
+          "role": "owner",
+          "time": "14:19",
+          "type": "message"
+        },
+        {
+          "blocks": [
+            {
+              "id": "chat-m20-text",
+              "parts": [
+                {
+                  "part": "para",
+                  "spans": [
+                    {
+                      "text": "On it. I will ping you from the first stop."
+                    }
+                  ]
+                }
+              ],
+              "type": "text"
+            }
+          ],
+          "id": "chat-m20",
+          "name": "Pip",
+          "role": "agent",
+          "time": "14:20",
+          "type": "message"
+        },
+        {
+          "action": "say",
+          "id": "chat-say",
+          "look": "pill",
+          "placeholder": "Message",
+          "type": "composer"
+        }
+      ],
+      "focus": true,
+      "header": {
+        "figures": [
+          {
+            "avatar": "media/sample.svg"
+          }
+        ],
+        "look": "floating"
+      },
+      "id": "chat",
+      "title": "Pip",
+      "type": "screen"
+    }
+  },
+  {
+    "app": [],
+    "faults": [],
     "name": "fixtures/blocks/screen-chats.json",
     "screen": {
       "blocks": [
@@ -7508,6 +7659,117 @@
   {
     "app": [],
     "faults": [],
+    "name": "fixtures/blocks/screen-crew.json",
+    "screen": {
+      "actions": [
+        {
+          "action": "call",
+          "icon": "phone",
+          "label": "Call"
+        }
+      ],
+      "back": "Chats",
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "crew-m16-text",
+              "parts": [
+                {
+                  "part": "para",
+                  "spans": [
+                    {
+                      "text": "Van 7 is back from the depot."
+                    }
+                  ]
+                }
+              ],
+              "type": "text"
+            }
+          ],
+          "id": "crew-m16",
+          "name": "Ana",
+          "role": "agent",
+          "time": "14:16",
+          "type": "message"
+        },
+        {
+          "blocks": [
+            {
+              "id": "crew-m17-text",
+              "parts": [
+                {
+                  "part": "para",
+                  "spans": [
+                    {
+                      "text": "I can take the evening run."
+                    }
+                  ]
+                }
+              ],
+              "type": "text"
+            }
+          ],
+          "id": "crew-m17",
+          "name": "Ben",
+          "role": "agent",
+          "time": "14:17",
+          "type": "message"
+        },
+        {
+          "blocks": [
+            {
+              "id": "crew-m18-text",
+              "parts": [
+                {
+                  "part": "para",
+                  "spans": [
+                    {
+                      "text": "Thanks both. Ben, the trailer needs its lights checked first."
+                    }
+                  ]
+                }
+              ],
+              "type": "text"
+            }
+          ],
+          "id": "crew-m18",
+          "name": "Me",
+          "role": "owner",
+          "time": "14:18",
+          "type": "message"
+        },
+        {
+          "action": "say",
+          "id": "crew-say",
+          "look": "pill",
+          "placeholder": "Message",
+          "type": "composer"
+        }
+      ],
+      "focus": true,
+      "header": {
+        "figures": [
+          {
+            "avatar": "Ana"
+          },
+          {
+            "avatar": "Ben"
+          },
+          {
+            "avatar": "Cy"
+          }
+        ],
+        "look": "floating"
+      },
+      "id": "crew",
+      "title": "Crew",
+      "type": "screen"
+    }
+  },
+  {
+    "app": [],
+    "faults": [],
     "name": "fixtures/blocks/screen-crumbs.json",
     "screen": {
       "actions": [
@@ -7619,6 +7881,252 @@
       ],
       "id": "hub",
       "title": "Apps",
+      "type": "screen"
+    }
+  },
+  {
+    "app": [],
+    "faults": [],
+    "name": "fixtures/blocks/screen-inbox-found.json",
+    "screen": {
+      "blocks": [
+        {
+          "id": "inbox-found-list",
+          "rows": [
+            {
+              "id": "in-pip",
+              "subtitle": "On it. I will ping you from the first stop.",
+              "tap": {
+                "action": "open",
+                "values": {
+                  "chat": "in-pip"
+                }
+              },
+              "title": "Pip",
+              "type": "row"
+            },
+            {
+              "id": "in-crew",
+              "subtitle": "Thanks both.",
+              "tap": {
+                "action": "open",
+                "values": {
+                  "chat": "in-crew"
+                }
+              },
+              "title": "Crew",
+              "type": "row"
+            },
+            {
+              "id": "in-ana",
+              "subtitle": "Van 7 is back from the depot.",
+              "tap": {
+                "action": "open",
+                "values": {
+                  "chat": "in-ana"
+                }
+              },
+              "title": "Ana",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "id": "inbox-found",
+      "search": {
+        "action": "find",
+        "placeholder": "Search chats and messages",
+        "results": [
+          {
+            "blocks": [
+              {
+                "id": "hit-chats-rows",
+                "rows": [
+                  {
+                    "id": "hit-ship",
+                    "subtitle": "Pallets for Dock St.",
+                    "tap": {
+                      "action": "open",
+                      "values": {
+                        "chat": "hit-ship"
+                      }
+                    },
+                    "title": "Shipping desk",
+                    "type": "row"
+                  }
+                ],
+                "type": "list"
+              }
+            ],
+            "header": "Chats",
+            "id": "hit-chats",
+            "type": "section"
+          },
+          {
+            "blocks": [
+              {
+                "id": "hit-messages-rows",
+                "rows": [
+                  {
+                    "figure": {
+                      "avatars": [
+                        {
+                          "name": "Pip"
+                        }
+                      ]
+                    },
+                    "id": "hit-m19",
+                    "subtitle": {
+                      "hits": [
+                        [
+                          12,
+                          16
+                        ]
+                      ],
+                      "text": "Fine by me. Ship it."
+                    },
+                    "tap": {
+                      "action": "jump",
+                      "values": {
+                        "chat": "in-pip",
+                        "message": "chat-m19"
+                      }
+                    },
+                    "title": "Pip",
+                    "type": "row",
+                    "value": "14:19"
+                  }
+                ],
+                "type": "list"
+              }
+            ],
+            "header": "Messages",
+            "id": "hit-messages",
+            "type": "section"
+          }
+        ],
+        "value": "ship"
+      },
+      "title": "Chats",
+      "type": "screen"
+    }
+  },
+  {
+    "app": [],
+    "faults": [],
+    "name": "fixtures/blocks/screen-inbox-none.json",
+    "screen": {
+      "blocks": [
+        {
+          "id": "inbox-none-list",
+          "rows": [
+            {
+              "id": "in-pip",
+              "subtitle": "On it. I will ping you from the first stop.",
+              "tap": {
+                "action": "open",
+                "values": {
+                  "chat": "in-pip"
+                }
+              },
+              "title": "Pip",
+              "type": "row"
+            },
+            {
+              "id": "in-crew",
+              "subtitle": "Thanks both.",
+              "tap": {
+                "action": "open",
+                "values": {
+                  "chat": "in-crew"
+                }
+              },
+              "title": "Crew",
+              "type": "row"
+            },
+            {
+              "id": "in-ana",
+              "subtitle": "Van 7 is back from the depot.",
+              "tap": {
+                "action": "open",
+                "values": {
+                  "chat": "in-ana"
+                }
+              },
+              "title": "Ana",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "id": "inbox-none",
+      "search": {
+        "action": "find",
+        "placeholder": "Search chats and messages",
+        "results": [],
+        "value": "zebra"
+      },
+      "title": "Chats",
+      "type": "screen"
+    }
+  },
+  {
+    "app": [],
+    "faults": [],
+    "name": "fixtures/blocks/screen-inbox.json",
+    "screen": {
+      "blocks": [
+        {
+          "id": "inbox-list",
+          "rows": [
+            {
+              "id": "in-pip",
+              "subtitle": "On it. I will ping you from the first stop.",
+              "tap": {
+                "action": "open",
+                "values": {
+                  "chat": "in-pip"
+                }
+              },
+              "title": "Pip",
+              "type": "row"
+            },
+            {
+              "id": "in-crew",
+              "subtitle": "Thanks both.",
+              "tap": {
+                "action": "open",
+                "values": {
+                  "chat": "in-crew"
+                }
+              },
+              "title": "Crew",
+              "type": "row"
+            },
+            {
+              "id": "in-ana",
+              "subtitle": "Van 7 is back from the depot.",
+              "tap": {
+                "action": "open",
+                "values": {
+                  "chat": "in-ana"
+                }
+              },
+              "title": "Ana",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "id": "inbox",
+      "search": {
+        "action": "find",
+        "placeholder": "Search chats and messages"
+      },
+      "title": "Chats",
       "type": "screen"
     }
   },
@@ -11900,24 +12408,134 @@
       },
       {
         "at": [
-          "/blocks/11/blocks/0",
-          "/blocks/16"
+          "/blocks/12/blocks/0/rows/0",
+          "/blocks/13/blocks/0/rows/0"
+        ],
+        "fault": "twice",
+        "id": "in-pip"
+      },
+      {
+        "action": "open",
+        "at": [
+          "/blocks/12/blocks/0/rows/0/tap",
+          "/blocks/13/blocks/0/rows/0/tap"
+        ],
+        "block": "in-pip",
+        "fault": "act-twice"
+      },
+      {
+        "at": [
+          "/blocks/12/blocks/0/rows/1",
+          "/blocks/13/blocks/0/rows/1"
+        ],
+        "fault": "twice",
+        "id": "in-crew"
+      },
+      {
+        "action": "open",
+        "at": [
+          "/blocks/12/blocks/0/rows/1/tap",
+          "/blocks/13/blocks/0/rows/1/tap"
+        ],
+        "block": "in-crew",
+        "fault": "act-twice"
+      },
+      {
+        "at": [
+          "/blocks/12/blocks/0/rows/2",
+          "/blocks/13/blocks/0/rows/2"
+        ],
+        "fault": "twice",
+        "id": "in-ana"
+      },
+      {
+        "action": "open",
+        "at": [
+          "/blocks/12/blocks/0/rows/2/tap",
+          "/blocks/13/blocks/0/rows/2/tap"
+        ],
+        "block": "in-ana",
+        "fault": "act-twice"
+      },
+      {
+        "at": [
+          "/blocks/13/blocks/0/rows/0",
+          "/blocks/14/blocks/0/rows/0"
+        ],
+        "fault": "twice",
+        "id": "in-pip"
+      },
+      {
+        "action": "open",
+        "at": [
+          "/blocks/13/blocks/0/rows/0/tap",
+          "/blocks/14/blocks/0/rows/0/tap"
+        ],
+        "block": "in-pip",
+        "fault": "act-twice"
+      },
+      {
+        "at": [
+          "/blocks/13/blocks/0/rows/1",
+          "/blocks/14/blocks/0/rows/1"
+        ],
+        "fault": "twice",
+        "id": "in-crew"
+      },
+      {
+        "action": "open",
+        "at": [
+          "/blocks/13/blocks/0/rows/1/tap",
+          "/blocks/14/blocks/0/rows/1/tap"
+        ],
+        "block": "in-crew",
+        "fault": "act-twice"
+      },
+      {
+        "at": [
+          "/blocks/13/blocks/0/rows/2",
+          "/blocks/14/blocks/0/rows/2"
+        ],
+        "fault": "twice",
+        "id": "in-ana"
+      },
+      {
+        "action": "open",
+        "at": [
+          "/blocks/13/blocks/0/rows/2/tap",
+          "/blocks/14/blocks/0/rows/2/tap"
+        ],
+        "block": "in-ana",
+        "fault": "act-twice"
+      },
+      {
+        "at": [
+          "/blocks/16/blocks/0",
+          "/blocks/21"
         ],
         "fault": "twice",
         "id": "chats"
       },
       {
         "at": [
-          "/blocks/41",
-          "/blocks/48"
+          "/blocks/46",
+          "/blocks/53"
         ],
         "fault": "twice",
         "id": "chips"
       },
       {
         "at": [
+          "/blocks/11",
+          "/blocks/58"
+        ],
+        "fault": "twice",
+        "id": "crew"
+      },
+      {
+        "at": [
           "/blocks/7/blocks/1",
-          "/blocks/64"
+          "/blocks/69"
         ],
         "fault": "twice",
         "id": "hint"
@@ -11925,7 +12543,7 @@
       {
         "at": [
           "/blocks/7/blocks/2",
-          "/blocks/79"
+          "/blocks/84"
         ],
         "fault": "twice",
         "id": "say"
@@ -11934,7 +12552,7 @@
         "action": "say",
         "at": [
           "/blocks/7/blocks/2",
-          "/blocks/79"
+          "/blocks/84"
         ],
         "block": "say",
         "fault": "act-twice"
@@ -11942,7 +12560,7 @@
       {
         "at": [
           "/blocks/8",
-          "/blocks/91"
+          "/blocks/96"
         ],
         "fault": "twice",
         "id": "bar"
@@ -11950,7 +12568,7 @@
       {
         "at": [
           "/blocks/2",
-          "/blocks/93"
+          "/blocks/98"
         ],
         "fault": "twice",
         "id": "side"
@@ -11958,15 +12576,23 @@
       {
         "at": [
           "/blocks/2/blocks/0",
-          "/blocks/100"
+          "/blocks/105"
         ],
         "fault": "twice",
         "id": "lines"
       },
       {
         "at": [
-          "/blocks/11",
-          "/blocks/138"
+          "/blocks/10",
+          "/blocks/121"
+        ],
+        "fault": "twice",
+        "id": "chat"
+      },
+      {
+        "at": [
+          "/blocks/16",
+          "/blocks/143"
         ],
         "fault": "twice",
         "id": "bare"
@@ -13134,6 +13760,543 @@
             "Harbour",
             "Runs"
           ],
+          "type": "screen"
+        },
+        {
+          "actions": [
+            {
+              "action": "call",
+              "icon": "phone",
+              "label": "Call"
+            }
+          ],
+          "back": "Chats",
+          "blocks": [
+            {
+              "blocks": [
+                {
+                  "id": "chat-m16-text",
+                  "parts": [
+                    {
+                      "part": "para",
+                      "spans": [
+                        {
+                          "text": "Morning! The harbour run is loaded and the van is warming up."
+                        }
+                      ]
+                    }
+                  ],
+                  "type": "text"
+                }
+              ],
+              "fallback": {
+                "title": "Pip"
+              },
+              "id": "chat-m16",
+              "name": "Pip",
+              "role": "agent",
+              "time": "14:16",
+              "type": "message"
+            },
+            {
+              "blocks": [
+                {
+                  "id": "chat-m17-text",
+                  "parts": [
+                    {
+                      "part": "para",
+                      "spans": [
+                        {
+                          "text": "Great. Any change to the stops?"
+                        }
+                      ]
+                    }
+                  ],
+                  "type": "text"
+                }
+              ],
+              "fallback": {
+                "title": "Me"
+              },
+              "id": "chat-m17",
+              "name": "Me",
+              "role": "owner",
+              "time": "14:17",
+              "type": "message"
+            },
+            {
+              "blocks": [
+                {
+                  "id": "chat-m18-text",
+                  "parts": [
+                    {
+                      "part": "para",
+                      "spans": [
+                        {
+                          "text": "Two: Dock St moved to 10:25 and Harbour Rd wants the rye first."
+                        }
+                      ]
+                    }
+                  ],
+                  "type": "text"
+                }
+              ],
+              "fallback": {
+                "title": "Pip"
+              },
+              "id": "chat-m18",
+              "name": "Pip",
+              "role": "agent",
+              "time": "14:18",
+              "type": "message"
+            },
+            {
+              "blocks": [
+                {
+                  "id": "chat-m19-text",
+                  "parts": [
+                    {
+                      "part": "para",
+                      "spans": [
+                        {
+                          "text": "Fine by me. Ship it."
+                        }
+                      ]
+                    }
+                  ],
+                  "type": "text"
+                }
+              ],
+              "fallback": {
+                "title": "Me"
+              },
+              "id": "chat-m19",
+              "name": "Me",
+              "role": "owner",
+              "time": "14:19",
+              "type": "message"
+            },
+            {
+              "blocks": [
+                {
+                  "id": "chat-m20-text",
+                  "parts": [
+                    {
+                      "part": "para",
+                      "spans": [
+                        {
+                          "text": "On it. I will ping you from the first stop."
+                        }
+                      ]
+                    }
+                  ],
+                  "type": "text"
+                }
+              ],
+              "fallback": {
+                "title": "Pip"
+              },
+              "id": "chat-m20",
+              "name": "Pip",
+              "role": "agent",
+              "time": "14:20",
+              "type": "message"
+            },
+            {
+              "action": "say",
+              "fallback": {
+                "title": "composer"
+              },
+              "id": "chat-say",
+              "look": "pill",
+              "placeholder": "Message",
+              "type": "composer"
+            }
+          ],
+          "fallback": {
+            "title": "Pip"
+          },
+          "focus": true,
+          "header": {
+            "figures": [
+              {
+                "avatar": "media/sample.svg"
+              }
+            ],
+            "look": "floating"
+          },
+          "id": "chat",
+          "title": "Pip",
+          "type": "screen"
+        },
+        {
+          "actions": [
+            {
+              "action": "call",
+              "icon": "phone",
+              "label": "Call"
+            }
+          ],
+          "back": "Chats",
+          "blocks": [
+            {
+              "blocks": [
+                {
+                  "id": "crew-m16-text",
+                  "parts": [
+                    {
+                      "part": "para",
+                      "spans": [
+                        {
+                          "text": "Van 7 is back from the depot."
+                        }
+                      ]
+                    }
+                  ],
+                  "type": "text"
+                }
+              ],
+              "fallback": {
+                "title": "Ana"
+              },
+              "id": "crew-m16",
+              "name": "Ana",
+              "role": "agent",
+              "time": "14:16",
+              "type": "message"
+            },
+            {
+              "blocks": [
+                {
+                  "id": "crew-m17-text",
+                  "parts": [
+                    {
+                      "part": "para",
+                      "spans": [
+                        {
+                          "text": "I can take the evening run."
+                        }
+                      ]
+                    }
+                  ],
+                  "type": "text"
+                }
+              ],
+              "fallback": {
+                "title": "Ben"
+              },
+              "id": "crew-m17",
+              "name": "Ben",
+              "role": "agent",
+              "time": "14:17",
+              "type": "message"
+            },
+            {
+              "blocks": [
+                {
+                  "id": "crew-m18-text",
+                  "parts": [
+                    {
+                      "part": "para",
+                      "spans": [
+                        {
+                          "text": "Thanks both. Ben, the trailer needs its lights checked first."
+                        }
+                      ]
+                    }
+                  ],
+                  "type": "text"
+                }
+              ],
+              "fallback": {
+                "title": "Me"
+              },
+              "id": "crew-m18",
+              "name": "Me",
+              "role": "owner",
+              "time": "14:18",
+              "type": "message"
+            },
+            {
+              "action": "say",
+              "fallback": {
+                "title": "composer"
+              },
+              "id": "crew-say",
+              "look": "pill",
+              "placeholder": "Message",
+              "type": "composer"
+            }
+          ],
+          "fallback": {
+            "title": "Crew"
+          },
+          "focus": true,
+          "header": {
+            "figures": [
+              {
+                "avatar": "Ana"
+              },
+              {
+                "avatar": "Ben"
+              },
+              {
+                "avatar": "Cy"
+              }
+            ],
+            "look": "floating"
+          },
+          "id": "crew",
+          "title": "Crew",
+          "type": "screen"
+        },
+        {
+          "blocks": [
+            {
+              "fallback": {
+                "title": "list"
+              },
+              "id": "inbox-list",
+              "rows": [
+                {
+                  "id": "in-pip",
+                  "subtitle": "On it. I will ping you from the first stop.",
+                  "tap": {
+                    "action": "open",
+                    "values": {
+                      "chat": "in-pip"
+                    }
+                  },
+                  "title": "Pip",
+                  "type": "row"
+                },
+                {
+                  "id": "in-crew",
+                  "subtitle": "Thanks both.",
+                  "tap": {
+                    "action": "open",
+                    "values": {
+                      "chat": "in-crew"
+                    }
+                  },
+                  "title": "Crew",
+                  "type": "row"
+                },
+                {
+                  "id": "in-ana",
+                  "subtitle": "Van 7 is back from the depot.",
+                  "tap": {
+                    "action": "open",
+                    "values": {
+                      "chat": "in-ana"
+                    }
+                  },
+                  "title": "Ana",
+                  "type": "row"
+                }
+              ],
+              "type": "list"
+            }
+          ],
+          "fallback": {
+            "title": "Chats"
+          },
+          "id": "inbox",
+          "search": {
+            "action": "find",
+            "placeholder": "Search chats and messages"
+          },
+          "title": "Chats",
+          "type": "screen"
+        },
+        {
+          "blocks": [
+            {
+              "fallback": {
+                "title": "list"
+              },
+              "id": "inbox-found-list",
+              "rows": [
+                {
+                  "id": "in-pip",
+                  "subtitle": "On it. I will ping you from the first stop.",
+                  "tap": {
+                    "action": "open",
+                    "values": {
+                      "chat": "in-pip"
+                    }
+                  },
+                  "title": "Pip",
+                  "type": "row"
+                },
+                {
+                  "id": "in-crew",
+                  "subtitle": "Thanks both.",
+                  "tap": {
+                    "action": "open",
+                    "values": {
+                      "chat": "in-crew"
+                    }
+                  },
+                  "title": "Crew",
+                  "type": "row"
+                },
+                {
+                  "id": "in-ana",
+                  "subtitle": "Van 7 is back from the depot.",
+                  "tap": {
+                    "action": "open",
+                    "values": {
+                      "chat": "in-ana"
+                    }
+                  },
+                  "title": "Ana",
+                  "type": "row"
+                }
+              ],
+              "type": "list"
+            }
+          ],
+          "fallback": {
+            "title": "Chats"
+          },
+          "id": "inbox-found",
+          "search": {
+            "action": "find",
+            "placeholder": "Search chats and messages",
+            "results": [
+              {
+                "blocks": [
+                  {
+                    "id": "hit-chats-rows",
+                    "rows": [
+                      {
+                        "id": "hit-ship",
+                        "subtitle": "Pallets for Dock St.",
+                        "tap": {
+                          "action": "open",
+                          "values": {
+                            "chat": "hit-ship"
+                          }
+                        },
+                        "title": "Shipping desk",
+                        "type": "row"
+                      }
+                    ],
+                    "type": "list"
+                  }
+                ],
+                "header": "Chats",
+                "id": "hit-chats",
+                "type": "section"
+              },
+              {
+                "blocks": [
+                  {
+                    "id": "hit-messages-rows",
+                    "rows": [
+                      {
+                        "figure": {
+                          "avatars": [
+                            {
+                              "name": "Pip"
+                            }
+                          ]
+                        },
+                        "id": "hit-m19",
+                        "subtitle": {
+                          "hits": [
+                            [
+                              12,
+                              16
+                            ]
+                          ],
+                          "text": "Fine by me. Ship it."
+                        },
+                        "tap": {
+                          "action": "jump",
+                          "values": {
+                            "chat": "in-pip",
+                            "message": "chat-m19"
+                          }
+                        },
+                        "title": "Pip",
+                        "type": "row",
+                        "value": "14:19"
+                      }
+                    ],
+                    "type": "list"
+                  }
+                ],
+                "header": "Messages",
+                "id": "hit-messages",
+                "type": "section"
+              }
+            ],
+            "value": "ship"
+          },
+          "title": "Chats",
+          "type": "screen"
+        },
+        {
+          "blocks": [
+            {
+              "fallback": {
+                "title": "list"
+              },
+              "id": "inbox-none-list",
+              "rows": [
+                {
+                  "id": "in-pip",
+                  "subtitle": "On it. I will ping you from the first stop.",
+                  "tap": {
+                    "action": "open",
+                    "values": {
+                      "chat": "in-pip"
+                    }
+                  },
+                  "title": "Pip",
+                  "type": "row"
+                },
+                {
+                  "id": "in-crew",
+                  "subtitle": "Thanks both.",
+                  "tap": {
+                    "action": "open",
+                    "values": {
+                      "chat": "in-crew"
+                    }
+                  },
+                  "title": "Crew",
+                  "type": "row"
+                },
+                {
+                  "id": "in-ana",
+                  "subtitle": "Van 7 is back from the depot.",
+                  "tap": {
+                    "action": "open",
+                    "values": {
+                      "chat": "in-ana"
+                    }
+                  },
+                  "title": "Ana",
+                  "type": "row"
+                }
+              ],
+              "type": "list"
+            }
+          ],
+          "fallback": {
+            "title": "Chats"
+          },
+          "id": "inbox-none",
+          "search": {
+            "action": "find",
+            "placeholder": "Search chats and messages",
+            "results": [],
+            "value": "zebra"
+          },
+          "title": "Chats",
           "type": "screen"
         },
         {

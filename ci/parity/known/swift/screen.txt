@@ -1,4 +1,3 @@
-back #480
 badge #492
 narrow #480
 personas #492

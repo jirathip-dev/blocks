@@ -39,11 +39,18 @@ export function sideColumn(bs: Blk[], start: boolean, screen: string, pill?: { o
 /// Whether `b` is a side nav drawn as a drawer on a phone, opened by a ☰ in its screen's top bar.
 export const navDrawer = (b: Blk) => (b["type"] === "nav" || b["type"] === "sidebar") && b["variant"] !== "bar" && b["phone"] === "drawer";
 
+function found(b: Blk): Blk[] | null {
+  const s = b["type"] === "screen" && isBlk(b["search"]) ? b["search"] : null;
+  return s && typeof s["value"] === "string" && s["value"] ? blks(s["results"]) : null;
+}
+
 function under(b: Blk, drawn: TreeDrawn): unknown[] {
   if (drawn === "fallback") return Array.isArray(b["blocks"]) ? b["blocks"] : [];
   if (drawn === "hidden") return [];
   const fold = b["type"] === "section" && isBlk(b["fold"]) ? b["fold"] : null;
   if (b["type"] === "tool" || fold?.["open"] === false) return [];
+  const hits = found(b);
+  if (hits) return hits;
   const split = columns(b);
   if (split) return split.flat();
   const lists = ["blocks", b["type"] === "table" || b["type"] === "terminal" ? "" : "rows", b["type"] === "row" ? "" : "buttons"].flatMap((k) => (Array.isArray(b[k]) ? b[k] : []));

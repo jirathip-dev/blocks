@@ -1,5 +1,5 @@
 use blocks::Block;
-use egui::{vec2, FocusDirection, Key, KeyboardShortcut, Modal, Modifiers, ScrollArea, Ui};
+use egui::{vec2, FocusDirection, Id, Key, KeyboardShortcut, Modal, Modifiers, ScrollArea, Ui};
 
 use crate::act::Event;
 use crate::stage::{Kit, Stage};
@@ -28,6 +28,8 @@ impl Palette {
 
     /// One pass: reads the key, draws the open palette over `ui` and gives back what the user did in it.
     pub fn show(&mut self, ui: &Ui, kit: &Kit, unix_now: f64) -> Vec<Event> {
+        ui.ctx()
+            .data_mut(|d| d.insert_temp(Id::NULL.with("blocks-palette"), ()));
         if ui.input_mut(|i| i.consume_shortcut(&KEY)) {
             self.open = !self.open;
         }

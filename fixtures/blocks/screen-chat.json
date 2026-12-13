@@ -1,0 +1,146 @@
+{
+  "type": "screen",
+  "id": "chat",
+  "title": "Pip",
+  "actions": [
+    {
+      "label": "Call",
+      "icon": "phone",
+      "action": "call"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "message",
+      "id": "chat-m16",
+      "role": "agent",
+      "name": "Pip",
+      "time": "14:16",
+      "blocks": [
+        {
+          "type": "text",
+          "id": "chat-m16-text",
+          "parts": [
+            {
+              "part": "para",
+              "spans": [
+                {
+                  "text": "Morning! The harbour run is loaded and the van is warming up."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "message",
+      "id": "chat-m17",
+      "role": "owner",
+      "name": "Me",
+      "time": "14:17",
+      "blocks": [
+        {
+          "type": "text",
+          "id": "chat-m17-text",
+          "parts": [
+            {
+              "part": "para",
+              "spans": [
+                {
+                  "text": "Great. Any change to the stops?"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "message",
+      "id": "chat-m18",
+      "role": "agent",
+      "name": "Pip",
+      "time": "14:18",
+      "blocks": [
+        {
+          "type": "text",
+          "id": "chat-m18-text",
+          "parts": [
+            {
+              "part": "para",
+              "spans": [
+                {
+                  "text": "Two: Dock St moved to 10:25 and Harbour Rd wants the rye first."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "message",
+      "id": "chat-m19",
+      "role": "owner",
+      "name": "Me",
+      "time": "14:19",
+      "blocks": [
+        {
+          "type": "text",
+          "id": "chat-m19-text",
+          "parts": [
+            {
+              "part": "para",
+              "spans": [
+                {
+                  "text": "Fine by me. Ship it."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "message",
+      "id": "chat-m20",
+      "role": "agent",
+      "name": "Pip",
+      "time": "14:20",
+      "blocks": [
+        {
+          "type": "text",
+          "id": "chat-m20-text",
+          "parts": [
+            {
+              "part": "para",
+              "spans": [
+                {
+                  "text": "On it. I will ping you from the first stop."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "composer",
+      "id": "chat-say",
+      "action": "say",
+      "placeholder": "Message",
+      "look": "pill"
+    }
+  ],
+  "back": "Chats",
+  "focus": true,
+  "header": {
+    "look": "floating",
+    "figures": [
+      {
+        "avatar": "media/sample.svg"
+      }
+    ]
+  }
+}

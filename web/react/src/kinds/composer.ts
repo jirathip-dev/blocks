@@ -149,7 +149,7 @@ export function composer({ b, hooks }: V<Composer>) {
     { key: "cr" },
     btn("+", "", undefined, undefined, { "aria-label": "attach", onClick: () => pick.current?.click() }, !cx.file),
     h("input", "", { ref: pick, type: "file", multiple: true, hidden: true, onChange: took }),
-    h("textarea", "", { ref: ta, name: "text", rows: 1, value: text, placeholder: b.placeholder ?? "", onChange: typed, onKeyDown: key, ...(caret == null ? {} : { style: { caretColor: `var(--cat-${caret})` } }) }),
+    h("textarea", "", { ref: ta, name: "text", rows: 1, value: text, placeholder: b.placeholder ?? "", "aria-label": b.placeholder || "Message", onChange: typed, onKeyDown: key, ...(caret == null ? {} : { style: { caretColor: `var(--cat-${caret})` } }) }),
     go,
     b.working && steering ? btn("steer", "", undefined, undefined, { onClick: () => void send(true) }) : null,
   );

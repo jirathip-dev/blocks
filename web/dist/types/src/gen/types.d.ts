@@ -626,6 +626,7 @@ export type Have = {
     k: string;
     rev?: number | null;
 };
+export type HeaderLook = "bar" | "floating";
 export type Heat = {
     columns: string[];
     edges?: HeatEdges | null;
@@ -1400,6 +1401,7 @@ export type Screen = {
     done?: Submit | null;
     figure?: Figure | null;
     focus?: boolean | null;
+    header?: ScreenHeader | null;
     id?: string | null;
     large?: boolean | null;
     locale?: Locale | null;
@@ -1409,6 +1411,7 @@ export type Screen = {
     personas?: Record<string, unknown>[] | null;
     pill?: ScreenPill | null;
     refresh?: boolean | null;
+    search?: ScreenSearch | null;
     show?: Expr | null;
     sites?: number | null;
     source?: string | null;
@@ -1432,10 +1435,20 @@ export type ScreenChrome = {
     corner?: Act | null;
     search?: SearchField | null;
 };
+export type ScreenHeader = {
+    figures?: Figure[] | null;
+    look?: HeaderLook | null;
+};
 export type ScreenPill = {
     avatars?: string[] | null;
     open?: boolean | null;
     title: string;
+};
+export type ScreenSearch = {
+    action: string;
+    placeholder?: string | null;
+    results?: Block[] | null;
+    value?: string | null;
 };
 export type ScreenWidth = "narrow" | "medium" | "wide";
 export type SearchField = {

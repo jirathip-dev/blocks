@@ -1,0 +1,123 @@
+{
+  "blocks": [
+    {
+      "id": "inbox-found-list",
+      "rows": [
+        {
+          "id": "in-pip",
+          "subtitle": "On it. I will ping you from the first stop.",
+          "tap": {
+            "action": "open",
+            "values": {
+              "chat": "in-pip"
+            }
+          },
+          "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+          "type": "row"
+        },
+        {
+          "id": "in-crew",
+          "subtitle": "Thanks both.",
+          "tap": {
+            "action": "open",
+            "values": {
+              "chat": "in-crew"
+            }
+          },
+          "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+          "type": "row"
+        },
+        {
+          "id": "in-ana",
+          "subtitle": "Van 7 is back from the depot.",
+          "tap": {
+            "action": "open",
+            "values": {
+              "chat": "in-ana"
+            }
+          },
+          "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+          "type": "row"
+        }
+      ],
+      "type": "list"
+    }
+  ],
+  "id": "inbox-found",
+  "search": {
+    "action": "find",
+    "placeholder": "Search chats and messages",
+    "results": [
+      {
+        "blocks": [
+          {
+            "id": "hit-chats-rows",
+            "rows": [
+              {
+                "id": "hit-ship",
+                "subtitle": "Pallets for Dock St.",
+                "tap": {
+                  "action": "open",
+                  "values": {
+                    "chat": "hit-ship"
+                  }
+                },
+                "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+                "type": "row"
+              }
+            ],
+            "type": "list"
+          }
+        ],
+        "header": "Chats",
+        "id": "hit-chats",
+        "type": "section"
+      },
+      {
+        "blocks": [
+          {
+            "id": "hit-messages-rows",
+            "rows": [
+              {
+                "figure": {
+                  "avatars": [
+                    {
+                      "name": "Pip"
+                    }
+                  ]
+                },
+                "id": "hit-m19",
+                "subtitle": {
+                  "hits": [
+                    [
+                      12,
+                      16
+                    ]
+                  ],
+                  "text": "Fine by me. Ship it."
+                },
+                "tap": {
+                  "action": "jump",
+                  "values": {
+                    "chat": "in-pip",
+                    "message": "chat-m19"
+                  }
+                },
+                "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+                "type": "row",
+                "value": "14:19"
+              }
+            ],
+            "type": "list"
+          }
+        ],
+        "header": "Messages",
+        "id": "hit-messages",
+        "type": "section"
+      }
+    ],
+    "value": "ship"
+  },
+  "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+  "type": "screen"
+}

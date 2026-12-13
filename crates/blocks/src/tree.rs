@@ -435,15 +435,17 @@ fn beneath(v: &Value, drawn: Drawn) -> (Vec<&Value>, Vec<&Value>) {
     let mut veiled: Vec<&Value> = vec![];
     let under: Vec<&Value> = match (drawn, v.as_object()) {
         (Drawn::Native, Some(_)) if shut(v) => vec![],
-        (Drawn::Native, Some(o)) => columns(v).map_or_else(
-            || children(o).collect(),
-            |c| {
-                if v.get("pill").is_some_and(|p| p.get("open") != Some(&Value::Bool(true))) {
-                    veiled.clone_from(&c.side);
-                }
-                [c.rails, c.start, c.main, c.side].concat()
-            },
-        ),
+        (Drawn::Native, Some(o)) => found(v).unwrap_or_else(|| {
+            columns(v).map_or_else(
+                || children(o).collect(),
+                |c| {
+                    if v.get("pill").is_some_and(|p| p.get("open") != Some(&Value::Bool(true))) {
+                        veiled.clone_from(&c.side);
+                    }
+                    [c.rails, c.start, c.main, c.side].concat()
+                },
+            )
+        }),
         (Drawn::Fallback, _) => v
             .get("blocks")
             .and_then(Value::as_array)
@@ -462,6 +464,19 @@ fn veil(n: Node) -> Node {
         children: vec![],
         ..n
     }
+}
+
+pub(crate) fn found(v: &Value) -> Option<Vec<&Value>> {
+    let search = v.get("search").filter(|_| text_of(v, "type") == Some("screen"))?;
+    text_of(search, "value").filter(|q| !q.is_empty())?;
+    Some(
+        search
+            .get("results")
+            .and_then(Value::as_array)
+            .into_iter()
+            .flatten()
+            .collect(),
+    )
 }
 
 fn shut(v: &Value) -> bool {

@@ -1,4 +1,3 @@
-back #480
 badge #492
 large #492
 locale #492

@@ -1,0 +1,123 @@
+{
+  "type": "screen",
+  "id": "inbox-found",
+  "title": "Chats",
+  "blocks": [
+    {
+      "type": "list",
+      "id": "inbox-found-list",
+      "rows": [
+        {
+          "type": "row",
+          "id": "in-pip",
+          "title": "Pip",
+          "subtitle": "On it. I will ping you from the first stop.",
+          "tap": {
+            "action": "open",
+            "values": {
+              "chat": "in-pip"
+            }
+          }
+        },
+        {
+          "type": "row",
+          "id": "in-crew",
+          "title": "Crew",
+          "subtitle": "Thanks both.",
+          "tap": {
+            "action": "open",
+            "values": {
+              "chat": "in-crew"
+            }
+          }
+        },
+        {
+          "type": "row",
+          "id": "in-ana",
+          "title": "Ana",
+          "subtitle": "Van 7 is back from the depot.",
+          "tap": {
+            "action": "open",
+            "values": {
+              "chat": "in-ana"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "search": {
+    "action": "find",
+    "placeholder": "Search chats and messages",
+    "value": "ship",
+    "results": [
+      {
+        "type": "section",
+        "id": "hit-chats",
+        "header": "Chats",
+        "blocks": [
+          {
+            "type": "list",
+            "id": "hit-chats-rows",
+            "rows": [
+              {
+                "type": "row",
+                "id": "hit-ship",
+                "title": "Shipping desk",
+                "subtitle": "Pallets for Dock St.",
+                "tap": {
+                  "action": "open",
+                  "values": {
+                    "chat": "hit-ship"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "section",
+        "id": "hit-messages",
+        "header": "Messages",
+        "blocks": [
+          {
+            "type": "list",
+            "id": "hit-messages-rows",
+            "rows": [
+              {
+                "type": "row",
+                "id": "hit-m19",
+                "title": "Pip",
+                "subtitle": {
+                  "text": "Fine by me. Ship it.",
+                  "hits": [
+                    [
+                      12,
+                      16
+                    ]
+                  ]
+                },
+                "figure": {
+                  "avatars": [
+                    {
+                      "name": "Pip"
+                    }
+                  ]
+                },
+                "value": "14:19",
+                "tap": {
+                  "action": "jump",
+                  "values": {
+                    "chat": "in-pip",
+                    "message": "chat-m19"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -12,6 +12,6 @@ internal struct RoundButton: View {
             Image(systemName: symbol).font(.system(size: size * 0.42, weight: .semibold))
         }
         .fixedSize().foregroundStyle(look.palette.foreground).frame(minWidth: size, minHeight: size)
-        .chip(look)
+        .chip(look, floating: true)
     }
 }

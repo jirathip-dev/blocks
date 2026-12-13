@@ -3993,6 +3993,20 @@ export const defs: Record<string, Shape> = {
       }
     ]
   },
+  "HeaderLook": {
+    "anyOf": [
+      {
+        "enum": [
+          "bar",
+          "floating"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
+      }
+    ]
+  },
   "Heat": {
     "additionalProperties": true,
     "properties": {
@@ -8373,6 +8387,16 @@ export const defs: Record<string, Shape> = {
           "null"
         ]
       },
+      "header": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/ScreenHeader"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "id": {
         "type": [
           "string",
@@ -8441,6 +8465,16 @@ export const defs: Record<string, Shape> = {
         "type": [
           "boolean",
           "null"
+        ]
+      },
+      "search": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/ScreenSearch"
+          },
+          {
+            "type": "null"
+          }
         ]
       },
       "show": {
@@ -8590,6 +8624,30 @@ export const defs: Record<string, Shape> = {
     },
     "type": "object"
   },
+  "ScreenHeader": {
+    "properties": {
+      "figures": {
+        "items": {
+          "$ref": "#/$defs/Figure"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "look": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/HeaderLook"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "type": "object"
+  },
   "ScreenPill": {
     "properties": {
       "avatars": {
@@ -8613,6 +8671,38 @@ export const defs: Record<string, Shape> = {
     },
     "required": [
       "title"
+    ],
+    "type": "object"
+  },
+  "ScreenSearch": {
+    "properties": {
+      "action": {
+        "type": "string"
+      },
+      "placeholder": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "results": {
+        "items": {
+          "$ref": "#/$defs/Block"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "value": {
+        "type": [
+          "string",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "action"
     ],
     "type": "object"
   },

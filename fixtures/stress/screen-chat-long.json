@@ -1,0 +1,146 @@
+{
+  "actions": [
+    {
+      "action": "call",
+      "icon": "phone",
+      "label": "Call"
+    }
+  ],
+  "back": "Chats",
+  "blocks": [
+    {
+      "blocks": [
+        {
+          "id": "chat-m16-text",
+          "parts": [
+            {
+              "part": "para",
+              "spans": [
+                {
+                  "text": "Morning! The harbour run is loaded and the van is warming up."
+                }
+              ]
+            }
+          ],
+          "type": "text"
+        }
+      ],
+      "id": "chat-m16",
+      "name": "Pip",
+      "role": "agent",
+      "time": "14:16",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "chat-m17-text",
+          "parts": [
+            {
+              "part": "para",
+              "spans": [
+                {
+                  "text": "Great. Any change to the stops?"
+                }
+              ]
+            }
+          ],
+          "type": "text"
+        }
+      ],
+      "id": "chat-m17",
+      "name": "Me",
+      "role": "owner",
+      "time": "14:17",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "chat-m18-text",
+          "parts": [
+            {
+              "part": "para",
+              "spans": [
+                {
+                  "text": "Two: Dock St moved to 10:25 and Harbour Rd wants the rye first."
+                }
+              ]
+            }
+          ],
+          "type": "text"
+        }
+      ],
+      "id": "chat-m18",
+      "name": "Pip",
+      "role": "agent",
+      "time": "14:18",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "chat-m19-text",
+          "parts": [
+            {
+              "part": "para",
+              "spans": [
+                {
+                  "text": "Fine by me. Ship it."
+                }
+              ]
+            }
+          ],
+          "type": "text"
+        }
+      ],
+      "id": "chat-m19",
+      "name": "Me",
+      "role": "owner",
+      "time": "14:19",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "chat-m20-text",
+          "parts": [
+            {
+              "part": "para",
+              "spans": [
+                {
+                  "text": "On it. I will ping you from the first stop."
+                }
+              ]
+            }
+          ],
+          "type": "text"
+        }
+      ],
+      "id": "chat-m20",
+      "name": "Pip",
+      "role": "agent",
+      "time": "14:20",
+      "type": "message"
+    },
+    {
+      "action": "say",
+      "id": "chat-say",
+      "look": "pill",
+      "placeholder": "Message",
+      "type": "composer"
+    }
+  ],
+  "focus": true,
+  "header": {
+    "figures": [
+      {
+        "avatar": "media/sample.svg"
+      }
+    ],
+    "look": "floating"
+  },
+  "id": "chat",
+  "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+  "type": "screen"
+}

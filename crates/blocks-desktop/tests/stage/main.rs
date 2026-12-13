@@ -18,6 +18,7 @@ mod palette;
 mod peek;
 mod pictures;
 mod row;
+mod screen;
 mod section;
 mod settled;
 mod support;
@@ -27,7 +28,6 @@ mod toast;
 mod tokens;
 
 use blocks::behave::{start, view};
-use blocks::theme::Theme;
 use blocks::tree::{check, expect, Drawn as Way};
 use blocks::{Block, Built, Frame, Have, Mirror, Synced};
 use blocks_desktop::{kinds, Kit, Pack, Stage};
@@ -154,7 +154,7 @@ fn ages_read_the_clock_the_app_hands_the_pass() {
 
 #[test]
 fn a_pack_says_its_words_and_plain_says_the_plain_ones() {
-    let theme: Theme = serde_json::from_value(json("packs/plain/theme.json")).unwrap();
+    let theme: blocks::theme::Theme = serde_json::from_value(json("packs/plain/theme.json")).unwrap();
     let section = serde_json::json!({"type": "section", "id": "s", "header": "working now", "blocks": []});
     let mut stage = Stage::default();
     stage.set(Some(&serde_json::from_value(section).unwrap()));

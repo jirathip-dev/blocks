@@ -1,0 +1,12 @@
+{
+  "blocks": [],
+  "id": "inbox-none",
+  "search": {
+    "action": "find",
+    "placeholder": "Search chats and messages",
+    "results": [],
+    "value": "zebra"
+  },
+  "title": "Chats",
+  "type": "screen"
+}

@@ -1,0 +1,9 @@
+{
+  "kind": "screen",
+  "id": "inbox-none",
+  "variant": null,
+  "drawn": "native",
+  "role": "group",
+  "name": "Chats",
+  "children": []
+}

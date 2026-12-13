@@ -1,0 +1,55 @@
+{
+  "type": "screen",
+  "id": "inbox-none",
+  "title": "Chats",
+  "blocks": [
+    {
+      "type": "list",
+      "id": "inbox-none-list",
+      "rows": [
+        {
+          "type": "row",
+          "id": "in-pip",
+          "title": "Pip",
+          "subtitle": "On it. I will ping you from the first stop.",
+          "tap": {
+            "action": "open",
+            "values": {
+              "chat": "in-pip"
+            }
+          }
+        },
+        {
+          "type": "row",
+          "id": "in-crew",
+          "title": "Crew",
+          "subtitle": "Thanks both.",
+          "tap": {
+            "action": "open",
+            "values": {
+              "chat": "in-crew"
+            }
+          }
+        },
+        {
+          "type": "row",
+          "id": "in-ana",
+          "title": "Ana",
+          "subtitle": "Van 7 is back from the depot.",
+          "tap": {
+            "action": "open",
+            "values": {
+              "chat": "in-ana"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "search": {
+    "action": "find",
+    "placeholder": "Search chats and messages",
+    "value": "zebra",
+    "results": []
+  }
+}

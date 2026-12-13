@@ -7,6 +7,9 @@ use crate::cx::{Cx, Draw};
 use crate::look::{FACE, S4};
 use crate::menu;
 
+mod find;
+mod float;
+
 pub(super) const DRAW: Option<Draw<Screen>> = Some(draw);
 
 const WIDE: f32 = 760.0;
@@ -14,18 +17,29 @@ const WIDE: f32 = 760.0;
 fn draw(b: &Screen, ui: &mut Ui, cx: &mut Cx<'_>) {
     cx.lit = b.at.as_deref().map(|at| super::message::opened(at, ui, cx));
     let all = b.blocks.as_deref().unwrap_or_default();
+    if let Some(s) = &b.search {
+        find::field(s, ui, cx);
+    }
+    if float::floating(b) {
+        float::draw(b, ui, cx);
+        return;
+    }
     if b.bar != Some(false) {
         head(b, all, ui, cx);
     }
     floats(b, ui, cx);
-    body(b, all, ui, cx);
+    if find::found(b).is_some() {
+        body(b, all, ui, cx);
+    } else {
+        capped(b, all, ui, cx);
+    }
     if let Some(s) = b.chrome.as_ref().and_then(|c| c.search.as_ref()) {
         ui.add_space(8.0);
         float(ui, cx, |ui, cx| super::form::search(s, ui, cx));
     }
 }
 
-fn body(b: &Screen, all: &[Block], ui: &mut Ui, cx: &mut Cx<'_>) {
+fn capped(b: &Screen, all: &[Block], ui: &mut Ui, cx: &mut Cx<'_>) {
     let cap = match b.width {
         Some(ScreenWidth::Narrow) => 40.0 * S4,
         Some(ScreenWidth::Medium) => 55.0 * S4,
@@ -51,6 +65,13 @@ fn body(b: &Screen, all: &[Block], ui: &mut Ui, cx: &mut Cx<'_>) {
     }
 }
 
+fn body(b: &Screen, all: &[Block], ui: &mut Ui, cx: &mut Cx<'_>) {
+    match find::found(b) {
+        Some((q, hits)) => find::results(q, hits, ui, cx),
+        None => columns(b, all, ui, cx),
+    }
+}
+
 fn rail(x: &Block) -> bool {
     match x {
         Block::Sidebar(_) => true,
@@ -61,7 +82,7 @@ fn rail(x: &Block) -> bool {
 
 fn head(b: &Screen, all: &[Block], ui: &mut Ui, cx: &mut Cx<'_>) {
     let acts = b.actions.as_deref().unwrap_or_default();
-    if all.is_empty() && (!acts.is_empty() || b.status.is_some()) {
+    if all.is_empty() && find::found(b).is_none() && (!acts.is_empty() || b.status.is_some()) {
         draw_bar(b, acts, ui, cx);
         return;
     }
