@@ -147,7 +147,7 @@ export function useCx(p: Props, screen: Built): { cx: Ctx; ask: ReactNode } {
       return (b ? start(b) : state)[k] ?? null;
     };
     return { screen: String(screen.id ?? ""), locale: screen.locale ?? {}, v, state, edits, put, held, forms: forms.current, busy, act, tap, report, kinds: p.kinds ?? {}, islands: p.islands ?? {}, file: p.onFile, seek: seeks(screen, state), store: p.store ?? kept };
-  }, [key, screen.id, p.kinds, p.islands, p.onFile, p.store]);
+  }, [key, screen.id, screen.locale?.lang, p.kinds, p.islands, p.onFile, p.store]);
   const ask = asking ? confirmBox(asking.c, (ok) => (asking.done(ok), setAsking(null))) : null;
   return { cx, ask };
 }

@@ -1,3 +1,4 @@
+export declare const word: (lang: string | null | undefined, key: string, vars?: Record<string, string | number>) => string;
 export declare const toneGlyph: Map<string, string>;
 export declare const figured: (s: string) => {
     glyph: string;

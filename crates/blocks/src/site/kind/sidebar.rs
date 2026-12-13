@@ -200,9 +200,9 @@ pub(super) fn draw(w: &mut W<'_>, b: &Value) {
     if let Some(brand) = b.get("brand").filter(|l| l.is_object()) {
         side_link(w, brand, "sdk sdb", false);
     }
-    w.open("button", "sdpin", &[("type", "button"), ("aria-label", "pin sidebar")]);
-    w.el("span", "", "pin");
-    w.el("span", "", "unpin");
+    w.open("button", "sdpin", &[("type", "button"), ("aria-label", w.locale.word("pinSide"))]);
+    w.el("span", "", w.locale.word("pin"));
+    w.el("span", "", w.locale.word("unpin"));
     w.close("button");
     w.close("div");
     w.open("div", "sdg", &[]);

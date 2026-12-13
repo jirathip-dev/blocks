@@ -1,5 +1,12 @@
+import { words } from "../gen/words.ts";
 import { now } from "./clock.ts";
 import { isBlk } from "./tree.ts";
+
+/// A Blocks word in `lang` (`"th"` for Thai, else English), filling `{name}` placeholders from `vars`.
+export const word = (lang: string | null | undefined, key: string, vars?: Record<string, string | number>): string => {
+  const s = words[key]?.[lang === "th" ? 1 : 0] ?? "";
+  return vars ? s.replace(/\{(\w+)\}/g, (_, k: string) => String(vars[k] ?? "")) : s;
+};
 
 /// The glyph a toast or badge in `ok`, `warn` or `bad` draws before its text.
 export const toneGlyph = new Map([

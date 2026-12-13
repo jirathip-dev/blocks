@@ -1,4 +1,5 @@
 import { asks, type MarkChange, type MarkGrab, type MarkReach, media as rules, named, type Spot, toolKind, toolLabel } from "../../core/kind/media.ts";
+import { word } from "../../core/text.ts";
 import type { Gesture, Mark, MarkKind, Media } from "../../gen/types.ts";
 import { gestured, held, zoomed } from "../../gesture.ts";
 import type { Ctx } from "../ctx.ts";
@@ -275,18 +276,19 @@ function bar(b: Media, c: Ctx, o: Bar): HTMLElement {
     const show = (d: MarkChange | null) => o.draft({ id: "", kind: k, at: [] }, d);
     if (draw) gestured(t, c, { block: b, gesture: draw, rules, grab: { draw: { ...o.pen(k), at: [0.5, 0.5] } }, item: "draw", reach: o.reach, show, picked: o.tool === k });
   }
+  const lang = c.locale?.lang;
   if (o.groups.length) {
     const s = el("select");
-    s.setAttribute("aria-label", "Into group");
+    s.setAttribute("aria-label", word(lang, "intoGroup"));
     s.append(...o.groups.map((g) => Object.assign(el("option"), { value: g, textContent: g, selected: g === o.into })));
     s.addEventListener("change", () => ((o.v["into"] = s.value), o.redraw()));
-    box.append(h("label", "mkgp", h("span", "m", "into"), s));
+    box.append(h("label", "mkgp", h("span", "m", word(lang, "into")), s));
   }
   const right = el("div", "mkr");
   box.append(right);
   if (!b.remove) return box;
   const d = Object.assign(el("button", "bad"), { type: "button" });
-  d.append(h("span", "", "delete"));
+  d.append(h("span", "", word(lang, "delete")));
   d.dataset["key"] = "rm";
   right.append(d);
   const id = o.sel && rules.word(b, { remove: o.sel.id }) ? o.sel.id : null;

@@ -134,7 +134,7 @@ macro_rules! fields {
             pub const TYPES: &[&str] = &[$($name),*];
 
             /// Every word a field draws itself: the row's, then each type's.
-            pub const WORDS: &[&[Word]] = &[ROW_WORDS, $(<$t>::WORDS),*];
+            pub const WORDS: &[&[Word]] = &[ROW_WORDS, super::locale::KIND_WORDS, $(<$t>::WORDS),*];
 
             /// Each known type's role in the drawn tree, in `TYPES`' order.
             pub const ROLES: &[&str] = &[$(<$t>::ROLE),*];

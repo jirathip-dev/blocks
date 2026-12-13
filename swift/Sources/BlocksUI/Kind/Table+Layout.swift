@@ -92,6 +92,7 @@ internal struct Pinned: ViewModifier {
 
 extension TableBar {
     internal var narrowed: Bool { !q.isEmpty || facets.values.contains { !$0.isEmpty } }
+    internal func w(_ key: String, _ values: [String: String] = [:]) -> String { fieldWord(key, values, thai: thai) }
 
     internal func facet(_ c: Column) -> some View {
         let on = facets[c.id] ?? []
@@ -101,14 +102,14 @@ extension TableBar {
                     facets[c.id] = want ? on.union([v]) : on.subtracting([v])
                 })
             }
-            if !on.isEmpty { Button("clear") { facets[c.id] = nil } }
+            if !on.isEmpty { Button(w("clear")) { facets[c.id] = nil } }
         }
         .fixedSize()
     }
 
     internal var columnsMenu: some View {
         let all = block.arranged(layout)
-        return Menu(layout.hidden.isEmpty ? "columns" : "columns · \(layout.hidden.count) hidden") {
+        return Menu(layout.hidden.isEmpty ? w("columns") : w("colsHidden", ["n": "\(layout.hidden.count)"])) {
             ForEach(Array(all.enumerated()).dropFirst(), id: \.element.id) { i, c in
                 Toggle(c.label, isOn: Binding { !layout.hidden.contains(c.id) } set: { on in
                     layout.hidden = layout.hidden.filter { $0 != c.id } + (on ? [] : [c.id])

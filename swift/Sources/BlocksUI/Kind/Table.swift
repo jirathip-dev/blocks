@@ -69,8 +69,8 @@ extension Blocks.Table {
         return out + by(run)
     }
 
-    internal func totalWord(_ shown: Int) -> String {
-        guard more != nil else { return "Total" }
+    internal func totalWord(_ shown: Int, thai: Bool = false) -> String {
+        guard more != nil else { return fieldWord("total", thai: thai) }
         let n = rows.filter { $0.group != true }.count
         return shown < n ? "Total of \(shown) shown" : "Total of \(n) loaded"
     }
@@ -104,6 +104,7 @@ internal struct TableBlock: View {
     @Environment(\.fixedNow) private var fixed
     @Environment(\.act) private var act
     @Environment(\.locale) private var locale
+    @Environment(\.thai) private var screenThai
     @Environment(\.behaved) private var behaved
     internal let block: Blocks.Table
     @State private var sort: TableOrder?
@@ -119,7 +120,7 @@ internal struct TableBlock: View {
         _stored = AppStorage(wrappedValue: "", "table:\(block.id ?? "table")")
     }
 
-    private var thai: Bool { locale.language.languageCode == .thai }
+    private var thai: Bool { screenThai || locale.language.languageCode == .thai }
     private var layout: Binding<ColumnLayout> {
         Binding { ColumnLayout.read(stored) ?? block.layout } set: { stored = $0.text }
     }
@@ -140,10 +141,10 @@ internal struct TableBlock: View {
         let rows = block.sorted(kept, by: sort, at: fixed.orNow)
         let items = rows.filter { $0.group != true }
         VStack(alignment: .leading, spacing: 0) {
-            TableBar(block: block, cols: cols, shown: items.count, sort: $sort, q: $q, facets: $facets, layout: layout, ticked: $ticked, ticks: ticks, send: send)
+            TableBar(block: block, cols: cols, shown: items.count, thai: thai, sort: $sort, q: $q, facets: $facets, layout: layout, ticked: $ticked, ticks: ticks, send: send)
             Rectangle().fill(look.palette.line).frame(height: 1)
             if items.isEmpty {
-                EmptyText(text: block.rows.isEmpty ? block.empty ?? "No rows yet." : sought.isEmpty ? "No rows match the filters." : "No rows match “\(sought)”.")
+                EmptyText(text: block.rows.isEmpty ? block.empty ?? "No rows yet." : sought.isEmpty ? "No rows match the filters." : fieldWord("nomatch", ["q": sought], thai: thai))
             } else {
                 let handles = block.reorder != nil && sort == nil && !narrowed
                 if block.phone == .grid {
@@ -178,6 +179,7 @@ internal struct TableBar: View {
     internal let block: Blocks.Table
     internal let cols: [Column]
     internal let shown: Int
+    internal let thai: Bool
     @Binding internal var sort: TableOrder?
     @Binding internal var q: String
     @Binding internal var facets: [String: Set<String>]
@@ -194,12 +196,12 @@ internal struct TableBar: View {
                 if block.hide?.contains(.count) != true { Text(count(n)).ui(12, .regular, look).foregroundStyle(look.palette.mute) }
                 if block.reorder != nil, sort != nil || narrowed {
                     Text("\(sort != nil ? "sorted" : "filtered"), so rows stay put").ui(Scale.meta, .regular, look).foregroundStyle(look.palette.mute)
-                    Button("as sent") { (sort, q, facets) = (nil, "", [:]) }
+                    Button(w("asSent")) { (sort, q, facets) = (nil, "", [:]) }
                 }
                 Spacer(minLength: 4)
                 if n > 0 { controls }
             } else {
-                Text("\(ticks.count) selected").ui(15, .bold, look)
+                Text(w("selected", ["n": "\(ticks.count)"])).ui(15, .bold, look)
                 if block.more != nil { Text("of \(n) loaded").foregroundStyle(look.palette.mute) }
                 ForEach(block.select?.actions ?? [], id: \.action) { a in
                     Button(a.label) { send(a.action, ["rows": .array(ticks.map(JSONValue.string))]) }
@@ -208,27 +210,27 @@ internal struct TableBar: View {
                 Spacer(minLength: 4)
             }
             exporter
-            if !ticks.isEmpty { Button("clear") { ticked = [] } }
+            if !ticks.isEmpty { Button(w("clear")) { ticked = [] } }
         }
         .buttonStyle(.plain).ui(13, .regular, look).padding(12)
     }
 
     private func count(_ n: Int) -> String {
-        guard block.more != nil else { return !narrowed ? "\(n) row\(n == 1 ? "" : "s")" : "\(shown) of \(n) rows" }
+        guard block.more != nil else { return !narrowed ? w(n == 1 ? "row1" : "rowsN", ["n": "\(n)"]) : w("rowsOf", ["n": "\(shown)", "m": "\(n)"]) }
         return !narrowed ? "\(n) loaded, more below\(sort != nil ? " · sorted among these" : "")" : "\(shown) of \(n) loaded"
     }
 
     @ViewBuilder private var controls: some View {
         if block.filter != false {
-            SwiftUI.TextField("filter", text: $q)
+            SwiftUI.TextField(w("filter"), text: $q)
                 #if !os(watchOS)
                     .textFieldStyle(.roundedBorder)
                 #endif
                 .frame(maxWidth: 240)
         }
         ForEach(block.columns.filter { $0.facet == true }, id: \.id) { c in facet(c) }
-        Menu("sort") {
-            Button("as sent") { sort = nil }
+        Menu(w("sort")) {
+            Button(w("asSent")) { sort = nil }
             ForEach(cols.filter { $0.sort != false }, id: \.id) { c in
                 Button("\(c.label) ↑") { sort = TableOrder(by: c.id, desc: false) }
                 Button("\(c.label) ↓") { sort = TableOrder(by: c.id, desc: true) }
@@ -247,9 +249,9 @@ internal struct TableBar: View {
             send("export", ["format": .string(f.rawValue), "columns": .array(cols.map { .string($0.id) }), "sort": sorted, "q": .string(q), "facets": .object(chosen), "rows": .array(ticks.map(JSONValue.string))])
         }
         if formats.count == 1, let f = formats.first {
-            Button("export \((names[f.rawValue] ?? f.rawValue).lowercased())") { go(f) }
+            Button("\(w("export")) \((names[f.rawValue] ?? f.rawValue).lowercased())") { go(f) }
         } else if !formats.isEmpty {
-            Menu("export") { ForEach(formats, id: \.rawValue) { f in Button(names[f.rawValue] ?? f.rawValue) { go(f) } } }.fixedSize()
+            Menu(w("export")) { ForEach(formats, id: \.rawValue) { f in Button(names[f.rawValue] ?? f.rawValue) { go(f) } } }.fixedSize()
         }
     }
 }
@@ -375,7 +377,7 @@ internal struct TableGrid: View {
                     if block.select != nil { Color.clear.gridCellUnsizedAxes([.horizontal, .vertical]) }
                     ForEach(Array(cols.enumerated()), id: \.element.id) { i, c in
                         let t = c.total(items)
-                        Text(i == 0 ? block.totalWord(items.count) : [t?.word, t?.value].compactMap { $0 }.filter { !$0.isEmpty }.joined(separator: " "))
+                        Text(i == 0 ? block.totalWord(items.count, thai: thai) : [t?.word, t?.value].compactMap { $0 }.filter { !$0.isEmpty }.joined(separator: " "))
                             .ui(14, .semibold, look).opacity(grid.waits(block, c, items) ? 0.5 : 1).modifier(Pinned(col: c, pinning: pinning, first: i == 0 && block.phone == .grid))
                     }
                 }
@@ -450,7 +452,7 @@ internal struct TableCards: View {
             }
             if let c = part(.value).first, let t = c.total(items) {
                 HStack {
-                    Text(block.totalWord(items.count)).ui(15, .semibold, look)
+                    Text(block.totalWord(items.count, thai: thai)).ui(15, .semibold, look)
                     Spacer()
                     Text(t.value).ui(Scale.title, .semibold, look).opacity(grid.waits(block, c, items) ? 0.5 : 1)
                 }

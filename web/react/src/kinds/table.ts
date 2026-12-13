@@ -1,5 +1,5 @@
 import { type ChangeEvent, type MouseEvent, type KeyboardEvent, type ReactNode, type RefObject, useContext, useLayoutEffect, useReducer, useRef } from "react";
-import type { Cell, Column, Tap, Table, TableRow, TableSort } from "../../../src/core/index.ts";
+import { type Cell, type Column, type Tap, type Table, type TableRow, type TableSort, word } from "../../../src/core/index.ts";
 import { along, atEnd, cellRole as role, chunks, drawn, type Facets, faceted, grid as rules, itemsOf, laid, type Layout, layoutOf, named, readLayout, roles, sorted, sparkPoints, tone, worked } from "../../../src/core/kind/table.ts";
 import { at, total, unit } from "../../../src/core/table.ts";
 import { type Driven, edited, gestured, type Held, held, ticked } from "../../../src/gesture.ts";
@@ -34,10 +34,11 @@ type St = {
   bad: Set<string>;
   fields: Map<string, number>;
 };
-type View = { b: Table; c: Driven; tap: (t: Tap) => void; unseek: () => void; keep: () => void; st: St; box: RefObject<HTMLDivElement | null>; wired: WeakSet<Element>; draw: () => void };
+type View = { b: Table; lang: string | null | undefined; c: Driven; tap: (t: Tap) => void; unseek: () => void; keep: () => void; st: St; box: RefObject<HTMLDivElement | null>; wired: WeakSet<Element>; draw: () => void };
 type Shown = { cols: Column[]; role: string[]; rows: TableRow[]; items: TableRow[]; pick: boolean; sel: number; all: boolean; handles: boolean; ed: boolean; tab: string };
 
 const FORMAT: Record<string, string> = { csv: "CSV", xlsx: "Excel" };
+const w = (v: View, k: string, vars?: Record<string, string | number>) => word(v.lang, k, vars);
 
 const send = (v: View, action: string, values: Record<string, unknown>) => void v.c.act({ action, block: v.b.id, values });
 const go = (v: View, f: () => void) => ({ onClick: () => (f(), v.draw()) });
@@ -93,34 +94,34 @@ const every = (v: View, d: Shown, cls = "") => tick(v, d.all, "Select all shown 
 const menu = (v: View, name: string, label: string) => btn(label, "", undefined, undefined, { "aria-expanded": String(v.st.menu === name), ...go(v, () => (v.st.menu = v.st.menu === name ? "" : name)) });
 
 function exporter(v: View, d: Shown, f: string) {
-  const label = v.b.export?.length === 1 ? `export ${(FORMAT[f] ?? f).toLowerCase()}` : (FORMAT[f] ?? f);
+  const label = v.b.export?.length === 1 ? `${w(v, "export")} ${(FORMAT[f] ?? f).toLowerCase()}` : (FORMAT[f] ?? f);
   const values = () => ({ format: f, columns: d.cols.map((x) => x.id), sort: v.st.sort, q: v.st.q, facets: Object.fromEntries([...v.st.facets].filter(([, s]) => s.size).map(([k, s]) => [k, [...s]])), rows: [...v.st.sel] });
   return btn(label, "", undefined, "export", { onClick: () => send(v, "export", values()) });
 }
 
 function sorter(v: View, d: Shown) {
-  const opts = [h("option", "", { value: "" }, "sort: as sent")];
-  for (const x of d.cols) if (x.sort !== false) for (const dir of ["asc", "desc"]) opts.push(h("option", "", { value: `${x.id}:${dir}` }, `sort: ${x.label.toLowerCase()} ${dir === "asc" ? "↑" : "↓"}`));
+  const opts = [h("option", "", { value: "" }, w(v, "sortSent"))];
+  for (const x of d.cols) if (x.sort !== false) for (const dir of ["asc", "desc"]) opts.push(h("option", "", { value: `${x.id}:${dir}` }, w(v, "sortBy", { col: x.label.toLowerCase(), dir: dir === "asc" ? "↑" : "↓" })));
   const change = (e: ChangeEvent<HTMLSelectElement>) => {
     const [by, dir] = e.target.value.split(":");
     v.st.sort = by && (dir === "asc" || dir === "desc") ? { by, dir } : null;
     v.draw();
   };
-  return h("select", "tbs", { "aria-label": "Sort", value: v.st.sort ? `${v.st.sort.by}:${v.st.sort.dir}` : "", onChange: change }, ...opts);
+  return h("select", "tbs", { "aria-label": w(v, "sortLabel"), value: v.st.sort ? `${v.st.sort.by}:${v.st.sort.dir}` : "", onChange: change }, ...opts);
 }
 
 function bar(v: View, d: Shown): ReactNode[] {
   const { b, st } = v,
     n = b.rows.filter((r) => !r.group).length;
-  const q = h("input", "tbq", { key: "q", type: "search", placeholder: "filter", value: st.q, "aria-label": `Filter ${b.title ?? "rows"}`, onChange: (e: ChangeEvent<HTMLInputElement>) => ((st.q = e.target.value), v.draw()) });
+  const q = h("input", "tbq", { key: "q", type: "search", placeholder: w(v, "filter"), value: st.q, "aria-label": `Filter ${b.title ?? "rows"}`, onChange: (e: ChangeEvent<HTMLInputElement>) => ((st.q = e.target.value), v.draw()) });
   const out: ReactNode[] = [];
   if (d.pick) out.push(every(v, d, "tbk"));
   if (d.sel) {
-    out.push(h("b", "tbt", null, `${d.sel} selected`));
+    out.push(h("b", "tbt", null, w(v, "selected", { n: d.sel })));
     for (const a of b.select?.actions ?? []) out.push(btn(a.label, a.bad ? "bad" : "", undefined, a.action, { onClick: () => send(v, a.action, { rows: [...st.sel] }) }));
     out.push(h("span", "tbn", null));
-  } else out.push(b.title ? h("b", "tbt", null, b.title) : null, b.hide?.includes("count") ? null : h("span", "tbn", null, narrowed(st) ? `${d.items.length} of ${n} rows` : `${n} row${n === 1 ? "" : "s"}`));
-  if (b.reorder && !d.sel && (st.sort || narrowed(st))) out.push(h("span", "tbn", null, `${st.sort ? "sorted" : "filtered"}, so rows stay put`), btn("as sent", "", undefined, undefined, go(v, () => ((st.sort = null), unfilter(v)))));
+  } else out.push(b.title ? h("b", "tbt", null, b.title) : null, b.hide?.includes("count") ? null : h("span", "tbn", null, narrowed(st) ? w(v, "rowsOf", { n: d.items.length, m: n }) : w(v, n === 1 ? "row1" : "rowsN", { n })));
+  if (b.reorder && !d.sel && (st.sort || narrowed(st))) out.push(h("span", "tbn", null, `${st.sort ? "sorted" : "filtered"}, so rows stay put`), btn(w(v, "asSent"), "", undefined, undefined, go(v, () => ((st.sort = null), unfilter(v)))));
   if (n && !d.sel) {
     if (b.filter !== false) out.push(q);
     for (const x of b.columns.filter((x) => x.facet)) {
@@ -128,20 +129,20 @@ function bar(v: View, d: Shown): ReactNode[] {
       out.push(menu(v, `facet:${x.id}`, k ? `${x.label.toLowerCase()} · ${k}` : x.label.toLowerCase()));
     }
     out.push(sorter(v, d));
-    if (b.columns.length > 2 && !b.hide?.includes("columns")) out.push(menu(v, "columns", st.hidden.size ? `columns · ${st.hidden.size} hidden` : "columns"));
+    if (b.columns.length > 2 && !b.hide?.includes("columns")) out.push(menu(v, "columns", st.hidden.size ? w(v, "colsHidden", { n: st.hidden.size }) : w(v, "columns")));
   }
   const formats = n ? (b.export ?? []) : [];
   if (formats.length === 1 && formats[0]) out.push(exporter(v, d, formats[0]));
-  else if (formats.length) out.push(menu(v, "export", "export"));
-  if (d.sel) out.push(btn("clear", "", undefined, undefined, go(v, () => st.sel.clear())));
+  else if (formats.length) out.push(menu(v, "export", w(v, "export")));
+  if (d.sel) out.push(btn(w(v, "clear"), "", undefined, undefined, go(v, () => st.sel.clear())));
   const menus: ReactNode[] = [];
   const tk = (on: boolean, label: string, set: (on: boolean) => void, off = false) => tick(v, on, label, set, false, "", off);
   const press = (t: string, label: string, f: () => void, off: boolean) => btn(t, "", undefined, undefined, { "aria-label": label, ...go(v, f) }, off);
   if (st.menu === "columns" && !d.sel && n && !b.hide?.includes("columns")) menus.push(columnsPanel(b, layout(st), tk, press, (l) => ((st.hidden = new Set(l.hidden)), (st.order = l.order), v.keep())));
   const f = b.columns.find((x) => x.facet && st.menu === `facet:${x.id}`);
   const on = f && (st.facets.get(f.id) ?? st.facets.set(f.id, new Set()).get(f.id));
-  if (f && on && !d.sel && n) menus.push(facetPanel(b, f, on, tk, on.size ? btn("clear", "", undefined, undefined, go(v, () => on.clear())) : null));
-  const note = d.sel ? `${d.sel} selected rows` : `${d.items.length} rows, as sorted and shown`;
+  if (f && on && !d.sel && n) menus.push(facetPanel(b, f, on, tk, on.size ? btn(w(v, "clear"), "", undefined, undefined, go(v, () => on.clear())) : null));
+  const note = d.sel ? w(v, "exportSel", { n: d.sel }) : w(v, "exportAll", { n: d.items.length });
   if (st.menu === "export" && formats.length > 1) menus.push(h("div", "tbm", null, ...formats.map((f) => exporter(v, d, f)), h("p", "note", null, note)));
   return [h("div", "tbh", null, ...out), ...menus];
 }
@@ -306,8 +307,8 @@ function body(v: View, d: Shown): ReactNode {
   const seen = drawn(d.rows);
   const rows = d.rows.flatMap((r, i) => (!seen.includes(r) ? [] : r.group ? [group(v, d, i)] : [item(v, d, r)]));
   if (!d.items.length) {
-    const clear = b.rows.length ? btn("clear", "", undefined, undefined, go(v, () => (unfilter(v), v.unseek()))) : null;
-    const p = h("p", "empty", null, b.rows.length ? (st.q ? `No rows match “${st.q}”. ` : "No rows match the filters. ") : (b.empty ?? "No rows yet."), clear);
+    const clear = b.rows.length ? btn(w(v, "clear"), "", undefined, undefined, go(v, () => (unfilter(v), v.unseek()))) : null;
+    const p = h("p", "empty", null, b.rows.length ? (st.q ? `${w(v, "nomatch", { q: st.q })} ` : "No rows match the filters. ") : (b.empty ?? "No rows yet."), clear);
     rows.push(h("tr", "", { key: "~" }, h("td", "", { colSpan: d.cols.length + (d.pick ? 1 : 0) + (d.handles ? 1 : 0) }, p)));
   }
   return h("tbody", "", d.ed ? keys(v) : null, ...rows);
@@ -322,7 +323,7 @@ function foot(v: View, d: Shown): ReactNode {
     const part = d.role[i] === "title" ? "meta" : (d.role[i] ?? "meta");
     return cell("td", x, part, t ? [...(t[0] ? [h("span", "agg", null, t[0]), " "] : []), t[1]] : [], !t, { className: t && wait && role(v.b, x) === "app" ? "wait" : undefined });
   });
-  return h("tfoot", "", null, h("tr", "", null, d.handles ? h("td", "tbg", null) : null, d.pick ? h("td", "tbc", null) : null, h("th", "p-title", { scope: "row" }, "Total"), ...tds));
+  return h("tfoot", "", null, h("tr", "", null, d.handles ? h("td", "tbg", null) : null, d.pick ? h("td", "tbc", null) : null, h("th", "p-title", { scope: "row" }, w(v, "total")), ...tds));
 }
 
 function live(v: View, r: TableRow): TableRow {
@@ -475,7 +476,7 @@ export function table({ b, hooks }: V<Table>) {
   const save = () => k && cx.store.put(k, JSON.stringify(layout(st)));
   const sought = cx.seek[b.id ?? ""];
   if (sought) st.q = sought.q;
-  const v: View = { b, c: { act: (a) => live.current.act(a), held: keep.current }, tap: (t) => live.current.tap(t), unseek: () => sought && cx.put(sought.name, ""), keep: () => void save(), st, box, wired: wired.current, draw };
+  const v: View = { b, lang: cx.locale.lang, c: { act: (a) => live.current.act(a), held: keep.current }, tap: (t) => live.current.tap(t), unseek: () => sought && cx.put(sought.name, ""), keep: () => void save(), st, box, wired: wired.current, draw };
   useLayoutEffect(() => {
     const t = box.current?.querySelector("table");
     if (!t || !b.columns.some((x) => x.pin)) return;

@@ -37,6 +37,7 @@ internal struct Entry {
 
 internal struct SidebarBlock: View {
     @Environment(\.look) private var look
+    @Environment(\.thai) private var thai
     @Environment(\.folds) private var folds
     @Environment(\.open) private var open
     @Environment(\.openURL) private var openURL
@@ -119,10 +120,10 @@ internal struct SidebarBlock: View {
                 if shows, let brand = block.brand { row(Entry(brand), labels: labels).bold() }
                 if pin {
                     Button { stored = pinned ? "0" : "1" } label: {
-                        Text(pinned ? "unpin" : "pin").ui(Token.meta, .regular, look).foregroundStyle(look.palette.lead)
+                        Text(fieldWord(pinned ? "unpin" : "pin", thai: thai)).ui(Token.meta, .regular, look).foregroundStyle(look.palette.lead)
                     }
                     .buttonStyle(.plain).frame(minWidth: 44, minHeight: 44).padding(.horizontal, Token.s2)
-                    .accessibilityLabel(pinned ? "unpin sidebar" : "pin sidebar")
+                    .accessibilityLabel(fieldWord(pinned ? "unpinSide" : "pinSide", thai: thai))
                     .accessibilityAddTraits(pinned ? .isSelected : [])
                 }
             }

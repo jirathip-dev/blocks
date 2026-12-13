@@ -1,4 +1,5 @@
 import { arranged, banded, facets, type Layout, layoutOf, moved, readLayout } from "../core/kind/table.ts";
+import { word } from "../core/text.ts";
 import type { Ctx } from "./ctx.ts";
 import type { Column, Table } from "../gen/types.ts";
 import { el, h } from "./dom.ts";
@@ -50,12 +51,12 @@ export function columnsPanel(b: Table, l: Layout, set: (l: Layout) => void): HTM
 }
 
 /// A facet column's panel: a tick per value changing `on`, and clear once one is ticked; `done` redraws.
-export function facetPanel(b: Table, x: Column, on: Set<string>, done: () => void): HTMLElement {
+export function facetPanel(b: Table, x: Column, on: Set<string>, done: () => void, lang?: string | null): HTMLElement {
   const m = el("div", "tbm");
   m.setAttribute("role", "group");
   m.setAttribute("aria-label", `Filter ${x.label}`);
   for (const value of facets(b, x)) m.append(h("label", "", tick(on.has(value), `${x.label} ${value}`, (want) => (want ? on.add(value) : on.delete(value), done())), value));
-  if (on.size) m.append(Object.assign(h("button", "", h("span", "", "clear")), { type: "button", onclick: () => (on.clear(), done()) }));
+  if (on.size) m.append(Object.assign(h("button", "", h("span", "", word(lang, "clear"))), { type: "button", onclick: () => (on.clear(), done()) }));
   return m;
 }
 

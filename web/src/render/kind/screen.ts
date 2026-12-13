@@ -214,15 +214,16 @@ function drawn(b: Screen, s: HTMLElement, c: Ctx): HTMLElement | null {
 }
 
 export function screen(b: Screen, c: Ctx): HTMLElement {
+  const cx = b.locale ? { ...c, locale: b.locale } : c;
   const s = el("div", "scr");
   s.dataset["id"] = String(b.id);
   if (b.narrow) s.classList.add("narrow");
   if (b.width && widths.has(b.width)) s.dataset["width"] = b.width;
   const float = b.header?.look === "floating";
   if (float) s.classList.add("float");
-  const seek = b.search ? finder(b.search, c) : null;
+  const seek = b.search ? finder(b.search, cx) : null;
   if (seek) s.append(seek.box);
-  const m = drawn(b, s, c);
+  const m = drawn(b, s, cx);
   if (seek && m) m.prepend(seek.box);
   if (float) settles(s, m);
   if (seek) pulls(s, m, seek);

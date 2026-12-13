@@ -547,7 +547,7 @@ function useCx(p, screen2) {
       return (b ? start(b) : state3)[k] ?? null;
     };
     return { screen: String(screen2.id ?? ""), locale: screen2.locale ?? {}, v, state: state3, edits, put, held: held5, forms: forms.current, busy: busy2, act: act3, tap, report, kinds: p.kinds ?? {}, islands: p.islands ?? {}, file: p.onFile, seek: seeks(screen2, state3), store: p.store ?? kept };
-  }, [key4, screen2.id, p.kinds, p.islands, p.onFile, p.store]);
+  }, [key4, screen2.id, screen2.locale?.lang, p.kinds, p.islands, p.onFile, p.store]);
   const ask = asking ? confirmBox(asking.c, (ok) => (asking.done(ok), setAsking(null))) : null;
   return { cx, ask };
 }
@@ -913,6 +913,130 @@ var barSeries = (s) => s == null ? [] : (Array.isArray(s) ? s : [s]).flatMap((c)
 var initial = (name) => [...name.trim()][0] ?? "";
 var hue = (name, color) => barSeries(color)[0] ?? [...name].reduce((a, ch) => (a + (ch.codePointAt(0) ?? 0) % 12) % 12, 0);
 
+// src/gen/words.ts
+var words2 = {
+  was: ["was", "\u0E40\u0E14\u0E34\u0E21"],
+  changed: ["changed", "\u0E40\u0E1B\u0E25\u0E35\u0E48\u0E22\u0E19\u0E41\u0E25\u0E49\u0E27"],
+  default: ["default", "\u0E04\u0E48\u0E32\u0E40\u0E23\u0E34\u0E48\u0E21\u0E15\u0E49\u0E19"],
+  and: [" and ", " \u0E41\u0E25\u0E30 "],
+  more: [" and {n} more", " \u0E41\u0E25\u0E30\u0E2D\u0E35\u0E01 {n} \u0E04\u0E19"],
+  unread: ["{n} unread", "\u0E22\u0E31\u0E07\u0E44\u0E21\u0E48\u0E2D\u0E48\u0E32\u0E19 {n}"],
+  dot: ["Unread", "\u0E22\u0E31\u0E07\u0E44\u0E21\u0E48\u0E2D\u0E48\u0E32\u0E19"],
+  copy: ["Copy", "\u0E04\u0E31\u0E14\u0E25\u0E2D\u0E01"],
+  copied: ["Copied", "\u0E04\u0E31\u0E14\u0E25\u0E2D\u0E01\u0E41\u0E25\u0E49\u0E27"],
+  reveal: ["Show", "\u0E41\u0E2A\u0E14\u0E07"],
+  conceal: ["Hide", "\u0E0B\u0E48\u0E2D\u0E19"],
+  pin: ["pin", "\u0E1B\u0E31\u0E01\u0E2B\u0E21\u0E38\u0E14"],
+  unpin: ["unpin", "\u0E40\u0E25\u0E34\u0E01\u0E1B\u0E31\u0E01\u0E2B\u0E21\u0E38\u0E14"],
+  pinSide: ["pin sidebar", "\u0E1B\u0E31\u0E01\u0E2B\u0E21\u0E38\u0E14\u0E41\u0E16\u0E1A\u0E02\u0E49\u0E32\u0E07"],
+  unpinSide: ["unpin sidebar", "\u0E40\u0E25\u0E34\u0E01\u0E1B\u0E31\u0E01\u0E2B\u0E21\u0E38\u0E14\u0E41\u0E16\u0E1A\u0E02\u0E49\u0E32\u0E07"],
+  into: ["into", "\u0E25\u0E07\u0E01\u0E25\u0E38\u0E48\u0E21"],
+  intoGroup: ["Into group", "\u0E25\u0E07\u0E01\u0E25\u0E38\u0E48\u0E21"],
+  columns: ["columns", "\u0E04\u0E2D\u0E25\u0E31\u0E21\u0E19\u0E4C"],
+  colsHidden: ["columns \xB7 {n} hidden", "\u0E04\u0E2D\u0E25\u0E31\u0E21\u0E19\u0E4C \xB7 \u0E0B\u0E48\u0E2D\u0E19 {n}"],
+  row1: ["{n} row", "{n} \u0E41\u0E16\u0E27"],
+  rowsN: ["{n} rows", "{n} \u0E41\u0E16\u0E27"],
+  rowsOf: ["{n} of {m} rows", "{n} \u0E08\u0E32\u0E01 {m} \u0E41\u0E16\u0E27"],
+  sort: ["sort", "\u0E40\u0E23\u0E35\u0E22\u0E07"],
+  sortLabel: ["Sort", "\u0E40\u0E23\u0E35\u0E22\u0E07"],
+  asSent: ["as sent", "\u0E15\u0E32\u0E21\u0E40\u0E14\u0E34\u0E21"],
+  sortSent: ["sort: as sent", "\u0E40\u0E23\u0E35\u0E22\u0E07: \u0E15\u0E32\u0E21\u0E40\u0E14\u0E34\u0E21"],
+  sortBy: ["sort: {col} {dir}", "\u0E40\u0E23\u0E35\u0E22\u0E07: {col} {dir}"],
+  selected: ["{n} selected", "\u0E40\u0E25\u0E37\u0E2D\u0E01\u0E41\u0E25\u0E49\u0E27 {n}"],
+  export: ["export", "\u0E2A\u0E48\u0E07\u0E2D\u0E2D\u0E01"],
+  exportSel: ["{n} selected rows", "\u0E41\u0E16\u0E27\u0E17\u0E35\u0E48\u0E40\u0E25\u0E37\u0E2D\u0E01 {n} \u0E41\u0E16\u0E27"],
+  exportAll: ["{n} rows, as sorted and shown", "{n} \u0E41\u0E16\u0E27 \u0E15\u0E32\u0E21\u0E17\u0E35\u0E48\u0E40\u0E23\u0E35\u0E22\u0E07\u0E41\u0E25\u0E30\u0E41\u0E2A\u0E14\u0E07"],
+  filter: ["filter", "\u0E01\u0E23\u0E2D\u0E07"],
+  total: ["Total", "\u0E23\u0E27\u0E21"],
+  pickFind: ["Type to search", "\u0E1E\u0E34\u0E21\u0E1E\u0E4C\u0E40\u0E1E\u0E37\u0E48\u0E2D\u0E04\u0E49\u0E19\u0E2B\u0E32"],
+  pickAdd: ["Add \u201C{q}\u201D", "\u0E40\u0E1E\u0E34\u0E48\u0E21 \u201C{q}\u201D"],
+  pickDrop: ["Remove {x}", "\u0E40\u0E2D\u0E32 {x} \u0E2D\u0E2D\u0E01"],
+  set: ["set \u2713 \xB7 type to replace", "\u0E15\u0E31\u0E49\u0E07\u0E44\u0E27\u0E49\u0E41\u0E25\u0E49\u0E27 \u2713 \xB7 \u0E1E\u0E34\u0E21\u0E1E\u0E4C\u0E40\u0E1E\u0E37\u0E48\u0E2D\u0E41\u0E17\u0E19\u0E17\u0E35\u0E48"],
+  unset: ["not set", "\u0E22\u0E31\u0E07\u0E44\u0E21\u0E48\u0E44\u0E14\u0E49\u0E15\u0E31\u0E49\u0E07"],
+  clear: ["clear", "\u0E25\u0E49\u0E32\u0E07"],
+  hits: ["{n} of {m}", "{n} \u0E08\u0E32\u0E01 {m}"],
+  none: ["no match", "\u0E44\u0E21\u0E48\u0E1E\u0E1A"],
+  busy: ["searching", "\u0E01\u0E33\u0E25\u0E31\u0E07\u0E04\u0E49\u0E19\u0E2B\u0E32"],
+  nomatch: ["No rows match \u201C{q}\u201D.", "\u0E44\u0E21\u0E48\u0E21\u0E35\u0E41\u0E16\u0E27\u0E17\u0E35\u0E48\u0E15\u0E23\u0E07\u0E01\u0E31\u0E1A \u201C{q}\u201D"],
+  file1: ["choose file", "\u0E40\u0E25\u0E37\u0E2D\u0E01\u0E44\u0E1F\u0E25\u0E4C"],
+  fileN: ["add files", "\u0E40\u0E1E\u0E34\u0E48\u0E21\u0E44\u0E1F\u0E25\u0E4C"],
+  photo1: ["choose photo", "\u0E40\u0E25\u0E37\u0E2D\u0E01\u0E23\u0E39\u0E1B"],
+  photoN: ["add photos", "\u0E40\u0E1E\u0E34\u0E48\u0E21\u0E23\u0E39\u0E1B"],
+  camera: ["take photo", "\u0E16\u0E48\u0E32\u0E22\u0E23\u0E39\u0E1B"],
+  replace: ["replace", "\u0E40\u0E1B\u0E25\u0E35\u0E48\u0E22\u0E19"],
+  remove: ["remove", "\u0E25\u0E1A"],
+  retry: ["retry", "\u0E25\u0E2D\u0E07\u0E2D\u0E35\u0E01\u0E04\u0E23\u0E31\u0E49\u0E07"],
+  dismiss: ["dismiss", "\u0E1B\u0E34\u0E14"],
+  image: ["images", "\u0E23\u0E39\u0E1B\u0E20\u0E32\u0E1E"],
+  pdf: ["PDF", "PDF"],
+  sheet: ["sheets", "\u0E44\u0E1F\u0E25\u0E4C\u0E15\u0E32\u0E23\u0E32\u0E07"],
+  or: [" or ", " \u0E2B\u0E23\u0E37\u0E2D "],
+  upTo: ["up to {mb} MB", "\u0E44\u0E21\u0E48\u0E40\u0E01\u0E34\u0E19 {mb} MB"],
+  each: ["up to {mb} MB each", "\u0E44\u0E21\u0E48\u0E40\u0E01\u0E34\u0E19 {mb} MB \u0E15\u0E48\u0E2D\u0E44\u0E1F\u0E25\u0E4C"],
+  uploading: ["uploading {p} %", "\u0E01\u0E33\u0E25\u0E31\u0E07\u0E2D\u0E31\u0E1B\u0E42\u0E2B\u0E25\u0E14 {p} %"],
+  failed: ["upload failed", "\u0E2D\u0E31\u0E1B\u0E42\u0E2B\u0E25\u0E14\u0E44\u0E21\u0E48\u0E2A\u0E33\u0E40\u0E23\u0E47\u0E08"],
+  onlyType: ["refused: only {types}", "\u0E44\u0E21\u0E48\u0E23\u0E31\u0E1A: \u0E23\u0E31\u0E1A\u0E40\u0E09\u0E1E\u0E32\u0E30{types}"],
+  tooBig: ["refused: {size} is over {mb} MB", "\u0E44\u0E21\u0E48\u0E23\u0E31\u0E1A: {size} \u0E40\u0E01\u0E34\u0E19 {mb} MB"],
+  off: ["uploads are off here", "\u0E2D\u0E31\u0E1B\u0E42\u0E2B\u0E25\u0E14\u0E44\u0E21\u0E48\u0E44\u0E14\u0E49\u0E17\u0E35\u0E48\u0E19\u0E35\u0E48"],
+  wait1: ["waiting for {n} upload", "\u0E23\u0E2D\u0E2D\u0E31\u0E1B\u0E42\u0E2B\u0E25\u0E14 {n} \u0E44\u0E1F\u0E25\u0E4C"],
+  waitN: ["waiting for {n} uploads", "\u0E23\u0E2D\u0E2D\u0E31\u0E1B\u0E42\u0E2B\u0E25\u0E14 {n} \u0E44\u0E1F\u0E25\u0E4C"],
+  stuck: ["an upload failed: retry or remove it", "\u0E2D\u0E31\u0E1B\u0E42\u0E2B\u0E25\u0E14\u0E44\u0E21\u0E48\u0E2A\u0E33\u0E40\u0E23\u0E47\u0E08: \u0E25\u0E2D\u0E07\u0E2D\u0E35\u0E01\u0E04\u0E23\u0E31\u0E49\u0E07\u0E2B\u0E23\u0E37\u0E2D\u0E25\u0E1A"],
+  files: ["{label}, {n} files", "{label}, {n} \u0E44\u0E1F\u0E25\u0E4C"],
+  scan: ["scan pages", "\u0E2A\u0E41\u0E01\u0E19\u0E40\u0E2D\u0E01\u0E2A\u0E32\u0E23"],
+  rescan: ["scan again", "\u0E2A\u0E41\u0E01\u0E19\u0E43\u0E2B\u0E21\u0E48"],
+  scanHint: ["makes one A4 PDF \xB7 up to {max} pages", "\u0E44\u0E14\u0E49 PDF \u0E02\u0E19\u0E32\u0E14 A4 \u0E2B\u0E19\u0E36\u0E48\u0E07\u0E44\u0E1F\u0E25\u0E4C \xB7 \u0E44\u0E21\u0E48\u0E40\u0E01\u0E34\u0E19 {max} \u0E2B\u0E19\u0E49\u0E32"],
+  editPages: ["edit pages", "\u0E41\u0E01\u0E49\u0E2B\u0E19\u0E49\u0E32"],
+  scanned1: ["1 page \xB7 A4 \xB7 {kb} KB", "1 \u0E2B\u0E19\u0E49\u0E32 \xB7 A4 \xB7 {kb} KB"],
+  scannedN: ["{n} pages \xB7 A4 \xB7 {kb} KB", "{n} \u0E2B\u0E19\u0E49\u0E32 \xB7 A4 \xB7 {kb} KB"],
+  scanOff: ["scanning is off here", "\u0E2A\u0E41\u0E01\u0E19\u0E44\u0E21\u0E48\u0E44\u0E14\u0E49\u0E17\u0E35\u0E48\u0E19\u0E35\u0E48"],
+  cancel: ["cancel", "\u0E22\u0E01\u0E40\u0E25\u0E34\u0E01"],
+  pickImages: ["pick images", "\u0E40\u0E25\u0E37\u0E2D\u0E01\u0E23\u0E39\u0E1B"],
+  pageN: ["page {n}", "\u0E2B\u0E19\u0E49\u0E32 {n}"],
+  pageOf: ["page {n} of {of}", "\u0E2B\u0E19\u0E49\u0E32 {n} \u0E08\u0E32\u0E01 {of}"],
+  seek: ["looking for the page's edges", "\u0E01\u0E33\u0E25\u0E31\u0E07\u0E2B\u0E32\u0E02\u0E2D\u0E1A\u0E01\u0E23\u0E30\u0E14\u0E32\u0E29"],
+  found: ["page found: hold still and take it", "\u0E1E\u0E1A\u0E2B\u0E19\u0E49\u0E32\u0E01\u0E23\u0E30\u0E14\u0E32\u0E29: \u0E16\u0E37\u0E2D\u0E19\u0E34\u0E48\u0E07\u0E46 \u0E41\u0E25\u0E49\u0E27\u0E16\u0E48\u0E32\u0E22"],
+  noEdge: ["no page edge found: fill the frame with the page, or take it and set the corners by hand", "\u0E44\u0E21\u0E48\u0E1E\u0E1A\u0E02\u0E2D\u0E1A\u0E01\u0E23\u0E30\u0E14\u0E32\u0E29: \u0E43\u0E2B\u0E49\u0E01\u0E23\u0E30\u0E14\u0E32\u0E29\u0E40\u0E15\u0E47\u0E21\u0E01\u0E23\u0E2D\u0E1A \u0E2B\u0E23\u0E37\u0E2D\u0E16\u0E48\u0E32\u0E22\u0E41\u0E25\u0E49\u0E27\u0E15\u0E31\u0E49\u0E07\u0E21\u0E38\u0E21\u0E40\u0E2D\u0E07"],
+  take: ["take page {n}", "\u0E16\u0E48\u0E32\u0E22\u0E2B\u0E19\u0E49\u0E32 {n}"],
+  done1: ["done \xB7 1 page", "\u0E40\u0E2A\u0E23\u0E47\u0E08 \xB7 1 \u0E2B\u0E19\u0E49\u0E32"],
+  doneN: ["done \xB7 {n} pages", "\u0E40\u0E2A\u0E23\u0E47\u0E08 \xB7 {n} \u0E2B\u0E19\u0E49\u0E32"],
+  retake: ["retake", "\u0E16\u0E48\u0E32\u0E22\u0E43\u0E2B\u0E21\u0E48"],
+  usePage: ["use page", "\u0E43\u0E0A\u0E49\u0E2B\u0E19\u0E49\u0E32\u0E19\u0E35\u0E49"],
+  reset: ["reset corners", "\u0E04\u0E37\u0E19\u0E21\u0E38\u0E21\u0E40\u0E14\u0E34\u0E21"],
+  drag: ["drag a corner onto the page's edge, or press space on it and move it with the arrow keys", "\u0E25\u0E32\u0E01\u0E21\u0E38\u0E21\u0E44\u0E1B\u0E17\u0E35\u0E48\u0E02\u0E2D\u0E1A\u0E01\u0E23\u0E30\u0E14\u0E32\u0E29"],
+  tl: ["top-left corner", "\u0E21\u0E38\u0E21\u0E1A\u0E19\u0E0B\u0E49\u0E32\u0E22"],
+  tr: ["top-right corner", "\u0E21\u0E38\u0E21\u0E1A\u0E19\u0E02\u0E27\u0E32"],
+  br: ["bottom-right corner", "\u0E21\u0E38\u0E21\u0E25\u0E48\u0E32\u0E07\u0E02\u0E27\u0E32"],
+  bl: ["bottom-left corner", "\u0E21\u0E38\u0E21\u0E25\u0E48\u0E32\u0E07\u0E0B\u0E49\u0E32\u0E22"],
+  corners: ["corners", "\u0E21\u0E38\u0E21"],
+  rotate: ["rotate", "\u0E2B\u0E21\u0E38\u0E19"],
+  delete: ["delete", "\u0E25\u0E1A"],
+  earlier: ["move earlier", "\u0E40\u0E25\u0E37\u0E48\u0E2D\u0E19\u0E02\u0E36\u0E49\u0E19"],
+  later: ["move later", "\u0E40\u0E25\u0E37\u0E48\u0E2D\u0E19\u0E25\u0E07"],
+  addPage: ["add page", "\u0E40\u0E1E\u0E34\u0E48\u0E21\u0E2B\u0E19\u0E49\u0E32"],
+  making: ["making the PDF \xB7 page {n} of {of}", "\u0E01\u0E33\u0E25\u0E31\u0E07\u0E17\u0E33 PDF \xB7 \u0E2B\u0E19\u0E49\u0E32 {n} \u0E08\u0E32\u0E01 {of}"],
+  noCam: ["no camera here", "\u0E44\u0E21\u0E48\u0E21\u0E35\u0E01\u0E25\u0E49\u0E2D\u0E07"],
+  noCamWhy: ["pick photos of the pages instead: each one gets its corners found the same way", "\u0E40\u0E25\u0E37\u0E2D\u0E01\u0E23\u0E39\u0E1B\u0E02\u0E2D\u0E07\u0E41\u0E15\u0E48\u0E25\u0E30\u0E2B\u0E19\u0E49\u0E32\u0E41\u0E17\u0E19"],
+  limit: ["{n} of {n} pages: the most one scan takes", "{n} \u0E08\u0E32\u0E01 {n} \u0E2B\u0E19\u0E49\u0E32: \u0E2A\u0E41\u0E01\u0E19\u0E44\u0E14\u0E49\u0E21\u0E32\u0E01\u0E17\u0E35\u0E48\u0E2A\u0E38\u0E14\u0E40\u0E17\u0E48\u0E32\u0E19\u0E35\u0E49"],
+  review: ["review", "\u0E15\u0E23\u0E27\u0E08"],
+  strip: ["pages, in order", "\u0E2B\u0E19\u0E49\u0E32\u0E15\u0E32\u0E21\u0E25\u0E33\u0E14\u0E31\u0E1A"],
+  denied: ["the camera is blocked for this site", "\u0E01\u0E25\u0E49\u0E2D\u0E07\u0E16\u0E39\u0E01\u0E1B\u0E34\u0E14\u0E2A\u0E33\u0E2B\u0E23\u0E31\u0E1A\u0E40\u0E27\u0E47\u0E1A\u0E19\u0E35\u0E49"],
+  deniedWhy: ["allow it in the browser's settings, or pick photos of the pages", "\u0E40\u0E1B\u0E34\u0E14\u0E44\u0E14\u0E49\u0E43\u0E19\u0E01\u0E32\u0E23\u0E15\u0E31\u0E49\u0E07\u0E04\u0E48\u0E32\u0E40\u0E1A\u0E23\u0E32\u0E27\u0E4C\u0E40\u0E0B\u0E2D\u0E23\u0E4C \u0E2B\u0E23\u0E37\u0E2D\u0E40\u0E25\u0E37\u0E2D\u0E01\u0E23\u0E39\u0E1B\u0E02\u0E2D\u0E07\u0E41\u0E15\u0E48\u0E25\u0E30\u0E2B\u0E19\u0E49\u0E32"],
+  day: ["Pick a day", "\u0E40\u0E25\u0E37\u0E2D\u0E01\u0E27\u0E31\u0E19"],
+  to: ["to", "\u0E16\u0E36\u0E07"],
+  signHere: ["sign here", "\u0E40\u0E0B\u0E47\u0E19\u0E0A\u0E37\u0E48\u0E2D\u0E17\u0E35\u0E48\u0E19\u0E35\u0E48"],
+  signPad: ["signature pad", "\u0E0A\u0E48\u0E2D\u0E07\u0E40\u0E0B\u0E47\u0E19\u0E0A\u0E37\u0E48\u0E2D"],
+  signEmpty: ["empty", "\u0E27\u0E48\u0E32\u0E07"],
+  signed: ["signed", "\u0E40\u0E0B\u0E47\u0E19\u0E41\u0E25\u0E49\u0E27"],
+  signClear: ["clear", "\u0E25\u0E49\u0E32\u0E07"],
+  signDone: ["done", "\u0E40\u0E2A\u0E23\u0E47\u0E08"],
+  signChange: ["change", "\u0E40\u0E0B\u0E47\u0E19\u0E43\u0E2B\u0E21\u0E48"],
+  sideways: ["turn your phone sideways for more room", "\u0E2B\u0E21\u0E38\u0E19\u0E42\u0E17\u0E23\u0E28\u0E31\u0E1E\u0E17\u0E4C\u0E40\u0E1B\u0E47\u0E19\u0E41\u0E19\u0E27\u0E19\u0E2D\u0E19\u0E40\u0E1E\u0E37\u0E48\u0E2D\u0E43\u0E2B\u0E49\u0E21\u0E35\u0E17\u0E35\u0E48\u0E21\u0E32\u0E01\u0E02\u0E36\u0E49\u0E19"],
+  signOff: ["signing is off here", "\u0E40\u0E0B\u0E47\u0E19\u0E0A\u0E37\u0E48\u0E2D\u0E44\u0E21\u0E48\u0E44\u0E14\u0E49\u0E17\u0E35\u0E48\u0E19\u0E35\u0E48"],
+  signType: ["type your name instead", "\u0E1E\u0E34\u0E21\u0E1E\u0E4C\u0E0A\u0E37\u0E48\u0E2D\u0E41\u0E17\u0E19"],
+  signDraw: ["draw instead", "\u0E27\u0E32\u0E14\u0E41\u0E17\u0E19"],
+  signName: ["your name", "\u0E0A\u0E37\u0E48\u0E2D\u0E02\u0E2D\u0E07\u0E04\u0E38\u0E13"]
+};
+
 // src/core/clock.ts
 var now = () => Date.now();
 var secs = (since) => Math.max(0, Math.floor((now() - Date.parse(since)) / 1e3));
@@ -1027,6 +1151,10 @@ function evaluate2(e, s) {
 var isBlk = (v) => typeof v === "object" && v !== null;
 
 // src/core/text.ts
+var word = (lang, key4, vars2) => {
+  const s = words2[key4]?.[lang === "th" ? 1 : 0] ?? "";
+  return vars2 ? s.replace(/\{(\w+)\}/g, (_, k) => String(vars2[k] ?? "")) : s;
+};
 function value2(v) {
   if (isBlk(v) && "until" in v) return String(v["label"] ?? "").replace("{rel}", `${Math.max(0, Math.round((Date.parse(String(v["until"])) - now()) / 6e4))}m`);
   if (isBlk(v) && "since" in v) {
@@ -1036,108 +1164,6 @@ function value2(v) {
   }
   return String(v ?? "");
 }
-
-// src/gen/words.ts
-var words2 = {
-  was: ["was", "\u0E40\u0E14\u0E34\u0E21"],
-  changed: ["changed", "\u0E40\u0E1B\u0E25\u0E35\u0E48\u0E22\u0E19\u0E41\u0E25\u0E49\u0E27"],
-  default: ["default", "\u0E04\u0E48\u0E32\u0E40\u0E23\u0E34\u0E48\u0E21\u0E15\u0E49\u0E19"],
-  and: [" and ", " \u0E41\u0E25\u0E30 "],
-  more: [" and {n} more", " \u0E41\u0E25\u0E30\u0E2D\u0E35\u0E01 {n} \u0E04\u0E19"],
-  unread: ["{n} unread", "\u0E22\u0E31\u0E07\u0E44\u0E21\u0E48\u0E2D\u0E48\u0E32\u0E19 {n}"],
-  dot: ["Unread", "\u0E22\u0E31\u0E07\u0E44\u0E21\u0E48\u0E2D\u0E48\u0E32\u0E19"],
-  copy: ["Copy", "\u0E04\u0E31\u0E14\u0E25\u0E2D\u0E01"],
-  copied: ["Copied", "\u0E04\u0E31\u0E14\u0E25\u0E2D\u0E01\u0E41\u0E25\u0E49\u0E27"],
-  reveal: ["Show", "\u0E41\u0E2A\u0E14\u0E07"],
-  conceal: ["Hide", "\u0E0B\u0E48\u0E2D\u0E19"],
-  pickFind: ["Type to search", "\u0E1E\u0E34\u0E21\u0E1E\u0E4C\u0E40\u0E1E\u0E37\u0E48\u0E2D\u0E04\u0E49\u0E19\u0E2B\u0E32"],
-  pickAdd: ["Add \u201C{q}\u201D", "\u0E40\u0E1E\u0E34\u0E48\u0E21 \u201C{q}\u201D"],
-  pickDrop: ["Remove {x}", "\u0E40\u0E2D\u0E32 {x} \u0E2D\u0E2D\u0E01"],
-  set: ["set \u2713 \xB7 type to replace", "\u0E15\u0E31\u0E49\u0E07\u0E44\u0E27\u0E49\u0E41\u0E25\u0E49\u0E27 \u2713 \xB7 \u0E1E\u0E34\u0E21\u0E1E\u0E4C\u0E40\u0E1E\u0E37\u0E48\u0E2D\u0E41\u0E17\u0E19\u0E17\u0E35\u0E48"],
-  unset: ["not set", "\u0E22\u0E31\u0E07\u0E44\u0E21\u0E48\u0E44\u0E14\u0E49\u0E15\u0E31\u0E49\u0E07"],
-  clear: ["clear", "\u0E25\u0E49\u0E32\u0E07"],
-  hits: ["{n} of {m}", "{n} \u0E08\u0E32\u0E01 {m}"],
-  none: ["no match", "\u0E44\u0E21\u0E48\u0E1E\u0E1A"],
-  busy: ["searching", "\u0E01\u0E33\u0E25\u0E31\u0E07\u0E04\u0E49\u0E19\u0E2B\u0E32"],
-  nomatch: ["No rows match \u201C{q}\u201D.", "\u0E44\u0E21\u0E48\u0E21\u0E35\u0E41\u0E16\u0E27\u0E17\u0E35\u0E48\u0E15\u0E23\u0E07\u0E01\u0E31\u0E1A \u201C{q}\u201D"],
-  file1: ["choose file", "\u0E40\u0E25\u0E37\u0E2D\u0E01\u0E44\u0E1F\u0E25\u0E4C"],
-  fileN: ["add files", "\u0E40\u0E1E\u0E34\u0E48\u0E21\u0E44\u0E1F\u0E25\u0E4C"],
-  photo1: ["choose photo", "\u0E40\u0E25\u0E37\u0E2D\u0E01\u0E23\u0E39\u0E1B"],
-  photoN: ["add photos", "\u0E40\u0E1E\u0E34\u0E48\u0E21\u0E23\u0E39\u0E1B"],
-  camera: ["take photo", "\u0E16\u0E48\u0E32\u0E22\u0E23\u0E39\u0E1B"],
-  replace: ["replace", "\u0E40\u0E1B\u0E25\u0E35\u0E48\u0E22\u0E19"],
-  remove: ["remove", "\u0E25\u0E1A"],
-  retry: ["retry", "\u0E25\u0E2D\u0E07\u0E2D\u0E35\u0E01\u0E04\u0E23\u0E31\u0E49\u0E07"],
-  dismiss: ["dismiss", "\u0E1B\u0E34\u0E14"],
-  image: ["images", "\u0E23\u0E39\u0E1B\u0E20\u0E32\u0E1E"],
-  pdf: ["PDF", "PDF"],
-  sheet: ["sheets", "\u0E44\u0E1F\u0E25\u0E4C\u0E15\u0E32\u0E23\u0E32\u0E07"],
-  or: [" or ", " \u0E2B\u0E23\u0E37\u0E2D "],
-  upTo: ["up to {mb} MB", "\u0E44\u0E21\u0E48\u0E40\u0E01\u0E34\u0E19 {mb} MB"],
-  each: ["up to {mb} MB each", "\u0E44\u0E21\u0E48\u0E40\u0E01\u0E34\u0E19 {mb} MB \u0E15\u0E48\u0E2D\u0E44\u0E1F\u0E25\u0E4C"],
-  uploading: ["uploading {p} %", "\u0E01\u0E33\u0E25\u0E31\u0E07\u0E2D\u0E31\u0E1B\u0E42\u0E2B\u0E25\u0E14 {p} %"],
-  failed: ["upload failed", "\u0E2D\u0E31\u0E1B\u0E42\u0E2B\u0E25\u0E14\u0E44\u0E21\u0E48\u0E2A\u0E33\u0E40\u0E23\u0E47\u0E08"],
-  onlyType: ["refused: only {types}", "\u0E44\u0E21\u0E48\u0E23\u0E31\u0E1A: \u0E23\u0E31\u0E1A\u0E40\u0E09\u0E1E\u0E32\u0E30{types}"],
-  tooBig: ["refused: {size} is over {mb} MB", "\u0E44\u0E21\u0E48\u0E23\u0E31\u0E1A: {size} \u0E40\u0E01\u0E34\u0E19 {mb} MB"],
-  off: ["uploads are off here", "\u0E2D\u0E31\u0E1B\u0E42\u0E2B\u0E25\u0E14\u0E44\u0E21\u0E48\u0E44\u0E14\u0E49\u0E17\u0E35\u0E48\u0E19\u0E35\u0E48"],
-  wait1: ["waiting for {n} upload", "\u0E23\u0E2D\u0E2D\u0E31\u0E1B\u0E42\u0E2B\u0E25\u0E14 {n} \u0E44\u0E1F\u0E25\u0E4C"],
-  waitN: ["waiting for {n} uploads", "\u0E23\u0E2D\u0E2D\u0E31\u0E1B\u0E42\u0E2B\u0E25\u0E14 {n} \u0E44\u0E1F\u0E25\u0E4C"],
-  stuck: ["an upload failed: retry or remove it", "\u0E2D\u0E31\u0E1B\u0E42\u0E2B\u0E25\u0E14\u0E44\u0E21\u0E48\u0E2A\u0E33\u0E40\u0E23\u0E47\u0E08: \u0E25\u0E2D\u0E07\u0E2D\u0E35\u0E01\u0E04\u0E23\u0E31\u0E49\u0E07\u0E2B\u0E23\u0E37\u0E2D\u0E25\u0E1A"],
-  files: ["{label}, {n} files", "{label}, {n} \u0E44\u0E1F\u0E25\u0E4C"],
-  scan: ["scan pages", "\u0E2A\u0E41\u0E01\u0E19\u0E40\u0E2D\u0E01\u0E2A\u0E32\u0E23"],
-  rescan: ["scan again", "\u0E2A\u0E41\u0E01\u0E19\u0E43\u0E2B\u0E21\u0E48"],
-  scanHint: ["makes one A4 PDF \xB7 up to {max} pages", "\u0E44\u0E14\u0E49 PDF \u0E02\u0E19\u0E32\u0E14 A4 \u0E2B\u0E19\u0E36\u0E48\u0E07\u0E44\u0E1F\u0E25\u0E4C \xB7 \u0E44\u0E21\u0E48\u0E40\u0E01\u0E34\u0E19 {max} \u0E2B\u0E19\u0E49\u0E32"],
-  editPages: ["edit pages", "\u0E41\u0E01\u0E49\u0E2B\u0E19\u0E49\u0E32"],
-  scanned1: ["1 page \xB7 A4 \xB7 {kb} KB", "1 \u0E2B\u0E19\u0E49\u0E32 \xB7 A4 \xB7 {kb} KB"],
-  scannedN: ["{n} pages \xB7 A4 \xB7 {kb} KB", "{n} \u0E2B\u0E19\u0E49\u0E32 \xB7 A4 \xB7 {kb} KB"],
-  scanOff: ["scanning is off here", "\u0E2A\u0E41\u0E01\u0E19\u0E44\u0E21\u0E48\u0E44\u0E14\u0E49\u0E17\u0E35\u0E48\u0E19\u0E35\u0E48"],
-  cancel: ["cancel", "\u0E22\u0E01\u0E40\u0E25\u0E34\u0E01"],
-  pickImages: ["pick images", "\u0E40\u0E25\u0E37\u0E2D\u0E01\u0E23\u0E39\u0E1B"],
-  pageN: ["page {n}", "\u0E2B\u0E19\u0E49\u0E32 {n}"],
-  pageOf: ["page {n} of {of}", "\u0E2B\u0E19\u0E49\u0E32 {n} \u0E08\u0E32\u0E01 {of}"],
-  seek: ["looking for the page's edges", "\u0E01\u0E33\u0E25\u0E31\u0E07\u0E2B\u0E32\u0E02\u0E2D\u0E1A\u0E01\u0E23\u0E30\u0E14\u0E32\u0E29"],
-  found: ["page found: hold still and take it", "\u0E1E\u0E1A\u0E2B\u0E19\u0E49\u0E32\u0E01\u0E23\u0E30\u0E14\u0E32\u0E29: \u0E16\u0E37\u0E2D\u0E19\u0E34\u0E48\u0E07\u0E46 \u0E41\u0E25\u0E49\u0E27\u0E16\u0E48\u0E32\u0E22"],
-  noEdge: ["no page edge found: fill the frame with the page, or take it and set the corners by hand", "\u0E44\u0E21\u0E48\u0E1E\u0E1A\u0E02\u0E2D\u0E1A\u0E01\u0E23\u0E30\u0E14\u0E32\u0E29: \u0E43\u0E2B\u0E49\u0E01\u0E23\u0E30\u0E14\u0E32\u0E29\u0E40\u0E15\u0E47\u0E21\u0E01\u0E23\u0E2D\u0E1A \u0E2B\u0E23\u0E37\u0E2D\u0E16\u0E48\u0E32\u0E22\u0E41\u0E25\u0E49\u0E27\u0E15\u0E31\u0E49\u0E07\u0E21\u0E38\u0E21\u0E40\u0E2D\u0E07"],
-  take: ["take page {n}", "\u0E16\u0E48\u0E32\u0E22\u0E2B\u0E19\u0E49\u0E32 {n}"],
-  done1: ["done \xB7 1 page", "\u0E40\u0E2A\u0E23\u0E47\u0E08 \xB7 1 \u0E2B\u0E19\u0E49\u0E32"],
-  doneN: ["done \xB7 {n} pages", "\u0E40\u0E2A\u0E23\u0E47\u0E08 \xB7 {n} \u0E2B\u0E19\u0E49\u0E32"],
-  retake: ["retake", "\u0E16\u0E48\u0E32\u0E22\u0E43\u0E2B\u0E21\u0E48"],
-  usePage: ["use page", "\u0E43\u0E0A\u0E49\u0E2B\u0E19\u0E49\u0E32\u0E19\u0E35\u0E49"],
-  reset: ["reset corners", "\u0E04\u0E37\u0E19\u0E21\u0E38\u0E21\u0E40\u0E14\u0E34\u0E21"],
-  drag: ["drag a corner onto the page's edge, or press space on it and move it with the arrow keys", "\u0E25\u0E32\u0E01\u0E21\u0E38\u0E21\u0E44\u0E1B\u0E17\u0E35\u0E48\u0E02\u0E2D\u0E1A\u0E01\u0E23\u0E30\u0E14\u0E32\u0E29"],
-  tl: ["top-left corner", "\u0E21\u0E38\u0E21\u0E1A\u0E19\u0E0B\u0E49\u0E32\u0E22"],
-  tr: ["top-right corner", "\u0E21\u0E38\u0E21\u0E1A\u0E19\u0E02\u0E27\u0E32"],
-  br: ["bottom-right corner", "\u0E21\u0E38\u0E21\u0E25\u0E48\u0E32\u0E07\u0E02\u0E27\u0E32"],
-  bl: ["bottom-left corner", "\u0E21\u0E38\u0E21\u0E25\u0E48\u0E32\u0E07\u0E0B\u0E49\u0E32\u0E22"],
-  corners: ["corners", "\u0E21\u0E38\u0E21"],
-  rotate: ["rotate", "\u0E2B\u0E21\u0E38\u0E19"],
-  delete: ["delete", "\u0E25\u0E1A"],
-  earlier: ["move earlier", "\u0E40\u0E25\u0E37\u0E48\u0E2D\u0E19\u0E02\u0E36\u0E49\u0E19"],
-  later: ["move later", "\u0E40\u0E25\u0E37\u0E48\u0E2D\u0E19\u0E25\u0E07"],
-  addPage: ["add page", "\u0E40\u0E1E\u0E34\u0E48\u0E21\u0E2B\u0E19\u0E49\u0E32"],
-  making: ["making the PDF \xB7 page {n} of {of}", "\u0E01\u0E33\u0E25\u0E31\u0E07\u0E17\u0E33 PDF \xB7 \u0E2B\u0E19\u0E49\u0E32 {n} \u0E08\u0E32\u0E01 {of}"],
-  noCam: ["no camera here", "\u0E44\u0E21\u0E48\u0E21\u0E35\u0E01\u0E25\u0E49\u0E2D\u0E07"],
-  noCamWhy: ["pick photos of the pages instead: each one gets its corners found the same way", "\u0E40\u0E25\u0E37\u0E2D\u0E01\u0E23\u0E39\u0E1B\u0E02\u0E2D\u0E07\u0E41\u0E15\u0E48\u0E25\u0E30\u0E2B\u0E19\u0E49\u0E32\u0E41\u0E17\u0E19"],
-  limit: ["{n} of {n} pages: the most one scan takes", "{n} \u0E08\u0E32\u0E01 {n} \u0E2B\u0E19\u0E49\u0E32: \u0E2A\u0E41\u0E01\u0E19\u0E44\u0E14\u0E49\u0E21\u0E32\u0E01\u0E17\u0E35\u0E48\u0E2A\u0E38\u0E14\u0E40\u0E17\u0E48\u0E32\u0E19\u0E35\u0E49"],
-  review: ["review", "\u0E15\u0E23\u0E27\u0E08"],
-  strip: ["pages, in order", "\u0E2B\u0E19\u0E49\u0E32\u0E15\u0E32\u0E21\u0E25\u0E33\u0E14\u0E31\u0E1A"],
-  denied: ["the camera is blocked for this site", "\u0E01\u0E25\u0E49\u0E2D\u0E07\u0E16\u0E39\u0E01\u0E1B\u0E34\u0E14\u0E2A\u0E33\u0E2B\u0E23\u0E31\u0E1A\u0E40\u0E27\u0E47\u0E1A\u0E19\u0E35\u0E49"],
-  deniedWhy: ["allow it in the browser's settings, or pick photos of the pages", "\u0E40\u0E1B\u0E34\u0E14\u0E44\u0E14\u0E49\u0E43\u0E19\u0E01\u0E32\u0E23\u0E15\u0E31\u0E49\u0E07\u0E04\u0E48\u0E32\u0E40\u0E1A\u0E23\u0E32\u0E27\u0E4C\u0E40\u0E0B\u0E2D\u0E23\u0E4C \u0E2B\u0E23\u0E37\u0E2D\u0E40\u0E25\u0E37\u0E2D\u0E01\u0E23\u0E39\u0E1B\u0E02\u0E2D\u0E07\u0E41\u0E15\u0E48\u0E25\u0E30\u0E2B\u0E19\u0E49\u0E32"],
-  day: ["Pick a day", "\u0E40\u0E25\u0E37\u0E2D\u0E01\u0E27\u0E31\u0E19"],
-  to: ["to", "\u0E16\u0E36\u0E07"],
-  signHere: ["sign here", "\u0E40\u0E0B\u0E47\u0E19\u0E0A\u0E37\u0E48\u0E2D\u0E17\u0E35\u0E48\u0E19\u0E35\u0E48"],
-  signPad: ["signature pad", "\u0E0A\u0E48\u0E2D\u0E07\u0E40\u0E0B\u0E47\u0E19\u0E0A\u0E37\u0E48\u0E2D"],
-  signEmpty: ["empty", "\u0E27\u0E48\u0E32\u0E07"],
-  signed: ["signed", "\u0E40\u0E0B\u0E47\u0E19\u0E41\u0E25\u0E49\u0E27"],
-  signClear: ["clear", "\u0E25\u0E49\u0E32\u0E07"],
-  signDone: ["done", "\u0E40\u0E2A\u0E23\u0E47\u0E08"],
-  signChange: ["change", "\u0E40\u0E0B\u0E47\u0E19\u0E43\u0E2B\u0E21\u0E48"],
-  sideways: ["turn your phone sideways for more room", "\u0E2B\u0E21\u0E38\u0E19\u0E42\u0E17\u0E23\u0E28\u0E31\u0E1E\u0E17\u0E4C\u0E40\u0E1B\u0E47\u0E19\u0E41\u0E19\u0E27\u0E19\u0E2D\u0E19\u0E40\u0E1E\u0E37\u0E48\u0E2D\u0E43\u0E2B\u0E49\u0E21\u0E35\u0E17\u0E35\u0E48\u0E21\u0E32\u0E01\u0E02\u0E36\u0E49\u0E19"],
-  signOff: ["signing is off here", "\u0E40\u0E0B\u0E47\u0E19\u0E0A\u0E37\u0E48\u0E2D\u0E44\u0E21\u0E48\u0E44\u0E14\u0E49\u0E17\u0E35\u0E48\u0E19\u0E35\u0E48"],
-  signType: ["type your name instead", "\u0E1E\u0E34\u0E21\u0E1E\u0E4C\u0E0A\u0E37\u0E48\u0E2D\u0E41\u0E17\u0E19"],
-  signDraw: ["draw instead", "\u0E27\u0E32\u0E14\u0E41\u0E17\u0E19"],
-  signName: ["your name", "\u0E0A\u0E37\u0E48\u0E2D\u0E02\u0E2D\u0E07\u0E04\u0E38\u0E13"]
-};
 
 // src/core/stack.ts
 function stack(f) {
@@ -1149,12 +1175,12 @@ function stack(f) {
   return { faces: faces2, more: total3 - faces2.length };
 }
 function said(f, th3 = false) {
-  const word4 = (k) => words2[k]?.[th3 ? 1 : 0] ?? "";
+  const word8 = (k) => words2[k]?.[th3 ? 1 : 0] ?? "";
   const { faces: faces2, more } = stack(f);
   const names3 = faces2.map((p) => p.name);
-  if (more != null) return names3.join(", ") + word4("more").replace("{n}", String(more));
+  if (more != null) return names3.join(", ") + word8("more").replace("{n}", String(more));
   const last = names3.pop() ?? "";
-  return names3.length ? names3.join(", ") + word4("and") + last : last;
+  return names3.length ? names3.join(", ") + word8("and") + last : last;
 }
 function unread(r, th3 = false) {
   const n = r.badge == null ? "" : value2(r.badge.text);
@@ -1252,8 +1278,8 @@ var figure = (f, cls) => {
     return h("span", cls ? `rfv ini ${cls}` : "rfv ini", { "aria-hidden": "true" }, Array.from(av).slice(0, 2).join("").toUpperCase());
   }
   const s = String(f.state);
-  const { glyph: glyph2, word: word4, tone: tone3 } = figured(s);
-  return h("span", cls ? `rsg ${s} ${cls}` : `rsg ${s}`, { role: "img", "aria-label": word4, title: word4 }, h("i", `gl ${tone3}`, null, glyph2));
+  const { glyph: glyph2, word: word8, tone: tone3 } = figured(s);
+  return h("span", cls ? `rsg ${s} ${cls}` : `rsg ${s}`, { role: "img", "aria-label": word8, title: word8 }, h("i", `gl ${tone3}`, null, glyph2));
 };
 function inline(s, stages) {
   const [stage2, ...rest] = stages;
@@ -1833,10 +1859,10 @@ function first(xs, below) {
   }
   return lo;
 }
-function auto(start2, newest, w) {
-  if (start2 > newest) return [0, w ?? 1];
-  if (w == null) return [start2, newest];
-  return newest - w < start2 ? [start2, start2 + w] : [newest - w, newest];
+function auto(start2, newest, w2) {
+  if (start2 > newest) return [0, w2 ?? 1];
+  if (w2 == null) return [start2, newest];
+  return newest - w2 < start2 ? [start2, start2 + w2] : [newest - w2, newest];
 }
 function xRange(p) {
   const held5 = p.series.filter((s) => s.x.length);
@@ -1993,12 +2019,12 @@ var pct = (share2) => `${Math.round(share2).toFixed(0)}%`;
 var isMove = (v) => typeof v === "object" && v !== null && "y" in v && typeof v.y === "number";
 var withY = (c, si, i, y) => ({ ...c, series: c.series.map((o, k) => k === si ? { ...o, values: o.values.map((v, j) => j === i ? y : v) } : o) });
 function svg(c, lo, hi) {
-  const n = c.x.length, w = num6(n * 10);
+  const n = c.x.length, w2 = num6(n * 10);
   const { grid: grid5, base } = guides(lo, hi);
-  const line5 = (cls, at3) => h("line", cls, { x1: "0", x2: w, y1: num6(at3), y2: num6(at3) });
+  const line5 = (cls, at3) => h("line", cls, { x1: "0", x2: w2, y1: num6(at3), y2: num6(at3) });
   const bars2 = rects(c, lo, hi).map((r) => h("rect", "s", { x: num6(r.x), width: num6(r.width), y: num6(r.y), height: num6(r.height), style: colour2(r.tone, r.si) }));
   const paths = c.series.flatMap((s, si) => isLine(c, s) ? [h("path", `s${s.dash === true ? " dash" : ""}`, { d: trace(c, s, lo, hi), style: colour2(s.tone, si) })] : []);
-  return h("svg", "", { viewBox: `0 0 ${w} ${num6(H)}`, preserveAspectRatio: "none", "aria-hidden": "true" }, ...grid5.map((y) => line5("grid", y)), ...bars2, line5("base", base), ...paths);
+  return h("svg", "", { viewBox: `0 0 ${w2} ${num6(H)}`, preserveAspectRatio: "none", "aria-hidden": "true" }, ...grid5.map((y) => line5("grid", y)), ...bars2, line5("base", base), ...paths);
 }
 var key2 = (c, s, si) => h("i", `chk${isLine(c, s) ? " chkl" : ""}${s.dash === true ? " chkd" : ""}`, { style: colour2(s.tone, si) });
 function legend2(c, i, drag) {
@@ -2201,12 +2227,12 @@ function chips2({ b, hooks: hooks4 }) {
   };
   return h("div", "chips", hooks4, ...settled(b.settled, b.options.map(chip3)));
 }
-var word = /^[\w-]+$/;
+var word2 = /^[\w-]+$/;
 function act2(a, i, b, cx) {
   const url2 = urlOf(a.tap);
   const go3 = () => a.tap ? (haptic3(a.haptic), cx.tap(a.tap)) : void cx.act({ action: a.action ?? "", block: b.id, values: a.values ?? {}, confirm: a.confirm, haptic: a.haptic, form: a.form });
   const k = actionOf3(a);
-  const face6 = svgIcon(a.icon) ?? h("span", "", null, a.icon && !word.test(a.icon) ? a.icon : a.label);
+  const face6 = svgIcon(a.icon) ?? h("span", "", null, a.icon && !word2.test(a.icon) ? a.icon : a.label);
   const own4 = { key: i, "aria-label": a.label, title: a.label, "data-action": sends2(a.tap, a.action), "data-act": k || void 0 };
   if (url2) return h("a", "btn ia", { ...own4, ...out(url2) }, face6);
   return h("button", "ia", { ...own4, type: "button", disabled: k !== void 0 && cx.v.acts.has(k) || void 0, onClick: go3 }, face6);
@@ -2438,7 +2464,7 @@ import { createElement as createElement19, isValidElement, useContext as useCont
 import { defaultNote, fill as fill6, formColumns, formFields, groupKey as groupKey2, haptic as haptic4, isChanged, lit } from "./core.js";
 
 // react/src/fields/_view.ts
-var word2 = (c, key4) => words2[key4]?.[c.locale.lang === "th" ? 1 : 0] ?? "";
+var word3 = (c, key4) => words2[key4]?.[c.locale.lang === "th" ? 1 : 0] ?? "";
 
 // react/src/fields/text.ts
 import { createElement as createElement7, useEffect as useEffect6, useLayoutEffect as useLayoutEffect3, useRef as useRef9, useState as useState13 } from "react";
@@ -2460,7 +2486,7 @@ function Copy({ text: text5, c }) {
     say2(true);
     setTimeout(() => say2(false), 1500);
   });
-  return h("button", "fet", { type: "button", onClick: copy }, h("span", "as-button-label", null, word2(c, said8 ? "copied" : "copy")));
+  return h("button", "fet", { type: "button", onClick: copy }, h("span", "as-button-label", null, word3(c, said8 ? "copied" : "copy")));
 }
 var edged = (t, text5, c, ...tools2) => h("span", "fed", null, t, ...tools2, createElement6(Copy, { text: text5, c }));
 
@@ -2587,7 +2613,7 @@ var colour3 = {
 import { createElement as createElement9 } from "react";
 import { dayShown, dayStart } from "./core.js";
 var day2 = (x, c, attrs, value6, was, put, own4 = {}) => {
-  const face6 = h("span", value6 ? "dtv" : "dtv none", { "aria-hidden": "true" }, value6 ? dayShown(value6, c.locale) : word2(c, "day"));
+  const face6 = h("span", value6 ? "dtv" : "dtv none", { "aria-hidden": "true" }, value6 ? dayShown(value6, c.locale) : word3(c, "day"));
   const at3 = { type: "date", min: x.min ?? void 0, max: x.max ?? void 0, value: value6, "data-was": was, "data-draft": c.key + x.name, ...own4 };
   const i = createElement9("input", { ...attrs, ...at3, onClick: (e) => e.currentTarget.showPicker(), onChange: (e) => put(e.target.value) });
   return h("span", "dtf", { "aria-invalid": x.range ? void 0 : attrs["aria-invalid"] }, face6, i);
@@ -2601,7 +2627,7 @@ var date = {
     const [a = "", b = ""] = now2.split("/");
     const [wa = "", wb = ""] = start2.split("/");
     const put = (p, q) => c.put(p || q ? `${p}/${q}` : "");
-    return h("span", "dtr", { "aria-invalid": attrs["aria-invalid"] }, day2(x, c, attrs, a, wa, (v) => put(v, b)), h("span", "", null, "\u2013"), day2(x, c, attrs, b, wb, (v) => put(a, v), { "aria-label": word2(c, "to"), "data-draft": `${c.key + x.name}:to` }));
+    return h("span", "dtr", { "aria-invalid": attrs["aria-invalid"] }, day2(x, c, attrs, a, wa, (v) => put(v, b)), h("span", "", null, "\u2013"), day2(x, c, attrs, b, wb, (v) => put(a, v), { "aria-label": word3(c, "to"), "data-draft": `${c.key + x.name}:to` }));
   },
   sent: (x, v, locale) => typeof v === "string" ? v : dayStart(x, locale)
 };
@@ -2665,12 +2691,12 @@ function useCombo(x, c) {
 }
 function Combo({ x, c, attrs }) {
   const s = useCombo(x, c);
-  const w = (k) => word2(c, k);
+  const w2 = (k) => word3(c, k);
   const id = `${c.key + x.name}:list`;
-  const chip3 = (o) => h("span", "chip", { key: o }, h("span", "", null, o), h("button", "cbx", { type: "button", "aria-label": fill2(w("pickDrop"), { x: o }), onClick: () => s.drop(o) }));
+  const chip3 = (o) => h("span", "chip", { key: o }, h("span", "", null, o), h("button", "cbx", { type: "button", "aria-label": fill2(w2("pickDrop"), { x: o }), onClick: () => s.drop(o) }));
   const add = (n) => n === s.hits.length;
-  const row6 = (o, n) => h("div", [add(n) ? "add" : "", n === s.on ? "on" : ""].filter(Boolean).join(" "), { key: `${n}:${o}`, id: `${id}:${n}`, role: "option", "aria-selected": String(n === s.on), onMouseDown: (e) => e.preventDefault(), onClick: () => s.pick(o) }, add(n) ? fill2(w("pickAdd"), { q: o }) : o);
-  const own4 = { name: `${x.name}:q`, value: s.text, placeholder: w("pickFind"), autoComplete: "off", disabled: attrs["disabled"], role: "combobox", "aria-label": x.label ?? x.name, "aria-autocomplete": "list", "aria-description": attrs["aria-description"] };
+  const row6 = (o, n) => h("div", [add(n) ? "add" : "", n === s.on ? "on" : ""].filter(Boolean).join(" "), { key: `${n}:${o}`, id: `${id}:${n}`, role: "option", "aria-selected": String(n === s.on), onMouseDown: (e) => e.preventDefault(), onClick: () => s.pick(o) }, add(n) ? fill2(w2("pickAdd"), { q: o }) : o);
+  const own4 = { name: `${x.name}:q`, value: s.text, placeholder: w2("pickFind"), autoComplete: "off", disabled: attrs["disabled"], role: "combobox", "aria-label": x.label ?? x.name, "aria-autocomplete": "list", "aria-description": attrs["aria-description"] };
   const live3 = { "aria-expanded": String(s.open), "aria-controls": id, "aria-activedescendant": s.open && s.on >= 0 ? `${id}:${s.on}` : void 0 };
   const on = { onFocus: s.focus, onBlur: s.blur, onChange: (e) => s.typed(e.target.value), onKeyDown: s.keys };
   const held5 = { type: "hidden", hidden: true, value: JSON.stringify(s.multi ? s.picked : s.value), "data-draft": c.key + x.name, "data-was": s.multi ? JSON.stringify(x.values ?? []) : JSON.stringify(String(x.value ?? "")) };
@@ -2696,7 +2722,7 @@ var picker = {
     if (!segs && x.clear) {
       const now3 = c.value == null ? String(x.value ?? "") : String(c.value);
       const s = createElement10("select", { ...attrs, value: now3, onChange: (e) => c.put(e.target.value) }, ...["", ...choices(x)].map((o) => createElement10("option", { key: o, value: o }, o)));
-      return h("span", "pk", { "aria-invalid": attrs["aria-invalid"] }, s, createElement10("button", { type: "button", className: "fx", "aria-label": word2(c, "clear"), onClick: () => c.put("") }));
+      return h("span", "pk", { "aria-invalid": attrs["aria-invalid"] }, s, createElement10("button", { type: "button", className: "fx", "aria-label": word3(c, "clear"), onClick: () => c.put("") }));
     }
     if (!segs) return createElement10("select", { ...attrs, value: empty2(c.value) ? choices(x)[0] : String(c.value), onChange: (e) => c.put(e.target.value) }, ...choices(x).map((o) => createElement10("option", { key: o, value: o }, o)));
     const now2 = empty2(c.value) ? String(x.value ?? "") : String(c.value);
@@ -2722,12 +2748,12 @@ import { ids as ids2, scanHeld, scanHint, scanLine, scanned, scanner, send as se
 // react/src/fields/upload.ts
 import { createElement as createElement11, useRef as useRef11, useState as useState15 } from "react";
 import { accepts, fill as fill3, held as held2, hint, ids, pick, picked as picked2, send, status, waits } from "./core.js";
-function item(line5, r, w, drop3, again, more = []) {
+function item(line5, r, w2, drop3, again, more = []) {
   const hide = { "aria-hidden": "true" };
   const head6 = r.src && r.state !== "refused" ? h("img", "fut", { ...hide, src: r.src, alt: "" }) : h("span", "fux", hide, r.state === "refused" ? "!" : (r.name.split(".").pop() ?? "").slice(0, 4));
   const p = Math.round(r.part * 100);
   const bar6 = { role: "progressbar", "aria-valuemin": "0", "aria-valuemax": "100", "aria-valuenow": String(p), "aria-label": r.name, style: { "--v": p } };
-  const b = (k, f, cls = "") => btn(w(k), cls, void 0, void 0, { "aria-label": `${w(k)} ${r.name}`, onClick: f });
+  const b = (k, f, cls = "") => btn(w2(k), cls, void 0, void 0, { "aria-label": `${w2(k)} ${r.name}`, onClick: f });
   const acts2 = r.state === "failed" ? [b("retry", () => again(r)), ...more, b("remove", () => drop3(r), "bad")] : [...more, b(r.state === "refused" ? "dismiss" : "remove", () => drop3(r))];
   const m = h("span", "fum", null, h("span", "fun", null, r.name), r.state === "uploading" ? h("span", "pgt", bar6, h("b", "", null)) : null, h("span", "fus", null, line5));
   return h("li", `fui ${r.state}`, { key: r.id ?? `${r.name}~${r.size}`, "aria-label": `${r.name}, ${line5}` }, head6, m, h("span", "fua", null, ...acts2));
@@ -2735,7 +2761,7 @@ function item(line5, r, w, drop3, again, more = []) {
 function Upload({ x: field4, c, attrs }) {
   const photo = field4.style === "photo";
   const x = photo ? { ...field4, many: false, accept: field4.accept?.length ? field4.accept : ["image"] } : field4;
-  const w = (k) => word2(c, k);
+  const w2 = (k) => word3(c, k);
   const [rows4, setRows] = useState15(() => held2(x));
   const live3 = useRef11(rows4);
   const input4 = useRef11(null);
@@ -2764,12 +2790,12 @@ function Upload({ x: field4, c, attrs }) {
     next.send.forEach(go3);
   };
   const label5 = x.label ?? x.name;
-  const choice2 = pick(x, rows4, w);
-  const tip = hint(x, w, !!c.file);
+  const choice2 = pick(x, rows4, w2);
+  const tip = hint(x, w2, !!c.file);
   const off = !c.file;
   const shot = rows4.some((r) => r.state !== "refused");
-  const camera = photo ? !shot && btn(w("camera"), "fpb", void 0, void 0, { "aria-label": `${w("camera")}: ${label5}`, onClick: () => open2(true) }, off) : x.capture && btn(w("camera"), "fuc", void 0, void 0, { onClick: () => open2(true) }, off);
-  const retake = (r) => photo && r.state !== "refused" ? [btn(w("retake"), "", void 0, void 0, { "aria-label": `${w("retake")} ${r.name}`, onClick: () => open2(true) }, off)] : [];
+  const camera = photo ? !shot && btn(w2("camera"), "fpb", void 0, void 0, { "aria-label": `${w2("camera")}: ${label5}`, onClick: () => open2(true) }, off) : x.capture && btn(w2("camera"), "fuc", void 0, void 0, { onClick: () => open2(true) }, off);
+  const retake = (r) => photo && r.state !== "refused" ? [btn(w2("retake"), "", void 0, void 0, { "aria-label": `${w2("retake")} ${r.name}`, onClick: () => open2(true) }, off)] : [];
   const fub = h(
     "div",
     "fub",
@@ -2779,8 +2805,8 @@ function Upload({ x: field4, c, attrs }) {
     tip ? h("span", "fuh", null, tip) : null,
     h("input", "", { ref: input4, type: "file", tabIndex: -1, multiple: !!x.many, accept: accepts(x.accept ?? []), capture: photo ? "environment" : void 0, "aria-hidden": "true", onChange: take })
   );
-  const named5 = { role: "group", "data-field": x.name, "aria-label": fill3(w("files"), { label: label5, n: rows4.filter((r) => r.state !== "refused").length }), "aria-invalid": attrs["aria-invalid"] };
-  return h("div", photo ? "fu fp" : "fu", named5, x.error ? h("span", "fe", null, x.error) : null, rows4.length ? h("ul", "fuf", null, ...rows4.map((r) => item(status(x, r, w), r, w, drop3, go3, retake(r)))) : null, fub);
+  const named5 = { role: "group", "data-field": x.name, "aria-label": fill3(w2("files"), { label: label5, n: rows4.filter((r) => r.state !== "refused").length }), "aria-invalid": attrs["aria-invalid"] };
+  return h("div", photo ? "fu fp" : "fu", named5, x.error ? h("span", "fe", null, x.error) : null, rows4.length ? h("ul", "fuf", null, ...rows4.map((r) => item(status(x, r, w2), r, w2, drop3, go3, retake(r)))) : null, fub);
 }
 var upload2 = {
   row: " up",
@@ -2792,7 +2818,7 @@ var upload2 = {
 
 // react/src/fields/scan.ts
 function Scan({ x, c, attrs }) {
-  const w = (k) => word2(c, k), label5 = x.label ?? x.name, off = !c.file;
+  const w2 = (k) => word3(c, k), label5 = x.label ?? x.name, off = !c.file;
   const [rows4, setRows] = useState16(() => scanHeld(x));
   const live3 = useRef12(rows4), kept4 = useRef12(void 0);
   const changed = (next) => {
@@ -2807,7 +2833,7 @@ function Scan({ x, c, attrs }) {
     changed([]);
   };
   const open2 = async (again2) => {
-    const out2 = await (await scanner()).scan({ label: label5, max: x.max ?? 20, w, pages: again2 ? kept4.current : void 0 });
+    const out2 = await (await scanner()).scan({ label: label5, max: x.max ?? 20, w: w2, pages: again2 ? kept4.current : void 0 });
     if (!out2) return;
     live3.current.forEach((r2) => r2.stop?.abort());
     kept4.current = out2.pages;
@@ -2815,11 +2841,11 @@ function Scan({ x, c, attrs }) {
     changed([r]);
     go3(r);
   };
-  const named5 = (k, name, f) => btn(w(k), "", void 0, void 0, { "aria-label": `${w(k)}: ${name}`, onClick: f }, off);
-  const list4 = rows4.map((r) => item(scanLine(r, w), r, w, drop3, go3, kept4.current ? [named5("editPages", r.name, () => open2(true))] : []));
+  const named5 = (k, name, f) => btn(w2(k), "", void 0, void 0, { "aria-label": `${w2(k)}: ${name}`, onClick: f }, off);
+  const list4 = rows4.map((r) => item(scanLine(r, w2), r, w2, drop3, go3, kept4.current ? [named5("editPages", r.name, () => open2(true))] : []));
   const again = rows4.length ? "rescan" : "scan";
   const group3 = { role: "group", "data-field": x.name, "aria-label": label5, "aria-invalid": attrs["aria-invalid"] };
-  return h("div", "fu", group3, x.error ? h("span", "fe", null, x.error) : null, list4.length ? h("ul", "fuf", null, ...list4) : null, h("div", "fub", null, named5(again, label5, () => open2(false)), h("span", "fuh", null, scanHint(x, w, !off))));
+  return h("div", "fu", group3, x.error ? h("span", "fe", null, x.error) : null, list4.length ? h("ul", "fuf", null, ...list4) : null, h("div", "fub", null, named5(again, label5, () => open2(false)), h("span", "fuh", null, scanHint(x, w2, !off))));
 }
 var scan = {
   row: " up",
@@ -2833,7 +2859,7 @@ var scan = {
 import { createElement as createElement13, useRef as useRef13, useState as useState17 } from "react";
 import { fill as fill4, typing as typing2 } from "./core.js";
 function Search({ x, c, attrs }) {
-  const w = (k) => word2(c, k);
+  const w2 = (k) => word3(c, k);
   const [busy2, setBusy] = useState17(false);
   const out2 = useRef13(c.send);
   out2.current = c.send;
@@ -2843,8 +2869,8 @@ function Search({ x, c, attrs }) {
   const live3 = !!c.send && x.filters == null;
   const q = c.value == null ? "" : String(c.value);
   const f = c.found;
-  const hit = f && q && (f.n ? fill4(w("hits"), { n: f.n, m: f.m }) : w("none"));
-  const line5 = busy2 ? w("busy") : hit || "";
+  const hit = f && q && (f.n ? fill4(w2("hits"), { n: f.n, m: f.m }) : w2("none"));
+  const line5 = busy2 ? w2("busy") : hit || "";
   const wipe = () => {
     c.put("");
     if (live3) send5.now("");
@@ -2863,7 +2889,7 @@ function Search({ x, c, attrs }) {
     { "aria-busy": busy2 ? "true" : void 0, "aria-invalid": attrs["aria-invalid"] },
     h("input", "", { ...attrs, ...own4, onChange: typed3, onKeyDown: enter }),
     h("span", "sbn", { "aria-live": "polite" }, line5),
-    btn(w("clear"), "sbx", void 0, void 0, { hidden: !q, onClick: wipe })
+    btn(w2("clear"), "sbx", void 0, void 0, { hidden: !q, onClick: wipe })
   );
 }
 var search = { row: " sr", draw: (x, c, attrs) => createElement13(Search, { x, c, attrs }) };
@@ -2873,12 +2899,12 @@ import { createElement as createElement14, useState as useState18 } from "react"
 function Shown({ c, attrs }) {
   const [shown8, show2] = useState18(false);
   const value6 = c.value == null ? "" : String(c.value);
-  const t = h("input", "", { ...attrs, type: shown8 ? "text" : "password", value: value6, placeholder: word2(c, "set"), autoComplete: "off", "data-was": "", onChange: (e) => c.put(e.target.value) });
-  const eye = h("button", "fet", { type: "button", "aria-pressed": String(shown8), onClick: () => show2(!shown8) }, h("span", "as-button-label", null, word2(c, shown8 ? "conceal" : "reveal")));
+  const t = h("input", "", { ...attrs, type: shown8 ? "text" : "password", value: value6, placeholder: word3(c, "set"), autoComplete: "off", "data-was": "", onChange: (e) => c.put(e.target.value) });
+  const eye = h("button", "fet", { type: "button", "aria-pressed": String(shown8), onClick: () => show2(!shown8) }, h("span", "as-button-label", null, word3(c, shown8 ? "conceal" : "reveal")));
   return edged(t, value6, c, eye);
 }
 var secret = {
-  draw: (x, c, attrs) => x.set && x.reveal && x.value ? createElement14(Shown, { c, attrs }) : input({ name: x.name }, c, attrs, true, x.set ? word2(c, "set") : x.placeholder ?? word2(c, "unset")),
+  draw: (x, c, attrs) => x.set && x.reveal && x.value ? createElement14(Shown, { c, attrs }) : input({ name: x.name }, c, attrs, true, x.set ? word3(c, "set") : x.placeholder ?? word3(c, "unset")),
   sent: (_x, v) => v === "" || v == null ? void 0 : v
 };
 
@@ -2965,13 +2991,13 @@ function lettered(name, face6) {
   x.fillText(name, MARGIN * k, c.height / 2);
   return new Promise((done) => c.toBlob(done, "image/png"));
 }
-function pad(w, o) {
+function pad(w2, o) {
   const canvas = hidden(el("canvas"));
-  const box4 = el("div", o.off ? "sigp off" : "sigp", canvas, hidden(el("span", "sigx", "\xD7")), hidden(el("span", "sigh", w(o.off ? "signOff" : "signHere"))));
+  const box4 = el("div", o.off ? "sigp off" : "sigp", canvas, hidden(el("span", "sigx", "\xD7")), hidden(el("span", "sigh", w2(o.off ? "signOff" : "signHere"))));
   box4.setAttribute("role", "img");
   const strokes = [];
   let last;
-  const name = () => box4.setAttribute("aria-label", `${w("signPad")}: ${w(strokes.length ? "signed" : "signEmpty")}`);
+  const name = () => box4.setAttribute("aria-label", `${w2("signPad")}: ${w2(strokes.length ? "signed" : "signEmpty")}`);
   const paint = (live3) => {
     const r = window.devicePixelRatio || 1, cw = Math.round(box4.clientWidth * r), ch = Math.round(box4.clientHeight * r);
     if (canvas.width !== cw || canvas.height !== ch) Object.assign(canvas, { width: cw, height: ch });
@@ -3013,22 +3039,22 @@ function pad(w, o) {
       const all = e.getCoalescedEvents?.() ?? [];
       for (const c of all.length ? all : [e]) cur.push(point2(c));
     });
-    const rules2 = { word: () => "draw", start: () => [], candidate: (_b, _g, r) => r, nudge: () => null, steps: () => [], says: () => w("signed") };
+    const rules2 = { word: () => "draw", start: () => [], candidate: (_b, _g, r) => r, nudge: () => null, steps: () => [], says: () => w2("signed") };
     steered(box4, { rules: rules2, grab: null, now: () => null, reach: () => [...cur], show: (c) => paint(c), send: done, tap: () => cur.length && done(cur), skip: opens2 });
   }
   name();
   return { el: box4, clear: () => (strokes.length = 0, paint(null)), png: () => png(strokes) };
 }
-function sign(label5, w) {
+function sign(label5, w2) {
   const dlg = el("dialog", "sigd");
   dlg.setAttribute("aria-label", label5);
   return new Promise((done) => {
     const close3 = (out2) => (dlg.close(), dlg.remove(), done(out2));
-    const ok = btn2(w("signDone"), async () => close3(await p.png() ?? void 0), "primary", "", true);
-    const clear = btn2(w("signClear"), () => (p.clear(), ok.disabled = clear.disabled = true), "", "", true);
-    const p = pad(w, { off: false, drawn: () => ok.disabled = clear.disabled = false });
-    const head6 = el("div", "sign", btn2(w("cancel"), () => close3()), el("span", "tw", label5));
-    dlg.append(el("div", "sigw", head6, el("p", "sigt", w("sideways")), p.el, el("div", "sigb", clear, ok)));
+    const ok = btn2(w2("signDone"), async () => close3(await p.png() ?? void 0), "primary", "", true);
+    const clear = btn2(w2("signClear"), () => (p.clear(), ok.disabled = clear.disabled = true), "", "", true);
+    const p = pad(w2, { off: false, drawn: () => ok.disabled = clear.disabled = false });
+    const head6 = el("div", "sign", btn2(w2("cancel"), () => close3()), el("span", "tw", label5));
+    dlg.append(el("div", "sigw", head6, el("p", "sigt", w2("sideways")), p.el, el("div", "sigb", clear, ok)));
     dlg.addEventListener("cancel", (e) => (e.preventDefault(), close3()));
     document.body.append(dlg);
     dlg.showModal();
@@ -3042,11 +3068,11 @@ function inked(src, label5) {
   return i;
 }
 function signing(box4, x, o) {
-  const w = o.w, label5 = x.label ?? x.name, off = !o.file, locked = x.enabled === false;
+  const w2 = o.w, label5 = x.label ?? x.name, off = !o.file, locked = x.enabled === false;
   let row6 = x.file ? { name: x.file.name ?? x.file.id, size: 0, mime: "image/png", state: "done", part: 1, id: x.file.id, src: x.file.src ?? void 0 } : void 0;
   let kept4, editing = !row6, p, typing6 = false, alt;
   const typed3 = Object.assign(el("input", "sigy"), { type: "text", autocomplete: "name" });
-  typed3.setAttribute("aria-label", `${w("signName")}: ${label5}`);
+  typed3.setAttribute("aria-label", `${w2("signName")}: ${label5}`);
   typed3.onchange = async () => {
     const name = typed3.value.trim();
     if (!name) return clear();
@@ -3068,14 +3094,14 @@ function signing(box4, x, o) {
     go3(r);
   };
   const wide2 = () => box4.clientWidth >= WIDE;
-  const full2 = async () => take(await sign(label5, w), false);
+  const full2 = async () => take(await sign(label5, w2), false);
   const line5 = (r) => {
-    if (r.state === "uploading") return fill5(w("uploading"), { p: Math.round(r.part * 100) });
-    if (r.state === "failed") return w("failed");
+    if (r.state === "uploading") return fill5(w2("uploading"), { p: Math.round(r.part * 100) });
+    if (r.state === "failed") return w2("failed");
     return [r.name, r.size ? sized(r.size) : ""].filter(Boolean).join(" \xB7 ");
   };
   const shown8 = (r) => r.src ? inked(r.src, alt ?? label5) : el("span", "fun", r.name);
-  const named5 = (k, f, dim = off) => btn2(w(k), f, "", `${w(k)}: ${label5}`, dim);
+  const named5 = (k, f, dim = off) => btn2(w2(k), f, "", `${w2(k)}: ${label5}`, dim);
   const clear = () => (p?.clear(), typed3.value = "", row6 !== kept4 && row6?.stop?.abort(), row6 = kept4, changed(true));
   const paint = (to2) => {
     const held5 = document.activeElement instanceof HTMLElement && box4.contains(document.activeElement) ? document.activeElement.getAttribute("aria-label") : null;
@@ -3092,8 +3118,8 @@ function signing(box4, x, o) {
       const change = named5("signChange", () => wide2() || typing6 ? ([kept4, editing, p] = [row6, true, void 0], paint()) : full2());
       return box4.replaceChildren(...error, shown8(row6), el("div", "fub", ...status2, ...retry, change));
     }
-    const at3 = p ??= pad(w, { off, open: full2, inPlace: wide2, drawn: async () => take(await at3.png(), true) });
-    const swap = x.typed === false || off ? [] : [named5(typing6 ? "signDraw" : "signType", () => (typing6 = !typing6, paint(typing6 ? `${w("signName")}: ${label5}` : `${w("signType")}: ${label5}`)))];
+    const at3 = p ??= pad(w2, { off, open: full2, inPlace: wide2, drawn: async () => take(await at3.png(), true) });
+    const swap = x.typed === false || off ? [] : [named5(typing6 ? "signDraw" : "signType", () => (typing6 = !typing6, paint(typing6 ? `${w2("signName")}: ${label5}` : `${w2("signType")}: ${label5}`)))];
     const back = kept4 ? [named5("cancel", () => ([row6, kept4, editing, p] = [kept4, void 0, false, void 0], paint()), false)] : [];
     box4.replaceChildren(...error, typing6 ? typed3 : at3.el, el("div", "fub", named5("signClear", clear), ...swap, ...back, ...status2, ...retry));
   };
@@ -3107,7 +3133,7 @@ function Signature({ x, c, attrs }) {
   const mount = (box4) => {
     if (!box4 || made2.current) return;
     made2.current = true;
-    signing(box4, x, { w: (k) => word2(c, k), file: c.file, about: { screen: c.screen, block: c.block, field: x.name }, changed: (sent4, busy2) => c.hold(sent4, busy2) });
+    signing(box4, x, { w: (k) => word3(c, k), file: c.file, about: { screen: c.screen, block: c.block, field: x.name }, changed: (sent4, busy2) => c.hold(sent4, busy2) });
   };
   return h("div", "fu sig", { ref: mount, role: "group", "data-field": x.name, "aria-label": x.label ?? x.name, "aria-invalid": attrs["aria-invalid"] });
 }
@@ -3217,9 +3243,9 @@ function FieldGroupView({ b, g, cx, held: held5, notes, live: live3, onPatch }) 
 var viewOf = (x) => views[x.type] ?? text2;
 var note = (x, def, was) => x.error ? ["fn err", x.error] : def != null ? ["fn def", def] : x.was != null ? ["fn was", `${was} ${x.was}`] : ["fn", x.doc ?? ""];
 function controlCx(x, key4, cx, held5) {
-  const hold = (sent4, w) => {
+  const hold = (sent4, w2) => {
     held5.sent[x.name] = sent4;
-    held5.wait(x.name, w);
+    held5.wait(x.name, w2);
     cx.put(x.name, lit(x, sent4), held5.form);
   };
   return { locale: cx.locale, key: key4, value: cx.held(x.name, held5.form), put: (to2) => cx.put(x.name, to2, held5.form), screen: cx.screen, block: held5.block, file: cx.file, hold, send: held5.send && ((v) => held5.send?.(x.name, v)), submit: held5.submit && ((v) => held5.submit?.(x.name, v)), found: "filters" in x && typeof x.filters === "string" ? cx.seek[x.filters] : void 0 };
@@ -3241,16 +3267,16 @@ var fieldAttrs = (x, cx, label5, nameIt, desc) => ({
 });
 function field(x, key4, cx, held5, shown8) {
   const v = viewOf(x);
-  const w = (k) => word2(cx, k);
+  const w2 = (k) => word3(cx, k);
   const now2 = cx.held(x.name, held5.form);
   const chg = isChanged(x, now2);
-  const def = defaultNote(x, now2, w);
+  const def = defaultNote(x, now2, w2);
   const group3 = Boolean(v.group?.(x));
   const label5 = x.label ?? x.name;
-  const [cls, say2] = shown8 ?? note(group3 ? { ...x, error: null } : x, def, w("was"));
+  const [cls, say2] = shown8 ?? note(group3 ? { ...x, error: null } : x, def, w2("was"));
   const said8 = Object.prototype.hasOwnProperty.call(cx.edits[held5.form] ?? {}, x.name) ? cx.v.says[x.name] : void 0;
-  const [tag2, pop, head6] = fieldHead(x, cx, label5, chg, w("changed"), cls, say2, v.whole);
-  const desc = chg ? def ?? w("changed") : void 0;
+  const [tag2, pop, head6] = fieldHead(x, cx, label5, chg, w2("changed"), cls, say2, v.whole);
+  const desc = chg ? def ?? w2("changed") : void 0;
   const attrs = fieldAttrs(x, cx, label5, !group3 && pop, desc);
   const control = v.draw(x, { ...controlCx(x, key4, cx, held5), note: h("span", cls, null, say2), badge: tag2 }, attrs);
   return h(group3 || v.whole || pop ? "div" : "label", rowClass(x, v.row, held5.solo, chg), { key: x.name, hidden: cx.v.hidden.has(x.name) || void 0 }, head6, control, said8 ? h("span", "fe", null, said8) : null);
@@ -3317,7 +3343,7 @@ function form({ b, hooks: hooks4 }) {
   };
   const held5 = {
     sent: sent4.current,
-    wait: (n, w) => setWaits((o) => ({ ...o, [n]: w })),
+    wait: (n, w2) => setWaits((o) => ({ ...o, [n]: w2 })),
     form: formId,
     block: b.id ?? void 0,
     send: out2,
@@ -3332,8 +3358,8 @@ function form({ b, hooks: hooks4 }) {
   return h("div", wide2 ? `form as-surface${wide2}` : "form say", { ...hooks4, ...heard, "data-id": formId, style: grid5, "data-busy": stop2 ? "" : void 0, onKeyDown: onEnter(() => send5()) }, ...rows4, wait, saved, footer(b, cx, go3));
 }
 function waiting(b, allFields, cx, waits4) {
-  const all = Object.values(waits4), up = all.reduce((n, w) => n + w.up, 0), bad = all.some((w) => w.failed > 0);
-  const line5 = bad ? word2(cx, "stuck") : up ? fill6(word2(cx, up > 1 ? "waitN" : "wait1"), { n: up }) : "";
+  const all = Object.values(waits4), up = all.reduce((n, w2) => n + w2.up, 0), bad = all.some((w2) => w2.failed > 0);
+  const line5 = bad ? word3(cx, "stuck") : up ? fill6(word3(cx, up > 1 ? "waitN" : "wait1"), { n: up }) : "";
   const wait = allFields.some((x) => viewOf(x).waits) ? h("span", `say-busy${bad ? " bad" : ""}`, null, line5) : null;
   return [up > 0 || bad || holding(allFields, cx, b.id ?? ""), wait];
 }
@@ -3425,7 +3451,7 @@ function config({ b, hooks: hooks4 }) {
   };
   const held5 = {
     sent: sent4.current,
-    wait: (n, w) => w.up + w.failed === 0 && save2(n, sent4.current[n]),
+    wait: (n, w2) => w2.up + w2.failed === 0 && save2(n, sent4.current[n]),
     form: form2,
     block: b.id ?? void 0,
     send: !s && b.action && !b.autosave ? save2 : void 0,
@@ -3666,13 +3692,13 @@ function plan2(g, b, m, counts, was) {
   const centre2 = /* @__PURE__ */ new Map(), used = new Set(g.side.values());
   let left = m.gutter;
   for (const s of [-1, 0, 1].filter((s2) => used.has(s2))) {
-    const w = m.widths[s + 1] ?? 0;
-    centre2.set(s, left + w / 2);
-    left += w + m.gap;
+    const w2 = m.widths[s + 1] ?? 0;
+    centre2.set(s, left + w2 / 2);
+    left += w2 + m.gap;
   }
   const box4 = (id) => {
-    const s = g.side.get(id) ?? 0, w = m.widths[s + 1] ?? 0, y = TOP2 + (g.row.get(id) ?? 0) * (m.height + m.rowGap), mx = centre2.get(s) ?? 0;
-    return { x: mx - w / 2, y, w, h: m.height, mx, my: y + m.height / 2 };
+    const s = g.side.get(id) ?? 0, w2 = m.widths[s + 1] ?? 0, y = TOP2 + (g.row.get(id) ?? 0) * (m.height + m.rowGap), mx = centre2.get(s) ?? 0;
+    return { x: mx - w2 / 2, y, w: w2, h: m.height, mx, my: y + m.height / 2 };
   };
   const limited = (id) => node(b, id)["limit"] != null;
   const paths = [];
@@ -3853,6 +3879,7 @@ import { haptic as haptic5 } from "./core.js";
 
 // react/src/kinds/media.ts
 import { createElement as createElement23, Fragment as Fragment3, useContext as useContext15, useLayoutEffect as useLayoutEffect4, useReducer, useRef as useRef19, useState as useState22 } from "react";
+import { word as word4 } from "./core.js";
 
 // src/core/kind/media.ts
 var SMALL = 0.02;
@@ -4115,7 +4142,7 @@ function build(z, skip) {
   box4.append(stage2, xhair());
   return { box: box4, stage: stage2 };
 }
-function loupe(el4, w, z, o) {
+function loupe(el4, w2, z, o) {
   let id = null;
   let [x0, y0] = [0, 0];
   let live3 = null;
@@ -4147,7 +4174,7 @@ function loupe(el4, w, z, o) {
     id = e.pointerId;
     [x0, y0] = [e.clientX, e.clientY];
     live3 = build(z, o?.skip);
-    w.append(live3.box);
+    w2.append(live3.box);
     place3(e.clientX, e.clientY);
   });
   el4.addEventListener("pointermove", (e) => {
@@ -4179,14 +4206,14 @@ function beside2(el4, wire3) {
   wire3();
   el4.after(...Array.from(el4.parentElement?.children ?? []).slice(n));
 }
-function shape(m, w, ht) {
-  const [x1, y1] = [(m.at[0] ?? 0) * w, (m.at[1] ?? 0) * ht];
-  const [x2, y2] = [(m.to?.[0] ?? m.at[0] ?? 0) * w, (m.to?.[1] ?? m.at[1] ?? 0) * ht];
+function shape(m, w2, ht) {
+  const [x1, y1] = [(m.at[0] ?? 0) * w2, (m.at[1] ?? 0) * ht];
+  const [x2, y2] = [(m.to?.[0] ?? m.at[0] ?? 0) * w2, (m.to?.[1] ?? m.at[1] ?? 0) * ht];
   const both = (t, a2) => [h(t, "mkh", a2), h(t, "mki", a2)];
   const r = { x: Math.min(x1, x2), y: Math.min(y1, y2), width: Math.abs(x2 - x1), height: Math.abs(y2 - y1) };
-  const body5 = m.path ? both("polyline", { points: m.path.map((p) => `${(p[0] ?? 0) * w},${(p[1] ?? 0) * ht}`).join(" ") }) : m.kind === "line" || m.kind === "arrow" ? both("line", { x1, y1, x2, y2 }) : m.kind === "box" ? both("rect", r) : m.kind === "highlight" ? [h("rect", "mkl", r)] : m.kind === "ellipse" ? both("ellipse", { cx: (x1 + x2) / 2, cy: (y1 + y2) / 2, rx: r.width / 2, ry: r.height / 2 }) : [];
+  const body5 = m.path ? both("polyline", { points: m.path.map((p) => `${(p[0] ?? 0) * w2},${(p[1] ?? 0) * ht}`).join(" ") }) : m.kind === "line" || m.kind === "arrow" ? both("line", { x1, y1, x2, y2 }) : m.kind === "box" ? both("rect", r) : m.kind === "highlight" ? [h("rect", "mkl", r)] : m.kind === "ellipse" ? both("ellipse", { cx: (x1 + x2) / 2, cy: (y1 + y2) / 2, rx: r.width / 2, ry: r.height / 2 }) : [];
   if (m.kind !== "arrow" || m.path) return body5;
-  const [a, len] = [Math.atan2(y2 - y1, x2 - x1), Math.max(w, ht) * 0.025];
+  const [a, len] = [Math.atan2(y2 - y1, x2 - x1), Math.max(w2, ht) * 0.025];
   const [bx, by, s, co] = [x2 - len * Math.cos(a), y2 - len * Math.sin(a), len / 2 * Math.sin(a), len / 2 * Math.cos(a)];
   return [...body5, ...both("polygon", { points: `${x2},${y2} ${bx + s},${by - co} ${bx - s},${by + co}` })];
 }
@@ -4223,11 +4250,11 @@ function media2({ b, hooks: hooks4 }) {
   const [now2, show2] = useState22(null);
   const [root, z] = [useRef19(null), useRef19(null)];
   const after = useRef19({});
-  const k = JSON.stringify([b, v["tool"], v["into"], v["sel"], v["typing"]]);
+  const k = JSON.stringify([b, cx.locale.lang, v["tool"], v["into"], v["sel"], v["typing"]]);
   const c = { act: (a) => live3.current.act(a), held: keep.current };
   const wires = [];
   useLayoutEffect4(() => {
-    for (const w of wires) w(c);
+    for (const w2 of wires) w2(c);
   }, [k]);
   useLayoutEffect4(() => {
     const { focus, press: press2 } = after.current;
@@ -4247,7 +4274,7 @@ function media2({ b, hooks: hooks4 }) {
     const at3 = (px2, py) => [(px2 - r.left) / (r.width || 1), (py - r.top) / (r.height || 1)];
     return { from: at3(x, y), to: at3(x + dx, y + dy) };
   };
-  const o = { b, k, v, shown: now2?.k === k ? now2 : null, show: show2, reach, again, wires };
+  const o = { b, lang: cx.locale.lang, k, v, shown: now2?.k === k ? now2 : null, show: show2, reach, again, wires };
   return h("figure", "media mkm", { ...hooks4, ref: root }, createElement23(Fragment3, { key: k }, ...marked(o, c, z)));
 }
 function marked(o, c, z) {
@@ -4265,7 +4292,7 @@ function marked(o, c, z) {
     art.push(p.art);
     top4.push(p.top);
   };
-  const w = ref();
+  const w2 = ref();
   const out2 = held(c, { block: b, rules: media, grab: { draw: pen2(tool2 ?? kinds2[0] ?? "pin") }, item: "draw" });
   for (const m of marks3) {
     const g = [{ body: m.id }, { end: m.id }, { remove: m.id }].find((x) => media.word(b, x));
@@ -4275,16 +4302,16 @@ function marked(o, c, z) {
     const gr = ref();
     paint(merged(m, d3), !mine && isChange(h0) ? " sent" : "", gr);
     if (mine) late.push(painted(b, m, " ghost").art);
-    if (!m.fixed) stops(o, { m, d: d3, gr, sel: m.id === sel?.id, top: top4, w, z });
+    if (!m.fixed) stops(o, { m, d: d3, gr, sel: m.id === sel?.id, top: top4, w: w2, z });
   }
   if (isChange(out2) && out2.kind) paint({ id: "", kind: out2.kind, at: out2.at ?? [], to: out2.to ?? null, text: out2.text ?? null }, " sent");
   if (shown8?.item === "draw" && shown8.kind && shown8.c.at) paint(merged({ id: "", kind: shown8.kind, at: [] }, shown8.c), " new");
   art.push(...late);
   const zooms2 = b.draw && b.tools?.length === 1 && tool2 === "pin";
-  const tools2 = b.draw && b.tools?.length ? bar2(o, { tool: tool2, groups: groups2, into, sel, pen: pen2, zoom: zooms2 ? { w, z } : null }) : null;
-  const under = b.draw && tool2 ? surface(o, { tool: tool2, pen: pen2(tool2), w, z }) : null;
+  const tools2 = b.draw && b.tools?.length ? bar2(o, { tool: tool2, groups: groups2, into, sel, pen: pen2, zoom: zooms2 ? { w: w2, z } : null }) : null;
+  const under = b.draw && tool2 ? surface(o, { tool: tool2, pen: pen2(tool2), w: w2, z }) : null;
   if (b.draw && tool2 === "text" && Array.isArray(v["typing"])) top4.push(typing3(o, { at: v["typing"], pen: pen2("text") }));
-  const parts2 = [tools2, frame2(b, h("img", "", { src: b.src, alt: b.alt, width: b.width, height: b.height }), art, top4, { w, z, cls: zooms2 ? " zoom" : "", under })];
+  const parts2 = [tools2, frame2(b, h("img", "", { src: b.src, alt: b.alt, width: b.width, height: b.height }), art, top4, { w: w2, z, cls: zooms2 ? " zoom" : "", under })];
   if (!marks3.length && b.draw && b.hint !== false) parts2.push(h("p", "mkhint", null, HINT));
   if (b.caption) parts2.push(h("figcaption", "", null, b.caption));
   return parts2;
@@ -4371,7 +4398,7 @@ function bar2(o, t) {
     o.again();
   };
   const options2 = t.groups.map((g) => h("option", "", { value: g }, g));
-  const groups2 = t.groups.length ? h("label", "mkgp", null, h("span", "m", null, "into"), h("select", "", { "aria-label": "Into group", value: t.into, onChange: into }, ...options2)) : null;
+  const groups2 = t.groups.length ? h("label", "mkgp", null, h("span", "m", null, word4(o.lang, "into")), h("select", "", { "aria-label": word4(o.lang, "intoGroup"), value: t.into, onChange: into }, ...options2)) : null;
   const right = h("div", "mkr", null, b.remove ? remove(o, t.sel) : null, ...t.zoom ? zoom(o, t.zoom) : []);
   return h("div", "mkbar", null, h("div", "mktl", { role: "toolbar", "aria-label": "Marks" }, ...tools2), groups2, right);
 }
@@ -4390,7 +4417,7 @@ function remove(o, sel) {
       } }));
       el4.addEventListener("click", () => run3({ dir: "right" }));
     });
-  return h("button", "bad", { ref: r, type: "button", "data-key": "rm", disabled: id === null || void 0 }, h("span", "", null, "delete"));
+  return h("button", "bad", { ref: r, type: "button", "data-key": "rm", disabled: id === null || void 0 }, h("span", "", null, word4(o.lang, "delete")));
 }
 function surface(o, s) {
   const { b, k, v } = o;
@@ -4456,13 +4483,13 @@ function zoom(o, at3) {
   ];
   const refs = ways.map(() => ref());
   o.wires.push(() => {
-    const [w, z, p] = [at3.w.current, at3.z.current, pct2.current];
-    if (!w || !z || !p) return;
+    const [w2, z, p] = [at3.w.current, at3.z.current, pct2.current];
+    if (!w2 || !z || !p) return;
     const apply = (n) => {
       z.style.width = `${n * 100}%`;
       p.textContent = `${Math.round(n * 100)}%`;
     };
-    zoomed(w, v, { min: 1, max: 3, apply });
+    zoomed(w2, v, { min: 1, max: 3, apply });
     const now2 = () => typeof v["zoom"] === "number" ? v["zoom"] : 1;
     ways.forEach(([, , go3], n) => refs[n]?.current?.addEventListener("click", () => apply(v["zoom"] = Math.min(3, Math.max(1, go3(now2()))))));
   });
@@ -4816,7 +4843,7 @@ function list2({ b, hooks: hooks4 }) {
   }, [b]);
   const s = cx.seek[b.id ?? ""];
   const rows4 = s?.q ? b.rows.filter((r) => hits(said5(r), s.q)) : b.rows;
-  const none2 = s?.q && !s.n ? h("div", "lsm sm", null, fill7(word2(cx, "nomatch"), { q: s.q }), " ", btn(word2(cx, "clear"), "", void 0, void 0, { onClick: () => cx.put(s.name, "") })) : null;
+  const none2 = s?.q && !s.n ? h("div", "lsm sm", null, fill7(word3(cx, "nomatch"), { q: s.q }), " ", btn(word3(cx, "clear"), "", void 0, void 0, { onClick: () => cx.put(s.name, "") })) : null;
   const empty3 = !b.rows.length && b.empty ? h("p", "empty", null, b.empty) : null;
   const wide2 = Math.max(0, ...b.rows.filter((r) => r.type === "row").map((r) => drawn(r.figure)));
   const style = wide2 > 1 ? { "--faces": String(wide2) } : void 0;
@@ -4974,9 +5001,9 @@ function picker2(home, opener2, r) {
   pop.showPopover();
   if (!matchMedia("(max-width: 600px)").matches) {
     const a = opener2.getBoundingClientRect();
-    const { width: w, height: t } = pop.getBoundingClientRect();
+    const { width: w2, height: t } = pop.getBoundingClientRect();
     pop.style.top = `${Math.max(0, Math.min(a.bottom, innerHeight - t))}px`;
-    pop.style.left = `${Math.max(0, Math.min(a.left, innerWidth - w))}px`;
+    pop.style.left = `${Math.max(0, Math.min(a.left, innerWidth - w2))}px`;
   }
   input4.focus();
 }
@@ -5158,11 +5185,11 @@ function split(b) {
 }
 var fit = (v, lo, hi) => Math.round(Math.min(Math.max(v, lo), Math.max(lo, hi)));
 function clamp3(p, vw, vh) {
-  const w = Math.min(p.w, vw - 2 * MIN.margin);
+  const w2 = Math.min(p.w, vw - 2 * MIN.margin);
   const h4 = Math.min(p.h, vh - 2 * MIN.margin);
-  const mx = Math.max(0, (vw - w) / 2 - MIN.margin);
+  const mx = Math.max(0, (vw - w2) / 2 - MIN.margin);
   const my = Math.max(0, (vh - h4) / 2 - MIN.margin);
-  return { x: fit(p.x, -mx, mx), y: fit(p.y, -my, my), w: Math.round(w), h: Math.round(h4) };
+  return { x: fit(p.x, -mx, mx), y: fit(p.y, -my, my), w: Math.round(w2), h: Math.round(h4) };
 }
 function opening(b, vw, vh) {
   const s = bounds(b);
@@ -5172,9 +5199,9 @@ function opening(b, vw, vh) {
   return { ...p, x: s?.at === "end" ? edge2 : 0 };
 }
 var sized2 = (f, dw, dh) => {
-  const w = fit(f.at.w + dw, MIN.w, f.vw - 2 * MIN.margin);
+  const w2 = fit(f.at.w + dw, MIN.w, f.vw - 2 * MIN.margin);
   const h4 = fit(f.at.h + dh, MIN.h, f.vh - 2 * MIN.margin);
-  return clamp3({ x: f.at.x + (w - f.at.w) / 2, y: f.at.y + (h4 - f.at.h) / 2, w, h: h4 }, f.vw, f.vh);
+  return clamp3({ x: f.at.x + (w2 - f.at.w) / 2, y: f.at.y + (h4 - f.at.h) / 2, w: w2, h: h4 }, f.vw, f.vh);
 };
 var widened = (f, dw) => ({ ...f.at, w: fit(f.at.w + dw, COLUMN, f.vw / 2) });
 var gone = (f) => Math.min(f.at.h / 3, 120);
@@ -5717,7 +5744,7 @@ import { linkable as linkable8, sideCount as sideCount2 } from "./core.js";
 
 // react/src/kinds/sidebar.ts
 import { createElement as createElement26, useContext as useContext24, useLayoutEffect as useLayoutEffect9, useRef as useRef25, useState as useState25 } from "react";
-import { actionOf as actionOf5, haptic as haptic7, linkable as linkable7, sideCount, sideIcon, sideSheet, sideTabs } from "./core.js";
+import { actionOf as actionOf5, haptic as haptic7, linkable as linkable7, sideCount, sideIcon, sideSheet, sideTabs, word as word5 } from "./core.js";
 
 // src/sidebar.ts
 var HOVER_IN = 150;
@@ -5823,7 +5850,7 @@ function sheets(root, signal, sheet2) {
   }, { signal });
   lit3(null);
 }
-function behave(root, key4, store, asked2, sheet2, open2) {
+function behave(root, key4, store, asked2, sheet2, open2, lang) {
   const q = (s) => root.querySelector(s);
   const [panel, pin2] = [q(".sdp"), q(".sdpin")];
   if (!panel || !pin2) return () => {
@@ -5842,7 +5869,7 @@ function behave(root, key4, store, asked2, sheet2, open2) {
     shown8 = s;
     root.dataset["side"] = shown8 === "rail" && pinned ? "pinned" : shown8;
     pin2.setAttribute("aria-pressed", String(pinned));
-    pin2.setAttribute("aria-label", pinned ? "unpin sidebar" : "pin sidebar");
+    pin2.setAttribute("aria-label", word(lang, pinned ? "unpinSide" : "pinSide"));
   };
   const menuOpen = () => Boolean(panel.querySelector(".sdf .mnu:popover-open"));
   const hover = (s, ms) => (e) => {
@@ -5955,13 +5982,14 @@ function runGo(where, b, cx) {
 }
 function sidebar({ b, hooks: hooks4 }) {
   const cx = useContext24(Cx);
+  const lang = cx.locale.lang;
   const ref3 = useRef25(null);
   const [only, setOnly] = useState25();
   const id = `sd-${b.id ?? "side"}`;
   const { tabs, more, here } = sideTabs(b);
   const parents = useRef25(/* @__PURE__ */ new Map());
   const show2 = useRef25((by) => setOnly(by ? parents.current.get(by.title) ?? null : void 0));
-  useLayoutEffect9(() => ref3.current ? behave(ref3.current, `sidebar-pin:${b.id ?? "side"}`, kept3, b.pinned === true, show2.current) : void 0, [b]);
+  useLayoutEffect9(() => ref3.current ? behave(ref3.current, `sidebar-pin:${b.id ?? "side"}`, kept3, b.pinned === true, show2.current, void 0, lang) : void 0, [b, lang]);
   const open2 = only === void 0 ? null : sideSheet(b, only, [], "More", cx.v.acts);
   useLayoutEffect9(() => {
     if (open2?.here) ref3.current?.querySelector(`dialog [data-id="${CSS.escape(open2.here)}"]`)?.setAttribute("aria-current", "page");
@@ -5991,7 +6019,7 @@ function sidebar({ b, hooks: hooks4 }) {
       "div",
       "sdp",
       { id, ...asDrawer(phone2, id) },
-      h("div", "sdh", null, b.brand ? link(b.brand, false, "sdk sdb") : null, button3("sdpin", "pin sidebar", "pin", "unpin")),
+      h("div", "sdh", null, b.brand ? link(b.brand, false, "sdk sdb") : null, button3("sdpin", word5(lang, "pinSide"), word5(lang, "pin"), word5(lang, "unpin"))),
       h("div", "sdg", null, ...groups2.length ? groups2 : [h("p", "empty", null, b.empty ?? "No pages yet")]),
       foot3
     ),
@@ -6032,11 +6060,11 @@ var scroller = (e) => {
   return document.scrollingElement ?? document.documentElement;
 };
 var zoom2 = (s, well, col, keep, drawn5) => {
-  let w = typeof keep["zoom"] === "number" ? keep["zoom"] : 1;
+  let w2 = typeof keep["zoom"] === "number" ? keep["zoom"] : 1;
   let [o, shown8] = [[0, 0], 1];
   const write = (z) => {
-    const k = z / w;
-    [w, shown8] = [z, 1];
+    const k = z / w2;
+    [w2, shown8] = [z, 1];
     col.classList.remove("zs");
     col.style.cssText = `--z:${z}`;
     well.scrollLeft = (o[0] ?? 0) * k - well.clientWidth / 2;
@@ -6044,10 +6072,10 @@ var zoom2 = (s, well, col, keep, drawn5) => {
     drawn5(z);
   };
   const apply = (z, live3) => {
-    if (z === w && shown8 === 1) return;
+    if (z === w2 && shown8 === 1) return;
     if (shown8 === 1) o = [well.scrollLeft + well.clientWidth / 2, Math.max(0, Math.min(col.offsetHeight, innerHeight / 2 - well.getBoundingClientRect().top))];
     const was = shown8;
-    shown8 = z / w;
+    shown8 = z / w2;
     col.classList.toggle("zs", !live3);
     col.style.transformOrigin = `${o[0] ?? 0}px ${o[1] ?? 0}px`;
     col.style.transform = `scale(${shown8})`;
@@ -6057,8 +6085,8 @@ var zoom2 = (s, well, col, keep, drawn5) => {
   };
   zoomed(well, keep, { min: 1, max: MOST, apply });
   well.style.touchAction = "pan-x pan-y";
-  col.style.cssText = `--z:${w}`;
-  drawn5(w);
+  col.style.cssText = `--z:${w2}`;
+  drawn5(w2);
 };
 function paging(s, b, had) {
   const n = b.pages.length;
@@ -6075,14 +6103,14 @@ function paging(s, b, had) {
     im?.addEventListener("error", () => im.replaceWith(named5(h3("div", "dcx bad", `Page ${i + 1} didn't load. ${b.pages[i]?.alt ?? ""}`))));
   });
   const at3 = () => Math.min(n - 1, Math.max(0, typeof keep["at"] === "number" ? keep["at"] : 0));
-  let w = 1;
+  let w2 = 1;
   const sync = () => {
     count.textContent = `page ${at3() + 1} of ${n}`;
     const had2 = document.activeElement;
     [prev.disabled, next.disabled] = [at3() === 0, at3() === n - 1];
-    [out2.disabled, fit6.disabled, into.disabled] = [w <= 1, w <= 1, w >= MOST];
+    [out2.disabled, fit6.disabled, into.disabled] = [w2 <= 1, w2 <= 1, w2 >= MOST];
     if ([prev, next, out2, fit6, into].some((x) => x.disabled && x === had2)) well.focus({ preventScroll: true });
-    fit6.replaceChildren(h3("span", "", w <= 1 ? "fit" : `${Math.round(w * 100)}%`));
+    fit6.replaceChildren(h3("span", "", w2 <= 1 ? "fit" : `${Math.round(w2 * 100)}%`));
   };
   const go3 = (i) => {
     keep["at"] = Math.min(n - 1, Math.max(0, i));
@@ -6097,7 +6125,7 @@ function paging(s, b, had) {
     sync();
   };
   s.ownerDocument.addEventListener("scroll", seen3, { capture: true, passive: true });
-  zoom2(s, well, col, keep, (z) => (w = z, sync()));
+  zoom2(s, well, col, keep, (z) => (w2 = z, sync()));
   well.addEventListener("keydown", (e) => {
     if (e.key !== "PageDown" && e.key !== "PageUp") return;
     e.preventDefault();
@@ -6358,14 +6386,14 @@ function round3(d3, now2, cx) {
   const body5 = now2 && (d3.lane || d3.blocks?.length || links.length) ? h("div", "rdb", null, ...lane2, ...kids2(d3.blocks), links.length ? h("div", "rdk", null, ...link3) : null) : null;
   return h("li", `rd ${d3.state}${now2 ? " now" : ""}`, null, h("i", "rdm", { "aria-label": d3.state }), h("div", "rdx", null, l, body5));
 }
-var word3 = /^[\w-]+$/;
+var word6 = /^[\w-]+$/;
 var go = (x, b, cx) => () => x.tap ? (haptic8(x.haptic), cx.tap(x.tap)) : void cx.act({ action: x.action ?? "", block: b.id, values: x.values ?? {}, confirm: x.confirm, haptic: x.haptic, form: x.form });
 function pressable(a, i, b, cx) {
   const url2 = urlOf(a.tap);
   const bad = a.tone === "bad" ? "bad" : "";
   if (!a.icon) return createElement31(Fragment5, { key: i }, act(a, bad, cx, url2, url2 ? void 0 : go(a, b, cx)));
   const k = actionOf6(a);
-  const face6 = svgIcon(a.icon) ?? h("span", "as-button-label", null, word3.test(a.icon) ? a.label : a.icon);
+  const face6 = svgIcon(a.icon) ?? h("span", "as-button-label", null, word6.test(a.icon) ? a.label : a.icon);
   const own4 = { key: i, "aria-label": a.label, title: a.label, "data-action": sends2(a.tap, a.action), "data-act": k || void 0 };
   const cls = `ia ${bad}`.trim();
   if (url2) return h("a", `btn ${cls}`, { ...own4, ...out(url2) }, face6);
@@ -6424,7 +6452,7 @@ function row2({ b, hooks: hooks4 }) {
   const open2 = last !== void 0 && last.state === "needs" !== flip2;
   const sub = b.subtitle == null || open2 ? null : typeof b.subtitle === "string" ? { text: b.subtitle } : b.subtitle;
   const badge4 = b.badge ? [" ", badge("b-row__badge", b.badge, cx)] : [];
-  const changed = word2(cx, "changed");
+  const changed = word3(cx, "changed");
   const changedDot = b.changed ? h("span", "b-changed", { role: "img", "aria-label": changed, title: changed }) : null;
   const main = h("span", "rm", null, b.key == null ? null : h("span", "rk b-row__key", null, b.key), h("span", "rt b-row__title as-title-label", null, b.title ?? "", changedDot), ...badge4, sub ? h("span", `rs b-row__subtitle ${sub.tone ?? ""}${sub.hits?.length ? " hit" : ""}`, null, ...marked2(sub, cx)) : null, ...open2 ? [] : (b.meta ?? []).map((m) => typeof m === "string" ? { text: m } : m).map((m, i) => h("span", `rs b-row__meta ${m.tone ?? ""}`, { key: `m${i}` }, ticked2(m.text, cx))), chips("span", "rcp b-row__badges", "b-row__chip", b.badges, cx), b.bar ? meter("span", "rpg", b.bar, { style: { "--v": percent(b.bar) } }, h("b", "", null)) : null);
   const parts2 = [rail(b), tick2(b, cx), b.figure?.avatars?.length ? avatars(b.figure, `${cx.screen}:${String(b.id)}`, cx.locale.lang === "th", " b-row__figure") : b.figure ? figure(b.figure, "b-row__figure") : null, main, b.value != null ? h("span", "rv b-row__value", null, ticked2(b.value, cx)) : null, buttons(b, cx), trail(b, cx), dot(b, cx)];
@@ -6783,17 +6811,17 @@ var STEPS5 = [
   ["Wider", { dir: "right" }],
   ["Narrower", { dir: "left" }]
 ];
-var fit3 = (b, w) => {
+var fit3 = (b, w2) => {
   const lo = b.column?.min ?? 0;
   const hi = Math.max(b.column?.max ?? Number.MAX_SAFE_INTEGER, lo);
-  return Math.round(Math.min(Math.max(w, lo), hi));
+  return Math.round(Math.min(Math.max(w2, lo), hi));
 };
 var section = {
   word: (b, g) => b.stretch != null && b.column?.width != null && b.id === g ? "stretch" : null,
   start: (b, g) => section.word(b, g) ? b.column?.width ?? null : null,
   candidate: (b, g, r) => {
-    const w = section.start(b, g);
-    return w === null ? null : fit3(b, w + r);
+    const w2 = section.start(b, g);
+    return w2 === null ? null : fit3(b, w2 + r);
   },
   nudge: (b, g, from, by) => {
     if (!section.word(b, g) || by.dir === "up" || by.dir === "down") return null;
@@ -6868,9 +6896,9 @@ function grip(col, b, c) {
   e.dataset["action"] = g.action;
   col.append(e);
   const sign2 = () => (col.nextElementSibling ? 1 : -1) * (getComputedStyle(col).direction === "rtl" ? -1 : 1);
-  const show2 = (w) => {
-    for (const v of ["--cw", "--cm"]) col.style.setProperty(v, `${w ?? from}px`);
-    e.setAttribute("aria-valuenow", String(w ?? from));
+  const show2 = (w2) => {
+    for (const v of ["--cw", "--cm"]) col.style.setProperty(v, `${w2 ?? from}px`);
+    e.setAttribute("aria-valuenow", String(w2 ?? from));
   };
   gestured(e, c, { block: b, gesture: g, rules: section, grab: id, item: id, reach: (dx) => Math.round(sign2() * dx), show: show2 });
 }
@@ -6936,8 +6964,8 @@ var GROUP = { waiting: "needs", blocked: "needs", asleep: "idle", in: "working" 
 var SH = { needs: "r", working: "g" };
 function section2({ b, hooks: hooks4 }) {
   const cx = useContext33(Cx);
-  const w = (b.header ?? "").split(" ")[0] ?? "";
-  const k = GROUP[w] ?? w;
+  const w2 = (b.header ?? "").split(" ")[0] ?? "";
+  const k = GROUP[w2] ?? w2;
   const open2 = b.fold?.open ?? null;
   const ref3 = useRef31(null);
   const act3 = useRef31(cx.act);
@@ -7011,6 +7039,7 @@ function stat({ b, hooks: hooks4 }) {
 
 // react/src/kinds/table.ts
 import { useContext as useContext35, useLayoutEffect as useLayoutEffect13, useReducer as useReducer3, useRef as useRef32 } from "react";
+import { word as word7 } from "./core.js";
 
 // src/core/kind/table.ts
 var STEPS6 = [
@@ -7351,6 +7380,7 @@ function stick(t) {
 
 // react/src/kinds/table.ts
 var FORMAT = { csv: "CSV", xlsx: "Excel" };
+var w = (v, k, vars2) => word7(v.lang, k, vars2);
 var send4 = (v, action, values4) => void v.c.act({ action, block: v.b.id, values: values4 });
 var go2 = (v, f) => ({ onClick: () => (f(), v.draw()) });
 var sent3 = (v, row6, col) => {
@@ -7399,31 +7429,31 @@ ${pk(p)}`;
 var every = (v, d3, cls = "") => tick3(v, d3.all, "Select all shown rows", (on) => v.st.sel = new Set(on ? d3.items.map((r) => r.id) : []), d3.sel > 0 && !d3.all, cls);
 var menu2 = (v, name, label5) => btn(label5, "", void 0, void 0, { "aria-expanded": String(v.st.menu === name), ...go2(v, () => v.st.menu = v.st.menu === name ? "" : name) });
 function exporter(v, d3, f) {
-  const label5 = v.b.export?.length === 1 ? `export ${(FORMAT[f] ?? f).toLowerCase()}` : FORMAT[f] ?? f;
+  const label5 = v.b.export?.length === 1 ? `${w(v, "export")} ${(FORMAT[f] ?? f).toLowerCase()}` : FORMAT[f] ?? f;
   const values4 = () => ({ format: f, columns: d3.cols.map((x) => x.id), sort: v.st.sort, q: v.st.q, facets: Object.fromEntries([...v.st.facets].filter(([, s]) => s.size).map(([k, s]) => [k, [...s]])), rows: [...v.st.sel] });
   return btn(label5, "", void 0, "export", { onClick: () => send4(v, "export", values4()) });
 }
 function sorter(v, d3) {
-  const opts = [h("option", "", { value: "" }, "sort: as sent")];
-  for (const x of d3.cols) if (x.sort !== false) for (const dir of ["asc", "desc"]) opts.push(h("option", "", { value: `${x.id}:${dir}` }, `sort: ${x.label.toLowerCase()} ${dir === "asc" ? "\u2191" : "\u2193"}`));
+  const opts = [h("option", "", { value: "" }, w(v, "sortSent"))];
+  for (const x of d3.cols) if (x.sort !== false) for (const dir of ["asc", "desc"]) opts.push(h("option", "", { value: `${x.id}:${dir}` }, w(v, "sortBy", { col: x.label.toLowerCase(), dir: dir === "asc" ? "\u2191" : "\u2193" })));
   const change = (e) => {
     const [by, dir] = e.target.value.split(":");
     v.st.sort = by && (dir === "asc" || dir === "desc") ? { by, dir } : null;
     v.draw();
   };
-  return h("select", "tbs", { "aria-label": "Sort", value: v.st.sort ? `${v.st.sort.by}:${v.st.sort.dir}` : "", onChange: change }, ...opts);
+  return h("select", "tbs", { "aria-label": w(v, "sortLabel"), value: v.st.sort ? `${v.st.sort.by}:${v.st.sort.dir}` : "", onChange: change }, ...opts);
 }
 function bar4(v, d3) {
   const { b, st } = v, n = b.rows.filter((r) => !r.group).length;
-  const q = h("input", "tbq", { key: "q", type: "search", placeholder: "filter", value: st.q, "aria-label": `Filter ${b.title ?? "rows"}`, onChange: (e) => (st.q = e.target.value, v.draw()) });
+  const q = h("input", "tbq", { key: "q", type: "search", placeholder: w(v, "filter"), value: st.q, "aria-label": `Filter ${b.title ?? "rows"}`, onChange: (e) => (st.q = e.target.value, v.draw()) });
   const out2 = [];
   if (d3.pick) out2.push(every(v, d3, "tbk"));
   if (d3.sel) {
-    out2.push(h("b", "tbt", null, `${d3.sel} selected`));
+    out2.push(h("b", "tbt", null, w(v, "selected", { n: d3.sel })));
     for (const a of b.select?.actions ?? []) out2.push(btn(a.label, a.bad ? "bad" : "", void 0, a.action, { onClick: () => send4(v, a.action, { rows: [...st.sel] }) }));
     out2.push(h("span", "tbn", null));
-  } else out2.push(b.title ? h("b", "tbt", null, b.title) : null, b.hide?.includes("count") ? null : h("span", "tbn", null, narrowed(st) ? `${d3.items.length} of ${n} rows` : `${n} row${n === 1 ? "" : "s"}`));
-  if (b.reorder && !d3.sel && (st.sort || narrowed(st))) out2.push(h("span", "tbn", null, `${st.sort ? "sorted" : "filtered"}, so rows stay put`), btn("as sent", "", void 0, void 0, go2(v, () => (st.sort = null, unfilter(v)))));
+  } else out2.push(b.title ? h("b", "tbt", null, b.title) : null, b.hide?.includes("count") ? null : h("span", "tbn", null, narrowed(st) ? w(v, "rowsOf", { n: d3.items.length, m: n }) : w(v, n === 1 ? "row1" : "rowsN", { n })));
+  if (b.reorder && !d3.sel && (st.sort || narrowed(st))) out2.push(h("span", "tbn", null, `${st.sort ? "sorted" : "filtered"}, so rows stay put`), btn(w(v, "asSent"), "", void 0, void 0, go2(v, () => (st.sort = null, unfilter(v)))));
   if (n && !d3.sel) {
     if (b.filter !== false) out2.push(q);
     for (const x of b.columns.filter((x2) => x2.facet)) {
@@ -7431,20 +7461,20 @@ function bar4(v, d3) {
       out2.push(menu2(v, `facet:${x.id}`, k ? `${x.label.toLowerCase()} \xB7 ${k}` : x.label.toLowerCase()));
     }
     out2.push(sorter(v, d3));
-    if (b.columns.length > 2 && !b.hide?.includes("columns")) out2.push(menu2(v, "columns", st.hidden.size ? `columns \xB7 ${st.hidden.size} hidden` : "columns"));
+    if (b.columns.length > 2 && !b.hide?.includes("columns")) out2.push(menu2(v, "columns", st.hidden.size ? w(v, "colsHidden", { n: st.hidden.size }) : w(v, "columns")));
   }
   const formats = n ? b.export ?? [] : [];
   if (formats.length === 1 && formats[0]) out2.push(exporter(v, d3, formats[0]));
-  else if (formats.length) out2.push(menu2(v, "export", "export"));
-  if (d3.sel) out2.push(btn("clear", "", void 0, void 0, go2(v, () => st.sel.clear())));
+  else if (formats.length) out2.push(menu2(v, "export", w(v, "export")));
+  if (d3.sel) out2.push(btn(w(v, "clear"), "", void 0, void 0, go2(v, () => st.sel.clear())));
   const menus = [];
   const tk = (on2, label5, set, off = false) => tick3(v, on2, label5, set, false, "", off);
   const press2 = (t, label5, f2, off) => btn(t, "", void 0, void 0, { "aria-label": label5, ...go2(v, f2) }, off);
   if (st.menu === "columns" && !d3.sel && n && !b.hide?.includes("columns")) menus.push(columnsPanel(b, layout(st), tk, press2, (l) => (st.hidden = new Set(l.hidden), st.order = l.order, v.keep())));
   const f = b.columns.find((x) => x.facet && st.menu === `facet:${x.id}`);
   const on = f && (st.facets.get(f.id) ?? st.facets.set(f.id, /* @__PURE__ */ new Set()).get(f.id));
-  if (f && on && !d3.sel && n) menus.push(facetPanel(b, f, on, tk, on.size ? btn("clear", "", void 0, void 0, go2(v, () => on.clear())) : null));
-  const note3 = d3.sel ? `${d3.sel} selected rows` : `${d3.items.length} rows, as sorted and shown`;
+  if (f && on && !d3.sel && n) menus.push(facetPanel(b, f, on, tk, on.size ? btn(w(v, "clear"), "", void 0, void 0, go2(v, () => on.clear())) : null));
+  const note3 = d3.sel ? w(v, "exportSel", { n: d3.sel }) : w(v, "exportAll", { n: d3.items.length });
   if (st.menu === "export" && formats.length > 1) menus.push(h("div", "tbm", null, ...formats.map((f2) => exporter(v, d3, f2)), h("p", "note", null, note3)));
   return [h("div", "tbh", null, ...out2), ...menus];
 }
@@ -7592,8 +7622,8 @@ function body4(v, d3) {
   const seen3 = drawn4(d3.rows);
   const rows4 = d3.rows.flatMap((r, i) => !seen3.includes(r) ? [] : r.group ? [group2(v, d3, i)] : [item2(v, d3, r)]);
   if (!d3.items.length) {
-    const clear = b.rows.length ? btn("clear", "", void 0, void 0, go2(v, () => (unfilter(v), v.unseek()))) : null;
-    const p = h("p", "empty", null, b.rows.length ? st.q ? `No rows match \u201C${st.q}\u201D. ` : "No rows match the filters. " : b.empty ?? "No rows yet.", clear);
+    const clear = b.rows.length ? btn(w(v, "clear"), "", void 0, void 0, go2(v, () => (unfilter(v), v.unseek()))) : null;
+    const p = h("p", "empty", null, b.rows.length ? st.q ? `${w(v, "nomatch", { q: st.q })} ` : "No rows match the filters. " : b.empty ?? "No rows yet.", clear);
     rows4.push(h("tr", "", { key: "~" }, h("td", "", { colSpan: d3.cols.length + (d3.pick ? 1 : 0) + (d3.handles ? 1 : 0) }, p)));
   }
   return h("tbody", "", d3.ed ? keys2(v) : null, ...rows4);
@@ -7607,7 +7637,7 @@ function foot2(v, d3) {
     const part3 = d3.role[i] === "title" ? "meta" : d3.role[i] ?? "meta";
     return cell3("td", x, part3, t ? [...t[0] ? [h("span", "agg", null, t[0]), " "] : [], t[1]] : [], !t, { className: t && wait && cellRole(v.b, x) === "app" ? "wait" : void 0 });
   });
-  return h("tfoot", "", null, h("tr", "", null, d3.handles ? h("td", "tbg", null) : null, d3.pick ? h("td", "tbc", null) : null, h("th", "p-title", { scope: "row" }, "Total"), ...tds));
+  return h("tfoot", "", null, h("tr", "", null, d3.handles ? h("td", "tbg", null) : null, d3.pick ? h("td", "tbc", null) : null, h("th", "p-title", { scope: "row" }, w(v, "total")), ...tds));
 }
 function live2(v, r) {
   const cells = { ...r.cells };
@@ -7625,7 +7655,7 @@ function shows(v) {
   const words5 = st.q.toLowerCase().split(/\s+/).filter(Boolean);
   const out2 = b.rows.map((r) => held(v.c, { block: b, rules: grid4, grab: r.id, item: r.id })).find(isIds);
   const all = (out2 ? out2.flatMap((id) => b.rows.find((r) => r.id === id) ?? []) : b.rows).map((r) => live2(v, r));
-  const hit = (r) => faceted(b, r, st.facets) && words5.every((w) => cols2.some((x) => shown6(x, at(r, x.id)).toLowerCase().includes(w)));
+  const hit = (r) => faceted(b, r, st.facets) && words5.every((w2) => cols2.some((x) => shown6(x, at(r, x.id)).toLowerCase().includes(w2)));
   const kept4 = all.filter((r, i) => r.group ? itemsOf(all, i).some(hit) : hit(r));
   const rows4 = sorted(kept4, sort(v), st.sort?.dir);
   const items = rows4.filter((r) => !r.group);
@@ -7750,7 +7780,7 @@ function table4({ b, hooks: hooks4 }) {
   const save2 = () => k && cx.store.put(k, JSON.stringify(layout(st)));
   const sought = cx.seek[b.id ?? ""];
   if (sought) st.q = sought.q;
-  const v = { b, c: { act: (a) => live3.current.act(a), held: keep.current }, tap: (t2) => live3.current.tap(t2), unseek: () => sought && cx.put(sought.name, ""), keep: () => void save2(), st, box: box4, wired: wired2.current, draw: draw3 };
+  const v = { b, lang: cx.locale.lang, c: { act: (a) => live3.current.act(a), held: keep.current }, tap: (t2) => live3.current.tap(t2), unseek: () => sought && cx.put(sought.name, ""), keep: () => void save2(), st, box: box4, wired: wired2.current, draw: draw3 };
   useLayoutEffect13(() => {
     const t2 = box4.current?.querySelector("table");
     if (!t2 || !b.columns.some((x) => x.pin)) return;
@@ -8029,7 +8059,7 @@ function bar5(b, x, y, gap, ax, wires) {
   const cats = barSeries(x.series);
   const kind = cats.length === 0 ? x.tone : cats.length === 1 ? "cat" : "cats";
   const cls = ["tmb", kind, x.fixed ? "fix" : "", s < ax.f ? "cs" : "", e > ax.t ? "ce" : "", home.d <= 1 && gap >= 2 && x.label ? "out" : ""];
-  const [w, ghost, tip, body5] = [ref2(), ref2(), ref2(), ref2()];
+  const [w2, ghost, tip, body5] = [ref2(), ref2(), ref2(), ref2()];
   const movable = ax.live && (b.move != null || b.stretch != null) && !x.fixed;
   const grips = [];
   const grip3 = (part3) => {
@@ -8044,7 +8074,7 @@ function bar5(b, x, y, gap, ax, wires) {
   ] : [];
   const own4 = { ref: body5, "aria-label": barName(x), role: movable ? "button" : "listitem", "aria-roledescription": movable ? "bar" : void 0, tabIndex: x.tap || movable && b.move ? -1 : void 0 };
   wires.push((c) => {
-    const [we, gh, tg, bd] = [w.current, ghost.current, tip.current, body5.current];
+    const [we, gh, tg, bd] = [w2.current, ghost.current, tip.current, body5.current];
     if (!we || !gh || !tg || !bd) return;
     const tap = x.tap;
     if (tap) {
@@ -8075,7 +8105,7 @@ function bar5(b, x, y, gap, ax, wires) {
   const bg = cats.length > 1 ? h("div", "tmbg", { "aria-hidden": "true" }, ...cats.map((k) => h("i", "", vars({ k: `var(--cat-${k})` })))) : null;
   const items = [bg, x.progress != null ? h("i", "tmp", vars({ p: x.progress / 100 })) : null, h("span", "tmbx", null, x.label ?? ""), h("div", "tmbb", own4), ...grips];
   const style = cats.length === 1 ? { ...home, y, gap, k: `var(--cat-${cats[0]})` } : { ...home, y, gap };
-  return [h("div", "tmgh", { ref: ghost, ...vars({ ...home, y }) }), h("div", cls.filter(Boolean).join(" "), { ref: w, ...vars(style) }, ...items), h("span", "tmtag", { ref: tip, ...vars({ o: home.o, y }) })];
+  return [h("div", "tmgh", { ref: ghost, ...vars({ ...home, y }) }), h("div", cls.filter(Boolean).join(" "), { ref: w2, ...vars(style) }, ...items), h("span", "tmtag", { ref: tip, ...vars({ o: home.o, y }) })];
 }
 function draw2(b, r, ax, gesture, wires) {
   const [hit, ghost, tip] = [ref2(), ref2(), ref2()];
@@ -8185,7 +8215,7 @@ function timeline2({ b, hooks: hooks4 }) {
     if (done.current.has(wires)) return;
     done.current.add(wires);
     const c = { act: (a) => live3.current.act(a), tap: (x) => live3.current.tap(x), held: keep.current };
-    for (const w of wires) w(c);
+    for (const w2 of wires) w2(c);
     const first3 = root.current?.querySelector("[data-grab]");
     if (first3) first3.tabIndex = 0;
   }, [k]);

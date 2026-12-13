@@ -97,7 +97,9 @@ fn foot(w: &mut W<'_>, cols: &[&Column], roles: &[PhonePart], rows: &[&TableRow]
     if !cols.iter().any(|c| c.total.is_some()) {
         return;
     }
-    w.raw("<tfoot><tr><th class=\"p-title\" scope=\"row\">Total</th>");
+    w.raw("<tfoot><tr><th class=\"p-title\" scope=\"row\">");
+    w.text(w.locale.word("total"));
+    w.raw("</th>");
     for (c, role) in cols.iter().zip(roles).skip(1) {
         let role = if *role == PhonePart::Title {
             &PhonePart::Meta
@@ -223,7 +225,11 @@ pub(super) fn draw(w: &mut W<'_>, b: &Value) {
         w.el("b", "tbt", title);
     }
     if t.shows(&TablePart::Count) {
-        w.el("span", "tbn", &format!("{n} row{}", if n == 1 { "" } else { "s" }));
+        let count = w
+            .locale
+            .word(if n == 1 { "row1" } else { "rowsN" })
+            .replace("{n}", &n.to_string());
+        w.el("span", "tbn", &count);
     }
     w.raw("</div><div class=\"tbw\"><table>");
     w.el("caption", "", t.title.as_deref().unwrap_or("Table"));

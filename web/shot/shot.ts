@@ -37,7 +37,7 @@ function boot(screen) {
   const h = { model: screen, sent: [], dropped: [], files: [] };
   const file = (_, a) => (h.files.push(a.name), h.handler === "fails" ? Promise.reject(new Error("refused")) : h.handler === "waits" ? new Promise(() => {}) : Promise.resolve({ id: `file-${h.files.length}`, name: a.name }));
   const ctx = {
-    file, screen: String(screen.id ?? ""),
+    file, screen: String(screen.id ?? ""), locale: screen.locale,
     act: async (a) => (h.sent.push({ screen: ctx.screen, action: a.action, block: a.block ?? null, values: a.values ?? null }), h.hold ? new Promise((done) => (h.wait = done)) : true),
     tap: (t) => typeof t?.action === "string" && ctx.act({ action: t.action, values: t.values }),
     open: new Set(),

@@ -1,5 +1,5 @@
 import { createElement, Fragment, type ReactNode, type RefObject, useContext, useLayoutEffect, useReducer, useRef, useState } from "react";
-import type { Mark, MarkKind, Media } from "../../../src/core/index.ts";
+import { type Mark, type MarkKind, type Media, word } from "../../../src/core/index.ts";
 import { type MarkChange, type MarkGrab, type MarkReach, media as rules, named, type Spot, toolKind, toolLabel } from "../../../src/core/kind/media.ts";
 import type { Nudge } from "../../../src/core/gesture.ts";
 import { type Driven, gestured, type Held, held, zoomed } from "../../../src/gesture.ts";
@@ -20,7 +20,7 @@ type Shown = { k: string; item: string; kind?: MarkKind; c: MarkChange };
 type Reach = (dx: number, dy: number, x: number, y: number) => MarkReach;
 type Local = Record<string, unknown>;
 type Again = (press?: string) => void;
-type View = { b: Media; k: string; v: Local; shown: Shown | null; show: (s: Shown | null) => void; reach: Reach; again: Again; wires: Wire[] };
+type View = { b: Media; lang: string | null | undefined; k: string; v: Local; shown: Shown | null; show: (s: Shown | null) => void; reach: Reach; again: Again; wires: Wire[] };
 
 const ref = <E = HTMLElement>(): Ref<E> => ({ current: null });
 const pc = (v: number | undefined) => `${(v ?? 0) * 100}%`;
@@ -101,7 +101,7 @@ export function media({ b, hooks }: V<Media>): ReactNode {
   const [now, show] = useState<Shown | null>(null);
   const [root, z] = [useRef<HTMLElement>(null), useRef<HTMLDivElement>(null)];
   const after = useRef<{ focus?: string | undefined; press?: string | undefined }>({});
-  const k = JSON.stringify([b, v["tool"], v["into"], v["sel"], v["typing"]]);
+  const k = JSON.stringify([b, cx.locale.lang, v["tool"], v["into"], v["sel"], v["typing"]]);
   const c: Driven = { act: (a) => live.current.act(a), held: keep.current };
   const wires: Wire[] = [];
   useLayoutEffect(() => {
@@ -125,7 +125,7 @@ export function media({ b, hooks }: V<Media>): ReactNode {
     const at = (px: number, py: number): Spot => [(px - r.left) / (r.width || 1), (py - r.top) / (r.height || 1)];
     return { from: at(x, y), to: at(x + dx, y + dy) };
   };
-  const o: View = { b, k, v, shown: now?.k === k ? now : null, show, reach, again, wires };
+  const o: View = { b, lang: cx.locale.lang, k, v, shown: now?.k === k ? now : null, show, reach, again, wires };
   return h("figure", "media mkm", { ...hooks, ref: root }, createElement(Fragment, { key: k }, ...marked(o, c, z)));
 }
 
@@ -257,7 +257,7 @@ function bar(o: View, t: Bar): ReactNode {
     o.again();
   };
   const options = t.groups.map((g) => h("option", "", { value: g }, g));
-  const groups = t.groups.length ? h("label", "mkgp", null, h("span", "m", null, "into"), h("select", "", { "aria-label": "Into group", value: t.into, onChange: into }, ...options)) : null;
+  const groups = t.groups.length ? h("label", "mkgp", null, h("span", "m", null, word(o.lang, "into")), h("select", "", { "aria-label": word(o.lang, "intoGroup"), value: t.into, onChange: into }, ...options)) : null;
   const right = h("div", "mkr", null, b.remove ? remove(o, t.sel) : null, ...(t.zoom ? zoom(o, t.zoom) : []));
   return h("div", "mkbar", null, h("div", "mktl", { role: "toolbar", "aria-label": "Marks" }, ...tools), groups, right);
 }
@@ -275,7 +275,7 @@ function remove(o: View, sel?: Mark): ReactNode {
       beside(el, () => (run = gestured(el, c, { block: b, gesture: gone, rules, grab: { remove: id }, item: id, reach: o.reach, show: () => {} })));
       el.addEventListener("click", () => run({ dir: "right" }));
     });
-  return h("button", "bad", { ref: r, type: "button", "data-key": "rm", disabled: id === null || undefined }, h("span", "", null, "delete"));
+  return h("button", "bad", { ref: r, type: "button", "data-key": "rm", disabled: id === null || undefined }, h("span", "", null, word(o.lang, "delete")));
 }
 
 function surface(o: View, s: { tool: MarkKind; pen: Pen; w: Ref; z: Ref<HTMLDivElement> }): ReactNode {

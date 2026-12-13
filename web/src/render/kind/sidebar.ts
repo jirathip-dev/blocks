@@ -1,4 +1,5 @@
 import { actionOf } from "../../core/eval.ts";
+import { word } from "../../core/text.ts";
 import { type SideGo, sideCount, sideIcon, sideSheet, sideTabs } from "../../core/kind/sidebar.ts";
 import type { Nav, NavBadge, NavFooter, NavItem, NavLink } from "../../gen/types.ts";
 import { fire, linkable, urlOf } from "../act.ts";
@@ -103,7 +104,8 @@ export function sidebar(b: Nav, c: Ctx): HTMLElement {
   };
   const brand = b.brand ? [Object.assign(link(b.brand, false), { className: "sdk sdb" })] : [];
   const groups = groupList(b, id, c);
-  panel.append(h("div", "sdh", ...brand, button("sdpin", "pin sidebar", "pin", "unpin")), h("div", "sdg", ...(groups.length ? groups : [h("p", "empty", b.empty ?? "No pages yet")])));
+  const lang = c.locale?.lang;
+  panel.append(h("div", "sdh", ...brand, button("sdpin", word(lang, "pinSide"), word(lang, "pin"), word(lang, "unpin"))), h("div", "sdg", ...(groups.length ? groups : [h("p", "empty", b.empty ?? "No pages yet")])));
   if (b.footer?.length)
     panel.append(h("div", "sdf", h("ul", "", ...b.footer.map((l, fi) => h("li", "", ...(l.menu?.length ? menu(`foot-${fi}`, l.label, l.menu, "sdk", c, { block: b.id, title: l.label, kids: [icon(l), h("span", "sdl", l.label), ...badge(l.badge)] }) : [link(l, false)]))))));
   const phone = b.phone === "drawer";
@@ -113,7 +115,7 @@ export function sidebar(b: Nav, c: Ctx): HTMLElement {
   } else if (b.phone === "labelled") root.dataset["phone"] = "labelled";
   const bar = h("ul", "sdtb", ...tabs.map((l) => h("li", "", tab(l))), ...(more ? [h("li", "", opener(here ? "sdk sdm in" : "sdk sdm", "More", hidden(h("i", "sdi", "•••")), h("span", "sdl", "More")))] : []));
   root.append(...(phone ? [] : [bar]), panel);
-  behave(root, `sidebar-pin:${b.id ?? "side"}`, c.store, b.pinned === true, show, c.open);
+  behave(root, `sidebar-pin:${b.id ?? "side"}`, c.store, b.pinned === true, show, c.open, lang);
   return root;
 }
 

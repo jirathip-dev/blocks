@@ -1,5 +1,5 @@
 import { createElement, type ReactNode, useContext, useLayoutEffect, useRef, useState } from "react";
-import { actionOf, haptic, linkable, type Nav, type NavBadge, type NavFooter, type NavItem, type NavLink, type SideGo, sideCount, sideIcon, sideSheet, sideTabs } from "../../../src/core/index.ts";
+import { actionOf, haptic, linkable, type Nav, type NavBadge, type NavFooter, type NavItem, type NavLink, type SideGo, sideCount, sideIcon, sideSheet, sideTabs, word } from "../../../src/core/index.ts";
 import { behave } from "../../../src/sidebar.ts";
 import { Cx, type Ctx } from "../act.ts";
 import { kids } from "../block.ts";
@@ -90,13 +90,14 @@ function runGo(where: SideGo | undefined, b: Nav, cx: Ctx) {
 
 export function sidebar({ b, hooks }: V<Nav>) {
   const cx = useContext(Cx);
+  const lang = cx.locale.lang;
   const ref = useRef<HTMLDivElement>(null);
   const [only, setOnly] = useState<NavItem | NavFooter | null>();
   const id = `sd-${b.id ?? "side"}`;
   const { tabs, more, here } = sideTabs(b);
   const parents = useRef(new Map<string, NavItem | NavFooter>());
   const show = useRef((by: HTMLElement | null) => setOnly(by ? (parents.current.get(by.title) ?? null) : undefined));
-  useLayoutEffect(() => (ref.current ? behave(ref.current, `sidebar-pin:${b.id ?? "side"}`, kept, b.pinned === true, show.current) : undefined), [b]);
+  useLayoutEffect(() => (ref.current ? behave(ref.current, `sidebar-pin:${b.id ?? "side"}`, kept, b.pinned === true, show.current, undefined, lang) : undefined), [b, lang]);
   const open = only === undefined ? null : sideSheet(b, only, [], "More", cx.v.acts);
   useLayoutEffect(() => {
     if (open?.here) ref.current?.querySelector(`dialog [data-id="${CSS.escape(open.here)}"]`)?.setAttribute("aria-current", "page");
@@ -128,7 +129,7 @@ export function sidebar({ b, hooks }: V<Nav>) {
       "div",
       "sdp",
       { id, ...asDrawer(phone, id) },
-      h("div", "sdh", null, b.brand ? link(b.brand, false, "sdk sdb") : null, button("sdpin", "pin sidebar", "pin", "unpin")),
+      h("div", "sdh", null, b.brand ? link(b.brand, false, "sdk sdb") : null, button("sdpin", word(lang, "pinSide"), word(lang, "pin"), word(lang, "unpin"))),
       h("div", "sdg", null, ...(groups.length ? groups : [h("p", "empty", null, b.empty ?? "No pages yet")])),
       foot,
     ),

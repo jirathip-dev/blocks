@@ -23,9 +23,10 @@ public struct FileRow: Equatable, Sendable {
     public var refused: Bool { if case .refused = state { true } else { false } }
 }
 
-/// A field word in English, with each `{key}` filled from `values`.
-public func fieldWord(_ key: String, _ values: [String: String] = [:]) -> String {
-    values.reduce(fieldWords[key]?.en ?? key) { $0.replacingOccurrences(of: "{\($1.key)}", with: $1.value) }
+/// A field word in English or Thai, with each `{key}` filled from `values`.
+public func fieldWord(_ key: String, _ values: [String: String] = [:], thai: Bool = false) -> String {
+    let base = fieldWords[key].map { thai ? $0.th : $0.en } ?? key
+    return values.reduce(base) { $0.replacingOccurrences(of: "{\($1.key)}", with: $1.value) }
 }
 
 /// A size as the status line draws it: "320 KB", "14.2 MB".

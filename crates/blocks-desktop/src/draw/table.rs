@@ -169,19 +169,16 @@ fn shows<'a>(b: &'a Table, st: &mut St) -> Shown<'a> {
     }
 }
 
-fn plural(n: usize) -> &'static str {
-    if n == 1 {
-        ""
-    } else {
-        "s"
-    }
-}
-
-fn count(b: &Table, d: &Shown<'_>, st: &St) -> String {
+fn count(b: &Table, d: &Shown<'_>, st: &St, locale: &blocks::Locale) -> String {
     let (n, q) = (d.n, narrowed(st));
     match (b.next.is_some(), q) {
-        (false, true) => format!("{} of {n} rows", d.items.len()),
-        (false, false) => format!("{n} row{}", plural(n)),
+        (false, true) => locale
+            .word("rowsOf")
+            .replace("{n}", &d.items.len().to_string())
+            .replace("{m}", &n.to_string()),
+        (false, false) => locale
+            .word(if n == 1 { "row1" } else { "rowsN" })
+            .replace("{n}", &n.to_string()),
         (true, true) => format!("{} of {n} loaded", d.items.len()),
         (true, false) => {
             let sorted = if st.sort.is_some() { " · sorted among these" } else { "" };
@@ -203,7 +200,7 @@ fn bar(b: &Table, d: &Shown<'_>, st: &mut St, ui: &mut Ui, cx: &mut Cx<'_>) {
                 bidi::label(ui, RichText::new(t).strong().color(look.fg(ui)));
             }
             if b.shows(&TablePart::Count) {
-                bidi::label(ui, RichText::new(count(b, d, st)).color(look.mute(ui)));
+                bidi::label(ui, RichText::new(count(b, d, st, cx.locale())).color(look.mute(ui)));
             }
         } else {
             bulk(b, d, st, ui, cx);
@@ -211,7 +208,7 @@ fn bar(b: &Table, d: &Shown<'_>, st: &mut St, ui: &mut Ui, cx: &mut Cx<'_>) {
         if b.reorder.is_some() && quiet && (st.sort.is_some() || narrowed(st)) {
             let why = if st.sort.is_some() { "sorted" } else { "filtered" };
             bidi::label(ui, RichText::new(format!("{why}, so rows stay put")).color(look.mute(ui)));
-            if local(ui, cx, "as sent") {
+            if local(ui, cx, cx.locale().word("asSent")) {
                 st.sort = None;
                 st.q.clear();
                 st.facets.clear();
@@ -221,7 +218,7 @@ fn bar(b: &Table, d: &Shown<'_>, st: &mut St, ui: &mut Ui, cx: &mut Cx<'_>) {
             filters(b, st, ui, cx);
         }
         exports(b, d, st, ui, cx);
-        if !quiet && local(ui, cx, "clear") {
+        if !quiet && local(ui, cx, cx.locale().word("clear")) {
             st.sel.clear();
         }
     });
@@ -229,7 +226,7 @@ fn bar(b: &Table, d: &Shown<'_>, st: &mut St, ui: &mut Ui, cx: &mut Cx<'_>) {
 
 fn filters(b: &Table, st: &mut St, ui: &mut Ui, cx: &Cx<'_>) {
     if b.filter != Some(false) {
-        let hint = bidi::text(ui, "filter");
+        let hint = bidi::text(ui, cx.locale().word("filter"));
         let r = bidi::edit(ui, &mut st.q, cx.on, |e| e.hint_text(hint).desired_width(160.0));
         let said = format!("Filter {}", b.title.as_deref().unwrap_or("rows"));
         ui.ctx().accesskit_node_builder(r.id, |n| n.set_label(said.as_str()));
@@ -244,7 +241,11 @@ fn filters(b: &Table, st: &mut St, ui: &mut Ui, cx: &Cx<'_>) {
     }
     if b.columns.len() > 2 && b.shows(&TablePart::Columns) {
         let n = st.layout.hidden.len();
-        let label = if n > 0 { format!("columns · {n} hidden") } else { "columns".into() };
+        let label = if n > 0 {
+            cx.locale().word("colsHidden").replace("{n}", &n.to_string())
+        } else {
+            cx.locale().word("columns").to_owned()
+        };
         if local(ui, cx, &label) {
             toggle(st, "columns");
         }
@@ -255,7 +256,8 @@ fn exports(b: &Table, d: &Shown<'_>, st: &St, ui: &mut Ui, cx: &mut Cx<'_>) {
     for f in b.export.iter().flatten().filter(|_| d.n > 0) {
         let format = serde_json::to_value(f).unwrap_or_default();
         let name = format.as_str().unwrap_or_default().replace("xlsx", "excel");
-        if act::press_as(ui, cx, Some(&format!("export:{name}")), cx.act_on(Some("export")), Some("export"), Button::new(bidi::text(ui, format!("export {name}")))) {
+        let label = format!("{} {name}", cx.locale().word("export"));
+        if act::press_as(ui, cx, Some(&format!("export:{name}")), cx.act_on(Some("export")), Some("export"), Button::new(bidi::text(ui, label))) {
             let values = [
                 ("format", format),
                 ("columns", d.cols.iter().map(|c| c.id.as_str()).collect()),
@@ -271,7 +273,8 @@ fn exports(b: &Table, d: &Shown<'_>, st: &St, ui: &mut Ui, cx: &mut Cx<'_>) {
 
 fn bulk(b: &Table, d: &Shown<'_>, st: &St, ui: &mut Ui, cx: &mut Cx<'_>) {
     let look = cx.look;
-    bidi::label(ui, RichText::new(format!("{} selected", st.sel.len())).strong().color(look.fg(ui)));
+    let selected = cx.locale().word("selected").replace("{n}", &st.sel.len().to_string());
+    bidi::label(ui, RichText::new(selected).strong().color(look.fg(ui)));
     for a in b.select.iter().flat_map(|s| &s.actions) {
         let tone = (a.bad == Some(true)).then_some(&blocks::Tone::Bad);
         let label = Button::new(bidi::text(ui, RichText::new(&a.label).color(look.tone(ui, tone))));

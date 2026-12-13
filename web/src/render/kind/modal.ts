@@ -65,10 +65,11 @@ function body(b: Modal, c: Ctx): HTMLElement[] {
 }
 
 export function modal(b: Modal, c: Ctx): HTMLElement {
+  const cx = b.locale ? { ...c, locale: b.locale } : c;
   const acts = (b.actions ?? []).map((a: Act) => {
     const x = btn(a.label, "mda", urlOf(a.tap), sends(a.tap, a.action));
-    x.onclick = () => fire(a, x, c, b.id);
+    x.onclick = () => fire(a, x, cx, b.id);
     return offable(x, a);
   });
-  return box(b, body(b, c), { done: (a) => c.act(a), store: c.store, acts });
+  return box(b, body(b, cx), { done: (a) => cx.act(a), store: cx.store, acts });
 }

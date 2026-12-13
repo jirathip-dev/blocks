@@ -1,3 +1,4 @@
+import { word } from "./core/text.ts";
 import type { Store } from "./render/ctx.ts";
 
 type Shown = "rail" | "open";
@@ -112,7 +113,7 @@ function sheets(root: HTMLElement, signal: AbortSignal, sheet: (by: HTMLElement 
 }
 
 /// Runs a drawn sidebar under `root`: hover and focus open the rail, a group in the closed rail flies out beside it on hover or click, pin pushes the page and is kept in `store` under `key` (the screen's `asked` pin until then), a phone tab calls `sheet` with itself to open its sheet and with null once that sheet closes; returns its undo.
-export function behave(root: HTMLElement, key: string, store: Store, asked: boolean, sheet: (by: HTMLElement | null) => void, open?: Set<string>): () => void {
+export function behave(root: HTMLElement, key: string, store: Store, asked: boolean, sheet: (by: HTMLElement | null) => void, open?: Set<string>, lang?: string | null): () => void {
   const q = (s: string) => root.querySelector<HTMLElement>(s);
   const [panel, pin] = [q(".sdp"), q(".sdpin")];
   if (!panel || !pin) return () => {};
@@ -130,7 +131,7 @@ export function behave(root: HTMLElement, key: string, store: Store, asked: bool
     shown = s;
     root.dataset["side"] = shown === "rail" && pinned ? "pinned" : shown;
     pin.setAttribute("aria-pressed", String(pinned));
-    pin.setAttribute("aria-label", pinned ? "unpin sidebar" : "pin sidebar");
+    pin.setAttribute("aria-label", word(lang, pinned ? "unpinSide" : "pinSide"));
   };
   const menuOpen = () => Boolean(panel.querySelector(".sdf .mnu:popover-open"));
   const hover = (s: Shown, ms: number) => (e: PointerEvent | FocusEvent) => {

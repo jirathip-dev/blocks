@@ -144,6 +144,7 @@ internal struct MarkLayer: View {
 /// A picture whose marks take gestures: its tools, a focus stop per mark and grips on the picked one, each through the driver.
 internal struct Marked: View {
     @Environment(\.look) private var look
+    @Environment(\.thai) private var thai
     @State private var sel: String?
     @State private var tool: MarkKind?
     @State private var words = ""
@@ -179,13 +180,13 @@ internal struct Marked: View {
             ForEach(tools, id: \.kind.rawValue) { toolButton($0) }
             if picked == .text { TextField("Words", text: $words).frame(maxWidth: Mk.input).accessibilityLabel("Text of the new mark") }
             if !groups.isEmpty {
-                Picker("into", selection: Binding(get: { group ?? "" }, set: { into = $0 })) {
+                Picker(fieldWord("into", thai: thai), selection: Binding(get: { group ?? "" }, set: { into = $0 })) {
                     ForEach(groups, id: \.self) { Text($0).tag($0) }
                 }
             }
             Spacer()
             if let id = sel, block.remove != nil {
-                Text("delete").ui(Mk.body, .regular, look).foregroundStyle(look.palette.red).frame(minHeight: 44)
+                Text(fieldWord("delete", thai: thai)).ui(Mk.body, .regular, look).foregroundStyle(look.palette.red).frame(minHeight: 44)
                     .accessibilityAddTraits(.isButton)
                     .modifier(gestured(.remove(id), block.gesture(.remove(id)), "Delete", id, .zero, tap: Nudge(.right), confirm: block.asks(id)))
             }

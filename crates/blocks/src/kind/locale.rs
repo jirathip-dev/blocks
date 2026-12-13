@@ -12,6 +12,31 @@ wire! {
     }
 }
 
+pub(crate) const KIND_WORDS: &[super::Word] = &[
+    ("pin", "pin", "ปักหมุด"),
+    ("unpin", "unpin", "เลิกปักหมุด"),
+    ("pinSide", "pin sidebar", "ปักหมุดแถบข้าง"),
+    ("unpinSide", "unpin sidebar", "เลิกปักหมุดแถบข้าง"),
+    ("into", "into", "ลงกลุ่ม"),
+    ("intoGroup", "Into group", "ลงกลุ่ม"),
+    ("columns", "columns", "คอลัมน์"),
+    ("colsHidden", "columns · {n} hidden", "คอลัมน์ · ซ่อน {n}"),
+    ("row1", "{n} row", "{n} แถว"),
+    ("rowsN", "{n} rows", "{n} แถว"),
+    ("rowsOf", "{n} of {m} rows", "{n} จาก {m} แถว"),
+    ("sort", "sort", "เรียง"),
+    ("sortLabel", "Sort", "เรียง"),
+    ("asSent", "as sent", "ตามเดิม"),
+    ("sortSent", "sort: as sent", "เรียง: ตามเดิม"),
+    ("sortBy", "sort: {col} {dir}", "เรียง: {col} {dir}"),
+    ("selected", "{n} selected", "เลือกแล้ว {n}"),
+    ("export", "export", "ส่งออก"),
+    ("exportSel", "{n} selected rows", "แถวที่เลือก {n} แถว"),
+    ("exportAll", "{n} rows, as sorted and shown", "{n} แถว ตามที่เรียงและแสดง"),
+    ("filter", "filter", "กรอง"),
+    ("total", "Total", "รวม"),
+];
+
 impl Locale {
     /// The field word `key` in this locale's language: Thai for `th`, else English.
     pub fn word(&self, key: &str) -> &'static str {
