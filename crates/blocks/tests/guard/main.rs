@@ -10,6 +10,7 @@ mod message;
 mod parity;
 mod placeholder;
 pub(crate) mod repo;
+mod skill_stale;
 #[cfg(feature = "testing")]
 mod testing;
 
@@ -44,7 +45,7 @@ fn every_rule_has_a_what_a_fix_an_engine_and_a_unique_id() {
         assert!((1..=VERSION).contains(&r.since), "{}: since {}", r.id, r.since);
         let (engine, name) = r.id.split_once('/').unwrap();
         assert!(
-            ["lint", "render", "css", "explore", "guard", "catalog", "theme", "nav", "chips", "shell"]
+            ["lint", "render", "css", "explore", "guard", "catalog", "theme", "nav", "chips", "shell", "skill"]
                 .contains(&engine),
             "{}",
             r.id
@@ -119,20 +120,15 @@ fn no_ok_fixture_fires_a_rule() {
     }
 }
 
+fn fence_json(text: &str) -> &str {
+    text.split_once("```json\n").unwrap().1.split_once("\n```").unwrap().0
+}
+
 fn pairs() -> (Catalog, Vec<(String, String, String)>) {
     let md = std::fs::read_to_string(root().join("skill/blocks/rules.md")).unwrap();
     let (_, tail) = md.split_once("\n## Incorrect and Correct\n").unwrap();
-    let json = |t: &str| {
-        t.split_once("```json\n")
-            .unwrap()
-            .1
-            .split_once("\n```")
-            .unwrap()
-            .0
-            .to_string()
-    };
     let mut parts = tail.split("\n### `");
-    let catalog = Catalog::read(&json(parts.next().unwrap())).unwrap();
+    let catalog = Catalog::read(fence_json(parts.next().unwrap())).unwrap();
     let pairs = parts
         .map(|p| {
             let (id, rest) = p.split_once('`').unwrap();
@@ -158,6 +154,7 @@ fn assert_every_rule_a_screen_can_hit_is_paired(pairs: &[(String, String, String
         "explore/unanswered",
         "explore/unstable",
         "render/frame-budget",
+        "skill/stale",
         "theme/stale",
         "theme/unpinned",
     ];
@@ -167,15 +164,20 @@ fn assert_every_rule_a_screen_can_hit_is_paired(pairs: &[(String, String, String
     let listed = RULES
         .iter()
         .filter(|r| none.contains(&r.id))
-        .map(|r| format!("`{}`", r.id))
+        .map(|r| {
+            if r.id.split_once('/').is_some_and(|(dir, _)| root().join(dir).is_dir()) {
+                r.id.to_string()
+            } else {
+                format!("`{}`", r.id)
+            }
+        })
         .collect::<Vec<_>>()
         .join(", ");
     assert!(md.contains(&format!("\nNo pair: {listed}.")), "the rules with no pair");
 }
 
 fn pair_screen(half: &str) -> Built {
-    let text = half.split_once("```json\n").unwrap().1.split_once("\n```").unwrap().0;
-    Built::new(serde_json::from_str(text).unwrap())
+    Built::new(serde_json::from_str(fence_json(half)).unwrap())
 }
 
 #[test]
@@ -184,9 +186,8 @@ fn rules_md_shows_a_pair_for_every_rule_a_screen_can_hit_and_the_guard_flags_eac
     assert_every_rule_a_screen_can_hit_is_paired(&pairs);
     let mut judged = 0;
     for (id, bad, good) in &pairs {
-        let screen = pair_screen;
         let lint = |half: &str| -> BTreeSet<String> {
-            let screen = screen(half);
+            let screen = pair_screen(half);
             let seen = if id.starts_with("catalog/") {
                 guard::lint_in(&screen, &catalog)
             } else {
@@ -201,8 +202,8 @@ fn rules_md_shows_a_pair_for_every_rule_a_screen_can_hit_and_the_guard_flags_eac
         if id.starts_with("guard/") {
             assert_eq!(lint(bad), BTreeSet::new(), "{id}: Incorrect");
             assert_eq!(lint(good), BTreeSet::new(), "{id}: Correct");
-            assert!(!guard::hatches(&screen(bad), &[]).is_empty(), "{id}: Incorrect");
-            assert_eq!(guard::hatches(&screen(good), &[]), [], "{id}: Correct");
+            assert!(!guard::hatches(&pair_screen(bad), &[]).is_empty(), "{id}: Incorrect");
+            assert_eq!(guard::hatches(&pair_screen(good), &[]), [], "{id}: Correct");
             continue;
         }
         if id.starts_with("render/") {

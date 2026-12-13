@@ -54,6 +54,7 @@ mod raw_colour;
 mod seed_missing;
 mod sent_differs;
 mod shell_side_chrome;
+mod skill_stale;
 mod stream_no_id;
 mod summary_long;
 mod tap_empty;
@@ -130,6 +131,7 @@ pub static RULES: &[&Rule] = &[
     &seed_missing::RULE,
     &sent_differs::RULE,
     &shell_side_chrome::RULE,
+    &skill_stale::RULE,
     &stream_no_id::RULE,
     &summary_long::RULE,
     &tap_empty::RULE,
@@ -249,6 +251,7 @@ pub const VERSION: u16 = newest(&[
     seed_missing::RULE.since,
     sent_differs::RULE.since,
     shell_side_chrome::RULE.since,
+    skill_stale::RULE.since,
     stream_no_id::RULE.since,
     summary_long::RULE.since,
     tap_empty::RULE.since,

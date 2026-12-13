@@ -1,0 +1,114 @@
+# Component, Field & Theme Axis Selection Matrix
+
+Use this matrix to pick the exact Blocks primitive, form field type, or theme axis for each job. Every active core kind, field kind, and theme axis registered in `blocks` is listed below and enforced by the skill/stale guard rule.
+
+## Quick "when to use X vs Y" decisions
+
+- **`list` + `row` vs `table` vs `card`**: use `list` + `row` for scannable hairlined collections; use `table` for multi-column typed data needing sort, filter, totals, or export; reserve `card` for distinct proposals, approvals, or alert callouts.
+- **`choice` vs `picker` field**: use `choice` for <= 10 visible options (buttons, image grid, or chips); switch to a `picker` field (`search: true`) once options exceed 10 or need typeahead/multi-select.
+- **`form` vs `config` vs `lines`**: use `form` for task submission; use `config` for workspace/app settings (with `groups`, `live`, or `autosave`); use `lines` for repeating line-item rows with add/remove and running totals.
+- **`section` (`side`) vs `nav` vs `modal` (`variant: "side"`)**: use `nav` for app-wide navigation; use `section` with `side` + `drawer` for persistent in-screen master-detail context; use `modal` with `variant: "side"` for transient inspection/editing.
+- **`stat` vs `gauge` vs `chart`**: use `stat` for KPI tiles and inline sparklines; use `gauge` for a single 0–100 dial with named thresholds; use `chart` for multi-series plots, box plots (`box`), and heat maps (`heat`).
+- **`message` + `tool` + `composer` vs `terminal` + `keyrow`**: use `message`, `tool`, and `composer` for structured agent/team threads; use `terminal` + `keyrow` for raw PTY sessions.
+
+---
+
+## Core kinds
+
+| kind | use when | avoid / use instead |
+|---|---|---|
+| `screen` | Root page container with top bar (`title`, `back`, `actions`), `status`, `trail`, `width`, `search`, `header`, or sticky `footer`. | Never nest `screen` inside another block; use `modal` for overlays. |
+| `modal` | Overlay dialog, confirm/alert, tool window, trailing `side` drawer (`phone: "sheet"`), or near-full-screen workspace. | Never stack a second modal on top (`lint/overlay-stack`); never duplicate `close`/`cancel` with a manual Close button. |
+| `section` | Titled band of blocks; supports `fold`, `columns`, `side` rail/column (`drawer` on phones), and kanban boards (`move`). | Never nest `section` inside `section` outside a `move` board (`lint/nesting`). |
+| `list` | Hairlined vertical list of `row`s, or horizontal avatar-tile strip (`across: true`), with explicit `empty` text. | Use `table` for sortable multi-column data; avoid wrapping every item in a `card`. |
+| `row` | Single scannable item inside a `list` (or standalone sticky header): `key`, `title`, `subtitle`, `meta`, `value`, `bar`, `badges`, `buttons`, `peek`, `menu`, `current`, `unread`, `tick`, `rail`, `cells`. | Cap `buttons` at 3; keep row titles concise without prose paragraphs. |
+| `card` | High-signal ask, proposal, run approval, or callout (`tone: "bad"`, `dot`, `avatars`, `badges`, `divider`, `buttons_at`). | Do not turn every list row into a bordered `card` ("box soup"); never nest `card` inside `card`. |
+| `choice` | Pick from <= 10 options rendered as action buttons, a picture grid, or named chips. | Never exceed 10 chips (`chips/too-many`); use `picker` field for larger or searchable option sets. |
+| `form` | Structured input submission with typed `fields`, `groups`, `columns`, `inline`, `beside`, `autosave`, or `live`. | Use `config` for settings screens and `lines` for repeating line-item tables. |
+| `config` | Settings screen built on `form` semantics with `groups`, `live` debounced updates, or `autosave`. | Use `form` for one-shot creation/action forms rather than persistent settings. |
+| `secret` | Standalone write-only secret entry whose value is never echoed back. | Use a `secret` field inside `form`/`config` when editing secrets alongside other settings. |
+| `run` | Command approval block showing the exact shell command for owner sign-off. | Use `tool` for already-running or completed tool calls inside a `message`. |
+| `button` | Standalone action trigger (with optional `style`: `primary` / `plain` / `destructive`, `hint` explaining disabled state, or `form` binding). | Use `screen.actions`, `row.buttons`, or `card.buttons` instead of floating loose buttons; at most one `style: "primary"` button per container. |
+| `stat` | KPI figure tiles (list of `items` or single inline tile) with `unit`, `tone`, `spark` sparklines, and optional `pick` single-select filter. | Use `gauge` for a single 0–100 dial with threshold marks; use `chart` for multi-series plots. |
+| `text` | Short markdown, structured `parts`, or styled single-line copy. | Never dump long prose walls (`lint/text-wall`); break structured data into `list`, `table`, or `section`. |
+| `images` | Strip of one or more images with `alt` text and lightbox preview. | Use `media` for single sized video/image embeds with marks; use `pages` for paginated documents. |
+| `web` | Fixed-height embedded web view (escape hatch tracked by `guard/hatch-grew`). | Prefer native Blocks kinds; never use `web` to bypass Blocks layout or theming. |
+| `diff` | File diff viewer with optional `trimmed` single-row summary and `folded` header toggle. | Use `text` or `editor` when showing plain code without add/remove hunks. |
+| `editor` | Editable source/text buffer with inline diagnostics/errors. | Use `text` field (`lines`) for short multiline form inputs. |
+| `scene` | Live animated lane activity overview. | Use `list` or `table` for detailed inspectable queue rows. |
+| `diagram` | State chart from source with node counts, or layered directed graph (`layout: "layers"`) with cycle highlights. | Use `chart` for numeric data series or `timeline` for calendar-day bars. |
+| `composer` | Chat/console input box with `action`, picker `chips` (`name`, `cur`, `all`), `queued` messages, `working` status, `look: "pill"`, and `caret`. | Use `form` for structured multi-field inputs. |
+| `lines` | Repeating rows of fields with add/remove, running totals, balance check, `autosave`, and foldable `detail` fields. | Use `table` for read-heavy grids without repeating line-item totals. |
+| `hero` | Opening banner with title, lead line, picture, and primary actions (e.g., onboarding or empty landing). | Do not repeat `screen.title` inside a `hero` on routine data screens. |
+| `media` | Single picture or video of a known aspect/size, with optional marks/annotations. | Always provide `alt` and explicit dimensions (`render/no-size`); use `images` for multi-image strips. |
+| `nav` | Sidebar icon rail (`groups`, `brand`, `footer`, `pinned`, phone `labelled`/`drawer`) or horizontal link bar (`variant: "bar"`). | Every sidebar link needs `icon`/`image` (`nav/missing-icon`), <= 12 links per group (`nav/group-too-long`), and no unrelated content alongside it (`shell/side-chrome`). |
+| `island` | Host-rendered client component with typed props in and named events out (tracked escape hatch; requires explicit size). | Always size it (`lint/island-unsized`); prefer core kinds unless interaction cannot be expressed declaratively. |
+| `table` | Typed multi-column data grid with sort, filter, totals, row select, export, header bands, pinned columns, and `phone: "grid"`. | Use `list` + `row` for simple single-column lists without sorting/export. |
+| `steps` | Named step indicator with active step (or compact `style: "dots"` track). | Use `row.bar` inside a `section` for numeric progress bars instead of retired `steps.bars`. |
+| `chart` | Multi-series bar/line charts, line plots (`plot`), box plots (`box`), and heat maps (`heat`). | Use `stat` (`spark`) for inline KPI sparklines; never use retired `plot`/`boxplot`/`heat` kind names. |
+| `toast` | Short transient confirmation/error line in a `tone`, with optional undo action. | Use `card` (`tone: "bad"`) or field `error` for persistent errors that need reading or action. |
+| `pages` | Server-rendered multi-page document viewer with paging, zoom, and PDF download. | Use `images` for photo strips or `media` for a single asset. |
+| `timeline` | Day-axis schedule rows (`from` to `to`) with `move`/`stretch`/`draw` gestures and expandable `aside` detail blocks. | Use `table` for tabular lists without date-range bars. |
+| `import` | Spreadsheet upload, column mapping, row-error review, and one-step confirm flow. | Use `upload` field in a `form` for plain file attachment without column mapping. |
+| `message` | Conversation turn (`role`, `name`, `avatar`, `time`, nested `blocks`, `files`, `activity`, `reactions`, `look: "group"`, or centred `system` divider). | Give every streamed `message` a stable `id` (`lint/stream-no-id`); keep empty messages out (`lint/empty-state`). |
+| `tool` | Single tool invocation inside a trace/message with `name`, `state`, concise `summary`, and expandable `body`/`blocks`. | Keep `summary` short (`lint/summary-long`); use `run` when requesting pre-execution approval. |
+| `glance` | Compact Live Activity / Dynamic Island / widget summary head and form parts. | Keep payload lightweight (`lint/glance-heavy`). |
+| `gauge` | Single 0–100 value on a dial face with named threshold marks and companion mini-gauges. | Use `stat` for unbounded counters or currency figures. |
+| `terminal` | Live styled terminal grid with cursor and keystroke action forwarding. | Use `tool` or `text` code blocks for static log output. |
+| `face` | Animated ASCII face avatar (`face` preset or derived from `name`, with `state` loop). | Use `media` or `row.figure` for photographic avatars. |
+| `keyrow` | Mobile/on-screen terminal modifier & navigation key bar (`esc`, `tab`, `ctrl`, arrows, `/`, `|`, `~`, `-`). | Pair only with `terminal`; do not use for regular app actions. |
+| `tokens` | Recipient/tag `To:` bar with removable picked tokens and keyboard-filterable pick list (`⌘1`–`⌘9`). | Use `picker` (`multi: true`) inside standard forms when not building an addressing bar. |
+
+---
+
+## Field types
+
+| field | use when | key options / alternative |
+|---|---|---|
+| `text` | Single-line text, multiline notes (`lines`), OTP/PIN digit boxes (`code`), grouped currency (`currency`), or copyable locked values (`enabled: false`). | Set `keyboard` for email/number/url; use `secret` for passwords/tokens. |
+| `toggle` | Boolean on/off preference or checkbox (`as: "check"`). | Use `picker` (`as: "segmented"`) when the choice is not a clear boolean. |
+| `picker` | Select from discrete options: dropdown, `as: "segmented"` (<= 4 options), `search: true` (typeahead), `multi: true` (chips), `create: true`, `query` (remote search), `clear: true`. | Replaces >10-option `choice` chip walls and >12-item sidebar collections. |
+| `secret` | Password or API key inside a `form`/`config`; empty submission leaves existing value untouched, `set: true` + `reveal: true` shows masked reveal/copy. | Use standalone `secret` block when no other form fields exist. |
+| `search` | Live search box that filters a local `list`/`table` by `id` (`filters`) or submits query text in a `live` form. | Use `picker` with `search: true` when selecting from a finite option list. |
+| `upload` | File or photo upload (`accept`: `image`/`pdf`/`sheet`, `style`: `files`/`photo`) routed through the app's file handler as bytes. | Use `scan` for camera-corrected multi-page A4 PDFs; use `import` for spreadsheet column mapping. |
+| `scan` | Capture paper pages via camera/photos, corner-corrected to A4 and sent as one PDF id (`max` page cap). | Use `upload` for arbitrary digital files. |
+| `slider` | Bounded numeric selection (`min`, `max`, `step`, `unit`) with live thumb readout. | Use `text` (`keyboard: "number"`) when exact arbitrary numbers matter more than range feel. |
+| `tick` | Optional line item with checkbox, title, `sub` text, and trailing amount (sends amount when ticked, `false` otherwise). | Use `toggle` when there is no associated amount. |
+| `date` | Calendar day (`YYYY-MM-DD`, with `min`, `max`, `today`) or date interval (`range: true` -> `YYYY-MM-DD/YYYY-MM-DD`). | Respects the screen's `locale` and `era` automatically; never format dates manually in `text`. |
+| `colour` | Pick one of the theme's twelve semantic `SeriesHue` swatches (or a restricted `palette` subset). | Never ask users for raw hex strings when tagging series/lanes. |
+| `signature` | Finger/pen/mouse signature pad (or typed script name unless `typed: false`), sent as a transparent PNG via the file handler. | Use `text` for plain typed acknowledgment names. |
+
+---
+
+## Theme axes
+
+| axis | values | what it controls & when to pick |
+|---|---|---|
+| `type` | `default`, `mono`, `serif`, `inter` | Base font family across labels (`default` system UI, `inter` crisp UI sans, `mono` operator/terminal feel, `serif` editorial). |
+| `figures` | `default`, `tabular` | Sets `font-variant-numeric: tabular-nums` on `stat`, `table`, `lines`, and `chart`; pick `tabular` for dashboards, finance, and ops. |
+| `page` | `dots`, `plain` | Page canvas backdrop behind blocks: subtle dot grid (`dots`) or clean solid `--bg` (`plain`). |
+| `current` | `bar`, `fill` | Active sidebar row, tab, and chip highlight: crisp accent indicator (`bar`) or soft neutral fill (`fill`). |
+| `frames` | `line`, `fill` | Surface separation: 1 px borders around surfaces (`line`) vs borderless elevated fills with hairlined list dividers (`fill`). |
+| `corners` | `one`, `nested` | Corner radius system: one shared radius everywhere (`one`) vs concentric nested radii (`--radius` cards, 2/3 rows/buttons, pill chips/tabs). |
+| `sizes` | `fit`, `readable` | Typography and hit-target scale: renderer defaults (`fit`) vs dense desktop (`14px`/`36px`) with 44 px phone targets (`readable`). |
+| `surface` | `glass`, `dashed`, `solid` | Card/panel surface treatment: translucent rimmed glass (`glass`), dashed outline (`dashed`), or opaque elevated solid (`solid`). |
+| `fills` | `tint`, `outline`, `solid` | How tinted badges, tones, and status pills fill: soft tinted wash (`tint`), 1 px hairline border (`outline`), or solid fill (`solid`). |
+| `buttons` | `plain`, `filled`, `pill` | Button chrome: plain renderer buttons (`plain`), solid primary + ghost secondary (`filled`), or capsule pills (`pill`). |
+| `marks` | `symbols`, `text` | Status/check marks rendered as geometric icons (`symbols`) or short text tokens (`text`). |
+| `sections` | `title`, `quiet` | Section heading prominence: standard display title (`title`) vs subtle metadata-scale label (`quiet`). |
+
+---
+
+## Retired aliases
+
+Never write these legacy names in new screens (`lint/old-kind`):
+
+| retired | write instead |
+|---|---|
+| `sheet` | `modal` |
+| `chips` | `choice` with `name` |
+| `boxplot` | `chart` with `chart: "box"` |
+| `heat` | `chart` with `chart: "heat"` |
+| `plot` | `chart` with `chart: "plot"` |
+| `prose` | `text` with `parts` |
+| `sidebar` | `nav` |

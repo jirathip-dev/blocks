@@ -51,6 +51,14 @@ A screen is data: a `screen` or `modal` block of typed blocks, checked, then dra
 - [`keyrow`](kinds/keyrow.md): Terminal keys over the on-screen keyboard: esc, tab, ctrl, the arrows, / | ~ and -; `ctrl` latches for the next key, and each tap sends `action` with `values.key`, the key's name, and `values.ctrl`.
 - [`tokens`](kinds/tokens.md): A To: bar: picked tokens with ×, then a field whose text filters `rows`, ordinary rows, in a pick list with ⌘1–⌘9; each pick or removal sends `action` with `values.tokens`, the ids left, and `values.picked` or `values.removed`, and with `filter` set the typed text is sent as `values.query`.
 
+## Guides
+
+- [`rules/compose.md`](rules/compose.md): canonical full-page composition recipes for ops dashboards, master-detail splits, settings, filterable tables, and agent chat consoles
+- [`rules/quality.md`](rules/quality.md): visual craft bar covering typographic hierarchy, hairlined lists, elevation, tabular numbers, icon tiles, density, and required screen states
+- [`rules/anti-patterns.md`](rules/anti-patterns.md): concrete DO vs DON'T pairs for production failures caught by guard and review
+- [`rules/components.md`](rules/components.md): complete core kind, field type, and theme axis selection matrix
+- [`templates/design.md`](templates/design.md): ready-to-adopt Blocks-native `design.md` workflow template for design lanes
+
 ## More
 
 - `rules.md`: every guard rule, what fires it and its fix

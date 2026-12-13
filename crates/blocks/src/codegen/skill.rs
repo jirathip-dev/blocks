@@ -16,7 +16,8 @@ const BIN: &str = "crates/blocks-cli/src/gen/skill.rs";
 const TEST: &str = "crates/blocks/tests/guard/testing.rs";
 const EXT: &str = "crates/blocks/tests/check/extensions.rs";
 const UPGRADE: [&str; 2] = ["upgrade.md", "upgrading-blocks.md"];
-const RETIRED: [&str; 7] = ["sheet", "chips", "boxplot", "heat", "plot", "prose", "sidebar"];
+const RULES_DIR: &str = "docs/guard/rules";
+const TEMPLATES_DIR: &str = "docs/guard/templates";
 
 const HEAD: &str = "---\nname: blocks\ndescription: Build a blocks screen as data: the kinds and their fields, the guard's rules, and \
 example screens that pass them. Use it when writing or changing a screen.\n---\n\n# blocks\n\n\
@@ -69,6 +70,8 @@ pub(super) fn files(root: &Path, s: &Value) -> std::io::Result<Files> {
     out.extend(examples(root)?);
     out.push(("testing.md".into(), testing(root)?));
     out.push(("extensions.md".into(), extensions(root)?));
+    out.extend(copy_dir(root, RULES_DIR, "rules")?);
+    out.extend(copy_dir(root, TEMPLATES_DIR, "templates")?);
     for name in UPGRADE {
         out.push((
             name.into(),
@@ -79,6 +82,7 @@ pub(super) fn files(root: &Path, s: &Value) -> std::io::Result<Files> {
         let text = std::fs::read_to_string(root.join(EVALS).join(name))?;
         out.push((format!("evals/{name}"), text));
     }
+    verify_stale(&out)?;
     let paths: String = out.iter().map(|(p, _)| format!("    {p:?},\n")).collect();
     let texts: String = out.iter().map(|(_, t)| format!("    {t:?},\n")).collect();
     let schema = serde_json::to_string(s)?;
@@ -95,6 +99,45 @@ pub(super) fn files(root: &Path, s: &Value) -> std::io::Result<Files> {
     Ok(out)
 }
 
+fn copy_dir(root: &Path, src: &str, dest: &str) -> std::io::Result<Files> {
+    let mut names = vec![];
+    for e in std::fs::read_dir(root.join(src))? {
+        let path = e?.path();
+        if path.extension().is_none_or(|x| x != "md") {
+            continue;
+        }
+        if let Some(name) = path.file_name().and_then(|s| s.to_str()) {
+            names.push((name.to_string(), path));
+        }
+    }
+    names.sort_by(|a, b| a.0.cmp(&b.0));
+    names
+        .into_iter()
+        .map(|(name, path)| Ok((format!("{dest}/{name}"), std::fs::read_to_string(path)?)))
+        .collect()
+}
+
+fn verify_stale(out: &[(String, String)]) -> std::io::Result<()> {
+    let skill_md = out
+        .iter()
+        .find_map(|(p, t)| (p == "SKILL.md").then_some(t.as_str()))
+        .unwrap_or_default();
+    let components_md = out
+        .iter()
+        .find_map(|(p, t)| (p == "rules/components.md").then_some(t.as_str()))
+        .unwrap_or_default();
+    let rule_files: Vec<&str> = out.iter().filter_map(|(p, _)| p.strip_prefix("rules/")).collect();
+    let stale = guard::skill::check_stale(components_md, skill_md, &rule_files);
+    if stale.is_empty() {
+        return Ok(());
+    }
+    let lines: Vec<String> = stale
+        .into_iter()
+        .map(|s| format!("{}: {} ({})", s.rule, s.detail, s.at))
+        .collect();
+    Err(std::io::Error::other(lines.join("\n")))
+}
+
 fn kinds(s: &Value) -> std::io::Result<Files> {
     let all = defs(s).map_err(std::io::Error::other)?;
     let Some((_, Def::Tagged { cases, .. })) = all.iter().find(|(k, _)| *k == "Block") else {
@@ -104,7 +147,7 @@ fn kinds(s: &Value) -> std::io::Result<Files> {
     let (mut index, mut out) = (String::from(HEAD), vec![]);
     for (kind, case) in cases {
         let Case::Ref(n) = case else { continue };
-        if RETIRED.contains(kind) {
+        if guard::skill::RETIRED_KINDS.contains(kind) {
             continue;
         }
         let about = about(s, kind);
@@ -127,9 +170,17 @@ fn kinds(s: &Value) -> std::io::Result<Files> {
         }
         out.push((format!("kinds/{kind}.md"), page));
     }
-    index.push_str("\n## More\n\n- `rules.md`: every guard rule, what fires it and its fix\n- `examples/`: whole screens with no finding\n- `evals/`: prompts and what a screen built for each must hold\n- `testing.md`: a Rust feature test of a screen and an answer\n- `extensions.md`: an app's and its packages' own kinds in one bundle\n\
+    index.push_str(
+        "\n## Guides\n\n\
+         - [`rules/compose.md`](rules/compose.md): canonical full-page composition recipes for ops dashboards, master-detail splits, settings, filterable tables, and agent chat consoles\n\
+         - [`rules/quality.md`](rules/quality.md): visual craft bar covering typographic hierarchy, hairlined lists, elevation, tabular numbers, icon tiles, density, and required screen states\n\
+         - [`rules/anti-patterns.md`](rules/anti-patterns.md): concrete DO vs DON'T pairs for production failures caught by guard and review\n\
+         - [`rules/components.md`](rules/components.md): complete core kind, field type, and theme axis selection matrix\n\
+         - [`templates/design.md`](templates/design.md): ready-to-adopt Blocks-native `design.md` workflow template for design lanes\n\
+         \n## More\n\n- `rules.md`: every guard rule, what fires it and its fix\n- `examples/`: whole screens with no finding\n- `evals/`: prompts and what a screen built for each must hold\n- `testing.md`: a Rust feature test of a screen and an answer\n- `extensions.md`: an app's and its packages' own kinds in one bundle\n\
          - [`upgrade.md`](upgrade.md): each release's breaking changes, with a pattern that finds the old usage and what to write\n\
-         - [`upgrading-blocks.md`](upgrading-blocks.md): move an app's pins to a new release and apply `upgrade.md`\n");
+         - [`upgrading-blocks.md`](upgrading-blocks.md): move an app's pins to a new release and apply `upgrade.md`\n",
+    );
     index.push_str(MCP);
     out.insert(0, ("SKILL.md".into(), index));
     Ok(out)
@@ -141,6 +192,13 @@ fn rules(root: &Path) -> std::io::Result<String> {
          | rule | severity | since | fires on | fix |\n|---|---|---|---|---|\n",
         guard::VERSION
     );
+    let rule_code = |id: &str| {
+        if id.split_once('/').is_some_and(|(dir, _)| root.join(dir).is_dir()) {
+            id.to_string()
+        } else {
+            format!("`{id}`")
+        }
+    };
     for r in guard::RULES {
         let sev = if r.severity == guard::Severity::Error {
             "error"
@@ -149,8 +207,8 @@ fn rules(root: &Path) -> std::io::Result<String> {
         };
         let cell = |t: &str| t.replace('|', "\\|");
         out.push_str(&format!(
-            "| `{}` | {sev} | {} | {} | {} |\n",
-            r.id,
+            "| {} | {sev} | {} | {} | {} |\n",
+            rule_code(r.id),
             r.since,
             cell(r.what),
             cell(r.fix)
@@ -167,7 +225,7 @@ fn rules(root: &Path) -> std::io::Result<String> {
     for r in guard::RULES {
         let fixed = half(root, FIXED, r.id)?;
         if fixed.is_empty() {
-            none.push(format!("`{}`", r.id));
+            none.push(rule_code(r.id));
             continue;
         }
         let bad = half(root, BAD, r.id)?;

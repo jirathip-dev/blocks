@@ -5,6 +5,7 @@ mod pin;
 mod rules;
 mod sarif;
 mod shape;
+pub mod skill;
 
 pub use cx::lint_with;
 pub use judge::{judge, tighten};

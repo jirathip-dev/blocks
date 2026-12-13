@@ -59,7 +59,53 @@ fn skill_to_on_this_repo_is_the_generated_skill_plus_its_examples() {
     assert!(generated.contains_key("SKILL.md") && generated.contains_key("rules.md"));
     assert!(generated.contains_key("examples/ok-queue.md") && generated.contains_key("kinds/button.md"));
     assert!(generated.contains_key("upgrade.md") && generated.contains_key("upgrading-blocks.md"));
+    for extra in [
+        "rules/compose.md",
+        "rules/quality.md",
+        "rules/anti-patterns.md",
+        "rules/components.md",
+        "templates/design.md",
+    ] {
+        assert!(generated.contains_key(extra), "missing generated {extra}");
+    }
     assert_eq!(got, generated, "skill/blocks/ is not what `just gen` writes: rerun it");
+}
+
+#[test]
+fn blocks_check_fails_with_skill_stale_when_components_misses_a_kind() {
+    let app = tmp("skill-stale-cli");
+    std::fs::create_dir_all(app.join(".blocks")).unwrap();
+    std::fs::create_dir_all(app.join("screens")).unwrap();
+    std::fs::create_dir_all(app.join("skill/blocks/rules")).unwrap();
+    std::fs::write(
+        app.join(".blocks/guard.json"),
+        r#"{ "screens": ["screens"], "theme": "default", "handlers": [] }"#,
+    )
+    .unwrap();
+    let skill_md = std::fs::read_to_string(root().join("skill/blocks/SKILL.md")).unwrap();
+    let components_md = std::fs::read_to_string(root().join("skill/blocks/rules/components.md")).unwrap();
+    std::fs::write(app.join("skill/blocks/SKILL.md"), &skill_md).unwrap();
+    for name in ["compose.md", "quality.md", "anti-patterns.md"] {
+        std::fs::write(app.join("skill/blocks/rules").join(name), "# ok\n").unwrap();
+    }
+    let stale_components: String = components_md
+        .lines()
+        .filter(|l| !l.starts_with("| `gauge` |"))
+        .collect::<Vec<_>>()
+        .join("\n");
+    std::fs::write(app.join("skill/blocks/rules/components.md"), stale_components).unwrap();
+    let out = Command::new(env!("CARGO_BIN_EXE_blocks"))
+        .arg("check")
+        .current_dir(&app)
+        .output()
+        .unwrap();
+    let stdout = String::from_utf8_lossy(&out.stdout);
+    let stderr = String::from_utf8_lossy(&out.stderr);
+    assert_eq!(out.status.code(), Some(1), "stdout={stdout}\nstderr={stderr}");
+    assert!(
+        stdout.contains("skill/stale") && stdout.contains("gauge"),
+        "stdout={stdout}\nstderr={stderr}"
+    );
 }
 
 #[test]

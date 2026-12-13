@@ -1,6 +1,6 @@
 # The guard's rules
 
-Guard version 16. A new error fails `blocks check`; a warning never fails.
+Guard version 17. A new error fails `blocks check`; a warning never fails.
 
 | rule | severity | since | fires on | fix |
 |---|---|---|---|---|
@@ -60,6 +60,7 @@ Guard version 16. A new error fails `blocks check`; a warning never fails.
 | `guard/seed-missing` | warn | 1 | a screen with a list has no `empty` fixture, or no `long` one | Add the fixture from the app's fixture writer. |
 | `explore/sent-differs` | error | 1 | the renderer sent other actions than the screen declares for the step | Send the action from the block that declares it; an app view posts through the `act` it is handed. |
 | `shell/side-chrome` | error | 16 | a sidebar screen containing unrelated content blocks alongside its sidebar nav | Keep only the sidebar `Nav` (and optional search or header controls intended for nav) in a sidebar screen; move page content such as sections, cards or lists into the main screen. |
+| skill/stale | error | 17 | skill docs are missing a registered kind, field, theme axis, or rule index entry | Document the missing kind, field, or theme axis in docs/guard/rules/components.md (or index the rule in SKILL.md) and rerun `just gen`. |
 | `lint/stream-no-id` | error | 3 | a message, a tool, or a text or prose with `streaming`, that has no id | Give it an `id`: ops reach a block by its id, and without one each change replaces its parent. |
 | `lint/summary-long` | warn | 3 | a tool's summary over 80 characters | Keep one line that says what it did; put the output in `body`. |
 | `lint/tap-empty` | error | 3 | an attachment whose tap opens nothing | Give its `tap` a `url`, an `open`, a `sheet` or an `action`. |
@@ -3739,4 +3740,4 @@ Correct:
 }
 ```
 
-No pair: `guard/baseline-grew`, `guard/baseline-stale`, `guard/capability-undeclared`, `explore/error-screen`, `render/frame-budget`, `guard/handlers-unlisted`, `guard/seed-missing`, `explore/sent-differs`, `theme/stale`, `theme/unpinned`, `explore/unanswered`, `explore/unstable`, `guard/unused-ignore`. Each judges a baseline, an app's answerer, the time a draw takes, the app's theme pin or its handler list, not a screen.
+No pair: `guard/baseline-grew`, `guard/baseline-stale`, `guard/capability-undeclared`, `explore/error-screen`, `render/frame-budget`, `guard/handlers-unlisted`, `guard/seed-missing`, `explore/sent-differs`, skill/stale, `theme/stale`, `theme/unpinned`, `explore/unanswered`, `explore/unstable`, `guard/unused-ignore`. Each judges a baseline, an app's answerer, the time a draw takes, the app's theme pin or its handler list, not a screen.

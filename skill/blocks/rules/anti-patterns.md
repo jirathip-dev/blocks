@@ -1,0 +1,250 @@
+# Anti-Patterns (DO vs DON'T)
+
+Each pair below comes from real regressions caught in production or review. Where a machine can catch it, the enforcing guard rule is linked by ID (see `rules.md` for full rule rows and auto-tested fixtures).
+
+---
+
+## 1. Dumping >12 dynamic items into a sidebar `NavGroup` (`nav/group-too-long`)
+
+Sidebars are for stable top-level destinations, not unbounded lists of repositories, projects, customers, or threads. More than 12 direct links in one group breaks scanability on desktop and overflows the phone More sheet.
+
+**DON'T**
+
+```json
+{
+  "type": "nav",
+  "id": "side",
+  "label": "Workspace",
+  "groups": [
+    {
+      "title": "Repositories",
+      "links": [
+        { "label": "repo-01", "icon": "folder", "href": "#r/1" },
+        { "label": "repo-02", "icon": "folder", "href": "#r/2" }
+      ]
+    }
+  ]
+}
+```
+*(Repeated for 15–50 dynamic repos.)*
+
+**DO** — keep `nav` to stable sections (<= 12 links per group) and put large dynamic collections in a searchable `picker` field or a dedicated index screen.
+
+```json
+{
+  "type": "nav",
+  "id": "side",
+  "label": "Workspace",
+  "groups": [
+    {
+      "title": "Workspace",
+      "links": [
+        { "label": "Overview", "icon": "home", "href": "#home" },
+        { "label": "Repositories", "icon": "folder", "href": "#repos" },
+        { "label": "Settings", "icon": "gear", "href": "#settings" }
+      ]
+    }
+  ]
+}
+```
+
+---
+
+## 2. >10-option `choice` chip walls (`chips/too-many`)
+
+Multi-row walls of filter or tag chips push content below the fold on both desktop and phones.
+
+**DON'T**
+
+```json
+{
+  "type": "choice",
+  "id": "tags",
+  "name": "tag",
+  "options": [
+    { "label": "api", "value": "api" },
+    { "label": "auth", "value": "auth" }
+  ]
+}
+```
+*(11+ chip options wrapping across 3–5 rows.)*
+
+**DO** — switch to a `form` containing a searchable `picker` (`search: true`, `multi: true` when selecting several).
+
+```json
+{
+  "type": "form",
+  "id": "tag-filter",
+  "inline": true,
+  "live": true,
+  "action": "filter",
+  "fields": [
+    {
+      "type": "picker",
+      "name": "tag",
+      "label": "Tags",
+      "search": true,
+      "multi": true,
+      "options": ["api", "auth", "billing", "cli", "desktop", "guard", "mobile", "perf", "schema", "swift", "theme", "web"]
+    }
+  ]
+}
+```
+
+---
+
+## 3. Iconless nav rails (`nav/missing-icon`)
+
+When a sidebar `nav` link omits both `icon` and `image`, the collapsed desktop rail and phone bottom tab bar fall back to single-letter initials that look broken and unreadable.
+
+**DON'T**
+
+```json
+{
+  "type": "nav",
+  "id": "side",
+  "label": "Main",
+  "groups": [
+    {
+      "links": [
+        { "label": "Inbox", "href": "#inbox" },
+        { "label": "Settings", "href": "#settings" }
+      ]
+    }
+  ]
+}
+```
+
+**DO** — supply a built-in Blocks `icon` name (checked by `lint/icon-unknown`) or `image` on `brand`, every group link, and every `footer` link.
+
+```json
+{
+  "type": "nav",
+  "id": "side",
+  "label": "Main",
+  "groups": [
+    {
+      "links": [
+        { "label": "Inbox", "icon": "inbox", "href": "#inbox" },
+        { "label": "Settings", "icon": "gear", "href": "#settings" }
+      ]
+    }
+  ]
+}
+```
+
+---
+
+## 4. Orphan `Snapshot` / page chrome in sidebars (`shell/side-chrome`)
+
+Sidebar screens exist solely for navigation. Dropping snapshot widgets, status cards, KPI tiles, or lists next to a sidebar `nav` clutters the rail and breaks responsive phone drawers.
+
+**DON'T**
+
+```json
+{
+  "type": "screen",
+  "id": "shell-side",
+  "title": "Navigation",
+  "blocks": [
+    { "type": "nav", "id": "side", "label": "Main", "groups": [{ "links": [{ "label": "Home", "icon": "home", "href": "#home" }] }] },
+    { "type": "card", "id": "snapshot", "title": "Snapshot", "blocks": [{ "type": "stat", "id": "s1", "label": "Open", "value": 4 }] }
+  ]
+}
+```
+
+**DO** — keep only `nav` (and an optional search-only `form` with no submit button) in the sidebar screen; place snapshot/status blocks in the main screen or `screen.status`.
+
+```json
+{
+  "type": "screen",
+  "id": "shell-side",
+  "title": "Navigation",
+  "blocks": [
+    {
+      "type": "nav",
+      "id": "side",
+      "label": "Main",
+      "groups": [
+        { "links": [{ "label": "Home", "icon": "home", "href": "#home" }] }
+      ]
+    }
+  ]
+}
+```
+
+---
+
+## 5. Custom CSS overriding `.row` / `.card` / `.md` / `.b-*` (`css/private-selector`, `css/raw-colour`)
+
+Overriding internal renderer selectors or hardcoding colours breaks theme switching, dark mode, accessibility contrast, and cross-renderer parity (SwiftUI and desktop do not read app CSS).
+
+**DON'T**
+
+```css
+.row { padding: 4px 8px; background: #1e1e24; }
+.card { border-radius: 14px; border: 1px solid #333; }
+.md p { font-size: 13px; color: #999; }
+.b-internal-wrapper { display: grid; }
+```
+
+**DO** — express look through the pinned theme (`style` axes + palette tokens). When an app stylesheet must adjust an app-owned layout, target only documented contract hooks (`.b-<kind>`, `.b-<kind>__<part>`, `.as-<finish>`, `[data-variant]`, `[data-tone]`) and theme CSS variables (`var(--s2)`, `var(--fg)`, `var(--card)`).
+
+```css
+.b-card[data-tone="warn"] {
+  gap: var(--s3);
+}
+```
+
+---
+
+## 6. Duplicate modal `×` + `Close` (`lint/label-twice`, `lint/actions-many`)
+
+Every `modal` already renders dismiss affordances (`close` / `cancel` + Escape + backdrop tap + swipe). Adding an extra `Close` button in `modal.actions` or inside `modal.blocks` creates duplicate dismiss controls with competing semantics.
+
+**DON'T**
+
+```json
+{
+  "type": "modal",
+  "id": "inspect-run",
+  "title": "Run log",
+  "close": "Close",
+  "actions": [{ "label": "Close", "action": "close" }],
+  "blocks": [
+    { "type": "text", "id": "log", "markdown": "Finished in 12s." },
+    { "type": "button", "id": "close-btn", "label": "Close", "action": "close" }
+  ]
+}
+```
+
+**DO** — use `modal.close` (for inspection modals) or `modal.cancel` + `modal.done` (for edit/confirm modals), and reserve `modal.actions` for secondary non-dismiss actions.
+
+```json
+{
+  "type": "modal",
+  "id": "inspect-run",
+  "title": "Run log",
+  "close": "Close",
+  "blocks": [
+    { "type": "text", "id": "log", "markdown": "Finished in 12s." }
+  ]
+}
+```
+
+---
+
+## 7. Static HTML design mockups instead of real Blocks JSON
+
+Hand-coded `.html` / `.css` mockups drift immediately from Blocks' real kinds, layout constraints, pinned theme, and guard rules — forcing `impl` lanes to guess mappings and introducing slop.
+
+**DON'T**
+
+- Author bespoke `docs/design/<feature>/mockup.html` with inline `<style>` and fake DOM structure.
+- Screenshot a custom HTML page that bypasses Blocks' renderer and guard probes.
+
+**DO**
+
+- Author real Blocks `Screen` JSON (and `layout.json` when shell navigation changes) using the workflow in `templates/design.md`.
+- Render screenshots with `blocks check --shot <fixture>` at `1440x900` and `390x844` under the repo's pinned theme, and pass `blocks check --render` with **0 findings** before submitting for owner approval.
+- Treat the approved Blocks JSON fixtures as the literal contract `impl` builds against.

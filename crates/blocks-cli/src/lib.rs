@@ -163,7 +163,11 @@ fn check(args: &[String]) -> Result<bool, String> {
         on_base(mb, names, &screens, &kinds, &mut held)?;
     }
     let caps = layout.as_ref().map(|(_, c)| c.as_slice());
-    let mut found: Vec<Finding> = theme::findings(&worn)?.into_iter().chain(unlisted(&config)).collect();
+    let mut found: Vec<Finding> = theme::findings(&worn)?
+        .into_iter()
+        .chain(unlisted(&config))
+        .chain(skill::findings()?)
+        .collect();
     for (name, fx) in &screens {
         scope.hatches.insert(name.clone(), guard::hatches(&fx.screen, &kinds));
         for seen in guard::lint_with(
