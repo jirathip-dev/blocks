@@ -3,6 +3,7 @@ mod actions_many;
 mod baseline_grew;
 mod baseline_stale;
 mod buttons_many;
+mod capability_undeclared;
 mod catalog_action;
 mod catalog_field;
 mod catalog_input;
@@ -78,6 +79,7 @@ pub static RULES: &[&Rule] = &[
     &baseline_grew::RULE,
     &baseline_stale::RULE,
     &buttons_many::RULE,
+    &capability_undeclared::RULE,
     &catalog_action::RULE,
     &catalog_field::RULE,
     &catalog_input::RULE,
@@ -148,6 +150,7 @@ pub(super) const CHECKS: &[fn(&Cx, &mut Vec<Seen>)] = &[
     action_no_id::check,
     actions_many::check,
     buttons_many::check,
+    capability_undeclared::check,
     catalog_action::check,
     catalog_field::check,
     catalog_input::check,
@@ -195,6 +198,7 @@ pub const VERSION: u16 = newest(&[
     baseline_grew::RULE.since,
     baseline_stale::RULE.since,
     buttons_many::RULE.since,
+    capability_undeclared::RULE.since,
     catalog_action::RULE.since,
     catalog_field::RULE.since,
     catalog_input::RULE.since,

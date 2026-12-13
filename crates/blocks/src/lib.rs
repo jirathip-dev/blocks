@@ -13,6 +13,7 @@ pub mod layout;
 mod mirror;
 pub mod model;
 mod patch;
+mod route;
 mod shelf;
 pub mod site;
 pub mod theme;
@@ -36,6 +37,7 @@ pub use input::{FromValues, Invalid};
 pub use kind::*;
 pub use mirror::{Mirror, Took};
 pub use patch::{apply, ApplyError};
+pub use route::ScreenRoute;
 pub use shelf::{Delta, Put, Shelf};
 pub use wire::{
     Action, Answer, Bye, Child, Format, Frame, Have, Hello, KeyState, MediaType, OldFrame, Op, Outdated, Sync, Synced,

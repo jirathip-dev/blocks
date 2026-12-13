@@ -6,6 +6,7 @@ import type { Theme } from "../theme.ts";
 
 export type Post = { action: unknown; block?: unknown; values?: unknown; confirm?: unknown; haptic?: unknown };
 export type Store = { get(key: string): string | null; put(key: string, value: string | null): void };
+export type OnMic = (about: { screen: string; block?: string | undefined; action: string }) => void | Promise<void>;
 export type Renderer = (b: Blk, c: Ctx) => HTMLElement | null;
 export type Ctx = {
   screen: string;
@@ -20,6 +21,7 @@ export type Ctx = {
   held?: Map<string, Held>;
   view?: Map<string, Record<string, unknown>>;
   file?: OnFile | undefined;
+  mic?: OnMic | undefined;
   warned?: Set<string> | undefined;
   menu?: { label: string; go: () => void }[] | undefined;
 };

@@ -6,6 +6,7 @@ mod rules;
 mod sarif;
 mod shape;
 
+pub use cx::lint_with;
 pub use judge::{judge, tighten};
 pub use pin::{Commit, Pin, Repo, Sum, Theme};
 pub use rules::{RULES, VERSION};
@@ -30,10 +31,7 @@ pub fn lint(screen: &Built, app: &[&str]) -> Vec<Seen> {
 
 /// What `lint` sees on `screen`, holding each action to the host's `handlers` when it declares them and its text to the app's own `placeholders` too.
 pub fn lint_for(screen: &Built, app: &[&str], handlers: Option<&[String]>, placeholders: &[String]) -> Vec<Seen> {
-    let mut cx = cx::Cx::new(screen, app);
-    cx.handlers = handlers;
-    cx.placeholders = placeholders;
-    seen(&cx)
+    lint_with(screen, app, handlers, placeholders, None)
 }
 
 /// The escape hatches on `screen`, given the app's own kinds: each island, web view and app block, by its block.

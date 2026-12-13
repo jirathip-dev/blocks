@@ -1,4 +1,5 @@
 mod board;
+mod capabilities;
 mod catalog_media;
 mod example;
 mod explore;
@@ -148,6 +149,7 @@ fn assert_every_rule_a_screen_can_hit_is_paired(pairs: &[(String, String, String
     let none = [
         "guard/baseline-grew",
         "guard/baseline-stale",
+        "guard/capability-undeclared",
         "guard/handlers-unlisted",
         "guard/seed-missing",
         "guard/unused-ignore",

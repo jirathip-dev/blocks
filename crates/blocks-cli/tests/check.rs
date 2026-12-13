@@ -759,3 +759,85 @@ fn a_dead_control_is_refused_and_an_undeclared_handler_only_when_handlers_are_li
 fn guard_what(id: &str) -> &'static str {
     blocks::guard::rule(id).unwrap().what
 }
+
+const CAPABILITY_SCREEN: &str = r#"{ "type": "screen", "id": "chat", "title": "Chat", "blocks": [
+    { "type": "composer", "id": "box", "look": "pill", "action": "send", "acts": { "mic": "dictate" } },
+    { "type": "import", "id": "imp", "title": "Import CSV", "columns": [{ "key": "name", "label": "Name" }], "action": "save" },
+    { "type": "form", "id": "f", "action": "save", "fields": [{ "type": "upload", "name": "doc", "label": "Doc" }] }
+] }"#;
+
+fn capability_repo(name: &str, layout_path: &str, layout: &str) -> Repo {
+    let r = Repo::new(name);
+    r.write(
+        ".blocks/guard.json",
+        &format!(r#"{{ "screens": ["screens"], "theme": "default", "handlers": ["*"], "layout": "{layout_path}" }}"#),
+    );
+    r.write("assets/layout.json", layout);
+    r.write("screens/chat.json", CAPABILITY_SCREEN);
+    r
+}
+
+#[test]
+fn undeclared_layout_capabilities_fail_check_and_declared_ones_pass() {
+    let r = capability_repo(
+        "capabilities",
+        "assets/layout.json",
+        r#"{ "format": 1, "root": { "type": "nav" } }"#,
+    );
+
+    let (code, o) = r.check(&["--all"]);
+    assert_eq!(code, 1, "{o}");
+    let new = findings(&o, "new");
+    assert_eq!(new.len(), 4, "{new:?}");
+    assert!(new.iter().all(|f| f.0 == "guard/capability-undeclared"), "{new:?}");
+    assert!(new.iter().any(|f| f.3.contains("composer") && f.3.contains("file")));
+    assert!(new.iter().any(|f| f.3.contains("composer") && f.3.contains("mic")));
+    assert!(new.iter().any(|f| f.3.contains("import") && f.3.contains("file")));
+    assert!(new.iter().any(|f| f.3.contains("upload") && f.3.contains("file")));
+
+    r.write(
+        "assets/layout.json",
+        r#"{ "format": 1, "capabilities": ["file"], "root": { "type": "nav" } }"#,
+    );
+    let (code, o) = r.check(&["--all"]);
+    assert_eq!(code, 1, "{o}");
+    let new = findings(&o, "new");
+    assert_eq!(new.len(), 1, "{new:?}");
+    assert!(new[0].3.contains("mic"), "{new:?}");
+
+    r.write(
+        "assets/layout.json",
+        r#"{ "format": 1, "capabilities": ["file", "mic"], "root": { "type": "nav" } }"#,
+    );
+    let (code, o) = r.check(&["--all"]);
+    assert_eq!((code, findings(&o, "new")), (0, vec![]), "{o}");
+
+    r.write(
+        "assets/layout.json",
+        r#"{ "format": 1, "capabilities": ["unknown"], "root": { "type": "nav" } }"#,
+    );
+    let (code, _) = r.check(&["--all"]);
+    assert_eq!(code, 2);
+}
+
+#[test]
+fn changing_layout_capabilities_rechecks_screens_in_pr_mode() {
+    let r = capability_repo(
+        "capabilities-pr",
+        "./assets/layout.json",
+        r#"{ "format": 1, "capabilities": ["file", "mic"], "root": { "type": "nav" } }"#,
+    );
+    r.commit("base");
+    r.branch();
+    r.write(
+        "assets/layout.json",
+        r#"{ "format": 1, "capabilities": ["file"], "root": { "type": "nav" } }"#,
+    );
+    let (code, o) = r.base();
+    assert_eq!(code, 1, "{o}");
+    assert_eq!(o["checked"], serde_json::json!(["screens/chat.json"]));
+    let new = findings(&o, "new");
+    assert_eq!(new.len(), 1, "{new:?}");
+    assert_eq!(new[0].0, "guard/capability-undeclared");
+    assert!(new[0].3.contains("mic"), "{new:?}");
+}

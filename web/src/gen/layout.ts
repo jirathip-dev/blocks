@@ -6,3 +6,5 @@ export type LayoutPlace = "push" | "sheet" | "panel" | "column" | "strip" | "car
 export type SizeClass = "compact" | "wide";
 
 export type LayoutTransition = "push" | "sheet" | "fade" | "none";
+
+export type LayoutCapability = "file" | "mic";

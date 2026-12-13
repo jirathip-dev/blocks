@@ -7,6 +7,7 @@ use crate::built::{children, Built, LISTS};
 use crate::catalog::Catalog;
 use crate::expr::State;
 use crate::kind::Row;
+use crate::layout::Capability;
 
 pub(super) type Fields = Map<String, Value>;
 
@@ -26,6 +27,7 @@ pub(super) struct Cx<'a> {
     pub(super) catalog: Option<&'a Catalog>,
     pub(super) handlers: Option<&'a [String]>,
     pub(super) placeholders: &'a [String],
+    pub(super) capabilities: Option<&'a [Capability]>,
     pub(super) blocks: Vec<Node<'a>>,
 }
 
@@ -144,6 +146,7 @@ impl<'a> Cx<'a> {
             catalog: None,
             handlers: None,
             placeholders: &[],
+            capabilities: None,
             blocks: vec![],
         };
         if let Some(o) = screen.value().as_object() {
@@ -197,4 +200,19 @@ impl<'a> Cx<'a> {
     pub(super) fn parent(&self, b: &Node) -> Option<&Node<'a>> {
         self.blocks.get(b.parent?)
     }
+}
+
+/// What `lint_for` sees on `screen`, also holding blocks to the capabilities declared in `layout.json`.
+pub fn lint_with(
+    screen: &Built,
+    app: &[&str],
+    handlers: Option<&[String]>,
+    placeholders: &[String],
+    capabilities: Option<&[Capability]>,
+) -> Vec<super::Seen> {
+    let mut cx = Cx::new(screen, app);
+    cx.handlers = handlers;
+    cx.placeholders = placeholders;
+    cx.capabilities = capabilities;
+    super::seen(&cx)
 }

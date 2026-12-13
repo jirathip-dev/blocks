@@ -16,5 +16,7 @@ pub(super) fn files(_: &Path, _: &Value) -> std::io::Result<Files> {
 
 fn text() -> Out {
     let place = emit::defs(&schemars::schema_for!(layout::Edit).to_value())?;
-    Ok(place + &emit::defs(&schemars::schema_for!(layout::Transition).to_value())?)
+    let transition = emit::defs(&schemars::schema_for!(layout::Transition).to_value())?;
+    let cap = emit::defs(&schemars::schema_for!(layout::Capability).to_value())?;
+    Ok(place + &transition + &cap)
 }

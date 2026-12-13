@@ -1,11 +1,11 @@
 import type { Scheme } from "../gen/schemes.ts";
 import { type Editing } from "../arrange.ts";
-import type { OnFile } from "../core/field/files.ts";
-import { type Store } from "../render/ctx.ts";
+import { type OnMic, type Store } from "../render/ctx.ts";
 import { type Theme } from "../theme.ts";
 import { type AppBlocks } from "./host.ts";
-import { type Layout, type Resolved } from "./layout.ts";
+import { type CapabilityHandlers, type DeclaredOf, type Layout, type Resolved } from "./layout.ts";
 import { type Source } from "./source.ts";
+export type { OnMic };
 type FromServers = {
     url: (source: string, path: string) => string;
     sources?: Record<string, Source>;
@@ -14,9 +14,9 @@ type FromTheApp = {
     url?: undefined;
     sources: Record<string, Source>;
 };
-export type Mount = {
+type MountBase<L extends Layout> = {
     root: HTMLElement;
-    layout: Layout;
+    layout: L;
     blocks?: AppBlocks;
     components?: Record<string, (n: Resolved) => HTMLElement | null>;
     css?: string[];
@@ -25,10 +25,10 @@ export type Mount = {
     look?: string;
     store?: Store;
     edit?: Editing;
-    file?: OnFile;
 } & (FromServers | FromTheApp);
-export declare function mount(o: Mount): {
+export type MountFor<L extends Layout> = MountBase<L> & CapabilityHandlers<DeclaredOf<NoInfer<L>>>;
+export type Mount = MountFor<Layout>;
+export declare function mount<const L extends Layout>(o: MountFor<L>): {
     layout(next: Layout): void;
     close(): void;
 };
-export {};

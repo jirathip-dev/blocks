@@ -171,6 +171,7 @@ pub struct Config {
     pub theme: super::Theme,
     pub handlers: Option<Vec<String>>,
     pub placeholders: Vec<String>,
+    pub layout: Option<String>,
 }
 
 /// What a harness draws: each run in one process, its shots under `<out>/<run>/` and every `Seen` in `<out>/seen.json`; the theme it wears in place of the default pair and a banner across the top of every shot.

@@ -9,6 +9,7 @@ Guard version 16. A new error fails `blocks check`; a warning never fails.
 | `guard/baseline-grew` | error | 1 | a baseline gained an entry for a rule older than the file | Fix the finding, or add an ignore with a reason. |
 | `guard/baseline-stale` | error | 1 | a baseline entry is no longer found | Run `blocks check --tighten`. |
 | `lint/buttons-many` | error | 1 | more than 3 buttons in one group | Keep up to three; move the rest into a `menu`. |
+| `guard/capability-undeclared` | error | 16 | a block requires a capability not declared in `layout.json` | Declare the capability in `layout.json`'s `capabilities` list and pass its handler to `mount()`. |
 | `catalog/action` | error | 4 | an action its kind's catalog entry does not list | Send only an action the finding lists for this kind, spelt as written, or none. |
 | `catalog/field` | error | 4 | a field its kind's catalog entry does not offer, or one no catalog offers | Leave the field out: the kind takes the fields listed in the finding. |
 | `catalog/input` | error | 4 | a form field of a type its catalog entry does not list | Use only the field types the finding lists for this form. |
@@ -3738,4 +3739,4 @@ Correct:
 }
 ```
 
-No pair: `guard/baseline-grew`, `guard/baseline-stale`, `explore/error-screen`, `render/frame-budget`, `guard/handlers-unlisted`, `guard/seed-missing`, `explore/sent-differs`, `theme/stale`, `theme/unpinned`, `explore/unanswered`, `explore/unstable`, `guard/unused-ignore`. Each judges a baseline, an app's answerer, the time a draw takes, the app's theme pin or its handler list, not a screen.
+No pair: `guard/baseline-grew`, `guard/baseline-stale`, `guard/capability-undeclared`, `explore/error-screen`, `render/frame-budget`, `guard/handlers-unlisted`, `guard/seed-missing`, `explore/sent-differs`, `theme/stale`, `theme/unpinned`, `explore/unanswered`, `explore/unstable`, `guard/unused-ignore`. Each judges a baseline, an app's answerer, the time a draw takes, the app's theme pin or its handler list, not a screen.

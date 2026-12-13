@@ -94,3 +94,11 @@ public struct LayoutTransition: RawRepresentable, Hashable, Codable, Equatable, 
     public static let none = Self(rawValue: "none")
     public static let all: [Self] = [.push, .sheet, .fade, .none]
 }
+
+public struct LayoutCapability: RawRepresentable, Hashable, Codable, Equatable, Sendable {
+    public let rawValue: String
+    public init(rawValue: String) { self.rawValue = rawValue }
+    public static let file = Self(rawValue: "file")
+    public static let mic = Self(rawValue: "mic")
+    public static let all: [Self] = [.file, .mic]
+}

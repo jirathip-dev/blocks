@@ -1,6 +1,6 @@
 import type { OnFile } from "../core/field/files.ts";
 import type { Block, Kind, Locale } from "../gen/types.ts";
-import type { Ctx, Renderer, Store } from "../render/ctx.ts";
+import type { Ctx, OnMic, Renderer, Store } from "../render/ctx.ts";
 import type { Theme } from "../theme.ts";
 export type AppBlocks = Record<string, Renderer> & {
     [K in Kind]?: never;
@@ -10,6 +10,7 @@ export type Own = {
     store: Store;
     apps?: AppBlocks | undefined;
     file?: OnFile | undefined;
+    mic?: OnMic | undefined;
     warned?: Set<string> | undefined;
     menu?: Ctx["menu"];
 };

@@ -4,16 +4,15 @@ import { type Editing, editor } from "../arrange.ts";
 import { behave } from "../behave.ts";
 import { apply } from "../core/apply.ts";
 import { haptic } from "../core/haptic.ts";
-import type { OnFile } from "../core/field/files.ts";
 import { type Blk, isBlk } from "../core/tree.ts";
 import { settle } from "../motion.ts";
-import { obj, type Post, posted, type Store } from "../render/ctx.ts";
+import { obj, type OnMic, type Post, posted, type Store } from "../render/ctx.ts";
 import { btn, el, h } from "../render/dom.ts";
 import { tick } from "../render/text.ts";
 import { plain, type Theme } from "../theme.ts";
 import { type Settle, toasts, type Undo } from "../toasts.ts";
 import { type AppBlocks, type Host, host } from "./host.ts";
-import { ALWAYS, isScreen, type Layout, type Resolved, resolved, SHEET, walk } from "./layout.ts";
+import { ALWAYS, type CapabilityHandlers, type DeclaredOf, isScreen, type Layout, requireCapabilities, type Resolved, resolved, SHEET, walk } from "./layout.ts";
 import { type Commands, commands } from "./command.ts";
 import { looks, row, wearer } from "./look.ts";
 import { confirmer, type Sheet, sheet } from "./sheet.ts";
@@ -21,13 +20,14 @@ import { type Source, Refused, served } from "./source.ts";
 import { type Split, split } from "./split.ts";
 import { local } from "./store.ts";
 
+export type { OnMic };
+
 type FromServers = { url: (source: string, path: string) => string; sources?: Record<string, Source> };
 type FromTheApp = { url?: undefined; sources: Record<string, Source> };
 
-/// What a page hands `mount`: where to draw, the layout, its sources (a server's `url`, the app's own `sources`), and the app's own parts.
-export type Mount = {
+type MountBase<L extends Layout> = {
   root: HTMLElement;
-  layout: Layout;
+  layout: L;
   blocks?: AppBlocks;
   components?: Record<string, (n: Resolved) => HTMLElement | null>;
   css?: string[];
@@ -36,8 +36,12 @@ export type Mount = {
   look?: string;
   store?: Store;
   edit?: Editing;
-  file?: OnFile;
 } & (FromServers | FromTheApp);
+
+/// What a page hands `mount`, requiring `file` or `mic` whenever `L` declares them in `capabilities`.
+export type MountFor<L extends Layout> = MountBase<L> & CapabilityHandlers<DeclaredOf<NoInfer<L>>>;
+/// What a page hands `mount`: where to draw, the layout, its sources (a server's `url`, the app's own `sources`), and the app's own parts.
+export type Mount = MountFor<Layout>;
 
 type Wear = (name: string | null, keep?: Store) => void;
 type Step = { path: string; title: string };
@@ -61,7 +65,9 @@ type Shell = {
 };
 
 /// Draws `o.layout` into `o.root`: its tabs, cards and menu, each screen kept and live on its source's one stream.
+export function mount<const L extends Layout>(o: MountFor<L>): { layout(next: Layout): void; close(): void };
 export function mount(o: Mount): { layout(next: Layout): void; close(): void } {
+  requireCapabilities(o, o.layout);
   const store = o.store ?? local();
   const theme = o.theme ?? plain;
   const warned = new Set<string>();
@@ -81,6 +87,7 @@ export function mount(o: Mount): { layout(next: Layout): void; close(): void } {
   const timer = setInterval(() => tick(o.root), 1000);
   return {
     layout(next) {
+      requireCapabilities(o, next);
       o = { ...o, layout: next };
       change();
     },
@@ -212,7 +219,7 @@ function view(s: Shell, source: string, path: string, box: HTMLElement): View {
   const body = el("div", "b-view");
   const screen = () => String(v.model?.id ?? v.path);
   const locale = () => (v.model && (v.model.type === "screen" || v.model.type === "modal" || v.model.type === "sheet") ? (v.model.locale ?? undefined) : undefined);
-  const own = { theme: s.theme, store: s.store, apps: s.o.blocks, file: s.o.file, warned: s.warned, get menu() { return s.menu; } };
+  const own = { theme: s.theme, store: s.store, apps: s.o.blocks, file: s.o.file, mic: s.o.mic, warned: s.warned, get menu() { return s.menu; } };
   const v: View = { source, path, back: [], box, body, built: new Set(), host: host(own, { screen, locale, act: (a, b) => act(s, v, a, b), tap: (t) => tap(s, v, t) }), sync: () => {} };
   v.sync = behave(body, () => v.model);
   v.body.addEventListener("redraw", () => paint(s, v));

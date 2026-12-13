@@ -129,6 +129,7 @@ fn prompt(file: &str) -> Result<bool, String> {
 fn check(args: &[String]) -> Result<bool, String> {
     let f = flags(args)?;
     let config = files::config()?;
+    let layout = files::layout(&config)?;
     let worn = theme::load(&config)?;
     let mut scope = Scope {
         rendered: f.render,
@@ -148,21 +149,8 @@ fn check(args: &[String]) -> Result<bool, String> {
     let names: Vec<String> = screens.keys().cloned().collect();
     let base = f.base.as_deref().map(files::merge_base).transpose()?;
     if let (Some(mb), false, false) = (&base, f.all, f.tighten) {
-        let changed = files::changed(mb)?;
-        let looks = config.css.iter().chain(&config.scripts).chain(&config.inputs);
-        let redraw = f.render
-            && (theme::moved(mb)?
-                || looks.map(|p| p.trim_end_matches('/')).any(|p| {
-                    changed
-                        .iter()
-                        .any(|c| c == p || c.strip_prefix(p).is_some_and(|r| r.starts_with('/')))
-                }));
-        screens.retain(|name, fx| {
-            redraw
-                || [fx.path.clone(), files::baseline_path(name), files::ignore_path(name)]
-                    .iter()
-                    .any(|p| changed.contains(p))
-        });
+        let layout_path = layout.as_ref().map(|(p, _)| p.as_str());
+        retain_changed(mb, f.render, &config, layout_path, &mut screens)?;
     }
     let kinds: Vec<&str> = config.kinds.iter().map(String::as_str).collect();
     let mut held = Held::default();
@@ -174,10 +162,17 @@ fn check(args: &[String]) -> Result<bool, String> {
     if let Some(mb) = &base {
         on_base(mb, names, &screens, &kinds, &mut held)?;
     }
+    let caps = layout.as_ref().map(|(_, c)| c.as_slice());
     let mut found: Vec<Finding> = theme::findings(&worn)?.into_iter().chain(unlisted(&config)).collect();
     for (name, fx) in &screens {
         scope.hatches.insert(name.clone(), guard::hatches(&fx.screen, &kinds));
-        for seen in guard::lint_for(&fx.screen, &kinds, config.handlers.as_deref(), &config.placeholders) {
+        for seen in guard::lint_with(
+            &fx.screen,
+            &kinds,
+            config.handlers.as_deref(),
+            &config.placeholders,
+            caps,
+        ) {
             let rule = seen.rule.clone();
             found.push(guard::finding(seen, &fx.path).ok_or_else(|| format!("{}: no rule {rule}", fx.path))?);
         }
@@ -195,6 +190,32 @@ fn check(args: &[String]) -> Result<bool, String> {
         outcome = guard::judge(&found, &held, &scope);
     }
     report(&f, &outcome)
+}
+
+fn retain_changed(
+    mb: &str,
+    render: bool,
+    config: &guard::Config,
+    layout_path: Option<&str>,
+    screens: &mut BTreeMap<String, files::Fixture>,
+) -> Result<(), String> {
+    let changed = files::changed(mb)?;
+    let looks = config.css.iter().chain(&config.scripts).chain(&config.inputs);
+    let redraw = layout_path.is_some_and(|p| changed.contains(p.trim_start_matches("./")))
+        || (render
+            && (theme::moved(mb)?
+                || looks.map(|p| p.trim_end_matches('/')).any(|p| {
+                    changed
+                        .iter()
+                        .any(|c| c == p || c.strip_prefix(p).is_some_and(|r| r.starts_with('/')))
+                })));
+    screens.retain(|name, fx| {
+        redraw
+            || [fx.path.clone(), files::baseline_path(name), files::ignore_path(name)]
+                .iter()
+                .any(|p| changed.contains(p))
+    });
+    Ok(())
 }
 
 fn on_base(

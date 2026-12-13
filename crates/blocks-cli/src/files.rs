@@ -2,6 +2,7 @@ use std::collections::{BTreeMap, BTreeSet};
 use std::process::Command;
 
 use blocks::guard::{Baseline, Config, Ignore};
+use blocks::layout::Capability;
 use blocks::Built;
 use serde::de::DeserializeOwned;
 use serde_json::Value;
@@ -42,6 +43,20 @@ pub(crate) fn remove(path: &str) -> Result<(), String> {
 
 pub(crate) fn config() -> Result<Config, String> {
     read(CONFIG)?.ok_or_else(|| format!("{CONFIG}: not found"))
+}
+
+pub(crate) fn layout(config: &Config) -> Result<Option<(String, Vec<Capability>)>, String> {
+    let (path, required) = match config.layout.as_deref() {
+        Some(p) => (p, true),
+        None => ("layout.json", false),
+    };
+    let text = match std::fs::read_to_string(path) {
+        Ok(text) => text,
+        Err(e) if !required && e.kind() == std::io::ErrorKind::NotFound => return Ok(None),
+        Err(e) => return Err(format!("{path}: {e}")),
+    };
+    let caps = blocks::layout::capabilities(&text).map_err(|e| format!("{path}:{}:{}: {}", e.line, e.col, e.why))?;
+    Ok(Some((path.to_owned(), caps)))
 }
 
 pub(crate) fn screens(config: &Config, skipped: &mut Vec<String>) -> Result<BTreeMap<String, Fixture>, String> {

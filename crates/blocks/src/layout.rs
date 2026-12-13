@@ -1,7 +1,11 @@
+mod capability;
+
 use std::collections::{BTreeMap, HashSet};
 
 use serde::{Deserialize, Serialize};
 use serde_json::{Map, Value};
+
+pub use capability::{capabilities, required_capabilities, Capability, ScreenFault, ScreenRef};
 
 const NAV: Component = Component {
     kind: "nav",
@@ -109,6 +113,8 @@ pub struct Layout {
     pub format: u32,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub theme: Option<String>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub capabilities: Vec<Capability>,
     pub root: Node,
 }
 
@@ -346,8 +352,7 @@ impl<P: Serialize> Serialize for Node<P> {
     }
 }
 
-/// `text` as a layout, refused by the first rule it breaks; a refusal points at the offending text.
-pub fn check(text: &str, c: &Contract) -> Result<Layout, Broken> {
+fn parse_file(text: &str) -> Result<Value, Broken> {
     if text.len() > MAX_BYTES {
         return Err(at(text, "", 0, format!("over {MAX_BYTES} bytes")));
     }
@@ -359,6 +364,13 @@ pub fn check(text: &str, c: &Contract) -> Result<Layout, Broken> {
     if file.get("format").and_then(Value::as_f64) != Some(1.0) {
         return Err(at(text, "\"format\"", 0, "format: this reader takes 1".into()));
     }
+    Ok(file)
+}
+
+/// `text` as a layout, refused by the first rule it breaks; a refusal points at the offending text.
+pub fn check(text: &str, c: &Contract) -> Result<Layout, Broken> {
+    let file = parse_file(text)?;
+    let capabilities = capability::parse_capabilities(&file, text)?;
     let root = file.get("root").unwrap_or(&Value::Null);
     if str_at(root, "type") != NAV.kind {
         return Err(at(text, "\"root\"", 0, "root: not a nav".into()));
@@ -378,6 +390,7 @@ pub fn check(text: &str, c: &Contract) -> Result<Layout, Broken> {
     Ok(Layout {
         format: 1,
         theme: file.get("theme").and_then(Value::as_str).map(str::to_owned),
+        capabilities,
         root,
     })
 }

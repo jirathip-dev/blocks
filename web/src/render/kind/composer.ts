@@ -20,7 +20,7 @@ function pilled(b: Composer, c: Ctx, go: HTMLElement, attach: HTMLElement[], pos
   const dictate = mic ? [btn("mic", "cpm", undefined, mic)] : [];
   for (const x of dictate) {
     x.setAttribute("aria-label", "Dictate");
-    x.onclick = () => post(mic, {}, x);
+    x.onclick = () => (c.mic ? void c.mic({ screen: c.screen, block: b.id ?? undefined, action: mic }) : void post(mic, {}, x));
   }
   go.className = "primary cpg";
   go.replaceChildren(...[h("span", "cpc", "call"), h("span", "cps", "send")].map((x) => (x.setAttribute("aria-hidden", "true"), x)));

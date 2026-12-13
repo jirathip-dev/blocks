@@ -344,3 +344,73 @@ fn one_screen_node_may_carry_the_command_bar_key() {
     let unprefixed = text.replace("mod+k", "k");
     assert!(check(&unprefixed, &CHAT).is_ok());
 }
+
+#[test]
+fn capabilities_are_validated_round_tripped_and_enforced_by_validate_screen_and_screen_route() {
+    use blocks::layout::{capabilities, Capability};
+    use blocks::{Block, Built, Composer, Import, Screen, ScreenRoute, Text};
+
+    let valid = r#"{"format": 1, "capabilities": ["file", "mic"], "root": {"type": "nav", "slots": {"main": [{"type": "screen", "id": "home", "source": "core", "path": "/screens/home"}]}}}"#;
+    let layout = check(valid, &CHAT).unwrap();
+    assert_eq!(layout.capabilities, vec![Capability::File, Capability::Mic]);
+    assert_eq!(capabilities(valid).unwrap(), vec![Capability::File, Capability::Mic]);
+    let served = serde_json::to_string(&layout).unwrap();
+    assert_eq!(check(&served, &CHAT).unwrap(), layout);
+    let screens = layout.screens();
+    assert_eq!(screens.len(), 1);
+    assert_eq!(screens[0].path, "/screens/home");
+    assert_eq!(screens[0].slot, "main");
+
+    let unknown = valid.replace(r#""mic""#, r#""camera""#);
+    assert!(check(&unknown, &CHAT).unwrap_err().why.contains("camera"));
+    assert!(capabilities(&unknown).unwrap_err().why.contains("camera"));
+
+    let dup = valid.replace(r#""mic""#, r#""file""#);
+    assert!(check(&dup, &CHAT).unwrap_err().why.contains("duplicate"));
+
+    let bad_type = r#"{"format": 1, "capabilities": "file", "root": {"type": "nav"}}"#;
+    assert!(check(bad_type, &CHAT).unwrap_err().why.contains("list"));
+
+    let bare = check(
+        r#"{"format": 1, "root": {"type": "nav", "slots": {"main": [{"type": "screen", "id": "home", "source": "core", "path": "/screens/home"}]}}}"#,
+        &CHAT,
+    )
+    .unwrap();
+    assert!(bare.validate_screen("/screens/home", &serde_json::json!([])).is_err());
+    assert!(bare
+        .validate_screen("/screens/home", &serde_json::json!({"type": "modal", "id": "m"}))
+        .is_err());
+
+    let with_import = Screen::new()
+        .id("home")
+        .title("Home")
+        .blocks(vec![Block::Import(Box::new(Import::new("Import CSV", vec![]).id("i")))]);
+    let imp_val = Built::of(&with_import).value().clone();
+    assert!(bare.validate_screen("/screens/home", &imp_val).is_err());
+    assert!(layout.validate_screen("/screens/home", &imp_val).is_ok());
+
+    let route = ScreenRoute::new("/screens/home", |label: &str| {
+        Screen::new().id("home").title(label).blocks(vec![
+            Block::Text(Box::new(Text::new().id("t").markdown("hi"))),
+            Block::Composer(Box::new(Composer::new("send").id("c"))),
+        ])
+    });
+    assert_eq!(route.path(), "/screens/home");
+    let built_screen = route.call("Home");
+    assert!(route.validate(&bare, &built_screen).is_err());
+    let checked = route.validate(&layout, &built_screen).unwrap();
+    assert_eq!(checked.value()["type"], "screen");
+    let json = route.json(&layout, &built_screen).unwrap();
+    assert_eq!(json["type"], "screen");
+
+    let zero_arg = ScreenRoute::new("/screens/home", || {
+        Screen::new()
+            .id("home")
+            .title("Home")
+            .blocks(vec![Block::Composer(Box::new(Composer::new("send").id("c")))])
+    });
+    assert_eq!(zero_arg.screen().title.as_deref(), Some("Home"));
+    assert!(zero_arg.render(&bare).is_err());
+    let rendered = zero_arg.render(&layout).unwrap();
+    assert_eq!(rendered.value()["type"], "screen");
+}

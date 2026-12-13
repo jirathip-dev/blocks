@@ -1,6 +1,7 @@
 use serde_json::Value;
 
-use crate::{guard, tree, Answer, Built, Op, Screen};
+use crate::layout::Layout;
+use crate::{guard, tree, Answer, Block, Built, Op, Screen};
 
 /// A screen under test, read as web's `tree.ts` reads it.
 pub struct Tree(Built);
@@ -22,6 +23,36 @@ pub fn tree(screen: &Screen) -> Tree {
 /// The answer an app gave an action, as a test reads it.
 pub fn answer(answer: &Answer) -> Answered<'_> {
     Answered(answer)
+}
+
+/// Passes when every screen path in `layout` returns a valid `Screen` and declares every capability its blocks require.
+#[track_caller]
+pub fn assert_layout_routes<F: FnMut(&str) -> Value>(layout: &Layout, mut fetch: F) {
+    let mut faults = Vec::new();
+    for screen in layout.screens() {
+        let value = fetch(&screen.path);
+        if let Err(list) = layout.validate_screen(&screen.path, &value) {
+            faults.extend(list.iter().map(ToString::to_string));
+        }
+        if value.get("type").and_then(Value::as_str) == Some("screen") {
+            match Block::read("screen", value.clone()) {
+                Err(err) => faults.push(format!("{}: invalid screen: {err}", screen.path)),
+                Ok(_) => {
+                    for fault in Built::new(value).check(&[]) {
+                        if !matches!(fault, crate::Fault::Unknown { .. }) {
+                            faults.push(format!("{}: invalid screen: {fault:?}", screen.path));
+                        }
+                    }
+                }
+            }
+        }
+    }
+    assert!(
+        faults.is_empty(),
+        "layout routes failed ({}):\n{}",
+        faults.len(),
+        faults.join("\n")
+    );
 }
 
 fn blocks<'a>(v: &'a Value, out: &mut Vec<&'a Value>) {
@@ -243,5 +274,101 @@ mod tests {
         let twice = r#"Twice { id: "hi", at: ["/blocks/0", "/blocks/1"] }"#;
         assert_eq!(msg, format!("guard found 1:\nlint/fault: {twice} (fix: {fix})"));
         assert!(msg.contains("#hi") || msg.contains("hi"), "{msg}");
+    }
+
+    fn layout_with(caps: &str) -> Result<crate::layout::Layout, crate::layout::Broken> {
+        let json = format!(
+            r#"{{
+                "format": 1,
+                "capabilities": [{caps}],
+                "root": {{
+                    "type": "nav",
+                    "slots": {{
+                        "main": [{{ "type": "screen", "id": "home", "source": "api", "path": "/screens/home" }}]
+                    }}
+                }}
+            }}"#
+        );
+        let contract = crate::layout::Contract {
+            components: &[],
+            locked: &[],
+        };
+        crate::layout::check(&json, &contract)
+    }
+
+    #[test]
+    fn assert_layout_routes_accepts_valid_screens_and_declared_capabilities() -> Result<(), crate::layout::Broken> {
+        let layout = layout_with(r#""file""#)?;
+        let s = Screen::new()
+            .id("home")
+            .title("Home")
+            .blocks(vec![Block::Composer(Box::new(crate::Composer::new("send")))]);
+        let payload = crate::Built::of(&s).value().clone();
+        super::assert_layout_routes(&layout, |path| {
+            assert_eq!(path, "/screens/home");
+            payload.clone()
+        });
+        Ok(())
+    }
+
+    #[test]
+    fn assert_layout_routes_rejects_array_modal_bad_screen_and_missing_capability() -> Result<(), crate::layout::Broken>
+    {
+        let layout = layout_with("")?;
+        let msg = fails(|| {
+            super::assert_layout_routes(&layout, |_| serde_json::Value::Array(vec![]));
+        });
+        assert!(msg.contains("/screens/home") && msg.contains("array"), "{msg}");
+
+        let modal = serde_json::from_str::<serde_json::Value>(r#"{"type":"modal","id":"m"}"#).unwrap_or_default();
+        let msg = fails(|| {
+            super::assert_layout_routes(&layout, |_| modal.clone());
+        });
+        assert!(msg.contains("/screens/home") && msg.contains("modal"), "{msg}");
+
+        let bad_screen =
+            serde_json::from_str::<serde_json::Value>(r#"{"type":"screen","blocks":"nope"}"#).unwrap_or_default();
+        let msg = fails(|| {
+            super::assert_layout_routes(&layout, |_| bad_screen.clone());
+        });
+        assert!(msg.contains("/screens/home") && msg.contains("invalid screen"), "{msg}");
+
+        let bad_inner = serde_json::from_str::<serde_json::Value>(
+            r#"{"type":"screen","blocks":[{"type":"composer","action":123}]}"#,
+        )
+        .unwrap_or_default();
+        let msg = fails(|| {
+            super::assert_layout_routes(&layout, |_| bad_inner.clone());
+        });
+        assert!(msg.contains("/screens/home") && msg.contains("invalid screen"), "{msg}");
+
+        let dup_ids = serde_json::from_str::<serde_json::Value>(
+            r#"{"type":"screen","id":"home","blocks":[{"type":"text","id":"t","markdown":"a"},{"type":"text","id":"t","markdown":"b"}]}"#,
+        )
+        .unwrap_or_default();
+        let msg = fails(|| {
+            super::assert_layout_routes(&layout, |_| dup_ids.clone());
+        });
+        assert!(msg.contains("/screens/home") && msg.contains("Twice"), "{msg}");
+
+        let app_block = serde_json::from_str::<serde_json::Value>(
+            r#"{"type":"screen","id":"home","title":"Home","blocks":[{"type":"custom_widget","id":"w","fallback":{"title":"W"}}]}"#,
+        )
+        .unwrap_or_default();
+        super::assert_layout_routes(&layout, |_| app_block.clone());
+
+        let s = Screen::new()
+            .id("home")
+            .title("Home")
+            .blocks(vec![Block::Composer(Box::new(crate::Composer::new("send")))]);
+        let payload = crate::Built::of(&s).value().clone();
+        let msg = fails(|| {
+            super::assert_layout_routes(&layout, |_| payload.clone());
+        });
+        assert!(
+            msg.contains("/screens/home") && msg.contains("file") && msg.contains("composer"),
+            "{msg}"
+        );
+        Ok(())
     }
 }

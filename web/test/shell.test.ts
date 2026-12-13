@@ -1,4 +1,4 @@
-import { deepStrictEqual, ok, strictEqual } from "node:assert/strict";
+import { deepStrictEqual, ok, strictEqual, throws } from "node:assert/strict";
 import { mock, test } from "node:test";
 import { install } from "./dom.ts";
 
@@ -412,6 +412,42 @@ test("an act's haptic on a platform with no vibration still posts its action", a
   await tick();
   deepStrictEqual(posts[0].body, { action: "start", block: "h", values: {}, screen: "queue" });
   shell.close();
+});
+
+test("mount enforces declared layout capabilities and wires mic to composer dictate", () => {
+  const root = fresh();
+  throws(() => mount({ root, layout: { ...layout, capabilities: ["file"] }, url }), /capability "file"/);
+  throws(() => mount({ root, layout: { ...layout, capabilities: ["mic"] }, url }), /capability "mic"/);
+  throws(() => mount({ root, layout: { ...layout, capabilities: ["camera"] }, url }), /unknown layout capability/);
+
+  const micCalls = [];
+  const pill = {
+    type: "screen",
+    id: "queue",
+    title: "Queue",
+    blocks: [{ type: "composer", id: "c1", action: "say", look: "pill", acts: { mic: "dictate" } }],
+  };
+  kept.set("b:core/screens/queue", JSON.stringify(pill));
+  const shell = mount({
+    root,
+    layout: { ...layout, capabilities: ["file", "mic"] },
+    url,
+    file: async () => ({ id: "f1" }),
+    mic: (about) => {
+      micCalls.push(about);
+    },
+  });
+  const dictate = find(byId(root, "c1"), (x) => x.getAttribute("aria-label") === "Dictate");
+  ok(dictate);
+  dictate.onclick();
+  deepStrictEqual(micCalls, [{ screen: "queue", block: "c1", action: "dictate" }]);
+  throws(() => shell.layout({ ...layout, capabilities: ["camera"] }), /unknown layout capability/);
+  shell.close();
+
+  const root2 = fresh();
+  const shell2 = mount({ root: root2, layout, url });
+  throws(() => shell2.layout({ ...layout, capabilities: ["file"] }), /capability "file"/);
+  shell2.close();
 });
 
 test("a pane receiving a non-Screen payload logs a [blocks] console.error and renders an explicit inline error instead of blank", () => {

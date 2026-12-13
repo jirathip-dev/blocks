@@ -244,8 +244,14 @@ mods = ["crate::theme"]
 
 [[layer]]
 name = "layout"
-paths = ["crates/blocks/src/layout.rs"]
+paths = ["crates/blocks/src/layout.rs", "crates/blocks/src/layout/**"]
 mods = ["crate::layout", "blocks::layout"]
+
+[[layer]]
+name = "route"
+paths = ["crates/blocks/src/route.rs"]
+mods = ["crate::route"]
+may_use = ["kind", "built", "layout"]
 
 [[layer]]
 name = "web"
@@ -268,7 +274,7 @@ may_use = ["kind", "built", "catalog", "guard", "wire"]
 name = "guard"
 paths = ["crates/blocks/src/guard/**"]
 mods = ["crate::guard", "blocks::guard"]
-may_use = ["expr", "kind", "built", "behave", "tree", "wire", "patch", "catalog", "theme"]
+may_use = ["expr", "kind", "built", "behave", "tree", "wire", "patch", "catalog", "theme", "layout"]
 
 [[layer]]
 name = "codegen"
