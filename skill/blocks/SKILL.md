@@ -5,7 +5,7 @@ description: Build a blocks screen as data: the kinds and their fields, the guar
 
 # blocks
 
-A screen is data: a `screen` or `modal` block of typed blocks, checked, then drawn by a renderer. Start a new screen from a page in `examples/` (each has no guard finding), build it from the kinds below, keep it clear of the rules in `rules.md`, and check it with `blocks check`. Setting up and reading the guard: `docs/guard.md` in the blocks repo.
+A screen is data: a `screen` or `modal` block of typed blocks, checked, then drawn by a renderer. Start a new screen from a page in `examples/` (each has no guard finding), build it from the kinds below, keep it clear of the rules in `rules.md`, and check static fixtures with `blocks check` or a live mounted app shell in WebKit (`1440×900` and `390×844`) with `blocks check --app <url> [--max-routes <n>] [--skip <pattern>] [--shots <dir>] [--json] [--no-schema]`. Setting up and reading the guard: `docs/guard.md` and `docs/guard/commands.md` in the blocks repo.
 
 ## Kinds
 

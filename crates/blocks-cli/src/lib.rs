@@ -1,3 +1,4 @@
+mod app;
 mod draw;
 mod eval;
 mod explore;
@@ -24,9 +25,9 @@ use std::process::ExitCode;
 
 use blocks::guard::{self, Baseline, Finding, Held, Outcome, Scope, Seen, Severity};
 
-const USAGE: &str = "usage: blocks check [--base <ref>] [--all] [--render] [--explore [--seed <n>] [--minutes <n>]] [--tighten] [--format text|json|sarif] [--out <file>] | blocks check --replay <steps.json> [--render] | blocks check --shot <fixture>… | blocks theme bump <commit> | blocks theme write | blocks theme gate [<dir>] | blocks skill --to <dir> | blocks mcp | blocks new kind <name> | blocks read <catalog.json> < reply.txt | blocks prompt <catalog.json> | blocks eval <dir> --replies <dir> [--model <command> [--system <file>]] | blocks eval --skill <evals dir> --replies <dir>";
+const USAGE: &str = "usage: blocks check [--base <ref>] [--all] [--render] [--explore [--seed <n>] [--minutes <n>]] [--tighten] [--format text|json|sarif] [--out <file>] | blocks check --app <url> [--max-routes <n>] [--skip <pattern>]… [--shots <dir>] [--json] [--format text|json] [--no-schema] [--out <file>] | blocks check --replay <steps.json> [--render] | blocks check --shot <fixture>… | blocks theme bump <commit> | blocks theme write | blocks theme gate [<dir>] | blocks skill --to <dir> | blocks mcp | blocks new kind <name> | blocks read <catalog.json> < reply.txt | blocks prompt <catalog.json> | blocks eval <dir> --replies <dir> [--model <command> [--system <file>]] | blocks eval --skill <evals dir> --replies <dir>";
 
-#[derive(Default)]
+#[derive(Default, PartialEq, Eq)]
 enum Format {
     #[default]
     Text,
@@ -47,9 +48,15 @@ struct Flags {
     tighten: bool,
     format: Format,
     out: Option<String>,
+    app: Option<String>,
+    max_routes: Option<u64>,
+    skip: Vec<String>,
+    shots: Option<String>,
+    no_schema: bool,
+    help: bool,
 }
 
-/// `blocks check` lints, draws with `--render` and judges the screens `.blocks/guard.json` names; `blocks skill` writes the usage skill; `blocks mcp` serves the live catalog, schemas, theme tokens, guard rules and checker over stdio MCP JSON-RPC; `blocks new kind` writes a kind's five files; `blocks read` reads a model's reply on stdin under a catalog; `blocks prompt` prints a catalog's system prompt; `blocks eval` scores recorded model replies, or with `--skill` recorded screens against the skill's evals; exit 0 ok, 1 a finding, 2 a broken setup.
+/// `blocks check` lints, draws with `--render`, verifies a live mounted shell in `WebKit` with `--app <url>`, and judges the screens `.blocks/guard.json` names; `blocks skill` writes the usage skill; `blocks mcp` serves the live catalog, schemas, theme tokens, guard rules and checker over stdio MCP JSON-RPC; `blocks new kind` writes a kind's five files; `blocks read` reads a model's reply on stdin under a catalog; `blocks prompt` prints a catalog's system prompt; `blocks eval` scores recorded model replies, or with `--skill` recorded screens against the skill's evals; exit 0 ok, 1 a finding, 2 a broken setup.
 pub fn main() -> ExitCode {
     let args: Vec<String> = std::env::args().skip(1).collect();
     match run(&args) {
@@ -78,6 +85,7 @@ fn flags(args: &[String]) -> Result<Flags, String> {
     let mut f = Flags::default();
     while let Some(a) = it.next() {
         match a.as_str() {
+            "--help" | "-h" => f.help = true,
             "--base" => f.base = Some(value(&mut it, a)?),
             "--all" => f.all = true,
             "--render" => f.render = true,
@@ -88,6 +96,12 @@ fn flags(args: &[String]) -> Result<Flags, String> {
             "--shot" => f.shot.push(value(&mut it, a)?),
             "--tighten" => f.tighten = true,
             "--out" => f.out = Some(value(&mut it, a)?),
+            "--app" => f.app = Some(value(&mut it, a)?),
+            "--max-routes" => f.max_routes = Some(number(&mut it, a)?),
+            "--skip" => f.skip.push(value(&mut it, a)?),
+            "--shots" => f.shots = Some(value(&mut it, a)?),
+            "--no-schema" => f.no_schema = true,
+            "--json" => f.format = Format::Json,
             "--format" => {
                 f.format = match value(&mut it, a)?.as_str() {
                     "text" => Format::Text,
@@ -104,6 +118,7 @@ fn flags(args: &[String]) -> Result<Flags, String> {
 
 fn run(args: &[String]) -> Result<bool, String> {
     match args.split_first() {
+        Some((cmd, _)) if cmd == "--help" || cmd == "-h" => write(None, &format!("{USAGE}\n")).map(|()| true),
         Some((cmd, rest)) if cmd == "check" => check(rest),
         Some((cmd, rest)) if cmd == "skill" => skill::run(rest),
         Some((cmd, rest)) if cmd == "mcp" => mcp::run(rest),
@@ -126,8 +141,40 @@ fn prompt(file: &str) -> Result<bool, String> {
     Ok(true)
 }
 
+fn check_app(f: &Flags, url: String) -> Result<bool, String> {
+    if f.format == Format::Sarif {
+        return Err("--app supports --format text or json, not sarif".into());
+    }
+    let opts = app::Options {
+        url,
+        max_routes: f.max_routes.unwrap_or(app::DEFAULT_MAX_ROUTES),
+        skip: f.skip.clone(),
+        shots: f.shots.clone(),
+        schema: !f.no_schema,
+    };
+    app::run(&opts, f.format == Format::Json, f.out.as_ref())
+}
+
+fn check_dispatch(f: &Flags) -> Option<Result<bool, String>> {
+    if f.help {
+        return Some(write(None, &format!("{USAGE}\n")).map(|()| true));
+    }
+    if let Some(url) = f.app.clone() {
+        return Some(check_app(f, url));
+    }
+    if f.max_routes.is_some() || !f.skip.is_empty() || f.shots.is_some() || f.no_schema {
+        return Some(Err(
+            "--max-routes, --skip, --shots and --no-schema require --app <url>".into()
+        ));
+    }
+    None
+}
+
 fn check(args: &[String]) -> Result<bool, String> {
     let f = flags(args)?;
+    if let Some(res) = check_dispatch(&f) {
+        return res;
+    }
     let config = files::config()?;
     let layout = files::layout(&config)?;
     let worn = theme::load(&config)?;

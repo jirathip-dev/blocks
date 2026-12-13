@@ -1,3 +1,4 @@
+mod app;
 mod check;
 mod eval;
 mod mcp;

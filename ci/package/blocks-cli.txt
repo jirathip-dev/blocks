@@ -5,4 +5,5 @@ Cargo.toml.orig
 LICENSE
 README.md
 src/*.rs
+templates/app/*
 templates/kind/*
