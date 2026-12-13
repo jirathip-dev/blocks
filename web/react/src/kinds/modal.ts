@@ -28,8 +28,9 @@ export function modal({ b, hooks }: V<Modal>) {
     return e ? framed(e, now.current, { done: (a) => send.current(a), now: () => now.current }) : undefined;
   }, [b.id, v, moves(b), swipes(b)]);
   const mid = `${b.id ?? "modal"}-m`;
-  const own = v === "tool" ? { role: "dialog" } : { role: v === "alert" ? "alertdialog" : "dialog", "aria-modal": "true", "aria-describedby": v === "alert" && b.message ? mid : undefined };
+  const own = { tabIndex: -1, ...(v === "tool" ? { role: "dialog" } : { role: v === "alert" ? "alertdialog" : "dialog", "aria-modal": "true", "aria-describedby": v === "alert" && b.message ? mid : undefined }) };
   const ok = b.ok ?? b.done?.label ?? (v === "alert" ? "ok" : null);
+  const cancel = ok != null || v === "alert" ? b.cancel : null;
   const acts = (b.actions ?? []).map((a) => {
     const tap = a.tap;
     const go = tap ? () => cx.tap(tap) : () => void cx.act({ action: a.action ?? "", block: b.id, values: a.values ?? {}, confirm: a.confirm, form: a.form });
@@ -52,8 +53,8 @@ export function modal({ b, hooks }: V<Modal>) {
         );
   const status = b.status ? h("span", `sbl ${b.status.tone ?? ""}`.trim(), null, h("i", "sbd", null), ticked(b.status.text, cx)) : null;
   const foot =
-    b.cancel != null || ok != null || status
-      ? h("footer", "mdf", null, status, b.cancel != null ? btn(b.cancel, "mdc", undefined, undefined, {}) : null, ok != null ? btn(ok, `mdo${b.destructive ? " bad" : ""}`, undefined, b.done?.action, {}) : null)
+    cancel != null || ok != null || status
+      ? h("footer", "mdf", null, status, cancel != null ? btn(cancel, "mdc", undefined, undefined, {}) : null, ok != null ? btn(ok, `mdo${b.destructive ? " bad" : ""}`, undefined, b.done?.action, {}) : null)
       : null;
   return h(
     "dialog",

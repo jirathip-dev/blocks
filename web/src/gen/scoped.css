@@ -1151,6 +1151,7 @@ dialog.mfv[open],.mfv:popover-open{display:flex;flex-direction:column;align-item
 .md{box-sizing:border-box;display:flex;flex-direction:column;min-width:0;max-width:100%;margin:0;padding:0;background:var(--bg);border:1px solid var(--l);border-radius:var(--radius);color:var(--fg)}
 .md[hidden],dialog.md:not([open]){display:none}
 dialog.md{position:fixed;z-index:6;inset:auto;left:var(--md-half);top:var(--md-half);width:min(var(--md-w),calc(100% - 2 * var(--s4)));max-height:calc(100% - 2 * var(--s4));overflow:hidden;transform:translate(calc(var(--md-mid) + var(--mx,0px)),calc(var(--md-mid) + var(--my,0px)))}
+dialog.md:focus{outline:0}
 dialog.md.wide{width:min(var(--md-wide),calc(100% - 2 * var(--s4)));max-height:min(var(--md-wide-h),calc(100% - 2 * var(--s4)))}
 dialog.md::backdrop{background:var(--scrim)}
 dialog.md.tool{width:var(--tw,var(--md-tool-w));height:var(--th,var(--md-tool-h));min-width:var(--md-min-w);min-height:var(--md-min-h);max-height:none}
@@ -1304,7 +1305,11 @@ dialog.md.side.sheet{top:auto;max-height:var(--md-sheet);transform:translateY(va
 .ptable [data-align=end]{text-align:end}
 .row{display:flex;align-items:center;gap:var(--s2);min-height:var(--hit);padding:var(--s1) 0;border-bottom:1px solid var(--line)}
 .row.tap{cursor:pointer}a.row{color:inherit;text-decoration:none}
-.row.link .rt{color:var(--link);text-decoration:underline}
+.row.link .rt{color:var(--fg);text-decoration:none}
+.row.link:is(:hover,:focus-visible) .rt{text-decoration:underline;text-decoration-color:var(--mute);text-underline-offset:var(--s1)}
+.row.link:not(.paired)::after{content:"›";flex:none;margin-inline-start:auto;color:var(--mute);font-size:var(--fs-meta);line-height:1}
+a.row.link[target=_blank]:not(.paired)::after{content:"↗"}
+.row.link:is(:hover,:focus-visible)::after{color:var(--fg)}
 .row.in1{padding-left:var(--s4)}.row.in2{padding-left:calc(2 * var(--s4))}.row.in3{padding-left:calc(3 * var(--s4))}
 .row.sticky{position:sticky;top:0;z-index:1;background:var(--bg)}
 .row[aria-current=page]{background:var(--edge)}
@@ -1513,14 +1518,21 @@ dialog.md.side.sheet{top:auto;max-height:var(--md-sheet);transform:translateY(va
 .secret .ra{justify-content:space-between;align-items:center}
 .secret .sn{font-size:var(--fs-meta);margin:0}
 .sec{margin:calc(2 * var(--dot-gap)) 0 0}
+.sec:has(>.sh>.sf){margin-top:var(--s3)}
+.sec:has(>.sh>.sf[aria-expanded=false])+.sec:has(>.sh>.sf),.sec:has(>.sh>.sf[aria-expanded=false])+form[hidden]+.sec:has(>.sh>.sf){margin-top:0}
+.sec:has(>.sh>.sf[aria-expanded=true])+.sec:has(>.sh>.sf),.sec:has(>.sh>.sf[aria-expanded=true])+form[hidden]+.sec:has(>.sh>.sf){margin-top:var(--s3)}
 .sh{font-size:var(--fs);color:var(--mute);margin:var(--s3) 0 var(--s1)}
+.sec>.sh:has(>.sf){margin:0 0 var(--s2)}
+.sec>.sh:has(>.sf[aria-expanded=false]){margin:0}
 .sh.r{color:var(--r)}.sh.g{color:var(--g)}
 .sh .thw{color:inherit}
 .foot{font-size:var(--fs-meta)}
-.sf{display:flex;align-items:center;gap:var(--s1);width:100%;min-height:var(--hit);padding:0;border:0;background:none;font:inherit;color:inherit;text-align:start;justify-content:flex-start;cursor:pointer}
-.sf::before{content:"▾"!important;position:static}
+.sf{box-sizing:border-box;display:flex;align-items:center;gap:var(--s1);width:100%;min-height:var(--hit);padding:var(--s2);border:0;border-bottom:1px solid var(--line);border-radius:var(--radius);background:none;font:inherit;color:var(--fg);text-align:start;justify-content:flex-start;cursor:pointer}
+.sh:is(.r,.g)>.sf{color:inherit}
+.sf::before{content:"▾"!important;position:static;flex:none;min-width:var(--s2);text-align:center;color:var(--mute)}
 .sf[aria-expanded=false]::before{content:"▸"!important}
 .sf::after{content:none}
+@media (hover:hover){.sf:hover{background:color-mix(in oklab,var(--fg) var(--hover),transparent)}}
 .cl{container:cols/inline-size}
 .cols>.sec{position:relative}
 .cz{display:none}
@@ -1529,6 +1541,7 @@ dialog.md.side.sheet{top:auto;max-height:var(--md-sheet);transform:translateY(va
 .cols>*{flex:var(--cg,1) 0 var(--cw,0);min-width:var(--cm,calc(15 * var(--s4)));max-width:var(--cx,none);max-height:var(--view);overflow-y:auto;margin-top:0}
 .cols>.sec:has(>h3>.sf[aria-expanded=false]){flex:0 0 calc(3 * var(--s3));min-width:0}
 .cols>.sec:has(>h3>.sf[aria-expanded=false])>h3{writing-mode:vertical-rl;margin:0}
+.cols>.sec:has(>h3>.sf[aria-expanded=false])>h3>.sf{border-bottom:0;background:none}
 .cols .sf::before{content:"◀"!important}
 .cols .sf[aria-expanded=false]::before{content:"▶"!important}
 .cols>.sec:last-child:not(:first-child)>h3 .sf::before{content:"▶"!important}

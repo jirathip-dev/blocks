@@ -2,6 +2,7 @@
 .md{box-sizing:border-box;display:flex;flex-direction:column;min-width:0;max-width:100%;margin:0;padding:0;background:var(--bg);border:1px solid var(--l);border-radius:var(--radius);color:var(--fg)}
 .md[hidden],dialog.md:not([open]){display:none}
 dialog.md{position:fixed;z-index:6;inset:auto;left:var(--md-half);top:var(--md-half);width:min(var(--md-w),calc(100% - 2 * var(--s4)));max-height:calc(100% - 2 * var(--s4));overflow:hidden;transform:translate(calc(var(--md-mid) + var(--mx,0px)),calc(var(--md-mid) + var(--my,0px)))}
+dialog.md:focus{outline:0}
 dialog.md.wide{width:min(var(--md-wide),calc(100% - 2 * var(--s4)));max-height:min(var(--md-wide-h),calc(100% - 2 * var(--s4)))}
 dialog.md::backdrop{background:var(--scrim)}
 dialog.md.tool{width:var(--tw,var(--md-tool-w));height:var(--th,var(--md-tool-h));min-width:var(--md-min-w);min-height:var(--md-min-h);max-height:none}

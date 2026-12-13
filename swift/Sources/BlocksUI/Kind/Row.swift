@@ -89,8 +89,7 @@ internal struct RowBlock: View {
                     let keyed = block.key.map { Text("\(Text($0).foregroundStyle(palette.mute)) \(title)") }
                     HStack(spacing: Scale.gap) {
                         (keyed ?? Text(title)).ui(15, commandRow != nil && commandRow == block.id ? .semibold : .medium, look).lineLimit(1)
-                            .foregroundStyle(
-                                style == "destructive" ? palette.red : style == "link" ? palette.link : palette.foreground)
+                            .foregroundStyle(style == "destructive" ? palette.red : palette.foreground)
                         if block.changed == true { ChangedDot() }
                     }
                     .frame(idealWidth: ideal, alignment: .leading)
@@ -136,7 +135,8 @@ internal struct RowBlock: View {
             Image(systemName: "line.3.horizontal").font(.system(size: 15, weight: .semibold))
                 .foregroundStyle(look.palette.mute).accessibilityLabel("Reorder")
         } else if !rounds.isEmpty || (block.tap != nil && block.accessory != Accessory.none) {
-            Image(systemName: unfolded ? "chevron.down" : "chevron.right").font(.system(size: 11, weight: .bold))
+            let external = block.style?.rawValue == "link" && block.tap?.url != nil
+            Image(systemName: unfolded ? "chevron.down" : external ? "arrow.up.right" : "chevron.right").font(.system(size: 11, weight: .bold))
                 .foregroundStyle(look.palette.mute)
         }
     }

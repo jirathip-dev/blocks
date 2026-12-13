@@ -10,7 +10,7 @@ const at = (p) => new URL(p, import.meta.url);
 const clean = JSON.parse(readFileSync(at("../../site/looks.json"), "utf8")).clean;
 const screen = JSON.parse(readFileSync(at("../../fixtures/screens/glass.json"), "utf8"));
 const SIZES = [[390, 844], [1440, 900]];
-const CHROME = { pill: ".cmp .cpr", search: ".fd.sr.solo .sb", button: ".tabh>button:not(.primary)", title: ".tabh>.b-screen__title", sheet: "dialog.md[open]" };
+const CHROME = { pill: ".cmp .cpr", search: ".fd.sr.solo .sb", button: ".tabh>button:not(.primary)", sheet: "dialog.md[open]" };
 let browser;
 before(async () => (browser = await webkit.launch()));
 after(() => browser.close());
@@ -48,7 +48,7 @@ const styles = (page, wanted) =>
       const e = document.querySelector(sel);
       if (!e) continue;
       const c = getComputedStyle(e);
-      out[name] = { blur: c.backdropFilter || c.webkitBackdropFilter, bg: c.backgroundColor, edge: c.borderTopColor, width: c.borderTopWidth, shadow: c.boxShadow, card: getComputedStyle(document.documentElement).getPropertyValue("--card").trim() };
+      out[name] = { blur: c.backdropFilter || c.webkitBackdropFilter, bg: c.backgroundColor, edge: c.borderTopColor, width: c.borderTopWidth, shadow: c.boxShadow, radius: c.borderTopLeftRadius, card: getComputedStyle(document.documentElement).getPropertyValue("--card").trim() };
     }
     return out;
   }, wanted);
@@ -60,6 +60,7 @@ for (const adapter of ["html", "react"])
     for (const size of SIZES) {
       const page = await draw(adapter, size, clean.style);
       const got = await styles(page, chrome(size));
+      const title = (await styles(page, { title: ".tabh:not(.float)>.b-screen__title" })).title;
       await page.close();
       deepStrictEqual(Object.keys(got).sort(), Object.keys(chrome(size)).sort(), `${adapter} ${size}`);
       for (const [name, s] of Object.entries(got)) {
@@ -69,6 +70,8 @@ for (const adapter of ["html", "react"])
         ok(s.width === "1px" && !s.edge.endsWith(" 0)"), where);
         ok(s.shadow.includes("inset") && s.shadow.includes("32px"), where);
       }
+      const atTitle = `${adapter} ${size} title: ${JSON.stringify(title)}`;
+      ok((title.blur === "none" || title.blur === "") && title.bg === "rgba(0, 0, 0, 0)" && title.width === "0px" && title.shadow === "none" && title.radius === "0px", atTitle);
     }
   });
 
@@ -102,6 +105,7 @@ test("site: the static page of the same screen in clean dark, no JS, wears the s
       await page.goto(BASE);
       await page.evaluate(() => window.scrollTo(0, 480));
       const got = await styles(page, chrome([width]));
+      const title = (await styles(page, { title: ".tabh:not(.float)>.b-screen__title" })).title;
       const sheet = await page.evaluate(() => {
         const r = document.querySelector("dialog.md").getBoundingClientRect();
         return { scrolled: scrollY, top: r.top, bottom: r.bottom, position: getComputedStyle(document.querySelector("dialog.md")).position };
@@ -118,11 +122,12 @@ test("site: the static page of the same screen in clean dark, no JS, wears the s
         if (opaque) ok(s.blur === "none" && !/\/ 0\.|, 0\.\d+\)/.test(s.bg), where);
         else ok(s.blur.includes("blur(20px)") && /\/ 0\.78\)|, 0\.78\)/.test(s.bg) && s.shadow.includes("inset"), where);
       }
+      ok((title.blur === "none" || title.blur === "") && title.bg === "rgba(0, 0, 0, 0)" && title.width === "0px" && title.shadow === "none" && title.radius === "0px", `site ${width} title: ${JSON.stringify(title)}`);
     }
 });
 
 for (const adapter of ["html", "react"])
-  test(`${adapter}: the chrome is drawn as the mockups draw it: the search pill pinned under the header across the field's full width with its label screen-reader only, a header title the size of its buttons, pill-shaped glass chips for the tab, composer and cancel, a filled apply and header labels in the text colour`, async () => {
+  test(`${adapter}: the chrome is drawn as the mockups draw it: the search pill pinned under the header across the field's full width with its label screen-reader only, a clean typographic header title with subtle separation, pill-shaped glass chips for the tab, composer and cancel, a filled apply and header labels in the text colour`, async () => {
     for (const size of SIZES) {
       const page = await draw(adapter, size, clean.style);
       const got = await page.evaluate((phone) => {
@@ -131,7 +136,7 @@ for (const adapter of ["html", "react"])
           if (!e) return null;
           const c = getComputedStyle(e);
           const r = e.getBoundingClientRect();
-          return { backgroundColor: c.backgroundColor, color: c.color, borderTopLeftRadius: c.borderTopLeftRadius, top: r.top, bottom: r.bottom, left: r.left, right: r.right, width: r.width, height: r.height, fontSize: parseFloat(c.fontSize) };
+          return { backgroundColor: c.backgroundColor, color: c.color, borderTopLeftRadius: c.borderTopLeftRadius, borderBottomWidth: c.borderBottomWidth, fontWeight: c.fontWeight, top: r.top, bottom: r.bottom, left: r.left, right: r.right, width: r.width, height: r.height, fontSize: parseFloat(c.fontSize) };
         };
         const ink = (v) => {
           const p = document.createElement("i");
@@ -165,7 +170,8 @@ for (const adapter of ["html", "react"])
       ok(got.apply.borderTopLeftRadius === "999px" && got.apply.backgroundColor === got.link, where);
       ok(got.button.color === got.fg, where);
       ok(got.label.width <= 1 && Math.abs(got.search.left - got.field.left) < 1 && Math.abs(got.search.right - got.field.right) < 1, where);
-      ok(got.title.fontSize <= got.button.fontSize * 1.2, where);
+      ok(got.title.backgroundColor === "rgba(0, 0, 0, 0)" && got.title.borderTopLeftRadius === "0px" && got.title.fontWeight === "600" && got.title.fontSize > got.button.fontSize, where);
+      ok(got.head.borderBottomWidth === "1px", where);
       ok(got.button.height >= got.hit && got.button.width >= got.hit && got.button.fontSize === 16, where);
       ok(got.close.height >= got.hit && Math.abs(got.close.width - got.close.height) < 1 && got.close.borderTopLeftRadius === "999px", where);
     }

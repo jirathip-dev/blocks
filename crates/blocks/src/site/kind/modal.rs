@@ -13,7 +13,7 @@ pub(super) fn draw(w: &mut W<'_>, b: &Value) {
     let sheet = v == "side" && get(b, "phone") == Some("sheet");
     let mid = format!("{}-m", get(b, "id").unwrap_or("modal"));
     let message = get(b, "message");
-    let mut at = vec![("open", "")];
+    let mut at = vec![("open", ""), ("tabindex", "-1")];
     if v != "tool" {
         at.push(("aria-modal", "true"));
     }
@@ -124,7 +124,7 @@ fn foot(w: &mut W<'_>, b: &Value, v: &str, shut: &Go) {
     let ok = get(b, "ok")
         .or_else(|| done.and_then(|d| get(d, "label")))
         .or((v == "alert").then_some("ok"));
-    let cancel = get(b, "cancel");
+    let cancel = (ok.is_some() || v == "alert").then(|| get(b, "cancel")).flatten();
     let status = b.get("status").filter(|s| s.is_object());
     if cancel.is_some() || ok.is_some() || status.is_some() {
         w.open("footer", "mdf", &[]);

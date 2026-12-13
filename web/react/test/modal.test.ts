@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { after, before, test } from "node:test";
 import { webkit } from "playwright";
 import { reactJs } from "../../shot/shot.ts";
+import { css, defaultPair } from "../../src/core/index.ts";
 
 const BASE = "http://blocks.test/";
 const read = (p) => readFileSync(new URL(p, import.meta.url), "utf8");
@@ -16,7 +17,7 @@ let browser;
 before(async () => (browser = await webkit.launch()));
 after(() => browser.close());
 
-const PAGE = `<!doctype html><meta charset=utf-8><link rel=stylesheet href=/blocks.css><body><button id=opener>open</button><div id=root></div>
+const PAGE = `<!doctype html><meta charset=utf-8><link rel=stylesheet href=/blocks.css><style>${css(defaultPair)}</style><body><button id=opener>open</button><div id=root></div>
 <script src=/react.js></script><script type=module>
 window.draw = async (adapter, b) => {
   document.getElementById("opener").focus();
@@ -445,5 +446,83 @@ for (const adapter of ["react", "html"]) {
     deepStrictEqual(await box(fullPhone.page).then((r) => [r.x, r.y, r.width, r.height]), [0, 0, 390, 844]);
     strictEqual(await fullPhone.page.locator("dialog.md .mdk").count(), 0, "full has no bottom-sheet handle on phone");
     await fullPhone.close();
+  });
+
+  test(`${adapter}: opening a modal or sheet without form inputs focuses the dialog container without a ring on close, Tab shows focus-visible on close, Escape restores opener, and read-only cancel is not duplicated`, async () => {
+    const readOnlySheet = {
+      type: "sheet",
+      id: "ro-sheet",
+      title: "Run details",
+      variant: "side",
+      phone: "sheet",
+      cancel: "Close",
+      blocks: [{ type: "row", id: "r0", title: "Status", value: "ok" }],
+    };
+    for (const [name, b, w] of [
+      ["viewer", { ...viewer, cancel: "Close" }, 1440],
+      ["sheet-desktop", readOnlySheet, 1440],
+      ["sheet-phone", readOnlySheet, 390],
+    ]) {
+      const { page, close } = await open(adapter, b, w, 844);
+      const state = await page.evaluate(() => {
+        const d = document.querySelector("dialog.md");
+        const x = d.querySelector(".mdx");
+        return {
+          activeIsDialog: document.activeElement === d,
+          tabIndex: d.tabIndex,
+          dialogOutline: getComputedStyle(d).outlineStyle,
+          closeFocused: document.activeElement === x,
+          closeOutline: getComputedStyle(x).outlineStyle,
+          closeCount: d.querySelectorAll(".mdx").length,
+          cancelCount: d.querySelectorAll(".mdf .mdc").length,
+        };
+      });
+      strictEqual(state.activeIsDialog, true, `${adapter} ${name}: focuses dialog`);
+      strictEqual(state.tabIndex, -1, `${adapter} ${name}: dialog tabindex=-1`);
+      strictEqual(state.dialogOutline, "none", `${adapter} ${name}: no outline on dialog`);
+      strictEqual(state.closeFocused, false, `${adapter} ${name}: close not autofocused`);
+      strictEqual(state.closeOutline, "none", `${adapter} ${name}: no ring on close`);
+      strictEqual(state.closeCount, 1, `${adapter} ${name}: header close present`);
+      strictEqual(state.cancelCount, 0, `${adapter} ${name}: no redundant footer cancel`);
+      await page.keyboard.press("Tab");
+      if (name === "sheet-phone") await page.keyboard.press("Tab");
+      const tabbed = await page.evaluate(() => {
+        const x = document.querySelector("dialog.md .mdx");
+        return { focused: document.activeElement === x, visible: x.matches(":focus-visible"), outline: getComputedStyle(x).outlineStyle };
+      });
+      strictEqual(tabbed.focused, true, `${adapter} ${name}: Tab reaches close`);
+      strictEqual(tabbed.visible, true, `${adapter} ${name}: close matches :focus-visible`);
+      ok(tabbed.outline !== "none", `${adapter} ${name}: visible focus ring on Tab`);
+      await page.keyboard.press("Escape");
+      strictEqual(await isOpen(page), false, `${adapter} ${name}: Escape closes`);
+      strictEqual(await page.evaluate(() => document.activeElement?.id), "opener", `${adapter} ${name}: restores opener focus`);
+      await close();
+    }
+    const withInput = await open(adapter, form, 1440, 844);
+    strictEqual(await withInput.page.evaluate(() => document.activeElement?.getAttribute("name")), "name", `${adapter}: form modal focuses first input`);
+    strictEqual(await withInput.page.locator("dialog.md .mdf .mdc").count(), 1, `${adapter}: form modal with done keeps cancel`);
+    await withInput.close();
+  });
+
+  test(`${adapter}: modal initial focus skips inputs inside a [hidden] ancestor and falls back to dialog.md`, async () => {
+    const tabbedHidden = {
+      type: "modal",
+      id: "hidden-input",
+      title: "Hidden input",
+      variant: "side",
+      open: false,
+      tab: { label: "Hidden input" },
+      blocks: [{ type: "form", id: "hf", fields: [{ type: "text", name: "secret", label: "Secret" }] }],
+    };
+    const { page, close } = await opened(adapter, tabbedHidden);
+    const hid = await page.evaluate(() => {
+      const box = document.querySelector("dialog.md .mdb input")?.closest(".fd");
+      box?.setAttribute("hidden", "");
+      return Boolean(box);
+    });
+    strictEqual(hid, true, `${adapter}: found field wrapper to hide`);
+    await page.click("button.mdtab");
+    strictEqual(await page.evaluate(() => document.activeElement === document.querySelector("dialog.md")), true, `${adapter}: skips hidden input and focuses dialog`);
+    await close();
   });
 }

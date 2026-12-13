@@ -11,7 +11,7 @@ import { btn, el, h } from "../render/dom.ts";
 import { tick } from "../render/text.ts";
 import { plain, type Theme } from "../theme.ts";
 import { type Settle, toasts, type Undo } from "../toasts.ts";
-import { type AppBlocks, type Host, host } from "./host.ts";
+import { type AppBlocks, type Host, host, inlineSheet, inner, invalidPaneMsg, isValidPane, paneError } from "./host.ts";
 import { ALWAYS, type CapabilityHandlers, type DeclaredOf, isScreen, type Layout, requireCapabilities, type Resolved, resolved, SHEET, walk } from "./layout.ts";
 import { type Commands, commands } from "./command.ts";
 import { looks, row, wearer } from "./look.ts";
@@ -152,48 +152,11 @@ function trail(s: Shell, v: View, prev: Step) {
   return nav;
 }
 
-const inner = (m: Block): Block => {
-  const blocks: unknown = obj(m)["blocks"];
-  return m.type === "modal" || m.type === "sheet" || m.type === "screen" ? { type: "screen", id: m.id ?? null, blocks: Array.isArray(blocks) ? blocks : null } : m;
-};
-
-function inlineSheet(m: Block): Block {
-  if (m.type !== "modal" && m.type !== "sheet") return m;
-  const lead: Block[] = m.message ? [{ type: "text", markdown: m.message }] : [];
-  const blocks: Block[] = Array.isArray(m.blocks) ? m.blocks : [];
-  return { type: "screen", id: m.id ?? null, title: m.title, aside: m.meta ?? null, actions: m.actions ?? null, status: m.status ?? null, locale: m.locale ?? null, blocks: [...lead, ...blocks] };
-}
-
 function modelFor(s: Shell, v: View, m: Block): Block {
   if (v === s.cmdView) return inner(m);
   return v.detail ? inlineSheet(m) : m;
 }
 const allowsSheet = (s: Shell, v: View) => !!v.detail || v === s.sheetView || v === s.cmdView;
-
-function isValidPane(s: Shell, v: View, raw: unknown): raw is Block {
-  if (!isBlk(raw) || Array.isArray(raw)) return false;
-  const t = raw["type"];
-  if (t === "screen") return true;
-  return allowsSheet(s, v) && (t === "sheet" || t === "modal");
-}
-
-function shapeOf(raw: unknown): string {
-  if (raw === null) return "null";
-  if (Array.isArray(raw)) return `array(length=${raw.length})`;
-  if (typeof raw !== "object") return typeof raw;
-  const t = obj(raw)["type"];
-  if (typeof t === "string" && t) return `object(type="${t}")`;
-  return `object(keys=[${Object.keys(raw).slice(0, 5).join(",")}])`;
-}
-
-const invalidMsg = (s: Shell, v: View, raw: unknown) => `[blocks] pane ${v.path} expected ${allowsSheet(s, v) ? "Screen or Sheet" : "Screen"}, received ${shapeOf(raw)}`;
-
-function paneError(msg: string): HTMLElement {
-  const box = h("div", "b-pane-error txt bad", msg);
-  box.setAttribute("role", "alert");
-  box.setAttribute("aria-label", msg);
-  return box;
-}
 
 function paint(s: Shell, v: View) {
   let e: HTMLElement | null = null;
@@ -232,7 +195,7 @@ function show(s: Shell, v: View) {
   if (!v.model && was) {
     try {
       const parsed: unknown = JSON.parse(was);
-      if (isValidPane(s, v, parsed)) v.model = parsed;
+      if (isValidPane(allowsSheet(s, v), parsed)) v.model = parsed;
       else if (kept) s.store.put(kept, null);
     } catch {
       if (kept) s.store.put(kept, null);
@@ -242,8 +205,8 @@ function show(s: Shell, v: View) {
   const p = v.host.patch(v.body, () => (v.model ? modelFor(s, v, v.model) : { type: "screen" }), v.sync);
   const st = s.live(v.source);
   st.open(v.path, (screen, ops) => {
-    if (!isValidPane(s, v, screen)) {
-      const msg = invalidMsg(s, v, screen);
+    if (!isValidPane(allowsSheet(s, v), screen)) {
+      const msg = invalidPaneMsg(v.path, allowsSheet(s, v), screen);
       v.model = undefined;
       v.error = msg;
       globalThis.console.error(msg);
@@ -429,8 +392,31 @@ function sources(o: Mount): (source: string) => Source {
   };
 }
 
+function bindCmd(s: Shell, keyed: Resolved | undefined) {
+  const key = keyed?.config?.["key"];
+  if (keyed && isScreen(keyed) && typeof key === "string") s.cmd = bar(s, keyed, key);
+}
+
+function makeSplit(s: Shell, root: Resolved) {
+  if (!s.o.layout.root.slots?.["detail"]?.length) return;
+  const pane = (source: string, path: string, box: HTMLElement, drawn: () => void, detail = false) => {
+    const v = view(s, source, path, box);
+    v.detail = detail;
+    v.drawn = drawn;
+    show(s, v);
+    return { path: () => v.path, to: (p: string) => go(s, v, p, false), title: () => titled(v), close: () => hide(v) };
+  };
+  return split(root, { pane, part: (n, box) => part(s, n, box) });
+}
+
+function showMenu(root: Resolved, hasSplit: boolean, wide: boolean, counts: { tabs: number; listed: number }): boolean {
+  const sideOwned = hasSplit && Boolean(root.slots?.["side"]?.some((n) => n.place !== "hidden"));
+  return counts.tabs > 0 || (counts.listed > 0 && !(wide && sideOwned));
+}
+
 function draw(o: Mount, store: Store, theme: Theme, warned: Set<string>, wear: Wear, wide: boolean, extra: HTMLElement[]): { close(): void } {
-  const every = walk(resolved(o.layout.root, wide));
+  const root = resolved(o.layout.root, wide);
+  const every = walk(root);
   const keyed = every.find((n) => isScreen(n) && typeof n.config?.["key"] === "string");
   const nodes = every.filter((n) => n.place !== "hidden" && n !== keyed);
   const s: Shell = {
@@ -447,16 +433,8 @@ function draw(o: Mount, store: Store, theme: Theme, warned: Set<string>, wear: W
     }),
   };
   const tabsBar = el("nav", "b-tabs");
-  const key = keyed?.config?.["key"];
-  if (keyed && isScreen(keyed) && typeof key === "string") s.cmd = bar(s, keyed, key);
-  const pane = (source: string, path: string, box: HTMLElement, drawn: () => void, detail = false) => {
-    const v = view(s, source, path, box);
-    v.detail = detail;
-    v.drawn = drawn;
-    show(s, v);
-    return { path: () => v.path, to: (p: string) => go(s, v, p, false), title: () => titled(v), close: () => hide(v) };
-  };
-  s.split = o.layout.root.slots?.["detail"]?.length ? split(resolved(o.layout.root, wide), { pane, part: (n, box) => part(s, n, box) }) : undefined;
+  bindCmd(s, keyed);
+  s.split = makeSplit(s, root);
   const owned = (n: Resolved) => !s.split?.owns.has(n.id);
   const main = s.split?.box ?? el("main", "b-main");
   const { tabs, pick, cur } = strip(s, nodes.filter(owned), main, tabsBar);
@@ -464,12 +442,16 @@ function draw(o: Mount, store: Store, theme: Theme, warned: Set<string>, wear: W
   const placed = nodes.filter((n) => ALWAYS.includes(n.place) && owned(n));
   const parts = placed.map(() => el("section", "b-part"));
   const always = placed.map((n, i) => part(s, n, parts[i] ?? el("section")));
-  const more = btn("menu", "b-tab b-menu");
-  const m = menu(s, nodes.filter((n) => SHEET.includes(n.place) && owned(n)), wear, cur);
-  more.onclick = m.all;
+  const listed = nodes.filter((n) => SHEET.includes(n.place) && owned(n));
+  const m = menu(s, listed, wear, cur);
   s.menu = m.rows;
-  tabsBar.append(more, ...extra);
-  o.root.append(...parts, tabsBar, main, s.sheet.box, s.notes.box, ...(s.cmd ? [s.cmd.box] : []));
+  if (showMenu(root, Boolean(s.split), wide, { tabs: tabs.length, listed: listed.length })) {
+    const more = btn("menu", "b-tab b-menu");
+    more.onclick = m.all;
+    tabsBar.append(more);
+  }
+  tabsBar.append(...extra);
+  o.root.append(...parts, ...(tabsBar.childElementCount > 0 ? [tabsBar] : []), main, s.sheet.box, s.notes.box, ...(s.cmd ? [s.cmd.box] : []));
   const first = tabs.find((t) => `#${t.node.id}` === location.hash) ?? tabs[0];
   if (first) pick(first);
   return {

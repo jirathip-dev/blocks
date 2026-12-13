@@ -1,6 +1,10 @@
 .row{display:flex;align-items:center;gap:var(--s2);min-height:var(--hit);padding:var(--s1) 0;border-bottom:1px solid var(--line)}
 .row.tap{cursor:pointer}a.row{color:inherit;text-decoration:none}
-.row.link .rt{color:var(--link);text-decoration:underline}
+.row.link .rt{color:var(--fg);text-decoration:none}
+.row.link:is(:hover,:focus-visible) .rt{text-decoration:underline;text-decoration-color:var(--mute);text-underline-offset:var(--s1)}
+.row.link:not(.paired)::after{content:"›";flex:none;margin-inline-start:auto;color:var(--mute);font-size:var(--fs-meta);line-height:1}
+a.row.link[target=_blank]:not(.paired)::after{content:"↗"}
+.row.link:is(:hover,:focus-visible)::after{color:var(--fg)}
 .row.in1{padding-left:var(--s4)}.row.in2{padding-left:calc(2 * var(--s4))}.row.in3{padding-left:calc(3 * var(--s4))}
 .row.sticky{position:sticky;top:0;z-index:1;background:var(--bg)}
 .row[aria-current=page]{background:var(--edge)}

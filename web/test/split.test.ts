@@ -349,3 +349,32 @@ test("tapping tap.sheet outside a nav split detail slot still opens a dialog.md 
   ok(dlg && dlg.classList.contains("md"));
   shell.close();
 });
+
+test("wide split layout with sidebar Nav and zero tabs omits .b-tabs and .b-menu; compact keeps .b-menu for unowned menu items", () => {
+  wide = true;
+  const wideRoot = fresh("#inbox");
+  const wideShell = mount({ root: wideRoot, layout, sources });
+  strictEqual(find(wideRoot, cls("b-tabs")), undefined);
+  strictEqual(find(wideRoot, cls("b-menu")), undefined);
+  wideShell.close();
+
+  wide = false;
+  const phoneRoot = fresh("#inbox");
+  const phoneShell = mount({ root: phoneRoot, layout, sources });
+  ok(find(phoneRoot, cls("b-tabs")));
+  const menuBtn = find(phoneRoot, cls("b-menu"));
+  ok(menuBtn);
+  menuBtn.onclick();
+  const menuSheet = find(phoneRoot, cls("b-sheet"));
+  ok(!menuSheet.hidden);
+  deepStrictEqual(all(menuSheet).filter(cls("rt")).map((e) => e.textContent), ["about", "look"]);
+  phoneShell.close();
+
+  const { menu: _m, ...noMenuSlots } = layout.root.slots;
+  const bareRoot = fresh("#inbox");
+  const bareShell = mount({ root: bareRoot, layout: { ...layout, root: { ...layout.root, slots: noMenuSlots } }, sources });
+  strictEqual(find(bareRoot, cls("b-tabs")), undefined);
+  strictEqual(find(bareRoot, cls("b-menu")), undefined);
+  bareShell.close();
+  wide = true;
+});

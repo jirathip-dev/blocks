@@ -19,7 +19,7 @@ export function box(b: Modal, inner: HTMLElement[], o: { done: Done; store?: Kep
   const v = variant(b);
   const d = el("dialog", boxed(b));
   const mid = `${b.id ?? "modal"}-m`;
-  at(d, v === "tool" ? { role: "dialog" } : { role: v === "alert" ? "alertdialog" : "dialog", "aria-modal": "true", ...(v === "alert" && b.message ? { "aria-describedby": mid } : {}) });
+  at(d, { tabindex: "-1", ...(v === "tool" ? { role: "dialog" } : { role: v === "alert" ? "alertdialog" : "dialog", "aria-modal": "true", ...(v === "alert" && b.message ? { "aria-describedby": mid } : {}) }) });
   d.setAttribute("aria-label", b.title);
   if (b.busy) d.setAttribute("aria-busy", "true");
   const head = h("header", "mdh");
@@ -35,10 +35,11 @@ export function box(b: Modal, inner: HTMLElement[], o: { done: Done; store?: Kep
   } else head.append(title);
   d.append(head, h("div", "mdb", ...(b.message ? [at(h("p", "mdm", b.message), { id: mid })] : []), ...inner));
   const ok = b.ok ?? b.done?.label ?? (v === "alert" ? "ok" : null);
-  if (b.cancel != null || ok != null || b.status) {
+  const cancel = ok != null || v === "alert" ? b.cancel : null;
+  if (cancel != null || ok != null || b.status) {
     const foot = h("footer", "mdf");
     if (b.status) foot.append(status(b.status));
-    if (b.cancel != null) foot.append(btn(b.cancel, "mdc"));
+    if (cancel != null) foot.append(btn(cancel, "mdc"));
     if (ok != null) foot.append(btn(ok, `mdo${b.destructive ? " bad" : ""}`, undefined, b.done?.action));
     d.append(foot);
   }

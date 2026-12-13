@@ -44,7 +44,8 @@ function read(store: Kept, key: string | null): (Place & { min: boolean }) | nul
   }
 }
 
-const focusable = (d: HTMLElement) => Array.from(d.querySelectorAll<HTMLElement>("button, input, select, textarea, a[href], [tabindex]")).filter((e) => e.tabIndex >= 0 && !e.closest("[hidden]"));
+const shown = (e: HTMLElement) => e.tabIndex >= 0 && !e.closest("[hidden]") && (typeof e.getClientRects !== "function" || e.getClientRects().length > 0);
+const focusable = (d: HTMLElement) => Array.from(d.querySelectorAll<HTMLElement>("button, input, select, textarea, a[href], [tabindex]")).filter(shown);
 const phone = () => typeof matchMedia === "function" && matchMedia(PHONE).matches;
 const onButton = (e: UIEvent) => e.target instanceof Element && e.target.closest("button") !== null;
 
@@ -316,7 +317,9 @@ const leave = (s: Live) => (e: KeyboardEvent) => {
 function first(s: Live): HTMLElement | null {
   if (s.v === "alert") return (s.b.destructive ? part(s, "mdc") : null) ?? part(s, "mdo");
   if (s.v === "tool") return part(s, "mdt");
-  return part(s, "mdb")?.querySelector<HTMLElement>("input, select, textarea") ?? part(s, "mdo") ?? (moves(s.b) ? part(s, "mdt") : part(s, "mdx"));
+  const body = part(s, "mdb");
+  const field = body ? Array.from(body.querySelectorAll<HTMLElement>("input:not([type=hidden]):not(:disabled), select:not(:disabled), textarea:not(:disabled)")).find(shown) : null;
+  return field ?? s.d;
 }
 
 /// Brings a drawn modal to life once it is on the page: opens it, keeps and clamps its place, drives its drags, folds a tool window to a pill, traps focus, sends `close` on a dismiss; `now` reads the block as it is now; returns what stops it.
@@ -358,6 +361,7 @@ export function framed(d: HTMLDialogElement, b: Modal, o: { done: Done; store?: 
     document.removeEventListener("keydown", f6);
     s.tab?.remove();
   };
+  if (!d.hasAttribute("tabindex")) d.tabIndex = -1;
   wire(s);
   keys(s);
   addEventListener("resize", resize);
