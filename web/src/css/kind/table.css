@@ -3,9 +3,10 @@
 .tbh{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s3);padding:var(--s2) var(--s3);border-bottom:1px solid var(--line)}
 .tbn{margin-right:auto;color:var(--mute);font-size:var(--fs-meta)}
 .tbq{box-sizing:border-box;width:240px;height:calc(var(--ctl) + var(--s1));font-size:var(--fs);background:var(--bg)}
-.tbs{display:none;height:calc(var(--ctl) + var(--s1));font-size:var(--fs);background:var(--bg)}
+.tbs{display:none;height:var(--hit);font-size:var(--fs);background:var(--bg)}
 .tbw{max-height:70vh;overflow:auto}
 .tbl.bulk .tbh{background:var(--bg)}
+.tbtk{display:inline-grid;place-items:center;cursor:pointer}
 .tbk{display:none;margin:0}
 .tbm{position:absolute;z-index:4;right:var(--s3);top:calc(var(--ctl) + var(--s3) * 2);display:flex;flex-direction:column;gap:var(--s1);min-width:160px;padding:var(--s2) var(--s3);background:var(--card);border:1px solid var(--edge)}
 .tbm label{display:flex;align-items:center;gap:var(--s2);min-height:var(--ctl)}
@@ -107,11 +108,18 @@
 .tbsh .shf.wait .shv::after{content:" ↻"}
 @container (width < 600px){
 .tbq{order:1;flex:1 1 55%;width:auto;min-width:0}
+.tbm label{min-height:var(--hit)}
+.tbl .tbfd{min-width:var(--hit);min-height:var(--hit);margin:calc(var(--s2) * -1) 0 calc(var(--s2) * -1) calc(var(--s2) * -1)}
 .tbl:not([data-phone=grid]) .tbh{position:sticky;top:0;z-index:4;background:var(--card)}
-.tbl:not([data-phone=grid]) .tbk{display:block}
+.tbl:not([data-phone=grid]) .tbk{display:inline-grid}
+.tbtk{min-width:var(--hit);min-height:var(--hit)}
+.tbl[data-phone=grid] .tbc{width:var(--hit);padding:0}
+.tbl[data-phone=grid] .tbc+:is(th,td){left:var(--hit)}
+.tbl[data-phone=grid] .tbg+.tbc+:is(th,td){left:calc(var(--hit) * 2)}
 .tbl:not([data-phone=grid]) .tbw{max-height:none;overflow:visible}
 .tbl:not([data-phone=grid]) .w{width:auto;max-width:none}
-.tbl:not([data-phone=grid]) .tbc{display:block;order:0}
+.tbl:not([data-phone=grid]) .tbc{display:block;order:0;width:auto;margin-inline-start:calc(var(--s3) * -1)}
+.tbl:not([data-phone=grid]) .tbc .tbtk{margin-block:calc(var(--s2) * -1)}
 .tbl:not([data-phone=grid]) .tbc+:is(th,td){position:static}
 .tbl:not([data-phone=grid]) .p-meta{text-align:start}
 .tbl:not([data-phone=grid]) tfoot .tbc{visibility:hidden}

@@ -8,6 +8,7 @@
 .tmw{--lab:200px;--lead:var(--lab);--pitch:32px;--bh:28px;--day:clamp(24px,(100cqw - var(--lead)) / var(--n),48px);overflow:auto;max-height:70vh;overscroll-behavior:contain}
 .tmw.tmas{--lead:calc(var(--lab) + var(--tm-as))}
 @container (max-width:600px){.tmw{--lab:128px}.tmw.tmas{--lead:var(--lab)}}
+@media (max-width:599px){.tmw{--bh:var(--hit);--pitch:calc(var(--hit) + var(--s1))}.tmb>.tmbb{inset:calc(1px * -1)}}
 .tmg{position:relative;width:calc(var(--lead) + var(--n) * var(--day))}
 .tmw.tmas .tmg{min-width:100%}
 .tmhd{position:sticky;top:0;z-index:3;display:flex;background:var(--card);border-bottom:1px solid var(--edge)}

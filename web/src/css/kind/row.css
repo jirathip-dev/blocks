@@ -58,7 +58,7 @@
 .rbs>*{flex:none}.rbs>.ia{min-width:var(--ctl);padding:0}.rbs>.ia::before,.rbs>.ia::after{content:none}
 .rbf,.row.fold :is(.rbs,.rbm){display:none}.row.fold .rbf{display:inline-flex}
 .rud{flex:none;width:var(--s2);height:var(--s2);border-radius:var(--s2);background:var(--l)}
-@media (max-width:599px){.row:has(>.rbs){flex-wrap:wrap}.rbs{order:1;flex-basis:100%}.rbs>.ia{min-width:var(--hit)}}
+@media (max-width:599px){.row:has(>.rbs){flex-wrap:wrap}.rbs{order:1;flex-basis:100%}.rbs>.ia{min-width:var(--hit)}.rb>:is(button,a.btn):not([popovertarget]){min-width:var(--hit)}}
 .row.paired,.list>.row.paired{container-type:inline-size;display:flex;flex-wrap:wrap;align-items:stretch;gap:0;padding:0}
 .rrl{flex:none;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;min-width:calc(var(--hit) + var(--s2));max-width:calc(var(--hit) * 3);padding:var(--s1) var(--s2);text-align:center;overflow-wrap:anywhere}
 .row.paired>.rrl{border-inline-end:1px solid var(--line)}

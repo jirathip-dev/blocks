@@ -1,5 +1,5 @@
-import { deepStrictEqual } from "node:assert/strict";
-import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
+import { deepStrictEqual, ok } from "node:assert/strict";
+import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
@@ -130,6 +130,47 @@ test("at 390 a stock composer's textarea has a name and its buttons are at least
       seen.filter((s) => s.rule === "render/tap-target" || s.rule === "render/no-name").map((s) => `${s.rule} ${s.at}: ${s.detail}`),
       [],
     );
+  } finally {
+    await browser.close();
+  }
+});
+
+const sample = (kind: string) => {
+  const md = readFileSync(new URL(`../../../skill/blocks/kinds/${kind}.md`, import.meta.url), "utf8");
+  const match = md.match(/## A sample\s+```json\n([\s\S]*?)\n```/);
+  ok(match?.[1], `sample block in ${kind}.md`);
+  return JSON.parse(match[1]);
+};
+
+test("at 390 the timeline, choice and table samples pass render/tap-target and render/clipped-text in HTML and React, and shrinking a bar or sort select still fails", async () => {
+  const timeline = sample("timeline");
+  const choice = sample("choice");
+  const table = sample("table");
+  const grid = JSON.parse(readFileSync(new URL("../../../fixtures/blocks/table-grid.json", import.meta.url), "utf8"));
+  const pair = { type: "screen", id: "repro", title: "Samples", blocks: [timeline, choice] };
+  const tables = { type: "screen", id: "tables", title: "Tables", blocks: [table, grid] };
+  const shrink = join(out, "shrink.css");
+  writeFileSync(shrink, ".tmb{height:28px}.tbs{height:32px}\n");
+  const browser = await webkit.launch();
+  try {
+    for (const adapter of ["html", "react"]) {
+      const a = await shot({ screen: pair, browser, probes: true, size: "390x844", adapter });
+      deepStrictEqual(
+        a.seen.filter((s) => s.rule !== "render/truncated").map((s) => `${s.rule} ${s.at}: ${s.detail}`),
+        [],
+        `timeline+choice ${adapter}`,
+      );
+      const b = await shot({ screen: tables, browser, probes: true, size: "390x844", adapter });
+      deepStrictEqual(
+        b.seen.filter((s) => s.rule === "render/tap-target" || s.rule === "render/clipped-text").map((s) => `${s.rule} ${s.at}: ${s.detail}`),
+        [],
+        `table+grid ${adapter}`,
+      );
+    }
+    const shrunk = await shot({ screen: { type: "screen", id: "bad", title: "Bad", blocks: [timeline, table] }, browser, probes: true, size: "390x844", css: [shrink] });
+    const hits = shrunk.seen.filter((s) => s.rule === "render/tap-target").map((s) => s.at);
+    ok(hits.includes("screen#bad/timeline#plan"), `expected shrunk timeline bar fault, got ${JSON.stringify(hits)}`);
+    ok(hits.includes("screen#bad/table#invoices"), `expected shrunk table sort select fault, got ${JSON.stringify(hits)}`);
   } finally {
     await browser.close();
   }

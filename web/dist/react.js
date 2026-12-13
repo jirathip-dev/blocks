@@ -7611,7 +7611,8 @@ ${pk(p)}`;
   const closed = () => st.pick === k && (st.pick = "", v.draw());
   return options(`${b.id ?? ""}-${k}`, `${x.label}, ${named(b, r)}`, x.options ?? [], r.cells[x.id], pick2, closed, field4);
 }
-var every = (v, d3, cls = "") => tick3(v, d3.all, "Select all shown rows", (on) => v.st.sel = new Set(on ? d3.items.map((r) => r.id) : []), d3.sel > 0 && !d3.all, cls);
+var pickTick = (v, on, label5, set, mixed = false, cls = "") => h("label", cls ? `tbtk ${cls}` : "tbtk", { onClick: (e) => e.stopPropagation() }, tick3(v, on, label5, set, mixed));
+var every = (v, d3, cls = "") => pickTick(v, d3.all, "Select all shown rows", (on) => v.st.sel = new Set(on ? d3.items.map((r) => r.id) : []), d3.sel > 0 && !d3.all, cls);
 var menu2 = (v, name, label5) => btn(label5, "", void 0, void 0, { "aria-expanded": String(v.st.menu === name), ...go2(v, () => v.st.menu = v.st.menu === name ? "" : name) });
 function exporter(v, d3, f) {
   const label5 = v.b.export?.length === 1 ? `${w(v, "export")} ${(FORMAT[f] ?? f).toLowerCase()}` : FORMAT[f] ?? f;
@@ -7791,7 +7792,7 @@ function item2(v, d3, r) {
   const wait = waits3(v, r);
   const tds = d3.cols.map((x, i) => own2(v, d3, r, x, i, wait));
   const edit2 = d3.ed ? h("td", "tbo", null, h("button", "", { type: "button", "aria-label": `Edit ${named(b, r)}`, ...go2(v, () => st.sheet = r.id) }, "\u203A")) : null;
-  const pick2 = d3.pick ? h("td", "tbc", null, tick3(v, st.sel.has(r.id), `Select ${r.id}`, (on) => on ? st.sel.add(r.id) : st.sel.delete(r.id))) : null;
+  const pick2 = d3.pick ? h("td", "tbc", null, pickTick(v, st.sel.has(r.id), `Select ${r.id}`, (on) => on ? st.sel.add(r.id) : st.sel.delete(r.id))) : null;
   return h("tr", cls, { key: r.id, "data-id": r.id, onClick: tap && !d3.ed ? () => v.tap(tap) : void 0 }, d3.handles ? grip2(v, r) : null, pick2, ...tds, edit2);
 }
 function body4(v, d3) {

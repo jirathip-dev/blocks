@@ -56,14 +56,14 @@ function picker(v: View, p: Pos, into: HTMLElement, button = into) {
   options(`${b.id ?? ""}-${p.row}-${p.col}`, `${x.label}, ${named(b, r)}`, x.options ?? [], r.cells[p.col], pick, c, into, button);
 }
 
-function tick(v: View, on: boolean, label: string, set: (on: boolean) => void, mixed = false) {
+function tick(v: View, on: boolean, label: string, set: (on: boolean) => void, mixed = false, cls = "") {
   const i = Object.assign(el("input"), { type: "checkbox", checked: on, indeterminate: mixed });
   i.setAttribute("aria-label", label);
   i.onclick = (e) => (e.stopPropagation(), set(i.checked), v.draw());
-  return i;
+  return Object.assign(h("label", cls ? `tbtk ${cls}` : "tbtk", i), { onclick: (e: MouseEvent) => e.stopPropagation() });
 }
 
-const every = (v: View, d: Shown) => tick(v, d.all, "Select all shown rows", (on) => (v.st.sel = new Set(on ? d.items.map((r) => r.id) : [])), d.sel > 0 && !d.all);
+const every = (v: View, d: Shown, cls = "") => tick(v, d.all, "Select all shown rows", (on) => (v.st.sel = new Set(on ? d.items.map((r) => r.id) : [])), d.sel > 0 && !d.all, cls);
 
 function menu(v: View, name: string, label: string) {
   const m = go(v, btn(label), () => (v.st.menu = v.st.menu === name ? "" : name));
@@ -100,7 +100,7 @@ function count(v: View, d: Shown, n: number): string {
 function bar(v: View, d: Shown): HTMLElement[] {
   const { b, st } = v, n = b.rows.filter((r) => !r.group).length;
   const out = el("div", "tbh");
-  if (d.pick) out.append(Object.assign(every(v, d), { className: "tbk" }));
+  if (d.pick) out.append(every(v, d, "tbk"));
   if (d.sel) {
     out.append(h("b", "tbt", w(v, "selected", { n: d.sel })));
     for (const a of b.select?.actions ?? []) out.append(press(btn(a.label, a.bad ? "bad" : "", undefined, a.action), () => send(v, a.action, { rows: [...st.sel] })));

@@ -145,6 +145,11 @@ test("on a phone each row is a title, its tag and value, then a meta line; the h
   deepStrictEqual(first, [undefined, "p-meta", "p-title", "p-tag", "p-meta", "p-meta", "p-value"]);
   ok(await page.isVisible(".tbh .tbk"));
   ok(await page.isVisible(".tbs"));
+  const box = await page.locator("tbody .tbc .tbtk").first().boundingBox();
+  ok(box && box.width >= 44 && box.height >= 44, `checkbox wrapper ${JSON.stringify(box)}`);
+  await page.mouse.click(box.x + 2, box.y + 2);
+  strictEqual(await page.evaluate(() => window.tapped.length), 0);
+  ok(await page.isChecked('[aria-label="Select INV-0133"]'));
   await page.close();
 });
 

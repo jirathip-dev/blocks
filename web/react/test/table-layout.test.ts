@@ -128,6 +128,42 @@ for (const r of ["html", "react"] as const) {
     deepStrictEqual(stacked, ["none", "flex"]);
     await cards.close();
   });
+
+  test(`${r}: on a phone a 44px row tick wrapper stops row tap propagation, and phone: grid keeps sticky columns clear of the checkbox column`, async () => {
+    const selectable = {
+      ...budget,
+      select: { actions: [{ label: "Export", action: "export" }] },
+      rows: budget.rows.map((row) => ({ ...row, tap: { action: "open-row", values: { id: row.id } } })),
+    };
+    const cards = await drawn(browser, r, selectable, PHONE);
+    const box = await cards.locator("tbody .tbc .tbtk").first().boundingBox();
+    ok(box && box.width >= 44 && box.height >= 44, `checkbox wrapper ${JSON.stringify(box)}`);
+    await cards.mouse.click(box.x + 2, box.y + 2);
+    strictEqual(await cards.evaluate(() => window.sent.length), 0);
+    ok(await cards.locator("tbody .tbc input").first().isChecked());
+    await cards.locator("tbody tr .p-title").first().click();
+    strictEqual(await cards.evaluate(() => window.sent.length), 1);
+    await cards.close();
+
+    for (const reorder of [undefined, { action: "reorder" }]) {
+      const grid = { ...matrix, select: { actions: [{ label: "Export", action: "export" }] }, ...(reorder ? { reorder } : {}) };
+      const p = await drawn(browser, r, grid, PHONE);
+      await settle(p);
+      await p.$eval(".tbw", (w) => (w.scrollLeft = 80));
+      await settle(p);
+      const rects = await p.evaluate(() => {
+        const ths = [...document.querySelectorAll(".tbl thead th")].map((e) => e.getBoundingClientRect());
+        const tds = [...document.querySelectorAll(".tbl tbody tr:first-child td")].map((e) => e.getBoundingClientRect());
+        return { ths, tds };
+      });
+      const lead = reorder ? 2 : 1;
+      for (let i = 0; i < lead; i++) {
+        ok(rects.ths[i + 1].left >= rects.ths[i].right - 1, `header col ${i + 1} (${rects.ths[i + 1].left}) overlaps col ${i} (${rects.ths[i].right})`);
+        ok(rects.tds[i + 1].left >= rects.tds[i].right - 1, `body col ${i + 1} (${rects.tds[i + 1].left}) overlaps col ${i} (${rects.tds[i].right})`);
+      }
+      await p.close();
+    }
+  });
 }
 
 test("html: the column layout goes through the store, and a fresh render from that store draws it again", async () => {

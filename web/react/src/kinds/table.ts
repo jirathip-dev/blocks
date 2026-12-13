@@ -91,7 +91,9 @@ function picker(v: View, r: TableRow, x: Column, field: boolean): ReactNode {
   return options(`${b.id ?? ""}-${k}`, `${x.label}, ${named(b, r)}`, x.options ?? [], r.cells[x.id], pick, closed, field);
 }
 
-const every = (v: View, d: Shown, cls = "") => tick(v, d.all, "Select all shown rows", (on) => (v.st.sel = new Set(on ? d.items.map((r) => r.id) : [])), d.sel > 0 && !d.all, cls);
+const pickTick = (v: View, on: boolean, label: string, set: (on: boolean) => void, mixed = false, cls = "") =>
+  h("label", cls ? `tbtk ${cls}` : "tbtk", { onClick: (e: MouseEvent) => e.stopPropagation() }, tick(v, on, label, set, mixed));
+const every = (v: View, d: Shown, cls = "") => pickTick(v, d.all, "Select all shown rows", (on) => (v.st.sel = new Set(on ? d.items.map((r) => r.id) : [])), d.sel > 0 && !d.all, cls);
 const menu = (v: View, name: string, label: string) => btn(label, "", undefined, undefined, { "aria-expanded": String(v.st.menu === name), ...go(v, () => (v.st.menu = v.st.menu === name ? "" : name)) });
 
 function exporter(v: View, d: Shown, f: string) {
@@ -289,7 +291,7 @@ function item(v: View, d: Shown, r: TableRow): ReactNode {
   const wait = waits(v, r);
   const tds = d.cols.map((x, i) => own(v, d, r, x, i, wait));
   const edit = d.ed ? h("td", "tbo", null, h("button", "", { type: "button", "aria-label": `Edit ${named(b, r)}`, ...go(v, () => (st.sheet = r.id)) }, "›")) : null;
-  const pick = d.pick ? h("td", "tbc", null, tick(v, st.sel.has(r.id), `Select ${r.id}`, (on) => (on ? st.sel.add(r.id) : st.sel.delete(r.id)))) : null;
+  const pick = d.pick ? h("td", "tbc", null, pickTick(v, st.sel.has(r.id), `Select ${r.id}`, (on) => (on ? st.sel.add(r.id) : st.sel.delete(r.id)))) : null;
   return h("tr", cls, { key: r.id, "data-id": r.id, onClick: tap && !d.ed ? () => v.tap(tap) : undefined }, d.handles ? grip(v, r) : null, pick, ...tds, edit);
 }
 
