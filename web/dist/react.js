@@ -1164,7 +1164,7 @@ function Arrange(p) {
 }
 
 // react/src/view.ts
-import { createElement as createElement39, useMemo as useMemo4, useRef as useRef37, useSyncExternalStore } from "react";
+import { createElement as createElement40, useMemo as useMemo4, useRef as useRef37, useSyncExternalStore } from "react";
 import { hooks as hooks3, share } from "./core.js";
 
 // react/src/act.ts
@@ -1274,7 +1274,7 @@ function useCx(p, screen2) {
 }
 
 // react/src/block.ts
-import { Component, createElement as createElement37, memo, useContext as useContext42 } from "react";
+import { Component, createElement as createElement38, memo, useContext as useContext42 } from "react";
 import { hooks as hooks2, named as named4, role } from "./core.js";
 
 // react/src/draw.ts
@@ -1499,6 +1499,9 @@ var seriesNames = ["blue", "teal", "green", "olive", "amber", "orange", "red", "
 
 // src/core/kind/timeline.ts
 var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+var MONTH_NAMES = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+var ZOOM_STEPS = [48, 32, 24, 16, 8, 4];
+var WEEKDAYS = "SMTWTFS";
 var MS = 864e5;
 var STEPS3 = [
   ["body", "One day earlier", { dir: "left" }],
@@ -1536,11 +1539,42 @@ var range = (t) => {
   const [f, z] = [day(t.from), day(t.to)];
   return f === null || z === null ? null : { f, z };
 };
-var track = (t, id) => t.tracks.find((r) => r.id === id);
-var bar = (t, id) => {
-  for (const r of t.tracks) for (const b of r.bars) if (b.id === id) return [r, b];
+var findTrack = (tracks, id) => {
+  for (const r of tracks) {
+    if (r.id === id) return r;
+    const hit = r.children ? findTrack(r.children, id) : void 0;
+    if (hit) return hit;
+  }
+  return void 0;
+};
+var findBar = (tracks, id) => {
+  for (const r of tracks) {
+    for (const b of r.bars) if (b.id === id) return [r, b];
+    const hit = r.children ? findBar(r.children, id) : null;
+    if (hit) return hit;
+  }
   return null;
 };
+var openParent = (tracks) => {
+  for (const r of tracks) {
+    if (r.children?.length && r.fold?.open === true) return r.id;
+  }
+  return null;
+};
+var collectOpen = (tracks, out2 = /* @__PURE__ */ new Set()) => {
+  for (const r of tracks) {
+    if (r.children?.length && r.fold?.open === true) out2.add(r.id);
+    if (r.children?.length) collectOpen(r.children, out2);
+  }
+  return out2;
+};
+var anyActions = (tracks) => tracks.some((r) => (r.actions?.length ?? 0) > 0 || (r.children ? anyActions(r.children) : false));
+var hasGestures = (t) => {
+  const walk = (xs) => xs.some((r) => r.move != null || r.stretch != null || r.draw != null || (r.children ? walk(r.children) : false));
+  return t.move != null || t.stretch != null || t.draw != null || walk(t.tracks);
+};
+var track = (t, id) => findTrack(t.tracks, id);
+var bar = (t, id) => findBar(t.tracks, id);
 function firstFree(t, r) {
   const at3 = range(t);
   for (let d3 = at3?.f ?? 0; at3 && d3 <= at3.z; d3++) if (!r.bars.some((b) => covers(b, d3, d3))) return d3;
@@ -1572,13 +1606,15 @@ var same2 = (x, y) => x.id === y.id && x.row === y.row && x.start === y.start &&
 var timeline = {
   word: (t, g) => {
     if ("row" in g) {
-      const r = track(t, g.row);
-      return t.draw != null && r && firstFree(t, r) !== null ? "draw" : null;
+      const r2 = track(t, g.row);
+      const draw3 = r2?.draw ?? t.draw;
+      return draw3 != null && r2 && firstFree(t, r2) !== null ? "draw" : null;
     }
-    const x = bar(t, g.bar)?.[1];
-    if (!x || x.fixed === true || day(x.start) === null || day(x.end) === null) return null;
-    if (g.part === "body") return t.move != null ? "move" : null;
-    return t.stretch != null ? "stretch" : null;
+    const hit = bar(t, g.bar);
+    const [r, x] = hit ?? [];
+    if (!r || !x || x.fixed === true || day(x.start) === null || day(x.end) === null) return null;
+    if (g.part === "body") return (r.move ?? t.move) != null ? "move" : null;
+    return (r.stretch ?? t.stretch) != null ? "stretch" : null;
   },
   start: (t, g) => {
     if (!timeline.word(t, g)) return null;
@@ -6880,21 +6916,21 @@ function round3(d3, now2, cx) {
   return h("li", `rd ${d3.state}${now2 ? " now" : ""}`, null, h("i", "rdm", { "aria-label": d3.state }), h("div", "rdx", null, l, body5));
 }
 var word6 = /^[\w-]+$/;
-var go = (x, b, cx) => () => x.tap ? (haptic8(x.haptic), cx.tap(x.tap)) : void cx.act({ action: x.action ?? "", block: b.id, values: x.values ?? {}, confirm: x.confirm, haptic: x.haptic, form: x.form });
-function pressable(a, i, b, cx) {
+var go = (x, block, cx) => () => x.tap ? (haptic8(x.haptic), cx.tap(x.tap)) : void cx.act({ action: x.action ?? "", block, values: x.values ?? {}, confirm: x.confirm, haptic: x.haptic, form: x.form });
+function pressable(a, i, block, cx) {
   const url2 = urlOf(a.tap);
   const bad = a.tone === "bad" ? "bad" : "";
-  if (!a.icon) return createElement31(Fragment5, { key: i }, act(a, bad, cx, url2, url2 ? void 0 : go(a, b, cx)));
+  if (!a.icon) return createElement31(Fragment5, { key: i }, act(a, bad, cx, url2, url2 ? void 0 : go(a, block, cx)));
   const k = actionOf6(a);
   const face6 = svgIcon(a.icon) ?? h("span", "as-button-label", null, word6.test(a.icon) ? a.label : a.icon);
   const own4 = { key: i, "aria-label": a.label, title: a.label, "data-action": sends2(a.tap, a.action), "data-act": k || void 0 };
   const cls = `ia ${bad}`.trim();
   if (url2) return h("a", `btn ${cls}`, { ...own4, ...out(url2) }, face6);
-  return h("button", cls, { ...own4, type: "button", disabled: k !== void 0 && cx.v.acts.has(k) || void 0, onClick: go(a, b, cx) }, face6);
+  return h("button", cls, { ...own4, type: "button", disabled: k !== void 0 && cx.v.acts.has(k) || void 0, onClick: go(a, block, cx) }, face6);
 }
 function buttons(b, cx) {
   if (!b.buttons?.length) return null;
-  return h("span", "rbs b-row__buttons", { onClick: (e) => e.stopPropagation() }, ...b.buttons.map((a, i) => pressable(a, i, b, cx)));
+  return h("span", "rbs b-row__buttons", { onClick: (e) => e.stopPropagation() }, ...b.buttons.map((a, i) => pressable(a, i, b.id, cx)));
 }
 function trail(b, cx) {
   const on = { block: b.id, said: `More ${b.title ?? ""}`.trim() };
@@ -6905,7 +6941,7 @@ function trail(b, cx) {
   const a = b.button;
   if (!a && !more && !folded2) return null;
   const url2 = a ? urlOf(a.tap) : void 0;
-  return h("span", "rb b-row__trail", { onClick: (e) => e.stopPropagation() }, a ? act(a, a.tone === "bad" ? "bad" : "", cx, url2, url2 ? void 0 : go(a, b, cx)) : null, more, folded2);
+  return h("span", "rb b-row__trail", { onClick: (e) => e.stopPropagation() }, a ? act(a, a.tone === "bad" ? "bad" : "", cx, url2, url2 ? void 0 : go(a, b.id, cx)) : null, more, folded2);
 }
 var dot = (b, cx) => b.unread ? h("i", "rud b-row__unread", { role: "img", "aria-label": words["dot"]?.[cx.locale.lang === "th" ? 1 : 0] ?? "" }) : null;
 function useFold(me, on) {
@@ -8309,16 +8345,13 @@ function text4({ b, hooks: hooks4 }) {
 }
 
 // react/src/kinds/timeline.ts
-import { useContext as useContext38, useLayoutEffect as useLayoutEffect15, useRef as useRef34, useState as useState30 } from "react";
+import { createElement as createElement34, Fragment as Fragment7, useContext as useContext38, useId, useLayoutEffect as useLayoutEffect15, useRef as useRef34, useState as useState30 } from "react";
 import { toneVar as toneVar19, value as value5 } from "./core.js";
-var MONTH = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-var STEPS7 = [48, 32, 24, 16, 8, 4];
-var WD = "SMTWTFS";
 var ref2 = () => ({ current: null });
 var vars = (v) => ({ style: Object.fromEntries(Object.entries(v).map(([k, n]) => [`--${k}`, n])) });
 var clip = (a, b, x) => ({ o: Math.max(a, x.f) - x.f, d: Math.min(b, x.t) - Math.max(a, x.f) + 1 });
 var label4 = (month, year) => {
-  const full2 = MONTH[month] ?? "";
+  const full2 = MONTH_NAMES[month] ?? "";
   const forms = [full2.slice(0, 3), `${full2.slice(0, 3)} ${year}`, `${full2} ${year}`];
   return h("b", "", null, ...forms.map((t, i) => h("s", "", i < 2 ? { "aria-hidden": "true" } : null, h("i", "", null, t))));
 };
@@ -8335,7 +8368,7 @@ function axis3(x, off, aside2) {
   }
   for (let d3 = x.f; d3 <= x.t; d3++) {
     const { date: date2, weekday } = parts(d3);
-    const items = x.z === 1 ? [h("b", "", null, String(date2)), h("i", "", null, WD[weekday] ?? "")] : x.z === 2 && (weekday === 1 || d3 === x.f) ? [h("b", "", null, String(date2))] : [];
+    const items = x.z === 1 ? [h("b", "", null, String(date2)), h("i", "", null, WEEKDAYS[weekday] ?? "")] : x.z === 2 && (weekday === 1 || d3 === x.f) ? [h("b", "", null, String(date2))] : [];
     dy.push(h("span", off.has(d3) ? "off" : "", null, ...items));
   }
   const head6 = aside2 !== null ? h("div", "tmlead", null, h("div", "tmc", null), h("div", "tmca", null, aside2)) : h("div", "tmc", null);
@@ -8348,29 +8381,32 @@ function shown8(ghost, tag2, home, to2, px2, text5) {
   tag2.classList.toggle("on", text5 !== "");
   tag2.style.transform = to2 ? `translateX(${(to2.o - home.o) * px2}px)` : "";
 }
-function bar5(b, x, y, gap, ax, wires) {
+function bar5(b, row6, x, y, gap, ax, wires) {
   const [s, e] = [day(x.start) ?? 0, day(x.end) ?? 0];
   const home = clip(s, e, ax);
   const cats = barSeries(x.series);
   const kind = cats.length === 0 ? x.tone : cats.length === 1 ? "cat" : "cats";
   const cls = ["tmb", kind, x.fixed ? "fix" : "", s < ax.f ? "cs" : "", e > ax.t ? "ce" : "", home.d <= 1 && gap >= 2 && x.label ? "out" : ""];
   const [w2, ghost, tip, body5] = [ref2(), ref2(), ref2(), ref2()];
-  const movable = ax.live && (b.move != null || b.stretch != null) && !x.fixed;
+  const move2 = row6.move ?? b.move;
+  const stretch = row6.stretch ?? b.stretch;
+  const movable = ax.live && (move2 != null || stretch != null) && !x.fixed;
   const grips = [];
   const grip3 = (part3) => {
     const g = ref2();
-    grips.push(h("span", part3 === "start" ? "tmgs" : "tmge", { ref: g, role: "button", "aria-label": `${part3 === "start" ? "Start" : "End"} of ${x.label ?? "bar"}`, tabIndex: b.stretch ? -1 : void 0 }));
+    grips.push(h("span", part3 === "start" ? "tmgs" : "tmge", { ref: g, role: "button", "aria-label": `${part3 === "start" ? "Start" : "End"} of ${x.label ?? "bar"}`, tabIndex: stretch ? -1 : void 0 }));
     return g;
   };
   const all = movable ? [
-    [body5, "body", b.move],
-    [ax.z === 1 && s >= ax.f ? grip3("start") : null, "start", b.stretch],
-    [ax.z === 1 && e <= ax.t ? grip3("end") : null, "end", b.stretch]
+    [body5, "body", move2],
+    [stretch != null && ax.z === 1 && s >= ax.f ? grip3("start") : null, "start", stretch],
+    [stretch != null && ax.z === 1 && e <= ax.t ? grip3("end") : null, "end", stretch]
   ] : [];
-  const own4 = { ref: body5, "aria-label": barName(x), role: movable ? "button" : "listitem", "aria-roledescription": movable ? "bar" : void 0, tabIndex: x.tap || movable && b.move ? -1 : void 0 };
+  const own4 = { ref: body5, "aria-label": barName(x), role: movable ? "button" : "listitem", "aria-roledescription": movable ? "bar" : void 0, tabIndex: x.tap || movable && move2 ? -1 : void 0 };
   wires.push((c) => {
     const [we, gh, tg, bd] = [w2.current, ghost.current, tip.current, body5.current];
-    if (!we || !gh || !tg || !bd) return;
+    if (!we || !gh || !tg || !bd || c.wired.has(bd)) return;
+    c.wired.add(bd);
     const tap = x.tap;
     if (tap) {
       bd.addEventListener("click", () => c.tap(tap));
@@ -8392,8 +8428,8 @@ function bar5(b, x, y, gap, ax, wires) {
         tg.style.transform = span2 ? `translateX(${(a - s) * px2}px)` : "";
       };
       gestured(g, c, { block: b, gesture, rules: timeline, grab, item: item3, reach: (dx) => ({ days: Math.round(dx / (ax.lane() / ax.n)) }), show: show2 });
-      const out2 = held(c, { block: b, rules: timeline, grab, item: item3 });
-      if (isSpan(out2)) show2(out2);
+      const heldOut = held(c, { block: b, rules: timeline, grab, item: item3 });
+      if (isSpan(heldOut)) show2(heldOut);
       if (ax.z > 1) g.addEventListener("pointerdown", (p) => p.stopImmediatePropagation(), { capture: true });
     }
   });
@@ -8408,7 +8444,8 @@ function draw2(b, r, ax, gesture, wires) {
   const home = { o: 0, d: 1 };
   wires.push((c) => {
     const [ht, gh, tg, lane2] = [hit.current, ghost.current, tip.current, hit.current?.parentElement];
-    if (!ht || !gh || !tg || !lane2) return;
+    if (!ht || !gh || !tg || !lane2 || c.wired.has(ht)) return;
+    c.wired.add(ht);
     let from = null;
     ht.addEventListener("pointerdown", (p) => {
       const at3 = Math.floor((p.clientX - lane2.getBoundingClientRect().left) / (ax.lane() / ax.n));
@@ -8422,14 +8459,59 @@ function draw2(b, r, ax, gesture, wires) {
     const n = lane2.children.length;
     gestured(ht, c, { block: b, gesture, rules: timeline, grab, item: `row:${r.id}`, reach: (dx) => ({ days: Math.round(dx / (ax.lane() / ax.n)), from }), show: show2 });
     tg.after(...Array.from(lane2.children).slice(n));
-    const out2 = held(c, { block: b, rules: timeline, grab, item: `row:${r.id}` });
-    if (isSpan(out2)) show2(out2);
+    const heldOut = held(c, { block: b, rules: timeline, grab, item: `row:${r.id}` });
+    if (isSpan(heldOut)) show2(heldOut);
     if (ax.z > 1) ht.addEventListener("pointerdown", (p) => p.stopImmediatePropagation(), { capture: true });
   });
   return [h("div", "tmbb", { ref: hit, "aria-label": `${r.title}, Add a bar`, role: "button", tabIndex: -1 }), h("div", "tmgh st as-surface", { ref: ghost, ...vars({ ...home, y: 0 }) }), h("span", "tmtag", { ref: tip, ...vars({ o: 0, y: 0 }) })];
 }
 var asideText = (v, cx) => typeof v === "object" && "get" in v ? cx.v.values[v.get] ?? "" : value5(v);
 var trackDetail = (r, aside2) => aside2 !== null && r.fold?.open === true && r.detail?.length ? [h("div", "tmdet", { key: `${r.id}:det` }, ...kids2(r.detail))] : [];
+function trackMeta(b, r, menuScope, cx) {
+  const flags = r.flags ?? [];
+  const rowActs = r.actions ?? [];
+  if (flags.length === 0 && rowActs.length === 0) return null;
+  const fl = flags.length > 0 ? h("div", "tmfl", null, ...flags.map((f, i) => createElement34(Fragment7, { key: i }, badge("", f, cx)))) : null;
+  const actBar = rowActs.length > 0 ? h(
+    "div",
+    "tmact",
+    null,
+    ...rowActs.map((a, i) => {
+      const name = menuScope ? `track-${menuScope}-${r.id}` : `track-${r.id}`;
+      return a.menu?.length ? menu(name, "\u22EF", a.menu, "tmam", { block: b.id, said: a.label || "More" }) : pressable(a, i, b.id, cx);
+    })
+  ) : null;
+  return h("div", "tmmt", null, fl, actBar);
+}
+function trackLabel(b, r, hasKids, isOpen, fold4, depth, cx) {
+  const meta = trackMeta(b, r, fold4.menuScope, cx);
+  if (!hasKids) return h("div", "tml", null, h("b", "", null, r.title), r.subtitle ? h("span", "", null, r.subtitle) : null, meta);
+  const onKey = (e) => {
+    if (e.key === "ArrowRight" && !isOpen) {
+      e.preventDefault();
+      fold4.setOpen(r.id, true, depth);
+    } else if (e.key === "ArrowLeft" && isOpen) {
+      e.preventDefault();
+      fold4.setOpen(r.id, false, depth);
+    }
+  };
+  const caret2 = h(
+    "button",
+    "tmcbt",
+    {
+      type: "button",
+      "aria-expanded": String(isOpen),
+      "aria-label": r.title,
+      "data-fold": r.id,
+      "data-fold-key": depth === 0 ? fold4.key ?? void 0 : void 0,
+      onClick: () => fold4.setOpen(r.id, !isOpen, depth),
+      onKeyDown: onKey
+    },
+    h("span", "tmcar", { "aria-hidden": "true" }, "\u25B8")
+  );
+  const txt = h("div", "tmtxt", null, h("b", "", null, r.title), r.subtitle ? h("span", "", null, r.subtitle) : null);
+  return h("div", "tml", null, h("div", "tmtop", null, caret2, txt), meta);
+}
 function asideCell(b, r, col, cx) {
   if (!r.aside) return h("div", "tma", null);
   const detail = r.detail ?? [];
@@ -8440,25 +8522,30 @@ function asideCell(b, r, col, cx) {
   const flip2 = () => void cx.act({ action: "fold", block: b.id, values: { row: r.id, open: !open2 } });
   return h("div", "tma", null, h("button", "tmaf", { type: "button", "data-action": "fold", "aria-expanded": String(open2), "aria-label": name, onClick: flip2 }, tag("", r.aside, cx)));
 }
-function track2(b, r, ax, off, aside2, cx, wires) {
+function track2(b, r, ax, off, aside2, fold4, cx, wires, depth) {
+  const hasKids = (r.children?.length ?? 0) > 0;
+  const isOpen = hasKids && fold4.isOpen(r.id, depth);
   const L = lanes(r.bars);
   const marks3 = [];
   for (let d3 = ax.f; d3 <= ax.t; d3++) {
     if (off.has(d3)) marks3.push(h("div", "tmo", vars({ o: d3 - ax.f })));
     else if (ax.z > 1 && parts(d3).weekday === 1) marks3.push(h("div", "tmk", vars({ o: d3 - ax.f })));
   }
-  const drawn5 = b.draw && ax.live ? draw2(b, r, ax, b.draw, wires) : [];
+  const drawG = r.draw ?? b.draw;
+  const drawn5 = drawG && ax.live ? draw2(b, r, ax, drawG, wires) : [];
   const bars2 = r.bars.flatMap((x) => {
     const [s, e] = [day(x.start), day(x.end)];
     if (s === null || e === null || e < ax.f || s > ax.t) return [];
     const y = L.of.get(x.id) ?? 0;
     const next = r.bars.filter((q) => L.of.get(q.id) === y && (day(q.start) ?? 0) > e).map((q) => day(q.start) ?? 0);
-    return bar5(b, x, y, Math.min(...next, ax.t + 1) - Math.min(e, ax.t) - 1, ax, wires);
+    return bar5(b, r, x, y, Math.min(...next, ax.t + 1) - Math.min(e, ax.t) - 1, ax, wires);
   });
-  const label5 = h("div", "tml", null, h("b", "", null, r.title), r.subtitle ? h("span", "", null, r.subtitle) : null);
-  const lead = aside2 !== null ? h("div", "tmlead", null, label5, asideCell(b, r, aside2, cx)) : label5;
-  const row6 = h("div", "tmr", { key: r.id }, lead, h("div", "tmn", { ...vars({ rows: L.n }), role: "list", "aria-label": r.title }, ...marks3, ...drawn5, ...bars2));
-  return [row6, ...trackDetail(r, aside2)];
+  const lab = trackLabel(b, r, hasKids, isOpen, fold4, depth, cx);
+  const lead = aside2 !== null ? h("div", "tmlead", null, lab, asideCell(b, r, aside2, cx)) : lab;
+  const attrs = { key: r.id, "data-track": r.id, ...depth > 0 ? vars({ depth }) : null };
+  const row6 = h("div", depth > 0 ? "tmr tmch" : "tmr", attrs, lead, h("div", "tmn", { ...vars({ rows: L.n }), role: "list", "aria-label": r.title }, ...marks3, ...drawn5, ...bars2));
+  const nested = hasKids && isOpen ? (r.children ?? []).flatMap((ch) => track2(b, ch, ax, off, aside2, fold4, cx, wires, depth + 1)) : [];
+  return [row6, ...trackDetail(r, aside2), ...nested];
 }
 function rove2(root) {
   const stops2 = () => Array.from(root.querySelectorAll("[data-grab]"));
@@ -8484,39 +8571,68 @@ function rove2(root) {
 }
 function makeAxis(b, px2, grid5) {
   const [f, t] = [day(b.from), day(b.to)];
-  const on = b.move != null || b.stretch != null || b.draw != null;
+  const on = hasGestures(b);
   const z = px2 === null || px2 >= 24 ? 1 : px2 >= 12 ? 2 : 3;
   const ax = f === null || t === null || t < f || b.tracks.length === 0 ? null : { f, t, n: t - f + 1, z, live: on, lane: () => grid5.current?.querySelector(".tmn")?.offsetWidth ?? 1 };
   return { ax, on, z };
 }
-function gridWrap(b, ax, px2, k, wrap, grid5, cx, wires) {
+function gridWrap(b, ax, px2, k, wrap, grid5, fold4, cx, wires) {
   const aside2 = b.aside?.label ?? null;
   const off = new Set((b.off ?? []).flatMap((d3) => day(d3) ?? []));
-  const body5 = h("div", "tmg", { ref: grid5 }, axis3(ax, off, aside2), ...b.tracks.flatMap((r) => track2(b, r, ax, off, aside2, cx, wires)));
-  return h("div", aside2 !== null ? "tmw tmas" : "tmw", { key: k, ref: wrap, style: { "--n": ax.n, ...px2 === null ? null : { "--day": `${px2}px` } } }, body5);
+  const wcls = ["tmw", aside2 !== null ? "tmas" : "", anyActions(b.tracks) ? "tmacts" : ""].filter(Boolean).join(" ");
+  const body5 = h("div", "tmg", { ref: grid5 }, axis3(ax, off, aside2), ...b.tracks.flatMap((r) => track2(b, r, ax, off, aside2, fold4, cx, wires, 0)));
+  return h("div", wcls, { key: k, ref: wrap, "data-fold-one": fold4.key ?? void 0, style: { "--n": ax.n, ...px2 === null ? null : { "--day": `${px2}px` } } }, body5);
 }
 function timeline2({ b, hooks: hooks4 }) {
   const cx = useContext38(Cx);
   const live3 = useRef34(cx);
   live3.current = cx;
   const keep = useRef34(/* @__PURE__ */ new Map());
+  const wired2 = useRef34(/* @__PURE__ */ new WeakSet());
   const done = useRef34(/* @__PURE__ */ new WeakSet());
   const [root, wrap, grid5] = [useRef34(null), useRef34(null), useRef34(null)];
   const [px2, setPx] = useState30(null);
+  const one = b.fold === "one";
+  const foldKey = one && b.id ? b.id : null;
+  const uid = useId();
+  const menuScope = b.id ? null : uid;
+  const [localOne, setLocalOne] = useState30(() => one ? openParent(b.tracks) : null);
+  const [openMany, setOpenMany] = useState30(() => collectOpen(b.tracks));
+  const openOne = foldKey && Object.prototype.hasOwnProperty.call(cx.state, foldKey) ? typeof cx.state[foldKey] === "string" ? cx.state[foldKey] : null : localOne;
+  const fold4 = {
+    key: foldKey,
+    menuScope,
+    isOpen: (id, depth) => one && depth === 0 ? openOne === id : openMany.has(id),
+    setOpen: (id, open2, depth) => {
+      if (one && depth === 0) {
+        const next = open2 ? id : null;
+        setLocalOne(next);
+        if (foldKey) cx.put(foldKey, next);
+      } else {
+        setOpenMany((prev) => {
+          const next = new Set(prev);
+          if (open2) next.add(id);
+          else next.delete(id);
+          return next;
+        });
+      }
+    }
+  };
   const { ax, on, z } = makeAxis(b, px2, grid5);
+  const foldSig = `${openOne ?? ""}|${[...openMany].sort().join(",")}`;
   const k = JSON.stringify([b, px2]);
   const wires = [];
   useLayoutEffect15(() => root.current ? rove2(root.current) : void 0, []);
   useLayoutEffect15(() => {
     if (done.current.has(wires)) return;
     done.current.add(wires);
-    const c = { act: (a) => live3.current.act(a), tap: (x) => live3.current.tap(x), held: keep.current };
+    const c = { act: (a) => live3.current.act(a), tap: (x) => live3.current.tap(x), held: keep.current, wired: wired2.current };
     for (const w2 of wires) w2(c);
     const first3 = root.current?.querySelector("[data-grab]");
-    if (first3) first3.tabIndex = 0;
-  }, [k]);
+    if (first3 && !root.current?.querySelector('[data-grab][tabindex="0"]')) first3.tabIndex = 0;
+  }, [k, foldSig]);
   const head6 = h("div", "tmh", null, h("span", "tmt", null, b.title ?? ""), on && z > 1 ? h("span", "tmq", null, "zoom in to drag") : null, ax ? zooms(ax, px2, setPx, wrap, grid5) : null);
-  const inner = ax ? gridWrap(b, ax, px2, k, wrap, grid5, cx, wires) : h("div", "tme", null, b.empty ?? "Nothing scheduled");
+  const inner = ax ? gridWrap(b, ax, px2, k, wrap, grid5, fold4, cx, wires) : h("div", "tme", null, b.empty ?? "Nothing scheduled");
   return h("div", `tm z${z}`, { ...hooks4, ref: root }, head6, inner);
 }
 function zooms(ax, px2, set, wrap, grid5) {
@@ -8527,14 +8643,14 @@ function zooms(ax, px2, set, wrap, grid5) {
     "div",
     "tmz",
     null,
-    zoom3("zoom out", "\u2212", () => STEPS7.find((s) => s < now2()) ?? 4, px2 === 4),
+    zoom3("zoom out", "\u2212", () => ZOOM_STEPS.find((s) => s < now2()) ?? 4, px2 === 4),
     zoom3("fit to width", "fit", () => null, px2 === null),
-    zoom3("zoom in", "+", () => [...STEPS7].reverse().find((s) => s > now2()) ?? 48, px2 === 48)
+    zoom3("zoom in", "+", () => [...ZOOM_STEPS].reverse().find((s) => s > now2()) ?? 48, px2 === 48)
   );
 }
 
 // react/src/kinds/toast.ts
-import { createElement as createElement34, useContext as useContext39, useEffect as useEffect17, useState as useState31 } from "react";
+import { createElement as createElement35, useContext as useContext39, useEffect as useEffect17, useState as useState31 } from "react";
 import { haptic as haptic11, toneGlyph as toneGlyph2, toneVar as toneVar20 } from "./core.js";
 function line4(t, cls, attrs, undo = null) {
   const tt = toneVar20(t.tone, "var(--l)");
@@ -8550,7 +8666,7 @@ function toast({ b, hooks: hooks4 }) {
   const [gone2, setGone] = useState31(false);
   useEffect17(() => haptic11(b.haptic), [b.id]);
   if (gone2) return null;
-  if (!b.title) return createElement34(Fallen, { b: { ...b, fallback: b.fallback ?? { title: "Done" } } });
+  if (!b.title) return createElement35(Fallen, { b: { ...b, fallback: b.fallback ?? { title: "Done" } } });
   const u = b.undo;
   if (!u) return line4(b, "inl", hooks4);
   const label5 = u.label || "undo";
@@ -8564,7 +8680,7 @@ function toast({ b, hooks: hooks4 }) {
 }
 
 // react/src/kinds/tokens.ts
-import { createElement as createElement35, useContext as useContext40, useEffect as useEffect18, useRef as useRef35, useState as useState32 } from "react";
+import { createElement as createElement36, useContext as useContext40, useEffect as useEffect18, useRef as useRef35, useState as useState32 } from "react";
 import { apple as apple2, hue as hue3, initial as initial4, tokenKey, tokenListId, tokenMatch, tokenRows, tokenShortcut } from "./core.js";
 var face5 = (cls, name, color) => h("span", cls, { "aria-hidden": "true", style: { "--who": `var(--cat-${hue3(name, color)})` } }, initial4(name));
 function useBar(b, cx) {
@@ -8622,7 +8738,7 @@ function option2(s, id, r, i) {
   const n = s.vis.indexOf(r);
   const key4 = tokenShortcut(n, apple2());
   const keys3 = key4 ? { "aria-keyshortcuts": key4.keys, "data-key": key4.cap } : {};
-  return h("div", "tko", { key: r.id ?? i, id: `${id}-${i}`, role: "option", "aria-label": r.title ?? "", "aria-selected": String(n === s.now), hidden: n < 0 || void 0, ...keys3 }, face5("rav", r.title ?? "", null), createElement35(Block, { b: r }));
+  return h("div", "tko", { key: r.id ?? i, id: `${id}-${i}`, role: "option", "aria-label": r.title ?? "", "aria-selected": String(n === s.now), hidden: n < 0 || void 0, ...keys3 }, face5("rav", r.title ?? "", null), createElement36(Block, { b: r }));
 }
 function combo(s, b, id, rows4) {
   const active = s.vis[s.now];
@@ -8706,7 +8822,7 @@ function web({ b, hooks: hooks4 }) {
 var views3 = { boxplot, button, card, chart: chart2, chips: chips2, choice, composer, config, diagram, diff, editor, face, form, gauge, heat, hero, images, import: import_, keyrow, lines, list: list2, media: media2, message, modal: modal2, nav, pages, plot: plot2, prose, row: row3, run, scene, screen, secret: secret2, section: section2, sheet: modal2, sidebar, stat, steps: steps2, table: table4, terminal, text: text4, timeline: timeline2, toast, tokens, tool, web };
 
 // react/src/island.ts
-import { createElement as createElement36, Suspense, useContext as useContext41, useLayoutEffect as useLayoutEffect16, useState as useState34 } from "react";
+import { createElement as createElement37, Suspense, useContext as useContext41, useLayoutEffect as useLayoutEffect16, useState as useState34 } from "react";
 function Mark({ on }) {
   useLayoutEffect16(() => {
     on(true);
@@ -8722,7 +8838,7 @@ function Isle({ b, attrs }) {
   const id = b.id ?? "";
   const emit = (name, values4) => b.events?.includes(name) ? void cx.act({ action: name, block: id, values: values4 ?? {} }) : cx.report({ what: "dropped", block: id, event: name });
   const style = { overflow: "hidden", aspectRatio: b.size?.aspect ?? void 0, width: b.size?.width ?? void 0, height: b.size?.height ?? void 0 };
-  const inner = C && createElement36(Boundary, { b, report: cx.report, fallback }, createElement36(Suspense, { fallback }, createElement36(Mark, { on: setLive }), createElement36(C, { props: b.props ?? {}, emit })));
+  const inner = C && createElement37(Boundary, { b, report: cx.report, fallback }, createElement37(Suspense, { fallback }, createElement37(Mark, { on: setLive }), createElement37(C, { props: b.props ?? {}, emit })));
   return h("div", "", { ...attrs, "data-fallback": C && live3 ? void 0 : "", style }, inner || fallback);
 }
 
@@ -8757,7 +8873,7 @@ function row5(f, cx) {
 var said7 = (a, b) => b?.["type"] === "message" && a?.["type"] === "message" && a["role"] === b["role"] && a["name"] === b["name"];
 var kids2 = (bs) => {
   const all = Array.isArray(bs) ? bs.filter(isBlk2) : [];
-  return all.map((b, i) => createElement37(Block, { key: typeof b["id"] === "string" ? b["id"] : `~${i}`, b, cont: said7(all[i - 1], b), ahead: said7(b, all[i + 1]) }));
+  return all.map((b, i) => createElement38(Block, { key: typeof b["id"] === "string" ? b["id"] : `~${i}`, b, cont: said7(all[i - 1], b), ahead: said7(b, all[i + 1]) }));
 };
 function Fallen({ b }) {
   const cx = useContext42(Cx);
@@ -8784,23 +8900,23 @@ var Boundary = class extends Component {
 };
 var own3 = (t, b, attrs) => {
   const V = views3[t];
-  return V ? createElement37(V, { b, hooks: attrs }) : void 0;
+  return V ? createElement38(V, { b, hooks: attrs }) : void 0;
 };
 function Draw({ b, cont, ahead }) {
   const cx = useContext42(Cx);
-  if (isIsland(b)) return createElement37(Isle, { b, attrs: hooksOf(b, cx, false) });
-  if (core(b)) return own3(b.type, b, hooksOf(b, cx, false, cont, ahead)) ?? createElement37(Fallen, { b });
+  if (isIsland(b)) return createElement38(Isle, { b, attrs: hooksOf(b, cx, false) });
+  if (core(b)) return own3(b.type, b, hooksOf(b, cx, false, cont, ahead)) ?? createElement38(Fallen, { b });
   const K = cx.kinds[String(b["type"])];
   const act3 = (a) => cx.act({ ...a, block: typeof b["id"] === "string" ? b["id"] : null });
-  return K ? h("div", "", hooksOf(b, cx, false), createElement37(K, { block: { ...b, type: String(b["type"]) }, act: act3 })) : createElement37(Fallen, { b });
+  return K ? h("div", "", hooksOf(b, cx, false), createElement38(K, { block: { ...b, type: String(b["type"]) }, act: act3 })) : createElement38(Fallen, { b });
 }
 var Block = memo(function Block2({ b, cont = false, ahead = false }) {
   const cx = useContext42(Cx);
-  return createElement37(Boundary, { b, report: cx.report, fallback: createElement37(Fallen, { b }) }, createElement37(Draw, { b, cont, ahead }));
+  return createElement38(Boundary, { b, report: cx.report, fallback: createElement38(Fallen, { b }) }, createElement38(Draw, { b, cont, ahead }));
 });
 
 // react/src/command.ts
-import { createElement as createElement38, Fragment as Fragment7, useEffect as useEffect19, useLayoutEffect as useLayoutEffect17, useRef as useRef36, useState as useState35 } from "react";
+import { createElement as createElement39, Fragment as Fragment8, useEffect as useEffect19, useLayoutEffect as useLayoutEffect17, useRef as useRef36, useState as useState35 } from "react";
 import { apple as apple3, pressed as pressed4 } from "./core.js";
 var rows3 = (d3) => Array.from(d3.querySelectorAll(".mdb .row.tap"));
 var field3 = (d3) => d3.querySelector('.mdb input[type="search"]');
@@ -8865,10 +8981,10 @@ function Palette({ p, c }) {
     if (e.target === e.currentTarget || e.target instanceof Element && e.target.closest(".row.tap")) close3();
   };
   const head6 = h("header", "mdh", null, h("span", "mdt", null, label5), btn("\xD7", "mdx", void 0, void 0, { "aria-label": "close", onClick: close3 }));
-  const body5 = h("div", "mdb", { id: "b-cmd-rows", role: "listbox", "aria-label": label5 }, createElement38(Cx.Provider, { value: cx }, ...kids2(c.screen.blocks)));
+  const body5 = h("div", "mdb", { id: "b-cmd-rows", role: "listbox", "aria-label": label5 }, createElement39(Cx.Provider, { value: cx }, ...kids2(c.screen.blocks)));
   const cancel = (e) => (e.preventDefault(), close3());
   const dialog = h("dialog", "md dlg b-cmd", { ref: box4, "aria-label": label5, "aria-modal": "true", onCancel: cancel, onClick: clicked, onKeyDownCapture: keys3 }, head6, body5, h("footer", "b-cmd__keys", null, "\u2191 \u2193 move \xB7 Enter runs \xB7 Esc closes"));
-  return createElement38(Fragment7, null, dialog, ask);
+  return createElement39(Fragment8, null, dialog, ask);
 }
 
 // react/src/view.ts
@@ -8887,7 +9003,7 @@ function BlocksView(p) {
   const dark = useSyncExternalStore(watch, () => matchMedia(DARK).matches, () => false);
   const s = p.look?.[p.mode === "dark" || p.mode !== "light" && dark ? "dark" : "light"];
   const style = s ? { ...s.tokens, ...toneVars(s.tones), colorScheme: s["color-scheme"] } : void 0;
-  return h("div", "b-view", { style }, createElement39(Cx.Provider, { value: cx }, createElement39(Block, { b: screen2 })), ask, p.command ? createElement39(Palette, { p, c: p.command }) : null);
+  return h("div", "b-view", { style }, createElement40(Cx.Provider, { value: cx }, createElement40(Block, { b: screen2 })), ask, p.command ? createElement40(Palette, { p, c: p.command }) : null);
 }
 export {
   Arrange,

@@ -11571,6 +11571,15 @@ export const defs: Record<string, Shape> = {
   },
   "TimeRow": {
     "properties": {
+      "actions": {
+        "items": {
+          "$ref": "#/$defs/Act"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
       "aside": {
         "anyOf": [
           {
@@ -11587,9 +11596,37 @@ export const defs: Record<string, Shape> = {
         },
         "type": "array"
       },
+      "children": {
+        "items": {
+          "$ref": "#/$defs/TimeRow"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
       "detail": {
         "items": {
           "$ref": "#/$defs/Block"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "draw": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Gesture"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "flags": {
+        "items": {
+          "$ref": "#/$defs/Label"
         },
         "type": [
           "array",
@@ -11608,6 +11645,26 @@ export const defs: Record<string, Shape> = {
       },
       "id": {
         "type": "string"
+      },
+      "move": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Gesture"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "stretch": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Gesture"
+          },
+          {
+            "type": "null"
+          }
+        ]
       },
       "subtitle": {
         "type": [
@@ -11663,6 +11720,16 @@ export const defs: Record<string, Shape> = {
         "type": [
           "string",
           "null"
+        ]
+      },
+      "fold": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/TimelineFold"
+          },
+          {
+            "type": "null"
+          }
         ]
       },
       "from": {
@@ -11735,6 +11802,20 @@ export const defs: Record<string, Shape> = {
       "tracks"
     ],
     "type": "object"
+  },
+  "TimelineFold": {
+    "anyOf": [
+      {
+        "enum": [
+          "one",
+          "many"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
+      }
+    ]
   },
   "Toast": {
     "additionalProperties": true,

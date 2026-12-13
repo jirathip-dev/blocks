@@ -22,10 +22,12 @@ import { words } from "../gen/words.ts";
 import { toasts } from "../toasts.ts";
 import { land } from "../opened.ts";
 
+const trackDrawn = (ts: Blk[]): [string, string][] => ts.flatMap((r) => [...blks(r["detail"]).flatMap(drawn), ...trackDrawn(blks(r["children"]))]);
+
 const drawn = (b: Blk): [string, string][] => [
   ...(typeof b["id"] === "string" ? [[b["id"], String(b["type"])] satisfies [string, string]] : []),
   ...["blocks", "rows", "cells", "buttons"].flatMap((k) => blks(b[k]).flatMap(drawn)),
-  ...blks(b["tracks"]).flatMap((r) => blks(r["detail"]).flatMap(drawn)),
+  ...trackDrawn(blks(b["tracks"])),
 ];
 
 function fits(model: Block, root: HTMLElement): boolean {
@@ -45,12 +47,43 @@ const held = (data: HTMLElement, screen: Block): Drawn | undefined => {
   return epoch !== undefined && /^\d+$/.test(rev ?? "") ? { epoch, rev: Number(rev), screen } : undefined;
 };
 
+const foldTrackIds = (ts: Blk[]): string[] =>
+  ts.flatMap((r) => {
+    const cs = blks(r["children"]);
+    return cs.length > 0 ? [String(r["id"] ?? ""), ...foldTrackIds(cs)] : [];
+  });
+
+const trackDetailBlocks = (ts: Blk[]): Blk[] => ts.flatMap((r) => [...blks(r["detail"]), ...trackDetailBlocks(blks(r["children"]))]);
+
+const unnamedFoldTimelines = (b: Blk): Blk[] => [
+  ...(b["type"] === "timeline" && !b["id"] && foldTrackIds(blks(b["tracks"])).length > 0 ? [b] : []),
+  ...["blocks", "rows", "cells", "buttons"].flatMap((k) => blks(b[k]).flatMap(unnamedFoldTimelines)),
+  ...[...blks(b["rounds"]), ...blks(b["items"])].flatMap((r) => blks(r["blocks"]).flatMap(unnamedFoldTimelines)),
+  ...trackDetailBlocks(blks(b["tracks"])).flatMap(unnamedFoldTimelines),
+];
+
 const live = (root: HTMLElement, model: Block, c: Ctx) => {
-  root.querySelectorAll<HTMLElement>(":is([data-block=keyrow], [data-block=tokens], [data-block=message]:is(.grp, .dv, :has(> .rxr, > .mma, > .mmo)))[data-id]").forEach((e) => {
+  root.querySelectorAll<HTMLElement>(":is([data-block=keyrow], [data-block=tokens], [data-block=timeline]:has(.tmcbt), [data-block=message]:is(.grp, .dv, :has(> .rxr, > .mma, > .mmo)))[data-id]").forEach((e) => {
     const b = find(obj(model), e.dataset["id"] ?? "");
     const d = b && render(b, c);
     if (d) e.replaceWith(d);
   });
+  const unnamed = unnamedFoldTimelines(obj(model));
+  if (unnamed.length) {
+    root.querySelectorAll<HTMLElement>("[data-block=timeline]").forEach((e) => {
+      if (e.dataset["id"]) return;
+      const folds = Array.from(e.querySelectorAll<HTMLElement>(".tmcbt")).map((x) => x.dataset["fold"] ?? "");
+      if (!folds.length) return;
+      const idx = unnamed.findIndex((b) => {
+        const ids = foldTrackIds(blks(b["tracks"]));
+        return folds.every((f) => ids.includes(f));
+      });
+      if (idx < 0) return;
+      const [b] = unnamed.splice(idx, 1);
+      const d = b && render(b, c);
+      if (d) e.replaceWith(d);
+    });
+  }
   wireGroups(root, model, c.act);
 };
 
@@ -281,11 +314,8 @@ export function adopt(o: { theme?: Theme; store?: Store; blocks?: AppBlocks } = 
   };
   const tap = (t: unknown) => {
     const x = obj(t);
-    if (typeof x["url"] === "string") {
-      if (linkable(x["url"])) open(x["url"], "_blank", "noopener");
-    } else if (typeof x["open"] === "string") {
-      if (linkable(x["open"])) location.assign(x["open"]);
-    }
+    if (typeof x["url"] === "string") { if (linkable(x["url"])) open(x["url"], "_blank", "noopener"); }
+    else if (typeof x["open"] === "string") { if (linkable(x["open"])) location.assign(x["open"]); }
     else if (typeof x["action"] === "string") void act({ action: x["action"], values: x["values"] });
     else if (x["sheet"] === "look") lookSheet();
     else if (x["sheet"] === "look:code" || x["sheet"] === "look:link") {

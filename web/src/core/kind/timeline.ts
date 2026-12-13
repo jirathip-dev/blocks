@@ -8,6 +8,12 @@ export type BarGrab = { bar: string; part: "body" | "start" | "end" } | { row: s
 export type Days = { days: number; from?: string | null };
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+/// Full English month names in calendar order.
+export const MONTH_NAMES = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+/// Available timeline day-width zoom levels in pixels.
+export const ZOOM_STEPS = [48, 32, 24, 16, 8, 4];
+/// Single-letter weekday initials starting on Sunday.
+export const WEEKDAYS = "SMTWTFS";
 const MS = 864e5;
 const STEPS: [string, string, Nudge][] = [
   ["body", "One day earlier", { dir: "left" }],
@@ -51,11 +57,48 @@ const range = (t: Timeline) => {
   const [f, z] = [day(t.from), day(t.to)];
   return f === null || z === null ? null : { f, z };
 };
-const track = (t: Timeline, id: string) => t.tracks.find((r) => r.id === id);
-const bar = (t: Timeline, id: string): [TimeRow, TimeBar] | null => {
-  for (const r of t.tracks) for (const b of r.bars) if (b.id === id) return [r, b];
+const findTrack = (tracks: TimeRow[], id: string): TimeRow | undefined => {
+  for (const r of tracks) {
+    if (r.id === id) return r;
+    const hit = r.children ? findTrack(r.children, id) : undefined;
+    if (hit) return hit;
+  }
+  return undefined;
+};
+const findBar = (tracks: TimeRow[], id: string): [TimeRow, TimeBar] | null => {
+  for (const r of tracks) {
+    for (const b of r.bars) if (b.id === id) return [r, b];
+    const hit = r.children ? findBar(r.children, id) : null;
+    if (hit) return hit;
+  }
   return null;
 };
+/// The first open parent track id under `tracks`, or null when none has children open.
+export const openParent = (tracks: TimeRow[]): string | null => {
+  for (const r of tracks) {
+    if (r.children?.length && r.fold?.open === true) return r.id;
+  }
+  return null;
+};
+/// Collects every open parent track id under `tracks` into `out`.
+export const collectOpen = (tracks: TimeRow[], out = new Set<string>()): Set<string> => {
+  for (const r of tracks) {
+    if (r.children?.length && r.fold?.open === true) out.add(r.id);
+    if (r.children?.length) collectOpen(r.children, out);
+  }
+  return out;
+};
+/// Whether any track or nested child track carries actions.
+export const anyActions = (tracks: TimeRow[]): boolean =>
+  tracks.some((r) => (r.actions?.length ?? 0) > 0 || (r.children ? anyActions(r.children) : false));
+/// Whether any track or nested child track carries a gesture or the timeline itself does.
+export const hasGestures = (t: Timeline): boolean => {
+  const walk = (xs: TimeRow[]): boolean =>
+    xs.some((r) => r.move != null || r.stretch != null || r.draw != null || (r.children ? walk(r.children) : false));
+  return t.move != null || t.stretch != null || t.draw != null || walk(t.tracks);
+};
+const track = (t: Timeline, id: string) => findTrack(t.tracks, id);
+const bar = (t: Timeline, id: string): [TimeRow, TimeBar] | null => findBar(t.tracks, id);
 /// The first day of `r` no bar covers; null when every day is taken.
 export function firstFree(t: Timeline, r: TimeRow): number | null {
   const at = range(t);
@@ -94,12 +137,14 @@ export const timeline: Rules<Timeline, BarGrab, Days, DaySpan> = {
   word: (t, g) => {
     if ("row" in g) {
       const r = track(t, g.row);
-      return t.draw != null && r && firstFree(t, r) !== null ? "draw" : null;
+      const draw = r?.draw ?? t.draw;
+      return draw != null && r && firstFree(t, r) !== null ? "draw" : null;
     }
-    const x = bar(t, g.bar)?.[1];
-    if (!x || x.fixed === true || day(x.start) === null || day(x.end) === null) return null;
-    if (g.part === "body") return t.move != null ? "move" : null;
-    return t.stretch != null ? "stretch" : null;
+    const hit = bar(t, g.bar);
+    const [r, x] = hit ?? [];
+    if (!r || !x || x.fixed === true || day(x.start) === null || day(x.end) === null) return null;
+    if (g.part === "body") return (r.move ?? t.move) != null ? "move" : null;
+    return (r.stretch ?? t.stretch) != null ? "stretch" : null;
   },
   start: (t, g) => {
     if (!timeline.word(t, g)) return null;

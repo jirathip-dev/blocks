@@ -341,7 +341,6 @@ swift/Sources/BlocksUI/Kind/Table.swift verticalSpacing: 10
 swift/Sources/BlocksUI/Kind/Table.swift width: 48
 swift/Sources/BlocksUI/Kind/Table.swift width: 48
 swift/Sources/BlocksUI/Kind/Timeline.swift .padding(.horizontal, 12
-swift/Sources/BlocksUI/Kind/Timeline.swift .padding(.horizontal, 12
 swift/Sources/BlocksUI/Kind/Timeline.swift .padding(.leading, 11
 swift/Sources/BlocksUI/Kind/Timeline.swift .padding(.leading, 8
 swift/Sources/BlocksUI/Kind/Timeline.swift .padding(.trailing, 8
@@ -349,9 +348,7 @@ swift/Sources/BlocksUI/Kind/Timeline.swift .padding(16
 swift/Sources/BlocksUI/Kind/Timeline.swift .ui(12
 swift/Sources/BlocksUI/Kind/Timeline.swift .ui(12
 swift/Sources/BlocksUI/Kind/Timeline.swift .ui(12
-swift/Sources/BlocksUI/Kind/Timeline.swift .ui(12
 swift/Sources/BlocksUI/Kind/Timeline.swift .ui(13
-swift/Sources/BlocksUI/Kind/Timeline.swift .ui(15
 swift/Sources/BlocksUI/Kind/Timeline.swift .ui(15
 swift/Sources/BlocksUI/Kind/Timeline.swift .ui(15
 swift/Sources/BlocksUI/Kind/Timeline.swift height: 12
@@ -360,7 +357,6 @@ swift/Sources/BlocksUI/Kind/Timeline.swift height: 24
 swift/Sources/BlocksUI/Kind/Timeline.swift height: 28
 swift/Sources/BlocksUI/Kind/Timeline.swift height: 28
 swift/Sources/BlocksUI/Kind/Timeline.swift height: 32
-swift/Sources/BlocksUI/Kind/Timeline.swift spacing: 2
 swift/Sources/BlocksUI/Kind/Timeline.swift spacing: 4
 swift/Sources/BlocksUI/Kind/Timeline.swift width: 2
 swift/Sources/BlocksUI/Kind/Timeline.swift width: 22

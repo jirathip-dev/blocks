@@ -52,7 +52,7 @@ private func height(_ subs: Int) -> CGFloat { max(44, 12 + CGFloat(subs) * 32) }
 
 private struct Band: Identifiable {
     let id: String
-    let rows: [(TimeRow, (of: [String: Int], n: Int))]
+    let rows: [FlatTrack]
     let detail: [Block]
 }
 
@@ -60,21 +60,63 @@ internal struct TimelineBlock: View {
     @Environment(\.look) private var look
     @Environment(\.act) private var act
     @Environment(\.behaved) private var behaved
+    @Environment(\.setState) private var setState
     @Environment(\.fixedNow) private var fixedNow
     @State private var width: CGFloat = 390
     @State private var zoom: CGFloat?
     @State private var held: [String: DaySpan] = [:]
     @State private var scroll = ScrollPosition(x: 0)
+    @State private var localOne: String?
+    @State private var hasLocalOne = false
+    @State private var opened: Set<String>?
+    @State private var hovered: String?
     internal let block: Timeline
 
     private var hasAside: Bool { block.aside != nil }
-    private func lab(_ wide: Bool) -> CGFloat { wide ? 200 : 128 }
+    private var hasActions: Bool { anyTrackActions(block.tracks) }
+    private var foldOne: Bool { block.fold == .one }
+    private func lab(_ wide: Bool) -> CGFloat { hasActions ? (wide ? 264 : 160) : (wide ? 200 : 128) }
     private func asideWidth(_ wide: Bool) -> CGFloat { hasAside && wide ? Scale.strip + Token.s4 : 0 }
     private func leadWidth(_ wide: Bool) -> CGFloat { lab(wide) + (hasAside && wide ? asideWidth(wide) + 1 : 0) }
 
+    private func isOpen(_ id: String, depth: Int) -> Bool {
+        if foldOne && depth == 0 {
+            if let key = block.id, !key.isEmpty, let lit = behaved.state[key] {
+                if case .string(let s) = lit { return s == id }
+                return false
+            }
+            return (hasLocalOne ? localOne : openParentTrack(block.tracks)) == id
+        }
+        return (opened ?? initialOpenTracks(block.tracks)).contains(id)
+    }
+
+    private func toggle(_ id: String, _ want: Bool?, depth: Int) {
+        let next = want ?? !isOpen(id, depth: depth)
+        if foldOne && depth == 0 {
+            hasLocalOne = true
+            localOne = next ? id : nil
+            if let key = block.id, !key.isEmpty {
+                setState([key: next ? .string(id) : .null])
+            }
+        } else {
+            var current = opened ?? initialOpenTracks(block.tracks)
+            if next { current.insert(id) } else { current.remove(id) }
+            opened = current
+        }
+    }
+
+    private func flatten(_ rows: [TimeRow], depth: Int, _ out: inout [FlatTrack]) {
+        for r in rows {
+            let kids = r.children ?? []
+            let open = !kids.isEmpty && isOpen(r.id, depth: depth)
+            out.append(FlatTrack(row: r, depth: depth, hasChildren: !kids.isEmpty, open: open, lanes: lanes(r.bars)))
+            if open { flatten(kids, depth: depth + 1, &out) }
+        }
+    }
+
     internal var body: some View {
         Group {
-            if hasAside {
+            if hasAside || hasActions {
                 ViewThatFits(in: .horizontal) {
                     card(wide: true).frame(minWidth: Scale.wide, idealWidth: Scale.wide, maxWidth: .infinity)
                     card(wide: false)
@@ -121,29 +163,35 @@ internal struct TimelineBlock: View {
     }
 
     private func bands() -> [Band] {
+        var flat: [FlatTrack] = []
+        flatten(block.tracks, depth: 0, &flat)
         var out: [Band] = []
-        var cur: [(TimeRow, (of: [String: Int], n: Int))] = []
-        for r in block.tracks {
-            cur.append((r, lanes(r.bars)))
-            let detail = hasAside && r.fold?.open == true ? (r.detail ?? []) : []
+        var cur: [FlatTrack] = []
+        for item in flat {
+            cur.append(item)
+            let detail = hasAside && item.row.fold?.open == true ? (item.row.detail ?? []) : []
             if !detail.isEmpty {
-                out.append(Band(id: cur[0].0.id, rows: cur, detail: detail))
+                out.append(Band(id: cur[0].row.id, rows: cur, detail: detail))
                 cur = []
             }
         }
-        if !cur.isEmpty { out.append(Band(id: cur[0].0.id, rows: cur, detail: [])) }
+        if !cur.isEmpty { out.append(Band(id: cur[0].row.id, rows: cur, detail: [])) }
         return out
     }
 
-    private func rowHeight(_ r: TimeRow, _ subs: Int, wide: Bool) -> CGFloat {
-        let base = height(subs)
-        return hasAside && !wide && r.aside != nil ? max(base, Scale.strip + Token.s2) : base
+    private func setHover(_ id: String, _ on: Bool) {
+        hovered = on ? id : (hovered == id ? nil : hovered)
+    }
+
+    private func rowHeight(_ item: FlatTrack, wide: Bool) -> CGFloat {
+        let base = max(height(item.lanes.n), trackMetaHeight(item.row, wide: wide, depth: item.depth))
+        return hasAside && !wide && item.row.aside != nil ? max(base, Scale.strip + Token.s2) : base
     }
 
     private func headHeight(_ ax: Axis) -> CGFloat { ax.level == 3 ? 24 : 56 }
 
     private func bandHeight(_ band: Band, index: Int, ax: Axis, wide: Bool) -> CGFloat {
-        (index == 0 ? headHeight(ax) : 0) + band.rows.reduce(0) { $0 + rowHeight($1.0, $1.1.n, wide: wide) }
+        (index == 0 ? headHeight(ax) : 0) + band.rows.reduce(0) { $0 + rowHeight($1, wide: wide) }
     }
 
     private func grid(_ ax: Axis, wide: Bool) -> some View {
@@ -155,14 +203,18 @@ internal struct TimelineBlock: View {
                 HStack(alignment: .top, spacing: 0) {
                     VStack(alignment: .leading, spacing: 0) {
                         if index == 0 { leadHead(ax, wide: wide) }
-                        ForEach(band.rows, id: \.0.id) { r, l in rowLead(r, height: rowHeight(r, l.n, wide: wide), wide: wide) }
+                        ForEach(band.rows, id: \.row.id) { item in
+                            rowLead(item, height: rowHeight(item, wide: wide), wide: wide)
+                        }
                     }
                     .frame(width: leadWidth(wide))
                     Rectangle().fill(look.palette.line).frame(width: 1, height: h)
                     ScrollView(.horizontal) {
                         VStack(alignment: .leading, spacing: 0) {
                             if index == 0 { axis(ax, off) }
-                            ForEach(band.rows, id: \.0.id) { r, l in lane(r, l, ax, off, h: rowHeight(r, l.n, wide: wide)) }
+                            ForEach(band.rows, id: \.row.id) { item in
+                                lane(item.row, item.lanes, ax, off, h: rowHeight(item, wide: wide))
+                            }
                         }
                         .frame(width: CGFloat(ax.n) * ax.day)
                     }
@@ -196,27 +248,36 @@ internal struct TimelineBlock: View {
         }
     }
 
-    @ViewBuilder
-    private func rowLead(_ r: TimeRow, height h: CGFloat, wide: Bool) -> some View {
-        if hasAside && wide {
-            HStack(spacing: 0) {
-                title(r).frame(width: lab(wide), height: h)
-                Rectangle().fill(look.palette.line).frame(width: 1, height: h)
-                asideCell(r, wide: true).frame(width: asideWidth(wide), height: h)
-            }
-            .overlay(alignment: .bottom) { Rectangle().fill(look.palette.line).frame(height: 1) }
-        } else if hasAside {
-            VStack(alignment: .leading, spacing: 0) {
-                title(r)
-                if r.aside != nil {
-                    asideCell(r, wide: false).padding(.horizontal, Token.s2)
-                }
-            }
-            .frame(width: lab(wide), height: h, alignment: .leading)
-            .overlay(alignment: .bottom) { Rectangle().fill(look.palette.line).frame(height: 1) }
-        } else {
-            title(r).frame(height: h)
+    private func rowLead(_ item: FlatTrack, height h: CGFloat, wide: Bool) -> some View {
+        let r = item.row
+        let label = TimelineTrackTitle(item: item, wide: wide, hovered: hovered == r.id) {
+            toggle($0, $1, depth: item.depth)
         }
+        let view = Group {
+            if hasAside && wide {
+                HStack(spacing: 0) {
+                    label.frame(width: lab(wide), height: h)
+                    Rectangle().fill(look.palette.line).frame(width: 1, height: h)
+                    asideCell(r, wide: true).frame(width: asideWidth(wide), height: h)
+                }
+            } else if hasAside {
+                VStack(alignment: .leading, spacing: 0) {
+                    label
+                    if r.aside != nil {
+                        asideCell(r, wide: false).padding(.horizontal, Token.s2)
+                    }
+                }
+                .frame(width: lab(wide), height: h, alignment: .leading)
+            } else {
+                label.frame(height: h)
+            }
+        }
+        .overlay(alignment: .bottom) { Rectangle().fill(look.palette.line).frame(height: 1) }
+        #if !os(iOS)
+            return view.onHover { setHover(r.id, $0) }
+        #else
+            return view
+        #endif
     }
 
     @ViewBuilder
@@ -246,14 +307,6 @@ internal struct TimelineBlock: View {
         } else {
             Color.clear
         }
-    }
-
-    private func title(_ r: TimeRow) -> some View {
-        VStack(alignment: .leading, spacing: 2) {
-            Text(r.title).ui(15, .regular, look).foregroundStyle(look.palette.foreground).lineLimit(1)
-            if let s = r.subtitle { Text(s).ui(12, .regular, look).foregroundStyle(look.palette.mute).lineLimit(1) }
-        }
-        .padding(.horizontal, 12).frame(maxWidth: .infinity, alignment: .leading)
     }
 
     private func axis(_ ax: Axis, _ off: Set<Int>) -> some View {
@@ -295,19 +348,24 @@ internal struct TimelineBlock: View {
     }
 
     private func lane(_ r: TimeRow, _ l: (of: [String: Int], n: Int), _ ax: Axis, _ off: Set<Int>, h: CGFloat) -> some View {
-        ZStack(alignment: .topLeading) {
+        let content = ZStack(alignment: .topLeading) {
             ForEach(Array(off.filter { $0 >= ax.f && $0 <= ax.t }).sorted(), id: \.self) { d in
                 Rectangle().fill(look.palette.background).frame(width: ax.day)
                     .offset(x: CGFloat(d - ax.f) * ax.day).accessibilityHidden(true)
             }
             drawing(r, ax)
-            ForEach(r.bars.filter { visible($0, ax) }, id: \.id) { x in bar(x, CGFloat(l.of[x.id] ?? 0), ax) }
+            ForEach(r.bars.filter { visible($0, ax) }, id: \.id) { x in bar(r, x, CGFloat(l.of[x.id] ?? 0), ax) }
         }
         .frame(width: CGFloat(ax.n) * ax.day, height: h, alignment: .topLeading)
         .clipped()
         .overlay(alignment: .bottom) { Rectangle().fill(look.palette.line).frame(height: 1) }
         .accessibilityElement(children: .contain)
         .accessibilityLabel(r.title)
+        #if !os(iOS)
+            return content.onHover { setHover(r.id, $0) }
+        #else
+            return content
+        #endif
     }
 
     private func visible(_ x: TimeBar, _ ax: Axis) -> Bool {
@@ -319,10 +377,10 @@ internal struct TimelineBlock: View {
     private func drawing(_ r: TimeRow, _ ax: Axis) -> some View {
         let key = "row:\(r.id)"
         let target = Color.clear.contentShape(Rectangle())
-        if block.draw != nil {
+        if let draw = r.draw ?? block.draw {
             ZStack(alignment: .topLeading) {
                 target.modifier(
-                    Grabbed(block: block, grab: .row(r.id), gesture: block.draw, label: "\(r.title), Add a bar", day: ax.day) {
+                    Grabbed(block: block, grab: .row(r.id), gesture: draw, label: "\(r.title), Add a bar", day: ax.day) {
                         held[key] = $0
                     })
                 if let s = held[key], let a = dayNumber(s.start), let b = dayNumber(s.end) {
@@ -378,7 +436,7 @@ internal struct TimelineBlock: View {
         }
     }
 
-    private func bar(_ x: TimeBar, _ y: CGFloat, _ ax: Axis) -> some View {
+    private func bar(_ r: TimeRow, _ x: TimeBar, _ y: CGFloat, _ ax: Axis) -> some View {
         let (s, e) = (dayNumber(held[x.id]?.start ?? x.start) ?? ax.f, dayNumber(held[x.id]?.end ?? x.end) ?? ax.f)
         let (a, b) = (max(s, ax.f), min(e, ax.t))
         let name =
@@ -386,7 +444,9 @@ internal struct TimelineBlock: View {
         let fixed = x.fixed == true
         let cats = seriesColors(x)
         let accent = cats.count == 1 ? cats[0] : look.palette.lead
-        let grips = !fixed && block.stretch != nil && ax.level == 1
+        let move = r.move ?? block.move
+        let stretch = r.stretch ?? block.stretch
+        let grips = !fixed && stretch != nil && ax.level == 1
         return ZStack(alignment: .leading) {
             barFill(x, cats)
             if let p = x.progress {
@@ -399,18 +459,18 @@ internal struct TimelineBlock: View {
         }
         .overlay(Rectangle().strokeBorder(fixed ? look.palette.edge : accent, lineWidth: 1))
         .frame(width: max(ax.day, CGFloat(b - a + 1) * ax.day), height: 28)
-        .modifier(Grabbed(block: block, grab: .bar(x.id, .body), gesture: block.move, label: name, day: ax.day) { held[x.id] = $0 })
-        .overlay(alignment: .leading) { if grips && s >= ax.f { grip(x, .start, ax) } }
-        .overlay(alignment: .trailing) { if grips && e <= ax.t { grip(x, .end, ax) } }
+        .modifier(Grabbed(block: block, grab: .bar(x.id, .body), gesture: move, label: name, day: ax.day) { held[x.id] = $0 })
+        .overlay(alignment: .leading) { if grips && s >= ax.f { grip(x, .start, stretch, ax) } }
+        .overlay(alignment: .trailing) { if grips && e <= ax.t { grip(x, .end, stretch, ax) } }
         .offset(x: CGFloat(a - ax.f) * ax.day, y: 8 + y * 32)
     }
 
-    private func grip(_ x: TimeBar, _ part: BarGrab.Part, _ ax: Axis) -> some View {
+    private func grip(_ x: TimeBar, _ part: BarGrab.Part, _ stretch: Blocks.Gesture?, _ ax: Axis) -> some View {
         Rectangle().fill(look.palette.mute).frame(width: 2, height: 12).frame(width: 22, height: 44)
             .contentShape(Rectangle())
             .modifier(
                 Grabbed(
-                    block: block, grab: .bar(x.id, part), gesture: block.stretch,
+                    block: block, grab: .bar(x.id, part), gesture: stretch,
                     label: "\(part == .start ? "Start" : "End") of \(x.label ?? "bar")", day: ax.day
                 ) { held[x.id] = $0 })
     }

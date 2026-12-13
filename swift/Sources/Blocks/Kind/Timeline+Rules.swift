@@ -75,12 +75,25 @@ private func covers(_ b: TimeBar, _ a: Int, _ z: Int) -> Bool {
 extension Timeline: Rules {
     private var range: (Int, Int)? { dayNumber(from).flatMap { f in dayNumber(to).map { (f, $0) } } }
 
-    private func track(_ id: String) -> TimeRow? { tracks.first { $0.id == id } }
-
-    private func bar(_ id: String) -> (TimeRow, TimeBar)? {
-        for r in tracks { if let b = r.bars.first(where: { $0.id == id }) { return (r, b) } }
+    private static func findTrack(_ rows: [TimeRow], _ id: String) -> TimeRow? {
+        for r in rows {
+            if r.id == id { return r }
+            if let found = findTrack(r.children ?? [], id) { return found }
+        }
         return nil
     }
+
+    private static func findBar(_ rows: [TimeRow], _ id: String) -> (TimeRow, TimeBar)? {
+        for r in rows {
+            if let b = r.bars.first(where: { $0.id == id }) { return (r, b) }
+            if let found = findBar(r.children ?? [], id) { return found }
+        }
+        return nil
+    }
+
+    private func track(_ id: String) -> TimeRow? { Self.findTrack(tracks, id) }
+
+    private func bar(_ id: String) -> (TimeRow, TimeBar)? { Self.findBar(tracks, id) }
 
     /// The first day of `r` no bar covers; nil when every day is taken.
     public func firstFree(_ r: TimeRow) -> Int? {
@@ -116,10 +129,11 @@ extension Timeline: Rules {
     public func word(_ grab: BarGrab) -> Word? {
         switch grab {
         case .row(let row):
-            return draw != nil && track(row).flatMap(firstFree) != nil ? .draw : nil
+            guard let r = track(row), (r.draw ?? draw) != nil, firstFree(r) != nil else { return nil }
+            return .draw
         case .bar(let id, let part):
-            guard let (_, x) = bar(id), x.fixed != true, dayNumber(x.start) != nil, dayNumber(x.end) != nil else { return nil }
-            return part == .body ? (move != nil ? .move : nil) : (stretch != nil ? .stretch : nil)
+            guard let (r, x) = bar(id), x.fixed != true, dayNumber(x.start) != nil, dayNumber(x.end) != nil else { return nil }
+            return part == .body ? ((r.move ?? move) != nil ? .move : nil) : ((r.stretch ?? stretch) != nil ? .stretch : nil)
         }
     }
 

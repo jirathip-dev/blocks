@@ -10,6 +10,9 @@ export type Days = {
     days: number;
     from?: string | null;
 };
+export declare const MONTH_NAMES: string[];
+export declare const ZOOM_STEPS: number[];
+export declare const WEEKDAYS = "SMTWTFS";
 export declare function day(s: string): number | null;
 export declare const iso: (n: number) => string;
 export declare const parts: (n: number) => {
@@ -19,6 +22,10 @@ export declare const parts: (n: number) => {
     weekday: number;
 };
 export declare function words(start: string, end: string): string;
+export declare const openParent: (tracks: TimeRow[]) => string | null;
+export declare const collectOpen: (tracks: TimeRow[], out?: Set<string>) => Set<string>;
+export declare const anyActions: (tracks: TimeRow[]) => boolean;
+export declare const hasGestures: (t: Timeline) => boolean;
 export declare function firstFree(t: Timeline, r: TimeRow): number | null;
 export declare const timeline: Rules<Timeline, BarGrab, Days, DaySpan>;
 export declare function lanes(bars: TimeBar[]): {

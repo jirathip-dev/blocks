@@ -1,9 +1,11 @@
 use serde::{Deserialize, Serialize};
 
 use crate::gesture::{Dir, Nudge, Rules, Word};
-use crate::kind::{Act, Block, Form, Gesture, Label, List, Row, SectionFold, Submit, Tap, TextField, Tone};
+use crate::kind::{Act, Block, Fit, Form, Gesture, Label, List, Row, SectionFold, Submit, Tap, TextField, Tone};
 
 listed! { 33: Timeline(Timeline) = "timeline" }
+
+words!(TimelineFold { One, Many });
 
 wire! {
     /// The labelled aside column drawn after the track titles; each row's `aside` badge sits in it.
@@ -13,7 +15,7 @@ wire! {
 }
 
 kind! {
-    /// Rows of bars on a day axis from `from` to `to` (ISO days); `move`, `stretch` and `draw` each send a `DaySpan`. With `aside`, a labelled badge column sits after the track titles and tapping a row's badge opens its `detail` blocks in place.
+    /// Rows of bars on a day axis from `from` to `to` (ISO days); `move`, `stretch` and `draw` each send a `DaySpan`. With `aside`, a labelled badge column sits after the track titles and tapping a row's badge opens its `detail` blocks in place; with `fold: "one"`, opening a parent track closes any other open parent and reports its id in state.
     pub struct Timeline {
         id: Option<String>,
         title: Option<String>,
@@ -21,6 +23,7 @@ kind! {
         to: String,
         off: Option<Vec<String>>,
         aside: Option<TimeAside>,
+        fold: Option<TimelineFold>,
         tracks: Vec<TimeRow>,
         empty: Option<String>,
         #[serde(rename = "move")]
@@ -31,14 +34,21 @@ kind! {
 }
 
 wire! {
-    /// One row of a timeline: its title, optional `aside` badge, optional folded `detail` blocks kept open with `fold`, and the bars on it.
+    /// One row of a timeline: its title, optional `flags`, `actions` (at most six buttons plus an optional menu), `aside` badge, folded `detail` blocks or child tracks kept open with `fold`, per-track gestures, and bars.
     pub struct TimeRow {
         id: String,
         title: String,
         subtitle: Option<String>,
+        flags: Option<Vec<Label>>,
         aside: Option<Label>,
         detail: Option<Vec<Block>>,
+        children: Option<Vec<TimeRow>>,
         fold: Option<SectionFold>,
+        actions: Option<Vec<Act>>,
+        #[serde(rename = "move")]
+        moves: Option<Gesture>,
+        stretch: Option<Gesture>,
+        draw: Option<Gesture>,
         bars: Vec<TimeBar>,
         tap: Option<Tap>,
     }
@@ -296,19 +306,64 @@ const STEPS: [(&str, &str, Dir, bool); 8] = [
     ("end", "End one day later", Dir::Right, false),
 ];
 
+fn find_track<'a>(tracks: &'a [TimeRow], id: &str) -> Option<&'a TimeRow> {
+    for r in tracks {
+        if r.id == id {
+            return Some(r);
+        }
+        if let Some(found) = r.children.as_deref().and_then(|c| find_track(c, id)) {
+            return Some(found);
+        }
+    }
+    None
+}
+
+fn find_bar<'a>(tracks: &'a [TimeRow], id: &str) -> Option<(&'a TimeRow, &'a TimeBar)> {
+    for r in tracks {
+        if let Some(b) = r.bars.iter().find(|b| b.id == id) {
+            return Some((r, b));
+        }
+        if let Some(found) = r.children.as_deref().and_then(|c| find_bar(c, id)) {
+            return Some(found);
+        }
+    }
+    None
+}
+
+fn unfit_tracks(tracks: &[TimeRow]) -> Option<String> {
+    for r in tracks {
+        if let Some(acts) = &r.actions {
+            let menus = acts.iter().filter(|a| a.menu.as_deref().is_some_and(|m| !m.is_empty())).count();
+            let buttons = acts.len() - menus;
+            if buttons > 6 {
+                return Some("a timeline track takes at most six action buttons".into());
+            }
+            if menus > 1 {
+                return Some("a timeline track takes at most one action menu".into());
+            }
+        }
+        if let Some(why) = r.children.as_deref().and_then(unfit_tracks) {
+            return Some(why);
+        }
+    }
+    None
+}
+
+impl Fit for Timeline {
+    const UNFIT: Option<fn(&Self) -> Option<String>> = Some(|t| unfit_tracks(&t.tracks));
+}
+
 impl Timeline {
     fn range(&self) -> Option<(i64, i64)> {
         Some((day(&self.from)?, day(&self.to)?))
     }
 
     fn track(&self, id: &str) -> Option<&TimeRow> {
-        self.tracks.iter().find(|r| r.id == id)
+        find_track(&self.tracks, id)
     }
 
     fn bar(&self, id: &str) -> Option<(&TimeRow, &TimeBar)> {
-        self.tracks
-            .iter()
-            .find_map(|r| r.bars.iter().find(|b| b.id == id).map(|b| (r, b)))
+        find_bar(&self.tracks, id)
     }
 
     fn first_free(&self, r: &TimeRow) -> Option<i64> {
@@ -371,16 +426,17 @@ impl Rules for Timeline {
     fn word(&self, grab: &BarGrab) -> Option<Word> {
         match grab {
             BarGrab::Bar { bar, part } => {
-                let (_, x) = self.bar(bar).filter(|(_, x)| x.fixed != Some(true))?;
+                let (r, x) = self.bar(bar).filter(|(_, x)| x.fixed != Some(true))?;
                 day(&x.start).zip(day(&x.end))?;
                 match part {
-                    BarPart::Body => self.moves.as_ref().map(|_| Word::Move),
-                    BarPart::Start | BarPart::End => self.stretch.as_ref().map(|_| Word::Stretch),
+                    BarPart::Body => r.moves.as_ref().or(self.moves.as_ref()).map(|_| Word::Move),
+                    BarPart::Start | BarPart::End => r.stretch.as_ref().or(self.stretch.as_ref()).map(|_| Word::Stretch),
                 }
             }
             BarGrab::Row { row } => {
-                let free = self.track(row).and_then(|r| self.first_free(r));
-                (self.draw.is_some() && free.is_some()).then_some(Word::Draw)
+                let r = self.track(row)?;
+                let draw = r.draw.as_ref().or(self.draw.as_ref());
+                (draw.is_some() && self.first_free(r).is_some()).then_some(Word::Draw)
             }
         }
     }
@@ -847,7 +903,12 @@ pub(super) fn crew_timeline(id: &str, prefix: &str) -> Block {
 }
 
 pub(super) fn sample() -> Vec<Block> {
-    vec![timeline(), series_timeline(), crew_timeline("aside", "aside")]
+    vec![
+        timeline(),
+        series_timeline(),
+        crew_timeline("aside", "aside"),
+        crate::kind::sample::fold_timeline(),
+    ]
 }
 
 #[cfg(test)]

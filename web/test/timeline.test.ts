@@ -298,7 +298,7 @@ test("timeline-aside and modal-crew-docs pass shot checks and probes at 390 and 
   }
 });
 
-test("timeline-aside and modal-crew-docs write identical markup across SSR, HTML, and React", async () => {
+test("timeline-aside, modal-crew-docs, and timeline-fold write identical markup across SSR, HTML, and React", async () => {
   const page = await browser.newPage({ viewport: { width: 1200, height: 800 } });
   await page.route("**/*", (r) => {
     const p = r.request().url().slice(BASE.length);
@@ -308,7 +308,7 @@ test("timeline-aside and modal-crew-docs write identical markup across SSR, HTML
   });
   await page.goto(BASE);
   await page.addScriptTag({ content: reactJs() });
-  for (const name of ["timeline-aside", "modal-crew-docs"]) {
+  for (const name of ["timeline-aside", "modal-crew-docs", "timeline-fold"]) {
     const b = fixture(`blocks/${name}.json`);
     const ssr = readFileSync(fileURLToPath(at(`../../fixtures/html/${name}.html`)), "utf8");
     const [htmlSig, reactSig, ssrSig, siteSig] = await page.evaluate(

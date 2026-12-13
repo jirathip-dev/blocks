@@ -13293,8 +13293,17 @@
       "type": "object"
     },
     "TimeRow": {
-      "description": "One row of a timeline: its title, optional `aside` badge, optional folded `detail` blocks kept open with `fold`, and the bars on it.",
+      "description": "One row of a timeline: its title, optional `flags`, `actions` (at most six buttons plus an optional menu), `aside` badge, folded `detail` blocks or child tracks kept open with `fold`, per-track gestures, and bars.",
       "properties": {
+        "actions": {
+          "items": {
+            "$ref": "#/$defs/Act"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
         "aside": {
           "anyOf": [
             {
@@ -13311,9 +13320,37 @@
           },
           "type": "array"
         },
+        "children": {
+          "items": {
+            "$ref": "#/$defs/TimeRow"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
         "detail": {
           "items": {
             "$ref": "#/$defs/Block"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "draw": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Gesture"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "flags": {
+          "items": {
+            "$ref": "#/$defs/Label"
           },
           "type": [
             "array",
@@ -13332,6 +13369,26 @@
         },
         "id": {
           "type": "string"
+        },
+        "move": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Gesture"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "stretch": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Gesture"
+            },
+            {
+              "type": "null"
+            }
+          ]
         },
         "subtitle": {
           "type": [
@@ -13362,7 +13419,7 @@
     },
     "Timeline": {
       "additionalProperties": true,
-      "description": "Rows of bars on a day axis from `from` to `to` (ISO days); `move`, `stretch` and `draw` each send a `DaySpan`. With `aside`, a labelled badge column sits after the track titles and tapping a row's badge opens its `detail` blocks in place.",
+      "description": "Rows of bars on a day axis from `from` to `to` (ISO days); `move`, `stretch` and `draw` each send a `DaySpan`. With `aside`, a labelled badge column sits after the track titles and tapping a row's badge opens its `detail` blocks in place; with `fold: \"one\"`, opening a parent track closes any other open parent and reports its id in state.",
       "properties": {
         "aside": {
           "anyOf": [
@@ -13388,6 +13445,16 @@
           "type": [
             "string",
             "null"
+          ]
+        },
+        "fold": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TimelineFold"
+            },
+            {
+              "type": "null"
+            }
           ]
         },
         "from": {
@@ -13460,6 +13527,20 @@
         "tracks"
       ],
       "type": "object"
+    },
+    "TimelineFold": {
+      "anyOf": [
+        {
+          "enum": [
+            "one",
+            "many"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "string"
+        }
+      ]
     },
     "Timings": {
       "description": "How long the first paint and each step took; the frame fields only where a harness draws real frames.",

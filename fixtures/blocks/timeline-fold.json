@@ -1,0 +1,332 @@
+{
+  "type": "timeline",
+  "id": "fold",
+  "title": "Jobs",
+  "from": "2026-12-01",
+  "to": "2026-12-14",
+  "off": [
+    "2026-12-05",
+    "2026-12-06",
+    "2026-12-12",
+    "2026-12-13"
+  ],
+  "fold": "one",
+  "tracks": [
+    {
+      "id": "j1",
+      "title": "Tower A",
+      "subtitle": "Crew 1",
+      "flags": [
+        {
+          "text": "On track",
+          "tone": "ok",
+          "glyph": "✓"
+        },
+        {
+          "text": "3 crew",
+          "tone": "mute"
+        }
+      ],
+      "children": [
+        {
+          "id": "j1-act",
+          "title": "Activities",
+          "subtitle": "2 tasks",
+          "move": {
+            "action": "move-activity",
+            "name": "bar"
+          },
+          "stretch": {
+            "action": "stretch-activity",
+            "name": "bar"
+          },
+          "bars": [
+            {
+              "id": "f11",
+              "start": "2026-12-01",
+              "end": "2026-12-06",
+              "label": "Formwork",
+              "tone": "ok"
+            },
+            {
+              "id": "f12",
+              "start": "2026-12-09",
+              "end": "2026-12-14",
+              "label": "Pour"
+            }
+          ]
+        },
+        {
+          "id": "j1-crew",
+          "title": "Crew",
+          "subtitle": "3 assigned",
+          "draw": {
+            "action": "draw-crew",
+            "name": "bar"
+          },
+          "bars": [
+            {
+              "id": "f13",
+              "start": "2026-12-01",
+              "end": "2026-12-09",
+              "label": "Lead fitter",
+              "tone": "info"
+            }
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "label": "Assign",
+          "icon": "user",
+          "action": "assign",
+          "values": {
+            "row": "j1"
+          }
+        },
+        {
+          "label": "Gear",
+          "icon": "gear",
+          "action": "gear",
+          "values": {
+            "row": "j1"
+          }
+        },
+        {
+          "label": "Notes",
+          "icon": "chat",
+          "action": "notes",
+          "values": {
+            "row": "j1"
+          }
+        },
+        {
+          "label": "More",
+          "menu": [
+            {
+              "label": "Move whole job",
+              "action": "move-job",
+              "values": {
+                "row": "j1"
+              }
+            },
+            {
+              "label": "Cancel job",
+              "action": "cancel-job",
+              "values": {
+                "row": "j1"
+              },
+              "tone": "bad"
+            }
+          ]
+        }
+      ],
+      "bars": [
+        {
+          "id": "f10",
+          "start": "2026-12-01",
+          "end": "2026-12-09",
+          "label": "Tower A",
+          "tone": "ok"
+        }
+      ]
+    },
+    {
+      "id": "j2",
+      "title": "Marlow Flats",
+      "subtitle": "Crew 3 · behind",
+      "flags": [
+        {
+          "text": "Behind",
+          "tone": "warn",
+          "glyph": "!"
+        },
+        {
+          "text": "No permit",
+          "tone": "bad",
+          "glyph": "✕"
+        }
+      ],
+      "children": [
+        {
+          "id": "j2-act",
+          "title": "Activities",
+          "subtitle": "2 tasks",
+          "move": {
+            "action": "move-activity",
+            "name": "bar"
+          },
+          "stretch": {
+            "action": "stretch-activity",
+            "name": "bar"
+          },
+          "bars": [
+            {
+              "id": "f21",
+              "start": "2026-12-01",
+              "end": "2026-12-07",
+              "label": "Brickwork",
+              "tone": "warn"
+            },
+            {
+              "id": "f22",
+              "start": "2026-12-09",
+              "end": "2026-12-14",
+              "label": "Inspect"
+            }
+          ]
+        },
+        {
+          "id": "j2-crew",
+          "title": "Crew",
+          "subtitle": "4 assigned",
+          "move": {
+            "action": "move-crew",
+            "name": "bar"
+          },
+          "draw": {
+            "action": "draw-crew",
+            "name": "bar"
+          },
+          "bars": [
+            {
+              "id": "f23",
+              "start": "2026-12-03",
+              "end": "2026-12-11",
+              "label": "Masons",
+              "tone": "info"
+            }
+          ]
+        },
+        {
+          "id": "j2-del",
+          "title": "Deliveries",
+          "subtitle": "2 drops",
+          "move": {
+            "action": "move-delivery",
+            "name": "bar"
+          },
+          "bars": [
+            {
+              "id": "f24",
+              "start": "2026-12-01",
+              "end": "2026-12-04",
+              "label": "Blocks",
+              "tone": "accent"
+            },
+            {
+              "id": "f25",
+              "start": "2026-12-08",
+              "end": "2026-12-11",
+              "label": "Mortar",
+              "tone": "accent"
+            }
+          ]
+        }
+      ],
+      "fold": {
+        "open": true
+      },
+      "actions": [
+        {
+          "label": "Assign",
+          "icon": "user",
+          "action": "assign",
+          "values": {
+            "row": "j2"
+          }
+        },
+        {
+          "label": "Products",
+          "icon": "grid",
+          "action": "products",
+          "values": {
+            "row": "j2"
+          }
+        },
+        {
+          "label": "Gear",
+          "icon": "gear",
+          "action": "gear",
+          "values": {
+            "row": "j2"
+          }
+        },
+        {
+          "label": "Notes",
+          "icon": "chat",
+          "action": "notes",
+          "values": {
+            "row": "j2"
+          }
+        },
+        {
+          "label": "More",
+          "menu": [
+            {
+              "label": "Move whole job",
+              "action": "move-job",
+              "values": {
+                "row": "j2"
+              }
+            },
+            {
+              "label": "Cancel job",
+              "action": "cancel-job",
+              "values": {
+                "row": "j2"
+              },
+              "tone": "bad"
+            }
+          ]
+        }
+      ],
+      "bars": [
+        {
+          "id": "f20",
+          "start": "2026-12-02",
+          "end": "2026-12-14",
+          "label": "Marlow flats",
+          "tone": "warn"
+        }
+      ]
+    },
+    {
+      "id": "j3",
+      "title": "Quayside car park",
+      "subtitle": "Crew 4",
+      "flags": [
+        {
+          "text": "Scheduled",
+          "tone": "info"
+        }
+      ],
+      "actions": [
+        {
+          "label": "Assign",
+          "icon": "user",
+          "action": "assign",
+          "values": {
+            "row": "j3"
+          }
+        },
+        {
+          "label": "Notes",
+          "icon": "chat",
+          "action": "notes",
+          "values": {
+            "row": "j3"
+          }
+        }
+      ],
+      "bars": [
+        {
+          "id": "f30",
+          "start": "2026-12-08",
+          "end": "2026-12-14",
+          "label": "Resurface"
+        }
+      ]
+    }
+  ]
+}

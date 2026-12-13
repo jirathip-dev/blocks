@@ -80,9 +80,13 @@ struct Run {
 
     static func find(_ b: JSONValue, _ id: String) -> JSONValue? { first(b) { $0.id == id } }
 
+    private static func trackDetails(_ rows: [JSONValue]) -> [JSONValue] {
+        rows.flatMap { $0.list("detail") + trackDetails($0.list("children")) }
+    }
+
     static func first(_ b: JSONValue, _ hit: (JSONValue) -> Bool) -> JSONValue? {
         if hit(b) { return b }
-        let kids = b.list("blocks") + b.list("rows") + b.list("buttons") + b.list("cells") + b.list("rounds").flatMap { $0.list("blocks") } + b.list("tracks").flatMap { $0.list("detail") }
+        let kids = b.list("blocks") + b.list("rows") + b.list("buttons") + b.list("cells") + b.list("rounds").flatMap { $0.list("blocks") } + trackDetails(b.list("tracks"))
         for kid in kids { if let found = first(kid, hit) { return found } }
         return nil
     }

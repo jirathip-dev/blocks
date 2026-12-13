@@ -165,6 +165,7 @@ export async function shot({ screen, steps = [], name = "shot", size = "390x844"
       if (tap) await ((await live(tap)) ? tap.click() : report.dropped.push(`tap ${s.tap.id}`));
       if (type) await ((await live(type)) && (await type.isEditable().catch(() => false)) ? (await type.fill(s.type.text), s.type.enter && (await type.press("Enter"))) : report.dropped.push(`type ${s.type.id}`));
       if (s.scroll) frames.push(...(await page.evaluate((id) => window.h.scroll(id), s.scroll.id)));
+      if (s.hover) await (s.hover.track ? page.locator(`[data-block][data-id="${s.hover.id}"] [data-track="${s.hover.track}"]`).first() : on(s.hover.id)).hover();
       if (s.answer) await page.evaluate((ops) => (window.h.ops(ops), window.h.wait?.(true)), s.answer.ops ?? []);
       await (s.key || s.paste ? keys(page, s, report.dropped) : s.gesture || s.refuse || s.release ? gesture(page, s) : s.file ? pick(page, s.file, report.dropped) : s.sign ? sign(page, s.sign, report) : s.slide ? slide(page, s.slide, report.dropped) : s.clock ? page.clock.runFor(s.clock.ms) : null);
       if (s.shot) {
@@ -185,10 +186,7 @@ export async function shot({ screen, steps = [], name = "shot", size = "390x844"
     }
     [report.sent, report.files] = await page.evaluate(() => [window.h.sent, window.h.files]);
     report.dropped.push(...(await page.evaluate(() => window.h.dropped)));
-    if (frames.length) {
-      report.timings.longest_frame_ms = Math.max(...frames);
-      report.timings.frames_over_budget = frames.filter((f) => f > BUDGET_MS).length;
-    }
+    if (frames.length) Object.assign(report.timings, { longest_frame_ms: Math.max(...frames), frames_over_budget: frames.filter((f) => f > BUDGET_MS).length });
     const patch = await page.evaluate(() => window.h.patch);
     if (patch.length) Object.assign(report.timings, patched(patch));
     faults.unshift(...seen.map((s) => `${s.shot}: ${s.rule} ${s.at}: ${s.detail}`), ...leaks(report.sent));

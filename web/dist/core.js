@@ -270,7 +270,15 @@ function holds(e, s) {
   return x === void 0 || !sound(x) ? void 0 : ev(x, s) === true;
 }
 var list = (v) => Array.isArray(v) ? v.filter(rec) : [];
-var kids = (b) => [...list(b["blocks"]), ...list(b["rows"]), ...list(b["cells"]), ...b["type"] === "row" ? [] : list(b["buttons"]), ...[...list(b["rounds"]), ...list(b["items"])].flatMap((r) => list(r["blocks"])), ...list(b["tracks"]).flatMap((r) => list(r["detail"]))];
+var trackDetails = (ts) => ts.flatMap((r) => [...list(r["detail"]), ...trackDetails(list(r["children"]))]);
+var trackActs = (ts) => ts.flatMap((r) => [...list(r["actions"]), ...WORDS.map((w) => r[w]).filter(rec), ...trackActs(list(r["children"]))]);
+var openParentId = (ts) => {
+  for (const r of ts) {
+    if (list(r["children"]).length > 0 && rec(r["fold"]) && r["fold"]["open"] === true && typeof r["id"] === "string") return r["id"];
+  }
+  return null;
+};
+var kids = (b) => [...list(b["blocks"]), ...list(b["rows"]), ...list(b["cells"]), ...b["type"] === "row" ? [] : list(b["buttons"]), ...[...list(b["rounds"]), ...list(b["items"])].flatMap((r) => list(r["blocks"])), ...trackDetails(list(b["tracks"]))];
 var named = (b) => [...list(b["fields"]), ...list(b["groups"]).flatMap((g) => list(g["fields"]))].filter((f) => typeof f["name"] === "string");
 var actionOf = (a) => {
   const k = a["action"] ?? (rec(a["tap"]) ? a["tap"]["action"] : void 0);
@@ -278,7 +286,7 @@ var actionOf = (a) => {
 };
 var acts = (b) => {
   const foot = rec(b["footer"]) ? [...list(b["footer"]["actions"]), ...rec(b["footer"]["primary"]) ? [b["footer"]["primary"]] : []] : [];
-  const all = [...list(b["actions"]), ...list(b["swipe"]), ...list(b["menu"]), ...b["type"] === "row" ? list(b["buttons"]) : [], ...list(b["footer"]).flatMap((f) => list(f["menu"])), ...foot, ...[b["button"], ...WORDS.map((w) => b[w])].filter(rec)];
+  const all = [...list(b["actions"]), ...list(b["swipe"]), ...list(b["menu"]), ...b["type"] === "row" ? list(b["buttons"]) : [], ...list(b["footer"]).flatMap((f) => list(f["menu"])), ...foot, ...trackActs(list(b["tracks"])), ...[b["button"], ...WORDS.map((w) => b[w])].filter(rec)];
   return [...all, ...all.flatMap((a) => list(a["menu"]))];
 };
 var plain = (v) => v === null || typeof v === "boolean" || typeof v === "number" || typeof v === "string" ? v : null;
@@ -290,6 +298,7 @@ function start(screen2) {
     for (const f of named(b)) s[String(f["name"])] = lit(f, held2(f));
     if ((b["type"] === "chips" || b["type"] === "choice") && typeof b["name"] === "string") s[b["name"]] = plain(Array.isArray(b["selected"]) ? b["selected"][0] : b["selected"] ?? null);
     if (b["type"] === "stat" && rec(b["pick"]) && typeof b["pick"]["name"] === "string" && b["pick"]["name"] !== "") s[b["pick"]["name"]] = plain(b["pick"]["default"] ?? null);
+    if (b["type"] === "timeline" && b["fold"] === "one" && typeof b["id"] === "string" && b["id"] !== "") s[b["id"]] = openParentId(list(b["tracks"]));
     kids(b).forEach(seed);
   };
   if (rec(screen2)) {
@@ -494,12 +503,28 @@ function found(b) {
   const s = b["type"] === "screen" && isBlk(b["search"]) ? b["search"] : null;
   return s && typeof s["value"] === "string" && s["value"] ? blks(s["results"]) : null;
 }
+function timelineDetails(tracks, one, open) {
+  const out = [];
+  for (const r of tracks) {
+    const isOpen = isBlk(r["fold"]) && r["fold"]["open"] === true;
+    if (isOpen && Array.isArray(r["detail"])) out.push(...r["detail"]);
+    const cs = blks(r["children"]);
+    const showKids = one ? open !== null && r["id"] === open : isOpen;
+    if (cs.length > 0 && showKids) out.push(...timelineDetails(cs, false, null));
+  }
+  return out;
+}
 function under(b, drawn2) {
   if (drawn2 === "fallback") return Array.isArray(b["blocks"]) ? b["blocks"] : [];
   if (drawn2 === "hidden") return [];
   const fold = b["type"] === "section" && isBlk(b["fold"]) ? b["fold"] : null;
   if (b["type"] === "tool" || fold?.["open"] === false) return [];
-  if (b["type"] === "timeline") return isBlk(b["aside"]) ? blks(b["tracks"]).filter((r) => isBlk(r["fold"]) && r["fold"]["open"] === true).flatMap((r) => Array.isArray(r["detail"]) ? r["detail"] : []) : [];
+  if (b["type"] === "timeline") {
+    if (!isBlk(b["aside"])) return [];
+    const ts = blks(b["tracks"]);
+    const one = b["fold"] === "one";
+    return timelineDetails(ts, one, one ? openParentId(ts) : null);
+  }
   if (b["type"] === "card" && b["buttons_at"] === "header") return ["buttons", "blocks"].flatMap((k) => Array.isArray(b[k]) ? b[k] : []);
   const hits2 = found(b);
   if (hits2) return hits2;
@@ -12901,6 +12926,15 @@ var defs = {
   },
   "TimeRow": {
     "properties": {
+      "actions": {
+        "items": {
+          "$ref": "#/$defs/Act"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
       "aside": {
         "anyOf": [
           {
@@ -12917,9 +12951,37 @@ var defs = {
         },
         "type": "array"
       },
+      "children": {
+        "items": {
+          "$ref": "#/$defs/TimeRow"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
       "detail": {
         "items": {
           "$ref": "#/$defs/Block"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "draw": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Gesture"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "flags": {
+        "items": {
+          "$ref": "#/$defs/Label"
         },
         "type": [
           "array",
@@ -12938,6 +13000,26 @@ var defs = {
       },
       "id": {
         "type": "string"
+      },
+      "move": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Gesture"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "stretch": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Gesture"
+          },
+          {
+            "type": "null"
+          }
+        ]
       },
       "subtitle": {
         "type": [
@@ -12993,6 +13075,16 @@ var defs = {
         "type": [
           "string",
           "null"
+        ]
+      },
+      "fold": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/TimelineFold"
+          },
+          {
+            "type": "null"
+          }
         ]
       },
       "from": {
@@ -13065,6 +13157,20 @@ var defs = {
       "tracks"
     ],
     "type": "object"
+  },
+  "TimelineFold": {
+    "anyOf": [
+      {
+        "enum": [
+          "one",
+          "many"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
+      }
+    ]
   },
   "Toast": {
     "additionalProperties": true,
@@ -13834,32 +13940,52 @@ function props(s, v) {
   const alt = (s.anyOf ?? s.oneOf)?.find((a) => fits2(a, v));
   return { ...s.$ref === void 0 ? {} : props(defs[s.$ref.replace("#/$defs/", "")] ?? false, v), ...s.properties, ...alt === void 0 ? {} : props(alt, v) };
 }
+var stripTracks = (xs) => xs.map((r) => isObj(r) ? { ...r, ..."detail" in r ? { detail: [] } : null, ...Array.isArray(r["children"]) ? { children: stripTracks(r["children"]) } : null } : r);
 function shallow(o) {
   const top = { ...o };
   for (const k of LISTS) if (k in top && !(k === "buttons" && top["type"] === "row")) top[k] = [];
   if (Array.isArray(top["rounds"])) top["rounds"] = top["rounds"].map((r) => isObj(r) && "blocks" in r ? { ...r, blocks: [] } : r);
-  if (Array.isArray(top["tracks"])) top["tracks"] = top["tracks"].map((r) => isObj(r) && "detail" in r ? { ...r, detail: [] } : r);
+  if (Array.isArray(top["tracks"])) top["tracks"] = stripTracks(top["tracks"]);
   return top;
 }
-function sentOnce(top) {
+function dedupWords(o) {
   const seen = /* @__PURE__ */ new Set();
-  const action = (w) => isObj(top[w]) ? str2(top[w]["action"]) : void 0;
+  const action = (w) => isObj(o[w]) ? str2(o[w]["action"]) : void 0;
   const twice = WORDS.filter((w) => {
     const a = action(w);
     return a !== void 0 && (seen.has(a) || !seen.add(a));
   });
-  const v = { ...top };
+  const v = { ...o };
   for (const w of twice) delete v[w];
   return v;
+}
+var dedupTracks = (xs) => xs.map((r) => {
+  if (!isObj(r)) return r;
+  const v = dedupWords(r);
+  if (Array.isArray(v["children"])) v["children"] = dedupTracks(v["children"]);
+  return v;
+});
+function sentOnce(top) {
+  const v = dedupWords(top);
+  if (Array.isArray(v["tracks"])) v["tracks"] = dedupTracks(v["tracks"]);
+  return v;
+}
+function trackDetails2(xs, prefix, lists) {
+  xs.forEach((r, i) => {
+    if (!isObj(r)) return;
+    if ("detail" in r) lists.push([`${prefix}/${i}/detail`, r["detail"]]);
+    if (Array.isArray(r["children"])) trackDetails2(r["children"], `${prefix}/${i}/children`, lists);
+  });
 }
 function placed(o) {
   const lists = LISTS.filter((k) => (o["type"] !== "table" && o["type"] !== "terminal" || k !== "rows") && (o["type"] !== "row" || k !== "buttons") && k in o).map((k) => [k, o[k]]);
   const rounds = Array.isArray(o["rounds"]) ? o["rounds"] : [];
   rounds.forEach((r, i) => isObj(r) && "blocks" in r && lists.push([`rounds/${i}/blocks`, r["blocks"]]));
   const tracks = Array.isArray(o["tracks"]) ? o["tracks"] : [];
-  tracks.forEach((r, i) => isObj(r) && "detail" in r && lists.push([`tracks/${i}/detail`, r["detail"]]));
+  trackDetails2(tracks, "tracks", lists);
   return lists.flatMap(([at2, l]) => Array.isArray(l) ? l.map((v, i) => [`${at2}/${i}`, v]) : []);
 }
+var tracksHaveGesture = (xs) => xs.some((r) => isObj(r) && (WORDS.some((w) => isObj(r[w])) || Array.isArray(r["children"]) && tracksHaveGesture(r["children"])));
 var hit = (v) => Array.isArray(v) ? v.some(hit) : isObj(v) && !("type" in v) && ("hits" in v && "text" in v || Object.values(v).some(hit));
 function unrow(s, o) {
   if (isObj(s["rail"]) && str2(s["rail"]["label"])?.trim() === "") return "empty `rail.label`";
@@ -13930,6 +14056,25 @@ function unscreen(s) {
   if (n > 3) return "a footer with more than three buttons";
   return void 0;
 }
+function untimelineTracks(xs) {
+  for (const r of xs) {
+    if (!isObj(r)) continue;
+    if (Array.isArray(r["actions"])) {
+      const menus = r["actions"].filter((a) => isObj(a) && Array.isArray(a["menu"]) && a["menu"].length > 0).length;
+      const buttons = r["actions"].length - menus;
+      if (buttons > 6) return "a timeline track takes at most six action buttons";
+      if (menus > 1) return "a timeline track takes at most one action menu";
+    }
+    if (Array.isArray(r["children"])) {
+      const why = untimelineTracks(r["children"]);
+      if (why !== void 0) return why;
+    }
+  }
+  return void 0;
+}
+function untimeline(s) {
+  return Array.isArray(s["tracks"]) ? untimelineTracks(s["tracks"]) : void 0;
+}
 var Walk = class {
   constructor(app) {
     this.ids = /* @__PURE__ */ new Map();
@@ -13947,12 +14092,13 @@ var Walk = class {
     }
     const kind = str2(v["type"]) ?? "";
     const id = str2(v["id"]);
+    const tlNeed = kind === "timeline" && (v["fold"] === "one" || Array.isArray(v["tracks"]) && tracksHaveGesture(v["tracks"]));
     if (id === "") this.out.push({ fault: "unnamed", kind });
     else if (id !== void 0) {
       const first = this.ids.get(id);
       this.ids.set(id, at2);
       if (first !== void 0) this.out.push({ fault: "twice", id, at: [first, at2] });
-    } else if (kind === "island" || WORDS.some((w) => isObj(v[w]))) this.out.push({ fault: "unnamed", kind });
+    } else if (kind === "island" || tlNeed || WORDS.some((w) => isObj(v[w]))) this.out.push({ fault: "unnamed", kind });
     const core = KINDS2.includes(kind);
     const fallback3 = isObj(v["fallback"]) ? str2(v["fallback"]["title"]) : void 0;
     if ((kind === "island" || this.app.includes(kind) && !core) && !fallback3) this.out.push({ fault: "bare", kind, id: id ?? "" });
@@ -13972,7 +14118,7 @@ var Walk = class {
   sends(v, at2, scope) {
     if (Array.isArray(v)) return v.forEach((x, i) => (isObj(x) || Array.isArray(x)) && this.sends(x, `${at2}/${i}`, scope));
     if (!isObj(v)) return;
-    if ("values" in v && "menu" in v && "id" in v) scope = `${scope}/${JSON.stringify(v["id"])}`;
+    if (("values" in v && "menu" in v || "bars" in v) && "id" in v) scope = `${scope}/${JSON.stringify(v["id"])}`;
     for (const k of LINKS) {
       const url2 = str2(v[k]);
       if (url2 !== void 0 && !linkable(url2)) this.out.push({ fault: "link", at: at2, url: url2 });
@@ -13994,7 +14140,7 @@ var Walk = class {
     } else {
       const known = props(def, top);
       for (const field of sorted(top)) if (!(field in known) && field !== "type" && field !== "fallback") this.out.push({ fault: "extra", kind, field });
-      const why = kind === "steps" ? unplaced(top) : kind === "row" ? unrow(top, o) : kind === "stat" ? unstat(top) : kind === "screen" ? unscreen(top) : void 0;
+      const why = kind === "steps" ? unplaced(top) : kind === "row" ? unrow(top, o) : kind === "stat" ? unstat(top) : kind === "screen" ? unscreen(top) : kind === "timeline" ? untimeline(top) : void 0;
       if (why !== void 0) this.out.push({ fault: "shape", kind, why });
       if (Object.entries(o).some(([f, v]) => (kind !== "row" || f !== "subtitle") && hit(v))) this.out.push({ fault: "shape", kind, why: "hits on a label that is not a row's subtitle" });
     }
@@ -14002,7 +14148,8 @@ var Walk = class {
     const groupedFields = Array.isArray(o["groups"]) ? o["groups"].flatMap((g) => isObj(g) && Array.isArray(g["fields"]) ? g["fields"] : []) : [];
     const fields = kind === "form" || kind === "config" ? [...topFields, ...groupedFields] : [];
     const pick2 = kind === "stat" && isObj(o["pick"]) ? str2(o["pick"]["name"]) : void 0;
-    const names3 = kind === "chips" || kind === "choice" ? [o["name"]] : kind === "stat" ? pick2 ? [pick2] : [] : fields.map((f) => isObj(f) ? f["name"] : void 0);
+    const tlKey = kind === "timeline" && o["fold"] === "one" ? str2(o["id"]) : void 0;
+    const names3 = kind === "chips" || kind === "choice" ? [o["name"]] : kind === "stat" ? pick2 ? [pick2] : [] : kind === "timeline" ? tlKey ? [tlKey] : [] : fields.map((f) => isObj(f) ? f["name"] : void 0);
     for (const n of names3) if (typeof n === "string") this.keys.push(n);
     const id = str2(o["id"]);
     if ((kind === "list" || kind === "table") && id !== void 0) this.rows.add(id);
@@ -14223,12 +14370,13 @@ function plain2(o, kind) {
 }
 var copy = (v) => isObj2(v) ? fill({ ...v }) : v;
 var each = (l) => Array.isArray(l) ? l.map(copy) : l;
+var fillTracks = (xs) => xs.map((r) => isObj2(r) ? { ...r, ..."detail" in r ? { detail: each(r["detail"]) } : null, ...Array.isArray(r["children"]) ? { children: fillTracks(r["children"]) } : null } : r);
 function fill(o) {
   const kind = typeof o["type"] === "string" ? o["type"] : "";
   if (KINDS3.includes(kind) && !DRAWN.includes(kind) && o["fallback"] === void 0) o["fallback"] = plain2(o, kind);
   for (const k of LISTS2) if (k in o && !(k === "buttons" && kind === "row")) o[k] = each(o[k]);
   if (Array.isArray(o["rounds"])) o["rounds"] = o["rounds"].map((r) => isObj2(r) && "blocks" in r ? { ...r, blocks: each(r["blocks"]) } : r);
-  if (Array.isArray(o["tracks"])) o["tracks"] = o["tracks"].map((r) => isObj2(r) && "detail" in r ? { ...r, detail: each(r["detail"]) } : r);
+  if (Array.isArray(o["tracks"])) o["tracks"] = fillTracks(o["tracks"]);
   return o;
 }
 function built(screen2) {

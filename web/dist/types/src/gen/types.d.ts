@@ -1994,11 +1994,17 @@ export type TimeBar = {
     tone?: Tone | null;
 };
 export type TimeRow = {
+    actions?: Act[] | null;
     aside?: Label | null;
     bars: TimeBar[];
+    children?: TimeRow[] | null;
     detail?: Block[] | null;
+    draw?: Gesture | null;
+    flags?: Label[] | null;
     fold?: SectionFold | null;
     id: string;
+    move?: Gesture | null;
+    stretch?: Gesture | null;
     subtitle?: string | null;
     tap?: Tap | null;
     title: string;
@@ -2007,6 +2013,7 @@ export type Timeline = {
     aside?: TimeAside | null;
     draw?: Gesture | null;
     empty?: string | null;
+    fold?: TimelineFold | null;
     from: string;
     id?: string | null;
     move?: Gesture | null;
@@ -2017,6 +2024,7 @@ export type Timeline = {
     to: string;
     tracks: TimeRow[];
 };
+export type TimelineFold = "one" | "many";
 export type Timings = {
     first_paint_ms: number;
     frames_over_budget?: number | null;

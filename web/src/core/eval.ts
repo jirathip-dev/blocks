@@ -135,7 +135,17 @@ function holds(e: unknown, s: State): boolean | undefined {
 }
 
 export const list = (v: unknown): Rec[] => (Array.isArray(v) ? v.filter(rec) : []);
-const kids = (b: Rec): Rec[] => [...list(b["blocks"]), ...list(b["rows"]), ...list(b["cells"]), ...(b["type"] === "row" ? [] : list(b["buttons"])), ...[...list(b["rounds"]), ...list(b["items"])].flatMap((r) => list(r["blocks"])), ...list(b["tracks"]).flatMap((r) => list(r["detail"]))];
+const trackDetails = (ts: Rec[]): Rec[] => ts.flatMap((r) => [...list(r["detail"]), ...trackDetails(list(r["children"]))]);
+const trackActs = (ts: Rec[]): Rec[] =>
+  ts.flatMap((r) => [...list(r["actions"]), ...WORDS.map((w) => r[w]).filter(rec), ...trackActs(list(r["children"]))]);
+/// The first open parent track id under `ts`, or null when none has children open.
+export const openParentId = (ts: Rec[]): string | null => {
+  for (const r of ts) {
+    if (list(r["children"]).length > 0 && rec(r["fold"]) && r["fold"]["open"] === true && typeof r["id"] === "string") return r["id"];
+  }
+  return null;
+};
+const kids = (b: Rec): Rec[] => [...list(b["blocks"]), ...list(b["rows"]), ...list(b["cells"]), ...(b["type"] === "row" ? [] : list(b["buttons"])), ...[...list(b["rounds"]), ...list(b["items"])].flatMap((r) => list(r["blocks"])), ...trackDetails(list(b["tracks"]))];
 const named = (b: Rec) => [...list(b["fields"]), ...list(b["groups"]).flatMap((g) => list(g["fields"]))].filter((f) => typeof f["name"] === "string");
 /// The action an act sends, which its `enabled` turns off: its own, else its tap's.
 export const actionOf = (a: Rec): string | undefined => {
@@ -144,7 +154,7 @@ export const actionOf = (a: Rec): string | undefined => {
 };
 const acts = (b: Rec): Rec[] => {
   const foot = rec(b["footer"]) ? [...list(b["footer"]["actions"]), ...(rec(b["footer"]["primary"]) ? [b["footer"]["primary"]] : [])] : [];
-  const all = [...list(b["actions"]), ...list(b["swipe"]), ...list(b["menu"]), ...(b["type"] === "row" ? list(b["buttons"]) : []), ...list(b["footer"]).flatMap((f) => list(f["menu"])), ...foot, ...[b["button"], ...WORDS.map((w) => b[w])].filter(rec)];
+  const all = [...list(b["actions"]), ...list(b["swipe"]), ...list(b["menu"]), ...(b["type"] === "row" ? list(b["buttons"]) : []), ...list(b["footer"]).flatMap((f) => list(f["menu"])), ...foot, ...trackActs(list(b["tracks"])), ...[b["button"], ...WORDS.map((w) => b[w])].filter(rec)];
   return [...all, ...all.flatMap((a) => list(a["menu"]))];
 };
 const plain = (v: unknown): Lit => (v === null || typeof v === "boolean" || typeof v === "number" || typeof v === "string" ? v : null);
@@ -159,6 +169,7 @@ export function start(screen: unknown): State {
     for (const f of named(b)) s[String(f["name"])] = lit(f, held(f));
     if ((b["type"] === "chips" || b["type"] === "choice") && typeof b["name"] === "string") s[b["name"]] = plain(Array.isArray(b["selected"]) ? b["selected"][0] : (b["selected"] ?? null));
     if (b["type"] === "stat" && rec(b["pick"]) && typeof b["pick"]["name"] === "string" && b["pick"]["name"] !== "") s[b["pick"]["name"]] = plain(b["pick"]["default"] ?? null);
+    if (b["type"] === "timeline" && b["fold"] === "one" && typeof b["id"] === "string" && b["id"] !== "") s[b["id"]] = openParentId(list(b["tracks"]));
     kids(b).forEach(seed);
   };
   if (rec(screen)) {

@@ -52,12 +52,15 @@ function plain(o: Obj, kind: string): Fallback {
 const copy = (v: unknown) => (isObj(v) ? fill({ ...v }) : v);
 const each = (l: unknown) => (Array.isArray(l) ? l.map(copy) : l);
 
+const fillTracks = (xs: unknown[]): unknown[] =>
+  xs.map((r) => (isObj(r) ? { ...r, ...("detail" in r ? { detail: each(r["detail"]) } : null), ...(Array.isArray(r["children"]) ? { children: fillTracks(r["children"]) } : null) } : r));
+
 function fill(o: Obj): Obj {
   const kind = typeof o["type"] === "string" ? o["type"] : "";
   if (KINDS.includes(kind) && !DRAWN.includes(kind) && o["fallback"] === undefined) o["fallback"] = plain(o, kind);
   for (const k of LISTS) if (k in o && !(k === "buttons" && kind === "row")) o[k] = each(o[k]);
   if (Array.isArray(o["rounds"])) o["rounds"] = o["rounds"].map((r) => (isObj(r) && "blocks" in r ? { ...r, blocks: each(r["blocks"]) } : r));
-  if (Array.isArray(o["tracks"])) o["tracks"] = o["tracks"].map((r) => (isObj(r) && "detail" in r ? { ...r, detail: each(r["detail"]) } : r));
+  if (Array.isArray(o["tracks"])) o["tracks"] = fillTracks(o["tracks"]);
   return o;
 }
 

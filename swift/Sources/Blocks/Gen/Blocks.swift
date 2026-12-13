@@ -5251,21 +5251,33 @@ public struct TimeBar: Codable, Equatable, Sendable {
 }
 
 public struct TimeRow: Codable, Equatable, Sendable {
+    public var actions: [Act]?
     public var aside: Label?
     public var bars: [TimeBar]
+    public var children: [TimeRow]?
     public var detail: [Block]?
+    public var draw: Gesture?
+    public var flags: [Label]?
     public var fold: SectionFold?
     public var id: String
+    public var move: Gesture?
+    public var stretch: Gesture?
     public var subtitle: String?
     public var tap: Tap?
     public var title: String
 
-    public init(aside: Label? = nil, bars: [TimeBar], detail: [Block]? = nil, fold: SectionFold? = nil, id: String, subtitle: String? = nil, tap: Tap? = nil, title: String) {
+    public init(actions: [Act]? = nil, aside: Label? = nil, bars: [TimeBar], children: [TimeRow]? = nil, detail: [Block]? = nil, draw: Gesture? = nil, flags: [Label]? = nil, fold: SectionFold? = nil, id: String, move: Gesture? = nil, stretch: Gesture? = nil, subtitle: String? = nil, tap: Tap? = nil, title: String) {
+        self.actions = actions
         self.aside = aside
         self.bars = bars
+        self.children = children
         self.detail = detail
+        self.draw = draw
+        self.flags = flags
         self.fold = fold
         self.id = id
+        self.move = move
+        self.stretch = stretch
         self.subtitle = subtitle
         self.tap = tap
         self.title = title
@@ -5276,6 +5288,7 @@ public struct Timeline: Codable, Equatable, Sendable {
     public var aside: TimeAside?
     public var draw: Gesture?
     public var empty: String?
+    public var fold: TimelineFold?
     public var from: String
     public var id: String?
     public var move: Gesture?
@@ -5286,10 +5299,11 @@ public struct Timeline: Codable, Equatable, Sendable {
     public var to: String
     public var tracks: [TimeRow]
 
-    public init(aside: TimeAside? = nil, draw: Gesture? = nil, empty: String? = nil, from: String, id: String? = nil, move: Gesture? = nil, off: [String]? = nil, show: Expr? = nil, stretch: Gesture? = nil, title: String? = nil, to: String, tracks: [TimeRow]) {
+    public init(aside: TimeAside? = nil, draw: Gesture? = nil, empty: String? = nil, fold: TimelineFold? = nil, from: String, id: String? = nil, move: Gesture? = nil, off: [String]? = nil, show: Expr? = nil, stretch: Gesture? = nil, title: String? = nil, to: String, tracks: [TimeRow]) {
         self.aside = aside
         self.draw = draw
         self.empty = empty
+        self.fold = fold
         self.from = from
         self.id = id
         self.move = move
@@ -5300,6 +5314,14 @@ public struct Timeline: Codable, Equatable, Sendable {
         self.to = to
         self.tracks = tracks
     }
+}
+
+public struct TimelineFold: RawRepresentable, Hashable, Codable, Equatable, Sendable {
+    public let rawValue: String
+    public init(rawValue: String) { self.rawValue = rawValue }
+    public static let one = Self(rawValue: "one")
+    public static let many = Self(rawValue: "many")
+    public static let all: [Self] = [.one, .many]
 }
 
 public struct Timings: Codable, Equatable, Sendable {

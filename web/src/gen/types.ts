@@ -562,9 +562,11 @@ export type TimeAside = { label: string };
 
 export type TimeBar = { end: string; fixed?: boolean | null; id: string; label?: string | null; progress?: number | null; series?: BarSeries | null; start: string; tap?: Tap | null; tone?: Tone | null };
 
-export type TimeRow = { aside?: Label | null; bars: TimeBar[]; detail?: Block[] | null; fold?: SectionFold | null; id: string; subtitle?: string | null; tap?: Tap | null; title: string };
+export type TimeRow = { actions?: Act[] | null; aside?: Label | null; bars: TimeBar[]; children?: TimeRow[] | null; detail?: Block[] | null; draw?: Gesture | null; flags?: Label[] | null; fold?: SectionFold | null; id: string; move?: Gesture | null; stretch?: Gesture | null; subtitle?: string | null; tap?: Tap | null; title: string };
 
-export type Timeline = { aside?: TimeAside | null; draw?: Gesture | null; empty?: string | null; from: string; id?: string | null; move?: Gesture | null; off?: string[] | null; show?: Expr | null; stretch?: Gesture | null; title?: string | null; to: string; tracks: TimeRow[] };
+export type Timeline = { aside?: TimeAside | null; draw?: Gesture | null; empty?: string | null; fold?: TimelineFold | null; from: string; id?: string | null; move?: Gesture | null; off?: string[] | null; show?: Expr | null; stretch?: Gesture | null; title?: string | null; to: string; tracks: TimeRow[] };
+
+export type TimelineFold = "one" | "many";
 
 export type Timings = { first_paint_ms: number; frames_over_budget?: number | null; longest_frame_ms?: number | null; longest_patch_ms?: number | null; p99_patch_ms?: number | null; steps_ms: number[] };
 

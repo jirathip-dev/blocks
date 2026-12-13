@@ -137,3 +137,162 @@ fn diff_and_apply_round_trip_opening_a_closed_track_detail() {
     apply(&mut cur, &ops).unwrap();
     assert_eq!(cur, b);
 }
+
+fn fold_timeline() -> Timeline {
+    let (_, b) = samples()
+        .into_iter()
+        .find(|(_, b)| matches!(b, Block::Timeline(t) if t.id.as_deref() == Some("fold")))
+        .unwrap();
+    let Block::Timeline(t) = b else { unreachable!() };
+    *t
+}
+
+#[test]
+fn fold_timeline_passes_check_seeds_open_parent_and_resolves_child_gestures() {
+    use blocks::behave::view;
+    use blocks::expr::Expr;
+    use blocks::gesture::{Rules, Word};
+    use blocks::{BarGrab, BarPart};
+
+    let t = fold_timeline();
+    let screen = Screen::new().id("s").blocks(vec![Block::Timeline(Box::new(t.clone()))]);
+    let built = Built::of(&screen);
+    assert_eq!(built.check(&[]), vec![]);
+
+    let state = start(&built);
+    assert_eq!(state.get("fold"), Some(&Lit::Str("j2".into())));
+
+    let mut closed = t.clone();
+    closed.tracks[1].fold = None;
+    let built_closed = Built::of(&Screen::new().id("s").blocks(vec![Block::Timeline(Box::new(closed))]));
+    assert_eq!(start(&built_closed).get("fold"), Some(&Lit::Null));
+
+    let bar = |id: &str, part: BarPart| BarGrab::Bar { bar: id.into(), part };
+    let row = |id: &str| BarGrab::Row { row: id.into() };
+    assert_eq!(t.word(&bar("f21", BarPart::Body)), Some(Word::Move));
+    assert_eq!(t.word(&bar("f21", BarPart::End)), Some(Word::Stretch));
+    assert_eq!(t.word(&bar("f23", BarPart::Body)), Some(Word::Move));
+    assert_eq!(t.word(&bar("f23", BarPart::End)), None);
+    assert_eq!(t.word(&row("j2-crew")), Some(Word::Draw));
+    assert_eq!(t.word(&row("j2-del")), None);
+    assert_eq!(t.word(&bar("f20", BarPart::Body)), None);
+
+    let mut gated = t.clone();
+    if let Some(acts) = gated.tracks[0].actions.as_mut() {
+        acts[0].enabled = Some(Expr::Lit(Lit::Bool(false)));
+    }
+    let built_gated = Built::of(&Screen::new().id("s").blocks(vec![Block::Timeline(Box::new(gated))]));
+    let seen = view(&built_gated, &start(&built_gated));
+    assert!(seen.acts.contains("assign"));
+}
+
+#[test]
+fn timeline_check_rejects_excess_track_actions_menus_and_unnamed_fold_one() {
+    use blocks::{Act, Fault, TimelineFold};
+
+    let mut too_many = fold_timeline();
+    too_many.tracks[2].actions = Some(
+        (0..7)
+            .map(|i| Act {
+                label: format!("A{i}"),
+                action: Some(format!("a{i}")),
+                ..Act::default()
+            })
+            .collect(),
+    );
+    let faults = Built::of(&Screen::new().id("s").blocks(vec![Block::Timeline(Box::new(too_many))])).check(&[]);
+    assert!(
+        faults.iter().any(|f| matches!(f, Fault::Shape { .. })),
+        "expected Shape for >6 buttons: {faults:?}"
+    );
+
+    let mut two_menus = fold_timeline();
+    let menu = |label: &str, act: &str| Act {
+        label: label.into(),
+        menu: Some(vec![Act {
+            label: "Item".into(),
+            action: Some(act.into()),
+            ..Act::default()
+        }]),
+        ..Act::default()
+    };
+    two_menus.tracks[0].children.as_mut().unwrap()[0].actions = Some(vec![menu("M1", "m1"), menu("M2", "m2")]);
+    let faults = Built::of(&Screen::new().id("s").blocks(vec![Block::Timeline(Box::new(two_menus))])).check(&[]);
+    assert!(
+        faults.iter().any(|f| matches!(f, Fault::Shape { .. })),
+        "expected Shape for >1 menu on child: {faults:?}"
+    );
+
+    let mut unnamed = fold_timeline();
+    unnamed.id = None;
+    unnamed.fold = Some(TimelineFold::One);
+    let faults = Built::of(&Screen::new().id("s").blocks(vec![Block::Timeline(Box::new(unnamed))])).check(&[]);
+    assert!(
+        faults.iter().any(|f| matches!(f, Fault::Unnamed { .. })),
+        "expected Unnamed for fold:one without id: {faults:?}"
+    );
+
+    let mut dup_act = fold_timeline();
+    dup_act.tracks[2].actions.as_mut().unwrap().push(Act {
+        label: "Again".into(),
+        action: Some("assign".into()),
+        ..Act::default()
+    });
+    let faults = Built::of(&Screen::new().id("s").blocks(vec![Block::Timeline(Box::new(dup_act))])).check(&[]);
+    assert!(
+        faults
+            .iter()
+            .any(|f| matches!(f, Fault::ActTwice { action, .. } if action == "assign")),
+        "expected ActTwice on same track: {faults:?}"
+    );
+}
+
+#[test]
+fn ssr_draws_fold_carets_indented_children_flags_and_actions() {
+    let html = page(Block::Timeline(Box::new(fold_timeline())));
+    for want in [
+        "class=\"tmw tmacts\"",
+        "data-fold-one=\"fold\"",
+        "data-track=\"j1\"",
+        "data-track=\"j2\"",
+        "data-track=\"j2-act\"",
+        "data-track=\"j2-crew\"",
+        "data-track=\"j2-del\"",
+        "data-track=\"j3\"",
+        "class=\"tmr tmch\"",
+        "class=\"tmcbt\"",
+        "aria-expanded=\"false\"",
+        "aria-expanded=\"true\"",
+        "class=\"tmfl\"",
+        "class=\"tmact\"",
+        "data-action=\"assign\"",
+        "data-action=\"products\"",
+        "Move whole job",
+    ] {
+        assert!(html.contains(want), "missing {want} in {html}");
+    }
+    assert!(!html.contains("data-track=\"j1-act\""));
+}
+
+#[test]
+fn ssr_unnamed_timelines_scope_track_menu_popover_ids() {
+    let mut a = fold_timeline();
+    a.id = None;
+    a.fold = None;
+    let b = a.clone();
+    let html =
+        page(Block::Screen(Box::new(Screen::new().id("dual").blocks(vec![
+            Block::Timeline(Box::new(a)),
+            Block::Timeline(Box::new(b)),
+        ]))));
+    let targets: Vec<&str> = html
+        .match_indices("popovertarget=\"")
+        .filter_map(|(i, _)| html.get(i + 15..)?.split('"').next())
+        .collect();
+    assert!(
+        targets.len() >= 4,
+        "expected track menus from both timelines: {targets:?}"
+    );
+    let unique: std::collections::BTreeSet<&str> = targets.iter().copied().collect();
+    assert_eq!(unique.len(), targets.len(), "duplicate popovertarget ids: {targets:?}");
+}

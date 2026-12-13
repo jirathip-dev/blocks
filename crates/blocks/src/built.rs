@@ -4,7 +4,7 @@ use serde::Serialize;
 use serde_json::{Map, Value};
 
 use crate::gesture::Word;
-use crate::kind::{astray, linkable, stray, Block, Fallback, Fields, Row, Screen, Tap};
+use crate::kind::{astray, linkable, stray, tracks, Block, Fallback, Fields, Row, Screen, Tap};
 
 /// What makes a screen unfit to send: a server checks its own before it serves it.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize)]
@@ -77,7 +77,7 @@ fn placed(o: &Fields) -> impl Iterator<Item = (String, &Value)> {
         .iter()
         .filter(|k| owns(o, k))
         .filter_map(|k| Some(((*k).to_string(), o.get(*k)?)));
-    let nested = NESTED.into_iter().flat_map(|(a, b)| {
+    let nested = NESTED.into_iter().filter(|(a, _)| *a != "tracks").flat_map(|(a, b)| {
         elems(o, a)
             .enumerate()
             .filter_map(move |(i, r)| Some((format!("{a}/{i}/{b}"), r.get(b)?)))
@@ -86,10 +86,11 @@ fn placed(o: &Fields) -> impl Iterator<Item = (String, &Value)> {
         .chain(nested)
         .filter_map(|(at, l)| Some((at, l.as_array()?)))
         .flat_map(|(at, l)| l.iter().enumerate().map(move |(i, v)| (format!("{at}/{i}"), v)))
+        .chain(tracks::details(o))
 }
 
 pub(crate) fn children(o: &Fields) -> impl Iterator<Item = &Value> {
-    let nested = [("rounds", "blocks"), ("items", "blocks"), ("tracks", "detail")]
+    let nested = [("rounds", "blocks"), ("items", "blocks")]
         .into_iter()
         .flat_map(|(a, b)| elems(o, a).filter_map(move |r| r.get(b)));
     LISTS
@@ -99,6 +100,7 @@ pub(crate) fn children(o: &Fields) -> impl Iterator<Item = &Value> {
         .chain(nested)
         .filter_map(Value::as_array)
         .flatten()
+        .chain(tracks::details(o).into_iter().map(|(_, v)| v))
 }
 
 fn kind(o: &Fields) -> &str {
@@ -136,7 +138,8 @@ fn write_fallbacks(v: &mut Value) {
     for key in PLACED {
         o.get_mut(key).into_iter().for_each(each);
     }
-    for (a, b) in NESTED {
+    tracks::write_fallbacks(o, &write_fallbacks);
+    for (a, b) in NESTED.into_iter().filter(|(a, _)| *a != "tracks") {
         for r in o.get_mut(a).and_then(Value::as_array_mut).into_iter().flatten() {
             r.get_mut(b).into_iter().for_each(each);
         }
@@ -153,6 +156,7 @@ pub(crate) fn shallow(o: &Fields) -> Value {
         let field = |(k, v): (&String, &Value)| {
             let v = match v {
                 _ if cut.contains(&k.as_str()) => Value::Array(vec![]),
+                Value::Array(xs) if top && k == "tracks" => Value::Array(tracks::strip(xs)),
                 Value::Array(xs) if top => NESTED
                     .iter()
                     .find(|&&(a, _)| a == k)
@@ -168,22 +172,6 @@ pub(crate) fn shallow(o: &Fields) -> Value {
         .filter(|k| (kind(o) != "terminal" || *k != "rows") && !Row::holds_acts(o, k))
         .collect();
     bare(o, &cut, true)
-}
-
-fn sent_once(top: &Value) -> Option<Value> {
-    let mut seen = BTreeSet::new();
-    let action = |w: &str| top.get(w)?.get("action")?.as_str();
-    let twice: Vec<&str> = Word::ALL
-        .into_iter()
-        .filter(|w| action(w).is_some_and(|a| !seen.insert(a)))
-        .collect();
-    if twice.is_empty() {
-        return None;
-    }
-    let mut v = top.clone();
-    let o = v.as_object_mut()?;
-    o.retain(|k, _| !twice.contains(&k.as_str()));
-    Some(v)
 }
 
 #[derive(Default)]
@@ -224,6 +212,7 @@ impl Walk<'_> {
                         || o.get("column")
                             .and_then(|c| c.get("resize"))
                             .is_some_and(Value::is_object)))
+                || (k == "timeline" && tracks::needs_id(o))
                 || Word::ALL.iter().any(|w| o.get(*w).is_some_and(Value::is_object)) =>
             {
                 self.out.push(Fault::Unnamed { kind: k.clone() });
@@ -239,7 +228,7 @@ impl Walk<'_> {
         if Block::KINDS.contains(&k.as_str()) {
             let scope = id.filter(|i| !i.is_empty()).unwrap_or(scope);
             let top = shallow(o);
-            self.sends(sent_once(&top).as_ref().unwrap_or(&top), at, scope);
+            self.sends(&tracks::sent_once(&top), at, scope);
             self.core(&k, o, top);
             for (p, c) in placed(o) {
                 self.placement(&k, o, &p, c);
@@ -273,7 +262,11 @@ impl Walk<'_> {
         let inner = |x: &Value, k: &dyn std::fmt::Display| (x.is_object() || x.is_array()).then(|| format!("{at}/{k}"));
         match v {
             Value::Object(o) => {
-                let row = o.get("values").and(o.get("menu")).and(o.get("id"));
+                let row = o
+                    .get("values")
+                    .and(o.get("menu"))
+                    .or_else(|| o.get("bars"))
+                    .and(o.get("id"));
                 let scope = &row.map_or(scope.into(), |r| format!("{scope}/{r}"));
                 let links = LINKS.iter().filter_map(|k| o.get(*k).and_then(Value::as_str));
                 self.out.extend(links.filter(|u| !linkable(u)).map(|u| Fault::Link {
@@ -332,6 +325,7 @@ impl Walk<'_> {
             "stat" => self
                 .keys
                 .extend(o.get("pick").and_then(name).filter(|n| !n.is_empty()).map(Into::into)),
+            "timeline" => self.keys.extend(tracks::fold_key(o)),
             "form" | "config" => {
                 let grouped =
                     elems(o, "groups").flat_map(|g| g.get("fields").and_then(Value::as_array).into_iter().flatten());

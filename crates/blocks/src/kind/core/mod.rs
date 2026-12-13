@@ -60,4 +60,4 @@ olds! {
     steps { Steps = "steps" . "bars" => "a `section` of rows, each with its `bar`", 4 }
 }
 
-fit! { Modal, List, Form, Secret, Run, Button, Images, Web, Diff, Editor, Scene, Diagram, Composer, Lines, Hero, Media, Island, Toast, Pages, Timeline, Import, Tool, Heat, Glance, Face, Keyrow }
+fit! { Modal, List, Form, Secret, Run, Button, Images, Web, Diff, Editor, Scene, Diagram, Composer, Lines, Hero, Media, Island, Toast, Pages, Import, Tool, Heat, Glance, Face, Keyrow }

@@ -168,7 +168,9 @@
       "button-label"
     ],
     "timeline": [
-      "button"
+      "button",
+      "button-label",
+      "surface"
     ],
     "toast": [
       "button",

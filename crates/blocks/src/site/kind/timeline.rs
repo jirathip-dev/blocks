@@ -4,7 +4,7 @@ use serde_json::{Map, Value};
 
 use super::{fallback, kids};
 use crate::kind::{civil, day, TimeBar, TimeRow, Timeline};
-use crate::site::write::{badge_inline, badge_span, list, toned, W};
+use crate::site::write::{badge_inline, badge_span, get, list, toned, W};
 
 const MONTHS: [&str; 12] = [
     "January",
@@ -192,22 +192,116 @@ fn aside_cell(w: &mut W<'_>, b: &Value, r: &TimeRow, raw: Option<&Value>, col: &
     w.close("div");
 }
 
-fn track(w: &mut W<'_>, b: &Value, r: &TimeRow, raw: Option<&Value>, f: i64, t: i64, off: &BTreeSet<i64>, aside: Option<&str>) {
-    let detail = raw.map_or(&[][..], |v| list(v, "detail"));
-    w.open("div", "tmr", &[]);
-    if aside.is_some() {
-        w.open("div", "tmlead", &[]);
+fn any_actions(tracks: &[TimeRow]) -> bool {
+    tracks.iter().any(|r| {
+        r.actions.as_ref().is_some_and(|a| !a.is_empty())
+            || r.children.as_deref().is_some_and(any_actions)
+    })
+}
+
+fn open_parent(tracks: &[TimeRow]) -> Option<&str> {
+    for r in tracks {
+        if r.children.as_deref().is_some_and(|c| !c.is_empty()) && r.fold.as_ref().is_some_and(|f| f.open) {
+            return Some(r.id.as_str());
+        }
     }
-    w.open("div", "tml", &[]);
-    w.el("b", "", &r.title);
-    if let Some(s) = &r.subtitle {
-        w.el("span", "", s);
+    None
+}
+
+fn track_meta(w: &mut W<'_>, b: &Value, r: &TimeRow, raw: Option<&Value>, menu_scope: Option<&str>) {
+    let flags = raw.map_or(&[][..], |v| list(v, "flags"));
+    let acts = raw.map_or(&[][..], |v| list(v, "actions"));
+    if flags.is_empty() && acts.is_empty() {
+        return;
     }
-    w.close("div");
-    if let Some(col) = aside {
-        aside_cell(w, b, r, raw, col, detail);
+    w.open("div", "tmmt", &[]);
+    if !flags.is_empty() {
+        w.open("div", "tmfl", &[]);
+        for f in flags.iter().filter(|f| !f.is_null()) {
+            badge_inline(w, "", f, &[]);
+        }
         w.close("div");
     }
+    if !acts.is_empty() {
+        w.open("div", "tmact", &[]);
+        for a in acts.iter().filter(|a| a.is_object()) {
+            let items = list(a, "menu");
+            if items.is_empty() {
+                super::row::pressable(w, a, b.get("id"));
+            } else {
+                let name = match menu_scope {
+                    Some(scope) => format!("track-{scope}-{}", r.id),
+                    None => format!("track-{}", r.id),
+                };
+                let said = get(a, "label").filter(|s| !s.is_empty()).unwrap_or("More");
+                let on = crate::site::menu::On {
+                    block: b.get("id"),
+                    said: Some(said),
+                };
+                crate::site::menu::menu(w, &name, "⋯", items, "tmam", &on);
+            }
+        }
+        w.close("div");
+    }
+    w.close("div");
+}
+
+struct TrackCtx<'a> {
+    f: i64,
+    t: i64,
+    off: &'a BTreeSet<i64>,
+    aside: Option<&'a str>,
+    one: bool,
+    open: Option<&'a str>,
+    fold_key: Option<&'a str>,
+    menu_scope: Option<&'a str>,
+}
+
+fn track_label(
+    w: &mut W<'_>,
+    b: &Value,
+    r: &TimeRow,
+    raw: Option<&Value>,
+    is_open: bool,
+    fold_key: Option<&str>,
+    menu_scope: Option<&str>,
+) {
+    let has_kids = r.children.as_ref().is_some_and(|c| !c.is_empty());
+    w.open("div", "tml", &[]);
+    if has_kids {
+        w.open("div", "tmtop", &[]);
+        let mut attrs = vec![
+            ("type", "button"),
+            ("aria-expanded", if is_open { "true" } else { "false" }),
+            ("aria-label", r.title.as_str()),
+            ("data-fold", r.id.as_str()),
+        ];
+        if let Some(k) = fold_key {
+            attrs.push(("data-fold-key", k));
+        }
+        w.open("button", "tmcbt", &attrs);
+        w.open("span", "tmcar", &[("aria-hidden", "true")]);
+        w.text("▸");
+        w.close("span");
+        w.close("button");
+        w.open("div", "tmtxt", &[]);
+        w.el("b", "", &r.title);
+        if let Some(s) = &r.subtitle {
+            w.el("span", "", s);
+        }
+        w.close("div");
+        w.close("div");
+    } else {
+        w.el("b", "", &r.title);
+        if let Some(s) = &r.subtitle {
+            w.el("span", "", s);
+        }
+    }
+    track_meta(w, b, r, raw, menu_scope);
+    w.close("div");
+}
+
+fn track_lanes(w: &mut W<'_>, r: &TimeRow, cx: &TrackCtx<'_>) {
     let (of, n) = lanes(&r.bars);
     w.open(
         "div",
@@ -218,15 +312,15 @@ fn track(w: &mut W<'_>, b: &Value, r: &TimeRow, raw: Option<&Value>, f: i64, t: 
             ("aria-label", &r.title),
         ],
     );
-    for d in off.iter().filter(|d| (f..=t).contains(*d)) {
-        w.open("div", "tmo", &[("style", &format!("--o:{}", d - f))]);
+    for d in cx.off.iter().filter(|d| (cx.f..=cx.t).contains(*d)) {
+        w.open("div", "tmo", &[("style", &format!("--o:{}", d - cx.f))]);
         w.close("div");
     }
     for x in &r.bars {
         let (Some(s), Some(e)) = (day(&x.start), day(&x.end)) else {
             continue;
         };
-        if e < f || s > t {
+        if e < cx.f || s > cx.t {
             continue;
         }
         let y = of.get(x.id.as_str()).copied().unwrap_or_default();
@@ -236,15 +330,55 @@ fn track(w: &mut W<'_>, b: &Value, r: &TimeRow, raw: Option<&Value>, f: i64, t: 
             .filter(|q| of.get(q.id.as_str()) == Some(&y))
             .filter_map(|q| day(&q.start))
             .filter(|q| *q > e)
-            .fold(t + 1, i64::min);
-        bar(w, x, y, next - e.min(t) - 1, f, t);
+            .fold(cx.t + 1, i64::min);
+        bar(w, x, y, next - e.min(cx.t) - 1, cx.f, cx.t);
     }
     w.close("div");
+}
+
+fn track(w: &mut W<'_>, b: &Value, r: &TimeRow, raw: Option<&Value>, cx: &TrackCtx<'_>, depth: usize) {
+    let detail = raw.map_or(&[][..], |v| list(v, "detail"));
+    let has_kids = r.children.as_ref().is_some_and(|c| !c.is_empty());
+    let is_open = if cx.one && depth == 0 {
+        cx.open == Some(r.id.as_str())
+    } else {
+        r.fold.as_ref().is_some_and(|f| f.open)
+    };
+    let cls = if depth > 0 { "tmr tmch" } else { "tmr" };
+    let depth_style = format!("--depth:{depth}");
+    let mut row_attrs = vec![("data-track", r.id.as_str())];
+    if depth > 0 {
+        row_attrs.push(("style", depth_style.as_str()));
+    }
+    w.open("div", cls, &row_attrs);
+    if cx.aside.is_some() {
+        w.open("div", "tmlead", &[]);
+    }
+    track_label(
+        w,
+        b,
+        r,
+        raw,
+        is_open,
+        if depth == 0 { cx.fold_key } else { None },
+        cx.menu_scope,
+    );
+    if let Some(col) = cx.aside {
+        aside_cell(w, b, r, raw, col, detail);
+        w.close("div");
+    }
+    track_lanes(w, r, cx);
     w.close("div");
-    if aside.is_some() && r.fold.as_ref().is_some_and(|f| f.open) && !detail.is_empty() {
+    if cx.aside.is_some() && r.fold.as_ref().is_some_and(|f| f.open) && !detail.is_empty() {
         w.open("div", "tmdet", &[]);
         kids(w, detail);
         w.close("div");
+    }
+    if has_kids && is_open {
+        let raw_kids = raw.map_or(&[][..], |v| list(v, "children"));
+        for (i, c) in r.children.iter().flatten().enumerate() {
+            track(w, b, c, raw_kids.get(i), cx, depth + 1);
+        }
     }
 }
 
@@ -257,16 +391,42 @@ pub(super) fn draw(w: &mut W<'_>, b: &Value) {
     w.el("span", "tmt", tl.title.as_deref().unwrap_or_default());
     w.close("div");
     let aside = tl.aside.as_ref().map(|a| a.label.as_str());
+    let one = tl.fold == Some(crate::TimelineFold::One);
+    let block_id = tl.id.as_deref().filter(|s| !s.is_empty());
+    let fold_key = one.then_some(block_id).flatten();
     match (day(&tl.from), day(&tl.to)) {
         (Some(f), Some(t)) if t >= f && !tl.tracks.is_empty() => {
-            let cls = if aside.is_some() { "tmw tmas" } else { "tmw" };
-            w.open("div", cls, &[("style", &format!("--n:{}", t - f + 1))]);
+            let has_acts = any_actions(&tl.tracks);
+            let menu_scope = (block_id.is_none() && has_acts).then(|| w.id("tm"));
+            let mut cls = vec!["tmw"];
+            if aside.is_some() {
+                cls.push("tmas");
+            }
+            if has_acts {
+                cls.push("tmacts");
+            }
+            let style = format!("--n:{}", t - f + 1);
+            let mut attrs = vec![("style", style.as_str())];
+            if let Some(k) = fold_key {
+                attrs.push(("data-fold-one", k));
+            }
+            w.open("div", &cls.join(" "), &attrs);
             w.open("div", "tmg", &[]);
             let off: BTreeSet<i64> = tl.off.iter().flatten().filter_map(|d| day(d)).collect();
             axis(w, f, t, &off, aside);
+            let cx = TrackCtx {
+                f,
+                t,
+                off: &off,
+                aside,
+                one,
+                open: one.then(|| open_parent(&tl.tracks)).flatten(),
+                fold_key,
+                menu_scope: menu_scope.as_deref(),
+            };
             let raw = list(b, "tracks");
             for (i, r) in tl.tracks.iter().enumerate() {
-                track(w, b, r, raw.get(i), f, t, &off, aside);
+                track(w, b, r, raw.get(i), &cx, 0);
             }
             w.close("div");
             w.close("div");

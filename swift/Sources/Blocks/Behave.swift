@@ -198,8 +198,27 @@ public struct Behaviour: Equatable, Sendable {
         return out
     }
 
+    private static func trackDetails(_ rows: [JSONValue]) -> [JSONValue] {
+        rows.flatMap { $0.list("detail") + trackDetails($0.list("children")) }
+    }
+
+    private static func trackActs(_ rows: [JSONValue]) -> [JSONValue] {
+        rows.flatMap { r in
+            r.list("actions") + Word.all.compactMap { r[$0] } + trackActs(r.list("children"))
+        }
+    }
+
+    private static func openParent(_ rows: [JSONValue]) -> String? {
+        for r in rows {
+            if !r.list("children").isEmpty && r["fold"]?["open"]?.bool == true, let id = r.string("id"), !id.isEmpty {
+                return id
+            }
+        }
+        return nil
+    }
+
     private static func kids(_ b: JSONValue) -> [JSONValue] {
-        b.list("blocks") + b.list("rows") + b.list("cells") + (b.type == "row" ? [] : b.list("buttons")) + (b.list("rounds") + b.list("items")).flatMap { $0.list("blocks") } + b.list("tracks").flatMap { $0.list("detail") }
+        b.list("blocks") + b.list("rows") + b.list("cells") + (b.type == "row" ? [] : b.list("buttons")) + (b.list("rounds") + b.list("items")).flatMap { $0.list("blocks") } + trackDetails(b.list("tracks"))
     }
 
     private static func fields(_ b: JSONValue) -> [JSONValue] {
@@ -214,6 +233,9 @@ public struct Behaviour: Equatable, Sendable {
         }
         if b.type == "stat", let pick = b["pick"], let name = pick.string("name"), !name.isEmpty {
             s[name] = Lit(pick["default"])
+        }
+        if b.type == "timeline", b.string("fold") == "one", let id = b.string("id"), !id.isEmpty {
+            s[id] = openParent(b.list("tracks")).map(Lit.string) ?? .null
         }
         for c in kids(b) { seed(c, &s) }
     }
@@ -253,7 +275,7 @@ public struct Behaviour: Equatable, Sendable {
         if failing, let id { disabled.insert(id) }
         let foot = b.list("footer").flatMap { $0.list("menu") }
         let bar = b["footer"].map { $0.list("actions") + ($0["primary"].map { [$0] } ?? []) } ?? []
-        let all = b.list("actions") + b.list("swipe") + b.list("menu") + (b.string("type") == "row" ? b.list("buttons") : []) + foot + bar + (["button"] + Word.all).compactMap { b[$0] }
+        let all = b.list("actions") + b.list("swipe") + b.list("menu") + (b.string("type") == "row" ? b.list("buttons") : []) + foot + bar + Self.trackActs(b.list("tracks")) + (["button"] + Word.all).compactMap { b[$0] }
         for a in all + all.flatMap({ $0.list("menu") }) where Self.holds(a["enabled"], state) == false {
             if let key = a.string("action") ?? a["tap"]?.string("action") { acts.insert(key) }
         }

@@ -266,7 +266,7 @@ fn buttons(w: &mut W<'_>, b: &Value) {
     w.close("span");
 }
 
-fn pressable(w: &mut W<'_>, a: &Value, block: Option<&Value>) {
+pub(super) fn pressable(w: &mut W<'_>, a: &Value, block: Option<&Value>) {
     let bad = if get(a, "tone") == Some("bad") { "bad" } else { "" };
     let Some(icon) = get(a, "icon").filter(|i| !i.is_empty()) else {
         return w.act(a, bad, block, &[]);

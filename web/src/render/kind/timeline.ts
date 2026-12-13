@@ -1,4 +1,4 @@
-import { type BarGrab, barName, barSeries, day, firstFree, iso, lanes, parts, timeline as rules, words } from "../../core/kind/timeline.ts";
+import { anyActions, type BarGrab, barName, barSeries, collectOpen, day, firstFree, hasGestures, iso, lanes, MONTH_NAMES, openParent, parts, timeline as rules, WEEKDAYS, words, ZOOM_STEPS } from "../../core/kind/timeline.ts";
 import { toneVar, value } from "../../core/text.ts";
 import type { DaySpan, Gesture, Shown, TimeBar, Timeline, TimeRow } from "../../gen/types.ts";
 import { gestured, held } from "../../gesture.ts";
@@ -7,12 +7,12 @@ import { badge, tag } from "../badge.ts";
 import { kids } from "../block.ts";
 import type { Ctx } from "../ctx.ts";
 import { el, h } from "../dom.ts";
-
-const MONTH = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-const STEPS = [48, 32, 24, 16, 8, 4];
-const WD = "SMTWTFS";
+import { menu } from "../menu.ts";
+import { pressable } from "./row.ts";
 
 type Axis = { f: number; t: number; n: number; z: 1 | 2 | 3; live: boolean; lane: () => number };
+type FoldState = { one: boolean; key: string | null; menuScope: string | null; isOpen: (id: string, depth: number) => boolean; setOpen: (id: string, open: boolean, depth: number) => void };
+let unnamedMenu = 0;
 
 const vars = (e: HTMLElement, v: Record<string, number | string>) => {
   e.style.cssText += Object.entries(v)
@@ -22,7 +22,7 @@ const vars = (e: HTMLElement, v: Record<string, number | string>) => {
 };
 const clip = (a: number, b: number, x: Axis) => ({ o: Math.max(a, x.f) - x.f, d: Math.min(b, x.t) - Math.max(a, x.f) + 1 });
 const label = (month: number, year: number) => {
-  const full = MONTH[month] ?? "";
+  const full = MONTH_NAMES[month] ?? "";
   const forms = [full.slice(0, 3), `${full.slice(0, 3)} ${year}`, `${full} ${year}`].map((t) => h("s", "", h("i", "", t)));
   for (const s of forms.slice(0, 2)) s.setAttribute("aria-hidden", "true");
   return h("b", "", ...forms);
@@ -42,7 +42,7 @@ function axis(x: Axis, off: Set<number>, aside: string | null): HTMLElement {
   for (let d = x.f; d <= x.t; d++) {
     const c = el("span", off.has(d) ? "off" : "");
     const { date, weekday } = parts(d);
-    if (x.z === 1) c.append(h("b", "", String(date)), h("i", "", WD[weekday] ?? ""));
+    if (x.z === 1) c.append(h("b", "", String(date)), h("i", "", WEEKDAYS[weekday] ?? ""));
     else if (x.z === 2 && (weekday === 1 || d === x.f)) c.append(h("b", "", String(date)));
     dy.append(c);
   }
@@ -75,7 +75,7 @@ function barWrap(x: TimeBar, s: number, e: number, home: { o: number; d: number 
   return w;
 }
 
-function bar(b: Timeline, x: TimeBar, y: number, gap: number, ax: Axis, c: Ctx, lane: HTMLElement) {
+function bar(b: Timeline, r: TimeRow, x: TimeBar, y: number, gap: number, ax: Axis, c: Ctx, lane: HTMLElement) {
   const [s, e] = [day(x.start) ?? 0, day(x.end) ?? 0];
   const home = clip(s, e, ax);
   const w = barWrap(x, s, e, home, y, gap, ax);
@@ -85,7 +85,9 @@ function bar(b: Timeline, x: TimeBar, y: number, gap: number, ax: Axis, c: Ctx, 
   body.setAttribute("aria-label", barName(x));
   w.append(h("span", "tmbx", x.label ?? ""), body);
   lane.append(ghost, w, tag);
-  const movable = ax.live && (b.move != null || b.stretch != null) && !x.fixed;
+  const move = r.move ?? b.move;
+  const stretch = r.stretch ?? b.stretch;
+  const movable = ax.live && (move != null || stretch != null) && !x.fixed;
   body.setAttribute("role", movable ? "button" : "listitem");
   if (movable) body.setAttribute("aria-roledescription", "bar");
   if (x.tap) {
@@ -102,9 +104,9 @@ function bar(b: Timeline, x: TimeBar, y: number, gap: number, ax: Axis, c: Ctx, 
     return g;
   };
   const all: [HTMLElement | null, "body" | "start" | "end", Gesture | null | undefined][] = [
-    [body, "body", b.move],
-    [ax.z === 1 && s >= ax.f ? grip("start") : null, "start", b.stretch],
-    [ax.z === 1 && e <= ax.t ? grip("end") : null, "end", b.stretch],
+    [body, "body", move],
+    [stretch != null && ax.z === 1 && s >= ax.f ? grip("start") : null, "start", stretch],
+    [stretch != null && ax.z === 1 && e <= ax.t ? grip("end") : null, "end", stretch],
   ];
   for (const [g, part, gesture] of all) {
     if (!g || !gesture) continue;
@@ -132,6 +134,55 @@ const asideText = (v: Shown): string => (typeof v === "object" && "get" in v ? "
 const trackDetail = (b: Timeline, r: TimeRow, c: Ctx): HTMLElement[] =>
   b.aside && r.fold?.open === true && r.detail?.length ? [h("div", "tmdet", ...kids(r.detail, c))] : [];
 
+function trackMeta(b: Timeline, r: TimeRow, menuScope: string | null, c: Ctx): HTMLElement | null {
+  const flags = r.flags ?? [];
+  const rowActs = r.actions ?? [];
+  if (flags.length === 0 && rowActs.length === 0) return null;
+  const meta = el("div", "tmmt");
+  if (flags.length > 0) meta.append(h("div", "tmfl", ...flags.map((f) => badge("", f))));
+  if (rowActs.length > 0) {
+    const bar = el("div", "tmact");
+    for (const a of rowActs) {
+      const name = menuScope ? `track-${menuScope}-${r.id}` : `track-${r.id}`;
+      if (a.menu?.length) bar.append(...menu(name, "⋯", a.menu, "tmam", c, { block: b.id, said: a.label || "More" }));
+      else bar.append(pressable(a, b.id, c));
+    }
+    meta.append(bar);
+  }
+  return meta;
+}
+
+function trackLabel(b: Timeline, r: TimeRow, hasKids: boolean, isOpen: boolean, fold: FoldState, depth: number, c: Ctx): HTMLElement {
+  const lab = el("div", "tml");
+  if (hasKids) {
+    const caret = Object.assign(el("button", "tmcbt"), { type: "button" as const });
+    caret.setAttribute("aria-expanded", String(isOpen));
+    caret.setAttribute("aria-label", r.title);
+    caret.dataset["fold"] = r.id;
+    if (fold.key && depth === 0) caret.dataset["foldKey"] = fold.key;
+    const car = h("span", "tmcar", "▸");
+    car.setAttribute("aria-hidden", "true");
+    caret.append(car);
+    caret.onclick = () => fold.setOpen(r.id, !isOpen, depth);
+    caret.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight" && !isOpen) {
+        e.preventDefault();
+        fold.setOpen(r.id, true, depth);
+      } else if (e.key === "ArrowLeft" && isOpen) {
+        e.preventDefault();
+        fold.setOpen(r.id, false, depth);
+      }
+    });
+    const txt = h("div", "tmtxt", h("b", "", r.title), ...(r.subtitle ? [h("span", "", r.subtitle)] : []));
+    lab.append(h("div", "tmtop", caret, txt));
+  } else {
+    lab.append(h("b", "", r.title), ...(r.subtitle ? [h("span", "", r.subtitle)] : []));
+  }
+  const meta = trackMeta(b, r, fold.menuScope, c);
+  if (meta) lab.append(meta);
+  return lab;
+}
+
 function asideCell(b: Timeline, r: TimeRow, col: string, c: Ctx): HTMLElement {
   const cell = el("div", "tma");
   if (!r.aside) return cell;
@@ -151,9 +202,7 @@ function asideCell(b: Timeline, r: TimeRow, col: string, c: Ctx): HTMLElement {
   return cell;
 }
 
-function track(b: Timeline, r: TimeRow, ax: Axis, off: Set<number>, aside: string | null, c: Ctx): HTMLElement[] {
-  const label = h("div", "tml", h("b", "", r.title), ...(r.subtitle ? [h("span", "", r.subtitle)] : []));
-  const lead = aside !== null ? h("div", "tmlead", label, asideCell(b, r, aside, c)) : label;
+function trackLane(b: Timeline, r: TimeRow, ax: Axis, off: Set<number>, c: Ctx): HTMLElement {
   const lane = el("div", "tmn");
   const L = lanes(r.bars);
   vars(lane, { rows: L.n });
@@ -163,16 +212,29 @@ function track(b: Timeline, r: TimeRow, ax: Axis, off: Set<number>, aside: strin
     if (off.has(d)) lane.append(vars(el("div", "tmo"), { o: d - ax.f }));
     else if (ax.z > 1 && parts(d).weekday === 1) lane.append(vars(el("div", "tmk"), { o: d - ax.f }));
   }
-  const row = h("div", "tmr", lead, lane);
-  if (b.draw && ax.live) draw(b, r, ax, c, lane, b.draw);
+  const drawG = r.draw ?? b.draw;
+  if (drawG && ax.live) draw(b, r, ax, c, lane, drawG);
   for (const x of r.bars) {
     const [s, e] = [day(x.start), day(x.end)];
     if (s === null || e === null || e < ax.f || s > ax.t) continue;
     const y = L.of.get(x.id) ?? 0;
     const next = r.bars.filter((q) => L.of.get(q.id) === y && (day(q.start) ?? 0) > e).map((q) => day(q.start) ?? 0);
-    bar(b, x, y, Math.min(...next, ax.t + 1) - Math.min(e, ax.t) - 1, ax, c, lane);
+    bar(b, r, x, y, Math.min(...next, ax.t + 1) - Math.min(e, ax.t) - 1, ax, c, lane);
   }
-  return [row, ...trackDetail(b, r, c)];
+  return lane;
+}
+
+function track(b: Timeline, r: TimeRow, ax: Axis, off: Set<number>, aside: string | null, fold: FoldState, c: Ctx, depth: number): HTMLElement[] {
+  const children = r.children ?? [];
+  const hasKids = children.length > 0;
+  const isOpen = hasKids && fold.isOpen(r.id, depth);
+  const labelEl = trackLabel(b, r, hasKids, isOpen, fold, depth, c);
+  const lead = aside !== null ? h("div", "tmlead", labelEl, asideCell(b, r, aside, c)) : labelEl;
+  const row = h("div", depth > 0 ? "tmr tmch" : "tmr", lead, trackLane(b, r, ax, off, c));
+  row.dataset["track"] = r.id;
+  if (depth > 0) vars(row, { depth });
+  const nested = isOpen ? children.flatMap((ch) => track(b, ch, ax, off, aside, fold, c, depth + 1)) : [];
+  return [row, ...trackDetail(b, r, c), ...nested];
 }
 
 function draw(b: Timeline, r: TimeRow, ax: Axis, c: Ctx, lane: HTMLElement, gesture: Gesture) {
@@ -220,7 +282,7 @@ function rove(root: HTMLElement) {
 
 function makeAxis(b: Timeline, px: number | null, grid: HTMLElement): { ax: Axis | null; live: boolean; z: 1 | 2 | 3 } {
   const [f, t] = [day(b.from), day(b.to)];
-  const live = b.move != null || b.stretch != null || b.draw != null;
+  const live = hasGestures(b);
   const z: 1 | 2 | 3 = px === null || px >= 24 ? 1 : px >= 12 ? 2 : 3;
   const ax: Axis | null = f === null || t === null || t < f || b.tracks.length === 0 ? null : { f, t, n: t - f + 1, z, live, lane: () => grid.querySelector<HTMLElement>(".tmn")?.offsetWidth ?? 1 };
   return { ax, live, z };
@@ -238,19 +300,56 @@ function zoomBar(ax: Axis, px: number | null, wrap: HTMLElement, grid: HTMLEleme
   return h(
     "div",
     "tmz",
-    zoom("zoom out", "−", () => STEPS.find((s) => s < now()) ?? 4, px === 4),
+    zoom("zoom out", "−", () => ZOOM_STEPS.find((s) => s < now()) ?? 4, px === 4),
     zoom("fit to width", "fit", () => null, px === null),
-    zoom("zoom in", "+", () => [...STEPS].reverse().find((s) => s > now()) ?? 48, px === 48),
+    zoom("zoom in", "+", () => [...ZOOM_STEPS].reverse().find((s) => s > now()) ?? 48, px === 48),
   );
+}
+
+type FoldCtrl = FoldState & { attach: (wrap: HTMLElement) => void };
+
+function makeFold(b: Timeline, root: HTMLElement, repaint: () => void): FoldCtrl {
+  const one = b.fold === "one";
+  const key = one && b.id ? b.id : null;
+  const menuScope = b.id ? null : `u${++unnamedMenu}`;
+  let openOne: string | null = one ? openParent(b.tracks) : null;
+  const openMany = collectOpen(b.tracks);
+  return {
+    one,
+    key,
+    menuScope,
+    isOpen: (id, depth) => (one && depth === 0 ? openOne === id : openMany.has(id)),
+    setOpen: (id, open, depth) => {
+      if (one && depth === 0) openOne = open ? id : null;
+      else if (open) openMany.add(id);
+      else openMany.delete(id);
+      repaint();
+      root.querySelector<HTMLElement>(`.tmcbt[data-fold="${CSS.escape(id)}"]`)?.focus();
+      if (key && depth === 0) root.dispatchEvent(new CustomEvent("field", { bubbles: true, detail: { name: key, value: openOne } }));
+      else root.dispatchEvent(new CustomEvent("behave-sync", { bubbles: true }));
+    },
+    attach: (wrap) => {
+      if (!key) return;
+      wrap.dataset["foldOne"] = key;
+      wrap.addEventListener("tm-fold", (e) => {
+        const next = e instanceof CustomEvent && typeof e.detail?.open === "string" ? e.detail.open : null;
+        if (next !== openOne) {
+          openOne = next;
+          repaint();
+        }
+      });
+    },
+  };
 }
 
 /// A timeline: a title column and a day axis with the rows' bars; `move`, `stretch` and `draw` run on the gesture driver.
 export function timeline(b: Timeline, c: Ctx): HTMLElement {
   const root = el("div", "tm");
   const key = `zoom:${b.id ?? ""}`;
+  const fold = makeFold(b, root, () => paint());
   const paint = () => {
     const saved = Number(c.store.get(key));
-    const px = STEPS.includes(saved) ? saved : null;
+    const px = ZOOM_STEPS.includes(saved) ? saved : null;
     const grid = el("div", "tmg");
     const { ax, live, z } = makeAxis(b, px, grid);
     const head = h("div", "tmh", h("span", "tmt", b.title ?? ""));
@@ -259,18 +358,21 @@ export function timeline(b: Timeline, c: Ctx): HTMLElement {
     root.replaceChildren(head);
     if (!ax) return void root.append(h("div", "tme", b.empty ?? "Nothing scheduled"));
     const aside = b.aside?.label ?? null;
-    const wrap = vars(el("div", aside !== null ? "tmw tmas" : "tmw"), { n: ax.n });
+    const wcls = ["tmw", aside !== null ? "tmas" : "", anyActions(b.tracks) ? "tmacts" : ""].filter(Boolean).join(" ");
+    const wrap = vars(el("div", wcls), { n: ax.n });
+    fold.attach(wrap);
     if (px !== null) wrap.style.cssText += `--day:${px}px;`;
     wrap.append(grid);
     root.append(wrap);
     const off = new Set((b.off ?? []).flatMap((d) => day(d) ?? []));
     grid.append(axis(ax, off, aside));
-    for (const r of b.tracks) grid.append(...track(b, r, ax, off, aside, c));
+    for (const r of b.tracks) grid.append(...track(b, r, ax, off, aside, fold, c, 0));
     head.append(
       zoomBar(ax, px, wrap, grid, (next, name) => {
         c.store.put(key, next === null ? null : String(next));
         paint();
         root.querySelector<HTMLElement>(`.tmz>[aria-label="${name}"]`)?.focus();
+        root.dispatchEvent(new CustomEvent("behave-sync", { bubbles: true }));
       }),
     );
     const first = root.querySelector<HTMLElement>("[data-grab]");

@@ -36,23 +36,23 @@ function round(d: Round, now: boolean, cx: Ctx) {
 
 const word = /^[\w-]+$/;
 
-const go = (x: Act, b: Row, cx: Ctx) => () => (x.tap ? (haptic(x.haptic), cx.tap(x.tap)) : void cx.act({ action: x.action ?? "", block: b.id, values: x.values ?? {}, confirm: x.confirm, haptic: x.haptic, form: x.form }));
+const go = (x: Act, block: string | null | undefined, cx: Ctx) => () => (x.tap ? (haptic(x.haptic), cx.tap(x.tap)) : void cx.act({ action: x.action ?? "", block, values: x.values ?? {}, confirm: x.confirm, haptic: x.haptic, form: x.form }));
 
-function pressable(a: Act, i: number, b: Row, cx: Ctx) {
+export function pressable(a: Act, i: number, block: string | null | undefined, cx: Ctx) {
   const url = urlOf(a.tap);
   const bad = a.tone === "bad" ? "bad" : "";
-  if (!a.icon) return createElement(Fragment, { key: i }, act(a, bad, cx, url, url ? undefined : go(a, b, cx)));
+  if (!a.icon) return createElement(Fragment, { key: i }, act(a, bad, cx, url, url ? undefined : go(a, block, cx)));
   const k = actionOf(a);
   const face = svgIcon(a.icon) ?? h("span", "as-button-label", null, word.test(a.icon) ? a.label : a.icon);
   const own = { key: i, "aria-label": a.label, title: a.label, "data-action": sends(a.tap, a.action), "data-act": k || undefined };
   const cls = `ia ${bad}`.trim();
   if (url) return h("a", `btn ${cls}`, { ...own, ...out(url) }, face);
-  return h("button", cls, { ...own, type: "button", disabled: (k !== undefined && cx.v.acts.has(k)) || undefined, onClick: go(a, b, cx) }, face);
+  return h("button", cls, { ...own, type: "button", disabled: (k !== undefined && cx.v.acts.has(k)) || undefined, onClick: go(a, block, cx) }, face);
 }
 
 function buttons(b: Row, cx: Ctx) {
   if (!b.buttons?.length) return null;
-  return h("span", "rbs b-row__buttons", { onClick: (e: MouseEvent) => e.stopPropagation() }, ...b.buttons.map((a, i) => pressable(a, i, b, cx)));
+  return h("span", "rbs b-row__buttons", { onClick: (e: MouseEvent) => e.stopPropagation() }, ...b.buttons.map((a, i) => pressable(a, i, b.id, cx)));
 }
 
 function trail(b: Row, cx: Ctx) {
@@ -64,7 +64,7 @@ function trail(b: Row, cx: Ctx) {
   const a = b.button;
   if (!a && !more && !folded) return null;
   const url = a ? urlOf(a.tap) : undefined;
-  return h("span", "rb b-row__trail", { onClick: (e: MouseEvent) => e.stopPropagation() }, a ? act(a, a.tone === "bad" ? "bad" : "", cx, url, url ? undefined : go(a, b, cx)) : null, more, folded);
+  return h("span", "rb b-row__trail", { onClick: (e: MouseEvent) => e.stopPropagation() }, a ? act(a, a.tone === "bad" ? "bad" : "", cx, url, url ? undefined : go(a, b.id, cx)) : null, more, folded);
 }
 
 const dot = (b: Row, cx: Ctx) => (b.unread ? h("i", "rud b-row__unread", { role: "img", "aria-label": words["dot"]?.[cx.locale.lang === "th" ? 1 : 0] ?? "" }) : null);

@@ -29,6 +29,18 @@ fn checks(f: &Value) -> Vec<Check> {
     written.filter_map(|c| Check::deserialize(c).ok()).collect()
 }
 
+fn track_acts<'a>(tracks: &'a [Value], out: &mut Vec<&'a Value>) {
+    for r in tracks {
+        if let Some(xs) = r.get("actions").and_then(Value::as_array) {
+            out.extend(xs);
+        }
+        out.extend(Word::ALL.into_iter().filter_map(|w| r.get(w)));
+        if let Some(cs) = r.get("children").and_then(Value::as_array) {
+            track_acts(cs, out);
+        }
+    }
+}
+
 fn acts(o: &serde_json::Map<String, Value>) -> Vec<&Value> {
     let row_buttons = o
         .get("buttons")
@@ -56,6 +68,9 @@ fn acts(o: &serde_json::Map<String, Value>) -> Vec<&Value> {
         .chain(foot_acts)
         .chain(std::iter::once("button").chain(Word::ALL).filter_map(|k| o.get(k)))
         .collect();
+    if let Some(ts) = o.get("tracks").and_then(Value::as_array) {
+        track_acts(ts, &mut all);
+    }
     let menus: Vec<&Value> = all.iter().filter_map(|a| a.get("menu")?.as_array()).flatten().collect();
     all.extend(menus);
     all
@@ -186,6 +201,17 @@ fn seed(b: &Value, s: &mut State) {
                         .unwrap_or_default(),
                 );
             }
+        }
+    }
+    if o.get("type").and_then(Value::as_str) == Some("timeline") && o.get("fold").and_then(Value::as_str) == Some("one")
+    {
+        if let Some(id) = o.get("id").and_then(Value::as_str).filter(|n| !n.is_empty()) {
+            let open = o
+                .get("tracks")
+                .and_then(Value::as_array)
+                .and_then(|ts| crate::kind::tracks::open_parent(ts))
+                .map_or(Lit::Null, |r| Lit::Str(r.into()));
+            s.insert(id.into(), open);
         }
     }
     children(o).for_each(|c| seed(c, s));

@@ -13,6 +13,16 @@ const syncPicked = (root: HTMLElement, s: State): void => {
   });
 };
 
+const syncFolded = (root: HTMLElement, s: State): void => {
+  root.querySelectorAll<HTMLElement>(".tmw[data-fold-one]").forEach((w) => {
+    const k = w.dataset["foldOne"] ?? "";
+    if (!k || !own(s, k)) return;
+    const want = typeof s[k] === "string" ? s[k] : "";
+    const cur = w.querySelector<HTMLButtonElement>(".tmr:not(.tmch) .tmcbt[aria-expanded=true]")?.dataset["fold"] ?? "";
+    if (cur !== want) w.dispatchEvent(new CustomEvent("tm-fold", { detail: { open: want || null } }));
+  });
+};
+
 const pickTile = (target: EventTarget | null, state: () => State, edits: State): boolean => {
   const tile = target instanceof Element ? target.closest<HTMLButtonElement>("button.st[data-pick][data-tile]") : null;
   if (!tile) return false;
@@ -47,6 +57,7 @@ export function behave(root: HTMLElement, model: () => unknown): () => void {
   const sync = () => {
     const s = state();
     const v = view(model(), s);
+    syncFolded(root, s);
     root.querySelectorAll<HTMLElement>("[data-block][data-id]").forEach((e) => {
       const id = e.dataset["id"] ?? "";
       e.hidden = v.hidden.has(id);
@@ -81,6 +92,7 @@ export function behave(root: HTMLElement, model: () => unknown): () => void {
     touched.add(e.detail["name"]);
     sync();
   });
+  root.addEventListener("behave-sync", sync);
   root.addEventListener("click", (e) => {
     if (tapClick(e.target, model, state, edits)) sync();
   });

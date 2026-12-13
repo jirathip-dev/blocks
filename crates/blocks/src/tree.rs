@@ -439,21 +439,43 @@ fn node(v: &Value, kinds: &[&str], types: Option<&[&str]>, hide: &BTreeSet<Strin
     }
 }
 
+fn timeline_details<'a>(tracks: &'a [Value], one: bool, open: Option<&str>, out: &mut Vec<&'a Value>) {
+    for r in tracks {
+        let is_open = r.get("fold").and_then(|f| f.get("open")) == Some(&Value::Bool(true));
+        if is_open {
+            if let Some(ds) = r.get("detail").and_then(Value::as_array) {
+                out.extend(ds);
+            }
+        }
+        let kids = r.get("children").and_then(Value::as_array).filter(|c| !c.is_empty());
+        let show_kids = if one {
+            open.is_some_and(|id| r.get("id").and_then(Value::as_str) == Some(id))
+        } else {
+            is_open
+        };
+        if show_kids {
+            if let Some(cs) = kids {
+                timeline_details(cs, false, None, out);
+            }
+        }
+    }
+}
+
 fn beneath(v: &Value, drawn: Drawn) -> (Vec<&Value>, Vec<&Value>) {
     let mut veiled: Vec<&Value> = vec![];
     let under: Vec<&Value> = match (drawn, v.as_object()) {
         (Drawn::Native, Some(_)) if shut(v) => vec![],
-        (Drawn::Native, Some(o)) if text_of(v, "type") == Some("timeline") => o
-            .get("aside")
-            .filter(|a| a.is_object())
-            .and_then(|_| o.get("tracks"))
-            .and_then(Value::as_array)
-            .into_iter()
-            .flatten()
-            .filter(|r| r.get("fold").and_then(|f| f.get("open")) == Some(&Value::Bool(true)))
-            .filter_map(|r| r.get("detail").and_then(Value::as_array))
-            .flatten()
-            .collect(),
+        (Drawn::Native, Some(o)) if text_of(v, "type") == Some("timeline") => {
+            let mut out = vec![];
+            if o.get("aside").is_some_and(Value::is_object) {
+                if let Some(ts) = o.get("tracks").and_then(Value::as_array) {
+                    let one = o.get("fold").and_then(Value::as_str) == Some("one");
+                    let open = one.then(|| crate::kind::tracks::open_parent(ts)).flatten();
+                    timeline_details(ts, one, open, &mut out);
+                }
+            }
+            out
+        }
         (Drawn::Native, Some(o))
             if text_of(v, "type") == Some("card") && text_of(v, "buttons_at") == Some("header") =>
         {

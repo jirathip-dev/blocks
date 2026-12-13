@@ -64,24 +64,49 @@ function props(s: Shape, v: unknown): Record<string, Shape> {
   return { ...(s.$ref === undefined ? {} : props(defs[s.$ref.replace("#/$defs/", "")] ?? false, v)), ...s.properties, ...(alt === undefined ? {} : props(alt, v)) };
 }
 
+const stripTracks = (xs: unknown[]): unknown[] =>
+  xs.map((r) => (isObj(r) ? { ...r, ...("detail" in r ? { detail: [] } : null), ...(Array.isArray(r["children"]) ? { children: stripTracks(r["children"]) } : null) } : r));
+
 function shallow(o: Obj): Obj {
   const top: Obj = { ...o };
   for (const k of LISTS) if (k in top && !(k === "buttons" && top["type"] === "row")) top[k] = [];
   if (Array.isArray(top["rounds"])) top["rounds"] = top["rounds"].map((r) => (isObj(r) && "blocks" in r ? { ...r, blocks: [] } : r));
-  if (Array.isArray(top["tracks"])) top["tracks"] = top["tracks"].map((r) => (isObj(r) && "detail" in r ? { ...r, detail: [] } : r));
+  if (Array.isArray(top["tracks"])) top["tracks"] = stripTracks(top["tracks"]);
   return top;
 }
 
-function sentOnce(top: Obj): Obj {
+function dedupWords(o: Obj): Obj {
   const seen = new Set<unknown>();
-  const action = (w: string) => (isObj(top[w]) ? str(top[w]["action"]) : undefined);
+  const action = (w: string) => (isObj(o[w]) ? str(o[w]["action"]) : undefined);
   const twice = WORDS.filter((w) => {
     const a = action(w);
     return a !== undefined && (seen.has(a) || !seen.add(a));
   });
-  const v = { ...top };
+  const v = { ...o };
   for (const w of twice) delete v[w];
   return v;
+}
+
+const dedupTracks = (xs: unknown[]): unknown[] =>
+  xs.map((r) => {
+    if (!isObj(r)) return r;
+    const v = dedupWords(r);
+    if (Array.isArray(v["children"])) v["children"] = dedupTracks(v["children"]);
+    return v;
+  });
+
+function sentOnce(top: Obj): Obj {
+  const v = dedupWords(top);
+  if (Array.isArray(v["tracks"])) v["tracks"] = dedupTracks(v["tracks"]);
+  return v;
+}
+
+function trackDetails(xs: unknown[], prefix: string, lists: [string, unknown][]): void {
+  xs.forEach((r, i) => {
+    if (!isObj(r)) return;
+    if ("detail" in r) lists.push([`${prefix}/${i}/detail`, r["detail"]]);
+    if (Array.isArray(r["children"])) trackDetails(r["children"], `${prefix}/${i}/children`, lists);
+  });
 }
 
 function placed(o: Obj): [string, unknown][] {
@@ -89,9 +114,12 @@ function placed(o: Obj): [string, unknown][] {
   const rounds = Array.isArray(o["rounds"]) ? o["rounds"] : [];
   rounds.forEach((r, i) => isObj(r) && "blocks" in r && lists.push([`rounds/${i}/blocks`, r["blocks"]]));
   const tracks = Array.isArray(o["tracks"]) ? o["tracks"] : [];
-  tracks.forEach((r, i) => isObj(r) && "detail" in r && lists.push([`tracks/${i}/detail`, r["detail"]]));
+  trackDetails(tracks, "tracks", lists);
   return lists.flatMap(([at, l]) => (Array.isArray(l) ? l.map((v, i): [string, unknown] => [`${at}/${i}`, v]) : []));
 }
+
+const tracksHaveGesture = (xs: unknown[]): boolean =>
+  xs.some((r) => isObj(r) && (WORDS.some((w) => isObj(r[w])) || (Array.isArray(r["children"]) && tracksHaveGesture(r["children"]))));
 
 const hit = (v: unknown): boolean => (Array.isArray(v) ? v.some(hit) : isObj(v) && !("type" in v) && (("hits" in v && "text" in v) || Object.values(v).some(hit)));
 
@@ -169,6 +197,27 @@ function unscreen(s: Obj): string | undefined {
   return undefined;
 }
 
+function untimelineTracks(xs: unknown[]): string | undefined {
+  for (const r of xs) {
+    if (!isObj(r)) continue;
+    if (Array.isArray(r["actions"])) {
+      const menus = r["actions"].filter((a) => isObj(a) && Array.isArray(a["menu"]) && a["menu"].length > 0).length;
+      const buttons = r["actions"].length - menus;
+      if (buttons > 6) return "a timeline track takes at most six action buttons";
+      if (menus > 1) return "a timeline track takes at most one action menu";
+    }
+    if (Array.isArray(r["children"])) {
+      const why = untimelineTracks(r["children"]);
+      if (why !== undefined) return why;
+    }
+  }
+  return undefined;
+}
+
+function untimeline(s: Obj): string | undefined {
+  return Array.isArray(s["tracks"]) ? untimelineTracks(s["tracks"]) : undefined;
+}
+
 class Walk {
   ids = new Map<string, string>();
   acts = new Map<string, string>();
@@ -188,12 +237,13 @@ class Walk {
     }
     const kind = str(v["type"]) ?? "";
     const id = str(v["id"]);
+    const tlNeed = kind === "timeline" && (v["fold"] === "one" || (Array.isArray(v["tracks"]) && tracksHaveGesture(v["tracks"])));
     if (id === "") this.out.push({ fault: "unnamed", kind });
     else if (id !== undefined) {
       const first = this.ids.get(id);
       this.ids.set(id, at);
       if (first !== undefined) this.out.push({ fault: "twice", id, at: [first, at] });
-    } else if (kind === "island" || WORDS.some((w) => isObj(v[w]))) this.out.push({ fault: "unnamed", kind });
+    } else if (kind === "island" || tlNeed || WORDS.some((w) => isObj(v[w]))) this.out.push({ fault: "unnamed", kind });
     const core = KINDS.includes(kind);
     const fallback = isObj(v["fallback"]) ? str(v["fallback"]["title"]) : undefined;
     if ((kind === "island" || (this.app.includes(kind) && !core)) && !fallback) this.out.push({ fault: "bare", kind, id: id ?? "" });
@@ -214,7 +264,7 @@ class Walk {
   sends(v: unknown, at: string, scope: string) {
     if (Array.isArray(v)) return v.forEach((x, i) => (isObj(x) || Array.isArray(x)) && this.sends(x, `${at}/${i}`, scope));
     if (!isObj(v)) return;
-    if ("values" in v && "menu" in v && "id" in v) scope = `${scope}/${JSON.stringify(v["id"])}`;
+    if ((("values" in v && "menu" in v) || "bars" in v) && "id" in v) scope = `${scope}/${JSON.stringify(v["id"])}`;
     for (const k of LINKS) {
       const url = str(v[k]);
       if (url !== undefined && !linkable(url)) this.out.push({ fault: "link", at, url });
@@ -237,7 +287,7 @@ class Walk {
     } else {
       const known = props(def, top);
       for (const field of sorted(top)) if (!(field in known) && field !== "type" && field !== "fallback") this.out.push({ fault: "extra", kind, field });
-      const why = kind === "steps" ? unplaced(top) : kind === "row" ? unrow(top, o) : kind === "stat" ? unstat(top) : kind === "screen" ? unscreen(top) : undefined;
+      const why = kind === "steps" ? unplaced(top) : kind === "row" ? unrow(top, o) : kind === "stat" ? unstat(top) : kind === "screen" ? unscreen(top) : kind === "timeline" ? untimeline(top) : undefined;
       if (why !== undefined) this.out.push({ fault: "shape", kind, why });
       if (Object.entries(o).some(([f, v]) => (kind !== "row" || f !== "subtitle") && hit(v))) this.out.push({ fault: "shape", kind, why: "hits on a label that is not a row's subtitle" });
     }
@@ -245,7 +295,8 @@ class Walk {
     const groupedFields = Array.isArray(o["groups"]) ? o["groups"].flatMap((g) => (isObj(g) && Array.isArray(g["fields"]) ? g["fields"] : [])) : [];
     const fields = kind === "form" || kind === "config" ? [...topFields, ...groupedFields] : [];
     const pick = kind === "stat" && isObj(o["pick"]) ? str(o["pick"]["name"]) : undefined;
-    const names = kind === "chips" || kind === "choice" ? [o["name"]] : kind === "stat" ? (pick ? [pick] : []) : fields.map((f) => (isObj(f) ? f["name"] : undefined));
+    const tlKey = kind === "timeline" && o["fold"] === "one" ? str(o["id"]) : undefined;
+    const names = kind === "chips" || kind === "choice" ? [o["name"]] : kind === "stat" ? (pick ? [pick] : []) : kind === "timeline" ? (tlKey ? [tlKey] : []) : fields.map((f) => (isObj(f) ? f["name"] : undefined));
     for (const n of names) if (typeof n === "string") this.keys.push(n);
     const id = str(o["id"]);
     if ((kind === "list" || kind === "table") && id !== undefined) this.rows.add(id);

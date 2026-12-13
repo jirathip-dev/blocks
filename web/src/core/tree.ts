@@ -1,6 +1,6 @@
 import { hooks, names, roles } from "../gen/hooks.ts";
 import type { Block, Lit, TreeDrawn, TreeNode } from "../gen/types.ts";
-import { evaluate, type State } from "./eval.ts";
+import { evaluate, openParentId, type State } from "./eval.ts";
 
 export type Blk = { [k: string]: unknown };
 export const isBlk = (v: unknown): v is Blk => typeof v === "object" && v !== null;
@@ -44,12 +44,29 @@ function found(b: Blk): Blk[] | null {
   return s && typeof s["value"] === "string" && s["value"] ? blks(s["results"]) : null;
 }
 
+function timelineDetails(tracks: Blk[], one: boolean, open: string | null): unknown[] {
+  const out: unknown[] = [];
+  for (const r of tracks) {
+    const isOpen = isBlk(r["fold"]) && r["fold"]["open"] === true;
+    if (isOpen && Array.isArray(r["detail"])) out.push(...r["detail"]);
+    const cs = blks(r["children"]);
+    const showKids = one ? open !== null && r["id"] === open : isOpen;
+    if (cs.length > 0 && showKids) out.push(...timelineDetails(cs, false, null));
+  }
+  return out;
+}
+
 function under(b: Blk, drawn: TreeDrawn): unknown[] {
   if (drawn === "fallback") return Array.isArray(b["blocks"]) ? b["blocks"] : [];
   if (drawn === "hidden") return [];
   const fold = b["type"] === "section" && isBlk(b["fold"]) ? b["fold"] : null;
   if (b["type"] === "tool" || fold?.["open"] === false) return [];
-  if (b["type"] === "timeline") return isBlk(b["aside"]) ? blks(b["tracks"]).filter((r) => isBlk(r["fold"]) && r["fold"]["open"] === true).flatMap((r) => (Array.isArray(r["detail"]) ? r["detail"] : [])) : [];
+  if (b["type"] === "timeline") {
+    if (!isBlk(b["aside"])) return [];
+    const ts = blks(b["tracks"]);
+    const one = b["fold"] === "one";
+    return timelineDetails(ts, one, one ? openParentId(ts) : null);
+  }
   if (b["type"] === "card" && b["buttons_at"] === "header") return ["buttons", "blocks"].flatMap((k) => (Array.isArray(b[k]) ? b[k] : []));
   const hits = found(b);
   if (hits) return hits;

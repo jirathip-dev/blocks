@@ -65,7 +65,7 @@ function round(d: Round, now: boolean, c: Ctx): HTMLElement {
 
 const word = /^[\w-]+$/;
 
-function pressable(a: Act, b: Row, c: Ctx): HTMLElement {
+export function pressable(a: Act, block: string | null | undefined, c: Ctx): HTMLElement {
   const bad = a.tone === "bad" ? "bad" : "";
   const glyph = a.icon && !word.test(a.icon) ? a.icon : undefined;
   const x = a.icon ? btn(glyph ?? a.label, `ia ${bad}`.trim(), urlOf(a.tap), sends(a.tap, a.action)) : btn(a.label, bad, urlOf(a.tap), sends(a.tap, a.action));
@@ -75,13 +75,13 @@ function pressable(a: Act, b: Row, c: Ctx): HTMLElement {
     x.title = a.label;
     x.setAttribute("aria-label", a.label);
   }
-  x.onclick = () => fire(a, x, c, b.id);
+  x.onclick = () => fire(a, x, c, block);
   return offable(x, a);
 }
 
 function buttons(b: Row, c: Ctx): HTMLElement[] {
   if (!b.buttons?.length) return [];
-  const t = h("span", "rbs b-row__buttons", ...b.buttons.map((a) => pressable(a, b, c)));
+  const t = h("span", "rbs b-row__buttons", ...b.buttons.map((a) => pressable(a, b.id, c)));
   t.onclick = (e) => e.stopPropagation();
   return [t];
 }
@@ -93,7 +93,7 @@ function trail(b: Row, c: Ctx): HTMLElement[] {
   const all = b.buttons ?? [];
   const out = menu("menu", "⋯", own, all.length ? "rbm" : "", c, { block: b.id, said });
   if (all.length) out.push(...menu("fold", "⋯", [...all, ...own], "rbf", c, { block: b.id, said }));
-  if (a) out.unshift(pressable({ ...a, icon: null }, b, c));
+  if (a) out.unshift(pressable({ ...a, icon: null }, b.id, c));
   if (!out.length) return [];
   const t = h("span", "rb b-row__trail", ...out);
   t.onclick = (e) => e.stopPropagation();

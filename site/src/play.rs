@@ -13,7 +13,7 @@ macro_rules! core {
     };
 }
 
-const CRATE: [(&str, &str); 19] = [
+const CRATE: [(&str, &str); 20] = [
     core!("chart"),
     core!("import"),
     core!("lines"),
@@ -33,6 +33,10 @@ const CRATE: [(&str, &str); 19] = [
     core!("terminal"),
     core!("keyrow"),
     core!("tokens"),
+    (
+        "crates/blocks/src/kind/sample.rs",
+        include_str!("../../crates/blocks/src/kind/sample.rs"),
+    ),
 ];
 
 /// The lines of a source file that build a block: the whole `fn` its id is written in, numbered from 1.
