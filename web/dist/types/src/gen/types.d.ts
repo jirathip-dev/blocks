@@ -2049,6 +2049,7 @@ export type Timeline = {
     stretch?: Gesture | null;
     title?: string | null;
     to: string;
+    today?: string | null;
     tracks: TimeRow[];
 };
 export type TimelineFold = "one" | "many";

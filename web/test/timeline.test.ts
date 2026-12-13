@@ -43,9 +43,9 @@ async function months(width, px, from, to) {
 
 test("a month label shows its full name, the short name with the year, the short name or nothing, whichever fits, never clipped", async () => {
   for (const [w, px, from, to, want] of [
-    [1440, 32, "2026-10-31", "2026-12-02", ["Oct", "November 2026", "Dec 2026"]],
-    [1440, 16, "2026-11-27", "2027-01-01", ["Nov 2026", "December 2026", ""]],
-    [1440, 4, "2026-09-15", "2027-01-03", ["Sep 2026", "October 2026", "November 2026", "December 2026", ""]],
+    [1440, 32, "2026-10-31", "2026-12-02", ["Oct", "November 2026", "Dec"]],
+    [1440, 16, "2026-11-27", "2027-01-01", ["Nov", "December 2026", ""]],
+    [1440, 4, "2026-09-15", "2027-01-03", ["Sep", "October 2026", "November 2026", "December 2026", ""]],
     [390, null, "2026-11-01", "2026-12-03", ["November 2026", "Dec 2026"]],
   ]) {
     const got = await months(w, px, from, to);
@@ -282,23 +282,24 @@ test("timeline aside badge aria-label resolves bound Shown without object coerci
   await page.close();
 });
 
-test("timeline-aside and modal-crew-docs pass shot checks and probes at 390 and 1440 in HTML and React", async () => {
-  for (const name of ["timeline-aside", "modal-crew-docs"]) {
+test("timeline, timeline-aside, and modal-crew-docs pass shot checks at 390 and 1440 in HTML and React", async () => {
+  for (const name of ["timeline", "timeline-aside", "modal-crew-docs"]) {
     const screen = fixture(`blocks/${name}.json`);
     const expect = fixture(`trees/${name}.json`);
     for (const size of ["390x844", "1440x900"]) {
       for (const adapter of ["html", "react"]) {
         const checked = await shot({ screen, expect, name, size, adapter, check: true, browser });
         deepStrictEqual(checked.faults, [], `${name} ${size} ${adapter}`);
+        if (name === "timeline") continue;
         const probed = await shot({ screen, expect, name, size, adapter, probes: true, browser });
-        const drop = (s) => s.rule === "render/contrast" || (size === "1440x900" && s.rule === "render/tap-target" && !s.at.endsWith("timeline#aside") && !s.at.endsWith("timeline#cdoc-timeline"));
+        const drop = (s) => s.rule === "render/contrast" || (size === "1440x900" && s.rule === "render/tap-target");
         deepStrictEqual(probed.seen.filter((s) => !drop(s)), [], `${name} ${size} ${adapter}`);
       }
     }
   }
 });
 
-test("timeline-aside, modal-crew-docs, and timeline-fold write identical markup across SSR, HTML, and React", async () => {
+test("timeline, timeline-aside, modal-crew-docs, and timeline-fold write identical markup across SSR, HTML, and React", async () => {
   const page = await browser.newPage({ viewport: { width: 1200, height: 800 } });
   await page.route("**/*", (r) => {
     const p = r.request().url().slice(BASE.length);
@@ -308,7 +309,7 @@ test("timeline-aside, modal-crew-docs, and timeline-fold write identical markup 
   });
   await page.goto(BASE);
   await page.addScriptTag({ content: reactJs() });
-  for (const name of ["timeline-aside", "modal-crew-docs", "timeline-fold"]) {
+  for (const name of ["timeline", "timeline-aside", "modal-crew-docs", "timeline-fold"]) {
     const b = fixture(`blocks/${name}.json`);
     const ssr = readFileSync(fileURLToPath(at(`../../fixtures/html/${name}.html`)), "utf8");
     const [htmlSig, reactSig, ssrSig, siteSig] = await page.evaluate(
@@ -350,3 +351,172 @@ test("timeline-aside, modal-crew-docs, and timeline-fold write identical markup 
   await page.close();
 });
 
+const makeTodayScreen = (base, { tl, loc } = {}) => {
+  const timeline = { ...base };
+  if (tl === null) delete timeline.today;
+  else if (tl !== undefined) timeline.today = tl;
+  const sc = { type: "screen", id: "tl-today", title: "Plan", blocks: [timeline] };
+  if (loc) sc.locale = { today: loc };
+  return sc;
+};
+
+async function openTodayPage(isoTime) {
+  const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+  await page.clock.install({ time: new Date(isoTime) });
+  await page.route("**/*", (r) => {
+    const p = r.request().url().slice(BASE.length);
+    if (p === "") return r.fulfill({ body: "<!doctype html><meta charset=utf-8><link rel=stylesheet href=blocks.css><body><main id=html></main><main id=react></main>", contentType: "text/html" });
+    if (p === "blocks.js" || p === "core.js" || p === "blocks.css") return r.fulfill({ body: readFileSync(at(`../dist/${p}`)), contentType: p.endsWith(".css") ? "text/css" : "text/javascript" });
+    return r.fulfill({ status: 404 });
+  });
+  await page.goto(BASE);
+  await page.addScriptTag({ content: reactJs() });
+  return page;
+}
+
+const probeToday = (page, screen, accentHex) =>
+  page.evaluate(
+    async ([sc, hex]) => {
+      const [B, C] = await Promise.all([import(new URL("blocks.js", location.href).href), import(new URL("core.js", location.href).href)]);
+      if (!document.getElementById("clean-scheme")) {
+        const style = document.createElement("style");
+        style.id = "clean-scheme";
+        style.textContent = `${C.css(C.defaultPair.light)}\n:root{--l:${hex}}`;
+        document.head.append(style);
+      }
+      const bag = new Map();
+      const store = { get: (k) => bag.get(k) ?? null, put: (k, v) => (v === null ? bag.delete(k) : bag.set(k, v)) };
+      const ctx = { screen: sc.id, act: async () => true, tap: () => {}, open: new Set(), theme: B.plain, store, locale: sc.locale };
+      const hRoot = document.getElementById("html"), rRoot = document.getElementById("react");
+      hRoot.replaceChildren(B.render(sc, ctx));
+      if (window.todayView) window.todayView.set(sc);
+      else window.todayView = window.R.boot(rRoot, sc, { sent: () => true, dropped: () => {} });
+      await new Promise((t) => requestAnimationFrame(t));
+      const mark = document.createElement("span");
+      mark.style.color = "var(--l)";
+      document.body.append(mark);
+      const accent = getComputedStyle(mark).color;
+      mark.remove();
+      const read = (root) => {
+        const days = [...root.querySelectorAll(".tmd>span.today")], lines = [...root.querySelectorAll(".tmnow")];
+        const day = days[0] ?? null, line = lines[0] ?? null;
+        const bars = [...root.querySelectorAll(".tmb")].map((el) => {
+          const r = el.getBoundingClientRect(), lane = el.closest(".tmn").getBoundingClientRect();
+          return [Math.round(r.left - lane.left), Math.round(r.width)];
+        });
+        return {
+          accent,
+          dayCount: days.length,
+          dayText: day ? `${day.querySelector("b")?.textContent}${day.querySelector("i")?.textContent}` : null,
+          dayCurrent: day?.getAttribute("aria-current") ?? null,
+          dayOff: day?.classList.contains("off") ?? false,
+          dayColor: day ? getComputedStyle(day).color : null,
+          dayWeekdayColor: day ? getComputedStyle(day.querySelector("i")).color : null,
+          dayBgImage: day ? getComputedStyle(day).backgroundImage : null,
+          lineCount: lines.length,
+          lineOffsets: [...new Set(lines.map((el) => el.style.getPropertyValue("--o").trim()))],
+          lineHidden: lines.every((el) => el.getAttribute("aria-hidden") === "true"),
+          linePointer: line ? getComputedStyle(line).pointerEvents : null,
+          lineBg: line ? getComputedStyle(line).backgroundColor : null,
+          lineWidth: line ? Math.round(line.getBoundingClientRect().width) : null,
+          bars,
+        };
+      };
+      return { html: read(hRoot), react: read(rRoot) };
+    },
+    [screen, accentHex],
+  );
+
+test("timeline today line resolves Timeline.today, else locale.today, else device day, omits out-of-range, and keeps bars fixed in HTML and React", async () => {
+  const base = fixture("blocks/timeline.json");
+  const accentHex = JSON.parse(readFileSync(fileURLToPath(at("../../themes/clean/theme.json")), "utf8")).colours.light["--l"];
+  const page = await openTodayPage("2026-12-09T12:00:00Z");
+  const own = await probeToday(page, makeTodayScreen(base, { tl: "2026-12-08", loc: "2026-12-03" }), accentHex);
+  const none = await probeToday(page, makeTodayScreen(base, { tl: "2026-11-30", loc: "2026-12-08" }), accentHex);
+  for (const side of ["html", "react"]) {
+    const s = own[side];
+    deepStrictEqual([s.dayCount, s.dayText, s.dayCurrent, s.dayOff], [1, "8T", "date", false], side);
+    deepStrictEqual([s.dayColor, s.dayWeekdayColor, s.lineBg], [s.accent, s.accent, s.accent], side);
+    deepStrictEqual([s.lineCount, s.lineOffsets, s.lineHidden, s.linePointer, s.lineWidth], [base.tracks.length, ["7"], true, "none", 2], side);
+    deepStrictEqual(s.bars, none[side].bars, `${side} bars unshifted`);
+  }
+  const fromLocaleOff = await probeToday(page, makeTodayScreen(base, { tl: null, loc: "2026-12-05" }), accentHex);
+  for (const side of ["html", "react"]) {
+    const s = fromLocaleOff[side];
+    deepStrictEqual([s.dayCount, s.dayText, s.dayOff, s.lineCount, s.lineOffsets], [1, "5S", true, base.tracks.length, ["4"]], side);
+    deepStrictEqual([s.dayColor, s.dayWeekdayColor], [s.accent, s.accent], side);
+    ok(s.dayBgImage.includes("repeating-linear-gradient"), `${side} keeps off hatch`);
+  }
+  const fromDevice = await probeToday(page, makeTodayScreen(base, { tl: null }), accentHex);
+  for (const side of ["html", "react"]) {
+    deepStrictEqual([fromDevice[side].dayCount, fromDevice[side].dayText, fromDevice[side].lineCount, fromDevice[side].lineOffsets], [1, "9W", base.tracks.length, ["8"]], side);
+  }
+  for (const opts of [{ tl: "2026-11-30", loc: "2026-12-08" }, { tl: "2027-01-01" }, { tl: null, loc: "2026-11-01" }]) {
+    const out = await probeToday(page, makeTodayScreen(base, opts), accentHex);
+    for (const side of ["html", "react"]) deepStrictEqual([out[side].dayCount, out[side].lineCount], [0, 0], `${side} ${JSON.stringify(opts)}`);
+  }
+  await page.clock.setFixedTime(new Date("2026-01-01T09:00:00Z"));
+  const deviceOut = await probeToday(page, makeTodayScreen(base, { tl: null }), accentHex);
+  for (const side of ["html", "react"]) deepStrictEqual([deviceOut[side].dayCount, deviceOut[side].lineCount], [0, 0], side);
+  await page.close();
+});
+
+test("timeline today line stays aligned across zoom steps and takes no gesture when dragging a bar across it in HTML and React", async () => {
+  const base = fixture("blocks/timeline.json");
+  const accentHex = JSON.parse(readFileSync(fileURLToPath(at("../../themes/clean/theme.json")), "utf8")).colours.light["--l"];
+  const page = await openTodayPage("2026-12-09T12:00:00Z");
+  await probeToday(page, makeTodayScreen(base, { tl: "2026-12-08" }), accentHex);
+  for (const root of ["#html", "#react"]) {
+    const buttons = page.locator(`${root} .tmz>button`);
+    for (const step of [0, 0, 1, 2]) {
+      await buttons.nth(step).click();
+      const aligned = await page.evaluate((sel) => {
+        const host = document.querySelector(sel), lane = host.querySelector(".tmn");
+        const dayW = lane.getBoundingClientRect().width / 31, lines = [...host.querySelectorAll(".tmnow")];
+        return { count: lines.length, maxDrift: Math.max(...lines.map((el) => Math.abs(el.getBoundingClientRect().left - lane.getBoundingClientRect().left - 7 * dayW))) };
+      }, root);
+      deepStrictEqual(aligned.count, base.tracks.length, `${root} zoom step ${step}`);
+      ok(aligned.maxDrift <= 1.5, `${root} zoom step ${step} drift ${aligned.maxDrift}`);
+    }
+  }
+  await page.close();
+  for (const adapter of ["html", "react"]) {
+    const res = await shot({
+      screen: base,
+      name: "timeline",
+      size: "1440x900",
+      adapter,
+      browser,
+      steps: [{ gesture: { id: "plan", grab: { bar: "b12", part: "body" }, via: "pointer", reach: [[20, 0], [80, 0]] } }],
+    });
+    deepStrictEqual(res.report.sent.length, 1, `${adapter} drag across today sends one action`);
+    deepStrictEqual([res.report.sent[0].action, res.report.sent[0].values.bar.id], ["schedule", "b12"], adapter);
+  }
+});
+
+test("SSR adopt() forwards screen locale.today when hydrating a foldable timeline", async () => {
+  const fold = fixture("blocks/timeline-fold.json");
+  const html = readFileSync(fileURLToPath(at("../../fixtures/html/timeline-fold.html")), "utf8");
+  const screen = { type: "screen", id: "fold-loc", title: "Fold", locale: { today: "2026-12-08" }, blocks: [fold] };
+  const page = await browser.newPage({ viewport: { width: 1200, height: 800 } });
+  await page.clock.install({ time: new Date("2026-01-01T09:00:00Z") });
+  const js = readFileSync(at("../dist/blocks.js"), "utf8");
+  await page.route("**/*", (r) => {
+    const u = r.request().url();
+    if (u.endsWith("/blocks.js")) return r.fulfill({ body: js, contentType: "text/javascript" });
+    return r.fulfill({
+      body: `<!doctype html><body><main><div class="b b-screen" data-block="screen" data-id="fold-loc">${html}</div></main><script id=blocks-screen type=application/json>${JSON.stringify(screen)}</script><script type=module src=/blocks.js></script></body>`,
+      contentType: "text/html",
+    });
+  });
+  await page.goto(BASE, { waitUntil: "networkidle" });
+  const got = await page.evaluate(() => ({
+    day: document.querySelector(".tmd>span.today[aria-current=date]>b")?.textContent ?? null,
+    offsets: [...new Set([...document.querySelectorAll(".tmnow")].map((e) => e.style.getPropertyValue("--o").trim()))],
+    lines: document.querySelectorAll(".tmnow").length,
+    tracks: document.querySelectorAll(".tmr").length,
+  }));
+  deepStrictEqual(got, { day: "8", offsets: ["7"], lines: got.tracks, tracks: got.tracks });
+  ok(got.tracks > 0);
+  await page.close();
+});

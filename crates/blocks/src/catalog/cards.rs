@@ -450,6 +450,7 @@ pub(crate) static KINDS: &[Card] = &[
         Slot { name: "off", ty: "string[]", need: false, names: &[], sends: false },
         Slot { name: "stretch", ty: "Gesture", need: false, names: &["Gesture"], sends: true },
         Slot { name: "title", ty: "string", need: false, names: &[], sends: false },
+        Slot { name: "today", ty: "string", need: false, names: &[], sends: false },
     ] },
     Card { kind: "import", about: "A spreadsheet import the app's server reads", fields: &[
         Slot { name: "columns", ty: "ImportColumn[]", need: true, names: &["ImportColumn"], sends: false },

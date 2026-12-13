@@ -13650,7 +13650,7 @@
     },
     "Timeline": {
       "additionalProperties": true,
-      "description": "Rows of bars on a day axis from `from` to `to` (ISO days); `move`, `stretch` and `draw` each send a `DaySpan`. With `aside`, a labelled badge column sits after the track titles and tapping a row's badge opens its `detail` blocks in place; with `fold: \"one\"`, opening a parent track closes any other open parent and reports its id in state.",
+      "description": "Rows of bars on a day axis from `from` to `to` (ISO days); `today` marks a day (else the screen's `locale.today`, else the device's day); `move`, `stretch` and `draw` each send a `DaySpan`. With `aside`, a labelled badge column sits after the track titles and tapping a row's badge opens its `detail` blocks in place; with `fold: \"one\"`, opening a parent track closes any other open parent and reports its id in state.",
       "properties": {
         "aside": {
           "anyOf": [
@@ -13744,6 +13744,12 @@
         },
         "to": {
           "type": "string"
+        },
+        "today": {
+          "type": [
+            "string",
+            "null"
+          ]
         },
         "tracks": {
           "items": {

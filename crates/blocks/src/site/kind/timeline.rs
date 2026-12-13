@@ -50,7 +50,7 @@ fn lanes(bars: &[TimeBar]) -> (BTreeMap<&str, i64>, i64) {
     (of, n)
 }
 
-fn axis(w: &mut W<'_>, f: i64, t: i64, off: &BTreeSet<i64>, aside: Option<&str>) {
+fn axis(w: &mut W<'_>, f: i64, t: i64, off: &BTreeSet<i64>, today: Option<i64>, aside: Option<&str>) {
     w.open("div", "tmhd", &[]);
     if let Some(col) = aside {
         w.open("div", "tmlead", &[]);
@@ -83,7 +83,15 @@ fn axis(w: &mut W<'_>, f: i64, t: i64, off: &BTreeSet<i64>, aside: Option<&str>)
     w.close("div");
     w.open("div", "tmd", &[]);
     for d in f..=t {
-        w.open("span", if off.contains(&d) { "off" } else { "" }, &[]);
+        let is_today = today == Some(d);
+        let cls = match (off.contains(&d), is_today) {
+            (true, true) => "off today",
+            (true, false) => "off",
+            (false, true) => "today",
+            (false, false) => "",
+        };
+        let attrs: &[(&str, &str)] = if is_today { &[("aria-current", "date")] } else { &[] };
+        w.open("span", cls, attrs);
         w.el("b", "", &civil(d).2.to_string());
         w.el("i", "", weekday(d));
         w.close("span");
@@ -249,6 +257,7 @@ fn track_meta(w: &mut W<'_>, b: &Value, r: &TimeRow, raw: Option<&Value>, menu_s
 struct TrackCtx<'a> {
     f: i64,
     t: i64,
+    today: Option<i64>,
     off: &'a BTreeSet<i64>,
     aside: Option<&'a str>,
     one: bool,
@@ -333,6 +342,10 @@ fn track_lanes(w: &mut W<'_>, r: &TimeRow, cx: &TrackCtx<'_>) {
             .fold(cx.t + 1, i64::min);
         bar(w, x, y, next - e.min(cx.t) - 1, cx.f, cx.t);
     }
+    if let Some(d) = cx.today {
+        w.open("div", "tmnow", &[("style", &format!("--o:{}", d - cx.f)), ("aria-hidden", "true")]);
+        w.close("div");
+    }
     w.close("div");
 }
 
@@ -413,10 +426,12 @@ pub(super) fn draw(w: &mut W<'_>, b: &Value) {
             w.open("div", &cls.join(" "), &attrs);
             w.open("div", "tmg", &[]);
             let off: BTreeSet<i64> = tl.off.iter().flatten().filter_map(|d| day(d)).collect();
-            axis(w, f, t, &off, aside);
+            let today = tl.today_day(&w.locale);
+            axis(w, f, t, &off, today, aside);
             let cx = TrackCtx {
                 f,
                 t,
+                today,
                 off: &off,
                 aside,
                 one,

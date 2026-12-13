@@ -1,5 +1,6 @@
 import { seriesNames } from "../../gen/schemes.ts";
-import type { BarSeries, DaySpan, SeriesColour, TimeBar, Timeline, TimeRow } from "../../gen/types.ts";
+import type { BarSeries, DaySpan, Locale, SeriesColour, TimeBar, Timeline, TimeRow } from "../../gen/types.ts";
+import { today as deviceToday } from "../clock.ts";
 import type { Nudge, Rules } from "../gesture.ts";
 
 /// What a timeline's gesture grabs, as the crate's `BarGrab`: a bar's part, or a row to draw on.
@@ -206,3 +207,11 @@ const slot = (c: SeriesColour): number | null => {
 /// A bar's resolved categorical palette slots (`0` to `11`) in display order; empty when unset or unknown.
 export const barSeries = (s: BarSeries | null | undefined): number[] =>
   s == null ? [] : (Array.isArray(s) ? s : [s]).flatMap((c) => slot(c) ?? []);
+
+/// The day number of the timeline's today line (`today`, else `locale.today`, else the device's day), or null outside `from`..`to`.
+export function todayDay(t: Timeline, locale?: Locale | null): number | null {
+  const at = range(t);
+  if (!at || at.z < at.f) return null;
+  const d = day(t.today ?? locale?.today ?? deviceToday());
+  return d !== null && d >= at.f && d <= at.z ? d : null;
+}

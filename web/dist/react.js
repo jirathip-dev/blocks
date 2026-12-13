@@ -327,6 +327,10 @@ var words = {
 var now = () => Date.now();
 var secs = (since) => Math.max(0, Math.floor((now() - Date.parse(since)) / 1e3));
 var clock = (s) => `${s >= 60 ? `${Math.floor(s / 60)}m ` : ""}${s % 60}s`;
+var today = () => {
+  const d3 = new Date(now());
+  return `${String(d3.getFullYear()).padStart(4, "0")}-${String(d3.getMonth() + 1).padStart(2, "0")}-${String(d3.getDate()).padStart(2, "0")}`;
+};
 
 // src/core/tree.ts
 var isBlk = (v) => typeof v === "object" && v !== null;
@@ -1268,7 +1272,7 @@ function useCx(p, screen2) {
       return (b ? start(b) : state3)[k] ?? null;
     };
     return { screen: String(screen2.id ?? ""), locale: screen2.locale ?? {}, v, state: state3, edits, put, held: held5, forms: forms.current, busy: busy2, act: act3, tap, report, kinds: p.kinds ?? {}, islands: p.islands ?? {}, file: p.onFile, seek: seeks(screen2, state3), store: p.store ?? kept };
-  }, [key4, screen2.id, screen2.locale?.lang, p.kinds, p.islands, p.onFile, p.store]);
+  }, [key4, screen2.id, screen2.locale?.lang, screen2.locale?.today, p.kinds, p.islands, p.onFile, p.store]);
   const ask = asking ? confirmBox(asking.c, (ok) => (asking.done(ok), setAsking(null))) : null;
   return { cx, ask };
 }
@@ -1676,6 +1680,12 @@ var slot = (c) => {
   return i < 0 ? null : i;
 };
 var barSeries = (s) => s == null ? [] : (Array.isArray(s) ? s : [s]).flatMap((c) => slot(c) ?? []);
+function todayDay(t, locale) {
+  const at3 = range(t);
+  if (!at3 || at3.z < at3.f) return null;
+  const d3 = day(t.today ?? locale?.today ?? today());
+  return d3 !== null && d3 >= at3.f && d3 <= at3.z ? d3 : null;
+}
 
 // src/core/kind/message.ts
 var initial = (name) => [...name.trim()][0] ?? "";
@@ -8416,9 +8426,11 @@ function axis3(x, off, aside2) {
     d3 += k;
   }
   for (let d3 = x.f; d3 <= x.t; d3++) {
+    const isToday = x.today === d3;
     const { date: date2, weekday } = parts(d3);
     const items = x.z === 1 ? [h("b", "", null, String(date2)), h("i", "", null, WEEKDAYS[weekday] ?? "")] : x.z === 2 && (weekday === 1 || d3 === x.f) ? [h("b", "", null, String(date2))] : [];
-    dy.push(h("span", off.has(d3) ? "off" : "", null, ...items));
+    const cls = [off.has(d3) ? "off" : "", isToday ? "today" : ""].filter(Boolean).join(" ");
+    dy.push(h("span", cls, isToday ? { "aria-current": "date" } : null, ...items));
   }
   const head6 = aside2 !== null ? h("div", "tmlead", null, h("div", "tmc", null), h("div", "tmca", null, aside2)) : h("div", "tmc", null);
   return h("div", "tmhd", null, head6, h("div", "tmx", null, h("div", "tmm", null, ...mo), h("div", "tmd", null, ...dy)));
@@ -8592,7 +8604,8 @@ function track2(b, r, ax, off, aside2, fold4, cx, wires, depth) {
   const lab = trackLabel(b, r, hasKids, isOpen, fold4, depth, cx);
   const lead = aside2 !== null ? h("div", "tmlead", null, lab, asideCell(b, r, aside2, cx)) : lab;
   const attrs = { key: r.id, "data-track": r.id, ...depth > 0 ? vars({ depth }) : null };
-  const row6 = h("div", depth > 0 ? "tmr tmch" : "tmr", attrs, lead, h("div", "tmn", { ...vars({ rows: L.n }), role: "list", "aria-label": r.title }, ...marks3, ...drawn5, ...bars2));
+  const nowLine = ax.today !== null ? h("div", "tmnow", { ...vars({ o: ax.today - ax.f }), "aria-hidden": "true" }) : null;
+  const row6 = h("div", depth > 0 ? "tmr tmch" : "tmr", attrs, lead, h("div", "tmn", { ...vars({ rows: L.n }), role: "list", "aria-label": r.title }, ...marks3, ...drawn5, ...bars2, nowLine));
   const nested = hasKids && isOpen ? (r.children ?? []).flatMap((ch) => track2(b, ch, ax, off, aside2, fold4, cx, wires, depth + 1)) : [];
   return [row6, ...trackDetail(r, aside2), ...nested];
 }
@@ -8618,11 +8631,11 @@ function rove2(root) {
     root.removeEventListener("keydown", key4);
   };
 }
-function makeAxis(b, px2, grid5) {
+function makeAxis(b, px2, grid5, locale) {
   const [f, t] = [day(b.from), day(b.to)];
   const on = hasGestures(b);
   const z = px2 === null || px2 >= 24 ? 1 : px2 >= 12 ? 2 : 3;
-  const ax = f === null || t === null || t < f || b.tracks.length === 0 ? null : { f, t, n: t - f + 1, z, live: on, lane: () => grid5.current?.querySelector(".tmn")?.offsetWidth ?? 1 };
+  const ax = f === null || t === null || t < f || b.tracks.length === 0 ? null : { f, t, n: t - f + 1, z, live: on, today: todayDay(b, locale), lane: () => grid5.current?.querySelector(".tmn")?.offsetWidth ?? 1 };
   return { ax, on, z };
 }
 function gridWrap(b, ax, px2, k, wrap, grid5, fold4, cx, wires) {
@@ -8667,9 +8680,9 @@ function timeline2({ b, hooks: hooks4 }) {
       }
     }
   };
-  const { ax, on, z } = makeAxis(b, px2, grid5);
+  const { ax, on, z } = makeAxis(b, px2, grid5, cx.locale);
   const foldSig = `${openOne ?? ""}|${[...openMany].sort().join(",")}`;
-  const k = JSON.stringify([b, px2]);
+  const k = JSON.stringify([b, px2, cx.locale.today ?? null]);
   const wires = [];
   useLayoutEffect15(() => root.current ? rove2(root.current) : void 0, []);
   useLayoutEffect15(() => {

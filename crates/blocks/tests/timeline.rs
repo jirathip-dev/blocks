@@ -28,6 +28,10 @@ fn crew_modal() -> Block {
 }
 
 fn page(block: Block) -> String {
+    page_with_locale(block, None)
+}
+
+fn page_with_locale(block: Block, locale: Option<blocks::Locale>) -> String {
     let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
     let style = std::fs::read_to_string(root.join("fixtures/styles/still.json")).unwrap();
     let look = Look {
@@ -48,7 +52,8 @@ fn page(block: Block) -> String {
         action: "/act",
         live: None,
     };
-    let screen = Screen::new().id("s").blocks(vec![block]);
+    let mut screen = Screen::new().id("s").blocks(vec![block]);
+    screen.locale = locale;
     let built = Built::of(&screen);
     site::page(&built, &s)
 }
@@ -295,4 +300,108 @@ fn ssr_unnamed_timelines_scope_track_menu_popover_ids() {
     );
     let unique: std::collections::BTreeSet<&str> = targets.iter().copied().collect();
     assert_eq!(unique.len(), targets.len(), "duplicate popovertarget ids: {targets:?}");
+}
+
+#[test]
+fn ssr_timeline_today_line_precedence_and_off_day() {
+    let base = plain_timeline();
+    let tracks = base.tracks.len();
+    assert_eq!(base.today.as_deref(), Some("2026-12-08"));
+    let built = Built::of(
+        &Screen::new()
+            .id("s")
+            .blocks(vec![Block::Timeline(Box::new(base.clone()))]),
+    );
+    assert_eq!(built.check(&[]), vec![]);
+
+    let sample_html = page(Block::Timeline(Box::new(base.clone())));
+    assert!(sample_html.contains("<span class=\"today\" aria-current=\"date\"><b>8</b><i>T</i></span>"));
+    assert_eq!(
+        sample_html
+            .matches("<div class=\"tmnow\" style=\"--o:7\" aria-hidden=\"true\"></div>")
+            .count(),
+        tracks
+    );
+
+    let mut own = base.clone();
+    own.today = Some("2026-12-03".into());
+    let override_html = page_with_locale(
+        Block::Timeline(Box::new(own)),
+        Some(blocks::Locale {
+            today: Some("2026-12-10".into()),
+            ..blocks::Locale::default()
+        }),
+    );
+    assert!(override_html.contains("<span class=\"today\" aria-current=\"date\"><b>3</b><i>T</i></span>"));
+    assert_eq!(
+        override_html
+            .matches("<div class=\"tmnow\" style=\"--o:2\" aria-hidden=\"true\"></div>")
+            .count(),
+        tracks
+    );
+    assert!(!override_html.contains("aria-current=\"date\"><b>10</b>"));
+
+    let mut fallback = base;
+    fallback.today = None;
+    let off_html = page_with_locale(
+        Block::Timeline(Box::new(fallback)),
+        Some(blocks::Locale {
+            today: Some("2026-12-05".into()),
+            ..blocks::Locale::default()
+        }),
+    );
+    assert!(off_html.contains("<span class=\"off today\" aria-current=\"date\"><b>5</b><i>S</i></span>"));
+    assert_eq!(
+        off_html
+            .matches("<div class=\"tmnow\" style=\"--o:4\" aria-hidden=\"true\"></div>")
+            .count(),
+        tracks
+    );
+}
+
+#[test]
+fn ssr_timeline_today_omits_out_of_range_and_missing() {
+    let base = plain_timeline();
+    for (tl_today, loc_today) in [
+        (Some("2026-11-30"), Some("2026-12-08")),
+        (Some("2027-01-01"), None),
+        (Some("not-a-day"), Some("2026-12-08")),
+        (None, Some("2026-11-01")),
+        (None, None),
+    ] {
+        let mut t = base.clone();
+        t.today = tl_today.map(str::to_owned);
+        let loc = loc_today.map(|d| blocks::Locale {
+            today: Some(d.into()),
+            ..blocks::Locale::default()
+        });
+        let html = page_with_locale(Block::Timeline(Box::new(t)), loc);
+        assert!(
+            !html.contains("tmnow") && !html.contains("aria-current=\"date\""),
+            "expected no today line for ({tl_today:?}, {loc_today:?})"
+        );
+    }
+}
+
+#[test]
+fn diff_and_apply_round_trip_updating_timeline_today() {
+    let before = plain_timeline();
+    let mut moved = before.clone();
+    moved.today = Some("2026-12-15".into());
+    let mut cleared = moved.clone();
+    cleared.today = None;
+
+    for (from, to) in [(before, moved.clone()), (moved, cleared)] {
+        let a = Block::Screen(Box::new(
+            Screen::new().id("s").blocks(vec![Block::Timeline(Box::new(from))]),
+        ));
+        let b = Block::Screen(Box::new(
+            Screen::new().id("s").blocks(vec![Block::Timeline(Box::new(to))]),
+        ));
+        let ops = diff(&a, &b);
+        assert_ne!(ops.len(), 0);
+        let mut cur = a;
+        apply(&mut cur, &ops).unwrap();
+        assert_eq!(cur, b);
+    }
 }

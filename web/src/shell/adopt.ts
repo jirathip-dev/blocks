@@ -323,7 +323,8 @@ export function adopt(o: { theme?: Theme; store?: Store; blocks?: AppBlocks } = 
       void navigator.clipboard?.writeText(x["sheet"] === "look:code" ? w.code() : link).then(() => notes.say({ title: "copied" }));
     } else if (!worn(x["sheet"], store, wear) && typeof x["copy"] === "string") void navigator.clipboard?.writeText(x["copy"]);
   };
-  const page = host({ theme, store, apps: o.blocks }, { screen: () => screen, act, tap });
+  const locale = () => (model.type === "screen" || model.type === "modal" || model.type === "sheet" ? (model.locale ?? undefined) : undefined);
+  const page = host({ theme, store, apps: o.blocks }, { screen: () => screen, locale, act, tap });
   live(root, model, page.ctx());
   const p = page.patch(root, () => model);
   behave(root, () => model);

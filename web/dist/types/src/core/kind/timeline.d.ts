@@ -1,4 +1,4 @@
-import type { BarSeries, DaySpan, TimeBar, Timeline, TimeRow } from "../../gen/types.ts";
+import type { BarSeries, DaySpan, Locale, TimeBar, Timeline, TimeRow } from "../../gen/types.ts";
 import type { Rules } from "../gesture.ts";
 export type BarGrab = {
     bar: string;
@@ -34,3 +34,4 @@ export declare function lanes(bars: TimeBar[]): {
 };
 export declare const barName: (x: TimeBar) => string;
 export declare const barSeries: (s: BarSeries | null | undefined) => number[];
+export declare function todayDay(t: Timeline, locale?: Locale | null): number | null;

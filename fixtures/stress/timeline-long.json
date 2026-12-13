@@ -27,6 +27,7 @@
   },
   "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
   "to": "2026-12-31",
+  "today": "2026-12-08",
   "tracks": [
     {
       "bars": [

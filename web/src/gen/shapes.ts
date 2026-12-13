@@ -11991,6 +11991,12 @@ export const defs: Record<string, Shape> = {
       "to": {
         "type": "string"
       },
+      "today": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
       "tracks": {
         "items": {
           "$ref": "#/$defs/TimeRow"

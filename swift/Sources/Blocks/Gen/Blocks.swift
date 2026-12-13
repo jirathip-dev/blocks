@@ -5415,9 +5415,10 @@ public struct Timeline: Codable, Equatable, Sendable {
     public var stretch: Gesture?
     public var title: String?
     public var to: String
+    public var today: String?
     public var tracks: [TimeRow]
 
-    public init(aside: TimeAside? = nil, draw: Gesture? = nil, empty: String? = nil, fold: TimelineFold? = nil, from: String, id: String? = nil, move: Gesture? = nil, off: [String]? = nil, show: Expr? = nil, stretch: Gesture? = nil, title: String? = nil, to: String, tracks: [TimeRow]) {
+    public init(aside: TimeAside? = nil, draw: Gesture? = nil, empty: String? = nil, fold: TimelineFold? = nil, from: String, id: String? = nil, move: Gesture? = nil, off: [String]? = nil, show: Expr? = nil, stretch: Gesture? = nil, title: String? = nil, to: String, today: String? = nil, tracks: [TimeRow]) {
         self.aside = aside
         self.draw = draw
         self.empty = empty
@@ -5430,6 +5431,7 @@ public struct Timeline: Codable, Equatable, Sendable {
         self.stretch = stretch
         self.title = title
         self.to = to
+        self.today = today
         self.tracks = tracks
     }
 }

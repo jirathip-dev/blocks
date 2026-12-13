@@ -1,6 +1,6 @@
 # `timeline`
 
-Rows of bars on a day axis from `from` to `to` (ISO days); `move`, `stretch` and `draw` each send a `DaySpan`. With `aside`, a labelled badge column sits after the track titles and tapping a row's badge opens its `detail` blocks in place; with `fold: "one"`, opening a parent track closes any other open parent and reports its id in state.
+Rows of bars on a day axis from `from` to `to` (ISO days); `today` marks a day (else the screen's `locale.today`, else the device's day); `move`, `stretch` and `draw` each send a `DaySpan`. With `aside`, a labelled badge column sits after the track titles and tapping a row's badge opens its `detail` blocks in place; with `fold: "one"`, opening a parent track closes any other open parent and reports its id in state.
 
 The Rust type `Timeline`; in TS, `timeline(fields: Timeline)` from `web/src/gen/builders.ts`.
 
@@ -20,6 +20,7 @@ The Rust type `Timeline`; in TS, `timeline(fields: Timeline)` from `web/src/gen/
 | `stretch` | `Gesture` | optional |
 | `title` | `string` | optional |
 | `to` | `string` | required |
+| `today` | `string` | optional |
 | `tracks` | `TimeRow[]` | required |
 
 ## A sample
@@ -31,6 +32,7 @@ The Rust type `Timeline`; in TS, `timeline(fields: Timeline)` from `web/src/gen/
   "title": "Crews",
   "from": "2026-12-01",
   "to": "2026-12-31",
+  "today": "2026-12-08",
   "off": [
     "2026-12-05",
     "2026-12-06",

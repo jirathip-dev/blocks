@@ -1,6 +1,6 @@
 import { createElement, Fragment, type KeyboardEvent, type ReactNode, type RefObject, useContext, useId, useLayoutEffect, useRef, useState } from "react";
-import { type DaySpan, type Gesture, type Shown, type Tap, type TimeBar, type Timeline, type TimeRow, toneVar, value } from "../../../src/core/index.ts";
-import { anyActions, type BarGrab, barName, barSeries, collectOpen, day, firstFree, hasGestures, iso, lanes, MONTH_NAMES, openParent, parts, timeline as rules, WEEKDAYS, words, ZOOM_STEPS } from "../../../src/core/kind/timeline.ts";
+import { type DaySpan, type Gesture, type Locale, type Shown, type Tap, type TimeBar, type Timeline, type TimeRow, toneVar, value } from "../../../src/core/index.ts";
+import { anyActions, type BarGrab, barName, barSeries, collectOpen, day, firstFree, hasGestures, iso, lanes, MONTH_NAMES, openParent, parts, timeline as rules, todayDay, WEEKDAYS, words, ZOOM_STEPS } from "../../../src/core/kind/timeline.ts";
 import { type Driven, gestured, type Held, held } from "../../../src/gesture.ts";
 import { type Ctx, Cx } from "../act.ts";
 import { kids } from "../block.ts";
@@ -9,7 +9,7 @@ import { h } from "../h.ts";
 import { menu } from "../menu.ts";
 import { pressable } from "./row.ts";
 
-type Axis = { f: number; t: number; n: number; z: 1 | 2 | 3; live: boolean; lane: () => number };
+type Axis = { f: number; t: number; n: number; z: 1 | 2 | 3; live: boolean; today: number | null; lane: () => number };
 type Ref = RefObject<HTMLElement | null>;
 type Wired = Driven & { tap: (t: Tap) => void; wired: WeakSet<HTMLElement> };
 type Wire = (c: Wired) => void;
@@ -36,9 +36,11 @@ function axis(x: Axis, off: Set<number>, aside: string | null): ReactNode {
     d += k;
   }
   for (let d = x.f; d <= x.t; d++) {
+    const isToday = x.today === d;
     const { date, weekday } = parts(d);
     const items = x.z === 1 ? [h("b", "", null, String(date)), h("i", "", null, WEEKDAYS[weekday] ?? "")] : x.z === 2 && (weekday === 1 || d === x.f) ? [h("b", "", null, String(date))] : [];
-    dy.push(h("span", off.has(d) ? "off" : "", null, ...items));
+    const cls = [off.has(d) ? "off" : "", isToday ? "today" : ""].filter(Boolean).join(" ");
+    dy.push(h("span", cls, isToday ? { "aria-current": "date" } : null, ...items));
   }
   const head = aside !== null ? h("div", "tmlead", null, h("div", "tmc", null), h("div", "tmca", null, aside)) : h("div", "tmc", null);
   return h("div", "tmhd", null, head, h("div", "tmx", null, h("div", "tmm", null, ...mo), h("div", "tmd", null, ...dy)));
@@ -226,7 +228,8 @@ function track(b: Timeline, r: TimeRow, ax: Axis, off: Set<number>, aside: strin
   const lab = trackLabel(b, r, hasKids, isOpen, fold, depth, cx);
   const lead = aside !== null ? h("div", "tmlead", null, lab, asideCell(b, r, aside, cx)) : lab;
   const attrs = { key: r.id, "data-track": r.id, ...(depth > 0 ? vars({ depth }) : null) };
-  const row = h("div", depth > 0 ? "tmr tmch" : "tmr", attrs, lead, h("div", "tmn", { ...vars({ rows: L.n }), role: "list", "aria-label": r.title }, ...marks, ...drawn, ...bars));
+  const nowLine = ax.today !== null ? h("div", "tmnow", { ...vars({ o: ax.today - ax.f }), "aria-hidden": "true" }) : null;
+  const row = h("div", depth > 0 ? "tmr tmch" : "tmr", attrs, lead, h("div", "tmn", { ...vars({ rows: L.n }), role: "list", "aria-label": r.title }, ...marks, ...drawn, ...bars, nowLine));
   const nested = hasKids && isOpen ? (r.children ?? []).flatMap((ch) => track(b, ch, ax, off, aside, fold, cx, wires, depth + 1)) : [];
   return [row, ...trackDetail(r, aside), ...nested];
 }
@@ -254,11 +257,11 @@ function rove(root: HTMLElement) {
   };
 }
 
-function makeAxis(b: Timeline, px: number | null, grid: Ref): { ax: Axis | null; on: boolean; z: 1 | 2 | 3 } {
+function makeAxis(b: Timeline, px: number | null, grid: Ref, locale?: Locale | null): { ax: Axis | null; on: boolean; z: 1 | 2 | 3 } {
   const [f, t] = [day(b.from), day(b.to)];
   const on = hasGestures(b);
   const z: 1 | 2 | 3 = px === null || px >= 24 ? 1 : px >= 12 ? 2 : 3;
-  const ax: Axis | null = f === null || t === null || t < f || b.tracks.length === 0 ? null : { f, t, n: t - f + 1, z, live: on, lane: () => grid.current?.querySelector<HTMLElement>(".tmn")?.offsetWidth ?? 1 };
+  const ax: Axis | null = f === null || t === null || t < f || b.tracks.length === 0 ? null : { f, t, n: t - f + 1, z, live: on, today: todayDay(b, locale), lane: () => grid.current?.querySelector<HTMLElement>(".tmn")?.offsetWidth ?? 1 };
   return { ax, on, z };
 }
 
@@ -306,9 +309,9 @@ export function timeline({ b, hooks }: V<Timeline>) {
       }
     },
   };
-  const { ax, on, z } = makeAxis(b, px, grid);
+  const { ax, on, z } = makeAxis(b, px, grid, cx.locale);
   const foldSig = `${openOne ?? ""}|${[...openMany].sort().join(",")}`;
-  const k = JSON.stringify([b, px]);
+  const k = JSON.stringify([b, px, cx.locale.today ?? null]);
   const wires: Wire[] = [];
   useLayoutEffect(() => (root.current ? rove(root.current) : undefined), []);
   useLayoutEffect(() => {

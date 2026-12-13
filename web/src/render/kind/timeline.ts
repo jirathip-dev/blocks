@@ -1,6 +1,6 @@
-import { anyActions, type BarGrab, barName, barSeries, collectOpen, day, firstFree, hasGestures, iso, lanes, MONTH_NAMES, openParent, parts, timeline as rules, WEEKDAYS, words, ZOOM_STEPS } from "../../core/kind/timeline.ts";
+import { anyActions, type BarGrab, barName, barSeries, collectOpen, day, firstFree, hasGestures, iso, lanes, MONTH_NAMES, openParent, parts, timeline as rules, todayDay, WEEKDAYS, words, ZOOM_STEPS } from "../../core/kind/timeline.ts";
 import { toneVar, value } from "../../core/text.ts";
-import type { DaySpan, Gesture, Shown, TimeBar, Timeline, TimeRow } from "../../gen/types.ts";
+import type { DaySpan, Gesture, Locale, Shown, TimeBar, Timeline, TimeRow } from "../../gen/types.ts";
 import { gestured, held } from "../../gesture.ts";
 import { acts } from "../act.ts";
 import { badge, tag } from "../badge.ts";
@@ -10,7 +10,7 @@ import { el, h } from "../dom.ts";
 import { menu } from "../menu.ts";
 import { pressable } from "./row.ts";
 
-type Axis = { f: number; t: number; n: number; z: 1 | 2 | 3; live: boolean; lane: () => number };
+type Axis = { f: number; t: number; n: number; z: 1 | 2 | 3; live: boolean; today: number | null; lane: () => number };
 type FoldState = { one: boolean; key: string | null; menuScope: string | null; isOpen: (id: string, depth: number) => boolean; setOpen: (id: string, open: boolean, depth: number) => void };
 let unnamedMenu = 0;
 
@@ -40,7 +40,9 @@ function axis(x: Axis, off: Set<number>, aside: string | null): HTMLElement {
     d += k;
   }
   for (let d = x.f; d <= x.t; d++) {
-    const c = el("span", off.has(d) ? "off" : "");
+    const isToday = x.today === d;
+    const c = el("span", [off.has(d) ? "off" : "", isToday ? "today" : ""].filter(Boolean).join(" "));
+    if (isToday) c.setAttribute("aria-current", "date");
     const { date, weekday } = parts(d);
     if (x.z === 1) c.append(h("b", "", String(date)), h("i", "", WEEKDAYS[weekday] ?? ""));
     else if (x.z === 2 && (weekday === 1 || d === x.f)) c.append(h("b", "", String(date)));
@@ -221,6 +223,11 @@ function trackLane(b: Timeline, r: TimeRow, ax: Axis, off: Set<number>, c: Ctx):
     const next = r.bars.filter((q) => L.of.get(q.id) === y && (day(q.start) ?? 0) > e).map((q) => day(q.start) ?? 0);
     bar(b, r, x, y, Math.min(...next, ax.t + 1) - Math.min(e, ax.t) - 1, ax, c, lane);
   }
+  if (ax.today !== null) {
+    const line = vars(el("div", "tmnow"), { o: ax.today - ax.f });
+    line.setAttribute("aria-hidden", "true");
+    lane.append(line);
+  }
   return lane;
 }
 
@@ -280,11 +287,11 @@ function rove(root: HTMLElement) {
   });
 }
 
-function makeAxis(b: Timeline, px: number | null, grid: HTMLElement): { ax: Axis | null; live: boolean; z: 1 | 2 | 3 } {
+function makeAxis(b: Timeline, px: number | null, grid: HTMLElement, locale?: Locale | null): { ax: Axis | null; live: boolean; z: 1 | 2 | 3 } {
   const [f, t] = [day(b.from), day(b.to)];
   const live = hasGestures(b);
   const z: 1 | 2 | 3 = px === null || px >= 24 ? 1 : px >= 12 ? 2 : 3;
-  const ax: Axis | null = f === null || t === null || t < f || b.tracks.length === 0 ? null : { f, t, n: t - f + 1, z, live, lane: () => grid.querySelector<HTMLElement>(".tmn")?.offsetWidth ?? 1 };
+  const ax: Axis | null = f === null || t === null || t < f || b.tracks.length === 0 ? null : { f, t, n: t - f + 1, z, live, today: todayDay(b, locale), lane: () => grid.querySelector<HTMLElement>(".tmn")?.offsetWidth ?? 1 };
   return { ax, live, z };
 }
 
@@ -351,7 +358,7 @@ export function timeline(b: Timeline, c: Ctx): HTMLElement {
     const saved = Number(c.store.get(key));
     const px = ZOOM_STEPS.includes(saved) ? saved : null;
     const grid = el("div", "tmg");
-    const { ax, live, z } = makeAxis(b, px, grid);
+    const { ax, live, z } = makeAxis(b, px, grid, c.locale);
     const head = h("div", "tmh", h("span", "tmt", b.title ?? ""));
     if (live && z > 1) head.append(h("span", "tmq", "zoom in to drag"));
     root.className = `tm z${z}`;

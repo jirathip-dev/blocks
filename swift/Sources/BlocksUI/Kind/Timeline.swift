@@ -11,6 +11,7 @@ private struct Axis {
     let f: Int
     let t: Int
     let day: CGFloat
+    let today: Int?
     var n: Int { t - f + 1 }
     var level: Int { day >= 24 ? 1 : day >= 12 ? 2 : 3 }
 }
@@ -62,6 +63,7 @@ internal struct TimelineBlock: View {
     @Environment(\.behaved) private var behaved
     @Environment(\.setState) private var setState
     @Environment(\.fixedNow) private var fixedNow
+    @Environment(\.today) private var screenToday
     @State private var width: CGFloat = 390
     @State private var zoom: CGFloat?
     @State private var held: [String: DaySpan] = [:]
@@ -136,7 +138,8 @@ internal struct TimelineBlock: View {
             header
             Rectangle().fill(look.palette.line).frame(height: 1)
             if let f = dayNumber(block.from), let t = dayNumber(block.to), t >= f, !block.tracks.isEmpty {
-                grid(Axis(f: f, t: t, day: zoom ?? min(48, max(24, (span - leadWidth(wide)) / CGFloat(t - f + 1)))), wide: wide)
+                let td = timelineToday(block, screenToday: screenToday, now: fixedNow.orNow)
+                grid(Axis(f: f, t: t, day: zoom ?? min(48, max(24, (span - leadWidth(wide)) / CGFloat(t - f + 1))), today: td), wide: wide)
             } else {
                 Text(block.empty ?? "Nothing scheduled").ui(15, .regular, look).foregroundStyle(look.palette.mute)
                     .padding(16).frame(maxWidth: .infinity, alignment: .leading)
@@ -331,11 +334,13 @@ internal struct TimelineBlock: View {
                 HStack(spacing: 0) {
                     ForEach(ax.f...ax.t, id: \.self) { d in
                         let wd = weekdays[((d % 7) + 7) % 7]
+                        let isToday = ax.today == d
                         VStack(spacing: 0) {
                             if ax.level == 1 || wd == "M" || d == ax.f {
                                 Text(String(civil(d).day)).ui(12, .semibold, look)
+                                    .foregroundStyle(isToday ? look.palette.lead : off.contains(d) ? look.palette.mute : look.palette.foreground)
                             }
-                            if ax.level == 1 { Text(wd).ui(12, .regular, look).foregroundStyle(look.palette.mute) }
+                            if ax.level == 1 { Text(wd).ui(12, .regular, look).foregroundStyle(isToday ? look.palette.lead : look.palette.mute) }
                         }
                         .frame(width: ax.day, height: 32)
                         .background(off.contains(d) ? look.palette.background : .clear)
@@ -355,6 +360,10 @@ internal struct TimelineBlock: View {
             }
             drawing(r, ax)
             ForEach(r.bars.filter { visible($0, ax) }, id: \.id) { x in bar(r, x, CGFloat(l.of[x.id] ?? 0), ax) }
+            if let td = ax.today {
+                Rectangle().fill(look.palette.lead).frame(width: Token.ring)
+                    .offset(x: CGFloat(td - ax.f) * ax.day).allowsHitTesting(false).accessibilityHidden(true)
+            }
         }
         .frame(width: CGFloat(ax.n) * ax.day, height: h, alignment: .topLeading)
         .clipped()

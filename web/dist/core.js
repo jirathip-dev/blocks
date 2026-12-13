@@ -13403,6 +13403,12 @@ var defs = {
       "to": {
         "type": "string"
       },
+      "today": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
       "tracks": {
         "items": {
           "$ref": "#/$defs/TimeRow"

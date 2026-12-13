@@ -9,6 +9,21 @@ internal struct FlatTrack {
     internal let lanes: (of: [String: Int], n: Int)
 }
 
+internal func timelineToday(_ block: Timeline, screenToday: String?, now: Date) -> Int? {
+    guard let f = dayNumber(block.from), let t = dayNumber(block.to), t >= f else { return nil }
+    let raw: String
+    if let explicit = block.today ?? screenToday {
+        raw = explicit
+    } else {
+        var cal = Calendar(identifier: .gregorian)
+        cal.timeZone = .current
+        let c = cal.dateComponents([.year, .month, .day], from: now)
+        raw = String(format: "%04d-%02d-%02d", c.year ?? 0, c.month ?? 0, c.day ?? 0)
+    }
+    guard let d = dayNumber(raw), d >= f, d <= t else { return nil }
+    return d
+}
+
 internal func anyTrackActions(_ rows: [TimeRow]) -> Bool {
     rows.contains { r in
         !(r.actions ?? []).isEmpty || !(r.flags ?? []).isEmpty || anyTrackActions(r.children ?? [])

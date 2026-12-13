@@ -15,12 +15,13 @@ wire! {
 }
 
 kind! {
-    /// Rows of bars on a day axis from `from` to `to` (ISO days); `move`, `stretch` and `draw` each send a `DaySpan`. With `aside`, a labelled badge column sits after the track titles and tapping a row's badge opens its `detail` blocks in place; with `fold: "one"`, opening a parent track closes any other open parent and reports its id in state.
+    /// Rows of bars on a day axis from `from` to `to` (ISO days); `today` marks a day (else the screen's `locale.today`, else the device's day); `move`, `stretch` and `draw` each send a `DaySpan`. With `aside`, a labelled badge column sits after the track titles and tapping a row's badge opens its `detail` blocks in place; with `fold: "one"`, opening a parent track closes any other open parent and reports its id in state.
     pub struct Timeline {
         id: Option<String>,
         title: Option<String>,
         from: String,
         to: String,
+        today: Option<String>,
         off: Option<Vec<String>>,
         aside: Option<TimeAside>,
         fold: Option<TimelineFold>,
@@ -358,6 +359,12 @@ impl Timeline {
         Some((day(&self.from)?, day(&self.to)?))
     }
 
+    pub(crate) fn today_day(&self, locale: &crate::kind::Locale) -> Option<i64> {
+        let (from, to) = self.range()?;
+        let raw = self.today.as_deref().or(locale.today.as_deref())?;
+        day(raw).filter(|d| (from..=to).contains(d))
+    }
+
     fn track(&self, id: &str) -> Option<&TimeRow> {
         find_track(&self.tracks, id)
     }
@@ -635,6 +642,7 @@ fn timeline() -> Block {
         Timeline::new("2026-12-01", "2026-12-31", tracks.collect::<Vec<_>>())
             .id("plan")
             .title("Crews")
+            .today("2026-12-08")
             .off(off.to_vec())
             .moves(schedule.clone())
             .stretch(schedule.clone())
