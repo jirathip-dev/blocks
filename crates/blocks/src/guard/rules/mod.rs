@@ -16,6 +16,7 @@ mod catalog_size;
 mod chips_too_many;
 mod chrome_over_pillified;
 mod clipped_text;
+mod code_overflow;
 mod console;
 mod contract_lost_confirm;
 mod contract_missing_action;
@@ -31,6 +32,7 @@ mod dropped;
 mod empty_state;
 mod error_screen;
 mod fault;
+mod fixed_escape;
 mod fixed_width;
 mod format_mixed;
 mod frame_budget;
@@ -65,8 +67,10 @@ mod raw_colour;
 mod seed_missing;
 mod sent_differs;
 mod shell_side_chrome;
+mod sibling_alignment;
 mod skill_stale;
 mod state_fixtures;
+mod sticky_budget;
 mod stream_no_id;
 mod summary_long;
 mod tap_empty;
@@ -106,6 +110,7 @@ pub static RULES: &[&Rule] = &[
     &chips_too_many::RULE,
     &chrome_over_pillified::RULE,
     &clipped_text::RULE,
+    &code_overflow::RULE,
     &console::RULE,
     &contract_lost_confirm::RULE,
     &contract_missing_action::RULE,
@@ -121,6 +126,7 @@ pub static RULES: &[&Rule] = &[
     &empty_state::RULE,
     &error_screen::RULE,
     &fault::RULE,
+    &fixed_escape::RULE,
     &fixed_width::RULE,
     &format_mixed::RULE,
     &frame_budget::RULE,
@@ -155,8 +161,10 @@ pub static RULES: &[&Rule] = &[
     &seed_missing::RULE,
     &sent_differs::RULE,
     &shell_side_chrome::RULE,
+    &sibling_alignment::RULE,
     &skill_stale::RULE,
     &state_fixtures::RULE,
+    &sticky_budget::RULE,
     &stream_no_id::RULE,
     &summary_long::RULE,
     &tap_empty::RULE,
@@ -245,6 +253,7 @@ pub const VERSION: u16 = newest(&[
     chips_too_many::RULE.since,
     chrome_over_pillified::RULE.since,
     clipped_text::RULE.since,
+    code_overflow::RULE.since,
     console::RULE.since,
     contract_lost_confirm::RULE.since,
     contract_missing_action::RULE.since,
@@ -260,6 +269,7 @@ pub const VERSION: u16 = newest(&[
     empty_state::RULE.since,
     error_screen::RULE.since,
     fault::RULE.since,
+    fixed_escape::RULE.since,
     fixed_width::RULE.since,
     format_mixed::RULE.since,
     frame_budget::RULE.since,
@@ -294,8 +304,10 @@ pub const VERSION: u16 = newest(&[
     seed_missing::RULE.since,
     sent_differs::RULE.since,
     shell_side_chrome::RULE.since,
+    sibling_alignment::RULE.since,
     skill_stale::RULE.since,
     state_fixtures::RULE.since,
+    sticky_budget::RULE.since,
     stream_no_id::RULE.since,
     summary_long::RULE.since,
     tap_empty::RULE.since,

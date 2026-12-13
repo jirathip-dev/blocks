@@ -1,0 +1,31 @@
+{
+  "type": "screen",
+  "id": "s",
+  "title": "Bad",
+  "blocks": [
+    {
+      "type": "card",
+      "id": "a",
+      "title": "First",
+      "blocks": [
+        {
+          "type": "text",
+          "id": "t1",
+          "markdown": "Aligned card"
+        }
+      ]
+    },
+    {
+      "type": "card",
+      "id": "b",
+      "title": "Second",
+      "blocks": [
+        {
+          "type": "text",
+          "id": "t2",
+          "markdown": "Inset drifted card"
+        }
+      ]
+    }
+  ]
+}

@@ -22,6 +22,7 @@ Guard version 19. A new error fails `blocks check`; a warning never fails.
 | `chips/too-many` | error | 16 | a chips block with more than 10 options | Use a `PickerField` (searchable picker) instead of a multi-row chip wall. |
 | `chrome/over-pillified` | error | 18 | more than 3 badges or pills on a single row or card, or more than 6 in one header or section | Keep at most 3 badges or pills on a row or card and at most 6 in a header or section; promote extra status pills to plain metadata or a table column. |
 | `render/clipped-text` | error | 2 | text is cut by its box with no ellipsis | Let the text wrap, or shorten it. |
+| `render/code-overflow` | error | 19 | a code block extends past its .pcode card or overflows its parent container horizontally | Keep `.pcode` contained (`overflow: hidden; min-width: 0; max-width: 100%`) and let `.pcode > pre` scroll (`overflow-x: auto; max-width: 100%`) without custom overflow overrides; see skill/blocks/rules/quality.md. |
 | `render/console` | error | 1 | a console error or an uncaught exception | Fix the script error; the message is in the finding. |
 | `contract/lost-confirm` | error | 19 | an action that required confirmation in the pre-refactor inventory lost its confirmation flow | Restore `confirm` on the refactored action so destructive or confirmed operations still ask before running. |
 | `contract/missing-action` | error | 19 | an action, button, menu item or link from the pre-refactor inventory is missing | Restore the missing action (directly or inside a toolbar overflow menu, split button menu, tab or modal) or pass `--waivers <file>` (default `<repo>/.blocks/contract-waivers.json`) with a non-empty `reason`. |
@@ -37,6 +38,7 @@ Guard version 19. A new error fails `blocks check`; a warning never fails.
 | `lint/empty-state` | error | 1 | a list with no rows and no `empty` text, a section with no blocks or a message with no blocks, no files and no activity that is no system divider, and no visible text, prose, hero or card beside it | Add a `text` beside it, or give a list its `empty` text, that says what will appear here. |
 | `explore/error-screen` | error | 1 | an answer is an error, its ops do not apply, or the screen they give has a fault | Answer with ops that apply to the screen as it is; `Built::check` the result. |
 | `lint/fault` | error | 1 | Built::check returns a fault | Build the block with its typed constructor; `Built::check` must return nothing. |
+| `render/fixed-escape` | error | 19 | a fixed-position overlay escapes its non-overlay container and covers unrelated flow content | Render modals, sheets, drawers and toasts at the top overlay slot rather than inside static sections or cards, or replace previewed overlays with inline cards; see skill/blocks/rules/anti-patterns.md. |
 | `css/fixed-width` | error | 2 | a `width` or `min-width` over 390 px | Use `max-width`, or a width in `%`. |
 | `lint/format-mixed` | error | 13 | two blocks on one screen write money, numbers, dates or units in different styles | Write each in one style across the screen, such as `$1,200` for money and `5 Jan 2026` for dates. |
 | `render/frame-budget` | warn | 1 | first paint over 300 ms, or a frame over 16.7 ms | Draw fewer blocks at first: page the list, or fold the rest. |
@@ -71,8 +73,10 @@ Guard version 19. A new error fails `blocks check`; a warning never fails.
 | `guard/seed-missing` | warn | 1 | a screen with a list has no `empty` fixture, or no `long` one | Add the fixture from the app's fixture writer. |
 | `explore/sent-differs` | error | 1 | the renderer sent other actions than the screen declares for the step | Send the action from the block that declares it; an app view posts through the `act` it is handed. |
 | `shell/side-chrome` | error | 16 | a sidebar screen containing unrelated content blocks alongside its sidebar nav | Keep only the sidebar `Nav` (and optional search or header controls intended for nav) in a sidebar screen; move page content such as sections, cards or lists into the main screen. |
+| `render/sibling-alignment` | error | 19 | peer sections or cards in a vertical stack do not share aligned left and right edges | Remove custom per-block horizontal margins or widths so sibling sections and cards share the container's inset gutters; see skill/blocks/rules/quality.md and skill/blocks/rules/anti-patterns.md. |
 | skill/stale | error | 17 | skill docs are missing a registered kind, field, theme axis, or rule index entry | Document the missing kind, field, or theme axis in docs/guard/rules/components.md (or index the rule in SKILL.md) and rerun `just gen`. |
 | `guard/state-fixtures` | error | 18 | a screen fixture is missing one or more required state fixtures (`empty`, `loading`, `error`, `long`) | Add the missing `<screen>-<state>.json` state fixtures, or waive purely static screens in `.blocks/baseline/<screen>.json` with a non-empty `reason`. |
+| `render/sticky-budget` | error | 19 | a sticky or fixed top header bar exceeds 18% of the narrow mobile viewport height | Keep mobile sticky top chrome to one compact row (<= 18% of viewport height) and move secondary filters or tabs into scrolling content; see skill/blocks/rules/quality.md and skill/blocks/rules/compose.md. |
 | `lint/stream-no-id` | error | 3 | a message, a tool, or a text or prose with `streaming`, that has no id | Give it an `id`: ops reach a block by its id, and without one each change replaces its parent. |
 | `lint/summary-long` | warn | 3 | a tool's summary over 80 characters | Keep one line that says what it did; put the output in `body`. |
 | `lint/tap-empty` | error | 3 | an attachment whose tap opens nothing | Give its `tap` a `url`, an `open`, a `sheet` or an `action`. |
@@ -1024,6 +1028,58 @@ Correct:
 }
 ```
 
+### `render/code-overflow`
+
+Incorrect:
+
+```json
+{
+  "blocks": [
+    {
+      "id": "a",
+      "parts": [
+        {
+          "lang": "sh",
+          "part": "code",
+          "text": "https://example.invalid/long/path"
+        }
+      ],
+      "type": "text"
+    }
+  ],
+  "id": "s",
+  "title": "Snippet",
+  "type": "screen"
+}
+```
+```css
+.b-text{max-width:200px}
+.b-text div,.b-text pre{overflow:visible}
+```
+
+Correct:
+
+```json
+{
+  "blocks": [
+    {
+      "id": "a",
+      "parts": [
+        {
+          "lang": "sh",
+          "part": "code",
+          "text": "https://example.invalid/long/path"
+        }
+      ],
+      "type": "text"
+    }
+  ],
+  "id": "s",
+  "title": "Snippet",
+  "type": "screen"
+}
+```
+
 ### `render/console`
 
 Incorrect:
@@ -1493,6 +1549,83 @@ Correct:
   ],
   "id": "s",
   "title": "Queue",
+  "type": "screen"
+}
+```
+
+### `render/fixed-escape`
+
+Incorrect:
+
+```json
+{
+  "blocks": [
+    {
+      "blocks": [
+        {
+          "id": "note",
+          "markdown": "Background page content",
+          "type": "text"
+        }
+      ],
+      "header": "Overview",
+      "id": "intro",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [],
+          "id": "m",
+          "message": "Escaped overlay inside section",
+          "title": "Confirm",
+          "type": "modal",
+          "variant": "alert"
+        }
+      ],
+      "header": "Preview",
+      "id": "preview",
+      "type": "section"
+    }
+  ],
+  "id": "s",
+  "title": "Gallery",
+  "type": "screen"
+}
+```
+
+Correct:
+
+```json
+{
+  "blocks": [
+    {
+      "blocks": [
+        {
+          "id": "note",
+          "markdown": "Background page content",
+          "type": "text"
+        }
+      ],
+      "header": "Overview",
+      "id": "intro",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "id": "msg",
+          "markdown": "Contained preview block",
+          "type": "text"
+        }
+      ],
+      "header": "Preview",
+      "id": "preview",
+      "type": "section"
+    }
+  ],
+  "id": "s",
+  "title": "Gallery",
   "type": "screen"
 }
 ```
@@ -3651,6 +3784,122 @@ Correct:
   ],
   "id": "s",
   "title": "Workspace",
+  "type": "screen"
+}
+```
+
+### `render/sibling-alignment`
+
+Incorrect:
+
+```json
+{
+  "blocks": [
+    {
+      "blocks": [
+        {
+          "id": "t1",
+          "markdown": "Aligned card",
+          "type": "text"
+        }
+      ],
+      "id": "a",
+      "title": "First",
+      "type": "card"
+    },
+    {
+      "blocks": [
+        {
+          "id": "t2",
+          "markdown": "Inset drifted card",
+          "type": "text"
+        }
+      ],
+      "id": "b",
+      "title": "Second",
+      "type": "card"
+    }
+  ],
+  "id": "s",
+  "title": "Bad",
+  "type": "screen"
+}
+```
+```css
+.b-card + .b-card{margin-inline:24px}
+```
+
+Correct:
+
+```json
+{
+  "blocks": [
+    {
+      "blocks": [
+        {
+          "id": "t1",
+          "markdown": "Aligned card",
+          "type": "text"
+        }
+      ],
+      "id": "a",
+      "title": "First",
+      "type": "card"
+    },
+    {
+      "blocks": [
+        {
+          "id": "t2",
+          "markdown": "Aligned sibling card",
+          "type": "text"
+        }
+      ],
+      "id": "b",
+      "title": "Second",
+      "type": "card"
+    }
+  ],
+  "id": "s",
+  "title": "Good",
+  "type": "screen"
+}
+```
+
+### `render/sticky-budget`
+
+Incorrect:
+
+```json
+{
+  "blocks": [
+    {
+      "id": "a",
+      "markdown": "Main content below the header.",
+      "type": "text"
+    }
+  ],
+  "id": "s",
+  "title": "Dashboard",
+  "type": "screen"
+}
+```
+```css
+.b-screen > p{min-height:180px}
+```
+
+Correct:
+
+```json
+{
+  "blocks": [
+    {
+      "id": "a",
+      "markdown": "Main content below the header.",
+      "type": "text"
+    }
+  ],
+  "id": "s",
+  "title": "Dashboard",
   "type": "screen"
 }
 ```

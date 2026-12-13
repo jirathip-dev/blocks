@@ -1,0 +1,12 @@
+{
+  "type": "screen",
+  "id": "s",
+  "title": "Dashboard",
+  "blocks": [
+    {
+      "type": "text",
+      "id": "a",
+      "markdown": "Main content below the header."
+    }
+  ]
+}

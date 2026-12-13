@@ -353,7 +353,8 @@ pub(super) fn doc(id: &str) -> &'static str {
         | "shell/side-chrome"
         | "lint/label-twice"
         | "lint/actions-many"
-        | "guard/no-inline-waiver" => "skill/blocks/rules/anti-patterns.md",
+        | "guard/no-inline-waiver"
+        | "render/fixed-escape" => "skill/blocks/rules/anti-patterns.md",
         "guard/state-fixtures"
         | "lint/empty-state"
         | "lint/text-wall"

@@ -1,0 +1,31 @@
+{
+  "type": "screen",
+  "id": "s",
+  "title": "Gallery",
+  "blocks": [
+    {
+      "type": "section",
+      "id": "intro",
+      "header": "Overview",
+      "blocks": [
+        {
+          "type": "text",
+          "id": "note",
+          "markdown": "Background page content"
+        }
+      ]
+    },
+    {
+      "type": "section",
+      "id": "preview",
+      "header": "Preview",
+      "blocks": [
+        {
+          "type": "text",
+          "id": "msg",
+          "markdown": "Contained preview block"
+        }
+      ]
+    }
+  ]
+}

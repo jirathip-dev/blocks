@@ -279,3 +279,18 @@ Placing more than 6 `stat` blocks or tiles in one ungrouped wall, or stacking ey
 
 Avoid `border-left` / `border-inline-start` accent stripes on rounded cards, raw `backdrop-filter: blur(...)` outside Blocks' overlay tokens (`var(--glass-blur)`), and muted gray foreground text (`var(--mute)`) layered directly over tinted or colored surfaces. Run `blocks check --hook` at edit time for instant static feedback.
 
+---
+
+## 13. Escaped fixed overlays, misaligned sibling gutters, code bleed, and bloated mobile sticky chrome (`render/fixed-escape`, `render/sibling-alignment`, `render/code-overflow`, `render/sticky-budget`)
+
+Rendering fixed-position overlays (`modal`, `.md`, `.sd`, `.tsts`) inside static sections or preview containers lets them escape their box and cover unrelated page content (`render/fixed-escape`). Per-block horizontal margin or width overrides drift peer sections/cards out of alignment (`render/sibling-alignment`), overriding `.pcode` / `.pcode > pre` containment lets long code lines bleed past their card (`render/code-overflow`), and stacking multi-row sticky headers above 18% of a 390 px viewport hides content while scrolling (`render/sticky-budget`).
+
+**DON'T**
+
+- Embed a live `modal` or `position: fixed` overlay inside a `section`, `card`, or static gallery/preview container.
+- Add ad-hoc horizontal margins on individual `section`/`card` blocks, override `.pcode` `overflow` to `visible`, or stack multiple sticky nav/filter rows on mobile.
+
+**DO**
+
+- Mount overlays (`modal`, `toast`, sidebar `nav`) at their top-level screen/overlay slots and use regular inline flow blocks (`card` / `text`) for static previews.
+- Let peer `section` and `card` containers inherit the screen's uniform gutters, keep `.pcode` contained with horizontally scrolling `<pre>`, and keep mobile sticky headers to one compact row (<= 18% of viewport height).

@@ -1,0 +1,18 @@
+{
+  "type": "screen",
+  "id": "s",
+  "title": "Snippet",
+  "blocks": [
+    {
+      "type": "text",
+      "id": "a",
+      "parts": [
+        {
+          "part": "code",
+          "lang": "sh",
+          "text": "https://example.invalid/long/path"
+        }
+      ]
+    }
+  ]
+}

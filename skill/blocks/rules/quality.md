@@ -41,6 +41,8 @@ Every Blocks screen is judged against two bars: zero `blocks check --render` fin
   - `wide` (or default) for multi-column dashboards, boards, and wide data tables.
 - Cap actions per container: at most 3 `screen.actions`, at most 3 `row.buttons`, and at most one `button` with `style: "primary"` per container (`lint/primary-twice`, `lint/actions-many`, `lint/buttons-many`).
 - Keep sidebar `nav` groups to <= 12 stable routes (`nav/group-too-long`) and `choice` chip groups to <= 10 options (`chips/too-many`).
+- Keep peer top-level `section` and `card` containers aligned on consistent left and right gutters within <= 2 px (`render/sibling-alignment`).
+- Keep sticky or fixed top headers/navigation bars on narrow mobile viewports (`390 px`) at or below 18% of viewport height (`render/sticky-budget`).
 
 ## 7. Required screen states (`guard/state-fixtures`)
 
@@ -51,4 +53,4 @@ Every designed or implemented screen must handle all four states cleanly (`block
 | `empty` | Never render an unexplained blank list, section, or message (`lint/empty-state`). Say what belongs here and offer the next action. | `list.empty`, `table.empty`, or a `text` / `hero` block paired with a primary `button` |
 | `loading` | Show active progress inline where data will appear without freezing dismissible chrome. | `message.activity`, `tool` (`state: "running"`), `composer.working`, `modal.busy`, `row.bar` |
 | `error` | Surface failures with clear cause and a recovery action; never leave silent dead ends. | `card` (`tone: "bad"`), `toast` (`tone: "bad"`), field-level `error` strings, retry `button` |
-| `long` | Survive long titles, dense metadata, and 50+ rows at both `390x844` and `1440x900` with zero clipping, overlap, or sideways overflow (`render/clipped-text`, `render/overflow`, `render/overlap`, `render/truncated`). | Concise `title`/`label`, `table.phone: "grid"` or column `phone` roles, `section.drawer` for side panels, pagination (`table.more`) |
+| `long` | Survive long titles, unbroken code lines, dense metadata, and 50+ rows at both `390x844` and `1440x900` with zero clipping, overlap, code bleed, or sideways overflow (`render/clipped-text`, `render/code-overflow`, `render/overflow`, `render/overlap`, `render/truncated`). | Concise `title`/`label`, horizontally scrolling `.pcode > pre`, `table.phone: "grid"` or column `phone` roles, `section.drawer` for side panels, pagination (`table.more`) |
