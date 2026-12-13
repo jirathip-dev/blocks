@@ -12,15 +12,18 @@
 - Then the run waits for the owner's run card: the owner approves the tag. The approved `tag` step
   (`scripts/release.sh --tag`) tags the commit in the forge and publishes nothing; the mirror push carries the tag to
   GitLab.
-- GitLab CI publishes it: the `release` job in `.gitlab-ci.yml` runs only on tag pipelines (on the `mini` shell runner,
-  `tags: [mini]`, alongside `deploy-site` on `staging`, using the host's `node`/`npm` and `rustup`). It runs
-  `scripts/publish.sh --check` on the tag, then `scripts/publish.sh`: `npm publish --access public` (the committed
-  `web/dist`, no rebuild) through npm's trusted publisher, then `cargo publish` of `blocks-macros`, `blocks`,
-  `blocks-desktop` and `blocks-cli` (in dependency order) with a short-lived token crates.io's trusted publishing gives
-  for the job's ID token. No registry token is stored anywhere. A version already on a registry is skipped with a log
-  line. `blocks-desk` and `blocks-site` are not published.
-- A failed or partial publish is run again by retrying the GitLab tag pipeline's `release` job: what is published
-  already is skipped. Rerunning the local release run does not tag a tagged commit again.
+- GitLab CI publishes it via two tag-only jobs in `.gitlab-ci.yml`, each running `scripts/publish.sh --check` first:
+  - `release-npm` runs on a GitLab-hosted runner (required for npm Trusted Publishing + provenance) and calls
+    `scripts/publish.sh --npm`: `npm publish --access public` (with `--provenance` on public projects, publishing the
+    committed `web/dist` with no rebuild) through npm Trusted Publishing.
+  - `release-crates` runs on the `mini` shell runner (`tags: [mini]`, alongside `deploy-site` on `staging`, using the
+    host's `rustup`) and calls `scripts/publish.sh --crates`: `cargo publish` of `blocks-macros`, `blocks`,
+    `blocks-desktop` and `blocks-cli` (in dependency order) with a short-lived token crates.io Trusted Publishing gives
+    for the job's ID token.
+  No registry token is stored anywhere. A version already on a registry is skipped with a log line. `blocks-desk` and
+  `blocks-site` are not published.
+- A failed or partial publish is run again by retrying either `release-npm` or `release-crates` in the GitLab tag
+  pipeline: what is published already is skipped. Rerunning the local release run does not tag a tagged commit again.
 - Each package holds only its files: the npm tarball `package.json`, `README.md`, `LICENSE` and `web/dist`'s listed
   files; each crate its `Cargo.toml`, `src/` and `LICENSE` (plus `README.md` on `blocks`, `blocks-desktop` and
   `blocks-cli`, and `templates/` on `blocks-cli`). The lists are `ci/package/*.txt`; the `package` gate checks every

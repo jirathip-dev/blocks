@@ -6,6 +6,7 @@ trap 'rm -rf "$t"' EXIT
 mkdir -p "$t/bin"
 cat > "$t/bin/npm" <<'NPM'
 #!/bin/sh
+echo npm >> "$FAKE/tools"
 case "$*" in
 "view @jirathip-dev/blocks@"*" version") cat "$FAKE/npm-has" 2>/dev/null || { echo "npm error code E404" >&2; exit 1; } ;;
 "publish --access public" | "publish --access public --provenance") echo "npm $*" >> "$FAKE/calls" ;;
@@ -14,6 +15,7 @@ esac
 NPM
 cat > "$t/bin/cargo" <<'CARGO'
 #!/bin/sh
+echo cargo >> "$FAKE/tools"
 case "$*" in
 "publish -p blocks-macros --locked --token cio-short" | "publish -p blocks --locked --token cio-short" | "publish -p blocks-desktop --locked --token cio-short" | "publish -p blocks-cli --locked --token cio-short") echo "cargo $*" >> "$FAKE/calls" ;;
 *) echo "fake cargo: $*" >&2; exit 1 ;;
@@ -21,6 +23,7 @@ esac
 CARGO
 cat > "$t/bin/curl" <<'CURL'
 #!/bin/sh
+echo curl >> "$FAKE/tools"
 case "$*" in
 "-sfL https://index.crates.io/bl/oc/blocks-macros") cat "$FAKE/crate-blocks-macros" 2>/dev/null || exit 22 ;;
 "-sfL https://index.crates.io/bl/oc/blocks") cat "$FAKE/crate-blocks" 2>/dev/null || exit 22 ;;
@@ -32,7 +35,7 @@ esac
 CURL
 chmod +x "$t/bin/npm" "$t/bin/cargo" "$t/bin/curl"
 run() {
-  rm -f "$t/calls"
+  rm -f "$t/calls" "$t/tools"
   bv=${4-=$2}
   mv=${5-=$2}
   bline="blocks = { path = \"crates/blocks\", version = \"$bv\" }"
@@ -103,4 +106,33 @@ if run --check 3.2.0 3.2.0 3.2.0; then fail "a non-exact workspace.dependencies.
 grep -qx 'publish: Cargo.toml workspace.dependencies.blocks has 3.2.0, expected =3.2.0' "$t/err.log" || fail "non-exact dep line"
 if run --check 3.2.0 3.2.0 NONE; then fail "a versionless workspace.dependencies.blocks passed --check"; fi
 grep -qx 'publish: Cargo.toml workspace.dependencies.blocks has no version, expected =3.2.0' "$t/err.log" || fail "versionless dep line"
+rm -f "$t/npm-has" "$t/crate-blocks-macros" "$t/crate-blocks" "$t/crate-blocks-desktop" "$t/crate-blocks-cli"
+ID= run "--npm v3.2" 3.2.0 3.2.0 || fail "--npm with empty CRATES_IO_ID_TOKEN failed"
+test "$(cat "$t/calls")" = "npm publish --access public" || fail "--npm published: $(cat "$t/calls" 2>/dev/null)"
+if grep -qx curl "$t/tools" || grep -qx cargo "$t/tools"; then fail "--npm called curl or cargo: $(cat "$t/tools")"; fi
+vis=public
+ID= run "--npm v3.2" 3.2.0 3.2.0 || fail "--npm public with empty CRATES_IO_ID_TOKEN failed"
+test "$(cat "$t/calls")" = "npm publish --access public --provenance" || fail "--npm public published: $(cat "$t/calls" 2>/dev/null)"
+vis=
+if ID= run "--npm v3.2" 3.1.0 3.2.0; then fail "--npm bypassed version check"; fi
+test ! -e "$t/tools" || fail "--npm mismatch called tools: $(cat "$t/tools")"
+unset ID
+run "--crates v3.2" 3.2.0 3.2.0 || fail "--crates failed"
+want_crates='exchange
+cargo publish -p blocks-macros --locked --token cio-short
+cargo publish -p blocks --locked --token cio-short
+cargo publish -p blocks-desktop --locked --token cio-short
+cargo publish -p blocks-cli --locked --token cio-short'
+test "$(cat "$t/calls")" = "$want_crates" || fail "--crates published: $(cat "$t/calls" 2>/dev/null)"
+if grep -qx npm "$t/tools"; then fail "--crates called npm: $(cat "$t/tools")"; fi
+if run "--crates v3.2" 3.2.0 3.1.0; then fail "--crates bypassed version check"; fi
+test ! -e "$t/tools" || fail "--crates mismatch called tools: $(cat "$t/tools")"
+usage='usage: publish.sh [--check] [--npm|--crates] [v<S>.<n>[.<p>]]'
+for bad in "--npm --crates v3.2" "--crates --npm v3.2" "--bogus v3.2" "--npm"; do
+  rc=0
+  run "$bad" 3.2.0 3.2.0 || rc=$?
+  test "$rc" -eq 2 || fail "$bad exited $rc, expected 2"
+  grep -Fxq "$usage" "$t/err.log" || fail "$bad usage line: $(cat "$t/err.log")"
+  test ! -e "$t/tools" || fail "$bad called tools: $(cat "$t/tools")"
+done
 echo "publish tests pass"

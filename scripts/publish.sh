@@ -1,7 +1,22 @@
 #!/bin/sh
 set -eu
+usage() {
+  echo "usage: publish.sh [--check] [--npm|--crates] [v<S>.<n>[.<p>]]" >&2
+  exit 2
+}
 check=
-if [ "${1:-}" = --check ]; then check=1; shift; fi
+target=
+while [ $# -gt 0 ]; do
+  case $1 in
+  --check) check=1 ;;
+  --npm) [ -z "$target" ] || usage; target=npm ;;
+  --crates) [ -z "$target" ] || usage; target=crates ;;
+  -*) usage ;;
+  *) break ;;
+  esac
+  shift
+done
+[ $# -le 1 ] || usage
 tag=${1:-}
 cargo_v=$(sed -n '/^\[workspace\.package\]/,/^\[/s/^version = "\(.*\)"$/\1/p' Cargo.toml)
 npm_v=$(sed -n 's/^  "version": "\(.*\)",$/\1/p' package.json)
@@ -28,7 +43,7 @@ check_deps() {
   }
 }
 if [ -z "$tag" ]; then
-  [ -n "$check" ] || { echo "usage: publish.sh [--check] [v<S>.<n>[.<p>]]" >&2; exit 2; }
+  [ -n "$check" ] || usage
   [ -n "$cargo_v" ] && [ "$cargo_v" = "$npm_v" ] || { echo "publish: Cargo.toml has ${cargo_v:-no version}, package.json has ${npm_v:-no version}: one version everywhere" >&2; exit 1; }
   check_deps "$cargo_v"
   echo "publish: Cargo.toml and package.json carry $cargo_v"
@@ -45,30 +60,34 @@ if [ "$cargo_v" != "$want" ] || [ "$npm_v" != "$want" ]; then
 fi
 check_deps "$want"
 [ -z "$check" ] || exit 0
-name=$(sed -n 's/^  "name": "\(.*\)",$/\1/p' package.json)
-if [ "$(npm view "$name@$want" version 2>/dev/null || true)" = "$want" ]; then
-  echo "publish: $name@$want is on npm already"
-else
-  prov=
-  [ "${CI_PROJECT_VISIBILITY:-}" != public ] || prov=--provenance
-  npm publish --access public $prov
-fi
-token=
-for c in blocks-macros blocks blocks-desktop blocks-cli; do
-  if curl -sfL "https://index.crates.io/$(printf %s "$c" | cut -c1-2)/$(printf %s "$c" | cut -c3-4)/$c" | grep -q "\"vers\":\"$want\""; then
-    echo "publish: $c $want is on crates.io already"
+if [ -z "$target" ] || [ "$target" = npm ]; then
+  name=$(sed -n 's/^  "name": "\(.*\)",$/\1/p' package.json)
+  if [ "$(npm view "$name@$want" version 2>/dev/null || true)" = "$want" ]; then
+    echo "publish: $name@$want is on npm already"
   else
-    if [ -z "$token" ]; then
-      [ -n "${CRATES_IO_ID_TOKEN:-}" ] || { echo "publish: no CRATES_IO_ID_TOKEN: crates.io publishes from the GitLab tag job" >&2; exit 1; }
-      resp=$(curl -sS -A 'blocks-publish (github.com/jirathip-dev/blocks)' -w '\n%{http_code}' -X POST -H 'Content-Type: application/json' -d "{\"jwt\":\"$CRATES_IO_ID_TOKEN\"}" https://crates.io/api/v1/trusted_publishing/tokens) || true
-      code=$(printf '%s\n' "$resp" | tail -n 1)
-      case $code in
-      2??) token=$(printf '%s\n' "$resp" | sed -n 's/.*"token":"\([^"]*\)".*/\1/p') ;;
-      *) echo "publish: crates.io refused the trusted-publishing token exchange: HTTP ${code:-000}: $(printf '%s\n' "$resp" | sed '$d')" >&2; exit 1 ;;
-      esac
-      [ -n "$token" ] || { echo "publish: crates.io gave no trusted-publishing token (HTTP $code)" >&2; exit 1; }
-    fi
-    cargo publish -p "$c" --locked --token "$token"
+    prov=
+    [ "${CI_PROJECT_VISIBILITY:-}" != public ] || prov=--provenance
+    npm publish --access public $prov
   fi
-done
+fi
+if [ -z "$target" ] || [ "$target" = crates ]; then
+  token=
+  for c in blocks-macros blocks blocks-desktop blocks-cli; do
+    if curl -sfL "https://index.crates.io/$(printf %s "$c" | cut -c1-2)/$(printf %s "$c" | cut -c3-4)/$c" | grep -q "\"vers\":\"$want\""; then
+      echo "publish: $c $want is on crates.io already"
+    else
+      if [ -z "$token" ]; then
+        [ -n "${CRATES_IO_ID_TOKEN:-}" ] || { echo "publish: no CRATES_IO_ID_TOKEN: crates.io publishes from the GitLab tag job" >&2; exit 1; }
+        resp=$(curl -sS -A 'blocks-publish (github.com/jirathip-dev/blocks)' -w '\n%{http_code}' -X POST -H 'Content-Type: application/json' -d "{\"jwt\":\"$CRATES_IO_ID_TOKEN\"}" https://crates.io/api/v1/trusted_publishing/tokens) || true
+        code=$(printf '%s\n' "$resp" | tail -n 1)
+        case $code in
+        2??) token=$(printf '%s\n' "$resp" | sed -n 's/.*"token":"\([^"]*\)".*/\1/p') ;;
+        *) echo "publish: crates.io refused the trusted-publishing token exchange: HTTP ${code:-000}: $(printf '%s\n' "$resp" | sed '$d')" >&2; exit 1 ;;
+        esac
+        [ -n "$token" ] || { echo "publish: crates.io gave no trusted-publishing token (HTTP $code)" >&2; exit 1; }
+      fi
+      cargo publish -p "$c" --locked --token "$token"
+    fi
+  done
+fi
 echo "publish: $tag done"

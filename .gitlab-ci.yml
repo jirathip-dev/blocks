@@ -1,15 +1,25 @@
-release:
-  tags: [mini]
+release-npm:
   rules:
     - if: $CI_COMMIT_TAG
   image: node:24
   id_tokens:
     NPM_ID_TOKEN:
       aud: npm:registry.npmjs.org
-    CRATES_IO_ID_TOKEN:
-      aud: crates.io
     SIGSTORE_ID_TOKEN:
       aud: sigstore
+  script:
+    - sh scripts/publish.sh --check "$CI_COMMIT_TAG"
+    - npm install -g npm@11.6.2
+    - sh scripts/publish.sh --npm "$CI_COMMIT_TAG"
+
+release-crates:
+  tags: [mini]
+  rules:
+    - if: $CI_COMMIT_TAG
+  image: node:24
+  id_tokens:
+    CRATES_IO_ID_TOKEN:
+      aud: crates.io
   script:
     - sh scripts/publish.sh --check "$CI_COMMIT_TAG"
     - export PATH="$HOME/.cargo/bin:$PATH"
@@ -18,7 +28,7 @@ release:
         curl -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal --default-toolchain none
       fi
     - rustup toolchain install
-    - sh scripts/publish.sh "$CI_COMMIT_TAG"
+    - sh scripts/publish.sh --crates "$CI_COMMIT_TAG"
 
 deploy-site:
   tags: [mini]
