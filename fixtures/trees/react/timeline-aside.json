@@ -1,0 +1,47 @@
+{
+  "kind": "timeline",
+  "id": "aside",
+  "variant": null,
+  "drawn": "native",
+  "role": "group",
+  "name": "Crew docs",
+  "children": [
+    {
+      "kind": "list",
+      "id": "aside-s2-docs",
+      "variant": null,
+      "drawn": "native",
+      "role": "group",
+      "name": "aside-s2-docs",
+      "children": [
+        {
+          "kind": "row",
+          "id": "aside-s2-med",
+          "variant": null,
+          "drawn": "native",
+          "role": "group",
+          "name": "Medical cert",
+          "children": []
+        },
+        {
+          "kind": "row",
+          "id": "aside-s2-id",
+          "variant": null,
+          "drawn": "native",
+          "role": "group",
+          "name": "Safety card",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "form",
+      "id": "aside-s2-create",
+      "variant": null,
+      "drawn": "native",
+      "role": "form",
+      "name": "aside-s2-create",
+      "children": []
+    }
+  ]
+}

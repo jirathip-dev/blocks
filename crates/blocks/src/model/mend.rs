@@ -88,6 +88,17 @@ impl Mender<'_> {
                 self.block(c, &format!("{at}.rounds[{r}].blocks[{i}]"));
             }
         }
+        let tracks = o.get_mut("tracks").and_then(Value::as_array_mut).into_iter().flatten();
+        for (t, track) in tracks.enumerate() {
+            let list = track
+                .get_mut("detail")
+                .and_then(Value::as_array_mut)
+                .into_iter()
+                .flatten();
+            for (i, c) in list.enumerate() {
+                self.block(c, &format!("{at}.tracks[{t}].detail[{i}]"));
+            }
+        }
     }
 
     fn fields(&mut self, kind: &str, o: &mut Fields, at: &str) {

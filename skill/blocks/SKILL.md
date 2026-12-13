@@ -40,7 +40,7 @@ A screen is data: a `screen` or `modal` block of typed blocks, checked, then dra
 - [`chart`](kinds/chart.md): A chart: series over named x values, or with the word `plot`, `box` or `heat` a line plot, a box plot or a heat map.
 - [`toast`](kinds/toast.md): A short line after an action, in a tone, with an optional undo: an answer's toast, or drawn where it sits.
 - [`pages`](kinds/pages.md): A document as the app's server drew it, one picture a page: paged and zoomed in the view, with its PDF.
-- [`timeline`](kinds/timeline.md): Rows of bars on a day axis from `from` to `to` (ISO days); `move`, `stretch` and `draw` each send a `DaySpan`.
+- [`timeline`](kinds/timeline.md): Rows of bars on a day axis from `from` to `to` (ISO days); `move`, `stretch` and `draw` each send a `DaySpan`. With `aside`, a labelled badge column sits after the track titles and tapping a row's badge opens its `detail` blocks in place.
 - [`import`](kinds/import.md): A spreadsheet import the app's server reads: upload a file, check the column match and the row errors, confirm one action.
 - [`message`](kinds/message.md): One message of a conversation: who said it, what was said as blocks, its attachments, what its speaker is doing now and its reactions; a tap or a chip sends `react` with `values.emoji` and `values.on`, and `menu` holds its long-press acts. A `system` message is a centred labelled divider that `tap` opens. `look: "group"` draws a group chat: the sender's name in `color` (else a colour from the name) above the bubble and a small face once per run; `arriving` fades its avatar in once.
 - [`tool`](kinds/tool.md): One tool call: its name, a one-line summary, its state, and a body and blocks shown when it is opened.

@@ -51,6 +51,7 @@ mod theme_finish;
 mod theme_pack;
 mod theme_scheme;
 mod theme_style;
+mod timeline;
 mod tree;
 mod web;
 pub(crate) use guard::repo;

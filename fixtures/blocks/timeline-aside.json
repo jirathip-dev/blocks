@@ -1,0 +1,149 @@
+{
+  "type": "timeline",
+  "id": "aside",
+  "title": "Crew docs",
+  "from": "2026-12-01",
+  "to": "2026-12-14",
+  "off": [
+    "2026-12-05",
+    "2026-12-06",
+    "2026-12-12",
+    "2026-12-13"
+  ],
+  "aside": {
+    "label": "Docs"
+  },
+  "tracks": [
+    {
+      "id": "s1",
+      "title": "Somchai K.",
+      "subtitle": "Lead fitter",
+      "aside": {
+        "text": "5/5",
+        "tone": "ok",
+        "glyph": "✓"
+      },
+      "detail": [
+        {
+          "type": "list",
+          "id": "aside-s1-docs",
+          "rows": [
+            {
+              "type": "row",
+              "id": "aside-s1-id",
+              "title": "ID card",
+              "subtitle": "Verified 02 Dec",
+              "badge": {
+                "text": "Valid",
+                "tone": "ok",
+                "glyph": "✓"
+              }
+            }
+          ]
+        }
+      ],
+      "bars": [
+        {
+          "id": "a11",
+          "start": "2026-12-01",
+          "end": "2026-12-09",
+          "label": "Site A",
+          "tone": "ok"
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "title": "Nida P.",
+      "subtitle": "Safety officer",
+      "aside": {
+        "text": "3/5 +1",
+        "tone": "bad",
+        "glyph": "✕"
+      },
+      "detail": [
+        {
+          "type": "list",
+          "id": "aside-s2-docs",
+          "rows": [
+            {
+              "type": "row",
+              "id": "aside-s2-med",
+              "title": "Medical cert",
+              "subtitle": "Expired 12 Nov",
+              "badge": {
+                "text": "Expired",
+                "tone": "bad",
+                "glyph": "✕"
+              },
+              "button": {
+                "label": "Upload",
+                "action": "upload-aside-med"
+              }
+            },
+            {
+              "type": "row",
+              "id": "aside-s2-id",
+              "title": "Safety card",
+              "subtitle": "Missing copy",
+              "badge": {
+                "text": "Missing",
+                "tone": "warn",
+                "glyph": "!"
+              },
+              "button": {
+                "label": "Upload",
+                "action": "upload-aside-id"
+              }
+            }
+          ]
+        },
+        {
+          "type": "form",
+          "id": "aside-s2-create",
+          "submit": {
+            "label": "Create record",
+            "action": "create-aside-record"
+          },
+          "fields": [
+            {
+              "type": "text",
+              "name": "aside_record",
+              "label": "Record number"
+            }
+          ]
+        }
+      ],
+      "fold": {
+        "open": true
+      },
+      "bars": [
+        {
+          "id": "a21",
+          "start": "2026-12-03",
+          "end": "2026-12-11",
+          "label": "Site A",
+          "tone": "warn"
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "title": "Anan S.",
+      "subtitle": "Rigger",
+      "aside": {
+        "text": "4/5",
+        "tone": "warn",
+        "glyph": "!"
+      },
+      "bars": [
+        {
+          "id": "a31",
+          "start": "2026-12-05",
+          "end": "2026-12-14",
+          "label": "Site B"
+        }
+      ]
+    }
+  ]
+}

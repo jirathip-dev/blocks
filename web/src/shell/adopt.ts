@@ -20,8 +20,11 @@ import { words } from "../gen/words.ts";
 import { toasts } from "../toasts.ts";
 import { land } from "../opened.ts";
 
-const drawn = (b: Blk): [string, string][] =>
-  [...(typeof b["id"] === "string" ? [[b["id"], String(b["type"])] satisfies [string, string]] : []), ...["blocks", "rows", "buttons"].flatMap((k) => (Array.isArray(b[k]) ? b[k].filter(isBlk).flatMap(drawn) : []))];
+const drawn = (b: Blk): [string, string][] => [
+  ...(typeof b["id"] === "string" ? [[b["id"], String(b["type"])] satisfies [string, string]] : []),
+  ...["blocks", "rows", "buttons"].flatMap((k) => blks(b[k]).flatMap(drawn)),
+  ...blks(b["tracks"]).flatMap((r) => blks(r["detail"]).flatMap(drawn)),
+];
 
 function fits(model: Block, root: HTMLElement): boolean {
   const want = new Map(drawn(obj(model)));

@@ -1940,6 +1940,9 @@ export type Time = {
     since?: string | null;
     until?: string | null;
 };
+export type TimeAside = {
+    label: string;
+};
 export type TimeBar = {
     end: string;
     fixed?: boolean | null;
@@ -1952,13 +1955,17 @@ export type TimeBar = {
     tone?: Tone | null;
 };
 export type TimeRow = {
+    aside?: Label | null;
     bars: TimeBar[];
+    detail?: Block[] | null;
+    fold?: SectionFold | null;
     id: string;
     subtitle?: string | null;
     tap?: Tap | null;
     title: string;
 };
 export type Timeline = {
+    aside?: TimeAside | null;
     draw?: Gesture | null;
     empty?: string | null;
     from: string;

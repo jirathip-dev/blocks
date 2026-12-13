@@ -57,6 +57,7 @@ function fill(o: Obj): Obj {
   if (KINDS.includes(kind) && !DRAWN.includes(kind) && o["fallback"] === undefined) o["fallback"] = plain(o, kind);
   for (const k of LISTS) if (k in o && !(k === "buttons" && kind === "row")) o[k] = each(o[k]);
   if (Array.isArray(o["rounds"])) o["rounds"] = o["rounds"].map((r) => (isObj(r) && "blocks" in r ? { ...r, blocks: each(r["blocks"]) } : r));
+  if (Array.isArray(o["tracks"])) o["tracks"] = o["tracks"].map((r) => (isObj(r) && "detail" in r ? { ...r, detail: each(r["detail"]) } : r));
   return o;
 }
 

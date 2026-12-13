@@ -435,6 +435,17 @@ fn beneath(v: &Value, drawn: Drawn) -> (Vec<&Value>, Vec<&Value>) {
     let mut veiled: Vec<&Value> = vec![];
     let under: Vec<&Value> = match (drawn, v.as_object()) {
         (Drawn::Native, Some(_)) if shut(v) => vec![],
+        (Drawn::Native, Some(o)) if text_of(v, "type") == Some("timeline") => o
+            .get("aside")
+            .filter(|a| a.is_object())
+            .and_then(|_| o.get("tracks"))
+            .and_then(Value::as_array)
+            .into_iter()
+            .flatten()
+            .filter(|r| r.get("fold").and_then(|f| f.get("open")) == Some(&Value::Bool(true)))
+            .filter_map(|r| r.get("detail").and_then(Value::as_array))
+            .flatten()
+            .collect(),
         (Drawn::Native, Some(o)) => found(v).unwrap_or_else(|| {
             columns(v).map_or_else(
                 || children(o).collect(),

@@ -1,10 +1,10 @@
 use std::collections::{BTreeMap, BTreeSet};
 
-use serde_json::Value;
+use serde_json::{Map, Value};
 
-use super::fallback;
-use crate::site::write::W;
+use super::{fallback, kids};
 use crate::kind::{civil, day, TimeBar, TimeRow, Timeline};
+use crate::site::write::{badge_inline, badge_span, list, toned, W};
 
 const MONTHS: [&str; 12] = [
     "January",
@@ -50,9 +50,16 @@ fn lanes(bars: &[TimeBar]) -> (BTreeMap<&str, i64>, i64) {
     (of, n)
 }
 
-fn axis(w: &mut W<'_>, f: i64, t: i64, off: &BTreeSet<i64>) {
+fn axis(w: &mut W<'_>, f: i64, t: i64, off: &BTreeSet<i64>, aside: Option<&str>) {
     w.open("div", "tmhd", &[]);
-    w.el("div", "tmc", "");
+    if let Some(col) = aside {
+        w.open("div", "tmlead", &[]);
+        w.el("div", "tmc", "");
+        w.el("div", "tmca", col);
+        w.close("div");
+    } else {
+        w.el("div", "tmc", "");
+    }
     w.open("div", "tmx", &[]);
     w.open("div", "tmm", &[]);
     let mut d = f;
@@ -144,14 +151,58 @@ fn bar(w: &mut W<'_>, x: &TimeBar, y: i64, gap: i64, f: i64, t: i64) {
     w.close("div");
 }
 
-fn track(w: &mut W<'_>, r: &TimeRow, f: i64, t: i64, off: &BTreeSet<i64>) {
+fn aside_cell(w: &mut W<'_>, b: &Value, r: &TimeRow, raw: Option<&Value>, col: &str, detail: &[Value]) {
+    w.open("div", "tma", &[]);
+    if let Some(badge) = raw.and_then(|v| v.get("aside")).filter(|v| !v.is_null()) {
+        if detail.is_empty() {
+            badge_inline(w, "", badge, &[]);
+        } else {
+            let open = r.fold.as_ref().is_some_and(|f| f.open);
+            let v = Map::from_iter([
+                ("row".into(), Value::String(r.id.clone())),
+                ("open".into(), Value::Bool(!open)),
+            ]);
+            let form = w.post(b.get("id"), "fold", &v);
+            let text = toned(Some(badge)).0;
+            let name = if text.is_empty() {
+                format!("{}, {col}", r.title)
+            } else {
+                format!("{}, {col}, {text}", r.title)
+            };
+            w.open(
+                "button",
+                "tmaf",
+                &[
+                    ("type", "submit"),
+                    ("form", &form),
+                    ("data-action", "fold"),
+                    ("aria-expanded", if open { "true" } else { "false" }),
+                    ("aria-label", &name),
+                ],
+            );
+            badge_span(w, "", badge);
+            w.close("button");
+        }
+    }
+    w.close("div");
+}
+
+fn track(w: &mut W<'_>, b: &Value, r: &TimeRow, raw: Option<&Value>, f: i64, t: i64, off: &BTreeSet<i64>, aside: Option<&str>) {
+    let detail = raw.map_or(&[][..], |v| list(v, "detail"));
     w.open("div", "tmr", &[]);
+    if aside.is_some() {
+        w.open("div", "tmlead", &[]);
+    }
     w.open("div", "tml", &[]);
     w.el("b", "", &r.title);
     if let Some(s) = &r.subtitle {
         w.el("span", "", s);
     }
     w.close("div");
+    if let Some(col) = aside {
+        aside_cell(w, b, r, raw, col, detail);
+        w.close("div");
+    }
     let (of, n) = lanes(&r.bars);
     w.open(
         "div",
@@ -185,6 +236,11 @@ fn track(w: &mut W<'_>, r: &TimeRow, f: i64, t: i64, off: &BTreeSet<i64>) {
     }
     w.close("div");
     w.close("div");
+    if aside.is_some() && r.fold.as_ref().is_some_and(|f| f.open) && !detail.is_empty() {
+        w.open("div", "tmdet", &[]);
+        kids(w, detail);
+        w.close("div");
+    }
 }
 
 pub(super) fn draw(w: &mut W<'_>, b: &Value) {
@@ -195,14 +251,17 @@ pub(super) fn draw(w: &mut W<'_>, b: &Value) {
     w.open("div", "tmh", &[]);
     w.el("span", "tmt", tl.title.as_deref().unwrap_or_default());
     w.close("div");
+    let aside = tl.aside.as_ref().map(|a| a.label.as_str());
     match (day(&tl.from), day(&tl.to)) {
         (Some(f), Some(t)) if t >= f && !tl.tracks.is_empty() => {
-            w.open("div", "tmw", &[("style", &format!("--n:{}", t - f + 1))]);
+            let cls = if aside.is_some() { "tmw tmas" } else { "tmw" };
+            w.open("div", cls, &[("style", &format!("--n:{}", t - f + 1))]);
             w.open("div", "tmg", &[]);
             let off: BTreeSet<i64> = tl.off.iter().flatten().filter_map(|d| day(d)).collect();
-            axis(w, f, t, &off);
-            for r in &tl.tracks {
-                track(w, r, f, t, &off);
+            axis(w, f, t, &off, aside);
+            let raw = list(b, "tracks");
+            for (i, r) in tl.tracks.iter().enumerate() {
+                track(w, b, r, raw.get(i), f, t, &off, aside);
             }
             w.close("div");
             w.close("div");

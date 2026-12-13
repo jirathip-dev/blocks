@@ -160,7 +160,9 @@
     ],
     "terminal": [],
     "text": [],
-    "timeline": [],
+    "timeline": [
+      "button"
+    ],
     "toast": [
       "button",
       "button-label"

@@ -1,6 +1,10 @@
 import { type BarGrab, barName, barSeries, day, firstFree, iso, lanes, parts, timeline as rules, words } from "../../core/kind/timeline.ts";
-import type { DaySpan, Gesture, TimeBar, Timeline, TimeRow } from "../../gen/types.ts";
+import { value } from "../../core/text.ts";
+import type { DaySpan, Gesture, Shown, TimeBar, Timeline, TimeRow } from "../../gen/types.ts";
 import { gestured, held } from "../../gesture.ts";
+import { acts } from "../act.ts";
+import { badge, tag } from "../badge.ts";
+import { kids } from "../block.ts";
 import type { Ctx } from "../ctx.ts";
 import { el, h } from "../dom.ts";
 
@@ -25,7 +29,7 @@ const label = (month: number, year: number) => {
 };
 const isSpan = (v: unknown): v is DaySpan => typeof v === "object" && v !== null && "start" in v && "end" in v;
 
-function axis(x: Axis, off: Set<number>): HTMLElement {
+function axis(x: Axis, off: Set<number>, aside: string | null): HTMLElement {
   const mo = el("div", "tmm");
   const dy = el("div", "tmd");
   for (let d = x.f; d <= x.t; ) {
@@ -42,7 +46,8 @@ function axis(x: Axis, off: Set<number>): HTMLElement {
     else if (x.z === 2 && (weekday === 1 || d === x.f)) c.append(h("b", "", String(date)));
     dy.append(c);
   }
-  return h("div", "tmhd", el("div", "tmc"), h("div", "tmx", mo, dy));
+  const head = aside !== null ? h("div", "tmlead", el("div", "tmc"), h("div", "tmca", aside)) : el("div", "tmc");
+  return h("div", "tmhd", head, h("div", "tmx", mo, dy));
 }
 
 function shown(ghost: HTMLElement, tag: HTMLElement, home: { o: number; d: number }, to: { o: number; d: number } | null, px: number, text: string) {
@@ -122,8 +127,32 @@ function bar(b: Timeline, x: TimeBar, y: number, gap: number, ax: Axis, c: Ctx, 
   }
 }
 
-function track(b: Timeline, r: TimeRow, ax: Axis, off: Set<number>, c: Ctx): HTMLElement {
+const asideText = (v: Shown): string => (typeof v === "object" && "get" in v ? "" : value(v));
+const trackDetail = (b: Timeline, r: TimeRow, c: Ctx): HTMLElement[] =>
+  b.aside && r.fold?.open === true && r.detail?.length ? [h("div", "tmdet", ...kids(r.detail, c))] : [];
+
+function asideCell(b: Timeline, r: TimeRow, col: string, c: Ctx): HTMLElement {
+  const cell = el("div", "tma");
+  if (!r.aside) return cell;
+  const detail = r.detail ?? [];
+  if (detail.length === 0) {
+    cell.append(badge("", r.aside));
+    return cell;
+  }
+  const open = r.fold?.open === true;
+  const flip = acts(Object.assign(el("button", "tmaf"), { type: "button" }), "fold");
+  const text = asideText(r.aside.text);
+  flip.setAttribute("aria-expanded", String(open));
+  flip.setAttribute("aria-label", text ? `${r.title}, ${col}, ${text}` : `${r.title}, ${col}`);
+  flip.append(tag("", r.aside));
+  flip.onclick = () => c.act({ action: "fold", block: b.id, values: { row: r.id, open: !open } }, flip);
+  cell.append(flip);
+  return cell;
+}
+
+function track(b: Timeline, r: TimeRow, ax: Axis, off: Set<number>, aside: string | null, c: Ctx): HTMLElement[] {
   const label = h("div", "tml", h("b", "", r.title), ...(r.subtitle ? [h("span", "", r.subtitle)] : []));
+  const lead = aside !== null ? h("div", "tmlead", label, asideCell(b, r, aside, c)) : label;
   const lane = el("div", "tmn");
   const L = lanes(r.bars);
   vars(lane, { rows: L.n });
@@ -133,7 +162,7 @@ function track(b: Timeline, r: TimeRow, ax: Axis, off: Set<number>, c: Ctx): HTM
     if (off.has(d)) lane.append(vars(el("div", "tmo"), { o: d - ax.f }));
     else if (ax.z > 1 && parts(d).weekday === 1) lane.append(vars(el("div", "tmk"), { o: d - ax.f }));
   }
-  const row = h("div", "tmr", label, lane);
+  const row = h("div", "tmr", lead, lane);
   if (b.draw && ax.live) draw(b, r, ax, c, lane, b.draw);
   for (const x of r.bars) {
     const [s, e] = [day(x.start), day(x.end)];
@@ -142,7 +171,7 @@ function track(b: Timeline, r: TimeRow, ax: Axis, off: Set<number>, c: Ctx): HTM
     const next = r.bars.filter((q) => L.of.get(q.id) === y && (day(q.start) ?? 0) > e).map((q) => day(q.start) ?? 0);
     bar(b, x, y, Math.min(...next, ax.t + 1) - Math.min(e, ax.t) - 1, ax, c, lane);
   }
-  return row;
+  return [row, ...trackDetail(b, r, c)];
 }
 
 function draw(b: Timeline, r: TimeRow, ax: Axis, c: Ctx, lane: HTMLElement, gesture: Gesture) {
@@ -188,51 +217,61 @@ function rove(root: HTMLElement) {
   });
 }
 
+function makeAxis(b: Timeline, px: number | null, grid: HTMLElement): { ax: Axis | null; live: boolean; z: 1 | 2 | 3 } {
+  const [f, t] = [day(b.from), day(b.to)];
+  const live = b.move != null || b.stretch != null || b.draw != null;
+  const z: 1 | 2 | 3 = px === null || px >= 24 ? 1 : px >= 12 ? 2 : 3;
+  const ax: Axis | null = f === null || t === null || t < f || b.tracks.length === 0 ? null : { f, t, n: t - f + 1, z, live, lane: () => grid.querySelector<HTMLElement>(".tmn")?.offsetWidth ?? 1 };
+  return { ax, live, z };
+}
+
+function zoomBar(ax: Axis, px: number | null, wrap: HTMLElement, grid: HTMLElement, set: (next: number | null, name: string) => void): HTMLElement {
+  const fit = () => Math.min(48, Math.max(24, (wrap.clientWidth - (grid.querySelector<HTMLElement>(".tmlead,.tml")?.offsetWidth ?? 200)) / ax.n));
+  const now = () => px ?? fit();
+  const zoom = (name: string, text: string, to: () => number | null, end: boolean) => {
+    const btn = Object.assign(el("button"), { type: "button", textContent: text, disabled: end });
+    btn.setAttribute("aria-label", name);
+    btn.addEventListener("click", () => set(to(), name));
+    return btn;
+  };
+  return h(
+    "div",
+    "tmz",
+    zoom("zoom out", "−", () => STEPS.find((s) => s < now()) ?? 4, px === 4),
+    zoom("fit to width", "fit", () => null, px === null),
+    zoom("zoom in", "+", () => [...STEPS].reverse().find((s) => s > now()) ?? 48, px === 48),
+  );
+}
+
 /// A timeline: a title column and a day axis with the rows' bars; `move`, `stretch` and `draw` run on the gesture driver.
 export function timeline(b: Timeline, c: Ctx): HTMLElement {
   const root = el("div", "tm");
   const key = `zoom:${b.id ?? ""}`;
   const paint = () => {
-    const [f, t] = [day(b.from), day(b.to)];
     const saved = Number(c.store.get(key));
     const px = STEPS.includes(saved) ? saved : null;
-    const live = b.move != null || b.stretch != null || b.draw != null;
+    const grid = el("div", "tmg");
+    const { ax, live, z } = makeAxis(b, px, grid);
     const head = h("div", "tmh", h("span", "tmt", b.title ?? ""));
-    const z = px === null || px >= 24 ? 1 : px >= 12 ? 2 : 3;
     if (live && z > 1) head.append(h("span", "tmq", "zoom in to drag"));
     root.className = `tm z${z}`;
     root.replaceChildren(head);
-    if (f === null || t === null || t < f || b.tracks.length === 0) return void root.append(h("div", "tme", b.empty ?? "Nothing scheduled"));
-    const wrap = vars(el("div", "tmw"), { n: t - f + 1 });
+    if (!ax) return void root.append(h("div", "tme", b.empty ?? "Nothing scheduled"));
+    const aside = b.aside?.label ?? null;
+    const wrap = vars(el("div", aside !== null ? "tmw tmas" : "tmw"), { n: ax.n });
     if (px !== null) wrap.style.cssText += `--day:${px}px;`;
-    const grid = el("div", "tmg");
     wrap.append(grid);
     root.append(wrap);
-    const ax: Axis = { f, t, n: t - f + 1, z, live, lane: () => grid.querySelector<HTMLElement>(".tmn")?.offsetWidth ?? 1 };
     const off = new Set((b.off ?? []).flatMap((d) => day(d) ?? []));
-    grid.append(axis(ax, off));
-    for (const r of b.tracks) grid.append(track(b, r, ax, off, c));
-    const fit = () => Math.min(48, Math.max(24, (wrap.clientWidth - (grid.querySelector<HTMLElement>(".tml")?.offsetWidth ?? 200)) / ax.n));
-    const zoom = (name: string, label: string, to: () => number | null, end: boolean) => {
-      const z = Object.assign(el("button"), { type: "button", textContent: label, disabled: end });
-      z.setAttribute("aria-label", name);
-      z.addEventListener("click", () => {
-        const next = to();
+    grid.append(axis(ax, off, aside));
+    for (const r of b.tracks) grid.append(...track(b, r, ax, off, aside, c));
+    head.append(
+      zoomBar(ax, px, wrap, grid, (next, name) => {
         c.store.put(key, next === null ? null : String(next));
         paint();
         root.querySelector<HTMLElement>(`.tmz>[aria-label="${name}"]`)?.focus();
-      });
-      return z;
-    };
-    const now = () => px ?? fit();
-    const zooms = h(
-      "div",
-      "tmz",
-      zoom("zoom out", "−", () => STEPS.find((s) => s < now()) ?? 4, px === 4),
-      zoom("fit to width", "fit", () => null, px === null),
-      zoom("zoom in", "+", () => [...STEPS].reverse().find((s) => s > now()) ?? 48, px === 48),
+      }),
     );
-    head.append(zooms);
     const first = root.querySelector<HTMLElement>("[data-grab]");
     if (first) first.tabIndex = 0;
   };

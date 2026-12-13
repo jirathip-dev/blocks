@@ -1,0 +1,158 @@
+{
+  "blocks": [
+    {
+      "aside": {
+        "label": "Docs"
+      },
+      "from": "2026-12-01",
+      "id": "cdoc-timeline",
+      "off": [
+        "2026-12-05",
+        "2026-12-06",
+        "2026-12-12",
+        "2026-12-13"
+      ],
+      "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+      "to": "2026-12-14",
+      "tracks": [
+        {
+          "aside": {
+            "glyph": "✓",
+            "text": "5/5",
+            "tone": "ok"
+          },
+          "bars": [
+            {
+              "end": "2026-12-09",
+              "id": "a11",
+              "label": "Site A",
+              "start": "2026-12-01",
+              "tone": "ok"
+            }
+          ],
+          "detail": [
+            {
+              "id": "cdoc-s1-docs",
+              "rows": [
+                {
+                  "badge": {
+                    "glyph": "✓",
+                    "text": "Valid",
+                    "tone": "ok"
+                  },
+                  "id": "cdoc-s1-id",
+                  "subtitle": "Verified 02 Dec",
+                  "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+                  "type": "row"
+                }
+              ],
+              "type": "list"
+            }
+          ],
+          "id": "s1",
+          "subtitle": "Lead fitter",
+          "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it"
+        },
+        {
+          "aside": {
+            "glyph": "✕",
+            "text": "3/5 +1",
+            "tone": "bad"
+          },
+          "bars": [
+            {
+              "end": "2026-12-11",
+              "id": "a21",
+              "label": "Site A",
+              "start": "2026-12-03",
+              "tone": "warn"
+            }
+          ],
+          "detail": [
+            {
+              "id": "cdoc-s2-docs",
+              "rows": [
+                {
+                  "badge": {
+                    "glyph": "✕",
+                    "text": "Expired",
+                    "tone": "bad"
+                  },
+                  "button": {
+                    "action": "upload-cdoc-med",
+                    "label": "Upload"
+                  },
+                  "id": "cdoc-s2-med",
+                  "subtitle": "Expired 12 Nov",
+                  "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+                  "type": "row"
+                },
+                {
+                  "badge": {
+                    "glyph": "!",
+                    "text": "Missing",
+                    "tone": "warn"
+                  },
+                  "button": {
+                    "action": "upload-cdoc-id",
+                    "label": "Upload"
+                  },
+                  "id": "cdoc-s2-id",
+                  "subtitle": "Missing copy",
+                  "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+                  "type": "row"
+                }
+              ],
+              "type": "list"
+            },
+            {
+              "fields": [
+                {
+                  "label": "Record number",
+                  "name": "cdoc_record",
+                  "type": "text"
+                }
+              ],
+              "id": "cdoc-s2-create",
+              "submit": {
+                "action": "create-cdoc-record",
+                "label": "Create record"
+              },
+              "type": "form"
+            }
+          ],
+          "fold": {
+            "open": true
+          },
+          "id": "s2",
+          "subtitle": "Safety officer",
+          "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it"
+        },
+        {
+          "aside": {
+            "glyph": "!",
+            "text": "4/5",
+            "tone": "warn"
+          },
+          "bars": [
+            {
+              "end": "2026-12-14",
+              "id": "a31",
+              "label": "Site B",
+              "start": "2026-12-05"
+            }
+          ],
+          "id": "s3",
+          "subtitle": "Rigger",
+          "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it"
+        }
+      ],
+      "type": "timeline"
+    }
+  ],
+  "cancel": "close",
+  "id": "crew-docs",
+  "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+  "type": "modal",
+  "variant": "full"
+}

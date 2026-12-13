@@ -49,6 +49,7 @@ function under(b: Blk, drawn: TreeDrawn): unknown[] {
   if (drawn === "hidden") return [];
   const fold = b["type"] === "section" && isBlk(b["fold"]) ? b["fold"] : null;
   if (b["type"] === "tool" || fold?.["open"] === false) return [];
+  if (b["type"] === "timeline") return isBlk(b["aside"]) ? blks(b["tracks"]).filter((r) => isBlk(r["fold"]) && r["fold"]["open"] === true).flatMap((r) => (Array.isArray(r["detail"]) ? r["detail"] : [])) : [];
   const hits = found(b);
   if (hits) return hits;
   const split = columns(b);

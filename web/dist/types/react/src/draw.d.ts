@@ -29,6 +29,7 @@ export declare const act: (a: Act, cls: string, cx: Ctx, url: string | undefined
     className: string | undefined;
 }, string | import("react").JSXElementConstructor<any>>;
 export declare function ticked(v: unknown, cx: Ctx): ReactNode;
+export declare function tag(cls: string, l: Label, cx: Ctx, attrs?: Attrs): ReactNode;
 export declare function badge(cls: string, l: Label, cx: Ctx, attrs?: Attrs): ReactNode;
 export declare const chips: (tag: "div" | "span", wrap: string, cls: string, items: Chip[] | null | undefined, cx: Ctx) => ReactNode;
 export declare function useArrival(at: string, on: boolean): "playing" | "done" | undefined;

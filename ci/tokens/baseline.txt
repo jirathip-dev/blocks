@@ -556,7 +556,6 @@ web/src/css/kind/timeline.css --lab 200px
 web/src/css/kind/timeline.css --pitch 32px
 web/src/css/kind/timeline.css background 5px
 web/src/css/kind/timeline.css height 12px
-web/src/css/kind/timeline.css height 12px
 web/src/css/kind/timeline.css height 24px
 web/src/css/kind/timeline.css height 2px
 web/src/css/kind/timeline.css height 32px

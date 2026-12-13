@@ -270,7 +270,7 @@ function holds(e, s) {
   return x === void 0 || !sound(x) ? void 0 : ev(x, s) === true;
 }
 var list = (v) => Array.isArray(v) ? v.filter(rec) : [];
-var kids = (b) => [...list(b["blocks"]), ...list(b["rows"]), ...b["type"] === "row" ? [] : list(b["buttons"]), ...[...list(b["rounds"]), ...list(b["items"])].flatMap((r) => list(r["blocks"]))];
+var kids = (b) => [...list(b["blocks"]), ...list(b["rows"]), ...b["type"] === "row" ? [] : list(b["buttons"]), ...[...list(b["rounds"]), ...list(b["items"])].flatMap((r) => list(r["blocks"])), ...list(b["tracks"]).flatMap((r) => list(r["detail"]))];
 var named = (b) => list(b["fields"]).filter((f) => typeof f["name"] === "string");
 var actionOf = (a) => {
   const k = a["action"] ?? (rec(a["tap"]) ? a["tap"]["action"] : void 0);
@@ -374,6 +374,7 @@ function under(b, drawn2) {
   if (drawn2 === "hidden") return [];
   const fold = b["type"] === "section" && isBlk(b["fold"]) ? b["fold"] : null;
   if (b["type"] === "tool" || fold?.["open"] === false) return [];
+  if (b["type"] === "timeline") return isBlk(b["aside"]) ? blks(b["tracks"]).filter((r) => isBlk(r["fold"]) && r["fold"]["open"] === true).flatMap((r) => Array.isArray(r["detail"]) ? r["detail"] : []) : [];
   const hits2 = found(b);
   if (hits2) return hits2;
   const split = columns(b);
@@ -12357,6 +12358,17 @@ var defs = {
     },
     "type": "object"
   },
+  "TimeAside": {
+    "properties": {
+      "label": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "label"
+    ],
+    "type": "object"
+  },
   "TimeBar": {
     "properties": {
       "end": {
@@ -12428,11 +12440,40 @@ var defs = {
   },
   "TimeRow": {
     "properties": {
+      "aside": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Label"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "bars": {
         "items": {
           "$ref": "#/$defs/TimeBar"
         },
         "type": "array"
+      },
+      "detail": {
+        "items": {
+          "$ref": "#/$defs/Block"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "fold": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/SectionFold"
+          },
+          {
+            "type": "null"
+          }
+        ]
       },
       "id": {
         "type": "string"
@@ -12467,6 +12508,16 @@ var defs = {
   "Timeline": {
     "additionalProperties": true,
     "properties": {
+      "aside": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/TimeAside"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "draw": {
         "anyOf": [
           {
@@ -13315,6 +13366,7 @@ function shallow(o) {
   const top = { ...o };
   for (const k of LISTS) if (k in top && !(k === "buttons" && top["type"] === "row")) top[k] = [];
   if (Array.isArray(top["rounds"])) top["rounds"] = top["rounds"].map((r) => isObj(r) && "blocks" in r ? { ...r, blocks: [] } : r);
+  if (Array.isArray(top["tracks"])) top["tracks"] = top["tracks"].map((r) => isObj(r) && "detail" in r ? { ...r, detail: [] } : r);
   return top;
 }
 function sentOnce(top) {
@@ -13332,6 +13384,8 @@ function placed(o) {
   const lists = LISTS.filter((k) => (o["type"] !== "table" && o["type"] !== "terminal" || k !== "rows") && (o["type"] !== "row" || k !== "buttons") && k in o).map((k) => [k, o[k]]);
   const rounds = Array.isArray(o["rounds"]) ? o["rounds"] : [];
   rounds.forEach((r, i) => isObj(r) && "blocks" in r && lists.push([`rounds/${i}/blocks`, r["blocks"]]));
+  const tracks = Array.isArray(o["tracks"]) ? o["tracks"] : [];
+  tracks.forEach((r, i) => isObj(r) && "detail" in r && lists.push([`tracks/${i}/detail`, r["detail"]]));
   return lists.flatMap(([at2, l]) => Array.isArray(l) ? l.map((v, i) => [`${at2}/${i}`, v]) : []);
 }
 var hit = (v) => Array.isArray(v) ? v.some(hit) : isObj(v) && !("type" in v) && ("hits" in v && "text" in v || Object.values(v).some(hit));
@@ -13674,6 +13728,7 @@ function fill(o) {
   if (KINDS3.includes(kind) && !DRAWN.includes(kind) && o["fallback"] === void 0) o["fallback"] = plain2(o, kind);
   for (const k of LISTS2) if (k in o && !(k === "buttons" && kind === "row")) o[k] = each(o[k]);
   if (Array.isArray(o["rounds"])) o["rounds"] = o["rounds"].map((r) => isObj2(r) && "blocks" in r ? { ...r, blocks: each(r["blocks"]) } : r);
+  if (Array.isArray(o["tracks"])) o["tracks"] = o["tracks"].map((r) => isObj2(r) && "detail" in r ? { ...r, detail: each(r["detail"]) } : r);
   return o;
 }
 function built(screen2) {

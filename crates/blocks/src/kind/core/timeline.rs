@@ -1,18 +1,26 @@
 use serde::{Deserialize, Serialize};
 
 use crate::gesture::{Dir, Nudge, Rules, Word};
-use crate::kind::{Block, Gesture, Tap, Tone};
+use crate::kind::{Act, Block, Form, Gesture, Label, List, Row, SectionFold, Submit, Tap, TextField, Tone};
 
 listed! { 33: Timeline(Timeline) = "timeline" }
 
+wire! {
+    /// The labelled aside column drawn after the track titles; each row's `aside` badge sits in it.
+    pub struct TimeAside {
+        label: String,
+    }
+}
+
 kind! {
-    /// Rows of bars on a day axis from `from` to `to` (ISO days); `move`, `stretch` and `draw` each send a `DaySpan`.
+    /// Rows of bars on a day axis from `from` to `to` (ISO days); `move`, `stretch` and `draw` each send a `DaySpan`. With `aside`, a labelled badge column sits after the track titles and tapping a row's badge opens its `detail` blocks in place.
     pub struct Timeline {
         id: Option<String>,
         title: Option<String>,
         from: String,
         to: String,
         off: Option<Vec<String>>,
+        aside: Option<TimeAside>,
         tracks: Vec<TimeRow>,
         empty: Option<String>,
         #[serde(rename = "move")]
@@ -23,11 +31,14 @@ kind! {
 }
 
 wire! {
-    /// One row of a timeline: its title and the bars on it.
+    /// One row of a timeline: its title, optional `aside` badge, optional folded `detail` blocks kept open with `fold`, and the bars on it.
     pub struct TimeRow {
         id: String,
         title: String,
         subtitle: Option<String>,
+        aside: Option<Label>,
+        detail: Option<Vec<Block>>,
+        fold: Option<SectionFold>,
         bars: Vec<TimeBar>,
         tap: Option<Tap>,
     }
@@ -556,7 +567,7 @@ fn timeline() -> Block {
         title: (*title).into(),
         subtitle: Some((*subtitle).into()),
         bars: bars.iter().map(bar).collect(),
-        tap: None,
+        ..TimeRow::default()
     });
     let off = ["05", "06", "10", "12", "13", "19", "20", "26", "27", "31"].map(|d| format!("2026-12-{d}"));
     let schedule = Gesture {
@@ -603,7 +614,7 @@ fn srow(id: &str, title: &str, subtitle: &str, bars: Vec<TimeBar>) -> TimeRow {
         title: title.into(),
         subtitle: Some(subtitle.into()),
         bars,
-        tap: None,
+        ..TimeRow::default()
     }
 }
 
@@ -721,8 +732,122 @@ fn series_timeline() -> Block {
     ))
 }
 
+fn doc_badge(text: &str, tone: Tone, glyph: &str) -> Label {
+    Label {
+        text: text.into(),
+        tone: Some(tone),
+        glyph: Some(glyph.into()),
+        ..Label::default()
+    }
+}
+
+fn doc_row(id: &str, title: &str, subtitle: &str, badge: Label, action: Option<String>) -> Block {
+    let mut row = Row::new(title).id(id).subtitle(subtitle).badge(badge);
+    if let Some(a) = action {
+        row = row.button(Act {
+            label: "Upload".into(),
+            action: Some(a),
+            ..Act::default()
+        });
+    }
+    Block::Row(Box::new(row))
+}
+
+fn aside_detail(prefix: &str) -> Vec<Block> {
+    let list = Block::List(Box::new(
+        List::new(vec![
+            doc_row(
+                &format!("{prefix}-s2-med"),
+                "Medical cert",
+                "Expired 12 Nov",
+                doc_badge("Expired", Tone::Bad, "✕"),
+                Some(format!("upload-{prefix}-med")),
+            ),
+            doc_row(
+                &format!("{prefix}-s2-id"),
+                "Safety card",
+                "Missing copy",
+                doc_badge("Missing", Tone::Warn, "!"),
+                Some(format!("upload-{prefix}-id")),
+            ),
+        ])
+        .id(format!("{prefix}-s2-docs")),
+    ));
+    let form = Block::Form(Box::new(
+        Form::new(vec![TextField::new(format!("{prefix}_record")).label("Record number").into()])
+            .id(format!("{prefix}-s2-create"))
+            .submit(Submit {
+                label: "Create record".into(),
+                action: format!("create-{prefix}-record"),
+                ..Submit::default()
+            }),
+    ));
+    vec![list, form]
+}
+
+fn bar_one(id: &str, start: &str, end: &str, label: &str, tone: Option<Tone>) -> TimeBar {
+    TimeBar {
+        id: id.into(),
+        start: start.into(),
+        end: end.into(),
+        label: Some(label.into()),
+        tone,
+        ..TimeBar::default()
+    }
+}
+
+pub(super) fn crew_timeline(id: &str, prefix: &str) -> Block {
+    let closed_docs = Block::List(Box::new(
+        List::new(vec![doc_row(
+            &format!("{prefix}-s1-id"),
+            "ID card",
+            "Verified 02 Dec",
+            doc_badge("Valid", Tone::Ok, "✓"),
+            None,
+        )])
+        .id(format!("{prefix}-s1-docs")),
+    ));
+    let tracks = vec![
+        TimeRow {
+            id: "s1".into(),
+            title: "Somchai K.".into(),
+            subtitle: Some("Lead fitter".into()),
+            aside: Some(doc_badge("5/5", Tone::Ok, "✓")),
+            detail: Some(vec![closed_docs]),
+            bars: vec![bar_one("a11", "2026-12-01", "2026-12-09", "Site A", Some(Tone::Ok))],
+            ..TimeRow::default()
+        },
+        TimeRow {
+            id: "s2".into(),
+            title: "Nida P.".into(),
+            subtitle: Some("Safety officer".into()),
+            aside: Some(doc_badge("3/5 +1", Tone::Bad, "✕")),
+            detail: Some(aside_detail(prefix)),
+            fold: Some(SectionFold { open: true }),
+            bars: vec![bar_one("a21", "2026-12-03", "2026-12-11", "Site A", Some(Tone::Warn))],
+            ..TimeRow::default()
+        },
+        TimeRow {
+            id: "s3".into(),
+            title: "Anan S.".into(),
+            subtitle: Some("Rigger".into()),
+            aside: Some(doc_badge("4/5", Tone::Warn, "!")),
+            bars: vec![bar_one("a31", "2026-12-05", "2026-12-14", "Site B", None)],
+            ..TimeRow::default()
+        },
+    ];
+    let off = ["05", "06", "12", "13"].map(|d| format!("2026-12-{d}"));
+    Block::Timeline(Box::new(
+        Timeline::new("2026-12-01", "2026-12-14", tracks)
+            .id(id)
+            .title("Crew docs")
+            .aside(TimeAside { label: "Docs".into() })
+            .off(off.to_vec()),
+    ))
+}
+
 pub(super) fn sample() -> Vec<Block> {
-    vec![timeline(), series_timeline()]
+    vec![timeline(), series_timeline(), crew_timeline("aside", "aside")]
 }
 
 #[cfg(test)]

@@ -82,7 +82,7 @@ struct Run {
 
     static func first(_ b: JSONValue, _ hit: (JSONValue) -> Bool) -> JSONValue? {
         if hit(b) { return b }
-        let kids = b.list("blocks") + b.list("rows") + b.list("buttons") + b.list("rounds").flatMap { $0.list("blocks") }
+        let kids = b.list("blocks") + b.list("rows") + b.list("buttons") + b.list("rounds").flatMap { $0.list("blocks") } + b.list("tracks").flatMap { $0.list("detail") }
         for kid in kids { if let found = first(kid, hit) { return found } }
         return nil
     }

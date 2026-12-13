@@ -417,7 +417,7 @@ function wire(list4, tree, size, o, refuse, done) {
 
 // react/src/h.ts
 import { createElement } from "react";
-var h = (tag, cls, attrs, ...kids3) => createElement(tag, { ...attrs, className: [attrs?.className, cls].filter(Boolean).join(" ") || void 0 }, ...kids3);
+var h = (tag2, cls, attrs, ...kids3) => createElement(tag2, { ...attrs, className: [attrs?.className, cls].filter(Boolean).join(" ") || void 0 }, ...kids3);
 
 // react/src/arrange.ts
 function Arrange(p) {
@@ -1203,6 +1203,11 @@ function ticked2(v, cx) {
   if (rec2(v) && typeof v["get"] === "string") return h("span", "", { "data-get": v["get"] }, cx.v.values[v["get"]] ?? "");
   return rec2(v) && ("since" in v || "until" in v) ? h("span", "", { "data-tick": JSON.stringify(v) }, value3(v)) : value3(v);
 }
+function tag(cls, l, cx, attrs = {}) {
+  const g = l.glyph || toneGlyph.get(l.tone ?? "");
+  const all = ["tag", cls, l.tone ?? "", l.mono ? "mono" : ""].filter(Boolean).join(" ");
+  return h("span", all, attrs, g ? h("i", "tgg", { key: "g", "aria-hidden": "true" }, g) : null, ticked2(l.text, cx));
+}
 function badge(cls, l, cx, attrs = {}) {
   const marked3 = (m) => {
     const g = m.glyph || toneGlyph.get(m.tone ?? "");
@@ -1226,7 +1231,7 @@ function chip(cls, b, cx) {
   const go3 = (e) => (e.stopPropagation(), cx.tap(tap));
   return h("button", all, { type: "button", "data-action": sends2(tap), style, onClick: go3 }, ...kids3);
 }
-var chips = (tag, wrap, cls, items, cx) => items?.length ? h(tag, wrap, null, ...items.map((b) => chip(cls, b, cx))) : null;
+var chips = (tag2, wrap, cls, items, cx) => items?.length ? h(tag2, wrap, null, ...items.map((b) => chip(cls, b, cx))) : null;
 function useArrival(at3, on) {
   useEffect3(() => {
     arrival(at3, on);
@@ -2143,7 +2148,7 @@ import { lineIcon } from "./core.js";
 function svgIcon(name, cls = "") {
   const parts2 = lineIcon(name);
   if (!parts2) return null;
-  return h("svg", cls ? `${cls} b-ic` : "b-ic", { viewBox: "0 0 16 16", "aria-hidden": "true" }, ...parts2.map(([tag, at3], i) => h(tag, "", { key: i, ...at3 })));
+  return h("svg", cls ? `${cls} b-ic` : "b-ic", { viewBox: "0 0 16 16", "aria-hidden": "true" }, ...parts2.map(([tag2, at3], i) => h(tag2, "", { key: i, ...at3 })));
 }
 
 // react/src/settled.ts
@@ -2420,8 +2425,8 @@ function input(x, c, attrs, password, placeholder) {
   const was = password ? "" : String(x.value ?? "");
   const own4 = { type: password ? "password" : kb === "url" ? "url" : "text", inputMode: kb === "default" ? void 0 : kb === "number" ? "decimal" : "url" };
   const draft = password ? void 0 : c.key + x.name;
-  const value5 = c.value == null ? "" : String(c.value);
-  return createElement6("input", { ...attrs, ...own4, value: value5, placeholder, autoComplete: "off", "data-was": was, "data-draft": draft, onChange: (e) => c.put(e.target.value) });
+  const value6 = c.value == null ? "" : String(c.value);
+  return createElement6("input", { ...attrs, ...own4, value: value6, placeholder, autoComplete: "off", "data-was": was, "data-draft": draft, onChange: (e) => c.put(e.target.value) });
 }
 function Copy({ text: text5, c }) {
   const [said8, say2] = useState11(false);
@@ -2436,31 +2441,31 @@ var edged = (t, text5, c, ...tools2) => h("span", "fed", null, t, ...tools2, cre
 // react/src/fields/text.ts
 function Box({ x, c, attrs, lines: lines2 }) {
   const t = useRef8(null);
-  const value5 = c.value == null ? "" : String(c.value);
+  const value6 = c.value == null ? "" : String(c.value);
   useLayoutEffect3(() => {
     const e = t.current;
     if (!e) return;
     e.style.height = "auto";
     e.style.height = `${Math.min(e.scrollHeight + e.offsetHeight - e.clientHeight, e.offsetHeight * 2)}px`;
-  }, [value5]);
-  const own4 = { ref: t, rows: Math.max(1, lines2), maxLength: x.max ?? void 0, value: value5, placeholder: x.placeholder ?? "", autoComplete: "off", "data-was": String(x.value ?? ""), "data-draft": c.key + x.name };
+  }, [value6]);
+  const own4 = { ref: t, rows: Math.max(1, lines2), maxLength: x.max ?? void 0, value: value6, placeholder: x.placeholder ?? "", autoComplete: "off", "data-was": String(x.value ?? ""), "data-draft": c.key + x.name };
   const typed3 = (e) => c.put(e.target.value);
   return h(
     "span",
     "ml",
     { "aria-invalid": attrs["aria-invalid"] },
     h("textarea", "", { ...attrs, ...own4, onChange: typed3, onInput: () => t.current?.scrollIntoView({ block: "nearest" }) }),
-    x.max == null ? null : h("span", "mc", null, `${value5.length}/${String(x.max)}`)
+    x.max == null ? null : h("span", "mc", null, `${value6.length}/${String(x.max)}`)
   );
 }
 function Money({ x, c, attrs, code: code2 }) {
   const t = useRef8(null);
   const at3 = useRef8(null);
-  const value5 = grouped2(c.value == null ? "" : String(c.value));
+  const value6 = grouped2(c.value == null ? "" : String(c.value));
   useLayoutEffect3(() => {
     if (at3.current != null) t.current?.setSelectionRange(at3.current, at3.current);
     at3.current = null;
-  }, [value5]);
+  }, [value6]);
   const typed3 = (e) => {
     const i = e.target;
     const shown8 = grouped2(i.value);
@@ -2468,7 +2473,7 @@ function Money({ x, c, attrs, code: code2 }) {
     c.put(shown8);
   };
   const { "aria-invalid": bad, ...own4 } = attrs;
-  const box4 = { ...own4, ref: t, type: "text", inputMode: "decimal", value: value5, placeholder: x.placeholder ?? "", autoComplete: "off", "data-was": grouped2(String(x.value ?? "")), "data-draft": c.key + x.name, onChange: typed3 };
+  const box4 = { ...own4, ref: t, type: "text", inputMode: "decimal", value: value6, placeholder: x.placeholder ?? "", autoComplete: "off", "data-was": grouped2(String(x.value ?? "")), "data-draft": c.key + x.name, onChange: typed3 };
   return h("span", "cur", { "aria-invalid": bad }, h("span", "cuc", null, code2), h("input", "", box4));
 }
 var text2 = {
@@ -2500,9 +2505,9 @@ var colour3 = {
 // react/src/fields/date.ts
 import { createElement as createElement9 } from "react";
 import { dayShown, dayStart } from "./core.js";
-var day2 = (x, c, attrs, value5, was, put, own4 = {}) => {
-  const face6 = h("span", value5 ? "dtv" : "dtv none", { "aria-hidden": "true" }, value5 ? dayShown(value5, c.locale) : word2(c, "day"));
-  const at3 = { type: "date", min: x.min ?? void 0, max: x.max ?? void 0, value: value5, "data-was": was, "data-draft": c.key + x.name, ...own4 };
+var day2 = (x, c, attrs, value6, was, put, own4 = {}) => {
+  const face6 = h("span", value6 ? "dtv" : "dtv none", { "aria-hidden": "true" }, value6 ? dayShown(value6, c.locale) : word2(c, "day"));
+  const at3 = { type: "date", min: x.min ?? void 0, max: x.max ?? void 0, value: value6, "data-was": was, "data-draft": c.key + x.name, ...own4 };
   const i = createElement9("input", { ...attrs, ...at3, onClick: (e) => e.currentTarget.showPicker(), onChange: (e) => put(e.target.value) });
   return h("span", "dtf", { "aria-invalid": x.range ? void 0 : attrs["aria-invalid"] }, face6, i);
 };
@@ -2530,9 +2535,9 @@ import { fill as fill2, shortlist, typing } from "./core.js";
 function useCombo(x, c) {
   const cx = useContext10(Cx);
   const multi = !!x.multi;
-  const value5 = c.value == null ? String(x.value ?? "") : String(c.value);
+  const value6 = c.value == null ? String(x.value ?? "") : String(c.value);
   const [picked3, setPicked] = useState12(x.values ?? []);
-  const [text5, setText] = useState12(multi ? "" : value5);
+  const [text5, setText] = useState12(multi ? "" : value6);
   const [q, setQ] = useState12("");
   const [at3, setAt] = useState12(-1);
   const [open2, setOpen] = useState12(false);
@@ -2567,15 +2572,15 @@ function useCombo(x, c) {
       if (open2 && on >= 0 && o != null) pick2(o);
     } else if (k === "Escape" && open2) {
       e.preventDefault();
-      if (!multi) setText(value5);
+      if (!multi) setText(value6);
       setOpen(false);
       setAt(-1);
     } else if (k === "Backspace" && multi && !text5 && picked3.length) drop3(picked3[picked3.length - 1] ?? "");
   };
   const typed3 = (t) => (setText(t), setQ(t), setAt(0), setOpen(true), send5.key(t));
-  const focus = () => (setQ(multi || text5 !== value5 ? text5 : ""), setOpen(true));
-  const blur = () => (multi || setText(value5), setOpen(false), setAt(-1));
-  return { multi, value: value5, picked: picked3, text: text5, open: open2, busy: busy2, hits: hits2, rows: rows4, on, pick: pick2, drop: drop3, keys: keys3, typed: typed3, focus, blur };
+  const focus = () => (setQ(multi || text5 !== value6 ? text5 : ""), setOpen(true));
+  const blur = () => (multi || setText(value6), setOpen(false), setAt(-1));
+  return { multi, value: value6, picked: picked3, text: text5, open: open2, busy: busy2, hits: hits2, rows: rows4, on, pick: pick2, drop: drop3, keys: keys3, typed: typed3, focus, blur };
 }
 function Combo({ x, c, attrs }) {
   const s = useCombo(x, c);
@@ -2786,10 +2791,10 @@ var search = { row: " sr", draw: (x, c, attrs) => createElement13(Search, { x, c
 import { createElement as createElement14, useState as useState16 } from "react";
 function Shown({ c, attrs }) {
   const [shown8, show2] = useState16(false);
-  const value5 = c.value == null ? "" : String(c.value);
-  const t = h("input", "", { ...attrs, type: shown8 ? "text" : "password", value: value5, placeholder: word2(c, "set"), autoComplete: "off", "data-was": "", onChange: (e) => c.put(e.target.value) });
+  const value6 = c.value == null ? "" : String(c.value);
+  const t = h("input", "", { ...attrs, type: shown8 ? "text" : "password", value: value6, placeholder: word2(c, "set"), autoComplete: "off", "data-was": "", onChange: (e) => c.put(e.target.value) });
   const eye = h("button", "fet", { type: "button", "aria-pressed": String(shown8), onClick: () => show2(!shown8) }, h("span", "as-button-label", null, word2(c, shown8 ? "conceal" : "reveal")));
-  return edged(t, value5, c, eye);
+  return edged(t, value6, c, eye);
 }
 var secret = {
   draw: (x, c, attrs) => x.set && x.reveal && x.value ? createElement14(Shown, { c, attrs }) : input({ name: x.name }, c, attrs, true, x.set ? word2(c, "set") : x.placeholder ?? word2(c, "unset")),
@@ -2818,8 +2823,8 @@ var slug = (label5, or2) => label5.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "-"
 var WIDE = 600;
 var MARGIN = 16;
 var MAX = [1200, 400];
-var el = (tag, cls = "", ...kids3) => {
-  const e = document.createElement(tag);
+var el = (tag2, cls = "", ...kids3) => {
+  const e = document.createElement(tag2);
   e.className = cls;
   e.append(...kids3);
   return e;
@@ -3091,11 +3096,11 @@ function controlCx(x, key4, cx, held5) {
 }
 var rowClass = (x, row6, solo, chg) => `fd${row6 ?? ""}${solo ? " solo" : ""}${x.error ? " err" : ""}${chg ? " chg" : ""}${x.open ? " open" : ""}${x.divider ? " dv" : ""}`;
 function fieldHead(x, cx, label5, chg, changedWord, cls, say2, whole) {
-  const tag = x.badge ? badge("b-field__badge", x.badge, cx) : null;
-  const pop = isValidElement(tag) && tag.type !== "span";
-  if (whole) return [tag, pop, null];
+  const tag2 = x.badge ? badge("b-field__badge", x.badge, cx) : null;
+  const pop = isValidElement(tag2) && tag2.type !== "span";
+  if (whole) return [tag2, pop, null];
   const dot2 = x.type === "toggle" && chg ? h("span", "b-changed", { role: "img", "aria-label": changedWord, title: changedWord }) : null;
-  return [tag, pop, h("span", "fl", null, h("span", "fk", null, label5, dot2), tag ? " " : null, tag, h("span", cls, null, say2))];
+  return [tag2, pop, h("span", "fl", null, h("span", "fk", null, label5, dot2), tag2 ? " " : null, tag2, h("span", cls, null, say2))];
 }
 var fieldAttrs = (x, cx, label5, nameIt, desc) => ({
   name: x.name,
@@ -3114,10 +3119,10 @@ function field(x, key4, cx, held5, shown8) {
   const label5 = x.label ?? x.name;
   const [cls, say2] = shown8 ?? note(group3 ? { ...x, error: null } : x, def, w("was"));
   const said8 = Object.prototype.hasOwnProperty.call(cx.edits[held5.form] ?? {}, x.name) ? cx.v.says[x.name] : void 0;
-  const [tag, pop, head6] = fieldHead(x, cx, label5, chg, w("changed"), cls, say2, v.whole);
+  const [tag2, pop, head6] = fieldHead(x, cx, label5, chg, w("changed"), cls, say2, v.whole);
   const desc = chg ? def ?? w("changed") : void 0;
   const attrs = fieldAttrs(x, cx, label5, !group3 && pop, desc);
-  const control = v.draw(x, { ...controlCx(x, key4, cx, held5), note: h("span", cls, null, say2), badge: tag }, attrs);
+  const control = v.draw(x, { ...controlCx(x, key4, cx, held5), note: h("span", cls, null, say2), badge: tag2 }, attrs);
   return h(group3 || v.whole || pop ? "div" : "label", rowClass(x, v.row, held5.solo, chg), { key: x.name, hidden: cx.v.hidden.has(x.name) || void 0 }, head6, control, said8 ? h("span", "fe", null, said8) : null);
 }
 var holding = (fields2, cx, form2) => fields2.some((x) => viewOf(x).held?.(x, cx.held(x.name, form2)) === true);
@@ -3480,8 +3485,8 @@ function place(g, b, id, at3, counts, was) {
   const name = g.names.get(id) ?? id, label5 = String(n["label"] ?? name), tap = n["tap"];
   const base = { id, at: at3, title: label5, tap, chips: [] };
   if (n["limit"] != null) {
-    const value5 = String(n["value"] ?? "");
-    return { ...base, name: label5, cls: "dgn timer", aria: `${label5} ${value5}, opens its setting`, timer: { value: value5 }, count: null };
+    const value6 = String(n["value"] ?? "");
+    return { ...base, name: label5, cls: "dgn timer", aria: `${label5} ${value6}, opens its setting`, timer: { value: value6 }, count: null };
   }
   const count = counts[id] ?? 0, before2 = was[id], moved6 = before2 !== void 0 && before2 !== count, opt = g.optional.has(id);
   const cls = `dgn ${String(n["state"] ?? "idle")}${count === 0 ? " zero" : ""}${moved6 ? " moved" : ""}${b["selected"] === id ? " picked" : ""}`;
@@ -3650,16 +3655,16 @@ function gaugeReading(g) {
 }
 var sideFigure = (s) => s.text ?? (has2(s.value) ? String(clamp(s.value)) : "\u2013");
 var sideReading = (s) => s.sub ? `${sideFigure(s)}, ${s.sub}` : sideFigure(s);
-function dialAttrs(name, value5, says2) {
-  const f = gaugeFraction(value5);
+function dialAttrs(name, value6, says2) {
+  const f = gaugeFraction(value6);
   if (f === null) return { role: "img", "aria-label": `${name}, ${says2}` };
-  return { role: "meter", "aria-label": name, "aria-valuemin": "0", "aria-valuemax": "100", "aria-valuenow": String(clamp(value5 ?? 0)), "aria-valuetext": says2 };
+  return { role: "meter", "aria-label": name, "aria-valuemin": "0", "aria-valuemax": "100", "aria-valuenow": String(clamp(value6 ?? 0)), "aria-valuetext": says2 };
 }
 
 // react/src/kinds/gauge.ts
-var dial = (tag, name, value5, says2, face6, ...kids3) => {
-  const f = gaugeFraction(value5);
-  return h(tag, "gd", { ...f === null ? {} : { style: { "--fraction": f } }, ...dialAttrs(name, value5, says2) }, h("i", face6, null), ...kids3);
+var dial = (tag2, name, value6, says2, face6, ...kids3) => {
+  const f = gaugeFraction(value6);
+  return h(tag2, "gd", { ...f === null ? {} : { style: { "--fraction": f } }, ...dialAttrs(name, value6, says2) }, h("i", face6, null), ...kids3);
 };
 var side = (s) => h("li", "", null, dial("span", s.label, s.value, sideReading(s), "gf as-gauge"), h("span", "gn", null, s.label), h("b", "", null, sideFigure(s)), s.sub ? h("span", "m", null, s.sub) : null);
 function gauge({ b, hooks: hooks4 }) {
@@ -3824,8 +3829,8 @@ var media = {
 };
 
 // src/full.ts
-var el2 = (tag, cls, ...kids3) => {
-  const e = document.createElement(tag);
+var el2 = (tag2, cls, ...kids3) => {
+  const e = document.createElement(tag2);
   e.className = cls;
   e.append(...kids3);
   return e;
@@ -4656,8 +4661,8 @@ import { counted, ext, faceName as faceName2, hue as hue2, initial as initial2, 
 
 // src/picker.ts
 var hidden2 = (e) => (e.setAttribute("aria-hidden", "true"), e);
-var h2 = (tag, cls, ...kids3) => {
-  const e = document.createElement(tag);
+var h2 = (tag2, cls, ...kids3) => {
+  const e = document.createElement(tag2);
   e.className = cls;
   e.append(...kids3);
   return e;
@@ -5126,14 +5131,14 @@ var acts = (e, action) => {
 
 // src/render/dom.ts
 var nodes = (html) => Array.from(new DOMParser().parseFromString("<body>" + html, "text/html").body.childNodes);
-var el3 = (tag, cls = "", html = "") => {
-  const e = document.createElement(tag);
+var el3 = (tag2, cls = "", html = "") => {
+  const e = document.createElement(tag2);
   if (cls) e.className = cls;
   if (html) e.replaceChildren(...nodes(html));
   return e;
 };
-var h3 = (tag, cls, ...kids3) => {
-  const e = el3(tag, cls);
+var h3 = (tag2, cls, ...kids3) => {
+  const e = el3(tag2, cls);
   e.append(...kids3);
   return e;
 };
@@ -5951,7 +5956,7 @@ var leaf = (s) => s.image != null && linkable10(s.image) ? h("img", "pimg", { sr
 var spans = (ss) => ss.map((s) => {
   if (s.check != null) return h("input", "", { type: "checkbox", checked: s.check, disabled: true, readOnly: true });
   let n = leaf(s);
-  for (const [tag, k] of MARKS) if (s[k]) n = h(tag, "", null, n);
+  for (const [tag2, k] of MARKS) if (s[k]) n = h(tag2, "", null, n);
   return s.link != null && linkable10(s.link) ? h("a", "", { href: s.link }, n) : n;
 });
 var li = (i) => i[0]?.check != null ? h("li", "task", null, h("label", "", null, ...spans(i))) : h("li", "", null, ...spans(i));
@@ -5960,9 +5965,9 @@ function list3(p) {
   const start2 = p.ordered && p.start != null ? { start: p.start } : null;
   return h(p.ordered ? "ol" : "ul", "", { ...start2, ...depth }, ...p.items.map(li));
 }
-var cell2 = (tag, align, ss) => h(tag, "", align != null && align !== "auto" ? { "data-align": align } : null, ...spans(ss));
+var cell2 = (tag2, align, ss) => h(tag2, "", align != null && align !== "auto" ? { "data-align": align } : null, ...spans(ss));
 function table3(p) {
-  const row6 = (tag, cells) => h("tr", "", null, ...cells.map((c, i) => cell2(tag, p.align?.[i], c)));
+  const row6 = (tag2, cells) => h("tr", "", null, ...cells.map((c, i) => cell2(tag2, p.align?.[i], c)));
   return h("div", "ptable", null, h("table", "", null, h("thead", "", null, row6("th", p.head)), h("tbody", "", null, ...p.rows.map((r) => row6("td", r)))));
 }
 var pre = (p, text5, attrs) => h("pre", "", attrs, h("code", p.lang != null ? `lang-${p.lang}` : "", null, text5));
@@ -6128,10 +6133,10 @@ function dots2(list4, at3) {
   return h("ol", "spo", { "aria-label": cur ? `Step ${at3 + 1} of ${n}: ${cur.label}` : `All ${n} steps done` }, ...list4.map(dot2));
 }
 var percent = (r) => Math.max(0, Math.min(100, Math.round(r.value)));
-function meter(tag, base, r, more, ...kids3) {
+function meter(tag2, base, r, more, ...kids3) {
   const v = percent(r);
   const aria2 = { role: "progressbar", "aria-valuemin": "0", "aria-valuemax": "100", "aria-valuenow": String(v), "aria-label": r.label, "aria-valuetext": r.sub ? `${v}%, ${r.sub}` : void 0 };
-  return h(tag, `${base}${r.tone ? ` ${r.tone}` : ""}${v === 0 ? " zero" : ""}`, { ...aria2, ...more }, ...kids3);
+  return h(tag2, `${base}${r.tone ? ` ${r.tone}` : ""}${v === 0 ? " zero" : ""}`, { ...aria2, ...more }, ...kids3);
 }
 function bar3(r) {
   const v = percent(r);
@@ -6809,7 +6814,7 @@ var STEPS6 = [
 ];
 var MON = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ");
 var THAI = "\u0E21.\u0E04. \u0E01.\u0E1E. \u0E21\u0E35.\u0E04. \u0E40\u0E21.\u0E22. \u0E1E.\u0E04. \u0E21\u0E34.\u0E22. \u0E01.\u0E04. \u0E2A.\u0E04. \u0E01.\u0E22. \u0E15.\u0E04. \u0E1E.\u0E22. \u0E18.\u0E04.".split(" ");
-var option = (c, value5) => c.options?.find((o) => o.value === value5);
+var option = (c, value6) => c.options?.find((o) => o.value === value6);
 function shown5(c, v, thai2 = false) {
   if (v === void 0) return "";
   if (typeof v === "boolean") return v ? "yes" : "no";
@@ -6968,8 +6973,8 @@ var grid4 = {
       return unfolded(rowsTo(b, seen3, g, reach), hid);
     }
     const c = column(b, g.column);
-    const value5 = c && typeof reach === "string" ? parse(c, reach) : null;
-    return value5 === null ? null : { row: g.row, column: g.column, value: value5 };
+    const value6 = c && typeof reach === "string" ? parse(c, reach) : null;
+    return value6 === null ? null : { row: g.row, column: g.column, value: value6 };
   },
   nudge: (b, g, from, by) => {
     if (!grid4.word(b, g) || typeof g !== "string" || !Array.isArray(from)) return null;
@@ -7109,7 +7114,7 @@ function columnsPanel(b, l, tick4, press2, set) {
   return h("div", "tbm", { role: "group", "aria-label": "Columns" }, ...rows4);
 }
 function facetPanel(b, x, on, tick4, clear) {
-  const ticks3 = facets(b, x).map((value5) => h("label", "", { key: value5 }, tick4(on.has(value5), `${x.label} ${value5}`, (want) => void (want ? on.add(value5) : on.delete(value5))), value5));
+  const ticks3 = facets(b, x).map((value6) => h("label", "", { key: value6 }, tick4(on.has(value6), `${x.label} ${value6}`, (want) => void (want ? on.add(value6) : on.delete(value6))), value6));
   return h("div", "tbm", { role: "group", "aria-label": `Filter ${x.label}` }, ...ticks3, clear);
 }
 
@@ -7120,9 +7125,9 @@ var pk = (p) => `${p.row}
 ${p.col}`;
 var isIds = (v) => Array.isArray(v) && v.every((x) => typeof x === "string");
 var isEdit = (v) => typeof v === "object" && v !== null && !Array.isArray(v) && "value" in v;
-function cell3(tag, c, part3, kids3, blank2, attrs = {}) {
+function cell3(tag2, c, part3, kids3, blank2, attrs = {}) {
   const cls = `${atEnd(c) ? "end" : "start"} k-${c.kind} p-${part3}${c.width ? " w" : ""}${blank2 ? " nil" : ""}${pin(c)}`;
-  return h(tag, cls, { "data-l": c.label, ...attrs, style: c.width ? { "--w": `${c.width}ch` } : void 0 }, ...kids3);
+  return h(tag2, cls, { "data-l": c.label, ...attrs, style: c.width ? { "--w": `${c.width}ch` } : void 0 }, ...kids3);
 }
 
 // src/pin.ts
@@ -7175,10 +7180,10 @@ function picker3(v, r, x, field4) {
 ${pk(p)}`;
   const g = b.edit;
   if (st.pick !== k || !g) return null;
-  const pick2 = (value5) => {
+  const pick2 = (value6) => {
     const show2 = (at3) => (at3 === "refused" && (st.no = pk(p)), v.draw());
     st.no = st.pick = "";
-    ticked(cellAt(v, p), v.c, { block: b, gesture: g, rules: grid4, grab: { row: r.id, column: x.id }, item: pk(p), show: show2 }, value5);
+    ticked(cellAt(v, p), v.c, { block: b, gesture: g, rules: grid4, grab: { row: r.id, column: x.id }, item: pk(p), show: show2 }, value6);
     v.draw();
   };
   const closed = () => st.pick === k && (st.pick = "", v.draw());
@@ -7305,9 +7310,9 @@ ${pk(p)}`;
     edited(e, v.c, { block: b, gesture, rules: grid4, grab: { row: p.row, column: p.col }, item: pk(p), show: show2, left });
     if (!field4) st.no = "", e.focus();
   };
-  const value5 = typed3 ?? (typeof was === "number" ? String(was) : typeof was === "string" ? was : "");
+  const value6 = typed3 ?? (typeof was === "number" ? String(was) : typeof was === "string" ? was : "");
   const box4 = h("input", "tbi", { key: `${ik}
-${st.fields.get(x.id) ?? 0}`, defaultValue: value5, "aria-label": `${x.label}, ${named3(b, r)}`, "aria-invalid": st.bad.has(ik) ? "true" : void 0, ref: wire3 });
+${st.fields.get(x.id) ?? 0}`, defaultValue: value6, "aria-label": `${x.label}, ${named3(b, r)}`, "aria-invalid": st.bad.has(ik) ? "true" : void 0, ref: wire3 });
   return [box4, st.bad.has(ik) ? h("span", "tbx", null, x.kind === "date" ? "not a date (2026-01-31)" : x.kind === "pick" ? "not an option" : "not a number") : null];
 }
 function fold3(v, r) {
@@ -7773,6 +7778,7 @@ function text4({ b, hooks: hooks4 }) {
 
 // react/src/kinds/timeline.ts
 import { useContext as useContext37, useLayoutEffect as useLayoutEffect15, useRef as useRef32, useState as useState28 } from "react";
+import { value as value5 } from "./core.js";
 var MONTH = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 var STEPS7 = [48, 32, 24, 16, 8, 4];
 var WD = "SMTWTFS";
@@ -7785,7 +7791,7 @@ var label4 = (month, year) => {
   return h("b", "", null, ...forms.map((t, i) => h("s", "", i < 2 ? { "aria-hidden": "true" } : null, h("i", "", null, t))));
 };
 var isSpan = (v) => typeof v === "object" && v !== null && "start" in v && "end" in v;
-function axis3(x, off) {
+function axis3(x, off, aside2) {
   const mo = [];
   const dy = [];
   for (let d3 = x.f; d3 <= x.t; ) {
@@ -7797,17 +7803,18 @@ function axis3(x, off) {
   }
   for (let d3 = x.f; d3 <= x.t; d3++) {
     const { date: date2, weekday } = parts(d3);
-    const kids3 = x.z === 1 ? [h("b", "", null, String(date2)), h("i", "", null, WD[weekday] ?? "")] : x.z === 2 && (weekday === 1 || d3 === x.f) ? [h("b", "", null, String(date2))] : [];
-    dy.push(h("span", off.has(d3) ? "off" : "", null, ...kids3));
+    const items = x.z === 1 ? [h("b", "", null, String(date2)), h("i", "", null, WD[weekday] ?? "")] : x.z === 2 && (weekday === 1 || d3 === x.f) ? [h("b", "", null, String(date2))] : [];
+    dy.push(h("span", off.has(d3) ? "off" : "", null, ...items));
   }
-  return h("div", "tmhd", null, h("div", "tmc", null), h("div", "tmx", null, h("div", "tmm", null, ...mo), h("div", "tmd", null, ...dy)));
+  const head6 = aside2 !== null ? h("div", "tmlead", null, h("div", "tmc", null), h("div", "tmca", null, aside2)) : h("div", "tmc", null);
+  return h("div", "tmhd", null, head6, h("div", "tmx", null, h("div", "tmm", null, ...mo), h("div", "tmd", null, ...dy)));
 }
-function shown7(ghost, tag, home, to2, px2, text5) {
+function shown7(ghost, tag2, home, to2, px2, text5) {
   ghost.classList.toggle("on", to2 !== null);
   ghost.style.transform = to2 ? `translateX(${(to2.o - home.o) * px2}px) scaleX(${to2.d / home.d})` : "";
-  tag.textContent = text5;
-  tag.classList.toggle("on", text5 !== "");
-  tag.style.transform = to2 ? `translateX(${(to2.o - home.o) * px2}px)` : "";
+  tag2.textContent = text5;
+  tag2.classList.toggle("on", text5 !== "");
+  tag2.style.transform = to2 ? `translateX(${(to2.o - home.o) * px2}px)` : "";
 }
 function bar5(b, x, y, gap, ax, wires) {
   const [s, e] = [day(x.start) ?? 0, day(x.end) ?? 0];
@@ -7815,7 +7822,7 @@ function bar5(b, x, y, gap, ax, wires) {
   const cats = barSeries(x.series);
   const kind = cats.length === 0 ? x.tone : cats.length === 1 ? "cat" : "cats";
   const cls = ["tmb", kind, x.fixed ? "fix" : "", s < ax.f ? "cs" : "", e > ax.t ? "ce" : "", home.d <= 1 && gap >= 2 && x.label ? "out" : ""];
-  const [w, ghost, tag, body5] = [ref2(), ref2(), ref2(), ref2()];
+  const [w, ghost, tip, body5] = [ref2(), ref2(), ref2(), ref2()];
   const movable = ax.live && (b.move != null || b.stretch != null) && !x.fixed;
   const grips = [];
   const grip3 = (part3) => {
@@ -7830,7 +7837,7 @@ function bar5(b, x, y, gap, ax, wires) {
   ] : [];
   const own4 = { ref: body5, "aria-label": barName(x), role: movable ? "button" : "listitem", "aria-roledescription": movable ? "bar" : void 0, tabIndex: x.tap || movable && b.move ? -1 : void 0 };
   wires.push((c) => {
-    const [we, gh, tg, bd] = [w.current, ghost.current, tag.current, body5.current];
+    const [we, gh, tg, bd] = [w.current, ghost.current, tip.current, body5.current];
     if (!we || !gh || !tg || !bd) return;
     const tap = x.tap;
     if (tap) {
@@ -7859,15 +7866,15 @@ function bar5(b, x, y, gap, ax, wires) {
     }
   });
   const bg = cats.length > 1 ? h("div", "tmbg", { "aria-hidden": "true" }, ...cats.map((k) => h("i", "", vars({ k: `var(--cat-${k})` })))) : null;
-  const kids3 = [bg, x.progress != null ? h("i", "tmp", vars({ p: x.progress / 100 })) : null, h("span", "tmbx", null, x.label ?? ""), h("div", "tmbb", own4), ...grips];
+  const items = [bg, x.progress != null ? h("i", "tmp", vars({ p: x.progress / 100 })) : null, h("span", "tmbx", null, x.label ?? ""), h("div", "tmbb", own4), ...grips];
   const style = cats.length === 1 ? { ...home, y, gap, k: `var(--cat-${cats[0]})` } : { ...home, y, gap };
-  return [h("div", "tmgh", { ref: ghost, ...vars({ ...home, y }) }), h("div", cls.filter(Boolean).join(" "), { ref: w, ...vars(style) }, ...kids3), h("span", "tmtag", { ref: tag, ...vars({ o: home.o, y }) })];
+  return [h("div", "tmgh", { ref: ghost, ...vars({ ...home, y }) }), h("div", cls.filter(Boolean).join(" "), { ref: w, ...vars(style) }, ...items), h("span", "tmtag", { ref: tip, ...vars({ o: home.o, y }) })];
 }
 function draw2(b, r, ax, gesture, wires) {
-  const [hit, ghost, tag] = [ref2(), ref2(), ref2()];
+  const [hit, ghost, tip] = [ref2(), ref2(), ref2()];
   const home = { o: 0, d: 1 };
   wires.push((c) => {
-    const [ht, gh, tg, lane2] = [hit.current, ghost.current, tag.current, hit.current?.parentElement];
+    const [ht, gh, tg, lane2] = [hit.current, ghost.current, tip.current, hit.current?.parentElement];
     if (!ht || !gh || !tg || !lane2) return;
     let from = null;
     ht.addEventListener("pointerdown", (p) => {
@@ -7886,9 +7893,21 @@ function draw2(b, r, ax, gesture, wires) {
     if (isSpan(out2)) show2(out2);
     if (ax.z > 1) ht.addEventListener("pointerdown", (p) => p.stopImmediatePropagation(), { capture: true });
   });
-  return [h("div", "tmbb", { ref: hit, "aria-label": `${r.title}, Add a bar`, role: "button", tabIndex: -1 }), h("div", "tmgh st as-surface", { ref: ghost, ...vars({ ...home, y: 0 }) }), h("span", "tmtag", { ref: tag, ...vars({ o: 0, y: 0 }) })];
+  return [h("div", "tmbb", { ref: hit, "aria-label": `${r.title}, Add a bar`, role: "button", tabIndex: -1 }), h("div", "tmgh st as-surface", { ref: ghost, ...vars({ ...home, y: 0 }) }), h("span", "tmtag", { ref: tip, ...vars({ o: 0, y: 0 }) })];
 }
-function track2(b, r, ax, off, wires) {
+var asideText = (v, cx) => typeof v === "object" && "get" in v ? cx.v.values[v.get] ?? "" : value5(v);
+var trackDetail = (r, aside2) => aside2 !== null && r.fold?.open === true && r.detail?.length ? [h("div", "tmdet", { key: `${r.id}:det` }, ...kids2(r.detail))] : [];
+function asideCell(b, r, col, cx) {
+  if (!r.aside) return h("div", "tma", null);
+  const detail = r.detail ?? [];
+  if (detail.length === 0) return h("div", "tma", null, badge("", r.aside, cx));
+  const open2 = r.fold?.open === true;
+  const text5 = asideText(r.aside.text, cx);
+  const name = text5 ? `${r.title}, ${col}, ${text5}` : `${r.title}, ${col}`;
+  const flip2 = () => void cx.act({ action: "fold", block: b.id, values: { row: r.id, open: !open2 } });
+  return h("div", "tma", null, h("button", "tmaf", { type: "button", "data-action": "fold", "aria-expanded": String(open2), "aria-label": name, onClick: flip2 }, tag("", r.aside, cx)));
+}
+function track2(b, r, ax, off, aside2, cx, wires) {
   const L = lanes(r.bars);
   const marks3 = [];
   for (let d3 = ax.f; d3 <= ax.t; d3++) {
@@ -7904,7 +7923,9 @@ function track2(b, r, ax, off, wires) {
     return bar5(b, x, y, Math.min(...next, ax.t + 1) - Math.min(e, ax.t) - 1, ax, wires);
   });
   const label5 = h("div", "tml", null, h("b", "", null, r.title), r.subtitle ? h("span", "", null, r.subtitle) : null);
-  return h("div", "tmr", null, label5, h("div", "tmn", { ...vars({ rows: L.n }), role: "list", "aria-label": r.title }, ...marks3, ...drawn5, ...bars2));
+  const lead = aside2 !== null ? h("div", "tmlead", null, label5, asideCell(b, r, aside2, cx)) : label5;
+  const row6 = h("div", "tmr", { key: r.id }, lead, h("div", "tmn", { ...vars({ rows: L.n }), role: "list", "aria-label": r.title }, ...marks3, ...drawn5, ...bars2));
+  return [row6, ...trackDetail(r, aside2)];
 }
 function rove2(root) {
   const stops2 = () => Array.from(root.querySelectorAll("[data-grab]"));
@@ -7928,6 +7949,19 @@ function rove2(root) {
     root.removeEventListener("keydown", key4);
   };
 }
+function makeAxis(b, px2, grid5) {
+  const [f, t] = [day(b.from), day(b.to)];
+  const on = b.move != null || b.stretch != null || b.draw != null;
+  const z = px2 === null || px2 >= 24 ? 1 : px2 >= 12 ? 2 : 3;
+  const ax = f === null || t === null || t < f || b.tracks.length === 0 ? null : { f, t, n: t - f + 1, z, live: on, lane: () => grid5.current?.querySelector(".tmn")?.offsetWidth ?? 1 };
+  return { ax, on, z };
+}
+function gridWrap(b, ax, px2, k, wrap, grid5, cx, wires) {
+  const aside2 = b.aside?.label ?? null;
+  const off = new Set((b.off ?? []).flatMap((d3) => day(d3) ?? []));
+  const body5 = h("div", "tmg", { ref: grid5 }, axis3(ax, off, aside2), ...b.tracks.flatMap((r) => track2(b, r, ax, off, aside2, cx, wires)));
+  return h("div", aside2 !== null ? "tmw tmas" : "tmw", { key: k, ref: wrap, style: { "--n": ax.n, ...px2 === null ? null : { "--day": `${px2}px` } } }, body5);
+}
 function timeline2({ b, hooks: hooks4 }) {
   const cx = useContext37(Cx);
   const live3 = useRef32(cx);
@@ -7936,10 +7970,7 @@ function timeline2({ b, hooks: hooks4 }) {
   const done = useRef32(/* @__PURE__ */ new WeakSet());
   const [root, wrap, grid5] = [useRef32(null), useRef32(null), useRef32(null)];
   const [px2, setPx] = useState28(null);
-  const [f, t] = [day(b.from), day(b.to)];
-  const on = b.move != null || b.stretch != null || b.draw != null;
-  const z = px2 === null || px2 >= 24 ? 1 : px2 >= 12 ? 2 : 3;
-  const ax = f === null || t === null || t < f || b.tracks.length === 0 ? null : { f, t, n: t - f + 1, z, live: on, lane: () => grid5.current?.querySelector(".tmn")?.offsetWidth ?? 1 };
+  const { ax, on, z } = makeAxis(b, px2, grid5);
   const k = JSON.stringify([b, px2]);
   const wires = [];
   useLayoutEffect15(() => root.current ? rove2(root.current) : void 0, []);
@@ -7952,13 +7983,11 @@ function timeline2({ b, hooks: hooks4 }) {
     if (first3) first3.tabIndex = 0;
   }, [k]);
   const head6 = h("div", "tmh", null, h("span", "tmt", null, b.title ?? ""), on && z > 1 ? h("span", "tmq", null, "zoom in to drag") : null, ax ? zooms(ax, px2, setPx, wrap, grid5) : null);
-  if (!ax) return h("div", `tm z${z}`, { ...hooks4, ref: root }, head6, h("div", "tme", null, b.empty ?? "Nothing scheduled"));
-  const off = new Set((b.off ?? []).flatMap((d3) => day(d3) ?? []));
-  const body5 = h("div", "tmg", { ref: grid5 }, axis3(ax, off), ...b.tracks.map((r) => track2(b, r, ax, off, wires)));
-  return h("div", `tm z${z}`, { ...hooks4, ref: root }, head6, h("div", "tmw", { key: k, ref: wrap, style: { "--n": ax.n, ...px2 === null ? null : { "--day": `${px2}px` } } }, body5));
+  const inner = ax ? gridWrap(b, ax, px2, k, wrap, grid5, cx, wires) : h("div", "tme", null, b.empty ?? "Nothing scheduled");
+  return h("div", `tm z${z}`, { ...hooks4, ref: root }, head6, inner);
 }
 function zooms(ax, px2, set, wrap, grid5) {
-  const fit6 = () => Math.min(48, Math.max(24, ((wrap.current?.clientWidth ?? 0) - (grid5.current?.querySelector(".tml")?.offsetWidth ?? 200)) / ax.n));
+  const fit6 = () => Math.min(48, Math.max(24, ((wrap.current?.clientWidth ?? 0) - (grid5.current?.querySelector(".tmlead,.tml")?.offsetWidth ?? 200)) / ax.n));
   const now2 = () => px2 ?? fit6();
   const zoom3 = (name, label5, to2, end) => h("button", "", { type: "button", "aria-label": name, disabled: end || void 0, onClick: () => set(to2()) }, label5);
   return h(

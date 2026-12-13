@@ -1,6 +1,6 @@
 # `timeline`
 
-Rows of bars on a day axis from `from` to `to` (ISO days); `move`, `stretch` and `draw` each send a `DaySpan`.
+Rows of bars on a day axis from `from` to `to` (ISO days); `move`, `stretch` and `draw` each send a `DaySpan`. With `aside`, a labelled badge column sits after the track titles and tapping a row's badge opens its `detail` blocks in place.
 
 The Rust type `Timeline`; in TS, `timeline(fields: Timeline)` from `web/src/gen/builders.ts`.
 
@@ -8,6 +8,7 @@ The Rust type `Timeline`; in TS, `timeline(fields: Timeline)` from `web/src/gen/
 
 | field | type | |
 |---|---|---|
+| `aside` | `TimeAside` | optional |
 | `draw` | `Gesture` | optional |
 | `empty` | `string` | optional |
 | `from` | `string` | required |

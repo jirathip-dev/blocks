@@ -11203,6 +11203,17 @@ export const defs: Record<string, Shape> = {
     },
     "type": "object"
   },
+  "TimeAside": {
+    "properties": {
+      "label": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "label"
+    ],
+    "type": "object"
+  },
   "TimeBar": {
     "properties": {
       "end": {
@@ -11274,11 +11285,40 @@ export const defs: Record<string, Shape> = {
   },
   "TimeRow": {
     "properties": {
+      "aside": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Label"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "bars": {
         "items": {
           "$ref": "#/$defs/TimeBar"
         },
         "type": "array"
+      },
+      "detail": {
+        "items": {
+          "$ref": "#/$defs/Block"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "fold": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/SectionFold"
+          },
+          {
+            "type": "null"
+          }
+        ]
       },
       "id": {
         "type": "string"
@@ -11313,6 +11353,16 @@ export const defs: Record<string, Shape> = {
   "Timeline": {
     "additionalProperties": true,
     "properties": {
+      "aside": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/TimeAside"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "draw": {
         "anyOf": [
           {

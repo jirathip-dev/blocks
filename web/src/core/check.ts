@@ -55,6 +55,7 @@ function shallow(o: Obj): Obj {
   const top: Obj = { ...o };
   for (const k of LISTS) if (k in top && !(k === "buttons" && top["type"] === "row")) top[k] = [];
   if (Array.isArray(top["rounds"])) top["rounds"] = top["rounds"].map((r) => (isObj(r) && "blocks" in r ? { ...r, blocks: [] } : r));
+  if (Array.isArray(top["tracks"])) top["tracks"] = top["tracks"].map((r) => (isObj(r) && "detail" in r ? { ...r, detail: [] } : r));
   return top;
 }
 
@@ -74,6 +75,8 @@ function placed(o: Obj): [string, unknown][] {
   const lists: [string, unknown][] = LISTS.filter((k) => ((o["type"] !== "table" && o["type"] !== "terminal") || k !== "rows") && (o["type"] !== "row" || k !== "buttons") && k in o).map((k) => [k, o[k]]);
   const rounds = Array.isArray(o["rounds"]) ? o["rounds"] : [];
   rounds.forEach((r, i) => isObj(r) && "blocks" in r && lists.push([`rounds/${i}/blocks`, r["blocks"]]));
+  const tracks = Array.isArray(o["tracks"]) ? o["tracks"] : [];
+  tracks.forEach((r, i) => isObj(r) && "detail" in r && lists.push([`tracks/${i}/detail`, r["detail"]]));
   return lists.flatMap(([at, l]) => (Array.isArray(l) ? l.map((v, i): [string, unknown] => [`${at}/${i}`, v]) : []));
 }
 

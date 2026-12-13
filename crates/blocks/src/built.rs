@@ -60,34 +60,43 @@ pub struct Built(Value);
 
 pub(crate) const LISTS: [&str; 3] = ["blocks", "rows", "buttons"];
 const PLACED: [&str; 4] = ["blocks", "rows", "buttons", "peek"];
+const NESTED: [(&str, &str); 2] = [("rounds", "blocks"), ("tracks", "detail")];
 const DRAWN: [&str; 3] = ["row", "text", "island"];
 const LINKS: [&str; 5] = ["url", "href", "link", "open", "src"];
 
+fn elems<'a>(o: &'a Fields, k: &str) -> impl Iterator<Item = &'a Value> {
+    o.get(k).and_then(Value::as_array).into_iter().flatten()
+}
+
+fn owns(o: &Fields, k: &str) -> bool {
+    (!matches!(kind(o), "table" | "terminal") || k != "rows") && !Row::holds_acts(o, k)
+}
+
 fn placed(o: &Fields) -> impl Iterator<Item = (String, &Value)> {
-    let rows = !matches!(kind(o), "table" | "terminal");
     let lists = PLACED
         .iter()
-        .filter(move |k| (rows || **k != "rows") && !Row::holds_acts(o, k))
+        .filter(|k| owns(o, k))
         .filter_map(|k| Some(((*k).to_string(), o.get(*k)?)));
-    let rounds = o.get("rounds").and_then(Value::as_array).into_iter().flatten();
-    let in_rounds = rounds
-        .enumerate()
-        .filter_map(|(i, r)| Some((format!("rounds/{i}/blocks"), r.get("blocks")?)));
+    let nested = NESTED.into_iter().flat_map(|(a, b)| {
+        elems(o, a)
+            .enumerate()
+            .filter_map(move |(i, r)| Some((format!("{a}/{i}/{b}"), r.get(b)?)))
+    });
     lists
-        .chain(in_rounds)
+        .chain(nested)
         .filter_map(|(at, l)| Some((at, l.as_array()?)))
         .flat_map(|(at, l)| l.iter().enumerate().map(move |(i, v)| (format!("{at}/{i}"), v)))
 }
 
 pub(crate) fn children(o: &Fields) -> impl Iterator<Item = &Value> {
-    let rounds = ["rounds", "items"].iter().filter_map(|k| o.get(*k)?.as_array());
-    let in_rounds = rounds.flatten().filter_map(|r| r.get("blocks"));
-    let rows = !matches!(kind(o), "table" | "terminal");
+    let nested = [("rounds", "blocks"), ("items", "blocks"), ("tracks", "detail")]
+        .into_iter()
+        .flat_map(|(a, b)| elems(o, a).filter_map(move |r| r.get(b)));
     LISTS
         .iter()
-        .filter(move |k| (rows || **k != "rows") && !Row::holds_acts(o, k))
+        .filter(|k| owns(o, k))
         .filter_map(|k| o.get(*k))
-        .chain(in_rounds)
+        .chain(nested)
         .filter_map(Value::as_array)
         .flatten()
 }
@@ -123,29 +132,31 @@ fn write_fallbacks(v: &mut Value) {
             o.insert("fallback".into(), f);
         }
     }
+    let each = |l: &mut Value| l.as_array_mut().into_iter().flatten().for_each(write_fallbacks);
     for key in PLACED {
-        o.get_mut(key).into_iter().for_each(each_block);
+        o.get_mut(key).into_iter().for_each(each);
     }
-    for r in o.get_mut("rounds").and_then(Value::as_array_mut).into_iter().flatten() {
-        r.get_mut("blocks").into_iter().for_each(each_block);
+    for (a, b) in NESTED {
+        for r in o.get_mut(a).and_then(Value::as_array_mut).into_iter().flatten() {
+            r.get_mut(b).into_iter().for_each(each);
+        }
     }
-}
-
-fn each_block(list: &mut Value) {
-    list.as_array_mut().into_iter().flatten().for_each(write_fallbacks);
 }
 
 pub(crate) fn shallow(o: &Fields) -> Value {
     fn bare(o: &Fields, cut: &[&str], top: bool) -> Value {
+        let strip = |xs: &[Value], b: &str| {
+            xs.iter()
+                .map(|r| r.as_object().map_or_else(|| r.clone(), |r| bare(r, &[b], false)))
+                .collect()
+        };
         let field = |(k, v): (&String, &Value)| {
             let v = match v {
                 _ if cut.contains(&k.as_str()) => Value::Array(vec![]),
-                Value::Array(rounds) if top && k == "rounds" => Value::Array(
-                    rounds
-                        .iter()
-                        .map(|r| r.as_object().map_or_else(|| r.clone(), |r| bare(r, &["blocks"], false)))
-                        .collect(),
-                ),
+                Value::Array(xs) if top => NESTED
+                    .iter()
+                    .find(|&&(a, _)| a == k)
+                    .map_or_else(|| v.clone(), |&(_, b)| Value::Array(strip(xs, b))),
                 v => v.clone(),
             };
             (k.clone(), v)
@@ -171,9 +182,7 @@ fn sent_once(top: &Value) -> Option<Value> {
     }
     let mut v = top.clone();
     let o = v.as_object_mut()?;
-    for w in twice {
-        drop(o.remove(w));
-    }
+    o.retain(|k, _| !twice.contains(&k.as_str()));
     Some(v)
 }
 
@@ -222,16 +231,10 @@ impl Walk<'_> {
             _ => {}
         }
         let app = self.app.contains(&k.as_str()) && !Block::KINDS.contains(&k.as_str());
-        let bare = o
-            .get("fallback")
-            .and_then(|f| f.get("title"))
-            .and_then(Value::as_str)
-            .is_none_or(str::is_empty);
-        if (k == "island" || app) && bare {
-            self.out.push(Fault::Bare {
-                kind: k.clone(),
-                id: id.unwrap_or_default().into(),
-            });
+        let title = o.get("fallback").and_then(|f| f.get("title")).and_then(Value::as_str);
+        if (k == "island" || app) && title.is_none_or(str::is_empty) {
+            let (kind, id) = (k.clone(), id.unwrap_or_default().into());
+            self.out.push(Fault::Bare { kind, id });
         }
         if Block::KINDS.contains(&k.as_str()) {
             let scope = id.filter(|i| !i.is_empty()).unwrap_or(scope);
@@ -315,12 +318,13 @@ impl Walk<'_> {
             }),
             Ok(b) => {
                 let extra = b.more().into_iter().flat_map(Map::keys).filter(|f| *f != "fallback");
-                self.out.extend(extra.map(|f| Fault::Extra {
+                let extra = extra.map(|f| Fault::Extra {
                     kind: k.into(),
                     field: f.clone(),
-                }));
+                });
                 let why = b.unfit().or_else(|| stray(k, o)).into_iter().chain(astray(k, o));
-                self.out.extend(why.map(|why| Fault::Shape { kind: k.into(), why }));
+                self.out
+                    .extend(extra.chain(why.map(|why| Fault::Shape { kind: k.into(), why })));
             }
         }
         match k {
@@ -329,13 +333,12 @@ impl Walk<'_> {
                 .keys
                 .extend(o.get("pick").and_then(name).filter(|n| !n.is_empty()).map(Into::into)),
             "form" | "config" => {
-                if let Some(fields) = o.get("fields").and_then(Value::as_array) {
-                    self.keys.extend(fields.iter().filter_map(name).map(Into::into));
-                    let aims = fields
-                        .iter()
-                        .filter(|f| f.get("type").and_then(Value::as_str) == Some("search"))
-                        .filter_map(|f| Some((name(f)?.into(), f.get("filters")?.as_str()?.into())));
-                    self.aims.extend(aims);
+                for f in elems(o, "fields") {
+                    self.keys.extend(name(f).map(Into::into));
+                    if f.get("type").and_then(Value::as_str) == Some("search") {
+                        let aim = name(f).zip(f.get("filters").and_then(Value::as_str));
+                        self.aims.extend(aim.map(|(a, b)| (a.into(), b.into())));
+                    }
                 }
             }
             "list" | "table" => self.rows.extend(o.get("id").and_then(Value::as_str).map(Into::into)),
@@ -381,11 +384,8 @@ impl Built {
         let state = self.0.get("state").and_then(Value::as_object).into_iter().flatten();
         w.keys.extend(state.map(|(k, _)| k.clone()));
         w.block(&self.0, "", "");
-        let aims = w.aims.iter().filter(|(_, id)| !w.rows.contains(id));
-        w.out.extend(aims.map(|(field, id)| Fault::Aim {
-            field: field.clone(),
-            id: id.clone(),
-        }));
+        let aims = w.aims.into_iter().filter(|(_, id)| !w.rows.contains(id));
+        w.out.extend(aims.map(|(field, id)| Fault::Aim { field, id }));
         let (mut declared, mut state) = (BTreeSet::new(), BTreeSet::new());
         state.extend(w.keys.iter().filter(|k| !declared.insert(k.as_str())).cloned());
         let mut used = vec![];

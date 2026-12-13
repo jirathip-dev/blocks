@@ -165,6 +165,12 @@ pub(super) fn sample() -> Vec<Block> {
     ];
     out.extend(drawers());
     out.extend(wide());
+    out.push(Block::Modal(Box::new(
+        Modal::new("Crew schedule", vec![super::timeline::crew_timeline("cdoc-timeline", "cdoc")])
+            .id("crew-docs")
+            .variant(ModalVariant::Full)
+            .cancel("close"),
+    )));
     out.push(Block::Sheet(Box::new(
         Modal::new("Add a repo", vec![text("sheet-note", "Pick one")]).id("add"),
     )));

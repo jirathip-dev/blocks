@@ -1,9 +1,10 @@
 import { type ReactNode, type RefObject, useContext, useLayoutEffect, useRef, useState } from "react";
-import type { DaySpan, Gesture, Tap, TimeBar, Timeline, TimeRow } from "../../../src/core/index.ts";
+import { type DaySpan, type Gesture, type Shown, type Tap, type TimeBar, type Timeline, type TimeRow, value } from "../../../src/core/index.ts";
 import { type BarGrab, barName, barSeries, day, firstFree, iso, lanes, parts, timeline as rules, words } from "../../../src/core/kind/timeline.ts";
 import { type Driven, gestured, type Held, held } from "../../../src/gesture.ts";
-import { Cx } from "../act.ts";
-import type { V } from "../draw.ts";
+import { type Ctx, Cx } from "../act.ts";
+import { kids } from "../block.ts";
+import { badge, tag, type V } from "../draw.ts";
 import { h } from "../h.ts";
 
 const MONTH = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
@@ -25,7 +26,7 @@ const label = (month: number, year: number) => {
 };
 const isSpan = (v: unknown): v is DaySpan => typeof v === "object" && v !== null && "start" in v && "end" in v;
 
-function axis(x: Axis, off: Set<number>): ReactNode {
+function axis(x: Axis, off: Set<number>, aside: string | null): ReactNode {
   const mo: ReactNode[] = [];
   const dy: ReactNode[] = [];
   for (let d = x.f; d <= x.t; ) {
@@ -37,10 +38,11 @@ function axis(x: Axis, off: Set<number>): ReactNode {
   }
   for (let d = x.f; d <= x.t; d++) {
     const { date, weekday } = parts(d);
-    const kids = x.z === 1 ? [h("b", "", null, String(date)), h("i", "", null, WD[weekday] ?? "")] : x.z === 2 && (weekday === 1 || d === x.f) ? [h("b", "", null, String(date))] : [];
-    dy.push(h("span", off.has(d) ? "off" : "", null, ...kids));
+    const items = x.z === 1 ? [h("b", "", null, String(date)), h("i", "", null, WD[weekday] ?? "")] : x.z === 2 && (weekday === 1 || d === x.f) ? [h("b", "", null, String(date))] : [];
+    dy.push(h("span", off.has(d) ? "off" : "", null, ...items));
   }
-  return h("div", "tmhd", null, h("div", "tmc", null), h("div", "tmx", null, h("div", "tmm", null, ...mo), h("div", "tmd", null, ...dy)));
+  const head = aside !== null ? h("div", "tmlead", null, h("div", "tmc", null), h("div", "tmca", null, aside)) : h("div", "tmc", null);
+  return h("div", "tmhd", null, head, h("div", "tmx", null, h("div", "tmm", null, ...mo), h("div", "tmd", null, ...dy)));
 }
 
 function shown(ghost: HTMLElement, tag: HTMLElement, home: { o: number; d: number }, to: { o: number; d: number } | null, px: number, text: string) {
@@ -57,7 +59,7 @@ function bar(b: Timeline, x: TimeBar, y: number, gap: number, ax: Axis, wires: W
   const cats = barSeries(x.series);
   const kind = cats.length === 0 ? x.tone : cats.length === 1 ? "cat" : "cats";
   const cls = ["tmb", kind, x.fixed ? "fix" : "", s < ax.f ? "cs" : "", e > ax.t ? "ce" : "", home.d <= 1 && gap >= 2 && x.label ? "out" : ""];
-  const [w, ghost, tag, body] = [ref(), ref(), ref(), ref()];
+  const [w, ghost, tip, body] = [ref(), ref(), ref(), ref()];
   const movable = ax.live && (b.move != null || b.stretch != null) && !x.fixed;
   const grips: ReactNode[] = [];
   const grip = (part: "start" | "end") => {
@@ -74,7 +76,7 @@ function bar(b: Timeline, x: TimeBar, y: number, gap: number, ax: Axis, wires: W
     : [];
   const own = { ref: body, "aria-label": barName(x), role: movable ? "button" : "listitem", "aria-roledescription": movable ? "bar" : undefined, tabIndex: x.tap || (movable && b.move) ? -1 : undefined };
   wires.push((c) => {
-    const [we, gh, tg, bd] = [w.current, ghost.current, tag.current, body.current];
+    const [we, gh, tg, bd] = [w.current, ghost.current, tip.current, body.current];
     if (!we || !gh || !tg || !bd) return;
     const tap = x.tap;
     if (tap) {
@@ -103,16 +105,16 @@ function bar(b: Timeline, x: TimeBar, y: number, gap: number, ax: Axis, wires: W
     }
   });
   const bg = cats.length > 1 ? h("div", "tmbg", { "aria-hidden": "true" }, ...cats.map((k) => h("i", "", vars({ k: `var(--cat-${k})` })))) : null;
-  const kids = [bg, x.progress != null ? h("i", "tmp", vars({ p: x.progress / 100 })) : null, h("span", "tmbx", null, x.label ?? ""), h("div", "tmbb", own), ...grips];
+  const items = [bg, x.progress != null ? h("i", "tmp", vars({ p: x.progress / 100 })) : null, h("span", "tmbx", null, x.label ?? ""), h("div", "tmbb", own), ...grips];
   const style: Record<string, number | string> = cats.length === 1 ? { ...home, y, gap, k: `var(--cat-${cats[0]})` } : { ...home, y, gap };
-  return [h("div", "tmgh", { ref: ghost, ...vars({ ...home, y }) }), h("div", cls.filter(Boolean).join(" "), { ref: w, ...vars(style) }, ...kids), h("span", "tmtag", { ref: tag, ...vars({ o: home.o, y }) })];
+  return [h("div", "tmgh", { ref: ghost, ...vars({ ...home, y }) }), h("div", cls.filter(Boolean).join(" "), { ref: w, ...vars(style) }, ...items), h("span", "tmtag", { ref: tip, ...vars({ o: home.o, y }) })];
 }
 
 function draw(b: Timeline, r: TimeRow, ax: Axis, gesture: Gesture, wires: Wire[]): ReactNode[] {
-  const [hit, ghost, tag] = [ref(), ref(), ref()];
+  const [hit, ghost, tip] = [ref(), ref(), ref()];
   const home = { o: 0, d: 1 };
   wires.push((c) => {
-    const [ht, gh, tg, lane] = [hit.current, ghost.current, tag.current, hit.current?.parentElement];
+    const [ht, gh, tg, lane] = [hit.current, ghost.current, tip.current, hit.current?.parentElement];
     if (!ht || !gh || !tg || !lane) return;
     let from: string | null = null;
     ht.addEventListener("pointerdown", (p) => {
@@ -131,10 +133,25 @@ function draw(b: Timeline, r: TimeRow, ax: Axis, gesture: Gesture, wires: Wire[]
     if (isSpan(out)) show(out);
     if (ax.z > 1) ht.addEventListener("pointerdown", (p) => p.stopImmediatePropagation(), { capture: true });
   });
-  return [h("div", "tmbb", { ref: hit, "aria-label": `${r.title}, Add a bar`, role: "button", tabIndex: -1 }), h("div", "tmgh st as-surface", { ref: ghost, ...vars({ ...home, y: 0 }) }), h("span", "tmtag", { ref: tag, ...vars({ o: 0, y: 0 }) })];
+  return [h("div", "tmbb", { ref: hit, "aria-label": `${r.title}, Add a bar`, role: "button", tabIndex: -1 }), h("div", "tmgh st as-surface", { ref: ghost, ...vars({ ...home, y: 0 }) }), h("span", "tmtag", { ref: tip, ...vars({ o: 0, y: 0 }) })];
 }
 
-function track(b: Timeline, r: TimeRow, ax: Axis, off: Set<number>, wires: Wire[]): ReactNode {
+const asideText = (v: Shown, cx: Ctx): string => (typeof v === "object" && "get" in v ? (cx.v.values[v.get] ?? "") : value(v));
+const trackDetail = (r: TimeRow, aside: string | null): ReactNode[] =>
+  aside !== null && r.fold?.open === true && r.detail?.length ? [h("div", "tmdet", { key: `${r.id}:det` }, ...kids(r.detail))] : [];
+
+function asideCell(b: Timeline, r: TimeRow, col: string, cx: Ctx): ReactNode {
+  if (!r.aside) return h("div", "tma", null);
+  const detail = r.detail ?? [];
+  if (detail.length === 0) return h("div", "tma", null, badge("", r.aside, cx));
+  const open = r.fold?.open === true;
+  const text = asideText(r.aside.text, cx);
+  const name = text ? `${r.title}, ${col}, ${text}` : `${r.title}, ${col}`;
+  const flip = () => void cx.act({ action: "fold", block: b.id, values: { row: r.id, open: !open } });
+  return h("div", "tma", null, h("button", "tmaf", { type: "button", "data-action": "fold", "aria-expanded": String(open), "aria-label": name, onClick: flip }, tag("", r.aside, cx)));
+}
+
+function track(b: Timeline, r: TimeRow, ax: Axis, off: Set<number>, aside: string | null, cx: Ctx, wires: Wire[]): ReactNode[] {
   const L = lanes(r.bars);
   const marks: ReactNode[] = [];
   for (let d = ax.f; d <= ax.t; d++) {
@@ -150,7 +167,9 @@ function track(b: Timeline, r: TimeRow, ax: Axis, off: Set<number>, wires: Wire[
     return bar(b, x, y, Math.min(...next, ax.t + 1) - Math.min(e, ax.t) - 1, ax, wires);
   });
   const label = h("div", "tml", null, h("b", "", null, r.title), r.subtitle ? h("span", "", null, r.subtitle) : null);
-  return h("div", "tmr", null, label, h("div", "tmn", { ...vars({ rows: L.n }), role: "list", "aria-label": r.title }, ...marks, ...drawn, ...bars));
+  const lead = aside !== null ? h("div", "tmlead", null, label, asideCell(b, r, aside, cx)) : label;
+  const row = h("div", "tmr", { key: r.id }, lead, h("div", "tmn", { ...vars({ rows: L.n }), role: "list", "aria-label": r.title }, ...marks, ...drawn, ...bars));
+  return [row, ...trackDetail(r, aside)];
 }
 
 function rove(root: HTMLElement) {
@@ -176,6 +195,21 @@ function rove(root: HTMLElement) {
   };
 }
 
+function makeAxis(b: Timeline, px: number | null, grid: Ref): { ax: Axis | null; on: boolean; z: 1 | 2 | 3 } {
+  const [f, t] = [day(b.from), day(b.to)];
+  const on = b.move != null || b.stretch != null || b.draw != null;
+  const z: 1 | 2 | 3 = px === null || px >= 24 ? 1 : px >= 12 ? 2 : 3;
+  const ax: Axis | null = f === null || t === null || t < f || b.tracks.length === 0 ? null : { f, t, n: t - f + 1, z, live: on, lane: () => grid.current?.querySelector<HTMLElement>(".tmn")?.offsetWidth ?? 1 };
+  return { ax, on, z };
+}
+
+function gridWrap(b: Timeline, ax: Axis, px: number | null, k: string, wrap: Ref, grid: Ref, cx: Ctx, wires: Wire[]): ReactNode {
+  const aside = b.aside?.label ?? null;
+  const off = new Set((b.off ?? []).flatMap((d) => day(d) ?? []));
+  const body = h("div", "tmg", { ref: grid }, axis(ax, off, aside), ...b.tracks.flatMap((r) => track(b, r, ax, off, aside, cx, wires)));
+  return h("div", aside !== null ? "tmw tmas" : "tmw", { key: k, ref: wrap, style: { "--n": ax.n, ...(px === null ? null : { "--day": `${px}px` }) } }, body);
+}
+
 /// A timeline as the HTML renderer draws one; `move`, `stretch` and `draw` run on the same gesture driver, wired from refs.
 export function timeline({ b, hooks }: V<Timeline>) {
   const cx = useContext(Cx);
@@ -185,10 +219,7 @@ export function timeline({ b, hooks }: V<Timeline>) {
   const done = useRef(new WeakSet<Wire[]>());
   const [root, wrap, grid] = [useRef<HTMLDivElement>(null), useRef<HTMLDivElement>(null), useRef<HTMLDivElement>(null)];
   const [px, setPx] = useState<number | null>(null);
-  const [f, t] = [day(b.from), day(b.to)];
-  const on = b.move != null || b.stretch != null || b.draw != null;
-  const z = px === null || px >= 24 ? 1 : px >= 12 ? 2 : 3;
-  const ax: Axis | null = f === null || t === null || t < f || b.tracks.length === 0 ? null : { f, t, n: t - f + 1, z, live: on, lane: () => grid.current?.querySelector<HTMLElement>(".tmn")?.offsetWidth ?? 1 };
+  const { ax, on, z } = makeAxis(b, px, grid);
   const k = JSON.stringify([b, px]);
   const wires: Wire[] = [];
   useLayoutEffect(() => (root.current ? rove(root.current) : undefined), []);
@@ -201,14 +232,12 @@ export function timeline({ b, hooks }: V<Timeline>) {
     if (first) first.tabIndex = 0;
   }, [k]);
   const head = h("div", "tmh", null, h("span", "tmt", null, b.title ?? ""), on && z > 1 ? h("span", "tmq", null, "zoom in to drag") : null, ax ? zooms(ax, px, setPx, wrap, grid) : null);
-  if (!ax) return h("div", `tm z${z}`, { ...hooks, ref: root }, head, h("div", "tme", null, b.empty ?? "Nothing scheduled"));
-  const off = new Set((b.off ?? []).flatMap((d) => day(d) ?? []));
-  const body = h("div", "tmg", { ref: grid }, axis(ax, off), ...b.tracks.map((r) => track(b, r, ax, off, wires)));
-  return h("div", `tm z${z}`, { ...hooks, ref: root }, head, h("div", "tmw", { key: k, ref: wrap, style: { "--n": ax.n, ...(px === null ? null : { "--day": `${px}px` }) } }, body));
+  const inner = ax ? gridWrap(b, ax, px, k, wrap, grid, cx, wires) : h("div", "tme", null, b.empty ?? "Nothing scheduled");
+  return h("div", `tm z${z}`, { ...hooks, ref: root }, head, inner);
 }
 
 function zooms(ax: Axis, px: number | null, set: (p: number | null) => void, wrap: Ref, grid: Ref): ReactNode {
-  const fit = () => Math.min(48, Math.max(24, ((wrap.current?.clientWidth ?? 0) - (grid.current?.querySelector<HTMLElement>(".tml")?.offsetWidth ?? 200)) / ax.n));
+  const fit = () => Math.min(48, Math.max(24, ((wrap.current?.clientWidth ?? 0) - (grid.current?.querySelector<HTMLElement>(".tmlead,.tml")?.offsetWidth ?? 200)) / ax.n));
   const now = () => px ?? fit();
   const zoom = (name: string, label: string, to: () => number | null, end: boolean) => h("button", "", { type: "button", "aria-label": name, disabled: end || undefined, onClick: () => set(to()) }, label);
   return h(

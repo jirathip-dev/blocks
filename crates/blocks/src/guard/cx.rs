@@ -80,6 +80,10 @@ fn fields(o: &Fields, f: &mut dyn FnMut(&Fields, &str, &Value), cut: &[&str], to
                 Value::Object(r) => fields(r, f, &["blocks"], false, skip),
                 r => walk(r, f, skip),
             }),
+            Value::Array(tracks) if top && k == "tracks" => tracks.iter().for_each(|r| match r {
+                Value::Object(r) => fields(r, f, &["detail"], false, skip),
+                r => walk(r, f, skip),
+            }),
             x => walk(x, f, skip),
         }
     }

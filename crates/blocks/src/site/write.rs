@@ -431,6 +431,23 @@ fn chip(w: &mut W<'_>, cls: &str, c: &Value, block: Option<&Value>) {
     w.close(tag);
 }
 
+pub(crate) fn badge_span(w: &mut W<'_>, cls: &str, b: &Value) {
+    let tone = toned(Some(b)).1;
+    let mono = if b.get("mono") == Some(&Value::Bool(true)) {
+        "mono"
+    } else {
+        ""
+    };
+    let all = ["tag", cls, tone.as_str(), mono]
+        .into_iter()
+        .filter(|s| !s.is_empty())
+        .collect::<Vec<_>>()
+        .join(" ");
+    w.open("span", &all, &[]);
+    marked(w, b, &tone);
+    w.close("span");
+}
+
 pub(crate) fn badge_inline(w: &mut W<'_>, cls: &str, b: &Value, at: &[(&str, &str)]) {
     let tone = toned(Some(b)).1;
     let mono = if b.get("mono") == Some(&Value::Bool(true)) {

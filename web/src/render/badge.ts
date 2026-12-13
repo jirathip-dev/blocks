@@ -18,6 +18,12 @@ const marked = <E extends HTMLElement>(e: E, l: Label): E => {
   return e;
 };
 
+/// A plain badge span without popover button wrapping, for use inside an interactive button.
+export function tag(cls: string, l: Label): HTMLElement {
+  const all = ["tag", cls, l.tone ?? "", l.mono ? "mono" : ""].filter(Boolean).join(" ");
+  return marked(h("span", all), l);
+}
+
 /// A row's or card's badge: its glyph (explicit or its tone's), hidden from a screen reader, then its text; with a preview, a button that opens it anchored beside it.
 export function badge(cls: string, l: Label): HTMLElement | DocumentFragment {
   const all = ["tag", cls, l.tone ?? "", l.mono ? "mono" : ""].filter(Boolean).join(" ");

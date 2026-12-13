@@ -1,0 +1,57 @@
+{
+  "kind": "modal",
+  "id": "crew-docs",
+  "variant": "full",
+  "drawn": "native",
+  "role": "dialog",
+  "name": "Crew schedule",
+  "children": [
+    {
+      "kind": "timeline",
+      "id": "cdoc-timeline",
+      "variant": null,
+      "drawn": "native",
+      "role": "group",
+      "name": "Crew docs",
+      "children": [
+        {
+          "kind": "list",
+          "id": "cdoc-s2-docs",
+          "variant": null,
+          "drawn": "native",
+          "role": "group",
+          "name": "cdoc-s2-docs",
+          "children": [
+            {
+              "kind": "row",
+              "id": "cdoc-s2-med",
+              "variant": null,
+              "drawn": "native",
+              "role": "group",
+              "name": "Medical cert",
+              "children": []
+            },
+            {
+              "kind": "row",
+              "id": "cdoc-s2-id",
+              "variant": null,
+              "drawn": "native",
+              "role": "group",
+              "name": "Safety card",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "form",
+          "id": "cdoc-s2-create",
+          "variant": null,
+          "drawn": "native",
+          "role": "form",
+          "name": "cdoc-s2-create",
+          "children": []
+        }
+      ]
+    }
+  ]
+}

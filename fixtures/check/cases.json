@@ -5031,6 +5031,169 @@
   {
     "app": [],
     "faults": [],
+    "name": "fixtures/blocks/modal-crew-docs.json",
+    "screen": {
+      "blocks": [
+        {
+          "aside": {
+            "label": "Docs"
+          },
+          "from": "2026-12-01",
+          "id": "cdoc-timeline",
+          "off": [
+            "2026-12-05",
+            "2026-12-06",
+            "2026-12-12",
+            "2026-12-13"
+          ],
+          "title": "Crew docs",
+          "to": "2026-12-14",
+          "tracks": [
+            {
+              "aside": {
+                "glyph": "✓",
+                "text": "5/5",
+                "tone": "ok"
+              },
+              "bars": [
+                {
+                  "end": "2026-12-09",
+                  "id": "a11",
+                  "label": "Site A",
+                  "start": "2026-12-01",
+                  "tone": "ok"
+                }
+              ],
+              "detail": [
+                {
+                  "id": "cdoc-s1-docs",
+                  "rows": [
+                    {
+                      "badge": {
+                        "glyph": "✓",
+                        "text": "Valid",
+                        "tone": "ok"
+                      },
+                      "id": "cdoc-s1-id",
+                      "subtitle": "Verified 02 Dec",
+                      "title": "ID card",
+                      "type": "row"
+                    }
+                  ],
+                  "type": "list"
+                }
+              ],
+              "id": "s1",
+              "subtitle": "Lead fitter",
+              "title": "Somchai K."
+            },
+            {
+              "aside": {
+                "glyph": "✕",
+                "text": "3/5 +1",
+                "tone": "bad"
+              },
+              "bars": [
+                {
+                  "end": "2026-12-11",
+                  "id": "a21",
+                  "label": "Site A",
+                  "start": "2026-12-03",
+                  "tone": "warn"
+                }
+              ],
+              "detail": [
+                {
+                  "id": "cdoc-s2-docs",
+                  "rows": [
+                    {
+                      "badge": {
+                        "glyph": "✕",
+                        "text": "Expired",
+                        "tone": "bad"
+                      },
+                      "button": {
+                        "action": "upload-cdoc-med",
+                        "label": "Upload"
+                      },
+                      "id": "cdoc-s2-med",
+                      "subtitle": "Expired 12 Nov",
+                      "title": "Medical cert",
+                      "type": "row"
+                    },
+                    {
+                      "badge": {
+                        "glyph": "!",
+                        "text": "Missing",
+                        "tone": "warn"
+                      },
+                      "button": {
+                        "action": "upload-cdoc-id",
+                        "label": "Upload"
+                      },
+                      "id": "cdoc-s2-id",
+                      "subtitle": "Missing copy",
+                      "title": "Safety card",
+                      "type": "row"
+                    }
+                  ],
+                  "type": "list"
+                },
+                {
+                  "fields": [
+                    {
+                      "label": "Record number",
+                      "name": "cdoc_record",
+                      "type": "text"
+                    }
+                  ],
+                  "id": "cdoc-s2-create",
+                  "submit": {
+                    "action": "create-cdoc-record",
+                    "label": "Create record"
+                  },
+                  "type": "form"
+                }
+              ],
+              "fold": {
+                "open": true
+              },
+              "id": "s2",
+              "subtitle": "Safety officer",
+              "title": "Nida P."
+            },
+            {
+              "aside": {
+                "glyph": "!",
+                "text": "4/5",
+                "tone": "warn"
+              },
+              "bars": [
+                {
+                  "end": "2026-12-14",
+                  "id": "a31",
+                  "label": "Site B",
+                  "start": "2026-12-05"
+                }
+              ],
+              "id": "s3",
+              "subtitle": "Rigger",
+              "title": "Anan S."
+            }
+          ],
+          "type": "timeline"
+        }
+      ],
+      "cancel": "close",
+      "id": "crew-docs",
+      "title": "Crew schedule",
+      "type": "modal",
+      "variant": "full"
+    }
+  },
+  {
+    "app": [],
+    "faults": [],
     "name": "fixtures/blocks/modal-delete-items.json",
     "screen": {
       "blocks": [
@@ -12219,6 +12382,160 @@
   {
     "app": [],
     "faults": [],
+    "name": "fixtures/blocks/timeline-aside.json",
+    "screen": {
+      "aside": {
+        "label": "Docs"
+      },
+      "from": "2026-12-01",
+      "id": "aside",
+      "off": [
+        "2026-12-05",
+        "2026-12-06",
+        "2026-12-12",
+        "2026-12-13"
+      ],
+      "title": "Crew docs",
+      "to": "2026-12-14",
+      "tracks": [
+        {
+          "aside": {
+            "glyph": "✓",
+            "text": "5/5",
+            "tone": "ok"
+          },
+          "bars": [
+            {
+              "end": "2026-12-09",
+              "id": "a11",
+              "label": "Site A",
+              "start": "2026-12-01",
+              "tone": "ok"
+            }
+          ],
+          "detail": [
+            {
+              "id": "aside-s1-docs",
+              "rows": [
+                {
+                  "badge": {
+                    "glyph": "✓",
+                    "text": "Valid",
+                    "tone": "ok"
+                  },
+                  "id": "aside-s1-id",
+                  "subtitle": "Verified 02 Dec",
+                  "title": "ID card",
+                  "type": "row"
+                }
+              ],
+              "type": "list"
+            }
+          ],
+          "id": "s1",
+          "subtitle": "Lead fitter",
+          "title": "Somchai K."
+        },
+        {
+          "aside": {
+            "glyph": "✕",
+            "text": "3/5 +1",
+            "tone": "bad"
+          },
+          "bars": [
+            {
+              "end": "2026-12-11",
+              "id": "a21",
+              "label": "Site A",
+              "start": "2026-12-03",
+              "tone": "warn"
+            }
+          ],
+          "detail": [
+            {
+              "id": "aside-s2-docs",
+              "rows": [
+                {
+                  "badge": {
+                    "glyph": "✕",
+                    "text": "Expired",
+                    "tone": "bad"
+                  },
+                  "button": {
+                    "action": "upload-aside-med",
+                    "label": "Upload"
+                  },
+                  "id": "aside-s2-med",
+                  "subtitle": "Expired 12 Nov",
+                  "title": "Medical cert",
+                  "type": "row"
+                },
+                {
+                  "badge": {
+                    "glyph": "!",
+                    "text": "Missing",
+                    "tone": "warn"
+                  },
+                  "button": {
+                    "action": "upload-aside-id",
+                    "label": "Upload"
+                  },
+                  "id": "aside-s2-id",
+                  "subtitle": "Missing copy",
+                  "title": "Safety card",
+                  "type": "row"
+                }
+              ],
+              "type": "list"
+            },
+            {
+              "fields": [
+                {
+                  "label": "Record number",
+                  "name": "aside_record",
+                  "type": "text"
+                }
+              ],
+              "id": "aside-s2-create",
+              "submit": {
+                "action": "create-aside-record",
+                "label": "Create record"
+              },
+              "type": "form"
+            }
+          ],
+          "fold": {
+            "open": true
+          },
+          "id": "s2",
+          "subtitle": "Safety officer",
+          "title": "Nida P."
+        },
+        {
+          "aside": {
+            "glyph": "!",
+            "text": "4/5",
+            "tone": "warn"
+          },
+          "bars": [
+            {
+              "end": "2026-12-14",
+              "id": "a31",
+              "label": "Site B",
+              "start": "2026-12-05"
+            }
+          ],
+          "id": "s3",
+          "subtitle": "Rigger",
+          "title": "Anan S."
+        }
+      ],
+      "type": "timeline"
+    }
+  },
+  {
+    "app": [],
+    "faults": [],
     "name": "fixtures/blocks/timeline-series.json",
     "screen": {
       "from": "2026-12-01",
@@ -12893,8 +13210,8 @@
       },
       {
         "at": [
-          "/blocks/46",
-          "/blocks/54"
+          "/blocks/47",
+          "/blocks/55"
         ],
         "fault": "twice",
         "id": "chips"
@@ -12902,15 +13219,15 @@
       {
         "at": [
           "/blocks/11",
-          "/blocks/59"
+          "/blocks/60"
         ],
         "fault": "twice",
         "id": "crew"
       },
       {
         "at": [
-          "/blocks/47",
-          "/blocks/62"
+          "/blocks/48",
+          "/blocks/63"
         ],
         "fault": "twice",
         "id": "changed"
@@ -12918,7 +13235,7 @@
       {
         "at": [
           "/blocks/7/blocks/1",
-          "/blocks/71"
+          "/blocks/72"
         ],
         "fault": "twice",
         "id": "hint"
@@ -12926,7 +13243,7 @@
       {
         "at": [
           "/blocks/7/blocks/2",
-          "/blocks/88"
+          "/blocks/89"
         ],
         "fault": "twice",
         "id": "say"
@@ -12935,7 +13252,7 @@
         "action": "say",
         "at": [
           "/blocks/7/blocks/2",
-          "/blocks/88"
+          "/blocks/89"
         ],
         "block": "say",
         "fault": "act-twice"
@@ -12943,7 +13260,7 @@
       {
         "at": [
           "/blocks/8",
-          "/blocks/100"
+          "/blocks/101"
         ],
         "fault": "twice",
         "id": "bar"
@@ -12951,7 +13268,7 @@
       {
         "at": [
           "/blocks/2",
-          "/blocks/102"
+          "/blocks/103"
         ],
         "fault": "twice",
         "id": "side"
@@ -12959,7 +13276,7 @@
       {
         "at": [
           "/blocks/2/blocks/0",
-          "/blocks/109"
+          "/blocks/110"
         ],
         "fault": "twice",
         "id": "lines"
@@ -12967,7 +13284,7 @@
       {
         "at": [
           "/blocks/10",
-          "/blocks/125"
+          "/blocks/127"
         ],
         "fault": "twice",
         "id": "chat"
@@ -12975,7 +13292,7 @@
       {
         "at": [
           "/blocks/16",
-          "/blocks/148"
+          "/blocks/150"
         ],
         "fault": "twice",
         "id": "bare"
@@ -15874,6 +16191,179 @@
           "title": "Loan",
           "type": "modal",
           "variant": "tool"
+        },
+        {
+          "blocks": [
+            {
+              "aside": {
+                "label": "Docs"
+              },
+              "fallback": {
+                "title": "Crew docs"
+              },
+              "from": "2026-12-01",
+              "id": "cdoc-timeline",
+              "off": [
+                "2026-12-05",
+                "2026-12-06",
+                "2026-12-12",
+                "2026-12-13"
+              ],
+              "title": "Crew docs",
+              "to": "2026-12-14",
+              "tracks": [
+                {
+                  "aside": {
+                    "glyph": "✓",
+                    "text": "5/5",
+                    "tone": "ok"
+                  },
+                  "bars": [
+                    {
+                      "end": "2026-12-09",
+                      "id": "a11",
+                      "label": "Site A",
+                      "start": "2026-12-01",
+                      "tone": "ok"
+                    }
+                  ],
+                  "detail": [
+                    {
+                      "fallback": {
+                        "title": "list"
+                      },
+                      "id": "cdoc-s1-docs",
+                      "rows": [
+                        {
+                          "badge": {
+                            "glyph": "✓",
+                            "text": "Valid",
+                            "tone": "ok"
+                          },
+                          "id": "cdoc-s1-id",
+                          "subtitle": "Verified 02 Dec",
+                          "title": "ID card",
+                          "type": "row"
+                        }
+                      ],
+                      "type": "list"
+                    }
+                  ],
+                  "id": "s1",
+                  "subtitle": "Lead fitter",
+                  "title": "Somchai K."
+                },
+                {
+                  "aside": {
+                    "glyph": "✕",
+                    "text": "3/5 +1",
+                    "tone": "bad"
+                  },
+                  "bars": [
+                    {
+                      "end": "2026-12-11",
+                      "id": "a21",
+                      "label": "Site A",
+                      "start": "2026-12-03",
+                      "tone": "warn"
+                    }
+                  ],
+                  "detail": [
+                    {
+                      "fallback": {
+                        "title": "list"
+                      },
+                      "id": "cdoc-s2-docs",
+                      "rows": [
+                        {
+                          "badge": {
+                            "glyph": "✕",
+                            "text": "Expired",
+                            "tone": "bad"
+                          },
+                          "button": {
+                            "action": "upload-cdoc-med",
+                            "label": "Upload"
+                          },
+                          "id": "cdoc-s2-med",
+                          "subtitle": "Expired 12 Nov",
+                          "title": "Medical cert",
+                          "type": "row"
+                        },
+                        {
+                          "badge": {
+                            "glyph": "!",
+                            "text": "Missing",
+                            "tone": "warn"
+                          },
+                          "button": {
+                            "action": "upload-cdoc-id",
+                            "label": "Upload"
+                          },
+                          "id": "cdoc-s2-id",
+                          "subtitle": "Missing copy",
+                          "title": "Safety card",
+                          "type": "row"
+                        }
+                      ],
+                      "type": "list"
+                    },
+                    {
+                      "fallback": {
+                        "title": "form"
+                      },
+                      "fields": [
+                        {
+                          "label": "Record number",
+                          "name": "cdoc_record",
+                          "type": "text"
+                        }
+                      ],
+                      "id": "cdoc-s2-create",
+                      "submit": {
+                        "action": "create-cdoc-record",
+                        "label": "Create record"
+                      },
+                      "type": "form"
+                    }
+                  ],
+                  "fold": {
+                    "open": true
+                  },
+                  "id": "s2",
+                  "subtitle": "Safety officer",
+                  "title": "Nida P."
+                },
+                {
+                  "aside": {
+                    "glyph": "!",
+                    "text": "4/5",
+                    "tone": "warn"
+                  },
+                  "bars": [
+                    {
+                      "end": "2026-12-14",
+                      "id": "a31",
+                      "label": "Site B",
+                      "start": "2026-12-05"
+                    }
+                  ],
+                  "id": "s3",
+                  "subtitle": "Rigger",
+                  "title": "Anan S."
+                }
+              ],
+              "type": "timeline"
+            }
+          ],
+          "cancel": "close",
+          "fallback": {
+            "title": "Crew schedule"
+          },
+          "id": "crew-docs",
+          "title": "Crew schedule",
+          "type": "modal",
+          "variant": "full"
         },
         {
           "blocks": [
@@ -21025,6 +21515,167 @@
               "id": "g6",
               "subtitle": "All trades",
               "title": "Handover"
+            }
+          ],
+          "type": "timeline"
+        },
+        {
+          "aside": {
+            "label": "Docs"
+          },
+          "fallback": {
+            "title": "Crew docs"
+          },
+          "from": "2026-12-01",
+          "id": "aside",
+          "off": [
+            "2026-12-05",
+            "2026-12-06",
+            "2026-12-12",
+            "2026-12-13"
+          ],
+          "title": "Crew docs",
+          "to": "2026-12-14",
+          "tracks": [
+            {
+              "aside": {
+                "glyph": "✓",
+                "text": "5/5",
+                "tone": "ok"
+              },
+              "bars": [
+                {
+                  "end": "2026-12-09",
+                  "id": "a11",
+                  "label": "Site A",
+                  "start": "2026-12-01",
+                  "tone": "ok"
+                }
+              ],
+              "detail": [
+                {
+                  "fallback": {
+                    "title": "list"
+                  },
+                  "id": "aside-s1-docs",
+                  "rows": [
+                    {
+                      "badge": {
+                        "glyph": "✓",
+                        "text": "Valid",
+                        "tone": "ok"
+                      },
+                      "id": "aside-s1-id",
+                      "subtitle": "Verified 02 Dec",
+                      "title": "ID card",
+                      "type": "row"
+                    }
+                  ],
+                  "type": "list"
+                }
+              ],
+              "id": "s1",
+              "subtitle": "Lead fitter",
+              "title": "Somchai K."
+            },
+            {
+              "aside": {
+                "glyph": "✕",
+                "text": "3/5 +1",
+                "tone": "bad"
+              },
+              "bars": [
+                {
+                  "end": "2026-12-11",
+                  "id": "a21",
+                  "label": "Site A",
+                  "start": "2026-12-03",
+                  "tone": "warn"
+                }
+              ],
+              "detail": [
+                {
+                  "fallback": {
+                    "title": "list"
+                  },
+                  "id": "aside-s2-docs",
+                  "rows": [
+                    {
+                      "badge": {
+                        "glyph": "✕",
+                        "text": "Expired",
+                        "tone": "bad"
+                      },
+                      "button": {
+                        "action": "upload-aside-med",
+                        "label": "Upload"
+                      },
+                      "id": "aside-s2-med",
+                      "subtitle": "Expired 12 Nov",
+                      "title": "Medical cert",
+                      "type": "row"
+                    },
+                    {
+                      "badge": {
+                        "glyph": "!",
+                        "text": "Missing",
+                        "tone": "warn"
+                      },
+                      "button": {
+                        "action": "upload-aside-id",
+                        "label": "Upload"
+                      },
+                      "id": "aside-s2-id",
+                      "subtitle": "Missing copy",
+                      "title": "Safety card",
+                      "type": "row"
+                    }
+                  ],
+                  "type": "list"
+                },
+                {
+                  "fallback": {
+                    "title": "form"
+                  },
+                  "fields": [
+                    {
+                      "label": "Record number",
+                      "name": "aside_record",
+                      "type": "text"
+                    }
+                  ],
+                  "id": "aside-s2-create",
+                  "submit": {
+                    "action": "create-aside-record",
+                    "label": "Create record"
+                  },
+                  "type": "form"
+                }
+              ],
+              "fold": {
+                "open": true
+              },
+              "id": "s2",
+              "subtitle": "Safety officer",
+              "title": "Nida P."
+            },
+            {
+              "aside": {
+                "glyph": "!",
+                "text": "4/5",
+                "tone": "warn"
+              },
+              "bars": [
+                {
+                  "end": "2026-12-14",
+                  "id": "a31",
+                  "label": "Site B",
+                  "start": "2026-12-05"
+                }
+              ],
+              "id": "s3",
+              "subtitle": "Rigger",
+              "title": "Anan S."
             }
           ],
           "type": "timeline"

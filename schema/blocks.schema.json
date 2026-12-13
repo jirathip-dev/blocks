@@ -12913,6 +12913,18 @@
       },
       "type": "object"
     },
+    "TimeAside": {
+      "description": "The labelled aside column drawn after the track titles; each row's `aside` badge sits in it.",
+      "properties": {
+        "label": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "label"
+      ],
+      "type": "object"
+    },
     "TimeBar": {
       "description": "A bar from `start` to `end`, both ISO days and both drawn; `series` colours it categorically and `fixed` takes no gesture.",
       "properties": {
@@ -12985,13 +12997,42 @@
       "type": "object"
     },
     "TimeRow": {
-      "description": "One row of a timeline: its title and the bars on it.",
+      "description": "One row of a timeline: its title, optional `aside` badge, optional folded `detail` blocks kept open with `fold`, and the bars on it.",
       "properties": {
+        "aside": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Label"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "bars": {
           "items": {
             "$ref": "#/$defs/TimeBar"
           },
           "type": "array"
+        },
+        "detail": {
+          "items": {
+            "$ref": "#/$defs/Block"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "fold": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SectionFold"
+            },
+            {
+              "type": "null"
+            }
+          ]
         },
         "id": {
           "type": "string"
@@ -13025,8 +13066,18 @@
     },
     "Timeline": {
       "additionalProperties": true,
-      "description": "Rows of bars on a day axis from `from` to `to` (ISO days); `move`, `stretch` and `draw` each send a `DaySpan`.",
+      "description": "Rows of bars on a day axis from `from` to `to` (ISO days); `move`, `stretch` and `draw` each send a `DaySpan`. With `aside`, a labelled badge column sits after the track titles and tapping a row's badge opens its `detail` blocks in place.",
       "properties": {
+        "aside": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TimeAside"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "draw": {
           "anyOf": [
             {

@@ -5061,6 +5061,14 @@ public struct Time: Codable, Equatable, Sendable {
     }
 }
 
+public struct TimeAside: Codable, Equatable, Sendable {
+    public var label: String
+
+    public init(label: String) {
+        self.label = label
+    }
+}
+
 public struct TimeBar: Codable, Equatable, Sendable {
     public var end: String
     public var fixed: Bool?
@@ -5086,14 +5094,20 @@ public struct TimeBar: Codable, Equatable, Sendable {
 }
 
 public struct TimeRow: Codable, Equatable, Sendable {
+    public var aside: Label?
     public var bars: [TimeBar]
+    public var detail: [Block]?
+    public var fold: SectionFold?
     public var id: String
     public var subtitle: String?
     public var tap: Tap?
     public var title: String
 
-    public init(bars: [TimeBar], id: String, subtitle: String? = nil, tap: Tap? = nil, title: String) {
+    public init(aside: Label? = nil, bars: [TimeBar], detail: [Block]? = nil, fold: SectionFold? = nil, id: String, subtitle: String? = nil, tap: Tap? = nil, title: String) {
+        self.aside = aside
         self.bars = bars
+        self.detail = detail
+        self.fold = fold
         self.id = id
         self.subtitle = subtitle
         self.tap = tap
@@ -5102,6 +5116,7 @@ public struct TimeRow: Codable, Equatable, Sendable {
 }
 
 public struct Timeline: Codable, Equatable, Sendable {
+    public var aside: TimeAside?
     public var draw: Gesture?
     public var empty: String?
     public var from: String
@@ -5114,7 +5129,8 @@ public struct Timeline: Codable, Equatable, Sendable {
     public var to: String
     public var tracks: [TimeRow]
 
-    public init(draw: Gesture? = nil, empty: String? = nil, from: String, id: String? = nil, move: Gesture? = nil, off: [String]? = nil, show: Expr? = nil, stretch: Gesture? = nil, title: String? = nil, to: String, tracks: [TimeRow]) {
+    public init(aside: TimeAside? = nil, draw: Gesture? = nil, empty: String? = nil, from: String, id: String? = nil, move: Gesture? = nil, off: [String]? = nil, show: Expr? = nil, stretch: Gesture? = nil, title: String? = nil, to: String, tracks: [TimeRow]) {
+        self.aside = aside
         self.draw = draw
         self.empty = empty
         self.from = from

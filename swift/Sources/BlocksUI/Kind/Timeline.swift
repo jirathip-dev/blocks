@@ -50,21 +50,51 @@ private struct Grabbed: ViewModifier {
 
 private func height(_ subs: Int) -> CGFloat { max(44, 12 + CGFloat(subs) * 32) }
 
+private struct Band: Identifiable {
+    let id: String
+    let rows: [(TimeRow, (of: [String: Int], n: Int))]
+    let detail: [Block]
+}
+
 internal struct TimelineBlock: View {
     @Environment(\.look) private var look
+    @Environment(\.act) private var act
+    @Environment(\.behaved) private var behaved
+    @Environment(\.fixedNow) private var fixedNow
     @State private var width: CGFloat = 390
     @State private var zoom: CGFloat?
     @State private var held: [String: DaySpan] = [:]
+    @State private var scroll = ScrollPosition(x: 0)
     internal let block: Timeline
 
-    private var lab: CGFloat { width < 600 ? 128 : 200 }
+    private var hasAside: Bool { block.aside != nil }
+    private func lab(_ wide: Bool) -> CGFloat { wide ? 200 : 128 }
+    private func asideWidth(_ wide: Bool) -> CGFloat { hasAside && wide ? Scale.strip + Token.s4 : 0 }
+    private func leadWidth(_ wide: Bool) -> CGFloat { lab(wide) + (hasAside && wide ? asideWidth(wide) + 1 : 0) }
 
     internal var body: some View {
-        VStack(alignment: .leading, spacing: 0) {
+        Group {
+            if hasAside {
+                ViewThatFits(in: .horizontal) {
+                    card(wide: true).frame(minWidth: Scale.wide, idealWidth: Scale.wide, maxWidth: .infinity)
+                    card(wide: false)
+                }
+            } else {
+                card(wide: width >= Scale.wide)
+            }
+        }
+        .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { width = $0 }
+        .accessibilityElement(children: .contain)
+        .accessibilityLabel(block.title ?? "Timeline")
+    }
+
+    private func card(wide: Bool) -> some View {
+        let span = wide ? max(width, Scale.wide) : width
+        return VStack(alignment: .leading, spacing: 0) {
             header
             Rectangle().fill(look.palette.line).frame(height: 1)
             if let f = dayNumber(block.from), let t = dayNumber(block.to), t >= f, !block.tracks.isEmpty {
-                grid(Axis(f: f, t: t, day: zoom ?? min(48, max(24, (width - lab) / CGFloat(t - f + 1)))))
+                grid(Axis(f: f, t: t, day: zoom ?? min(48, max(24, (span - leadWidth(wide)) / CGFloat(t - f + 1)))), wide: wide)
             } else {
                 Text(block.empty ?? "Nothing scheduled").ui(15, .regular, look).foregroundStyle(look.palette.mute)
                     .padding(16).frame(maxWidth: .infinity, alignment: .leading)
@@ -72,9 +102,6 @@ internal struct TimelineBlock: View {
         }
         .background(look.palette.card)
         .overlay(Rectangle().strokeBorder(look.palette.edge, lineWidth: 1))
-        .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { width = $0 }
-        .accessibilityElement(children: .contain)
-        .accessibilityLabel(block.title ?? "Timeline")
     }
 
     private var header: some View {
@@ -93,23 +120,131 @@ internal struct TimelineBlock: View {
             .accessibilityLabel(name)
     }
 
-    private func grid(_ ax: Axis) -> some View {
+    private func bands() -> [Band] {
+        var out: [Band] = []
+        var cur: [(TimeRow, (of: [String: Int], n: Int))] = []
+        for r in block.tracks {
+            cur.append((r, lanes(r.bars)))
+            let detail = hasAside && r.fold?.open == true ? (r.detail ?? []) : []
+            if !detail.isEmpty {
+                out.append(Band(id: cur[0].0.id, rows: cur, detail: detail))
+                cur = []
+            }
+        }
+        if !cur.isEmpty { out.append(Band(id: cur[0].0.id, rows: cur, detail: [])) }
+        return out
+    }
+
+    private func rowHeight(_ r: TimeRow, _ subs: Int, wide: Bool) -> CGFloat {
+        let base = height(subs)
+        return hasAside && !wide && r.aside != nil ? max(base, Scale.strip + Token.s2) : base
+    }
+
+    private func headHeight(_ ax: Axis) -> CGFloat { ax.level == 3 ? 24 : 56 }
+
+    private func bandHeight(_ band: Band, index: Int, ax: Axis, wide: Bool) -> CGFloat {
+        (index == 0 ? headHeight(ax) : 0) + band.rows.reduce(0) { $0 + rowHeight($1.0, $1.1.n, wide: wide) }
+    }
+
+    private func grid(_ ax: Axis, wide: Bool) -> some View {
         let off = Set((block.off ?? []).compactMap(dayNumber))
-        let rows = block.tracks.map { ($0, lanes($0.bars)) }
-        return HStack(alignment: .top, spacing: 0) {
-            VStack(alignment: .leading, spacing: 0) {
-                Color.clear.frame(height: ax.level == 3 ? 24 : 56)
-                ForEach(rows, id: \.0.id) { r, l in title(r).frame(height: height(l.n)) }
-            }
-            .frame(width: lab)
-            Rectangle().fill(look.palette.line).frame(width: 1)
-            ScrollView(.horizontal) {
-                VStack(alignment: .leading, spacing: 0) {
-                    axis(ax, off)
-                    ForEach(rows, id: \.0.id) { r, l in lane(r, l, ax, off) }
+        let groups = bands()
+        return VStack(alignment: .leading, spacing: 0) {
+            ForEach(Array(groups.enumerated()), id: \.element.id) { index, band in
+                let h = bandHeight(band, index: index, ax: ax, wide: wide)
+                HStack(alignment: .top, spacing: 0) {
+                    VStack(alignment: .leading, spacing: 0) {
+                        if index == 0 { leadHead(ax, wide: wide) }
+                        ForEach(band.rows, id: \.0.id) { r, l in rowLead(r, height: rowHeight(r, l.n, wide: wide), wide: wide) }
+                    }
+                    .frame(width: leadWidth(wide))
+                    Rectangle().fill(look.palette.line).frame(width: 1, height: h)
+                    ScrollView(.horizontal) {
+                        VStack(alignment: .leading, spacing: 0) {
+                            if index == 0 { axis(ax, off) }
+                            ForEach(band.rows, id: \.0.id) { r, l in lane(r, l, ax, off, h: rowHeight(r, l.n, wide: wide)) }
+                        }
+                        .frame(width: CGFloat(ax.n) * ax.day)
+                    }
+                    .frame(height: h)
+                    .scrollPosition($scroll)
                 }
-                .frame(width: CGFloat(ax.n) * ax.day)
+                .frame(height: h)
+                if !band.detail.isEmpty {
+                    VStack(alignment: .leading, spacing: Token.s2) {
+                        BlockStack(blocks: band.detail)
+                    }
+                    .padding(Token.s2)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .background(look.palette.background)
+                    .overlay(alignment: .bottom) { Rectangle().fill(look.palette.line).frame(height: 1) }
+                }
             }
+        }
+    }
+
+    private func leadHead(_ ax: Axis, wide: Bool) -> some View {
+        let h = headHeight(ax)
+        return HStack(alignment: .bottom, spacing: 0) {
+            Color.clear.frame(width: lab(wide), height: h)
+            if hasAside && wide, let col = block.aside?.label {
+                Rectangle().fill(look.palette.line).frame(width: 1, height: h)
+                Text(col).ui(Scale.meta, .semibold, look).foregroundStyle(look.palette.mute).lineLimit(1)
+                    .padding(.vertical, Scale.pad).padding(.horizontal, Token.s2)
+                    .frame(width: asideWidth(wide), height: h, alignment: .bottom)
+            }
+        }
+    }
+
+    @ViewBuilder
+    private func rowLead(_ r: TimeRow, height h: CGFloat, wide: Bool) -> some View {
+        if hasAside && wide {
+            HStack(spacing: 0) {
+                title(r).frame(width: lab(wide), height: h)
+                Rectangle().fill(look.palette.line).frame(width: 1, height: h)
+                asideCell(r, wide: true).frame(width: asideWidth(wide), height: h)
+            }
+            .overlay(alignment: .bottom) { Rectangle().fill(look.palette.line).frame(height: 1) }
+        } else if hasAside {
+            VStack(alignment: .leading, spacing: 0) {
+                title(r)
+                if r.aside != nil {
+                    asideCell(r, wide: false).padding(.horizontal, Token.s2)
+                }
+            }
+            .frame(width: lab(wide), height: h, alignment: .leading)
+            .overlay(alignment: .bottom) { Rectangle().fill(look.palette.line).frame(height: 1) }
+        } else {
+            title(r).frame(height: h)
+        }
+    }
+
+    @ViewBuilder
+    private func asideCell(_ r: TimeRow, wide: Bool) -> some View {
+        if let badge = r.aside {
+            let detail = r.detail ?? []
+            if detail.isEmpty {
+                Pill(badge: badge)
+                    .frame(maxWidth: .infinity, alignment: wide ? .center : .leading)
+            } else {
+                let open = r.fold?.open == true
+                let col = block.aside?.label ?? ""
+                let text = badge.text.text(at: fixedNow.orNow, behaved.view.values)
+                let name = text.isEmpty ? "\(r.title), \(col)" : "\(r.title), \(col), \(text)"
+                Button {
+                    act(BlockAction(action: "fold", block: block.id, values: ["row": .string(r.id), "open": .bool(!open)]))
+                } label: {
+                    Pill(badge: Blocks.Label(glyph: badge.glyph, mono: badge.mono, text: badge.text, tone: badge.tone))
+                        .frame(minWidth: 44, minHeight: 44, alignment: wide ? .center : .leading)
+                        .contentShape(.rect)
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(name)
+                .accessibilityValue(open ? "expanded" : "collapsed")
+                .modifier(Identified(id: "fold", action: true))
+            }
+        } else {
+            Color.clear
         }
     }
 
@@ -159,7 +294,7 @@ internal struct TimelineBlock: View {
         .accessibilityHidden(true)
     }
 
-    private func lane(_ r: TimeRow, _ l: (of: [String: Int], n: Int), _ ax: Axis, _ off: Set<Int>) -> some View {
+    private func lane(_ r: TimeRow, _ l: (of: [String: Int], n: Int), _ ax: Axis, _ off: Set<Int>, h: CGFloat) -> some View {
         ZStack(alignment: .topLeading) {
             ForEach(Array(off.filter { $0 >= ax.f && $0 <= ax.t }).sorted(), id: \.self) { d in
                 Rectangle().fill(look.palette.background).frame(width: ax.day)
@@ -168,7 +303,7 @@ internal struct TimelineBlock: View {
             drawing(r, ax)
             ForEach(r.bars.filter { visible($0, ax) }, id: \.id) { x in bar(x, CGFloat(l.of[x.id] ?? 0), ax) }
         }
-        .frame(width: CGFloat(ax.n) * ax.day, height: height(l.n), alignment: .topLeading)
+        .frame(width: CGFloat(ax.n) * ax.day, height: h, alignment: .topLeading)
         .clipped()
         .overlay(alignment: .bottom) { Rectangle().fill(look.palette.line).frame(height: 1) }
         .accessibilityElement(children: .contain)
