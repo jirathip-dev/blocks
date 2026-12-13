@@ -1,6 +1,7 @@
 import type { PickerField } from "../../gen/types.ts";
 
 const SEGMENTS = 4;
+const AUTO_SEARCH = 8;
 
 const once = (all: unknown[]): string[] => [...new Set(all.filter((o) => o != null && o !== "").map(String))];
 
@@ -14,8 +15,9 @@ export const segments = (x: PickerField): string[] | null => {
   return all.length <= SEGMENTS ? all : null;
 };
 
-/// Whether a picker draws its search box: `search`, `multi`, `create` or `query`.
-export const searched = (x: PickerField): boolean => !!(x.search || x.multi || x.create || x.query);
+/// Whether a picker draws its search box: `search`, `multi`, `create`, `query`, or at least 8 options unless `search` is false.
+export const searched = (x: PickerField): boolean =>
+  !!(x.multi || x.create || x.query || x.search === true || (x.search == null && segments(x) == null && (x.options?.length ?? 0) >= AUTO_SEARCH));
 
 /// What a picker's search box lists for `q`, as the crate's `PickerField::shortlist`: the options holding every typed word, the `picked` ones left out of a multi picker, then with `create` the trimmed text when no option is it.
 export function shortlist(x: PickerField, q: string, picked: string[]): { hits: string[]; add: string | null } {

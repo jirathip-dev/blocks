@@ -25,7 +25,7 @@ words!(
 );
 
 kind! {
-    /// A file's diff; `trimmed` draws it as one row, and with `folded` its header folds it.
+    /// A file's diff; `trimmed` draws it as one row, and its header folds it (`folded: true` starts shut).
     pub struct Diff {
         id: Option<String>,
         file: String,

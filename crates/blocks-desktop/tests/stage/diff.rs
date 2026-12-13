@@ -5,16 +5,37 @@ use egui::accesskit::TreeUpdate;
 
 #[test]
 fn a_diff_draws_its_file_summary_hunk_heads_and_each_line_with_its_mark() {
+    let ctx = egui::Context::default();
+    ctx.enable_accesskit();
     let mut v = json("blocks/diff.json");
     v["summary"] = "+1 −1".into();
     v["hunks"][0]["lines"] = serde_json::json!(["-a", "+b", " c", ""]);
     let mut stage = Stage::default();
     stage.set(Some(&serde_json::from_value(v).unwrap()));
-    let said = labels(&pass(&mut stage));
+    let (update, _) = frame(&ctx, &mut stage, vec![]);
+    let said = labels(&update);
     assert_eq!(stage.drawn().unwrap().tree.drawn, Way::Native);
+    let head = update
+        .nodes
+        .iter()
+        .find(|(_, n)| n.role() == egui::accesskit::Role::Button && n.label() == Some("▾ src/lib.rs"))
+        .and_then(|(_, n)| n.bounds())
+        .expect("collapsible expanded diff header");
     let said: std::collections::BTreeSet<&str> = said.iter().map(String::as_str).collect();
-    let want = ["src/lib.rs", "+1 −1", "@@ -1 +1 @@", "-", "a", "+", "b", " ", "c", ""];
+    let want = ["+1 −1", "@@ -1 +1 @@", "-", "a", "+", "b", " ", "c", ""];
     assert_eq!(said, want.into_iter().collect(), "{said:?}");
+    click(&ctx, &mut stage, head);
+    let (shut, _) = frame(&ctx, &mut stage, vec![]);
+    let closed = shut
+        .nodes
+        .iter()
+        .find(|(_, n)| n.role() == egui::accesskit::Role::Button && n.label() == Some("▸ src/lib.rs"))
+        .and_then(|(_, n)| n.bounds())
+        .expect("collapsed diff header");
+    assert!(!labels(&shut).iter().any(|l| l == "@@ -1 +1 @@"));
+    click(&ctx, &mut stage, closed);
+    let (reopened, _) = frame(&ctx, &mut stage, vec![]);
+    assert!(labels(&reopened).iter().any(|l| l == "@@ -1 +1 @@"));
 }
 
 #[test]

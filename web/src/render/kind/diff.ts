@@ -37,7 +37,6 @@ export function diff(b: Diff, c: Ctx): HTMLElement {
   root.setAttribute("aria-label", b.file);
   const box = () => h("div", "dfb", ...b.hunks.flatMap((k, i) => hunk(k, `${key}:${i}`, c)));
   if (!v.hunks) root.append(h("div", "dfh", ...parts));
-  else if (b.folded == null) root.append(h("div", "dfh", ...parts), box());
-  else root.append(fold(h("details", "dfd", h("summary", "dfh", ...parts), box()), key, b.folded, c));
+  else root.append(fold(h("details", "dfd", h("summary", "dfh", ...parts), box()), key, b.folded === true, c));
   return root;
 }

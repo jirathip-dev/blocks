@@ -895,7 +895,7 @@ wire! {
 }
 
 wire! {
-    /// What a message's speaker is doing now: a short phrase and when it began; `shimmer` draws it as one line a sheen sweeps across, still under reduced motion.
+    /// What a message's speaker is doing now: a short phrase and when it began; a sheen sweeps across it by default (`shimmer: false` turns it off, `shimmer: true` draws one quiet line), still under reduced motion.
     pub struct Activity {
         phrase: String,
         since: String,

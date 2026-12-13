@@ -123,3 +123,36 @@ fn prose_and_text_code_copy_buttons_copy_full_text_and_show_copied_briefly() {
         assert!(button_bounds(&after, "Copied").is_none(), "{name}: Copied lingered");
     }
 }
+
+#[test]
+fn settled_prose_code_over_thirty_lines_auto_folds_to_twenty_unless_streaming_or_fold_zero() {
+    let body = (1..=35).map(|i| format!("line-{i}")).collect::<Vec<_>>().join("\n");
+    let settled =
+        serde_json::json!({"type": "prose", "id": "long", "parts": [{"part": "code", "lang": "rs", "text": body}]});
+    let live = serde_json::json!({"type": "prose", "id": "long", "streaming": true, "parts": [{"part": "code", "lang": "rs", "text": body}]});
+    let opt_out = serde_json::json!({"type": "prose", "id": "long", "parts": [{"part": "code", "lang": "rs", "text": body, "fold": 0}]});
+
+    let ctx = egui::Context::default();
+    ctx.enable_accesskit();
+    let mut stage = Stage::default();
+    stage.set(Some(&serde_json::from_value(settled).unwrap()));
+    let (shut, _) = frame_at(&ctx, &mut stage, 0.0, vec![]);
+    let toggle = button_bounds(&shut, "Show all 35 lines").expect("auto-fold button");
+    let shut_labels = labels(&shut);
+    assert!(shut_labels.iter().any(|l| l.contains("line-20")), "{shut_labels:?}");
+    assert!(!shut_labels.iter().any(|l| l.contains("line-21")), "{shut_labels:?}");
+    click_at_time(&ctx, &mut stage, 0.1, toggle);
+    let (open, _) = frame_at(&ctx, &mut stage, 0.2, vec![]);
+    assert!(button_bounds(&open, "Show all 35 lines").is_none());
+    assert!(labels(&open).iter().any(|l| l.contains("line-35")));
+
+    for (name, block) in [("streaming", live), ("fold-zero", opt_out)] {
+        let ctx = egui::Context::default();
+        ctx.enable_accesskit();
+        let mut stage = Stage::default();
+        stage.set(Some(&serde_json::from_value(block).unwrap()));
+        let (u, _) = frame_at(&ctx, &mut stage, 0.0, vec![]);
+        assert!(button_bounds(&u, "Show all 35 lines").is_none(), "{name}");
+        assert!(labels(&u).iter().any(|l| l.contains("line-35")), "{name}");
+    }
+}

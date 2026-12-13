@@ -1018,6 +1018,13 @@ function fallback2(t) {
 }
 
 // src/core/kind/prose.ts
+var AUTO_FOLD_OVER = 30;
+var AUTO_FOLD_SHOW = 20;
+function codeFold(fold, lines2, streaming) {
+  if (fold === 0) return null;
+  if (fold != null) return lines2 > fold ? fold : null;
+  return !streaming && lines2 > AUTO_FOLD_OVER ? AUTO_FOLD_SHOW : null;
+}
 var tail = (spans) => spans?.[spans.length - 1];
 var added = (spans, text5) => {
   const end = tail(spans);
@@ -14252,6 +14259,7 @@ function seeks(screen2, state) {
 
 // src/core/field/picker.ts
 var SEGMENTS = 4;
+var AUTO_SEARCH = 8;
 var once = (all) => [...new Set(all.filter((o) => o != null && o !== "").map(String))];
 var choices = (x) => once([x.value, ...x.options ?? []]);
 var segments = (x) => {
@@ -14259,7 +14267,7 @@ var segments = (x) => {
   const all = once([...x.options ?? [], x.value]);
   return all.length <= SEGMENTS ? all : null;
 };
-var searched = (x) => !!(x.search || x.multi || x.create || x.query);
+var searched = (x) => !!(x.multi || x.create || x.query || x.search === true || x.search == null && segments(x) == null && (x.options?.length ?? 0) >= AUTO_SEARCH);
 function shortlist(x, q, picked2) {
   const all = choices(x);
   const words2 = q.toLowerCase().split(/\s+/).filter(Boolean);
@@ -14470,6 +14478,7 @@ export {
   choices,
   choose,
   codeDigits,
+  codeFold,
   columns,
   composer,
   config,

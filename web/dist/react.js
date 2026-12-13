@@ -4198,8 +4198,7 @@ function diff({ b, hooks: hooks4 }) {
   ];
   if (!v.hunks) return h("div", "df", hooks4, h("div", "dfh", null, ...parts2));
   const box4 = h("div", "dfb", null, ...b.hunks.flatMap(hunk));
-  if (b.folded == null) return h("div", "df", hooks4, h("div", "dfh", null, ...parts2), box4);
-  return h("div", "df", hooks4, h("details", "dfd", { open: !b.folded }, h("summary", "dfh", null, ...parts2), box4));
+  return h("div", "df", hooks4, h("details", "dfd", { open: b.folded !== true }, h("summary", "dfh", null, ...parts2), box4));
 }
 
 // react/src/kinds/editor.ts
@@ -5443,12 +5442,13 @@ function Doing({ name, a }) {
     return () => clearTimeout(t);
   }, [a.phrase]);
   const s = secs(a.since);
+  const swept = a.shimmer !== false;
   return h(
     "p",
-    a.shimmer ? "mact msh" : "mact",
+    swept ? "mact msh" : "mact",
     { role: "status", "aria-live": "polite", "aria-atomic": "true", title: a.shimmer ? a.phrase : void 0 },
     h("span", "b-sr", null, said8 === a.phrase ? `${name}: ${a.phrase}` : ""),
-    h("span", "maw", null, h("span", "map", { title: a.phrase, "aria-hidden": "true" }, a.phrase), a.shimmer ? h("span", "msw", { "aria-hidden": "true", "data-p": a.phrase }) : null),
+    h("span", "maw", null, h("span", "map", { title: a.phrase, "aria-hidden": "true" }, a.phrase), swept ? h("span", "msw", { "aria-hidden": "true", "data-p": a.phrase }) : null),
     h("span", "mat", { "aria-hidden": "true" }, s >= 10 && !a.shimmer ? `\xB7 ${clock(s)}` : "")
   );
 }
@@ -6577,7 +6577,7 @@ function pages({ b, hooks: hooks4 }) {
 
 // react/src/kinds/prose.ts
 import { createElement as createElement29, useContext as useContext25 } from "react";
-import { linkable as linkable10 } from "./core.js";
+import { codeFold, linkable as linkable10 } from "./core.js";
 var MARKS = [["code", "code"], ["i", "italic"], ["b", "bold"], ["s", "strike"]];
 var leaf = (s) => s.image != null && linkable10(s.image) ? h("img", "pimg", { src: s.image, alt: s.text, loading: "lazy" }) : s.text;
 var spans = (ss) => ss.map((s) => {
@@ -6598,16 +6598,16 @@ function table3(p) {
   return h("div", "ptable", null, h("table", "", null, h("thead", "", null, row6("th", p.head)), h("tbody", "", null, ...p.rows.map((r) => row6("td", r)))));
 }
 var pre = (p, text5) => h("pre", "", null, h("code", p.lang ? `lang-${p.lang}` : "", null, text5));
-function code(p, th3) {
+function code(p, th3, streaming) {
   const head6 = h("div", "pcode-h", null, p.lang ? h("span", "pcode-l", null, p.lang) : null, createElement29(CodeCopy, { text: p.text, th: th3 }));
   const lines2 = p.text.split("\n");
-  const n = p.fold ?? lines2.length;
-  const mark4 = p.fold != null ? { "data-fold": "" } : null;
-  if (lines2.length <= n) return h("div", "pcode", mark4, head6, pre(p, p.text));
+  const n = codeFold(p.fold, lines2.length, streaming);
+  const mark4 = p.fold != null && p.fold > 0 ? { "data-fold": "" } : null;
+  if (n == null) return h("div", "pcode", mark4, head6, pre(p, p.text));
   const more = h("details", "", null, h("summary", "pfold", null, `Show all ${lines2.length} lines`), pre(p, lines2.slice(n).join("\n")));
-  return h("div", "pcode pfolded", mark4, head6, n > 0 ? pre(p, lines2.slice(0, n).join("\n")) : null, more);
+  return h("div", "pcode pfolded", mark4, head6, pre(p, lines2.slice(0, n).join("\n")), more);
 }
-function part2(p, th3) {
+function part2(p, th3, streaming) {
   switch (p.part) {
     case "heading":
       return h(`h${Math.min(6, Math.max(1, p.level))}`, "", null, ...spans(p.spans));
@@ -6620,14 +6620,15 @@ function part2(p, th3) {
     case "table":
       return table3(p);
     case "code":
-      return code(p, th3);
+      return code(p, th3, streaming);
     case "rule":
       return h("hr", "", null);
   }
 }
 function prose({ b, hooks: hooks4 }) {
   const th3 = useContext25(Cx).locale.lang === "th";
-  return h("div", "prose", { ...hooks4, ...b.streaming ? { "aria-busy": "true" } : null }, ...(b.parts ?? []).map((p) => part2(p, th3)));
+  const streaming = !!b.streaming;
+  return h("div", "prose", { ...hooks4, ...streaming ? { "aria-busy": "true" } : null }, ...(b.parts ?? []).map((p) => part2(p, th3, streaming)));
 }
 
 // react/src/kinds/row.ts

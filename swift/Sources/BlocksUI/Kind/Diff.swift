@@ -12,7 +12,7 @@ internal struct DiffBlock: View {
 
     internal var body: some View {
         VStack(alignment: .leading, spacing: 0) {
-            if drawn, block.folded != nil {
+            if drawn {
                 Button { folds.flip(key) } label: { head(shut ? "▸" : "▾") }.buttonStyle(.plain)
             } else {
                 head(nil)

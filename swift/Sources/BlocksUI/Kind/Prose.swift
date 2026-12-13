@@ -26,10 +26,11 @@ internal struct ProseBlock: View {
     private func parts(_ caret: Color?) -> some View {
         let all = block.parts ?? []
         let last = all.indices.last
+        let streaming = block.streaming == true
         let inline = all.last.map(\.holdsText) ?? false
         let content = VStack(alignment: .leading, spacing: 12) {
             ForEach(Array(all.enumerated()), id: \.offset) { index, part in
-                self.part(part, at: index, caret: index == last ? caret : nil)
+                self.part(part, at: index, caret: index == last ? caret : nil, streaming: streaming)
             }
             if let caret, !inline { Text(Scale.caret).ui(Scale.title, .regular, look).foregroundStyle(caret) }
         }
@@ -44,7 +45,7 @@ internal struct ProseBlock: View {
     }
 
     @ViewBuilder
-    private func part(_ part: Part, at index: Int, caret: Color?) -> some View {
+    private func part(_ part: Part, at index: Int, caret: Color?, streaming: Bool) -> some View {
         let palette = look.palette
         switch part {
         case .heading(let heading):
@@ -69,7 +70,7 @@ internal struct ProseBlock: View {
         case .code(let code):
             let key = "fold:\(block.id ?? ""):\(index)"
             let lines = code.text.split(separator: "\n", omittingEmptySubsequences: false)
-            if let fold = code.fold.map(Int.init), lines.count > fold, !folds.open.contains(key) {
+            if let fold = Part.codeFold(code.fold, lines: lines.count, streaming: streaming), !folds.open.contains(key) {
                 VStack(alignment: .leading, spacing: Scale.pad) {
                     ProseCode(shown: lines.prefix(fold).joined(separator: "\n"), copy: code.text, lang: code.lang, caret: nil)
                     Button("Show all \(lines.count) lines") { folds.flip(key) }.ui(Token.fs, .regular, look)

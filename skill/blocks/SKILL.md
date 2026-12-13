@@ -25,7 +25,7 @@ A screen is data: a `screen` or `modal` block of typed blocks, checked, then dra
 - [`text`](kinds/text.md): Text: short markdown, a tree of parts, or a plain styled line.
 - [`images`](kinds/images.md): A strip of images.
 - [`web`](kinds/web.md): A web view of a fixed height.
-- [`diff`](kinds/diff.md): A file's diff; `trimmed` draws it as one row, and with `folded` its header folds it.
+- [`diff`](kinds/diff.md): A file's diff; `trimmed` draws it as one row, and its header folds it (`folded: true` starts shut).
 - [`editor`](kinds/editor.md): A text editor and its errors.
 - [`scene`](kinds/scene.md): Lanes at work.
 - [`diagram`](kinds/diagram.md): A diagram: a state chart from its source, with counts and its nodes; with `layout: layers`, a graph of its nodes and `edges` in layers top to bottom, each cycle's edges marked.

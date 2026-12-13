@@ -52,9 +52,10 @@ function activity(b: Message, a: Activity, key: string): HTMLElement {
   const d: Doing = { phrase: a.phrase, said: was?.phrase === a.phrase && was.said };
   doing.set(key, d);
   const live = h("span", "b-sr", d.said ? `${b.name}: ${a.phrase}` : "");
-  const well = h("span", "maw", ...(was && moved ? [leaves(shown(was.phrase, "map mao"))] : []), shown(a.phrase, moved ? "map mai" : "map"), ...(a.shimmer ? [sheen(a.phrase)] : []));
+  const swept = a.shimmer !== false;
+  const well = h("span", "maw", ...(was && moved ? [leaves(shown(was.phrase, "map mao"))] : []), shown(a.phrase, moved ? "map mai" : "map"), ...(swept ? [sheen(a.phrase)] : []));
   const t = hidden(h("span", "mat"));
-  const row = h("p", a.shimmer ? "mact msh" : "mact", live, well, t);
+  const row = h("p", swept ? "mact msh" : "mact", live, well, t);
   if (a.shimmer) row.title = a.phrase;
   for (const [k, v] of Object.entries({ role: "status", "aria-live": "polite", "aria-atomic": "true" })) row.setAttribute(k, v);
   const tick = () => {

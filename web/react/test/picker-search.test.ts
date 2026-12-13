@@ -109,4 +109,25 @@ for (const r of ["html", "react"] as const) {
     deepStrictEqual(await p.evaluate(() => window.sent.map((a) => a.values)), [{ off: "2026-12-24/2026-12-26" }]);
     await p.close();
   });
+
+  test(`${r}: a picker auto-enables search at 8 options, respects search: false, and leaves <8 and segmented pickers unchanged`, async () => {
+    const opts = (n: number) => Array.from({ length: n }, (_, i) => `opt-${i + 1}`);
+    const screen = form([
+      { type: "picker", name: "auto", label: "Auto", options: opts(8), value: "opt-1" },
+      { type: "picker", name: "optedOut", label: "Opted out", options: opts(8), search: false, value: "opt-1" },
+      { type: "picker", name: "short", label: "Short", options: opts(7), value: "opt-1" },
+      { type: "picker", name: "seg", label: "Seg", as: "segmented", options: opts(4), value: "opt-1" },
+    ]);
+    const p = await drawn(browser, r, screen, { width: 390, height: 844 });
+    deepStrictEqual(await p.locator('input[role="combobox"]').count(), 1);
+    deepStrictEqual(await p.locator("select").count(), 2);
+    deepStrictEqual(await p.locator('[role="radiogroup"]').count(), 1);
+    const box = p.locator('input[role="combobox"]');
+    await box.click();
+    await box.fill("8");
+    deepStrictEqual(await p.locator('.cbl:not([hidden]) > [role="option"]').allTextContents(), ["opt-8"]);
+    await box.press("Enter");
+    deepStrictEqual(await box.inputValue(), "opt-8");
+    await p.close();
+  });
 }

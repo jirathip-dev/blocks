@@ -66,4 +66,32 @@ for (const r of ["html", "react"] as const) {
       await p.close();
     });
   }
+
+  test(`${r}: default diff collapse, default activity sheen, and settled long code auto-fold match parity`, async () => {
+    const longCode = Array.from({ length: 35 }, (_, i) => `line-${i + 1}`).join("\n");
+    const parity = {
+      type: "screen",
+      id: "defaults",
+      blocks: [
+        { type: "diff", id: "d1", file: "a.rs", hunks: [{ at: "@@ -1 +1 @@", lines: ["-a", "+b"] }] },
+        { type: "message", id: "m1", role: "agent", name: "Scout", activity: { phrase: "Checking" } },
+        { type: "message", id: "m2", role: "agent", name: "Scout", activity: { phrase: "Static", shimmer: false } },
+        { type: "prose", id: "p1", parts: [{ part: "code", lang: "rs", text: longCode }] },
+        { type: "prose", id: "p2", streaming: true, parts: [{ part: "code", lang: "rs", text: longCode }] },
+        { type: "prose", id: "p3", parts: [{ part: "code", lang: "rs", text: longCode, fold: 0 }] },
+      ],
+    };
+    const p = await drawn(browser, r, parity, { width: 390, height: 844 });
+    strictEqual(await p.locator('[data-id="d1"] details.dfd').evaluate((e: HTMLDetailsElement) => e.open), true);
+    await p.locator('[data-id="d1"] summary.dfh').click();
+    strictEqual(await p.locator('[data-id="d1"] details.dfd').evaluate((e: HTMLDetailsElement) => e.open), false);
+    strictEqual(await p.locator('[data-id="m1"] .mact.msh .msw').count(), 1);
+    strictEqual(await p.locator('[data-id="m1"] .mh').count(), 1);
+    strictEqual(await p.locator('[data-id="m2"] .msw').count(), 0);
+    strictEqual(await p.locator('[data-id="m2"] .mact.msh').count(), 0);
+    strictEqual(await p.locator('[data-id="p1"] details > summary').textContent(), "Show all 35 lines");
+    strictEqual(await p.locator('[data-id="p2"] details').count(), 0);
+    strictEqual(await p.locator('[data-id="p3"] details').count(), 0);
+    await p.close();
+  });
 }

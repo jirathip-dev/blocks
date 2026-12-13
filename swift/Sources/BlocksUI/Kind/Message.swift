@@ -28,7 +28,9 @@ internal struct MessageBlock: View {
 
     internal var body: some View {
         Group {
-            if block.role == .system {
+            if let activity = block.activity, activity.shimmer == true {
+                Shimmer(activity: activity)
+            } else if block.role == .system {
                 if let activity = block.activity { Shimmer(activity: activity) } else { Divided(block: block) }
             } else if block.look == .group {
                 menued(Grouped(block: block) { bubble } chips: { reactions })
@@ -199,18 +201,20 @@ internal struct MessageBlock: View {
     }
 }
 
-private struct Doing: View {
+internal struct Doing: View {
     @Environment(\.look) private var look
     @Environment(\.accessibilityReduceMotion) private var reduce
-    fileprivate let name: String
-    fileprivate let activity: Activity
+    internal let name: String
+    internal let activity: Activity
 
-    fileprivate var body: some View {
+    internal var still: Bool { activity.shimmer == false || reduce || look.still || look.motion == 0 }
+
+    internal var body: some View {
         let tiles = look.tiles ?? .default
         let since = activity.since.date
         HStack(alignment: .firstTextBaseline, spacing: Scale.pad) {
             ZStack(alignment: .leading) {
-                Text(activity.phrase).ui(Scale.cell, .regular, look).lineLimit(1).truncationMode(.tail)
+                SheenText(text: activity.phrase, size: Scale.cell, still: still)
                     .help(activity.phrase).id(activity.phrase)
                     .transition(
                         reduce

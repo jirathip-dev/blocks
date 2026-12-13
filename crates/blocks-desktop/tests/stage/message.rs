@@ -224,9 +224,15 @@ fn hex(h: &str) -> egui::Color32 {
     egui::Color32::from_rgb(byte(1), byte(3), byte(5))
 }
 
-fn shapes_in(ctx: &egui::Context, stage: &mut Stage, kit: &Kit, input: egui::RawInput) -> Vec<egui::Shape> {
+fn shapes_in_at(
+    ctx: &egui::Context,
+    stage: &mut Stage,
+    kit: &Kit,
+    now: f64,
+    input: egui::RawInput,
+) -> Vec<egui::Shape> {
     let mut out = ctx.run_ui(input, |ui| {
-        stage.show(ui, kit, 0.0);
+        stage.show(ui, kit, now);
     });
     out.textures_delta.clear();
     let mut all = vec![];
@@ -240,6 +246,10 @@ fn shapes_in(ctx: &egui::Context, stage: &mut Stage, kit: &Kit, input: egui::Raw
         }
     }
     all
+}
+
+fn shapes_in(ctx: &egui::Context, stage: &mut Stage, kit: &Kit, input: egui::RawInput) -> Vec<egui::Shape> {
+    shapes_in_at(ctx, stage, kit, 0.0, input)
 }
 
 fn shapes(ctx: &egui::Context, stage: &mut Stage, kit: &Kit, time: f64) -> Vec<egui::Shape> {
@@ -322,6 +332,57 @@ fn the_shimmer_line_is_a_polite_status_with_a_moving_sheen_that_a_still_look_dro
     assert_eq!(s.label(), Some("Mira and Scout: Mira and Scout are working…"));
     assert_eq!(sheen(false), 2, "the line and its sheen");
     assert_eq!(sheen(true), 1, "the still line only");
+}
+
+fn activity_texts(shimmer: Option<bool>, still: bool) -> Vec<String> {
+    let ctx = egui::Context::default();
+    let kit = Kit::new(blocks_desktop::Look {
+        still,
+        ..blocks_desktop::Look::default()
+    });
+    let mut stage = Stage::default();
+    let mut b = json("blocks/message-activity.json");
+    b["activity"]["since"] = "1970-01-01T00:00:00Z".into();
+    if let Some(s) = shimmer {
+        b["activity"]["shimmer"] = s.into();
+    }
+    stage.set(Some(&serde_json::from_value(b).unwrap()));
+    let mut last = vec![];
+    for time in [0.0_f64, 0.4, 0.8] {
+        last = shapes_in_at(
+            &ctx,
+            &mut stage,
+            &kit,
+            42.0,
+            egui::RawInput {
+                time: Some(time),
+                ..Default::default()
+            },
+        );
+    }
+    last.iter()
+        .filter_map(|s| match s {
+            egui::Shape::Text(t) => Some(t.galley.text().to_owned()),
+            _ => None,
+        })
+        .collect()
+}
+
+#[test]
+fn a_default_activity_draws_sheen_with_header_and_clock_and_shimmer_false_or_still_drops_it() {
+    let phrases = |texts: &[String]| texts.iter().filter(|t| t.as_str() == "Reading both files").count();
+    let default_texts = activity_texts(None, false);
+    assert_eq!(phrases(&default_texts), 2, "{default_texts:?}");
+    assert!(default_texts.iter().any(|t| t == "Scout"), "{default_texts:?}");
+    assert!(default_texts.iter().any(|t| t == "· 42s"), "{default_texts:?}");
+    let still_texts = activity_texts(None, true);
+    assert_eq!(phrases(&still_texts), 1, "{still_texts:?}");
+    let off_texts = activity_texts(Some(false), false);
+    assert_eq!(phrases(&off_texts), 1, "{off_texts:?}");
+    assert!(off_texts.iter().any(|t| t == "Scout") && off_texts.iter().any(|t| t == "· 42s"));
+    let quiet_texts = activity_texts(Some(true), false);
+    assert_eq!(phrases(&quiet_texts), 2, "{quiet_texts:?}");
+    assert!(!quiet_texts.iter().any(|t| t == "Scout") && !quiet_texts.iter().any(|t| t == "· 42s"));
 }
 
 fn shapes_at(ctx: &egui::Context, stage: &mut Stage, kit: &Kit, width: f32, height: f32) -> Vec<egui::Shape> {

@@ -177,9 +177,13 @@ impl<'a> W<'a> {
         self.open(tag, classes.trim_start(), &all);
     }
 
-    pub(crate) fn post(&mut self, block: Option<&Value>, action: &str, values: &Map<String, Value>) -> String {
+    pub(crate) fn id(&mut self, prefix: &str) -> String {
         self.n += 1;
-        let id = format!("b-f{}", self.n);
+        format!("b-{prefix}{}", self.n)
+    }
+
+    pub(crate) fn post(&mut self, block: Option<&Value>, action: &str, values: &Map<String, Value>) -> String {
+        let id = self.id("f");
         let block = shown(block);
         let mut f = format!(
             "<form id=\"{id}\" method=\"post\"{} action=\"{}\" hidden>",

@@ -31,12 +31,26 @@ fn a_message_draws_its_time_in_the_head_omits_it_unset_and_a_repeat_speaker_hide
 }
 
 #[test]
-fn a_working_message_draws_its_phrase_still_in_a_polite_status_read_with_its_speaker() {
+fn a_working_message_draws_its_phrase_with_sheen_by_default_and_shimmer_false_disables_it() {
     let b: serde_json::Value =
         serde_json::from_str(include_str!("../../../fixtures/blocks/message-activity.json")).unwrap();
-    let html = site::fragment(&Built::new(b), "/act");
-    let row = r#"<p class="mact" role="status" aria-live="polite" aria-atomic="true"><span class="b-sr">Scout: Reading both files</span><span class="maw"><span class="map" title="Reading both files" aria-hidden="true">Reading both files</span></span></p></div></article>"#;
+    let html = site::fragment(&Built::new(b.clone()), "/act");
+    let row = r#"<p class="mact msh" role="status" aria-live="polite" aria-atomic="true"><span class="b-sr">Scout: Reading both files</span><span class="maw"><span class="map" title="Reading both files" aria-hidden="true">Reading both files</span><span class="msw" aria-hidden="true" data-p="Reading both files"></span></span></p></div></article>"#;
     assert!(html.contains(row), "{html}");
+    assert!(
+        html.contains(r#"class="mav "#) && html.contains(r#"class="mh""#) && !html.contains("shimmer"),
+        "{html}"
+    );
+    let mut off = b;
+    off["activity"]["shimmer"] = false.into();
+    let still = site::fragment(&Built::new(off), "/act");
+    assert!(
+        still.contains(r#"<p class="mact" role="status" aria-live="polite" aria-atomic="true">"#)
+            && !still.contains("msw")
+            && !still.contains("msh")
+            && still.contains(r#"class="mh""#),
+        "{still}"
+    );
 }
 
 fn html(b: serde_json::Value) -> String {
@@ -145,7 +159,7 @@ fn the_group_look_colours_the_sender_shows_one_face_per_run_and_greys_mine_witho
 }
 
 #[test]
-fn a_shimmer_line_is_drawn_still_with_no_head_and_its_phrase_in_a_polite_status() {
+fn a_shimmer_line_is_drawn_with_sheen_no_head_and_its_phrase_in_a_polite_status() {
     let out = html(
         serde_json::json!({"type": "message", "id": "w", "role": "system", "name": "Mira and Scout", "look": "group",
         "activity": {"phrase": "Mira and Scout are working…", "shimmer": true}}),
@@ -156,7 +170,8 @@ fn a_shimmer_line_is_drawn_still_with_no_head_and_its_phrase_in_a_polite_status(
     );
     assert!(!out.contains(r#"class="mh""#) && !out.contains("dvl"), "{out}");
     assert!(
-        out.contains(r#"<p class="mact" role="status" aria-live="polite" aria-atomic="true">"#),
+        out.contains(r#"<p class="mact msh" role="status" aria-live="polite" aria-atomic="true">"#)
+            && out.contains(r#"<span class="msw" aria-hidden="true" data-p="Mira and Scout are working…"></span>"#),
         "{out}"
     );
 }

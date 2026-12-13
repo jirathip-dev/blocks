@@ -1,4 +1,4 @@
-import type { Append } from "../../core/kind/prose.ts";
+import { type Append, codeFold } from "../../core/kind/prose.ts";
 import type { CellAlign, Part, Span, Text as TextBlock } from "../../gen/types.ts";
 import { linkable } from "../act.ts";
 import type { Ctx } from "../ctx.ts";
@@ -47,15 +47,15 @@ const pre = (p: Code, text: string) => h("pre", "", h("code", p.lang ? `lang-${p
 
 const thai = new WeakSet<HTMLElement>();
 
-function code(p: Code, key: string, c?: Ctx, th = c?.locale?.lang === "th"): HTMLElement {
+function code(p: Code, key: string, c?: Ctx, th = c?.locale?.lang === "th", streaming = false): HTMLElement {
   const head = h("div", "pcode-h", ...(p.lang ? [h("span", "pcode-l", p.lang)] : []), btn(copyWord("copy", th), "cpy"));
   const lines = p.text.split("\n");
-  const n = p.fold ?? lines.length;
+  const n = codeFold(p.fold, lines.length, streaming);
   const e =
-    lines.length > n
-      ? h("div", "pcode pfolded", head, ...(n > 0 ? [pre(p, lines.slice(0, n).join("\n"))] : []), rest(p, lines.slice(n), lines.length, key, c))
+    n != null
+      ? h("div", "pcode pfolded", head, pre(p, lines.slice(0, n).join("\n")), rest(p, lines.slice(n), lines.length, key, c))
       : h("div", "pcode", head, pre(p, p.text));
-  if (p.fold != null) e.dataset["fold"] = "";
+  if (p.fold != null && p.fold > 0) e.dataset["fold"] = "";
   wireCopy(e, th);
   return e;
 }
@@ -67,7 +67,7 @@ function rest(p: Code, tail: string[], all: number, key: string, c?: Ctx): HTMLE
   return more;
 }
 
-function part(p: Part, key = "", c?: Ctx, th = c?.locale?.lang === "th"): HTMLElement {
+function part(p: Part, key = "", c?: Ctx, th = c?.locale?.lang === "th", streaming = false): HTMLElement {
   switch (p.part) {
     case "heading":
       return h(HEADS[Math.min(6, Math.max(1, p.level)) - 1] ?? "h2", "", ...spans(p.spans));
@@ -78,7 +78,7 @@ function part(p: Part, key = "", c?: Ctx, th = c?.locale?.lang === "th"): HTMLEl
     case "list":
       return list(p);
     case "code":
-      return code(p, key, c, th);
+      return code(p, key, c, th, streaming);
     case "rule":
       return el("hr");
     case "table":
@@ -87,23 +87,36 @@ function part(p: Part, key = "", c?: Ctx, th = c?.locale?.lang === "th"): HTMLEl
 }
 
 export function prose(b: TextBlock, c: Ctx): HTMLElement {
-  const e = h("div", "prose", ...(b.parts ?? []).map((p, i) => part(p, `fold:${b.id ?? ""}:${i}`, c)));
+  const streaming = !!b.streaming;
+  const e = h("div", "prose", ...(b.parts ?? []).map((p, i) => part(p, `fold:${b.id ?? ""}:${i}`, c, c.locale?.lang === "th", streaming)));
   if (c.locale?.lang === "th") thai.add(e);
-  if (b.streaming) e.setAttribute("aria-busy", "true");
+  if (streaming) e.setAttribute("aria-busy", "true");
   return e;
 }
 
 const last = (n: Node | null): Text | null => (n instanceof Text ? n : n?.lastChild ? last(n.lastChild) : null);
 
+const codeBlocksGrow = (p: Part, streaming: boolean): boolean =>
+  p.part === "code" && ((p.fold != null && p.fold > 0) || (!streaming && codeFold(p.fold, p.text.split("\n").length, false) != null));
+
+const canGrow = (el: HTMLElement, op: Append, streaming: boolean): boolean =>
+  !el.querySelector("[data-fold]") &&
+  !(op.parts?.some((p) => codeBlocksGrow(p, streaming)) ?? false) &&
+  (streaming || !op.text || !el.lastElementChild?.classList.contains("pcode"));
+
+const isThai = (el: HTMLElement, c?: Ctx): boolean =>
+  c?.locale?.lang === "th" || thai.has(el) || (el.closest("[lang]")?.getAttribute("lang")?.startsWith("th") ?? false);
+
 /// Grows a drawn prose `el` by an `append` in place: the parts before `keep` and every text node but the last stay; false when it cannot.
 export function grow(el: HTMLElement, op: Append, c?: Ctx): boolean {
-  if (el.querySelector("[data-fold]") || op.parts?.some((p) => p.part === "code" && p.fold != null)) return false;
+  const streaming = el.getAttribute("aria-busy") === "true";
+  if (!canGrow(el, op, streaming)) return false;
   if (op.keep != null) {
     if (op.keep > el.children.length) return false;
     while (el.children.length > op.keep) el.lastElementChild?.remove();
   }
-  const th = c?.locale?.lang === "th" || thai.has(el) || (el.closest("[lang]")?.getAttribute("lang")?.startsWith("th") ?? false);
-  el.append(...(op.parts ?? []).map((p) => part(p, "", c, th)));
+  const th = isThai(el, c);
+  el.append(...(op.parts ?? []).map((p) => part(p, "", c, th, streaming)));
   const t = op.text ? last(el.lastElementChild) : null;
   if (t) t.data += op.text;
   return !op.text || t !== null;

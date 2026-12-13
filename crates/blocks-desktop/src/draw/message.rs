@@ -107,11 +107,12 @@ fn arrived(b: &Message, ui: &Ui, cx: &Cx<'_>) -> f32 {
 }
 
 fn said(b: &Message, ui: &mut Ui, cx: &mut Cx<'_>) {
+    if let Some(a) = b.activity.as_ref().filter(|a| a.shimmer == Some(true)) {
+        return line::shimmer(b, a, ui, cx);
+    }
     if b.role == Role::System {
-        match &b.activity {
-            Some(a) if a.shimmer == Some(true) => return line::shimmer(b, a, ui, cx),
-            None => return line::divider(b, ui, cx),
-            Some(_) => {}
+        if b.activity.is_none() {
+            return line::divider(b, ui, cx);
         }
         ui.separator();
         ui.visuals_mut().override_text_color = Some(cx.look.mute(ui));
@@ -121,6 +122,9 @@ fn said(b: &Message, ui: &mut Ui, cx: &mut Cx<'_>) {
             }
             cx.blocks(ui, b.blocks.as_deref().unwrap_or_default());
             files(b.files.as_deref().unwrap_or_default(), ui, cx, false);
+            if let Some(a) = &b.activity {
+                doing(&b.name, a, ui, cx);
+            }
         });
         ui.separator();
         return;
@@ -463,7 +467,7 @@ fn doing(name: &str, a: &Activity, ui: &mut Ui, cx: &Cx<'_>) {
         } else {
             RichText::new(s)
         };
-        bidi::text(ui, text.color(ink)).into_galley(ui, Some(TextWrapMode::Truncate), width, style)
+        bidi::text(ui, text).into_galley(ui, Some(TextWrapMode::Truncate), width, style)
     };
     let gap = ui.spacing().item_spacing.x;
     let secs = unix(&a.since).map_or(0.0, |s| cx.now - s);
@@ -479,14 +483,19 @@ fn doing(name: &str, a: &Activity, ui: &mut Ui, cx: &Cx<'_>) {
         let old = meta(ui, &swap.old, TextStyle::Body, room.max(0.0));
         let mut p = painter.clone();
         p.set_opacity(f32::from_f64(1.0 - k));
-        p.galley(rect.min + shift(-rise * k), old, ink);
+        p.galley_with_override_text_color(rect.min + shift(-rise * k), old, ink);
     }
+    let at = rect.min + shift(rise * (1.0 - k));
     let mut p = painter.clone();
     p.set_opacity(f32::from_f64(k));
-    p.galley(rect.min + shift(rise * (1.0 - k)), new.clone(), ink);
+    p.galley_with_override_text_color(at, new.clone(), ink);
+    if a.shimmer != Some(false) && !look.still && motion > 0.0 && k >= 1.0 {
+        let phrase_rect = Rect::from_min_size(at, new.size());
+        line::sheen(ui, r.id, phrase_rect, at, new.clone(), motion, look.fg(ui));
+    }
     if let Some(g) = tick {
-        let at = rect.min + vec2(new.size().x + gap, height - g.size().y);
-        painter.galley(at, g, ink);
+        let pos = rect.min + vec2(new.size().x + gap, height - g.size().y);
+        painter.galley_with_override_text_color(pos, g, ink);
     }
     let settled = t - swap.at >= SETTLED;
     let said = if settled {

@@ -2,6 +2,16 @@ import type { Op, Part, Span } from "../../gen/types.ts";
 
 export type Append = Extract<Op, { op: "append" }>;
 
+const AUTO_FOLD_OVER = 30;
+const AUTO_FOLD_SHOW = 20;
+
+/// The line count a code part folds after, or null when it shows all lines.
+export function codeFold(fold: number | null | undefined, lines: number, streaming: boolean): number | null {
+  if (fold === 0) return null;
+  if (fold != null) return lines > fold ? fold : null;
+  return !streaming && lines > AUTO_FOLD_OVER ? AUTO_FOLD_SHOW : null;
+}
+
 const tail = (spans: Span[] | undefined): Span | undefined => spans?.[spans.length - 1];
 
 const added = (spans: Span[] | undefined, text: string): Span[] | undefined => {

@@ -158,3 +158,96 @@ fn a_text_field_with_code_draws_one_box_a_digit_with_one_time_code_autofill() {
         "{html}"
     );
 }
+
+#[test]
+fn a_picker_enables_search_at_eight_options_unless_opted_out_or_segmented() {
+    let opts = |n: usize| (1..=n).map(|i| format!("opt-{i}")).collect::<Vec<_>>();
+    assert!(!blocks::PickerField::new("p").options(opts(7)).searched());
+    assert!(blocks::PickerField::new("p").options(opts(8)).searched());
+    assert!(!blocks::PickerField::new("p").options(opts(8)).search(false).searched());
+    assert!(blocks::PickerField::new("p")
+        .options(opts(8))
+        .search(false)
+        .multi(true)
+        .searched());
+    assert!(blocks::PickerField::new("p")
+        .options(opts(8))
+        .search(false)
+        .create(true)
+        .searched());
+    assert!(blocks::PickerField::new("p")
+        .options(opts(8))
+        .search(false)
+        .query("find")
+        .searched());
+    assert!(!blocks::PickerField::new("p")
+        .options(opts(4))
+        .look(blocks::PickerLook::Segmented)
+        .searched());
+    assert!(blocks::PickerField::new("p")
+        .options(opts(8))
+        .look(blocks::PickerLook::Segmented)
+        .searched());
+    let form = |field: serde_json::Value| {
+        site::fragment(
+            &Built::new(serde_json::json!({"type": "form", "id": "f", "action": "go", "fields": [field]})),
+            "/act",
+        )
+    };
+    let auto = form(serde_json::json!({"type": "picker", "name": "country", "options": opts(8), "value": "opt-2"}));
+    assert!(
+        auto.contains(r#"<input name="country" form="b-f1" type="text" list="b-l2" value="opt-2""#)
+            && auto.contains(r#"<datalist id="b-l2"><option value="opt-2"></option><option value="opt-1"></option>"#)
+            && !auto.contains("<select"),
+        "{auto}"
+    );
+    let off = form(serde_json::json!({"type": "picker", "name": "country", "options": opts(8), "search": false}));
+    assert!(off.contains("<select") && !off.contains("<datalist"), "{off}");
+    let short = form(serde_json::json!({"type": "picker", "name": "country", "options": opts(7)}));
+    assert!(short.contains("<select") && !short.contains("<datalist"), "{short}");
+    let seg = form(serde_json::json!({"type": "picker", "name": "mode", "as": "segmented", "options": opts(4)}));
+    assert!(
+        seg.contains(r#"role="radiogroup""#) && !seg.contains("<datalist"),
+        "{seg}"
+    );
+}
+
+#[test]
+fn settled_prose_code_auto_folds_over_thirty_lines_and_respects_streaming_and_fold_overrides() {
+    assert_eq!(blocks::Part::code_fold(None, 30, false), None);
+    assert_eq!(blocks::Part::code_fold(None, 31, false), Some(20));
+    assert_eq!(blocks::Part::code_fold(None, 35, true), None);
+    assert_eq!(blocks::Part::code_fold(Some(0), 35, false), None);
+    assert_eq!(blocks::Part::code_fold(Some(5), 10, false), Some(5));
+    assert_eq!(blocks::Part::code_fold(Some(5), 5, false), None);
+    assert_eq!(blocks::Part::code_fold(Some(3), 10, true), Some(3));
+    let body = (1..=35).map(|i| format!("line-{i}")).collect::<Vec<_>>().join("\n");
+    let prose = |streaming: bool, fold: Option<u32>| {
+        let mut code = serde_json::json!({"part": "code", "lang": "rs", "text": body});
+        if let Some(f) = fold {
+            code["fold"] = f.into();
+        }
+        let mut b = serde_json::json!({"type": "prose", "id": "p", "parts": [code]});
+        if streaming {
+            b["streaming"] = true.into();
+        }
+        site::fragment(&Built::new(b), "/act")
+    };
+    let auto = prose(false, None);
+    assert!(
+        auto.contains(r#"<summary class="pfold">Show all 35 lines</summary>"#)
+            && auto.contains("line-20</code></pre><details>")
+            && auto.contains(r#"<pre><code class="lang-rs">line-21"#),
+        "{auto}"
+    );
+    let live = prose(true, None);
+    assert!(!live.contains("Show all") && !live.contains("<details>"), "{live}");
+    let zero = prose(false, Some(0));
+    assert!(!zero.contains("Show all") && !zero.contains("<details>"), "{zero}");
+    let five = prose(false, Some(5));
+    assert!(
+        five.contains(r#"<summary class="pfold">Show all 35 lines</summary>"#)
+            && five.contains("line-5</code></pre><details>"),
+        "{five}"
+    );
+}

@@ -22,12 +22,13 @@ function Doing({ name, a }: { name: string; a: Activity }) {
     return () => clearTimeout(t);
   }, [a.phrase]);
   const s = secs(a.since);
+  const swept = a.shimmer !== false;
   return h(
     "p",
-    a.shimmer ? "mact msh" : "mact",
+    swept ? "mact msh" : "mact",
     { role: "status", "aria-live": "polite", "aria-atomic": "true", title: a.shimmer ? a.phrase : undefined },
     h("span", "b-sr", null, said === a.phrase ? `${name}: ${a.phrase}` : ""),
-    h("span", "maw", null, h("span", "map", { title: a.phrase, "aria-hidden": "true" }, a.phrase), a.shimmer ? h("span", "msw", { "aria-hidden": "true", "data-p": a.phrase }) : null),
+    h("span", "maw", null, h("span", "map", { title: a.phrase, "aria-hidden": "true" }, a.phrase), swept ? h("span", "msw", { "aria-hidden": "true", "data-p": a.phrase }) : null),
     h("span", "mat", { "aria-hidden": "true" }, s >= 10 && !a.shimmer ? `· ${clock(s)}` : ""),
   );
 }

@@ -68,18 +68,17 @@ internal struct Divided: View {
     }
 }
 
-/// A system message's activity as one quiet line: a sheen sweeps across it while `shimmer` is on and motion is not reduced.
-internal struct Shimmer: View {
+/// A single-line activity phrase with a sweeping sheen while `still` is false.
+internal struct SheenText: View {
     internal static let sweep = 1.6
     @Environment(\.look) private var look
-    @Environment(\.accessibilityReduceMotion) private var reduce
     @State private var across = false
-    internal let activity: Activity
-
-    internal var still: Bool { activity.shimmer != true || reduce || look.still || look.motion == 0 }
+    internal let text: String
+    internal let size: CGFloat
+    internal let still: Bool
 
     internal var body: some View {
-        let line = Text(activity.phrase).ui(Scale.meta, .regular, look).lineLimit(1).truncationMode(.tail)
+        let line = Text(text).ui(size, .regular, look).lineLimit(1).truncationMode(.tail)
         line.foregroundStyle(look.palette.mute)
             .overlay {
                 if !still {
@@ -101,6 +100,20 @@ internal struct Shimmer: View {
                         }
                 }
             }
+    }
+}
+
+/// A quiet single-line activity: a sheen sweeps across it unless `shimmer` is false or motion is reduced.
+internal struct Shimmer: View {
+    internal static let sweep = SheenText.sweep
+    @Environment(\.look) private var look
+    @Environment(\.accessibilityReduceMotion) private var reduce
+    internal let activity: Activity
+
+    internal var still: Bool { activity.shimmer == false || reduce || look.still || look.motion == 0 }
+
+    internal var body: some View {
+        SheenText(text: activity.phrase, size: Scale.meta, still: still)
             .help(activity.phrase)
             .accessibilityLabel(activity.phrase).accessibilityAddTraits(.updatesFrequently)
             .padding(.leading, Hue.face + Token.s2 + Token.s2)

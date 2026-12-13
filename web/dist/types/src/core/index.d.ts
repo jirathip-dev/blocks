@@ -18,6 +18,7 @@ export { formColumns, formFields, groupCheck, groupKey, groupPatch, type GroupSt
 export { type IconPart, lineIcon } from "./icon.ts";
 export { type SideGo, sideCount, sideIcon, sideSheet, sideTabs } from "./kind/sidebar.ts";
 export { diffFolds, diffHead, diffMark, diffNumbers } from "./kind/diff.ts";
+export { codeFold } from "./kind/prose.ts";
 export { built, type Built } from "./built.ts";
 export { share } from "./share.ts";
 export { apple, pressed } from "./keys.ts";

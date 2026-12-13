@@ -17,10 +17,20 @@ current step nor `done`.
 A `message` is one message of a conversation: its `role` (`agent`, `owner`, `system`), its speaker's `name` and an
 optional `avatar` and `time` (drawn muted beside the name; a repeat speaker's message hides its head, time included),
 then its `blocks` in the order they were said (a `prose` for text, a `tool` for each tool call, any
-other block), then its `files`, each a `name`, a `tap` that opens it and, for an image, a small `src`. A `tool` is one
+other block), then its `files`, each a `name`, a `tap` that opens it and, for an image, a small `src`, and an optional
+live `activity` (`phrase` and `since`). By default (`shimmer` omitted), `activity.phrase` draws a subtle sweeping text
+sheen (static under Reduce Motion) while keeping the message layout and elapsed clock intact; `shimmer: true` draws the
+quiet single-line borderless style and `shimmer: false` disables the sheen. A `tool` is one
 call: its `name`, its `state` (`running`, `done`, `failed`), a one-line `summary` and an optional plain-text `body`
 folded until opened. A `prose` with `streaming` is still being written: renderers draw a caret after it and mark it
-busy, and `diff` grows it by `append` (stream.md). `Prose::read` turns markdown into parts once, on the server.
+busy, and `diff` grows it by `append` (stream.md). A settled `prose` code part (`part: "code"`) with more than 30 lines
+auto-folds to its first 20 lines with a "Show all N lines" toggle when `fold` is omitted; `streaming: true` disables
+auto-folding, `fold: 0` opts out, and `fold: N` folds at `N`. `Prose::read` turns markdown into parts once, on the server.
+
+A `diff` with hunks renders a collapsible file header expanded by default when `folded` is omitted (`folded: true`
+starts collapsed; `folded: false` starts expanded and collapsible). A `picker` field with 8 or more options enables its
+search box automatically when `search` is omitted (except segmented pickers of at most 4 options); `search: false` opts
+out unless `multi`, `create`, or `query` is set.
 
 A `plot` draws up to five named `series`, each two columns of numbers, `x` and `y`, over a number or time `x` axis
 (`scale: time` reads seconds as `m:ss`, `h:mm:ss` from an hour). `window` shows the last span of x (none: every

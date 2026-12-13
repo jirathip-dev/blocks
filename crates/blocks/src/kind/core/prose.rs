@@ -66,6 +66,23 @@ pub enum Part {
 }
 
 impl Part {
+    /// The line count over which a settled `Part::Code` without `fold` folds automatically.
+    pub const AUTO_FOLD_OVER: usize = 30;
+
+    /// The leading lines shown when a settled `Part::Code` folds automatically.
+    pub const AUTO_FOLD_SHOW: usize = 20;
+
+    /// The line count a `Part::Code` folds after, or `None` when it shows all lines.
+    #[must_use]
+    pub fn code_fold(fold: Option<u32>, lines: usize, streaming: bool) -> Option<usize> {
+        match fold {
+            Some(0) => None,
+            Some(n) => usize::try_from(n).ok().filter(|n| lines > *n),
+            None if !streaming && lines > Self::AUTO_FOLD_OVER => Some(Self::AUTO_FOLD_SHOW),
+            None => None,
+        }
+    }
+
     pub(super) fn tail(&mut self) -> Option<&mut String> {
         match self {
             Self::Heading { spans, .. } | Self::Para { spans } | Self::Quote { spans } => {

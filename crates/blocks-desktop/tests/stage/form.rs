@@ -608,3 +608,36 @@ fn a_code_field_takes_digits_fills_from_paste_and_submits_once_full() {
     assert_eq!(live.sent[0].action, "pair");
     assert_eq!(live.sent[0].values.get("code"), Some(&serde_json::json!("123456")));
 }
+
+#[test]
+fn a_picker_with_eight_options_draws_a_search_box_unless_opted_out_or_segmented() {
+    let opts = |n: usize| (1..=n).map(|i| format!("opt-{i}")).collect::<Vec<_>>();
+    let has_search = |field: serde_json::Value| {
+        let ctx = egui::Context::default();
+        ctx.enable_accesskit();
+        let mut stage = Stage::default();
+        let form = serde_json::json!({"type": "form", "id": "f", "action": "save", "fields": [field]});
+        stage.set(Some(&serde_json::from_value(form).unwrap()));
+        let mut out = ctx.run_ui(egui::RawInput::default(), |ui| {
+            stage.show(ui, &Kit::default(), 0.0);
+        });
+        out.textures_delta.clear();
+        let update = out.platform_output.accesskit_update.unwrap();
+        update
+            .nodes
+            .iter()
+            .any(|(_, n)| n.role() == egui::accesskit::Role::TextInput)
+    };
+    assert!(has_search(
+        serde_json::json!({"type": "picker", "name": "p", "options": opts(8)})
+    ));
+    assert!(!has_search(
+        serde_json::json!({"type": "picker", "name": "p", "options": opts(8), "search": false})
+    ));
+    assert!(!has_search(
+        serde_json::json!({"type": "picker", "name": "p", "options": opts(7)})
+    ));
+    assert!(!has_search(
+        serde_json::json!({"type": "picker", "name": "p", "as": "segmented", "options": opts(4)})
+    ));
+}

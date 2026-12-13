@@ -7,7 +7,7 @@ fn a_diff_writes_its_summary_and_lines_its_header_alone_with_no_hunks_and_its_fa
     let full = w(
         serde_json::json!({"type": "diff", "file": "a<b", "summary": "+1", "hunks": [{"at": "@@", "lines": [" c", "\\ x", ""]}]}),
     );
-    assert!(full.contains("<span class=\"dfs\">+1</span></div><div class=\"dfb\"><div class=\"dfk\">@@</div><div class=\"dfl ctx\"><i class=\"dfm\"> </i>c</div><div class=\"dfl ctx\"><i class=\"dfm\">\\</i> x</div><div class=\"dfl ctx\"><i class=\"dfm\"> </i></div></div>"), "{full}");
+    assert!(full.contains("<details class=\"dfd\" open=\"\"><summary class=\"dfh\"><span class=\"dff\">a&#60;b</span><span class=\"dfs\">+1</span></summary><div class=\"dfb\"><div class=\"dfk\">@@</div><div class=\"dfl ctx\"><i class=\"dfm\"> </i>c</div><div class=\"dfl ctx\"><i class=\"dfm\">\\</i> x</div><div class=\"dfl ctx\"><i class=\"dfm\"> </i></div></div></details>"), "{full}");
     assert!(full.contains("aria-label=\"a&#60;b\""), "{full}");
     let bare = w(serde_json::json!({"type": "diff", "file": "gone.rs", "hunks": []}));
     assert!(

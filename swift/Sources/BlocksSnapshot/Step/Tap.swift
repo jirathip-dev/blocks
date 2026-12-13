@@ -10,7 +10,13 @@ extension Run {
             opened.formSymmetricDifference([on.id])
             return redraw()
         }
-        if block?.type == "prose" || block?.type == "text", let at = block?.list("parts").firstIndex(where: Self.folded) {
+        if block?.type == "diff", block?["trimmed"] == nil, !(block?.list("hunks").isEmpty ?? true) {
+            opened.formSymmetricDifference(["diff:\(on.id)"])
+            return redraw()
+        }
+        if block?.type == "prose" || block?.type == "text",
+            let at = block?.list("parts").firstIndex(where: { Self.folded($0, streaming: block?["streaming"]?.bool == true) })
+        {
             opened.formSymmetricDifference(["fold:\(on.id):\(at)"])
             return redraw()
         }
@@ -46,8 +52,10 @@ extension Run {
         out.sent.append(.object(action))
     }
 
-    private static func folded(_ part: JSONValue) -> Bool {
-        guard let fold = part["fold"]?.number else { return false }
-        return Double((part.string("text") ?? "").split(separator: "\n", omittingEmptySubsequences: false).count) > fold
+    private static func folded(_ part: JSONValue, streaming: Bool) -> Bool {
+        guard part.string("part") == "code" else { return false }
+        let lines = (part.string("text") ?? "").split(separator: "\n", omittingEmptySubsequences: false).count
+        let fold = part["fold"]?.number.flatMap { $0 >= 0 ? UInt32($0) : nil }
+        return Part.codeFold(fold, lines: lines, streaming: streaming) != nil
     }
 }

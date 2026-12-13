@@ -58,13 +58,13 @@ fn code_head(w: &mut W<'_>, lang: Option<&str>) {
     w.close("div");
 }
 
-fn code(w: &mut W<'_>, p: &Value) {
+fn code(w: &mut W<'_>, p: &Value, streaming: bool) {
     let raw_lang = get(p, "lang").filter(|s| !s.is_empty());
     let lang = raw_lang.map(|l| format!("lang-{l}")).unwrap_or_default();
     let text = shown(p.get("text"));
     let lines: Vec<&str> = text.split('\n').collect();
-    let fold = p.get("fold").and_then(Value::as_u64).and_then(|n| usize::try_from(n).ok());
-    let Some((head, rest)) = fold
+    let fold = p.get("fold").and_then(Value::as_u64).and_then(|n| u32::try_from(n).ok());
+    let Some((head, rest)) = crate::Part::code_fold(fold, lines.len(), streaming)
         .and_then(|n| lines.split_at_checked(n))
         .filter(|(_, rest)| !rest.is_empty())
     else {
@@ -136,7 +136,8 @@ fn table(w: &mut W<'_>, p: &Value) {
 }
 
 pub(super) fn draw(w: &mut W<'_>, b: &Value) {
-    let busy: &[(&str, &str)] = if on(b, "streaming") { &[("aria-busy", "true")] } else { &[] };
+    let streaming = on(b, "streaming");
+    let busy: &[(&str, &str)] = if streaming { &[("aria-busy", "true")] } else { &[] };
     w.open_block("div", "prose", b, busy);
     for p in list(b, "parts") {
         match get(p, "part").unwrap_or_default() {
@@ -147,7 +148,7 @@ pub(super) fn draw(w: &mut W<'_>, b: &Value) {
             "para" => wrap(w, "p", list(p, "spans")),
             "quote" => wrap(w, "blockquote", list(p, "spans")),
             "list" => items(w, p),
-            "code" => code(w, p),
+            "code" => code(w, p, streaming),
             "rule" => w.raw("<hr>"),
             "table" => table(w, p),
             _ => {}

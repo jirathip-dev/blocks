@@ -38,11 +38,10 @@ fn draw(b: &Diff, ui: &mut Ui, cx: &mut Cx<'_>) {
     let look = cx.look;
     let key = Id::unique(("diff", b.id.as_deref().unwrap_or(&b.file)));
     let drawn = b.trimmed.is_none() && !b.hunks.is_empty();
-    let fold = b.folded.filter(|_| drawn);
-    let shut = fold.is_some_and(|f| f != flipped(ui, key));
+    let shut = drawn && (b.folded == Some(true)) != flipped(ui, key);
     ui.horizontal_wrapped(|ui| {
         let file = b.from.as_ref().map_or_else(|| b.file.clone(), |f| format!("{f} → {}", b.file));
-        if fold.is_some() {
+        if drawn {
             let mark = if shut { "▸" } else { "▾" };
             let name = RichText::new(format!("{mark} {file}")).monospace().strong().color(look.fg(ui));
             if act::press(ui, cx, None, Button::new(bidi::text(ui, name)).frame(false)) {

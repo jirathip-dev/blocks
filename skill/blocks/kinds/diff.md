@@ -1,6 +1,6 @@
 # `diff`
 
-A file's diff; `trimmed` draws it as one row, and with `folded` its header folds it.
+A file's diff; `trimmed` draws it as one row, and its header folds it (`folded: true` starts shut).
 
 The Rust type `Diff`; in TS, `diff(fields: Diff)` from `web/src/gen/builders.ts`.
 

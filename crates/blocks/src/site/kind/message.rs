@@ -199,14 +199,18 @@ fn files(w: &mut W<'_>, b: &Value) {
     w.close("div");
 }
 
-fn activity_row(w: &mut W<'_>, name: &str, phrase: &str) {
+fn activity_row(w: &mut W<'_>, name: &str, phrase: &str, swept: bool) {
     let live = [("role", "status"), ("aria-live", "polite"), ("aria-atomic", "true")];
-    w.open("p", "mact", &live);
+    w.open("p", if swept { "mact msh" } else { "mact" }, &live);
     w.el("span", "b-sr", &format!("{name}: {phrase}"));
     w.open("span", "maw", &[]);
     w.open("span", "map", &[("title", phrase), ("aria-hidden", "true")]);
     w.text(phrase);
     w.close("span");
+    if swept {
+        w.open("span", "msw", &[("aria-hidden", "true"), ("data-p", phrase)]);
+        w.close("span");
+    }
     w.close("span");
     w.close("p");
 }
@@ -245,8 +249,13 @@ pub(super) fn said(w: &mut W<'_>, b: &Value, cont: bool, end: bool) {
     if !owner {
         files(w, b);
     }
-    if let Some(phrase) = activity.and_then(|a| get(a, "phrase")) {
-        activity_row(w, name, phrase);
+    if let Some((phrase, swept)) = activity.and_then(|a| {
+        Some((
+            get(a, "phrase")?,
+            a.get("shimmer").and_then(Value::as_bool) != Some(false),
+        ))
+    }) {
+        activity_row(w, name, phrase, swept);
     }
     w.close("div");
     if owner {

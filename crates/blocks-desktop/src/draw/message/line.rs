@@ -85,16 +85,28 @@ pub(super) fn shimmer(b: &Message, a: &Activity, ui: &mut Ui, cx: &Cx<'_>) {
         ui.painter().galley_with_override_text_color(rect.min, g.clone(), mute);
         let motion = look.style.as_ref().map_or(1.0, |s| f64::from(s.motion));
         if !look.still && motion > 0.0 {
-            let k = sweep(ui, r.id, SWEEP * f32::from_f64(motion));
-            let wide = rect.width() * SHEEN;
-            let x = rect.left() - wide + (rect.width() + wide) * k;
-            let window = Rect::from_min_size(pos2(x, rect.top()), vec2(wide, rect.height())).intersect(rect);
-            ui.painter_at(window).galley_with_override_text_color(rect.min, g, fg);
-            ui.ctx().request_repaint();
+            sheen(ui, r.id, rect, rect.min, g, motion, fg);
         }
         super::announce(ui, r.id, format!("{}: {}", b.name, a.phrase));
         r.on_hover_text(bidi::text(ui, &a.phrase));
     });
+}
+
+pub(super) fn sheen(
+    ui: &Ui,
+    id: egui::Id,
+    rect: Rect,
+    at: egui::Pos2,
+    g: std::sync::Arc<egui::Galley>,
+    motion: f64,
+    fg: egui::Color32,
+) {
+    let k = sweep(ui, id, SWEEP * f32::from_f64(motion));
+    let wide = rect.width() * SHEEN;
+    let x = rect.left() - wide + (rect.width() + wide) * k;
+    let window = Rect::from_min_size(pos2(x, rect.top()), vec2(wide, rect.height())).intersect(rect);
+    ui.painter_at(window).galley_with_override_text_color(at, g, fg);
+    ui.ctx().request_repaint();
 }
 
 fn sweep(ui: &Ui, id: egui::Id, took: f32) -> f32 {

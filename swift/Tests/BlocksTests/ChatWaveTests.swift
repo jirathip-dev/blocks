@@ -112,12 +112,18 @@ final class ChatWaveTests: XCTestCase {
         XCTAssertLessThanOrEqual(height(BlocksView(.message(divider), source: .core)), 60)
     }
 
-    func testTheShimmerLineIsStillUnlessShimmerIsOn() throws {
+    func testActivitySheenSweepsByDefaultAndStopsWhenShimmerIsFalse() throws {
         guard let activity = try message("message-working").activity else { return XCTFail("no activity") }
         XCTAssertFalse(Shimmer(activity: activity).still)
+        XCTAssertFalse(Doing(name: "Scout", activity: activity).still)
+        var omitted = activity
+        omitted.shimmer = nil
+        XCTAssertFalse(Shimmer(activity: omitted).still)
+        XCTAssertFalse(Doing(name: "Scout", activity: omitted).still)
         var off = activity
-        off.shimmer = nil
+        off.shimmer = false
         XCTAssertTrue(Shimmer(activity: off).still)
+        XCTAssertTrue(Doing(name: "Scout", activity: off).still)
     }
 
     func testTheBarFiltersRowsByTextAndLeavesOutThePicked() throws {

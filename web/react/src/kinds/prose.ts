@@ -1,5 +1,5 @@
 import { createElement, type ReactNode, useContext } from "react";
-import { type CellAlign, linkable, type Part, type Span, type Text } from "../../../src/core/index.ts";
+import { type CellAlign, codeFold, linkable, type Part, type Span, type Text } from "../../../src/core/index.ts";
 import { Cx } from "../act.ts";
 import { CodeCopy, type V } from "../draw.ts";
 import { type Attrs, h } from "../h.ts";
@@ -37,17 +37,17 @@ function table(p: Table): ReactNode {
 
 const pre = (p: Code, text: string) => h("pre", "", null, h("code", p.lang ? `lang-${p.lang}` : "", null, text));
 
-function code(p: Code, th: boolean): ReactNode {
+function code(p: Code, th: boolean, streaming: boolean): ReactNode {
   const head = h("div", "pcode-h", null, p.lang ? h("span", "pcode-l", null, p.lang) : null, createElement(CodeCopy, { text: p.text, th }));
   const lines = p.text.split("\n");
-  const n = p.fold ?? lines.length;
-  const mark: Attrs | null = p.fold != null ? { "data-fold": "" } : null;
-  if (lines.length <= n) return h("div", "pcode", mark, head, pre(p, p.text));
+  const n = codeFold(p.fold, lines.length, streaming);
+  const mark: Attrs | null = p.fold != null && p.fold > 0 ? { "data-fold": "" } : null;
+  if (n == null) return h("div", "pcode", mark, head, pre(p, p.text));
   const more = h("details", "", null, h("summary", "pfold", null, `Show all ${lines.length} lines`), pre(p, lines.slice(n).join("\n")));
-  return h("div", "pcode pfolded", mark, head, n > 0 ? pre(p, lines.slice(0, n).join("\n")) : null, more);
+  return h("div", "pcode pfolded", mark, head, pre(p, lines.slice(0, n).join("\n")), more);
 }
 
-function part(p: Part, th: boolean): ReactNode {
+function part(p: Part, th: boolean, streaming: boolean): ReactNode {
   switch (p.part) {
     case "heading":
       return h(`h${Math.min(6, Math.max(1, p.level))}`, "", null, ...spans(p.spans));
@@ -60,7 +60,7 @@ function part(p: Part, th: boolean): ReactNode {
     case "table":
       return table(p);
     case "code":
-      return code(p, th);
+      return code(p, th, streaming);
     case "rule":
       return h("hr", "", null);
   }
@@ -68,5 +68,6 @@ function part(p: Part, th: boolean): ReactNode {
 
 export function prose({ b, hooks }: V<Text>) {
   const th = useContext(Cx).locale.lang === "th";
-  return h("div", "prose", { ...hooks, ...(b.streaming ? { "aria-busy": "true" } : null) }, ...(b.parts ?? []).map((p) => part(p, th)));
+  const streaming = !!b.streaming;
+  return h("div", "prose", { ...hooks, ...(streaming ? { "aria-busy": "true" } : null) }, ...(b.parts ?? []).map((p) => part(p, th, streaming)));
 }

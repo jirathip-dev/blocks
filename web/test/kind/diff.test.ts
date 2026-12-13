@@ -4,15 +4,21 @@ import { all, ctx, part, render } from "../kit.ts";
 
 test("a diff draws its file, summary, each hunk's @@ line and its lines marked added, removed or context", () => {
   const b = { type: "diff", id: "d", file: "a.ts", summary: "+1 −1", hunks: [{ at: "@@ -1 +1 @@", lines: ["-x", "+y", " z", "\\ No newline", ""] }, { at: "@@ -9 +9 @@", lines: [] }] };
-  const e = render(b, ctx());
+  const c = ctx();
+  const e = render(b, c);
   strictEqual(e.className, "df b b-diff");
   strictEqual(e.getAttribute("aria-label"), "a.ts");
+  const d = fold(e, "dfd");
+  ok(d.open && d.children[0]?.classList.contains("dfh"));
   deepStrictEqual([part(e, "dff")?.textContent, part(e, "dfs")?.textContent], ["a.ts", "+1 −1"]);
   deepStrictEqual(all(e).filter((x) => x.classList.contains("dfk")).map((x) => x.textContent), ["@@ -1 +1 @@", "@@ -9 +9 @@"]);
   deepStrictEqual(
     all(e).filter((x) => x.classList.contains("dfl")).map((x) => [x.className, x.children[0].textContent, x.textContent]),
     [["dfl del", "-", "-x"], ["dfl add", "+", "+y"], ["dfl ctx", " ", " z"], ["dfl ctx", "\\", "\\ No newline"], ["dfl ctx", " ", " "]],
   );
+  d.open = false;
+  d.ontoggle();
+  ok(!fold(render(b, c), "dfd").open);
 });
 
 test("a diff with no hunks draws only its header, and one with no file or hunks list its fallback", () => {

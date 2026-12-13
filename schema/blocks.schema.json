@@ -152,7 +152,7 @@
       "type": "object"
     },
     "Activity": {
-      "description": "What a message's speaker is doing now: a short phrase and when it began; `shimmer` draws it as one line a sheen sweeps across, still under reduced motion.",
+      "description": "What a message's speaker is doing now: a short phrase and when it began; a sheen sweeps across it by default (`shimmer: false` turns it off, `shimmer: true` draws one quiet line), still under reduced motion.",
       "properties": {
         "phrase": {
           "type": "string"
@@ -2789,7 +2789,7 @@
     },
     "Diff": {
       "additionalProperties": true,
-      "description": "A file's diff; `trimmed` draws it as one row, and with `folded` its header folds it.",
+      "description": "A file's diff; `trimmed` draws it as one row, and its header folds it (`folded: true` starts shut).",
       "properties": {
         "added": {
           "format": "uint32",
@@ -8112,7 +8112,7 @@
     },
     "PickerField": {
       "additionalProperties": true,
-      "description": "One of a list of options; `as: \"segmented\"` draws up to four as a segmented control. `clear` adds an empty choice and a ✕ that picks it, sent as `\"\"`. `search` draws a box that filters the options as typed, the arrow keys and Return picking one; `multi` picks several, drawn as chips and sent as a list, `values` the ones picked at the start; `create` offers the typed text as a new option; `query` sends the typed text as that action, under the field's name, and the host answers with new `options`. `multi`, `create` and `query` draw the search box too.",
+      "description": "One of a list of options; `as: \"segmented\"` draws up to four as a segmented control. `clear` adds an empty choice and a ✕ that picks it, sent as `\"\"`. `search` draws a box that filters the options as typed, the arrow keys and Return picking one (on by default at eight or more options unless `search: false`); `multi` picks several, drawn as chips and sent as a list, `values` the ones picked at the start; `create` offers the typed text as a new option; `query` sends the typed text as that action, under the field's name, and the host answers with new `options`. `multi`, `create` and `query` draw the search box too.",
       "properties": {
         "as": {
           "anyOf": [

@@ -15,7 +15,7 @@ pub(super) fn parts(all: &[Part], id: Option<&str>, body: &TextStyle, streaming:
     let last = all.len().checked_sub(1);
     for (i, p) in all.iter().enumerate() {
         let key = id.map_or_else(|| ui.scope_id().with(("fold", i)), |id| Id::unique(("fold", id, i)));
-        part(p, (i, key), body, ui, cx, streaming && Some(i) == last);
+        part(p, (i, key), body, ui, cx, (streaming, streaming && Some(i) == last));
     }
     match all.last() {
         None | Some(Part::Rule) if streaming => caret(ui, look),
@@ -26,7 +26,7 @@ pub(super) fn parts(all: &[Part], id: Option<&str>, body: &TextStyle, streaming:
     }
 }
 
-fn part(p: &Part, at: (usize, Id), body: &TextStyle, ui: &mut Ui, cx: &mut Cx<'_>, end: bool) {
+fn part(p: &Part, at: (usize, Id), body: &TextStyle, ui: &mut Ui, cx: &mut Cx<'_>, (streaming, end): (bool, bool)) {
     let look = cx.look;
     match p {
         Part::Heading { level, spans: s } => {
@@ -56,9 +56,8 @@ fn part(p: &Part, at: (usize, Id), body: &TextStyle, ui: &mut Ui, cx: &mut Cx<'_
         }
         Part::Code { lang, text, fold } => {
             let lines = text.split('\n').count();
-            let shut = fold
-                .and_then(|n| usize::try_from(n).ok())
-                .filter(|n| lines > *n && !ui.data(|d| d.get_temp::<bool>(at.1)).unwrap_or_default());
+            let shut = Part::code_fold(*fold, lines, streaming)
+                .filter(|_| !ui.data(|d| d.get_temp::<bool>(at.1)).unwrap_or_default());
             let Some(n) = shut else {
                 return code((lang.as_deref(), text, text), at, ui, cx, end);
             };

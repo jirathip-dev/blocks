@@ -20,7 +20,7 @@ mod upload;
 pub use colour::ColourField;
 pub use date::DateField;
 pub use other::OtherField;
-pub(crate) use picker::segments;
+pub(crate) use picker::{picker_searched, segments};
 pub use picker::{PickerField, PickerLook};
 pub use scan::ScanField;
 pub use search::SearchField;

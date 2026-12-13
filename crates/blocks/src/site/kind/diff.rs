@@ -10,23 +10,18 @@ pub(super) fn draw(w: &mut W<'_>, b: &Value) {
     };
     w.open_block("div", "df", b, &[("role", "group"), ("aria-label", file)]);
     let drawn = get(b, "trimmed").is_none() && !hunks.is_empty();
-    let folded = b.get("folded").and_then(Value::as_bool).filter(|_| drawn);
-    match folded {
-        Some(shut) => {
-            w.open("details", "dfd", if shut { &[] } else { &[("open", "")] });
-            head(w, b, file, "summary");
-        }
-        None => head(w, b, file, "div"),
-    }
     if drawn {
+        let shut = b.get("folded").and_then(Value::as_bool).unwrap_or(false);
+        w.open("details", "dfd", if shut { &[] } else { &[("open", "")] });
+        head(w, b, file, "summary");
         w.open("div", "dfb", &[]);
         for k in hunks {
             hunk(w, k);
         }
         w.close("div");
-    }
-    if folded.is_some() {
         w.close("details");
+    } else {
+        head(w, b, file, "div");
     }
     w.close("div");
 }

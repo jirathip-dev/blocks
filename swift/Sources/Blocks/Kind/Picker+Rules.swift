@@ -12,8 +12,25 @@ extension FieldValue {
 }
 
 extension PickerField {
-    /// Whether it draws the search box: `search`, `multi`, `create` or `query`, as the crate's `PickerField::searched`.
-    public var searched: Bool { search == true || multi == true || create == true || query != nil }
+    /// Option count at or above which `searched` turns on when `search` is omitted.
+    public static let autoSearch = 8
+    /// Maximum deduplicated option count for a segmented picker.
+    public static let segments = 4
+
+    private var isSegmented: Bool {
+        guard `as` == .segmented else { return false }
+        var seen: [String] = []
+        for o in (options ?? []) + [value?.option].compactMap(\.self) where !o.isEmpty && !seen.contains(o) {
+            seen.append(o)
+        }
+        return seen.count <= Self.segments
+    }
+
+    /// Whether it draws the search box: `search`, `multi`, `create`, `query`, or at least `autoSearch` options unless `search == false`, as the crate's `PickerField::searched`.
+    public var searched: Bool {
+        multi == true || create == true || query != nil || search == true
+            || (search == nil && !isSegmented && (options?.count ?? 0) >= Self.autoSearch)
+    }
 
     /// What its search box lists for the typed `q`, as the crate's `PickerField::shortlist`: the options holding every typed word in any case, its value first, the `picked` ones left out of a multi picker; then, with `create`, the trimmed text as a new option when no option is it.
     public func shortlist(_ q: String, picked: [String] = []) -> (hits: [String], add: String?) {

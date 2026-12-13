@@ -194,6 +194,20 @@ test("the shimmer line: no name or face, the phrase in title, a polite status, a
   deepStrictEqual([sheen.getAttribute("aria-hidden"), sheen.dataset.p, sheen.textContent], ["true", "Mira and Scout are working…", ""]);
 });
 
+test("default activity draws sheen while keeping avatar, header and clock intact, and shimmer: false disables sheen", (t) => {
+  t.mock.timers.enable({ apis: ["setTimeout", "setInterval", "Date"], now: Date.parse("2026-01-01T09:00:42Z") });
+  const b = fixture("message-activity");
+  const e = render(b, ctx({ screen: `s-${Math.random()}` }));
+  ok(!e.classList.contains("shimmer") && part(e, "mav") && part(e, "mh"));
+  ok(part(e, "mact").classList.contains("msh"));
+  deepStrictEqual([part(e, "msw").getAttribute("aria-hidden"), part(e, "msw").dataset.p], ["true", "Reading both files"]);
+  strictEqual(text(part(e, "mat")), "· 42s");
+  const off = render(merged(b, { activity: { ...b.activity, shimmer: false } }), ctx({ screen: `s-${Math.random()}` }));
+  ok(!off.classList.contains("shimmer") && part(off, "mav") && part(off, "mh"));
+  ok(!part(off, "mact").classList.contains("msh") && part(off, "msw") === undefined);
+  strictEqual(text(part(off, "mat")), "· 42s");
+});
+
 const web = open({ width: 1440, height: 900 });
 
 const drawn = (blocks, size = { width: 1440, height: 900 }) =>

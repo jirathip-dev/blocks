@@ -51,6 +51,32 @@ final class PickerSearchTests: XCTestCase {
         XCTAssertFalse(try picker(#"{"name": "who", "options": ["a"]}"#).searched)
     }
 
+    func testAPickerAutoEnablesSearchAtEightOptionsUnlessOptedOutOrSegmented() throws {
+        let seven = (1...7).map { "\"o\($0)\"" }.joined(separator: ",")
+        let eight = (1...8).map { "\"o\($0)\"" }.joined(separator: ",")
+        let four = (1...4).map { "\"o\($0)\"" }.joined(separator: ",")
+        XCTAssertFalse(try picker(#"{"name": "p", "options": [\#(seven)]}"#).searched)
+        XCTAssertTrue(try picker(#"{"name": "p", "options": [\#(eight)]}"#).searched)
+        XCTAssertFalse(try picker(#"{"name": "p", "options": [\#(eight)], "search": false}"#).searched)
+        XCTAssertTrue(try picker(#"{"name": "p", "options": [\#(eight)], "search": false, "multi": true}"#).searched)
+        XCTAssertTrue(try picker(#"{"name": "p", "options": [\#(eight)], "search": false, "create": true}"#).searched)
+        XCTAssertTrue(try picker(#"{"name": "p", "options": [\#(eight)], "search": false, "query": "q"}"#).searched)
+        XCTAssertFalse(try picker(#"{"name": "p", "as": "segmented", "options": [\#(four)]}"#).searched)
+        XCTAssertTrue(try picker(#"{"name": "p", "as": "segmented", "options": [\#(eight)]}"#).searched)
+        let (autoWin, autoHost) = try mount(
+            #"{"type": "form", "id": "f", "action": "save", "fields": [{"type": "picker", "name": "p", "options": [\#(eight)]}]}"#,
+            sent: { _ in }
+        )
+        defer { autoWin.close() }
+        XCTAssertFalse(textFields(in: autoHost).isEmpty)
+        let (offWin, offHost) = try mount(
+            #"{"type": "form", "id": "f", "action": "save", "fields": [{"type": "picker", "name": "p", "options": [\#(eight)], "search": false}]}"#,
+            sent: { _ in }
+        )
+        defer { offWin.close() }
+        XCTAssertTrue(textFields(in: offHost).isEmpty)
+    }
+
     func testAMultiShortlistLeavesThePickedOutAndCreateOffersOnlyNewText() throws {
         let p = try picker(#"{"name": "crew", "multi": true, "create": true, "options": ["Anong", "Niran", "Ploy"]}"#)
         XCTAssertEqual(p.shortlist("", picked: ["Anong"]).hits, ["Niran", "Ploy"])

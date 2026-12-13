@@ -233,3 +233,62 @@ test("fold 0 copies without a leading newline, fold 1 keeps a real leading newli
   const r = await page.evaluate(runFoldZeroAndThai, [foldScreen, thScreen]);
   deepStrictEqual(r, { copied: ["a\nb", "\nb", "ok"], beforeTh: "คัดลอก", afterTh: "คัดลอกแล้ว" });
 });
+
+test("settled code over 30 lines auto-folds to 20 lines with persistent toggle; 30 lines, streaming and fold 0 stay open", async () => {
+  const lines = (n) => Array.from({ length: n }, (_, i) => `line-${i + 1}`).join("\n");
+  const cases = {
+    settled: thread([{ type: "prose", id: "s", parts: [{ part: "code", lang: "ts", text: lines(35) }] }]),
+    atThirty: thread([{ type: "prose", id: "e", parts: [{ part: "code", lang: "ts", text: lines(30) }] }]),
+    streaming: thread([{ type: "prose", id: "st", streaming: true, parts: [{ part: "code", lang: "ts", text: lines(31) }] }]),
+    foldZero: thread([{ type: "prose", id: "z", parts: [{ part: "code", lang: "ts", text: lines(35), fold: 0 }] }]),
+  };
+  const r = await page.evaluate(async (c) => {
+    const ctx = { screen: "s", act: async () => true, tap: () => {}, open: new Set(), theme: window.B.plain, store: { get: () => null, put: () => {} }, held: new Map() };
+    const root = document.getElementById("root");
+    root.replaceChildren(window.B.render(c.settled, ctx));
+    const box = root.querySelector('[data-id="s"] .pcode');
+    const summary = box.querySelector("details > summary")?.textContent ?? null;
+    const headLines = box.querySelector(":scope > pre").textContent.split("\n").length;
+    const more = box.querySelector("details");
+    const toggled = new Promise((res) => more.addEventListener("toggle", res, { once: true }));
+    more.querySelector("summary").click();
+    await toggled;
+    const openAfterClick = more.open;
+    root.replaceChildren(window.B.render(c.settled, ctx));
+    const openAfterRedraw = root.querySelector('[data-id="s"] details').open;
+
+    window.boot(c.atThirty);
+    const thirtyFolded = Boolean(document.querySelector('[data-id="e"] details'));
+
+    window.boot(c.streaming);
+    const preBefore = document.querySelector('[data-id="st"] .pcode > pre');
+    window.ops([{ op: "append", id: "st", text: "\nline-32\nline-33" }]);
+    const preAfter = document.querySelector('[data-id="st"] .pcode > pre');
+    const streamingFolded = Boolean(document.querySelector('[data-id="st"] details'));
+
+    window.boot(c.foldZero);
+    const zeroFolded = Boolean(document.querySelector('[data-id="z"] details'));
+    return {
+      summary,
+      headLines,
+      openAfterClick,
+      openAfterRedraw,
+      thirtyFolded,
+      streamingSamePre: preBefore === preAfter,
+      streamingLines: preAfter.textContent.split("\n").length,
+      streamingFolded,
+      zeroFolded,
+    };
+  }, cases);
+  deepStrictEqual(r, {
+    summary: "Show all 35 lines",
+    headLines: 20,
+    openAfterClick: true,
+    openAfterRedraw: true,
+    thirtyFolded: false,
+    streamingSamePre: true,
+    streamingLines: 33,
+    streamingFolded: false,
+    zeroFolded: false,
+  });
+});

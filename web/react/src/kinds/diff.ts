@@ -30,6 +30,5 @@ export function diff({ b, hooks }: V<Diff>) {
   ];
   if (!v.hunks) return h("div", "df", hooks, h("div", "dfh", null, ...parts));
   const box = h("div", "dfb", null, ...b.hunks.flatMap(hunk));
-  if (b.folded == null) return h("div", "df", hooks, h("div", "dfh", null, ...parts), box);
-  return h("div", "df", hooks, h("details", "dfd", { open: !b.folded }, h("summary", "dfh", null, ...parts), box));
+  return h("div", "df", hooks, h("details", "dfd", { open: b.folded !== true }, h("summary", "dfh", null, ...parts), box));
 }
