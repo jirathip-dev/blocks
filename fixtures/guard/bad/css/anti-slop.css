@@ -1,0 +1,3 @@
+.app-panel{border:1px solid var(--edge);color:var(--fg)}
+.app-sheet{backdrop-filter:var(--glass-blur)}
+.app-panel{border-radius:var(--radius);border-left:4px solid var(--l)}

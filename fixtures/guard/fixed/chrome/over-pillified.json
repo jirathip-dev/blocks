@@ -1,0 +1,22 @@
+{
+  "type": "screen",
+  "id": "s",
+  "title": "Orders",
+  "blocks": [
+    {
+      "type": "list",
+      "id": "orders",
+      "rows": [
+        {
+          "type": "row",
+          "id": "r1",
+          "title": "Order #42",
+          "subtitle": "VIP · Rush · Paid",
+          "badge": {
+            "text": "Open"
+          }
+        }
+      ]
+    }
+  ]
+}

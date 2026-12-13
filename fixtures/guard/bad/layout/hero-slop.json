@@ -1,0 +1,20 @@
+{
+  "type": "screen",
+  "id": "s",
+  "title": "Operations",
+  "blocks": [
+    {
+      "type": "stat",
+      "id": "kpi",
+      "items": [
+        { "label": "Open", "value": 12 },
+        { "label": "Running", "value": 4 },
+        { "label": "Queued", "value": 8 },
+        { "label": "Blocked", "value": 1 },
+        { "label": "Merged", "value": 19 },
+        { "label": "Failed", "value": 2 },
+        { "label": "Retries", "value": 5 }
+      ]
+    }
+  ]
+}

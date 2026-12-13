@@ -10,6 +10,7 @@ Guard version 19. A new error fails `blocks check`; a warning never fails.
 | `guard/baseline-stale` | error | 1 | a baseline entry is no longer found | Run `blocks check --tighten`. |
 | `lint/buttons-many` | error | 1 | more than 3 buttons in one group | Keep up to three; move the rest into a `menu`. |
 | `guard/capability-undeclared` | error | 16 | a block requires a capability not declared in `layout.json` | Declare the capability in `layout.json`'s `capabilities` list and pass its handler to `mount()`. |
+| `card/nested` | error | 18 | a card nested inside another card, or 3 or more stacked single-row cards inside a container where a hairlined list belongs | Flatten nested cards into rows or sections, replace stacked single-row cards with a hairlined `list`, or place cards directly inside an inset-framed `section` (`frame: "inset"`). |
 | `catalog/action` | error | 4 | an action its kind's catalog entry does not list | Send only an action the finding lists for this kind, spelt as written, or none. |
 | `catalog/field` | error | 4 | a field its kind's catalog entry does not offer, or one no catalog offers | Leave the field out: the kind takes the fields listed in the finding. |
 | `catalog/input` | error | 4 | a form field of a type its catalog entry does not list | Use only the field types the finding lists for this form. |
@@ -19,6 +20,7 @@ Guard version 19. A new error fails `blocks check`; a warning never fails.
 | `catalog/open` | error | 4 | a tap with `open`, `sheet` or `thread` in a block held to a catalog | Send an action instead; the app opens the screen. |
 | `catalog/size` | error | 4 | more blocks than its catalog's `max.blocks` | Say it in fewer blocks. |
 | `chips/too-many` | error | 16 | a chips block with more than 10 options | Use a `PickerField` (searchable picker) instead of a multi-row chip wall. |
+| `chrome/over-pillified` | error | 18 | more than 3 badges or pills on a single row or card, or more than 6 in one header or section | Keep at most 3 badges or pills on a row or card and at most 6 in a header or section; promote extra status pills to plain metadata or a table column. |
 | `render/clipped-text` | error | 2 | text is cut by its box with no ellipsis | Let the text wrap, or shorten it. |
 | `render/console` | error | 1 | a console error or an uncaught exception | Fix the script error; the message is in the finding. |
 | `contract/lost-confirm` | error | 19 | an action that required confirmation in the pre-refactor inventory lost its confirmation flow | Restore `confirm` on the refactored action so destructive or confirmed operations still ask before running. |
@@ -26,6 +28,8 @@ Guard version 19. A new error fails `blocks check`; a warning never fails.
 | `contract/missing-data` | error | 19 | a table column, stat, summary or displayed data field from the pre-refactor inventory is missing | Restore the missing data item (in a table, stat, DescriptionList, collapsible section, hover card, tab or modal) or pass `--waivers <file>` (default `<repo>/.blocks/contract-waivers.json`) with a non-empty `reason`. |
 | `contract/missing-field` | error | 19 | an input, select or filter field from the pre-refactor inventory is missing | Restore the missing field (in a form, FilterBar facet, table column facet, collapsible section or modal) or pass `--waivers <file>` (default `<repo>/.blocks/contract-waivers.json`) with a non-empty `reason`. |
 | `render/contrast` | error | 2 | text under 4.5:1 against what is drawn behind it (3:1 from 24 px, or 18.66 px bold); text over an image is skipped and counted | Use a token pair the scheme gate passes: `--fg` on `--bg`, or a tone's own pair. |
+| `copy/ai-slop` | error | 18 | generic AI marketing or filler copy, or repeated eyebrow/kicker clichés across sibling cards | Replace generic AI filler copy and repeated card kickers with concrete domain terminology and real operational data. |
+| `css/anti-slop` | error | 18 | CSS anti-slop patterns: side-tab accent stripes on rounded cards, raw `backdrop-filter: blur(...)` outside designated overlay/shell tokens, or muted gray text on tinted/colored surfaces | Drop card side-tab borders, use `var(--glass-blur)` for overlays, and use `var(--fg)` instead of muted gray on tinted or colored surfaces. |
 | `lint/dead-control` | error | 7 | a button, a tappable or chevron row, a link or an act whose action is missing, blank or not one of the host's `handlers` | Send an action the host lists in `.blocks/guard.json`'s `handlers`, or give the `tap` somewhere to go; else draw it as text. |
 | `lint/depth` | error | 1 | blocks nested deeper than 6 | Flatten it: open the inner part as a sheet or a screen of its own with `tap.open`. |
 | `lint/destructive-unconfirmed` | error | 1 | a destructive button or act sends an action with no confirm | Add a `confirm` whose title names what is lost. |
@@ -44,13 +48,14 @@ Guard version 19. A new error fails `blocks check`; a warning never fails.
 | `lint/label-empty` | error | 1 | a blank button, act, chip, option or field label, row title, or message, tool or attachment name | Give it a label of one to three words. |
 | `lint/label-long` | error | 1 | a button, act or chip label, or a message's or tool's name, over 30 characters, a system message's divider label over 80, or a badge over 20 | Shorten it to a verb and its object; move the rest to a `confirm` or a `text` block. |
 | `lint/label-twice` | error | 1 | two buttons or acts in one group with one label and different actions | Rename one so that each says what it does. |
+| `layout/hero-slop` | error | 18 | an unanchored KPI wall (more than 6 stat blocks or tiles without grouping) or redundant eyebrow/hero/KPI boilerplate on an operational screen | Group stats into named sections of at most 6 metrics, and remove marketing hero banners from operational screens. |
 | `lint/level-blocks` | warn | 1 | more than 12 blocks in one level, rows not counted | Group them into sections, or split the screen. |
 | `lint/menu-nested` | error | 9 | a menu entry with a menu of its own | List its entries in the one menu, or open a sheet with `tap.sheet`. |
 | `css/motion` | error | 2 | a transition or keyframe of anything but `transform` and `opacity` | Animate `transform` or `opacity` only. |
 | `lint/nav-depth` | error | 8 | a 3rd navigation level: a `nav` or `sidebar` in the panel beside another, itself beside a third | Keep 2 navigation levels: drop the middle bar, or open the inner part as a screen of its own with `tap.open`. |
 | `nav/group-too-long` | error | 16 | a nav group with more than 12 direct links | Move large dynamic collections (e.g. repos, projects, tenants) into a `PickerField` or a dedicated index screen instead of dumping them into the sidebar or phone More sheet. |
 | `nav/missing-icon` | error | 16 | a sidebar nav link with no icon or image | Supply a built-in Blocks icon name (e.g. inbox, list, folder, chat, gear, home) so desktop icon rails and phone bottom tabs don't fall back to single-letter initials. |
-| `lint/nesting` | error | 8 | a card or section inside a card or section, except a lane of a `columns` or `move` section, a card row of such a lane's list, or a direct card inside a `frame: "inset"` section, or a wrapper with no effect: a card or section below the root with one child and no field but its `type`, `id` and `blocks` | Keep the screen to screen, section, row: lift the inner card or section to the screen's level, and put the wrapper's one child in its place. |
+| `lint/nesting` | error | 8 | a section inside a card or section, or a card inside a non-inset section (except a lane of a `columns` or `move` section, a card row of such a lane's list, or a direct card inside a `frame: "inset"` section), or a wrapper with no effect: a card or section below the root with one child and no field but its `type`, `id` and `blocks` | Keep the screen to screen, section, row: lift the inner card or section to the screen's level, opt into `section.frame = "inset"`, or put the wrapper's one child in its place. |
 | `guard/no-inline-waiver` | error | 18 | an inline waiver or suppression attribute or comment appears in screen JSON | Remove inline suppressions from the screen JSON; record waivers only in `.blocks/baseline/<screen>.json` with a non-empty `reason`. |
 | `render/no-name` | error | 2 | an actionable element or image with no accessible name | Give it a label, or an `alt` for an image. |
 | `css/no-restyle` | error | 18 | adopter stylesheet overrides Blocks internal classes or hardcodes raw colors or layout radii | Remove Blocks internal class overrides and hardcoded colors or radii; customize look with theme tokens and CSS variables. |
@@ -394,6 +399,58 @@ Correct:
   ],
   "id": "s",
   "title": "Queue",
+  "type": "screen"
+}
+```
+
+### `card/nested`
+
+Incorrect:
+
+```json
+{
+  "blocks": [
+    {
+      "blocks": [
+        {
+          "id": "step",
+          "subtitle": "passed",
+          "title": "Test",
+          "type": "card"
+        }
+      ],
+      "id": "run",
+      "title": "Build",
+      "type": "card"
+    }
+  ],
+  "id": "s",
+  "title": "Runs",
+  "type": "screen"
+}
+```
+
+Correct:
+
+```json
+{
+  "blocks": [
+    {
+      "blocks": [
+        {
+          "id": "step",
+          "title": "Test",
+          "type": "row",
+          "value": "passed"
+        }
+      ],
+      "id": "run",
+      "title": "Build",
+      "type": "card"
+    }
+  ],
+  "id": "s",
+  "title": "Runs",
   "type": "screen"
 }
 ```
@@ -862,6 +919,72 @@ Correct:
 }
 ```
 
+### `chrome/over-pillified`
+
+Incorrect:
+
+```json
+{
+  "blocks": [
+    {
+      "id": "orders",
+      "rows": [
+        {
+          "badge": {
+            "text": "Open"
+          },
+          "badges": [
+            {
+              "text": "VIP"
+            },
+            {
+              "text": "Rush"
+            },
+            {
+              "text": "Paid"
+            }
+          ],
+          "id": "r1",
+          "title": "Order #42",
+          "type": "row"
+        }
+      ],
+      "type": "list"
+    }
+  ],
+  "id": "s",
+  "title": "Orders",
+  "type": "screen"
+}
+```
+
+Correct:
+
+```json
+{
+  "blocks": [
+    {
+      "id": "orders",
+      "rows": [
+        {
+          "badge": {
+            "text": "Open"
+          },
+          "id": "r1",
+          "subtitle": "VIP · Rush · Paid",
+          "title": "Order #42",
+          "type": "row"
+        }
+      ],
+      "type": "list"
+    }
+  ],
+  "id": "s",
+  "title": "Orders",
+  "type": "screen"
+}
+```
+
 ### `render/clipped-text`
 
 Incorrect:
@@ -977,6 +1100,59 @@ Correct:
   "title": "Bad",
   "type": "screen"
 }
+```
+
+### `copy/ai-slop`
+
+Incorrect:
+
+```json
+{
+  "blocks": [
+    {
+      "id": "intro",
+      "markdown": "Welcome to our all-in-one hub to effortlessly supercharge your workflow.",
+      "type": "text"
+    }
+  ],
+  "id": "s",
+  "title": "Billing",
+  "type": "screen"
+}
+```
+
+Correct:
+
+```json
+{
+  "blocks": [
+    {
+      "id": "intro",
+      "markdown": "Three invoices are awaiting approval this week.",
+      "type": "text"
+    }
+  ],
+  "id": "s",
+  "title": "Billing",
+  "type": "screen"
+}
+```
+
+### `css/anti-slop`
+
+Incorrect:
+
+```css
+.app-panel{border:1px solid var(--edge);color:var(--fg)}
+.app-sheet{backdrop-filter:var(--glass-blur)}
+.app-panel{border-radius:var(--radius);border-left:4px solid var(--l)}
+```
+
+Correct:
+
+```css
+.app-panel{border:1px solid var(--edge);color:var(--fg)}
+.app-sheet{backdrop-filter:var(--glass-blur)}
 ```
 
 ### `lint/dead-control`
@@ -2019,6 +2195,120 @@ Correct:
 }
 ```
 
+### `layout/hero-slop`
+
+Incorrect:
+
+```json
+{
+  "blocks": [
+    {
+      "id": "kpi",
+      "items": [
+        {
+          "label": "Open",
+          "value": 12
+        },
+        {
+          "label": "Running",
+          "value": 4
+        },
+        {
+          "label": "Queued",
+          "value": 8
+        },
+        {
+          "label": "Blocked",
+          "value": 1
+        },
+        {
+          "label": "Merged",
+          "value": 19
+        },
+        {
+          "label": "Failed",
+          "value": 2
+        },
+        {
+          "label": "Retries",
+          "value": 5
+        }
+      ],
+      "type": "stat"
+    }
+  ],
+  "id": "s",
+  "title": "Operations",
+  "type": "screen"
+}
+```
+
+Correct:
+
+```json
+{
+  "blocks": [
+    {
+      "blocks": [
+        {
+          "id": "queue-kpi",
+          "items": [
+            {
+              "label": "Open",
+              "value": 12
+            },
+            {
+              "label": "Running",
+              "value": 4
+            },
+            {
+              "label": "Queued",
+              "value": 8
+            },
+            {
+              "label": "Blocked",
+              "value": 1
+            }
+          ],
+          "type": "stat"
+        }
+      ],
+      "header": "Queue",
+      "id": "queue",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "id": "outcomes-kpi",
+          "items": [
+            {
+              "label": "Merged",
+              "value": 19
+            },
+            {
+              "label": "Failed",
+              "value": 2
+            },
+            {
+              "label": "Retries",
+              "value": 5
+            }
+          ],
+          "type": "stat"
+        }
+      ],
+      "header": "Outcomes",
+      "id": "outcomes",
+      "type": "section"
+    }
+  ],
+  "id": "s",
+  "title": "Operations",
+  "type": "screen"
+}
+```
+
 ### `lint/level-blocks`
 
 Incorrect:
@@ -2603,10 +2893,16 @@ Incorrect:
     {
       "blocks": [
         {
+          "blocks": [
+            {
+              "id": "step-note",
+              "markdown": "Passed",
+              "type": "text"
+            }
+          ],
+          "header": "Test",
           "id": "step",
-          "subtitle": "passed",
-          "title": "Test",
-          "type": "card"
+          "type": "section"
         }
       ],
       "id": "run",

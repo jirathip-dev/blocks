@@ -1,0 +1,12 @@
+{
+  "type": "screen",
+  "id": "s",
+  "title": "Billing",
+  "blocks": [
+    {
+      "type": "text",
+      "id": "intro",
+      "markdown": "Welcome to our all-in-one hub to effortlessly supercharge your workflow."
+    }
+  ]
+}

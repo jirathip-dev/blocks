@@ -1,5 +1,6 @@
 pub mod contract;
 pub mod css;
+mod css_lint;
 mod cx;
 pub mod explore;
 mod judge;
@@ -11,6 +12,7 @@ pub mod skill;
 pub mod states;
 pub mod stress;
 
+pub use css_lint::lint_css;
 pub use cx::lint_with;
 pub use judge::{judge, tighten};
 pub use pin::{Commit, Pin, Repo, Sum, Theme};

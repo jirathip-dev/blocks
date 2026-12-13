@@ -9,10 +9,16 @@
       "title": "Build",
       "blocks": [
         {
-          "type": "card",
+          "type": "section",
           "id": "step",
-          "title": "Test",
-          "subtitle": "passed"
+          "header": "Test",
+          "blocks": [
+            {
+              "type": "text",
+              "id": "step-note",
+              "markdown": "Passed"
+            }
+          ]
         }
       ]
     },

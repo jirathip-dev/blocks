@@ -4,6 +4,7 @@ mod baseline_grew;
 mod baseline_stale;
 mod buttons_many;
 mod capability_undeclared;
+mod card_nested;
 mod catalog_action;
 mod catalog_field;
 mod catalog_input;
@@ -13,6 +14,7 @@ mod catalog_media;
 mod catalog_open;
 mod catalog_size;
 mod chips_too_many;
+mod chrome_over_pillified;
 mod clipped_text;
 mod console;
 mod contract_lost_confirm;
@@ -20,6 +22,8 @@ mod contract_missing_action;
 mod contract_missing_data;
 mod contract_missing_field;
 mod contrast;
+mod copy_ai_slop;
+mod css_anti_slop;
 mod dead_control;
 mod depth;
 mod destructive_unconfirmed;
@@ -38,6 +42,7 @@ mod island_unsized;
 mod label_empty;
 mod label_long;
 mod label_twice;
+mod layout_hero_slop;
 mod level_blocks;
 mod menu_nested;
 mod motion;
@@ -89,6 +94,7 @@ pub static RULES: &[&Rule] = &[
     &baseline_stale::RULE,
     &buttons_many::RULE,
     &capability_undeclared::RULE,
+    &card_nested::RULE,
     &catalog_action::RULE,
     &catalog_field::RULE,
     &catalog_input::RULE,
@@ -98,6 +104,7 @@ pub static RULES: &[&Rule] = &[
     &catalog_open::RULE,
     &catalog_size::RULE,
     &chips_too_many::RULE,
+    &chrome_over_pillified::RULE,
     &clipped_text::RULE,
     &console::RULE,
     &contract_lost_confirm::RULE,
@@ -105,6 +112,8 @@ pub static RULES: &[&Rule] = &[
     &contract_missing_data::RULE,
     &contract_missing_field::RULE,
     &contrast::RULE,
+    &copy_ai_slop::RULE,
+    &css_anti_slop::RULE,
     &dead_control::RULE,
     &depth::RULE,
     &destructive_unconfirmed::RULE,
@@ -123,6 +132,7 @@ pub static RULES: &[&Rule] = &[
     &label_empty::RULE,
     &label_long::RULE,
     &label_twice::RULE,
+    &layout_hero_slop::RULE,
     &level_blocks::RULE,
     &menu_nested::RULE,
     &motion::RULE,
@@ -169,6 +179,7 @@ pub(super) const CHECKS: &[fn(&Cx, &mut Vec<Seen>)] = &[
     actions_many::check,
     buttons_many::check,
     capability_undeclared::check,
+    card_nested::check,
     catalog_action::check,
     catalog_field::check,
     catalog_input::check,
@@ -178,6 +189,8 @@ pub(super) const CHECKS: &[fn(&Cx, &mut Vec<Seen>)] = &[
     catalog_open::check,
     catalog_size::check,
     chips_too_many::check,
+    chrome_over_pillified::check,
+    copy_ai_slop::check,
     dead_control::check,
     depth::check,
     destructive_unconfirmed::check,
@@ -190,6 +203,7 @@ pub(super) const CHECKS: &[fn(&Cx, &mut Vec<Seen>)] = &[
     label_empty::check,
     label_long::check,
     label_twice::check,
+    layout_hero_slop::check,
     level_blocks::check,
     menu_nested::check,
     nav_depth::check,
@@ -219,6 +233,7 @@ pub const VERSION: u16 = newest(&[
     baseline_stale::RULE.since,
     buttons_many::RULE.since,
     capability_undeclared::RULE.since,
+    card_nested::RULE.since,
     catalog_action::RULE.since,
     catalog_field::RULE.since,
     catalog_input::RULE.since,
@@ -228,6 +243,7 @@ pub const VERSION: u16 = newest(&[
     catalog_open::RULE.since,
     catalog_size::RULE.since,
     chips_too_many::RULE.since,
+    chrome_over_pillified::RULE.since,
     clipped_text::RULE.since,
     console::RULE.since,
     contract_lost_confirm::RULE.since,
@@ -235,6 +251,8 @@ pub const VERSION: u16 = newest(&[
     contract_missing_data::RULE.since,
     contract_missing_field::RULE.since,
     contrast::RULE.since,
+    copy_ai_slop::RULE.since,
+    css_anti_slop::RULE.since,
     dead_control::RULE.since,
     depth::RULE.since,
     destructive_unconfirmed::RULE.since,
@@ -253,6 +271,7 @@ pub const VERSION: u16 = newest(&[
     label_empty::RULE.since,
     label_long::RULE.since,
     label_twice::RULE.since,
+    layout_hero_slop::RULE.since,
     level_blocks::RULE.since,
     menu_nested::RULE.since,
     motion::RULE.since,

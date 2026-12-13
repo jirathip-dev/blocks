@@ -1,6 +1,6 @@
 use serde_json::Value;
 
-use crate::guard::cx::{each, list, Cx};
+use crate::guard::cx::{each, list, Cx, Node};
 use crate::guard::{Rule, Seen, Severity};
 pub(super) const RULE: Rule = Rule {
     id: "lint/placeholder",
@@ -31,9 +31,26 @@ const TEXTS: [&str; 15] = [
     "footer", "message", "alt",
 ];
 
-fn words(s: &str) -> Vec<String> {
+pub(super) fn words(s: &str) -> Vec<String> {
     let all = s.split(|c: char| !c.is_alphanumeric()).filter(|w| !w.is_empty());
     all.map(str::to_lowercase).collect()
+}
+
+pub(super) fn block_texts(b: &Node) -> Vec<String> {
+    let mut texts: Vec<String> = vec![];
+    each(b.o, &mut |_, k, v| {
+        if !TEXTS.contains(&k) {
+            return;
+        }
+        if let Some(s) = v.as_str() {
+            texts.push(s.to_owned());
+        } else if let Some(a) = v.as_array() {
+            texts.extend(a.iter().filter_map(Value::as_str).map(str::to_owned));
+        }
+    });
+    let cells = list(b.o, "rows").filter_map(|r| r.get("cells")?.as_object());
+    texts.extend(cells.flat_map(|c| c.values().filter_map(Value::as_str).map(str::to_owned)));
+    texts
 }
 
 fn hit<'w>(s: &str, list: &'w [Vec<String>]) -> impl Iterator<Item = &'w [String]> {
@@ -47,19 +64,7 @@ pub(super) fn check(cx: &Cx, out: &mut Vec<Seen>) {
     let extra = cx.placeholders.iter().map(String::as_str);
     let stand_ins: Vec<Vec<String>> = WORDS.into_iter().chain(extra).map(words).collect();
     for b in &cx.blocks {
-        let mut texts: Vec<String> = vec![];
-        each(b.o, &mut |_, k, v| {
-            if !TEXTS.contains(&k) {
-                return;
-            }
-            if let Some(s) = v.as_str() {
-                texts.push(s.to_owned());
-            } else if let Some(a) = v.as_array() {
-                texts.extend(a.iter().filter_map(Value::as_str).map(str::to_owned));
-            }
-        });
-        let cells = list(b.o, "rows").filter_map(|r| r.get("cells")?.as_object());
-        texts.extend(cells.flat_map(|c| c.values().filter_map(Value::as_str).map(str::to_owned)));
+        let texts = block_texts(b);
         let mut seen: Vec<String> = texts
             .iter()
             .flat_map(|t| hit(t, &stand_ins))

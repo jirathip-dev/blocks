@@ -1,0 +1,12 @@
+{
+  "type": "screen",
+  "id": "s",
+  "title": "Billing",
+  "blocks": [
+    {
+      "type": "text",
+      "id": "intro",
+      "markdown": "Three invoices are awaiting approval this week."
+    }
+  ]
+}

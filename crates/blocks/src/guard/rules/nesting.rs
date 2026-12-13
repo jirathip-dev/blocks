@@ -1,22 +1,22 @@
 use serde_json::Value;
 
 use crate::built::LISTS;
-use crate::guard::cx::{Cx, Node};
+use crate::guard::cx::{text, Cx, Node};
 use crate::guard::{Rule, Seen, Severity};
 
 pub(super) const RULE: Rule = Rule {
     id: "lint/nesting",
     severity: Severity::Error,
     since: 8,
-    what: "a card or section inside a card or section, except a lane of a `columns` or `move` section, a card row of such a lane's list, or a direct card inside a `frame: \"inset\"` section, or a wrapper with no effect: a card or section below the root with one child and no field but its `type`, `id` and `blocks`",
-    fix: "Keep the screen to screen, section, row: lift the inner card or section to the screen's level, and put the wrapper's one child in its place.",
+    what: "a section inside a card or section, or a card inside a non-inset section (except a lane of a `columns` or `move` section, a card row of such a lane's list, or a direct card inside a `frame: \"inset\"` section), or a wrapper with no effect: a card or section below the root with one child and no field but its `type`, `id` and `blocks`",
+    fix: "Keep the screen to screen, section, row: lift the inner card or section to the screen's level, opt into `section.frame = \"inset\"`, or put the wrapper's one child in its place.",
 };
 
 const BOXES: [&str; 2] = ["card", "section"];
 
 pub(super) fn check(cx: &Cx, out: &mut Vec<Seen>) {
     for b in cx.blocks.iter().filter(|b| BOXES.contains(&b.kind)) {
-        if let Some(up) = boxed_by(cx, b).filter(|_| !laid_out(cx, b)) {
+        if let Some(up) = boxed_by(cx, b).filter(|up| !(laid_out(cx, b) || b.kind == "card" && up.kind == "card")) {
             out.push(RULE.saw(&b.at, format!("{} inside {}", b.kind, up.kind)));
         } else if no_effect(b) {
             out.push(RULE.saw(&b.at, "wrapper with no effect"));
@@ -33,14 +33,16 @@ fn lane(cx: &Cx, b: &Node) -> bool {
     b.kind == "section" && cx.parent(b).is_some_and(|p| p.kind == "section" && lays_out(p))
 }
 
+fn inset(cx: &Cx, b: &Node) -> bool {
+    cx.parent(b)
+        .is_some_and(|p| p.kind == "section" && text(p.o, "frame") == Some("inset"))
+}
+
 fn laid_out(cx: &Cx, b: &Node) -> bool {
     if b.kind != "card" {
         return lane(cx, b);
     }
-    if cx
-        .parent(b)
-        .is_some_and(|p| p.kind == "section" && p.o.get("frame").and_then(Value::as_str) == Some("inset"))
-    {
+    if inset(cx, b) {
         return true;
     }
     let list = cx.parent(b).filter(|l| l.kind == "list");

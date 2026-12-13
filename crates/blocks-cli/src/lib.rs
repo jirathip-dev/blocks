@@ -4,6 +4,7 @@ mod eval;
 mod explore;
 mod fetch;
 mod files;
+mod hook;
 mod inventory;
 mod mcp;
 mod mcp_catalog;
@@ -29,7 +30,7 @@ use std::process::ExitCode;
 
 use blocks::guard::{self, Baseline, Finding, Held, Outcome, Scope, Seen, Severity};
 
-const USAGE: &str = "usage: blocks inventory <source>… [--out <file>] | blocks check [--base <ref>] [--all] [--render] [--stress [--shot [<fixture>…] | --shots <dir>]] [--states] [--css <path>] [--explore [--seed <n>] [--minutes <n>]] [--tighten] [--json] [--format text|json|sarif] [--out <file>] | blocks check --contract <before.inventory.json> [<screen.json|dir>…] [--waivers <file>] [--json] [--format text|json|sarif] [--out <file>] | blocks check --app <url> [--max-routes <n>] [--skip <pattern>]… [--shots <dir>] [--json] [--format text|json] [--no-schema] [--out <file>] | blocks check --replay <steps.json> [--render] | blocks check --shot <fixture>… | blocks theme bump <commit> | blocks theme write | blocks theme gate [<dir>] | blocks skill --to <dir> | blocks scaffold --list | blocks scaffold <archetype> [--title <title>] [--out <path>] | blocks mcp | blocks new kind <name> | blocks read <catalog.json> < reply.txt | blocks prompt <catalog.json> | blocks eval <dir> --replies <dir> [--model <command> [--system <file>]] | blocks eval --skill <evals dir> --replies <dir>";
+const USAGE: &str = "usage: blocks inventory <source>… [--out <file>] | blocks check [--base <ref>] [--all] [--render] [--stress [--shot [<fixture>…] | --shots <dir>]] [--states] [--css <path>] [--explore [--seed <n>] [--minutes <n>]] [--tighten] [--json] [--format text|json|sarif] [--out <file>] | blocks check --hook [<file>…] | blocks check --contract <before.inventory.json> [<screen.json|dir>…] [--waivers <file>] [--json] [--format text|json|sarif] [--out <file>] | blocks check --app <url> [--max-routes <n>] [--skip <pattern>]… [--shots <dir>] [--json] [--format text|json] [--no-schema] [--out <file>] | blocks check --replay <steps.json> [--render] | blocks check --shot <fixture>… | blocks theme bump <commit> | blocks theme write | blocks theme gate [<dir>] | blocks skill --to <dir> | blocks scaffold --list | blocks scaffold <archetype> [--title <title>] [--out <path>] | blocks mcp | blocks new kind <name> | blocks read <catalog.json> < reply.txt | blocks prompt <catalog.json> | blocks eval <dir> --replies <dir> [--model <command> [--system <file>]] | blocks eval --skill <evals dir> --replies <dir>";
 
 #[derive(Default, PartialEq, Eq)]
 pub(crate) enum Format {
@@ -61,13 +62,14 @@ struct Flags {
     skip: Vec<String>,
     shots: Option<String>,
     no_schema: bool,
+    hook: bool,
     contract: Option<String>,
     waivers: Option<String>,
     targets: Vec<String>,
     help: bool,
 }
 
-/// `blocks check` lints, draws with `--render`, runs Thai/mobile/dark-mode/cardinality stress with `--stress`, verifies a live mounted shell in `WebKit` with `--app <url>`, and judges the screens `.blocks/guard.json` names; `blocks skill` writes the usage skill; `blocks scaffold` lists or emits guard-verified starter screens; `blocks mcp` serves the live catalog, schemas, theme tokens, guard rules, scaffolds and checker over stdio MCP JSON-RPC; `blocks new kind` writes a kind's five files; `blocks read` reads a model's reply on stdin under a catalog; `blocks prompt` prints a catalog's system prompt; `blocks eval` scores recorded model replies, or with `--skill` recorded screens against the skill's evals; exit 0 ok, 1 a finding, 2 a broken setup.
+/// `blocks check` lints, draws with `--render`, checks edited files fast with `--hook`, runs Thai/mobile/dark-mode/cardinality stress with `--stress`, verifies a live mounted shell in `WebKit` with `--app <url>`, and judges the screens `.blocks/guard.json` names; `blocks skill` writes the usage skill; `blocks scaffold` lists or emits guard-verified starter screens; `blocks mcp` serves the live catalog, schemas, theme tokens, guard rules, scaffolds and checker over stdio MCP JSON-RPC; `blocks new kind` writes a kind's five files; `blocks read` reads a model's reply on stdin under a catalog; `blocks prompt` prints a catalog's system prompt; `blocks eval` scores recorded model replies, or with `--skill` recorded screens against the skill's evals; exit 0 ok, 1 a finding, 2 a broken setup.
 pub fn main() -> ExitCode {
     let args: Vec<String> = std::env::args().skip(1).collect();
     match run(&args) {
@@ -97,6 +99,7 @@ fn flags(args: &[String]) -> Result<Flags, String> {
     while let Some(a) = it.next() {
         match a.as_str() {
             "--help" | "-h" => f.help = true,
+            "--hook" => f.hook = true,
             "--base" => f.base = Some(value(&mut it, a)?),
             "--all" => f.all = true,
             "--render" => f.render = true,
@@ -225,6 +228,25 @@ fn check_app(f: &Flags, url: String) -> Result<bool, String> {
 fn check_dispatch(f: &Flags) -> Option<Result<bool, String>> {
     if f.help {
         return Some(write(None, &format!("{USAGE}\n")).map(|()| true));
+    }
+    if f.hook {
+        if f.render
+            || f.stress
+            || f.explore
+            || f.app.is_some()
+            || f.contract.is_some()
+            || f.waivers.is_some()
+            || f.tighten
+            || f.replay.is_some()
+            || !f.shot.is_empty()
+            || f.shots.is_some()
+            || f.max_routes.is_some()
+            || !f.skip.is_empty()
+            || f.no_schema
+        {
+            return Some(Err("--hook runs static checks only and cannot be combined with render, stress, explore, app, contract, replay, shot or tighten".into()));
+        }
+        return Some(hook::run(&f.targets));
     }
     if f.app.is_some() && f.contract.is_some() {
         return Some(Err("--app and --contract cannot be combined".into()));

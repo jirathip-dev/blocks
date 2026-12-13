@@ -1,0 +1,20 @@
+{
+  "type": "screen",
+  "id": "s",
+  "title": "Runs",
+  "blocks": [
+    {
+      "type": "card",
+      "id": "run",
+      "title": "Build",
+      "blocks": [
+        {
+          "type": "row",
+          "id": "step",
+          "title": "Test",
+          "value": "passed"
+        }
+      ]
+    }
+  ]
+}

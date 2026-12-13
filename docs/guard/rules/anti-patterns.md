@@ -248,3 +248,34 @@ Hand-coded `.html` / `.css` mockups drift immediately from Blocks' real kinds, l
 - Author real Blocks `Screen` JSON (and `layout.json` when shell navigation changes) using the workflow in `templates/design.md`.
 - Render screenshots with `blocks check --shot <fixture>` at `1440x900` and `390x844` under the repo's pinned theme, and pass `blocks check --render` with **0 findings** before submitting for owner approval.
 - Treat the approved Blocks JSON fixtures as the literal contract `impl` builds against.
+
+---
+
+## 8. Card-in-card soup and stacked single-row cards (`card/nested`)
+
+Nesting a `card` inside another `card`, or stacking 3+ single-row `card` boxes inside one container, creates visual border soup where a hairlined `list` or flat `row` hierarchy belongs. Use `section` with `frame: "inset"` when cards must sit inside a framed group.
+
+---
+
+## 9. Over-pillified rows, cards, and headers (`chrome/over-pillified`)
+
+More than 3 badges/pills on a single `row` or `card`, or more than 6 in one header or `section`, turns status chrome into noise. Keep at most 1–3 high-signal pills per item and promote secondary labels into plain metadata or table columns.
+
+---
+
+## 10. Generic AI marketing copy and repeated card kickers (`copy/ai-slop`)
+
+Filler phrases (`"Welcome to..."`, `"Effortlessly..."`, `"Supercharge..."`, `"Seamless..."`, `"Unlock..."`, `"Empower..."`, `"All-in-one..."`, `"Get started today"`, `"Everything you need"`) and repeated eyebrow kickers across sibling cards obscure real domain state. Write concrete operational copy.
+
+---
+
+## 11. Unanchored KPI walls and operational hero banners (`layout/hero-slop`)
+
+Placing more than 6 `stat` blocks or tiles in one ungrouped wall, or stacking eyebrow + `hero` + `stat` boilerplate above an operational screen, pushes primary work below the fold. Group stats into named sections of at most 6 metrics and omit marketing heroes on operational screens.
+
+---
+
+## 12. CSS anti-slop side-tabs, raw blur, and gray-on-color (`css/anti-slop`)
+
+Avoid `border-left` / `border-inline-start` accent stripes on rounded cards, raw `backdrop-filter: blur(...)` outside Blocks' overlay tokens (`var(--glass-blur)`), and muted gray foreground text (`var(--mute)`) layered directly over tinted or colored surfaces. Run `blocks check --hook` at edit time for instant static feedback.
+

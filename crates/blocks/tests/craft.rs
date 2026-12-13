@@ -124,7 +124,7 @@ fn screen_has_rule(blocks: &serde_json::Value, rule: &str) -> bool {
 fn guard_accepts_structured_empty_and_inset_card_and_rejects_violations() {
     let rules: Vec<String> = lint(&Built::new(valid_guard_screen()), &[])
         .into_iter()
-        .filter(|f| f.rule == "lint/empty-state" || f.rule == "lint/nesting")
+        .filter(|f| f.rule == "lint/empty-state" || f.rule == "lint/nesting" || f.rule == "card/nested")
         .map(|f| f.rule)
         .collect();
     assert!(rules.is_empty(), "{rules:?}");
@@ -164,9 +164,9 @@ fn guard_accepts_structured_empty_and_inset_card_and_rejects_violations() {
                     "blocks": [{ "type": "card", "id": "inner", "title": "Inner" }]
                 }]
             }]),
-            "lint/nesting",
+            "card/nested",
         ),
-        "card inside card inside inset section must still trigger lint/nesting"
+        "card inside card inside inset section must still trigger card/nested"
     );
 }
 

@@ -109,7 +109,9 @@ pub struct Ignore {
 }
 
 impl Ignore {
-    pub(crate) fn covers(&self, f: &Finding) -> bool {
+    /// Whether this ignore covers the given finding.
+    #[must_use]
+    pub fn covers(&self, f: &Finding) -> bool {
         self.rule == f.rule && covers_at(&self.at, &f.at)
     }
 }
@@ -125,7 +127,9 @@ pub struct Known {
 }
 
 impl Known {
-    pub(crate) fn covers(&self, f: &Finding) -> bool {
+    /// Whether this baseline entry covers the given finding.
+    #[must_use]
+    pub fn covers(&self, f: &Finding) -> bool {
         self.rule == f.rule && covers_at(&self.at, &f.at)
     }
 
@@ -339,7 +343,11 @@ pub struct Outcome {
 
 pub(super) fn doc(id: &str) -> &'static str {
     match id {
-        "nav/group-too-long"
+        "card/nested"
+        | "chrome/over-pillified"
+        | "copy/ai-slop"
+        | "layout/hero-slop"
+        | "nav/group-too-long"
         | "chips/too-many"
         | "nav/missing-icon"
         | "shell/side-chrome"

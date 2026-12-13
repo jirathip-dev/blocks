@@ -1,0 +1,32 @@
+{
+  "type": "screen",
+  "id": "s",
+  "title": "Orders",
+  "blocks": [
+    {
+      "type": "list",
+      "id": "orders",
+      "rows": [
+        {
+          "type": "row",
+          "id": "r1",
+          "title": "Order #42",
+          "badge": {
+            "text": "Open"
+          },
+          "badges": [
+            {
+              "text": "VIP"
+            },
+            {
+              "text": "Rush"
+            },
+            {
+              "text": "Paid"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

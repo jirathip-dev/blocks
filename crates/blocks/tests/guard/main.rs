@@ -1,3 +1,4 @@
+mod anti_slop;
 mod board;
 mod capabilities;
 mod catalog_media;
@@ -40,19 +41,21 @@ fn files(dir: &str) -> Vec<PathBuf> {
     out
 }
 
+const ENGINES: &[&str] = &[
+    "lint", "render", "css", "explore", "guard", "catalog", "theme", "nav", "chips", "shell", "skill", "contract",
+    "card", "chrome", "copy", "layout",
+];
+
 #[test]
 fn every_rule_has_a_what_a_fix_an_engine_and_a_unique_id() {
     let mut ids = BTreeSet::new();
-    let engines = [
-        "lint", "render", "css", "explore", "guard", "catalog", "theme", "nav", "chips", "shell", "skill", "contract",
-    ];
     for r in RULES {
         assert!(ids.insert(r.id), "{}: the id twice", r.id);
         assert!(!r.what.trim().is_empty(), "{}: no what", r.id);
         assert!(r.fix.ends_with('.') && r.fix.len() > 10, "{}: no fix sentence", r.id);
         assert!((1..=VERSION).contains(&r.since), "{}: since {}", r.id, r.since);
         let (engine, name) = r.id.split_once('/').unwrap();
-        assert!(engines.contains(&engine), "{}", r.id);
+        assert!(ENGINES.contains(&engine), "{}", r.id);
         assert!(
             !name.is_empty() && name.chars().all(|c| c.is_ascii_lowercase() || c == '-'),
             "{}",
@@ -66,7 +69,7 @@ fn every_rule_has_a_what_a_fix_an_engine_and_a_unique_id() {
 
 #[test]
 fn every_lint_rule_has_a_bad_fixture_that_fires_it_and_no_other() {
-    let engines = ["lint", "nav", "chips", "shell"];
+    let engines = ["lint", "nav", "chips", "shell", "card", "chrome", "copy", "layout"];
     let lint: BTreeSet<String> = RULES
         .iter()
         .filter(|r| r.id.split_once('/').is_some_and(|(e, _)| engines.contains(&e)))
@@ -144,26 +147,12 @@ fn pairs() -> (Catalog, Vec<(String, String, String)>) {
 }
 
 fn assert_every_rule_a_screen_can_hit_is_paired(pairs: &[(String, String, String)]) {
+    const NO_PAIR: &str = "css/no-restyle guard/baseline-grew guard/baseline-stale guard/capability-undeclared \
+        guard/handlers-unlisted guard/seed-missing guard/state-fixtures guard/unused-ignore \
+        explore/error-screen explore/sent-differs explore/unanswered explore/unstable \
+        render/frame-budget skill/stale theme/stale theme/unpinned";
     let paired: BTreeSet<&str> = pairs.iter().map(|(id, _, _)| id.as_str()).collect();
-    let none = [
-        "css/no-restyle",
-        "guard/baseline-grew",
-        "guard/baseline-stale",
-        "guard/capability-undeclared",
-        "guard/handlers-unlisted",
-        "guard/seed-missing",
-        "guard/state-fixtures",
-        "guard/unused-ignore",
-        "explore/error-screen",
-        "explore/sent-differs",
-        "explore/unanswered",
-        "explore/unstable",
-        "render/frame-budget",
-        "skill/stale",
-        "theme/stale",
-        "theme/unpinned",
-    ];
-    let no_pair = |id: &str| none.contains(&id) || id.starts_with("contract/");
+    let no_pair = |id: &str| NO_PAIR.split_whitespace().any(|n| n == id) || id.starts_with("contract/");
     let want: BTreeSet<&str> = RULES.iter().map(|r| r.id).filter(|id| !no_pair(id)).collect();
     assert_eq!(paired, want);
     let md = std::fs::read_to_string(root().join("skill/blocks/rules.md")).unwrap();

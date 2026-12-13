@@ -1,0 +1,40 @@
+{
+  "type": "screen",
+  "id": "s",
+  "title": "Operations",
+  "blocks": [
+    {
+      "type": "section",
+      "id": "queue",
+      "header": "Queue",
+      "blocks": [
+        {
+          "type": "stat",
+          "id": "queue-kpi",
+          "items": [
+            { "label": "Open", "value": 12 },
+            { "label": "Running", "value": 4 },
+            { "label": "Queued", "value": 8 },
+            { "label": "Blocked", "value": 1 }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "section",
+      "id": "outcomes",
+      "header": "Outcomes",
+      "blocks": [
+        {
+          "type": "stat",
+          "id": "outcomes-kpi",
+          "items": [
+            { "label": "Merged", "value": 19 },
+            { "label": "Failed", "value": 2 },
+            { "label": "Retries", "value": 5 }
+          ]
+        }
+      ]
+    }
+  ]
+}
