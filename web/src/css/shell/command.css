@@ -1,7 +1,7 @@
 :root{--cmd-top:20%}
 dialog.md.dlg.b-cmd{top:var(--cmd-top);max-height:calc(100% - var(--cmd-top) - var(--s4));transform:translateX(var(--md-mid))}
 .b-cmd .mdh{cursor:default}
-.b-cmd .mdb{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain}
+.b-cmd .mdb{overscroll-behavior:contain}
 .b-cmd .form:has(.sr){position:sticky;top:0;z-index:1;background:var(--bg)}
 .b-cmd .fd.sr .fl>*{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(100%);white-space:nowrap}
 .b-cmd .fd.sr .sb{flex:1}

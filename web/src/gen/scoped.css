@@ -1154,15 +1154,15 @@ dialog.md.wide{width:min(var(--md-wide),calc(100% - 2 * var(--s4)));max-height:m
 dialog.md::backdrop{background:var(--scrim)}
 dialog.md.tool{width:var(--tw,var(--md-tool-w));height:var(--th,var(--md-tool-h));min-width:var(--md-min-w);min-height:var(--md-min-h);max-height:none}
 dialog.md.alert{width:min(var(--md-alert),calc(100% - 2 * var(--s4)));transform:translate(var(--md-mid),var(--md-mid))}
-.mdh{display:flex;align-items:center;gap:var(--s2);min-height:var(--hit);padding:0 var(--s1) 0 var(--s3);border-bottom:1px solid var(--line);user-select:none;-webkit-user-select:none}
+.mdh{flex-shrink:0;display:flex;align-items:center;gap:var(--s2);min-height:var(--hit);padding:0 var(--s1) 0 var(--s3);border-bottom:1px solid var(--line);user-select:none;-webkit-user-select:none}
 .md.dlg .mdh,.md.tool .mdh{cursor:grab}
 .md.alert .mdh{border-bottom:0;cursor:default}
 .mdt{flex:1;min-width:0;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mdt:focus-visible,.mdz:focus-visible,.mdk:focus-visible{outline:var(--ring) solid var(--l);outline-offset:var(--ring)}
 .mdg{color:var(--mute);font-size:var(--fs-meta)}
 .mdh button{margin:0}
-.mdb{flex:1;min-height:0;overflow-y:auto;padding:var(--s2) var(--s3)}
-.mdf{display:flex;justify-content:flex-end;gap:var(--s4);padding:var(--s2) var(--s3);border-top:1px solid var(--line)}
+.mdb{flex:1 1 auto;min-height:0;overflow-y:auto;padding:var(--s2) var(--s3)}
+.mdf{flex-shrink:0;display:flex;justify-content:flex-end;gap:var(--s4);padding:var(--s2) var(--s3);border-top:1px solid var(--line)}
 .md.alert .mdf{border-top:0}
 .mdm{margin:0 0 var(--s2);color:var(--fg)}
 .mdz{position:absolute;right:var(--s1);bottom:var(--s1);width:var(--s3);height:var(--s3);box-sizing:border-box;cursor:nwse-resize;border-right:var(--ring) solid var(--mute);border-bottom:var(--ring) solid var(--mute)}
@@ -2102,7 +2102,7 @@ button.st[aria-pressed=true]{box-shadow:inset var(--mark) 0 0 var(--l);border-co
 :scope{--cmd-top:20%}
 dialog.md.dlg.b-cmd{top:var(--cmd-top);max-height:calc(100% - var(--cmd-top) - var(--s4));transform:translateX(var(--md-mid))}
 .b-cmd .mdh{cursor:default}
-.b-cmd .mdb{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain}
+.b-cmd .mdb{overscroll-behavior:contain}
 .b-cmd .form:has(.sr){position:sticky;top:0;z-index:1;background:var(--bg)}
 .b-cmd .fd.sr .fl>*{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(100%);white-space:nowrap}
 .b-cmd .fd.sr .sb{flex:1}
@@ -2115,6 +2115,7 @@ dialog.md.dlg.b-cmd{inset:0;width:100%;height:100%;max-height:none;transform:non
 .b-cmd__keys,.b-cmd__open>span{display:none}
 }
 .b-confirm{margin:auto;padding:var(--s4);max-width:calc(100% - 2 * var(--s4))}
+.b-pane-error{padding:var(--s3)}
 .b-sheet[hidden]{display:none}
 .b-sheet__card{width:100%;max-width:640px;max-height:90%;overflow-y:auto;padding:var(--s2) var(--s4);background:var(--bg);border-radius:var(--radius) var(--radius) 0 0}
 .b-sheet__head{display:flex;align-items:center;gap:var(--s3);min-height:var(--hit)}

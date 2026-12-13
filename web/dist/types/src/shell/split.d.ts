@@ -6,7 +6,7 @@ type Pane = {
     close: () => void;
 };
 type Kit = {
-    pane: (source: string, path: string, box: HTMLElement, drawn: () => void) => Pane;
+    pane: (source: string, path: string, box: HTMLElement, drawn: () => void, detail?: boolean) => Pane;
     part: (n: Resolved, box: HTMLElement) => void;
 };
 export type Split = {

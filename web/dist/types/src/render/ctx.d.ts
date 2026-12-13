@@ -28,11 +28,13 @@ export type Ctx = {
     held?: Map<string, Held>;
     view?: Map<string, Record<string, unknown>>;
     file?: OnFile | undefined;
+    warned?: Set<string> | undefined;
     menu?: {
         label: string;
         go: () => void;
     }[] | undefined;
 };
+export declare function warnNoFile(kind: string, warned?: Set<string>, what?: string): void;
 export declare const posted: (screen: string, a: Post) => string;
 export declare const obj: (v: unknown) => Blk;
 export declare const draft: (i: HTMLInputElement | HTMLTextAreaElement, key: string, store: Store) => void;

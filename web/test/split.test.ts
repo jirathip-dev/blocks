@@ -24,6 +24,10 @@ Object.defineProperty(Object.getPrototypeOf(document.createElement("a")), "clien
 Object.getPrototypeOf(document.createElement("a")).focus = function () {
   document.activeElement = this;
 };
+Object.getPrototypeOf(document.createElement("a")).contains = function (n) {
+  for (let p = n; p; p = p.parentNode) if (p === this) return true;
+  return false;
+};
 const heard = new Set();
 const entries = [];
 let at = -1;
@@ -251,5 +255,97 @@ test("a layout with no detail slot keeps its tabs and its sheet", () => {
   const root = fresh();
   const shell = mount({ root, layout: { ...layout, root: { ...layout.root, slots } }, sources });
   strictEqual(split(root), undefined);
+  shell.close();
+});
+
+const sheetPayload = {
+  type: "sheet",
+  id: "sh52",
+  title: "Inspect 52",
+  meta: "open",
+  message: "Summary note",
+  actions: [{ label: "Approve", action: "approve" }],
+  blocks: [{ type: "row", id: "sr1", title: "First detail row" }],
+};
+const modalPayload = {
+  type: "modal",
+  id: "md53",
+  title: "Edit 53",
+  actions: [{ label: "Save", action: "save" }],
+  blocks: [{ type: "row", id: "mr1", title: "Modal row" }],
+};
+function makeSheetSources() {
+  let emitSheet;
+  const sheetSources = {
+    core: {
+      open(path, on) {
+        if (path === "/screens/sheet-52") {
+          emitSheet = on;
+          return on(sheetPayload);
+        }
+        if (path === "/screens/modal-53") return on(modalPayload);
+        if (path === "/screens/issues") {
+          return on({
+            type: "screen",
+            id: "issues",
+            title: "Issues",
+            blocks: [
+              { type: "row", id: "r52", title: "Issue 52", tap: { sheet: "/screens/sheet-52" } },
+              { type: "row", id: "r53", title: "Issue 53", tap: { sheet: "/screens/modal-53" } },
+            ],
+          });
+        }
+        on(screenOf(path));
+      },
+      close() {},
+      act: async () => ({}),
+    },
+  };
+  return { sheetSources, patchSheet: (s, ops) => emitSheet(s, ops) };
+}
+
+test("tapping tap.sheet in a nav split detail slot renders sheet and modal payloads inline inside .b-detail__body with no dialog", () => {
+  const { sheetSources, patchSheet } = makeSheetSources();
+  for (const isWide of [true, false]) {
+    wide = isWide;
+    const root = fresh("#issues");
+    const shell = mount({ root, layout, sources: sheetSources });
+    tap(byId(root, "r52"));
+    const body = find(root, cls("b-detail__body"));
+    strictEqual(split(root).dataset.detail, isWide ? "panel" : "push");
+    strictEqual(all(root).filter((e) => e.tagName === "DIALOG").length, 0);
+    strictEqual(find(body, cls("b-screen__title"))?.textContent, "Inspect 52");
+    ok(find(body, (e) => e.tagName === "BUTTON" && e.textContent === "Approve"));
+    ok(body.textContent.includes("Summary note"));
+    ok(find(body, (e) => e.classList.contains("b-row__title") && e.textContent === "First detail row"));
+    patchSheet({ ...sheetPayload, blocks: [{ type: "row", id: "sr1", title: "Patched row" }] }, [{ op: "merge", id: "sr1", fields: { title: "Patched row" } }]);
+    strictEqual(all(root).filter((e) => e.tagName === "DIALOG").length, 0);
+    ok(find(body, (e) => e.classList.contains("b-row__title") && e.textContent === "Patched row"));
+    tap(byId(root, "r53"));
+    strictEqual(all(root).filter((e) => e.tagName === "DIALOG").length, 0);
+    strictEqual(find(body, cls("b-screen__title"))?.textContent, "Edit 53");
+    ok(find(body, (e) => e.tagName === "BUTTON" && e.textContent === "Save"));
+    ok(find(body, (e) => e.classList.contains("b-row__title") && e.textContent === "Modal row"));
+    shell.close();
+  }
+  wide = true;
+});
+
+test("tapping tap.sheet outside a nav split detail slot still opens a dialog.md modal", () => {
+  const { sheetSources } = makeSheetSources();
+  const { detail, ...slots } = layout.root.slots;
+  ok(detail);
+  const plainLayout = {
+    ...layout,
+    root: {
+      ...layout.root,
+      slots: { ...slots, main: [scr("issues", "/screens/issues", "strip")] },
+    },
+  };
+  const root = fresh("#issues");
+  const shell = mount({ root, layout: plainLayout, sources: sheetSources });
+  tap(byId(root, "r52"));
+  const dlg = all(root).find((e) => e.tagName === "DIALOG");
+  ok(dlg && dlg.classList.contains("md"));
   shell.close();
 });

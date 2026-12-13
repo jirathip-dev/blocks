@@ -1,5 +1,6 @@
 import { accepts, type FileRow, fill, held, hint, ids, pick, picked, send, status, waits } from "../../core/field/files.ts";
 import type { UploadField } from "../../gen/types.ts";
+import { warnNoFile } from "../ctx.ts";
 import { btn, el, h } from "../dom.ts";
 import { type FieldView, word } from "./_view.ts";
 
@@ -29,6 +30,7 @@ export const upload: FieldView<UploadField> = {
   row: " up",
   group: () => true,
   draw(field, c) {
+    if (!c.file) warnNoFile("upload", c.warned, "file upload");
     const photo = field.style === "photo";
     const x = photo ? { ...field, many: false, accept: field.accept?.length ? field.accept : ["image" as const] } : field;
     const w = (k: string) => word(c, k);

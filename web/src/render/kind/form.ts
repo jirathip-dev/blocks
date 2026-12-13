@@ -190,7 +190,7 @@ export function field(x: Field, key: string, c: Ctx, set?: (v: unknown) => unkno
   const query = x.type === "picker" ? x.query : undefined;
   const ask = query ? (q: string) => c.act({ action: query, values: { [x.name]: q } }) : undefined;
   let sync = () => {};
-  const fc = { locale: c.locale ?? {}, store: c.store, key, set: set ? (val: unknown) => (sync(), set(val)) : undefined, ask, screen: c.screen, block, file: c.file, submit };
+  const fc = { locale: c.locale ?? {}, store: c.store, key, set: set ? (val: unknown) => (sync(), set(val)) : undefined, ask, screen: c.screen, block, file: c.file, warned: c.warned, submit };
   const w = (k: string) => word(fc, k);
   const v: FieldView = views[x.type] ?? text;
   const grp = v.group?.(x) === true;

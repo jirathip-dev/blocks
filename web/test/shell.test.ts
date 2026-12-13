@@ -413,3 +413,83 @@ test("an act's haptic on a platform with no vibration still posts its action", a
   deepStrictEqual(posts[0].body, { action: "start", block: "h", values: {}, screen: "queue" });
   shell.close();
 });
+
+test("a pane receiving a non-Screen payload logs a [blocks] console.error and renders an explicit inline error instead of blank", () => {
+  const errs = [];
+  const spy = mock.method(g.console, "error", (...a) => errs.push(a.join(" ")));
+  try {
+    for (const [payload, shape] of [[[], "array(length=0)"], [{ foo: 1 }, "object(keys=[foo])"], [{ type: "row", id: "x", title: "x" }, 'object(type="row")'], [{ type: "sheet", id: "s", title: "S", blocks: [] }, 'object(type="sheet")']]) {
+      errs.length = 0;
+      let send;
+      const root = fresh();
+      const shell = mount({
+        root,
+        layout,
+        sources: { core: { open(_, on) { send = on; on(payload); }, close() {}, act: async () => ({}) } },
+      });
+      strictEqual(errs.length, 1);
+      ok(errs[0].startsWith("[blocks]"), errs[0]);
+      ok(errs[0].includes("/screens/queue"), errs[0]);
+      ok(errs[0].includes(shape), errs[0]);
+      const alert = find(root, (x) => x.getAttribute("role") === "alert");
+      ok(alert && alert.textContent.includes("/screens/queue") && alert.textContent.includes(shape));
+      send(queue);
+      strictEqual(find(root, (x) => x.getAttribute("role") === "alert"), undefined);
+      ok(byId(root, "r1"));
+      shell.close();
+    }
+  } finally {
+    spy.mock.restore();
+  }
+});
+
+test("Composer, UploadField, and Import without mount({ file }) log a [blocks] console.error once per kind per mount and keep controls disabled", () => {
+  const errs = [];
+  const spy = mock.method(g.console, "error", (...a) => errs.push(a.join(" ")));
+  try {
+    const fileScreen = {
+      type: "screen",
+      id: "queue",
+      title: "Queue",
+      blocks: [
+        { type: "composer", id: "c1", action: "send" },
+        { type: "form", id: "f1", action: "save", fields: [{ type: "upload", name: "doc", label: "Doc" }] },
+        { type: "import", id: "i1", title: "Products", read: "read", action: "import", columns: [{ key: "sku", label: "SKU", required: true }] },
+      ],
+    };
+    let push;
+    const oneSource = { core: { open(_, on) { push = on; on(fileScreen); }, close() {}, act: async () => ({}) } };
+    const root = fresh();
+    const shell = mount({ root, layout, sources: oneSource });
+    strictEqual(errs.length, 3, errs.join("\n"));
+    ok(errs.some((m) => m.includes("[blocks]") && m.includes("composer")));
+    ok(errs.some((m) => m.includes("[blocks]") && m.includes("upload")));
+    ok(errs.some((m) => m.includes("[blocks]") && m.includes("import")));
+    strictEqual(find(byId(root, "c1"), (x) => x.getAttribute("aria-label") === "attach").disabled, true);
+    strictEqual(find(byId(root, "f1"), (x) => x.tagName === "BUTTON").disabled, true);
+    push(fileScreen);
+    strictEqual(errs.length, 3, "re-render under the same mount does not repeat warnings");
+    shell.close();
+
+    errs.length = 0;
+    const wiredRoot = fresh();
+    const wired = mount({ root: wiredRoot, layout, sources: oneSource, file: async () => ({ id: "f-1" }) });
+    deepStrictEqual(errs, []);
+    strictEqual(find(byId(wiredRoot, "c1"), (x) => x.getAttribute("aria-label") === "attach").disabled, false);
+    wired.close();
+
+    errs.length = 0;
+    const pillRoot = fresh();
+    const pillMenu = {
+      type: "screen",
+      id: "queue",
+      title: "Queue",
+      blocks: [{ type: "composer", id: "c2", action: "send", look: "pill", add: { label: "Add", menu: [{ label: "Tool", action: "tool" }] } }],
+    };
+    const pillShell = mount({ root: pillRoot, layout, sources: { core: { open(_, on) { on(pillMenu); }, close() {}, act: async () => ({}) } } });
+    deepStrictEqual(errs, [], "pill composer with add.menu instead of attach does not warn");
+    pillShell.close();
+  } finally {
+    spy.mock.restore();
+  }
+});

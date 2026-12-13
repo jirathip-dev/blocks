@@ -3,7 +3,7 @@ import { isScreen, type Resolved } from "./layout.ts";
 import { current, format, parse, type Route } from "./route.ts";
 
 type Pane = { path: () => string; to: (path: string) => void; title: () => string; close: () => void };
-type Kit = { pane: (source: string, path: string, box: HTMLElement, drawn: () => void) => Pane; part: (n: Resolved, box: HTMLElement) => void };
+type Kit = { pane: (source: string, path: string, box: HTMLElement, drawn: () => void, detail?: boolean) => Pane; part: (n: Resolved, box: HTMLElement) => void };
 /// A `nav` with a `detail` slot, drawn from the hash: its taps, its box and its undo.
 export type Split = { box: HTMLElement; owns: Set<string>; sheet: (path: string) => void; thread: (id: string) => void; open: (path: string) => boolean; close: () => void };
 
@@ -60,7 +60,7 @@ function detail(x: State, r: Route, source: string) {
     x.heading = !x.open || x.open.path() !== r.detail;
     if (!x.open) {
       x.top = scrollY;
-      x.open = x.kit.pane(isScreen(x.det) ? x.det.source : source, r.detail, x.body, () => focus(x));
+      x.open = x.kit.pane(isScreen(x.det) ? x.det.source : source, r.detail, x.body, () => focus(x), true);
     } else if (x.open.path() !== r.detail) x.open.to(r.detail);
   } else if (x.open) {
     x.open.close();

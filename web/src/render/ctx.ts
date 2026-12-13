@@ -20,8 +20,16 @@ export type Ctx = {
   held?: Map<string, Held>;
   view?: Map<string, Record<string, unknown>>;
   file?: OnFile | undefined;
+  warned?: Set<string> | undefined;
   menu?: { label: string; go: () => void }[] | undefined;
 };
+
+/// Logs once per mount when a file-capable block renders without a `file` handler.
+export function warnNoFile(kind: string, warned?: Set<string>, what = "file attach"): void {
+  if (warned?.has(kind)) return;
+  warned?.add(kind);
+  globalThis.console.error(`[blocks] ${kind} rendered without mount({ file }) handler — ${what} disabled`);
+}
 
 /// The body a post sends from `screen`: the wire's action.
 export const posted = (screen: string, a: Post): string => JSON.stringify({ screen, action: a.action, block: a.block ?? undefined, values: a.values ?? undefined });

@@ -41,12 +41,13 @@ export type Mount = {
 
 type Wear = (name: string | null, keep?: Store) => void;
 type Step = { path: string; title: string };
-type View = { source: string; path: string; back: Step[]; box: HTMLElement; body: HTMLElement; model?: Block | undefined; built: Set<string>; host: Host; stop?: (() => void) | undefined; sync: () => void; drawn?: () => void };
+type View = { source: string; path: string; back: Step[]; box: HTMLElement; body: HTMLElement; model?: Block | undefined; error?: string | undefined; detail?: boolean | undefined; built: Set<string>; host: Host; stop?: (() => void) | undefined; sync: () => void; drawn?: () => void };
 type Tab = { node: Resolved; button: HTMLElement; pane: HTMLElement; view?: View | undefined };
 type Shell = {
   o: Mount;
   store: Store;
   theme: Theme;
+  warned: Set<string>;
   live: (source: string) => Source;
   notes: ReturnType<typeof toasts>;
   ask: (c: Blk) => Promise<boolean>;
@@ -63,6 +64,7 @@ type Shell = {
 export function mount(o: Mount): { layout(next: Layout): void; close(): void } {
   const store = o.store ?? local();
   const theme = o.theme ?? plain;
+  const warned = new Set<string>();
   for (const href of o.css ?? []) document.head.append(Object.assign(el("link"), { rel: "stylesheet", href }));
   const { look, wear } = wearer(o.schemes ?? {}, theme, null, o.look ?? null);
   wear(store.get("b:look"));
@@ -71,7 +73,7 @@ export function mount(o: Mount): { layout(next: Layout): void; close(): void } {
   let shell: { close(): void } = { close() {} };
   const change = () => {
     shell.close();
-    shell = draw(o, store, theme, wear, wide.matches, ed ? [ed.tab] : []);
+    shell = draw(o, store, theme, warned, wear, wide.matches, ed ? [ed.tab] : []);
     ed?.draw(resolved(o.layout.root, wide.matches), wide.matches ? "wide" : "compact");
   };
   change();
@@ -145,13 +147,53 @@ function trail(s: Shell, v: View, prev: Step) {
 
 const inner = (m: Block): Block => {
   const blocks: unknown = obj(m)["blocks"];
-  return m.type === "modal" || m.type === "screen" ? { type: "screen", id: m.id ?? null, blocks: Array.isArray(blocks) ? blocks : null } : m;
+  return m.type === "modal" || m.type === "sheet" || m.type === "screen" ? { type: "screen", id: m.id ?? null, blocks: Array.isArray(blocks) ? blocks : null } : m;
 };
 
+function inlineSheet(m: Block): Block {
+  if (m.type !== "modal" && m.type !== "sheet") return m;
+  const lead: Block[] = m.message ? [{ type: "text", markdown: m.message }] : [];
+  const blocks: Block[] = Array.isArray(m.blocks) ? m.blocks : [];
+  return { type: "screen", id: m.id ?? null, title: m.title, aside: m.meta ?? null, actions: m.actions ?? null, status: m.status ?? null, locale: m.locale ?? null, blocks: [...lead, ...blocks] };
+}
+
+function modelFor(s: Shell, v: View, m: Block): Block {
+  if (v === s.cmdView) return inner(m);
+  return v.detail ? inlineSheet(m) : m;
+}
+const allowsSheet = (s: Shell, v: View) => !!v.detail || v === s.sheetView || v === s.cmdView;
+
+function isValidPane(s: Shell, v: View, raw: unknown): raw is Block {
+  if (!isBlk(raw) || Array.isArray(raw)) return false;
+  const t = raw["type"];
+  if (t === "screen") return true;
+  return allowsSheet(s, v) && (t === "sheet" || t === "modal");
+}
+
+function shapeOf(raw: unknown): string {
+  if (raw === null) return "null";
+  if (Array.isArray(raw)) return `array(length=${raw.length})`;
+  if (typeof raw !== "object") return typeof raw;
+  const t = obj(raw)["type"];
+  if (typeof t === "string" && t) return `object(type="${t}")`;
+  return `object(keys=[${Object.keys(raw).slice(0, 5).join(",")}])`;
+}
+
+const invalidMsg = (s: Shell, v: View, raw: unknown) => `[blocks] pane ${v.path} expected ${allowsSheet(s, v) ? "Screen or Sheet" : "Screen"}, received ${shapeOf(raw)}`;
+
+function paneError(msg: string): HTMLElement {
+  const box = h("div", "b-pane-error txt bad", msg);
+  box.setAttribute("role", "alert");
+  box.setAttribute("aria-label", msg);
+  return box;
+}
+
 function paint(s: Shell, v: View) {
-  const e = v.model ? v.host.draw(v === s.cmdView ? inner(v.model) : v.model) : null;
+  let e: HTMLElement | null = null;
+  if (v.error) e = paneError(v.error);
+  else if (v.model) e = v.host.draw(modelFor(s, v, v.model));
   v.body.replaceChildren(...(e ? [e] : []));
-  if (e && s.cmd && v.box.classList.contains("b-pane")) {
+  if (e && !v.error && s.cmd && v.box.classList.contains("b-pane")) {
     const top = e.querySelector(".tabh");
     if (top) top.append(s.cmd.button());
     else e.prepend(h("p", "tabh", s.cmd.button()));
@@ -170,7 +212,7 @@ function view(s: Shell, source: string, path: string, box: HTMLElement): View {
   const body = el("div", "b-view");
   const screen = () => String(v.model?.id ?? v.path);
   const locale = () => (v.model && (v.model.type === "screen" || v.model.type === "modal" || v.model.type === "sheet") ? (v.model.locale ?? undefined) : undefined);
-  const own = { theme: s.theme, store: s.store, apps: s.o.blocks, file: s.o.file, get menu() { return s.menu; } };
+  const own = { theme: s.theme, store: s.store, apps: s.o.blocks, file: s.o.file, warned: s.warned, get menu() { return s.menu; } };
   const v: View = { source, path, back: [], box, body, built: new Set(), host: host(own, { screen, locale, act: (a, b) => act(s, v, a, b), tap: (t) => tap(s, v, t) }), sync: () => {} };
   v.sync = behave(body, () => v.model);
   v.body.addEventListener("redraw", () => paint(s, v));
@@ -180,11 +222,27 @@ function view(s: Shell, source: string, path: string, box: HTMLElement): View {
 function show(s: Shell, v: View) {
   const kept = v.path.includes("?") ? null : `b:${v.source}${v.path}`;
   const was = kept && s.store.get(kept);
-  if (!v.model && was) v.model = JSON.parse(was);
+  if (!v.model && was) {
+    try {
+      const parsed: unknown = JSON.parse(was);
+      if (isValidPane(s, v, parsed)) v.model = parsed;
+      else if (kept) s.store.put(kept, null);
+    } catch {
+      if (kept) s.store.put(kept, null);
+    }
+  }
   paint(s, v);
-  const p = v.host.patch(v.body, () => v.model ?? { type: "screen" }, v.sync);
+  const p = v.host.patch(v.body, () => (v.model ? modelFor(s, v, v.model) : { type: "screen" }), v.sync);
   const st = s.live(v.source);
   st.open(v.path, (screen, ops) => {
+    if (!isValidPane(s, v, screen)) {
+      const msg = invalidMsg(s, v, screen);
+      v.model = undefined;
+      v.error = msg;
+      globalThis.console.error(msg);
+      return paint(s, v);
+    }
+    v.error = undefined;
     v.model = screen;
     if (kept) s.store.put(kept, JSON.stringify(screen));
     if (!ops) return paint(s, v);
@@ -207,6 +265,7 @@ function go(s: Shell, v: View, path: string, push = true) {
   if (push) v.back.push({ path: v.path, title: titled(v) });
   v.path = path;
   v.model = undefined;
+  v.error = undefined;
   v.host.open.clear();
   show(s, v);
 }
@@ -363,7 +422,7 @@ function sources(o: Mount): (source: string) => Source {
   };
 }
 
-function draw(o: Mount, store: Store, theme: Theme, wear: Wear, wide: boolean, extra: HTMLElement[]): { close(): void } {
+function draw(o: Mount, store: Store, theme: Theme, warned: Set<string>, wear: Wear, wide: boolean, extra: HTMLElement[]): { close(): void } {
   const every = walk(resolved(o.layout.root, wide));
   const keyed = every.find((n) => isScreen(n) && typeof n.config?.["key"] === "string");
   const nodes = every.filter((n) => n.place !== "hidden" && n !== keyed);
@@ -371,6 +430,7 @@ function draw(o: Mount, store: Store, theme: Theme, wear: Wear, wide: boolean, e
     o,
     store,
     theme,
+    warned,
     live: sources(o),
     notes: toasts(),
     ask: confirmer(o.root),
@@ -382,8 +442,9 @@ function draw(o: Mount, store: Store, theme: Theme, wear: Wear, wide: boolean, e
   const tabsBar = el("nav", "b-tabs");
   const key = keyed?.config?.["key"];
   if (keyed && isScreen(keyed) && typeof key === "string") s.cmd = bar(s, keyed, key);
-  const pane = (source: string, path: string, box: HTMLElement, drawn: () => void) => {
+  const pane = (source: string, path: string, box: HTMLElement, drawn: () => void, detail = false) => {
     const v = view(s, source, path, box);
+    v.detail = detail;
     v.drawn = drawn;
     show(s, v);
     return { path: () => v.path, to: (p: string) => go(s, v, p, false), title: () => titled(v), close: () => hide(v) };

@@ -5,7 +5,7 @@ import { clock, secs } from "../../core/clock.ts";
 import { nonce } from "../../core/nonce.ts";
 import { barSeries } from "../../core/kind/timeline.ts";
 import { acts } from "../act.ts";
-import { type Ctx, obj } from "../ctx.ts";
+import { type Ctx, obj, warnNoFile } from "../ctx.ts";
 import { btn, el, h } from "../dom.ts";
 import { menu } from "../menu.ts";
 
@@ -62,6 +62,11 @@ function tinted(ta: HTMLTextAreaElement, b: Composer): HTMLTextAreaElement {
   return ta;
 }
 
+function attachBtn(b: Composer, c: Ctx, pill: boolean) {
+  if (!c.file && !(pill && b.add?.menu?.length)) warnNoFile("composer", c.warned);
+  return Object.assign(btn("+", pill ? "cpa" : ""), { disabled: !c.file });
+}
+
 export function composer(b: Composer, c: Ctx): HTMLElement {
   const key = `draft:${c.screen}:${String(b.id)}:text`;
   const act = (k: string) => b.acts?.[k] ?? "";
@@ -82,7 +87,7 @@ export function composer(b: Composer, c: Ctx): HTMLElement {
   Object.assign(pick, { type: "file", multiple: true, hidden: true });
   const post: Post = async (action, values, x) => c.act({ action, block: b.id, values: { ...b.values, ...values } }, x);
   const row = el("div", pill ? "cr cpr as-surface" : "cr");
-  const add = Object.assign(btn("+", pill ? "cpa" : ""), { disabled: !c.file });
+  const add = attachBtn(b, c, pill);
   const go = btn("", "primary", undefined, b.action);
   const p = pill ? pilled(b, c, go, [add, pick], post) : null;
   const empty = () => !ta.value.trim() && !d.files.length;

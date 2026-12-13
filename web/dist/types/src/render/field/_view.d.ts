@@ -8,6 +8,7 @@ export type FieldCtx = {
     screen: string;
     block?: string | undefined;
     file?: OnFile | undefined;
+    warned?: Set<string> | undefined;
     set?: ((value: unknown) => unknown) | undefined;
     submit?: (() => void) | undefined;
     ask?: ((q: string) => unknown) | undefined;
