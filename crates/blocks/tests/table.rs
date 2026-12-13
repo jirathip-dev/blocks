@@ -2,7 +2,7 @@ use blocks::gesture::{Rules, Word};
 use blocks::site::{self, Head, Look, Site};
 use blocks::{
     apply, diff, samples, theme, Block, Built, Cell, CellEdit, Child, Column, ColumnKind, GridChange, GridGrab,
-    GridReach, Op, Screen, Table, TablePart, TableRow, Total,
+    GridReach, Op, Screen, Table, TablePart, TablePhone, TableRow, Total,
 };
 
 fn invoices() -> Table {
@@ -347,6 +347,32 @@ fn a_toned_row_an_estimated_cell_and_a_hidden_count_draw_as_designed() {
     let grid = sample("grid");
     let p2 = html_row(&page(grid, "en"), "p2");
     assert_eq!(p2.matches(" est\"").count(), 1, "{p2}");
+}
+
+#[test]
+fn phone_grid_emits_data_phone_and_renders_toned_cells_while_default_omits_it() {
+    let matrix = sample("matrix");
+    assert_eq!(matrix.phone, Some(TablePhone::Grid));
+    let json = serde_json::to_value(&matrix).unwrap();
+    assert_eq!(json["phone"], "grid");
+    let back: Table = serde_json::from_value(json).unwrap();
+    assert_eq!(back.phone, Some(TablePhone::Grid));
+    let html = page(matrix.clone(), "en");
+    assert!(
+        html.contains(r#"data-block="table" data-id="matrix" data-phone="grid""#),
+        "{html}"
+    );
+    assert!(html.contains(r#"<span class="tag warn">~26.65</span>"#), "{html}");
+    for other in [None, Some(TablePhone::Cards)] {
+        let plain = page(
+            Table {
+                phone: other,
+                ..matrix.clone()
+            },
+            "en",
+        );
+        assert!(!plain.contains("data-phone="), "{plain}");
+    }
 }
 
 fn html_row(html: &str, id: &str) -> String {

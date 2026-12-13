@@ -7355,7 +7355,7 @@ function table4({ b, hooks: hooks4 }) {
   const d3 = shows(v);
   const t = h("table", "", d3.ed ? { role: "grid" } : null, h("caption", "", null, b.title ?? "Table"), head5(v, d3), body2(v, d3), foot2(v, d3));
   const cls = ["tbl as-surface", d3.sel > 0 ? "bulk" : "", b.edit || b.reorder ? "ed" : ""].filter(Boolean).join(" ");
-  return h("div", cls, { ...hooks4, ref: box4 }, ...bar4(v, d3), h("div", "tbw", { key: `w${st.gen}` }, t), sheet(v, d3));
+  return h("div", cls, { ...hooks4, ref: box4, "data-phone": b.phone === "grid" ? "grid" : void 0 }, ...bar4(v, d3), h("div", "tbw", { key: `w${st.gen}` }, t), sheet(v, d3));
 }
 
 // react/src/kinds/terminal.ts

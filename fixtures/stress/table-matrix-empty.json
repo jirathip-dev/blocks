@@ -1,0 +1,43 @@
+{
+  "columns": [
+    {
+      "align": "start",
+      "digits": 1,
+      "id": "wb",
+      "kind": "number",
+      "label": "Wet bulb",
+      "unit": "°C"
+    },
+    {
+      "digits": 2,
+      "id": "f90",
+      "kind": "number",
+      "label": "Design 90% flow",
+      "unit": "°C"
+    },
+    {
+      "digits": 2,
+      "id": "f100",
+      "kind": "number",
+      "label": "Design 100% flow",
+      "unit": "°C"
+    },
+    {
+      "digits": 2,
+      "id": "f110",
+      "kind": "number",
+      "label": "Design 110% flow",
+      "unit": "°C"
+    }
+  ],
+  "filter": false,
+  "hide": [
+    "count",
+    "columns"
+  ],
+  "id": "matrix",
+  "phone": "grid",
+  "rows": [],
+  "title": "Cold-water curve",
+  "type": "table"
+}

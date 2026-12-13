@@ -9896,6 +9896,16 @@ export const defs: Record<string, Shape> = {
           }
         ]
       },
+      "phone": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/TablePhone"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "reorder": {
         "anyOf": [
           {
@@ -9961,6 +9971,20 @@ export const defs: Record<string, Shape> = {
         "enum": [
           "count",
           "columns"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
+      }
+    ]
+  },
+  "TablePhone": {
+    "anyOf": [
+      {
+        "enum": [
+          "cards",
+          "grid"
         ],
         "type": "string"
       },

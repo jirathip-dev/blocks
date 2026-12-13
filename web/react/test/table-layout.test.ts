@@ -5,7 +5,9 @@ import { webkit } from "playwright";
 import { drawn } from "./pair.ts";
 
 const budget = JSON.parse(readFileSync(new URL("../../../fixtures/blocks/table-budget.json", import.meta.url), "utf8"));
+const matrix = JSON.parse(readFileSync(new URL("../../../fixtures/blocks/table-matrix.json", import.meta.url), "utf8"));
 const WIDE = { width: 1440, height: 900 };
+const PHONE = { width: 390, height: 844 };
 let browser;
 before(async () => (browser = await webkit.launch()));
 after(() => browser.close());
@@ -13,6 +15,36 @@ after(() => browser.close());
 const rows = (p) => p.$$eval(".tbl tbody tr[data-id]", (rs) => rs.map((r) => r.dataset.id));
 const heads = (p) => p.$$eval(".tbl thead tr:last-child th", (ths) => ths.map((t) => t.dataset.l));
 const settle = (p) => p.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
+
+const gridMetrics = (p) =>
+  p.evaluate(() => {
+    const box = document.querySelector(".tbl"), tbl = box.querySelector("table"), head = box.querySelector("thead");
+    const tr = box.querySelector("tbody tr"), sort = box.querySelector(".tbs"), wrap = box.querySelector(".tbw");
+    const ths = [...head.querySelectorAll("th")].map((e) => e.getBoundingClientRect());
+    const tds = [...tr.querySelectorAll("td")].map((e) => e.getBoundingClientRect());
+    const tag = box.querySelector(".tag.warn");
+    const ts = getComputedStyle(tag);
+    return {
+      phone: box.dataset.phone,
+      tableDisplay: getComputedStyle(tbl).display,
+      headDisplay: getComputedStyle(head).display,
+      rowDisplay: getComputedStyle(tr).display,
+      sortDisplay: sort ? getComputedStyle(sort).display : "none",
+      pageWidth: document.documentElement.scrollWidth,
+      over: wrap.scrollWidth - wrap.clientWidth,
+      aligned: ths.every((h, i) => Math.abs(h.left - tds[i].left) <= 1 && Math.abs(h.right - tds[i].right) <= 1 && h.bottom <= tds[i].top + 1),
+      tagText: tag.textContent,
+      tagLook: [ts.color, ts.borderTopColor],
+    };
+  });
+
+const colOffsets = (p) =>
+  p.evaluate(() => {
+    const w = document.querySelector(".tbw").getBoundingClientRect();
+    const th = (i) => document.querySelector(`.tbl thead th:nth-child(${i})`).getBoundingClientRect().left - w.left;
+    const td = (i) => document.querySelector(`.tbl tbody tr td:nth-child(${i})`).getBoundingClientRect().left - w.left;
+    return { h1: th(1), c1: td(1), h2: th(2), c2: td(2) };
+  });
 
 for (const r of ["html", "react"] as const) {
   test(`${r}: header bands span their columns in a row above the headers`, async () => {
@@ -56,6 +88,45 @@ for (const r of ["html", "react"] as const) {
     ok(Math.abs(now.end) <= 1, `end pin ${now.end}px from the edge`);
     ok(was.jan - now.jan > 150, `Jan moved ${was.jan - now.jan}px`);
     await p.close();
+  });
+
+  test(`${r}: phone: grid keeps a 4-column numeric matrix as a sideways-scrolling grid at 390 with the first column fixed and toned labels intact`, async () => {
+    const p = await drawn(browser, r, matrix, PHONE);
+    await settle(p);
+    const check = await gridMetrics(p);
+    strictEqual(check.phone, "grid");
+    strictEqual(check.tableDisplay, "table");
+    strictEqual(check.headDisplay, "table-header-group");
+    strictEqual(check.rowDisplay, "table-row");
+    strictEqual(check.sortDisplay, "none");
+    ok(check.pageWidth <= 390, `page overflowed to ${check.pageWidth}px`);
+    ok(check.over > 40, `matrix overflows .tbw by ${check.over}px`);
+    ok(check.aligned, "each header cell sits directly above its column");
+    strictEqual(check.tagText, "~26.65");
+    const was = await colOffsets(p);
+    const dx = Math.min(80, check.over);
+    await p.$eval(".tbw", (w, x) => (w.scrollLeft = x), dx);
+    await settle(p);
+    const now = await colOffsets(p);
+    strictEqual(Math.round(now.h1), Math.round(was.h1));
+    strictEqual(Math.round(now.c1), Math.round(was.c1));
+    ok(was.h2 - now.h2 > dx - 5, `second header moved ${was.h2 - now.h2}px`);
+    ok(was.c2 - now.c2 > dx - 5, `second column moved ${was.c2 - now.c2}px`);
+    await p.close();
+    const wide = await drawn(browser, r, matrix, WIDE);
+    const wideLook = await wide.$eval(".tbl .tag.warn", (e) => {
+      const s = getComputedStyle(e);
+      return [s.color, s.borderTopColor];
+    });
+    deepStrictEqual(check.tagLook, wideLook);
+    await wide.close();
+    const cards = await drawn(browser, r, { ...matrix, phone: undefined }, PHONE);
+    const stacked = await cards.evaluate(() => [
+      getComputedStyle(document.querySelector(".tbl thead")).display,
+      getComputedStyle(document.querySelector(".tbl tbody tr")).display,
+    ]);
+    deepStrictEqual(stacked, ["none", "flex"]);
+    await cards.close();
   });
 }
 

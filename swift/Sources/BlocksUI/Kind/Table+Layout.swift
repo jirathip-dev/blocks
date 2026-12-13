@@ -78,11 +78,12 @@ internal struct Pinned: ViewModifier {
     @Environment(\.look) private var look
     internal let col: Column
     internal let pinning: Pinning?
+    internal var first = false
 
     internal func body(content: Content) -> some View {
-        if let pinning, col.pin != nil {
+        if let pinning, col.pin != nil || first {
             content.padding(.horizontal, Scale.gap).background(look.palette.card).padding(.horizontal, -Scale.gap)
-                .offset(x: pinning.shift(col)).zIndex(1)
+                .offset(x: col.pin != nil ? pinning.shift(col) : pinning.x).zIndex(1)
         } else {
             content
         }
@@ -125,6 +126,7 @@ extension TableBar {
 /// A horizontal scroll that hands its content the offsets pinned columns hold against.
 internal struct PinScroll<Content: View>: View {
     @State private var pinning = Pinning()
+    internal var wide = true
     internal let content: (Pinning) -> Content
 
     internal var body: some View {
@@ -132,6 +134,6 @@ internal struct PinScroll<Content: View>: View {
             .onScrollGeometryChange(for: Pinning.self) { g in
                 Pinning(x: g.contentOffset.x, over: Swift.max(0, g.contentSize.width - g.containerSize.width))
             } action: { _, now in pinning = now }
-            .frame(minWidth: Scale.wide, idealWidth: Scale.wide, maxWidth: .infinity)
+            .frame(minWidth: wide ? Scale.wide : nil, idealWidth: wide ? Scale.wide : nil, maxWidth: .infinity)
     }
 }

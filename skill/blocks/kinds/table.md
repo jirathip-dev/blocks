@@ -1,6 +1,6 @@
 # `table`
 
-A data table: typed columns, rows by id, sort, filter, totals, row select and export, header bands and pinned columns; `hide` drops the rows count or the columns menu.
+A data table: typed columns, rows by id, sort, filter, totals, row select and export, header bands and pinned columns; `hide` drops the rows count or the columns menu; `phone` `"grid"` keeps the sideways-scrolling grid with its first column fixed on a phone.
 
 The Rust type `Table`; in TS, `table(fields: Table)` from `web/src/gen/builders.ts`.
 
@@ -18,6 +18,7 @@ The Rust type `Table`; in TS, `table(fields: Table)` from `web/src/gen/builders.
 | `hide` | `TablePart[]` | optional |
 | `id` | `string` | optional |
 | `more` | `Page` | optional |
+| `phone` | `TablePhone` | optional |
 | `reorder` | `Gesture` | optional |
 | `rows` | `TableRow[]` | required |
 | `select` | `TableSelect` | optional |

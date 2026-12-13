@@ -214,6 +214,22 @@ extension RenderTests {
         XCTAssertNotEqual(try hides([.count]), try image(t), "without hide columns the columns menu is drawn")
         XCTAssertNotEqual(try hides(nil), try hides([.count]))
     }
+
+    func testAPhoneGridTableKeepsItsGridAtPhoneWidthWithTonedCells() throws {
+        let block = try fixture("table-matrix")
+        guard case .table(let t) = block else { return XCTFail("table-matrix is a table") }
+        XCTAssertEqual(t.phone, .grid)
+        var cards = t
+        cards.phone = .cards
+        let tall = { (b: Blocks.Table, width: CGFloat) in
+            NSHostingView(rootView: BlocksView(.table(b), source: .core).environment(\.look, Look(still: true)).frame(width: width)).fittingSize.height
+        }
+        XCTAssertEqual(tall(t, 390), tall(t, 1440), "phone: grid keeps the grid at phone width")
+        XCTAssertGreaterThan(tall(cards, 390), tall(t, 390) * 1.2, "phone: cards stacks each row into lines")
+        XCTAssertGreaterThan(try pixels(BlocksView(block, source: .core), width: 390), 0)
+        let amber = try near(Look(still: true).palette.amber)
+        XCTAssertGreaterThan(try pixels(BlocksView(block, source: .core), width: 390, amber), 0, "the warn cell label draws at phone width")
+    }
 }
 
 private final class TableWindow: NSWindow {

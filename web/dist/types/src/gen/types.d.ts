@@ -1717,6 +1717,7 @@ export type Table = {
     hide?: TablePart[] | null;
     id?: string | null;
     more?: Page | null;
+    phone?: TablePhone | null;
     reorder?: Gesture | null;
     rows: TableRow[];
     select?: TableSelect | null;
@@ -1725,6 +1726,7 @@ export type Table = {
     title?: string | null;
 };
 export type TablePart = "count" | "columns";
+export type TablePhone = "cards" | "grid";
 export type TableRow = {
     cells: Record<string, Cell>;
     estimated?: string[] | null;

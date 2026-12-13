@@ -146,12 +146,16 @@ internal struct TableBlock: View {
                 EmptyText(text: block.rows.isEmpty ? block.empty ?? "No rows yet." : sought.isEmpty ? "No rows match the filters." : "No rows match “\(sought)”.")
             } else {
                 let handles = block.reorder != nil && sort == nil && !narrowed
-                ViewThatFits(in: .horizontal) {
-                    TableGrid(block: block, cols: cols, rows: rows, thai: thai, handles: handles, sort: $sort, ticked: $ticked, grid: $grid).frame(minWidth: 600)
-                    if cols.contains(where: { $0.pin != nil }) {
-                        PinScroll { p in TableGrid(block: block, cols: cols, rows: rows, thai: thai, handles: handles, sort: $sort, ticked: $ticked, grid: $grid, pinning: p) }
+                if block.phone == .grid {
+                    PinScroll(wide: false) { p in TableGrid(block: block, cols: cols, rows: rows, thai: thai, handles: handles, sort: $sort, ticked: $ticked, grid: $grid, pinning: p) }
+                } else {
+                    ViewThatFits(in: .horizontal) {
+                        TableGrid(block: block, cols: cols, rows: rows, thai: thai, handles: handles, sort: $sort, ticked: $ticked, grid: $grid).frame(minWidth: 600)
+                        if cols.contains(where: { $0.pin != nil }) {
+                            PinScroll { p in TableGrid(block: block, cols: cols, rows: rows, thai: thai, handles: handles, sort: $sort, ticked: $ticked, grid: $grid, pinning: p) }
+                        }
+                        TableCards(block: block, cols: cols, rows: rows, thai: thai, handles: handles, ticked: $ticked, grid: $grid)
                     }
-                    TablePhone(block: block, cols: cols, rows: rows, thai: thai, handles: handles, ticked: $ticked, grid: $grid)
                 }
             }
         }
@@ -165,9 +169,7 @@ internal struct TableBlock: View {
         }
     }
 
-    private func send(_ action: String, _ values: [String: JSONValue]) {
-        act(BlockAction(action: action, values: values))
-    }
+    private func send(_ action: String, _ values: [String: JSONValue]) { act(BlockAction(action: action, values: values)) }
 }
 
 internal struct TableBar: View {
@@ -338,7 +340,7 @@ internal struct TableGrid: View {
                         if items.allSatisfy({ ticked.contains($0.id) }) { ticked = [] } else { ticked = Set(items.map(\.id)) }
                     }
                 }
-                ForEach(cols, id: \.id) { c in header(c).gridColumnAlignment(c.end ? .trailing : .leading).modifier(Pinned(col: c, pinning: pinning)) }
+                ForEach(Array(cols.enumerated()), id: \.element.id) { j, c in header(c).gridColumnAlignment(c.end ? .trailing : .leading).modifier(Pinned(col: c, pinning: pinning, first: j == 0 && block.phone == .grid)) }
             }
             ForEach(Blocks.Table.open(rows), id: \.element.id) { i, r in
                 GridRow {
@@ -358,7 +360,7 @@ internal struct TableGrid: View {
                                 GridCell(block: block, row: r, col: c, thai: thai, cursor: $cursor, grid: $grid, next: next(r))
                             }
                         }
-                        .modifier(Pinned(col: c, pinning: pinning))
+                        .modifier(Pinned(col: c, pinning: pinning, first: j == 0 && block.phone == .grid))
                         .modifier(RowTone(tone: r.tone, bar: j == 0))
                     }
                 }
@@ -374,7 +376,7 @@ internal struct TableGrid: View {
                     ForEach(Array(cols.enumerated()), id: \.element.id) { i, c in
                         let t = c.total(items)
                         Text(i == 0 ? block.totalWord(items.count) : [t?.word, t?.value].compactMap { $0 }.filter { !$0.isEmpty }.joined(separator: " "))
-                            .ui(14, .semibold, look).opacity(grid.waits(block, c, items) ? 0.5 : 1).modifier(Pinned(col: c, pinning: pinning))
+                            .ui(14, .semibold, look).opacity(grid.waits(block, c, items) ? 0.5 : 1).modifier(Pinned(col: c, pinning: pinning, first: i == 0 && block.phone == .grid))
                     }
                 }
             }
@@ -382,13 +384,8 @@ internal struct TableGrid: View {
         .padding(12)
     }
 
-    private func next(_ r: Blocks.TableRow) -> String? {
-        items.firstIndex { $0.id == r.id }.flatMap { items.indices.contains($0 + 1) ? items[$0 + 1].id : nil }
-    }
-
-    private func flip(_ id: String) {
-        if ticked.contains(id) { ticked.remove(id) } else { ticked.insert(id) }
-    }
+    private func next(_ r: Blocks.TableRow) -> String? { items.firstIndex { $0.id == r.id }.flatMap { items.indices.contains($0 + 1) ? items[$0 + 1].id : nil } }
+    private func flip(_ id: String) { if ticked.contains(id) { ticked.remove(id) } else { ticked.insert(id) } }
 
     private func header(_ c: Column) -> some View {
         let on = sort?.by == c.id ? sort?.desc : nil
@@ -403,7 +400,7 @@ internal struct TableGrid: View {
     }
 }
 
-internal struct TablePhone: View {
+internal struct TableCards: View {
     @Environment(\.look) private var look
     @Environment(\.fixedNow) private var fixed
     internal let block: Blocks.Table

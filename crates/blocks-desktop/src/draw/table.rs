@@ -3,7 +3,7 @@ use std::collections::BTreeSet;
 use blocks::gesture::{Dir, Nudge, Rules};
 use blocks::{
     Align as Edge, Cell, Column, ColumnKind, ColumnLayout, Facets, Fields, GridChange, GridGrab, GridReach, SortDir, Table, TablePart,
-    TableRow, TableSort, Tap, Tone, Total,
+    TablePhone, TableRow, TableSort, Tap, Tone, Total,
 };
 use egui::emath::Numeric;
 use egui::{ScrollArea, pos2, vec2, Align, Button, Checkbox, Grid, Key, Layout, Rect, RichText, Sense, Shape, Stroke, TextStyle, Ui, UiBuilder, WidgetInfo};
@@ -65,7 +65,13 @@ fn draw(b: &Table, ui: &mut Ui, cx: &mut Cx<'_>) {
     }
     let pins: [f32; 2] = ui.data_mut(|m| m.get_temp(id.with("pins"))).unwrap_or_default();
     let pinned = pins[0] + pins[1] < ui.available_width() / 2.0;
-    let side = |c: &Column| match c.pin.as_ref().filter(|_| pinned) {
+    let first = d.cols.first().filter(|_| b.phone == Some(TablePhone::Grid) && d.cols.len() > 1);
+    let side = |c: &Column| match c
+        .pin
+        .as_ref()
+        .or_else(|| first.filter(|f| f.id == c.id).map(|_| &Edge::Start))
+        .filter(|_| pinned)
+    {
         Some(Edge::Start) => 0,
         Some(Edge::End) => 2,
         _ => 1,

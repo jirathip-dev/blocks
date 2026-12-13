@@ -11343,7 +11343,7 @@
     },
     "Table": {
       "additionalProperties": true,
-      "description": "A data table: typed columns, rows by id, sort, filter, totals, row select and export, header bands and pinned columns; `hide` drops the rows count or the columns menu.",
+      "description": "A data table: typed columns, rows by id, sort, filter, totals, row select and export, header bands and pinned columns; `hide` drops the rows count or the columns menu; `phone` `\"grid\"` keeps the sideways-scrolling grid with its first column fixed on a phone.",
       "properties": {
         "bands": {
           "items": {
@@ -11425,6 +11425,16 @@
             }
           ]
         },
+        "phone": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TablePhone"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "reorder": {
           "anyOf": [
             {
@@ -11490,6 +11500,20 @@
           "enum": [
             "count",
             "columns"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "string"
+        }
+      ]
+    },
+    "TablePhone": {
+      "anyOf": [
+        {
+          "enum": [
+            "cards",
+            "grid"
           ],
           "type": "string"
         },

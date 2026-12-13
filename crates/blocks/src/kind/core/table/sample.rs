@@ -529,6 +529,56 @@ fn costs() -> Block {
     Block::Table(Box::new(table))
 }
 
+fn matrix() -> Block {
+    let metric = |id: &str, label: &str| Column {
+        unit: Some("°C".into()),
+        digits: Some(2),
+        ..col(id, label, ColumnKind::Number)
+    };
+    let columns = vec![
+        Column {
+            align: Some(Align::Start),
+            unit: Some("°C".into()),
+            digits: Some(1),
+            ..col("wb", "Wet bulb", ColumnKind::Number)
+        },
+        metric("f90", "Design 90% flow"),
+        metric("f100", "Design 100% flow"),
+        metric("f110", "Design 110% flow"),
+    ];
+    let n = |v: f64| Cell::Number(serde_json::from_str(&v.to_string()).unwrap_or(0.into()));
+    let warn = |text: &str| {
+        Cell::Label(Label {
+            text: text.into(),
+            tone: Some(Tone::Warn),
+            ..Label::default()
+        })
+    };
+    let row = |id: &str, wb: f64, f90: Cell, f100: Cell, f110: Cell| TableRow {
+        id: id.into(),
+        cells: BTreeMap::from([
+            ("wb".to_string(), n(wb)),
+            ("f90".into(), f90),
+            ("f100".into(), f100),
+            ("f110".into(), f110),
+        ]),
+        ..TableRow::default()
+    };
+    let rows = vec![
+        row("wb24", 24.0, n(26.8), n(27.6), n(28.35)),
+        row("wb26", 26.0, warn("~26.65"), n(29.1), n(29.85)),
+        row("wb28", 28.0, n(30.4), n(31.05), n(31.7)),
+        row("wb30", 30.0, n(32.15), n(32.75), n(33.3)),
+    ];
+    let table = Table::new(columns, rows)
+        .id("matrix")
+        .title("Cold-water curve")
+        .filter(false)
+        .hide(vec![TablePart::Count, TablePart::Columns])
+        .phone(super::TablePhone::Grid);
+    Block::Table(Box::new(table))
+}
+
 pub(in crate::kind::core) fn sample() -> Vec<Block> {
-    vec![table(), grid(), paged(), trend(), needs(), lines(), costs(), budget()]
+    vec![table(), grid(), paged(), trend(), needs(), lines(), costs(), budget(), matrix()]
 }

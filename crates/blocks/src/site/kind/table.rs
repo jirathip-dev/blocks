@@ -2,7 +2,9 @@ use serde::Serialize;
 use serde_json::{Map, Number, Value};
 
 use super::fallback;
-use crate::kind::{Align, Cell, Column, ColumnKind, ColumnLayout, PhonePart, SortDir, Table, TablePart, TableRow, Total};
+use crate::kind::{
+    Align, Cell, Column, ColumnKind, ColumnLayout, PhonePart, SortDir, Table, TablePart, TablePhone, TableRow, Total,
+};
 use crate::site::write::{esc, W};
 
 fn word<T: Serialize>(t: &T) -> String {
@@ -210,7 +212,12 @@ pub(super) fn draw(w: &mut W<'_>, b: &Value) {
     };
     let n = t.rows.iter().filter(|r| !r.is_group()).count();
     let ed = t.edit.is_some() || t.reorder.is_some();
-    w.open_block("div", if ed { "tbl as-surface ed" } else { "tbl as-surface" }, b, &[]);
+    let at: &[(&str, &str)] = if t.phone == Some(TablePhone::Grid) {
+        &[("data-phone", "grid")]
+    } else {
+        &[]
+    };
+    w.open_block("div", if ed { "tbl as-surface ed" } else { "tbl as-surface" }, b, at);
     w.open("div", "tbh", &[]);
     if let Some(title) = &t.title {
         w.el("b", "tbt", title);

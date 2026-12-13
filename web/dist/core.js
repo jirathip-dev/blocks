@@ -11043,6 +11043,16 @@ var defs = {
           }
         ]
       },
+      "phone": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/TablePhone"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "reorder": {
         "anyOf": [
           {
@@ -11108,6 +11118,20 @@ var defs = {
         "enum": [
           "count",
           "columns"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
+      }
+    ]
+  },
+  "TablePhone": {
+    "anyOf": [
+      {
+        "enum": [
+          "cards",
+          "grid"
         ],
         "type": "string"
       },

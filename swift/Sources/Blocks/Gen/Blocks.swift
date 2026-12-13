@@ -4468,6 +4468,7 @@ public struct Table: Codable, Equatable, Sendable {
     public var hide: [TablePart]?
     public var id: String?
     public var more: Page?
+    public var phone: TablePhone?
     public var reorder: Gesture?
     public var rows: [TableRow]
     public var select: TableSelect?
@@ -4475,7 +4476,7 @@ public struct Table: Codable, Equatable, Sendable {
     public var sort: TableSort?
     public var title: String?
 
-    public init(bands: [ColumnBand]? = nil, calc: [String: Expr]? = nil, columns: [Column], edit: Gesture? = nil, empty: String? = nil, export: [ExportFormat]? = nil, filter: Bool? = nil, hide: [TablePart]? = nil, id: String? = nil, more: Page? = nil, reorder: Gesture? = nil, rows: [TableRow], select: TableSelect? = nil, show: Expr? = nil, sort: TableSort? = nil, title: String? = nil) {
+    public init(bands: [ColumnBand]? = nil, calc: [String: Expr]? = nil, columns: [Column], edit: Gesture? = nil, empty: String? = nil, export: [ExportFormat]? = nil, filter: Bool? = nil, hide: [TablePart]? = nil, id: String? = nil, more: Page? = nil, phone: TablePhone? = nil, reorder: Gesture? = nil, rows: [TableRow], select: TableSelect? = nil, show: Expr? = nil, sort: TableSort? = nil, title: String? = nil) {
         self.bands = bands
         self.calc = calc
         self.columns = columns
@@ -4486,6 +4487,7 @@ public struct Table: Codable, Equatable, Sendable {
         self.hide = hide
         self.id = id
         self.more = more
+        self.phone = phone
         self.reorder = reorder
         self.rows = rows
         self.select = select
@@ -4501,6 +4503,14 @@ public struct TablePart: RawRepresentable, Hashable, Codable, Equatable, Sendabl
     public static let count = Self(rawValue: "count")
     public static let columns = Self(rawValue: "columns")
     public static let all: [Self] = [.count, .columns]
+}
+
+public struct TablePhone: RawRepresentable, Hashable, Codable, Equatable, Sendable {
+    public let rawValue: String
+    public init(rawValue: String) { self.rawValue = rawValue }
+    public static let cards = Self(rawValue: "cards")
+    public static let grid = Self(rawValue: "grid")
+    public static let all: [Self] = [.cards, .grid]
 }
 
 public struct TableRow: Codable, Equatable, Sendable {

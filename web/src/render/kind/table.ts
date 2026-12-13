@@ -474,7 +474,7 @@ export function table(b: Table, c: Ctx): HTMLElement {
     const d = shows(v);
     if (box.dataset["seek"] != null) box.dataset["hits"] = `${d.items.length}/${b.rows.filter((r) => !r.group).length}`;
     box.classList.toggle("bulk", d.sel > 0);
-    box.classList.toggle("ed", !!b.edit || !!b.reorder);
+    box.classList.toggle("ed", !!b.edit || !!b.reorder); if (b.phone === "grid") box.dataset["phone"] = "grid"; else delete box.dataset["phone"];
     const tb = body(v, d);
     const t = h("table", "", h("caption", "", b.title ?? "Table"), head(v, d), tb, ...foot(v, d));
     const span = (d.handles ? 1 : 0) + (d.pick ? 1 : 0) + d.cols.length + (d.ed ? 1 : 0);

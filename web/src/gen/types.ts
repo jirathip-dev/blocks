@@ -478,9 +478,11 @@ export type Sync = { close?: string[] | null; open: Have[] };
 
 export type Synced = { keys: KeyState[] };
 
-export type Table = { bands?: ColumnBand[] | null; calc?: Record<string, Expr> | null; columns: Column[]; edit?: Gesture | null; empty?: string | null; export?: ExportFormat[] | null; filter?: boolean | null; hide?: TablePart[] | null; id?: string | null; more?: Page | null; reorder?: Gesture | null; rows: TableRow[]; select?: TableSelect | null; show?: Expr | null; sort?: TableSort | null; title?: string | null };
+export type Table = { bands?: ColumnBand[] | null; calc?: Record<string, Expr> | null; columns: Column[]; edit?: Gesture | null; empty?: string | null; export?: ExportFormat[] | null; filter?: boolean | null; hide?: TablePart[] | null; id?: string | null; more?: Page | null; phone?: TablePhone | null; reorder?: Gesture | null; rows: TableRow[]; select?: TableSelect | null; show?: Expr | null; sort?: TableSort | null; title?: string | null };
 
 export type TablePart = "count" | "columns";
+
+export type TablePhone = "cards" | "grid";
 
 export type TableRow = { cells: Record<string, Cell>; estimated?: string[] | null; fixed?: boolean | null; fold?: SectionFold | null; group?: boolean | null; id: string; tap?: Tap | null; tone?: Tone | null };
 

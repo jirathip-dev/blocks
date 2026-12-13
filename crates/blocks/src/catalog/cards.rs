@@ -374,6 +374,7 @@ pub(crate) static KINDS: &[Card] = &[
         Slot { name: "filter", ty: "bool", need: false, names: &[], sends: false },
         Slot { name: "hide", ty: "(\"count\"|\"columns\")[]", need: false, names: &[], sends: false },
         Slot { name: "more", ty: "Page", need: false, names: &["Page"], sends: true },
+        Slot { name: "phone", ty: "\"cards\"|\"grid\"", need: false, names: &[], sends: false },
         Slot { name: "reorder", ty: "Gesture", need: false, names: &["Gesture"], sends: true },
         Slot { name: "select", ty: "TableSelect", need: false, names: &["TableSelect"], sends: false },
         Slot { name: "sort", ty: "TableSort", need: false, names: &["TableSort"], sends: false },

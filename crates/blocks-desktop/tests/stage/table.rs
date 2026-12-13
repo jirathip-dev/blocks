@@ -137,18 +137,7 @@ fn at_1440_a_pinned_column_stays_put_while_the_middle_scrolls_sideways() {
     let mut r = crate::support::run::sized(v, Some(wide));
     let x = |r: &crate::support::run::Run, name: &str| r.node(name).bounds().unwrap().x0;
     let (line, jan, year) = (x(&r, "Office rent"), x(&r, "85,000.00"), x(&r, "1,020,066.00"));
-    let over = egui::pos2(720.0, 200.0);
-    let wheel = egui::Event::MouseWheel {
-        unit: egui::MouseWheelUnit::Point,
-        delta: egui::vec2(-400.0, 0.0),
-        phase: egui::TouchPhase::Move,
-        source: egui::MouseWheelSource::Unknown,
-        modifiers: egui::Modifiers::NONE,
-    };
-    r.pass(vec![egui::Event::PointerMoved(over), wheel]);
-    for _ in 0..30 {
-        r.pass(vec![egui::Event::PointerMoved(over)]);
-    }
+    scroll_x(&mut r, egui::pos2(720.0, 200.0), -400.0);
     assert!((x(&r, "Office rent") - line).abs() < 0.5);
     assert!((x(&r, "1,020,066.00") - year).abs() < 0.5);
     assert!(
@@ -302,4 +291,37 @@ fn hide_drops_the_row_count_and_the_columns_menu_from_the_bar() {
     costs.as_object_mut().unwrap().remove("hide");
     let r = run(costs);
     assert!(r.has("4 rows") && r.has("columns"));
+}
+
+fn scroll_x(r: &mut crate::support::run::Run, over: egui::Pos2, dx: f32) {
+    let wheel = egui::Event::MouseWheel {
+        unit: egui::MouseWheelUnit::Point,
+        delta: egui::vec2(dx, 0.0),
+        phase: egui::TouchPhase::Move,
+        source: egui::MouseWheelSource::Unknown,
+        modifiers: egui::Modifiers::NONE,
+    };
+    r.pass(vec![egui::Event::PointerMoved(over), wheel]);
+    for _ in 0..30 {
+        r.pass(vec![egui::Event::PointerMoved(over)]);
+    }
+}
+
+#[test]
+fn at_390_a_phone_grid_table_pins_its_first_column_while_the_rest_scrolls_sideways() {
+    let phone = egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(390.0, 844.0));
+    let mut r = crate::support::run::sized(fixture("table-matrix.json"), Some(phone));
+    assert!(r.has("~26.65"));
+    let x = |r: &crate::support::run::Run, name: &str| r.node(name).bounds().unwrap().x0;
+    let (wb, f90) = (x(&r, "24"), x(&r, "26.8"));
+    let over = egui::pos2(260.0, 100.0);
+    scroll_x(&mut r, over, -200.0);
+    assert!((x(&r, "24") - wb).abs() < 0.5, "first column moved");
+    assert!(f90 - x(&r, "26.8") > 20.0, "body moved {}", f90 - x(&r, "26.8"));
+    let mut plain = fixture("table-matrix.json");
+    plain.as_object_mut().unwrap().remove("phone");
+    let mut p = crate::support::run::sized(plain, Some(phone));
+    let wb2 = x(&p, "24");
+    scroll_x(&mut p, over, -200.0);
+    assert!(wb2 - x(&p, "24") > 20.0, "unpinned first column stayed put");
 }

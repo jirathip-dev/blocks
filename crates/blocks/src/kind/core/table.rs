@@ -36,6 +36,7 @@ words!(PhonePart {
 words!(SortDir { Asc, Desc });
 words!(ExportFormat { Csv, Xlsx });
 words!(TablePart { Count, Columns });
+words!(TablePhone { Cards, Grid });
 
 /// A table cell: text (an ISO date's too), a number, a spark column's numbers, a toned label, or a check column's tick; a missing cell is blank.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
@@ -129,7 +130,7 @@ wire! {
 }
 
 kind! {
-    /// A data table: typed columns, rows by id, sort, filter, totals, row select and export, header bands and pinned columns; `hide` drops the rows count or the columns menu.
+    /// A data table: typed columns, rows by id, sort, filter, totals, row select and export, header bands and pinned columns; `hide` drops the rows count or the columns menu; `phone` `"grid"` keeps the sideways-scrolling grid with its first column fixed on a phone.
     pub struct Table {
         id: Option<String>,
         title: Option<String>,
@@ -145,6 +146,7 @@ kind! {
         calc: Option<BTreeMap<String, Expr>>,
         bands: Option<Vec<ColumnBand>>,
         hide: Option<Vec<TablePart>>,
+        phone: Option<TablePhone>,
         #[serde(rename = "more")]
         next: Option<Page>,
     }
