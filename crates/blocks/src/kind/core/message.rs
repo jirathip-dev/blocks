@@ -73,15 +73,18 @@ fn said(id: &str, text: &str) -> Block {
     Block::Text(Box::new(Text::new().parts(vec![Part::Para { spans }]).id(id)))
 }
 
-pub(super) fn sample() -> Vec<Block> {
-    let file = |name: &str, image: bool| Attachment {
+fn file(name: &str, image: bool) -> Attachment {
+    Attachment {
         name: name.into(),
         tap: Tap {
             url: Some(format!("media/{name}")),
             ..Tap::default()
         },
         src: image.then(|| format!("media/{name}")),
-    };
+    }
+}
+
+pub(super) fn sample() -> Vec<Block> {
     let read = Tool::new("Read", ToolState::Done)
         .id("chat-read")
         .summary("patch.rs, 238 lines")
@@ -118,6 +121,16 @@ pub(super) fn sample() -> Vec<Block> {
                 .id("arriving")
                 .arriving(true)
                 .blocks(vec![said("arriving-a", "Hi, I just joined.")]),
+        )),
+        Block::Message(Box::new(
+            Message::new(Role::Owner, "Me")
+                .id("owner")
+                .time("14:35")
+                .blocks(vec![said("owner-a", "Looks good, attaching both files.")])
+                .files(vec![
+                    file("page.svg", false),
+                    file("sample.svg", true),
+                ]),
         )),
     ]
     .into_iter()

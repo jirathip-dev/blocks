@@ -154,7 +154,7 @@ fn face(w: &mut W<'_>, b: &Value, role: &str, who: bool, group: bool) {
         w.open("span", "gav", &[[("aria-hidden", "true")].as_slice(), arriving].concat());
         w.text(&initial);
         w.close("span");
-    } else if role != "system" && !group {
+    } else if role != "system" && role != "owner" && !group {
         if let Some(src) = link(b, "avatar") {
             w.open(
                 "img",
@@ -199,6 +199,18 @@ fn files(w: &mut W<'_>, b: &Value) {
     w.close("div");
 }
 
+fn activity_row(w: &mut W<'_>, name: &str, phrase: &str) {
+    let live = [("role", "status"), ("aria-live", "polite"), ("aria-atomic", "true")];
+    w.open("p", "mact", &live);
+    w.el("span", "b-sr", &format!("{name}: {phrase}"));
+    w.open("span", "maw", &[]);
+    w.open("span", "map", &[("title", phrase), ("aria-hidden", "true")]);
+    w.text(phrase);
+    w.close("span");
+    w.close("span");
+    w.close("p");
+}
+
 pub(super) fn said(w: &mut W<'_>, b: &Value, cont: bool, end: bool) {
     let role = word(get(b, "role").unwrap_or_default());
     let name = get(b, "name").unwrap_or_default();
@@ -207,6 +219,7 @@ pub(super) fn said(w: &mut W<'_>, b: &Value, cont: bool, end: bool) {
         return divider(w, b, name);
     }
     let group = get(b, "look") == Some("group");
+    let owner = role == "owner" && !group;
     let shimmer = activity.is_some_and(|a| on(a, "shimmer"));
     let cls = [
         "msg",
@@ -224,24 +237,24 @@ pub(super) fn said(w: &mut W<'_>, b: &Value, cont: bool, end: bool) {
     let at: Vec<_> = who.iter().map(|s| ("style", s.as_str())).collect();
     w.open_block("article", &cls, b, &at);
     face(w, b, role, who.is_some(), group);
-    if !(shimmer || group && role == "owner") {
+    if !(shimmer || role == "owner") {
         head(w, b, role, name, group);
     }
     w.open("div", "mb", &[]);
     kids(w, list(b, "blocks"));
-    files(w, b);
+    if !owner {
+        files(w, b);
+    }
     if let Some(phrase) = activity.and_then(|a| get(a, "phrase")) {
-        let live = [("role", "status"), ("aria-live", "polite"), ("aria-atomic", "true")];
-        w.open("p", "mact", &live);
-        w.el("span", "b-sr", &format!("{name}: {phrase}"));
-        w.open("span", "maw", &[]);
-        w.open("span", "map", &[("title", phrase), ("aria-hidden", "true")]);
-        w.text(phrase);
-        w.close("span");
-        w.close("span");
-        w.close("p");
+        activity_row(w, name, phrase);
     }
     w.close("div");
+    if owner {
+        files(w, b);
+        if let Some(time) = get(b, "time").filter(|t| !t.is_empty() && !shimmer) {
+            w.el("time", "mt", time);
+        }
+    }
     reactions(w, b);
     acts(w, b, "mmo", name);
     w.close("article");

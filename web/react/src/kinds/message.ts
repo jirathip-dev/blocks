@@ -80,7 +80,7 @@ function box(files: Attachment[], tap: (f: Attachment) => void) {
 
 function face(b: Message, arriving: string | undefined) {
   const group = b.look === "group";
-  if (b.role === "system" || (group && b.role === "owner")) return null;
+  if (b.role === "system" || b.role === "owner") return null;
   if (group) return h("span", "gav", { "aria-hidden": "true", "data-arriving": arriving }, initial(b.name));
   if (b.avatar != null && linkable(b.avatar)) return h("img", "mav b-message__avatar", { src: b.avatar, alt: "", "aria-hidden": "true", "data-arriving": arriving });
   return h("span", "mav ini", { "aria-hidden": "true", "data-face": faceName(null, b.name), "data-arriving": arriving }, initial(b.name));
@@ -88,7 +88,7 @@ function face(b: Message, arriving: string | undefined) {
 
 function head(b: Message) {
   const group = b.look === "group";
-  if (b.activity?.shimmer || (group && b.role === "owner")) return null;
+  if (b.activity?.shimmer || b.role === "owner") return null;
   return h("div", "mh", null, h("span", "mn b-message__name", null, b.name), group ? null : h("span", "mr", null, roleWord(b.role)), b.time ? h("time", "mt", null, b.time) : null);
 }
 
@@ -102,6 +102,12 @@ function chip(r: Reaction, was: Map<string, number> | undefined, live: boolean, 
 
 const smiley = () => h("svg", "rxi", { viewBox: "0 0 24 24", "aria-hidden": "true" }, ...SMILEY.map((d) => h("path", "", { key: d, d })));
 
+function body(b: Message, attached: ReturnType<typeof box>, owner: boolean) {
+  const parts = [...kids(b.blocks), owner ? null : attached, b.activity ? createElement(Doing, { name: b.name, a: b.activity }) : null];
+  const time = owner && b.time && !b.activity?.shimmer ? h("time", "mt", null, b.time) : null;
+  return [h("div", "mb", null, ...parts), owner ? attached : null, time];
+}
+
 function Said({ b, hooks }: V<Message>) {
   const cx = useContext(Cx);
   const key = `${cx.screen}:${String(b.id)}`;
@@ -109,7 +115,12 @@ function Said({ b, hooks }: V<Message>) {
   const ref = useRef<HTMLElement>(null);
   const add = useRef<HTMLButtonElement>(null);
   const [list, setList] = useState<Reaction[]>(() => shownReactions(b.reactions));
-  useEffect(() => setList(shownReactions(b.reactions)), [b.reactions]);
+  const raw = useRef(b.reactions);
+  useEffect(() => {
+    if (raw.current === b.reactions) return;
+    raw.current = b.reactions;
+    setList(shownReactions(b.reactions));
+  }, [b.reactions]);
   const was = seen.get(key);
   useEffect(() => void seen.set(key, new Map(list.map((r) => [r.emoji, r.count]))), [key, list]);
   const action = b.react ?? null;
@@ -130,8 +141,8 @@ function Said({ b, hooks }: V<Message>) {
   const openRef = useRef(open);
   openRef.current = open;
   useEffect(() => {
-    const body = ref.current?.querySelector<HTMLElement>(":scope > .mb");
-    if (body && action) held(body, () => openRef.current(opener()));
+    const mb = ref.current?.querySelector<HTMLElement>(":scope > .mb");
+    if (mb && action) held(mb, () => openRef.current(opener()));
   }, []);
   const group = b.look === "group";
   const shimmer = !!b.activity?.shimmer;
@@ -142,7 +153,8 @@ function Said({ b, hooks }: V<Message>) {
   const rx = b.role !== "system" && (b.reactions || b.react) ? h("div", "rxr", { role: "group", "aria-label": "Reactions", hidden: list.length ? undefined : true }, ...list.map((r) => chip(r, was, live, send)), list.length ? plus : null) : null;
   const more = b.role === "system" ? null : menu("menu", "⋯", b.menu ?? [], "mmo", { block: b.id, said: `More: ${b.name}`, bare: true, first: b.react ? { label: "Add reaction…", go: () => open(opener()) } : undefined });
   const merged = { ...hooks, ref, style, className: [hooks.className, cls].filter(Boolean).join(" ") };
-  return h("article", "", merged, face(b, arriving), head(b), h("div", "mb", null, ...kids(b.blocks), box(b.files ?? [], (f) => cx.tap(f.tap)), b.activity ? createElement(Doing, { name: b.name, a: b.activity }) : null), rx, more);
+  const attached = box(b.files ?? [], (f) => cx.tap(f.tap));
+  return h("article", "", merged, face(b, arriving), head(b), ...body(b, attached, b.role === "owner" && !group), rx, more);
 }
 
 export function message({ b, hooks }: V<Message>) {

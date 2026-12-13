@@ -1,0 +1,23 @@
+{
+  "blocks": [],
+  "files": [
+    {
+      "name": "page.svg",
+      "tap": {
+        "url": "media/page.svg"
+      }
+    },
+    {
+      "name": "sample.svg",
+      "src": "media/sample.svg",
+      "tap": {
+        "url": "media/sample.svg"
+      }
+    }
+  ],
+  "id": "owner",
+  "name": "Me",
+  "role": "owner",
+  "time": "14:35",
+  "type": "message"
+}

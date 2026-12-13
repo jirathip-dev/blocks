@@ -27,6 +27,10 @@ const SETTLED: f64 = 1.0;
 const SLOW: f64 = 10.0;
 const LIT: f64 = 2.0;
 const LANDS: f32 = 0.25;
+const WASH: f32 = 0.16;
+const NARROW: f32 = 600.0;
+const WIDE_SHARE: f32 = 0.78;
+const NARROW_SHARE: f32 = 0.84;
 
 pub(super) const DRAW: Option<Draw<Message>> = Some(draw);
 
@@ -116,7 +120,7 @@ fn said(b: &Message, ui: &mut Ui, cx: &mut Cx<'_>) {
                 head(b, ui, cx);
             }
             cx.blocks(ui, b.blocks.as_deref().unwrap_or_default());
-            files(b.files.as_deref().unwrap_or_default(), ui, cx);
+            files(b.files.as_deref().unwrap_or_default(), ui, cx, false);
         });
         ui.separator();
         return;
@@ -148,7 +152,7 @@ fn draw_agent(b: &Message, ui: &mut Ui, cx: &mut Cx<'_>) {
         ui.vertical(|ui| {
             ui.set_width(ui.available_width());
             cx.blocks(ui, b.blocks.as_deref().unwrap_or_default());
-            files(b.files.as_deref().unwrap_or_default(), ui, cx);
+            files(b.files.as_deref().unwrap_or_default(), ui, cx, false);
             if let Some(a) = &b.activity {
                 doing(&b.name, a, ui, cx);
             }
@@ -162,7 +166,7 @@ fn draw_agent(b: &Message, ui: &mut Ui, cx: &mut Cx<'_>) {
                 head(b, ui, cx);
             }
             cx.blocks(ui, b.blocks.as_deref().unwrap_or_default());
-            files(b.files.as_deref().unwrap_or_default(), ui, cx);
+            files(b.files.as_deref().unwrap_or_default(), ui, cx, false);
             if let Some(a) = &b.activity {
                 doing(&b.name, a, ui, cx);
             }
@@ -208,7 +212,7 @@ fn draw_group(b: &Message, ui: &mut Ui, cx: &mut Cx<'_>) {
     let rect = ui
         .horizontal_top(|ui| {
             ui.add_space(LEAD - ui.spacing().item_spacing.x);
-            bubble(b, ui, cx, (fill, corners(cx, false)), false)
+            bubble(b, ui, cx, (fill, corners(cx, false)), true)
         })
         .inner;
     if !cx.leads {
@@ -241,38 +245,67 @@ fn named(b: &Message, ui: &mut Ui, cx: &Cx<'_>, hue: Color32) {
     }
 }
 
-fn draw_owner(b: &Message, ui: &mut Ui, cx: &mut Cx<'_>, group: bool) {
-    let look = cx.look;
-    let style = if group {
-        (look.edge(ui), corners(cx, true))
-    } else if look.radius() == CornerRadius::ZERO {
-        (look.card(ui), CornerRadius::ZERO)
-    } else {
-        (look.card(ui), CornerRadius::same(12))
-    };
-    ui.with_layout(Layout::right_to_left(Align::Min), |ui| {
-        bubble(b, ui, cx, style, !group);
-    });
+fn cap(ui: &Ui) -> f32 {
+    let avail = ui.available_width();
+    let share = if avail <= NARROW { NARROW_SHARE } else { WIDE_SHARE };
+    (avail * share).min(avail).floor()
 }
 
-fn bubble(b: &Message, ui: &mut Ui, cx: &mut Cx<'_>, (fill, r): (Color32, CornerRadius), named: bool) -> Rect {
-    let max_w = (ui.available_width() * 0.78).max(160.0).floor();
-    let said = serde_json::to_string(&b.blocks).unwrap_or_default();
+fn draw_owner(b: &Message, ui: &mut Ui, cx: &mut Cx<'_>, group: bool) {
+    let look = cx.look;
+    if group {
+        let style = (look.edge(ui), corners(cx, true));
+        ui.with_layout(Layout::right_to_left(Align::Min), |ui| {
+            bubble(b, ui, cx, style, true);
+        });
+        return;
+    }
+    let r = look.radius().nw;
+    let style = (look.tint(ui, look.lead(ui), WASH), CornerRadius::same(r.saturating_add(r / 2)));
+    let blocks = b.blocks.as_deref().unwrap_or_default();
+    let attached = b.files.as_deref().unwrap_or_default();
+    let max_w = cap(ui);
+    if !blocks.is_empty() || b.activity.is_some() {
+        ui.with_layout(Layout::right_to_left(Align::Min), |ui| {
+            bubble(b, ui, cx, style, false);
+        });
+    }
+    if !attached.is_empty() {
+        let mut trailing = ui.available_rect_before_wrap();
+        trailing.min.x = (trailing.max.x - max_w).max(trailing.min.x);
+        ui.scope_builder(UiBuilder::new().max_rect(trailing), |ui| {
+            ui.with_layout(Layout::top_down(Align::Max), |ui| {
+                files(attached, ui, cx, true);
+            });
+        });
+    }
+    if let Some(time) = b.time.as_deref().filter(|t| !t.is_empty()) {
+        ui.with_layout(Layout::top_down(Align::Max), |ui| {
+            bidi::label(ui, RichText::new(time).small().color(look.mute(ui)));
+        });
+    }
+}
+
+fn bubble(b: &Message, ui: &mut Ui, cx: &mut Cx<'_>, (fill, r): (Color32, CornerRadius), attach: bool) -> Rect {
+    let max_w = (cap(ui) - 24.0).max(0.0);
+    let said = serde_json::to_string(&(&b.blocks, &b.activity, attach.then_some(&b.files))).unwrap_or_default();
     let snug = ui.scope_id().with(("snug", said));
     let width = ui.data(|d| d.get_temp::<f32>(snug)).map_or(max_w, |w| w.min(max_w));
     let mut took = width;
     let shown = Frame::new()
         .fill(fill)
         .corner_radius(r)
-        .inner_margin(Margin::symmetric(14, 10))
+        .inner_margin(Margin::symmetric(12, 8))
         .show(ui, |ui| {
             ui.set_width(width);
             let inner = ui.with_layout(Layout::top_down(Align::Min), |ui| {
-                if named && !cx.follows && !b.name.is_empty() {
-                    head(b, ui, cx);
-                }
                 cx.blocks(ui, b.blocks.as_deref().unwrap_or_default());
-                files(b.files.as_deref().unwrap_or_default(), ui, cx);
+                if attach {
+                    files(b.files.as_deref().unwrap_or_default(), ui, cx, false);
+                }
+                if let Some(a) = &b.activity {
+                    doing(&b.name, a, ui, cx);
+                }
             });
             took = inner.response.rect.width().ceil() + 1.0;
         });
@@ -345,7 +378,7 @@ fn head(b: &Message, ui: &mut Ui, cx: &Cx<'_>) {
     });
 }
 
-fn files(all: &[Attachment], ui: &mut Ui, cx: &mut Cx<'_>) {
+fn files(all: &[Attachment], ui: &mut Ui, cx: &mut Cx<'_>, trailing: bool) {
     let images = all.iter().filter(|f| f.src.is_some());
     for f in images.chain(all.iter().filter(|f| f.src.is_none())) {
         let frame = PictureFrame {
@@ -359,12 +392,15 @@ fn files(all: &[Attachment], ui: &mut Ui, cx: &mut Cx<'_>) {
         let have = f.src.as_deref().map_or(Have::Missing, |src| cx.have(ui, src, &frame));
         let size = frame.room(&have, ui.available_width());
         let text = bidi::text(ui, &f.name);
+        let min = if trailing {
+            vec2(TAP, TAP)
+        } else {
+            vec2(ui.available_width(), TAP)
+        };
         let press = match have {
             Have::Ready(t) => Button::new((frame.image(t, size), text)),
             Have::Loading => Button::new(text).fill(cx.look.card(ui)).min_size(size),
-            Have::Missing => Button::new(text)
-                .truncate()
-                .min_size(vec2(ui.available_width(), TAP)),
+            Have::Missing => Button::new(text).truncate().min_size(min),
         };
         let action = f.tap.action.as_deref();
         let on = cx.act_on(action);

@@ -5,6 +5,7 @@ internal struct ProseBlock: View {
     @Environment(\.look) private var look
     @Environment(\.accessibilityReduceMotion) private var reduce
     @Environment(\.folds) private var folds
+    @Environment(\.inBubble) private var inBubble
     internal let block: Blocks.Text
 
     internal var body: some View {
@@ -21,11 +22,12 @@ internal struct ProseBlock: View {
         .accessibilityAddTraits(streaming ? .updatesFrequently : [])
     }
 
+    @ViewBuilder
     private func parts(_ caret: Color?) -> some View {
         let all = block.parts ?? []
         let last = all.indices.last
         let inline = all.last.map(\.holdsText) ?? false
-        return VStack(alignment: .leading, spacing: 12) {
+        let content = VStack(alignment: .leading, spacing: 12) {
             ForEach(Array(all.enumerated()), id: \.offset) { index, part in
                 self.part(part, at: index, caret: index == last ? caret : nil)
             }
@@ -34,7 +36,11 @@ internal struct ProseBlock: View {
         #if !os(watchOS)
             .textSelection(.enabled)
         #endif
-        .frame(maxWidth: 720, alignment: .leading)
+        if inBubble {
+            content
+        } else {
+            content.frame(maxWidth: 720, alignment: .leading)
+        }
     }
 
     @ViewBuilder

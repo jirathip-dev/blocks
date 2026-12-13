@@ -224,11 +224,7 @@ fn hex(h: &str) -> egui::Color32 {
     egui::Color32::from_rgb(byte(1), byte(3), byte(5))
 }
 
-fn shapes(ctx: &egui::Context, stage: &mut Stage, kit: &Kit, time: f64) -> Vec<egui::Shape> {
-    let input = egui::RawInput {
-        time: Some(time),
-        ..Default::default()
-    };
+fn shapes_in(ctx: &egui::Context, stage: &mut Stage, kit: &Kit, input: egui::RawInput) -> Vec<egui::Shape> {
     let mut out = ctx.run_ui(input, |ui| {
         stage.show(ui, kit, 0.0);
     });
@@ -244,6 +240,18 @@ fn shapes(ctx: &egui::Context, stage: &mut Stage, kit: &Kit, time: f64) -> Vec<e
         }
     }
     all
+}
+
+fn shapes(ctx: &egui::Context, stage: &mut Stage, kit: &Kit, time: f64) -> Vec<egui::Shape> {
+    shapes_in(
+        ctx,
+        stage,
+        kit,
+        egui::RawInput {
+            time: Some(time),
+            ..Default::default()
+        },
+    )
 }
 
 #[test]
@@ -314,4 +322,96 @@ fn the_shimmer_line_is_a_polite_status_with_a_moving_sheen_that_a_still_look_dro
     assert_eq!(s.label(), Some("Mira and Scout: Mira and Scout are working…"));
     assert_eq!(sheen(false), 2, "the line and its sheen");
     assert_eq!(sheen(true), 1, "the still line only");
+}
+
+fn shapes_at(ctx: &egui::Context, stage: &mut Stage, kit: &Kit, width: f32, height: f32) -> Vec<egui::Shape> {
+    shapes_in(
+        ctx,
+        stage,
+        kit,
+        egui::RawInput {
+            screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(width, height))),
+            time: Some(0.0),
+            ..Default::default()
+        },
+    )
+}
+
+fn is_tinted(c: egui::Color32) -> bool {
+    c.a() == 255 && i16::from(c.b()) - i16::from(c.r()) > 20 && c.r() > 180 && c.b() > 220
+}
+
+fn assert_owner_at(ctx: &egui::Context, kit: &Kit, w: f32, h: f32) {
+    let mut stage = Stage::default();
+    stage.set(Some(
+        &serde_json::from_value(json("blocks/message-owner.json")).unwrap(),
+    ));
+    shapes_at(ctx, &mut stage, kit, w, h);
+    let all = shapes_at(ctx, &mut stage, kit, w, h);
+    let bubble = all
+        .iter()
+        .find_map(|s| match s {
+            egui::Shape::Rect(r) if is_tinted(r.fill) => Some(r.rect),
+            _ => None,
+        })
+        .expect("tinted owner bubble rect");
+    let share = if w <= 600.0 { 0.84 } else { 0.78 };
+    assert!(bubble.max.x > w - 32.0, "{w}: bubble on trailing edge: {bubble:?}");
+    assert!(bubble.min.x > w * 0.15, "{w}: bubble not left-aligned: {bubble:?}");
+    assert!(bubble.width() <= w * share + 1.0, "{w}: bubble within cap: {bubble:?}");
+    let text_pos = |needle: &str| {
+        all.iter()
+            .find_map(|s| match s {
+                egui::Shape::Text(t) if t.galley.text() == needle => Some(t.pos),
+                _ => None,
+            })
+            .unwrap_or_else(|| panic!("{w}: missing text {needle}"))
+    };
+    let file = text_pos("page.svg");
+    let time = text_pos("14:35");
+    assert!(
+        file.y >= bubble.max.y,
+        "{w}: attachment under bubble: {file:?} vs {bubble:?}"
+    );
+    assert!(file.x > w * 0.3, "{w}: attachment on trailing side: {file:?}");
+    assert!(time.y > file.y, "{w}: time under attachments: {time:?} vs {file:?}");
+    assert!(time.x > w * 0.5, "{w}: time on trailing side: {time:?}");
+}
+
+fn assert_chat_owner_at(ctx: &egui::Context, kit: &Kit, w: f32, h: f32) {
+    let mut chat = Stage::default();
+    chat.set(Some(&serde_json::from_value(json("blocks/screen-chat.json")).unwrap()));
+    shapes_at(ctx, &mut chat, kit, w, h);
+    let chat_shapes = shapes_at(ctx, &mut chat, kit, w, h);
+    let agent = chat_shapes
+        .iter()
+        .find_map(|s| match s {
+            egui::Shape::Text(t) if t.galley.text().starts_with("Morning!") => Some(t.pos),
+            _ => None,
+        })
+        .expect("agent text");
+    let owner_bubbles = chat_shapes
+        .iter()
+        .filter(|s| matches!(s, egui::Shape::Rect(r) if is_tinted(r.fill) && r.rect.max.x > w - 40.0))
+        .count();
+    assert!(agent.x < w * 0.25, "{w}: agent stays left-aligned: {agent:?}");
+    assert_eq!(owner_bubbles, 2, "{w}: two owner bubbles in screen-chat");
+}
+
+#[test]
+fn an_owner_message_draws_right_aligned_in_an_accent_tinted_bubble_with_trailing_files_and_time() {
+    let mut schemes = blocks::theme::default().clone();
+    schemes.light.tokens.l = serde_json::from_str(r##""#2563eb""##).unwrap();
+    let look = blocks_desktop::Look {
+        schemes,
+        mode: Some(blocks::theme::Mode::Light),
+        still: true,
+        ..blocks_desktop::Look::default()
+    };
+    let kit = Kit::new(look);
+    for (w, h) in [(390.0_f32, 844.0_f32), (1440.0_f32, 900.0_f32)] {
+        let ctx = egui::Context::default();
+        assert_owner_at(&ctx, &kit, w, h);
+        assert_chat_owner_at(&ctx, &kit, w, h);
+    }
 }

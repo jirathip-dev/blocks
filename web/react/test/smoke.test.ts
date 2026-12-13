@@ -3,7 +3,9 @@ import { readFileSync } from "node:fs";
 import { after, before, test } from "node:test";
 import { fileURLToPath } from "node:url";
 import { webkit } from "playwright";
-import { shot } from "../../shot/shot.ts";
+import { reactJs, shot } from "../../shot/shot.ts";
+import { defaultPair, defaultStyle } from "../../src/gen/schemes.ts";
+import { assertOwnerMessage } from "../../test/kind/message.ts";
 
 const at = (p) => fileURLToPath(new URL(p, import.meta.url));
 const json = (p) => JSON.parse(readFileSync(at(p), "utf8"));
@@ -41,4 +43,41 @@ test("a row with a tel: or sms: tap.url draws as a link in HTML and React and pa
     const roles = out.trees.contact.children.map((n) => [n.id, n.role]);
     deepStrictEqual(roles, [["phone", "link"], ["sms", "link"]], adapter);
   }
+});
+
+test("message-owner and screen-chat pass --check at 390 and 1440 in HTML and React", async () => {
+  for (const name of ["message-owner", "screen-chat"]) {
+    const screen = json(`../../../fixtures/blocks/${name}.json`);
+    const htmlTree = json(`../../../fixtures/trees/${name}.json`);
+    const reactTree = json(`../../../fixtures/trees/react/${name}.json`);
+    for (const size of ["390x844", "1440x900"]) {
+      const html = await shot({ screen, name, size, expect: htmlTree, check: true, adapter: "html", browser });
+      const react = await shot({ screen, name, size, expect: reactTree, check: true, adapter: "react", browser });
+      deepStrictEqual(html.faults, [], `${name} ${size} html: ${html.faults.join("; ")}`);
+      deepStrictEqual(react.faults, [], `${name} ${size} react: ${react.faults.join("; ")}`);
+    }
+  }
+});
+
+test("React draws an owner message as a right-aligned tinted bubble with trailing files and time at 390 and 1440", async () => {
+  const css = readFileSync(at("../../dist/blocks.css"), "utf8");
+  const screen = { type: "screen", id: "s", blocks: [...json("../../../fixtures/blocks/screen-chat.json").blocks, json("../../../fixtures/blocks/message-owner.json")] };
+  const p = await browser.newPage();
+  await p.setContent("<base href=https://x.test/><div id=root></div>");
+  await p.addStyleTag({ content: css });
+  await p.addScriptTag({ content: reactJs() });
+  for (const size of [{ width: 390, height: 844 }, { width: 1440, height: 900 }]) {
+    await p.setViewportSize(size);
+    await p.evaluate(async ([screen, style]) => {
+      for (const [k, v] of Object.entries(style)) document.documentElement.style.setProperty(k, v);
+      document.documentElement.style.setProperty("--l", "#2563eb");
+      document.documentElement.style.setProperty("--radius", "8px");
+      const root = document.getElementById("root");
+      if (window.v) window.v.set(screen);
+      else window.v = window.R.boot(root, screen, { sent: () => true, dropped: () => {} });
+      await new Promise((r) => requestAnimationFrame(r));
+    }, [screen, { ...defaultPair.light.tokens, ...defaultStyle }]);
+    await assertOwnerMessage(p, size.width);
+  }
+  await p.close();
 });

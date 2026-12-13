@@ -83,7 +83,7 @@
         {
           "type": "text",
           "id": "at-m6-t",
-          "markdown": "The same mask, scaled to the shorter view: it never takes more than an eighth of the height."
+          "markdown": "The same mask, scaled to the shorter view: it never takes more than an eighth of the height, and leaves plenty of room for the latest lines below the bar."
         }
       ]
     },
@@ -111,7 +111,7 @@
         {
           "type": "text",
           "id": "at-m8-t",
-          "markdown": "No: the mask is still, only scrolling moves the text under it."
+          "markdown": "No: the mask is still, only scrolling moves the text under it, and the opened-at highlight holds steady for two seconds before clearing at once."
         }
       ]
     },

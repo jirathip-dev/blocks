@@ -181,3 +181,35 @@ fn a_screen_at_a_message_lights_only_that_message_and_an_unknown_or_unset_at_lig
     assert_eq!(lit(&screen(Some("nope"))), 0);
     assert_eq!(lit(&screen(None)), 0);
 }
+
+#[test]
+fn an_owner_message_omits_avatar_and_head_and_places_files_and_time_after_its_bubble() {
+    let owner: serde_json::Value =
+        serde_json::from_str(include_str!("../../../fixtures/blocks/message-owner.json")).unwrap();
+    let out = html(owner);
+    assert!(out.contains(r#"data-variant="owner""#), "{out}");
+    assert!(
+        !out.contains(r#"class="mav"#) && !out.contains(r#"class="mh""#),
+        "{out}"
+    );
+    let body = out.find(r#"<div class="mb">"#).unwrap();
+    let files = out.find(r#"<div class="mf b-message__files">"#).unwrap();
+    let time = out.find(r#"<time class="mt">14:35</time>"#).unwrap();
+    assert!(body < files && files < time, "{out}");
+    assert!(
+        out.ends_with(r#"</div><time class="mt">14:35</time></article>"#),
+        "{out}"
+    );
+    let agent: serde_json::Value = serde_json::from_str(include_str!("../../../fixtures/blocks/message.json")).unwrap();
+    let agent_out = html(agent);
+    assert!(
+        agent_out.contains(r#"class="mav "#) && agent_out.contains(r#"class="mh""#),
+        "{agent_out}"
+    );
+    let agent_files = agent_out.find(r#"<div class="mf b-message__files">"#).unwrap();
+    let agent_body = agent_out.find(r#"<div class="mb">"#).unwrap();
+    assert!(
+        agent_body < agent_files && agent_out.ends_with("</div></div></article>"),
+        "{agent_out}"
+    );
+}

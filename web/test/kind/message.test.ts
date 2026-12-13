@@ -5,6 +5,7 @@ import { webkit } from "playwright";
 import { shot } from "../../shot/shot.ts";
 import { all, ctx, fixture, part, render } from "../kit.ts";
 import { open } from "./webkit.ts";
+import { assertOwnerMessage } from "./message.ts";
 import { defaultStyle } from "../../src/gen/schemes.ts";
 
 const activity = (name) => JSON.parse(readFileSync(new URL(`../../../fixtures/activity/${name}.json`, import.meta.url), "utf8"));
@@ -292,4 +293,26 @@ test("a one-line group bubble is its text's line plus the bubble's padding, with
     return Math.round(b.getBoundingClientRect().height - t.getBoundingClientRect().height - parseFloat(s.paddingTop) - parseFloat(s.paddingBottom));
   });
   strictEqual(got, 0);
+});
+
+test("a default-look owner message omits avatar and head and places its files and time after its bubble", () => {
+  const e = render(fixture("message-owner"), ctx());
+  strictEqual(e.getAttribute("data-variant"), "owner");
+  strictEqual(part(e, "mav"), undefined);
+  strictEqual(part(e, "mh"), undefined);
+  deepStrictEqual(e.children.map((c) => c.className.split(" ")[0]), ["mb", "mf", "mt"]);
+  strictEqual(text(part(e, "mt")), "14:35");
+  const filesOnly = render({ ...fixture("message-owner"), blocks: [] }, ctx());
+  deepStrictEqual(filesOnly.children.map((c) => c.className.split(" ")[0]), ["mb", "mf", "mt"]);
+});
+
+test("an owner message draws right-aligned in an accent-tinted bubble with trailing files and time at 390 and 1440", async () => {
+  for (const size of [{ width: 390, height: 844 }, { width: 1440, height: 900 }]) {
+    await drawn([...fixture("screen-chat").blocks, fixture("message-owner")], size);
+    await web.page.evaluate(() => {
+      document.documentElement.style.setProperty("--l", "#2563eb");
+      document.documentElement.style.setProperty("--radius", "8px");
+    });
+    await assertOwnerMessage(web.page, size.width);
+  }
 });

@@ -108,29 +108,39 @@ internal struct Shimmer: View {
     }
 }
 
-/// The group look's bubble: corners 1.5 × the radius, half that between bubbles of one run, at most 78 % of the column (84 % on a phone).
+/// A message bubble: corners 1.5 × the radius (half between bubbles of one group run), at most 78 % of the column (84 % on a phone).
 internal struct Bubble<Content: View>: View {
     @Environment(\.look) private var look
     @Environment(\.continues) private var continues
     @Environment(\.continued) private var continued
     internal let mine: Bool
+    internal var tinted = false
     @ViewBuilder internal let content: Content
 
     internal var body: some View {
         let r = look.radius(Token.s2)
         let (outer, inner) = (r * 1.5, r / 2)
-        let (top, bottom) = (continues ? inner : outer, continued ? inner : outer)
+        let top = tinted ? outer : (continues ? inner : outer)
+        let bottom = tinted ? outer : (continued ? inner : outer)
         let shape = UnevenRoundedRectangle(
             topLeadingRadius: mine ? outer : top, bottomLeadingRadius: mine ? outer : bottom,
             bottomTrailingRadius: mine ? bottom : outer, topTrailingRadius: mine ? top : outer)
-        content.foregroundStyle(look.palette.foreground)
+        content.environment(\.inBubble, true).foregroundStyle(look.palette.foreground)
             .padding(.horizontal, Token.s2 + Scale.pad).padding(.vertical, Token.s2)
-            .background(mine ? look.palette.edge : look.palette.card, in: shape)
+            .background {
+                if tinted {
+                    shape.fill(look.palette.card).overlay(shape.fill(look.palette.lead.opacity(Token.wash)))
+                } else {
+                    shape.fill(mine ? look.palette.edge : look.palette.card)
+                }
+            }
     }
 }
 
 /// One child at most `share` of the width offered, at the leading edge or, for `end`, the trailing one.
 internal struct Capped: SwiftUI.Layout {
+    internal static func share(compact: Bool) -> CGFloat { compact ? 0.84 : 0.78 }
+
     internal let share: CGFloat
     internal let end: Bool
 
@@ -178,7 +188,7 @@ internal struct Grouped<Body: View, Chips: View>: View {
                 if !mine {
                     face(tint).opacity(continued ? 0 : 1)
                 }
-                Capped(share: share, end: mine) { Bubble(mine: mine) { content } }
+                Capped(share: Capped.share(compact: compact), end: mine) { Bubble(mine: mine) { content } }
             }
             chips.fixedSize(horizontal: mine, vertical: false).padding(.leading, indent)
         }
@@ -186,11 +196,11 @@ internal struct Grouped<Body: View, Chips: View>: View {
         .padding(.top, continues ? Self.tight - (look.tiles?.seam ?? Token.s2) : 0)
     }
 
-    private var share: CGFloat {
+    private var compact: Bool {
         #if os(iOS)
-            size == .compact ? 0.84 : 0.78
+            size == .compact
         #else
-            0.78
+            false
         #endif
     }
 
@@ -202,4 +212,8 @@ internal struct Grouped<Body: View, Chips: View>: View {
             .frame(width: Hue.face, height: Hue.face).background(tint, in: Circle())
             .accessibilityHidden(true)
     }
+}
+
+extension EnvironmentValues {
+    @Entry internal var inBubble = false
 }

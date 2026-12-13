@@ -1,0 +1,38 @@
+{
+  "blocks": [
+    {
+      "id": "owner-a",
+      "parts": [
+        {
+          "part": "para",
+          "spans": [
+            {
+              "text": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it"
+            }
+          ]
+        }
+      ],
+      "type": "text"
+    }
+  ],
+  "files": [
+    {
+      "name": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+      "tap": {
+        "url": "media/page.svg"
+      }
+    },
+    {
+      "name": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+      "src": "media/sample.svg",
+      "tap": {
+        "url": "media/sample.svg"
+      }
+    }
+  ],
+  "id": "owner",
+  "name": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+  "role": "owner",
+  "time": "14:35",
+  "type": "message"
+}

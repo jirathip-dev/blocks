@@ -396,9 +396,9 @@ fn opened() -> Block {
         "How does the top edge read when an older reply slides under the header?",
         "The 72 px top fade mask dissolves each line before it reaches the status bar, so no header slab cuts across the chat.",
         "And on a phone in landscape?",
-        "The same mask, scaled to the shorter view: it never takes more than an eighth of the height.",
+        "The same mask, scaled to the shorter view: it never takes more than an eighth of the height, and leaves plenty of room for the latest lines below the bar.",
         "Does it change under Reduce Motion?",
-        "No: the mask is still, only scrolling moves the text under it.",
+        "No: the mask is still, only scrolling moves the text under it, and the opened-at highlight holds steady for two seconds before clearing at once.",
         "Ship it then.",
         "Shipping in the next build.",
     ];

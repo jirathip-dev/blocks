@@ -1767,7 +1767,7 @@
           "blocks": [
             {
               "id": "at-m6-t",
-              "markdown": "The same mask, scaled to the shorter view: it never takes more than an eighth of the height.",
+              "markdown": "The same mask, scaled to the shorter view: it never takes more than an eighth of the height, and leaves plenty of room for the latest lines below the bar.",
               "type": "text"
             }
           ],
@@ -1801,7 +1801,7 @@
           "blocks": [
             {
               "id": "at-m8-t",
-              "markdown": "No: the mask is still, only scrolling moves the text under it.",
+              "markdown": "No: the mask is still, only scrolling moves the text under it, and the opened-at highlight holds steady for two seconds before clearing at once.",
               "type": "text"
             }
           ],
@@ -8158,6 +8158,47 @@
       "id": "arriving",
       "name": "Nori",
       "role": "agent",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "owner-a",
+          "parts": [
+            {
+              "part": "para",
+              "spans": [
+                {
+                  "text": "Looks good, attaching both files."
+                }
+              ]
+            }
+          ],
+          "type": "text"
+        }
+      ],
+      "fallback": {
+        "title": "Me"
+      },
+      "files": [
+        {
+          "name": "page.svg",
+          "tap": {
+            "url": "media/page.svg"
+          }
+        },
+        {
+          "name": "sample.svg",
+          "src": "media/sample.svg",
+          "tap": {
+            "url": "media/sample.svg"
+          }
+        }
+      ],
+      "id": "owner",
+      "name": "Me",
+      "role": "owner",
+      "time": "14:35",
       "type": "message"
     },
     {

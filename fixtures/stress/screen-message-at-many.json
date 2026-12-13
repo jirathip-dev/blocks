@@ -76,7 +76,7 @@
       "blocks": [
         {
           "id": "at-m6-t-5",
-          "markdown": "The same mask, scaled to the shorter view: it never takes more than an eighth of the height.",
+          "markdown": "The same mask, scaled to the shorter view: it never takes more than an eighth of the height, and leaves plenty of room for the latest lines below the bar.",
           "type": "text"
         }
       ],
@@ -104,7 +104,7 @@
       "blocks": [
         {
           "id": "at-m8-t-7",
-          "markdown": "No: the mask is still, only scrolling moves the text under it.",
+          "markdown": "No: the mask is still, only scrolling moves the text under it, and the opened-at highlight holds steady for two seconds before clearing at once.",
           "type": "text"
         }
       ],
@@ -216,7 +216,7 @@
       "blocks": [
         {
           "id": "at-m6-t-15",
-          "markdown": "The same mask, scaled to the shorter view: it never takes more than an eighth of the height.",
+          "markdown": "The same mask, scaled to the shorter view: it never takes more than an eighth of the height, and leaves plenty of room for the latest lines below the bar.",
           "type": "text"
         }
       ],
@@ -244,7 +244,7 @@
       "blocks": [
         {
           "id": "at-m8-t-17",
-          "markdown": "No: the mask is still, only scrolling moves the text under it.",
+          "markdown": "No: the mask is still, only scrolling moves the text under it, and the opened-at highlight holds steady for two seconds before clearing at once.",
           "type": "text"
         }
       ],
@@ -356,7 +356,7 @@
       "blocks": [
         {
           "id": "at-m6-t-25",
-          "markdown": "The same mask, scaled to the shorter view: it never takes more than an eighth of the height.",
+          "markdown": "The same mask, scaled to the shorter view: it never takes more than an eighth of the height, and leaves plenty of room for the latest lines below the bar.",
           "type": "text"
         }
       ],
@@ -384,7 +384,7 @@
       "blocks": [
         {
           "id": "at-m8-t-27",
-          "markdown": "No: the mask is still, only scrolling moves the text under it.",
+          "markdown": "No: the mask is still, only scrolling moves the text under it, and the opened-at highlight holds steady for two seconds before clearing at once.",
           "type": "text"
         }
       ],
@@ -496,7 +496,7 @@
       "blocks": [
         {
           "id": "at-m6-t-35",
-          "markdown": "The same mask, scaled to the shorter view: it never takes more than an eighth of the height.",
+          "markdown": "The same mask, scaled to the shorter view: it never takes more than an eighth of the height, and leaves plenty of room for the latest lines below the bar.",
           "type": "text"
         }
       ],
@@ -524,7 +524,7 @@
       "blocks": [
         {
           "id": "at-m8-t-37",
-          "markdown": "No: the mask is still, only scrolling moves the text under it.",
+          "markdown": "No: the mask is still, only scrolling moves the text under it, and the opened-at highlight holds steady for two seconds before clearing at once.",
           "type": "text"
         }
       ],
@@ -636,7 +636,7 @@
       "blocks": [
         {
           "id": "at-m6-t-45",
-          "markdown": "The same mask, scaled to the shorter view: it never takes more than an eighth of the height.",
+          "markdown": "The same mask, scaled to the shorter view: it never takes more than an eighth of the height, and leaves plenty of room for the latest lines below the bar.",
           "type": "text"
         }
       ],
@@ -664,7 +664,7 @@
       "blocks": [
         {
           "id": "at-m8-t-47",
-          "markdown": "No: the mask is still, only scrolling moves the text under it.",
+          "markdown": "No: the mask is still, only scrolling moves the text under it, and the opened-at highlight holds steady for two seconds before clearing at once.",
           "type": "text"
         }
       ],
@@ -776,7 +776,7 @@
       "blocks": [
         {
           "id": "at-m6-t-55",
-          "markdown": "The same mask, scaled to the shorter view: it never takes more than an eighth of the height.",
+          "markdown": "The same mask, scaled to the shorter view: it never takes more than an eighth of the height, and leaves plenty of room for the latest lines below the bar.",
           "type": "text"
         }
       ],
@@ -804,7 +804,7 @@
       "blocks": [
         {
           "id": "at-m8-t-57",
-          "markdown": "No: the mask is still, only scrolling moves the text under it.",
+          "markdown": "No: the mask is still, only scrolling moves the text under it, and the opened-at highlight holds steady for two seconds before clearing at once.",
           "type": "text"
         }
       ],
@@ -916,7 +916,7 @@
       "blocks": [
         {
           "id": "at-m6-t-65",
-          "markdown": "The same mask, scaled to the shorter view: it never takes more than an eighth of the height.",
+          "markdown": "The same mask, scaled to the shorter view: it never takes more than an eighth of the height, and leaves plenty of room for the latest lines below the bar.",
           "type": "text"
         }
       ],
@@ -944,7 +944,7 @@
       "blocks": [
         {
           "id": "at-m8-t-67",
-          "markdown": "No: the mask is still, only scrolling moves the text under it.",
+          "markdown": "No: the mask is still, only scrolling moves the text under it, and the opened-at highlight holds steady for two seconds before clearing at once.",
           "type": "text"
         }
       ],
@@ -1056,7 +1056,7 @@
       "blocks": [
         {
           "id": "at-m6-t-75",
-          "markdown": "The same mask, scaled to the shorter view: it never takes more than an eighth of the height.",
+          "markdown": "The same mask, scaled to the shorter view: it never takes more than an eighth of the height, and leaves plenty of room for the latest lines below the bar.",
           "type": "text"
         }
       ],
@@ -1084,7 +1084,7 @@
       "blocks": [
         {
           "id": "at-m8-t-77",
-          "markdown": "No: the mask is still, only scrolling moves the text under it.",
+          "markdown": "No: the mask is still, only scrolling moves the text under it, and the opened-at highlight holds steady for two seconds before clearing at once.",
           "type": "text"
         }
       ],
@@ -1196,7 +1196,7 @@
       "blocks": [
         {
           "id": "at-m6-t-85",
-          "markdown": "The same mask, scaled to the shorter view: it never takes more than an eighth of the height.",
+          "markdown": "The same mask, scaled to the shorter view: it never takes more than an eighth of the height, and leaves plenty of room for the latest lines below the bar.",
           "type": "text"
         }
       ],
@@ -1224,7 +1224,7 @@
       "blocks": [
         {
           "id": "at-m8-t-87",
-          "markdown": "No: the mask is still, only scrolling moves the text under it.",
+          "markdown": "No: the mask is still, only scrolling moves the text under it, and the opened-at highlight holds steady for two seconds before clearing at once.",
           "type": "text"
         }
       ],
@@ -1336,7 +1336,7 @@
       "blocks": [
         {
           "id": "at-m6-t-95",
-          "markdown": "The same mask, scaled to the shorter view: it never takes more than an eighth of the height.",
+          "markdown": "The same mask, scaled to the shorter view: it never takes more than an eighth of the height, and leaves plenty of room for the latest lines below the bar.",
           "type": "text"
         }
       ],
@@ -1364,7 +1364,7 @@
       "blocks": [
         {
           "id": "at-m8-t-97",
-          "markdown": "No: the mask is still, only scrolling moves the text under it.",
+          "markdown": "No: the mask is still, only scrolling moves the text under it, and the opened-at highlight holds steady for two seconds before clearing at once.",
           "type": "text"
         }
       ],
@@ -1476,7 +1476,7 @@
       "blocks": [
         {
           "id": "at-m6-t-105",
-          "markdown": "The same mask, scaled to the shorter view: it never takes more than an eighth of the height.",
+          "markdown": "The same mask, scaled to the shorter view: it never takes more than an eighth of the height, and leaves plenty of room for the latest lines below the bar.",
           "type": "text"
         }
       ],
@@ -1504,7 +1504,7 @@
       "blocks": [
         {
           "id": "at-m8-t-107",
-          "markdown": "No: the mask is still, only scrolling moves the text under it.",
+          "markdown": "No: the mask is still, only scrolling moves the text under it, and the opened-at highlight holds steady for two seconds before clearing at once.",
           "type": "text"
         }
       ],
@@ -1616,7 +1616,7 @@
       "blocks": [
         {
           "id": "at-m6-t-115",
-          "markdown": "The same mask, scaled to the shorter view: it never takes more than an eighth of the height.",
+          "markdown": "The same mask, scaled to the shorter view: it never takes more than an eighth of the height, and leaves plenty of room for the latest lines below the bar.",
           "type": "text"
         }
       ],
@@ -1644,7 +1644,7 @@
       "blocks": [
         {
           "id": "at-m8-t-117",
-          "markdown": "No: the mask is still, only scrolling moves the text under it.",
+          "markdown": "No: the mask is still, only scrolling moves the text under it, and the opened-at highlight holds steady for two seconds before clearing at once.",
           "type": "text"
         }
       ],
@@ -1756,7 +1756,7 @@
       "blocks": [
         {
           "id": "at-m6-t-125",
-          "markdown": "The same mask, scaled to the shorter view: it never takes more than an eighth of the height.",
+          "markdown": "The same mask, scaled to the shorter view: it never takes more than an eighth of the height, and leaves plenty of room for the latest lines below the bar.",
           "type": "text"
         }
       ],
@@ -1784,7 +1784,7 @@
       "blocks": [
         {
           "id": "at-m8-t-127",
-          "markdown": "No: the mask is still, only scrolling moves the text under it.",
+          "markdown": "No: the mask is still, only scrolling moves the text under it, and the opened-at highlight holds steady for two seconds before clearing at once.",
           "type": "text"
         }
       ],
@@ -1896,7 +1896,7 @@
       "blocks": [
         {
           "id": "at-m6-t-135",
-          "markdown": "The same mask, scaled to the shorter view: it never takes more than an eighth of the height.",
+          "markdown": "The same mask, scaled to the shorter view: it never takes more than an eighth of the height, and leaves plenty of room for the latest lines below the bar.",
           "type": "text"
         }
       ],
@@ -1924,7 +1924,7 @@
       "blocks": [
         {
           "id": "at-m8-t-137",
-          "markdown": "No: the mask is still, only scrolling moves the text under it.",
+          "markdown": "No: the mask is still, only scrolling moves the text under it, and the opened-at highlight holds steady for two seconds before clearing at once.",
           "type": "text"
         }
       ],
@@ -2036,7 +2036,7 @@
       "blocks": [
         {
           "id": "at-m6-t-145",
-          "markdown": "The same mask, scaled to the shorter view: it never takes more than an eighth of the height.",
+          "markdown": "The same mask, scaled to the shorter view: it never takes more than an eighth of the height, and leaves plenty of room for the latest lines below the bar.",
           "type": "text"
         }
       ],
@@ -2064,7 +2064,7 @@
       "blocks": [
         {
           "id": "at-m8-t-147",
-          "markdown": "No: the mask is still, only scrolling moves the text under it.",
+          "markdown": "No: the mask is still, only scrolling moves the text under it, and the opened-at highlight holds steady for two seconds before clearing at once.",
           "type": "text"
         }
       ],
@@ -2176,7 +2176,7 @@
       "blocks": [
         {
           "id": "at-m6-t-155",
-          "markdown": "The same mask, scaled to the shorter view: it never takes more than an eighth of the height.",
+          "markdown": "The same mask, scaled to the shorter view: it never takes more than an eighth of the height, and leaves plenty of room for the latest lines below the bar.",
           "type": "text"
         }
       ],
@@ -2204,7 +2204,7 @@
       "blocks": [
         {
           "id": "at-m8-t-157",
-          "markdown": "No: the mask is still, only scrolling moves the text under it.",
+          "markdown": "No: the mask is still, only scrolling moves the text under it, and the opened-at highlight holds steady for two seconds before clearing at once.",
           "type": "text"
         }
       ],
@@ -2316,7 +2316,7 @@
       "blocks": [
         {
           "id": "at-m6-t-165",
-          "markdown": "The same mask, scaled to the shorter view: it never takes more than an eighth of the height.",
+          "markdown": "The same mask, scaled to the shorter view: it never takes more than an eighth of the height, and leaves plenty of room for the latest lines below the bar.",
           "type": "text"
         }
       ],
@@ -2344,7 +2344,7 @@
       "blocks": [
         {
           "id": "at-m8-t-167",
-          "markdown": "No: the mask is still, only scrolling moves the text under it.",
+          "markdown": "No: the mask is still, only scrolling moves the text under it, and the opened-at highlight holds steady for two seconds before clearing at once.",
           "type": "text"
         }
       ],
@@ -2456,7 +2456,7 @@
       "blocks": [
         {
           "id": "at-m6-t-175",
-          "markdown": "The same mask, scaled to the shorter view: it never takes more than an eighth of the height.",
+          "markdown": "The same mask, scaled to the shorter view: it never takes more than an eighth of the height, and leaves plenty of room for the latest lines below the bar.",
           "type": "text"
         }
       ],
@@ -2484,7 +2484,7 @@
       "blocks": [
         {
           "id": "at-m8-t-177",
-          "markdown": "No: the mask is still, only scrolling moves the text under it.",
+          "markdown": "No: the mask is still, only scrolling moves the text under it, and the opened-at highlight holds steady for two seconds before clearing at once.",
           "type": "text"
         }
       ],
@@ -2596,7 +2596,7 @@
       "blocks": [
         {
           "id": "at-m6-t-185",
-          "markdown": "The same mask, scaled to the shorter view: it never takes more than an eighth of the height.",
+          "markdown": "The same mask, scaled to the shorter view: it never takes more than an eighth of the height, and leaves plenty of room for the latest lines below the bar.",
           "type": "text"
         }
       ],
@@ -2624,7 +2624,7 @@
       "blocks": [
         {
           "id": "at-m8-t-187",
-          "markdown": "No: the mask is still, only scrolling moves the text under it.",
+          "markdown": "No: the mask is still, only scrolling moves the text under it, and the opened-at highlight holds steady for two seconds before clearing at once.",
           "type": "text"
         }
       ],
@@ -2736,7 +2736,7 @@
       "blocks": [
         {
           "id": "at-m6-t-195",
-          "markdown": "The same mask, scaled to the shorter view: it never takes more than an eighth of the height.",
+          "markdown": "The same mask, scaled to the shorter view: it never takes more than an eighth of the height, and leaves plenty of room for the latest lines below the bar.",
           "type": "text"
         }
       ],
@@ -2764,7 +2764,7 @@
       "blocks": [
         {
           "id": "at-m8-t-197",
-          "markdown": "No: the mask is still, only scrolling moves the text under it.",
+          "markdown": "No: the mask is still, only scrolling moves the text under it, and the opened-at highlight holds steady for two seconds before clearing at once.",
           "type": "text"
         }
       ],

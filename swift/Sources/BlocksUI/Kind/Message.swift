@@ -5,6 +5,9 @@ internal struct MessageBlock: View {
     @Environment(\.look) private var look
     @Environment(\.continues) private var continues
     @Environment(\.appBlocks) private var appBlocks
+    #if os(iOS)
+        @Environment(\.horizontalSizeClass) private var size
+    #endif
     internal let block: Blocks.Message
 
     @Environment(\.arrived) private var arrived
@@ -15,12 +18,22 @@ internal struct MessageBlock: View {
     @State private var pending: Source?
     private let fire = Fire()
 
+    private var compact: Bool {
+        #if os(iOS)
+            size == .compact
+        #else
+            false
+        #endif
+    }
+
     internal var body: some View {
         Group {
             if block.role == .system {
                 if let activity = block.activity { Shimmer(activity: activity) } else { Divided(block: block) }
             } else if block.look == .group {
                 menued(Grouped(block: block) { bubble } chips: { reactions })
+            } else if block.role == .owner {
+                menued(owned)
             } else {
                 menued(spoken)
             }
@@ -37,7 +50,7 @@ internal struct MessageBlock: View {
     private var bubble: some View {
         VStack(alignment: .leading, spacing: Scale.gap) {
             BlockStack(blocks: block.blocks ?? [])
-            files
+            files()
             if let activity = block.activity { Doing(name: block.name, activity: activity) }
         }
     }
@@ -63,17 +76,48 @@ internal struct MessageBlock: View {
         }
     }
 
+    private var owned: some View {
+        let blocks = block.blocks ?? []
+        let attached = block.files ?? []
+        let share = Capped.share(compact: compact)
+        return VStack(alignment: .trailing, spacing: Scale.pad) {
+            if !blocks.isEmpty || block.activity != nil {
+                Capped(share: share, end: true) {
+                    Bubble(mine: true, tinted: true) {
+                        VStack(alignment: .leading, spacing: Scale.gap) {
+                            BlockStack(blocks: blocks)
+                            if let activity = block.activity {
+                                Doing(name: block.name, activity: activity).transition(.opacity)
+                            }
+                        }
+                    }
+                }
+            }
+            if !attached.isEmpty {
+                Capped(share: share, end: true) {
+                    VStack(alignment: .trailing, spacing: Scale.pad) {
+                        files(trailing: true)
+                    }
+                }
+            }
+            if let time = block.time, !time.isEmpty {
+                Text(time).ui(Scale.meta, .regular, look).foregroundStyle(look.palette.mute).fixedSize()
+            }
+            reactions.fixedSize(horizontal: true, vertical: false)
+        }
+        .frame(maxWidth: .infinity, alignment: .trailing)
+        .animation(
+            look.motion == 0 ? nil : eased(look.easing, (look.tiles ?? .default).enter * look.motion),
+            value: block.activity == nil)
+    }
+
     private var spoken: some View {
-        let owner = block.role == .owner
-        return HStack(alignment: .top, spacing: Token.s2) {
-            if continues { Color.clear.frame(width: Scale.avatar, height: 1) } else { avatar(owner) }
+        HStack(alignment: .top, spacing: Token.s2) {
+            if continues { Color.clear.frame(width: Scale.avatar, height: 1) } else { avatar }
             VStack(alignment: .leading, spacing: Scale.gap) {
                 if !continues { head }
-                BlockStack(blocks: block.blocks ?? []).padding(.leading, owner ? Token.s2 + Scale.mark : 0)
-                    .overlay(alignment: .leading) {
-                        if owner { Rectangle().fill(look.palette.foreground).frame(width: Scale.mark) }
-                    }
-                files
+                BlockStack(blocks: block.blocks ?? [])
+                files()
                 if let activity = block.activity {
                     Doing(name: block.name, activity: activity).transition(.opacity)
                 }
@@ -98,24 +142,24 @@ internal struct MessageBlock: View {
         }
     }
 
-    @ViewBuilder private func avatar(_ owner: Bool) -> some View {
+    @ViewBuilder private var avatar: some View {
         if look.terminal, block.avatar == nil, appBlocks?.avatar == nil {
             FaceGlyph(mask: Mask.of(nil, seed: block.name), state: "idle").accessibilityHidden(true)
         } else {
-            drawn(owner)
+            drawn
         }
     }
 
-    private func drawn(_ owner: Bool) -> some View {
+    private var drawn: some View {
         let palette = look.palette
         let key = "\(screen ?? ""):\(block.id ?? ""):\(block.name)"
         return ArrivingSlot(key: key, name: block.name, arriving: block.arriving == true, size: Scale.avatar) {
-            face(owner, palette)
+            face(palette)
         }
         .accessibilityHidden(true)
     }
 
-    private func face(_ owner: Bool, _ palette: Palette) -> some View {
+    private func face(_ palette: Palette) -> some View {
         Group {
             if let draw = appBlocks?.avatar, let json = try? JSONValue(block) {
                 draw(json)
@@ -123,15 +167,15 @@ internal struct MessageBlock: View {
                 Picture(src: src, alt: nil)
             } else {
                 Text(block.name.first.map { String($0).uppercased() } ?? "").ui(Scale.cell, .bold, look)
-                    .foregroundStyle(owner ? palette.background : palette.foreground)
-                    .frame(maxWidth: .infinity, maxHeight: .infinity).background(owner ? palette.foreground : palette.line)
+                    .foregroundStyle(palette.foreground)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity).background(palette.line)
             }
         }
         .frame(width: Scale.avatar, height: Scale.avatar).clipShape(.rect(cornerRadius: look.radius(Scale.pad)))
         .accessibilityHidden(true)
     }
 
-    @ViewBuilder private var files: some View {
+    @ViewBuilder private func files(trailing: Bool = false) -> some View {
         let files = block.files ?? []
         let images = files.filter { $0.src != nil }
         if !images.isEmpty {
@@ -150,7 +194,7 @@ internal struct MessageBlock: View {
             }
         }
         ForEach(Array(files.filter { $0.src == nil }.enumerated()), id: \.offset) { _, file in
-            Attached(file: file) { FileLine(name: file.name) }
+            Attached(file: file) { FileLine(name: file.name, trailing: trailing) }
         }
     }
 }
@@ -209,6 +253,7 @@ private struct Attached<Label: View>: View {
 private struct FileLine: View {
     @Environment(\.look) private var look
     fileprivate let name: String
+    fileprivate var trailing = false
 
     fileprivate var body: some View {
         let dot = name.lastIndex(of: ".")
@@ -218,7 +263,7 @@ private struct FileLine: View {
             Text(dot.map { String(name[..<$0]) } ?? name).ui(Scale.cell, .regular, look)
                 .foregroundStyle(look.palette.foreground).lineLimit(1).truncationMode(.tail)
         }
-        .padding(.horizontal, Token.s2).frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+        .padding(.horizontal, Token.s2).frame(maxWidth: trailing ? nil : .infinity, minHeight: 44, alignment: .leading)
         .overlay(Rectangle().strokeBorder(look.palette.edge, lineWidth: 1))
     }
 }

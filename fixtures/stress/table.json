@@ -33,6 +33,7 @@
   "message-divider": { "long": ["name", "label"], "why": "a divider is one label; its menu is the row menu that row and list cover" },
   "message-group": { "long": ["name", "text"], "empty": "blocks", "why": "one bubble: a run is several messages, which the list and screen fixtures repeat" },
   "message-mine": { "long": ["text"], "empty": "blocks", "why": "one bubble: a run is several messages, which the list and screen fixtures repeat" },
+  "message-owner": { "long": ["text", "name"], "empty": "blocks", "why": "one owner bubble and its files: a conversation is several messages, which the chat screen covers" },
   "message-reactions": { "long": ["name", "text"], "empty": "reactions", "many": "reactions" },
   "message-working": { "long": ["phrase"], "why": "a working message's one phrase and no blocks: message-empty and message-many cover its blocks" },
   "modal": { "long": ["title", "message", "markdown"], "empty": "blocks", "many": "blocks" },

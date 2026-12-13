@@ -19,7 +19,7 @@ function initials(name: string): HTMLElement {
 const hidden = <E extends Element>(e: E): E => (e.setAttribute("aria-hidden", "true"), e);
 
 function avatar(b: Message): HTMLElement | null {
-  if (b.role === "system" || (b.look === "group" && b.role === "owner")) return null;
+  if (b.role === "system" || b.role === "owner") return null;
   if (b.look === "group") return hidden(h("span", "gav", initial(b.name)));
   const a = b.avatar != null && linkable(b.avatar) ? Object.assign(el("img", "mav b-message__avatar"), { src: b.avatar, alt: "" }) : initials(b.name);
   return hidden(a);
@@ -164,7 +164,7 @@ function divider(b: Message, c: Ctx): HTMLElement {
 }
 
 function head(b: Message, group: boolean): HTMLElement | null {
-  if (b.activity?.shimmer || (group && b.role === "owner")) return null;
+  if (b.activity?.shimmer || b.role === "owner") return null;
   return h("div", "mh", h("span", "mn b-message__name", b.name), ...(group ? [] : [h("span", "mr", roleWord(b.role))]), ...(b.time ? [h("time", "mt", b.time)] : []));
 }
 
@@ -205,6 +205,7 @@ export function message(b: Message, c: Ctx): HTMLElement {
   if (b.role === "system" && !b.activity && !doing.has(key)) return divider(b, c);
   const m = el("article", "msg");
   const group = b.look === "group";
+  const owner = b.role === "owner" && !group;
   if (group) {
     m.classList.add("grp", "run-end");
     m.style.setProperty("--who", `var(--cat-${hue(b.name, b.color)})`);
@@ -213,9 +214,14 @@ export function message(b: Message, c: Ctx): HTMLElement {
   const face = avatar(b);
   if (face) arrive(face, key, !!b.arriving);
   m.append(...[face, head(b, group)].filter((e) => e != null));
-  const body = h("div", "mb", ...kids(b.blocks, c), ...files(b.files ?? [], c));
+  const attached = files(b.files ?? [], c);
+  const body = h("div", "mb", ...kids(b.blocks, c), ...(owner ? [] : attached));
   doings(b, body, key);
   m.append(body);
+  if (owner) {
+    m.append(...attached);
+    if (b.time && !b.activity?.shimmer) m.append(h("time", "mt", b.time));
+  }
   if (b.role !== "system") reacts(m, body, b, c, key);
   return m;
 }

@@ -36,4 +36,32 @@ extension RenderTests {
         quiet.activity = nil
         XCTAssertGreaterThan(height(BlocksView(working, source: .core)), height(BlocksView(.message(quiet), source: .core)) + 10)
     }
+
+    func testAnOwnerMessageDrawsRightAlignedInATintedBubbleWithTrailingFilesAndTime() throws {
+        var palette = Palette.defaultLight
+        palette.lead = Color(red: 0, green: 0.4, blue: 1)
+        let look = Look(palette: palette, still: true)
+        let owner = try fixture("message-owner")
+        let agent = try fixture("message")
+        let tinted = { (r: UInt8, g: UInt8, b: UInt8, a: UInt8) in
+            a > 200 && Int(b) - Int(r) > 25 && r > 180 && b > 220
+        }
+        for width in [CGFloat(390), CGFloat(1440)] {
+            let view = BlocksView(owner, source: .core).environment(\.look, look)
+            XCTAssertGreaterThan(try pixels(view, width: width, columns: 0.55...1.0, tinted), 200, "tinted bubble on trailing side at \(width)")
+            XCTAssertEqual(try pixels(view, width: width, columns: 0.0...0.2, tinted), 0, "no bubble on leading side at \(width)")
+            XCTAssertEqual(try pixels(view, width: width, columns: 0.0...0.15), 0, "files and time stay on trailing side at \(width)")
+            let agentView = BlocksView(agent, source: .core).environment(\.look, look)
+            XCTAssertEqual(try pixels(agentView, width: width, tinted), 0, "agent keeps untinted look at \(width)")
+        }
+        guard case .message(var noFiles) = owner else { return XCTFail("no owner message") }
+        noFiles.files = nil
+        var noTime = noFiles
+        noTime.time = nil
+        let fullH = height(BlocksView(owner, source: .core).environment(\.look, look))
+        let noFilesH = height(BlocksView(.message(noFiles), source: .core).environment(\.look, look))
+        let noTimeH = height(BlocksView(.message(noTime), source: .core).environment(\.look, look))
+        XCTAssertGreaterThan(fullH, noFilesH + 40, "attachments draw under owner bubble")
+        XCTAssertGreaterThan(noFilesH, noTimeH + 8, "time draws under owner bubble")
+    }
 }

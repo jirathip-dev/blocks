@@ -262,5 +262,58 @@
         "color": 7
       }
     ]
+  },
+  {
+    "type": "message",
+    "id": "owner-full",
+    "role": "owner",
+    "name": "Me",
+    "time": "14:35",
+    "blocks": [
+      {
+        "type": "text",
+        "id": "owner-full-t",
+        "parts": [
+          {
+            "part": "para",
+            "spans": [
+              {
+                "text": "Looks good, attaching both files."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "files": [
+      {
+        "name": "page.svg",
+        "tap": {
+          "url": "media/page.svg"
+        }
+      },
+      {
+        "name": "sample.svg",
+        "tap": {
+          "url": "media/sample.svg"
+        },
+        "src": "media/sample.svg"
+      }
+    ]
+  },
+  {
+    "type": "message",
+    "id": "owner-files-only",
+    "role": "owner",
+    "name": "Me",
+    "time": "14:36",
+    "files": [
+      {
+        "name": "page.svg",
+        "tap": {
+          "url": "media/page.svg"
+        }
+      }
+    ]
   }
 ]
