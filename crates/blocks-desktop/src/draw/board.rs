@@ -33,7 +33,7 @@ pub(super) fn lane(b: &Section, ui: &mut Ui, cx: &mut Cx<'_>) {
     });
     if n == 0 {
         let empty = b.blocks.iter().find_map(|x| match x {
-            Block::List(l) => Some(l.empty.as_deref()),
+            Block::List(l) => Some(l.empty.as_ref().map(blocks::EmptyState::title)),
             _ => None,
         });
         let empty = empty.flatten().unwrap_or("No cards");

@@ -1279,7 +1279,7 @@ import { hooks as hooks2, named as named4, role } from "./core.js";
 
 // react/src/draw.ts
 import { createElement as createElement3, useEffect as useEffect3, useRef as useRef4, useState as useState4 } from "react";
-import { actionOf as actionOf2, figured, imageUrl, linkable as linkable2, splitFence, toneGlyph, toneVar as toneVar3, value as value3 } from "./core.js";
+import { actionOf as actionOf2, figured, figureTile, haptic as haptic3, iconFallback, imageUrl, linkable as linkable2, splitFence, tileTone, toneGlyph, toneVar as toneVar3, value as value3 } from "./core.js";
 
 // src/core/chip.ts
 var linear = (c) => {
@@ -1295,6 +1295,14 @@ function fill(color) {
 function hueClass(f) {
   if (!f) return "";
   return f.dark ? "hue dk" : "hue";
+}
+
+// react/src/icon.ts
+import { lineIcon } from "./core.js";
+function svgIcon(name, cls = "") {
+  const parts2 = lineIcon(name);
+  if (!parts2) return null;
+  return h("svg", cls ? `${cls} b-ic` : "b-ic", { viewBox: "0 0 16 16", "aria-hidden": "true" }, ...parts2.map(([tag2, at3], i) => h(tag2, "", { key: i, ...at3 })));
 }
 
 // react/src/menu.ts
@@ -1783,12 +1791,25 @@ var avatars = (f, key4, th3, cls = "") => {
   const { faces: faces2, more } = stack(f);
   return h("span", `b-stack${cls}`, { role: "img", "aria-label": said(f, th3) }, ...faces2.map((p) => createElement3(Face, { key: p.name, p, at: `${key4}:${p.name}` })), more == null ? null : h("span", "b-avatar more", { "aria-hidden": "true" }, `+${more}`));
 };
+function iconTileView(icon3, tone3, bare, extra = "") {
+  const tc = tileTone(tone3);
+  const cls = `itile${bare ? " bare" : ""}${tc ? ` ${tc}` : ""}${extra}`;
+  const svg2 = svgIcon(icon3, "it-svg");
+  const inner = svg2 ?? (imageUrl(icon3) ? h("img", "it-img", { src: icon3, alt: "" }) : h("span", "it-gl", null, iconFallback(icon3)));
+  return h("span", cls, { "aria-hidden": "true" }, inner);
+}
+function figureTileView(f, extra = "") {
+  const spec = figureTile(f);
+  return spec ? iconTileView(spec.icon, spec.tone, spec.bare, extra) : null;
+}
 var figure = (f, cls) => {
   const av = f.avatar?.trim();
   if (av) {
     if (imageUrl(av)) return h("img", cls ? `rfv ${cls}` : "rfv", { src: av, alt: "", "aria-hidden": "true" });
     return h("span", cls ? `rfv ini ${cls}` : "rfv ini", { "aria-hidden": "true" }, Array.from(av).slice(0, 2).join("").toUpperCase());
   }
+  const tile = figureTileView(f, cls ? ` ${cls}` : "");
+  if (tile) return tile;
   const s = String(f.state);
   const { glyph: glyph2, word: word8, tone: tone3 } = figured(s);
   return h("span", cls ? `rsg ${s} ${cls}` : `rsg ${s}`, { role: "img", "aria-label": word8, title: word8 }, h("i", `gl ${tone3}`, null, glyph2));
@@ -1834,6 +1855,25 @@ function md(s, refs, th3 = false) {
     return h("div", "pcode", null, head6, h("pre", "", null, h("code", lang ? `lang-${lang}` : "", null, body5)));
   };
   return String(s ?? "").split("```").flatMap((part3, i) => i % 2 ? [cb(part3)] : inline(i > 0 && part3.startsWith("\n") ? part3.slice(1) : part3, stages));
+}
+var emptyGo = (x, blockId, cx) => () => x.tap ? (haptic3(x.haptic), cx.tap(x.tap)) : void cx.act({ action: x.action ?? "", block: blockId ?? void 0, values: x.values ?? {}, confirm: x.confirm, haptic: x.haptic, form: x.form });
+function emptyView(e, cx, blockId) {
+  if (typeof e === "string") return h("p", "empty", null, e);
+  const ic = e.icon?.trim();
+  const a = e.action;
+  let style = "primary";
+  if (a?.style === "plain") style = "";
+  else if (a?.style === "destructive") style = "destructive";
+  const url2 = a ? urlOf(a.tap) : void 0;
+  return h(
+    "div",
+    "empty empty-rich",
+    null,
+    ic ? iconTileView(ic, e.tone ?? null, false, " em-it") : null,
+    e.title ? h("p", "empty-t", null, e.title) : null,
+    e.detail ? h("p", "empty-d", null, e.detail) : null,
+    a ? h("div", "empty-a", null, act(a, style, cx, url2, url2 ? void 0 : emptyGo(a, blockId, cx))) : null
+  );
 }
 
 // react/src/kinds/boxplot.ts
@@ -2698,15 +2738,7 @@ function chart2({ b, hooks: hooks4 }) {
 
 // react/src/kinds/chips.ts
 import { useContext as useContext7 } from "react";
-import { actionOf as actionOf3, haptic as haptic3, toneVar as toneVar7 } from "./core.js";
-
-// react/src/icon.ts
-import { lineIcon } from "./core.js";
-function svgIcon(name, cls = "") {
-  const parts2 = lineIcon(name);
-  if (!parts2) return null;
-  return h("svg", cls ? `${cls} b-ic` : "b-ic", { viewBox: "0 0 16 16", "aria-hidden": "true" }, ...parts2.map(([tag2, at3], i) => h(tag2, "", { key: i, ...at3 })));
-}
+import { actionOf as actionOf3, haptic as haptic4, toneVar as toneVar7 } from "./core.js";
 
 // react/src/settled.ts
 import { settledGlyph, toneVar as toneVar6 } from "./core.js";
@@ -2738,7 +2770,7 @@ function chips2({ b, hooks: hooks4 }) {
 var word2 = /^[\w-]+$/;
 function act2(a, i, b, cx) {
   const url2 = urlOf(a.tap);
-  const go3 = () => a.tap ? (haptic3(a.haptic), cx.tap(a.tap)) : void cx.act({ action: a.action ?? "", block: b.id, values: a.values ?? {}, confirm: a.confirm, haptic: a.haptic, form: a.form });
+  const go3 = () => a.tap ? (haptic4(a.haptic), cx.tap(a.tap)) : void cx.act({ action: a.action ?? "", block: b.id, values: a.values ?? {}, confirm: a.confirm, haptic: a.haptic, form: a.form });
   const k = actionOf3(a);
   const face6 = svgIcon(a.icon) ?? h("span", "", null, a.icon && !word2.test(a.icon) ? a.icon : a.label);
   const own4 = { key: i, "aria-label": a.label, title: a.label, "data-action": sends2(a.tap, a.action), "data-act": k || void 0 };
@@ -2969,7 +3001,7 @@ function useAutosave(a, cx, block, values4) {
 
 // react/src/kinds/form.ts
 import { createElement as createElement19, isValidElement, useContext as useContext11, useEffect as useEffect8, useRef as useRef16, useState as useState19 } from "react";
-import { defaultNote, fill as fill6, formColumns, formFields, groupKey as groupKey2, haptic as haptic4, isChanged, lit } from "./core.js";
+import { defaultNote, fill as fill6, formColumns, formFields, groupKey as groupKey2, haptic as haptic5, isChanged, lit } from "./core.js";
 
 // react/src/fields/_view.ts
 var word3 = (c, key4) => words[key4]?.[c.locale.lang === "th" ? 1 : 0] ?? "";
@@ -3879,7 +3911,7 @@ function footer(b, cx, go3, cls = "") {
   const a = b.beside;
   if (!a) return cls ? h("div", cls, null, go3) : go3;
   const url2 = urlOf(a.tap);
-  const run3 = () => a.tap ? (haptic4(a.haptic), cx.tap(a.tap)) : void cx.act({ action: a.action ?? "", values: a.values, confirm: a.confirm, haptic: a.haptic, form: a.form });
+  const run3 = () => a.tap ? (haptic5(a.haptic), cx.tap(a.tap)) : void cx.act({ action: a.action ?? "", values: a.values, confirm: a.confirm, haptic: a.haptic, form: a.form });
   return h("div", `${cls} foot`.trim(), null, act(a, a.tone === "bad" ? "bad" : "", cx, url2, url2 ? void 0 : run3), go3);
 }
 
@@ -4382,7 +4414,7 @@ function gauge({ b, hooks: hooks4 }) {
 
 // react/src/kinds/hero.ts
 import { useContext as useContext16 } from "react";
-import { haptic as haptic5 } from "./core.js";
+import { haptic as haptic6 } from "./core.js";
 
 // react/src/kinds/media.ts
 import { createElement as createElement23, Fragment as Fragment3, useContext as useContext15, useLayoutEffect as useLayoutEffect4, useReducer, useRef as useRef19, useState as useState22 } from "react";
@@ -5014,7 +5046,7 @@ function hero({ b, hooks: hooks4 }) {
   const cx = useContext16(Cx);
   const acts2 = (b.actions ?? []).map((a) => {
     const tap = a.tap;
-    const go3 = tap ? () => (haptic5(a.haptic), cx.tap(tap)) : () => void cx.act({ action: a.action ?? "", block: b.id, values: a.values ?? {}, confirm: a.confirm, haptic: a.haptic, form: a.form });
+    const go3 = tap ? () => (haptic6(a.haptic), cx.tap(tap)) : () => void cx.act({ action: a.action ?? "", block: b.id, values: a.values ?? {}, confirm: a.confirm, haptic: a.haptic, form: a.form });
     const url2 = urlOf(tap);
     return act(a, "primary", cx, url2, url2 ? void 0 : go3);
   });
@@ -5357,7 +5389,7 @@ function list2({ b, hooks: hooks4 }) {
   const s = cx.seek[b.id ?? ""];
   const rows4 = s?.q ? b.rows.filter((r) => hits(said5(r), s.q)) : b.rows;
   const none2 = s?.q && !s.n ? h("div", "lsm sm", null, fill7(word3(cx, "nomatch"), { q: s.q }), " ", btn(word3(cx, "clear"), "", void 0, void 0, { onClick: () => cx.put(s.name, "") })) : null;
-  const empty3 = !b.rows.length && b.empty ? h("p", "empty", null, b.empty) : null;
+  const empty3 = !b.rows.length && b.empty ? emptyView(b.empty, cx, b.id) : null;
   const wide2 = Math.max(0, ...b.rows.filter((r) => r.type === "row").map((r) => drawn2(r.figure)));
   const style = wide2 > 1 ? { "--faces": String(wide2) } : void 0;
   const tiles = createElement24(Across.Provider, { value: !!b.across }, createElement24(Tiles.Provider, { value: rows4 }, ...kids2(rows4)));
@@ -6267,7 +6299,7 @@ import { linkable as linkable8, sideCount as sideCount2, toneVar as toneVar11 } 
 
 // react/src/kinds/sidebar.ts
 import { createElement as createElement26, useContext as useContext24, useLayoutEffect as useLayoutEffect9, useRef as useRef25, useState as useState25 } from "react";
-import { actionOf as actionOf5, haptic as haptic7, linkable as linkable7, sideCount, sideIcon, sideSheet, sideTabs, toneVar as toneVar10, word as word5 } from "./core.js";
+import { actionOf as actionOf5, haptic as haptic8, linkable as linkable7, sideCount, sideIcon, sideSheet, sideTabs, toneVar as toneVar10, word as word5 } from "./core.js";
 
 // src/sidebar.ts
 var HOVER_IN = 150;
@@ -6499,7 +6531,7 @@ function runGo(where, b, cx) {
     const url2 = urlOf(where.tap);
     if (url2) location.assign(url2);
     else if (where.tap) {
-      haptic7(where.haptic);
+      haptic8(where.haptic);
       cx.tap(where.tap);
     } else void cx.act({ action: where.action ?? "", block: b.id, values: where.values, confirm: where.confirm, haptic: where.haptic, form: where.form });
   }
@@ -6746,7 +6778,7 @@ function prose({ b, hooks: hooks4 }) {
 
 // react/src/kinds/row.ts
 import { createElement as createElement31, Fragment as Fragment5, useContext as useContext28, useEffect as useEffect13, useRef as useRef28, useState as useState26 } from "react";
-import { actionOf as actionOf6, haptic as haptic8, hitRuns, toneVar as toneVar13 } from "./core.js";
+import { actionOf as actionOf6, haptic as haptic9, hitRuns, toneVar as toneVar13 } from "./core.js";
 
 // src/held.ts
 var HOLD = 400;
@@ -6925,7 +6957,7 @@ function round3(d3, now2, cx) {
   return h("li", `rd ${d3.state}${now2 ? " now" : ""}`, null, h("i", "rdm", { "aria-label": d3.state }), h("div", "rdx", null, l, body5));
 }
 var word6 = /^[\w-]+$/;
-var go = (x, block, cx) => () => x.tap ? (haptic8(x.haptic), cx.tap(x.tap)) : void cx.act({ action: x.action ?? "", block, values: x.values ?? {}, confirm: x.confirm, haptic: x.haptic, form: x.form });
+var go = (x, block, cx) => () => x.tap ? (haptic9(x.haptic), cx.tap(x.tap)) : void cx.act({ action: x.action ?? "", block, values: x.values ?? {}, confirm: x.confirm, haptic: x.haptic, form: x.form });
 function pressable(a, i, block, cx) {
   const url2 = urlOf(a.tap);
   const bad = a.tone === "bad" ? "bad" : "";
@@ -7054,15 +7086,15 @@ function scene({ b, hooks: hooks4 }) {
 
 // react/src/kinds/screen.ts
 import { cloneElement, useContext as useContext31, useEffect as useEffect15, useLayoutEffect as useLayoutEffect11, useMemo as useMemo3, useRef as useRef29, useState as useState28 } from "react";
-import { apple, columns, faceName as faceName3, haptic as haptic10, initial as initial3, linkable as linkable11, navDrawer, pressed as pressed2, sideColumn, toneVar as toneVar14, typing as typing4 } from "./core.js";
+import { apple, columns, faceName as faceName3, haptic as haptic11, initial as initial3, linkable as linkable11, navDrawer, pressed as pressed2, sideColumn, toneVar as toneVar14, typing as typing4 } from "./core.js";
 
 // react/src/chrome.ts
 import { createElement as createElement32, Fragment as Fragment6, useEffect as useEffect14, useState as useState27 } from "react";
-import { actionOf as actionOf7, haptic as haptic9 } from "./core.js";
+import { actionOf as actionOf7, haptic as haptic10 } from "./core.js";
 function pressed(a, cls, cx, round4 = false, inner, name) {
   const k = actionOf7(a);
   const url2 = urlOf(a.tap);
-  const go3 = () => a.tap ? (haptic9(a.haptic), cx.tap(a.tap)) : void cx.act({ action: a.action ?? "", values: a.values, confirm: a.confirm, haptic: a.haptic, form: a.form });
+  const go3 = () => a.tap ? (haptic10(a.haptic), cx.tap(a.tap)) : void cx.act({ action: a.action ?? "", values: a.values, confirm: a.confirm, haptic: a.haptic, form: a.form });
   const svg2 = svgIcon(a.icon);
   const kids3 = inner ?? (svg2 && round4 ? [svg2] : [svg2, h("span", "", null, a.label)]);
   const attrs = { "data-action": sends2(a.tap, a.action), "data-act": k || void 0, "aria-label": name ?? (svg2 && round4 ? a.label : void 0) };
@@ -7083,7 +7115,7 @@ function footer2(f, cx) {
     const inner = [svg2, h("span", "as-button-label", null, a.label)];
     const k = actionOf7(a);
     const url2 = urlOf(a.tap);
-    const go3 = () => a.tap ? (haptic9(a.haptic), cx.tap(a.tap)) : void cx.act({ action: a.action ?? "", values: a.values, confirm: a.confirm, haptic: a.haptic, form: a.form });
+    const go3 = () => a.tap ? (haptic10(a.haptic), cx.tap(a.tap)) : void cx.act({ action: a.action ?? "", values: a.values, confirm: a.confirm, haptic: a.haptic, form: a.form });
     const attrs = { key: key4, "data-action": sends2(a.tap, a.action), "data-act": k || void 0 };
     if (url2) return h("a", `btn ${cls}`.trim(), { ...attrs, ...out(url2) }, ...inner);
     return h("button", cls, { ...attrs, type: "button", onClick: go3, disabled: k !== void 0 && cx.v.acts.has(k) || void 0 }, ...inner);
@@ -7239,7 +7271,7 @@ function useMoves(root, b, find3, setMoving) {
 }
 var stays = (x) => x.type === "row" && x.sticky === true || x.type === "composer";
 function controls(b, cx, float2) {
-  const go3 = (m) => () => m.tap ? (haptic10(m.haptic), cx.tap(m.tap)) : void cx.act({ action: m.action ?? "", values: m.values, confirm: m.confirm, haptic: m.haptic, form: m.form });
+  const go3 = (m) => () => m.tap ? (haptic11(m.haptic), cx.tap(m.tap)) : void cx.act({ action: m.action ?? "", values: m.values, confirm: m.confirm, haptic: m.haptic, form: m.form });
   const button4 = (a, cls) => act(a, cls, cx, urlOf(a.tap), urlOf(a.tap) ? void 0 : go3(a));
   const iconic = (a) => {
     const x = button4(a, "b-screen__actions");
@@ -7394,7 +7426,17 @@ var isCard = (k) => k.type === "card";
 var cardBlocks = (l) => l.blocks.flatMap((k) => isList(k) ? k.rows : [k]).filter((k) => isCard(k) && typeof k.id === "string").filter(isCard);
 var lanes2 = (b) => b.blocks.filter(isSection).flatMap((k) => typeof k.id === "string" ? [{ ...k, id: k.id }] : []);
 var cards = (l) => cardBlocks(l).map((k) => ({ id: String(k.id), title: k.title }));
-var laneEmpty = (l) => l.blocks.filter(isList).find((k) => k.empty)?.empty ?? "No cards";
+var laneEmpty = (l) => {
+  const e = l.blocks.filter(isList).find((k) => k.empty)?.empty;
+  if (!e) return "No cards";
+  return typeof e === "string" ? e : e.title;
+};
+function secClass(b) {
+  let base = "sec";
+  if (b.move) base = "sec board";
+  else if (b.columns) base = "sec cl";
+  return b.frame === "inset" ? `${base} inset` : base;
+}
 var laneOf = (b, g) => lanes2(b).findIndex((l) => cards(l).some((k) => k.id === g));
 var to = (b, g, at3) => {
   const l = lanes2(b)[at3];
@@ -7469,10 +7511,6 @@ function laid2(b, c) {
     list: l.blocks.flatMap((k) => k.type === "list" && typeof k.id === "string" ? [k.id] : [])[0] ?? null,
     cards: all.flatMap(cards).flatMap((k) => at3.get(k.id) === l.id ? [blocks.get(k.id)] : [])
   }));
-}
-function secClass(b) {
-  if (b.move) return "sec board";
-  return b.columns ? "sec cl" : "sec";
 }
 var counted2 = (n) => `${n} ${n === 1 ? "card" : "cards"}`;
 function handles(row6, b, g, c) {
@@ -7569,7 +7607,8 @@ function stat({ b, hooks: hooks4 }) {
     const spark2 = h("svg", "spark", { viewBox: `0 0 ${sp.length - 1} 10`, preserveAspectRatio: "none", "aria-hidden": "true" }, h("polyline", "", { points: points2 }));
     const unit4 = i.unit ? [" ", h("small", "", null, i.unit)] : [];
     const id = pick2 && "id" in i && i.id ? i.id : void 0;
-    const cls = `st as-surface ${i.tone ?? ""}`;
+    const fig = figureTileView(i.figure, " st-it");
+    const cls = `st as-surface${fig ? " has-fig" : ""} ${i.tone ?? ""}`;
     const tv = toneVar15(i.tone);
     const style = tv ? { "--st-c": tv } : void 0;
     if (pick2 && id) {
@@ -7582,9 +7621,9 @@ function stat({ b, hooks: hooks4 }) {
         style,
         onClick: () => cx.put(pick2.name, on ? null : id)
       };
-      return h("button", cls, props, h("b", "b-stat__value", null, ticked2(i.value, cx)), ...unit4, h("span", "m", null, i.label ?? ""), sp.length > 1 ? spark2 : null);
+      return h("button", cls, props, fig, h("b", "b-stat__value", null, ticked2(i.value, cx)), ...unit4, h("span", "m", null, i.label ?? ""), sp.length > 1 ? spark2 : null);
     }
-    return h("div", cls, style ? { style } : null, h("b", "b-stat__value", null, ticked2(i.value, cx)), ...unit4, h("span", "m", null, i.label ?? ""), sp.length > 1 ? spark2 : null);
+    return h("div", cls, style ? { style } : null, fig, h("b", "b-stat__value", null, ticked2(i.value, cx)), ...unit4, h("span", "m", null, i.label ?? ""), sp.length > 1 ? spark2 : null);
   };
   return h("div", "stats", hooks4, ...(b.items ?? [b]).map(tile));
 }
@@ -7779,6 +7818,7 @@ function sorter(v, d3) {
 }
 function bar4(v, d3) {
   const { b, st } = v, n = b.rows.filter((r) => !r.group).length;
+  if (!n && !b.title && !d3.sel) return [];
   const q = h("input", "tbq", { key: "q", type: "search", placeholder: w(v, "filter"), value: st.q, "aria-label": `Filter ${b.title ?? "rows"}`, onChange: (e) => (st.q = e.target.value, v.draw()) });
   const out2 = [];
   if (d3.pick) out2.push(every(v, d3, "tbk"));
@@ -7953,13 +7993,13 @@ function item2(v, d3, r) {
   const rtv = toneVar17(r.tone);
   return h("tr", cls, { key: r.id, "data-id": r.id, style: rtv ? { "--t": rtv } : void 0, onClick: tap && !d3.ed ? () => v.tap(tap) : void 0 }, d3.handles ? grip2(v, r) : null, pick2, ...tds, edit2);
 }
-function body4(v, d3) {
+function body4(v, d3, cx) {
   const { b, st } = v;
   const seen3 = drawn(d3.rows);
   const rows4 = d3.rows.flatMap((r, i) => !seen3.includes(r) ? [] : r.group ? [group2(v, d3, i)] : [item2(v, d3, r)]);
   if (!d3.items.length) {
     const clear = b.rows.length ? btn(w(v, "clear"), "", void 0, void 0, go2(v, () => (unfilter(v), v.unseek()))) : null;
-    const p = h("p", "empty", null, b.rows.length ? st.q ? `${w(v, "nomatch", { q: st.q })} ` : "No rows match the filters. " : b.empty ?? "No rows yet.", clear);
+    const p = b.rows.length ? h("p", "empty", null, st.q ? `${w(v, "nomatch", { q: st.q })} ` : "No rows match the filters. ", clear) : emptyView(b.empty ?? "No rows yet.", cx, b.id);
     rows4.push(h("tr", "", { key: "~" }, h("td", "", { colSpan: d3.cols.length + (d3.pick ? 1 : 0) + (d3.handles ? 1 : 0) }, p)));
   }
   return h("tbody", "", d3.ed ? keys2(v) : null, ...rows4);
@@ -8132,7 +8172,7 @@ function table4({ b, hooks: hooks4 }) {
     cellAt(v, st.cur)?.focus();
   });
   const d3 = shows(v);
-  const t = h("table", "", d3.ed ? { role: "grid" } : null, h("caption", "", null, b.title ?? "Table"), head5(v, d3), body4(v, d3), foot2(v, d3));
+  const t = h("table", "", d3.ed ? { role: "grid" } : null, h("caption", "", null, b.title ?? "Table"), head5(v, d3), body4(v, d3, cx), foot2(v, d3));
   const cls = ["tbl as-surface", d3.sel > 0 ? "bulk" : "", b.edit || b.reorder ? "ed" : ""].filter(Boolean).join(" ");
   return h("div", cls, { ...hooks4, ref: box4, "data-phone": b.phone === "grid" ? "grid" : void 0 }, ...bar4(v, d3), h("div", "tbw", { key: `w${st.gen}` }, t), fillBar(b, st.fill), sheet(v, d3));
 }
@@ -8660,7 +8700,7 @@ function zooms(ax, px2, set, wrap, grid5) {
 
 // react/src/kinds/toast.ts
 import { createElement as createElement35, useContext as useContext39, useEffect as useEffect17, useState as useState31 } from "react";
-import { haptic as haptic11, toneGlyph as toneGlyph2, toneVar as toneVar20 } from "./core.js";
+import { haptic as haptic12, toneGlyph as toneGlyph2, toneVar as toneVar20 } from "./core.js";
 function line4(t, cls, attrs, undo = null) {
   const tt = toneVar20(t.tone, "var(--l)");
   const tf = toneVar20(t.tone, "var(--fg)");
@@ -8673,7 +8713,7 @@ function toast({ b, hooks: hooks4 }) {
   const cx = useContext39(Cx);
   const [busy2, setBusy] = useState31(false);
   const [gone2, setGone] = useState31(false);
-  useEffect17(() => haptic11(b.haptic), [b.id]);
+  useEffect17(() => haptic12(b.haptic), [b.id]);
   if (gone2) return null;
   if (!b.title) return createElement35(Fallen, { b: { ...b, fallback: b.fallback ?? { title: "Done" } } });
   const u = b.undo;

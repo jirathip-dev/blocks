@@ -10,7 +10,7 @@ const BASE = "http://blocks.test/";
 const read = (p) => readFileSync(new URL(p, import.meta.url), "utf8");
 const fixture = (name) => JSON.parse(read(`../../../fixtures/blocks/${name}.json`));
 const tones = ["ok", "working", "warn", "needs", "bad", "fail", undefined];
-const want = ["--g", "--g", "--a", "--a", "--r", "--r", "plain"];
+const want = ["--g", "--g", "--fk-a", "--fk-a", "--r", "--r", "plain"];
 
 let browser;
 before(async () => (browser = await webkit.launch()));
@@ -39,7 +39,7 @@ const drawn = async (scheme, style) => {
         document.body.append(probe);
         return getComputedStyle(probe).color;
       };
-      const states = ["--g", "--a", "--r"].map((k) => [k, token(k)]);
+      const states = ["--g", "--fk-a", "--r"].map((k) => [k, token(k)]);
       return [...document.querySelectorAll(".b-stat__value")].map((b) => states.find(([, c]) => c === getComputedStyle(b).color)?.[0] ?? "plain");
     },
     tones,

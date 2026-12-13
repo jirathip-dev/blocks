@@ -500,7 +500,7 @@ struct AvatarHook(std::sync::Arc<std::sync::atomic::AtomicUsize>);
 
 impl blocks_desktop::Art for AvatarHook {
     fn figure(&self, f: &blocks::Figure, ui: &mut egui::Ui) -> bool {
-        if f.avatar.is_some() {
+        if f.avatar.is_some() || f.icon.is_some() {
             self.0.fetch_add(1, std::sync::atomic::Ordering::SeqCst);
             ui.label("HOOK");
             return true;
@@ -592,13 +592,14 @@ fn a_rows_figure_avatar_honours_a_custom_art_hook() {
     let ctx = egui::Context::default();
     let mut stage = Stage::default();
     let screen = serde_json::json!({"type": "screen", "id": "s", "blocks": [
-        {"type": "row", "id": "img", "title": "Nori", "figure": {"avatar": "https://example.com/nori.png"}}
+        {"type": "row", "id": "img", "title": "Nori", "figure": {"avatar": "https://example.com/nori.png"}},
+        {"type": "row", "id": "ic", "title": "Gateway", "figure": {"icon": "layers", "tile": "accent"}}
     ]});
     stage.set(Some(&serde_json::from_value(screen).unwrap()));
     let mut out = ctx.run_ui(egui::RawInput::default(), |ui| {
         stage.show(ui, &kit, 0.0);
     });
     out.textures_delta.clear();
-    assert_eq!(hook_hits.load(Ordering::SeqCst), 1);
+    assert_eq!(hook_hits.load(Ordering::SeqCst), 2);
     assert_eq!(fetch_hits.load(Ordering::SeqCst), 0);
 }

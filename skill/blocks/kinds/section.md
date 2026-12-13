@@ -1,6 +1,6 @@
 # `section`
 
-A titled group of blocks; with `fold`, its header folds it and the app keeps whether it is open; with `columns`, its blocks sit side by side; with `side` (`true` or "end", or "start") a screen's own section sits in a column beside the main one (web, React and HTML), which folds to a rail with its header drawn upright when every section there is shut, and with `drawer` leaves the page at phone widths for a drawer its labelled button opens; a side section's `bar` is a top row of round glass icon actions with no title and its `foot` a footer pinned to the column's bottom, and its current row is a soft pill; with `move` it is a board: its sections are lanes side by side, each with its header, its count and its cards (its lists' card rows), and a card drags to another lane or steps there by keys or named actions, sending a `CardMove`.
+A titled group of blocks; `frame` (`"inset"`) wraps its blocks in a subtle nested surface container; with `fold`, its header folds it and the app keeps whether it is open; with `columns`, its blocks sit side by side; with `side` (`true` or "end", or "start") a screen's own section sits in a column beside the main one (web, React and HTML), which folds to a rail with its header drawn upright when every section there is shut, and with `drawer` leaves the page at phone widths for a drawer its labelled button opens; a side section's `bar` is a top row of round glass icon actions with no title and its `foot` a footer pinned to the column's bottom, and its current row is a soft pill; with `move` it is a board: its sections are lanes side by side, each with its header, its count and its cards (its lists' card rows), and a card drags to another lane or steps there by keys or named actions, sending a `CardMove`.
 
 The Rust type `Section`; in TS, `section(fields: Section)` from `web/src/gen/builders.ts`.
 
@@ -16,6 +16,7 @@ The Rust type `Section`; in TS, `section(fields: Section)` from `web/src/gen/bui
 | `fold` | `SectionFold` | optional |
 | `foot` | `SectionFoot` | optional |
 | `footer` | `string` | optional |
+| `frame` | `SectionFrame` | optional |
 | `header` | `string` | optional |
 | `id` | `string` | optional |
 | `move` | `Gesture` | optional |

@@ -94,6 +94,7 @@ fn stat_tile(id: &str, label: &str, value: u32, tone: Option<Tone>, spark: &[u32
         unit: None,
         tone,
         spark: Some(nums(spark)),
+        figure: None,
     }
 }
 

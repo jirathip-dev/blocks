@@ -14,6 +14,7 @@ export declare const cardBlocks: (l: Section) => ({
 export declare const lanes: (b: Section) => Lane[];
 export declare const cards: (l: Section) => Card[];
 export declare const laneEmpty: (l: Section) => string;
+export declare function secClass(b: Section): string;
 export type CardMove = {
     card: string;
     lane: string;

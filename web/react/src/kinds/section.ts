@@ -1,7 +1,8 @@
 import { useContext, useLayoutEffect, useRef } from "react";
 import type { Section } from "../../../src/core/index.ts";
+import { secClass } from "../../../src/core/kind/section.ts";
 import { colStyle, grip } from "../../../src/columns.ts";
-import { counted, handles, laid, secClass } from "../../../src/board.ts";
+import { counted, handles, laid } from "../../../src/board.ts";
 import { Cx } from "../act.ts";
 import { kids } from "../block.ts";
 import { btn, type V } from "../draw.ts";

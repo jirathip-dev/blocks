@@ -5,7 +5,9 @@ use serde::{Deserialize, Serialize};
 use serde_json::Number;
 
 use crate::expr::Expr;
-use crate::kind::{Era, Fallback, Fit, Gesture, Label, Page, SectionFold, Shown, Tap, Tone};
+use crate::kind::{
+    EmptyState, Era, Fallback, Fit, Gesture, Label, Page, SectionFold, Shown, Tap, Tone,
+};
 
 listed! { 28: Table(Table) = "table" }
 
@@ -243,7 +245,7 @@ kind! {
         rows: Vec<TableRow>,
         sort: Option<TableSort>,
         filter: Option<bool>,
-        empty: Option<String>,
+        empty: Option<EmptyState>,
         select: Option<TableSelect>,
         export: Option<Vec<ExportFormat>>,
         edit: Option<Gesture>,

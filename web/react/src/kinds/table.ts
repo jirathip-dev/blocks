@@ -3,12 +3,12 @@ import { type Cell, type Column, type Tap, type Table, type TableRow, type Table
 import { along, atEnd, cellRole as role, drawn, type Facets, faceted, fillScope, fillTargets, grid as rules, itemsOf, laid, type Layout, layoutOf, named, readLayout, roles, sorted, sparkPoints, tone, worked } from "../../../src/core/kind/table.ts";
 import { at, cellBadge, cellValue, keepBadge, total, unit } from "../../../src/core/table.ts";
 import { applyFill, type Driven, edited, type Fill, gestured, type Held, held, ticked, tryFillKey } from "../../../src/gesture.ts";
-import { Cx } from "../act.ts";
+import { type Ctx, Cx } from "../act.ts";
 import { bands, columnsPanel, facetPanel } from "../columns.ts";
 import { cell, fillBar, fillButton, fillHandle, isEdit, isIds, pk, type Pos, sheetNode, shown, slide, wrapCell } from "../table-cell.ts";
 import { stick } from "../../../src/pin.ts";
 import { options } from "../menu.ts";
-import { btn, type V } from "../draw.ts";
+import { btn, emptyView, type V } from "../draw.ts";
 import { type Attrs, h } from "../h.ts";
 
 type St = {
@@ -116,6 +116,7 @@ function sorter(v: View, d: Shown) {
 function bar(v: View, d: Shown): ReactNode[] {
   const { b, st } = v,
     n = b.rows.filter((r) => !r.group).length;
+  if (!n && !b.title && !d.sel) return [];
   const q = h("input", "tbq", { key: "q", type: "search", placeholder: w(v, "filter"), value: st.q, "aria-label": `Filter ${b.title ?? "rows"}`, onChange: (e: ChangeEvent<HTMLInputElement>) => ((st.q = e.target.value), v.draw()) });
   const out: ReactNode[] = [];
   if (d.pick) out.push(every(v, d, "tbk"));
@@ -305,13 +306,15 @@ function item(v: View, d: Shown, r: TableRow): ReactNode {
   return h("tr", cls, { key: r.id, "data-id": r.id, style: rtv ? { "--t": rtv } : undefined, onClick: tap && !d.ed ? () => v.tap(tap) : undefined }, d.handles ? grip(v, r) : null, pick, ...tds, edit);
 }
 
-function body(v: View, d: Shown): ReactNode {
+function body(v: View, d: Shown, cx: Ctx): ReactNode {
   const { b, st } = v;
   const seen = drawn(d.rows);
   const rows = d.rows.flatMap((r, i) => (!seen.includes(r) ? [] : r.group ? [group(v, d, i)] : [item(v, d, r)]));
   if (!d.items.length) {
     const clear = b.rows.length ? btn(w(v, "clear"), "", undefined, undefined, go(v, () => (unfilter(v), v.unseek()))) : null;
-    const p = h("p", "empty", null, b.rows.length ? (st.q ? `${w(v, "nomatch", { q: st.q })} ` : "No rows match the filters. ") : (b.empty ?? "No rows yet."), clear);
+    const p = b.rows.length
+      ? h("p", "empty", null, st.q ? `${w(v, "nomatch", { q: st.q })} ` : "No rows match the filters. ", clear)
+      : emptyView(b.empty ?? "No rows yet.", cx, b.id);
     rows.push(h("tr", "", { key: "~" }, h("td", "", { colSpan: d.cols.length + (d.pick ? 1 : 0) + (d.handles ? 1 : 0) }, p)));
   }
   return h("tbody", "", d.ed ? keys(v) : null, ...rows);
@@ -472,7 +475,7 @@ export function table({ b, hooks }: V<Table>) {
     cellAt(v, st.cur)?.focus();
   });
   const d = shows(v);
-  const t = h("table", "", d.ed ? { role: "grid" } : null, h("caption", "", null, b.title ?? "Table"), head(v, d), body(v, d), foot(v, d));
+  const t = h("table", "", d.ed ? { role: "grid" } : null, h("caption", "", null, b.title ?? "Table"), head(v, d), body(v, d, cx), foot(v, d));
   const cls = ["tbl as-surface", d.sel > 0 ? "bulk" : "", b.edit || b.reorder ? "ed" : ""].filter(Boolean).join(" ");
   return h("div", cls, { ...hooks, ref: box, "data-phone": b.phone === "grid" ? "grid" : undefined }, ...bar(v, d), h("div", "tbw", { key: `w${st.gen}` }, t), fillBar(b, st.fill), sheet(v, d));
 }

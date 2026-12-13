@@ -90,3 +90,87 @@ fn columns_sit_side_by_side_a_shut_one_a_strip_and_a_drag_on_the_handle_sends_it
     });
     assert_eq!(sent, [resize]);
 }
+
+fn craft_screen() -> serde_json::Value {
+    serde_json::json!({
+        "type": "screen", "id": "craft",
+        "blocks": [
+            {
+                "type": "stat", "id": "kpis",
+                "items": [
+                    { "label": "Healthy", "value": 12, "tone": "ok", "figure": { "icon": "grid", "state": "ok" } },
+                    { "label": "Bare", "value": 3, "figure": { "icon": "send", "tile": false } }
+                ]
+            },
+            {
+                "type": "section", "id": "grp", "header": "Core services", "frame": "inset",
+                "blocks": [
+                    { "type": "card", "id": "c1", "title": "Primary region" },
+                    {
+                        "type": "list", "id": "svcs",
+                        "rows": [
+                            { "type": "row", "id": "r1", "title": "API gateway", "figure": { "icon": "gear", "tile": "accent" } },
+                            { "type": "row", "id": "r2", "title": "Owner", "figure": { "avatar": "MI" } }
+                        ]
+                    }
+                ]
+            },
+            { "type": "list", "id": "plain-empty", "rows": [], "empty": "No archived items." },
+            {
+                "type": "list", "id": "rich-empty", "rows": [],
+                "empty": {
+                    "icon": "inbox", "tone": "info",
+                    "title": "All caught up", "detail": "Alerts will appear here.",
+                    "action": { "label": "Create alert", "action": "new-alert", "style": "primary" }
+                }
+            },
+            {
+                "type": "table", "id": "rich-table",
+                "columns": [{ "id": "k", "label": "Key", "kind": "text" }], "rows": [],
+                "empty": {
+                    "icon": "folder", "tone": "ok", "title": "No findings",
+                    "action": { "label": "Rescan", "action": "rescan" }
+                }
+            }
+        ]
+    })
+}
+
+#[test]
+fn inset_frame_icon_tiles_and_structured_empty_states_render_and_fire_cta() {
+    let ctx = egui::Context::default();
+    let mut stage = Stage::default();
+    stage.set(Some(&serde_json::from_value(craft_screen()).unwrap()));
+    let update = crate::support::pass(&mut stage);
+    let words = crate::support::labels(&update);
+    for text in [
+        "Healthy",
+        "Core services",
+        "Primary region",
+        "API gateway",
+        "No archived items.",
+        "All caught up",
+        "Alerts will appear here.",
+        "No findings",
+    ] {
+        assert!(words.iter().any(|w| w == text), "missing {text:?} in {words:?}");
+    }
+    step(&ctx, &mut stage, vec![]);
+    let drawn = stage.drawn().unwrap().clone();
+    let grp = drawn.hits["grp"].rect;
+    let c1 = drawn.hits["c1"].rect;
+    assert!(
+        c1[0] > grp[0] && c1[0] + c1[2] < grp[0] + grp[2],
+        "inset card {c1:?} should sit inside inset section {grp:?}"
+    );
+    let sent_list = tap(&ctx, &mut stage, centre(drawn.hits["new-alert"].tap.unwrap()));
+    assert!(
+        matches!(&sent_list[..], [blocks_desktop::Event::Act(a)] if a.action == "new-alert" && a.block.as_deref() == Some("rich-empty")),
+        "{sent_list:?}"
+    );
+    let sent_table = tap(&ctx, &mut stage, centre(drawn.hits["rescan"].tap.unwrap()));
+    assert!(
+        matches!(&sent_table[..], [blocks_desktop::Event::Act(a)] if a.action == "rescan" && a.block.as_deref() == Some("rich-table")),
+        "{sent_table:?}"
+    );
+}

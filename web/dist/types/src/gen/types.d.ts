@@ -17,6 +17,7 @@ export type Act = {
     icon?: string | null;
     label: string;
     menu?: Act[] | null;
+    style?: ButtonStyle | null;
     tap?: Tap | null;
     tone?: Tone | null;
     values?: Record<string, unknown> | null;
@@ -440,6 +441,7 @@ export type Editor = {
     show?: Expr | null;
     text: string;
 };
+export type EmptyState = string | RichEmpty;
 export type Era = "ce" | "be";
 export type ExportFormat = "csv" | "xlsx";
 export type Expr = {
@@ -543,8 +545,10 @@ export type Figure = {
     load?: string | null;
     moment?: string | null;
     state?: Tone | null;
+    tile?: FigureTile | null;
     tool?: string | null;
 };
+export type FigureTile = boolean | Tone;
 export type FileLink = {
     name: string;
     src: string;
@@ -859,7 +863,7 @@ export type Link = {
 };
 export type List = {
     across?: boolean | null;
-    empty?: string | null;
+    empty?: EmptyState | null;
     id?: string | null;
     more?: More | null;
     reorder?: Gesture | null;
@@ -1326,6 +1330,13 @@ export type Report = {
     timings: Timings;
     worn?: Record<string, string[]> | null;
 };
+export type RichEmpty = {
+    action?: Act | null;
+    detail?: string | null;
+    icon?: string | null;
+    title: string;
+    tone?: Tone | null;
+};
 export type Role = "agent" | "owner" | "system";
 export type Round = {
     blocks?: Block[] | null;
@@ -1579,6 +1590,7 @@ export type Section = {
     fold?: SectionFold | null;
     foot?: SectionFoot | null;
     footer?: string | null;
+    frame?: SectionFrame | null;
     header?: string | null;
     id?: string | null;
     move?: Gesture | null;
@@ -1600,6 +1612,7 @@ export type SectionFoot = {
     profile: Act;
     quick: Act;
 };
+export type SectionFrame = "inset";
 export type SectionSide = boolean | SectionEdge;
 export type Seen = {
     at: string;
@@ -1689,6 +1702,7 @@ export type Stage = {
     tap?: Tap | null;
 };
 export type Stat = {
+    figure?: Figure | null;
     id?: string | null;
     items?: Tile[] | null;
     label?: string | null;
@@ -1808,7 +1822,7 @@ export type Table = {
     calc?: Record<string, Expr> | null;
     columns: Column[];
     edit?: Gesture | null;
-    empty?: string | null;
+    empty?: EmptyState | null;
     export?: ExportFormat[] | null;
     filter?: boolean | null;
     hide?: TablePart[] | null;
@@ -1977,6 +1991,7 @@ export type TickField = {
     was?: string | null;
 };
 export type Tile = {
+    figure?: Figure | null;
     id?: string | null;
     label: string;
     spark?: number[] | null;

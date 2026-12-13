@@ -17,6 +17,8 @@ export type Theme = {
     css(look: Scheme | Pair, style?: Scale): string;
 };
 export { css, tiles } from "./core/look.ts";
+export declare function iconTileNode(icon: string, tone: string | null | undefined, bare: boolean, extra?: string): HTMLElement;
+export declare function figureTileNode(f: Figure | null | undefined, extra?: string): HTMLElement | null;
 export declare const plain: Theme;
 export declare function packs(look: {
     theme: ThemeJson;

@@ -3,6 +3,7 @@ use serde::{Deserialize, Serialize};
 #[macro_use]
 mod macros;
 mod core;
+mod craft;
 mod field;
 mod fit;
 mod locale;
@@ -15,6 +16,7 @@ pub(crate) mod tracks;
 
 pub(crate) use core::words as timeline_words;
 pub use core::*;
+pub use craft::*;
 pub use field::*;
 pub(crate) use fit::{BuilderSpec, Fit, Held};
 pub use locale::{Era, Lang, Locale};

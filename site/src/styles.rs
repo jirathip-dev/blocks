@@ -82,7 +82,7 @@ fn codes(looks: &[Named]) -> Block {
             text("look-code", &format!("`{worn}`")),
             copy("copy-code", "copy code", "code", ButtonStyle::Primary),
             copy("copy-link", "copy link", "link", ButtonStyle::Plain),
-            section("code-four", "The five", vec![b!(List(List::new(four).id("four")))]),
+            section("code-four", "The nine", vec![b!(List(List::new(four).id("four")))]),
         ],
     )
 }
@@ -202,7 +202,7 @@ fn axis(looks: &[Named], (key, title, what): (&str, &str, &str)) -> Block {
     b!(Section(Section::new(blocks).id(format!("axis-{key}")).header(title)))
 }
 
-/// The Styles page: each axis of a look, a sample of it in the look worn, and its value in all five.
+/// The Styles page: each axis of a look, a sample of it in the look worn, and its value in all nine.
 pub fn styles(looks: &[Named]) -> Page {
     let paper = looks.iter().find(|(n, _, _)| *n == "paper").map(|(_, _, l)| l);
     let json = serde_json::to_string_pretty(&paper).unwrap_or_default();
@@ -211,9 +211,9 @@ pub fn styles(looks: &[Named]) -> Page {
         para(vec![
             span("A look is a scheme pair and a "),
             code("Style"),
-            span(", defined by the app; these five are this site's own. "),
+            span(", defined by the app; these nine are this site's own. "),
             code("theme::gate"),
-            span(" checks each scheme's contrast and colour distance, and this site's build runs it on all ten. Paper, as the page is handed it:"),
+            span(" checks each scheme's contrast and colour distance, and this site's build runs it on all eighteen. Paper, as the page is handed it:"),
         ]),
         listing("json", &json),
     ])
@@ -221,7 +221,7 @@ pub fn styles(looks: &[Named]) -> Page {
     let body = [
         vec![text(
             "intro",
-            "A look is a light and a dark scheme plus a `Style`. Pick one in the nav: every page changes in place and keeps it. The device picks light or dark. Each sample below wears the look you picked; its list gives the value in all five. [The look code](look-code.html) carries a whole look in one line.",
+            "A look is a light and a dark scheme plus a `Style`. Pick one in the nav: every page changes in place and keeps it. The device picks light or dark. Each sample below wears the look you picked; its list gives the value in all nine. [The look code](look-code.html) carries a whole look in one line.",
         )],
         vec![codes(looks)],
         AXES.iter().map(|a| axis(looks, *a)).collect(),
@@ -232,7 +232,7 @@ pub fn styles(looks: &[Named]) -> Page {
         "styles",
         "styles.html",
         "Styles",
-        "Five looks, each a scheme pair and a style: every axis, a sample of it, and its value in each look.",
+        "Nine looks, each a scheme pair and a style: every axis, a sample of it, and its value in each look.",
         body,
     )
 }
@@ -274,7 +274,7 @@ const ORDER: [(&str, &str); 19] = [
     ("pill", "no 0 · yes 1: buttons pill, its buttons digit 0"),
 ];
 
-/// The look code page: its parts, the axes in order, the labels and scheme rules, the five's codes and app usage.
+/// The look code page: its parts, the axes in order, the labels and scheme rules, the nine's codes and app usage.
 pub fn format(looks: &[Named]) -> Page {
     let parts: Vec<Block> = PARTS
         .iter()
@@ -303,7 +303,7 @@ pub fn format(looks: &[Named]) -> Page {
         ]),
         section("f-labels", "Labels", vec![text("f-labels-what", "For each decorated role, in the order kind, header, group, section, title, button, chip, back, said, picked: one byte of role × 3 + case (as-is, lower, upper), then the prefix and the suffix, each a length byte and its UTF-8, all as URL-safe base64.")]),
         section("f-scheme", "Scheme", vec![text("f-scheme-what", "The part after the dot only names a pair: a swag pack, or the app's own. blocks keeps no list of names and carries no colours. An app with no pair by that name wears the style on blocks' own pair and says so.")]),
-        section("f-examples", "The five", vec![b!(List(List::new(four).id("f-ex")))]),
+        section("f-examples", "The nine", vec![b!(List(List::new(four).id("f-ex")))]),
         section("f-use", "In an app", vec![b!(Text(usage))]),
         text("f-wrong", "A code this reader cannot read (not a code, another version, made by a newer blocks, a bad labels part or scheme name) keeps the look you had and says why."),
     ];

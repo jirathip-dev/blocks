@@ -13,6 +13,7 @@ fn tile(value: &str, unit: &str, label: &str) -> Tile {
         unit: (!unit.is_empty()).then(|| unit.into()),
         tone: None,
         spark: None,
+        figure: None,
     }
 }
 
@@ -86,8 +87,8 @@ pub fn home(kinds: usize, bench: Option<&Value>) -> Page {
         link_row(
             "to-styles",
             "Styles",
-            "five looks, and each part of a style drawn in the one you wear",
-            "5 looks",
+            "nine looks, and each part of a style drawn in the one you wear",
+            "9 looks",
             "styles.html",
         ),
         link_row(

@@ -6,6 +6,7 @@ use crate::cx::{Cx, Draw};
 use crate::{fallback, island};
 
 mod board;
+mod craft;
 mod peek;
 mod save;
 mod settle;

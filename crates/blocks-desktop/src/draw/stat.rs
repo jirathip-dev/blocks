@@ -1,5 +1,5 @@
 use blocks::theme::Current;
-use blocks::{Shown, Stat, Tone};
+use blocks::{Figure, Shown, Stat, Tone};
 use egui::emath::Numeric;
 use egui::{pos2, vec2, CursorIcon, Rect, RichText, Sense, Stroke, Ui};
 use serde_json::{Number, Value};
@@ -21,6 +21,7 @@ struct Tile<'a> {
     value: Option<&'a Shown>,
     unit: Option<&'a str>,
     tone: Option<&'a Tone>,
+    figure: Option<&'a Figure>,
     spark: &'a [Number],
 }
 
@@ -50,6 +51,7 @@ fn draw(b: &Stat, ui: &mut Ui, cx: &mut Cx<'_>) {
                 value: Some(&i.value),
                 unit: i.unit.as_deref(),
                 tone: i.tone.as_ref(),
+                figure: i.figure.as_ref(),
                 spark: i.spark.as_deref().unwrap_or_default(),
             })
             .collect(),
@@ -59,6 +61,7 @@ fn draw(b: &Stat, ui: &mut Ui, cx: &mut Cx<'_>) {
             value: b.value.as_ref(),
             unit: b.unit.as_deref(),
             tone: b.tone.as_ref(),
+            figure: b.figure.as_ref(),
             spark: b.spark.as_deref().unwrap_or_default(),
         }],
     };
@@ -139,18 +142,25 @@ fn card(
 
 fn tile(t: &Tile<'_>, width: f32, ui: &mut Ui, cx: &Cx<'_>) {
     let look = cx.look;
+    let has_fig = t
+        .figure
+        .is_some_and(|f| super::craft::draw_figure_tile(ui, cx, f, super::craft::STAT_TILE, super::craft::ICON_SM));
+    if has_fig {
+        ui.add_space(4.0);
+    }
     if let Some(l) = t.label {
         bidi::label(ui, RichText::new(l).small().color(look.mute(ui)));
     }
     ui.add_space(2.0);
     let value = t.value.map(|v| shown(v, cx.values(), cx.now)).unwrap_or_default();
     let unit = t.unit.map(|u| format!(" {u}")).unwrap_or_default();
+    let ink = if has_fig { look.fg(ui) } else { look.tone(ui, t.tone) };
     bidi::label(
         ui,
         RichText::new(format!("{value}{unit}"))
             .strong()
             .size(20.0)
-            .color(look.tone(ui, t.tone)),
+            .color(ink),
     );
     let points: Vec<f64> = t.spark.iter().filter_map(Number::as_f64).collect();
     if points.len() < 2 {

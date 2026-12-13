@@ -1,5 +1,6 @@
 import { toneVar } from "../../core/text.ts";
 import type { Stat } from "../../gen/types.ts";
+import { figureTileNode } from "../../theme.ts";
 import { el, h, nodes } from "../dom.ts";
 import { ticked } from "../text.ts";
 
@@ -10,7 +11,8 @@ export function stat(b: Stat): HTMLElement {
     const sp = i.spark ?? [];
     const hi = Math.max(1, ...sp);
     const id = pick && "id" in i && i.id ? i.id : undefined;
-    const cls = `st as-surface ${i.tone ?? ""}`;
+    const fig = figureTileNode(i.figure, " st-it");
+    const cls = `st as-surface${fig ? " has-fig" : ""} ${i.tone ?? ""}`;
     let tile: HTMLElement;
     if (pick && id) {
       const btn = el("button", cls);
@@ -24,6 +26,7 @@ export function stat(b: Stat): HTMLElement {
     }
     const tv = toneVar(i.tone);
     if (tv) tile.style.setProperty("--st-c", tv);
+    if (fig) tile.append(fig);
     tile.append(h("b", "b-stat__value", ticked(i.value)));
     if (i.unit) tile.append(" ", h("small", "", i.unit));
     tile.append(h("span", "m", i.label ?? ""));

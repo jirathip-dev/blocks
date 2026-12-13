@@ -49,6 +49,43 @@ internal struct SparkLine: Shape {
     }
 }
 
+internal struct TableEmptyBody: View {
+    @Environment(\.look) private var look
+    internal let block: Blocks.Table
+    internal let cols: [Column]
+    internal let state: Blocks.EmptyState
+
+    internal var body: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            if !cols.isEmpty {
+                if block.phone == .grid {
+                    headers
+                } else {
+                    ViewThatFits(in: .horizontal) {
+                        headers.frame(minWidth: Scale.wide)
+                        Color.clear.frame(height: 0)
+                    }
+                }
+            }
+            EmptyText(state: state, framed: false)
+        }
+    }
+
+    private var headers: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            HStack(spacing: Token.s4) {
+                ForEach(cols, id: \.id) { c in
+                    let label = [c.label, c.sign].compactMap { $0 }.joined(separator: " ")
+                    Text(label).ui(Scale.meta, .regular, look).foregroundStyle(look.palette.mute)
+                        .frame(maxWidth: .infinity, alignment: c.end ? .trailing : .leading)
+                }
+            }
+            .padding(.horizontal, Token.s2 + Scale.pad).padding(.vertical, Token.s2)
+            Rectangle().fill(look.palette.line).frame(height: 1)
+        }
+    }
+}
+
 internal struct CellBadgeView: View {
     @Environment(\.look) private var look
     internal let badge: CellBadge

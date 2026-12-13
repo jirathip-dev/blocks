@@ -1,0 +1,169 @@
+{
+  "type": "screen",
+  "id": "craft",
+  "title": "Cluster health",
+  "actions": [
+    {
+      "label": "Refresh",
+      "action": "refresh"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "stat",
+      "id": "kpis",
+      "items": [
+        {
+          "label": "Healthy nodes",
+          "value": 12,
+          "tone": "ok",
+          "figure": {
+            "icon": "grid",
+            "state": "ok"
+          }
+        },
+        {
+          "label": "Warnings",
+          "value": 2,
+          "tone": "warn",
+          "figure": {
+            "icon": "gear",
+            "tile": "warn"
+          }
+        },
+        {
+          "label": "Throughput",
+          "value": "4.2k/s",
+          "figure": {
+            "icon": "send",
+            "tile": false
+          }
+        }
+      ]
+    },
+    {
+      "type": "section",
+      "id": "services",
+      "header": "Core services",
+      "frame": "inset",
+      "blocks": [
+        {
+          "type": "card",
+          "id": "summary-card",
+          "title": "Primary region",
+          "subtitle": "us-east-1 · 99.98% uptime"
+        },
+        {
+          "type": "list",
+          "id": "svc-list",
+          "rows": [
+            {
+              "type": "row",
+              "id": "r-api",
+              "title": "API gateway",
+              "subtitle": "p99 18 ms",
+              "figure": {
+                "icon": "grid",
+                "state": "ok"
+              },
+              "tap": {
+                "action": "open"
+              }
+            },
+            {
+              "type": "row",
+              "id": "r-queue",
+              "title": "Job runner",
+              "subtitle": "3 retries queued",
+              "figure": {
+                "icon": "gear",
+                "tile": "accent"
+              }
+            },
+            {
+              "type": "row",
+              "id": "r-bare",
+              "title": "Audit stream",
+              "figure": {
+                "icon": "list",
+                "tile": false
+              }
+            },
+            {
+              "type": "row",
+              "id": "r-owner",
+              "title": "On-call lead",
+              "subtitle": "Mira",
+              "figure": {
+                "avatar": "MI"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "section",
+      "id": "alerts-sec",
+      "header": "Active alerts",
+      "blocks": [
+        {
+          "type": "list",
+          "id": "alerts",
+          "rows": [],
+          "empty": {
+            "icon": "inbox",
+            "tone": "info",
+            "title": "No active alerts",
+            "detail": "All monitors are within threshold.",
+            "action": {
+              "label": "Add monitor",
+              "action": "add",
+              "style": "primary"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "section",
+      "id": "history-sec",
+      "header": "Recent incidents",
+      "blocks": [
+        {
+          "type": "list",
+          "id": "plain-empty-list",
+          "rows": [],
+          "empty": "No incidents recorded in the last 30 days."
+        },
+        {
+          "type": "table",
+          "id": "findings-table",
+          "columns": [
+            {
+              "id": "check",
+              "label": "Check",
+              "kind": "text"
+            },
+            {
+              "id": "status",
+              "label": "Status",
+              "kind": "text"
+            }
+          ],
+          "rows": [],
+          "empty": {
+            "icon": "folder",
+            "tone": "ok",
+            "title": "No open findings",
+            "detail": "Last verification run passed cleanly.",
+            "action": {
+              "label": "Refresh",
+              "action": "refresh"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

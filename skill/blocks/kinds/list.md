@@ -9,7 +9,7 @@ The Rust type `List`; in TS, `list(fields: List)` from `web/src/gen/builders.ts`
 | field | type | |
 |---|---|---|
 | `across` | `boolean` | optional |
-| `empty` | `string` | optional |
+| `empty` | `EmptyState` | optional |
 | `id` | `string` | optional |
 | `more` | `More` | optional |
 | `reorder` | `Gesture` | optional |

@@ -1,6 +1,6 @@
 use blocks::theme::LabelRole;
 use blocks::gesture::{Dir, Nudge, Rules};
-use blocks::{Block, Gesture, Section, SectionColumn};
+use blocks::{Block, Gesture, Section, SectionColumn, SectionFrame};
 use egui::accesskit::Role;
 use egui::{vec2, Align, Button, Id, Key, Layout, Rect, RichText, ScrollArea, Sense, Ui, UiBuilder, WidgetInfo};
 use serde_json::Value;
@@ -21,20 +21,33 @@ fn draw(b: &Section, ui: &mut Ui, cx: &mut Cx<'_>) {
     if cx.prose != blocks::theme::ProseRole::Compact {
         cx.prose = blocks::theme::ProseRole::Body;
     }
-    let look = cx.look;
-    let open = b.fold.as_ref().map(|f| f.open);
     if let (Some(edge), Some(_)) = (cx.column, &b.column) {
         return column(b, edge, ui, cx);
     }
     if std::mem::take(&mut cx.lane) {
         return super::board::lane(b, ui, cx);
     }
+    if b.frame == Some(SectionFrame::Inset) {
+        super::craft::inset_frame(cx.look, ui).show(ui, |ui| {
+            ui.set_width(ui.available_width());
+            draw_inner(b, ui, cx);
+        });
+    } else {
+        draw_inner(b, ui, cx);
+    }
+}
+
+fn draw_inner(b: &Section, ui: &mut Ui, cx: &mut Cx<'_>) {
+    let look = cx.look;
+    let open = b.fold.as_ref().map(|f| f.open);
     draw_bar(b, ui, cx);
     if let Some(h) = &b.header {
         let plain = look.label(LabelRole::Section, h);
         let key = h.split(' ').next().unwrap_or_default();
         let said = cx.art.word(key).map_or(plain.clone(), |w| format!("{w} · {plain}"));
-        ui.add_space(6.0);
+        if b.frame != Some(SectionFrame::Inset) {
+            ui.add_space(6.0);
+        }
         match open {
             None => {
                 bidi::label(ui, RichText::new(said).small().color(look.mute(ui)));

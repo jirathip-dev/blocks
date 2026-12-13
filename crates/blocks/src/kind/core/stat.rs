@@ -3,7 +3,7 @@ use std::collections::BTreeSet;
 use serde::{Deserialize, Serialize};
 use serde_json::Number;
 
-use crate::kind::{Block, Fit, Shown, Tile, Tone};
+use crate::kind::{Block, Figure, Fit, Shown, Tile, Tone};
 
 listed! { 13: Stat(Stat) = "stat" }
 
@@ -24,6 +24,7 @@ kind! {
         value: Option<Shown>,
         unit: Option<String>,
         tone: Option<Tone>,
+        figure: Option<Figure>,
         spark: Option<Vec<Number>>,
         pick: Option<StatPick>,
     }

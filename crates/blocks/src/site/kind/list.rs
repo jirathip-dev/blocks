@@ -8,6 +8,37 @@ fn unread(w: &W<'_>, r: &Value) -> Option<String> {
     Some(w.locale.word("unread").replace("{n}", &n))
 }
 
+pub(super) fn empty_val(w: &mut W<'_>, e: &Value, block_id: Option<&Value>) {
+    if let Some(s) = e.as_str() {
+        w.el("p", "empty", s);
+        return;
+    }
+    if !e.is_object() {
+        return;
+    }
+    w.open("div", "empty empty-rich", &[]);
+    if let Some(ic) = get(e, "icon").map(str::trim).filter(|s| !s.is_empty()) {
+        super::row::icon_tile(w, ic, get(e, "tone"), false, " em-it");
+    }
+    if let Some(t) = get(e, "title").filter(|s| !s.is_empty()) {
+        w.el("p", "empty-t", t);
+    }
+    if let Some(d) = get(e, "detail").filter(|s| !s.is_empty()) {
+        w.el("p", "empty-d", d);
+    }
+    if let Some(a) = e.get("action").filter(|a| a.is_object()) {
+        let style = match get(a, "style") {
+            Some("plain") => "",
+            Some("destructive") => "destructive",
+            _ => "primary",
+        };
+        w.open("div", "empty-a", &[]);
+        w.act(a, style, block_id, &[]);
+        w.close("div");
+    }
+    w.close("div");
+}
+
 pub(super) fn draw(w: &mut W<'_>, b: &Value) {
     let rows = list(b, "rows");
     let wide = rows
@@ -20,8 +51,10 @@ pub(super) fn draw(w: &mut W<'_>, b: &Value) {
     let at: &[(&str, &str)] = if wide > 1 { &[("style", &faces)] } else { &[] };
     let across = on(b, "across");
     w.open_block("div", if across { "list across" } else { "list" }, b, at);
-    if let Some(e) = get(b, "empty").filter(|_| rows.is_empty()) {
-        w.el("p", "empty", e);
+    if rows.is_empty() {
+        if let Some(e) = b.get("empty").filter(|e| e.is_string() || e.is_object()) {
+            empty_val(w, e, b.get("id"));
+        }
     }
     if across {
         for r in rows.iter().filter(|r| r.is_object()) {

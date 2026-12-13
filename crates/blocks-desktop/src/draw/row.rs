@@ -446,16 +446,10 @@ fn draw_figure(f: &blocks::Figure, id: &str, ui: &mut Ui, cx: &Cx<'_>) {
     if cx.art.figure(f, ui) {
         return;
     }
-    if let Some(src) = f.icon.as_deref().filter(|s| crate::art::is_picture_src(s)) {
-        let pic = PicFrame {
-            size: Size::Exact(vec2(18.0, 18.0)),
-            fit: Fit::Thumb,
-            crop: Crop::Contain,
-        };
-        if let Have::Ready(t) = cx.have(ui, src, &pic) {
-            ui.add(pic.image(t, vec2(18.0, 18.0)));
-            return;
-        }
+    if f.avatar.as_deref().map(str::trim).is_none_or(str::is_empty)
+        && super::craft::draw_figure_tile(ui, cx, f, super::craft::ROW_TILE, super::craft::ICON_SM)
+    {
+        return;
     }
     if let Some(src) = f.avatar.as_deref().map(str::trim).filter(|s| crate::art::is_picture_src(s)) {
         let size = vec2(FACE, FACE);

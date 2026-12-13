@@ -14,8 +14,14 @@ pub(super) fn draw(w: &mut W<'_>, b: &Value) {
         .iter()
         .filter(|i| i.is_object())
     {
+        let fig = i
+            .get("figure")
+            .filter(|f| f.is_object() && super::row::figure_has_tile(f));
         let tone = shown(i.get("tone"));
-        let cls = format!("st as-surface {tone}");
+        let cls = format!(
+            "st as-surface{} {tone}",
+            if fig.is_some() { " has-fig" } else { "" }
+        );
         let style = crate::site::write::tone_style("--st-c", &tone, None);
         let tile_pick = pick.and_then(|(name, def)| Some((name, def, get(i, "id").filter(|id| !id.is_empty())?)));
         let tag = if let Some((name, def, id)) = tile_pick {
@@ -34,6 +40,9 @@ pub(super) fn draw(w: &mut W<'_>, b: &Value) {
             w.open("div", &cls, &attrs);
             "div"
         };
+        if let Some(f) = fig {
+            super::row::figure_tile(w, f, " st-it");
+        }
         ticked(w, "b", "b-stat__value", i.get("value"));
         if let Some(u) = get(i, "unit").filter(|u| !u.is_empty()) {
             w.raw(" ");

@@ -1,8 +1,9 @@
 import { createElement, type MouseEvent, type ReactNode, useEffect, useRef, useState } from "react";
-import { type Act, actionOf, type Figure, figured, imageUrl, type Label, linkable, splitFence, type Tap, toneGlyph, toneVar, value } from "../../src/core/index.ts";
+import { type Act, actionOf, type EmptyState, type Figure, figured, figureTile, haptic, iconFallback, imageUrl, type Label, linkable, splitFence, type Tap, tileTone, toneGlyph, toneVar, value } from "../../src/core/index.ts";
 import { fill, hueClass } from "../../src/core/chip.ts";
 import type { Ctx } from "./act.ts";
 import { type Attrs, h, styled } from "./h.ts";
+import { svgIcon } from "./icon.ts";
 import { peeked } from "./menu.ts";
 import { hue, initial } from "../../src/core/kind/message.ts";
 import { arrival, arriving, said, stack } from "../../src/core/stack.ts";
@@ -104,13 +105,29 @@ export const avatars = (f: Figure, key: string, th: boolean, cls = "") => {
   return h("span", `b-stack${cls}`, { role: "img", "aria-label": said(f, th) }, ...faces.map((p) => createElement(Face, { key: p.name, p, at: `${key}:${p.name}` })), more == null ? null : h("span", "b-avatar more", { "aria-hidden": "true" }, `+${more}`));
 };
 
-/// A figure as the plain theme draws it: its avatar (image or initials) or its state's glyph, named by its word.
+function iconTileView(icon: string, tone: string | null | undefined, bare: boolean, extra = ""): ReactNode {
+  const tc = tileTone(tone);
+  const cls = `itile${bare ? " bare" : ""}${tc ? ` ${tc}` : ""}${extra}`;
+  const svg = svgIcon(icon, "it-svg");
+  const inner = svg ?? (imageUrl(icon) ? h("img", "it-img", { src: icon, alt: "" }) : h("span", "it-gl", null, iconFallback(icon)));
+  return h("span", cls, { "aria-hidden": "true" }, inner);
+}
+
+/// Renders a Figure's icon as an Icon Tile element for React, or null when the figure has no icon.
+export function figureTileView(f: Figure | null | undefined, extra = ""): ReactNode | null {
+  const spec = figureTile(f);
+  return spec ? iconTileView(spec.icon, spec.tone, spec.bare, extra) : null;
+}
+
+/// A figure as the plain theme draws it: its avatar (image or initials), its icon tile, or its state's glyph, named by its word.
 export const figure = (f: Figure, cls: string) => {
   const av = f.avatar?.trim();
   if (av) {
     if (imageUrl(av)) return h("img", cls ? `rfv ${cls}` : "rfv", { src: av, alt: "", "aria-hidden": "true" });
     return h("span", cls ? `rfv ini ${cls}` : "rfv ini", { "aria-hidden": "true" }, Array.from(av).slice(0, 2).join("").toUpperCase());
   }
+  const tile = figureTileView(f, cls ? ` ${cls}` : "");
+  if (tile) return tile;
   const s = String(f.state);
   const { glyph, word, tone } = figured(s);
   return h("span", cls ? `rsg ${s} ${cls}` : `rsg ${s}`, { role: "img", "aria-label": word, title: word }, h("i", `gl ${tone}`, null, glyph));
@@ -165,4 +182,27 @@ export function md(s: unknown, refs: boolean, th = false): ReactNode[] {
   return String(s ?? "")
     .split("```")
     .flatMap((part, i) => (i % 2 ? [cb(part)] : inline(i > 0 && part.startsWith("\n") ? part.slice(1) : part, stages)));
+}
+
+const emptyGo = (x: Act, blockId: string | null | undefined, cx: Ctx) => () =>
+  x.tap ? (haptic(x.haptic), cx.tap(x.tap)) : void cx.act({ action: x.action ?? "", block: blockId ?? undefined, values: x.values ?? {}, confirm: x.confirm, haptic: x.haptic, form: x.form });
+
+/// Renders a plain or structured empty state for a React list or table.
+export function emptyView(e: EmptyState, cx: Ctx, blockId?: string | null): ReactNode {
+  if (typeof e === "string") return h("p", "empty", null, e);
+  const ic = e.icon?.trim();
+  const a = e.action;
+  let style = "primary";
+  if (a?.style === "plain") style = "";
+  else if (a?.style === "destructive") style = "destructive";
+  const url = a ? urlOf(a.tap) : undefined;
+  return h(
+    "div",
+    "empty empty-rich",
+    null,
+    ic ? iconTileView(ic, e.tone ?? null, false, " em-it") : null,
+    e.title ? h("p", "empty-t", null, e.title) : null,
+    e.detail ? h("p", "empty-d", null, e.detail) : null,
+    a ? h("div", "empty-a", null, act(a, style, cx, url, url ? undefined : emptyGo(a, blockId, cx))) : null,
+  );
 }

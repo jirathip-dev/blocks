@@ -77,10 +77,27 @@ fn draw(b: &Table, ui: &mut Ui, cx: &mut Cx<'_>) {
         st.fill_cancelled = true;
     }
     key_fill(b, &d, &mut st, ui, cx);
-    bar(b, &d, &mut st, ui, cx);
+    if d.n > 0 || b.title.is_some() {
+        bar(b, &d, &mut st, ui, cx);
+    }
     if !st.menu.is_empty() && st.sel.is_empty() && d.n > 0 {
         menu(b, &mut st, ui, cx);
     }
+    parts(b, &d, id, &mut st, ui, cx);
+    finish_fill(b, &mut st, ui, cx);
+    ui.data_mut(|m| m.insert_temp(kept, st.layout.clone()));
+    if d.items.is_empty() {
+        empty(b, &mut st, ui, cx);
+    }
+    if let Some(p) = &b.next {
+        if act::press_as(ui, cx, Some(&p.action), cx.act_on(Some(&p.action)), Some(&p.action), Button::new(bidi::text(ui, "load more"))) {
+            act::send(cx, &p.action, Fields::from_iter([("cursor".into(), Value::from(p.cursor.as_str()))]));
+        }
+    }
+    ui.data_mut(|m| m.insert_temp(id, st));
+}
+
+fn parts(b: &Table, d: &Shown<'_>, id: egui::Id, st: &mut St, ui: &mut Ui, cx: &mut Cx<'_>) {
     st.ys.clear();
     let pins: [f32; 2] = ui.data_mut(|m| m.get_temp(id.with("pins"))).unwrap_or_default();
     let pinned = pins[0] + pins[1] < ui.available_width() / 2.0;
@@ -100,26 +117,15 @@ fn draw(b: &Table, ui: &mut Ui, cx: &mut Cx<'_>) {
     ui.horizontal_top(|ui| {
         let mut w = pins;
         if !start.is_empty() {
-            w[0] = ui.scope(|ui| part(b, &d, start, true, id.with("start"), &mut st, ui, cx)).response.rect.width();
+            w[0] = ui.scope(|ui| part(b, d, start, true, id.with("start"), st, ui, cx)).response.rect.width();
         }
         let wide = ScrollArea::horizontal().id_salt(id.with("wide")).max_width((ui.available_width() - w[1]).max(0.0));
-        wide.show(ui, |ui| part(b, &d, mid, start.is_empty(), id.with("grid"), &mut st, ui, cx));
+        wide.show(ui, |ui| part(b, d, mid, start.is_empty(), id.with("grid"), st, ui, cx));
         if !end.is_empty() {
-            w[1] = ui.scope(|ui| part(b, &d, end, false, id.with("end-grid"), &mut st, ui, cx)).response.rect.width();
+            w[1] = ui.scope(|ui| part(b, d, end, false, id.with("end-grid"), st, ui, cx)).response.rect.width();
         }
         ui.data_mut(|m| m.insert_temp(id.with("pins"), w));
     });
-    finish_fill(b, &mut st, ui, cx);
-    ui.data_mut(|m| m.insert_temp(kept, st.layout.clone()));
-    if d.items.is_empty() {
-        empty(b, &mut st, ui, cx);
-    }
-    if let Some(p) = &b.next {
-        if act::press_as(ui, cx, Some(&p.action), cx.act_on(Some(&p.action)), Some(&p.action), Button::new(bidi::text(ui, "load more"))) {
-            act::send(cx, &p.action, Fields::from_iter([("cursor".into(), Value::from(p.cursor.as_str()))]));
-        }
-    }
-    ui.data_mut(|m| m.insert_temp(id, st));
 }
 
 fn sent(b: &Table) -> ColumnLayout {
@@ -949,14 +955,14 @@ fn foot(b: &Table, d: &Shown<'_>, cols: &[&Column], on: bool, narrow: bool, ui: 
     ui.end_row();
 }
 
-fn empty(b: &Table, st: &mut St, ui: &mut Ui, cx: &Cx<'_>) {
+fn empty(b: &Table, st: &mut St, ui: &mut Ui, cx: &mut Cx<'_>) {
     let look = cx.look;
+    if b.rows.is_empty() {
+        let fallback = blocks::EmptyState::Text("No rows yet.".into());
+        super::craft::draw_empty(b.empty.as_ref().unwrap_or(&fallback), ui, cx);
+        return;
+    }
     ui.horizontal_wrapped(|ui| {
-        if b.rows.is_empty() {
-            let text = b.empty.as_deref().unwrap_or("No rows yet.");
-            bidi::label(ui, RichText::new(text).color(look.mute(ui)));
-            return;
-        }
         let why = if st.q.is_empty() { "No rows match the filters.".into() } else { format!("No rows match “{}”.", st.q) };
         bidi::label(ui, RichText::new(why).color(look.mute(ui)));
         if local(ui, cx, "clear") {

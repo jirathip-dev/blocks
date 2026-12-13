@@ -8,7 +8,12 @@ pub(super) const DRAW: Option<Draw<List>> = Some(draw);
 
 fn draw(b: &List, ui: &mut Ui, cx: &mut Cx<'_>) {
     if b.rows.is_empty() {
-        ui.allocate_space(vec2(ui.available_width(), ui.spacing().interact_size.y));
+        if let Some(e) = &b.empty {
+            super::craft::draw_empty(e, ui, cx);
+        } else {
+            ui.allocate_space(vec2(ui.available_width(), ui.spacing().interact_size.y));
+        }
+        return;
     }
     if b.across == Some(true) {
         cx.tile = true;

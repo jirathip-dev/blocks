@@ -1,4 +1,19 @@
+:root{--in-bg-l:3.2%;--in-bg-d:58%;--in-r:1.333}
 .sec{margin:calc(2 * var(--dot-gap)) 0 0}
+.sec.inset{padding:var(--s3) var(--s4) var(--s4);border:1px solid var(--edge);border-radius:min(calc(var(--radius) * var(--in-r)),calc(var(--radius) + var(--s1)));background:light-dark(color-mix(in oklab,var(--fg) var(--in-bg-l),var(--bg)),color-mix(in oklab,var(--card) var(--in-bg-d),var(--bg)))}
+.sec.inset>.sh{margin:0 0 var(--s2);padding:0}
+.sec.inset .cols>.sec{margin:0}
+.sec.inset .cols>.sec>.sh{margin:0 0 var(--s1);padding:0}
+.sec.inset>.list:not(:has(>.empty)){gap:0;background:light-dark(var(--bg),var(--card));border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.sec.inset>.list:not(:has(>.empty))>.row,.sec.inset>.list:not(:has(>.empty))>.rw>.row{margin:0;padding-inline:var(--s3);border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;box-shadow:none}
+.sec.inset>.list:not(:has(>.empty))>.rw{background:none}
+.sec.inset>.list:not(:has(>.empty))>.row:last-child,.sec.inset>.list:not(:has(>.empty))>.rw:last-child>.row{border-bottom:0}
+.sec.inset .card{background:light-dark(var(--bg),var(--card));border:1px solid var(--edge);border-radius:var(--radius)}
+.sec.inset .tbl{background:light-dark(var(--bg),var(--card));border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.sec.inset .tbl :is(thead th,tbody tr:not(.grp,.tn,.sel,.tap:hover)>td,tfoot :is(th,td)){background:light-dark(var(--bg),var(--card))}
+.sec.inset>:is(.card,.list,.tbl){margin:0}
+.sec.inset>:is(.card,.list,.tbl)+:is(.card,.list,.tbl){margin-top:var(--s2)}
+@media (max-width:599px){.sec.inset{padding:var(--s3)}}
 .sec:has(>.sh>.sf){margin-top:var(--s3)}
 .sec:has(>.sh>.sf[aria-expanded=false])+.sec:has(>.sh>.sf),.sec:has(>.sh>.sf[aria-expanded=false])+form[hidden]+.sec:has(>.sh>.sf){margin-top:0}
 .sec:has(>.sh>.sf[aria-expanded=true])+.sec:has(>.sh>.sf),.sec:has(>.sh>.sf[aria-expanded=true])+form[hidden]+.sec:has(>.sh>.sf){margin-top:var(--s3)}

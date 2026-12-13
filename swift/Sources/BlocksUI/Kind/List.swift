@@ -28,7 +28,7 @@ internal struct ListBlock: View {
     internal var body: some View {
         Group {
             if block.rows.isEmpty, let empty = block.empty {
-                EmptyText(text: empty)
+                EmptyText(state: empty)
             } else if block.across == true {
                 AcrossRow(rows: rows)
             } else if let tiles = look.tiles {

@@ -4,7 +4,7 @@ import { list as rules } from "../../../src/core/kind/list.ts";
 import { gestured } from "../../../src/gesture.ts";
 import { Cx } from "../act.ts";
 import { kids } from "../block.ts";
-import { btn, type V } from "../draw.ts";
+import { btn, emptyView, type V } from "../draw.ts";
 import { word } from "../fields/_view.ts";
 import { h } from "../h.ts";
 import { drawn } from "../../../src/core/stack.ts";
@@ -56,7 +56,7 @@ export function list({ b, hooks }: V<List>) {
   const s = cx.seek[b.id ?? ""];
   const rows = s?.q ? b.rows.filter((r) => hits(said(r), s.q)) : b.rows;
   const none = s?.q && !s.n ? h("div", "lsm sm", null, fill(word(cx, "nomatch"), { q: s.q }), " ", btn(word(cx, "clear"), "", undefined, undefined, { onClick: () => cx.put(s.name, "") })) : null;
-  const empty = !b.rows.length && b.empty ? h("p", "empty", null, b.empty) : null;
+  const empty = !b.rows.length && b.empty ? emptyView(b.empty, cx, b.id) : null;
   const wide = Math.max(0, ...b.rows.filter((r): r is Block & Row => r.type === "row").map((r) => drawn(r.figure)));
   const style = wide > 1 ? { "--faces": String(wide) } : undefined;
   const tiles = createElement(Across.Provider, { value: !!b.across }, createElement(Tiles.Provider, { value: rows }, ...kids(rows)));

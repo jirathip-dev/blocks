@@ -279,18 +279,21 @@ pub(super) fn draw(w: &mut W<'_>, b: &Value) {
         &[]
     };
     w.open_block("div", if ed { "tbl as-surface ed" } else { "tbl as-surface" }, b, at);
-    w.open("div", "tbh", &[]);
-    if let Some(title) = &t.title {
-        w.el("b", "tbt", title);
+    if t.title.is_some() || (n > 0 && t.shows(&TablePart::Count)) {
+        w.open("div", "tbh", &[]);
+        if let Some(title) = &t.title {
+            w.el("b", "tbt", title);
+        }
+        if t.shows(&TablePart::Count) {
+            let count = w
+                .locale
+                .word(if n == 1 { "row1" } else { "rowsN" })
+                .replace("{n}", &n.to_string());
+            w.el("span", "tbn", &count);
+        }
+        w.close("div");
     }
-    if t.shows(&TablePart::Count) {
-        let count = w
-            .locale
-            .word(if n == 1 { "row1" } else { "rowsN" })
-            .replace("{n}", &n.to_string());
-        w.el("span", "tbn", &count);
-    }
-    w.raw("</div><div class=\"tbw\"><table>");
+    w.raw("<div class=\"tbw\"><table>");
     w.el("caption", "", t.title.as_deref().unwrap_or("Table"));
     let cols: Vec<&Column> = t.laid(&sent(&t));
     let roles = Table::roles(&cols);
@@ -302,7 +305,11 @@ pub(super) fn draw(w: &mut W<'_>, b: &Value) {
         let span = cols.len().to_string();
         w.raw("<tr>");
         w.open("td", "", &[("colspan", &span)]);
-        w.el("p", "empty", t.empty.as_deref().unwrap_or("No rows yet."));
+        if let Some(e) = b.get("empty").filter(|e| e.is_string() || e.is_object()) {
+            super::list::empty_val(w, e, b.get("id"));
+        } else {
+            w.el("p", "empty", "No rows yet.");
+        }
         w.raw("</td></tr>");
     }
     w.raw("</tbody>");

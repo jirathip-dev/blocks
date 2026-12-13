@@ -19,6 +19,29 @@ extension View {
     @ViewBuilder internal func floating(_ look: Look, radius: CGFloat = 22, pad: CGFloat = 0) -> some View {
         if look.style.surface == .glass { padding(pad).surface(look, radius: radius, floating: true) } else { self }
     }
+
+    /// Subtle nested inset container for `Section.frame == .inset`.
+    internal func insetFrame(_ look: Look) -> some View {
+        let palette = look.palette
+        let inner = look.square ? 0 : look.radius(Token.s2)
+        let corner = look.square ? 0 : min(inner * 1.333, inner + Scale.pad)
+        let bg = palette.dark ? palette.card.opacity(0.58) : palette.foreground.opacity(0.032)
+        return padding(.horizontal, Token.s4).padding(.vertical, Token.s2 + Scale.pad)
+            .background(bg, in: .rect(cornerRadius: corner))
+            .overlay(RoundedRectangle(cornerRadius: corner).strokeBorder(palette.edge, lineWidth: 1))
+    }
+
+    /// Subtle centered empty-state backdrop container for lists and tables.
+    internal func emptyFrame(_ look: Look) -> some View {
+        let palette = look.palette
+        let corner = look.square ? 0 : look.radius(Token.s2)
+        let bg = palette.dark ? palette.card.opacity(0.50) : palette.foreground.opacity(0.025)
+        return finished(.ground(.surface, radius: corner)) {
+            $0.padding(.horizontal, Token.s4).padding(.vertical, Token.s4 * 2)
+                .background(bg, in: .rect(cornerRadius: corner))
+                .overlay(RoundedRectangle(cornerRadius: corner).strokeBorder(palette.line, lineWidth: 1))
+        }
+    }
 }
 
 private struct Settled: ViewModifier {

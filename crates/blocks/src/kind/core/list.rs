@@ -1,6 +1,9 @@
 use crate::gesture::{Dir, Nudge, Rules, Word};
 use crate::kind::sample::{stack, text};
-use crate::kind::{Act, Block, Gesture, Label, LaneState, Link, More, Round, RoundLane, Row, RowRail, Shown, Tap, Tone, Toned};
+use crate::kind::{
+    Act, Block, EmptyState, Gesture, Label, LaneState, Link, More, Round, RoundLane, Row, RowRail, Shown, Tap, Tone,
+    Toned,
+};
 
 listed! { 3: List(List) = "list" }
 
@@ -10,7 +13,7 @@ kind! {
         id: Option<String>,
         rows: Vec<Block>,
         reorder: Option<Gesture>,
-        empty: Option<String>,
+        empty: Option<EmptyState>,
         across: Option<bool>,
         #[serde(rename = "more")]
         next: Option<More>,

@@ -8,6 +8,5 @@ export type Lane = {
     cards: unknown[];
 };
 export declare function laid(b: Section, c: Pick<Driven, "held">): Lane[];
-export declare function secClass(b: Section): string;
 export declare const counted: (n: number) => string;
 export declare function handles(row: HTMLElement, b: Section, g: Gesture, c: Driven): () => void;

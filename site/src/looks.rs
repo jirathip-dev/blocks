@@ -2,13 +2,17 @@ use blocks::site::Look;
 use blocks::theme;
 use serde_json::Value;
 
-/// The site's five looks: the name a page stores and the label its switcher shows; the first is the one a page is written in.
-pub const NAMES: [(&str, &str); 5] = [
+/// The site's nine looks: the name a page stores and the label its switcher shows; the first is the one a page is written in.
+pub const NAMES: [(&str, &str); 9] = [
     ("default", "Default"),
     ("paper", "Paper"),
     ("terminal", "Terminal"),
     ("playful", "Playful"),
     ("clean", "Clean"),
+    ("slate", "Slate"),
+    ("editorial", "Editorial"),
+    ("air", "Air"),
+    ("compact", "Compact"),
 ];
 
 /// Each look in `NAMES` from `site/looks.json`: its scheme pair (the crate's default pair when it names none) and its style.

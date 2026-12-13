@@ -30,7 +30,7 @@
       ]
     },
     "Act": {
-      "description": "A labelled action: a screen's button, a swipe, a menu item; its `icon` names a symbol (`plus`, `gear`, `share`, `info`, `filter`, `more`) or is a glyph drawn as it is, and a renderer that draws neither shows the label; its `haptic` plays when it is tapped where the renderer can play one; `form` names a form on the screen whose values its action sends too, over its own `values`.",
+      "description": "A labelled action: a screen's button, a swipe, a menu item; its `icon` names a symbol (`plus`, `gear`, `share`, `info`, `filter`, `more`) or is a glyph drawn as it is, and a renderer that draws neither shows the label; its `style` sets primary, plain, or destructive emphasis where supported; its `haptic` plays when it is tapped where the renderer can play one; `form` names a form on the screen whose values its action sends too, over its own `values`.",
       "properties": {
         "action": {
           "type": [
@@ -90,6 +90,16 @@
           "type": [
             "array",
             "null"
+          ]
+        },
+        "style": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ButtonStyle"
+            },
+            {
+              "type": "null"
+            }
           ]
         },
         "tap": {
@@ -3033,6 +3043,17 @@
       ],
       "type": "object"
     },
+    "EmptyState": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "$ref": "#/$defs/RichEmpty"
+        }
+      ],
+      "description": "An empty state for a list or table: either a plain string or a structured `RichEmpty` object."
+    },
     "Era": {
       "anyOf": [
         {
@@ -3663,7 +3684,7 @@
       "description": "A field's value: text, a number or a switch."
     },
     "Figure": {
-      "description": "A row's figure: its state, tool, icon or avatar; `avatars` draws a stack of up to `limit` (default 3) overlapped faces, the last a `+N` circle past it, with `count` the whole group's size.",
+      "description": "A row's or stat's figure: its state, tool, icon or avatar; non-avatar `icon` renders in a tinted rounded-square tile by default (`tile: false` opts out, or a `Tone` overrides the tint); `avatars` draws a stack of up to `limit` (default 3) overlapped faces, the last a `+N` circle past it, with `count` the whole group's size.",
       "properties": {
         "act": {
           "type": [
@@ -3751,6 +3772,16 @@
             }
           ]
         },
+        "tile": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/FigureTile"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "tool": {
           "type": [
             "string",
@@ -3759,6 +3790,17 @@
         }
       },
       "type": "object"
+    },
+    "FigureTile": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "$ref": "#/$defs/Tone"
+        }
+      ],
+      "description": "Whether a figure's icon sits inside a tinted rounded-square tile: `false` draws it bare, `true` uses its state tone or a neutral tint, and a `Tone` overrides the tint."
     },
     "FileLink": {
       "description": "A file the app sends: its name and where to fetch it.",
@@ -5870,9 +5912,13 @@
           ]
         },
         "empty": {
-          "type": [
-            "string",
-            "null"
+          "anyOf": [
+            {
+              "$ref": "#/$defs/EmptyState"
+            },
+            {
+              "type": "null"
+            }
           ]
         },
         "id": {
@@ -8912,6 +8958,50 @@
       ],
       "type": "object"
     },
+    "RichEmpty": {
+      "description": "A structured empty state: optional icon tile (tinted by `tone`), headline `title`, muted `detail`, and optional `action` button.",
+      "properties": {
+        "action": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Act"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "detail": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "icon": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "title": {
+          "type": "string"
+        },
+        "tone": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Tone"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "title"
+      ],
+      "type": "object"
+    },
     "Role": {
       "anyOf": [
         {
@@ -10598,7 +10688,7 @@
     },
     "Section": {
       "additionalProperties": true,
-      "description": "A titled group of blocks; with `fold`, its header folds it and the app keeps whether it is open; with `columns`, its blocks sit side by side; with `side` (`true` or \"end\", or \"start\") a screen's own section sits in a column beside the main one (web, React and HTML), which folds to a rail with its header drawn upright when every section there is shut, and with `drawer` leaves the page at phone widths for a drawer its labelled button opens; a side section's `bar` is a top row of round glass icon actions with no title and its `foot` a footer pinned to the column's bottom, and its current row is a soft pill; with `move` it is a board: its sections are lanes side by side, each with its header, its count and its cards (its lists' card rows), and a card drags to another lane or steps there by keys or named actions, sending a `CardMove`.",
+      "description": "A titled group of blocks; `frame` (`\"inset\"`) wraps its blocks in a subtle nested surface container; with `fold`, its header folds it and the app keeps whether it is open; with `columns`, its blocks sit side by side; with `side` (`true` or \"end\", or \"start\") a screen's own section sits in a column beside the main one (web, React and HTML), which folds to a rail with its header drawn upright when every section there is shut, and with `drawer` leaves the page at phone widths for a drawer its labelled button opens; a side section's `bar` is a top row of round glass icon actions with no title and its `foot` a footer pinned to the column's bottom, and its current row is a soft pill; with `move` it is a board: its sections are lanes side by side, each with its header, its count and its cards (its lists' card rows), and a card drags to another lane or steps there by keys or named actions, sending a `CardMove`.",
       "properties": {
         "bar": {
           "items": {
@@ -10661,6 +10751,16 @@
           "type": [
             "string",
             "null"
+          ]
+        },
+        "frame": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SectionFrame"
+            },
+            {
+              "type": "null"
+            }
           ]
         },
         "header": {
@@ -10800,6 +10900,19 @@
         "quick"
       ],
       "type": "object"
+    },
+    "SectionFrame": {
+      "anyOf": [
+        {
+          "enum": [
+            "inset"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "string"
+        }
+      ]
     },
     "SectionSide": {
       "anyOf": [
@@ -11410,6 +11523,16 @@
       "additionalProperties": true,
       "description": "Figures: a list of tiles, or one tile inline; `pick` turns the tiles into a single-select filter.",
       "properties": {
+        "figure": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Figure"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "id": {
           "type": [
             "string",
@@ -12081,9 +12204,13 @@
           ]
         },
         "empty": {
-          "type": [
-            "string",
-            "null"
+          "anyOf": [
+            {
+              "$ref": "#/$defs/EmptyState"
+            },
+            {
+              "type": "null"
+            }
           ]
         },
         "export": {
@@ -13217,6 +13344,16 @@
     "Tile": {
       "description": "One figure of a stat.",
       "properties": {
+        "figure": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Figure"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "id": {
           "type": [
             "string",

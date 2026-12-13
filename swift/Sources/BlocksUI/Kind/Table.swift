@@ -24,9 +24,7 @@ internal struct TableBlock: View {
     }
 
     private var thai: Bool { screenThai || locale.language.languageCode == .thai }
-    private var layout: Binding<ColumnLayout> {
-        Binding { ColumnLayout.read(stored) ?? block.layout } set: { stored = $0.text }
-    }
+    private var layout: Binding<ColumnLayout> { Binding { ColumnLayout.read(stored) ?? block.layout } set: { stored = $0.text } }
     private var cols: [Column] { block.laid(layout.wrappedValue) }
     private var sought: String { block.id.flatMap { behaved.seek[$0]?.q } ?? q }
     private var narrowed: Bool { !sought.isEmpty || facets.values.contains { !$0.isEmpty } }
@@ -44,10 +42,12 @@ internal struct TableBlock: View {
         let rows = block.sorted(kept, by: sort, at: fixed.orNow)
         let items = rows.filter { $0.group != true }
         VStack(alignment: .leading, spacing: 0) {
-            TableBar(block: block, cols: cols, shown: items.count, thai: thai, sort: $sort, q: $q, facets: $facets, layout: layout, ticked: $ticked, ticks: ticks, send: send)
-            Rectangle().fill(look.palette.line).frame(height: 1)
+            if !block.rows.isEmpty || block.title != nil {
+                TableBar(block: block, cols: cols, shown: items.count, thai: thai, sort: $sort, q: $q, facets: $facets, layout: layout, ticked: $ticked, ticks: ticks, send: send)
+                Rectangle().fill(look.palette.line).frame(height: 1)
+            }
             if items.isEmpty {
-                EmptyText(text: block.rows.isEmpty ? block.empty ?? "No rows yet." : sought.isEmpty ? "No rows match the filters." : fieldWord("nomatch", ["q": sought], thai: thai))
+                TableEmptyBody(block: block, cols: cols, state: block.rows.isEmpty ? (block.empty ?? .string("No rows yet.")) : .string(sought.isEmpty ? "No rows match the filters." : fieldWord("nomatch", ["q": sought], thai: thai)))
             } else {
                 let handles = block.reorder != nil && sort == nil && !narrowed
                 if block.phone == .grid {

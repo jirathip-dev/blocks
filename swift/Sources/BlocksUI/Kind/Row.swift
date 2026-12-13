@@ -156,10 +156,6 @@ internal struct Figure: View {
             draw(json)
         } else if figure.avatars?.isEmpty == false {
             Faces(figure: figure, size: Scale.faces.row, key: seed).frame(width: column, alignment: .leading)
-        } else if look.terminal, figure.icon == nil, figure.avatar == nil, TermGlyph.draws(figure.state?.rawValue) {
-            TermGlyph(state: figure.state?.rawValue ?? "", seed: seed).frame(minWidth: Scale.avatar)
-        } else if let icon = figure.icon {
-            Image(systemName: blocksIconSymbols[icon] ?? icon).font(.system(size: 14, weight: .semibold)).foregroundStyle(palette.link).frame(width: 28)
         } else if let avatar = figure.avatar?.trimmingCharacters(in: .whitespacesAndNewlines), !avatar.isEmpty {
             if Picture.isImage(avatar, in: bundle) {
                 Picture(src: avatar, alt: nil).frame(width: Scale.avatar, height: Scale.avatar)
@@ -169,6 +165,10 @@ internal struct Figure: View {
                     .frame(width: Scale.avatar, height: Scale.avatar)
                     .background(palette.edge.opacity(0.5), in: .circle).accessibilityHidden(true)
             }
+        } else if let tile = IconTile(figure: figure) {
+            tile
+        } else if look.terminal, TermGlyph.draws(figure.state?.rawValue) {
+            TermGlyph(state: figure.state?.rawValue ?? "", seed: seed).frame(minWidth: Scale.avatar)
         } else {
             Circle().fill(palette.tone(figure.state?.rawValue) ?? palette.mute).frame(width: 10, height: 10).frame(width: 28)
         }

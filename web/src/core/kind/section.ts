@@ -58,7 +58,19 @@ export const lanes = (b: Section): Lane[] => b.blocks.filter(isSection).flatMap(
 export const cards = (l: Section): Card[] => cardBlocks(l).map((k) => ({ id: String(k.id), title: k.title }));
 
 /// The empty line a lane shows with no cards: its first list's, else "No cards".
-export const laneEmpty = (l: Section): string => l.blocks.filter(isList).find((k) => k.empty)?.empty ?? "No cards";
+export const laneEmpty = (l: Section): string => {
+  const e = l.blocks.filter(isList).find((k) => k.empty)?.empty;
+  if (!e) return "No cards";
+  return typeof e === "string" ? e : e.title;
+};
+
+/// The CSS class list for a section container.
+export function secClass(b: Section): string {
+  let base = "sec";
+  if (b.move) base = "sec board";
+  else if (b.columns) base = "sec cl";
+  return b.frame === "inset" ? `${base} inset` : base;
+}
 
 /// What a board's `move` sends, as the crate's `CardMove`.
 export type CardMove = { card: string; lane: string };

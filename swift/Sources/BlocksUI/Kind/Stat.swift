@@ -22,11 +22,11 @@ internal struct StatBlock: View {
                     if let pick, let id = item.id, !id.isEmpty {
                         pickTile(item, pick: pick, id: id, on: picked == id)
                     } else {
-                        tile(item.label, item.value, item.tone, item.unit, item.spark, on: false, interactive: false)
+                        tile(item.label, item.value, item.tone, item.unit, item.spark, item.figure, on: false, interactive: false)
                     }
                 }
             } else {
-                tile(block.label, block.value, block.tone, block.unit, block.spark, on: false, interactive: false)
+                tile(block.label, block.value, block.tone, block.unit, block.spark, block.figure, on: false, interactive: false)
             }
         }
     }
@@ -35,7 +35,7 @@ internal struct StatBlock: View {
         Button {
             setState([pick.name: on ? .null : .string(id)])
         } label: {
-            tile(item.label, item.value, item.tone, item.unit, item.spark, on: on, interactive: true)
+            tile(item.label, item.value, item.tone, item.unit, item.spark, item.figure, on: on, interactive: true)
                 .frame(minWidth: 44, minHeight: 44)
                 .contentShape(Rectangle())
         }
@@ -44,15 +44,17 @@ internal struct StatBlock: View {
     }
 
     private func tile(
-        _ label: String?, _ value: Shown?, _ tone: Tone?, _ unit: String?, _ spark: [Double]?, on: Bool,
-        interactive: Bool
+        _ label: String?, _ value: Shown?, _ tone: Tone?, _ unit: String?, _ spark: [Double]?,
+        _ figure: Blocks.Figure?, on: Bool, interactive: Bool
     ) -> some View {
         let palette = look.palette
+        let icon = figure.flatMap { IconTile(figure: $0) }
         return VStack(alignment: .leading, spacing: 4) {
+            if let icon { icon.padding(.bottom, Scale.pad) }
             Text(label ?? "").ui(Token.meta, .regular, look).lineLimit(1).foregroundStyle(palette.mute)
             HStack(alignment: .firstTextBaseline, spacing: 4) {
                 RelativeValue { value?.text(at: $0, behaved.view.values) ?? "" }.ui(look.statValue, .semibold, look)
-                    .foregroundStyle(palette.tone(tone?.rawValue) ?? palette.foreground)
+                    .foregroundStyle(icon != nil ? palette.foreground : (palette.tone(tone?.rawValue) ?? palette.foreground))
                     .lineLimit(1).minimumScaleFactor(0.5)
                 if let unit { Text(unit).ui(Token.fs, .regular, look).foregroundStyle(palette.mute) }
             }

@@ -1,3 +1,4 @@
+import type { Figure, Tone } from "../gen/types.ts";
 import { words } from "../gen/words.ts";
 import { now } from "./clock.ts";
 import { isBlk } from "./tree.ts";
@@ -80,4 +81,41 @@ export function splitFence(part: string): [string, string] {
   const lang = /^[a-z0-9_+-]+$/i.test(head) ? head : "";
   const rest = lang ? part.slice(nl + 1) : part.startsWith("\n") ? part.slice(1) : part;
   return [lang, rest.endsWith("\n") ? rest.slice(0, -1) : rest];
+}
+
+/// The `.itile` tone class for `tone`, or empty for untoned neutral.
+export function tileTone(tone: string | null | undefined): string {
+  switch (tone) {
+    case "ok":
+    case "working":
+      return "it-ok";
+    case "warn":
+    case "needs":
+      return "it-warn";
+    case "bad":
+    case "fail":
+      return "it-bad";
+    case "info":
+      return "it-info";
+    case "accent":
+    case "done":
+      return "it-accent";
+    default:
+      return "";
+  }
+}
+
+const ICON_WORD = /^[A-Za-z0-9_-]{2,}$/;
+
+/// Safe fallback glyph when an icon string is neither a built-in line icon nor an image URL.
+export const iconFallback = (icon: string): string => (ICON_WORD.test(icon) ? "•" : icon);
+
+/// Resolved icon tile spec for a figure, or null when the figure has an avatar or no icon.
+export function figureTile(f: Figure | null | undefined): { icon: string; tone: Tone | string | null; bare: boolean } | null {
+  if (f?.avatar?.trim() || f?.avatars?.length) return null;
+  const icon = f?.icon?.trim();
+  if (!icon) return null;
+  if (f?.tile === false) return { icon, tone: f.state ?? null, bare: true };
+  const tone: Tone | string | null = typeof f?.tile === "string" ? f.tile : (f?.state ?? null);
+  return { icon, tone, bare: false };
 }

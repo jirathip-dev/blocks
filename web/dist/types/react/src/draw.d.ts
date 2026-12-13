@@ -1,5 +1,5 @@
 import { type ReactNode } from "react";
-import { type Act, type Figure, type Label, type Tap } from "../../src/core/index.ts";
+import { type Act, type EmptyState, type Figure, type Label, type Tap } from "../../src/core/index.ts";
 import type { Ctx } from "./act.ts";
 import { type Attrs } from "./h.ts";
 import type { Chip } from "../../src/gen/types.ts";
@@ -36,9 +36,8 @@ export declare function useArrival(at: string, on: boolean): "playing" | "done" 
 export declare const avatars: (f: Figure, key: string, th: boolean, cls?: string) => import("react").ReactElement<{
     className: string | undefined;
 }, string | import("react").JSXElementConstructor<any>>;
-export declare const figure: (f: Figure, cls: string) => import("react").ReactElement<{
-    className: string | undefined;
-}, string | import("react").JSXElementConstructor<any>>;
+export declare function figureTileView(f: Figure | null | undefined, extra?: string): ReactNode | null;
+export declare const figure: (f: Figure, cls: string) => string | number | bigint | true | Iterable<ReactNode> | Promise<string | number | bigint | boolean | Iterable<ReactNode> | import("react").ReactElement<unknown, string | import("react").JSXElementConstructor<any>> | import("react").ReactPortal | null | undefined> | import("react").ReactElement<unknown, string | import("react").JSXElementConstructor<any>>;
 export declare function CodeCopy({ text, th }: {
     text: string;
     th: boolean;
@@ -46,3 +45,4 @@ export declare function CodeCopy({ text, th }: {
     className: string | undefined;
 }, string | import("react").JSXElementConstructor<any>>;
 export declare function md(s: unknown, refs: boolean, th?: boolean): ReactNode[];
+export declare function emptyView(e: EmptyState, cx: Ctx, blockId?: string | null): ReactNode;

@@ -1,8 +1,9 @@
 import { imageUrl } from "./core/check.ts";
 import { css, type Pair, type Scale } from "./core/look.ts";
-import { figured } from "./core/text.ts";
+import { figured, figureTile, iconFallback, tileTone } from "./core/text.ts";
 import type { Scheme } from "./gen/schemes.ts";
 import type { Figure } from "./gen/types.ts";
+import { svgIcon } from "./render/icon.ts";
 
 export type ThemeJson = { label: string; scheme: { dark: string; light: string }; sprites: boolean; moments: boolean; words: Record<string, string> };
 export type Theme = { figure(f: Figure): Node | null; word(key: string, plain: string): Node; css(look: Scheme | Pair, style?: Scale): string };
@@ -17,6 +18,33 @@ const tag = (name: string, cls: string, text = "") => {
   e.textContent = text;
   return e;
 };
+
+/// Renders a tinted (or bare) Icon Tile element for a built-in line icon name, image URL, or glyph.
+export function iconTileNode(icon: string, tone: string | null | undefined, bare: boolean, extra = ""): HTMLElement {
+  const tc = tileTone(tone);
+  const cls = `itile${bare ? " bare" : ""}${tc ? ` ${tc}` : ""}${extra}`;
+  const box = tag("span", cls);
+  box.setAttribute("aria-hidden", "true");
+  const svg = svgIcon(icon, "it-svg");
+  if (svg) {
+    box.append(svg);
+  } else if (imageUrl(icon)) {
+    const img = document.createElement("img");
+    img.className = "it-img";
+    img.setAttribute("src", icon);
+    img.setAttribute("alt", "");
+    box.append(img);
+  } else {
+    box.append(tag("span", "it-gl", iconFallback(icon)));
+  }
+  return box;
+}
+
+/// Renders a Figure's icon as an Icon Tile element, or null when the figure has no icon.
+export function figureTileNode(f: Figure | null | undefined, extra = ""): HTMLElement | null {
+  const spec = figureTile(f);
+  return spec ? iconTileNode(spec.icon, spec.tone, spec.bare, extra) : null;
+}
 
 function avatarNode(av: string): Node {
   if (imageUrl(av)) {
@@ -35,6 +63,8 @@ function avatarNode(av: string): Node {
 function shown(f: Figure, art: Node | null): Node {
   const av = f.avatar?.trim();
   if (av) return avatarNode(av);
+  const tile = figureTileNode(f);
+  if (tile) return tile;
   const s = String(f.state);
   const { glyph, word, tone } = figured(s);
   const box = tag("span", `rsg ${s}`);

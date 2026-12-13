@@ -1,6 +1,6 @@
 use blocks::theme::Theme;
 use blocks::{Figure, Tone};
-use egui::{vec2, Align2, Color32, FontId, RichText, Sense, Ui};
+use egui::{vec2, Align2, Color32, FontId, Sense, Ui};
 
 use crate::bidi;
 use crate::look::FACE;
@@ -101,25 +101,15 @@ pub(crate) fn icon_glyph(icon: &str) -> Option<&str> {
 
 impl Art for Plain {
     fn figure(&self, f: &Figure, ui: &mut Ui) -> bool {
-        if let Some(icon) = f.icon.as_deref() {
-            if is_picture_src(icon) {
-                return false;
-            }
-            if let Some(glyph) = icon_glyph(icon) {
-                let ink = f
-                    .coat
-                    .as_deref()
-                    .map_or_else(|| ui.visuals().weak_text_color(), |c| coat_palette(Some(c), c).1);
-                bidi::label(ui, RichText::new(glyph).size(15.0).color(ink));
-                return true;
-            }
-        }
         if let Some(av) = f.avatar.as_deref().map(str::trim).filter(|s| !s.is_empty()) {
             if is_picture_src(av) {
                 return false;
             }
             draw_monogram(ui, av, f.coat.as_deref());
             return true;
+        }
+        if f.icon.as_deref().map(str::trim).is_some_and(|s| !s.is_empty()) {
+            return false;
         }
         if let Some((g, word)) = f.state.as_ref().and_then(glyph) {
             bidi::label(ui, g).on_hover_text(word);

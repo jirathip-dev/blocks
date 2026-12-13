@@ -86,9 +86,13 @@ impl Look {
         self.style.as_ref().map_or(1.0, |s| f32::from_f64(f64::from(s.space)))
     }
 
-    fn radius_px(&self) -> f32 {
+    pub(crate) fn radius_px(&self) -> f32 {
         let scale = self.style.as_ref().map_or(1.0, |s| f32::from_f64(f64::from(s.radius)));
         RADIUS * scale
+    }
+
+    pub(crate) fn is_dark(&self, ui: &Ui) -> bool {
+        self.mode.map_or(ui.visuals().dark_mode, |m| m == Mode::Dark)
     }
 
     fn nested_corners(&self) -> bool {

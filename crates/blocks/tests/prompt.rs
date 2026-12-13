@@ -20,14 +20,14 @@ fn near(text: &str, measured: usize) {
 
 #[test]
 fn the_prompt_stays_near_the_measured_sizes() {
-    near(&prompt(&catalog("say")), 2118);
-    near(&prompt(&catalog("ask")), 4344);
+    near(&prompt(&catalog("say")), 2877);
+    near(&prompt(&catalog("ask")), 4870);
     let kinds: Vec<String> = Block::KINDS
         .iter()
         .map(|k| format!("{k:?}: {{\"actions\": [\"a\", \"b\"]}}"))
         .collect();
     let all = Catalog::read(&format!("{{\"name\": \"all\", \"kinds\": {{{}}}}}", kinds.join(", "))).unwrap();
-    near(&prompt(&all), 21672);
+    near(&prompt(&all), 23658);
 }
 
 #[test]

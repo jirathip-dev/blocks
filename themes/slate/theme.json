@@ -1,0 +1,82 @@
+{
+  "format": 1,
+  "label": "Slate",
+  "colours": {
+    "light": {
+      "--bg": "#f8fafc",
+      "--card": "#ffffff",
+      "--edge": "#cbd5e1",
+      "--line": "#e2e8f0",
+      "--scrim": "#0f172a4d",
+      "--fg": "#0f172a",
+      "--mute": "#475569",
+      "--l": "#075985",
+      "--link": "#075985",
+      "--g": "#15803d",
+      "--a": "#a16207",
+      "--r": "#b91c1c",
+      "--p": "#6d28d9",
+      "--c": "#0e7490",
+      "--fk-l": "#0c4a6e",
+      "--fk-p": "#5b21b6",
+      "--fk-c": "#155e75",
+      "--fk-g": "#166534",
+      "--fk-a": "#854d0e"
+    },
+    "dark": {
+      "--bg": "#0b1120",
+      "--card": "#131c31",
+      "--edge": "#273552",
+      "--line": "#1c2740",
+      "--scrim": "#000000b3",
+      "--fg": "#e2e8f0",
+      "--mute": "#94a3b8",
+      "--l": "#38bdf8",
+      "--link": "#38bdf8",
+      "--g": "#4ade80",
+      "--a": "#fbbf24",
+      "--r": "#f87171",
+      "--p": "#c084fc",
+      "--c": "#22d3ee",
+      "--fk-l": "#7dd3fc",
+      "--fk-p": "#d8b4fe",
+      "--fk-c": "#67e8f9",
+      "--fk-g": "#86efac",
+      "--fk-a": "#fcd34d"
+    }
+  },
+  "fonts": {
+    "type": "inter"
+  },
+  "radius": 0.5,
+  "space": 0.75,
+  "style": {
+    "motion": 0.75,
+    "easing": "standard",
+    "figures": "tabular",
+    "surface": "solid",
+    "fills": "tint",
+    "marks": "symbols",
+    "sections": "quiet",
+    "buttons": "filled",
+    "page": "plain",
+    "current": "fill",
+    "frames": "line",
+    "corners": "nested",
+    "sizes": "readable",
+    "labels": {
+      "button": {
+        "case": "as-is"
+      },
+      "screen": {
+        "case": "as-is"
+      },
+      "title": {
+        "case": "as-is"
+      },
+      "chip": {
+        "case": "as-is"
+      }
+    }
+  }
+}

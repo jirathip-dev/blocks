@@ -358,13 +358,14 @@ wire! {
 }
 
 wire! {
-    /// A labelled action: a screen's button, a swipe, a menu item; its `icon` names a symbol (`plus`, `gear`, `share`, `info`, `filter`, `more`) or is a glyph drawn as it is, and a renderer that draws neither shows the label; its `haptic` plays when it is tapped where the renderer can play one; `form` names a form on the screen whose values its action sends too, over its own `values`.
+    /// A labelled action: a screen's button, a swipe, a menu item; its `icon` names a symbol (`plus`, `gear`, `share`, `info`, `filter`, `more`) or is a glyph drawn as it is, and a renderer that draws neither shows the label; its `style` sets primary, plain, or destructive emphasis where supported; its `haptic` plays when it is tapped where the renderer can play one; `form` names a form on the screen whose values its action sends too, over its own `values`.
     pub struct Act {
         label: String,
         icon: Option<String>,
         action: Option<String>,
         values: Option<Fields>,
         tone: Option<Tone>,
+        style: Option<ButtonStyle>,
         tap: Option<Tap>,
         confirm: Option<Confirm>,
         menu: Option<Vec<Act>>,
@@ -497,12 +498,15 @@ wire! {
     }
 }
 
+use super::craft::FigureTile;
+
 wire! {
-    /// A row's figure: its state, tool, icon or avatar; `avatars` draws a stack of up to `limit` (default 3) overlapped faces, the last a `+N` circle past it, with `count` the whole group's size.
+    /// A row's or stat's figure: its state, tool, icon or avatar; non-avatar `icon` renders in a tinted rounded-square tile by default (`tile: false` opts out, or a `Tone` overrides the tint); `avatars` draws a stack of up to `limit` (default 3) overlapped faces, the last a `+N` circle past it, with `count` the whole group's size.
     pub struct Figure {
         state: Option<Tone>,
         tool: Option<String>,
         icon: Option<String>,
+        tile: Option<FigureTile>,
         avatar: Option<String>,
         avatars: Option<Vec<Person>>,
         limit: Option<u8>,
@@ -803,6 +807,7 @@ wire! {
         value: Shown,
         unit: Option<String>,
         tone: Option<Tone>,
+        figure: Option<Figure>,
         spark: Option<Vec<Number>>,
     }
 }

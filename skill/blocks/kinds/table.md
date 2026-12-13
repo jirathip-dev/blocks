@@ -12,7 +12,7 @@ The Rust type `Table`; in TS, `table(fields: Table)` from `web/src/gen/builders.
 | `calc` | `Record<string, Expr>` | optional |
 | `columns` | `Column[]` | required |
 | `edit` | `Gesture` | optional |
-| `empty` | `string` | optional |
+| `empty` | `EmptyState` | optional |
 | `export` | `ExportFormat[]` | optional |
 | `filter` | `boolean` | optional |
 | `hide` | `TablePart[]` | optional |

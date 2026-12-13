@@ -1,6 +1,7 @@
 import type { Cell, Column, Table, TableRow, TableSort } from "../../gen/types.ts";
 import type { Ctx } from "../ctx.ts";
 import { btn, el, h } from "../dom.ts";
+import { emptyNode } from "../chrome.ts";
 import { at, cellBadge, cellValue, keepBadge, total, unit } from "../../core/table.ts";
 import { word } from "../../core/text.ts";
 import { along, atEnd as end, cellRole as role, drawn, type Facets, faceted, fillScope, grid as rules, itemsOf, laid, type Layout, named, roles, sorted, tone, worked } from "../../core/kind/table.ts";
@@ -29,10 +30,8 @@ const narrowed = (st: St) => !!st.q || [...st.facets.values()].some((s) => s.siz
 const unfilter = (v: View) => ((v.st.q = v.q.value = ""), v.st.facets.clear());
 
 function box(v: View, r: TableRow, x: Column, on: boolean, live: boolean) {
-  const i = Object.assign(el("input", "tbck"), { type: "checkbox", checked: on, disabled: !live, tabIndex: -1 });
-  i.setAttribute("aria-label", `${x.label}, ${named(v.b, r)}`);
-  i.onclick = (e) => e.preventDefault();
-  return i;
+  const i = Object.assign(el("input", "tbck"), { type: "checkbox", checked: on, disabled: !live, tabIndex: -1, onclick: (e: MouseEvent) => e.preventDefault() });
+  return (i.setAttribute("aria-label", `${x.label}, ${named(v.b, r)}`), i);
 }
 
 function flip(v: View, p: Pos) {
@@ -99,6 +98,7 @@ function count(v: View, d: Shown, n: number): string {
 
 function bar(v: View, d: Shown): HTMLElement[] {
   const { b, st } = v, n = b.rows.filter((r) => !r.group).length;
+  if (!n && !b.title && !d.sel) return [];
   const out = el("div", "tbh");
   if (d.pick) out.append(every(v, d, "tbk"));
   if (d.sel) {
@@ -251,8 +251,9 @@ function body(v: View, d: Shown): HTMLElement {
   const seen = drawn(d.rows);
   d.rows.forEach((r, i) => seen.includes(r) && out.append(r.group ? group(v, d, i) : item(v, d, r)));
   if (!d.items.length) {
-    const p = h("p", "empty", b.rows.length ? (st.q ? `${w(v, "nomatch", { q: st.q })} ` : "No rows match the filters. ") : (b.empty ?? "No rows yet."));
-    if (b.rows.length) p.append(go(v, btn(w(v, "clear")), () => (unfilter(v), v.box.dispatchEvent(new Event("unseek")))));
+    const p = b.rows.length
+      ? h("p", "empty", st.q ? `${w(v, "nomatch", { q: st.q })} ` : "No rows match the filters. ", go(v, btn(w(v, "clear")), () => (unfilter(v), v.box.dispatchEvent(new Event("unseek")))))
+      : emptyNode(b.empty ?? "No rows yet.", v.c, b.id);
     const td = h("td", "", p);
     td.colSpan = d.cols.length + (d.pick ? 1 : 0) + (d.handles ? 1 : 0);
     out.append(h("tr", "", td));
@@ -345,9 +346,7 @@ function cursor(v: View, p: Pos, focus = true) {
   v.st.cur = p;
   v.box.querySelectorAll<HTMLElement>("tbody td[data-c]").forEach((td) => (td.tabIndex = -1));
   const td = cellAt(v, p);
-  if (!td) return;
-  td.tabIndex = 0;
-  if (focus) td.focus();
+  if (td) ((td.tabIndex = 0), focus && td.focus());
 }
 
 type Open = { typed?: string | null; into?: HTMLElement; field?: boolean };
@@ -486,6 +485,5 @@ export function table(b: Table, c: Ctx): HTMLElement {
   };
   q.oninput = () => ((st.q = q.value), v.draw());
   box.addEventListener("seek", () => ((st.q = q.value = box.dataset["seek"] ?? ""), v.draw()));
-  v.draw();
-  return box;
+  return (v.draw(), box);
 }

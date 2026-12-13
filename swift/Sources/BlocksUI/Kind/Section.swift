@@ -12,6 +12,8 @@ internal struct SectionBlock: View {
         Group {
             if let edge, block.column != nil {
                 ColumnBlock(block: block, edge: edge)
+            } else if block.frame == .inset {
+                plain.insetFrame(look)
             } else {
                 plain
             }

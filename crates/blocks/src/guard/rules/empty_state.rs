@@ -20,7 +20,13 @@ pub(super) fn check(cx: &Cx, out: &mut Vec<Seen>) {
         let said_itself = b.kind == "message"
             && (b.o.get("role").and_then(serde_json::Value::as_str) == Some("system")
                 || b.o.get("activity").is_some_and(serde_json::Value::is_object));
-        let says_empty = b.kind == "list" && text(b.o, "empty").is_some_and(|t| !t.trim().is_empty());
+        let says_empty = b.kind == "list"
+            && (text(b.o, "empty").is_some_and(|t| !t.trim().is_empty())
+                || b.o
+                    .get("empty")
+                    .and_then(serde_json::Value::as_object)
+                    .and_then(|e| text(e, "title"))
+                    .is_some_and(|t| !t.trim().is_empty()));
         let empty = !says_empty
             && matches!(b.kind, "list" | "section" | "message")
             && b.kids.is_empty()

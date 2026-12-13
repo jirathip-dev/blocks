@@ -1,11 +1,11 @@
 import type { Section } from "../../gen/types.ts";
+import { secClass } from "../../core/kind/section.ts";
 import { colStyle, grip } from "../../columns.ts";
 import { acts } from "../act.ts";
 import { kids } from "../block.ts";
 import type { Ctx } from "../ctx.ts";
 import { el, h } from "../dom.ts";
 import { board } from "../board.ts";
-import { secClass } from "../../board.ts";
 import { pressed } from "../chrome.ts";
 
 const GROUP: Record<string, string> = { waiting: "needs", blocked: "needs", asleep: "idle", in: "working" };

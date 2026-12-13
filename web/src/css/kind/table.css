@@ -1,6 +1,7 @@
 :root{--tb-wash:10%}
 .tbl{position:relative;container-type:inline-size;margin:var(--seam) 0}
 .tbh{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s3);padding:var(--s2) var(--s3);border-bottom:1px solid var(--line)}
+.tbh:empty{display:none}
 .tbn{margin-right:auto;color:var(--mute);font-size:var(--fs-meta)}
 .tbq{box-sizing:border-box;width:240px;height:calc(var(--ctl) + var(--s1));font-size:var(--fs);background:var(--bg)}
 .tbs{display:none;height:var(--hit);font-size:var(--fs);background:var(--bg)}
@@ -56,7 +57,7 @@
 .tbl tfoot :is(th,td){border-top:1px solid var(--edge);border-bottom:0;font-weight:600}
 .tbl .agg{color:var(--mute);font-size:var(--fs-meta);font-weight:400}
 .tbl td:has(>.empty){padding:0;border:0;white-space:normal}
-.tbl td>.empty{margin:0}
+.tbl td>.empty{margin:0;border:0;border-radius:0;background:transparent}
 .tbl.ed tbody td,.tbl.ed tfoot :is(th,td){height:var(--hit);box-sizing:border-box;padding-block:0}
 .tbl .tbg{width:var(--hit);padding:0;text-align:center}
 .tbl .tbg+:is(th,td){position:sticky;left:var(--hit);z-index:1}

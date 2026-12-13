@@ -369,6 +369,7 @@ fn figures() -> Vec<Block> {
         unit: unit.map(Into::into),
         tone,
         spark: None,
+        figure: None,
     };
     let rows = vec![
         marked("b-build", "Build", "green, 2 minutes ago", "2m", Tone::Done),

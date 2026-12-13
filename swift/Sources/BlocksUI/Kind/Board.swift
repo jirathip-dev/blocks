@@ -35,7 +35,7 @@ internal struct BoardBlock: View {
     private func column(_ l: Blocks.Section) -> some View {
         let n = l.cards.count
         let lists = l.blocks.compactMap { if case .list(let x) = $0 { x } else { nil } }
-        let empty = lists.lazy.compactMap(\.empty).first ?? "No cards"
+        let empty = lists.lazy.compactMap(\.empty).first?.title ?? "No cards"
         return VStack(alignment: .leading, spacing: Token.s2) {
             HStack(spacing: Scale.gap) {
                 LookText(.header, l.header ?? l.id ?? "", Scale.meta, .semibold)

@@ -1,4 +1,5 @@
-import type { Act, ScreenCall, ScreenFooter, ScreenPill, SearchField } from "../gen/types.ts";
+import type { Act, EmptyState, ScreenCall, ScreenFooter, ScreenPill, SearchField } from "../gen/types.ts";
+import { iconTileNode } from "../theme.ts";
 import { fire, offable, sends, urlOf } from "./act.ts";
 import type { Ctx } from "./ctx.ts";
 import { btn, el, h } from "./dom.ts";
@@ -90,4 +91,25 @@ export function call(k: ScreenCall, c: Ctx): HTMLElement {
     name(n);
   }, 1000);
   return h("div", "scr-call-at", box);
+}
+
+/// Renders a plain or structured empty state for a list or table.
+export function emptyNode(e: EmptyState, c: Ctx, blockId?: string | null): HTMLElement {
+  if (typeof e === "string") return h("p", "empty", e);
+  const box = h("div", "empty empty-rich");
+  const ic = e.icon?.trim();
+  if (ic) box.append(iconTileNode(ic, e.tone ?? null, false, " em-it"));
+  if (e.title) box.append(h("p", "empty-t", e.title));
+  if (e.detail) box.append(h("p", "empty-d", e.detail));
+  if (e.action) {
+    const a = e.action;
+    let style = "primary";
+    if (a.style === "plain") style = "";
+    else if (a.style === "destructive") style = "destructive";
+    const url = urlOf(a.tap);
+    const b = btn(a.label, style, url, sends(a.tap, a.action));
+    if (!url) b.onclick = () => fire(a, b, c, blockId);
+    box.append(h("div", "empty-a", offable(b, a)));
+  }
+  return box;
 }

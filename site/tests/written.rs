@@ -164,3 +164,33 @@ fn every_page_names_the_tab_icon_the_site_ships() {
         assert!(html.contains("<link rel=\"icon\" href=\"media/icon.svg\">"), "{f}");
     }
 }
+
+#[test]
+fn curated_presets_appear_in_the_look_switcher_and_styles_page() {
+    let out = build("presets");
+    let index = fs::read_to_string(out.join("index.html")).unwrap();
+    let styles = fs::read_to_string(out.join("styles.html")).unwrap();
+    let css = fs::read_to_string(out.join("site.css")).unwrap();
+    for (id, label) in [
+        ("slate", "Slate"),
+        ("editorial", "Editorial"),
+        ("air", "Air"),
+        ("compact", "Compact"),
+    ] {
+        assert!(
+            index.contains(&format!("data-sheet=\"look:{id}\"")),
+            "index missing look:{id}"
+        );
+        assert!(index.contains(label), "index missing {label}");
+        assert!(
+            styles.contains(&format!("data-id=\"code-{id}\"")),
+            "styles missing code-{id}"
+        );
+        assert!(styles.contains(label), "styles missing {label}");
+        assert!(css.contains(&format!("html[data-look={id}]")), "site.css missing {id}");
+    }
+    assert!(
+        index.contains("data-sheet=\"look:terminal\""),
+        "terminal preset must remain available"
+    );
+}

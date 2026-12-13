@@ -8,6 +8,7 @@ The Rust type `Stat`; in TS, `stat(fields: Stat)` from `web/src/gen/builders.ts`
 
 | field | type | |
 |---|---|---|
+| `figure` | `Figure` | optional |
 | `id` | `string` | optional |
 | `items` | `Tile[]` | optional |
 | `label` | `string` | optional |

@@ -8,7 +8,7 @@ pub(super) const RULE: Rule = Rule {
     id: "lint/nesting",
     severity: Severity::Error,
     since: 8,
-    what: "a card or section inside a card or section, but a lane of a `columns` or `move` section and a card row of such a lane's list, or a wrapper with no effect: a card or section below the root with one child and no field but its `type`, `id` and `blocks`",
+    what: "a card or section inside a card or section, except a lane of a `columns` or `move` section, a card row of such a lane's list, or a direct card inside a `frame: \"inset\"` section, or a wrapper with no effect: a card or section below the root with one child and no field but its `type`, `id` and `blocks`",
     fix: "Keep the screen to screen, section, row: lift the inner card or section to the screen's level, and put the wrapper's one child in its place.",
 };
 
@@ -36,6 +36,12 @@ fn lane(cx: &Cx, b: &Node) -> bool {
 fn laid_out(cx: &Cx, b: &Node) -> bool {
     if b.kind != "card" {
         return lane(cx, b);
+    }
+    if cx
+        .parent(b)
+        .is_some_and(|p| p.kind == "section" && p.o.get("frame").and_then(Value::as_str) == Some("inset"))
+    {
+        return true;
     }
     let list = cx.parent(b).filter(|l| l.kind == "list");
     list.and_then(|l| cx.parent(l)).is_some_and(|s| lane(cx, s))

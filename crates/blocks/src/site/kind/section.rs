@@ -8,7 +8,18 @@ pub(super) fn draw(w: &mut W<'_>, b: &Value) {
     let style = b.get("column").map(column_style);
     attrs.extend(style.as_deref().map(|s| ("style", s)));
     let cols = b.get("columns") == Some(&Value::Bool(true));
-    w.open_block("section", if cols { "sec cl" } else { "sec" }, b, &attrs);
+    let inset = get(b, "frame") == Some("inset");
+    w.open_block(
+        "section",
+        match (cols, inset) {
+            (true, true) => "sec cl inset",
+            (true, false) => "sec cl",
+            (false, true) => "sec inset",
+            (false, false) => "sec",
+        },
+        b,
+        &attrs,
+    );
     let fold = b.get("fold").and_then(|f| f.get("open")).and_then(Value::as_bool);
     let bar = list(b, "bar");
     if !bar.is_empty() {
@@ -18,29 +29,7 @@ pub(super) fn draw(w: &mut W<'_>, b: &Value) {
         }
         w.close("div");
     }
-    if let Some(head) = get(b, "header").filter(|h| !h.is_empty()) {
-        let k = match head.split(' ').next().unwrap_or_default() {
-            "waiting" | "blocked" => "needs",
-            "in" => "working",
-            other => other,
-        };
-        let sh = match k {
-            "needs" => "r",
-            "working" => "g",
-            _ => "",
-        };
-        match fold {
-            Some(open) => {
-                w.open("h3", &format!("sh {sh}"), &[]);
-                let v = Map::from_iter([("open".into(), Value::Bool(!open))]);
-                let at = [("aria-expanded", if open { "true" } else { "false" })];
-                w.label = "as-header-label";
-                w.submit(head, "sf", b.get("id"), "fold", &v, &at);
-                w.close("h3");
-            }
-            None => w.el("h3", &format!("sh as-header-label {sh}"), head),
-        }
-    }
+    draw_header(w, b, fold);
     if fold == Some(false) {
         return w.close("section");
     }
@@ -51,6 +40,38 @@ pub(super) fn draw(w: &mut W<'_>, b: &Value) {
     } else {
         kids(w, list(b, "blocks"));
     }
+    draw_foot(w, b);
+    w.close("section");
+}
+
+fn draw_header(w: &mut W<'_>, b: &Value, fold: Option<bool>) {
+    let Some(head) = get(b, "header").filter(|h| !h.is_empty()) else {
+        return;
+    };
+    let k = match head.split(' ').next().unwrap_or_default() {
+        "waiting" | "blocked" => "needs",
+        "in" => "working",
+        other => other,
+    };
+    let sh = match k {
+        "needs" => "r",
+        "working" => "g",
+        _ => "",
+    };
+    match fold {
+        Some(open) => {
+            w.open("h3", &format!("sh {sh}"), &[]);
+            let v = Map::from_iter([("open".into(), Value::Bool(!open))]);
+            let at = [("aria-expanded", if open { "true" } else { "false" })];
+            w.label = "as-header-label";
+            w.submit(head, "sf", b.get("id"), "fold", &v, &at);
+            w.close("h3");
+        }
+        None => w.el("h3", &format!("sh as-header-label {sh}"), head),
+    }
+}
+
+fn draw_foot(w: &mut W<'_>, b: &Value) {
     if let Some(f) = get(b, "footer").filter(|f| !f.is_empty()) {
         w.el("p", "m foot", f);
     }
@@ -63,7 +84,6 @@ pub(super) fn draw(w: &mut W<'_>, b: &Value) {
         }
         w.close("div");
     }
-    w.close("section");
 }
 
 fn column_style(c: &Value) -> String {

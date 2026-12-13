@@ -42,6 +42,58 @@ pub(super) fn drawn(f: Option<&Value>) -> usize {
     faces.len() + usize::from(more.is_some())
 }
 
+fn tile_tone(tone: Option<&str>) -> &'static str {
+    match tone {
+        Some("ok" | "working") => " it-ok",
+        Some("warn" | "needs") => " it-warn",
+        Some("bad" | "fail") => " it-bad",
+        Some("info") => " it-info",
+        Some("accent" | "done") => " it-accent",
+        _ => "",
+    }
+}
+
+pub(super) fn icon_tile(w: &mut W<'_>, icon: &str, tone: Option<&str>, bare: bool, extra: &str) {
+    let cls = format!(
+        "itile{}{}{extra}",
+        if bare { " bare" } else { "" },
+        tile_tone(tone),
+    );
+    w.open("span", &cls, &[("aria-hidden", "true")]);
+    if let Some(i) = crate::theme::icon(icon) {
+        w.raw(&i.svg("it-svg"));
+    } else if crate::kind::image_url(icon) {
+        w.open("img", "it-img", &[("src", icon), ("alt", "")]);
+    } else {
+        let is_word =
+            icon.len() > 1 && icon.bytes().all(|b| b.is_ascii_alphanumeric() || b == b'-' || b == b'_');
+        w.el("span", "it-gl", if is_word { "•" } else { icon });
+    }
+    w.close("span");
+}
+
+pub(super) fn figure_has_tile(f: &Value) -> bool {
+    list(f, "avatars").is_empty()
+        && get(f, "avatar").is_none_or(|s| s.trim().is_empty())
+        && get(f, "icon").is_some_and(|s| !s.trim().is_empty())
+}
+
+pub(super) fn figure_tile(w: &mut W<'_>, f: &Value, extra: &str) -> bool {
+    if !figure_has_tile(f) {
+        return false;
+    }
+    let Some(icon) = get(f, "icon").map(str::trim).filter(|s| !s.is_empty()) else {
+        return false;
+    };
+    let (bare, tone) = match f.get("tile") {
+        Some(Value::Bool(false)) => (true, get(f, "state")),
+        Some(Value::String(t)) => (false, Some(t.as_str())),
+        _ => (false, get(f, "state")),
+    };
+    icon_tile(w, icon, tone, bare, extra);
+    true
+}
+
 fn figure(w: &mut W<'_>, f: &Value) {
     if !list(f, "avatars").is_empty() {
         avatars(w, f, " b-row__figure");
@@ -56,6 +108,9 @@ fn figure(w: &mut W<'_>, f: &Value) {
             w.text(&initials);
             w.close("span");
         }
+        return;
+    }
+    if figure_tile(w, f, " b-row__figure") {
         return;
     }
     let s = get(f, "state").unwrap_or("undefined");

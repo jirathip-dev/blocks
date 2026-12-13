@@ -27,11 +27,6 @@ export function laid(b: Section, c: Pick<Driven, "held">): Lane[] {
 }
 
 /// The words a lane's count says.
-export function secClass(b: Section): string {
-  if (b.move) return "sec board";
-  return b.columns ? "sec cl" : "sec";
-}
-
 export const counted = (n: number) => `${n} ${n === 1 ? "card" : "cards"}`;
 
 /// Puts a move handle on each card drawn in `row`'s `.lane`s: a drag over another lane, its arrow keys and its named actions send the board's move; returns what takes them off.

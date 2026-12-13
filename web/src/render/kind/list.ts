@@ -4,6 +4,7 @@ import { gestured, held } from "../../gesture.ts";
 import { kids } from "../block.ts";
 import type { Ctx } from "../ctx.ts";
 import { el, h } from "../dom.ts";
+import { emptyNode } from "../chrome.ts";
 import { paged } from "../more.ts";
 import { peeks } from "../peek.ts";
 import { drawn, unread } from "../../core/stack.ts";
@@ -34,7 +35,7 @@ export function list(b: List, c: Ctx): HTMLElement {
   const at = (id: string) => rows.find((e) => e.dataset["id"] === id);
   faces(b, l, at, c);
   const out = b.rows.map((r) => r.id && held(c, { block: b, rules, grab: r.id, item: r.id })).find(ids);
-  if (!b.rows.length && b.empty) l.append(h("p", "empty", b.empty));
+  if (!b.rows.length && b.empty) l.append(emptyNode(b.empty, c, b.id));
   l.append(...(out ? out.flatMap((id) => at(id) ?? []) : rows));
   rows.forEach(tile);
   new MutationObserver((done) => done.forEach((m) => m.addedNodes.forEach(tile))).observe(l, { childList: true });

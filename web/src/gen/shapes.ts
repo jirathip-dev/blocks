@@ -145,6 +145,16 @@ export const defs: Record<string, Shape> = {
           "null"
         ]
       },
+      "style": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/ButtonStyle"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "tap": {
         "anyOf": [
           {
@@ -2921,6 +2931,16 @@ export const defs: Record<string, Shape> = {
     ],
     "type": "object"
   },
+  "EmptyState": {
+    "anyOf": [
+      {
+        "type": "string"
+      },
+      {
+        "$ref": "#/$defs/RichEmpty"
+      }
+    ]
+  },
   "Era": {
     "anyOf": [
       {
@@ -3591,6 +3611,16 @@ export const defs: Record<string, Shape> = {
           }
         ]
       },
+      "tile": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/FigureTile"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "tool": {
         "type": [
           "string",
@@ -3599,6 +3629,16 @@ export const defs: Record<string, Shape> = {
       }
     },
     "type": "object"
+  },
+  "FigureTile": {
+    "anyOf": [
+      {
+        "type": "boolean"
+      },
+      {
+        "$ref": "#/$defs/Tone"
+      }
+    ]
   },
   "FileLink": {
     "properties": {
@@ -5441,9 +5481,13 @@ export const defs: Record<string, Shape> = {
         ]
       },
       "empty": {
-        "type": [
-          "string",
-          "null"
+        "anyOf": [
+          {
+            "$ref": "#/$defs/EmptyState"
+          },
+          {
+            "type": "null"
+          }
         ]
       },
       "id": {
@@ -7879,6 +7923,49 @@ export const defs: Record<string, Shape> = {
     ],
     "type": "object"
   },
+  "RichEmpty": {
+    "properties": {
+      "action": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Act"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "detail": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "icon": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "title": {
+        "type": "string"
+      },
+      "tone": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Tone"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "required": [
+      "title"
+    ],
+    "type": "object"
+  },
   "Role": {
     "anyOf": [
       {
@@ -9599,6 +9686,16 @@ export const defs: Record<string, Shape> = {
           "null"
         ]
       },
+      "frame": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/SectionFrame"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "header": {
         "type": [
           "string",
@@ -9729,6 +9826,19 @@ export const defs: Record<string, Shape> = {
       "quick"
     ],
     "type": "object"
+  },
+  "SectionFrame": {
+    "anyOf": [
+      {
+        "enum": [
+          "inset"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
+      }
+    ]
   },
   "SectionSide": {
     "anyOf": [
@@ -10269,6 +10379,16 @@ export const defs: Record<string, Shape> = {
   "Stat": {
     "additionalProperties": true,
     "properties": {
+      "figure": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Figure"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "id": {
         "type": [
           "string",
@@ -10529,9 +10649,13 @@ export const defs: Record<string, Shape> = {
         ]
       },
       "empty": {
-        "type": [
-          "string",
-          "null"
+        "anyOf": [
+          {
+            "$ref": "#/$defs/EmptyState"
+          },
+          {
+            "type": "null"
+          }
         ]
       },
       "export": {
@@ -11490,6 +11614,16 @@ export const defs: Record<string, Shape> = {
   },
   "Tile": {
     "properties": {
+      "figure": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Figure"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "id": {
         "type": [
           "string",

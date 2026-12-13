@@ -4,6 +4,7 @@ mod catalog;
 mod changed;
 mod check;
 mod chip;
+mod craft;
 mod diff;
 #[path = "diff_kind/main.rs"]
 mod diff_kind;
