@@ -52,6 +52,7 @@ Hand that JSON to `mount` in a page or to `BlocksView` in SwiftUI; on the next c
 Rust, node 24 and WebKit; `./.gatekeeper/run list` names the gates and `--gate <id>` reruns one. They cover format,
 lint, the dependency list, the architecture layers, the tests, generated files, the guard, the web and React
 contracts, the package contents, and the Swift package on macOS. What runs where: [docs/ci.md](docs/ci.md).
+A seeded property test names a failing case by its seed; `BLOCKS_PROP_SEED=<seed>` reruns only that case.
 
 ## Non-goals
 

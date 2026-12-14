@@ -1,0 +1,20 @@
+about = "nightly seeded property tests: 300 fixed seeds from 1000 through diff, apply, check() and the guard's accessibility rules in Rust, then apply, check() and the HTML and React renders in TS (and SwiftUI on macOS)"
+fix = "replay only the failing case: BLOCKS_PROP_SEED=<seed> with the same commands, then fix what it names and add the seed's lesson to the fixed seeds"
+budget_secs = 1800
+when = "nightly"
+leg = "web"
+setup = ["rust", "node"]
+paths = ["crates/blocks/**", "web/**", "swift/**", "fixtures/blocks/**", "fixtures/prop/**", "scripts/web-install.sh", ".gatekeeper/gates/prop-nightly.toml"]
+run = """
+set -e
+sh scripts/web-install.sh
+if [ "${GATEKEEPER_HOST:-}" = ci ]; then npx --prefix web playwright install --with-deps webkit; fi
+export BLOCKS_PROP_FROM=1000
+export BLOCKS_PROP_N=300
+export BLOCKS_PROP_CORPUS="$PWD/target/prop-corpus.json"
+{tool:cargo-nextest} nextest run --locked -p blocks --test sim --run-ignored only -E 'test(=prop::corpus)'
+node --no-warnings --test web/test/prop/prop.test.ts
+if [ "$(uname)" = Darwin ]; then
+  BLOCKS_STRICT=1 swift test --filter PropTests
+fi
+"""

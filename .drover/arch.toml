@@ -25,6 +25,7 @@ generated = [
     "fixtures/fields/*.json", "fixtures/fields/trees/*.json", "crates/blocks/src/catalog/cards.rs",
     "crates/blocks/src/theme/axis/mod.rs",
     "fixtures/look/worn.json",
+    "fixtures/prop/*.json",
     "fixtures/theme-repo/gen/*",
 ]
 generate = "sh scripts/arch-gen.sh"

@@ -1,12 +1,13 @@
-about = "fast PR React adapter contract: fast-check & full-fixture SSR property tests plus one-screen HTML/React WebKit smoke check"
-fix = "fix the React adapter or fixture the failing test names; rerun just gen when a generated tree is behind"
+about = "fast PR React adapter contract: fast-check & full-fixture SSR property tests, one-screen HTML/React WebKit smoke check, and the seeded property cases of fixtures/prop/cases.json applied, checked and drawn in HTML and React keeping role, name, contrast and no console error"
+fix = "fix the React adapter or fixture the failing test names; replay one seeded property case with BLOCKS_PROP_SEED=<seed> node --no-warnings --test web/test/prop/prop.test.ts; rerun just gen when a generated tree or fixtures/prop is behind"
 budget_secs = 120
 leg = "web"
 setup = ["node"]
-paths = ["web/react/**", "web/src/**", "web/shot/**", "web/package*.json", "fixtures/blocks/screen.json", "fixtures/ids/screen.json", "fixtures/trees/screen.json", "fixtures/trees/react/screen.json", "scripts/web-install.sh", "scripts/web-test.mjs", ".gatekeeper/gates/react.toml"]
+paths = ["web/react/**", "web/src/**", "web/shot/**", "web/test/prop/**", "web/package*.json", "fixtures/prop/**", "fixtures/blocks/**", "fixtures/ids/screen.json", "fixtures/trees/screen.json", "fixtures/trees/react/screen.json", "scripts/web-install.sh", "scripts/web-test.mjs", ".gatekeeper/gates/react.toml"]
 run = """
 set -e
 sh scripts/web-install.sh
 if [ "${GATEKEEPER_HOST:-}" = ci ]; then npx --prefix web playwright install --with-deps webkit; fi
 node --no-warnings scripts/web-test.mjs react-smoke
+node --no-warnings --test web/test/prop/prop.test.ts
 """
