@@ -6,11 +6,15 @@ export type Accept = "image" | "pdf" | "sheet";
 
 export type Accessory = "chevron" | "none";
 
-export type Act = { action?: string | null; confirm?: Confirm | null; enabled?: Expr | null; form?: string | null; haptic?: Haptic | null; icon?: string | null; label: string; menu?: Act[] | null; style?: ButtonStyle | null; tap?: Tap | null; tone?: Tone | null; values?: Record<string, unknown> | null };
+export type Act = { action?: string | null; confirm?: Confirm | null; enabled?: Expr | null; form?: string | null; haptic?: Haptic | null; icon?: string | null; kbd?: string[] | null; label: string; menu?: Act[] | null; pressed?: boolean | null; style?: ButtonStyle | null; tap?: Tap | null; tone?: Tone | null; values?: Record<string, unknown> | null };
 
 export type Action = { action: string; block?: string | null; screen: string; values?: Record<string, unknown> | null };
 
 export type Activity = { phrase: string; shimmer?: boolean | null; since: string };
+
+export type Affix = string | AffixPart;
+
+export type AffixPart = { icon?: string | null; kbd?: string[] | null; text?: string | null };
 
 export type Align = "start" | "end";
 
@@ -42,7 +46,7 @@ export type Boxplot = { axis: string; boxes: PlotBox[]; empty?: string | null; i
 
 export type BulkAction = { action: string; bad?: boolean | null; label: string };
 
-export type Button = { action?: string | null; confirm?: Confirm | null; enabled?: Expr | null; form?: string | null; hint?: string | null; id?: string | null; label: string; show?: Expr | null; style?: ButtonStyle | null; tap?: Tap | null; values?: Record<string, unknown> | null };
+export type Button = { action?: string | null; confirm?: Confirm | null; enabled?: Expr | null; form?: string | null; group?: string | null; hint?: string | null; icon?: string | null; id?: string | null; kbd?: string[] | null; label: string; menu?: Act[] | null; pressed?: boolean | null; show?: Expr | null; style?: ButtonStyle | null; tap?: Tap | null; values?: Record<string, unknown> | null };
 
 export type ButtonStyle = "primary" | "plain" | "destructive";
 
@@ -50,7 +54,7 @@ export type ButtonsAt = "footer" | "header";
 
 export type Bye = { why: Why };
 
-export type Card = { avatars?: string[] | null; badge?: Label | null; badges?: Chip[] | null; blocks?: Block[] | null; buttons?: Block[] | null; buttons_at?: ButtonsAt | null; color?: string | null; divider?: boolean | null; dot?: Tone | null; fold?: Fold | null; id?: string | null; kind?: CardKind | null; menu?: Act[] | null; meta?: Shown | null; push?: boolean | null; show?: Expr | null; subtitle?: Toned | null; tap?: Tap | null; title?: string | null; tone?: Tone | null };
+export type Card = { avatars?: string[] | null; badge?: Label | null; badges?: Chip[] | null; blocks?: Block[] | null; buttons?: Block[] | null; buttons_at?: ButtonsAt | null; buttons_joined?: boolean | null; color?: string | null; divider?: boolean | null; dot?: Tone | null; fold?: Fold | null; id?: string | null; kind?: CardKind | null; menu?: Act[] | null; meta?: Shown | null; push?: boolean | null; show?: Expr | null; subtitle?: Toned | null; tap?: Tap | null; title?: string | null; tone?: Tone | null };
 
 export type CardKind = "ask" | "run" | "secret" | "config" | "proposal";
 
@@ -406,7 +410,7 @@ export type Round = { blocks?: Block[] | null; id: string; lane?: RoundLane | nu
 
 export type RoundLane = { harness?: string | null; host?: string | null; lines?: string[] | null; model?: string | null; name?: string | null };
 
-export type Row = { accessory?: Accessory | null; badge?: Label | null; badges?: Chip[] | null; bar?: Bar | null; button?: Act | null; buttons?: Act[] | null; cells?: Block[] | null; changed?: boolean | null; current?: boolean | null; figure?: Figure | null; handle?: boolean | null; id?: string | null; indent?: number | null; key?: string | null; lifted?: boolean | null; menu?: Act[] | null; meta?: Toned[] | null; peek?: Block[] | null; rail?: RowRail | null; rounds?: Round[] | null; show?: Expr | null; sticky?: boolean | null; style?: RowStyle | null; subtitle?: Toned | null; swipe?: Act[] | null; tap?: Tap | null; tick?: RowTick | null; title?: string | null; unread?: boolean | null; value?: Shown | null };
+export type Row = { accessory?: Accessory | null; badge?: Label | null; badges?: Chip[] | null; bar?: Bar | null; button?: Act | null; buttons?: Act[] | null; buttons_joined?: boolean | null; cells?: Block[] | null; changed?: boolean | null; current?: boolean | null; figure?: Figure | null; handle?: boolean | null; id?: string | null; indent?: number | null; key?: string | null; lifted?: boolean | null; menu?: Act[] | null; meta?: Toned[] | null; peek?: Block[] | null; rail?: RowRail | null; rounds?: Round[] | null; show?: Expr | null; sticky?: boolean | null; style?: RowStyle | null; subtitle?: Toned | null; swipe?: Act[] | null; tap?: Tap | null; tick?: RowTick | null; title?: string | null; unread?: boolean | null; value?: Shown | null };
 
 export type RowError = { message?: string | null; name?: string | null; row?: string | null; tone?: RowTone | null };
 
@@ -446,11 +450,11 @@ export type ScreenSearch = { action: string; placeholder?: string | null; result
 
 export type ScreenWidth = "narrow" | "medium" | "wide";
 
-export type SearchField = { badge?: Label | null; changed?: boolean | null; checks?: Check[] | null; default?: FieldDefault | null; divider?: boolean | null; doc?: string | null; enabled?: Expr | null; error?: string | null; filters?: string | null; label?: string | null; name: string; open?: boolean | null; placeholder?: string | null; show?: Expr | null; value?: string | null; was?: string | null };
+export type SearchField = { badge?: Label | null; changed?: boolean | null; checks?: Check[] | null; default?: FieldDefault | null; divider?: boolean | null; doc?: string | null; enabled?: Expr | null; error?: string | null; filters?: string | null; label?: string | null; name: string; open?: boolean | null; placeholder?: string | null; prefix?: Affix | null; show?: Expr | null; suffix?: Affix | null; value?: string | null; was?: string | null };
 
 export type Secret = { action: string; id?: string | null; label?: string | null; name: string; placeholder?: string | null; set?: boolean | null; settled?: Settled | null; show?: Expr | null; values?: Record<string, unknown> | null };
 
-export type SecretField = { badge?: Label | null; changed?: boolean | null; checks?: Check[] | null; default?: FieldDefault | null; divider?: boolean | null; doc?: string | null; enabled?: Expr | null; error?: string | null; label?: string | null; name: string; open?: boolean | null; placeholder?: string | null; reveal?: boolean | null; set?: boolean | null; show?: Expr | null; value?: string | null; was?: string | null };
+export type SecretField = { badge?: Label | null; changed?: boolean | null; checks?: Check[] | null; default?: FieldDefault | null; divider?: boolean | null; doc?: string | null; enabled?: Expr | null; error?: string | null; label?: string | null; name: string; open?: boolean | null; placeholder?: string | null; prefix?: Affix | null; reveal?: boolean | null; set?: boolean | null; show?: Expr | null; suffix?: Affix | null; value?: string | null; was?: string | null };
 
 export type Section = { bar?: Act[] | null; blocks: Block[]; column?: SectionColumn | null; columns?: boolean | null; drawer?: string | null; fold?: SectionFold | null; foot?: SectionFoot | null; footer?: string | null; frame?: SectionFrame | null; header?: string | null; id?: string | null; move?: Gesture | null; show?: Expr | null; side?: SectionSide | null; stretch?: Gesture | null };
 
@@ -492,7 +496,7 @@ export type SliderField = { badge?: Label | null; changed?: boolean | null; chec
 
 export type SortDir = "asc" | "desc";
 
-export type Span = { bold?: boolean | null; check?: boolean | null; code?: boolean | null; image?: string | null; italic?: boolean | null; link?: string | null; strike?: boolean | null; text: string };
+export type Span = { bold?: boolean | null; check?: boolean | null; code?: boolean | null; image?: string | null; italic?: boolean | null; kbd?: string[] | null; link?: string | null; strike?: boolean | null; text: string };
 
 export type Stage = { id: string; label: string; sub?: string | null; tap?: Tap | null };
 
@@ -568,7 +572,7 @@ export type Terminal = { cols: number; cursor: TermCursor; earlier?: Page | null
 
 export type Text = { center?: boolean | null; font?: string | null; id?: string | null; markdown?: string | null; parts?: Part[] | null; rhythm?: ProseRhythm | null; show?: Expr | null; size?: number | null; streaming?: boolean | null; style?: TextStyle | null; text?: string | null; tone?: Tone | null; top?: number | null; until?: string | null; weight?: string | null };
 
-export type TextField = { badge?: Label | null; changed?: boolean | null; checks?: Check[] | null; code?: number | null; currency?: string | null; default?: FieldDefault | null; divider?: boolean | null; doc?: string | null; enabled?: Expr | null; error?: string | null; keyboard?: Keyboard | null; label?: string | null; lines?: number | null; max?: number | null; name: string; open?: boolean | null; placeholder?: string | null; show?: Expr | null; value?: FieldValue | null; was?: string | null };
+export type TextField = { badge?: Label | null; changed?: boolean | null; checks?: Check[] | null; code?: number | null; currency?: string | null; default?: FieldDefault | null; divider?: boolean | null; doc?: string | null; enabled?: Expr | null; error?: string | null; keyboard?: Keyboard | null; label?: string | null; lines?: number | null; max?: number | null; name: string; open?: boolean | null; placeholder?: string | null; prefix?: Affix | null; show?: Expr | null; suffix?: Affix | null; value?: FieldValue | null; was?: string | null };
 
 export type TextStyle = "body" | "footnote";
 

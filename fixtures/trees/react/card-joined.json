@@ -1,0 +1,73 @@
+{
+  "kind": "card",
+  "id": "joined",
+  "variant": null,
+  "drawn": "native",
+  "role": "group",
+  "name": "Activity window",
+  "children": [
+    {
+      "kind": "text",
+      "id": "hint",
+      "variant": null,
+      "drawn": "native",
+      "role": "group",
+      "name": "hint",
+      "children": []
+    },
+    {
+      "kind": "button",
+      "id": "v-split",
+      "variant": null,
+      "drawn": "native",
+      "role": "button",
+      "name": "Split",
+      "children": []
+    },
+    {
+      "kind": "button",
+      "id": "v-preview",
+      "variant": null,
+      "drawn": "native",
+      "role": "button",
+      "name": "Preview",
+      "children": []
+    },
+    {
+      "kind": "button",
+      "id": "v-code",
+      "variant": null,
+      "drawn": "native",
+      "role": "button",
+      "name": "Code",
+      "children": []
+    },
+    {
+      "kind": "button",
+      "id": "w-day",
+      "variant": null,
+      "drawn": "native",
+      "role": "button",
+      "name": "Day",
+      "children": []
+    },
+    {
+      "kind": "button",
+      "id": "w-week",
+      "variant": null,
+      "drawn": "native",
+      "role": "button",
+      "name": "Week",
+      "children": []
+    },
+    {
+      "kind": "button",
+      "id": "w-month",
+      "variant": null,
+      "drawn": "native",
+      "role": "button",
+      "name": "Month",
+      "children": []
+    }
+  ]
+}

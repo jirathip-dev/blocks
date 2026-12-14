@@ -110,7 +110,7 @@ function controls(b: Screen, cx: Ctx, float: boolean) {
     const svg = float ? svgIcon(a.icon) : null;
     return svg ? cloneElement<Record<string, unknown>>(x, { "aria-label": a.label }, svg) : x;
   };
-  const acts = (b.actions ?? []).map((a) => (a.menu ? menu(a.label, a.label, a.menu, "b-screen__actions") : iconic(a)));
+  const acts = (b.actions ?? []).map((a) => (a.menu ? menu(a.label, a.label, a.menu, "b-screen__actions", { kbd: a.kbd, pressed: a.pressed, icon: a.icon }) : iconic(a)));
   const said = b.back?.startsWith("/") ? "Back" : (b.back ?? "");
   const back = said ? button({ label: float ? said : `‹ ${said}`, action: "back" }, "b-back") : null;
   const chevron = float ? svgIcon("chevron-left") : null;

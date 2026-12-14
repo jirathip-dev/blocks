@@ -1,7 +1,8 @@
 import { createElement, type KeyboardEvent, useRef, useState } from "react";
-import { fill, type SearchField, typing } from "../../../src/core/index.ts";
+import { affixParts, fill, type SearchField, typing } from "../../../src/core/index.ts";
 import { btn } from "../draw.ts";
 import { h } from "../h.ts";
+import { affixPair, focusFrame } from "./_input.ts";
 import { type FieldCx, type FieldView, word } from "./_view.ts";
 
 type Search = Omit<SearchField, "value"> & { value?: unknown };
@@ -29,16 +30,21 @@ function Search({ x, c, attrs }: { x: Search; c: FieldCx; attrs: Record<string, 
     e.preventDefault();
     send.now(q);
   };
+  const hideKbd = Boolean(q) && Boolean(affixParts(x.suffix)?.kbd);
+  const pair = affixPair(x, c, attrs, hideKbd);
   const own = { ref: input, type: "search", value: q, placeholder: x.placeholder ?? "", autoComplete: "off", "data-draft": c.key + x.name, "data-was": String(x.value ?? "") };
   const typed = (e: { target: { value: string } }) => (c.put(e.target.value), live && send.key(e.target.value));
   return h(
     "span",
     "sb",
-    { "aria-busy": busy ? "true" : undefined, "aria-invalid": attrs["aria-invalid"] },
-    h("input", "", { ...attrs, ...own, onChange: typed, onKeyDown: enter }),
+    { "aria-busy": busy ? "true" : undefined, "aria-invalid": attrs["aria-invalid"], onMouseDown: focusFrame },
+    pair.pre,
+    h("input", "", { ...pair.attrs, ...own, onChange: typed, onKeyDown: enter }),
     h("span", "sbn", { "aria-live": "polite" }, line),
     btn(w("clear"), "sbx", undefined, undefined, { hidden: !q, onClick: wipe }),
+    pair.suf,
   );
 }
 
 export const search: FieldView<Search> = { row: " sr", draw: (x, c, attrs) => createElement(Search, { x, c, attrs }) };
+

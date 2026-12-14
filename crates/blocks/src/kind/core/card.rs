@@ -23,6 +23,7 @@ kind! {
         divider: Option<bool>,
         buttons: Option<Vec<Block>>,
         buttons_at: Option<ButtonsAt>,
+        buttons_joined: Option<bool>,
         tap: Option<Tap>,
         push: Option<bool>,
         blocks: Option<Vec<Block>>,
@@ -139,6 +140,50 @@ fn docs() -> Card {
         ])
 }
 
+fn joined() -> Card {
+    let btn = |id: &str, label: &str, act: &str, pressed: bool| {
+        let b = crate::kind::Button::new(label).id(id).action(act);
+        Block::Button(Box::new(if pressed { b.pressed(true) } else { b }))
+    };
+    let gbtn = |id: &str, label: &str, act: &str, pressed: bool| {
+        let b = crate::kind::Button::new(label).id(id).action(act).group("view");
+        Block::Button(Box::new(if pressed { b.pressed(true) } else { b }))
+    };
+    let span = |text: &str| crate::kind::Span {
+        text: text.into(),
+        ..crate::kind::Span::default()
+    };
+    let prose = crate::kind::Text::new().id("hint").parts(vec![crate::kind::Part::Para {
+        spans: vec![
+            span("Press "),
+            crate::kind::Span {
+                kbd: Some(vec!["mod".into(), "K".into()]),
+                ..span("")
+            },
+            span(" to open the command palette."),
+        ],
+    }]);
+    Card::new()
+        .id("joined")
+        .title("Activity window")
+        .blocks(vec![
+            Block::Text(Box::new(prose)),
+            gbtn("v-split", "Split", "view-split", true),
+            gbtn("v-preview", "Preview", "view-preview", false),
+            gbtn("v-code", "Code", "view-code", false),
+        ])
+        .buttons(vec![
+            btn("w-day", "Day", "win-day", true),
+            btn("w-week", "Week", "win-week", false),
+            btn("w-month", "Month", "win-month", false),
+        ])
+        .buttons_joined(true)
+}
+
 pub(super) fn sample() -> Vec<Block> {
-    vec![Block::Card(Box::new(card())), Block::Card(Box::new(docs()))]
+    vec![
+        Block::Card(Box::new(card())),
+        Block::Card(Box::new(docs())),
+        Block::Card(Box::new(joined())),
+    ]
 }

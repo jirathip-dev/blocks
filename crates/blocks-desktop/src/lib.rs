@@ -6,6 +6,7 @@ mod draw;
 mod drawn;
 mod fallback;
 mod island;
+mod kbd;
 mod look;
 mod menu;
 mod palette;

@@ -1,0 +1,2327 @@
+{
+  "action": "save-affix",
+  "fields": [
+    {
+      "label": "Workspace URL",
+      "name": "domain-0",
+      "prefix": "https://",
+      "suffix": ".blocks.dev",
+      "type": "text",
+      "value": "studio-0"
+    },
+    {
+      "label": "Contact",
+      "name": "email-1",
+      "placeholder": "name@company.com",
+      "prefix": {
+        "icon": "inbox"
+      },
+      "suffix": {
+        "kbd": [
+          "mod",
+          "K"
+        ]
+      },
+      "type": "text"
+    },
+    {
+      "currency": "USD",
+      "label": "Plan price",
+      "name": "rate-2",
+      "suffix": "/mo",
+      "type": "text",
+      "value": 49
+    },
+    {
+      "label": "Quick filter",
+      "name": "query-3",
+      "placeholder": "Search commands",
+      "prefix": {
+        "icon": "search"
+      },
+      "suffix": {
+        "kbd": [
+          "mod",
+          "K"
+        ]
+      },
+      "type": "search"
+    },
+    {
+      "label": "API key",
+      "name": "api_key-4",
+      "prefix": {
+        "icon": "gear"
+      },
+      "reveal": true,
+      "set": true,
+      "suffix": "API",
+      "type": "secret",
+      "value": "sk_live_42-4"
+    },
+    {
+      "label": "Workspace URL",
+      "name": "domain-5",
+      "prefix": "https://",
+      "suffix": ".blocks.dev",
+      "type": "text",
+      "value": "studio-5"
+    },
+    {
+      "label": "Contact",
+      "name": "email-6",
+      "placeholder": "name@company.com",
+      "prefix": {
+        "icon": "inbox"
+      },
+      "suffix": {
+        "kbd": [
+          "mod",
+          "K"
+        ]
+      },
+      "type": "text"
+    },
+    {
+      "currency": "USD",
+      "label": "Plan price",
+      "name": "rate-7",
+      "suffix": "/mo",
+      "type": "text",
+      "value": 49
+    },
+    {
+      "label": "Quick filter",
+      "name": "query-8",
+      "placeholder": "Search commands",
+      "prefix": {
+        "icon": "search"
+      },
+      "suffix": {
+        "kbd": [
+          "mod",
+          "K"
+        ]
+      },
+      "type": "search"
+    },
+    {
+      "label": "API key",
+      "name": "api_key-9",
+      "prefix": {
+        "icon": "gear"
+      },
+      "reveal": true,
+      "set": true,
+      "suffix": "API",
+      "type": "secret",
+      "value": "sk_live_42-9"
+    },
+    {
+      "label": "Workspace URL",
+      "name": "domain-10",
+      "prefix": "https://",
+      "suffix": ".blocks.dev",
+      "type": "text",
+      "value": "studio-10"
+    },
+    {
+      "label": "Contact",
+      "name": "email-11",
+      "placeholder": "name@company.com",
+      "prefix": {
+        "icon": "inbox"
+      },
+      "suffix": {
+        "kbd": [
+          "mod",
+          "K"
+        ]
+      },
+      "type": "text"
+    },
+    {
+      "currency": "USD",
+      "label": "Plan price",
+      "name": "rate-12",
+      "suffix": "/mo",
+      "type": "text",
+      "value": 49
+    },
+    {
+      "label": "Quick filter",
+      "name": "query-13",
+      "placeholder": "Search commands",
+      "prefix": {
+        "icon": "search"
+      },
+      "suffix": {
+        "kbd": [
+          "mod",
+          "K"
+        ]
+      },
+      "type": "search"
+    },
+    {
+      "label": "API key",
+      "name": "api_key-14",
+      "prefix": {
+        "icon": "gear"
+      },
+      "reveal": true,
+      "set": true,
+      "suffix": "API",
+      "type": "secret",
+      "value": "sk_live_42-14"
+    },
+    {
+      "label": "Workspace URL",
+      "name": "domain-15",
+      "prefix": "https://",
+      "suffix": ".blocks.dev",
+      "type": "text",
+      "value": "studio-15"
+    },
+    {
+      "label": "Contact",
+      "name": "email-16",
+      "placeholder": "name@company.com",
+      "prefix": {
+        "icon": "inbox"
+      },
+      "suffix": {
+        "kbd": [
+          "mod",
+          "K"
+        ]
+      },
+      "type": "text"
+    },
+    {
+      "currency": "USD",
+      "label": "Plan price",
+      "name": "rate-17",
+      "suffix": "/mo",
+      "type": "text",
+      "value": 49
+    },
+    {
+      "label": "Quick filter",
+      "name": "query-18",
+      "placeholder": "Search commands",
+      "prefix": {
+        "icon": "search"
+      },
+      "suffix": {
+        "kbd": [
+          "mod",
+          "K"
+        ]
+      },
+      "type": "search"
+    },
+    {
+      "label": "API key",
+      "name": "api_key-19",
+      "prefix": {
+        "icon": "gear"
+      },
+      "reveal": true,
+      "set": true,
+      "suffix": "API",
+      "type": "secret",
+      "value": "sk_live_42-19"
+    },
+    {
+      "label": "Workspace URL",
+      "name": "domain-20",
+      "prefix": "https://",
+      "suffix": ".blocks.dev",
+      "type": "text",
+      "value": "studio-20"
+    },
+    {
+      "label": "Contact",
+      "name": "email-21",
+      "placeholder": "name@company.com",
+      "prefix": {
+        "icon": "inbox"
+      },
+      "suffix": {
+        "kbd": [
+          "mod",
+          "K"
+        ]
+      },
+      "type": "text"
+    },
+    {
+      "currency": "USD",
+      "label": "Plan price",
+      "name": "rate-22",
+      "suffix": "/mo",
+      "type": "text",
+      "value": 49
+    },
+    {
+      "label": "Quick filter",
+      "name": "query-23",
+      "placeholder": "Search commands",
+      "prefix": {
+        "icon": "search"
+      },
+      "suffix": {
+        "kbd": [
+          "mod",
+          "K"
+        ]
+      },
+      "type": "search"
+    },
+    {
+      "label": "API key",
+      "name": "api_key-24",
+      "prefix": {
+        "icon": "gear"
+      },
+      "reveal": true,
+      "set": true,
+      "suffix": "API",
+      "type": "secret",
+      "value": "sk_live_42-24"
+    },
+    {
+      "label": "Workspace URL",
+      "name": "domain-25",
+      "prefix": "https://",
+      "suffix": ".blocks.dev",
+      "type": "text",
+      "value": "studio-25"
+    },
+    {
+      "label": "Contact",
+      "name": "email-26",
+      "placeholder": "name@company.com",
+      "prefix": {
+        "icon": "inbox"
+      },
+      "suffix": {
+        "kbd": [
+          "mod",
+          "K"
+        ]
+      },
+      "type": "text"
+    },
+    {
+      "currency": "USD",
+      "label": "Plan price",
+      "name": "rate-27",
+      "suffix": "/mo",
+      "type": "text",
+      "value": 49
+    },
+    {
+      "label": "Quick filter",
+      "name": "query-28",
+      "placeholder": "Search commands",
+      "prefix": {
+        "icon": "search"
+      },
+      "suffix": {
+        "kbd": [
+          "mod",
+          "K"
+        ]
+      },
+      "type": "search"
+    },
+    {
+      "label": "API key",
+      "name": "api_key-29",
+      "prefix": {
+        "icon": "gear"
+      },
+      "reveal": true,
+      "set": true,
+      "suffix": "API",
+      "type": "secret",
+      "value": "sk_live_42-29"
+    },
+    {
+      "label": "Workspace URL",
+      "name": "domain-30",
+      "prefix": "https://",
+      "suffix": ".blocks.dev",
+      "type": "text",
+      "value": "studio-30"
+    },
+    {
+      "label": "Contact",
+      "name": "email-31",
+      "placeholder": "name@company.com",
+      "prefix": {
+        "icon": "inbox"
+      },
+      "suffix": {
+        "kbd": [
+          "mod",
+          "K"
+        ]
+      },
+      "type": "text"
+    },
+    {
+      "currency": "USD",
+      "label": "Plan price",
+      "name": "rate-32",
+      "suffix": "/mo",
+      "type": "text",
+      "value": 49
+    },
+    {
+      "label": "Quick filter",
+      "name": "query-33",
+      "placeholder": "Search commands",
+      "prefix": {
+        "icon": "search"
+      },
+      "suffix": {
+        "kbd": [
+          "mod",
+          "K"
+        ]
+      },
+      "type": "search"
+    },
+    {
+      "label": "API key",
+      "name": "api_key-34",
+      "prefix": {
+        "icon": "gear"
+      },
+      "reveal": true,
+      "set": true,
+      "suffix": "API",
+      "type": "secret",
+      "value": "sk_live_42-34"
+    },
+    {
+      "label": "Workspace URL",
+      "name": "domain-35",
+      "prefix": "https://",
+      "suffix": ".blocks.dev",
+      "type": "text",
+      "value": "studio-35"
+    },
+    {
+      "label": "Contact",
+      "name": "email-36",
+      "placeholder": "name@company.com",
+      "prefix": {
+        "icon": "inbox"
+      },
+      "suffix": {
+        "kbd": [
+          "mod",
+          "K"
+        ]
+      },
+      "type": "text"
+    },
+    {
+      "currency": "USD",
+      "label": "Plan price",
+      "name": "rate-37",
+      "suffix": "/mo",
+      "type": "text",
+      "value": 49
+    },
+    {
+      "label": "Quick filter",
+      "name": "query-38",
+      "placeholder": "Search commands",
+      "prefix": {
+        "icon": "search"
+      },
+      "suffix": {
+        "kbd": [
+          "mod",
+          "K"
+        ]
+      },
+      "type": "search"
+    },
+    {
+      "label": "API key",
+      "name": "api_key-39",
+      "prefix": {
+        "icon": "gear"
+      },
+      "reveal": true,
+      "set": true,
+      "suffix": "API",
+      "type": "secret",
+      "value": "sk_live_42-39"
+    },
+    {
+      "label": "Workspace URL",
+      "name": "domain-40",
+      "prefix": "https://",
+      "suffix": ".blocks.dev",
+      "type": "text",
+      "value": "studio-40"
+    },
+    {
+      "label": "Contact",
+      "name": "email-41",
+      "placeholder": "name@company.com",
+      "prefix": {
+        "icon": "inbox"
+      },
+      "suffix": {
+        "kbd": [
+          "mod",
+          "K"
+        ]
+      },
+      "type": "text"
+    },
+    {
+      "currency": "USD",
+      "label": "Plan price",
+      "name": "rate-42",
+      "suffix": "/mo",
+      "type": "text",
+      "value": 49
+    },
+    {
+      "label": "Quick filter",
+      "name": "query-43",
+      "placeholder": "Search commands",
+      "prefix": {
+        "icon": "search"
+      },
+      "suffix": {
+        "kbd": [
+          "mod",
+          "K"
+        ]
+      },
+      "type": "search"
+    },
+    {
+      "label": "API key",
+      "name": "api_key-44",
+      "prefix": {
+        "icon": "gear"
+      },
+      "reveal": true,
+      "set": true,
+      "suffix": "API",
+      "type": "secret",
+      "value": "sk_live_42-44"
+    },
+    {
+      "label": "Workspace URL",
+      "name": "domain-45",
+      "prefix": "https://",
+      "suffix": ".blocks.dev",
+      "type": "text",
+      "value": "studio-45"
+    },
+    {
+      "label": "Contact",
+      "name": "email-46",
+      "placeholder": "name@company.com",
+      "prefix": {
+        "icon": "inbox"
+      },
+      "suffix": {
+        "kbd": [
+          "mod",
+          "K"
+        ]
+      },
+      "type": "text"
+    },
+    {
+      "currency": "USD",
+      "label": "Plan price",
+      "name": "rate-47",
+      "suffix": "/mo",
+      "type": "text",
+      "value": 49
+    },
+    {
+      "label": "Quick filter",
+      "name": "query-48",
+      "placeholder": "Search commands",
+      "prefix": {
+        "icon": "search"
+      },
+      "suffix": {
+        "kbd": [
+          "mod",
+          "K"
+        ]
+      },
+      "type": "search"
+    },
+    {
+      "label": "API key",
+      "name": "api_key-49",
+      "prefix": {
+        "icon": "gear"
+      },
+      "reveal": true,
+      "set": true,
+      "suffix": "API",
+      "type": "secret",
+      "value": "sk_live_42-49"
+    },
+    {
+      "label": "Workspace URL",
+      "name": "domain-50",
+      "prefix": "https://",
+      "suffix": ".blocks.dev",
+      "type": "text",
+      "value": "studio-50"
+    },
+    {
+      "label": "Contact",
+      "name": "email-51",
+      "placeholder": "name@company.com",
+      "prefix": {
+        "icon": "inbox"
+      },
+      "suffix": {
+        "kbd": [
+          "mod",
+          "K"
+        ]
+      },
+      "type": "text"
+    },
+    {
+      "currency": "USD",
+      "label": "Plan price",
+      "name": "rate-52",
+      "suffix": "/mo",
+      "type": "text",
+      "value": 49
+    },
+    {
+      "label": "Quick filter",
+      "name": "query-53",
+      "placeholder": "Search commands",
+      "prefix": {
+        "icon": "search"
+      },
+      "suffix": {
+        "kbd": [
+          "mod",
+          "K"
+        ]
+      },
+      "type": "search"
+    },
+    {
+      "label": "API key",
+      "name": "api_key-54",
+      "prefix": {
+        "icon": "gear"
+      },
+      "reveal": true,
+      "set": true,
+      "suffix": "API",
+      "type": "secret",
+      "value": "sk_live_42-54"
+    },
+    {
+      "label": "Workspace URL",
+      "name": "domain-55",
+      "prefix": "https://",
+      "suffix": ".blocks.dev",
+      "type": "text",
+      "value": "studio-55"
+    },
+    {
+      "label": "Contact",
+      "name": "email-56",
+      "placeholder": "name@company.com",
+      "prefix": {
+        "icon": "inbox"
+      },
+      "suffix": {
+        "kbd": [
+          "mod",
+          "K"
+        ]
+      },
+      "type": "text"
+    },
+    {
+      "currency": "USD",
+      "label": "Plan price",
+      "name": "rate-57",
+      "suffix": "/mo",
+      "type": "text",
+      "value": 49
+    },
+    {
+      "label": "Quick filter",
+      "name": "query-58",
+      "placeholder": "Search commands",
+      "prefix": {
+        "icon": "search"
+      },
+      "suffix": {
+        "kbd": [
+          "mod",
+          "K"
+        ]
+      },
+      "type": "search"
+    },
+    {
+      "label": "API key",
+      "name": "api_key-59",
+      "prefix": {
+        "icon": "gear"
+      },
+      "reveal": true,
+      "set": true,
+      "suffix": "API",
+      "type": "secret",
+      "value": "sk_live_42-59"
+    },
+    {
+      "label": "Workspace URL",
+      "name": "domain-60",
+      "prefix": "https://",
+      "suffix": ".blocks.dev",
+      "type": "text",
+      "value": "studio-60"
+    },
+    {
+      "label": "Contact",
+      "name": "email-61",
+      "placeholder": "name@company.com",
+      "prefix": {
+        "icon": "inbox"
+      },
+      "suffix": {
+        "kbd": [
+          "mod",
+          "K"
+        ]
+      },
+      "type": "text"
+    },
+    {
+      "currency": "USD",
+      "label": "Plan price",
+      "name": "rate-62",
+      "suffix": "/mo",
+      "type": "text",
+      "value": 49
+    },
+    {
+      "label": "Quick filter",
+      "name": "query-63",
+      "placeholder": "Search commands",
+      "prefix": {
+        "icon": "search"
+      },
+      "suffix": {
+        "kbd": [
+          "mod",
+          "K"
+        ]
+      },
+      "type": "search"
+    },
+    {
+      "label": "API key",
+      "name": "api_key-64",
+      "prefix": {
+        "icon": "gear"
+      },
+      "reveal": true,
+      "set": true,
+      "suffix": "API",
+      "type": "secret",
+      "value": "sk_live_42-64"
+    },
+    {
+      "label": "Workspace URL",
+      "name": "domain-65",
+      "prefix": "https://",
+      "suffix": ".blocks.dev",
+      "type": "text",
+      "value": "studio-65"
+    },
+    {
+      "label": "Contact",
+      "name": "email-66",
+      "placeholder": "name@company.com",
+      "prefix": {
+        "icon": "inbox"
+      },
+      "suffix": {
+        "kbd": [
+          "mod",
+          "K"
+        ]
+      },
+      "type": "text"
+    },
+    {
+      "currency": "USD",
+      "label": "Plan price",
+      "name": "rate-67",
+      "suffix": "/mo",
+      "type": "text",
+      "value": 49
+    },
+    {
+      "label": "Quick filter",
+      "name": "query-68",
+      "placeholder": "Search commands",
+      "prefix": {
+        "icon": "search"
+      },
+      "suffix": {
+        "kbd": [
+          "mod",
+          "K"
+        ]
+      },
+      "type": "search"
+    },
+    {
+      "label": "API key",
+      "name": "api_key-69",
+      "prefix": {
+        "icon": "gear"
+      },
+      "reveal": true,
+      "set": true,
+      "suffix": "API",
+      "type": "secret",
+      "value": "sk_live_42-69"
+    },
+    {
+      "label": "Workspace URL",
+      "name": "domain-70",
+      "prefix": "https://",
+      "suffix": ".blocks.dev",
+      "type": "text",
+      "value": "studio-70"
+    },
+    {
+      "label": "Contact",
+      "name": "email-71",
+      "placeholder": "name@company.com",
+      "prefix": {
+        "icon": "inbox"
+      },
+      "suffix": {
+        "kbd": [
+          "mod",
+          "K"
+        ]
+      },
+      "type": "text"
+    },
+    {
+      "currency": "USD",
+      "label": "Plan price",
+      "name": "rate-72",
+      "suffix": "/mo",
+      "type": "text",
+      "value": 49
+    },
+    {
+      "label": "Quick filter",
+      "name": "query-73",
+      "placeholder": "Search commands",
+      "prefix": {
+        "icon": "search"
+      },
+      "suffix": {
+        "kbd": [
+          "mod",
+          "K"
+        ]
+      },
+      "type": "search"
+    },
+    {
+      "label": "API key",
+      "name": "api_key-74",
+      "prefix": {
+        "icon": "gear"
+      },
+      "reveal": true,
+      "set": true,
+      "suffix": "API",
+      "type": "secret",
+      "value": "sk_live_42-74"
+    },
+    {
+      "label": "Workspace URL",
+      "name": "domain-75",
+      "prefix": "https://",
+      "suffix": ".blocks.dev",
+      "type": "text",
+      "value": "studio-75"
+    },
+    {
+      "label": "Contact",
+      "name": "email-76",
+      "placeholder": "name@company.com",
+      "prefix": {
+        "icon": "inbox"
+      },
+      "suffix": {
+        "kbd": [
+          "mod",
+          "K"
+        ]
+      },
+      "type": "text"
+    },
+    {
+      "currency": "USD",
+      "label": "Plan price",
+      "name": "rate-77",
+      "suffix": "/mo",
+      "type": "text",
+      "value": 49
+    },
+    {
+      "label": "Quick filter",
+      "name": "query-78",
+      "placeholder": "Search commands",
+      "prefix": {
+        "icon": "search"
+      },
+      "suffix": {
+        "kbd": [
+          "mod",
+          "K"
+        ]
+      },
+      "type": "search"
+    },
+    {
+      "label": "API key",
+      "name": "api_key-79",
+      "prefix": {
+        "icon": "gear"
+      },
+      "reveal": true,
+      "set": true,
+      "suffix": "API",
+      "type": "secret",
+      "value": "sk_live_42-79"
+    },
+    {
+      "label": "Workspace URL",
+      "name": "domain-80",
+      "prefix": "https://",
+      "suffix": ".blocks.dev",
+      "type": "text",
+      "value": "studio-80"
+    },
+    {
+      "label": "Contact",
+      "name": "email-81",
+      "placeholder": "name@company.com",
+      "prefix": {
+        "icon": "inbox"
+      },
+      "suffix": {
+        "kbd": [
+          "mod",
+          "K"
+        ]
+      },
+      "type": "text"
+    },
+    {
+      "currency": "USD",
+      "label": "Plan price",
+      "name": "rate-82",
+      "suffix": "/mo",
+      "type": "text",
+      "value": 49
+    },
+    {
+      "label": "Quick filter",
+      "name": "query-83",
+      "placeholder": "Search commands",
+      "prefix": {
+        "icon": "search"
+      },
+      "suffix": {
+        "kbd": [
+          "mod",
+          "K"
+        ]
+      },
+      "type": "search"
+    },
+    {
+      "label": "API key",
+      "name": "api_key-84",
+      "prefix": {
+        "icon": "gear"
+      },
+      "reveal": true,
+      "set": true,
+      "suffix": "API",
+      "type": "secret",
+      "value": "sk_live_42-84"
+    },
+    {
+      "label": "Workspace URL",
+      "name": "domain-85",
+      "prefix": "https://",
+      "suffix": ".blocks.dev",
+      "type": "text",
+      "value": "studio-85"
+    },
+    {
+      "label": "Contact",
+      "name": "email-86",
+      "placeholder": "name@company.com",
+      "prefix": {
+        "icon": "inbox"
+      },
+      "suffix": {
+        "kbd": [
+          "mod",
+          "K"
+        ]
+      },
+      "type": "text"
+    },
+    {
+      "currency": "USD",
+      "label": "Plan price",
+      "name": "rate-87",
+      "suffix": "/mo",
+      "type": "text",
+      "value": 49
+    },
+    {
+      "label": "Quick filter",
+      "name": "query-88",
+      "placeholder": "Search commands",
+      "prefix": {
+        "icon": "search"
+      },
+      "suffix": {
+        "kbd": [
+          "mod",
+          "K"
+        ]
+      },
+      "type": "search"
+    },
+    {
+      "label": "API key",
+      "name": "api_key-89",
+      "prefix": {
+        "icon": "gear"
+      },
+      "reveal": true,
+      "set": true,
+      "suffix": "API",
+      "type": "secret",
+      "value": "sk_live_42-89"
+    },
+    {
+      "label": "Workspace URL",
+      "name": "domain-90",
+      "prefix": "https://",
+      "suffix": ".blocks.dev",
+      "type": "text",
+      "value": "studio-90"
+    },
+    {
+      "label": "Contact",
+      "name": "email-91",
+      "placeholder": "name@company.com",
+      "prefix": {
+        "icon": "inbox"
+      },
+      "suffix": {
+        "kbd": [
+          "mod",
+          "K"
+        ]
+      },
+      "type": "text"
+    },
+    {
+      "currency": "USD",
+      "label": "Plan price",
+      "name": "rate-92",
+      "suffix": "/mo",
+      "type": "text",
+      "value": 49
+    },
+    {
+      "label": "Quick filter",
+      "name": "query-93",
+      "placeholder": "Search commands",
+      "prefix": {
+        "icon": "search"
+      },
+      "suffix": {
+        "kbd": [
+          "mod",
+          "K"
+        ]
+      },
+      "type": "search"
+    },
+    {
+      "label": "API key",
+      "name": "api_key-94",
+      "prefix": {
+        "icon": "gear"
+      },
+      "reveal": true,
+      "set": true,
+      "suffix": "API",
+      "type": "secret",
+      "value": "sk_live_42-94"
+    },
+    {
+      "label": "Workspace URL",
+      "name": "domain-95",
+      "prefix": "https://",
+      "suffix": ".blocks.dev",
+      "type": "text",
+      "value": "studio-95"
+    },
+    {
+      "label": "Contact",
+      "name": "email-96",
+      "placeholder": "name@company.com",
+      "prefix": {
+        "icon": "inbox"
+      },
+      "suffix": {
+        "kbd": [
+          "mod",
+          "K"
+        ]
+      },
+      "type": "text"
+    },
+    {
+      "currency": "USD",
+      "label": "Plan price",
+      "name": "rate-97",
+      "suffix": "/mo",
+      "type": "text",
+      "value": 49
+    },
+    {
+      "label": "Quick filter",
+      "name": "query-98",
+      "placeholder": "Search commands",
+      "prefix": {
+        "icon": "search"
+      },
+      "suffix": {
+        "kbd": [
+          "mod",
+          "K"
+        ]
+      },
+      "type": "search"
+    },
+    {
+      "label": "API key",
+      "name": "api_key-99",
+      "prefix": {
+        "icon": "gear"
+      },
+      "reveal": true,
+      "set": true,
+      "suffix": "API",
+      "type": "secret",
+      "value": "sk_live_42-99"
+    },
+    {
+      "label": "Workspace URL",
+      "name": "domain-100",
+      "prefix": "https://",
+      "suffix": ".blocks.dev",
+      "type": "text",
+      "value": "studio-100"
+    },
+    {
+      "label": "Contact",
+      "name": "email-101",
+      "placeholder": "name@company.com",
+      "prefix": {
+        "icon": "inbox"
+      },
+      "suffix": {
+        "kbd": [
+          "mod",
+          "K"
+        ]
+      },
+      "type": "text"
+    },
+    {
+      "currency": "USD",
+      "label": "Plan price",
+      "name": "rate-102",
+      "suffix": "/mo",
+      "type": "text",
+      "value": 49
+    },
+    {
+      "label": "Quick filter",
+      "name": "query-103",
+      "placeholder": "Search commands",
+      "prefix": {
+        "icon": "search"
+      },
+      "suffix": {
+        "kbd": [
+          "mod",
+          "K"
+        ]
+      },
+      "type": "search"
+    },
+    {
+      "label": "API key",
+      "name": "api_key-104",
+      "prefix": {
+        "icon": "gear"
+      },
+      "reveal": true,
+      "set": true,
+      "suffix": "API",
+      "type": "secret",
+      "value": "sk_live_42-104"
+    },
+    {
+      "label": "Workspace URL",
+      "name": "domain-105",
+      "prefix": "https://",
+      "suffix": ".blocks.dev",
+      "type": "text",
+      "value": "studio-105"
+    },
+    {
+      "label": "Contact",
+      "name": "email-106",
+      "placeholder": "name@company.com",
+      "prefix": {
+        "icon": "inbox"
+      },
+      "suffix": {
+        "kbd": [
+          "mod",
+          "K"
+        ]
+      },
+      "type": "text"
+    },
+    {
+      "currency": "USD",
+      "label": "Plan price",
+      "name": "rate-107",
+      "suffix": "/mo",
+      "type": "text",
+      "value": 49
+    },
+    {
+      "label": "Quick filter",
+      "name": "query-108",
+      "placeholder": "Search commands",
+      "prefix": {
+        "icon": "search"
+      },
+      "suffix": {
+        "kbd": [
+          "mod",
+          "K"
+        ]
+      },
+      "type": "search"
+    },
+    {
+      "label": "API key",
+      "name": "api_key-109",
+      "prefix": {
+        "icon": "gear"
+      },
+      "reveal": true,
+      "set": true,
+      "suffix": "API",
+      "type": "secret",
+      "value": "sk_live_42-109"
+    },
+    {
+      "label": "Workspace URL",
+      "name": "domain-110",
+      "prefix": "https://",
+      "suffix": ".blocks.dev",
+      "type": "text",
+      "value": "studio-110"
+    },
+    {
+      "label": "Contact",
+      "name": "email-111",
+      "placeholder": "name@company.com",
+      "prefix": {
+        "icon": "inbox"
+      },
+      "suffix": {
+        "kbd": [
+          "mod",
+          "K"
+        ]
+      },
+      "type": "text"
+    },
+    {
+      "currency": "USD",
+      "label": "Plan price",
+      "name": "rate-112",
+      "suffix": "/mo",
+      "type": "text",
+      "value": 49
+    },
+    {
+      "label": "Quick filter",
+      "name": "query-113",
+      "placeholder": "Search commands",
+      "prefix": {
+        "icon": "search"
+      },
+      "suffix": {
+        "kbd": [
+          "mod",
+          "K"
+        ]
+      },
+      "type": "search"
+    },
+    {
+      "label": "API key",
+      "name": "api_key-114",
+      "prefix": {
+        "icon": "gear"
+      },
+      "reveal": true,
+      "set": true,
+      "suffix": "API",
+      "type": "secret",
+      "value": "sk_live_42-114"
+    },
+    {
+      "label": "Workspace URL",
+      "name": "domain-115",
+      "prefix": "https://",
+      "suffix": ".blocks.dev",
+      "type": "text",
+      "value": "studio-115"
+    },
+    {
+      "label": "Contact",
+      "name": "email-116",
+      "placeholder": "name@company.com",
+      "prefix": {
+        "icon": "inbox"
+      },
+      "suffix": {
+        "kbd": [
+          "mod",
+          "K"
+        ]
+      },
+      "type": "text"
+    },
+    {
+      "currency": "USD",
+      "label": "Plan price",
+      "name": "rate-117",
+      "suffix": "/mo",
+      "type": "text",
+      "value": 49
+    },
+    {
+      "label": "Quick filter",
+      "name": "query-118",
+      "placeholder": "Search commands",
+      "prefix": {
+        "icon": "search"
+      },
+      "suffix": {
+        "kbd": [
+          "mod",
+          "K"
+        ]
+      },
+      "type": "search"
+    },
+    {
+      "label": "API key",
+      "name": "api_key-119",
+      "prefix": {
+        "icon": "gear"
+      },
+      "reveal": true,
+      "set": true,
+      "suffix": "API",
+      "type": "secret",
+      "value": "sk_live_42-119"
+    },
+    {
+      "label": "Workspace URL",
+      "name": "domain-120",
+      "prefix": "https://",
+      "suffix": ".blocks.dev",
+      "type": "text",
+      "value": "studio-120"
+    },
+    {
+      "label": "Contact",
+      "name": "email-121",
+      "placeholder": "name@company.com",
+      "prefix": {
+        "icon": "inbox"
+      },
+      "suffix": {
+        "kbd": [
+          "mod",
+          "K"
+        ]
+      },
+      "type": "text"
+    },
+    {
+      "currency": "USD",
+      "label": "Plan price",
+      "name": "rate-122",
+      "suffix": "/mo",
+      "type": "text",
+      "value": 49
+    },
+    {
+      "label": "Quick filter",
+      "name": "query-123",
+      "placeholder": "Search commands",
+      "prefix": {
+        "icon": "search"
+      },
+      "suffix": {
+        "kbd": [
+          "mod",
+          "K"
+        ]
+      },
+      "type": "search"
+    },
+    {
+      "label": "API key",
+      "name": "api_key-124",
+      "prefix": {
+        "icon": "gear"
+      },
+      "reveal": true,
+      "set": true,
+      "suffix": "API",
+      "type": "secret",
+      "value": "sk_live_42-124"
+    },
+    {
+      "label": "Workspace URL",
+      "name": "domain-125",
+      "prefix": "https://",
+      "suffix": ".blocks.dev",
+      "type": "text",
+      "value": "studio-125"
+    },
+    {
+      "label": "Contact",
+      "name": "email-126",
+      "placeholder": "name@company.com",
+      "prefix": {
+        "icon": "inbox"
+      },
+      "suffix": {
+        "kbd": [
+          "mod",
+          "K"
+        ]
+      },
+      "type": "text"
+    },
+    {
+      "currency": "USD",
+      "label": "Plan price",
+      "name": "rate-127",
+      "suffix": "/mo",
+      "type": "text",
+      "value": 49
+    },
+    {
+      "label": "Quick filter",
+      "name": "query-128",
+      "placeholder": "Search commands",
+      "prefix": {
+        "icon": "search"
+      },
+      "suffix": {
+        "kbd": [
+          "mod",
+          "K"
+        ]
+      },
+      "type": "search"
+    },
+    {
+      "label": "API key",
+      "name": "api_key-129",
+      "prefix": {
+        "icon": "gear"
+      },
+      "reveal": true,
+      "set": true,
+      "suffix": "API",
+      "type": "secret",
+      "value": "sk_live_42-129"
+    },
+    {
+      "label": "Workspace URL",
+      "name": "domain-130",
+      "prefix": "https://",
+      "suffix": ".blocks.dev",
+      "type": "text",
+      "value": "studio-130"
+    },
+    {
+      "label": "Contact",
+      "name": "email-131",
+      "placeholder": "name@company.com",
+      "prefix": {
+        "icon": "inbox"
+      },
+      "suffix": {
+        "kbd": [
+          "mod",
+          "K"
+        ]
+      },
+      "type": "text"
+    },
+    {
+      "currency": "USD",
+      "label": "Plan price",
+      "name": "rate-132",
+      "suffix": "/mo",
+      "type": "text",
+      "value": 49
+    },
+    {
+      "label": "Quick filter",
+      "name": "query-133",
+      "placeholder": "Search commands",
+      "prefix": {
+        "icon": "search"
+      },
+      "suffix": {
+        "kbd": [
+          "mod",
+          "K"
+        ]
+      },
+      "type": "search"
+    },
+    {
+      "label": "API key",
+      "name": "api_key-134",
+      "prefix": {
+        "icon": "gear"
+      },
+      "reveal": true,
+      "set": true,
+      "suffix": "API",
+      "type": "secret",
+      "value": "sk_live_42-134"
+    },
+    {
+      "label": "Workspace URL",
+      "name": "domain-135",
+      "prefix": "https://",
+      "suffix": ".blocks.dev",
+      "type": "text",
+      "value": "studio-135"
+    },
+    {
+      "label": "Contact",
+      "name": "email-136",
+      "placeholder": "name@company.com",
+      "prefix": {
+        "icon": "inbox"
+      },
+      "suffix": {
+        "kbd": [
+          "mod",
+          "K"
+        ]
+      },
+      "type": "text"
+    },
+    {
+      "currency": "USD",
+      "label": "Plan price",
+      "name": "rate-137",
+      "suffix": "/mo",
+      "type": "text",
+      "value": 49
+    },
+    {
+      "label": "Quick filter",
+      "name": "query-138",
+      "placeholder": "Search commands",
+      "prefix": {
+        "icon": "search"
+      },
+      "suffix": {
+        "kbd": [
+          "mod",
+          "K"
+        ]
+      },
+      "type": "search"
+    },
+    {
+      "label": "API key",
+      "name": "api_key-139",
+      "prefix": {
+        "icon": "gear"
+      },
+      "reveal": true,
+      "set": true,
+      "suffix": "API",
+      "type": "secret",
+      "value": "sk_live_42-139"
+    },
+    {
+      "label": "Workspace URL",
+      "name": "domain-140",
+      "prefix": "https://",
+      "suffix": ".blocks.dev",
+      "type": "text",
+      "value": "studio-140"
+    },
+    {
+      "label": "Contact",
+      "name": "email-141",
+      "placeholder": "name@company.com",
+      "prefix": {
+        "icon": "inbox"
+      },
+      "suffix": {
+        "kbd": [
+          "mod",
+          "K"
+        ]
+      },
+      "type": "text"
+    },
+    {
+      "currency": "USD",
+      "label": "Plan price",
+      "name": "rate-142",
+      "suffix": "/mo",
+      "type": "text",
+      "value": 49
+    },
+    {
+      "label": "Quick filter",
+      "name": "query-143",
+      "placeholder": "Search commands",
+      "prefix": {
+        "icon": "search"
+      },
+      "suffix": {
+        "kbd": [
+          "mod",
+          "K"
+        ]
+      },
+      "type": "search"
+    },
+    {
+      "label": "API key",
+      "name": "api_key-144",
+      "prefix": {
+        "icon": "gear"
+      },
+      "reveal": true,
+      "set": true,
+      "suffix": "API",
+      "type": "secret",
+      "value": "sk_live_42-144"
+    },
+    {
+      "label": "Workspace URL",
+      "name": "domain-145",
+      "prefix": "https://",
+      "suffix": ".blocks.dev",
+      "type": "text",
+      "value": "studio-145"
+    },
+    {
+      "label": "Contact",
+      "name": "email-146",
+      "placeholder": "name@company.com",
+      "prefix": {
+        "icon": "inbox"
+      },
+      "suffix": {
+        "kbd": [
+          "mod",
+          "K"
+        ]
+      },
+      "type": "text"
+    },
+    {
+      "currency": "USD",
+      "label": "Plan price",
+      "name": "rate-147",
+      "suffix": "/mo",
+      "type": "text",
+      "value": 49
+    },
+    {
+      "label": "Quick filter",
+      "name": "query-148",
+      "placeholder": "Search commands",
+      "prefix": {
+        "icon": "search"
+      },
+      "suffix": {
+        "kbd": [
+          "mod",
+          "K"
+        ]
+      },
+      "type": "search"
+    },
+    {
+      "label": "API key",
+      "name": "api_key-149",
+      "prefix": {
+        "icon": "gear"
+      },
+      "reveal": true,
+      "set": true,
+      "suffix": "API",
+      "type": "secret",
+      "value": "sk_live_42-149"
+    },
+    {
+      "label": "Workspace URL",
+      "name": "domain-150",
+      "prefix": "https://",
+      "suffix": ".blocks.dev",
+      "type": "text",
+      "value": "studio-150"
+    },
+    {
+      "label": "Contact",
+      "name": "email-151",
+      "placeholder": "name@company.com",
+      "prefix": {
+        "icon": "inbox"
+      },
+      "suffix": {
+        "kbd": [
+          "mod",
+          "K"
+        ]
+      },
+      "type": "text"
+    },
+    {
+      "currency": "USD",
+      "label": "Plan price",
+      "name": "rate-152",
+      "suffix": "/mo",
+      "type": "text",
+      "value": 49
+    },
+    {
+      "label": "Quick filter",
+      "name": "query-153",
+      "placeholder": "Search commands",
+      "prefix": {
+        "icon": "search"
+      },
+      "suffix": {
+        "kbd": [
+          "mod",
+          "K"
+        ]
+      },
+      "type": "search"
+    },
+    {
+      "label": "API key",
+      "name": "api_key-154",
+      "prefix": {
+        "icon": "gear"
+      },
+      "reveal": true,
+      "set": true,
+      "suffix": "API",
+      "type": "secret",
+      "value": "sk_live_42-154"
+    },
+    {
+      "label": "Workspace URL",
+      "name": "domain-155",
+      "prefix": "https://",
+      "suffix": ".blocks.dev",
+      "type": "text",
+      "value": "studio-155"
+    },
+    {
+      "label": "Contact",
+      "name": "email-156",
+      "placeholder": "name@company.com",
+      "prefix": {
+        "icon": "inbox"
+      },
+      "suffix": {
+        "kbd": [
+          "mod",
+          "K"
+        ]
+      },
+      "type": "text"
+    },
+    {
+      "currency": "USD",
+      "label": "Plan price",
+      "name": "rate-157",
+      "suffix": "/mo",
+      "type": "text",
+      "value": 49
+    },
+    {
+      "label": "Quick filter",
+      "name": "query-158",
+      "placeholder": "Search commands",
+      "prefix": {
+        "icon": "search"
+      },
+      "suffix": {
+        "kbd": [
+          "mod",
+          "K"
+        ]
+      },
+      "type": "search"
+    },
+    {
+      "label": "API key",
+      "name": "api_key-159",
+      "prefix": {
+        "icon": "gear"
+      },
+      "reveal": true,
+      "set": true,
+      "suffix": "API",
+      "type": "secret",
+      "value": "sk_live_42-159"
+    },
+    {
+      "label": "Workspace URL",
+      "name": "domain-160",
+      "prefix": "https://",
+      "suffix": ".blocks.dev",
+      "type": "text",
+      "value": "studio-160"
+    },
+    {
+      "label": "Contact",
+      "name": "email-161",
+      "placeholder": "name@company.com",
+      "prefix": {
+        "icon": "inbox"
+      },
+      "suffix": {
+        "kbd": [
+          "mod",
+          "K"
+        ]
+      },
+      "type": "text"
+    },
+    {
+      "currency": "USD",
+      "label": "Plan price",
+      "name": "rate-162",
+      "suffix": "/mo",
+      "type": "text",
+      "value": 49
+    },
+    {
+      "label": "Quick filter",
+      "name": "query-163",
+      "placeholder": "Search commands",
+      "prefix": {
+        "icon": "search"
+      },
+      "suffix": {
+        "kbd": [
+          "mod",
+          "K"
+        ]
+      },
+      "type": "search"
+    },
+    {
+      "label": "API key",
+      "name": "api_key-164",
+      "prefix": {
+        "icon": "gear"
+      },
+      "reveal": true,
+      "set": true,
+      "suffix": "API",
+      "type": "secret",
+      "value": "sk_live_42-164"
+    },
+    {
+      "label": "Workspace URL",
+      "name": "domain-165",
+      "prefix": "https://",
+      "suffix": ".blocks.dev",
+      "type": "text",
+      "value": "studio-165"
+    },
+    {
+      "label": "Contact",
+      "name": "email-166",
+      "placeholder": "name@company.com",
+      "prefix": {
+        "icon": "inbox"
+      },
+      "suffix": {
+        "kbd": [
+          "mod",
+          "K"
+        ]
+      },
+      "type": "text"
+    },
+    {
+      "currency": "USD",
+      "label": "Plan price",
+      "name": "rate-167",
+      "suffix": "/mo",
+      "type": "text",
+      "value": 49
+    },
+    {
+      "label": "Quick filter",
+      "name": "query-168",
+      "placeholder": "Search commands",
+      "prefix": {
+        "icon": "search"
+      },
+      "suffix": {
+        "kbd": [
+          "mod",
+          "K"
+        ]
+      },
+      "type": "search"
+    },
+    {
+      "label": "API key",
+      "name": "api_key-169",
+      "prefix": {
+        "icon": "gear"
+      },
+      "reveal": true,
+      "set": true,
+      "suffix": "API",
+      "type": "secret",
+      "value": "sk_live_42-169"
+    },
+    {
+      "label": "Workspace URL",
+      "name": "domain-170",
+      "prefix": "https://",
+      "suffix": ".blocks.dev",
+      "type": "text",
+      "value": "studio-170"
+    },
+    {
+      "label": "Contact",
+      "name": "email-171",
+      "placeholder": "name@company.com",
+      "prefix": {
+        "icon": "inbox"
+      },
+      "suffix": {
+        "kbd": [
+          "mod",
+          "K"
+        ]
+      },
+      "type": "text"
+    },
+    {
+      "currency": "USD",
+      "label": "Plan price",
+      "name": "rate-172",
+      "suffix": "/mo",
+      "type": "text",
+      "value": 49
+    },
+    {
+      "label": "Quick filter",
+      "name": "query-173",
+      "placeholder": "Search commands",
+      "prefix": {
+        "icon": "search"
+      },
+      "suffix": {
+        "kbd": [
+          "mod",
+          "K"
+        ]
+      },
+      "type": "search"
+    },
+    {
+      "label": "API key",
+      "name": "api_key-174",
+      "prefix": {
+        "icon": "gear"
+      },
+      "reveal": true,
+      "set": true,
+      "suffix": "API",
+      "type": "secret",
+      "value": "sk_live_42-174"
+    },
+    {
+      "label": "Workspace URL",
+      "name": "domain-175",
+      "prefix": "https://",
+      "suffix": ".blocks.dev",
+      "type": "text",
+      "value": "studio-175"
+    },
+    {
+      "label": "Contact",
+      "name": "email-176",
+      "placeholder": "name@company.com",
+      "prefix": {
+        "icon": "inbox"
+      },
+      "suffix": {
+        "kbd": [
+          "mod",
+          "K"
+        ]
+      },
+      "type": "text"
+    },
+    {
+      "currency": "USD",
+      "label": "Plan price",
+      "name": "rate-177",
+      "suffix": "/mo",
+      "type": "text",
+      "value": 49
+    },
+    {
+      "label": "Quick filter",
+      "name": "query-178",
+      "placeholder": "Search commands",
+      "prefix": {
+        "icon": "search"
+      },
+      "suffix": {
+        "kbd": [
+          "mod",
+          "K"
+        ]
+      },
+      "type": "search"
+    },
+    {
+      "label": "API key",
+      "name": "api_key-179",
+      "prefix": {
+        "icon": "gear"
+      },
+      "reveal": true,
+      "set": true,
+      "suffix": "API",
+      "type": "secret",
+      "value": "sk_live_42-179"
+    },
+    {
+      "label": "Workspace URL",
+      "name": "domain-180",
+      "prefix": "https://",
+      "suffix": ".blocks.dev",
+      "type": "text",
+      "value": "studio-180"
+    },
+    {
+      "label": "Contact",
+      "name": "email-181",
+      "placeholder": "name@company.com",
+      "prefix": {
+        "icon": "inbox"
+      },
+      "suffix": {
+        "kbd": [
+          "mod",
+          "K"
+        ]
+      },
+      "type": "text"
+    },
+    {
+      "currency": "USD",
+      "label": "Plan price",
+      "name": "rate-182",
+      "suffix": "/mo",
+      "type": "text",
+      "value": 49
+    },
+    {
+      "label": "Quick filter",
+      "name": "query-183",
+      "placeholder": "Search commands",
+      "prefix": {
+        "icon": "search"
+      },
+      "suffix": {
+        "kbd": [
+          "mod",
+          "K"
+        ]
+      },
+      "type": "search"
+    },
+    {
+      "label": "API key",
+      "name": "api_key-184",
+      "prefix": {
+        "icon": "gear"
+      },
+      "reveal": true,
+      "set": true,
+      "suffix": "API",
+      "type": "secret",
+      "value": "sk_live_42-184"
+    },
+    {
+      "label": "Workspace URL",
+      "name": "domain-185",
+      "prefix": "https://",
+      "suffix": ".blocks.dev",
+      "type": "text",
+      "value": "studio-185"
+    },
+    {
+      "label": "Contact",
+      "name": "email-186",
+      "placeholder": "name@company.com",
+      "prefix": {
+        "icon": "inbox"
+      },
+      "suffix": {
+        "kbd": [
+          "mod",
+          "K"
+        ]
+      },
+      "type": "text"
+    },
+    {
+      "currency": "USD",
+      "label": "Plan price",
+      "name": "rate-187",
+      "suffix": "/mo",
+      "type": "text",
+      "value": 49
+    },
+    {
+      "label": "Quick filter",
+      "name": "query-188",
+      "placeholder": "Search commands",
+      "prefix": {
+        "icon": "search"
+      },
+      "suffix": {
+        "kbd": [
+          "mod",
+          "K"
+        ]
+      },
+      "type": "search"
+    },
+    {
+      "label": "API key",
+      "name": "api_key-189",
+      "prefix": {
+        "icon": "gear"
+      },
+      "reveal": true,
+      "set": true,
+      "suffix": "API",
+      "type": "secret",
+      "value": "sk_live_42-189"
+    },
+    {
+      "label": "Workspace URL",
+      "name": "domain-190",
+      "prefix": "https://",
+      "suffix": ".blocks.dev",
+      "type": "text",
+      "value": "studio-190"
+    },
+    {
+      "label": "Contact",
+      "name": "email-191",
+      "placeholder": "name@company.com",
+      "prefix": {
+        "icon": "inbox"
+      },
+      "suffix": {
+        "kbd": [
+          "mod",
+          "K"
+        ]
+      },
+      "type": "text"
+    },
+    {
+      "currency": "USD",
+      "label": "Plan price",
+      "name": "rate-192",
+      "suffix": "/mo",
+      "type": "text",
+      "value": 49
+    },
+    {
+      "label": "Quick filter",
+      "name": "query-193",
+      "placeholder": "Search commands",
+      "prefix": {
+        "icon": "search"
+      },
+      "suffix": {
+        "kbd": [
+          "mod",
+          "K"
+        ]
+      },
+      "type": "search"
+    },
+    {
+      "label": "API key",
+      "name": "api_key-194",
+      "prefix": {
+        "icon": "gear"
+      },
+      "reveal": true,
+      "set": true,
+      "suffix": "API",
+      "type": "secret",
+      "value": "sk_live_42-194"
+    },
+    {
+      "label": "Workspace URL",
+      "name": "domain-195",
+      "prefix": "https://",
+      "suffix": ".blocks.dev",
+      "type": "text",
+      "value": "studio-195"
+    },
+    {
+      "label": "Contact",
+      "name": "email-196",
+      "placeholder": "name@company.com",
+      "prefix": {
+        "icon": "inbox"
+      },
+      "suffix": {
+        "kbd": [
+          "mod",
+          "K"
+        ]
+      },
+      "type": "text"
+    },
+    {
+      "currency": "USD",
+      "label": "Plan price",
+      "name": "rate-197",
+      "suffix": "/mo",
+      "type": "text",
+      "value": 49
+    },
+    {
+      "label": "Quick filter",
+      "name": "query-198",
+      "placeholder": "Search commands",
+      "prefix": {
+        "icon": "search"
+      },
+      "suffix": {
+        "kbd": [
+          "mod",
+          "K"
+        ]
+      },
+      "type": "search"
+    },
+    {
+      "label": "API key",
+      "name": "api_key-199",
+      "prefix": {
+        "icon": "gear"
+      },
+      "reveal": true,
+      "set": true,
+      "suffix": "API",
+      "type": "secret",
+      "value": "sk_live_42-199"
+    }
+  ],
+  "id": "affix",
+  "type": "form"
+}

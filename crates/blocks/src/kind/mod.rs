@@ -2,6 +2,7 @@ use serde::{Deserialize, Serialize};
 
 #[macro_use]
 mod macros;
+mod affix;
 mod core;
 mod craft;
 mod field;
@@ -14,6 +15,7 @@ mod sample;
 mod sent;
 pub(crate) mod tracks;
 
+pub use affix::*;
 pub(crate) use core::words as timeline_words;
 pub use core::*;
 pub use craft::*;

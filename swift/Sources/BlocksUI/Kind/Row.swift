@@ -126,8 +126,17 @@ internal struct RowBlock: View {
         .modifier(Lifted(lifted: block.lifted == true))
     }
 
-    private var buttons: some View {
-        ForEach(acts.indices, id: \.self) { RowButton(button: acts[$0]) }
+    @ViewBuilder private var buttons: some View {
+        if block.buttons_joined == true && acts.count >= 2 {
+            JoinedGroup(label: block.title) {
+                ForEach(acts.indices, id: \.self) { index in
+                    if index > 0 { SplitDivider() }
+                    RowButton(button: acts[index])
+                }
+            }
+        } else {
+            ForEach(acts.indices, id: \.self) { RowButton(button: acts[$0]) }
+        }
     }
 
     @ViewBuilder private var trailing: some View {

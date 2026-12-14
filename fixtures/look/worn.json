@@ -6,7 +6,8 @@
     ],
     "button": [
       "button",
-      "button-label"
+      "button-label",
+      "surface"
     ],
     "card": [
       "button",

@@ -1,7 +1,7 @@
 .fd.sr .sb{flex:2}
-.sb{display:flex;align-items:center;min-width:0;min-height:calc(var(--ctl) + var(--s1));background:var(--card);border:1px solid var(--edge);border-radius:var(--radius)}
-.sb:focus-within{outline:var(--ring) solid var(--l);outline-offset:calc(-1 * var(--ring))}
-.fd .sb>input{flex:1;min-width:0;align-self:stretch;border:0;background:none;outline:0;appearance:none}
+.sb{display:flex;align-items:center;min-width:0;min-height:calc(var(--ctl) + var(--s1));background:var(--card);border:1px solid var(--edge);border-radius:var(--r-row,var(--radius))}
+.sb:focus-within{outline:var(--ring) solid var(--l);outline-offset:var(--ring)}
+.fd .sb>input{flex:1 1 0;min-width:var(--fda-min);align-self:stretch;border:0;background:none;outline:0;appearance:none}
 .sb>input::-webkit-search-cancel-button,.sb>input::-webkit-search-decoration{appearance:none}
 .sbn{flex:none;padding:0 var(--s2);color:var(--mute);font-size:var(--fs-meta);font-variant-numeric:tabular-nums;white-space:nowrap}
 .sbn:empty{display:none}
@@ -12,5 +12,8 @@
 .fd.sr.solo{border:0;min-height:0}
 .fd.sr.solo .fl{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(100%);white-space:nowrap}
 .fd.sr.solo .sb{min-height:var(--hit)}
-.fd.sr.err .sb{box-shadow:inset var(--mark) 0 0 var(--r)}
+.fd.sr.err .sb{border-color:var(--r);box-shadow:inset var(--mark) 0 0 var(--r)}
+.fd.sr.chg:not(.err) .sb{border-color:var(--a)}
+.fd.sr.chg:not(.err) .sb>input{color:var(--fk-a)}
 .list>[data-miss]{display:none}
+@media (max-width:599px){.sb{min-height:44px}}

@@ -1,5 +1,5 @@
 import { createElement, type MouseEvent, type ReactNode, useEffect, useRef, useState } from "react";
-import { type Act, actionOf, type EmptyState, type Figure, figured, figureTile, haptic, iconFallback, imageUrl, type Label, linkable, splitFence, type Tap, tileTone, toneGlyph, toneVar, value } from "../../src/core/index.ts";
+import { type Act, actionOf, type Affix, affixParts, type EmptyState, type Figure, figured, figureTile, haptic, iconFallback, imageUrl, kbdAriaLabel, kbdAriaShortcuts, kbdKey, type Label, linkable, splitFence, type Tap, tileTone, toneGlyph, toneVar, value } from "../../src/core/index.ts";
 import { fill, hueClass } from "../../src/core/chip.ts";
 import type { Ctx } from "./act.ts";
 import { type Attrs, h, styled } from "./h.ts";
@@ -23,18 +23,76 @@ export const out = (url: string) => ({ href: url, target: "_blank", rel: "noopen
 /// What makes a non-button element pressable, by click or Enter.
 export const press = (go: () => void) => ({ role: "button", tabIndex: 0, onClick: go, onKeyDown: (e: { key: string }) => e.key === "Enter" && go() });
 
+/// A chord of keycap chips; `hidden` marks it `aria-hidden` for controls, otherwise gives it an accessible label for prose.
+export function kbds(keys: readonly string[], hidden: boolean, proseLabel?: string): ReactNode {
+  const attrs = hidden ? { "aria-hidden": "true" } : { "aria-label": proseLabel || kbdAriaLabel(keys) };
+  return h("span", "b-kbds", attrs, ...keys.map((k, i) => h("kbd", "b-kbd", { key: i }, kbdKey(k))));
+}
+
+/// Normalizes an inline field affix into its rendered span and ARIA metadata for the paired input.
+export function affixMeta(
+  affix: Affix | null | undefined,
+  side: "pre" | "suf",
+  id: string,
+  hidden = false,
+): { node: ReactNode; describedBy?: string; keyShortcuts?: string } {
+  const parts = affixParts(affix);
+  if (!parts) return { node: null };
+  if (parts.text) {
+    return { node: h("span", `fda fda-${side}`, { id, hidden: hidden || undefined }, parts.text), describedBy: id };
+  }
+  if (parts.icon) {
+    const svg = svgIcon(parts.icon);
+    return svg ? { node: h("span", `fda fda-${side}`, { "aria-hidden": "true", hidden: hidden || undefined }, svg) } : { node: null };
+  }
+  if (parts.kbd) {
+    return {
+      node: h("span", `fda fda-${side}`, { "aria-hidden": "true", hidden: hidden || undefined }, kbds(parts.kbd, true)),
+      keyShortcuts: kbdAriaShortcuts(parts.kbd),
+    };
+  }
+  return { node: null };
+}
+
+/// Optional visual/a11y decorations on a button or act.
+export type BtnOpt = { kbd?: string[] | null | undefined; pressed?: boolean | null | undefined; icon?: string | null | undefined; tail?: ReactNode };
+
+/// ARIA attributes shared by buttons and menu triggers.
+export function btnAria(hint?: string | null, pressed?: boolean | null, kbd?: readonly string[] | null): Attrs {
+  return {
+    "aria-description": hint || undefined,
+    "aria-pressed": pressed != null ? String(pressed) : undefined,
+    "aria-keyshortcuts": kbd?.length ? kbdAriaShortcuts(kbd) : undefined,
+  };
+}
+
+/// Inner content nodes shared by buttons and menu triggers.
+export function btnKids(label: unknown, part: string, hint?: string | null, opt?: BtnOpt): ReactNode[] {
+  const k = opt?.kbd;
+  return [
+    opt?.icon ? svgIcon(opt.icon, "b-ic-btn") : null,
+    h("span", part, null, String(label ?? "")),
+    k?.length ? kbds(k, true) : null,
+    opt?.tail ?? null,
+    hint ? h("small", "b-hint", { "aria-hidden": "true" }, hint) : null,
+  ];
+}
+
 /// A button as the HTML renderer's `btn` draws one: a link when it has a url, its label in a span, then its `hint` tip; `off` disables a button.
-export const btn = (label: unknown, cls: string, url: string | undefined, action: unknown, attrs: Attrs, off = false, part = "as-button-label", hint?: string | null) => {
-  const own = { "data-action": typeof action === "string" && action ? action : undefined, "aria-description": hint || undefined, ...attrs };
-  const span = h("span", part, null, String(label ?? ""));
-  const tip = hint ? h("small", "b-hint", { "aria-hidden": "true" }, hint) : null;
-  return url ? h("a", `btn ${cls}`, { ...own, ...out(url) }, span, tip) : h("button", cls, { type: "button", ...own, disabled: off || undefined }, span, tip);
+export const btn = (label: unknown, cls: string, url: string | undefined, action: unknown, attrs: Attrs, off = false, part = "as-button-label", hint?: string | null, opt?: BtnOpt) => {
+  const own: Attrs = {
+    "data-action": typeof action === "string" && action ? action : undefined,
+    ...btnAria(hint, opt?.pressed, opt?.kbd),
+    ...attrs,
+  };
+  const kids = btnKids(label, part, hint, opt);
+  return url ? h("a", `btn ${cls}`, { ...own, ...out(url) }, ...kids) : h("button", cls, { type: "button", ...own, disabled: off || undefined }, ...kids);
 };
 
 /// An act's button, marked with the action its `enabled` turns off and off while it does.
 export const act = (a: Act, cls: string, cx: Ctx, url: string | undefined, go: (() => void) | undefined) => {
   const k = actionOf(a);
-  return btn(a.label, cls, url, sends(a.tap, a.action), { "data-act": k || undefined, onClick: go }, k !== undefined && cx.v.acts.has(k));
+  return btn(a.label, cls, url, sends(a.tap, a.action), { "data-act": k || undefined, onClick: go }, k !== undefined && cx.v.acts.has(k), undefined, undefined, { kbd: a.kbd, pressed: a.pressed });
 };
 
 const rec = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null;

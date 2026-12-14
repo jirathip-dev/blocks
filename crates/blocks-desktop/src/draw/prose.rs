@@ -273,6 +273,29 @@ fn tick(ui: &mut Ui, on: bool, name: &str) {
     r.widget_info(|| WidgetInfo::selected(egui::Role::CheckBox, false, on, name));
 }
 
+fn span_text(ui: &mut Ui, look: &Look, s: &Span, spec: FontSpec) {
+    let mut t = RichText::new(&s.text)
+        .size(spec.size)
+        .line_height(Some(spec.line_height))
+        .color(ink(ui, look));
+    if s.bold == Some(true) || spec.bold {
+        t = t.strong();
+    }
+    if s.italic == Some(true) {
+        t = t.italics();
+    }
+    if s.code == Some(true) {
+        t = t.code();
+    }
+    if s.strike == Some(true) {
+        t = t.strikethrough();
+    }
+    match &s.link {
+        Some(url) => bidi::link(ui, t.color(look.link(ui)).underline(), url),
+        None => bidi::label(ui, t),
+    };
+}
+
 fn spans(ui: &mut Ui, cx: &Cx<'_>, all: &[Span], spec: FontSpec, end: bool) {
     let look = cx.look;
     if all.is_empty() && end {
@@ -300,26 +323,11 @@ fn spans(ui: &mut Ui, cx: &Cx<'_>, all: &[Span], spec: FontSpec, end: bool) {
                     continue;
                 }
             }
-            let mut t = RichText::new(&s.text)
-                .size(spec.size)
-                .line_height(Some(spec.line_height))
-                .color(ink(ui, look));
-            if s.bold == Some(true) || spec.bold {
-                t = t.strong();
+            if let Some(keys) = s.kbd.as_deref().filter(|k| !k.is_empty()) {
+                crate::kbd::paint_caps(ui, cx, keys, crate::kbd::KbdTone::Plain);
+                continue;
             }
-            if s.italic == Some(true) {
-                t = t.italics();
-            }
-            if s.code == Some(true) {
-                t = t.code();
-            }
-            if s.strike == Some(true) {
-                t = t.strikethrough();
-            }
-            match &s.link {
-                Some(url) => bidi::link(ui, t.color(look.link(ui)).underline(), url),
-                None => bidi::label(ui, t),
-            };
+            span_text(ui, look, s, spec);
         }
         if end {
             caret(ui, look, spec.size);

@@ -1,8 +1,10 @@
 import { fill } from "../../core/field/files.ts";
 import { hits, typing } from "../../core/field/match.ts";
+import { affixParts } from "../../core/keys.ts";
 import type { SearchField } from "../../gen/types.ts";
 import { draft } from "../ctx.ts";
-import { btn, el, h } from "../dom.ts";
+import { affixEl, btn, el, h } from "../dom.ts";
+import { affixId, focusBox } from "./_input.ts";
 import { type FieldView, word } from "./_view.ts";
 
 const rows = (t: HTMLElement) => Array.from(t.children).filter((e): e is HTMLElement => e instanceof HTMLElement && e.dataset["block"] != null);
@@ -22,6 +24,12 @@ function seek(t: HTMLElement, q: string, none: HTMLElement): [number, number] {
   return [n, all.length];
 }
 
+function aim(box: HTMLElement, filters?: string | null): HTMLElement | null {
+  const root = box.isConnected ? box.getRootNode() : null;
+  const t = root && filters != null && (root instanceof Document || root instanceof ShadowRoot) ? root.querySelector<HTMLElement>(`[data-block][data-id="${CSS.escape(filters)}"]`) : null;
+  return t?.dataset["block"] === "list" || t?.dataset["block"] === "table" ? t : null;
+}
+
 export const search: FieldView<Omit<SearchField, "value"> & { value?: unknown }> = {
   row: " sr",
   draw(x, c) {
@@ -34,15 +42,14 @@ export const search: FieldView<Omit<SearchField, "value"> & { value?: unknown }>
     const n = el("span", "sbn");
     n.setAttribute("aria-live", "polite");
     const clear = btn(w("clear"), "sbx");
-    const box = h("span", "sb", i, n, clear);
+    const pre = affixEl(x.prefix, "pre", affixId(c.key, x.name, "pre"), i);
+    const suf = affixEl(x.suffix, "suf", affixId(c.key, x.name, "suf"), i);
+    const kbdSuf = Boolean(affixParts(x.suffix)?.kbd);
+    const box = h("span", "sb", ...(pre ? [pre] : []), i, n, clear, ...(suf ? [suf] : []));
+    focusBox(box, i);
     const none = h("div", "lsm sm");
-    const aim = () => {
-      const root = box.isConnected ? box.getRootNode() : null;
-      const t = root && x.filters != null && (root instanceof Document || root instanceof ShadowRoot) ? root.querySelector<HTMLElement>(`[data-block][data-id="${CSS.escape(x.filters)}"]`) : null;
-      return t?.dataset["block"] === "list" || t?.dataset["block"] === "table" ? t : null;
-    };
     const filter = () => {
-      const t = aim();
+      const t = aim(box, x.filters);
       if (!t) return;
       none.replaceChildren(fill(w("nomatch"), { q: i.value }), " ", btn(w("clear")));
       none.lastElementChild?.addEventListener("click", wipe);
@@ -57,7 +64,10 @@ export const search: FieldView<Omit<SearchField, "value"> & { value?: unknown }>
     };
     const set = c.set;
     const send = set && !x.filters ? typing(set, busy) : undefined;
-    const shown = () => (clear.hidden = !i.value);
+    const shown = () => {
+      clear.hidden = !i.value;
+      if (suf && kbdSuf) suf.hidden = Boolean(i.value);
+    };
     function wipe() {
       i.value = "";
       c.store.put(c.key + x.name, null);
@@ -74,3 +84,4 @@ export const search: FieldView<Omit<SearchField, "value"> & { value?: unknown }>
     return { el: box, sent: () => i.value };
   },
 };
+

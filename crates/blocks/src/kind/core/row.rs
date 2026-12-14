@@ -29,6 +29,7 @@ kind! {
         style: Option<RowStyle>,
         button: Option<Act>,
         buttons: Option<Vec<Act>>,
+        buttons_joined: Option<bool>,
         unread: Option<bool>,
         handle: Option<bool>,
         lifted: Option<bool>,
@@ -239,7 +240,34 @@ pub(super) fn sample() -> Vec<Block> {
         Block::Row(Box::new(changed)),
         Block::Row(Box::new(avatar)),
         Block::Row(Box::new(initials)),
+        Block::Row(Box::new(joined())),
     ]
+}
+
+fn joined() -> Row {
+    Row::new("Metrics range")
+        .id("joined")
+        .subtitle(Toned::Text("Rollup window".into()))
+        .buttons(vec![
+            Act {
+                label: "Day".into(),
+                action: Some("range-day".into()),
+                pressed: Some(true),
+                ..Act::default()
+            },
+            Act {
+                label: "Week".into(),
+                action: Some("range-week".into()),
+                ..Act::default()
+            },
+            Act {
+                label: "Month".into(),
+                action: Some("range-month".into()),
+                kbd: Some(vec!["M".into()]),
+                ..Act::default()
+            },
+        ])
+        .buttons_joined(true)
 }
 
 fn order() -> Row {

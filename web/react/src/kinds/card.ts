@@ -28,7 +28,15 @@ export function card({ b, hooks }: V<Card>) {
   const meta = b.meta ? [" ", h("span", "m", null, ticked(b.meta, cx))] : [];
   const buttons = b.buttons ?? [];
   const headButtons = b.buttons_at === "header" && buttons.length > 0;
-  const bar = buttons.length ? h("div", "bar b-card__actions", null, ...kids(buttons)) : null;
+  const joined = Boolean(b.buttons_joined) && buttons.length >= 2;
+  const bar = buttons.length
+    ? h(
+        "div",
+        joined ? "bar b-card__actions b-btng" : "bar b-card__actions",
+        joined ? { role: "group", "aria-label": b.title || "Actions" } : null,
+        ...kids(buttons, !joined),
+      )
+    : null;
   const head = b.title || b.badge || b.dot || avatars.length || headButtons ? h("div", "ch", null, dot, h("b", "b-card__title as-title-label", null, b.title ?? ""), ...badge, ...meta, avs, headButtons ? bar : null) : null;
   const pills = chips("div", "b-card__badges", "b-card__badge", badges, cx);
   const s = !b.subtitle ? null : typeof b.subtitle === "string" ? { text: b.subtitle, tone: null } : b.subtitle;

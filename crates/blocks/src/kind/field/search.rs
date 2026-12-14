@@ -1,17 +1,26 @@
 use super::Word;
 use crate::expr::Expr;
-use crate::kind::Check;
+use crate::kind::{Affix, Check};
 
 field! {
-    /// A search box: filters a list or table on the screen, or sends its text in a live form.
+    /// A search box: filters a list or table on the screen, or sends its text in a live form; `prefix` and `suffix` draw inline adornments inside the input frame.
     pub struct SearchField {
         value: Option<String>,
         placeholder: Option<String>,
         filters: Option<String>,
+        prefix: Option<Affix>,
+        suffix: Option<Affix>,
     }
 }
 
 impl SearchField {
+    pub(crate) fn unfit(&self) -> Option<String> {
+        self.prefix
+            .as_ref()
+            .and_then(Affix::unfit)
+            .or_else(|| self.suffix.as_ref().and_then(Affix::unfit))
+    }
+
     /// Its role in the drawn tree.
     pub const ROLE: &str = "searchbox";
 

@@ -91,7 +91,7 @@ public struct MenuItems: View {
         ForEach(Array(acts.enumerated()), id: \.offset) { at, item in
             if at == rule { Divider() }
             Button(role: item.bad ? .destructive : nil) { run(item) } label: {
-                if let symbol = item.symbol { Label(item.label, systemImage: symbol) } else { Text(item.label) }
+                if let symbol = item.symbol { Label(item.menuLabel, systemImage: symbol) } else { Text(item.menuLabel) }
             }
             .disabled(item.off(behaved.view.acts, pending))
             .modifier(Identified(id: Source(item).sent()?.action, action: true))

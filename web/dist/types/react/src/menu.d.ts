@@ -6,7 +6,15 @@ type On = {
     block?: string | null | undefined;
     said?: string;
     title?: string;
+    expanded?: boolean;
     kids?: ReactNode[];
+    kbd?: string[] | null | undefined;
+    pressed?: boolean | null | undefined;
+    icon?: string | null | undefined;
+    tail?: ReactNode;
+    hint?: string | null | undefined;
+    attrs?: Attrs;
+    disabled?: boolean;
     first?: {
         label: string;
         go: () => void;

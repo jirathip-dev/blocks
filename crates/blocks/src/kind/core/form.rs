@@ -2,7 +2,7 @@ use serde::{Deserialize, Serialize};
 
 use crate::kind::sample::field;
 use crate::kind::{
-    Act, Autosave, Block, Field, FieldDefault, FieldValue, Keyboard, Label, NamedDefault, PickerField, PickerLook,
+    Act, Autosave, Block, Field, FieldDefault, FieldValue, Fit, Keyboard, Label, NamedDefault, PickerField, PickerLook,
     SaveState, SectionFold, SliderField, Submit, TextField, ToggleField, ToggleLook, Tone,
 };
 
@@ -55,6 +55,10 @@ impl Form {
     }
 }
 
+impl Fit for Form {
+    const UNFIT: Option<fn(&Self) -> Option<String>> = Some(|f| f.all_fields().find_map(Field::unfit));
+}
+
 pub(super) fn sample() -> Vec<Block> {
     vec![
         Block::Form(Box::new(
@@ -88,6 +92,7 @@ pub(super) fn sample() -> Vec<Block> {
         )),
         changed_sample(),
         code_sample(),
+        affix_sample(),
         Block::Config(Box::new(
             Form::new(vec![field("repo", "Repo")]).id("settings").action("save"),
         )),
@@ -110,6 +115,56 @@ pub(super) fn sample() -> Vec<Block> {
         )),
         crew_sample(),
     ]
+}
+
+fn affix_sample() -> Block {
+    use crate::kind::{AffixPart, SearchField, SecretField};
+    let icon = |name: &str| AffixPart {
+        icon: Some(name.into()),
+        ..AffixPart::default()
+    };
+    let kbd = |keys: &[&str]| AffixPart {
+        kbd: Some(keys.iter().map(|k| (*k).to_string()).collect()),
+        ..AffixPart::default()
+    };
+    let domain = TextField::new("domain")
+        .label("Workspace URL")
+        .prefix("https://")
+        .suffix(".blocks.dev")
+        .value(FieldValue::Text("studio".into()));
+    let email = TextField::new("email")
+        .label("Contact")
+        .prefix(icon("inbox"))
+        .suffix(kbd(&["mod", "K"]))
+        .placeholder("name@company.com");
+    let rate = TextField::new("rate")
+        .label("Plan price")
+        .currency("USD")
+        .suffix("/mo")
+        .value(FieldValue::Number(49.into()));
+    let query = SearchField::new("query")
+        .label("Quick filter")
+        .placeholder("Search commands")
+        .prefix(icon("search"))
+        .suffix(kbd(&["mod", "K"]));
+    let token = SecretField::new("api_key")
+        .label("API key")
+        .prefix(icon("gear"))
+        .suffix("API")
+        .set(true)
+        .reveal(true)
+        .value("sk_live_42");
+    Block::Form(Box::new(
+        Form::new(vec![
+            domain.into(),
+            email.into(),
+            rate.into(),
+            query.into(),
+            token.into(),
+        ])
+        .id("affix")
+        .action("save-affix"),
+    ))
 }
 
 fn crew_sample() -> Block {

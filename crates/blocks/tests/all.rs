@@ -15,6 +15,7 @@ mod gesture;
 mod guard;
 mod guard_fix;
 mod import;
+mod inline_craft;
 mod layout;
 mod look_code;
 mod model;

@@ -58,8 +58,13 @@ export function card(b: Card, c: Ctx): HTMLElement {
   }
   const buttons = b.buttons ?? [];
   const headButtons = b.buttons_at === "header" && buttons.length > 0;
-  const bar = buttons.length ? el("div", "bar b-card__actions") : null;
-  if (bar) bar.append(...kids(buttons, c));
+  const joined = Boolean(b.buttons_joined) && buttons.length >= 2;
+  const bar = buttons.length ? el("div", joined ? "bar b-card__actions b-btng" : "bar b-card__actions") : null;
+  if (bar && joined) {
+    bar.setAttribute("role", "group");
+    bar.setAttribute("aria-label", b.title || "Actions");
+  }
+  if (bar) bar.append(...kids(buttons, c, !joined));
   if (headButtons && bar) head.append(bar);
   const more = menu("menu", "⋯", b.menu ?? [], "", c, { block: b.id, said: `More ${b.title ?? ""}`.trim() });
   head.append(...more);

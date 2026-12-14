@@ -88,6 +88,7 @@ pub(crate) struct W<'a> {
     pub(crate) tile: Option<String>,
     pub(crate) label: &'static str,
     pub(crate) pic: Option<Pic>,
+    pub(crate) kbd: Vec<String>,
     pub(crate) viewed: Vec<Value>,
     pub(crate) at: Option<String>,
     n: u32,
@@ -112,6 +113,7 @@ impl<'a> W<'a> {
             tile: None,
             label: "",
             pic: None,
+            kbd: Vec::new(),
             viewed: Vec::new(),
             at: get(root, "at").map(str::to_owned),
             n: 0,
@@ -238,6 +240,28 @@ impl<'a> W<'a> {
         if let Some(t) = hint {
             all.push(("aria-description", t));
         }
+        let mut keys = std::mem::take(&mut self.kbd);
+        if keys.is_empty() {
+            if let Some(b) = hook {
+                keys = kbd_list(b);
+            }
+        }
+        let shortcuts = if keys.is_empty() {
+            None
+        } else {
+            Some(crate::kind::kbd_aria_shortcuts(&keys, true))
+        };
+        if let Some(s) = shortcuts.as_deref() {
+            if !all.iter().any(|(k, _)| *k == "aria-keyshortcuts") {
+                all.push(("aria-keyshortcuts", s));
+            }
+        }
+        if !all.iter().any(|(k, _)| *k == "aria-pressed") {
+            if let Some(on) = hook.and_then(|b| b.get("pressed")).and_then(Value::as_bool) {
+                all.push(("aria-pressed", if on { "true" } else { "false" }));
+            }
+        }
+        self.hook_icon(hook);
         let (tag, cls) = if a {
             ("a", format!("btn {cls}").trim_end().to_string())
         } else {
@@ -247,7 +271,36 @@ impl<'a> W<'a> {
             Some(b) => self.open_block(tag, &cls, b, &all),
             None => self.open(tag, &cls, &all),
         }
-        let icon = match self.pic.take() {
+        let icon = self.btn_pic();
+        let part = self.part();
+        if !icon {
+            self.el("span", part, label);
+            if !keys.is_empty() {
+                kbds_html(self, &keys, true, None);
+            }
+        }
+        if let Some(t) = hint {
+            self.open("small", "b-hint", &[("aria-hidden", "true")]);
+            self.text(t);
+            self.close("small");
+        }
+        self.close(tag);
+    }
+
+    fn hook_icon(&mut self, hook: Option<&Value>) {
+        if self.pic.is_none() {
+            if let Some(svg) = hook
+                .and_then(|b| get(b, "icon"))
+                .and_then(crate::theme::icon)
+                .map(|i| i.svg("b-ic-btn"))
+            {
+                self.pic = Some(Pic::Icon(svg, false));
+            }
+        }
+    }
+
+    fn btn_pic(&mut self) -> bool {
+        match self.pic.take() {
             Some(Pic::Src(src)) => {
                 self.open(
                     "img",
@@ -266,17 +319,7 @@ impl<'a> W<'a> {
                 alone
             }
             None => false,
-        };
-        let part = self.part();
-        if !icon {
-            self.el("span", part, label);
         }
-        if let Some(t) = hint {
-            self.open("small", "b-hint", &[("aria-hidden", "true")]);
-            self.text(t);
-            self.close("small");
-        }
-        self.close(tag);
     }
 
     pub(crate) fn submit(
@@ -333,12 +376,52 @@ impl<'a> W<'a> {
         if crate::behave::sends(a).is_some_and(|k| self.view.acts.contains(k)) {
             all.push(("disabled", ""));
         }
+        if let Some(on) = a.get("pressed").and_then(Value::as_bool) {
+            all.push(("aria-pressed", if on { "true" } else { "false" }));
+        }
+        self.kbd = kbd_list(a);
         self.btn(&shown(a.get("label")), cls, &go, &all, None);
     }
 
     pub(crate) fn screen(&self) -> &str {
         &self.screen
     }
+
+    pub(crate) fn next_id(&mut self) -> u32 {
+        self.n += 1;
+        self.n
+    }
+}
+
+pub(crate) fn kbd_list(v: &Value) -> Vec<String> {
+    v.get("kbd")
+        .and_then(Value::as_array)
+        .map(|arr| {
+            arr.iter()
+                .filter_map(Value::as_str)
+                .filter(|s| !s.trim().is_empty())
+                .map(str::to_owned)
+                .collect()
+        })
+        .unwrap_or_default()
+}
+
+pub(crate) fn kbds_html(w: &mut W<'_>, keys: &[String], hidden: bool, prose_label: Option<&str>) {
+    if keys.is_empty() {
+        return;
+    }
+    if hidden {
+        w.open("span", "b-kbds", &[("aria-hidden", "true")]);
+    } else {
+        let label = prose_label
+            .filter(|s| !s.is_empty())
+            .map_or_else(|| crate::kind::kbd_aria_label(keys, true), str::to_owned);
+        w.open("span", "b-kbds", &[("aria-label", label.as_str())]);
+    }
+    for k in keys {
+        w.el("kbd", "b-kbd", crate::kind::kbd_resolve(k, true));
+    }
+    w.close("span");
 }
 
 pub(crate) fn one(k: &str, v: Option<&Value>) -> Value {

@@ -1,0 +1,12 @@
+{
+  "type": "button",
+  "id": "kbd",
+  "label": "Deploy",
+  "style": "primary",
+  "action": "deploy",
+  "kbd": [
+    "mod",
+    "Enter"
+  ],
+  "icon": "send"
+}

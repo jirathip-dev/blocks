@@ -1,0 +1,25 @@
+{
+  "type": "row",
+  "id": "joined",
+  "title": "Metrics range",
+  "subtitle": "Rollup window",
+  "buttons": [
+    {
+      "label": "Day",
+      "action": "range-day",
+      "pressed": true
+    },
+    {
+      "label": "Week",
+      "action": "range-week"
+    },
+    {
+      "label": "Month",
+      "action": "range-month",
+      "kbd": [
+        "M"
+      ]
+    }
+  ],
+  "buttons_joined": true
+}

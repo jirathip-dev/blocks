@@ -2,8 +2,8 @@ import { codeDigits } from "../../core/field/code.ts";
 import { caret, grouped, kept, ungrouped } from "../../core/field/currency.ts";
 import type { Field, TextField } from "../../gen/types.ts";
 import { draft } from "../ctx.ts";
-import { el, h } from "../dom.ts";
-import { copier, edged, input } from "./_input.ts";
+import { affixEl, el, h } from "../dom.ts";
+import { affixId, copier, edged, input } from "./_input.ts";
 import type { FieldCtx, FieldOut, FieldView } from "./_view.ts";
 
 function box(x: TextField, c: FieldCtx, lines: number): FieldOut {
@@ -34,6 +34,7 @@ function money(x: TextField, c: FieldCtx, code: string): FieldOut {
   const { el: t } = input(x, c, false, x.placeholder ?? "");
   t.inputMode = "decimal";
   t.name = x.name;
+  if (x.error) t.setAttribute("aria-invalid", "true");
   t.value = grouped(t.value);
   t.dataset["was"] = grouped(t.dataset["was"] ?? "");
   t.addEventListener("input", () => {
@@ -45,7 +46,16 @@ function money(x: TextField, c: FieldCtx, code: string): FieldOut {
   });
   if (c.set) t.onchange = () => c.set?.(ungrouped(t.value));
   const sent = () => ungrouped(t.value) ?? undefined;
-  return { el: h("span", "cur", h("span", "cuc", code), t), sent };
+  const suf = affixEl(x.suffix, "suf", affixId(c.key, x.name, "suf"), t);
+  if (!suf) return { el: h("span", "cur", h("span", "cuc", code), t), sent };
+  const wrap = h("span", "fed cur", h("span", "cuc", code), t, suf);
+  wrap.addEventListener("mousedown", (e) => {
+    if (e.target !== t && !(e.target instanceof Element && e.target.closest("button"))) {
+      e.preventDefault();
+      t.focus();
+    }
+  });
+  return { el: wrap, sent };
 }
 
 function code(x: TextField, c: FieldCtx, count: number): FieldOut {
@@ -106,6 +116,8 @@ export const text: FieldView<Extract<Field, { type: "text" }>> = {
     if (x.lines != null) return box(x, c, x.lines);
     const one = input(x, c, false, x.placeholder ?? "");
     const kept = String(x.value ?? "");
-    return x.enabled === false && kept ? { ...one, el: edged(x, one.el, copier(() => kept, c)) } : one;
+    const tools = x.enabled === false && kept ? [copier(() => kept, c)] : [];
+    return tools.length || x.prefix != null || x.suffix != null ? { ...one, el: edged(x, one.el, c, ...tools) } : one;
   },
 };
+

@@ -144,20 +144,36 @@ fn caret(text: &str, digits: usize) -> usize {
     text.chars().count()
 }
 
-pub(super) fn money(t: &TextField, code: &str, held: &Value, ui: &mut Ui, cx: &mut Cx<'_>, on: bool) -> (Response, Value) {
+pub(super) fn money(
+    t: &TextField,
+    held: &Value,
+    ui: &mut Ui,
+    cx: &mut Cx<'_>,
+    on: bool,
+    amber: Option<egui::Color32>,
+    bad: bool,
+) -> (Response, Value) {
+    let code = t.currency.as_deref().unwrap_or_default();
     let id = ui.scope_id().with(("hush", &t.name));
     let start = held.as_str().map_or_else(|| if held.is_null() { String::new() } else { held.to_string() }, String::from);
     let mut text: String = ui.data(|d| d.get_temp(id)).unwrap_or_else(|| TextField::grouped(&start));
-    let look = cx.look;
-    let r = ui
-        .horizontal(|ui| {
-            bidi::label(ui, RichText::new(code).color(look.mute(ui)));
-            let wide = ui.available_width();
-            let hint = bidi::text(ui, t.placeholder.as_deref().unwrap_or_default());
-            bidi::edit(ui, &mut text, on, |e| e.hint_text(hint).desired_width(wide))
+    let currency = blocks::Affix::Text(code.to_owned());
+    let spec = super::AffixBox {
+        name: &t.name,
+        prefix: Some(&currency),
+        suffix: t.suffix.as_ref(),
+        hide_kbd: false,
+        reserve: 0.0,
+        on,
+        amber,
+        bad,
+    };
+    let hint = bidi::text(ui, t.placeholder.as_deref().unwrap_or_default());
+    let (r, _) = super::affix_frame(ui, cx, &spec, |ui, edit_w| {
+        super::warn_scope(ui, amber, |ui| {
+            bidi::edit(ui, &mut text, on, |e| e.frame(egui::Frame::NONE).hint_text(hint).desired_width(edit_w))
         })
-        .inner;
-    cx.rec.field(&t.name, r.rect, on);
+    });
     let grouped = TextField::grouped(&text);
     if grouped != text {
         if let Some(mut s) = TextEditState::load(ui.ctx(), r.id) {

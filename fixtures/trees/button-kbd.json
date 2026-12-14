@@ -1,0 +1,9 @@
+{
+  "kind": "button",
+  "id": "kbd",
+  "variant": "primary",
+  "drawn": "native",
+  "role": "button",
+  "name": "Deploy",
+  "children": []
+}

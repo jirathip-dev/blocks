@@ -162,7 +162,11 @@ fn heading(b: &Card, avatars: &[&str], actions: &[Block], ui: &mut Ui, cx: &mut 
         ui.set_min_width(ui.available_width());
         if has_right {
             ui.with_layout(Layout::right_to_left(Align::Min), |ui| {
-                cx.blocks_rev(ui, actions);
+                if b.buttons_joined == Some(true) && actions.len() >= 2 {
+                    cx.blocks_joined(ui, actions);
+                } else {
+                    cx.blocks_rev(ui, actions);
+                }
                 draw_avatars(avatars, ui, cx);
                 if let Some(l) = &b.badge {
                     pill(l, ui, cx);
@@ -200,10 +204,17 @@ pub(super) fn header(b: &Card, ui: &mut Ui, cx: &mut Cx<'_>) -> bool {
         if has_head {
             ui.add_space(4.0);
         }
-        ui.horizontal_wrapped(|ui| {
-            ui.spacing_mut().interact_size = ui.spacing().interact_size.max(vec2(TAP, TAP));
-            cx.blocks(ui, buttons);
-        });
+        if b.buttons_joined == Some(true) && buttons.len() >= 2 {
+            ui.scope(|ui| {
+                ui.spacing_mut().interact_size = ui.spacing().interact_size.max(vec2(TAP, TAP));
+                cx.blocks_joined(ui, buttons);
+            });
+        } else {
+            ui.horizontal_wrapped(|ui| {
+                ui.spacing_mut().interact_size = ui.spacing().interact_size.max(vec2(TAP, TAP));
+                cx.blocks(ui, buttons);
+            });
+        }
     }
     let badges = b.badges.as_deref().unwrap_or_default();
     chips(badges, ui, cx);

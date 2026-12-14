@@ -35,7 +35,7 @@ export function footer(f: ScreenFooter, c: Ctx): HTMLElement {
   const acts = f.actions ?? [];
   const one = (a: Act, primary: boolean) => {
     const cls = [primary && "primary", a.tone === "bad" && "bad"].filter(Boolean).join(" ");
-    return a.menu ? menu(a.label, a.label, a.menu, cls, c) : [pressed(a, cls, c)];
+    return a.menu ? menu(a.label, a.label, a.menu, cls, c, { kbd: a.kbd, pressed: a.pressed, icon: a.icon }) : [pressed(a, cls, c)];
   };
   const parts: HTMLElement[] = [];
   if (title || sub) parts.push(h("div", "scr-fs", ...(title ? [h("span", "scr-ft", title)] : []), ...(sub ? [h("span", "scr-fu", sub)] : [])));

@@ -1,0 +1,15 @@
+{
+  "type": "button",
+  "id": "menu",
+  "label": "Export",
+  "menu": [
+    {
+      "label": "CSV",
+      "action": "export-csv"
+    },
+    {
+      "label": "JSON",
+      "action": "export-json"
+    }
+  ]
+}

@@ -2,7 +2,7 @@ import { type Append, codeFold, proseRhythm } from "../../core/kind/prose.ts";
 import type { CellAlign, Part, ProseRhythm, Span, Text as TextBlock } from "../../gen/types.ts";
 import { linkable } from "../act.ts";
 import type { Ctx } from "../ctx.ts";
-import { btn, el, h } from "../dom.ts";
+import { btn, el, h, kbds } from "../dom.ts";
 import { copyWord, wireCopy } from "../text.ts";
 
 export function applyRhythm(e: HTMLElement, rhythm: ProseRhythm | null | undefined): void {
@@ -20,6 +20,7 @@ const leaf = (s: Span): Node =>
 const spans = (ss: Span[]): Node[] =>
   ss.map((s) => {
     if (s.check != null) return Object.assign(el("input"), { type: "checkbox", checked: s.check, disabled: true });
+    if (s.kbd?.length) return kbds(s.kbd, undefined, s.text || undefined);
     let n = leaf(s);
     for (const [tag, k] of MARKS) if (s[k]) n = h(tag, "", n);
     return s.link != null && linkable(s.link) ? Object.assign(h("a", "", n), { href: s.link }) : n;

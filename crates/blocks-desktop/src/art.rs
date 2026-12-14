@@ -93,6 +93,16 @@ pub(crate) fn icon_glyph(icon: &str) -> Option<&str> {
         "info" => Some("ℹ"),
         "filter" => Some("⏷"),
         "more" => Some("…"),
+        "chevron-down" => Some("▾"),
+        "chevron-left" => Some("‹"),
+        "chevron-right" => Some("›"),
+        "search" => Some("⌕"),
+        "lock" => Some("🔒"),
+        "mail" => Some("✉"),
+        "globe" => Some("🌐"),
+        "key" => Some("🔑"),
+        "check" => Some("✓"),
+        "close" => Some("✕"),
         _ => None,
     };
     let word = !icon.is_empty() && icon.chars().all(|c| c.is_ascii_alphanumeric() || c == '-' || c == '_');

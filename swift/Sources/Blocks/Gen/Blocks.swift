@@ -40,22 +40,26 @@ public struct Act: Codable, Equatable, Sendable {
     public var form: String?
     public var haptic: Haptic?
     public var icon: String?
+    public var kbd: [String]?
     public var label: String
     public var menu: [Act]?
+    public var pressed: Bool?
     public var style: ButtonStyle?
     public var tap: Tap?
     public var tone: Tone?
     public var values: [String: JSONValue]?
 
-    public init(action: String? = nil, confirm: Confirm? = nil, enabled: Expr? = nil, form: String? = nil, haptic: Haptic? = nil, icon: String? = nil, label: String, menu: [Act]? = nil, style: ButtonStyle? = nil, tap: Tap? = nil, tone: Tone? = nil, values: [String: JSONValue]? = nil) {
+    public init(action: String? = nil, confirm: Confirm? = nil, enabled: Expr? = nil, form: String? = nil, haptic: Haptic? = nil, icon: String? = nil, kbd: [String]? = nil, label: String, menu: [Act]? = nil, pressed: Bool? = nil, style: ButtonStyle? = nil, tap: Tap? = nil, tone: Tone? = nil, values: [String: JSONValue]? = nil) {
         self.action = action
         self.confirm = confirm
         self.enabled = enabled
         self.form = form
         self.haptic = haptic
         self.icon = icon
+        self.kbd = kbd
         self.label = label
         self.menu = menu
+        self.pressed = pressed
         self.style = style
         self.tap = tap
         self.tone = tone
@@ -86,6 +90,34 @@ public struct Activity: Codable, Equatable, Sendable {
         self.phrase = phrase
         self.shimmer = shimmer
         self.since = since
+    }
+}
+
+public enum Affix: Codable, Equatable, Sendable {
+    case string(String)
+    case affixPart(AffixPart)
+
+    public init(from decoder: any Decoder) throws {
+        if let v = try? String(from: decoder) { self = .string(v) } else if let v = try? AffixPart(from: decoder) { self = .affixPart(v) } else { throw DecodingError.dataCorrupted(.init(codingPath: decoder.codingPath, debugDescription: "no Affix")) }
+    }
+
+    public func encode(to encoder: any Encoder) throws {
+        switch self {
+        case .string(let v): try v.encode(to: encoder)
+        case .affixPart(let v): try v.encode(to: encoder)
+        }
+    }
+}
+
+public struct AffixPart: Codable, Equatable, Sendable {
+    public var icon: String?
+    public var kbd: [String]?
+    public var text: String?
+
+    public init(icon: String? = nil, kbd: [String]? = nil, text: String? = nil) {
+        self.icon = icon
+        self.kbd = kbd
+        self.text = text
     }
 }
 
@@ -440,22 +472,32 @@ public struct Button: Codable, Equatable, Sendable {
     public var confirm: Confirm?
     public var enabled: Expr?
     public var form: String?
+    public var group: String?
     public var hint: String?
+    public var icon: String?
     public var id: String?
+    public var kbd: [String]?
     public var label: String
+    public var menu: [Act]?
+    public var pressed: Bool?
     public var show: Expr?
     public var style: ButtonStyle?
     public var tap: Tap?
     public var values: [String: JSONValue]?
 
-    public init(action: String? = nil, confirm: Confirm? = nil, enabled: Expr? = nil, form: String? = nil, hint: String? = nil, id: String? = nil, label: String, show: Expr? = nil, style: ButtonStyle? = nil, tap: Tap? = nil, values: [String: JSONValue]? = nil) {
+    public init(action: String? = nil, confirm: Confirm? = nil, enabled: Expr? = nil, form: String? = nil, group: String? = nil, hint: String? = nil, icon: String? = nil, id: String? = nil, kbd: [String]? = nil, label: String, menu: [Act]? = nil, pressed: Bool? = nil, show: Expr? = nil, style: ButtonStyle? = nil, tap: Tap? = nil, values: [String: JSONValue]? = nil) {
         self.action = action
         self.confirm = confirm
         self.enabled = enabled
         self.form = form
+        self.group = group
         self.hint = hint
+        self.icon = icon
         self.id = id
+        self.kbd = kbd
         self.label = label
+        self.menu = menu
+        self.pressed = pressed
         self.show = show
         self.style = style
         self.tap = tap
@@ -495,6 +537,7 @@ public struct Card: Codable, Equatable, Sendable {
     public var blocks: [Block]?
     public var buttons: [Block]?
     public var buttons_at: ButtonsAt?
+    public var buttons_joined: Bool?
     public var color: String?
     public var divider: Bool?
     public var dot: Tone?
@@ -510,13 +553,14 @@ public struct Card: Codable, Equatable, Sendable {
     public var title: String?
     public var tone: Tone?
 
-    public init(avatars: [String]? = nil, badge: Label? = nil, badges: [Chip]? = nil, blocks: [Block]? = nil, buttons: [Block]? = nil, buttons_at: ButtonsAt? = nil, color: String? = nil, divider: Bool? = nil, dot: Tone? = nil, fold: Fold? = nil, id: String? = nil, kind: CardKind? = nil, menu: [Act]? = nil, meta: Shown? = nil, push: Bool? = nil, show: Expr? = nil, subtitle: Toned? = nil, tap: Tap? = nil, title: String? = nil, tone: Tone? = nil) {
+    public init(avatars: [String]? = nil, badge: Label? = nil, badges: [Chip]? = nil, blocks: [Block]? = nil, buttons: [Block]? = nil, buttons_at: ButtonsAt? = nil, buttons_joined: Bool? = nil, color: String? = nil, divider: Bool? = nil, dot: Tone? = nil, fold: Fold? = nil, id: String? = nil, kind: CardKind? = nil, menu: [Act]? = nil, meta: Shown? = nil, push: Bool? = nil, show: Expr? = nil, subtitle: Toned? = nil, tap: Tap? = nil, title: String? = nil, tone: Tone? = nil) {
         self.avatars = avatars
         self.badge = badge
         self.badges = badges
         self.blocks = blocks
         self.buttons = buttons
         self.buttons_at = buttons_at
+        self.buttons_joined = buttons_joined
         self.color = color
         self.divider = divider
         self.dot = dot
@@ -3734,6 +3778,7 @@ public struct Row: Codable, Equatable, Sendable {
     public var bar: Bar?
     public var button: Act?
     public var buttons: [Act]?
+    public var buttons_joined: Bool?
     public var cells: [Block]?
     public var changed: Bool?
     public var current: Bool?
@@ -3759,13 +3804,14 @@ public struct Row: Codable, Equatable, Sendable {
     public var unread: Bool?
     public var value: Shown?
 
-    public init(accessory: Accessory? = nil, badge: Label? = nil, badges: [Chip]? = nil, bar: Bar? = nil, button: Act? = nil, buttons: [Act]? = nil, cells: [Block]? = nil, changed: Bool? = nil, current: Bool? = nil, figure: Figure? = nil, handle: Bool? = nil, id: String? = nil, indent: UInt8? = nil, key: String? = nil, lifted: Bool? = nil, menu: [Act]? = nil, meta: [Toned]? = nil, peek: [Block]? = nil, rail: RowRail? = nil, rounds: [Round]? = nil, show: Expr? = nil, sticky: Bool? = nil, style: RowStyle? = nil, subtitle: Toned? = nil, swipe: [Act]? = nil, tap: Tap? = nil, tick: RowTick? = nil, title: String? = nil, unread: Bool? = nil, value: Shown? = nil) {
+    public init(accessory: Accessory? = nil, badge: Label? = nil, badges: [Chip]? = nil, bar: Bar? = nil, button: Act? = nil, buttons: [Act]? = nil, buttons_joined: Bool? = nil, cells: [Block]? = nil, changed: Bool? = nil, current: Bool? = nil, figure: Figure? = nil, handle: Bool? = nil, id: String? = nil, indent: UInt8? = nil, key: String? = nil, lifted: Bool? = nil, menu: [Act]? = nil, meta: [Toned]? = nil, peek: [Block]? = nil, rail: RowRail? = nil, rounds: [Round]? = nil, show: Expr? = nil, sticky: Bool? = nil, style: RowStyle? = nil, subtitle: Toned? = nil, swipe: [Act]? = nil, tap: Tap? = nil, tick: RowTick? = nil, title: String? = nil, unread: Bool? = nil, value: Shown? = nil) {
         self.accessory = accessory
         self.badge = badge
         self.badges = badges
         self.bar = bar
         self.button = button
         self.buttons = buttons
+        self.buttons_joined = buttons_joined
         self.cells = cells
         self.changed = changed
         self.current = current
@@ -4156,11 +4202,13 @@ public struct SearchField: Codable, Equatable, Sendable {
     public var name: String
     public var open: Bool?
     public var placeholder: String?
+    public var prefix: Affix?
     public var show: Expr?
+    public var suffix: Affix?
     public var value: String?
     public var was: String?
 
-    public init(badge: Label? = nil, changed: Bool? = nil, checks: [Check]? = nil, `default`: FieldDefault? = nil, divider: Bool? = nil, doc: String? = nil, enabled: Expr? = nil, error: String? = nil, filters: String? = nil, label: String? = nil, name: String, open: Bool? = nil, placeholder: String? = nil, show: Expr? = nil, value: String? = nil, was: String? = nil) {
+    public init(badge: Label? = nil, changed: Bool? = nil, checks: [Check]? = nil, `default`: FieldDefault? = nil, divider: Bool? = nil, doc: String? = nil, enabled: Expr? = nil, error: String? = nil, filters: String? = nil, label: String? = nil, name: String, open: Bool? = nil, placeholder: String? = nil, prefix: Affix? = nil, show: Expr? = nil, suffix: Affix? = nil, value: String? = nil, was: String? = nil) {
         self.badge = badge
         self.changed = changed
         self.checks = checks
@@ -4174,7 +4222,9 @@ public struct SearchField: Codable, Equatable, Sendable {
         self.name = name
         self.open = open
         self.placeholder = placeholder
+        self.prefix = prefix
         self.show = show
+        self.suffix = suffix
         self.value = value
         self.was = was
     }
@@ -4217,13 +4267,15 @@ public struct SecretField: Codable, Equatable, Sendable {
     public var name: String
     public var open: Bool?
     public var placeholder: String?
+    public var prefix: Affix?
     public var reveal: Bool?
     public var set: Bool?
     public var show: Expr?
+    public var suffix: Affix?
     public var value: String?
     public var was: String?
 
-    public init(badge: Label? = nil, changed: Bool? = nil, checks: [Check]? = nil, `default`: FieldDefault? = nil, divider: Bool? = nil, doc: String? = nil, enabled: Expr? = nil, error: String? = nil, label: String? = nil, name: String, open: Bool? = nil, placeholder: String? = nil, reveal: Bool? = nil, set: Bool? = nil, show: Expr? = nil, value: String? = nil, was: String? = nil) {
+    public init(badge: Label? = nil, changed: Bool? = nil, checks: [Check]? = nil, `default`: FieldDefault? = nil, divider: Bool? = nil, doc: String? = nil, enabled: Expr? = nil, error: String? = nil, label: String? = nil, name: String, open: Bool? = nil, placeholder: String? = nil, prefix: Affix? = nil, reveal: Bool? = nil, set: Bool? = nil, show: Expr? = nil, suffix: Affix? = nil, value: String? = nil, was: String? = nil) {
         self.badge = badge
         self.changed = changed
         self.checks = checks
@@ -4236,9 +4288,11 @@ public struct SecretField: Codable, Equatable, Sendable {
         self.name = name
         self.open = open
         self.placeholder = placeholder
+        self.prefix = prefix
         self.reveal = reveal
         self.set = set
         self.show = show
+        self.suffix = suffix
         self.value = value
         self.was = was
     }
@@ -4577,16 +4631,18 @@ public struct Span: Codable, Equatable, Sendable {
     public var code: Bool?
     public var image: String?
     public var italic: Bool?
+    public var kbd: [String]?
     public var link: String?
     public var strike: Bool?
     public var text: String
 
-    public init(bold: Bool? = nil, check: Bool? = nil, code: Bool? = nil, image: String? = nil, italic: Bool? = nil, link: String? = nil, strike: Bool? = nil, text: String) {
+    public init(bold: Bool? = nil, check: Bool? = nil, code: Bool? = nil, image: String? = nil, italic: Bool? = nil, kbd: [String]? = nil, link: String? = nil, strike: Bool? = nil, text: String) {
         self.bold = bold
         self.check = check
         self.code = code
         self.image = image
         self.italic = italic
+        self.kbd = kbd
         self.link = link
         self.strike = strike
         self.text = text
@@ -5272,11 +5328,13 @@ public struct TextField: Codable, Equatable, Sendable {
     public var name: String
     public var open: Bool?
     public var placeholder: String?
+    public var prefix: Affix?
     public var show: Expr?
+    public var suffix: Affix?
     public var value: FieldValue?
     public var was: String?
 
-    public init(badge: Label? = nil, changed: Bool? = nil, checks: [Check]? = nil, code: UInt8? = nil, currency: String? = nil, `default`: FieldDefault? = nil, divider: Bool? = nil, doc: String? = nil, enabled: Expr? = nil, error: String? = nil, keyboard: Keyboard? = nil, label: String? = nil, lines: UInt8? = nil, max: UInt32? = nil, name: String, open: Bool? = nil, placeholder: String? = nil, show: Expr? = nil, value: FieldValue? = nil, was: String? = nil) {
+    public init(badge: Label? = nil, changed: Bool? = nil, checks: [Check]? = nil, code: UInt8? = nil, currency: String? = nil, `default`: FieldDefault? = nil, divider: Bool? = nil, doc: String? = nil, enabled: Expr? = nil, error: String? = nil, keyboard: Keyboard? = nil, label: String? = nil, lines: UInt8? = nil, max: UInt32? = nil, name: String, open: Bool? = nil, placeholder: String? = nil, prefix: Affix? = nil, show: Expr? = nil, suffix: Affix? = nil, value: FieldValue? = nil, was: String? = nil) {
         self.badge = badge
         self.changed = changed
         self.checks = checks
@@ -5294,7 +5352,9 @@ public struct TextField: Codable, Equatable, Sendable {
         self.name = name
         self.open = open
         self.placeholder = placeholder
+        self.prefix = prefix
         self.show = show
+        self.suffix = suffix
         self.value = value
         self.was = was
     }

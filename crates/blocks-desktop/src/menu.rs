@@ -34,6 +34,7 @@ struct Entry<'a> {
     bad: bool,
     checked: Option<bool>,
     on: bool,
+    kbd: &'a [String],
 }
 
 pub(crate) fn act(ui: &mut Ui, cx: &mut Cx<'_>, a: &Act) {
@@ -156,6 +157,21 @@ pub(crate) fn acts(ui: &mut Ui, cx: &mut Cx<'_>, name: &str, b: Button<'_>, said
     }
 }
 
+pub(crate) fn acts_resp(
+    ui: &mut Ui,
+    cx: &mut Cx<'_>,
+    name: &str,
+    b: Button<'_>,
+    said: Option<&str>,
+    list: &[Act],
+) -> Response {
+    let (r, picked) = acts_at(ui, cx, name, b, said, list, &BELOW);
+    if let Some(a) = picked {
+        act::run(ui, cx, a);
+    }
+    r
+}
+
 pub(crate) fn acts_above(ui: &mut Ui, cx: &mut Cx<'_>, name: &str, b: Button<'_>, said: Option<&str>, list: &[Act]) {
     if list.is_empty() {
         return;
@@ -230,6 +246,7 @@ pub(crate) fn options<'a>(
                 bad: false,
                 checked: Some(cur == Some(o.as_str())),
                 on: true,
+                kbd: &[],
             };
             if entry(ui, cx, name, &e) {
                 picked = Some(o.as_str());
@@ -285,9 +302,16 @@ fn entry(ui: &mut Ui, cx: &mut Cx<'_>, name: &str, e: &Entry<'_>) -> bool {
         text = text.color(cx.look.tone(ui, Some(&Tone::Bad)));
     }
     let label = bidi::text(ui, text);
-    let b = match e.checked {
-        Some(_) => Button::new(("".atom_size(vec2(CHECK_W, 0.0)), label)),
-        None => Button::new(label),
+    let kw = crate::kbd::caps_width(ui, e.kbd);
+    let b = match (e.checked, kw > 0.0) {
+        (Some(_), true) => Button::new((
+            "".atom_size(vec2(CHECK_W, 0.0)),
+            label,
+            "".atom_size(vec2(kw + 8.0, 0.0)),
+        )),
+        (Some(_), false) => Button::new(("".atom_size(vec2(CHECK_W, 0.0)), label)),
+        (None, true) => Button::new((label, "".atom_size(vec2(kw + 8.0, 0.0)))),
+        (None, false) => Button::new(label),
     };
     let r = ui.add_enabled(
         e.on,
@@ -298,6 +322,15 @@ fn entry(ui: &mut Ui, cx: &mut Cx<'_>, name: &str, e: &Entry<'_>) -> bool {
     );
     if e.checked == Some(true) {
         check(ui, cx, r.rect);
+    }
+    if !e.kbd.is_empty() {
+        let tone = if e.bad {
+            crate::kbd::KbdTone::Destructive
+        } else {
+            crate::kbd::KbdTone::Plain
+        };
+        let pad = ui.spacing().button_padding.x;
+        crate::kbd::paint_caps_right(ui, cx, pos2(r.rect.right() - pad, r.rect.center().y), e.kbd, tone);
     }
     ui.ctx().accesskit_node_builder(r.id, |n| {
         if let Some(c) = e.checked {
@@ -350,6 +383,7 @@ pub(crate) fn list_entries<'a>(ui: &mut Ui, cx: &mut Cx<'_>, name: &str, list: &
             bad,
             checked: None,
             on: cx.act_on(action),
+            kbd: a.kbd.as_deref().unwrap_or_default(),
         };
         if entry(ui, cx, name, &e) {
             picked = Some(a);

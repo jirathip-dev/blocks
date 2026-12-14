@@ -29,16 +29,44 @@ internal struct RowBar: View {
 
 internal struct RowButton: View {
     @Environment(\.look) private var look
+    @Environment(\.buttonJoined) private var joined
     internal let button: Act
 
     internal var body: some View {
-        let tint = look.palette.tone(button.tone?.rawValue) ?? look.palette.link
+        let palette = look.palette
+        let active = button.pressed == true
+        let tint = palette.tone(button.tone?.rawValue) ?? palette.link
+        let iconOnly = button.icon != nil
         let label = button.icon.map { icon in blocksIconSymbols[icon].map { Text(Image(systemName: $0)) } ?? Text(icon) }
+        let kbdTone: KbdTone = button.bad ? .destructive : .plain
         ActButton(source: Source(button)) {
-            (label ?? Text(button.label)).ui(13, .semibold, look).padding(.horizontal, 12).frame(minHeight: 30).tinted(look, tint)
-                .frame(minHeight: 44).contentShape(.rect)
+            let body = HStack(spacing: Scale.pad) {
+                (label ?? Text(button.label)).ui(Token.fs, .semibold, look)
+                if !iconOnly, let kbd = button.kbd, !kbd.isEmpty {
+                    KbdCaps(keys: kbd, tone: kbdTone)
+                }
+            }
+            .padding(.horizontal, Scale.meta)
+            if joined {
+                body
+                    .foregroundStyle(active ? palette.foreground : tint)
+                    .frame(minHeight: 44)
+                    .background(active ? palette.edge : .clear)
+                    .contentShape(.rect)
+            } else if active {
+                body
+                    .foregroundStyle(palette.foreground)
+                    .frame(minHeight: Scale.avatar)
+                    .background(palette.edge, in: look.pill)
+                    .frame(minHeight: 44).contentShape(.rect)
+            } else {
+                body.frame(minHeight: Scale.avatar).tinted(look, tint)
+                    .frame(minHeight: 44).contentShape(.rect)
+            }
         }
         .accessibilityLabel(button.label)
+        .accessibilityHint(Kbd.hint(button.kbd))
+        .accessibilityAddTraits(active ? .isSelected : [])
     }
 }
 

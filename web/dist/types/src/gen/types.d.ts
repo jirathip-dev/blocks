@@ -15,8 +15,10 @@ export type Act = {
     form?: string | null;
     haptic?: Haptic | null;
     icon?: string | null;
+    kbd?: string[] | null;
     label: string;
     menu?: Act[] | null;
+    pressed?: boolean | null;
     style?: ButtonStyle | null;
     tap?: Tap | null;
     tone?: Tone | null;
@@ -32,6 +34,12 @@ export type Activity = {
     phrase: string;
     shimmer?: boolean | null;
     since: string;
+};
+export type Affix = string | AffixPart;
+export type AffixPart = {
+    icon?: string | null;
+    kbd?: string[] | null;
+    text?: string | null;
 };
 export type Align = "start" | "end";
 export type Answer = {
@@ -204,9 +212,14 @@ export type Button = {
     confirm?: Confirm | null;
     enabled?: Expr | null;
     form?: string | null;
+    group?: string | null;
     hint?: string | null;
+    icon?: string | null;
     id?: string | null;
+    kbd?: string[] | null;
     label: string;
+    menu?: Act[] | null;
+    pressed?: boolean | null;
     show?: Expr | null;
     style?: ButtonStyle | null;
     tap?: Tap | null;
@@ -224,6 +237,7 @@ export type Card = {
     blocks?: Block[] | null;
     buttons?: Block[] | null;
     buttons_at?: ButtonsAt | null;
+    buttons_joined?: boolean | null;
     color?: string | null;
     divider?: boolean | null;
     dot?: Tone | null;
@@ -1378,6 +1392,7 @@ export type Row = {
     bar?: Bar | null;
     button?: Act | null;
     buttons?: Act[] | null;
+    buttons_joined?: boolean | null;
     cells?: Block[] | null;
     changed?: boolean | null;
     current?: boolean | null;
@@ -1563,7 +1578,9 @@ export type SearchField = {
     name: string;
     open?: boolean | null;
     placeholder?: string | null;
+    prefix?: Affix | null;
     show?: Expr | null;
+    suffix?: Affix | null;
     value?: string | null;
     was?: string | null;
 };
@@ -1591,9 +1608,11 @@ export type SecretField = {
     name: string;
     open?: boolean | null;
     placeholder?: string | null;
+    prefix?: Affix | null;
     reveal?: boolean | null;
     set?: boolean | null;
     show?: Expr | null;
+    suffix?: Affix | null;
     value?: string | null;
     was?: string | null;
 };
@@ -1707,6 +1726,7 @@ export type Span = {
     code?: boolean | null;
     image?: string | null;
     italic?: boolean | null;
+    kbd?: string[] | null;
     link?: string | null;
     strike?: boolean | null;
     text: string;
@@ -1983,7 +2003,9 @@ export type TextField = {
     name: string;
     open?: boolean | null;
     placeholder?: string | null;
+    prefix?: Affix | null;
     show?: Expr | null;
+    suffix?: Affix | null;
     value?: FieldValue | null;
     was?: string | null;
 };

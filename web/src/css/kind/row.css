@@ -73,6 +73,7 @@ a.row.link[target=_blank]:not(.paired)::after{content:"↗"}
 .rtk:has(:disabled){cursor:default}
 @media (max-width:599px){.rtk{--ctl:var(--hit)}}
 .rbs{flex:none;display:flex;align-items:center;gap:var(--s2);min-width:0;overflow:hidden}
+.rbs.b-btng{gap:0;overflow:visible}
 .rbs>*{flex:none}.rbs>.ia{min-width:var(--ctl);padding:0}.rbs>.ia::before,.rbs>.ia::after{content:none}
 .rbf,.row.fold :is(.rbs,.rbm){display:none}.row.fold .rbf{display:inline-flex}
 .rud{flex:none;width:var(--s2);height:var(--s2);border-radius:var(--s2);background:var(--l)}

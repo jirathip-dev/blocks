@@ -314,7 +314,18 @@ fn buttons(w: &mut W<'_>, b: &Value) {
     if acts.is_empty() {
         return;
     }
-    w.open("span", "rbs b-row__buttons", &[]);
+    let count = acts.iter().filter(|a| a.is_object()).count();
+    let joined = on(b, "buttons_joined") && count >= 2;
+    if joined {
+        let title = get(b, "title").filter(|t| !t.is_empty()).unwrap_or("Actions");
+        w.open(
+            "span",
+            "rbs b-row__buttons b-btng",
+            &[("role", "group"), ("aria-label", title)],
+        );
+    } else {
+        w.open("span", "rbs b-row__buttons", &[]);
+    }
     for a in acts.iter().filter(|a| a.is_object()) {
         pressable(w, a, b.get("id"));
     }

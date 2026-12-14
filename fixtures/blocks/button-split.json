@@ -1,0 +1,26 @@
+{
+  "type": "button",
+  "id": "split",
+  "label": "Merge",
+  "style": "primary",
+  "action": "merge",
+  "kbd": [
+    "mod",
+    "Enter"
+  ],
+  "menu": [
+    {
+      "label": "Squash and merge",
+      "action": "squash",
+      "kbd": [
+        "mod",
+        "⇧",
+        "Enter"
+      ]
+    },
+    {
+      "label": "Rebase and merge",
+      "action": "rebase"
+    }
+  ]
+}

@@ -170,8 +170,12 @@ fn head(b: &Row, fold: Option<Id>, ui: &mut Ui, cx: &mut Cx<'_>) {
                 dot(ui, cx);
             }
             let tall = ui.spacing().interact_size.y;
-            for a in wide.iter().rev() {
-                action(ui, cx, a, tall);
+            if b.buttons_joined == Some(true) && wide.len() >= 2 {
+                joined_actions(ui, cx, wide, tall);
+            } else {
+                for a in wide.iter().rev() {
+                    action(ui, cx, a, tall, None);
+                }
             }
             let cap = (ui.available_width() * 0.4).max(48.0).min(ui.available_width()).floor();
             for a in b.button.iter().chain(b.swipe.iter().flatten()) {
@@ -242,25 +246,102 @@ fn dot(ui: &mut Ui, cx: &Cx<'_>) {
     r.widget_info(|| WidgetInfo::labeled(egui::Role::Image, true, super::form::word("dot")));
 }
 
-fn action(ui: &mut Ui, cx: &mut Cx<'_>, a: &Act, tall: f32) {
+fn joined_actions(ui: &mut Ui, cx: &mut Cx<'_>, acts: &[Act], tall: f32) {
+    let len = acts.len();
+    let mut focused: Option<(Rect, egui::CornerRadius)> = None;
+    let mut seams = Vec::with_capacity(len.saturating_sub(1));
+    let group = ui.horizontal(|ui| {
+        ui.spacing_mut().item_spacing.x = 0.0;
+        let mut drawn = 0usize;
+        for (i, a) in acts.iter().enumerate() {
+            let before = ui.cursor().left();
+            if let Some((rect, rad)) = action(ui, cx, a, tall, Some((i == 0, i + 1 == len))) {
+                focused = Some((rect, rad));
+            }
+            let after = ui.cursor().left();
+            if (after - before).abs() > 0.5 {
+                if drawn > 0 {
+                    seams.push(before);
+                }
+                drawn += 1;
+            }
+        }
+    });
+    let edge = egui::Stroke::new(1.0, cx.look.edge(ui));
+    for x in seams {
+        ui.painter().vline(x, group.response.rect.y_range(), edge);
+    }
+    ui.painter()
+        .rect_stroke(group.response.rect, cx.look.radius(), edge, egui::StrokeKind::Inside);
+    if let Some((rect, rad)) = focused {
+        crate::kbd::focus_ring(ui, cx, rect, rad);
+    }
+}
+
+fn action(
+    ui: &mut Ui,
+    cx: &mut Cx<'_>,
+    a: &Act,
+    tall: f32,
+    joined: Option<(bool, bool)>,
+) -> Option<(Rect, egui::CornerRadius)> {
     let sends = act::sends(a);
     let on = cx.act_on(sends);
+    let active = a.pressed == Some(true);
     let glyph = a.icon.as_deref().map(|i| act::glyph(i).unwrap_or(i));
+    let keys = if glyph.is_none() { a.kbd.as_deref().unwrap_or_default() } else { &[] };
     let mut text = RichText::new(glyph.unwrap_or(&a.label));
     if a.tone == Some(Tone::Bad) {
         text = text.color(cx.look.tone(ui, Some(&Tone::Bad)));
+    } else if active {
+        text = text.strong().color(cx.look.fg(ui));
     }
     let side = if glyph.is_some() { tall } else { 0.0 };
-    let b = Button::new(bidi::text(ui, text)).min_size(vec2(side, tall));
+    let kw = crate::kbd::caps_width(ui, keys);
+    let mut b = if kw > 0.0 {
+        use egui::AtomExt;
+        Button::new((bidi::text(ui, text), "".atom_size(vec2(kw + 6.0, 0.0)))).min_size(vec2(side, tall))
+    } else {
+        Button::new(bidi::text(ui, text)).min_size(vec2(side, tall))
+    };
+    let base = cx.look.radius();
+    let corner = joined.map_or(base, |(f, l)| crate::kbd::corner_for(base, f, l));
+    b = b.corner_radius(corner);
+    if joined.is_some() {
+        b = b.stroke(egui::Stroke::NONE);
+    }
+    if active {
+        b = b.fill(cx.look.edge(ui));
+    }
     let mut r = act::pressed(ui, cx, Some(sends.unwrap_or(&a.label)), on, sends, b);
+    if !keys.is_empty() {
+        let tone = if a.tone == Some(Tone::Bad) {
+            crate::kbd::KbdTone::Destructive
+        } else {
+            crate::kbd::KbdTone::Plain
+        };
+        let pad = ui.spacing().button_padding.x;
+        crate::kbd::paint_caps_right(ui, cx, pos2(r.rect.right() - pad, r.rect.center().y), keys, tone);
+    }
+    if let Some(p) = a.pressed {
+        ui.ctx().accesskit_node_builder(r.id, |n| {
+            n.set_toggled(if p {
+                egui::accesskit::Toggled::True
+            } else {
+                egui::accesskit::Toggled::False
+            });
+        });
+    }
     if glyph.is_some() {
         let said = a.label.clone();
         ui.ctx().accesskit_node_builder(r.id, |n| n.set_label(said));
         r = r.on_hover_text(bidi::text(ui, &a.label));
     }
+    let focused = r.has_focus().then_some((r.rect, corner));
     if r.clicked() {
         act::run(ui, cx, a);
     }
+    focused
 }
 
 fn line_width(ui: &Ui, acts: &[Act]) -> f32 {
@@ -271,7 +352,10 @@ fn line_width(ui: &Ui, acts: &[Act]) -> f32 {
             return TAP;
         }
         let text = bidi::text(ui, &a.label);
-        text.into_galley(ui, Some(TextWrapMode::Extend), f32::INFINITY, TextStyle::Button).size().x + pad
+        let kw = crate::kbd::caps_width(ui, a.kbd.as_deref().unwrap_or_default());
+        text.into_galley(ui, Some(TextWrapMode::Extend), f32::INFINITY, TextStyle::Button).size().x
+            + pad
+            + if kw > 0.0 { kw + 6.0 } else { 0.0 }
     };
     acts.iter().map(|a| one(a) + gap).sum::<f32>() - gap
 }
@@ -285,11 +369,15 @@ fn under(b: &Row, id: Id, ui: &mut Ui, cx: &mut Cx<'_>) {
     }
     if fits {
         ui.add_space(4.0);
-        ui.horizontal(|ui| {
-            for a in acts {
-                action(ui, cx, a, TAP);
-            }
-        });
+        if b.buttons_joined == Some(true) && acts.len() >= 2 {
+            joined_actions(ui, cx, acts, TAP);
+        } else {
+            ui.horizontal(|ui| {
+                for a in acts {
+                    action(ui, cx, a, TAP, None);
+                }
+            });
+        }
     }
 }
 

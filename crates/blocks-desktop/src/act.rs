@@ -74,49 +74,96 @@ pub(crate) fn sends(a: &Act) -> Option<&str> {
     a.tap.as_ref().map_or(a.action.as_deref(), |t| t.action.as_deref())
 }
 
-pub(crate) fn act(ui: &mut Ui, cx: &mut Cx<'_>, a: &Act) {
+fn act_button(ui: &mut Ui, cx: &mut Cx<'_>, a: &Act, truncate: bool) -> bool {
     let action = sends(a);
     let key = action.unwrap_or(&a.label);
     let on = cx.act_on(action);
-    let pressed = match a.icon.as_deref().and_then(glyph) {
-        Some(glyph) => icon(ui, cx, (Some(key), on, action), glyph, &a.label),
-        None => press_as(ui, cx, Some(key), on, action, Button::new(bidi::text(ui, &a.label))),
+    let keys = a.kbd.as_deref().unwrap_or_default();
+    let active = a.pressed == Some(true);
+    if let Some(glyph) = a.icon.as_deref().and_then(glyph) {
+        let r = icon_resp(ui, cx, (Some(key), on, action), glyph, &a.label, active);
+        if let Some(p) = a.pressed {
+            ui.ctx().accesskit_node_builder(r.id, |n| {
+                n.set_toggled(if p {
+                    egui::accesskit::Toggled::True
+                } else {
+                    egui::accesskit::Toggled::False
+                });
+            });
+        }
+        return r.clicked();
+    }
+    let mut text = egui::RichText::new(&a.label);
+    if a.tone == Some(blocks::Tone::Bad) {
+        text = text.color(cx.look.tone(ui, Some(&blocks::Tone::Bad)));
+    } else if active {
+        text = text.strong().color(cx.look.fg(ui));
+    }
+    let kw = crate::kbd::caps_width(ui, keys);
+    let mut b = if kw > 0.0 {
+        use egui::AtomExt;
+        Button::new((bidi::text(ui, text), "".atom_size(egui::vec2(kw + 6.0, 0.0))))
+    } else {
+        Button::new(bidi::text(ui, text))
     };
-    if pressed {
+    if active {
+        b = b.fill(cx.look.edge(ui));
+    }
+    if truncate {
+        b = b.truncate();
+    }
+    let r = pressed(ui, cx, Some(key), on, action, b);
+    if !keys.is_empty() {
+        let tone = if a.tone == Some(blocks::Tone::Bad) {
+            crate::kbd::KbdTone::Destructive
+        } else {
+            crate::kbd::KbdTone::Plain
+        };
+        let pad = ui.spacing().button_padding.x;
+        crate::kbd::paint_caps_right(ui, cx, egui::pos2(r.rect.right() - pad, r.rect.center().y), keys, tone);
+    }
+    if let Some(p) = a.pressed {
+        ui.ctx().accesskit_node_builder(r.id, |n| {
+            n.set_toggled(if p {
+                egui::accesskit::Toggled::True
+            } else {
+                egui::accesskit::Toggled::False
+            });
+        });
+    }
+    r.clicked()
+}
+
+pub(crate) fn act(ui: &mut Ui, cx: &mut Cx<'_>, a: &Act) {
+    if act_button(ui, cx, a, false) {
         run(ui, cx, a);
     }
 }
 
 pub(crate) fn short(ui: &mut Ui, cx: &mut Cx<'_>, a: &Act) {
-    let action = sends(a);
-    let key = action.unwrap_or(&a.label);
-    let on = cx.act_on(action);
-    let pressed = match a.icon.as_deref().and_then(glyph) {
-        Some(glyph) => icon(ui, cx, (Some(key), on, action), glyph, &a.label),
-        None => press_as(
-            ui,
-            cx,
-            Some(key),
-            on,
-            action,
-            Button::new(bidi::text(ui, &a.label)).truncate(),
-        ),
-    };
-    if pressed {
+    if act_button(ui, cx, a, true) {
         run(ui, cx, a);
     }
 }
 
-fn icon(
+fn icon_resp(
     ui: &mut Ui,
     cx: &mut Cx<'_>,
     (key, on, action): (Option<&str>, bool, Option<&str>),
     glyph: &str,
     label: &str,
-) -> bool {
-    let text = egui::RichText::new(glyph).size(15.0).color(cx.look.mute(ui));
+    active: bool,
+) -> Response {
+    let text = egui::RichText::new(glyph)
+        .size(15.0)
+        .color(if active { cx.look.fg(ui) } else { cx.look.mute(ui) });
+    let fill = if active {
+        cx.look.edge(ui)
+    } else {
+        egui::Color32::TRANSPARENT
+    };
     let b = Button::new(text)
-        .fill(egui::Color32::TRANSPARENT)
+        .fill(fill)
         .stroke(egui::Stroke::NONE)
         .min_size(egui::vec2(26.0, 26.0));
     let r = ui.add_enabled(on, b);
@@ -134,7 +181,7 @@ fn icon(
     if on {
         r.clone().on_hover_cursor(CursorIcon::PointingHand);
     }
-    r.clicked()
+    r
 }
 
 pub(crate) fn with_form(cx: &Cx<'_>, own: Option<&Fields>, form: Option<&str>) -> Fields {

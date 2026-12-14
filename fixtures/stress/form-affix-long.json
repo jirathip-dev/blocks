@@ -1,0 +1,65 @@
+{
+  "action": "save-affix",
+  "fields": [
+    {
+      "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+      "name": "domain",
+      "prefix": "https://",
+      "suffix": ".blocks.dev",
+      "type": "text",
+      "value": "studio"
+    },
+    {
+      "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+      "name": "email",
+      "placeholder": "name@company.com",
+      "prefix": {
+        "icon": "inbox"
+      },
+      "suffix": {
+        "kbd": [
+          "mod",
+          "K"
+        ]
+      },
+      "type": "text"
+    },
+    {
+      "currency": "USD",
+      "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+      "name": "rate",
+      "suffix": "/mo",
+      "type": "text",
+      "value": 49
+    },
+    {
+      "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+      "name": "query",
+      "placeholder": "Search commands",
+      "prefix": {
+        "icon": "search"
+      },
+      "suffix": {
+        "kbd": [
+          "mod",
+          "K"
+        ]
+      },
+      "type": "search"
+    },
+    {
+      "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+      "name": "api_key",
+      "prefix": {
+        "icon": "gear"
+      },
+      "reveal": true,
+      "set": true,
+      "suffix": "API",
+      "type": "secret",
+      "value": "sk_live_42"
+    }
+  ],
+  "id": "affix",
+  "type": "form"
+}

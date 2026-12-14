@@ -1,5 +1,5 @@
 import { type ReactNode } from "react";
-import { type Act, type EmptyState, type Figure, type Label, type Tap } from "../../src/core/index.ts";
+import { type Act, type Affix, type EmptyState, type Figure, type Label, type Tap } from "../../src/core/index.ts";
 import type { Ctx } from "./act.ts";
 import { type Attrs } from "./h.ts";
 import type { Chip } from "../../src/gen/types.ts";
@@ -22,7 +22,21 @@ export declare const press: (go: () => void) => {
         key: string;
     }) => void | false;
 };
-export declare const btn: (label: unknown, cls: string, url: string | undefined, action: unknown, attrs: Attrs, off?: boolean, part?: string, hint?: string | null) => import("react").ReactElement<{
+export declare function kbds(keys: readonly string[], hidden: boolean, proseLabel?: string): ReactNode;
+export declare function affixMeta(affix: Affix | null | undefined, side: "pre" | "suf", id: string, hidden?: boolean): {
+    node: ReactNode;
+    describedBy?: string;
+    keyShortcuts?: string;
+};
+export type BtnOpt = {
+    kbd?: string[] | null | undefined;
+    pressed?: boolean | null | undefined;
+    icon?: string | null | undefined;
+    tail?: ReactNode;
+};
+export declare function btnAria(hint?: string | null, pressed?: boolean | null, kbd?: readonly string[] | null): Attrs;
+export declare function btnKids(label: unknown, part: string, hint?: string | null, opt?: BtnOpt): ReactNode[];
+export declare const btn: (label: unknown, cls: string, url: string | undefined, action: unknown, attrs: Attrs, off?: boolean, part?: string, hint?: string | null, opt?: BtnOpt) => import("react").ReactElement<{
     className: string | undefined;
 }, string | import("react").JSXElementConstructor<any>>;
 export declare const act: (a: Act, cls: string, cx: Ctx, url: string | undefined, go: (() => void) | undefined) => import("react").ReactElement<{

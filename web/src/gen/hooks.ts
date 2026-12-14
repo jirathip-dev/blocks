@@ -15,7 +15,7 @@ export const hooks: Record<Kind, Hook> = {
     config: { variant: null, parts: [] },
     secret: { variant: null, parts: [] },
     run: { variant: null, parts: [] },
-    button: { variant: "style", parts: [] },
+    button: { variant: "style", parts: ["actions"] },
     chips: { variant: null, parts: [] },
     stat: { variant: null, parts: ["value", "figure"] },
     text: { variant: "style", parts: [] },

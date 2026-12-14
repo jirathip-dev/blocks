@@ -3,6 +3,7 @@ import { linkable } from "../core/check.ts";
 import { actionOf } from "../core/eval.ts";
 import { haptic } from "../core/haptic.ts";
 import { type Ctx, sent } from "./ctx.ts";
+import { decorate } from "./dom.ts";
 
 export { linkable };
 export const urlOf = (t?: Tap | null): string | undefined => (t?.url != null && linkable(t.url) ? t.url : undefined);
@@ -13,11 +14,11 @@ export const acts = <E extends HTMLElement>(e: E, action: unknown): E => {
   if (typeof action === "string" && action) e.dataset["action"] = action;
   return e;
 };
-/// Marks an act's button with the action its `enabled` turns off, as `data-act`.
+/// Marks an act's button with the action its `enabled` turns off, as `data-act`, and applies its pressed and kbd metadata.
 export const offable = <E extends HTMLElement>(e: E, a: Act): E => {
   const k = actionOf(a);
   if (k) e.dataset["act"] = k;
-  return e;
+  return decorate(e, { kbd: a.kbd, pressed: a.pressed });
 };
 
 const drawn = new WeakMap<Element, () => Record<string, unknown> | null>();

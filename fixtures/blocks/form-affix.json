@@ -1,0 +1,65 @@
+{
+  "type": "form",
+  "id": "affix",
+  "action": "save-affix",
+  "fields": [
+    {
+      "type": "text",
+      "name": "domain",
+      "label": "Workspace URL",
+      "value": "studio",
+      "prefix": "https://",
+      "suffix": ".blocks.dev"
+    },
+    {
+      "type": "text",
+      "name": "email",
+      "label": "Contact",
+      "placeholder": "name@company.com",
+      "prefix": {
+        "icon": "inbox"
+      },
+      "suffix": {
+        "kbd": [
+          "mod",
+          "K"
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "name": "rate",
+      "label": "Plan price",
+      "value": 49,
+      "currency": "USD",
+      "suffix": "/mo"
+    },
+    {
+      "type": "search",
+      "name": "query",
+      "label": "Quick filter",
+      "placeholder": "Search commands",
+      "prefix": {
+        "icon": "search"
+      },
+      "suffix": {
+        "kbd": [
+          "mod",
+          "K"
+        ]
+      }
+    },
+    {
+      "type": "secret",
+      "name": "api_key",
+      "label": "API key",
+      "set": true,
+      "value": "sk_live_42",
+      "reveal": true,
+      "prefix": {
+        "icon": "gear"
+      },
+      "suffix": "API"
+    }
+  ]
+}

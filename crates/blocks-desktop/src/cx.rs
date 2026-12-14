@@ -171,6 +171,8 @@ pub(crate) struct Cx<'a> {
     pub(crate) lane: bool,
     pub(crate) slot: f32,
     pub(crate) tile: bool,
+    pub(crate) joined: Option<(bool, bool)>,
+    pub(crate) joined_focus: Option<(egui::Rect, egui::CornerRadius)>,
     pub(crate) sent: bool,
     pub(crate) lit: Option<Lit>,
     pub(crate) prose: ProseRole,
@@ -188,6 +190,13 @@ fn role(r: &str) -> Role {
         "link" => Role::Link,
         "button" => Role::Button,
         _ => Role::Group,
+    }
+}
+
+fn button_group(b: &Block) -> Option<&str> {
+    match b {
+        Block::Button(btn) => btn.group.as_deref().map(str::trim).filter(|g| !g.is_empty()),
+        _ => None,
     }
 }
 
@@ -225,6 +234,8 @@ impl<'a> Cx<'a> {
             lane: false,
             slot: 0.0,
             tile: false,
+            joined: None,
+            joined_focus: None,
             sent: false,
             lit: None,
             prose: ProseRole::Body,
@@ -354,9 +365,71 @@ impl<'a> Cx<'a> {
     }
 
     pub(crate) fn blocks(&mut self, ui: &mut Ui, blocks: &[Block]) {
-        for b in blocks {
-            self.block(ui, b);
+        let mut i = 0;
+        while i < blocks.len() {
+            if let Some(g) = blocks.get(i).and_then(button_group) {
+                let mut j = i + 1;
+                while blocks.get(j).and_then(button_group) == Some(g) {
+                    j += 1;
+                }
+                if j - i >= 2 {
+                    if let Some(run) = blocks.get(i..j) {
+                        self.blocks_joined(ui, run);
+                    }
+                    i = j;
+                    continue;
+                }
+            }
+            if let Some(b) = blocks.get(i) {
+                self.block(ui, b);
+            }
+            i += 1;
         }
+    }
+
+    pub(crate) fn blocks_joined(&mut self, ui: &mut Ui, blocks: &[Block]) {
+        let len = blocks.len();
+        if len < 2 {
+            for b in blocks {
+                self.block(ui, b);
+            }
+            return;
+        }
+        let prev_focus = self.joined_focus.take();
+        let mut seams = Vec::with_capacity(len.saturating_sub(1));
+        let group = ui.horizontal(|ui| {
+            ui.spacing_mut().item_spacing.x = 0.0;
+            let mut drawn = 0usize;
+            for (idx, b) in blocks.iter().enumerate() {
+                let before = ui.cursor().left();
+                let prev = self.joined;
+                self.joined = Some((idx == 0, idx + 1 == len));
+                self.block(ui, b);
+                self.joined = prev;
+                let after = ui.cursor().left();
+                if (after - before).abs() > 0.5 {
+                    if drawn > 0 {
+                        seams.push(before);
+                    }
+                    drawn += 1;
+                }
+            }
+        });
+        let radius = if self.look.buttons() == blocks::theme::Buttons::Pill {
+            egui::CornerRadius::same(255)
+        } else {
+            self.look.radius()
+        };
+        let edge = egui::Stroke::new(1.0, self.look.edge(ui));
+        for x in seams {
+            ui.painter().vline(x, group.response.rect.y_range(), edge);
+        }
+        ui.painter()
+            .rect_stroke(group.response.rect, radius, edge, egui::StrokeKind::Inside);
+        if let Some((rect, rad)) = self.joined_focus.take() {
+            crate::kbd::focus_ring(ui, self, rect, rad);
+        }
+        self.joined_focus = prev_focus;
     }
 
     pub(crate) fn skip(&mut self, b: &Block) {
@@ -411,6 +484,9 @@ impl<'a> Cx<'a> {
         inner.prose = self.prose;
         inner.column = self.column.take();
         inner.lane = std::mem::take(&mut self.lane);
+        if matches!(b, Block::Button(_)) {
+            inner.joined = self.joined;
+        }
         if matches!(b, Block::Row(_)) {
             (inner.slot, inner.tile) = (self.slot, self.tile);
         }
@@ -421,6 +497,9 @@ impl<'a> Cx<'a> {
         inner.leads = plans.get(at + 1).is_some_and(same);
         let apps = self.apps;
         let r = ui.scope_builder(builder, |ui| draw_in(apps, b, plan, ui, &mut inner));
+        if let Some(focus) = inner.joined_focus {
+            self.joined_focus = Some(focus);
+        }
         let children = inner.done();
         let rect = spot(r.response.rect);
         if let Some(id) = b.id() {

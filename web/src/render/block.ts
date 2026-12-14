@@ -3,8 +3,10 @@ import type { Fallback, Kind } from "../gen/types.ts";
 import { type Blk, blks, isBlk, named } from "../core/tree.ts";
 import { type Of, R } from "../gen/kinds.ts";
 import type { Ctx } from "./ctx.ts";
-import { el } from "./dom.ts";
+import { el, h } from "./dom.ts";
+import { companion } from "./menu.ts";
 import { row } from "./kind/row.ts";
+import { buttonGroup } from "../core/kind/button.ts";
 
 const isFallback = (v: unknown): v is Fallback => isBlk(v);
 
@@ -40,14 +42,39 @@ export function render(b: Blk, c: Ctx): HTMLElement | null {
 
 const said = (a: Blk | undefined, b: Blk | undefined) => b?.["type"] === "message" && a?.["type"] === "message" && a["role"] === b["role"] && a["name"] === b["name"];
 
-export function kids(bs: unknown, c: Ctx): HTMLElement[] {
+const emit = (b: Blk, prev: Blk | undefined, next: Blk | undefined, c: Ctx): HTMLElement[] => {
+  const e = render(b, c);
+  if (!e) return [];
+  if (said(prev, b)) e.classList.add("cont");
+  if (said(b, next)) e.classList.remove("run-end");
+  const pop = companion(e);
+  return pop ? [e, pop] : [e];
+};
+
+export function kids(bs: unknown, c: Ctx, join = true): HTMLElement[] {
   const all = blks(bs);
-  return all
-    .map((b, i) => {
-      const e = render(b, c);
-      if (e && said(all[i - 1], b)) e.classList.add("cont");
-      if (e && said(b, all[i + 1])) e.classList.remove("run-end");
-      return e;
-    })
-    .filter((e): e is HTMLElement => e !== null);
+  const out: HTMLElement[] = [];
+  for (let i = 0; i < all.length; ) {
+    const cur = all[i];
+    if (!cur) break;
+    const g = join ? buttonGroup(cur) : null;
+    if (g && buttonGroup(all[i + 1]) === g) {
+      let j = i + 1;
+      while (j < all.length && buttonGroup(all[j]) === g) j += 1;
+      const box = h("div", "b-btng");
+      box.setAttribute("role", "group");
+      box.setAttribute("aria-label", g);
+      for (let k = i; k < j; k += 1) {
+        const item = all[k];
+        if (item) box.append(...emit(item, all[k - 1], all[k + 1], c));
+      }
+      out.push(box);
+      i = j;
+      continue;
+    }
+    out.push(...emit(cur, all[i - 1], all[i + 1], c));
+    i += 1;
+  }
+  return out;
 }
+

@@ -5,8 +5,8 @@ use serde_json::{Number, Value};
 use crate::expr::{eval, Expr, Lit};
 use crate::kind::sample::field;
 use crate::kind::{
-    Act, Autosave, Block, Confirm, Field, Fields, Image, Images, Keyboard, LineItem, LineKind, PickerField, RowError, RowTone,
-    Submit, TextField,
+    Act, Autosave, Block, Confirm, Field, Fields, Fit, Image, Images, Keyboard, LineItem, LineKind, PickerField,
+    RowError, RowTone, Submit, TextField,
 };
 
 listed! { 22: Lines(Lines) = "lines" }
@@ -34,6 +34,15 @@ kind! {
         detail: Option<Vec<Field>>,
         autosave: Option<Autosave>,
     }
+}
+
+impl Fit for Lines {
+    const UNFIT: Option<fn(&Self) -> Option<String>> = Some(|l| {
+        l.columns
+            .iter()
+            .chain(l.detail.iter().flatten())
+            .find_map(Field::unfit)
+    });
 }
 
 impl LineItem {

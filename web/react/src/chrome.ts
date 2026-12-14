@@ -1,7 +1,7 @@
 import { createElement, Fragment, type ReactNode, useEffect, useState } from "react";
-import { type Act, actionOf, haptic, type ScreenCall, type ScreenFooter, type ScreenPill, type SearchField } from "../../src/core/index.ts";
+import { type Act, actionOf, haptic, kbdAriaShortcuts, type ScreenCall, type ScreenFooter, type ScreenPill, type SearchField } from "../../src/core/index.ts";
 import type { Ctx } from "./act.ts";
-import { out, sends, urlOf } from "./draw.ts";
+import { kbds, out, sends, urlOf } from "./draw.ts";
 import { h } from "./h.ts";
 import { svgIcon } from "./icon.ts";
 import { field } from "./kinds/form.ts";
@@ -13,8 +13,15 @@ export function pressed(a: Act, cls: string, cx: Ctx, round = false, inner?: Rea
   const url = urlOf(a.tap);
   const go = () => (a.tap ? (haptic(a.haptic), cx.tap(a.tap)) : void cx.act({ action: a.action ?? "", values: a.values, confirm: a.confirm, haptic: a.haptic, form: a.form }));
   const svg = svgIcon(a.icon);
-  const kids = inner ?? (svg && round ? [svg] : [svg, h("span", "", null, a.label)]);
-  const attrs = { "data-action": sends(a.tap, a.action), "data-act": k || undefined, "aria-label": name ?? (svg && round ? a.label : undefined) };
+  const keys = !inner && !(svg && round) && a.kbd?.length ? kbds(a.kbd, true) : null;
+  const kids = inner ?? (svg && round ? [svg] : [svg, h("span", "", null, a.label), keys]);
+  const attrs = {
+    "data-action": sends(a.tap, a.action),
+    "data-act": k || undefined,
+    "aria-label": name ?? (svg && round ? a.label : undefined),
+    "aria-pressed": a.pressed != null ? String(a.pressed) : undefined,
+    "aria-keyshortcuts": a.kbd?.length ? kbdAriaShortcuts(a.kbd) : undefined,
+  };
   if (url) return h("a", `btn ${cls}`, { ...attrs, ...out(url) }, ...kids);
   return h("button", cls, { ...attrs, type: "button", onClick: go, disabled: (k !== undefined && cx.v.acts.has(k)) || undefined }, ...kids);
 }
@@ -32,13 +39,20 @@ export function footer(f: ScreenFooter, cx: Ctx) {
   const acts = f.actions ?? [];
   const one = (a: Act, primary: boolean, key: string) => {
     const cls = [primary && "primary", a.tone === "bad" && "bad"].filter(Boolean).join(" ");
-    if (a.menu) return createElement(Fragment, { key }, menu(a.label, a.label, a.menu, cls));
+    if (a.menu) return createElement(Fragment, { key }, menu(a.label, a.label, a.menu, cls, { kbd: a.kbd, pressed: a.pressed, icon: a.icon }));
     const svg = svgIcon(a.icon);
-    const inner = [svg, h("span", "as-button-label", null, a.label)];
+    const keys = a.kbd?.length ? kbds(a.kbd, true) : null;
+    const inner = [svg, h("span", "as-button-label", null, a.label), keys];
     const k = actionOf(a);
     const url = urlOf(a.tap);
     const go = () => (a.tap ? (haptic(a.haptic), cx.tap(a.tap)) : void cx.act({ action: a.action ?? "", values: a.values, confirm: a.confirm, haptic: a.haptic, form: a.form }));
-    const attrs = { key, "data-action": sends(a.tap, a.action), "data-act": k || undefined };
+    const attrs = {
+      key,
+      "data-action": sends(a.tap, a.action),
+      "data-act": k || undefined,
+      "aria-pressed": a.pressed != null ? String(a.pressed) : undefined,
+      "aria-keyshortcuts": a.kbd?.length ? kbdAriaShortcuts(a.kbd) : undefined,
+    };
     if (url) return h("a", `btn ${cls}`.trim(), { ...attrs, ...out(url) }, ...inner);
     return h("button", cls, { ...attrs, type: "button", onClick: go, disabled: (k !== undefined && cx.v.acts.has(k)) || undefined }, ...inner);
   };

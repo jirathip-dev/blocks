@@ -61,8 +61,15 @@ export function behave(root: HTMLElement, model: () => unknown): () => void {
     root.querySelectorAll<HTMLElement>("[data-block][data-id]").forEach((e) => {
       const id = e.dataset["id"] ?? "";
       e.hidden = v.hidden.has(id);
+      const off = v.disabled.has(id) || e.hasAttribute("data-busy");
+      if (e.dataset["block"] === "button" && !(e instanceof HTMLButtonElement)) {
+        e.querySelectorAll<HTMLButtonElement>(":scope > button").forEach((b) => {
+          b.disabled = off || b.hasAttribute("data-busy");
+        });
+        return;
+      }
       const go = e.dataset["block"] === "form" ? e.querySelector("[data-submit]") : e;
-      if (go instanceof HTMLButtonElement) go.disabled = v.disabled.has(id) || e.hasAttribute("data-busy");
+      if (go instanceof HTMLButtonElement) go.disabled = off;
     });
     root.querySelectorAll<HTMLButtonElement>("button[data-act]").forEach((b) => (b.disabled = v.acts.has(b.dataset["act"] ?? "")));
     root.querySelectorAll<HTMLElement>("td[data-act]").forEach((t) => t.toggleAttribute("aria-disabled", v.acts.has(t.dataset["act"] ?? "")));

@@ -1,0 +1,75 @@
+{
+  "type": "card",
+  "id": "joined",
+  "title": "Activity window",
+  "buttons": [
+    {
+      "type": "button",
+      "id": "w-day",
+      "label": "Day",
+      "action": "win-day",
+      "pressed": true
+    },
+    {
+      "type": "button",
+      "id": "w-week",
+      "label": "Week",
+      "action": "win-week"
+    },
+    {
+      "type": "button",
+      "id": "w-month",
+      "label": "Month",
+      "action": "win-month"
+    }
+  ],
+  "buttons_joined": true,
+  "blocks": [
+    {
+      "type": "text",
+      "id": "hint",
+      "parts": [
+        {
+          "part": "para",
+          "spans": [
+            {
+              "text": "Press "
+            },
+            {
+              "text": "",
+              "kbd": [
+                "mod",
+                "K"
+              ]
+            },
+            {
+              "text": " to open the command palette."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "button",
+      "id": "v-split",
+      "label": "Split",
+      "action": "view-split",
+      "group": "view",
+      "pressed": true
+    },
+    {
+      "type": "button",
+      "id": "v-preview",
+      "label": "Preview",
+      "action": "view-preview",
+      "group": "view"
+    },
+    {
+      "type": "button",
+      "id": "v-code",
+      "label": "Code",
+      "action": "view-code",
+      "group": "view"
+    }
+  ]
+}

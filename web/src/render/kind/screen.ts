@@ -59,7 +59,9 @@ function buttons(b: Screen, c: Ctx, float: boolean): { back: HTMLElement[]; acts
   const said = b.back?.startsWith("/") ? "Back" : (b.back ?? "");
   const prev: Act = float ? { label: said, action: "back", icon: "chevron-left" } : { label: `‹ ${said}`, action: "back" };
   const back = said ? [iconic(button(prev, "b-back"), prev)] : [];
-  const acts = (b.actions ?? []).flatMap((a) => (a.menu ? menu(a.label, a.label, a.menu, "b-screen__actions", c) : [iconic(button(a, "b-screen__actions"), a)]));
+  const acts = (b.actions ?? []).flatMap((a) =>
+    a.menu ? menu(a.label, a.label, a.menu, "b-screen__actions", c, { kbd: a.kbd, pressed: a.pressed, icon: a.icon }) : [iconic(button(a, "b-screen__actions"), a)],
+  );
   return { back, acts: float && acts.length ? [h("span", "sha", ...acts)] : acts };
 }
 

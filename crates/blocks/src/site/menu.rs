@@ -1,6 +1,8 @@
 use serde_json::Value;
 
-use crate::site::write::{get, W};
+use crate::kind::kbd_aria_shortcuts;
+use crate::site::write::{get, kbd_list, kbds_html, shown, W};
+use crate::theme::icon;
 
 pub(crate) struct On<'a> {
     pub(crate) block: Option<&'a Value>,
@@ -25,7 +27,49 @@ pub(crate) fn menu(w: &mut W<'_>, name: &str, label: &str, acts: &[Value], cls: 
     menu_with(w, &t, acts, on, |w| w.el("span", part, label));
 }
 
+pub(crate) fn menu_act(w: &mut W<'_>, a: &Value, acts: &[Value], cls: &str, on: &On<'_>) {
+    let label = shown(a.get("label"));
+    let part = w.part();
+    let keys = kbd_list(a);
+    let aria = kbd_aria_shortcuts(&keys, true);
+    let mut extra: Vec<(&str, &str)> = Vec::new();
+    if !aria.is_empty() {
+        extra.push(("aria-keyshortcuts", &aria));
+    }
+    if let Some(p) = a.get("pressed").and_then(Value::as_bool) {
+        extra.push(("aria-pressed", if p { "true" } else { "false" }));
+    }
+    let svg = get(a, "icon").and_then(icon).map(|i| i.svg("b-ic-btn"));
+    let t = Trigger {
+        name: &label,
+        label: &label,
+        cls,
+        title: None,
+    };
+    menu_btn(w, &t, acts, on, None, &extra, |w| {
+        if let Some(ref s) = svg {
+            w.raw(s);
+        }
+        w.el("span", part, &label);
+        if !keys.is_empty() {
+            kbds_html(w, &keys, true, None);
+        }
+    });
+}
+
 pub(crate) fn menu_with(w: &mut W<'_>, t: &Trigger<'_>, acts: &[Value], on: &On<'_>, body: impl FnOnce(&mut W<'_>)) {
+    menu_btn(w, t, acts, on, None, &[], body);
+}
+
+pub(crate) fn menu_btn(
+    w: &mut W<'_>,
+    t: &Trigger<'_>,
+    acts: &[Value],
+    on: &On<'_>,
+    hook: Option<&Value>,
+    extra: &[(&str, &str)],
+    body: impl FnOnce(&mut W<'_>),
+) {
     if acts.is_empty() {
         return;
     }
@@ -54,7 +98,12 @@ pub(crate) fn menu_with(w: &mut W<'_>, t: &Trigger<'_>, acts: &[Value], on: &On<
         button.push(("aria-expanded", "false"));
         button.push(("title", title));
     }
-    w.open("button", format!("{} mnb", t.cls).trim(), &button);
+    button.extend_from_slice(extra);
+    let cls = format!("{} mnb", t.cls);
+    match hook {
+        Some(b) => w.open_block("button", cls.trim(), b, &button),
+        None => w.open("button", cls.trim(), &button),
+    }
     body(w);
     w.close("button");
     let pop = [

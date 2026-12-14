@@ -79,9 +79,10 @@ internal struct CardBlock: View {
         header(tint)
         let avatars = (block.avatars ?? []).filter { !$0.isEmpty }
         let buttons = block.buttons ?? []
+        let joined = block.buttons_joined == true && buttons.count >= 2
         let headButtons = block.buttons_at == .header && !buttons.isEmpty
         if headButtons {
-            CardHeaderActions(hasLead: block.dot != nil || block.title != nil, avatars: avatars, buttons: buttons) { titleLead }
+            CardHeaderActions(hasLead: block.dot != nil || block.title != nil, avatars: avatars, buttons: buttons, joined: joined) { titleLead }
         } else if block.dot != nil || block.title != nil || !avatars.isEmpty {
             HStack(spacing: Scale.gap) { titleLead; if !avatars.isEmpty { Spacer(minLength: Scale.pad); AvatarRow(avatars: avatars) } }
         }
@@ -100,7 +101,7 @@ internal struct CardBlock: View {
         let headed = block.title != nil || block.badge != nil || block.dot != nil || !avatars.isEmpty || headButtons || !(block.badges ?? []).isEmpty || block.subtitle != nil
         if block.divider == true, headed, !(block.blocks ?? []).isEmpty { Rectangle().fill(look.palette.line).frame(height: 1) }
         BlockStack(blocks: block.blocks ?? []).environment(\.card, CardContext(poster: context.poster, tint: tint)).environment(\.onSurface, true).environment(\.proseContext, proseContext == .compact ? .compact : .body)
-        if !headButtons, !buttons.isEmpty { HStack(spacing: 8) { ForEach(ChildKey.keyed(buttons, \.id), id: \.key) { BlockNode(block: $0.item) } } }
+        if !headButtons, !buttons.isEmpty { CardButtonBar(label: block.title, buttons: buttons, joined: joined) }
     }
 
     @ViewBuilder private var titleLead: some View {

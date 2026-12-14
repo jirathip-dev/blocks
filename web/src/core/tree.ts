@@ -76,12 +76,20 @@ function under(b: Blk, drawn: TreeDrawn): unknown[] {
   return lists.concat([...blks(b["rounds"]), ...blks(b["items"])].flatMap((r) => (Array.isArray(r["blocks"]) ? r["blocks"] : [])));
 }
 
+const hasList = (b: Blk, k: string) => Array.isArray(b[k]) && b[k].length > 0;
+
+function buttonRole(b: Blk, tap: Blk | null, wrapped: boolean): string {
+  if (hasList(b, "menu") && (str(b, "action") != null || tap !== null)) return "group";
+  return !wrapped && tap?.["url"] != null ? "link" : "button";
+}
+
 /// The role block `b` of `kind` is drawn with, as the crate's `tree::expect` reads it.
 export function role(b: Blk, kind: string): string {
   const tap = isBlk(b["tap"]) ? b["tap"] : null;
-  const wrapped = ["rounds", "swipe", "cells"].some((k) => Array.isArray(b[k]) && b[k].length > 0);
-  if ((kind === "button" || kind === "row") && tap?.["url"] != null && !wrapped) return "link";
-  if ((kind === "row" && tap && !wrapped) || kind === "button" || kind === "editor") return "button";
+  const wrapped = ["rounds", "swipe", "cells"].some((k) => hasList(b, k));
+  if (kind === "button") return buttonRole(b, tap, wrapped);
+  if (kind === "row" && tap && !wrapped) return tap["url"] != null ? "link" : "button";
+  if (kind === "editor") return "button";
   if ((kind === "modal" || kind === "sheet") && b["variant"] === "alert") return "alertdialog";
   return roles[kind] ?? "group";
 }

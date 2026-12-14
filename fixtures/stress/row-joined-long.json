@@ -1,0 +1,25 @@
+{
+  "buttons": [
+    {
+      "action": "range-day",
+      "label": "Day",
+      "pressed": true
+    },
+    {
+      "action": "range-week",
+      "label": "Week"
+    },
+    {
+      "action": "range-month",
+      "kbd": [
+        "M"
+      ],
+      "label": "Month"
+    }
+  ],
+  "buttons_joined": true,
+  "id": "joined",
+  "subtitle": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+  "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+  "type": "row"
+}

@@ -24,7 +24,18 @@
 .save{margin:var(--s1) 0 0;font-size:var(--fs-meta);color:var(--mute)}
 .save:empty{display:none}
 .save[data-state=conflict]{color:var(--r)}
-.fed{display:flex;align-items:center;min-width:0;border:1px solid var(--edge);border-radius:var(--radius);background:var(--card)}
-.fed>input{flex:1;min-width:0;border:0;background:none}
-.fed:focus-within{outline:var(--ring) solid var(--l);outline-offset:calc(-1 * var(--ring))}.fed>input:focus{outline:0}
+.fd>.fed{flex:2}
+.form.inline>.fd>.fed{flex:none}
+.fed{display:flex;align-items:center;min-width:0;min-height:var(--ctl);border:1px solid var(--edge);border-radius:var(--r-row,var(--radius));background:var(--card)}
+.fed>input{flex:1 1 0;min-width:var(--fda-min);border:0;background:none;outline:0}
+.fed:focus-within{outline:var(--ring) solid var(--l);outline-offset:var(--ring)}.fed>input:focus{outline:0}
+.fd.err .fed{border-color:var(--r);box-shadow:inset var(--mark) 0 0 var(--r)}
+.fd.chg:not(.err) .fed{border-color:var(--a)}
+.fd.chg:not(.err) .fed>input{color:var(--fk-a)}
 .fet{flex:none;color:var(--mute);font-size:var(--fs-meta)}
+.fda{flex:none;display:inline-flex;align-items:center;gap:var(--ring);max-width:var(--fda-cap);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--mute);font-size:var(--fs);line-height:1;user-select:none;pointer-events:none}
+.fda-pre{padding-inline-start:var(--s2)}
+.fda-suf{padding-inline-end:var(--s2)}
+.fda>.b-ic{width:var(--s4);height:var(--s4);flex:none}
+.fed.cur>.cuc{padding-inline-start:var(--s2)}
+@media (max-width:599px){.fed{min-height:44px}}

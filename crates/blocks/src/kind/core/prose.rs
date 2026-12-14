@@ -16,6 +16,7 @@ wire! {
         link: Option<String>,
         image: Option<String>,
         check: Option<bool>,
+        kbd: Option<Vec<String>>,
     }
 }
 

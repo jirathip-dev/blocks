@@ -65,7 +65,7 @@ pub(super) fn draw(w: &mut W<'_>, b: &Value) {
             super::block(w, r);
         }
     } else {
-        kids_of(w, rows, true);
+        kids_of(w, rows, true, true);
     }
     w.close("div");
 }

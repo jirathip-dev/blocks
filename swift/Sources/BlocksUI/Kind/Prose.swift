@@ -319,6 +319,17 @@ private struct Spans: View {
 
     private func text(_ spans: [Span], _ caret: Color?) -> some View {
         let attr = spans.reduce(into: AttributedString()) { text, span in
+            if let keys = span.kbd, !keys.isEmpty {
+                for (index, key) in keys.enumerated() {
+                    if index > 0 { text += AttributedString(" ") }
+                    var cap = AttributedString(" \(Kbd.resolve(key)) ")
+                    cap.inlinePresentationIntent = .code
+                    cap.foregroundColor = look.palette.foreground
+                    cap.backgroundColor = look.palette.line
+                    text += cap
+                }
+                return
+            }
             var run = AttributedString(span.text)
             let marks: [(Bool?, InlinePresentationIntent)] = [
                 (span.bold, .stronglyEmphasized), (span.italic, .emphasized), (span.code, .code),

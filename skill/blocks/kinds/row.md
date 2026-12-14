@@ -14,6 +14,7 @@ The Rust type `Row`; in TS, `row(fields: Row)` from `web/src/gen/builders.ts`.
 | `bar` | `Bar` | optional |
 | `button` | `Act` | optional |
 | `buttons` | `Act[]` | optional |
+| `buttons_joined` | `boolean` | optional |
 | `cells` | `Block[]` | optional |
 | `changed` | `boolean` | optional |
 | `current` | `boolean` | optional |

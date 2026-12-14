@@ -1,18 +1,27 @@
 use super::Word;
 use crate::expr::Expr;
-use crate::kind::Check;
+use crate::kind::{Affix, Check};
 
 field! {
-    /// A password input: an empty one is not sent and its value is never drawn back, but a `set` one with `reveal` draws its `value` masked, with reveal and copy buttons inside its trailing edge.
+    /// A password input: an empty one is not sent and its value is never drawn back, but a `set` one with `reveal` draws its `value` masked, with reveal and copy buttons inside its trailing edge; `prefix` and `suffix` draw inline adornments inside the input frame.
     pub struct SecretField {
         placeholder: Option<String>,
         set: Option<bool>,
         value: Option<String>,
         reveal: Option<bool>,
+        prefix: Option<Affix>,
+        suffix: Option<Affix>,
     }
 }
 
 impl SecretField {
+    pub(crate) fn unfit(&self) -> Option<String> {
+        self.prefix
+            .as_ref()
+            .and_then(Affix::unfit)
+            .or_else(|| self.suffix.as_ref().and_then(Affix::unfit))
+    }
+
     /// Its role in the drawn tree.
     pub const ROLE: &str = "textbox";
 

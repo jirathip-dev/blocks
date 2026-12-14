@@ -30,6 +30,8 @@ internal struct FieldRow: View {
             case .sign(let f): SignatureRow(field: f)
         #endif
         case .search(let f): SearchRow(field: f, edits: $edits)
+        case .affixedText(let f): AffixedTextRow(field: f, edits: $edits)
+        case .affixedSecret(let f): AffixedSecretRow(field: f, edits: $edits)
         case .lines(let f): LinesRow(field: f, edits: $edits)
         case .money(let f): MoneyRow(field: f, edits: $edits)
         case .code(let f): CodeRow(field: f, edits: $edits)

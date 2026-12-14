@@ -20,7 +20,7 @@ A screen is data: a `screen` or `modal` block of typed blocks, checked, then dra
 - [`config`](kinds/config.md): Settings as fields: the form kind under its settings name. With `live`, React sends each edit about 300 ms after the last keystroke, and at once on leaving the field; the web, desktop and Swift renderers send on change only.
 - [`secret`](kinds/secret.md): A secret's input: its value is never sent back.
 - [`run`](kinds/run.md): A command the owner approves to run.
-- [`button`](kinds/button.md): A button; `hint` is a short tip shown on hover, keyboard focus or a long press, also while it is disabled (say why); `form` names a form on the screen whose values its action sends too, over its own `values`.
+- [`button`](kinds/button.md): A button; `hint` is a short tip shown on hover, keyboard focus or a long press, also while it is disabled (say why); `form` names a form on the screen whose values its action sends too, over its own `values`; `kbd` shows keycap hints, `group` joins consecutive buttons sharing a name, `pressed` marks toggle state, `icon` draws a leading symbol, and `menu` adds a dropdown (or split menu when paired with `action` or `tap`).
 - [`stat`](kinds/stat.md): Figures: a list of tiles, or one tile inline; `pick` turns the tiles into a single-select filter.
 - [`text`](kinds/text.md): Text: short markdown, a tree of parts, or a plain styled line.
 - [`images`](kinds/images.md): A strip of images.

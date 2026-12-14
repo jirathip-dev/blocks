@@ -11,7 +11,7 @@ export type Views = {
 };
 export declare function hooksOf(b: Blk, cx: Ctx, fallback: boolean, cont?: boolean, ahead?: boolean): Attrs;
 export declare function row(f: Fallback, cx: Ctx): ReactNode;
-export declare const kids: (bs: unknown) => ReactNode[];
+export declare const kids: (bs: unknown, join?: boolean) => ReactNode[];
 export declare function Fallen({ b }: {
     b: Blk;
 }): ReactNode;

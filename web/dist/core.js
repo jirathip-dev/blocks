@@ -18,7 +18,7 @@ var hooks = {
   config: { variant: null, parts: [] },
   secret: { variant: null, parts: [] },
   run: { variant: null, parts: [] },
-  button: { variant: "style", parts: [] },
+  button: { variant: "style", parts: ["actions"] },
   chips: { variant: null, parts: [] },
   stat: { variant: null, parts: ["value", "figure"] },
   text: { variant: "style", parts: [] },
@@ -137,7 +137,7 @@ var rules = {
   sizes: { "readable": "", "fit": ":root{--fs:13px;--fs-meta:11px;--hit:44px;--ctl:28px;--st-basis:0;--pitch-sm:32px;--bh-sm:28px}@media (max-width:599px){:root{--ctl:44px}.scr>.tabh:not(.float){margin:var(--s3) 0 var(--s2);padding:0 var(--s2)}.scr>.tabh:not(.float)>.b-screen__title{font-weight:400;letter-spacing:normal}}.st{flex:1 1 0;min-width:max-content;flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:0;padding:var(--s2)}.st b{font-size:var(--fs);line-height:normal}.st :is(.m,.spark){flex-basis:auto}.spark{height:var(--s3);margin-top:0}" },
   surface: { "glass": ":root{--glass-tint:color-mix(in oklab,var(--card) 92%,transparent);--glass-blur:none;--glass-rim:light-dark(color-mix(in oklab,var(--fg) 10%,transparent),color-mix(in oklab,var(--fg) 16%,transparent));--glass-shine:light-dark(color-mix(in oklab,var(--paper) 75%,transparent),color-mix(in oklab,var(--paper) 20%,transparent));--glass-lift:0 12px 32px light-dark(rgb(0 0 0/.1),rgb(0 0 0/.42))}@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){:root{--glass-tint:color-mix(in oklab,var(--card) 78%,transparent);--glass-blur:blur(20px) saturate(160%)}.tabh:not(.float){background:color-mix(in oklab,var(--bg) 78%,transparent);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}}@media (prefers-reduced-transparency:reduce){:root{--glass-tint:var(--card);--glass-blur:none;--glass-rim:var(--edge);--glass-shine:transparent;--glass-lift:0 4px 12px light-dark(rgb(0 0 0/.08),rgb(0 0 0/.28))}.tabh:not(.float){background:var(--bg)}}:is(.cmp .cpr,.sdtb,.fd.sr.solo .sb,.sfind>.sb,.tabh>:is(button,a.btn):not(.primary),.sha>.b-screen__actions,.tabh.float>.b-screen__title,.mdh .mdx,.mdp>button,.mnu,dialog.md,.tst,.scr-rnd,.scr-pill,.scr-call,.scr-jump){background:var(--glass-tint);border:1px solid var(--glass-rim);box-shadow:inset 0 1px 0 var(--glass-shine),var(--glass-lift);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}:is(.cmp .cpr,.sdtb,.fd.sr.solo .sb,.sfind>.sb,.tabh>:is(button,a.btn):not(.primary),.sha>.b-screen__actions,.tabh.float>.b-screen__title,.mdh .mdx,.mdp>button,.cmp .cpr>button,.mdf>button,.sdtb .sdk,.scr-jump){border-radius:var(--r-pill,999px)}.tabh>:is(button,a.btn):not(.primary){min-width:var(--hit);min-height:var(--hit);color:var(--fg);font-size:var(--fs-input)}.tabh:not(.float)>:is(button,a.btn):not(.primary,.sfo){padding:0 var(--s3)}.mdh .mdx{min-width:var(--hit);min-height:var(--hit);padding:0}.tabh:not(.float){padding-bottom:var(--s1);border-bottom:1px solid var(--line)}.tabh:not(.float)>.b-screen__title,.scr>.tabh:not(.float)>.b-screen__title{display:inline-flex;align-items:center;min-height:var(--hit);padding:0;font-size:calc(var(--fs) * 1.25);font-weight:600;letter-spacing:-.02em;line-height:1.15}.tabh>[role=img]~.tw.b-screen__title.as-screen-label{display:block;padding:0;border:0;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;line-height:var(--hit)}.fd.sr.solo .fl{display:block}.form:has(>.fd.sr.solo){position:sticky;top:calc(var(--hit) + var(--s4) + var(--s1));z-index:1;background:transparent;border:0;box-shadow:none}:is(.cmp .cpr>button:not(.primary),.mdf>.mdc,.sdtb .sdk[aria-current=page],.sdtb .sdk:is(.in,[aria-expanded=true])){background:light-dark(color-mix(in oklab,var(--fg) 6%,transparent),color-mix(in oklab,var(--fg) 12%,transparent));border:1px solid var(--glass-rim);box-shadow:inset 0 1px 0 var(--glass-shine);color:var(--fg)}.mdf>button{min-height:var(--hit);padding:0 var(--s4)}.mdf>.mdo:not(.bad){color:var(--bg);background:var(--l);font-weight:600}", "dashed": ".as-surface{border-style:dashed}", "solid": ".as-surface{border-width:2px}" },
   fills: { "tint": "", "outline": ".as-tint{background:none;color:var(--l);box-shadow:inset 0 0 0 1px var(--l)}.itile:not(.bare){background:transparent;border-color:var(--it-ink)}", "solid": ".itile:not(.bare){background:var(--it-ink);border-color:transparent;color:var(--bg)}" },
-  buttons: { "filled": "", "plain": "button.primary,a.btn.primary{background:none;color:var(--l);padding:0 1ch;font-weight:inherit}", "pill": "button,a.btn{border-radius:999px}" },
+  buttons: { "filled": "", "plain": "button.primary,a.btn.primary{background:none;color:var(--l);padding:0 1ch;font-weight:inherit}", "pill": "button,a.btn{border-radius:999px}:root{--r-btn:var(--r-pill,999px)}" },
   marks: { "symbols": "", "text": ".as-mark{width:auto;font-size:0}.as-mark::after{content:attr(data-mark);font-size:var(--fs-meta)}" },
   sections: { "title": "", "quiet": ".as-header-label{font-size:var(--fs-meta);font-weight:400}.as-section-label{font-size:var(--fs-meta);font-weight:400}" }
 };
@@ -150,7 +150,7 @@ var termColours = ["--bg", "--r", "--g", "--a", "--link", "--p", "--c", "--fg", 
 var seriesNames = ["blue", "teal", "green", "olive", "amber", "orange", "red", "rose", "purple", "indigo", "brown", "slate"];
 var seriesLight = ["#1d64bd", "#0f7c78", "#2a7f3e", "#6b7514", "#966706", "#be4e10", "#b82830", "#b3327c", "#843aa8", "#3b40ba", "#7b4d32", "#5a636a"];
 var seriesDark = ["#5ca4f8", "#36c2be", "#52c870", "#a8bd38", "#e6b632", "#f57e36", "#f05b62", "#ee6cb8", "#be7ee8", "#787ef2", "#a87c64", "#98a2ab"];
-var icons = { "arrow-down": [{ "line": [[8, 2.25], [8, 13.5]] }, { "line": [[3.75, 9.25], [8, 13.5], [12.25, 9.25]] }], "chat": [{ "rect": { "x": 2.25, "y": 2.75, "w": 11.5, "h": 8.5, "r": 3 } }, { "line": [[5, 11.25], [3.5, 13.75], [8, 11.25]] }], "chevron-left": [{ "line": [[10.25, 2.75], [5, 8], [10.25, 13.25]] }], "folder": [{ "shape": [[2.25, 3.25], [6.25, 3.25], [7.75, 4.75], [13.75, 4.75], [13.75, 12.75], [2.25, 12.75]] }], "gear": [{ "circle": { "x": 8, "y": 8, "r": 2 } }, { "circle": { "x": 8, "y": 8, "r": 4.5 } }, { "line": [[8, 1.75], [8, 3.25]] }, { "line": [[8, 12.75], [8, 14.25]] }, { "line": [[1.75, 8], [3.25, 8]] }, { "line": [[12.75, 8], [14.25, 8]] }, { "line": [[3.6, 3.6], [4.65, 4.65]] }, { "line": [[11.35, 11.35], [12.4, 12.4]] }, { "line": [[3.6, 12.4], [4.65, 11.35]] }, { "line": [[11.35, 4.65], [12.4, 3.6]] }], "grid": [{ "rect": { "x": 2.25, "y": 2.25, "w": 4.75, "h": 4.75, "r": 1.25 } }, { "rect": { "x": 9, "y": 2.25, "w": 4.75, "h": 4.75, "r": 1.25 } }, { "rect": { "x": 2.25, "y": 9, "w": 4.75, "h": 4.75, "r": 1.25 } }, { "rect": { "x": 9, "y": 9, "w": 4.75, "h": 4.75, "r": 1.25 } }], "home": [{ "shape": [[2.25, 7], [8, 2.25], [13.75, 7], [13.75, 13.75], [2.25, 13.75]] }, { "line": [[6.25, 13.75], [6.25, 10], [9.75, 10], [9.75, 13.75]] }], "inbox": [{ "line": [[2.25, 9.5], [5.25, 9.5], [6.25, 11.25], [9.75, 11.25], [10.75, 9.5], [13.75, 9.5]] }, { "shape": [[3.5, 3.25], [12.5, 3.25], [13.75, 9.5], [13.75, 13.75], [2.25, 13.75], [2.25, 9.5]] }], "list": [{ "line": [[2.25, 4], [2.75, 4]] }, { "line": [[2.25, 8], [2.75, 8]] }, { "line": [[2.25, 12], [2.75, 12]] }, { "line": [[5.75, 4], [13.75, 4]] }, { "line": [[5.75, 8], [13.75, 8]] }, { "line": [[5.75, 12], [13.75, 12]] }], "mic": [{ "rect": { "x": 5.75, "y": 1.75, "w": 4.5, "h": 7.75, "r": 2.25 } }, { "line": [[3.5, 7.5], [3.75, 9.25], [5, 10.75], [8, 11.75], [11, 10.75], [12.25, 9.25], [12.5, 7.5]] }, { "line": [[8, 11.75], [8, 14.25]] }, { "line": [[5.75, 14.25], [10.25, 14.25]] }], "phone": [{ "shape": [[3.25, 2.25], [5.75, 2.25], [6.75, 5.25], [5.25, 6.75], [9.25, 10.75], [10.75, 9.25], [13.75, 10.25], [13.75, 12.75], [12.75, 13.75], [10.5, 13.75], [6.5, 12], [4, 9.5], [2.25, 5.5], [2.25, 3.25]] }], "plus": [{ "rect": { "x": 2.25, "y": 2.25, "w": 11.5, "h": 11.5, "r": 3 } }, { "line": [[5.5, 8], [10.5, 8]] }, { "line": [[8, 5.5], [8, 10.5]] }], "search": [{ "circle": { "x": 7, "y": 7, "r": 4.25 } }, { "line": [[10.25, 10.25], [13.75, 13.75]] }], "send": [{ "line": [[8, 13.75], [8, 2.5]] }, { "line": [[3.75, 6.75], [8, 2.5], [12.25, 6.75]] }], "user": [{ "circle": { "x": 8, "y": 5.5, "r": 2.75 } }, { "line": [[2.75, 13.75], [3.5, 11.25], [5.5, 9.75], [10.5, 9.75], [12.5, 11.25], [13.25, 13.75]] }] };
+var icons = { "arrow-down": [{ "line": [[8, 2.25], [8, 13.5]] }, { "line": [[3.75, 9.25], [8, 13.5], [12.25, 9.25]] }], "chat": [{ "rect": { "x": 2.25, "y": 2.75, "w": 11.5, "h": 8.5, "r": 3 } }, { "line": [[5, 11.25], [3.5, 13.75], [8, 11.25]] }], "chevron-down": [{ "line": [[2.75, 5.75], [8, 11], [13.25, 5.75]] }], "chevron-left": [{ "line": [[10.25, 2.75], [5, 8], [10.25, 13.25]] }], "folder": [{ "shape": [[2.25, 3.25], [6.25, 3.25], [7.75, 4.75], [13.75, 4.75], [13.75, 12.75], [2.25, 12.75]] }], "gear": [{ "circle": { "x": 8, "y": 8, "r": 2 } }, { "circle": { "x": 8, "y": 8, "r": 4.5 } }, { "line": [[8, 1.75], [8, 3.25]] }, { "line": [[8, 12.75], [8, 14.25]] }, { "line": [[1.75, 8], [3.25, 8]] }, { "line": [[12.75, 8], [14.25, 8]] }, { "line": [[3.6, 3.6], [4.65, 4.65]] }, { "line": [[11.35, 11.35], [12.4, 12.4]] }, { "line": [[3.6, 12.4], [4.65, 11.35]] }, { "line": [[11.35, 4.65], [12.4, 3.6]] }], "grid": [{ "rect": { "x": 2.25, "y": 2.25, "w": 4.75, "h": 4.75, "r": 1.25 } }, { "rect": { "x": 9, "y": 2.25, "w": 4.75, "h": 4.75, "r": 1.25 } }, { "rect": { "x": 2.25, "y": 9, "w": 4.75, "h": 4.75, "r": 1.25 } }, { "rect": { "x": 9, "y": 9, "w": 4.75, "h": 4.75, "r": 1.25 } }], "home": [{ "shape": [[2.25, 7], [8, 2.25], [13.75, 7], [13.75, 13.75], [2.25, 13.75]] }, { "line": [[6.25, 13.75], [6.25, 10], [9.75, 10], [9.75, 13.75]] }], "inbox": [{ "line": [[2.25, 9.5], [5.25, 9.5], [6.25, 11.25], [9.75, 11.25], [10.75, 9.5], [13.75, 9.5]] }, { "shape": [[3.5, 3.25], [12.5, 3.25], [13.75, 9.5], [13.75, 13.75], [2.25, 13.75], [2.25, 9.5]] }], "list": [{ "line": [[2.25, 4], [2.75, 4]] }, { "line": [[2.25, 8], [2.75, 8]] }, { "line": [[2.25, 12], [2.75, 12]] }, { "line": [[5.75, 4], [13.75, 4]] }, { "line": [[5.75, 8], [13.75, 8]] }, { "line": [[5.75, 12], [13.75, 12]] }], "mic": [{ "rect": { "x": 5.75, "y": 1.75, "w": 4.5, "h": 7.75, "r": 2.25 } }, { "line": [[3.5, 7.5], [3.75, 9.25], [5, 10.75], [8, 11.75], [11, 10.75], [12.25, 9.25], [12.5, 7.5]] }, { "line": [[8, 11.75], [8, 14.25]] }, { "line": [[5.75, 14.25], [10.25, 14.25]] }], "phone": [{ "shape": [[3.25, 2.25], [5.75, 2.25], [6.75, 5.25], [5.25, 6.75], [9.25, 10.75], [10.75, 9.25], [13.75, 10.25], [13.75, 12.75], [12.75, 13.75], [10.5, 13.75], [6.5, 12], [4, 9.5], [2.25, 5.5], [2.25, 3.25]] }], "plus": [{ "rect": { "x": 2.25, "y": 2.25, "w": 11.5, "h": 11.5, "r": 3 } }, { "line": [[5.5, 8], [10.5, 8]] }, { "line": [[8, 5.5], [8, 10.5]] }], "search": [{ "circle": { "x": 7, "y": 7, "r": 4.25 } }, { "line": [[10.25, 10.25], [13.75, 13.75]] }], "send": [{ "line": [[8, 13.75], [8, 2.5]] }, { "line": [[3.75, 6.75], [8, 2.5], [12.25, 6.75]] }], "user": [{ "circle": { "x": 8, "y": 5.5, "r": 2.75 } }, { "line": [[2.75, 13.75], [3.5, 11.25], [5.5, 9.75], [10.5, 9.75], [12.5, 11.25], [13.25, 13.75]] }] };
 
 // src/core/gesture.ts
 var WORDS = ["reorder", "move", "stretch", "edit", "draw", "remove"];
@@ -536,11 +536,17 @@ function under(b, drawn2) {
   const lists = ["blocks", b["type"] === "table" || b["type"] === "terminal" ? "" : "rows", b["type"] === "row" ? "" : "buttons", "cells"].flatMap((k) => Array.isArray(b[k]) ? b[k] : []);
   return lists.concat([...blks(b["rounds"]), ...blks(b["items"])].flatMap((r) => Array.isArray(r["blocks"]) ? r["blocks"] : []));
 }
+var hasList = (b, k) => Array.isArray(b[k]) && b[k].length > 0;
+function buttonRole(b, tap, wrapped) {
+  if (hasList(b, "menu") && (str(b, "action") != null || tap !== null)) return "group";
+  return !wrapped && tap?.["url"] != null ? "link" : "button";
+}
 function role(b, kind) {
   const tap = isBlk(b["tap"]) ? b["tap"] : null;
-  const wrapped = ["rounds", "swipe", "cells"].some((k) => Array.isArray(b[k]) && b[k].length > 0);
-  if ((kind === "button" || kind === "row") && tap?.["url"] != null && !wrapped) return "link";
-  if (kind === "row" && tap && !wrapped || kind === "button" || kind === "editor") return "button";
+  const wrapped = ["rounds", "swipe", "cells"].some((k) => hasList(b, k));
+  if (kind === "button") return buttonRole(b, tap, wrapped);
+  if (kind === "row" && tap && !wrapped) return tap["url"] != null ? "link" : "button";
+  if (kind === "editor") return "button";
   if ((kind === "modal" || kind === "sheet") && b["variant"] === "alert") return "alertdialog";
   return roles[kind] ?? "group";
 }
@@ -1350,6 +1356,75 @@ function pressed(key, e, mac) {
   const held2 = mac ? e.metaKey : e.ctrlKey;
   return e.key.toLowerCase() === k.toLowerCase() && held2 === mod && !e.altKey && (mac ? !e.ctrlKey : !e.metaKey);
 }
+var kbdKey = (key, mac = apple()) => {
+  if (key !== "mod") return key;
+  return mac ? "\u2318" : "Ctrl";
+};
+var ARIA_KEYS = {
+  "\u2318": "Meta",
+  Cmd: "Meta",
+  Command: "Meta",
+  Meta: "Meta",
+  "\u2303": "Control",
+  Ctrl: "Control",
+  Control: "Control",
+  "\u2325": "Alt",
+  Opt: "Alt",
+  Option: "Alt",
+  Alt: "Alt",
+  "\u21E7": "Shift",
+  Shift: "Shift",
+  "\u21A9": "Enter",
+  "\u21B5": "Enter",
+  Return: "Enter",
+  Enter: "Enter",
+  "\u232B": "Backspace",
+  Backspace: "Backspace",
+  "\u2326": "Delete",
+  Del: "Delete",
+  Delete: "Delete",
+  Esc: "Escape",
+  Escape: "Escape",
+  "\u21E5": "Tab",
+  Tab: "Tab",
+  "\u2423": "Space",
+  Space: "Space",
+  "\u2191": "ArrowUp",
+  "\u2193": "ArrowDown",
+  "\u2190": "ArrowLeft",
+  "\u2192": "ArrowRight"
+};
+var SPOKEN_KEYS = {
+  "\u2318": "Command",
+  "\u21E7": "Shift",
+  "\u2325": "Option",
+  "\u2303": "Control",
+  Ctrl: "Control",
+  "\u21A9": "Return",
+  "\u21B5": "Return",
+  "\u232B": "Delete",
+  Esc: "Escape",
+  "\u21E5": "Tab",
+  "\u2423": "Space"
+};
+var ariaKey = (k, mac) => {
+  if (k === "mod") return mac ? "Meta" : "Control";
+  return ARIA_KEYS[k] ?? k;
+};
+var spokenKey = (k, mac) => {
+  if (k === "mod") return mac ? "Command" : "Control";
+  return SPOKEN_KEYS[k] ?? k;
+};
+var kbdAriaShortcuts = (keys, mac = apple()) => keys.map((k) => ariaKey(k, mac)).join("+");
+var kbdAriaLabel = (keys, mac = apple()) => keys.map((k) => spokenKey(k, mac)).join(" ");
+function affixParts(a) {
+  if (a == null) return null;
+  if (typeof a === "string") return a ? { text: a } : null;
+  if (a.text) return { text: a.text };
+  if (a.icon) return { icon: a.icon };
+  if (a.kbd?.length) return { kbd: a.kbd };
+  return null;
+}
 
 // src/core/kind/tokens.ts
 var tokenRows = (b) => b.rows.filter((r) => r.type === "row");
@@ -1424,6 +1499,12 @@ var keyrowKeys = [
   ["~", "~"],
   ["-", "-"]
 ];
+
+// src/core/kind/button.ts
+var buttonGroup = (b) => {
+  const btn = b?.["type"] === "button" ? b : {};
+  return typeof btn.group === "string" && btn.group.trim() ? btn.group : null;
+};
 
 // src/core/kind/form.ts
 var formColumns = (b) => (b.columns ?? 0) > 1 ? b.columns ?? 0 : 0;
@@ -1587,6 +1668,15 @@ var defs = {
           "null"
         ]
       },
+      "kbd": {
+        "items": {
+          "type": "string"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
       "label": {
         "type": "string"
       },
@@ -1596,6 +1686,12 @@ var defs = {
         },
         "type": [
           "array",
+          "null"
+        ]
+      },
+      "pressed": {
+        "type": [
+          "boolean",
           "null"
         ]
       },
@@ -1661,6 +1757,42 @@ var defs = {
       "phrase",
       "since"
     ],
+    "type": "object"
+  },
+  "Affix": {
+    "anyOf": [
+      {
+        "type": "string"
+      },
+      {
+        "$ref": "#/$defs/AffixPart"
+      }
+    ]
+  },
+  "AffixPart": {
+    "properties": {
+      "icon": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "kbd": {
+        "items": {
+          "type": "string"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "text": {
+        "type": [
+          "string",
+          "null"
+        ]
+      }
+    },
     "type": "object"
   },
   "Align": {
@@ -2722,7 +2854,19 @@ var defs = {
           "null"
         ]
       },
+      "group": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
       "hint": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "icon": {
         "type": [
           "string",
           "null"
@@ -2734,8 +2878,32 @@ var defs = {
           "null"
         ]
       },
+      "kbd": {
+        "items": {
+          "type": "string"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
       "label": {
         "type": "string"
+      },
+      "menu": {
+        "items": {
+          "$ref": "#/$defs/Act"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "pressed": {
+        "type": [
+          "boolean",
+          "null"
+        ]
       },
       "show": {
         "anyOf": [
@@ -2866,6 +3034,12 @@ var defs = {
           {
             "type": "null"
           }
+        ]
+      },
+      "buttons_joined": {
+        "type": [
+          "boolean",
+          "null"
         ]
       },
       "color": {
@@ -9629,6 +9803,12 @@ var defs = {
           "null"
         ]
       },
+      "buttons_joined": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
       "cells": {
         "items": {
           "$ref": "#/$defs/Block"
@@ -10884,10 +11064,30 @@ var defs = {
           "null"
         ]
       },
+      "prefix": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Affix"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "show": {
         "anyOf": [
           {
             "$ref": "#/$defs/Expr"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "suffix": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Affix"
           },
           {
             "type": "null"
@@ -11066,6 +11266,16 @@ var defs = {
           "null"
         ]
       },
+      "prefix": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Affix"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "reveal": {
         "type": [
           "boolean",
@@ -11082,6 +11292,16 @@ var defs = {
         "anyOf": [
           {
             "$ref": "#/$defs/Expr"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "suffix": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Affix"
           },
           {
             "type": "null"
@@ -11807,6 +12027,15 @@ var defs = {
       "italic": {
         "type": [
           "boolean",
+          "null"
+        ]
+      },
+      "kbd": {
+        "items": {
+          "type": "string"
+        },
+        "type": [
+          "array",
           "null"
         ]
       },
@@ -12937,10 +13166,30 @@ var defs = {
           "null"
         ]
       },
+      "prefix": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Affix"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "show": {
         "anyOf": [
           {
             "$ref": "#/$defs/Expr"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "suffix": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Affix"
           },
           {
             "type": "null"
@@ -15192,6 +15441,7 @@ export {
   accepts,
   actionOf,
   actions,
+  affixParts,
   along,
   apple,
   apply,
@@ -15199,6 +15449,7 @@ export {
   boxplot,
   built,
   button,
+  buttonGroup,
   card,
   caret,
   cases,
@@ -15280,6 +15531,9 @@ export {
   isChanged,
   isCustomTone,
   island,
+  kbdAriaLabel,
+  kbdAriaShortcuts,
+  kbdKey,
   kept,
   keyrow,
   keyrowKeys,

@@ -22,17 +22,35 @@ macro_rules! kinds {
 include!("drawn.rs");
 
 pub(crate) fn kids(w: &mut W<'_>, bs: &[Value]) {
-    kids_of(w, bs, false);
+    kids_of(w, bs, false, true);
 }
 
-fn kids_of(w: &mut W<'_>, bs: &[Value], listed: bool) {
+pub(crate) fn kids_plain(w: &mut W<'_>, bs: &[Value]) {
+    kids_of(w, bs, false, false);
+}
+
+fn kids_of(w: &mut W<'_>, bs: &[Value], listed: bool, join: bool) {
     let said = |a: Option<&Value>, b: &Value| {
         let same = |k: &str| a.and_then(|a| get(a, k)) == get(b, k);
         get(b, "type") == Some("message") && same("type") && same("role") && same("name")
     };
     let all: Vec<&Value> = bs.iter().filter(|b| b.is_object()).collect();
+    let mut i = 0;
     let mut was: Option<&Value> = None;
-    for (i, b) in all.iter().enumerate() {
+    while let Some(&b) = all.get(i) {
+        if join {
+            if let Some((g, end)) = button::group_run(&all, i) {
+                w.open("div", "b-btng", &[("role", "group"), ("aria-label", g)]);
+                for &item in all.iter().take(end).skip(i) {
+                    w.listed = listed;
+                    block(w, item);
+                    was = Some(item);
+                }
+                w.close("div");
+                i = end;
+                continue;
+            }
+        }
         w.listed = listed;
         if get(b, "type") == Some("message") {
             let next = all.get(i + 1).copied();
@@ -41,6 +59,7 @@ fn kids_of(w: &mut W<'_>, bs: &[Value], listed: bool) {
             block(w, b);
         }
         was = Some(b);
+        i += 1;
     }
 }
 

@@ -14,6 +14,7 @@ The Rust type `Card`; in TS, `card(fields: Card)` from `web/src/gen/builders.ts`
 | `blocks` | `Block[]` | optional |
 | `buttons` | `Block[]` | optional |
 | `buttons_at` | `ButtonsAt` | optional |
+| `buttons_joined` | `boolean` | optional |
 | `color` | `string` | optional |
 | `divider` | `boolean` | optional |
 | `dot` | `Tone` | optional |

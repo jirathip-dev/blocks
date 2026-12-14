@@ -2,6 +2,7 @@ use serde_json::Value;
 
 use crate::site::write::{get, on, shown, W};
 
+mod affix;
 mod changed;
 mod colour;
 mod date;

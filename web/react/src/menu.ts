@@ -2,10 +2,25 @@ import { createElement, Fragment, type MouseEvent, type ReactNode, useContext, u
 import { type Act, actionOf, haptic, type Label, type PickOption, toneVar, value } from "../../src/core/index.ts";
 import { peek, popoverId, wired } from "../../src/menu.ts";
 import { Cx, type Ctx } from "./act.ts";
-import { btn, sends, urlOf } from "./draw.ts";
+import { btn, btnAria, btnKids, sends, urlOf } from "./draw.ts";
 import { type Attrs, h } from "./h.ts";
 
-type On = { block?: string | null | undefined; said?: string; title?: string; kids?: ReactNode[]; first?: { label: string; go: () => void } | undefined; bare?: boolean };
+type On = {
+  block?: string | null | undefined;
+  said?: string;
+  title?: string;
+  expanded?: boolean;
+  kids?: ReactNode[];
+  kbd?: string[] | null | undefined;
+  pressed?: boolean | null | undefined;
+  icon?: string | null | undefined;
+  tail?: ReactNode;
+  hint?: string | null | undefined;
+  attrs?: Attrs;
+  disabled?: boolean;
+  first?: { label: string; go: () => void } | undefined;
+  bare?: boolean;
+};
 type P = { name: string; label: string; acts: Act[]; cls: string; on: On };
 
 /// The entries of a menu of `acts`, each sending its own tap or action on `block`, a rule before the first destructive one (also at the top after a `first` entry).
@@ -14,7 +29,7 @@ export function entries(acts: Act[], cx: Ctx, block?: string | null, first = fal
   const entry = (a: Act, i: number) => {
     const k = actionOf(a);
     const go = () => (a.tap ? (haptic(a.haptic), cx.tap(a.tap)) : void cx.act({ action: a.action ?? "", block, values: a.values, confirm: a.confirm, haptic: a.haptic, form: a.form }));
-    const x = btn(a.label, a.tone === "bad" ? "mni bad" : "mni", urlOf(a.tap), sends(a.tap, a.action), { key: i, role: "menuitem", "data-act": k || undefined, onClick: urlOf(a.tap) ? undefined : go }, k !== undefined && cx.v.acts.has(k));
+    const x = btn(a.label, a.tone === "bad" ? "mni bad" : "mni", urlOf(a.tap), sends(a.tap, a.action), { key: i, role: "menuitem", "data-act": k || undefined, onClick: urlOf(a.tap) ? undefined : go }, k !== undefined && cx.v.acts.has(k), undefined, undefined, { kbd: a.kbd, pressed: a.pressed });
     return i === rule && (i > 0 || first) ? [h("span", "mnr", { key: "rule", role: "separator" }), x] : [x];
   };
   return acts.flatMap(entry);
@@ -34,11 +49,26 @@ function Menu({ name, label, acts, cls, on }: P) {
     return () => p.removeEventListener("beforetoggle", first);
   }, [on.first]);
   const id = popoverId(cx.screen, on.block ? `${on.block}-${name}` : name);
+  const body = on.kids ?? btnKids(label, "as-button-label", on.hint, on);
+  const trigger: Attrs = {
+    ...on.attrs,
+    type: "button",
+    ref: button,
+    disabled: on.disabled || undefined,
+    popoverTarget: id,
+    "aria-haspopup": "menu",
+    "aria-expanded": on.title || on.expanded ? "false" : undefined,
+    "aria-label": on.said ?? on.attrs?.["aria-label"],
+    ...btnAria(on.hint, on.pressed, on.kbd),
+    title: on.title,
+    "data-menu": name,
+  };
+  const firstItem = on.first && opened ? btn(on.first.label, "mni mnf", undefined, undefined, { key: "first", role: "menuitem", onClick: on.first.go }) : null;
   return createElement(
     Fragment,
     null,
-    h("button", `${cls} mnb`.trim(), { type: "button", ref: button, popoverTarget: id, "aria-haspopup": "menu", "aria-expanded": on.title ? "false" : undefined, "aria-label": on.said, title: on.title, "data-menu": name }, ...(on.kids ?? [h("span", "as-button-label", null, label)])),
-    h("span", on.bare ? "mnu" : "mnu as-surface", { id, ref: pop, popover: "auto", role: "menu", "aria-label": on.said ?? label }, on.first && opened ? btn(on.first.label, "mni mnf", undefined, undefined, { key: "first", role: "menuitem", onClick: on.first.go }) : null, ...entries(acts, cx, on.block, !!on.first)),
+    h("button", `${cls} mnb`.trim(), trigger, ...body),
+    h("span", on.bare ? "mnu" : "mnu as-surface", { id, ref: pop, popover: "auto", role: "menu", "aria-label": on.said ?? label }, firstItem, ...entries(acts, cx, on.block, !!on.first)),
   );
 }
 

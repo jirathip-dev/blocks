@@ -1,0 +1,75 @@
+{
+  "blocks": [
+    {
+      "id": "hint",
+      "parts": [
+        {
+          "part": "para",
+          "spans": [
+            {
+              "text": "Press "
+            },
+            {
+              "kbd": [
+                "mod",
+                "K"
+              ],
+              "text": ""
+            },
+            {
+              "text": " to open the command palette."
+            }
+          ]
+        }
+      ],
+      "type": "text"
+    },
+    {
+      "action": "view-split",
+      "group": "view",
+      "id": "v-split",
+      "label": "Split",
+      "pressed": true,
+      "type": "button"
+    },
+    {
+      "action": "view-preview",
+      "group": "view",
+      "id": "v-preview",
+      "label": "Preview",
+      "type": "button"
+    },
+    {
+      "action": "view-code",
+      "group": "view",
+      "id": "v-code",
+      "label": "Code",
+      "type": "button"
+    }
+  ],
+  "buttons": [
+    {
+      "action": "win-day",
+      "id": "w-day",
+      "label": "Day",
+      "pressed": true,
+      "type": "button"
+    },
+    {
+      "action": "win-week",
+      "id": "w-week",
+      "label": "Week",
+      "type": "button"
+    },
+    {
+      "action": "win-month",
+      "id": "w-month",
+      "label": "Month",
+      "type": "button"
+    }
+  ],
+  "buttons_joined": true,
+  "id": "joined",
+  "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+  "type": "card"
+}

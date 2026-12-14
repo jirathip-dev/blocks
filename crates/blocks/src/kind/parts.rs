@@ -178,10 +178,10 @@ fn hit(v: &Value) -> bool {
 }
 
 pub(crate) fn astray(kind: &str, block: &Fields) -> Option<String> {
-    let mut fields = block.iter();
-    fields
-        .any(|(f, v)| (kind != "row" || f != "subtitle") && hit(v))
-        .then(|| "hits on a label that is not a row's subtitle".into())
+    if block.iter().any(|(f, v)| (kind != "row" || f != "subtitle") && hit(v)) {
+        return Some("hits on a label that is not a row's subtitle".into());
+    }
+    super::affix::astray_kbd(block)
 }
 
 /// Splits `0..len` into runs, each `true` inside the sorted union of the hit `spans`.
@@ -358,7 +358,7 @@ wire! {
 }
 
 wire! {
-    /// A labelled action: a screen's button, a swipe, a menu item; its `icon` names a symbol (`plus`, `gear`, `share`, `info`, `filter`, `more`) or is a glyph drawn as it is, and a renderer that draws neither shows the label; its `style` sets primary, plain, or destructive emphasis where supported; its `haptic` plays when it is tapped where the renderer can play one; `form` names a form on the screen whose values its action sends too, over its own `values`.
+    /// A labelled action: a screen's button, a swipe, a menu item; its `icon` names a symbol (`plus`, `gear`, `share`, `info`, `filter`, `more`) or is a glyph drawn as it is, and a renderer that draws neither shows the label; its `style` sets primary, plain, or destructive emphasis where supported; its `haptic` plays when it is tapped where the renderer can play one; `form` names a form on the screen whose values its action sends too, over its own `values`; `kbd` shows keycap hints and `pressed` marks toggle state.
     pub struct Act {
         label: String,
         icon: Option<String>,
@@ -372,6 +372,8 @@ wire! {
         enabled: Option<Expr>,
         haptic: Option<Haptic>,
         form: Option<String>,
+        kbd: Option<Vec<String>>,
+        pressed: Option<bool>,
     }
 }
 

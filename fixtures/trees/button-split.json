@@ -1,0 +1,9 @@
+{
+  "kind": "button",
+  "id": "split",
+  "variant": "primary",
+  "drawn": "native",
+  "role": "group",
+  "name": "Merge",
+  "children": []
+}

@@ -81,7 +81,12 @@ export function pressable(a: Act, block: string | null | undefined, c: Ctx): HTM
 
 function buttons(b: Row, c: Ctx): HTMLElement[] {
   if (!b.buttons?.length) return [];
-  const t = h("span", "rbs b-row__buttons", ...b.buttons.map((a) => pressable(a, b.id, c)));
+  const joined = Boolean(b.buttons_joined) && b.buttons.length >= 2;
+  const t = h("span", joined ? "rbs b-row__buttons b-btng" : "rbs b-row__buttons", ...b.buttons.map((a) => pressable(a, b.id, c)));
+  if (joined) {
+    t.setAttribute("role", "group");
+    t.setAttribute("aria-label", b.title || "Actions");
+  }
   t.onclick = (e) => e.stopPropagation();
   return [t];
 }

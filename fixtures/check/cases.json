@@ -1771,6 +1771,74 @@
   {
     "app": [],
     "faults": [],
+    "name": "fixtures/blocks/button-kbd.json",
+    "screen": {
+      "action": "deploy",
+      "icon": "send",
+      "id": "kbd",
+      "kbd": [
+        "mod",
+        "Enter"
+      ],
+      "label": "Deploy",
+      "style": "primary",
+      "type": "button"
+    }
+  },
+  {
+    "app": [],
+    "faults": [],
+    "name": "fixtures/blocks/button-menu.json",
+    "screen": {
+      "id": "menu",
+      "label": "Export",
+      "menu": [
+        {
+          "action": "export-csv",
+          "label": "CSV"
+        },
+        {
+          "action": "export-json",
+          "label": "JSON"
+        }
+      ],
+      "type": "button"
+    }
+  },
+  {
+    "app": [],
+    "faults": [],
+    "name": "fixtures/blocks/button-split.json",
+    "screen": {
+      "action": "merge",
+      "id": "split",
+      "kbd": [
+        "mod",
+        "Enter"
+      ],
+      "label": "Merge",
+      "menu": [
+        {
+          "action": "squash",
+          "kbd": [
+            "mod",
+            "⇧",
+            "Enter"
+          ],
+          "label": "Squash and merge"
+        },
+        {
+          "action": "rebase",
+          "label": "Rebase and merge"
+        }
+      ],
+      "style": "primary",
+      "type": "button"
+    }
+  },
+  {
+    "app": [],
+    "faults": [],
     "name": "fixtures/blocks/button.json",
     "screen": {
       "action": "save",
@@ -1818,6 +1886,86 @@
       "id": "docs",
       "subtitle": "RFQ-2611-14",
       "title": "Siam Steel Co.",
+      "type": "card"
+    }
+  },
+  {
+    "app": [],
+    "faults": [],
+    "name": "fixtures/blocks/card-joined.json",
+    "screen": {
+      "blocks": [
+        {
+          "id": "hint",
+          "parts": [
+            {
+              "part": "para",
+              "spans": [
+                {
+                  "text": "Press "
+                },
+                {
+                  "kbd": [
+                    "mod",
+                    "K"
+                  ],
+                  "text": ""
+                },
+                {
+                  "text": " to open the command palette."
+                }
+              ]
+            }
+          ],
+          "type": "text"
+        },
+        {
+          "action": "view-split",
+          "group": "view",
+          "id": "v-split",
+          "label": "Split",
+          "pressed": true,
+          "type": "button"
+        },
+        {
+          "action": "view-preview",
+          "group": "view",
+          "id": "v-preview",
+          "label": "Preview",
+          "type": "button"
+        },
+        {
+          "action": "view-code",
+          "group": "view",
+          "id": "v-code",
+          "label": "Code",
+          "type": "button"
+        }
+      ],
+      "buttons": [
+        {
+          "action": "win-day",
+          "id": "w-day",
+          "label": "Day",
+          "pressed": true,
+          "type": "button"
+        },
+        {
+          "action": "win-week",
+          "id": "w-week",
+          "label": "Week",
+          "type": "button"
+        },
+        {
+          "action": "win-month",
+          "id": "w-month",
+          "label": "Month",
+          "type": "button"
+        }
+      ],
+      "buttons_joined": true,
+      "id": "joined",
+      "title": "Activity window",
       "type": "card"
     }
   },
@@ -3495,6 +3643,76 @@
       "id": "caret",
       "name": "caret",
       "type": "face"
+    }
+  },
+  {
+    "app": [],
+    "faults": [],
+    "name": "fixtures/blocks/form-affix.json",
+    "screen": {
+      "action": "save-affix",
+      "fields": [
+        {
+          "label": "Workspace URL",
+          "name": "domain",
+          "prefix": "https://",
+          "suffix": ".blocks.dev",
+          "type": "text",
+          "value": "studio"
+        },
+        {
+          "label": "Contact",
+          "name": "email",
+          "placeholder": "name@company.com",
+          "prefix": {
+            "icon": "inbox"
+          },
+          "suffix": {
+            "kbd": [
+              "mod",
+              "K"
+            ]
+          },
+          "type": "text"
+        },
+        {
+          "currency": "USD",
+          "label": "Plan price",
+          "name": "rate",
+          "suffix": "/mo",
+          "type": "text",
+          "value": 49
+        },
+        {
+          "label": "Quick filter",
+          "name": "query",
+          "placeholder": "Search commands",
+          "prefix": {
+            "icon": "search"
+          },
+          "suffix": {
+            "kbd": [
+              "mod",
+              "K"
+            ]
+          },
+          "type": "search"
+        },
+        {
+          "label": "API key",
+          "name": "api_key",
+          "prefix": {
+            "icon": "gear"
+          },
+          "reveal": true,
+          "set": true,
+          "suffix": "API",
+          "type": "secret",
+          "value": "sk_live_42"
+        }
+      ],
+      "id": "affix",
+      "type": "form"
     }
   },
   {
@@ -7691,6 +7909,36 @@
       "title": "Jay Kim",
       "type": "row",
       "value": "9:12"
+    }
+  },
+  {
+    "app": [],
+    "faults": [],
+    "name": "fixtures/blocks/row-joined.json",
+    "screen": {
+      "buttons": [
+        {
+          "action": "range-day",
+          "label": "Day",
+          "pressed": true
+        },
+        {
+          "action": "range-week",
+          "label": "Week"
+        },
+        {
+          "action": "range-month",
+          "kbd": [
+            "M"
+          ],
+          "label": "Month"
+        }
+      ],
+      "buttons_joined": true,
+      "id": "joined",
+      "subtitle": "Rollup window",
+      "title": "Metrics range",
+      "type": "row"
     }
   },
   {
@@ -14652,8 +14900,24 @@
       },
       {
         "at": [
+          "/blocks/54",
+          "/blocks/57"
+        ],
+        "fault": "twice",
+        "id": "joined"
+      },
+      {
+        "at": [
+          "/blocks/7/blocks/1",
+          "/blocks/57/blocks/0"
+        ],
+        "fault": "twice",
+        "id": "hint"
+      },
+      {
+        "at": [
           "/blocks/50",
-          "/blocks/60"
+          "/blocks/62"
         ],
         "fault": "twice",
         "id": "chips"
@@ -14661,7 +14925,7 @@
       {
         "at": [
           "/blocks/11",
-          "/blocks/65"
+          "/blocks/67"
         ],
         "fault": "twice",
         "id": "crew"
@@ -14669,31 +14933,31 @@
       {
         "at": [
           "/blocks/51",
-          "/blocks/68"
+          "/blocks/70"
         ],
         "fault": "twice",
         "id": "changed"
       },
       {
         "at": [
-          "/blocks/65",
-          "/blocks/73"
+          "/blocks/67",
+          "/blocks/76"
         ],
         "fault": "twice",
         "id": "crew"
       },
       {
         "at": [
-          "/blocks/7/blocks/1",
-          "/blocks/79"
+          "/blocks/57/blocks/0",
+          "/blocks/82"
         ],
         "fault": "twice",
         "id": "hint"
       },
       {
         "at": [
-          "/blocks/69",
-          "/blocks/86"
+          "/blocks/71",
+          "/blocks/92"
         ],
         "fault": "twice",
         "id": "code"
@@ -14701,7 +14965,7 @@
       {
         "at": [
           "/blocks/7/blocks/2",
-          "/blocks/97"
+          "/blocks/103"
         ],
         "fault": "twice",
         "id": "say"
@@ -14710,7 +14974,7 @@
         "action": "say",
         "at": [
           "/blocks/7/blocks/2",
-          "/blocks/97"
+          "/blocks/103"
         ],
         "block": "say",
         "fault": "act-twice"
@@ -14718,7 +14982,7 @@
       {
         "at": [
           "/blocks/8",
-          "/blocks/109"
+          "/blocks/115"
         ],
         "fault": "twice",
         "id": "bar"
@@ -14726,7 +14990,7 @@
       {
         "at": [
           "/blocks/2",
-          "/blocks/111"
+          "/blocks/117"
         ],
         "fault": "twice",
         "id": "side"
@@ -14734,7 +14998,7 @@
       {
         "at": [
           "/blocks/2/blocks/0",
-          "/blocks/118"
+          "/blocks/124"
         ],
         "fault": "twice",
         "id": "lines"
@@ -14742,7 +15006,7 @@
       {
         "at": [
           "/blocks/10",
-          "/blocks/140"
+          "/blocks/146"
         ],
         "fault": "twice",
         "id": "chat"
@@ -14750,7 +15014,7 @@
       {
         "at": [
           "/blocks/16",
-          "/blocks/163"
+          "/blocks/169"
         ],
         "fault": "twice",
         "id": "bare"
@@ -18731,6 +18995,31 @@
           "value": "9:12"
         },
         {
+          "buttons": [
+            {
+              "action": "range-day",
+              "label": "Day",
+              "pressed": true
+            },
+            {
+              "action": "range-week",
+              "label": "Week"
+            },
+            {
+              "action": "range-month",
+              "kbd": [
+                "M"
+              ],
+              "label": "Month"
+            }
+          ],
+          "buttons_joined": true,
+          "id": "joined",
+          "subtitle": "Rollup window",
+          "title": "Metrics range",
+          "type": "row"
+        },
+        {
           "avatars": [
             "JK",
             "AL"
@@ -18851,6 +19140,102 @@
           "id": "docs",
           "subtitle": "RFQ-2611-14",
           "title": "Siam Steel Co.",
+          "type": "card"
+        },
+        {
+          "blocks": [
+            {
+              "id": "hint",
+              "parts": [
+                {
+                  "part": "para",
+                  "spans": [
+                    {
+                      "text": "Press "
+                    },
+                    {
+                      "kbd": [
+                        "mod",
+                        "K"
+                      ],
+                      "text": ""
+                    },
+                    {
+                      "text": " to open the command palette."
+                    }
+                  ]
+                }
+              ],
+              "type": "text"
+            },
+            {
+              "action": "view-split",
+              "fallback": {
+                "title": "Split"
+              },
+              "group": "view",
+              "id": "v-split",
+              "label": "Split",
+              "pressed": true,
+              "type": "button"
+            },
+            {
+              "action": "view-preview",
+              "fallback": {
+                "title": "Preview"
+              },
+              "group": "view",
+              "id": "v-preview",
+              "label": "Preview",
+              "type": "button"
+            },
+            {
+              "action": "view-code",
+              "fallback": {
+                "title": "Code"
+              },
+              "group": "view",
+              "id": "v-code",
+              "label": "Code",
+              "type": "button"
+            }
+          ],
+          "buttons": [
+            {
+              "action": "win-day",
+              "fallback": {
+                "title": "Day"
+              },
+              "id": "w-day",
+              "label": "Day",
+              "pressed": true,
+              "type": "button"
+            },
+            {
+              "action": "win-week",
+              "fallback": {
+                "title": "Week"
+              },
+              "id": "w-week",
+              "label": "Week",
+              "type": "button"
+            },
+            {
+              "action": "win-month",
+              "fallback": {
+                "title": "Month"
+              },
+              "id": "w-month",
+              "label": "Month",
+              "type": "button"
+            }
+          ],
+          "buttons_joined": true,
+          "fallback": {
+            "title": "Activity window"
+          },
+          "id": "joined",
+          "title": "Activity window",
           "type": "card"
         },
         {
@@ -19386,6 +19771,74 @@
           "type": "form"
         },
         {
+          "action": "save-affix",
+          "fallback": {
+            "title": "form"
+          },
+          "fields": [
+            {
+              "label": "Workspace URL",
+              "name": "domain",
+              "prefix": "https://",
+              "suffix": ".blocks.dev",
+              "type": "text",
+              "value": "studio"
+            },
+            {
+              "label": "Contact",
+              "name": "email",
+              "placeholder": "name@company.com",
+              "prefix": {
+                "icon": "inbox"
+              },
+              "suffix": {
+                "kbd": [
+                  "mod",
+                  "K"
+                ]
+              },
+              "type": "text"
+            },
+            {
+              "currency": "USD",
+              "label": "Plan price",
+              "name": "rate",
+              "suffix": "/mo",
+              "type": "text",
+              "value": 49
+            },
+            {
+              "label": "Quick filter",
+              "name": "query",
+              "placeholder": "Search commands",
+              "prefix": {
+                "icon": "search"
+              },
+              "suffix": {
+                "kbd": [
+                  "mod",
+                  "K"
+                ]
+              },
+              "type": "search"
+            },
+            {
+              "label": "API key",
+              "name": "api_key",
+              "prefix": {
+                "icon": "gear"
+              },
+              "reveal": true,
+              "set": true,
+              "suffix": "API",
+              "type": "secret",
+              "value": "sk_live_42"
+            }
+          ],
+          "id": "affix",
+          "type": "form"
+        },
+        {
           "action": "save",
           "fallback": {
             "title": "config"
@@ -19634,6 +20087,68 @@
           "hint": "Add a title before you publish",
           "id": "hint",
           "label": "Publish",
+          "type": "button"
+        },
+        {
+          "action": "deploy",
+          "fallback": {
+            "title": "Deploy"
+          },
+          "icon": "send",
+          "id": "kbd",
+          "kbd": [
+            "mod",
+            "Enter"
+          ],
+          "label": "Deploy",
+          "style": "primary",
+          "type": "button"
+        },
+        {
+          "action": "merge",
+          "fallback": {
+            "title": "Merge"
+          },
+          "id": "split",
+          "kbd": [
+            "mod",
+            "Enter"
+          ],
+          "label": "Merge",
+          "menu": [
+            {
+              "action": "squash",
+              "kbd": [
+                "mod",
+                "⇧",
+                "Enter"
+              ],
+              "label": "Squash and merge"
+            },
+            {
+              "action": "rebase",
+              "label": "Rebase and merge"
+            }
+          ],
+          "style": "primary",
+          "type": "button"
+        },
+        {
+          "fallback": {
+            "title": "Export"
+          },
+          "id": "menu",
+          "label": "Export",
+          "menu": [
+            {
+              "action": "export-csv",
+              "label": "CSV"
+            },
+            {
+              "action": "export-json",
+              "label": "JSON"
+            }
+          ],
           "type": "button"
         },
         {

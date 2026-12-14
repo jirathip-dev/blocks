@@ -3,7 +3,18 @@ import { value } from "../core/text.ts";
 import { peek, popoverId, wired } from "../menu.ts";
 import { fire, offable, sends, urlOf } from "./act.ts";
 import type { Ctx } from "./ctx.ts";
-import { btn, el, h } from "./dom.ts";
+import { btn, decorate, el, h } from "./dom.ts";
+
+const companions = new WeakMap<HTMLElement, HTMLElement>();
+
+/// Returns the companion popover sibling for a menu-only button block, if any.
+export const companion = (e: HTMLElement): HTMLElement | undefined => companions.get(e);
+
+/// Associates a sibling popover with a rendered trigger button.
+export function pairMenu(button: HTMLElement, pop: HTMLElement): HTMLElement {
+  companions.set(button, pop);
+  return button;
+}
 
 const sep = () => {
   const r = el("span", "mnr");
@@ -26,18 +37,35 @@ export function items<E extends HTMLElement>(pop: E, acts: Act[], c: Ctx, block?
 }
 
 /// The menu `name`: its button showing `label` (or `on.kids` when given, named `said`, or `open` while open, the label wearing the button label finish) with the classes `cls`, then its popover of `acts` (after `first`, an entry that runs `go`, added as it first opens), each sending its own tap or action on `block`; nothing for no entries.
-export function menu(name: string, label: string, acts: Act[], cls: string, c: Ctx, on: { block?: string | null | undefined; said?: string; open?: string; title?: string; kids?: Node[]; first?: { label: string; go: () => void } | undefined } = {}): HTMLElement[] {
+export function menu(
+  name: string,
+  label: string,
+  acts: Act[],
+  cls: string,
+  c: Ctx,
+  on: {
+    block?: string | null | undefined;
+    said?: string;
+    open?: string;
+    title?: string;
+    expanded?: boolean;
+    kids?: Node[];
+    kbd?: string[] | null | undefined;
+    pressed?: boolean | null | undefined;
+    icon?: string | null | undefined;
+    first?: { label: string; go: () => void } | undefined;
+  } = {},
+): HTMLElement[] {
   if (!acts.length && !on.first) return [];
   const id = popoverId(c.screen, on.block ? `${on.block}-${name}` : name);
   const button = Object.assign(h("button", `${cls} mnb`.trim(), ...(on.kids ?? [h("span", "as-button-label", label)])), { type: "button" as const });
+  decorate(button, { kbd: on.kbd, pressed: on.pressed, icon: on.icon });
   button.setAttribute("popovertarget", id);
   button.setAttribute("aria-haspopup", "menu");
   button.dataset["menu"] = name;
   if (on.said) button.setAttribute("aria-label", on.said);
-  if (on.title) {
-    button.title = on.title;
-    button.setAttribute("aria-expanded", "false");
-  }
+  if (on.title) button.title = on.title;
+  if (on.title || on.expanded) button.setAttribute("aria-expanded", "false");
   const pop = Object.assign(items(el("span", "mnu as-surface"), acts, c, on.block, !!on.first), { id, popover: "auto" });
   pop.setAttribute("aria-label", on.said ?? label);
   const first = on.first;

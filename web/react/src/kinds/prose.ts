@@ -1,7 +1,7 @@
 import { createElement, memo, type ReactNode, useContext } from "react";
 import { type CellAlign, codeFold, linkable, type Part, proseRhythm, type ProseRhythm, type Span, type Text } from "../../../src/core/index.ts";
 import { Cx } from "../act.ts";
-import { CodeCopy, type V } from "../draw.ts";
+import { CodeCopy, kbds, type V } from "../draw.ts";
 import { type Attrs, h } from "../h.ts";
 
 export function rhythmAttrs(rhythm: ProseRhythm | null | undefined): Attrs | null {
@@ -17,6 +17,7 @@ const leaf = (s: Span): ReactNode => (s.image != null && linkable(s.image) ? h("
 const spans = (ss: Span[]): ReactNode[] =>
   ss.map((s) => {
     if (s.check != null) return h("input", "", { type: "checkbox", checked: s.check, disabled: true, readOnly: true });
+    if (s.kbd?.length) return kbds(s.kbd, false, s.text || undefined);
     let n = leaf(s);
     for (const [tag, k] of MARKS) if (s[k]) n = h(tag, "", null, n);
     return s.link != null && linkable(s.link) ? h("a", "", { href: s.link }, n) : n;

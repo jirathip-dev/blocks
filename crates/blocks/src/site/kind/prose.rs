@@ -1,12 +1,17 @@
 use serde_json::Value;
 
-use crate::site::write::{get, link, list, on, shown, W};
+use crate::site::write::{get, kbd_list, kbds_html, link, list, on, shown, W};
 
 fn spans(w: &mut W<'_>, all: &[Value]) {
     for s in all.iter().filter(|s| s.is_object()) {
         if let Some(on) = s.get("check").and_then(Value::as_bool) {
             let checked: &[(&str, &str)] = if on { &[("checked", "")] } else { &[] };
             w.open("input", "", &[[("type", "checkbox")].as_slice(), checked, &[("disabled", "")]].concat());
+            continue;
+        }
+        let keys = kbd_list(s);
+        if !keys.is_empty() {
+            kbds_html(w, &keys, false, get(s, "text"));
             continue;
         }
         let image = link(s, "image");

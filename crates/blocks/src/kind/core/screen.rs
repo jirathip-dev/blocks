@@ -148,6 +148,14 @@ fn block_streams(b: &Block) -> bool {
 
 impl Fit for Screen {
     const UNFIT: Option<fn(&Self) -> Option<String>> = Some(|s| {
+        if let Some(why) = s
+            .chrome
+            .as_ref()
+            .and_then(|c| c.search.as_ref())
+            .and_then(SearchField::unfit)
+        {
+            return Some(why);
+        }
         let f = s.footer.as_ref()?;
         let n = f.actions.as_ref().map_or(0, Vec::len) + usize::from(f.primary.is_some());
         match n {

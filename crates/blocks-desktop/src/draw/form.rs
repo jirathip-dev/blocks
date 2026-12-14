@@ -133,7 +133,7 @@ fn note(f: &Field, ui: &Ui, cx: &Cx<'_>) -> Option<RichText> {
         .map(|t| RichText::new(t).color(look.mute(ui)))
 }
 
-fn warn_scope<R>(ui: &mut Ui, amber: Option<egui::Color32>, draw: impl FnOnce(&mut Ui) -> R) -> R {
+pub(super) fn warn_scope<R>(ui: &mut Ui, amber: Option<egui::Color32>, draw: impl FnOnce(&mut Ui) -> R) -> R {
     let Some(amber) = amber else {
         return draw(ui);
     };
@@ -149,6 +149,72 @@ fn warn_scope<R>(ui: &mut Ui, amber: Option<egui::Color32>, draw: impl FnOnce(&m
     .inner
 }
 
+pub(super) struct AffixBox<'a> {
+    pub(super) name: &'a str,
+    pub(super) prefix: Option<&'a blocks::Affix>,
+    pub(super) suffix: Option<&'a blocks::Affix>,
+    pub(super) hide_kbd: bool,
+    pub(super) reserve: f32,
+    pub(super) on: bool,
+    pub(super) amber: Option<egui::Color32>,
+    pub(super) bad: bool,
+}
+
+pub(super) fn affix_frame(
+    ui: &mut Ui,
+    cx: &mut Cx<'_>,
+    spec: &AffixBox<'_>,
+    draw_edit: impl FnOnce(&mut Ui, f32) -> Response,
+) -> (Response, Rect) {
+    let wide = ui.available_width();
+    let stroke_color = if spec.bad {
+        cx.look.tone(ui, Some(&blocks::Tone::Bad))
+    } else if let Some(a) = spec.amber {
+        a
+    } else {
+        cx.look.edge(ui)
+    };
+    let frame_id = ui.scope_id().with(("affix-focus", spec.name));
+    let was_focused: bool = ui.data(|d| d.get_temp(frame_id)).unwrap_or(false);
+    let stroke = if was_focused {
+        egui::Stroke::new(crate::look::RING, cx.look.link(ui))
+    } else {
+        egui::Stroke::new(1.0, stroke_color)
+    };
+    let framed = egui::Frame::NONE
+        .fill(cx.look.card(ui))
+        .stroke(stroke)
+        .corner_radius(cx.look.radius())
+        .inner_margin(egui::Margin::symmetric(8, 4))
+        .show(ui, |ui| {
+            ui.set_width((wide - 20.0).max(0.0));
+            ui.horizontal(|ui| {
+                if let Some(p) = spec.prefix {
+                    crate::kbd::paint_affix(ui, cx, p, false);
+                }
+                let gap = ui.spacing().item_spacing.x;
+                let suf_w = spec
+                    .suffix
+                    .map_or(0.0, |s| crate::kbd::affix_width(ui, s, spec.hide_kbd) + gap + 8.0);
+                let edit_w = (ui.available_width() - (spec.reserve + suf_w)).max(24.0);
+                let r = draw_edit(ui, edit_w);
+                if let Some(s) = spec.suffix {
+                    crate::kbd::paint_affix(ui, cx, s, spec.hide_kbd);
+                }
+                r
+            })
+            .inner
+        });
+    let r = framed.inner;
+    let focused = r.has_focus();
+    if focused != was_focused {
+        ui.data_mut(|d| d.insert_temp(frame_id, focused));
+        ui.ctx().request_repaint();
+    }
+    cx.rec.field(spec.name, framed.response.rect, spec.on);
+    (r, framed.response.rect)
+}
+
 fn plain_input(
     f: &Field,
     mut v: String,
@@ -156,17 +222,41 @@ fn plain_input(
     cx: &mut Cx<'_>,
     on: bool,
     amber: Option<egui::Color32>,
+    bad: bool,
 ) -> (Response, Value) {
     let name = f.name();
-    let hint = match f {
-        Field::Text(t) => t.placeholder.as_deref(),
-        Field::Search(t) => t.placeholder.as_deref(),
-        _ => None,
+    let (hint, prefix, suffix) = match f {
+        Field::Text(t) => (t.placeholder.as_deref(), t.prefix.as_ref(), t.suffix.as_ref()),
+        Field::Search(t) => (t.placeholder.as_deref(), t.prefix.as_ref(), t.suffix.as_ref()),
+        _ => (None, None, None),
     };
     let (hint, wide) = (bidi::text(ui, hint.unwrap_or_default()), ui.available_width());
     let search = matches!(f, Field::Search(_));
     let copy = (matches!(f, Field::Text(_)) && f.locked() && !v.is_empty()).then(|| room(ui, &[["copy", "copied"]]));
     let shown = v.clone();
+    if prefix.is_some() || suffix.is_some() {
+        let hide_kbd = search && !v.is_empty();
+        let show_suffix = suffix.filter(|s| !(hide_kbd && crate::kbd::affix_kbd_only(s)));
+        let spec = AffixBox {
+            name,
+            prefix,
+            suffix: show_suffix,
+            hide_kbd,
+            reserve: copy.unwrap_or(0.0),
+            on,
+            amber,
+            bad,
+        };
+        let (r, rect) = affix_frame(ui, cx, &spec, |ui, edit_w| {
+            warn_scope(ui, amber, |ui| {
+                bidi::edit(ui, &mut v, on, |e| e.frame(egui::Frame::NONE).hint_text(hint).desired_width(edit_w))
+            })
+        });
+        if copy.is_some() {
+            trail(ui, rect, name, &shown, None);
+        }
+        return (r, Value::from(v));
+    }
     let r = warn_scope(ui, amber, |ui| {
         bidi::edit(ui, &mut v, on, |e| {
             let e = e.hint_text(hint).desired_width(wide);
@@ -204,11 +294,9 @@ fn input(f: &Field, ui: &mut Ui, cx: &mut Cx<'_>, on: bool, inline: bool, filled
             *filled = done;
             (r, v)
         }
-        Field::Text(t) if t.currency.is_some() => {
-            warn_scope(ui, amber, |ui| combo::money(t, t.currency.as_deref().unwrap_or_default(), held, ui, cx, on))
-        }
+        Field::Text(t) if t.currency.is_some() => combo::money(t, held, ui, cx, on, amber, bad),
         Field::Date(d) if d.range == Some(true) => warn_scope(ui, amber, |ui| combo::range(d, &text, ui, cx, on)),
-        Field::Secret(s) => warn_scope(ui, amber, |ui| secret(s, ui, cx, on)),
+        Field::Secret(s) => warn_scope(ui, amber, |ui| secret(s, ui, cx, on, amber, bad)),
         Field::Slider(s) => slider(s, held, ui, cx, on, warn),
         Field::Tick(t) => tick(t, held, ui, cx, on, warn),
         Field::Colour(c) => colour(c, &text, ui, cx, on),
@@ -219,7 +307,7 @@ fn input(f: &Field, ui: &mut Ui, cx: &mut Cx<'_>, on: bool, inline: bool, filled
         | Field::Date(_)
         | Field::Time(_)
         | Field::Signature(_)
-        | Field::Other(_) => plain_input(f, text, ui, cx, on, amber),
+        | Field::Other(_) => plain_input(f, text, ui, cx, on, amber, bad),
     };
     if changed {
         let desc = f
@@ -466,7 +554,14 @@ fn tick(t: &TickField, held: &Value, ui: &mut Ui, cx: &mut Cx<'_>, on: bool, war
     (r.inner, v)
 }
 
-fn secret(s: &SecretField, ui: &mut Ui, cx: &mut Cx<'_>, on: bool) -> (Response, Value) {
+fn secret(
+    s: &SecretField,
+    ui: &mut Ui,
+    cx: &mut Cx<'_>,
+    on: bool,
+    amber: Option<egui::Color32>,
+    bad: bool,
+) -> (Response, Value) {
     let own = |k: &str| SecretField::WORDS.iter().find(|w| w.0 == k).map_or("", |w| w.1);
     let kept = s.value.as_deref().filter(|v| s.set == Some(true) && s.reveal == Some(true) && !v.is_empty());
     let id = ui.scope_id().with(("reveal", &s.name));
@@ -478,6 +573,31 @@ fn secret(s: &SecretField, ui: &mut Ui, cx: &mut Cx<'_>, on: bool) -> (Response,
         None => s.placeholder.clone().unwrap_or_else(|| own("unset").to_owned()),
     };
     let pad = kept.map_or(0.0, |_| room(ui, &[["copy", "copied"], ["reveal", "conceal"]]));
+    if s.prefix.is_some() || s.suffix.is_some() {
+        let hush_id = ui.scope_id().with(("hush", &s.name));
+        let mut text: String = ui.data_mut(|d| d.get_temp(hush_id)).unwrap_or_default();
+        let spec = AffixBox {
+            name: &s.name,
+            prefix: s.prefix.as_ref(),
+            suffix: s.suffix.as_ref(),
+            hide_kbd: false,
+            reserve: pad,
+            on,
+            amber,
+            bad,
+        };
+        let (r, rect) = affix_frame(ui, cx, &spec, |ui, edit_w| {
+            let hint_text = bidi::text(ui, &hint);
+            bidi::hidden(ui, &mut text, on, |e| {
+                e.frame(egui::Frame::NONE).hint_text(hint_text).desired_width(edit_w)
+            })
+        });
+        ui.data_mut(|d| d.insert_temp(hush_id, text.clone()));
+        if kept.is_some_and(|v| trail(ui, rect, &s.name, v, Some(open))) {
+            ui.data_mut(|d| d.insert_temp(id, !open));
+        }
+        return (r, if text.is_empty() { Value::Null } else { Value::from(text) });
+    }
     let (r, text) = hush(ui, cx, &s.name, on, &hint, pad);
     if kept.is_some_and(|v| trail(ui, r.rect, &s.name, v, Some(open))) {
         ui.data_mut(|d| d.insert_temp(id, !open));

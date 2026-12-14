@@ -66,7 +66,11 @@ pub fn a11y(v: &Value) -> (&str, &str) {
     let wrapped = ["rounds", "swipe", "cells"]
         .iter()
         .any(|k| v.get(k).and_then(Value::as_array).is_some_and(|a| !a.is_empty()));
+    let split = kind == "button"
+        && v.get("menu").and_then(Value::as_array).is_some_and(|a| !a.is_empty())
+        && (text_of(v, "action").is_some() || tap.is_some());
     let role = match kind {
+        "button" if split => "group",
         "button" | "row" if url && !wrapped => "link",
         "row" if tap.is_some() && !wrapped => "button",
         "button" | "editor" => "button",

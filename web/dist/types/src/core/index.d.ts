@@ -15,6 +15,7 @@ export { emojiFound, emojiGroups, emojiName, quickEmoji } from "./kind/emoji.ts"
 export { type TokenKey, tokenKey, tokenListId, tokenMatch, tokenRows, tokenShortcut } from "./kind/tokens.ts";
 export { faceFrames, faceName, faceState, faceStates, type FaceState } from "./kind/face.ts";
 export { keyrowKeys } from "./kind/keyrow.ts";
+export { buttonGroup } from "./kind/button.ts";
 export { formColumns, formFields, groupCheck, groupKey, groupPatch, type GroupState } from "./kind/form.ts";
 export { type IconPart, lineIcon } from "./icon.ts";
 export { type SideGo, sideCount, sideIcon, sideSheet, sideTabs } from "./kind/sidebar.ts";
@@ -22,7 +23,7 @@ export { diffFolds, diffHead, diffMark, diffNumbers } from "./kind/diff.ts";
 export { codeFold } from "./kind/prose.ts";
 export { built, type Built } from "./built.ts";
 export { share } from "./share.ts";
-export { apple, pressed } from "./keys.ts";
+export { affixParts, apple, kbdAriaLabel, kbdAriaShortcuts, kbdKey, pressed } from "./keys.ts";
 export { haptic } from "./haptic.ts";
 export { settledGlyph } from "./settled.ts";
 export { nonce } from "./nonce.ts";

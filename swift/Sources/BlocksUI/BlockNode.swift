@@ -49,12 +49,17 @@ public struct BlockStack: View {
 
     public var body: some View {
         VStack(alignment: .leading, spacing: spacing ?? look.tiles?.seam ?? 10) {
-            ForEach(ChildKey.keyed(blocks, \.id), id: \.key) { child in
-                let speaker = Self.speaker(child.item)
-                let next = child.index + 1 < blocks.count ? Self.speaker(blocks[child.index + 1]) : nil
-                BlockNode(block: child.item)
-                    .environment(\.continues, speaker != nil && child.index > 0 && Self.speaker(blocks[child.index - 1]) == speaker)
-                    .environment(\.continued, speaker != nil && next == speaker)
+            ForEach(BlockStackEntry.grouped(blocks), id: \.id) { entry in
+                switch entry {
+                case .one(_, let index, let item):
+                    let speaker = Self.speaker(item)
+                    let next = index + 1 < blocks.count ? Self.speaker(blocks[index + 1]) : nil
+                    BlockNode(block: item)
+                        .environment(\.continues, speaker != nil && index > 0 && Self.speaker(blocks[index - 1]) == speaker)
+                        .environment(\.continued, speaker != nil && next == speaker)
+                case .run(_, let name, let items):
+                    JoinedBlocks(label: name, items: items)
+                }
             }
         }
     }

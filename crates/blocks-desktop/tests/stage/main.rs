@@ -8,6 +8,7 @@ mod composer;
 mod diff;
 mod form;
 mod hint;
+mod inline_craft;
 mod island;
 mod lines;
 mod media;

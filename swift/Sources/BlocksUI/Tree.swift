@@ -93,7 +93,9 @@ extension Block {
         let head = head
         let role =
             switch self {
-            case .button(let b): b.tap?.url == nil ? "button" : "link"
+            case .button(let b):
+                !(b.menu ?? []).isEmpty && (b.action != nil || b.tap != nil)
+                    ? "group" : b.tap?.url == nil ? "button" : "link"
             case .row(let b) where b.tap != nil && (b.rounds ?? []).isEmpty && (b.swipe ?? []).isEmpty && (b.cells ?? []).isEmpty:
                 b.tap?.url == nil ? "button" : "link"
             case .editor: "button"

@@ -1,7 +1,7 @@
 use serde_json::Value;
 
-use super::kids;
-use crate::site::write::{badge, chips, fields, get, list, one, shown, ticked, toned, W};
+use super::{kids, kids_plain};
+use crate::site::write::{badge, chips, fields, get, list, on, one, shown, ticked, toned, W};
 
 fn draw_fold(w: &mut W<'_>, fold: &Value) {
     w.open(
@@ -24,9 +24,21 @@ fn draw_fold(w: &mut W<'_>, fold: &Value) {
     w.close("div");
 }
 
-fn draw_actions(w: &mut W<'_>, buttons: &[Value]) {
-    w.open("div", "bar b-card__actions", &[]);
-    kids(w, buttons);
+fn draw_actions(w: &mut W<'_>, b: &Value, buttons: &[Value]) {
+    let count = buttons.iter().filter(|x| x.is_object()).count();
+    let joined = on(b, "buttons_joined") && count >= 2;
+    if joined {
+        let title = get(b, "title").filter(|t| !t.is_empty()).unwrap_or("Actions");
+        w.open(
+            "div",
+            "bar b-card__actions b-btng",
+            &[("role", "group"), ("aria-label", title)],
+        );
+        kids_plain(w, buttons);
+    } else {
+        w.open("div", "bar b-card__actions", &[]);
+        kids(w, buttons);
+    }
     w.close("div");
 }
 
@@ -53,7 +65,7 @@ fn draw_head(w: &mut W<'_>, b: &Value, dot: Option<&str>, mark: Option<&Value>, 
         w.close("div");
     }
     if !actions.is_empty() {
-        draw_actions(w, actions);
+        draw_actions(w, b, actions);
     }
     w.close("div");
 }
@@ -109,7 +121,7 @@ pub(super) fn draw(w: &mut W<'_>, b: &Value) {
     }
     kids(w, blocks);
     if has_buttons && !head_buttons {
-        draw_actions(w, buttons);
+        draw_actions(w, b, buttons);
     }
     w.close("div");
 }

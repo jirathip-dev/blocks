@@ -9,12 +9,27 @@ pub(super) fn view(w: &mut W<'_>, x: &Value, attrs: &[(&str, &str)]) {
         return;
     }
     if let Some(code) = get(x, "currency") {
+        let pair = super::affix::AffixPair::from_field(w, x, false);
         let mut attrs = attrs.to_vec();
         attrs.push(("inputmode", "decimal"));
-        w.open("span", "cur", &[]);
-        w.el("span", "cuc", code);
-        super::plain::view(w, x, &attrs);
-        w.close("span");
+        if pair.suf.is_some() {
+            pair.push_attrs(&mut attrs);
+            w.open("span", "fed cur", &[]);
+            w.el("span", "cuc", code);
+            let mut stripped = x.clone();
+            if let Some(o) = stripped.as_object_mut() {
+                o.remove("prefix");
+                o.remove("suffix");
+            }
+            super::plain::view(w, &stripped, &attrs);
+            pair.draw_suf(w, false);
+            w.close("span");
+        } else {
+            w.open("span", "cur", &[]);
+            w.el("span", "cuc", code);
+            super::plain::view(w, x, &attrs);
+            w.close("span");
+        }
         return;
     }
     let Some(lines) = x.get("lines").and_then(Value::as_u64) else {

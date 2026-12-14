@@ -37,6 +37,10 @@ fn body(b: &Card, ui: &mut Ui, cx: &mut Cx<'_>) {
     let buttons = b.buttons.as_deref().unwrap_or_default();
     if b.buttons_at != Some(ButtonsAt::Header) && !buttons.is_empty() {
         ui.add_space(6.0);
-        ui.horizontal_wrapped(|ui| cx.blocks(ui, buttons));
+        if b.buttons_joined == Some(true) && buttons.len() >= 2 {
+            cx.blocks_joined(ui, buttons);
+        } else {
+            ui.horizontal_wrapped(|ui| cx.blocks(ui, buttons));
+        }
     }
 }

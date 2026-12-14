@@ -6,7 +6,9 @@ import { copier, edged, input } from "./_input.ts";
 export const secret: FieldView<Extract<Field, { type: "secret" }>> = {
   draw: (x, c) => {
     const out = input({ name: x.name }, c, true, x.set ? word(c, "set") : (x.placeholder ?? word(c, "unset")));
-    if (!x.set || !x.reveal || !x.value) return out;
+    if (!x.set || !x.reveal || !x.value) {
+      return x.prefix != null || x.suffix != null ? { ...out, el: edged(x, out.el, c) } : out;
+    }
     const t = out.el;
     t.value = t.dataset["was"] = x.value;
     const eye = btn(word(c, "reveal"), "fet");
@@ -17,6 +19,7 @@ export const secret: FieldView<Extract<Field, { type: "secret" }>> = {
       eye.setAttribute("aria-pressed", String(shown));
       (eye.firstElementChild ?? eye).textContent = word(c, shown ? "conceal" : "reveal");
     };
-    return { ...out, el: edged(x, t, eye, copier(() => t.value, c)) };
+    return { ...out, el: edged(x, t, c, eye, copier(() => t.value, c)) };
   },
 };
+

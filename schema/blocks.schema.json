@@ -30,7 +30,7 @@
       ]
     },
     "Act": {
-      "description": "A labelled action: a screen's button, a swipe, a menu item; its `icon` names a symbol (`plus`, `gear`, `share`, `info`, `filter`, `more`) or is a glyph drawn as it is, and a renderer that draws neither shows the label; its `style` sets primary, plain, or destructive emphasis where supported; its `haptic` plays when it is tapped where the renderer can play one; `form` names a form on the screen whose values its action sends too, over its own `values`.",
+      "description": "A labelled action: a screen's button, a swipe, a menu item; its `icon` names a symbol (`plus`, `gear`, `share`, `info`, `filter`, `more`) or is a glyph drawn as it is, and a renderer that draws neither shows the label; its `style` sets primary, plain, or destructive emphasis where supported; its `haptic` plays when it is tapped where the renderer can play one; `form` names a form on the screen whose values its action sends too, over its own `values`; `kbd` shows keycap hints and `pressed` marks toggle state.",
       "properties": {
         "action": {
           "type": [
@@ -80,6 +80,15 @@
             "null"
           ]
         },
+        "kbd": {
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
         "label": {
           "type": "string"
         },
@@ -89,6 +98,12 @@
           },
           "type": [
             "array",
+            "null"
+          ]
+        },
+        "pressed": {
+          "type": [
+            "boolean",
             "null"
           ]
         },
@@ -181,6 +196,44 @@
         "phrase",
         "since"
       ],
+      "type": "object"
+    },
+    "Affix": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "$ref": "#/$defs/AffixPart"
+        }
+      ],
+      "description": "An inline field prefix or suffix adornment: short text, or a structured text, icon or keycap part."
+    },
+    "AffixPart": {
+      "description": "One inline field adornment: short `text`, a built-in `icon` name, or a `kbd` shortcut chord.",
+      "properties": {
+        "icon": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "kbd": {
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "text": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
       "type": "object"
     },
     "Align": {
@@ -1262,7 +1315,7 @@
     },
     "Button": {
       "additionalProperties": true,
-      "description": "A button; `hint` is a short tip shown on hover, keyboard focus or a long press, also while it is disabled (say why); `form` names a form on the screen whose values its action sends too, over its own `values`.",
+      "description": "A button; `hint` is a short tip shown on hover, keyboard focus or a long press, also while it is disabled (say why); `form` names a form on the screen whose values its action sends too, over its own `values`; `kbd` shows keycap hints, `group` joins consecutive buttons sharing a name, `pressed` marks toggle state, `icon` draws a leading symbol, and `menu` adds a dropdown (or split menu when paired with `action` or `tap`).",
       "properties": {
         "action": {
           "type": [
@@ -1296,7 +1349,19 @@
             "null"
           ]
         },
+        "group": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
         "hint": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "icon": {
           "type": [
             "string",
             "null"
@@ -1308,8 +1373,32 @@
             "null"
           ]
         },
+        "kbd": {
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
         "label": {
           "type": "string"
+        },
+        "menu": {
+          "items": {
+            "$ref": "#/$defs/Act"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "pressed": {
+          "type": [
+            "boolean",
+            "null"
+          ]
         },
         "show": {
           "anyOf": [
@@ -1453,6 +1542,12 @@
             {
               "type": "null"
             }
+          ]
+        },
+        "buttons_joined": {
+          "type": [
+            "boolean",
+            "null"
           ]
         },
         "color": {
@@ -9286,6 +9381,12 @@
             "null"
           ]
         },
+        "buttons_joined": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
         "cells": {
           "items": {
             "$ref": "#/$defs/Block"
@@ -10474,7 +10575,7 @@
     },
     "SearchField": {
       "additionalProperties": true,
-      "description": "A search box: filters a list or table on the screen, or sends its text in a live form.",
+      "description": "A search box: filters a list or table on the screen, or sends its text in a live form; `prefix` and `suffix` draw inline adornments inside the input frame.",
       "properties": {
         "badge": {
           "anyOf": [
@@ -10566,10 +10667,30 @@
             "null"
           ]
         },
+        "prefix": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Affix"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "show": {
           "anyOf": [
             {
               "$ref": "#/$defs/Expr"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "suffix": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Affix"
             },
             {
               "type": "null"
@@ -10664,7 +10785,7 @@
     },
     "SecretField": {
       "additionalProperties": true,
-      "description": "A password input: an empty one is not sent and its value is never drawn back, but a `set` one with `reveal` draws its `value` masked, with reveal and copy buttons inside its trailing edge.",
+      "description": "A password input: an empty one is not sent and its value is never drawn back, but a `set` one with `reveal` draws its `value` masked, with reveal and copy buttons inside its trailing edge; `prefix` and `suffix` draw inline adornments inside the input frame.",
       "properties": {
         "badge": {
           "anyOf": [
@@ -10750,6 +10871,16 @@
             "null"
           ]
         },
+        "prefix": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Affix"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "reveal": {
           "type": [
             "boolean",
@@ -10766,6 +10897,16 @@
           "anyOf": [
             {
               "$ref": "#/$defs/Expr"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "suffix": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Affix"
             },
             {
               "type": "null"
@@ -11567,6 +11708,15 @@
         "italic": {
           "type": [
             "boolean",
+            "null"
+          ]
+        },
+        "kbd": {
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "array",
             "null"
           ]
         },
@@ -13155,7 +13305,7 @@
     },
     "TextField": {
       "additionalProperties": true,
-      "description": "A text input: one line, with `lines` a box of several where Return adds a line, with `code` that many digit boxes (digits only, paste/autofill, submits when full), or with `currency` a grouped number that sends raw; locked (`enabled` false) draws a copy button.",
+      "description": "A text input: one line, with `lines` a box of several where Return adds a line, with `code` that many digit boxes (digits only, paste/autofill, submits when full), or with `currency` a grouped number that sends raw; locked (`enabled` false) draws a copy button; `prefix` and `suffix` draw inline adornments inside the input frame.",
       "properties": {
         "badge": {
           "anyOf": [
@@ -13283,10 +13433,30 @@
             "null"
           ]
         },
+        "prefix": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Affix"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "show": {
           "anyOf": [
             {
               "$ref": "#/$defs/Expr"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "suffix": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Affix"
             },
             {
               "type": "null"

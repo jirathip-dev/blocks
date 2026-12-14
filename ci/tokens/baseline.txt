@@ -40,7 +40,6 @@ swift/Sources/BlocksUI/Field/FieldRowView.swift .ui(14
 swift/Sources/BlocksUI/Field/FieldRowView.swift lineWidth: 2
 swift/Sources/BlocksUI/Field/FieldRowView.swift minHeight: 38
 swift/Sources/BlocksUI/Field/FieldRowView.swift spacing: 2
-swift/Sources/BlocksUI/Finish/ButtonFinish.swift .padding(.horizontal, 14
 swift/Sources/BlocksUI/Finish/SurfaceFinish.swift .black
 swift/Sources/BlocksUI/Finish/SurfaceFinish.swift .padding(.vertical, 16
 swift/Sources/BlocksUI/Finish/SurfaceFinish.swift .white
@@ -63,7 +62,6 @@ swift/Sources/BlocksUI/Kind/Card.swift radius: 20
 swift/Sources/BlocksUI/Kind/Card.swift size: 12
 swift/Sources/BlocksUI/Kind/Card.swift spacing: 10
 swift/Sources/BlocksUI/Kind/Card.swift spacing: 6
-swift/Sources/BlocksUI/Kind/Card.swift spacing: 8
 swift/Sources/BlocksUI/Kind/Chart.swift .padding(12
 swift/Sources/BlocksUI/Kind/Chart.swift .padding(8
 swift/Sources/BlocksUI/Kind/Chart.swift .ui(11
@@ -209,9 +207,6 @@ swift/Sources/BlocksUI/Kind/List.swift radius: 16
 swift/Sources/BlocksUI/Kind/Media.swift .ui(13
 swift/Sources/BlocksUI/Kind/Media.swift spacing: 6
 swift/Sources/BlocksUI/Kind/Row+Parts.swift .black
-swift/Sources/BlocksUI/Kind/Row+Parts.swift .padding(.horizontal, 12
-swift/Sources/BlocksUI/Kind/Row+Parts.swift .ui(13
-swift/Sources/BlocksUI/Kind/Row+Parts.swift minHeight: 30
 swift/Sources/BlocksUI/Kind/Row+Parts.swift radius: 12
 swift/Sources/BlocksUI/Kind/Row+Parts.swift y: -6
 swift/Sources/BlocksUI/Kind/Row+Parts.swift y: 8

@@ -133,6 +133,15 @@ export const defs: Record<string, Shape> = {
           "null"
         ]
       },
+      "kbd": {
+        "items": {
+          "type": "string"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
       "label": {
         "type": "string"
       },
@@ -142,6 +151,12 @@ export const defs: Record<string, Shape> = {
         },
         "type": [
           "array",
+          "null"
+        ]
+      },
+      "pressed": {
+        "type": [
+          "boolean",
           "null"
         ]
       },
@@ -207,6 +222,42 @@ export const defs: Record<string, Shape> = {
       "phrase",
       "since"
     ],
+    "type": "object"
+  },
+  "Affix": {
+    "anyOf": [
+      {
+        "type": "string"
+      },
+      {
+        "$ref": "#/$defs/AffixPart"
+      }
+    ]
+  },
+  "AffixPart": {
+    "properties": {
+      "icon": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "kbd": {
+        "items": {
+          "type": "string"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "text": {
+        "type": [
+          "string",
+          "null"
+        ]
+      }
+    },
     "type": "object"
   },
   "Align": {
@@ -1268,7 +1319,19 @@ export const defs: Record<string, Shape> = {
           "null"
         ]
       },
+      "group": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
       "hint": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "icon": {
         "type": [
           "string",
           "null"
@@ -1280,8 +1343,32 @@ export const defs: Record<string, Shape> = {
           "null"
         ]
       },
+      "kbd": {
+        "items": {
+          "type": "string"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
       "label": {
         "type": "string"
+      },
+      "menu": {
+        "items": {
+          "$ref": "#/$defs/Act"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "pressed": {
+        "type": [
+          "boolean",
+          "null"
+        ]
       },
       "show": {
         "anyOf": [
@@ -1412,6 +1499,12 @@ export const defs: Record<string, Shape> = {
           {
             "type": "null"
           }
+        ]
+      },
+      "buttons_joined": {
+        "type": [
+          "boolean",
+          "null"
         ]
       },
       "color": {
@@ -8175,6 +8268,12 @@ export const defs: Record<string, Shape> = {
           "null"
         ]
       },
+      "buttons_joined": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
       "cells": {
         "items": {
           "$ref": "#/$defs/Block"
@@ -9430,10 +9529,30 @@ export const defs: Record<string, Shape> = {
           "null"
         ]
       },
+      "prefix": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Affix"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "show": {
         "anyOf": [
           {
             "$ref": "#/$defs/Expr"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "suffix": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Affix"
           },
           {
             "type": "null"
@@ -9612,6 +9731,16 @@ export const defs: Record<string, Shape> = {
           "null"
         ]
       },
+      "prefix": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Affix"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "reveal": {
         "type": [
           "boolean",
@@ -9628,6 +9757,16 @@ export const defs: Record<string, Shape> = {
         "anyOf": [
           {
             "$ref": "#/$defs/Expr"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "suffix": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Affix"
           },
           {
             "type": "null"
@@ -10353,6 +10492,15 @@ export const defs: Record<string, Shape> = {
       "italic": {
         "type": [
           "boolean",
+          "null"
+        ]
+      },
+      "kbd": {
+        "items": {
+          "type": "string"
+        },
+        "type": [
+          "array",
           "null"
         ]
       },
@@ -11483,10 +11631,30 @@ export const defs: Record<string, Shape> = {
           "null"
         ]
       },
+      "prefix": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Affix"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "show": {
         "anyOf": [
           {
             "$ref": "#/$defs/Expr"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "suffix": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Affix"
           },
           {
             "type": "null"

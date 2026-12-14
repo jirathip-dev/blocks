@@ -1,7 +1,7 @@
 import { type ClipboardEvent, createElement, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { caret, codeDigits, type Field, grouped, kept, type TextField, ungrouped } from "../../../src/core/index.ts";
 import { h } from "../h.ts";
-import { edged, input } from "./_input.ts";
+import { affixPair, edged, focusFrame, input } from "./_input.ts";
 import type { FieldCx, FieldView } from "./_view.ts";
 
 function Box({ x, c, attrs, lines }: { x: TextField; c: FieldCx; attrs: Record<string, unknown>; lines: number }) {
@@ -39,8 +39,10 @@ function Money({ x, c, attrs, code }: { x: TextField; c: FieldCx; attrs: Record<
     c.put(shown);
   };
   const { "aria-invalid": bad, ...own } = attrs;
-  const box = { ...own, ref: t, type: "text", inputMode: "decimal", value, placeholder: x.placeholder ?? "", autoComplete: "off", "data-was": grouped(String(x.value ?? "")), "data-draft": c.key + x.name, onChange: typed };
-  return h("span", "cur", { "aria-invalid": bad }, h("span", "cuc", null, code), h("input", "", box));
+  const pair = affixPair({ name: x.name, suffix: x.suffix }, c, own);
+  const box = { ...pair.attrs, ref: t, type: "text", inputMode: "decimal", value, placeholder: x.placeholder ?? "", autoComplete: "off", "data-was": grouped(String(x.value ?? "")), "data-draft": c.key + x.name, onChange: typed };
+  if (!pair.suf) return h("span", "cur", { "aria-invalid": bad }, h("span", "cuc", null, code), h("input", "", box));
+  return h("span", "fed cur", { "aria-invalid": bad, onMouseDown: focusFrame }, h("span", "cuc", null, code), h("input", "", box), pair.suf);
 }
 
 function Code({ x, c, attrs, count }: { x: TextField; c: FieldCx; attrs: Record<string, unknown>; count: number }) {
@@ -100,12 +102,15 @@ export const text: FieldView<Extract<Field, { type: "text" }>> = {
     if (x.code != null && x.code > 0) return createElement(Code, { x, c, attrs, count: x.code });
     if (x.currency) return createElement(Money, { x, c, attrs, code: x.currency });
     if (x.lines != null) return createElement(Box, { x, c, attrs, lines: x.lines });
-    const one = input(x, c, attrs, false, x.placeholder ?? "");
+    const pair = affixPair(x, c, attrs);
+    const one = input(x, c, pair.attrs, false, x.placeholder ?? "");
     const kept = String(x.value ?? "");
-    return x.enabled === false && kept ? edged(one, kept, c) : one;
+    const copy = x.enabled === false && kept ? kept : null;
+    return copy !== null || pair.pre || pair.suf ? edged(one, copy, c, pair.pre, pair.suf) : one;
   },
   sent: (x, v) => {
     if (x.code != null && x.code > 0) return codeDigits(v == null ? "" : String(v), Math.max(1, x.code));
     return x.currency ? (ungrouped(v == null ? "" : String(v)) ?? undefined) : v;
   },
 };
+

@@ -50,6 +50,11 @@ pub(crate) const ICONS: &[Icon] = &[
         ],
     },
     Icon {
+        name: "chevron-down",
+        symbol: "chevron.down",
+        marks: &[IconMark::Line(&[[2.75, 5.75], [8.0, 11.0], [13.25, 5.75]])],
+    },
+    Icon {
         name: "chevron-left",
         symbol: "chevron.left",
         marks: &[IconMark::Line(&[[10.25, 2.75], [5.0, 8.0], [10.25, 13.25]])],

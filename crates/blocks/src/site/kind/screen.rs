@@ -1,7 +1,7 @@
 use serde_json::{Map, Value};
 
 use super::kids;
-use crate::site::menu::{menu, On};
+use crate::site::menu::{menu_act, On};
 use crate::site::write::{get, link, list, shown, ticked, Pic, W};
 use crate::theme::icon;
 use crate::tree::{columns, found, Columns};
@@ -219,10 +219,7 @@ fn foot_act(w: &mut W<'_>, a: &Value, primary: bool) {
         (false, false) => "",
     };
     match a.get("menu").and_then(Value::as_array) {
-        Some(acts) => {
-            let label = shown(a.get("label"));
-            menu(w, &label, &label, acts, cls, &On { block: None, said: None });
-        }
+        Some(acts) => menu_act(w, a, acts, cls, &On { block: None, said: None }),
         None => pressed(w, a, cls, false),
     }
 }
@@ -451,10 +448,7 @@ fn bar(w: &mut W<'_>, b: &Value, back: Option<&str>, acts: &[Value], float: bool
 
 fn bar_act(w: &mut W<'_>, a: &Value, float: bool) {
     match a.get("menu").and_then(Value::as_array) {
-        Some(acts) => {
-            let label = shown(a.get("label"));
-            menu(w, &label, &label, acts, "b-screen__actions", &On { block: None, said: None });
-        }
+        Some(acts) => menu_act(w, a, acts, "b-screen__actions", &On { block: None, said: None }),
         None => match get(a, "icon").filter(|_| float).and_then(icon) {
             Some(i) => {
                 w.pic = Some(Pic::Icon(i.svg(""), true));

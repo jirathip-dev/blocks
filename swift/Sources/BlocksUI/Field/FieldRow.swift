@@ -4,6 +4,7 @@ import Blocks
 internal enum FieldEdit {
     case flip
     case type(secure: Bool, hint: String?, number: Bool)
+    case affixedText(TextField), affixedSecret(SecretField)
     case lines(TextField), money(TextField), code(TextField)
     case pick([String]), choose(PickerField)
     case slide(SliderField), search(SearchField), tick(TickField), date(DateField), time(TimeField)

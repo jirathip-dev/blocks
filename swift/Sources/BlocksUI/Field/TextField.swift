@@ -9,7 +9,9 @@ extension Blocks.TextField: FieldKind {
     internal var edit: FieldEdit {
         if let code, code > 0 { return .code(self) }
         if currency != nil { return .money(self) }
-        return lines == nil ? .type(secure: false, hint: placeholder, number: keyboard == .number) : .lines(self)
+        if lines != nil { return .lines(self) }
+        if prefix != nil || suffix != nil { return .affixedText(self) }
+        return .type(secure: false, hint: placeholder, number: keyboard == .number)
     }
 
     internal func shown(_ value: JSONValue?, edited: Bool) -> String {
@@ -84,6 +86,7 @@ internal struct MoneyRow: View {
     @Environment(\.look) private var look
     @Environment(\.behaved) private var behaved
     @Environment(\.edit) private var edit
+    @FocusState private var focused: Bool
     @State private var text: String
     internal let field: Blocks.TextField
     @Binding internal var edits: [String: JSONValue]
@@ -114,6 +117,7 @@ internal struct MoneyRow: View {
         let def = field.defaultNote(now)
         let hasError = (behaved.edited.contains(field.name) && behaved.view.says[field.name] != nil) || field.error != nil
         let warn = changed && !hasError
+        let stroke = focused ? palette.lead : hasError ? palette.red : warn ? palette.amber : palette.edge
         VStack(alignment: .leading, spacing: Scale.pad) {
             FieldBadgeRow(badge: field.badge) {
                 Text(field.label ?? field.name).ui(Scale.cell, .regular, look).foregroundStyle(palette.mute)
@@ -122,6 +126,8 @@ internal struct MoneyRow: View {
             HStack(spacing: Scale.gap) {
                 Text(field.currency ?? "").ui(Scale.cell, .regular, look).foregroundStyle(palette.mute).accessibilityHidden(true)
                 let input = SwiftUI.TextField(field.placeholder ?? "", text: $text)
+                    .textFieldStyle(.plain)
+                    .focused($focused)
                     .ui(Scale.cell, .regular, look).monospacedDigit().accessibilityLabel(field.label ?? field.name)
                     .accessibilityHint(changed ? (def ?? fieldWord("changed")) : "")
                     .foregroundStyle(warn ? palette.amber : palette.foreground)
@@ -130,10 +136,12 @@ internal struct MoneyRow: View {
                 #else
                     input
                 #endif
+                if let suffix = field.suffix { AffixView(affix: suffix) }
             }
             .padding(Scale.gap).background(palette.background.opacity(Scale.blink), in: .rect(cornerRadius: look.radius(Scale.cell)))
             .overlay {
-                if warn { RoundedRectangle(cornerRadius: look.radius(Scale.cell)).strokeBorder(palette.amber, lineWidth: 1) }
+                RoundedRectangle(cornerRadius: look.radius(Scale.cell))
+                    .strokeBorder(stroke, lineWidth: focused ? Token.ring : 1)
             }
         }
         .disabled(behaved.view.disabled.contains(field.name))

@@ -169,7 +169,11 @@ internal struct ScreenFooterBar: View {
 
     @ViewBuilder private func button(_ item: Act, primary: Bool) -> some View {
         let tint: Color? = item.tone == .bad ? look.palette.red : nil
-        let label = CardButton(title: item.label, primary: primary, tint: tint).fixedSize(horizontal: true, vertical: false)
+        let label = CardButton(
+            title: item.label, primary: primary, tint: tint,
+            icon: item.icon, kbd: item.kbd, pressed: item.pressed
+        )
+        .fixedSize(horizontal: true, vertical: false)
         if let menu = item.menu, !menu.isEmpty {
             MenuButton(name: item.label, said: item.label, acts: menu) { label }.environment(\.actionBlock, nil)
         } else {

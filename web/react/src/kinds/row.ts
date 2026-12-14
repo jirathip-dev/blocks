@@ -1,5 +1,5 @@
 import { type ChangeEvent, createElement, Fragment, type MouseEvent, type TouchEvent, useContext, useEffect, useRef, useState } from "react";
-import { type Act, actionOf, haptic, hitRuns, type Label, type Round, type Row, toneVar } from "../../../src/core/index.ts";
+import { type Act, actionOf, haptic, hitRuns, kbdAriaShortcuts, type Label, type Round, type Row, toneVar } from "../../../src/core/index.ts";
 import { words } from "../../../src/gen/words.ts";
 import { svgIcon } from "../icon.ts";
 import { type Ctx, Cx } from "../act.ts";
@@ -44,7 +44,15 @@ export function pressable(a: Act, i: number, block: string | null | undefined, c
   if (!a.icon) return createElement(Fragment, { key: i }, act(a, bad, cx, url, url ? undefined : go(a, block, cx)));
   const k = actionOf(a);
   const face = svgIcon(a.icon) ?? h("span", "as-button-label", null, word.test(a.icon) ? a.label : a.icon);
-  const own = { key: i, "aria-label": a.label, title: a.label, "data-action": sends(a.tap, a.action), "data-act": k || undefined };
+  const own = {
+    key: i,
+    "aria-label": a.label,
+    "aria-pressed": a.pressed != null ? String(a.pressed) : undefined,
+    "aria-keyshortcuts": a.kbd?.length ? kbdAriaShortcuts(a.kbd) : undefined,
+    title: a.label,
+    "data-action": sends(a.tap, a.action),
+    "data-act": k || undefined,
+  };
   const cls = `ia ${bad}`.trim();
   if (url) return h("a", `btn ${cls}`, { ...own, ...out(url) }, face);
   return h("button", cls, { ...own, type: "button", disabled: (k !== undefined && cx.v.acts.has(k)) || undefined, onClick: go(a, block, cx) }, face);
@@ -52,7 +60,13 @@ export function pressable(a: Act, i: number, block: string | null | undefined, c
 
 function buttons(b: Row, cx: Ctx) {
   if (!b.buttons?.length) return null;
-  return h("span", "rbs b-row__buttons", { onClick: (e: MouseEvent) => e.stopPropagation() }, ...b.buttons.map((a, i) => pressable(a, i, b.id, cx)));
+  const joined = Boolean(b.buttons_joined) && b.buttons.length >= 2;
+  return h(
+    "span",
+    joined ? "rbs b-row__buttons b-btng" : "rbs b-row__buttons",
+    { ...(joined ? { role: "group", "aria-label": b.title || "Actions" } : null), onClick: (e: MouseEvent) => e.stopPropagation() },
+    ...b.buttons.map((a, i) => pressable(a, i, b.id, cx)),
+  );
 }
 
 function trail(b: Row, cx: Ctx) {

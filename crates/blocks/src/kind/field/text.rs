@@ -1,9 +1,9 @@
-use super::Word;
+use super::{Field, Word};
 use crate::expr::Expr;
-use crate::kind::{Check, FieldValue, Keyboard};
+use crate::kind::{Affix, Check, FieldValue, Keyboard};
 
 field! {
-    /// A text input: one line, with `lines` a box of several where Return adds a line, with `code` that many digit boxes (digits only, paste/autofill, submits when full), or with `currency` a grouped number that sends raw; locked (`enabled` false) draws a copy button.
+    /// A text input: one line, with `lines` a box of several where Return adds a line, with `code` that many digit boxes (digits only, paste/autofill, submits when full), or with `currency` a grouped number that sends raw; locked (`enabled` false) draws a copy button; `prefix` and `suffix` draw inline adornments inside the input frame.
     pub struct TextField {
         value: Option<FieldValue>,
         placeholder: Option<String>,
@@ -12,10 +12,39 @@ field! {
         max: Option<u32>,
         currency: Option<String>,
         code: Option<u8>,
+        prefix: Option<Affix>,
+        suffix: Option<Affix>,
+    }
+}
+
+impl Field {
+    pub(crate) fn unfit(&self) -> Option<String> {
+        match self {
+            Self::Text(f) => f.unfit(),
+            Self::Search(f) => f.unfit(),
+            Self::Secret(f) => f.unfit(),
+            _ => None,
+        }
     }
 }
 
 impl TextField {
+    pub(crate) fn unfit(&self) -> Option<String> {
+        if let Some(why) = self.prefix.as_ref().and_then(Affix::unfit) {
+            return Some(why);
+        }
+        if let Some(why) = self.suffix.as_ref().and_then(Affix::unfit) {
+            return Some(why);
+        }
+        if (self.prefix.is_some() || self.suffix.is_some()) && (self.code.is_some() || self.lines.is_some()) {
+            return Some("`prefix` or `suffix` set alongside `code` or `lines`".into());
+        }
+        if self.prefix.is_some() && self.currency.is_some() {
+            return Some("`prefix` set alongside `currency`".into());
+        }
+        None
+    }
+
     /// Its role in the drawn tree.
     pub const ROLE: &str = "textbox";
 

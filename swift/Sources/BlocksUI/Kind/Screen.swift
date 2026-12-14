@@ -390,7 +390,10 @@ internal struct ToolbarItemView: View {
     internal var size: CGFloat = 36
 
     internal var body: some View {
-        let icon = RoundButton(symbol: item.symbol ?? "ellipsis", ascii: item.label, size: size).accessibilityLabel(item.label)
+        let icon = RoundButton(symbol: item.symbol ?? "ellipsis", ascii: item.label, size: size)
+            .accessibilityLabel(item.label)
+            .accessibilityHint(Kbd.hint(item.kbd))
+            .accessibilityAddTraits(item.pressed == true ? .isSelected : [])
         if let menu = item.menu {
             MenuButton(name: item.label, said: item.label, acts: menu) { icon }.environment(\.actionBlock, nil)
         } else {

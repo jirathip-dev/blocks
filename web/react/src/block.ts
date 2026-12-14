@@ -1,5 +1,5 @@
 import { Component, createElement, memo, type ReactNode, useContext } from "react";
-import { type Fallback, hooks, type Kind, named, type Of, role } from "../../src/core/index.ts";
+import { buttonGroup, type Fallback, hooks, type Kind, named, type Of, role } from "../../src/core/index.ts";
 import { type Ctx, Cx } from "./act.ts";
 import { press } from "./draw.ts";
 import { views } from "./gen/views.ts";
@@ -45,9 +45,31 @@ export function row(f: Fallback, cx: Ctx): ReactNode {
 const said = (a: Blk | undefined, b: Blk | undefined) => b?.["type"] === "message" && a?.["type"] === "message" && a["role"] === b["role"] && a["name"] === b["name"];
 
 /// Each block of `bs` drawn by the draw rule, keyed by its id.
-export const kids = (bs: unknown): ReactNode[] => {
+export const kids = (bs: unknown, join = true): ReactNode[] => {
   const all = Array.isArray(bs) ? bs.filter(isBlk) : [];
-  return all.map((b, i) => createElement(Block, { key: typeof b["id"] === "string" ? b["id"] : `~${i}`, b, cont: said(all[i - 1], b), ahead: said(b, all[i + 1]) }));
+  const one = (b: Blk, i: number) =>
+    createElement(Block, { key: typeof b["id"] === "string" ? b["id"] : `~${i}`, b, cont: said(all[i - 1], b), ahead: said(b, all[i + 1]) });
+  const out: ReactNode[] = [];
+  for (let i = 0; i < all.length; ) {
+    const cur = all[i];
+    if (!cur) break;
+    const g = join ? buttonGroup(cur) : null;
+    if (g && buttonGroup(all[i + 1]) === g) {
+      let j = i + 1;
+      while (j < all.length && buttonGroup(all[j]) === g) j += 1;
+      const items: ReactNode[] = [];
+      for (let k = i; k < j; k += 1) {
+        const item = all[k];
+        if (item) items.push(one(item, k));
+      }
+      out.push(h("div", "b-btng", { key: `g:${g}:${i}`, role: "group", "aria-label": g }, ...items));
+      i = j;
+      continue;
+    }
+    out.push(one(cur, i));
+    i += 1;
+  }
+  return out;
 };
 
 /// A block's fallback row, then its children.

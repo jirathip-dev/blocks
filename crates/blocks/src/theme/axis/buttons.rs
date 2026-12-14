@@ -10,7 +10,10 @@ const PLAIN: &[Rule] = &[Rule::on(
     "background:none;color:var(--l);padding:0 1ch;font-weight:inherit",
 )
 .at(At::Variant(Variant::Primary))];
-const PILL: &[Rule] = &[Rule::on(Finish::Button, "border-radius:999px")];
+const PILL: &[Rule] = &[
+    Rule::on(Finish::Button, "border-radius:999px"),
+    Rule::sheet(":root{--r-btn:var(--r-pill,999px)}"),
+];
 
 pub(super) const AXIS: Axis = Axis {
     name: "buttons",
