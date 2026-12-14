@@ -1,0 +1,9 @@
+{
+  "kind": "skeleton",
+  "id": "lanes",
+  "variant": null,
+  "drawn": "native",
+  "role": "status",
+  "name": "Loading lanes",
+  "children": []
+}

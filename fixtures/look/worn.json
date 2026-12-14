@@ -1,5 +1,9 @@
 {
   "kinds": {
+    "alert": [
+      "button",
+      "button-label"
+    ],
     "boxplot": [
       "button",
       "surface"
@@ -149,6 +153,7 @@
     "sidebar": [
       "button"
     ],
+    "skeleton": [],
     "stat": [
       "button",
       "surface"

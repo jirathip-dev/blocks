@@ -578,6 +578,23 @@ pub(crate) static KINDS: &[Card] = &[
         Slot { name: "placeholder", ty: "string", need: false, names: &[], sends: false },
         Slot { name: "query", ty: "string", need: false, names: &[], sends: false },
     ] },
+    Card { kind: "alert", about: "A persistent inline callout in a tone (`info` by default, `ok`, `warn`, `bad`)", fields: &[
+        Slot { name: "title", ty: "string", need: true, names: &[], sends: false },
+        Slot { name: "actions", ty: "Act[]", need: false, names: &["Act"], sends: true },
+        Slot { name: "body", ty: "string", need: false, names: &[], sends: false },
+        Slot { name: "dismiss", ty: "AlertDismiss", need: false, names: &["AlertDismiss"], sends: false },
+        Slot { name: "icon", ty: "string", need: false, names: &[], sends: false },
+        Slot { name: "tone", ty: "\"info\"|\"ok\"|\"warn\"|\"bad\"", need: false, names: &[], sends: false },
+    ] },
+    Card { kind: "skeleton", about: "A loading placeholder in the shape of what is coming", fields: &[
+        Slot { name: "columns", ty: "number", need: false, names: &[], sends: false },
+        Slot { name: "height", ty: "SkeletonHeight", need: false, names: &["SkeletonHeight"], sends: false },
+        Slot { name: "label", ty: "string", need: false, names: &[], sends: false },
+        Slot { name: "lines", ty: "number", need: false, names: &[], sends: false },
+        Slot { name: "rows", ty: "number", need: false, names: &[], sends: false },
+        Slot { name: "variant", ty: "SkeletonVariant", need: false, names: &["SkeletonVariant"], sends: false },
+        Slot { name: "width", ty: "SkeletonWidth", need: false, names: &["SkeletonWidth"], sends: false },
+    ] },
 ];
 
 #[rustfmt::skip]
@@ -586,6 +603,7 @@ pub(crate) static PARTS: &[Part] = &[
     Part { name: "Activity", input: "", line: "{phrase: string, since: string, shimmer?: bool}", names: &[] },
     Part { name: "Affix", input: "", line: "string | AffixPart", names: &["AffixPart"] },
     Part { name: "AffixPart", input: "", line: "{icon?: string, kbd?: string[], text?: string}", names: &[] },
+    Part { name: "AlertDismiss", input: "", line: "bool | string", names: &[] },
     Part { name: "Attachment", input: "", line: "{name: string, tap: Tap, src?: string}", names: &["Tap"] },
     Part { name: "Autosave", input: "", line: "{action: string, state?: \"saved\"|\"dirty\"|\"saving\"|\"conflict\", version?: string, wait?: number}", names: &[] },
     Part { name: "Band", input: "", line: "{id: string, type: string, blocks?: Block[], header?: string, rows?: SceneRow[]}", names: &["SceneRow"] },
@@ -706,6 +724,9 @@ pub(crate) static PARTS: &[Part] = &[
     Part { name: "Settled", input: "", line: "{text: string, reopen?: string, tone?: Tone}", names: &["Tone"] },
     Part { name: "Shown", input: "", line: "string | number | Time", names: &["Time"] },
     Part { name: "SignatureField", input: "signature", line: "{type: \"signature\", name: string, badge?: Label, changed?: bool, default?: FieldDefault, divider?: bool, doc?: string, error?: string, file?: FileRef, label?: string, typed?: bool, was?: string}", names: &["FieldDefault", "FileRef", "Label"] },
+    Part { name: "SkeletonHeight", input: "", line: "\"xs\"|\"sm\"|\"md\"|\"lg\"|\"xl\"", names: &[] },
+    Part { name: "SkeletonVariant", input: "", line: "\"line\"|\"text\"|\"rect\"|\"circle\"|\"card\"|\"list\"|\"table\"", names: &[] },
+    Part { name: "SkeletonWidth", input: "", line: "\"xs\"|\"sm\"|\"md\"|\"lg\"|\"full\"", names: &[] },
     Part { name: "SliderField", input: "slider", line: "{type: \"slider\", max: number, min: number, name: string, badge?: Label, changed?: bool, default?: FieldDefault, divider?: bool, doc?: string, error?: string, label?: string, step?: number, unit?: string, value?: number, was?: string}", names: &["FieldDefault", "Label"] },
     Part { name: "Stage", input: "", line: "{id: string, label: string, sub?: string, tap?: Tap}", names: &["Tap"] },
     Part { name: "StatPick", input: "", line: "{name: string, default?: string}", names: &[] },

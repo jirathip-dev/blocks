@@ -50,6 +50,8 @@ A screen is data: a `screen` or `modal` block of typed blocks, checked, then dra
 - [`face`](kinds/face.md): An ASCII face as an avatar: `face` picks one of eight (else `name` does), and `state` plays its loop.
 - [`keyrow`](kinds/keyrow.md): Terminal keys over the on-screen keyboard: esc, tab, ctrl, the arrows, / | ~ and -; `ctrl` latches for the next key, and each tap sends `action` with `values.key`, the key's name, and `values.ctrl`.
 - [`tokens`](kinds/tokens.md): A To: bar: picked tokens with ×, then a field whose text filters `rows`, ordinary rows, in a pick list with ⌘1–⌘9; each pick or removal sends `action` with `values.tokens`, the ids left, and `values.picked` or `values.removed`, and with `filter` set the typed text is sent as `values.query`.
+- [`alert`](kinds/alert.md): A persistent inline callout in a tone (`info` by default, `ok`, `warn`, `bad`): a badge with the tone's mark (or `icon`, a short mark), the `title`, an optional markdown `body`, a × for `dismiss` and up to three `actions`, the first drawn primary; a `bad` alert is announced at once.
+- [`skeleton`](kinds/skeleton.md): A loading placeholder in the shape of what is coming: a `line`, ragged `text` of `lines`, a `rect`, a `circle`, a `card`, a `list` of `rows` or a `table` of `rows` by `columns`; `width` and `height` are scale steps, a soft shimmer sweeps it unless motion is reduced, and `label` names it for screen readers (default "Loading…").
 
 ## Guides
 

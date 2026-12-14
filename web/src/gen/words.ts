@@ -32,6 +32,7 @@ export const words: Record<string, [en: string, th: string]> = {
   exportAll: ["{n} rows, as sorted and shown", "{n} แถว ตามที่เรียงและแสดง"],
   filter: ["filter", "กรอง"],
   total: ["Total", "รวม"],
+  dismissNamed: ["Dismiss {title}", "ปิด {title}"],
   pickFind: ["Type to search", "พิมพ์เพื่อค้นหา"],
   pickAdd: ["Add “{q}”", "เพิ่ม “{q}”"],
   pickDrop: ["Remove {x}", "เอา {x} ออก"],

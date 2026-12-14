@@ -33,6 +33,7 @@ public let fieldWords: [String: (en: String, th: String)] = [
     "exportAll": (en: "{n} rows, as sorted and shown", th: "{n} แถว ตามที่เรียงและแสดง"),
     "filter": (en: "filter", th: "กรอง"),
     "total": (en: "Total", th: "รวม"),
+    "dismissNamed": (en: "Dismiss {title}", th: "ปิด {title}"),
     "pickFind": (en: "Type to search", th: "พิมพ์เพื่อค้นหา"),
     "pickAdd": (en: "Add “{q}”", th: "เพิ่ม “{q}”"),
     "pickDrop": (en: "Remove {x}", th: "เอา {x} ออก"),

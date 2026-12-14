@@ -236,6 +236,103 @@
       },
       "type": "object"
     },
+    "Alert": {
+      "additionalProperties": true,
+      "description": "A persistent inline callout in a tone (`info` by default, `ok`, `warn`, `bad`): a badge with the tone's mark (or `icon`, a short mark), the `title`, an optional markdown `body`, a × for `dismiss` and up to three `actions`, the first drawn primary; a `bad` alert is announced at once.",
+      "properties": {
+        "actions": {
+          "items": {
+            "$ref": "#/$defs/Act"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "body": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "dismiss": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AlertDismiss"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "icon": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "show": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Expr"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "title": {
+          "type": "string"
+        },
+        "tone": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AlertTone"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "title"
+      ],
+      "type": "object"
+    },
+    "AlertDismiss": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "string"
+        }
+      ],
+      "description": "Whether an alert can be dismissed: `true` hides it on the client, `false` keeps it, an action's name hides it and sends that action with the alert's id."
+    },
+    "AlertTone": {
+      "anyOf": [
+        {
+          "enum": [
+            "info",
+            "ok",
+            "warn",
+            "bad"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "string"
+        }
+      ]
+    },
     "Align": {
       "anyOf": [
         {
@@ -351,7 +448,9 @@
               "terminal",
               "face",
               "keyrow",
-              "tokens"
+              "tokens",
+              "alert",
+              "skeleton"
             ]
           },
           "type": "string"
@@ -1197,6 +1296,32 @@
           "properties": {
             "type": {
               "const": "tokens",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "$ref": "#/$defs/Alert",
+          "properties": {
+            "type": {
+              "const": "alert",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "$ref": "#/$defs/Skeleton",
+          "properties": {
+            "type": {
+              "const": "skeleton",
               "type": "string"
             }
           },
@@ -11513,6 +11638,145 @@
         "name"
       ],
       "type": "object"
+    },
+    "Skeleton": {
+      "additionalProperties": true,
+      "description": "A loading placeholder in the shape of what is coming: a `line`, ragged `text` of `lines`, a `rect`, a `circle`, a `card`, a `list` of `rows` or a `table` of `rows` by `columns`; `width` and `height` are scale steps, a soft shimmer sweeps it unless motion is reduced, and `label` names it for screen readers (default \"Loading…\").",
+      "properties": {
+        "columns": {
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "height": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SkeletonHeight"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "label": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "lines": {
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "rows": {
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "show": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Expr"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "variant": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SkeletonVariant"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "width": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SkeletonWidth"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "SkeletonHeight": {
+      "anyOf": [
+        {
+          "enum": [
+            "xs",
+            "sm",
+            "md",
+            "lg",
+            "xl"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "string"
+        }
+      ]
+    },
+    "SkeletonVariant": {
+      "anyOf": [
+        {
+          "enum": [
+            "line",
+            "text",
+            "rect",
+            "circle",
+            "card",
+            "list",
+            "table"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "string"
+        }
+      ]
+    },
+    "SkeletonWidth": {
+      "anyOf": [
+        {
+          "enum": [
+            "xs",
+            "sm",
+            "md",
+            "lg",
+            "full"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "string"
+        }
+      ]
     },
     "Sky": {
       "anyOf": [

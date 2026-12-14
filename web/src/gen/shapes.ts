@@ -3,6 +3,7 @@ export type Fault = { fault: "twice"; at: string[]; id: string } | { fault: "act
 export type Shape = boolean | { type?: string | string[]; $ref?: string; properties?: Record<string, Shape>; required?: string[]; anyOf?: Shape[]; oneOf?: Shape[]; items?: Shape; additionalProperties?: Shape; const?: unknown; enum?: unknown[]; not?: Shape; minimum?: number; maximum?: number; minItems?: number; maxItems?: number };
 
 export const kinds: Record<string, string> = {
+  "alert": "Alert",
   "boxplot": "Boxplot",
   "button": "Button",
   "card": "Card",
@@ -41,6 +42,7 @@ export const kinds: Record<string, string> = {
   "section": "Section",
   "sheet": "Modal",
   "sidebar": "Nav",
+  "skeleton": "Skeleton",
   "stat": "Stat",
   "steps": "Steps",
   "table": "Table",
@@ -260,6 +262,101 @@ export const defs: Record<string, Shape> = {
     },
     "type": "object"
   },
+  "Alert": {
+    "additionalProperties": true,
+    "properties": {
+      "actions": {
+        "items": {
+          "$ref": "#/$defs/Act"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "body": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "dismiss": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/AlertDismiss"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "icon": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "id": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "show": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Expr"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "title": {
+        "type": "string"
+      },
+      "tone": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/AlertTone"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "required": [
+      "title"
+    ],
+    "type": "object"
+  },
+  "AlertDismiss": {
+    "anyOf": [
+      {
+        "type": "boolean"
+      },
+      {
+        "type": "string"
+      }
+    ]
+  },
+  "AlertTone": {
+    "anyOf": [
+      {
+        "enum": [
+          "info",
+          "ok",
+          "warn",
+          "bad"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
+      }
+    ]
+  },
   "Align": {
     "anyOf": [
       {
@@ -343,7 +440,9 @@ export const defs: Record<string, Shape> = {
             "terminal",
             "face",
             "keyrow",
-            "tokens"
+            "tokens",
+            "alert",
+            "skeleton"
           ]
         },
         "type": "string"
@@ -1172,6 +1271,32 @@ export const defs: Record<string, Shape> = {
         "properties": {
           "type": {
             "const": "tokens",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type"
+        ],
+        "type": "object"
+      },
+      {
+        "$ref": "#/$defs/Alert",
+        "properties": {
+          "type": {
+            "const": "alert",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type"
+        ],
+        "type": "object"
+      },
+      {
+        "$ref": "#/$defs/Skeleton",
+        "properties": {
+          "type": {
+            "const": "skeleton",
             "type": "string"
           }
         },
@@ -10303,6 +10428,141 @@ export const defs: Record<string, Shape> = {
       "name"
     ],
     "type": "object"
+  },
+  "Skeleton": {
+    "additionalProperties": true,
+    "properties": {
+      "columns": {
+        "maximum": 255,
+        "minimum": 0,
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "height": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/SkeletonHeight"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "id": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "label": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "lines": {
+        "maximum": 255,
+        "minimum": 0,
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "rows": {
+        "maximum": 255,
+        "minimum": 0,
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "show": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Expr"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "variant": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/SkeletonVariant"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "width": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/SkeletonWidth"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "type": "object"
+  },
+  "SkeletonHeight": {
+    "anyOf": [
+      {
+        "enum": [
+          "xs",
+          "sm",
+          "md",
+          "lg",
+          "xl"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
+      }
+    ]
+  },
+  "SkeletonVariant": {
+    "anyOf": [
+      {
+        "enum": [
+          "line",
+          "text",
+          "rect",
+          "circle",
+          "card",
+          "list",
+          "table"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
+      }
+    ]
+  },
+  "SkeletonWidth": {
+    "anyOf": [
+      {
+        "enum": [
+          "xs",
+          "sm",
+          "md",
+          "lg",
+          "full"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
+      }
+    ]
   },
   "Sky": {
     "anyOf": [

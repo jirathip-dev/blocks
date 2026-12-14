@@ -1,0 +1,18 @@
+{
+  "type": "alert",
+  "id": "failed",
+  "tone": "bad",
+  "title": "Dispatch failed",
+  "body": "Runner **mini-2** stopped answering at `14:32`. The queued jobs are safe.",
+  "dismiss": true,
+  "actions": [
+    {
+      "label": "Retry dispatch",
+      "action": "retry"
+    },
+    {
+      "label": "Daemon logs",
+      "action": "logs"
+    }
+  ]
+}

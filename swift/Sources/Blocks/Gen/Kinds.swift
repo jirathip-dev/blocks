@@ -52,6 +52,8 @@ extension Block {
         case .face(let b): ("face", b.id)
         case .keyrow(let b): ("keyrow", b.id)
         case .tokens(let b): ("tokens", b.id)
+        case .alert(let b): ("alert", b.id)
+        case .skeleton(let b): ("skeleton", b.id)
         case .appBlock(let b): (b.type, b.id)
         }
     }

@@ -13248,6 +13248,81 @@
         }
       ],
       "type": "tokens"
+    },
+    {
+      "actions": [
+        {
+          "action": "retry",
+          "label": "Retry dispatch"
+        },
+        {
+          "action": "logs",
+          "label": "Daemon logs"
+        }
+      ],
+      "body": "Runner **mini-2** stopped answering at `14:32`. The queued jobs are safe.",
+      "dismiss": true,
+      "fallback": {
+        "subtitle": "Runner **mini-2** stopped answering at `14:32`. The queued jobs are safe.",
+        "title": "Dispatch failed"
+      },
+      "id": "failed",
+      "title": "Dispatch failed",
+      "tone": "bad",
+      "type": "alert"
+    },
+    {
+      "actions": [
+        {
+          "action": "reconnect",
+          "label": "Reconnect"
+        }
+      ],
+      "dismiss": "hide-stale",
+      "fallback": {
+        "title": "Runner mini-2 offline · showing a snapshot from 3m ago"
+      },
+      "id": "stale",
+      "title": "Runner mini-2 offline · showing a snapshot from 3m ago",
+      "tone": "warn",
+      "type": "alert"
+    },
+    {
+      "fallback": {
+        "title": "Loading…"
+      },
+      "id": "summary",
+      "type": "skeleton",
+      "variant": "text"
+    },
+    {
+      "fallback": {
+        "title": "Loading the build"
+      },
+      "id": "card",
+      "label": "Loading the build",
+      "type": "skeleton",
+      "variant": "card"
+    },
+    {
+      "fallback": {
+        "title": "Loading lanes"
+      },
+      "id": "lanes",
+      "label": "Loading lanes",
+      "rows": 3,
+      "type": "skeleton",
+      "variant": "list"
+    },
+    {
+      "columns": 4,
+      "fallback": {
+        "title": "Loading…"
+      },
+      "id": "runs",
+      "rows": 3,
+      "type": "skeleton",
+      "variant": "table"
     }
   ],
   "fallback": {

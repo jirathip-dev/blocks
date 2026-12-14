@@ -1,4 +1,5 @@
 kinds! {
+    "alert" => alert,
     "boxplot" => boxplot,
     "button" => button,
     "card" => card,
@@ -36,6 +37,7 @@ kinds! {
     "section" => section,
     "sheet" => sheet,
     "sidebar" => sidebar,
+    "skeleton" => skeleton,
     "stat" => stat,
     "steps" => steps,
     "table" => table,

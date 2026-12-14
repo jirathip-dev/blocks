@@ -9,6 +9,8 @@ Use this matrix to pick the exact Blocks primitive, form field type, or theme ax
 - **`form` vs `config` vs `lines`**: use `form` for task submission; use `config` for workspace/app settings (with `groups`, `live`, or `autosave`); use `lines` for repeating line-item rows with add/remove and running totals.
 - **`section` (`side`) vs `nav` vs `modal` (`variant: "side"`)**: use `nav` for app-wide navigation; use `section` with `side` + `drawer` for persistent in-screen master-detail context; use `modal` with `variant: "side"` for transient inspection/editing.
 - **`stat` vs `gauge` vs `chart`**: use `stat` for KPI tiles and inline sparklines; use `gauge` for a single 0–100 dial with named thresholds; use `chart` for multi-series plots, box plots (`box`), and heat maps (`heat`).
+- **`alert` vs `toast` vs `card`**: use `alert` for a persistent in-flow banner (stale data, a degraded runner, a validation summary, a load error with Retry); use `toast` for ephemeral feedback after an action; use `card` for a proposal or approval with its own body.
+- **`skeleton` vs `"Loading..."` text**: draw a loading state with `skeleton` presets (`card`, `list`, `table`) shaped like the live screen, so the layout does not jump when data lands; pair it with a `bad` `alert` and a Retry action for the error state.
 - **`message` + `tool` + `composer` vs `terminal` + `keyrow`**: use `message`, `tool`, and `composer` for structured agent/team threads; use `terminal` + `keyrow` for raw PTY sessions.
 
 ---
@@ -57,6 +59,8 @@ Use this matrix to pick the exact Blocks primitive, form field type, or theme ax
 | `terminal` | Live styled terminal grid with cursor and keystroke action forwarding. | Use `tool` or `text` code blocks for static log output. |
 | `face` | Animated ASCII face avatar (`face` preset or derived from `name`, with `state` loop). | Use `media` or `row.figure` for photographic avatars. |
 | `keyrow` | Mobile/on-screen terminal modifier & navigation key bar (`esc`, `tab`, `ctrl`, arrows, `/`, `|`, `~`, `-`). | Pair only with `terminal`; do not use for regular app actions. |
+| `alert` | Persistent inline callout banner in a `tone` (`info`, `ok`, `warn`, `bad`) with a `title`, markdown `body`, `dismiss` and up to 3 `actions`. | Use `toast` for ephemeral action feedback; use field `error` for one field's problem. |
+| `skeleton` | Loading placeholder shaped like what is coming (`line`, `text`, `rect`, `circle`, `card`, `list`, `table`), shimmer off under Reduce Motion. | Use a `bad` `alert` with Retry when loading failed; never a bare "Loading..." text. |
 | `tokens` | Recipient/tag `To:` bar with removable picked tokens and keyboard-filterable pick list (`⌘1`–`⌘9`). | Use `picker` (`multi: true`) inside standard forms when not building an addressing bar. |
 
 ---

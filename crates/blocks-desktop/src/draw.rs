@@ -98,4 +98,6 @@ switch! {
     Tool => tool,
     Sidebar => sidebar,
     Terminal => terminal,
+    Alert => alert,
+    Skeleton => skeleton,
 }

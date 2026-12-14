@@ -169,7 +169,7 @@ pub(crate) fn shallow(o: &Fields) -> Value {
     }
     let cut: Vec<&str> = LISTS
         .into_iter()
-        .filter(|k| (kind(o) != "terminal" || *k != "rows") && !Row::holds_acts(o, k))
+        .filter(|k| (!matches!(kind(o), "terminal" | "skeleton") || *k != "rows") && !Row::holds_acts(o, k))
         .collect();
     bare(o, &cut, true)
 }

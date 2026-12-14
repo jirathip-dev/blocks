@@ -53,9 +53,11 @@ var hooks = {
   terminal: { variant: null, parts: ["title"] },
   face: { variant: null, parts: [] },
   keyrow: { variant: null, parts: [] },
-  tokens: { variant: null, parts: [] }
+  tokens: { variant: null, parts: [] },
+  alert: { variant: null, parts: ["title", "actions"] },
+  skeleton: { variant: null, parts: [] }
 };
-var roles = { modal: "dialog", sheet: "dialog", section: "region", form: "form", config: "form", nav: "navigation", chart: "figure", plot: "figure", toast: "status", message: "article", sidebar: "navigation", heat: "figure", boxplot: "figure", glance: "status", terminal: "log", face: "img", keyrow: "toolbar" };
+var roles = { modal: "dialog", sheet: "dialog", section: "region", form: "form", config: "form", nav: "navigation", chart: "figure", plot: "figure", toast: "status", message: "article", sidebar: "navigation", heat: "figure", boxplot: "figure", glance: "status", terminal: "log", face: "img", keyrow: "toolbar", alert: "status", skeleton: "status" };
 var names = ["label", "title", "header", "question", "alt", "file", "command", "placeholder", "name"];
 var hosts = { screen: "blocks", modal: "blocks", sheet: "blocks", section: "blocks", card: "blocks", message: "blocks", tool: "blocks", list: "rows", scene: "lanes", row: "rounds", table: "rows", tokens: "rows" };
 var walked = ["blocks", "rows", "buttons", "rounds", "lanes"];
@@ -383,6 +385,7 @@ var words = {
   exportAll: ["{n} rows, as sorted and shown", "{n} \u0E41\u0E16\u0E27 \u0E15\u0E32\u0E21\u0E17\u0E35\u0E48\u0E40\u0E23\u0E35\u0E22\u0E07\u0E41\u0E25\u0E30\u0E41\u0E2A\u0E14\u0E07"],
   filter: ["filter", "\u0E01\u0E23\u0E2D\u0E07"],
   total: ["Total", "\u0E23\u0E27\u0E21"],
+  dismissNamed: ["Dismiss {title}", "\u0E1B\u0E34\u0E14 {title}"],
   pickFind: ["Type to search", "\u0E1E\u0E34\u0E21\u0E1E\u0E4C\u0E40\u0E1E\u0E37\u0E48\u0E2D\u0E04\u0E49\u0E19\u0E2B\u0E32"],
   pickAdd: ["Add \u201C{q}\u201D", "\u0E40\u0E1E\u0E34\u0E48\u0E21 \u201C{q}\u201D"],
   pickDrop: ["Remove {x}", "\u0E40\u0E2D\u0E32 {x} \u0E2D\u0E2D\u0E01"],
@@ -476,10 +479,36 @@ var words = {
 // src/core/clock.ts
 var now = () => Date.now();
 
+// src/core/kind/skeleton.ts
+var LOADING = "Loading\u2026";
+var skeletonName = (s) => s.label || LOADING;
+var LINES = { text: 3, card: 2 };
+var skeletonLines = (s) => s.lines ?? LINES[s.variant ?? ""] ?? 1;
+var skeletonRows = (s) => s.rows ?? (s.variant === "table" ? 5 : 4);
+var skeletonColumns = (s) => s.columns ?? 4;
+var skeletonClass = (s) => ["sk", s.variant ?? "line", s.width ? `w-${s.width}` : "", s.height ? `h-${s.height}` : ""].filter(Boolean).join(" ");
+var repeat = (n, f) => Array.from({ length: n }, (_, i) => f(i));
+var lines = (n) => repeat(n, (i) => n > 1 && i + 1 === n ? "skb skt last" : "skb skt");
+function skeletonBones(s) {
+  const row2 = (cls) => ({ cls, kids: repeat(skeletonColumns(s), () => "skb") });
+  switch (s.variant) {
+    case "text":
+      return lines(skeletonLines(s));
+    case "card":
+      return [{ cls: "skh", kids: ["skb skc", "skb skn", "skb skm"] }, ...lines(skeletonLines(s))];
+    case "list":
+      return repeat(skeletonRows(s), () => ({ cls: "skr", kids: ["skb skc", { cls: "skl", kids: ["skb skn", "skb sks"] }, "skb skm"] }));
+    case "table":
+      return [row2("skr skth"), ...repeat(skeletonRows(s), () => row2("skr"))];
+    default:
+      return ["skb"];
+  }
+}
+
 // src/core/tree.ts
 var isBlk = (v) => typeof v === "object" && v !== null;
 var blks = (v) => Array.isArray(v) ? v.filter(isBlk) : [];
-var named2 = (b, t) => String(names.map((k) => b[k]).find((v) => typeof v === "string" && v) ?? (typeof b["id"] === "string" && b["id"] ? b["id"] : t));
+var named2 = (b, t) => String(names.map((k) => b[k]).find((v) => typeof v === "string" && v) ?? (t === "skeleton" ? LOADING : typeof b["id"] === "string" && b["id"] ? b["id"] : t));
 var isLit = (v) => v === null || ["boolean", "number", "string"].includes(typeof v);
 var isExpr = (v) => v !== void 0 && !Array.isArray(v);
 var str = (b, k) => typeof b[k] === "string" && b[k] !== "" ? String(b[k]) : null;
@@ -548,6 +577,7 @@ function role(b, kind) {
   if (kind === "row" && tap && !wrapped) return tap["url"] != null ? "link" : "button";
   if (kind === "editor") return "button";
   if ((kind === "modal" || kind === "sheet") && b["variant"] === "alert") return "alertdialog";
+  if (kind === "alert" && b["tone"] === "bad") return "alert";
   return roles[kind] ?? "group";
 }
 function node(v, kinds3, state) {
@@ -999,7 +1029,7 @@ var editor = (fields) => ({ type: "editor", ...fields });
 var scene = (fields) => ({ type: "scene", ...fields });
 var diagram = (fields) => ({ type: "diagram", ...fields });
 var composer = (fields) => ({ type: "composer", ...fields });
-var lines = (fields) => ({ type: "lines", ...fields });
+var lines2 = (fields) => ({ type: "lines", ...fields });
 var prose = (fields) => ({ type: "prose", ...fields });
 var hero = (fields) => ({ type: "hero", ...fields });
 var media = (fields) => ({ type: "media", ...fields });
@@ -1024,6 +1054,8 @@ var terminal = (fields) => ({ type: "terminal", ...fields });
 var face = (fields) => ({ type: "face", ...fields });
 var keyrow = (fields) => ({ type: "keyrow", ...fields });
 var tokens = (fields) => ({ type: "tokens", ...fields });
+var alert = (fields) => ({ type: "alert", ...fields });
+var skeleton = (fields) => ({ type: "skeleton", ...fields });
 var expr = {
   get: (v) => ({ get: v }),
   not: (v) => ({ not: v }),
@@ -1104,8 +1136,8 @@ var shown = (v) => signed(v, Math.min(decimals(v), 2));
 var unit2 = (text5, u) => u ? `${text5} ${u}` : text5;
 function fallback(p) {
   const u = p.y?.unit ?? "";
-  const lines2 = p.series.flatMap((s) => s.y.length ? [`${s.name} ${unit2(shown(s.y[s.y.length - 1] ?? 0), u)}`] : []);
-  return lines2.length ? { title: p.title, subtitle: lines2.join(", ") } : { title: p.title };
+  const lines3 = p.series.flatMap((s) => s.y.length ? [`${s.name} ${unit2(shown(s.y[s.y.length - 1] ?? 0), u)}`] : []);
+  return lines3.length ? { title: p.title, subtitle: lines3.join(", ") } : { title: p.title };
 }
 
 // src/core/kind/terminal.ts
@@ -1165,10 +1197,10 @@ function proseRhythm(rhythm) {
 }
 var AUTO_FOLD_OVER = 30;
 var AUTO_FOLD_SHOW = 20;
-function codeFold(fold, lines2, streaming) {
+function codeFold(fold, lines3, streaming) {
   if (fold === 0) return null;
-  if (fold != null) return lines2 > fold ? fold : null;
-  return !streaming && lines2 > AUTO_FOLD_OVER ? AUTO_FOLD_SHOW : null;
+  if (fold != null) return lines3 > fold ? fold : null;
+  return !streaming && lines3 > AUTO_FOLD_OVER ? AUTO_FOLD_SHOW : null;
 }
 var tail = (spans) => spans?.[spans.length - 1];
 var added = (spans, text5) => {
@@ -1500,6 +1532,12 @@ var keyrowKeys = [
   ["-", "-"]
 ];
 
+// src/core/kind/alert.ts
+var marks = { ok: "\u2713", warn: "!", bad: "\xD7" };
+var alertMark = (b) => b.icon?.trim() ? b.icon : marks[b.tone ?? ""] ?? "i";
+var alertDismiss = (b) => typeof b.dismiss === "string" ? b.dismiss : null;
+var alertDismissible = (b) => b.dismiss === true || typeof b.dismiss === "string";
+
 // src/core/kind/button.ts
 var buttonGroup = (b) => {
   const btn = b?.["type"] === "button" ? b : {};
@@ -1539,6 +1577,7 @@ function lineIcon(name) {
 
 // src/gen/shapes.ts
 var kinds = {
+  "alert": "Alert",
   "boxplot": "Boxplot",
   "button": "Button",
   "card": "Card",
@@ -1577,6 +1616,7 @@ var kinds = {
   "section": "Section",
   "sheet": "Modal",
   "sidebar": "Nav",
+  "skeleton": "Skeleton",
   "stat": "Stat",
   "steps": "Steps",
   "table": "Table",
@@ -1795,6 +1835,101 @@ var defs = {
     },
     "type": "object"
   },
+  "Alert": {
+    "additionalProperties": true,
+    "properties": {
+      "actions": {
+        "items": {
+          "$ref": "#/$defs/Act"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "body": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "dismiss": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/AlertDismiss"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "icon": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "id": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "show": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Expr"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "title": {
+        "type": "string"
+      },
+      "tone": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/AlertTone"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "required": [
+      "title"
+    ],
+    "type": "object"
+  },
+  "AlertDismiss": {
+    "anyOf": [
+      {
+        "type": "boolean"
+      },
+      {
+        "type": "string"
+      }
+    ]
+  },
+  "AlertTone": {
+    "anyOf": [
+      {
+        "enum": [
+          "info",
+          "ok",
+          "warn",
+          "bad"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
+      }
+    ]
+  },
   "Align": {
     "anyOf": [
       {
@@ -1878,7 +2013,9 @@ var defs = {
             "terminal",
             "face",
             "keyrow",
-            "tokens"
+            "tokens",
+            "alert",
+            "skeleton"
           ]
         },
         "type": "string"
@@ -2707,6 +2844,32 @@ var defs = {
         "properties": {
           "type": {
             "const": "tokens",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type"
+        ],
+        "type": "object"
+      },
+      {
+        "$ref": "#/$defs/Alert",
+        "properties": {
+          "type": {
+            "const": "alert",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type"
+        ],
+        "type": "object"
+      },
+      {
+        "$ref": "#/$defs/Skeleton",
+        "properties": {
+          "type": {
+            "const": "skeleton",
             "type": "string"
           }
         },
@@ -11839,6 +12002,141 @@ var defs = {
     ],
     "type": "object"
   },
+  "Skeleton": {
+    "additionalProperties": true,
+    "properties": {
+      "columns": {
+        "maximum": 255,
+        "minimum": 0,
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "height": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/SkeletonHeight"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "id": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "label": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "lines": {
+        "maximum": 255,
+        "minimum": 0,
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "rows": {
+        "maximum": 255,
+        "minimum": 0,
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "show": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Expr"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "variant": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/SkeletonVariant"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "width": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/SkeletonWidth"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "type": "object"
+  },
+  "SkeletonHeight": {
+    "anyOf": [
+      {
+        "enum": [
+          "xs",
+          "sm",
+          "md",
+          "lg",
+          "xl"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
+      }
+    ]
+  },
+  "SkeletonVariant": {
+    "anyOf": [
+      {
+        "enum": [
+          "line",
+          "text",
+          "rect",
+          "circle",
+          "card",
+          "list",
+          "table"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
+      }
+    ]
+  },
+  "SkeletonWidth": {
+    "anyOf": [
+      {
+        "enum": [
+          "xs",
+          "sm",
+          "md",
+          "lg",
+          "full"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
+      }
+    ]
+  },
   "Sky": {
     "anyOf": [
       {
@@ -14685,7 +14983,7 @@ function props(s, v) {
 var stripTracks = (xs) => xs.map((r) => isObj(r) ? { ...r, ..."detail" in r ? { detail: [] } : null, ...Array.isArray(r["children"]) ? { children: stripTracks(r["children"]) } : null } : r);
 function shallow(o) {
   const top = { ...o };
-  for (const k of LISTS) if (k in top && !(k === "buttons" && top["type"] === "row")) top[k] = [];
+  for (const k of LISTS) if (k in top && !(k === "buttons" && top["type"] === "row") && !(k === "rows" && top["type"] === "skeleton")) top[k] = [];
   if (Array.isArray(top["rounds"])) top["rounds"] = top["rounds"].map((r) => isObj(r) && "blocks" in r ? { ...r, blocks: [] } : r);
   if (Array.isArray(top["tracks"])) top["tracks"] = stripTracks(top["tracks"]);
   return top;
@@ -14990,10 +15288,10 @@ function diffHead(b) {
   if (b.removed != null) counts.push(["del", `\u2212${b.removed}`]);
   return { file: b.from != null ? `${b.from} \u2192 ${b.file}` : b.file, tags, counts, hunks: b.trimmed == null && b.hunks.length > 0 };
 }
-function diffNumbers(old, now2, lines2) {
+function diffNumbers(old, now2, lines3) {
   if (old == null && now2 == null) return null;
   let [o, n] = [old ?? null, now2 ?? null];
-  return lines2.map((l) => {
+  return lines3.map((l) => {
     const c = l.charAt(0);
     const [onOld, onNew] = [c !== "+" && c !== "\\", c !== "-" && c !== "\\"];
     const at2 = [onOld && o != null ? String(o) : "", onNew && n != null ? String(n) : ""];
@@ -15002,10 +15300,10 @@ function diffNumbers(old, now2, lines2) {
     return at2;
   });
 }
-function diffFolds(lines2) {
+function diffFolds(lines3) {
   const out = [];
   let start2 = 0;
-  [...lines2, "+"].forEach((l, i) => {
+  [...lines3, "+"].forEach((l, i) => {
     if (!/^[-+\\]/.test(l)) return;
     if (i - start2 > RUN) out.push([start2 + KEEP, i - KEEP]);
     start2 = i + 1;
@@ -15104,7 +15402,8 @@ function plain2(o, kind) {
   if (isBoxplot(o)) return boxFallback(o);
   if (isGauge(o)) return gaugeFallback(o);
   if (isTerminal(o)) return fallback2(o);
-  const subtitle = text3(o, "subtitle");
+  if (kind === "skeleton") return { title: text3(o, "label") ?? LOADING };
+  const subtitle = text3(o, kind === "alert" ? "body" : "subtitle");
   const f = { title: NAMED.map((k) => text3(o, k)).find((t) => t !== void 0) ?? kind };
   if (subtitle !== void 0) f.subtitle = subtitle;
   if (isObj2(o["tap"])) f.tap = o["tap"];
@@ -15442,6 +15741,10 @@ export {
   actionOf,
   actions,
   affixParts,
+  alert,
+  alertDismiss,
+  alertDismissible,
+  alertMark,
   along,
   apple,
   apply,
@@ -15538,7 +15841,7 @@ export {
   keyrow,
   keyrowKeys,
   lineIcon,
-  lines,
+  lines2 as lines,
   linkable,
   list2 as list,
   lit,
@@ -15601,6 +15904,11 @@ export {
   sideTabs,
   sidebar,
   sized2 as sized,
+  skeleton,
+  skeletonBones,
+  skeletonClass,
+  skeletonColumns,
+  skeletonName,
   splitFence,
   start,
   stat,

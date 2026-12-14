@@ -1,4 +1,5 @@
 import type { Views } from "../block.ts";
+import { alert } from "../kinds/alert.ts";
 import { boxplot } from "../kinds/boxplot.ts";
 import { button } from "../kinds/button.ts";
 import { card } from "../kinds/card.ts";
@@ -35,6 +36,7 @@ import { secret } from "../kinds/secret.ts";
 import { section } from "../kinds/section.ts";
 import { sheet } from "../kinds/sheet.ts";
 import { sidebar } from "../kinds/sidebar.ts";
+import { skeleton } from "../kinds/skeleton.ts";
 import { stat } from "../kinds/stat.ts";
 import { steps } from "../kinds/steps.ts";
 import { table } from "../kinds/table.ts";
@@ -46,4 +48,4 @@ import { tokens } from "../kinds/tokens.ts";
 import { tool } from "../kinds/tool.ts";
 import { web } from "../kinds/web.ts";
 
-export const views: Views = { boxplot, button, card, chart, chips, choice, composer, config, diagram, diff, editor, face, form, gauge, heat, hero, images, import: import_, keyrow, lines, list, media, message, modal, nav, pages, plot, prose, row, run, scene, screen, secret, section, sheet, sidebar, stat, steps, table, terminal, text, timeline, toast, tokens, tool, web };
+export const views: Views = { alert, boxplot, button, card, chart, chips, choice, composer, config, diagram, diff, editor, face, form, gauge, heat, hero, images, import: import_, keyrow, lines, list, media, message, modal, nav, pages, plot, prose, row, run, scene, screen, secret, section, sheet, sidebar, skeleton, stat, steps, table, terminal, text, timeline, toast, tokens, tool, web };

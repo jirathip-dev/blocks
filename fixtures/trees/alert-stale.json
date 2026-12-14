@@ -1,0 +1,9 @@
+{
+  "kind": "alert",
+  "id": "stale",
+  "variant": null,
+  "drawn": "native",
+  "role": "status",
+  "name": "Runner mini-2 offline · showing a snapshot from 3m ago",
+  "children": []
+}

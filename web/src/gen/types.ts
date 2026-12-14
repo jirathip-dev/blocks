@@ -16,6 +16,12 @@ export type Affix = string | AffixPart;
 
 export type AffixPart = { icon?: string | null; kbd?: string[] | null; text?: string | null };
 
+export type Alert = { actions?: Act[] | null; body?: string | null; dismiss?: AlertDismiss | null; icon?: string | null; id?: string | null; show?: Expr | null; title: string; tone?: AlertTone | null };
+
+export type AlertDismiss = boolean | string;
+
+export type AlertTone = "info" | "ok" | "warn" | "bad";
+
 export type Align = "start" | "end";
 
 export type Answer = { close?: boolean | null; open?: string | null; ops?: Op[] | null; toast?: Toast | null };
@@ -38,7 +44,7 @@ export type BarSeries = SeriesColour | SeriesColour[];
 
 export type BarToken = { avatar?: string | null; color?: SeriesColour | null; id: string; name: string };
 
-export type Block = ({ type: "screen" } & Screen) | ({ type: "modal" } & Modal) | ({ type: "sheet" } & Modal) | ({ type: "section" } & Section) | ({ type: "list" } & List) | ({ type: "row" } & Row) | ({ type: "card" } & Card) | ({ type: "choice" } & Choice) | ({ type: "form" } & Form) | ({ type: "config" } & Form) | ({ type: "secret" } & Secret) | ({ type: "run" } & Run) | ({ type: "button" } & Button) | ({ type: "chips" } & Choice) | ({ type: "stat" } & Stat) | ({ type: "text" } & Text) | ({ type: "images" } & Images) | ({ type: "web" } & Web) | ({ type: "diff" } & Diff) | ({ type: "editor" } & Editor) | ({ type: "scene" } & Scene) | ({ type: "diagram" } & Diagram) | ({ type: "composer" } & Composer) | ({ type: "lines" } & Lines) | ({ type: "prose" } & Text) | ({ type: "hero" } & Hero) | ({ type: "media" } & Media) | ({ type: "nav" } & Nav) | ({ type: "sidebar" } & Nav) | ({ type: "island" } & Island) | ({ type: "table" } & Table) | ({ type: "steps" } & Steps) | ({ type: "chart" } & Chart) | ({ type: "toast" } & Toast) | ({ type: "pages" } & Pages) | ({ type: "timeline" } & Timeline) | ({ type: "import" } & Import) | ({ type: "message" } & Message) | ({ type: "tool" } & Tool) | ({ type: "boxplot" } & Boxplot) | ({ type: "heat" } & Heat) | ({ type: "plot" } & Plot) | ({ type: "glance" } & Glance) | ({ type: "gauge" } & Gauge) | ({ type: "terminal" } & Terminal) | ({ type: "face" } & Face) | ({ type: "keyrow" } & Keyrow) | ({ type: "tokens" } & Tokens) | (AppBlock & { [key: string]: unknown });
+export type Block = ({ type: "screen" } & Screen) | ({ type: "modal" } & Modal) | ({ type: "sheet" } & Modal) | ({ type: "section" } & Section) | ({ type: "list" } & List) | ({ type: "row" } & Row) | ({ type: "card" } & Card) | ({ type: "choice" } & Choice) | ({ type: "form" } & Form) | ({ type: "config" } & Form) | ({ type: "secret" } & Secret) | ({ type: "run" } & Run) | ({ type: "button" } & Button) | ({ type: "chips" } & Choice) | ({ type: "stat" } & Stat) | ({ type: "text" } & Text) | ({ type: "images" } & Images) | ({ type: "web" } & Web) | ({ type: "diff" } & Diff) | ({ type: "editor" } & Editor) | ({ type: "scene" } & Scene) | ({ type: "diagram" } & Diagram) | ({ type: "composer" } & Composer) | ({ type: "lines" } & Lines) | ({ type: "prose" } & Text) | ({ type: "hero" } & Hero) | ({ type: "media" } & Media) | ({ type: "nav" } & Nav) | ({ type: "sidebar" } & Nav) | ({ type: "island" } & Island) | ({ type: "table" } & Table) | ({ type: "steps" } & Steps) | ({ type: "chart" } & Chart) | ({ type: "toast" } & Toast) | ({ type: "pages" } & Pages) | ({ type: "timeline" } & Timeline) | ({ type: "import" } & Import) | ({ type: "message" } & Message) | ({ type: "tool" } & Tool) | ({ type: "boxplot" } & Boxplot) | ({ type: "heat" } & Heat) | ({ type: "plot" } & Plot) | ({ type: "glance" } & Glance) | ({ type: "gauge" } & Gauge) | ({ type: "terminal" } & Terminal) | ({ type: "face" } & Face) | ({ type: "keyrow" } & Keyrow) | ({ type: "tokens" } & Tokens) | ({ type: "alert" } & Alert) | ({ type: "skeleton" } & Skeleton) | (AppBlock & { [key: string]: unknown });
 
 export type Bound = { get: string };
 
@@ -490,6 +496,14 @@ export type Shown = string | number | Bound | Time;
 
 export type SignatureField = { badge?: Label | null; changed?: boolean | null; checks?: Check[] | null; default?: FieldDefault | null; divider?: boolean | null; doc?: string | null; enabled?: Expr | null; error?: string | null; file?: FileRef | null; label?: string | null; name: string; open?: boolean | null; show?: Expr | null; typed?: boolean | null; was?: string | null };
 
+export type Skeleton = { columns?: number | null; height?: SkeletonHeight | null; id?: string | null; label?: string | null; lines?: number | null; rows?: number | null; show?: Expr | null; variant?: SkeletonVariant | null; width?: SkeletonWidth | null };
+
+export type SkeletonHeight = "xs" | "sm" | "md" | "lg" | "xl";
+
+export type SkeletonVariant = "line" | "text" | "rect" | "circle" | "card" | "list" | "table";
+
+export type SkeletonWidth = "xs" | "sm" | "md" | "lg" | "full";
+
 export type Sky = "clear" | "windy" | "fog" | "storm";
 
 export type SliderField = { badge?: Label | null; changed?: boolean | null; checks?: Check[] | null; default?: FieldDefault | null; divider?: boolean | null; doc?: string | null; enabled?: Expr | null; error?: string | null; label?: string | null; max: number; min: number; name: string; open?: boolean | null; show?: Expr | null; step?: number | null; unit?: string | null; value?: number | null; was?: string | null };
@@ -636,4 +650,4 @@ export type Why = "evicted" | "unpaired" | "handover";
 
 export type Working = { since: string };
 
-export type Kind = "screen" | "modal" | "sheet" | "section" | "list" | "row" | "card" | "choice" | "form" | "config" | "secret" | "run" | "button" | "chips" | "stat" | "text" | "images" | "web" | "diff" | "editor" | "scene" | "diagram" | "composer" | "lines" | "prose" | "hero" | "media" | "nav" | "sidebar" | "island" | "table" | "steps" | "chart" | "toast" | "pages" | "timeline" | "import" | "message" | "tool" | "boxplot" | "heat" | "plot" | "glance" | "gauge" | "terminal" | "face" | "keyrow" | "tokens";
+export type Kind = "screen" | "modal" | "sheet" | "section" | "list" | "row" | "card" | "choice" | "form" | "config" | "secret" | "run" | "button" | "chips" | "stat" | "text" | "images" | "web" | "diff" | "editor" | "scene" | "diagram" | "composer" | "lines" | "prose" | "hero" | "media" | "nav" | "sidebar" | "island" | "table" | "steps" | "chart" | "toast" | "pages" | "timeline" | "import" | "message" | "tool" | "boxplot" | "heat" | "plot" | "glance" | "gauge" | "terminal" | "face" | "keyrow" | "tokens" | "alert" | "skeleton";

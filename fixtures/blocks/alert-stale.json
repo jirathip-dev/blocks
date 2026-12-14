@@ -1,0 +1,13 @@
+{
+  "type": "alert",
+  "id": "stale",
+  "tone": "warn",
+  "title": "Runner mini-2 offline · showing a snapshot from 3m ago",
+  "dismiss": "hide-stale",
+  "actions": [
+    {
+      "label": "Reconnect",
+      "action": "reconnect"
+    }
+  ]
+}

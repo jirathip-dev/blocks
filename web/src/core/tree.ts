@@ -1,4 +1,5 @@
 import { hooks, names, roles } from "../gen/hooks.ts";
+import { LOADING } from "./kind/skeleton.ts";
 import type { Block, Lit, Screen, TreeDrawn, TreeNode } from "../gen/types.ts";
 import { evaluate, openParentId, type State } from "./eval.ts";
 
@@ -6,7 +7,7 @@ export type Blk = { [k: string]: unknown };
 export const isBlk = (v: unknown): v is Blk => typeof v === "object" && v !== null;
 export const blks = (v: unknown): Blk[] => (Array.isArray(v) ? v.filter(isBlk) : []);
 /// The accessible name of block `b` of kind `t`: its first set name field, else its id, else its kind.
-export const named = (b: Blk, t: string) => String(names.map((k) => b[k]).find((v) => typeof v === "string" && v) ?? (typeof b["id"] === "string" && b["id"] ? b["id"] : t));
+export const named = (b: Blk, t: string) => String(names.map((k) => b[k]).find((v) => typeof v === "string" && v) ?? (t === "skeleton" ? LOADING : typeof b["id"] === "string" && b["id"] ? b["id"] : t));
 
 const isLit = (v: unknown): v is Lit => v === null || ["boolean", "number", "string"].includes(typeof v);
 const isExpr = (v: unknown) => v !== undefined && !Array.isArray(v);
@@ -91,6 +92,7 @@ export function role(b: Blk, kind: string): string {
   if (kind === "row" && tap && !wrapped) return tap["url"] != null ? "link" : "button";
   if (kind === "editor") return "button";
   if ((kind === "modal" || kind === "sheet") && b["variant"] === "alert") return "alertdialog";
+  if (kind === "alert" && b["tone"] === "bad") return "alert";
   return roles[kind] ?? "group";
 }
 

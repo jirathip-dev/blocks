@@ -1,0 +1,12 @@
+{
+  "type": "alert",
+  "id": "failed",
+  "tone": "bad",
+  "title": "השליחה נכשלה",
+  "body": "הרץ **mini-2** הפסיק לענות ב־`14:32`. העבודות בתור בטוחות.",
+  "dismiss": "hide-failed",
+  "actions": [
+    { "label": "נסה שוב", "action": "retry" },
+    { "label": "יומני הדמון", "action": "logs" }
+  ]
+}

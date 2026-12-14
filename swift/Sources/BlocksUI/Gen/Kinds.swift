@@ -86,11 +86,13 @@ extension Block {
         case .terminal(let b): [b.title]
         case .face(let b): [b.name]
         case .tokens(let b): [b.label, b.placeholder]
+        case .alert(let b): [b.title]
+        case .skeleton(let b): [b.label]
         default: []
         }
     }
 
-    internal static let roles = ["modal": "dialog", "sheet": "dialog", "section": "region", "form": "form", "config": "form", "nav": "navigation", "chart": "figure", "plot": "figure", "toast": "status", "message": "article", "sidebar": "navigation", "heat": "figure", "boxplot": "figure", "glance": "status", "terminal": "log", "face": "img", "keyrow": "toolbar"]
+    internal static let roles = ["modal": "dialog", "sheet": "dialog", "section": "region", "form": "form", "config": "form", "nav": "navigation", "chart": "figure", "plot": "figure", "toast": "status", "message": "article", "sidebar": "navigation", "heat": "figure", "boxplot": "figure", "glance": "status", "terminal": "log", "face": "img", "keyrow": "toolbar", "alert": "status", "skeleton": "status"]
     internal static let names = ["label", "title", "header", "question", "alt", "file", "command", "placeholder", "name"]
 }
 
@@ -99,6 +101,7 @@ internal struct KindView: View {
 
     internal var body: some View {
         switch block {
+        case .alert(let block): AlertBlock(block: block)
         case .boxplot(let block): BoxplotBlock(block: block)
         case .button(let block): ButtonBlock(block: block)
         case .card(let block): CardBlock(block: block)
@@ -134,6 +137,7 @@ internal struct KindView: View {
         case .section(let block): SectionBlock(block: block)
         case .sheet(let block): SheetBlock(block: block)
         case .sidebar(let block): SidebarBlock(block: block)
+        case .skeleton(let block): SkeletonBlock(block: block)
         case .stat(let block): StatBlock(block: block)
         case .steps(let block): StepsBlock(block: block)
         case .table(let block): TableBlock(block: block)

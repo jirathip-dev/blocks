@@ -1,0 +1,7 @@
+{
+  "type": "skeleton",
+  "id": "lanes",
+  "variant": "list",
+  "rows": 3,
+  "label": "Loading lanes"
+}

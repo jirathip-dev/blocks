@@ -1,0 +1,8 @@
+{
+  "actions": [],
+  "dismiss": "hide-stale",
+  "id": "stale",
+  "title": "Runner mini-2 offline · showing a snapshot from 3m ago",
+  "tone": "warn",
+  "type": "alert"
+}

@@ -15,6 +15,8 @@ export { emojiFound, emojiGroups, emojiName, quickEmoji } from "./kind/emoji.ts"
 export { type TokenKey, tokenKey, tokenListId, tokenMatch, tokenRows, tokenShortcut } from "./kind/tokens.ts";
 export { faceFrames, faceName, faceState, faceStates, type FaceState } from "./kind/face.ts";
 export { keyrowKeys } from "./kind/keyrow.ts";
+export { alertDismiss, alertDismissible, alertMark } from "./kind/alert.ts";
+export { type Bone, skeletonBones, skeletonClass, skeletonColumns, skeletonName } from "./kind/skeleton.ts";
 export { buttonGroup } from "./kind/button.ts";
 export { formColumns, formFields, groupCheck, groupKey, groupPatch, type GroupState } from "./kind/form.ts";
 export { type IconPart, lineIcon } from "./icon.ts";

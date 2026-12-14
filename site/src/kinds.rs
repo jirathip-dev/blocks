@@ -16,7 +16,7 @@ use crate::ui::{
     b, bold, brand, heading, link_bar, link_row, listing, marked, open, page, para, row, section, span, text, Page,
 };
 
-const GROUPS: [(&str, &[&str]); 4] = [
+const GROUPS: [(&str, &[&str]); 5] = [
     ("Layout", &["screen", "section", "modal", "sheet", "card"]),
     (
         "Words and pictures",
@@ -37,6 +37,7 @@ const GROUPS: [(&str, &[&str]); 4] = [
             "button", "choice", "form", "lines", "composer", "tokens", "keyrow", "run", "toast", "import",
         ],
     ),
+    ("States", &["alert", "skeleton"]),
 ];
 
 fn faces() -> Vec<Block> {
@@ -136,6 +137,8 @@ pub fn about(kind: &str) -> &'static str {
         "terminal" => "A live terminal: rows of coloured text and a cursor in, keys, text and resizes out.",
         "table" => "Typed columns: sort, filter, totals, row select and export; rows on a phone.",
         "toast" => "A short line after an action, in a tone, with an optional undo.",
+        "alert" => "A persistent inline banner in a tone, with a title, a markdown body, a dismiss and up to three actions: stale data, a degraded service, a load error with Retry.",
+        "skeleton" => "A loading placeholder shaped like what is coming: a line, text, a rect, a circle, a card, a list or a table, its shimmer still under Reduce Motion.",
         "timeline" => "Rows of bars on a day axis: move a bar or pull an edge, by pointer, keys or VoiceOver.",
         "import" => {
             "A spreadsheet import the app's server reads: upload, the column match and row errors, then one confirm."
@@ -632,6 +635,8 @@ pub fn samples() -> Vec<(String, Vec<Block>)> {
         picked("terminal"),
         faces(),
         picked("keyrow"),
+        picked("alert"),
+        picked("skeleton"),
         vec![paperwork()],
     ]
     .concat();

@@ -69,7 +69,7 @@ const stripTracks = (xs: unknown[]): unknown[] =>
 
 function shallow(o: Obj): Obj {
   const top: Obj = { ...o };
-  for (const k of LISTS) if (k in top && !(k === "buttons" && top["type"] === "row")) top[k] = [];
+  for (const k of LISTS) if (k in top && !(k === "buttons" && top["type"] === "row") && !(k === "rows" && top["type"] === "skeleton")) top[k] = [];
   if (Array.isArray(top["rounds"])) top["rounds"] = top["rounds"].map((r) => (isObj(r) && "blocks" in r ? { ...r, blocks: [] } : r));
   if (Array.isArray(top["tracks"])) top["tracks"] = stripTracks(top["tracks"]);
   return top;

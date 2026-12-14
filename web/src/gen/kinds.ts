@@ -1,6 +1,7 @@
 import type { Block, Kind } from "./types.ts";
 import { fallback } from "../render/block.ts";
 import type { Ctx } from "../render/ctx.ts";
+import { alert } from "../render/kind/alert.ts";
 import { boxplot } from "../render/kind/boxplot.ts";
 import { button } from "../render/kind/button.ts";
 import { card } from "../render/kind/card.ts";
@@ -38,6 +39,7 @@ import { secret } from "../render/kind/secret.ts";
 import { section } from "../render/kind/section.ts";
 import { sheet } from "../render/kind/sheet.ts";
 import { sidebar } from "../render/kind/sidebar.ts";
+import { skeleton } from "../render/kind/skeleton.ts";
 import { stat } from "../render/kind/stat.ts";
 import { steps } from "../render/kind/steps.ts";
 import { table } from "../render/kind/table.ts";
@@ -100,6 +102,8 @@ export const R: { [K in Kind]: (b: Of<K>, c: Ctx) => HTMLElement | null } = {
   face,
   keyrow,
   tokens,
+  alert,
+  skeleton,
 };
 
-export const native: readonly Kind[] = ["screen", "modal", "sheet", "section", "list", "row", "card", "choice", "form", "config", "secret", "run", "button", "chips", "stat", "text", "images", "web", "diff", "editor", "scene", "diagram", "composer", "lines", "prose", "hero", "media", "nav", "sidebar", "table", "steps", "chart", "toast", "pages", "timeline", "import", "message", "tool", "boxplot", "heat", "plot", "gauge", "terminal", "face", "keyrow", "tokens"];
+export const native: readonly Kind[] = ["screen", "modal", "sheet", "section", "list", "row", "card", "choice", "form", "config", "secret", "run", "button", "chips", "stat", "text", "images", "web", "diff", "editor", "scene", "diagram", "composer", "lines", "prose", "hero", "media", "nav", "sidebar", "table", "steps", "chart", "toast", "pages", "timeline", "import", "message", "tool", "boxplot", "heat", "plot", "gauge", "terminal", "face", "keyrow", "tokens", "alert", "skeleton"];

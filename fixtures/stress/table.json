@@ -1,4 +1,5 @@
 {
+  "alert": { "long": ["title", "body", "label"], "empty": "actions", "why": "at most 3 actions, so no many-row: the cap is Alert::unfit's, tested in the crate" },
   "boxplot": { "long": ["title", "axis"], "empty": "boxes", "many": "boxes" },
   "button": { "long": ["label"], "why": "one control: no content to empty or repeat" },
   "card": { "long": ["title", "subtitle"], "why": "a title and a subtitle: no list to empty or repeat" },
@@ -60,6 +61,8 @@
   "sheet": { "long": ["title", "markdown"], "empty": "blocks", "many": "blocks" },
   "sidebar": { "long": ["label", "title"], "empty": "groups", "many": "groups" },
   "steps": { "long": ["title", "label", "sub"], "empty": "steps", "many": "steps" },
+  "skeleton": { "why": "a placeholder writes no text of its own, and its lines, rows and columns are capped counts (Skeleton::unfit), not a list to empty or repeat" },
+  "skeleton-lanes": { "long": ["label"], "why": "its rows are a capped count (Skeleton::unfit), not a list to empty or repeat" },
   "stat": { "long": ["label"], "why": "one number and its label: nothing to empty or repeat" },
   "table": { "long": ["title", "label", "client"], "empty": "rows", "many": "rows" },
   "terminal": { "long": ["title"], "empty": "history", "many": "history" },

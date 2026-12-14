@@ -1,0 +1,9 @@
+{
+  "kind": "skeleton",
+  "id": "card",
+  "variant": null,
+  "drawn": "native",
+  "role": "status",
+  "name": "Loading the build",
+  "children": []
+}

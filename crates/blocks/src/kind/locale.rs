@@ -35,6 +35,7 @@ pub(crate) const KIND_WORDS: &[super::Word] = &[
     ("exportAll", "{n} rows, as sorted and shown", "{n} แถว ตามที่เรียงและแสดง"),
     ("filter", "filter", "กรอง"),
     ("total", "Total", "รวม"),
+    ("dismissNamed", "Dismiss {title}", "ปิด {title}"),
 ];
 
 impl Locale {

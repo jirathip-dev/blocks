@@ -1555,6 +1555,47 @@
   {
     "app": [],
     "faults": [],
+    "name": "fixtures/blocks/alert-stale.json",
+    "screen": {
+      "actions": [
+        {
+          "action": "reconnect",
+          "label": "Reconnect"
+        }
+      ],
+      "dismiss": "hide-stale",
+      "id": "stale",
+      "title": "Runner mini-2 offline · showing a snapshot from 3m ago",
+      "tone": "warn",
+      "type": "alert"
+    }
+  },
+  {
+    "app": [],
+    "faults": [],
+    "name": "fixtures/blocks/alert.json",
+    "screen": {
+      "actions": [
+        {
+          "action": "retry",
+          "label": "Retry dispatch"
+        },
+        {
+          "action": "logs",
+          "label": "Daemon logs"
+        }
+      ],
+      "body": "Runner **mini-2** stopped answering at `14:32`. The queued jobs are safe.",
+      "dismiss": true,
+      "id": "failed",
+      "title": "Dispatch failed",
+      "tone": "bad",
+      "type": "alert"
+    }
+  },
+  {
+    "app": [],
+    "faults": [],
     "name": "fixtures/blocks/boxplot-fingers.json",
     "screen": {
       "axis": "Share of force",
@@ -11043,6 +11084,51 @@
   {
     "app": [],
     "faults": [],
+    "name": "fixtures/blocks/skeleton-card.json",
+    "screen": {
+      "id": "card",
+      "label": "Loading the build",
+      "type": "skeleton",
+      "variant": "card"
+    }
+  },
+  {
+    "app": [],
+    "faults": [],
+    "name": "fixtures/blocks/skeleton-lanes.json",
+    "screen": {
+      "id": "lanes",
+      "label": "Loading lanes",
+      "rows": 3,
+      "type": "skeleton",
+      "variant": "list"
+    }
+  },
+  {
+    "app": [],
+    "faults": [],
+    "name": "fixtures/blocks/skeleton-runs.json",
+    "screen": {
+      "columns": 4,
+      "id": "runs",
+      "rows": 3,
+      "type": "skeleton",
+      "variant": "table"
+    }
+  },
+  {
+    "app": [],
+    "faults": [],
+    "name": "fixtures/blocks/skeleton.json",
+    "screen": {
+      "id": "summary",
+      "type": "skeleton",
+      "variant": "text"
+    }
+  },
+  {
+    "app": [],
+    "faults": [],
     "name": "fixtures/blocks/stat-pick-on.json",
     "screen": {
       "id": "pick-on",
@@ -15018,6 +15104,22 @@
         ],
         "fault": "twice",
         "id": "bare"
+      },
+      {
+        "at": [
+          "/blocks/55",
+          "/blocks/181"
+        ],
+        "fault": "twice",
+        "id": "card"
+      },
+      {
+        "at": [
+          "/blocks/9/blocks/0",
+          "/blocks/183"
+        ],
+        "fault": "twice",
+        "id": "runs"
       },
       {
         "fault": "state",
@@ -28299,6 +28401,81 @@
             }
           ],
           "type": "tokens"
+        },
+        {
+          "actions": [
+            {
+              "action": "retry",
+              "label": "Retry dispatch"
+            },
+            {
+              "action": "logs",
+              "label": "Daemon logs"
+            }
+          ],
+          "body": "Runner **mini-2** stopped answering at `14:32`. The queued jobs are safe.",
+          "dismiss": true,
+          "fallback": {
+            "subtitle": "Runner **mini-2** stopped answering at `14:32`. The queued jobs are safe.",
+            "title": "Dispatch failed"
+          },
+          "id": "failed",
+          "title": "Dispatch failed",
+          "tone": "bad",
+          "type": "alert"
+        },
+        {
+          "actions": [
+            {
+              "action": "reconnect",
+              "label": "Reconnect"
+            }
+          ],
+          "dismiss": "hide-stale",
+          "fallback": {
+            "title": "Runner mini-2 offline · showing a snapshot from 3m ago"
+          },
+          "id": "stale",
+          "title": "Runner mini-2 offline · showing a snapshot from 3m ago",
+          "tone": "warn",
+          "type": "alert"
+        },
+        {
+          "fallback": {
+            "title": "Loading…"
+          },
+          "id": "summary",
+          "type": "skeleton",
+          "variant": "text"
+        },
+        {
+          "fallback": {
+            "title": "Loading the build"
+          },
+          "id": "card",
+          "label": "Loading the build",
+          "type": "skeleton",
+          "variant": "card"
+        },
+        {
+          "fallback": {
+            "title": "Loading lanes"
+          },
+          "id": "lanes",
+          "label": "Loading lanes",
+          "rows": 3,
+          "type": "skeleton",
+          "variant": "list"
+        },
+        {
+          "columns": 4,
+          "fallback": {
+            "title": "Loading…"
+          },
+          "id": "runs",
+          "rows": 3,
+          "type": "skeleton",
+          "variant": "table"
         }
       ],
       "fallback": {

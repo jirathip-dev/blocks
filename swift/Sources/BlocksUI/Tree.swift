@@ -100,11 +100,13 @@ extension Block {
                 b.tap?.url == nil ? "button" : "link"
             case .editor: "button"
             case .modal(let b) where b.variant == .alert, .sheet(let b) where b.variant == .alert: "alertdialog"
+            case .alert(let b) where b.tone == .bad: "alert"
             default: Self.roles[head.type] ?? "group"
             }
         let id = head.id.flatMap { $0.isEmpty ? nil : $0 }
         let labels = if case .appBlock(let b) = self { Self.names.map { b.string($0) } } else { named }
-        return (role, labels.compactMap { $0 }.first { !$0.isEmpty } ?? id ?? head.type)
+        let loading: String? = if case .skeleton = self { SkeletonBlock.loading } else { nil }
+        return (role, labels.compactMap { $0 }.first { !$0.isEmpty } ?? loading ?? id ?? head.type)
     }
 
     fileprivate var submit: String? {

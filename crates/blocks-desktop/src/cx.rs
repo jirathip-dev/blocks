@@ -189,6 +189,8 @@ fn role(r: &str) -> Role {
         "navigation" => Role::Navigation,
         "link" => Role::Link,
         "button" => Role::Button,
+        "status" => Role::Status,
+        "alert" => Role::Alert,
         _ => Role::Group,
     }
 }

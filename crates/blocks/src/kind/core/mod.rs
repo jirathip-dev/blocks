@@ -48,6 +48,8 @@ kinds! {
     face { Face(Face) = "face" }
     keyrow { Keyrow(Keyrow) = "keyrow" }
     tokens { Tokens(Tokens) = "tokens" }
+    alert { Alert(Alert) = "alert" }
+    skeleton { Skeleton(Skeleton) = "skeleton" }
 }
 
 olds! {

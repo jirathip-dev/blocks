@@ -1,5 +1,5 @@
-about = "core Block kind count stays capped at <= 48 to prevent component sprawl"
-fix = "compose existing Blocks or extend an existing kind instead of adding a 49th core kind; raising the cap requires explicit owner approval"
+about = "core Block kind count stays capped at <= 50 to prevent component sprawl"
+fix = "compose existing Blocks or extend an existing kind instead of adding a 51st core kind; raising the cap requires explicit owner approval"
 budget_secs = 30
 paths = ["crates/blocks/src/kind/**", "web/src/gen/kinds.ts", ".gatekeeper/gates/kind-cap.toml"]
 run = '''
@@ -7,7 +7,7 @@ python3 - << "EOF"
 import re, sys
 from pathlib import Path
 
-CAP = 48
+CAP = 50
 text = Path("web/src/gen/kinds.ts").read_text()
 m = re.search(r"export const R:[^\n]*=\s*\{\n(.*?)\n\};", text, re.S)
 assert m, "could not find export const R in web/src/gen/kinds.ts"

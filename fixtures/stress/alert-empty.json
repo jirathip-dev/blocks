@@ -1,0 +1,9 @@
+{
+  "actions": [],
+  "body": "Runner **mini-2** stopped answering at `14:32`. The queued jobs are safe.",
+  "dismiss": true,
+  "id": "failed",
+  "title": "Dispatch failed",
+  "tone": "bad",
+  "type": "alert"
+}

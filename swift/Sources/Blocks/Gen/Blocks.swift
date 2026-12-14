@@ -121,6 +121,54 @@ public struct AffixPart: Codable, Equatable, Sendable {
     }
 }
 
+public struct Alert: Codable, Equatable, Sendable {
+    public var actions: [Act]?
+    public var body: String?
+    public var dismiss: AlertDismiss?
+    public var icon: String?
+    public var id: String?
+    public var show: Expr?
+    public var title: String
+    public var tone: AlertTone?
+
+    public init(actions: [Act]? = nil, body: String? = nil, dismiss: AlertDismiss? = nil, icon: String? = nil, id: String? = nil, show: Expr? = nil, title: String, tone: AlertTone? = nil) {
+        self.actions = actions
+        self.body = body
+        self.dismiss = dismiss
+        self.icon = icon
+        self.id = id
+        self.show = show
+        self.title = title
+        self.tone = tone
+    }
+}
+
+public enum AlertDismiss: Codable, Equatable, Sendable {
+    case bool(Bool)
+    case string(String)
+
+    public init(from decoder: any Decoder) throws {
+        if let v = try? Bool(from: decoder) { self = .bool(v) } else if let v = try? String(from: decoder) { self = .string(v) } else { throw DecodingError.dataCorrupted(.init(codingPath: decoder.codingPath, debugDescription: "no AlertDismiss")) }
+    }
+
+    public func encode(to encoder: any Encoder) throws {
+        switch self {
+        case .bool(let v): try v.encode(to: encoder)
+        case .string(let v): try v.encode(to: encoder)
+        }
+    }
+}
+
+public struct AlertTone: RawRepresentable, Hashable, Codable, Equatable, Sendable {
+    public let rawValue: String
+    public init(rawValue: String) { self.rawValue = rawValue }
+    public static let info = Self(rawValue: "info")
+    public static let ok = Self(rawValue: "ok")
+    public static let warn = Self(rawValue: "warn")
+    public static let bad = Self(rawValue: "bad")
+    public static let all: [Self] = [.info, .ok, .warn, .bad]
+}
+
 public struct Align: RawRepresentable, Hashable, Codable, Equatable, Sendable {
     public let rawValue: String
     public init(rawValue: String) { self.rawValue = rawValue }
@@ -308,9 +356,11 @@ public enum Block: Codable, Equatable, Sendable {
     case face(Face)
     case keyrow(Keyrow)
     case tokens(Tokens)
+    case alert(Alert)
+    case skeleton(Skeleton)
     case appBlock(JSONValue)
 
-    public static let tags: Set<String> = ["screen", "modal", "sheet", "section", "list", "row", "card", "choice", "form", "config", "secret", "run", "button", "chips", "stat", "text", "images", "web", "diff", "editor", "scene", "diagram", "composer", "lines", "prose", "hero", "media", "nav", "sidebar", "island", "table", "steps", "chart", "toast", "pages", "timeline", "import", "message", "tool", "boxplot", "heat", "plot", "glance", "gauge", "terminal", "face", "keyrow", "tokens"]
+    public static let tags: Set<String> = ["screen", "modal", "sheet", "section", "list", "row", "card", "choice", "form", "config", "secret", "run", "button", "chips", "stat", "text", "images", "web", "diff", "editor", "scene", "diagram", "composer", "lines", "prose", "hero", "media", "nav", "sidebar", "island", "table", "steps", "chart", "toast", "pages", "timeline", "import", "message", "tool", "boxplot", "heat", "plot", "glance", "gauge", "terminal", "face", "keyrow", "tokens", "alert", "skeleton"]
 
     private enum Tag: String, CodingKey { case tag = "type" }
 
@@ -364,6 +414,8 @@ public enum Block: Codable, Equatable, Sendable {
         case "face": self = try (try? Face(from: decoder)).map(Self.face) ?? .appBlock(JSONValue(from: decoder))
         case "keyrow": self = try (try? Keyrow(from: decoder)).map(Self.keyrow) ?? .appBlock(JSONValue(from: decoder))
         case "tokens": self = try (try? Tokens(from: decoder)).map(Self.tokens) ?? .appBlock(JSONValue(from: decoder))
+        case "alert": self = try (try? Alert(from: decoder)).map(Self.alert) ?? .appBlock(JSONValue(from: decoder))
+        case "skeleton": self = try (try? Skeleton(from: decoder)).map(Self.skeleton) ?? .appBlock(JSONValue(from: decoder))
         default: self = .appBlock(try JSONValue(from: decoder))
         }
     }
@@ -418,6 +470,8 @@ public enum Block: Codable, Equatable, Sendable {
         case .face(let v): try v.encode(to: encoder); var c = encoder.container(keyedBy: Tag.self); try c.encode("face", forKey: .tag)
         case .keyrow(let v): try v.encode(to: encoder); var c = encoder.container(keyedBy: Tag.self); try c.encode("keyrow", forKey: .tag)
         case .tokens(let v): try v.encode(to: encoder); var c = encoder.container(keyedBy: Tag.self); try c.encode("tokens", forKey: .tag)
+        case .alert(let v): try v.encode(to: encoder); var c = encoder.container(keyedBy: Tag.self); try c.encode("alert", forKey: .tag)
+        case .skeleton(let v): try v.encode(to: encoder); var c = encoder.container(keyedBy: Tag.self); try c.encode("skeleton", forKey: .tag)
         case .appBlock(let v): try v.encode(to: encoder)
         }
     }
@@ -4563,6 +4617,65 @@ public struct SignatureField: Codable, Equatable, Sendable {
         self.typed = typed
         self.was = was
     }
+}
+
+public struct Skeleton: Codable, Equatable, Sendable {
+    public var columns: UInt8?
+    public var height: SkeletonHeight?
+    public var id: String?
+    public var label: String?
+    public var lines: UInt8?
+    public var rows: UInt8?
+    public var show: Expr?
+    public var variant: SkeletonVariant?
+    public var width: SkeletonWidth?
+
+    public init(columns: UInt8? = nil, height: SkeletonHeight? = nil, id: String? = nil, label: String? = nil, lines: UInt8? = nil, rows: UInt8? = nil, show: Expr? = nil, variant: SkeletonVariant? = nil, width: SkeletonWidth? = nil) {
+        self.columns = columns
+        self.height = height
+        self.id = id
+        self.label = label
+        self.lines = lines
+        self.rows = rows
+        self.show = show
+        self.variant = variant
+        self.width = width
+    }
+}
+
+public struct SkeletonHeight: RawRepresentable, Hashable, Codable, Equatable, Sendable {
+    public let rawValue: String
+    public init(rawValue: String) { self.rawValue = rawValue }
+    public static let xs = Self(rawValue: "xs")
+    public static let sm = Self(rawValue: "sm")
+    public static let md = Self(rawValue: "md")
+    public static let lg = Self(rawValue: "lg")
+    public static let xl = Self(rawValue: "xl")
+    public static let all: [Self] = [.xs, .sm, .md, .lg, .xl]
+}
+
+public struct SkeletonVariant: RawRepresentable, Hashable, Codable, Equatable, Sendable {
+    public let rawValue: String
+    public init(rawValue: String) { self.rawValue = rawValue }
+    public static let line = Self(rawValue: "line")
+    public static let text = Self(rawValue: "text")
+    public static let rect = Self(rawValue: "rect")
+    public static let circle = Self(rawValue: "circle")
+    public static let card = Self(rawValue: "card")
+    public static let list = Self(rawValue: "list")
+    public static let table = Self(rawValue: "table")
+    public static let all: [Self] = [.line, .text, .rect, .circle, .card, .list, .table]
+}
+
+public struct SkeletonWidth: RawRepresentable, Hashable, Codable, Equatable, Sendable {
+    public let rawValue: String
+    public init(rawValue: String) { self.rawValue = rawValue }
+    public static let xs = Self(rawValue: "xs")
+    public static let sm = Self(rawValue: "sm")
+    public static let md = Self(rawValue: "md")
+    public static let lg = Self(rawValue: "lg")
+    public static let full = Self(rawValue: "full")
+    public static let all: [Self] = [.xs, .sm, .md, .lg, .full]
 }
 
 public struct Sky: RawRepresentable, Hashable, Codable, Equatable, Sendable {

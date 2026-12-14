@@ -23,7 +23,7 @@ pub(crate) const VARIANTS: [(&str, &str); 10] = [
 
 const WORDS_DRAWN_AS: [(&str, &str); 3] = [("plot", "plot"), ("box", "boxplot"), ("heat", "heat")];
 
-pub(crate) const ROLES: [(&str, &str); 17] = [
+pub(crate) const ROLES: [(&str, &str); 19] = [
     ("modal", "dialog"),
     ("sheet", "dialog"),
     ("section", "region"),
@@ -41,6 +41,8 @@ pub(crate) const ROLES: [(&str, &str); 17] = [
     ("terminal", "log"),
     ("face", "img"),
     ("keyrow", "toolbar"),
+    ("alert", "status"),
+    ("skeleton", "status"),
 ];
 pub(crate) const NAMES: [&str; 9] = [
     "label",
@@ -75,11 +77,13 @@ pub fn a11y(v: &Value) -> (&str, &str) {
         "row" if tap.is_some() && !wrapped => "button",
         "button" | "editor" => "button",
         "modal" | "sheet" if text_of(v, "variant") == Some("alert") => "alertdialog",
+        "alert" if text_of(v, "tone") == Some("bad") => "alert",
         _ => ROLES.iter().find(|(k, _)| *k == kind).map_or("group", |(_, r)| r),
     };
     let name = NAMES
         .iter()
         .find_map(|k| text_of(v, k))
+        .or_else(|| (kind == "skeleton").then_some(crate::kind::LOADING))
         .or_else(|| text_of(v, "id"))
         .unwrap_or(kind);
     (role, name)
