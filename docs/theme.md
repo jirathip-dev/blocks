@@ -110,11 +110,12 @@ A theme repo is any git repo with a folder per brand: `themes/<brand>/theme.json
 - `fonts`: `type` is style.json's (`default`, `mono` or `serif`); `text` and `code` are optional family names set
   first in the label and code stacks. Fonts go by name only: each app ships its own font files.
 - `radius` and `space`: style.json's scales, 0 to 4; radius 1 is 12px.
-- `style` (optional): style.json's `buttons`, `page`, `figures`, `surface`, `fills`, `marks` and `sections` axes and
-  its `labels`, each with style.json's values, plus `accent`: `brand` (the default) or `neutral`, which sets `--l` and
-  `--fk-l` to each mode's `--fg` for a monochrome accent. `fills: solid` holds the theme to the solid gate.
+- `style` (optional): style.json's `motion`, `easing`, `buttons`, `page`, `current`, `frames`, `corners`, `sizes`,
+  `figures`, `surface`, `fills`, `marks` and `sections` axes and its `labels`, each with style.json's values, plus
+  `accent`: `brand` (the default) or `neutral`, which sets `--l` and `--fk-l` to each mode's `--fg` for a monochrome
+  accent. `fills: solid` holds the theme to the solid gate.
 
-A theme sets only these: a key outside them (a `shadow`, a `motion`, a top-level `fills`) is refused with an error
+A theme sets only these: a key outside them (a `shadow`, a top-level `motion` or `fills`) is refused with an error
 naming it.
 Every other style value is the default look's. `blocks theme gate [<dir>]`, run in a theme repo's CI, holds every
 brand and variant to the format and the contrast gate in both modes and prints each one's checksum; it exits 0 when
@@ -132,6 +133,15 @@ that folder's name; a variant of a variant, or one that sets nothing, is refused
 ```
 
 A brand or variant name is `[a-z0-9][a-z0-9-]{0,31}` and never `default`.
+
+### Blocks' own brands
+
+This repo is a theme repo too: its `themes/` holds `air`, `clean` (with the variants `neutral` and `neutral-pill`),
+`compact`, `editorial`, `slate` and `terminal`. All but `clean` are the site look of the same name:
+`crates/blocks/tests/craft.rs` fails when one's colours, labels or axes drift from `site/looks.json`. Terminal
+is mono type, square corners, `[ bracketed ]` lower-case buttons and `// ` section headers on a plain page. An app
+pins one with this repo as `repo`, a tagged commit as `commit` and its name as `brand`, e.g. `"brand": "terminal"`,
+then runs `blocks theme bump <commit>`.
 
 ### Pinning
 

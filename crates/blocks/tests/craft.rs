@@ -2,7 +2,7 @@ use std::path::Path;
 
 use blocks::guard::lint;
 use blocks::site::fragment;
-use blocks::theme::{css, gate, gate_series, resolve, Brand, Mode, Name, Scheme};
+use blocks::theme::{css, gate, gate_series, resolve, Brand, Mode, Name, Pinned, Scheme};
 use blocks::{Block, Built, EmptyState, FigureTile, SectionFrame, Tone};
 use serde_json::json;
 
@@ -175,16 +175,28 @@ fn curated_presets_pass_brand_and_contrast_gates() {
     let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
     let looks: serde_json::Value =
         serde_json::from_slice(&std::fs::read(root.join("site/looks.json")).unwrap()).unwrap();
-    for preset in ["slate", "editorial", "air", "compact"] {
+    for preset in ["slate", "editorial", "air", "compact", "terminal"] {
         let bytes = std::fs::read(root.join("themes").join(preset).join("theme.json")).unwrap();
         let brand = Brand::read(&bytes).unwrap_or_else(|e| panic!("{preset}: {e}"));
         let name = Name::try_from(preset.to_string()).unwrap();
+        let label = brand.label.clone();
         let pinned = resolve(brand, &name, None).unwrap_or_else(|e| panic!("{preset}: {e}"));
         let expected: blocks::theme::Style = serde_json::from_value(looks[preset]["style"].clone()).unwrap();
         assert_eq!(
             pinned.style(),
             &expected,
             "{preset} theme.json style matches looks.json"
+        );
+        let site = json!({
+            "format": 1,
+            "label": label,
+            "schemes": looks[preset]["schemes"],
+            "style": looks[preset]["style"],
+        });
+        assert_eq!(
+            Pinned::read(&site.to_string()).unwrap_or_else(|e| panic!("{preset}: {e}")),
+            pinned,
+            "{preset} theme.json is the site look"
         );
         let light_scheme = Scheme {
             label: format!("{preset} light"),

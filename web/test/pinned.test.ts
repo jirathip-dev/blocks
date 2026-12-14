@@ -6,6 +6,7 @@ import { join } from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 import { inflateSync } from "node:zlib";
+import { css as lookCss } from "../src/core/look.ts";
 import { defaultPair } from "../src/gen/schemes.ts";
 
 const at = (p) => fileURLToPath(new URL(p, import.meta.url));
@@ -52,4 +53,21 @@ test("blocks' own Clean neutral pill is worn at 390 and 1440 with the same tree 
     notStrictEqual(pill.png.equals(neutral.png), true, size);
     deepStrictEqual(pill.tree, neutral.tree);
   }
+});
+
+test("blocks' own Terminal theme writes a tokens.css that is the site's Terminal look: its tokens in each mode, its scales, its axis rules and no dot grid", () => {
+  const terminal = JSON.parse(readFileSync(at("../../site/looks.json"), "utf8")).terminal;
+  const pinned = readFileSync(at("../../fixtures/theme-repo/gen/terminal.css"), "utf8");
+  const site = lookCss(terminal.schemes, terminal.style);
+  const block = (sel) => Object.fromEntries([...pinned.split(`${sel} {\n`)[1].split("}")[0].matchAll(/(--[\w-]+): ([^;]+);/g)].map((m) => [m[1], m[2]]));
+  const decl = (k) => site.match(new RegExp(`${k}:([^;]+);`))[1];
+  const root = block(":root");
+  for (const [k, v] of Object.entries(terminal.schemes.light.tokens)) strictEqual(root[k], v, `light ${k}`);
+  deepStrictEqual(block(':root[data-mode="dark"]'), terminal.schemes.dark.tokens);
+  for (const k of ["--space", "--radius", "--motion", "--ease"]) strictEqual(root[k], decl(k), k);
+  strictEqual(root["--font"], "var(--font-code, ui-monospace, SFMono-Regular, Menlo, monospace)");
+  const rules = pinned.trimEnd().split("\n").at(-1);
+  strictEqual(site.includes(rules), true, rules);
+  for (const rule of ['.as-header-label::before{content:"// "}', '.as-button-label::before{content:"[ "}', '.as-button-label::after{content:" ]"}', ".as-button-label{text-transform:lowercase}"]) strictEqual(rules.includes(rule), true, rule);
+  strictEqual(pinned.includes("--dot:var(--edge)") || site.includes("--dot:var(--edge)"), false);
 });

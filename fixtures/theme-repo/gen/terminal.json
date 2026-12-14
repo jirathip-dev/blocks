@@ -1,0 +1,87 @@
+{
+  "format": 1,
+  "label": "Terminal",
+  "schemes": {
+    "dark": {
+      "label": "Terminal dark",
+      "color-scheme": "dark",
+      "tokens": {
+        "--bg": "#0d0d0c",
+        "--card": "#0d0d0c",
+        "--edge": "#5c594f",
+        "--line": "#2a2925",
+        "--scrim": "#000000b3",
+        "--fg": "#e9e5d6",
+        "--mute": "#a29d8d",
+        "--l": "#e9e5d6",
+        "--link": "#7cc4f0",
+        "--g": "#86c26f",
+        "--a": "#ffb000",
+        "--r": "#ff6a57",
+        "--p": "#c7a4ff",
+        "--c": "#5fd0c4",
+        "--fk-l": "#e9e5d6",
+        "--fk-p": "#c7a4ff",
+        "--fk-c": "#5fd0c4",
+        "--fk-g": "#86c26f",
+        "--fk-a": "#ffb000"
+      }
+    },
+    "light": {
+      "label": "Terminal light",
+      "color-scheme": "light",
+      "tokens": {
+        "--bg": "#fbfaf6",
+        "--card": "#fbfaf6",
+        "--edge": "#9a978c",
+        "--line": "#dcd9cf",
+        "--scrim": "#1111114d",
+        "--fg": "#111111",
+        "--mute": "#57544b",
+        "--l": "#111111",
+        "--link": "#1b5ea8",
+        "--g": "#2f7a34",
+        "--a": "#a35f00",
+        "--r": "#c4342c",
+        "--p": "#6e44a8",
+        "--c": "#146b6e",
+        "--fk-l": "#111111",
+        "--fk-p": "#6e44a8",
+        "--fk-c": "#146b6e",
+        "--fk-g": "#2a6c2f",
+        "--fk-a": "#8a5000"
+      }
+    }
+  },
+  "style": {
+    "format": 2,
+    "type": "mono",
+    "space": 0.5,
+    "radius": 0.0,
+    "motion": 0.0,
+    "easing": "standard",
+    "figures": "default",
+    "page": "plain",
+    "current": "bar",
+    "frames": "line",
+    "corners": "one",
+    "sizes": "fit",
+    "surface": "solid",
+    "fills": "outline",
+    "buttons": "plain",
+    "marks": "text",
+    "sections": "title",
+    "labels": {
+      "header": {
+        "prefix": "// ",
+        "suffix": "",
+        "case": "lower"
+      },
+      "button": {
+        "prefix": "[ ",
+        "suffix": " ]",
+        "case": "lower"
+      }
+    }
+  }
+}

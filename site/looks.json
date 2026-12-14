@@ -169,7 +169,7 @@
       "motion": 0,
       "easing": "standard",
       "figures": "default",
-      "page": "dots",
+      "page": "plain",
       "current": "bar",
       "frames": "line",
       "corners": "one",

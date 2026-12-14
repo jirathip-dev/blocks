@@ -44,6 +44,7 @@ fn the_goldens_are_what_css_and_json_write() {
         ("acme.app", "acme", Some("app")),
         ("clean.neutral", "clean", Some("neutral")),
         ("clean.neutral-pill", "clean", Some("neutral-pill")),
+        ("terminal", "terminal", None),
     ] {
         let pinned = theme(brand, variant).unwrap();
         let (css, json) = (pinned.css(), pinned.json());

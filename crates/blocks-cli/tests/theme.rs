@@ -206,6 +206,28 @@ fn a_pin_of_clean_neutral_or_neutral_pill_from_blocks_own_themes_writes_the_gold
 }
 
 #[test]
+fn a_pin_of_terminal_from_blocks_own_themes_writes_the_goldens() {
+    let themes = Themes::new("terminal");
+    let app = App::bumped("terminal", &themes, "terminal", None);
+    let config: Value = serde_json::from_str(&app.read(".blocks/guard.json")).unwrap();
+    assert_eq!(config["theme"]["brand"], "terminal");
+    assert_eq!(
+        config["theme"]["sha256"],
+        themes.shasum(&["terminal/theme.json"]).as_str()
+    );
+    let golden = |f: &str| {
+        std::fs::read_to_string(format!(
+            "{}/../../fixtures/theme-repo/gen/terminal.{f}",
+            env!("CARGO_MANIFEST_DIR")
+        ))
+        .unwrap()
+    };
+    assert_eq!(app.read("web/tokens.css"), golden("css"));
+    assert_eq!(app.read("apple/theme.json"), golden("json"));
+    assert_eq!(app.check().0, 0);
+}
+
+#[test]
 fn a_variant_with_style_axes_writes_their_rules_into_tokens_css_and_its_style_into_the_json() {
     let themes = Themes::new("axes");
     let app = App::bumped("axes", &themes, "acme", Some("app"));
