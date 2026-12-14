@@ -92,6 +92,20 @@ pub fn home(kinds: usize, bench: Option<&Value>) -> Page {
             "styles.html",
         ),
         link_row(
+            "to-ops",
+            "Ops dashboard",
+            "a full screen of kinds working together: KPI strip, facet filters, a dense table and a side inspector",
+            "pattern",
+            "pattern-ops.html",
+        ),
+        link_row(
+            "to-agent",
+            "Agent console",
+            "a chat with a collapsible agent trace, an inline diff, streaming prose and a composer",
+            "pattern",
+            "pattern-agent.html",
+        ),
+        link_row(
             "to-numbers",
             "Numbers",
             "first paint, update cost and script size, against the budgets CI holds",

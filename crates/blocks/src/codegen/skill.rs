@@ -207,6 +207,10 @@ fn kinds(s: &Value) -> std::io::Result<Files> {
          - [`rules/design-read.md`](rules/design-read.md): 1-line 3-dial Design Read (ENERGY/RHYTHM/MOTION), Purpose Gate, and Placebo Control check\n\
          - [`rules/delivery-gate.md`](rules/delivery-gate.md): mandatory pre-review PASS/FAIL Delivery Gate checklist and `blocks check --hook` workspace setup\n\
          - [`rules/refactor-contract.md`](rules/refactor-contract.md): 2-step Zero-Loss Refactor Contract Gate (`blocks inventory` → redesign → `blocks check --contract`), waivers, and MCP tools\n\
+         - [ok-ops-dashboard](examples/ok-ops-dashboard.md): full-context ops dashboard: top bar with search, kbd-hinted actions and status, KPI `stat` strip with tinted icon tiles, facet `filter` bar, connected range button group, dense pinned-column `table` with a structured empty state, and an inset side inspector
+\
+         - [ok-agent-console](examples/ok-agent-console.md): full-context agent console: floating chat header that follows the stream, `message` turns with a collapsible `trace` section (thought, tool, source, inline code), a `diff`, streaming prose with explicit 3-knob rhythm, and a pill `composer` with chips, attach menu and working state
+\
          - [`templates/design.md`](templates/design.md): ready-to-adopt Blocks-native `design.md` workflow template for design lanes\n\
          \n## More\n\n- `rules.md`: every guard rule, what fires it and its fix\n- `examples/`: whole screens with no finding\n- `evals/`: prompts and what a screen built for each must hold\n- `testing.md`: a Rust feature test of a screen and an answer\n- `extensions.md`: an app's and its packages' own kinds in one bundle\n\
          - [`upgrade.md`](upgrade.md): each release's breaking changes, with a pattern that finds the old usage and what to write\n\

@@ -4,6 +4,7 @@ mod live;
 mod llms;
 mod looks;
 mod pages;
+mod patterns;
 mod play;
 mod sizes;
 mod styles;
@@ -17,8 +18,6 @@ use blocks::site::{self, Head, Live, Look, Site};
 use blocks::theme::{self, Scheme};
 use blocks::Built;
 use serde_json::Value;
-
-use ui::Page;
 
 const BASE: &str = "https://blocks-ui.pages.dev/";
 
@@ -65,7 +64,7 @@ fn css(looks: &[Named], samples: &[examples::Sample]) -> String {
     out + &examples::css(samples) + include_str!("../site.css") + &sizes::css()
 }
 
-fn pages(root: &Path, bench: Option<&Value>, looks: &[Named]) -> Result<Vec<Page>, String> {
+fn pages(root: &Path, bench: Option<&Value>, looks: &[Named]) -> Result<Vec<ui::Page>, String> {
     let all = kinds::samples();
     let home = pages::home(all.len(), bench);
     let mut out = vec![
@@ -80,13 +79,14 @@ fn pages(root: &Path, bench: Option<&Value>, looks: &[Named]) -> Result<Vec<Page
         live::streams(),
         sizes::layout()?,
     ];
+    out.extend(patterns::patterns()?);
     for (i, (kind, _)) in all.iter().enumerate() {
         out.extend(kinds::kind_page(&all, i, &llms::fields(root, kind)?));
     }
     Ok(out)
 }
 
-fn write(out: &Path, p: &Page, look: &Look, looks: &[(&str, &Look)]) -> Result<(), Box<dyn Error>> {
+fn write(out: &Path, p: &ui::Page, look: &Look, looks: &[(&str, &Look)]) -> Result<(), Box<dyn Error>> {
     let built = Built::of(&p.screen);
     let faults = built.check(&[]);
     if !faults.is_empty() {

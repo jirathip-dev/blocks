@@ -1,6 +1,8 @@
 use std::fs;
 use std::path::{Path, PathBuf};
 
+#[path = "pages/patterns.rs"]
+mod patterns;
 mod support;
 use support::{block, build, screen_of};
 
@@ -19,7 +21,7 @@ fn pages(out: &Path) -> Vec<(String, String)> {
 fn every_page_has_its_head_and_no_url_from_the_domain_root() {
     let out = build("pages");
     let all = pages(&out);
-    assert_eq!(all.len(), 11 + blocks::Block::KINDS.len());
+    assert_eq!(all.len(), 13 + blocks::Block::KINDS.len());
     for (f, html) in &all {
         for want in [
             "<title>",

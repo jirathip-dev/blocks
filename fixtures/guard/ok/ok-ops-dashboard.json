@@ -1,0 +1,127 @@
+{
+  "type": "screen",
+  "id": "ops-dashboard",
+  "title": "Fleet operations",
+  "width": "wide",
+  "status": { "text": "2 degraded", "tone": "warn" },
+  "search": { "action": "search-services", "placeholder": "Search services" },
+  "actions": [
+    { "label": "Refresh", "action": "refresh", "kbd": ["mod", "R"] },
+    { "label": "New incident", "action": "add", "style": "primary", "kbd": ["mod", "I"] }
+  ],
+  "blocks": [
+    {
+      "type": "stat",
+      "id": "ops-kpis",
+      "items": [
+        { "id": "kpi-up", "label": "Healthy services", "value": 42, "tone": "ok", "figure": { "icon": "grid", "tile": "ok" }, "spark": [38, 40, 41, 41, 42] },
+        { "id": "kpi-warn", "label": "Degraded", "value": 2, "tone": "warn", "figure": { "icon": "gear", "tile": "warn" }, "spark": [0, 1, 3, 2, 2] },
+        { "id": "kpi-p99", "label": "p99 latency", "value": "184", "unit": "ms", "figure": { "icon": "send", "tile": "accent" }, "spark": [160, 172, 190, 181, 184] },
+        { "id": "kpi-spend", "label": "Daily spend", "value": "$1,555", "figure": { "icon": "list", "tile": true } }
+      ]
+    },
+    {
+      "type": "section",
+      "id": "ops-fleet",
+      "header": "Services",
+      "blocks": [
+        {
+          "type": "filter",
+          "id": "ops-filter",
+          "fields": [
+            {
+              "id": "region",
+              "label": "Region",
+              "kind": "pick",
+              "options": [
+                { "value": "ap-southeast-1", "label": "ap-southeast-1" },
+                { "value": "eu-central-1", "label": "eu-central-1" },
+                { "value": "us-east-1", "label": "us-east-1" }
+              ]
+            },
+            {
+              "id": "status",
+              "label": "Status",
+              "kind": "pick",
+              "options": [
+                { "value": "healthy", "label": "healthy" },
+                { "value": "degraded", "label": "degraded" }
+              ]
+            },
+            { "id": "owner", "label": "Owner", "kind": "text", "placeholder": "Owner handle" }
+          ],
+          "active": [{ "field": "region", "op": "is_not", "values": ["us-east-1"] }],
+          "search": true,
+          "placeholder": "Filter services…",
+          "count": "4 of 44",
+          "action": "filter"
+        },
+        { "type": "button", "id": "range-24h", "label": "24h", "action": "filter", "values": { "range": "24h" }, "group": "range", "pressed": true, "kbd": ["1"] },
+        { "type": "button", "id": "range-7d", "label": "7d", "action": "filter", "values": { "range": "7d" }, "group": "range", "kbd": ["2"] },
+        { "type": "button", "id": "range-30d", "label": "30d", "action": "filter", "values": { "range": "30d" }, "group": "range", "kbd": ["3"] },
+        {
+          "type": "table",
+          "id": "ops-services",
+          "title": "Service fleet",
+          "density": "compact",
+          "filter": true,
+          "export": ["csv"],
+          "columns": [
+            { "id": "svc", "label": "Service", "kind": "text", "width": 18, "pin": "start", "phone": "title" },
+            { "id": "region", "label": "Region", "kind": "text", "phone": "meta" },
+            { "id": "status", "label": "Status", "kind": "tone" },
+            { "id": "p99", "label": "p99 ms", "kind": "number" },
+            { "id": "spend", "label": "Daily spend", "kind": "money", "currency": "USD", "total": "sum" }
+          ],
+          "rows": [
+            { "id": "svc-api", "cells": { "svc": "API gateway", "region": "ap-southeast-1", "status": { "text": "healthy", "tone": "ok" }, "p99": 142, "spend": 420 } },
+            { "id": "svc-auth", "cells": { "svc": "Auth service", "region": "ap-southeast-1", "status": { "text": "healthy", "tone": "ok" }, "p99": 96, "spend": 185 } },
+            { "id": "svc-jobs", "cells": { "svc": "Queue worker", "region": "eu-central-1", "status": { "text": "degraded", "tone": "warn" }, "p99": 384, "spend": 610 } },
+            { "id": "svc-ingest", "cells": { "svc": "Log ingest", "region": "eu-central-1", "status": { "text": "degraded", "tone": "warn" }, "p99": 212, "spend": 340 } }
+          ],
+          "empty": "No services match these filters."
+        },
+        {
+          "type": "table",
+          "id": "ops-incidents",
+          "title": "Open incidents",
+          "density": "compact",
+          "columns": [
+            { "id": "inc", "label": "Incident", "kind": "text", "pin": "start", "phone": "title" },
+            { "id": "sev", "label": "Severity", "kind": "tone" },
+            { "id": "opened", "label": "Opened", "kind": "text", "phone": "meta" }
+          ],
+          "rows": [],
+          "empty": {
+            "icon": "inbox",
+            "tone": "ok",
+            "title": "No open incidents",
+            "detail": "Every alert in this range was resolved.",
+            "action": { "label": "View history", "action": "open", "values": { "id": "incident-history" } }
+          }
+        }
+      ]
+    },
+    {
+      "type": "section",
+      "id": "ops-inspector",
+      "header": "Queue worker",
+      "side": "end",
+      "drawer": "Inspector",
+      "frame": "inset",
+      "blocks": [
+        {
+          "type": "list",
+          "id": "ops-detail",
+          "rows": [
+            { "type": "row", "id": "od-region", "title": "Region", "value": "eu-central-1", "figure": { "icon": "grid", "tile": true } },
+            { "type": "row", "id": "od-p99", "title": "p99 latency", "subtitle": { "text": "budget 250 ms", "tone": "warn" }, "value": "384 ms", "figure": { "icon": "send", "tile": "warn" } },
+            { "type": "row", "id": "od-owner", "title": "On-call", "subtitle": "Platform team", "value": "Mira", "figure": { "avatar": "MI" } }
+          ]
+        },
+        { "type": "button", "id": "od-pause", "label": "Pause worker", "action": "pause", "style": "primary", "kbd": ["mod", "P"] },
+        { "type": "button", "id": "od-runbook", "label": "Open runbook", "action": "open", "values": { "id": "runbook-queue" }, "kbd": ["O"] }
+      ]
+    }
+  ]
+}

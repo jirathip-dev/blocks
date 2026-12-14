@@ -1,0 +1,113 @@
+{
+  "type": "screen",
+  "id": "agent-console",
+  "title": "Fix retry backoff",
+  "back": "Threads",
+  "header": { "look": "floating", "figures": [{ "avatar": "SC" }] },
+  "follow": true,
+  "actions": [
+    { "label": "Stop", "action": "stop", "kbd": ["esc"] }
+  ],
+  "blocks": [
+    {
+      "type": "message",
+      "id": "ac-m1",
+      "role": "owner",
+      "name": "You",
+      "time": "10:12",
+      "blocks": [
+        { "type": "text", "id": "ac-m1-t", "markdown": "The queue worker's p99 doubled after the last deploy. Find why and patch the retry backoff." }
+      ]
+    },
+    {
+      "type": "message",
+      "id": "ac-m2",
+      "role": "agent",
+      "name": "Scout",
+      "time": "10:13",
+      "blocks": [
+        {
+          "type": "section",
+          "id": "ac-trace",
+          "look": "trace",
+          "fold": { "open": false },
+          "blocks": [
+            { "type": "tool", "id": "ac-think", "name": "Thought", "kind": "thought", "state": "done", "body": "Retries fire with no ceiling on the shift, so attempt 12 waits for minutes and stalls the lane.", "duration_ms": 3100 },
+            { "type": "tool", "id": "ac-grep", "name": "Search", "state": "done", "summary": "rg backoff src/", "body": "src/retry.rs:14: fn backoff(attempt: u32) -> Duration", "duration_ms": 420 },
+            { "type": "tool", "id": "ac-src", "name": "Retry policy", "kind": "source", "state": "done", "summary": "docs/retry.md", "tap": { "url": "https://blocks-ui.pages.dev/" } },
+            {
+              "type": "tool",
+              "id": "ac-edit",
+              "name": "Edit",
+              "state": "done",
+              "summary": "src/retry.rs",
+              "body": "fn backoff(attempt: u32) -> Duration {\n    Duration::from_millis(250_u64.saturating_mul(1_u64 << attempt.min(6)))\n}\n",
+              "highlight": [2],
+              "duration_ms": 810
+            }
+          ]
+        },
+        {
+          "type": "diff",
+          "id": "ac-diff",
+          "file": "src/retry.rs",
+          "hunks": [
+            {
+              "at": "@@ -14,3 +14,3 @@",
+              "lines": [
+                " fn backoff(attempt: u32) -> Duration {",
+                "-    Duration::from_millis(250 << attempt)",
+                "+    Duration::from_millis(250_u64.saturating_mul(1_u64 << attempt.min(6)))",
+                " }"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "ac-m2-t",
+          "rhythm": { "preset": "body", "size": 1, "leading": 1.5, "flow": 0.75 },
+          "parts": [
+            { "part": "para", "spans": [{ "text": "The backoff shifted with no ceiling, so late retries waited minutes. It now caps at " }, { "text": "attempt.min(6)", "code": true }, { "text": ", about 16 s." }] },
+            { "part": "list", "ordered": false, "items": [[{ "text": "Unit tests pass" }], [{ "text": "p99 back to 140 ms on staging" }]] }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "message",
+      "id": "ac-m3",
+      "role": "agent",
+      "name": "Scout",
+      "time": "10:16",
+      "blocks": [
+        {
+          "type": "text",
+          "id": "ac-m3-t",
+          "streaming": true,
+          "rhythm": { "preset": "body", "size": 1, "leading": 1.5, "flow": 0.75 },
+          "parts": [
+            { "part": "para", "spans": [{ "text": "Opening the pull request and running the queue soak test against staging…" }] }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "composer",
+      "id": "ac-say",
+      "action": "send",
+      "placeholder": "Ask Scout",
+      "look": "pill",
+      "acts": { "mic": "dictate", "stop": "stop" },
+      "add": {
+        "label": "Attach",
+        "menu": [
+          { "label": "File", "action": "attach-file" },
+          { "label": "Screenshot", "action": "attach-shot" }
+        ]
+      },
+      "chips": [{ "name": "model", "cur": "opus", "all": ["opus", "sonnet"] }],
+      "working": { "since": "2026-12-14T10:16:00Z" }
+    }
+  ]
+}
