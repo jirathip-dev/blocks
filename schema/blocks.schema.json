@@ -3894,6 +3894,16 @@
         "fix": {
           "type": "string"
         },
+        "fix_patch": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/FixPatch"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "line": {
           "format": "uint32",
           "minimum": 0,
@@ -3925,6 +3935,50 @@
         "at",
         "message",
         "fix"
+      ],
+      "type": "object"
+    },
+    "FixPatch": {
+      "description": "A structured, deterministic safe fix suggestion for a guard finding.",
+      "properties": {
+        "after": {
+          "type": "string"
+        },
+        "before": {
+          "type": "string"
+        },
+        "diff": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "file": {
+          "type": "string"
+        },
+        "line": {
+          "format": "uint32",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "pointer": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "summary": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "file",
+        "summary",
+        "before",
+        "after"
       ],
       "type": "object"
     },

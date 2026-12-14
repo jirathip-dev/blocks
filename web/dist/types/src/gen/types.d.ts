@@ -566,11 +566,21 @@ export type Finding = {
     doc?: string | null;
     file: string;
     fix: string;
+    fix_patch?: FixPatch | null;
     line?: number | null;
     message: string;
     rule: string;
     severity: Severity;
     steps?: string | null;
+};
+export type FixPatch = {
+    after: string;
+    before: string;
+    diff?: string | null;
+    file: string;
+    line?: number | null;
+    pointer?: string | null;
+    summary: string;
 };
 export type Fold = {
     line: string;

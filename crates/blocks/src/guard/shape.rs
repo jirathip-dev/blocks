@@ -51,6 +51,22 @@ pub struct Seen {
     pub shot: Option<String>,
 }
 
+/// A structured, deterministic safe fix suggestion for a guard finding.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+pub struct FixPatch {
+    pub file: String,
+    pub summary: String,
+    pub before: String,
+    pub after: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub line: Option<u32>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub pointer: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub diff: Option<String>,
+}
+
 /// A rule's verdict on one block of one file, carrying the rule's fix and skill doc pointer.
 #[non_exhaustive]
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
@@ -68,6 +84,8 @@ pub struct Finding {
     pub doc: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub steps: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub fix_patch: Option<FixPatch>,
 }
 
 /// Why an ignore or baseline waiver is there: an empty reason does not parse.

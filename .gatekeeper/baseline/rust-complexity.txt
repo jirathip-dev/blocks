@@ -1,5 +1,4 @@
 crates/blocks-cli/src/explore.rs: fn run: over 60 lines
-crates/blocks-cli/src/lib.rs: fn check: over 60 lines
 crates/blocks-cli/tests/check.rs: fn valid: over 60 lines
 crates/blocks-desk/src/main.rs: fn run: over 60 lines
 crates/blocks-desktop/src/bidi/edit.rs: fn field: over 60 lines

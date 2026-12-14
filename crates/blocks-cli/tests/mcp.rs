@@ -637,6 +637,68 @@ fn mcp_check_contract_jsonc_comment_waiver_and_valid_json_urls() {
 }
 
 #[test]
+fn mcp_check_screen_emits_fix_patch_for_auto_fixable_findings() {
+    let mut mcp = McpClient::spawn();
+
+    let screen = json!({
+        "type": "screen",
+        "id": "s",
+        "title": "A screen title that is deliberately far longer than sixty characters total",
+        "blocks": [
+            {
+                "type": "card",
+                "id": "c",
+                "title": "Deploy",
+                "blocks": [
+                    {
+                        "type": "card",
+                        "id": "step",
+                        "title": "Test",
+                        "subtitle": "passed"
+                    }
+                ],
+                "buttons": [
+                    { "type": "button", "id": "ship", "label": "Ship", "action": "ship", "style": "primary" },
+                    { "type": "button", "id": "stage", "label": "Stage", "action": "stage", "style": "primary" }
+                ]
+            },
+            {
+                "type": "section",
+                "id": "wrap",
+                "blocks": [{ "type": "text", "id": "note", "markdown": "Body." }]
+            },
+            {
+                "type": "sidebar",
+                "id": "side",
+                "groups": [{ "links": [{ "label": "Home", "href": "#home" }] }]
+            }
+        ]
+    });
+
+    let res = mcp.call_ok("check_screen", &json!({ "screen": screen }));
+    assert_eq!(res["pass"], false, "{res}");
+    let findings = res["findings"].as_array().unwrap();
+    for rule in ["lint/primary-twice", "card/nested", "lint/nesting", "lint/old-kind"] {
+        let hit = findings
+            .iter()
+            .find(|f| f["rule"] == rule)
+            .unwrap_or_else(|| panic!("missing {rule} in {res}"));
+        let patch = hit
+            .get("fix_patch")
+            .unwrap_or_else(|| panic!("missing fix_patch for {rule}: {hit}"));
+        assert!(patch["summary"].as_str().is_some_and(|s| !s.is_empty()), "{patch}");
+        assert!(patch["diff"].as_str().is_some_and(|s| s.contains("--- a/")), "{patch}");
+    }
+    let long_title = findings
+        .iter()
+        .find(|f| f["rule"] == "lint/title-long")
+        .expect("missing lint/title-long");
+    assert!(long_title.get("fix_patch").is_none(), "{long_title}");
+
+    assert_eq!(mcp.close(), 0);
+}
+
+#[test]
 fn mcp_rejects_extra_args() {
     let out = Command::new(env!("CARGO_BIN_EXE_blocks"))
         .args(["mcp", "--unexpected"])

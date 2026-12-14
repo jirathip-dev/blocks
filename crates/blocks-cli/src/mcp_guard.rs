@@ -52,6 +52,8 @@ struct CheckFinding {
     fix: String,
     skill_ref: String,
     resource_uri: &'static str,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    fix_patch: Option<guard::FixPatch>,
 }
 
 #[derive(Serialize)]
@@ -184,6 +186,10 @@ pub(crate) fn check_screen(args: &Map<String, Value>) -> Result<Value, String> {
     let kind_refs: Vec<&str> = app_kinds.iter().map(String::as_str).collect();
 
     let built = Built::new(screen_val);
+    let pretty = serde_json::to_string_pretty(built.value())
+        .map(|s| s + "\n")
+        .unwrap_or_default();
+    let patches = guard::fix::suggest_screen_fixes("screen.json", &pretty, &kind_refs);
     let seen = guard::lint_for(&built, &kind_refs, handlers.as_deref(), &placeholders);
     let mut findings = Vec::with_capacity(seen.len());
     let mut errors = 0usize;
@@ -197,6 +203,10 @@ pub(crate) fn check_screen(args: &Map<String, Value>) -> Result<Value, String> {
             warnings += 1;
         }
         let skill_ref = format!("skill/blocks/rules.md#{}", f.rule);
+        let fix_patch = patches
+            .iter()
+            .find(|(r, at, _)| r == &f.rule && at == &f.at)
+            .map(|(_, _, p)| p.clone());
         findings.push(CheckFinding {
             rule: f.rule,
             severity: severity_str(f.severity),
@@ -205,6 +215,7 @@ pub(crate) fn check_screen(args: &Map<String, Value>) -> Result<Value, String> {
             fix: f.fix,
             skill_ref,
             resource_uri: "blocks://skill/rules.md",
+            fix_patch,
         });
     }
 
@@ -691,6 +702,7 @@ fn format_findings(items: Vec<Finding>) -> (Vec<CheckFinding>, usize, usize) {
             fix: f.fix,
             skill_ref,
             resource_uri: "blocks://skill/rules.md",
+            fix_patch: f.fix_patch,
         });
     }
     (out, errors, warnings)

@@ -1515,22 +1515,44 @@ public struct Finding: Codable, Equatable, Sendable {
     public var doc: String?
     public var file: String
     public var fix: String
+    public var fix_patch: FixPatch?
     public var line: UInt32?
     public var message: String
     public var rule: String
     public var severity: Severity
     public var steps: String?
 
-    public init(at: String, doc: String? = nil, file: String, fix: String, line: UInt32? = nil, message: String, rule: String, severity: Severity, steps: String? = nil) {
+    public init(at: String, doc: String? = nil, file: String, fix: String, fix_patch: FixPatch? = nil, line: UInt32? = nil, message: String, rule: String, severity: Severity, steps: String? = nil) {
         self.at = at
         self.doc = doc
         self.file = file
         self.fix = fix
+        self.fix_patch = fix_patch
         self.line = line
         self.message = message
         self.rule = rule
         self.severity = severity
         self.steps = steps
+    }
+}
+
+public struct FixPatch: Codable, Equatable, Sendable {
+    public var after: String
+    public var before: String
+    public var diff: String?
+    public var file: String
+    public var line: UInt32?
+    public var pointer: String?
+    public var summary: String
+
+    public init(after: String, before: String, diff: String? = nil, file: String, line: UInt32? = nil, pointer: String? = nil, summary: String) {
+        self.after = after
+        self.before = before
+        self.diff = diff
+        self.file = file
+        self.line = line
+        self.pointer = pointer
+        self.summary = summary
     }
 }
 

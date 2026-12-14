@@ -1,6 +1,7 @@
 mod app;
 mod check;
 mod eval;
+mod fix;
 mod guard_strict;
 mod hook;
 mod inventory;

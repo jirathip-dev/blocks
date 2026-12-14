@@ -4,6 +4,7 @@ mod eval;
 mod explore;
 mod fetch;
 mod files;
+mod fix;
 mod hook;
 mod inventory;
 mod mcp;
@@ -31,7 +32,7 @@ use std::process::ExitCode;
 
 use blocks::guard::{self, Baseline, Finding, Held, Outcome, Scope, Seen, Severity};
 
-const USAGE: &str = "usage: blocks inventory <source>… [--out <file>] | blocks check [--base <ref>] [--all] [--render] [--stress [--shot [<fixture>…] | --shots <dir>]] [--states] [--css <path>] [--explore [--seed <n>] [--minutes <n>]] [--tighten] [--json] [--format text|json|sarif] [--out <file>] | blocks check --hook [<file>…] | blocks check --contract <before.inventory.json> [<screen.json|dir>…] [--waivers <file>] [--json] [--format text|json|sarif] [--out <file>] | blocks check --app <url> [--max-routes <n>] [--skip <pattern>]… [--shots <dir>] [--json] [--format text|json] [--no-schema] [--out <file>] | blocks check --visual <baseline-dir> [--app <url> [--max-routes <n>] [--skip <pattern>]… | --shot <fixture>…] [--visual-update] [--visual-threshold <pct>] [--json] [--out <file>] | blocks check --replay <steps.json> [--render] | blocks check --shot <fixture>… | blocks theme bump <commit> | blocks theme write | blocks theme gate [<dir>] | blocks skill --to <dir> | blocks scaffold --list | blocks scaffold <archetype> [--title <title>] [--out <path>] | blocks mcp | blocks new kind <name> | blocks read <catalog.json> < reply.txt | blocks prompt <catalog.json> | blocks eval <dir> --replies <dir> [--model <command> [--system <file>]] | blocks eval --skill <evals dir> --replies <dir>";
+const USAGE: &str = "usage: blocks inventory <source>… [--out <file>] | blocks check [--base <ref>] [--all] [--render] [--stress [--shot [<fixture>…] | --shots <dir>]] [--states] [--css <path>] [--explore [--seed <n>] [--minutes <n>]] [--tighten] [--fix [--dry-run]] [--json] [--format text|json|sarif] [--out <file>] | blocks check --hook [<file>…] | blocks check --contract <before.inventory.json> [<screen.json|dir>…] [--waivers <file>] [--json] [--format text|json|sarif] [--out <file>] | blocks check --app <url> [--max-routes <n>] [--skip <pattern>]… [--shots <dir>] [--json] [--format text|json] [--no-schema] [--out <file>] | blocks check --visual <baseline-dir> [--app <url> [--max-routes <n>] [--skip <pattern>]… | --shot <fixture>…] [--visual-update] [--visual-threshold <pct>] [--json] [--out <file>] | blocks check --replay <steps.json> [--render] | blocks check --shot <fixture>… | blocks theme bump <commit> | blocks theme write | blocks theme gate [<dir>] | blocks skill --to <dir> | blocks scaffold --list | blocks scaffold <archetype> [--title <title>] [--out <path>] | blocks mcp | blocks new kind <name> | blocks read <catalog.json> < reply.txt | blocks prompt <catalog.json> | blocks eval <dir> --replies <dir> [--model <command> [--system <file>]] | blocks eval --skill <evals dir> --replies <dir>";
 
 #[derive(Default, PartialEq, Eq)]
 pub(crate) enum Format {
@@ -56,6 +57,8 @@ struct Flags {
     replay: Option<String>,
     shot: Vec<String>,
     tighten: bool,
+    fix: bool,
+    dry_run: bool,
     format: Format,
     out: Option<String>,
     app: Option<String>,
@@ -121,6 +124,8 @@ fn flags(args: &[String]) -> Result<Flags, String> {
                 }
             }
             "--tighten" => f.tighten = true,
+            "--fix" => f.fix = true,
+            "--dry-run" => f.dry_run = true,
             "--out" => f.out = Some(value(&mut it, a)?),
             "--app" => f.app = Some(value(&mut it, a)?),
             "--max-routes" => f.max_routes = Some(number(&mut it, a)?),
@@ -232,6 +237,49 @@ fn check_app(f: &Flags, url: String) -> Result<bool, String> {
     app::run(&opts, f.format == Format::Json, f.out.as_ref())
 }
 
+fn validate_fix_flags(f: &Flags) -> Result<(), String> {
+    if f.dry_run && !f.fix {
+        return Err("--dry-run requires --fix".into());
+    }
+    if f.dry_run && f.tighten {
+        return Err("--dry-run cannot be combined with --tighten".into());
+    }
+    if f.fix
+        && (f.app.is_some()
+            || f.contract.is_some()
+            || f.replay.is_some()
+            || !f.shot.is_empty()
+            || f.hook
+            || f.visual.is_some())
+    {
+        return Err("--fix cannot be combined with --app, --contract, --replay, --shot, --visual or --hook".into());
+    }
+    Ok(())
+}
+
+fn check_hook(f: &Flags) -> Result<bool, String> {
+    if f.render
+        || f.stress
+        || f.explore
+        || f.app.is_some()
+        || f.contract.is_some()
+        || f.waivers.is_some()
+        || f.tighten
+        || f.fix
+        || f.dry_run
+        || f.replay.is_some()
+        || !f.shot.is_empty()
+        || f.shots.is_some()
+        || f.max_routes.is_some()
+        || !f.skip.is_empty()
+        || f.no_schema
+        || f.visual.is_some()
+    {
+        return Err("--hook runs static checks only and cannot be combined with render, stress, explore, app, contract, replay, shot, visual, fix or tighten".into());
+    }
+    hook::run(&f.targets)
+}
+
 fn visual_options(f: &Flags) -> Result<Option<visual::Options>, String> {
     let Some(baseline) = f.visual.clone() else {
         if f.visual_update || f.visual_threshold.is_some() {
@@ -288,25 +336,11 @@ fn check_dispatch(f: &Flags) -> Option<Result<bool, String>> {
     if f.help {
         return Some(write(None, &format!("{USAGE}\n")).map(|()| true));
     }
+    if let Err(e) = validate_fix_flags(f) {
+        return Some(Err(e));
+    }
     if f.hook {
-        if f.render
-            || f.stress
-            || f.explore
-            || f.app.is_some()
-            || f.contract.is_some()
-            || f.waivers.is_some()
-            || f.tighten
-            || f.replay.is_some()
-            || !f.shot.is_empty()
-            || f.shots.is_some()
-            || f.max_routes.is_some()
-            || !f.skip.is_empty()
-            || f.no_schema
-            || f.visual.is_some()
-        {
-            return Some(Err("--hook runs static checks only and cannot be combined with render, stress, explore, app, contract, replay, shot, visual or tighten".into()));
-        }
-        return Some(hook::run(&f.targets));
+        return Some(check_hook(f));
     }
     if f.app.is_some() && f.contract.is_some() {
         return Some(Err("--app and --contract cannot be combined".into()));
@@ -359,11 +393,55 @@ fn retain_named(screens: &mut BTreeMap<String, files::Fixture>, names: &[String]
     Ok(())
 }
 
-fn check(args: &[String]) -> Result<bool, String> {
-    let f = flags(args)?;
-    if let Some(res) = check_dispatch(&f) {
-        return res;
+struct Evaluated {
+    config: guard::Config,
+    worn: theme::Worn,
+    screens: BTreeMap<String, files::Fixture>,
+    held: Held,
+    outcome: Outcome,
+}
+
+fn load_held(
+    base: Option<&str>,
+    names: Vec<String>,
+    screens: &BTreeMap<String, files::Fixture>,
+    kinds: &[&str],
+    scope: &mut Scope,
+) -> Result<Held, String> {
+    let mut held = Held::default();
+    for (name, fx) in screens {
+        scope.fixtures.insert(name.clone(), fx.path.clone());
+        held.ignores.insert(name.clone(), files::ignores(name)?);
+        held.baselines.extend(files::baseline(name)?.map(|b| (name.clone(), b)));
     }
+    if let Some(mb) = base {
+        on_base(mb, names, screens, kinds, &mut held)?;
+    }
+    Ok(held)
+}
+
+fn run_dynamic_checks(
+    f: &Flags,
+    config: &guard::Config,
+    worn: &theme::Worn,
+    screens: &BTreeMap<String, files::Fixture>,
+    scope: &mut Scope,
+    found: &mut Vec<Finding>,
+) -> Result<(), String> {
+    if f.render {
+        found.extend(draw::render(config, worn, screens)?);
+    }
+    if f.stress {
+        found.extend(stress::run(config, worn, screens, f.shots.as_deref(), f.stress_shot)?);
+    }
+    if f.explore {
+        let how = (f.seed, f.minutes, f.render);
+        explore::run(config, worn, screens, how, found, &mut scope.skipped)?;
+    }
+    Ok(())
+}
+
+fn evaluate_check(f: &Flags) -> Result<Evaluated, String> {
     let config = files::config()?;
     let layout = files::layout(&config)?;
     let worn = theme::load(&config)?;
@@ -373,21 +451,8 @@ fn check(args: &[String]) -> Result<bool, String> {
         ..Scope::default()
     };
     let mut screens = files::screens(&config, &mut scope.skipped)?;
-    if f.stress || f.visual.is_some() {
+    if f.stress && !f.shot.is_empty() {
         retain_named(&mut screens, &f.shot)?;
-    }
-    if let Some(opts) = visual_options(&f)? {
-        return visual::fixtures(&config, &worn, &screens, &opts, f.out.as_ref());
-    }
-    if !f.shot.is_empty() && !f.stress {
-        return write(f.out.as_ref(), &draw::shots(&config, &worn, &screens, &f.shot)?).map(|()| true);
-    }
-    if let Some(file) = &f.replay {
-        let (name, found) = explore::replay(&config, &worn, &screens, file, f.render)?;
-        scope
-            .fixtures
-            .extend(screens.get(&name).map(|fx| (name, fx.path.clone())));
-        return report(&f, &guard::judge(&found, &Held::default(), &scope));
     }
     let all_names: BTreeSet<String> = screens.keys().cloned().collect();
     let names: Vec<String> = all_names.iter().cloned().collect();
@@ -398,46 +463,78 @@ fn check(args: &[String]) -> Result<bool, String> {
     }
     let kinds: Vec<&str> = config.kinds.iter().map(String::as_str).collect();
     let tones = worn.tones();
-    let mut held = Held::default();
-    for (name, fx) in &screens {
-        scope.fixtures.insert(name.clone(), fx.path.clone());
-        held.ignores.insert(name.clone(), files::ignores(name)?);
-        held.baselines.extend(files::baseline(name)?.map(|b| (name.clone(), b)));
-    }
-    if let Some(mb) = &base {
-        on_base(mb, names, &screens, &kinds, &mut held)?;
-    }
+    let mut held = load_held(base.as_deref(), names, &screens, &kinds, &mut scope)?;
     let caps = layout.as_ref().map(|(_, c)| c.as_slice());
+    let css_files = files::css_assets(&config, &f.css)?;
     let mut found: Vec<Finding> = theme::findings(&worn)?
         .into_iter()
         .chain(unlisted(&config))
         .chain(skill::findings()?)
-        .chain(files::css_findings(&config, &f.css)?)
+        .chain(files::css_findings(&css_files)?)
         .chain(state_findings(&all_names, &scope)?)
         .chain(lint_screens(&config, &screens, &kinds, caps, &tones, &mut scope)?)
         .collect();
-    if f.render {
-        found.extend(draw::render(&config, &worn, &screens)?);
-    }
-    if f.stress {
-        found.extend(stress::run(
-            &config,
-            &worn,
-            &screens,
-            f.shots.as_deref(),
-            f.stress_shot,
-        )?);
-    }
-    if f.explore {
-        let how = (f.seed, f.minutes, f.render);
-        explore::run(&config, &worn, &screens, how, &mut found, &mut scope.skipped)?;
-    }
+    run_dynamic_checks(f, &config, &worn, &screens, &mut scope, &mut found)?;
     let mut outcome = guard::judge(&found, &held, &scope);
     if f.tighten {
         held.baselines = tighten(&outcome, &held.baselines, &scope)?;
         outcome = guard::judge(&found, &held, &scope);
     }
-    report(&f, &outcome)
+    Ok(Evaluated {
+        config,
+        worn,
+        screens,
+        held,
+        outcome,
+    })
+}
+
+fn check(args: &[String]) -> Result<bool, String> {
+    let f = flags(args)?;
+    if let Some(res) = check_dispatch(&f) {
+        return res;
+    }
+    if (!f.shot.is_empty() && !f.stress) || f.replay.is_some() || f.visual.is_some() {
+        let config = files::config()?;
+        let worn = theme::load(&config)?;
+        let mut scope = Scope {
+            rendered: f.render,
+            states: f.states || config.states,
+            ..Scope::default()
+        };
+        let mut screens = files::screens(&config, &mut scope.skipped)?;
+        if let Some(opts) = visual_options(&f)? {
+            retain_named(&mut screens, &f.shot)?;
+            return visual::fixtures(&config, &worn, &screens, &opts, f.out.as_ref());
+        }
+        if !f.shot.is_empty() && !f.stress {
+            return write(f.out.as_ref(), &draw::shots(&config, &worn, &screens, &f.shot)?).map(|()| true);
+        }
+        if let Some(file) = &f.replay {
+            let (name, found) = explore::replay(&config, &worn, &screens, file, f.render)?;
+            scope
+                .fixtures
+                .extend(screens.get(&name).map(|fx| (name, fx.path.clone())));
+            return report(&f, &guard::judge(&found, &Held::default(), &scope), "");
+        }
+    }
+    let mut eval = evaluate_check(&f)?;
+    if f.fix {
+        let fixes = fix::collect_fixes(&eval.outcome, &eval.config, &eval.worn, &eval.screens, &eval.held)?;
+        let summary = fix::format_summary(&fixes, f.dry_run);
+        if f.dry_run {
+            fix::annotate_outcome(&mut eval.outcome, &eval.config, &eval.worn, &eval.screens, &eval.held)?;
+            return report(&f, &eval.outcome, &summary);
+        }
+        if !fixes.is_empty() {
+            fix::apply_fixes(&fixes)?;
+            eval = evaluate_check(&f)?;
+        }
+        fix::annotate_outcome(&mut eval.outcome, &eval.config, &eval.worn, &eval.screens, &eval.held)?;
+        return report(&f, &eval.outcome, &summary);
+    }
+    fix::annotate_outcome(&mut eval.outcome, &eval.config, &eval.worn, &eval.screens, &eval.held)?;
+    report(&f, &eval.outcome, "")
 }
 
 fn affected_state_bases(config: &guard::Config, changed: &BTreeSet<String>) -> BTreeSet<String> {
@@ -536,11 +633,25 @@ fn unlisted(config: &guard::Config) -> Option<Finding> {
         .flatten()
 }
 
-fn report(f: &Flags, outcome: &Outcome) -> Result<bool, String> {
+fn report(f: &Flags, outcome: &Outcome, prefix: &str) -> Result<bool, String> {
     let body = match f.format {
-        Format::Text => text(outcome),
-        Format::Json => json(outcome)?,
-        Format::Sarif => json(&guard::sarif(outcome))?,
+        Format::Text => format!("{prefix}{}", text(outcome)),
+        Format::Json => {
+            if !prefix.is_empty() {
+                std::io::stderr()
+                    .write_all(prefix.as_bytes())
+                    .map_err(|e| format!("stderr: {e}"))?;
+            }
+            json(outcome)?
+        }
+        Format::Sarif => {
+            if !prefix.is_empty() {
+                std::io::stderr()
+                    .write_all(prefix.as_bytes())
+                    .map_err(|e| format!("stderr: {e}"))?;
+            }
+            json(&guard::sarif(outcome))?
+        }
     };
     write(f.out.as_ref(), &body).map(|()| outcome.pass)
 }

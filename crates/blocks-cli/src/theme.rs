@@ -38,6 +38,13 @@ impl Worn {
             Self::Unpinned | Self::Default => vec![],
         }
     }
+
+    pub(crate) fn schemes(&self) -> &blocks::theme::PerMode<blocks::theme::Scheme> {
+        match self {
+            Self::Pinned(p) => p.1.schemes(),
+            Self::Unpinned | Self::Default => blocks::theme::default(),
+        }
+    }
 }
 
 fn sum(f: &Fetched) -> String {

@@ -13,6 +13,7 @@ mod fixtures;
 mod gesture;
 #[path = "guard/main.rs"]
 mod guard;
+mod guard_fix;
 mod import;
 mod layout;
 mod look_code;

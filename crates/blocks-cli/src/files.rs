@@ -149,7 +149,7 @@ fn collect_assets(dir: &Path, out: &mut Vec<String>) -> Result<(), String> {
     Ok(())
 }
 
-pub(crate) fn css_findings(config: &Config, extra_css: &[String]) -> Result<Vec<blocks::guard::Finding>, String> {
+pub(crate) fn css_assets(config: &Config, extra_css: &[String]) -> Result<Vec<String>, String> {
     let mut raw_assets = vec![];
     let mut seen_inputs = BTreeSet::new();
     for raw in config.css.iter().chain(extra_css) {
@@ -165,16 +165,23 @@ pub(crate) fn css_findings(config: &Config, extra_css: &[String]) -> Result<Vec<
         }
     }
     let mut seen_assets = BTreeSet::new();
-    let mut out = vec![];
+    let mut files = vec![];
     for file in raw_assets {
         let key = std::fs::canonicalize(&file).unwrap_or_else(|_| Path::new(&file).to_path_buf());
-        if !seen_assets.insert(key) {
-            continue;
+        if seen_assets.insert(key) {
+            files.push(file);
         }
-        let text = std::fs::read_to_string(&file).map_err(|e| format!("{file}: {e}"))?;
-        for seen in blocks::guard::css::check_asset(&file, &text) {
+    }
+    Ok(files)
+}
+
+pub(crate) fn css_findings(css_files: &[String]) -> Result<Vec<blocks::guard::Finding>, String> {
+    let mut out = vec![];
+    for file in css_files {
+        let text = std::fs::read_to_string(file).map_err(|e| format!("{file}: {e}"))?;
+        for seen in blocks::guard::css::check_asset(file, &text) {
             let rule = seen.rule.clone();
-            out.push(blocks::guard::finding(seen, &file).ok_or_else(|| format!("{file}: no rule {rule}"))?);
+            out.push(blocks::guard::finding(seen, file).ok_or_else(|| format!("{file}: no rule {rule}"))?);
         }
     }
     Ok(out)
