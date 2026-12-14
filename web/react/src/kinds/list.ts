@@ -67,7 +67,10 @@ function rows({ b, hooks }: V<List>) {
   const none = s?.q && !s.n ? h("div", "lsm sm", null, fill(word(cx, "nomatch"), { q: s.q }), " ", btn(word(cx, "clear"), "", undefined, undefined, { onClick: () => cx.put(s.name, "") })) : null;
   const empty = !b.rows.length && b.empty ? emptyView(b.empty, cx, b.id) : null;
   const wide = Math.max(0, ...b.rows.filter((r): r is Block & Row => r.type === "row").map((r) => drawn(r.figure)));
-  const style = wide > 1 ? { "--faces": String(wide) } : undefined;
+  const pairs = b.style === "pairs";
+  const faces = wide > 1 ? { "--faces": String(wide) } : undefined;
+  const style = pairs ? { "--cols": String(Math.min(3, Math.max(1, b.columns ?? 2))) } : faces;
+  const across = b.across ? "list across" : "list";
   const tiles = createElement(Across.Provider, { value: !!b.across }, createElement(Tiles.Provider, { value: rows }, ...kids(rows)));
-  return h("div", b.across ? "list across" : "list", { ...hooks, ref, style }, empty, tiles, none);
+  return h("div", pairs ? "list prs" : across, { ...hooks, ref, style }, empty, tiles, none);
 }

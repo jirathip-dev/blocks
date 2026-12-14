@@ -95,11 +95,12 @@ extension Block {
         case .pagination(let b): [b.label, b.name]
         case .tree(let b): [b.title]
         case .command(let b): [b.placeholder]
+        case .toolbar(let b): [b.label]
         default: []
         }
     }
 
-    internal static let roles = ["modal": "dialog", "sheet": "dialog", "section": "region", "form": "form", "config": "form", "nav": "navigation", "chart": "figure", "plot": "figure", "toast": "status", "message": "article", "sidebar": "navigation", "heat": "figure", "boxplot": "figure", "glance": "status", "terminal": "log", "face": "img", "keyrow": "toolbar", "filter": "region", "alert": "status", "skeleton": "status", "pagination": "navigation"]
+    internal static let roles = ["modal": "dialog", "sheet": "dialog", "section": "region", "form": "form", "config": "form", "nav": "navigation", "chart": "figure", "plot": "figure", "toast": "status", "message": "article", "sidebar": "navigation", "heat": "figure", "boxplot": "figure", "glance": "status", "terminal": "log", "face": "img", "keyrow": "toolbar", "filter": "region", "alert": "status", "skeleton": "status", "pagination": "navigation", "toolbar": "toolbar"]
     internal static let names = ["label", "title", "header", "question", "alt", "file", "command", "placeholder", "name"]
 }
 
@@ -157,6 +158,7 @@ internal struct KindView: View {
         case .toast(let block): ToastBlock(block: block)
         case .tokens(let block): TokensBlock(block: block)
         case .tool(let block): ToolBlock(block: block)
+        case .toolbar(let block): ToolbarBlock(block: block)
         case .tree(let block): TreeBlock(block: block)
         case .appBlock(let block): AppBlockView(block: block)
         #if !os(watchOS)

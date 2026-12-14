@@ -82,6 +82,8 @@
   "toast": { "long": ["title", "label"], "why": "one line: an empty title draws its fallback, and one toast shows at a time" },
   "text": { "long": ["markdown", "text"], "why": "one text: its empty is no block at all; its parts' empty and many rows are prose's, the same parts drawn the same way" },
   "tokens": { "long": ["label", "name", "title", "subtitle"], "empty": "rows", "many": "rows" },
+  "toolbar": { "long": ["label", "value"], "empty": "start", "why": "each control sends its own action, so a toolbar has a handful, its low ones and overflow folding into one menu: no many-row" },
+  "toolbar-status": { "long": ["label", "value"], "empty": "start", "many": "start" },
   "tool": { "long": ["name", "summary", "body"], "why": "one call: no list to empty or repeat" },
   "tree": { "long": ["title", "label", "subtitle"], "empty": "nodes", "many": "nodes" },
   "tree-fleet": { "long": ["title", "label"], "empty": "nodes", "many": "nodes" },

@@ -50,6 +50,7 @@ kinds! {
     "toast" => toast,
     "tokens" => tokens,
     "tool" => tool,
+    "toolbar" => toolbar,
     "tree" => tree,
     "web" => web,
 }

@@ -1,0 +1,90 @@
+{
+  "center": [
+    {
+      "group": [
+        {
+          "id": "view-list",
+          "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+          "pressed": true,
+          "tap": {
+            "action": "view-list"
+          }
+        },
+        {
+          "id": "view-board",
+          "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+          "tap": {
+            "action": "view-board"
+          }
+        }
+      ],
+      "id": "view",
+      "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it"
+    }
+  ],
+  "end": [
+    {
+      "confirm": {
+        "ok": "Pause",
+        "title": "Pause every lane?"
+      },
+      "id": "pause",
+      "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+      "priority": "low",
+      "tap": {
+        "action": "pause"
+      }
+    },
+    {
+      "icon": "plus",
+      "id": "spawn",
+      "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+      "style": "primary",
+      "tap": {
+        "action": "spawn"
+      }
+    }
+  ],
+  "id": "lanes-bar",
+  "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+  "overflow": [
+    {
+      "action": "export",
+      "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it"
+    },
+    {
+      "action": "settings",
+      "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it"
+    }
+  ],
+  "start": [
+    {
+      "icon": "search",
+      "id": "search",
+      "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+      "tap": {
+        "action": "search"
+      }
+    },
+    {
+      "icon": "filter",
+      "id": "filter",
+      "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+      "menu": [
+        {
+          "action": "filter-running",
+          "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it"
+        },
+        {
+          "action": "filter-failed",
+          "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it"
+        }
+      ],
+      "tap": {
+        "action": "filter"
+      },
+      "value": 2
+    }
+  ],
+  "type": "toolbar"
+}

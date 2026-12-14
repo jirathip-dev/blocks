@@ -362,9 +362,10 @@ public enum Block: Codable, Equatable, Sendable {
     case pagination(Pagination)
     case tree(Tree)
     case command(Command)
+    case toolbar(Toolbar)
     case appBlock(JSONValue)
 
-    public static let tags: Set<String> = ["screen", "modal", "sheet", "section", "list", "row", "card", "choice", "form", "config", "secret", "run", "button", "chips", "stat", "text", "images", "web", "diff", "editor", "scene", "diagram", "composer", "lines", "prose", "hero", "media", "nav", "sidebar", "island", "table", "steps", "chart", "toast", "pages", "timeline", "import", "message", "tool", "boxplot", "heat", "plot", "glance", "gauge", "terminal", "face", "keyrow", "tokens", "alert", "filter", "skeleton", "pagination", "tree", "command"]
+    public static let tags: Set<String> = ["screen", "modal", "sheet", "section", "list", "row", "card", "choice", "form", "config", "secret", "run", "button", "chips", "stat", "text", "images", "web", "diff", "editor", "scene", "diagram", "composer", "lines", "prose", "hero", "media", "nav", "sidebar", "island", "table", "steps", "chart", "toast", "pages", "timeline", "import", "message", "tool", "boxplot", "heat", "plot", "glance", "gauge", "terminal", "face", "keyrow", "tokens", "alert", "filter", "skeleton", "pagination", "tree", "command", "toolbar"]
 
     private enum Tag: String, CodingKey { case tag = "type" }
 
@@ -424,6 +425,7 @@ public enum Block: Codable, Equatable, Sendable {
         case "pagination": self = try (try? Pagination(from: decoder)).map(Self.pagination) ?? .appBlock(JSONValue(from: decoder))
         case "tree": self = try (try? Tree(from: decoder)).map(Self.tree) ?? .appBlock(JSONValue(from: decoder))
         case "command": self = try (try? Command(from: decoder)).map(Self.command) ?? .appBlock(JSONValue(from: decoder))
+        case "toolbar": self = try (try? Toolbar(from: decoder)).map(Self.toolbar) ?? .appBlock(JSONValue(from: decoder))
         default: self = .appBlock(try JSONValue(from: decoder))
         }
     }
@@ -484,6 +486,7 @@ public enum Block: Codable, Equatable, Sendable {
         case .pagination(let v): try v.encode(to: encoder); var c = encoder.container(keyedBy: Tag.self); try c.encode("pagination", forKey: .tag)
         case .tree(let v): try v.encode(to: encoder); var c = encoder.container(keyedBy: Tag.self); try c.encode("tree", forKey: .tag)
         case .command(let v): try v.encode(to: encoder); var c = encoder.container(keyedBy: Tag.self); try c.encode("command", forKey: .tag)
+        case .toolbar(let v): try v.encode(to: encoder); var c = encoder.container(keyedBy: Tag.self); try c.encode("toolbar", forKey: .tag)
         case .appBlock(let v): try v.encode(to: encoder)
         }
     }
@@ -2572,6 +2575,7 @@ public struct Link: Codable, Equatable, Sendable {
 
 public struct List: Codable, Equatable, Sendable {
     public var across: Bool?
+    public var columns: UInt8?
     public var density: Density?
     public var empty: EmptyState?
     public var id: String?
@@ -2581,8 +2585,9 @@ public struct List: Codable, Equatable, Sendable {
     public var show: Expr?
     public var style: ListStyle?
 
-    public init(across: Bool? = nil, density: Density? = nil, empty: EmptyState? = nil, id: String? = nil, more: More? = nil, reorder: Gesture? = nil, rows: [Block], show: Expr? = nil, style: ListStyle? = nil) {
+    public init(across: Bool? = nil, columns: UInt8? = nil, density: Density? = nil, empty: EmptyState? = nil, id: String? = nil, more: More? = nil, reorder: Gesture? = nil, rows: [Block], show: Expr? = nil, style: ListStyle? = nil) {
         self.across = across
+        self.columns = columns
         self.density = density
         self.empty = empty
         self.id = id
@@ -2598,7 +2603,8 @@ public struct ListStyle: RawRepresentable, Hashable, Codable, Equatable, Sendabl
     public let rawValue: String
     public init(rawValue: String) { self.rawValue = rawValue }
     public static let feed = Self(rawValue: "feed")
-    public static let all: [Self] = [.feed]
+    public static let pairs = Self(rawValue: "pairs")
+    public static let all: [Self] = [.feed, .pairs]
 }
 
 public enum Lit: Codable, Equatable, Sendable {
@@ -6209,6 +6215,74 @@ public struct ToolState: RawRepresentable, Hashable, Codable, Equatable, Sendabl
     public static let done = Self(rawValue: "done")
     public static let failed = Self(rawValue: "failed")
     public static let all: [Self] = [.running, .done, .failed]
+}
+
+public struct Toolbar: Codable, Equatable, Sendable {
+    public var center: [ToolbarItem]?
+    public var end: [ToolbarItem]?
+    public var id: String?
+    public var label: String
+    public var overflow: [Act]?
+    public var show: Expr?
+    public var start: [ToolbarItem]?
+    public var style: ToolbarStyle?
+
+    public init(center: [ToolbarItem]? = nil, end: [ToolbarItem]? = nil, id: String? = nil, label: String, overflow: [Act]? = nil, show: Expr? = nil, start: [ToolbarItem]? = nil, style: ToolbarStyle? = nil) {
+        self.center = center
+        self.end = end
+        self.id = id
+        self.label = label
+        self.overflow = overflow
+        self.show = show
+        self.start = start
+        self.style = style
+    }
+}
+
+public struct ToolbarItem: Codable, Equatable, Sendable {
+    public var confirm: Confirm?
+    public var group: [ToolbarItem]?
+    public var icon: String?
+    public var id: String?
+    public var label: String
+    public var menu: [Act]?
+    public var pressed: Bool?
+    public var priority: ToolbarPriority?
+    public var style: ButtonStyle?
+    public var tap: Tap?
+    public var tone: Tone?
+    public var value: Shown?
+
+    public init(confirm: Confirm? = nil, group: [ToolbarItem]? = nil, icon: String? = nil, id: String? = nil, label: String, menu: [Act]? = nil, pressed: Bool? = nil, priority: ToolbarPriority? = nil, style: ButtonStyle? = nil, tap: Tap? = nil, tone: Tone? = nil, value: Shown? = nil) {
+        self.confirm = confirm
+        self.group = group
+        self.icon = icon
+        self.id = id
+        self.label = label
+        self.menu = menu
+        self.pressed = pressed
+        self.priority = priority
+        self.style = style
+        self.tap = tap
+        self.tone = tone
+        self.value = value
+    }
+}
+
+public struct ToolbarPriority: RawRepresentable, Hashable, Codable, Equatable, Sendable {
+    public let rawValue: String
+    public init(rawValue: String) { self.rawValue = rawValue }
+    public static let normal = Self(rawValue: "normal")
+    public static let low = Self(rawValue: "low")
+    public static let all: [Self] = [.normal, .low]
+}
+
+public struct ToolbarStyle: RawRepresentable, Hashable, Codable, Equatable, Sendable {
+    public let rawValue: String
+    public init(rawValue: String) { self.rawValue = rawValue }
+    public static let actions = Self(rawValue: "actions")
+    public static let status = Self(rawValue: "status")
+    public static let all: [Self] = [.actions, .status]
 }
 
 public struct Total: RawRepresentable, Hashable, Codable, Equatable, Sendable {

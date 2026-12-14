@@ -1,0 +1,31 @@
+{
+  "type": "toolbar",
+  "id": "status",
+  "label": "Fleet status",
+  "style": "status",
+  "start": [
+    {
+      "label": "lanes",
+      "value": "10/10",
+      "tone": "ok"
+    },
+    {
+      "label": "staging"
+    },
+    {
+      "label": "failed",
+      "value": "1",
+      "tone": "bad",
+      "tap": {
+        "url": "https://example.com/lanes?state=failed"
+      }
+    }
+  ],
+  "end": [
+    {
+      "label": "synced",
+      "value": "4s ago",
+      "priority": "low"
+    }
+  ]
+}

@@ -98,11 +98,12 @@ pub(crate) static KINDS: &[Card] = &[
     Card { kind: "list", about: "A list of rows", fields: &[
         Slot { name: "rows", ty: "Block[]", need: true, names: &[], sends: false },
         Slot { name: "across", ty: "bool", need: false, names: &[], sends: false },
+        Slot { name: "columns", ty: "number", need: false, names: &[], sends: false },
         Slot { name: "density", ty: "\"default\"|\"compact\"", need: false, names: &[], sends: false },
         Slot { name: "empty", ty: "EmptyState", need: false, names: &["EmptyState"], sends: false },
         Slot { name: "more", ty: "More", need: false, names: &["More"], sends: false },
         Slot { name: "reorder", ty: "Gesture", need: false, names: &["Gesture"], sends: true },
-        Slot { name: "style", ty: "\"feed\"", need: false, names: &[], sends: false },
+        Slot { name: "style", ty: "\"feed\"|\"pairs\"", need: false, names: &[], sends: false },
     ] },
     Card { kind: "row", about: "One row of a list", fields: &[
         Slot { name: "accessory", ty: "\"chevron\"|\"none\"", need: false, names: &[], sends: false },
@@ -660,6 +661,14 @@ pub(crate) static KINDS: &[Card] = &[
         Slot { name: "placeholder", ty: "string", need: false, names: &[], sends: false },
         Slot { name: "query", ty: "string", need: false, names: &[], sends: false },
     ] },
+    Card { kind: "toolbar", about: "A slim bar named `label`", fields: &[
+        Slot { name: "label", ty: "string", need: true, names: &[], sends: false },
+        Slot { name: "center", ty: "ToolbarItem[]", need: false, names: &["ToolbarItem"], sends: false },
+        Slot { name: "end", ty: "ToolbarItem[]", need: false, names: &["ToolbarItem"], sends: false },
+        Slot { name: "overflow", ty: "Act[]", need: false, names: &["Act"], sends: true },
+        Slot { name: "start", ty: "ToolbarItem[]", need: false, names: &["ToolbarItem"], sends: false },
+        Slot { name: "style", ty: "\"actions\"|\"status\"", need: false, names: &[], sends: false },
+    ] },
 ];
 
 #[rustfmt::skip]
@@ -827,6 +836,7 @@ pub(crate) static PARTS: &[Part] = &[
     Part { name: "ToggleField", input: "toggle", line: "{type: \"toggle\", name: string, as?: \"switch\"|\"check\", badge?: Label, changed?: bool, default?: FieldDefault, divider?: bool, doc?: string, error?: string, label?: string, value?: FieldValue, was?: string}", names: &["FieldDefault", "FieldValue", "Label"] },
     Part { name: "Tone", input: "", line: "\"ok\"|\"warn\"|\"bad\"|\"info\"|\"mute\"|\"accent\"|\"working\"|\"needs\"|\"done\"|\"fail\"|\"idle\"", names: &[] },
     Part { name: "Toned", input: "", line: "string | Label", names: &["Label"] },
+    Part { name: "ToolbarItem", input: "", line: "{label: string, confirm?: Confirm, group?: ToolbarItem[], icon?: string, id?: string, menu?: Act[], pressed?: bool, priority?: \"normal\"|\"low\", style?: \"primary\"|\"plain\"|\"destructive\", tap?: Tap, tone?: Tone, value?: Shown}", names: &["Act", "Confirm", "Shown", "Tap", "Tone", "ToolbarItem"] },
     Part { name: "Trace", input: "", line: "{name: string, x: number[], y: number[], tone?: Tone}", names: &["Tone"] },
     Part { name: "TraceItem", input: "", line: "{label: string, state: \"todo\"|\"running\"|\"done\"|\"failed\"}", names: &[] },
     Part { name: "TreeItem", input: "", line: "{id: string, label: string, actions?: Act[], badge?: Label, children?: TreeItem[], expanded?: bool, icon?: string, more?: More, selected?: bool, subtitle?: Toned, tap?: Tap, tone?: Tone}", names: &["Act", "Label", "More", "Tap", "Tone", "Toned", "TreeItem"] },

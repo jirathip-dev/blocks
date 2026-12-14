@@ -26,7 +26,7 @@ const WORDS_DRAWN_AS: [(&str, &str); 3] = [("plot", "plot"), ("box", "boxplot"),
 /// A kind's style a renderer may draw on its own, listed among its kinds as `<kind>-<word>`.
 pub const FORMS: [(&str, &str, &str); 1] = [("steps", "style", "ticks")];
 
-pub(crate) const ROLES: [(&str, &str); 21] = [
+pub(crate) const ROLES: [(&str, &str); 22] = [
     ("modal", "dialog"),
     ("sheet", "dialog"),
     ("section", "region"),
@@ -48,6 +48,7 @@ pub(crate) const ROLES: [(&str, &str); 21] = [
     ("alert", "status"),
     ("skeleton", "status"),
     ("pagination", "navigation"),
+    ("toolbar", "toolbar"),
 ];
 pub(crate) const NAMES: [&str; 9] = [
     "label",
@@ -83,6 +84,7 @@ pub fn a11y(v: &Value) -> (&str, &str) {
         "button" | "editor" => "button",
         "modal" | "sheet" if text_of(v, "variant") == Some("alert") => "alertdialog",
         "alert" if text_of(v, "tone") == Some("bad") => "alert",
+        "toolbar" if text_of(v, "style") == Some("status") => "status",
         _ => ROLES.iter().find(|(k, _)| *k == kind).map_or("group", |(_, r)| r),
     };
     let name = NAMES

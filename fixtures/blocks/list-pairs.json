@@ -1,0 +1,60 @@
+{
+  "type": "list",
+  "id": "pairs",
+  "rows": [
+    {
+      "type": "row",
+      "id": "branch",
+      "title": "Branch",
+      "value": "staging"
+    },
+    {
+      "type": "row",
+      "id": "sha",
+      "title": "SHA",
+      "value": "480b2eb",
+      "button": {
+        "label": "Copy SHA",
+        "tap": {
+          "copy": "480b2eb9c1d27f0a5e6b3c48d9f1a7e2b5c0d3e4"
+        }
+      }
+    },
+    {
+      "type": "row",
+      "id": "status",
+      "title": "Status",
+      "badge": {
+        "text": "running",
+        "tone": "working"
+      }
+    },
+    {
+      "type": "row",
+      "id": "owner",
+      "title": "Owner",
+      "value": "@jkmacmini",
+      "tap": {
+        "url": "https://example.com/jkmacmini"
+      }
+    },
+    {
+      "type": "row",
+      "id": "checks",
+      "title": "Checks passed",
+      "value": 14,
+      "button": {
+        "label": "Open PR",
+        "action": "open-pr"
+      }
+    },
+    {
+      "type": "row",
+      "id": "region",
+      "title": "Region",
+      "value": "ap-southeast-1"
+    }
+  ],
+  "style": "pairs",
+  "columns": 3
+}

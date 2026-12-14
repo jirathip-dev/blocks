@@ -1,0 +1,14 @@
+{
+  "end": [
+    {
+      "label": "synced",
+      "priority": "low",
+      "value": "4s ago"
+    }
+  ],
+  "id": "status",
+  "label": "Fleet status",
+  "start": [],
+  "style": "status",
+  "type": "toolbar"
+}

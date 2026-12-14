@@ -3960,6 +3960,69 @@
       "type": "list"
     },
     {
+      "columns": 3,
+      "fallback": {
+        "title": "list"
+      },
+      "id": "pairs",
+      "rows": [
+        {
+          "id": "branch",
+          "title": "Branch",
+          "type": "row",
+          "value": "staging"
+        },
+        {
+          "button": {
+            "label": "Copy SHA",
+            "tap": {
+              "copy": "480b2eb9c1d27f0a5e6b3c48d9f1a7e2b5c0d3e4"
+            }
+          },
+          "id": "sha",
+          "title": "SHA",
+          "type": "row",
+          "value": "480b2eb"
+        },
+        {
+          "badge": {
+            "text": "running",
+            "tone": "working"
+          },
+          "id": "status",
+          "title": "Status",
+          "type": "row"
+        },
+        {
+          "id": "owner",
+          "tap": {
+            "url": "https://example.com/jkmacmini"
+          },
+          "title": "Owner",
+          "type": "row",
+          "value": "@jkmacmini"
+        },
+        {
+          "button": {
+            "action": "open-pr",
+            "label": "Open PR"
+          },
+          "id": "checks",
+          "title": "Checks passed",
+          "type": "row",
+          "value": 14
+        },
+        {
+          "id": "region",
+          "title": "Region",
+          "type": "row",
+          "value": "ap-southeast-1"
+        }
+      ],
+      "style": "pairs",
+      "type": "list"
+    },
+    {
       "badge": {
         "text": "passed",
         "tone": "ok"
@@ -14638,6 +14701,133 @@
       "placeholder": "Type a command or search…",
       "query": "find",
       "type": "command"
+    },
+    {
+      "center": [
+        {
+          "group": [
+            {
+              "id": "view-list",
+              "label": "List",
+              "pressed": true,
+              "tap": {
+                "action": "view-list"
+              }
+            },
+            {
+              "id": "view-board",
+              "label": "Board",
+              "tap": {
+                "action": "view-board"
+              }
+            }
+          ],
+          "id": "view",
+          "label": "View"
+        }
+      ],
+      "end": [
+        {
+          "confirm": {
+            "ok": "Pause",
+            "title": "Pause every lane?"
+          },
+          "id": "pause",
+          "label": "Pause all",
+          "priority": "low",
+          "tap": {
+            "action": "pause"
+          }
+        },
+        {
+          "icon": "plus",
+          "id": "spawn",
+          "label": "Spawn",
+          "style": "primary",
+          "tap": {
+            "action": "spawn"
+          }
+        }
+      ],
+      "fallback": {
+        "title": "Lanes"
+      },
+      "id": "lanes-bar",
+      "label": "Lanes",
+      "overflow": [
+        {
+          "action": "export",
+          "label": "Export"
+        },
+        {
+          "action": "settings",
+          "label": "Settings"
+        }
+      ],
+      "start": [
+        {
+          "icon": "search",
+          "id": "search",
+          "label": "Search lanes",
+          "tap": {
+            "action": "search"
+          }
+        },
+        {
+          "icon": "filter",
+          "id": "filter",
+          "label": "Filter",
+          "menu": [
+            {
+              "action": "filter-running",
+              "label": "Running"
+            },
+            {
+              "action": "filter-failed",
+              "label": "Failed"
+            }
+          ],
+          "tap": {
+            "action": "filter"
+          },
+          "value": 2
+        }
+      ],
+      "type": "toolbar"
+    },
+    {
+      "end": [
+        {
+          "label": "synced",
+          "priority": "low",
+          "value": "4s ago"
+        }
+      ],
+      "fallback": {
+        "title": "Fleet status"
+      },
+      "id": "status",
+      "label": "Fleet status",
+      "start": [
+        {
+          "label": "lanes",
+          "tone": "ok",
+          "value": "10/10"
+        },
+        {
+          "label": "staging"
+        },
+        {
+          "label": "failed",
+          "tap": {
+            "url": "https://example.com/lanes?state=failed"
+          },
+          "tone": "bad",
+          "value": "1"
+        }
+      ],
+      "style": "status",
+      "type": "toolbar"
     }
   ],
   "fallback": {

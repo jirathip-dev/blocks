@@ -30,10 +30,10 @@ mod ticks;
 mod toast;
 mod tokens;
 mod tones;
+mod toolbar;
 mod trail;
 
-use blocks::tree::{check, expect, Drawn as Way};
-use blocks::{Block, Built, Have, Mirror, Synced};
+use blocks::{tree::check, tree::expect, tree::Drawn as Way, Block, Built, Have, Mirror, Synced};
 use blocks_desktop::{kinds, Kit, Pack, Stage};
 use support::{every, json, labels, pass, pass_with, root, staged};
 

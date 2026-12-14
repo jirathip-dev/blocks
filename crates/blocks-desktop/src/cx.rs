@@ -176,6 +176,7 @@ pub(crate) struct Cx<'a> {
     pub(crate) lane: bool,
     pub(crate) slot: f32,
     pub(crate) tile: bool,
+    pub(crate) pair: Option<bool>,
     pub(crate) in_trace: bool,
     pub(crate) source_idx: Option<usize>,
     pub(crate) rail: Option<Rail>,
@@ -199,6 +200,7 @@ fn role(r: &str) -> Role {
         "button" => Role::Button,
         "status" => Role::Status,
         "alert" => Role::Alert,
+        "toolbar" => Role::Toolbar,
         _ => Role::Group,
     }
 }
@@ -244,6 +246,7 @@ impl<'a> Cx<'a> {
             lane: false,
             slot: 0.0,
             tile: false,
+            pair: None,
             in_trace: false,
             source_idx: None,
             rail: None,
@@ -515,6 +518,7 @@ impl<'a> Cx<'a> {
         if matches!(b, Block::Row(_)) {
             (inner.slot, inner.tile) = (self.slot, self.tile);
             inner.rail = self.rail.take();
+            inner.pair = self.pair;
         }
         let same = |p: &Node| {
             p.drawn != Way::Hidden && p.kind == plan.kind && p.variant == plan.variant && p.name == plan.name

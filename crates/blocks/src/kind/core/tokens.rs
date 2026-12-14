@@ -38,13 +38,14 @@ impl Tokens {
     }
 }
 
-/// Why a token bar's `rows` or a row's `cells` fail their block-list rules, if they do.
+/// Why a token bar's or a pairs list's `rows` or a row's `cells` fail their block-list rules, if they do.
 #[must_use]
 pub fn stray(kind: &str, o: &crate::kind::Fields) -> Option<String> {
     if kind == "row" {
         return Row::stray(o);
     }
-    let rows = o.get("rows").filter(|_| kind == "tokens");
+    let pairs = kind == "list" && o.get("style").and_then(serde_json::Value::as_str) == Some("pairs");
+    let rows = o.get("rows").filter(|_| kind == "tokens" || pairs);
     let rows = rows
         .and_then(serde_json::Value::as_array)
         .into_iter()
@@ -52,7 +53,8 @@ pub fn stray(kind: &str, o: &crate::kind::Fields) -> Option<String> {
     let other = rows
         .into_iter()
         .any(|r| r.get("type").and_then(serde_json::Value::as_str) != Some("row"));
-    other.then(|| "a block other than a `row` in `rows`".into())
+    let what = if pairs { "a block other than a `row` in a pairs list" } else { "a block other than a `row` in `rows`" };
+    other.then(|| what.into())
 }
 
 impl Fit for Tokens {

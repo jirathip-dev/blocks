@@ -209,7 +209,9 @@ export type Block = ({
     type: "tree";
 } & Tree) | ({
     type: "command";
-} & Command) | (AppBlock & {
+} & Command) | ({
+    type: "toolbar";
+} & Toolbar) | (AppBlock & {
     [key: string]: unknown;
 });
 export type Bound = {
@@ -973,6 +975,7 @@ export type Link = {
 };
 export type List = {
     across?: boolean | null;
+    columns?: number | null;
     density?: Density | null;
     empty?: EmptyState | null;
     id?: string | null;
@@ -982,7 +985,7 @@ export type List = {
     show?: Expr | null;
     style?: ListStyle | null;
 };
-export type ListStyle = "feed";
+export type ListStyle = "feed" | "pairs";
 export type Lit = null | boolean | number | string;
 export type Load = "calm" | "busy" | "held";
 export type Locale = {
@@ -2335,6 +2338,32 @@ export type Tool = {
 };
 export type ToolKind = "tool" | "thought" | "source" | "plan";
 export type ToolState = "running" | "done" | "failed";
+export type Toolbar = {
+    center?: ToolbarItem[] | null;
+    end?: ToolbarItem[] | null;
+    id?: string | null;
+    label: string;
+    overflow?: Act[] | null;
+    show?: Expr | null;
+    start?: ToolbarItem[] | null;
+    style?: ToolbarStyle | null;
+};
+export type ToolbarItem = {
+    confirm?: Confirm | null;
+    group?: ToolbarItem[] | null;
+    icon?: string | null;
+    id?: string | null;
+    label: string;
+    menu?: Act[] | null;
+    pressed?: boolean | null;
+    priority?: ToolbarPriority | null;
+    style?: ButtonStyle | null;
+    tap?: Tap | null;
+    tone?: Tone | null;
+    value?: Shown | null;
+};
+export type ToolbarPriority = "normal" | "low";
+export type ToolbarStyle = "actions" | "status";
 export type Total = "sum" | "avg" | "count";
 export type Trace = {
     name: string;
@@ -2435,4 +2464,4 @@ export type Why = "evicted" | "unpaired" | "handover";
 export type Working = {
     since: string;
 };
-export type Kind = "screen" | "modal" | "sheet" | "section" | "list" | "row" | "card" | "choice" | "form" | "config" | "secret" | "run" | "button" | "chips" | "stat" | "text" | "images" | "web" | "diff" | "editor" | "scene" | "diagram" | "composer" | "lines" | "prose" | "hero" | "media" | "nav" | "sidebar" | "island" | "table" | "steps" | "chart" | "toast" | "pages" | "timeline" | "import" | "message" | "tool" | "boxplot" | "heat" | "plot" | "glance" | "gauge" | "terminal" | "face" | "keyrow" | "tokens" | "alert" | "filter" | "skeleton" | "pagination" | "tree" | "command";
+export type Kind = "screen" | "modal" | "sheet" | "section" | "list" | "row" | "card" | "choice" | "form" | "config" | "secret" | "run" | "button" | "chips" | "stat" | "text" | "images" | "web" | "diff" | "editor" | "scene" | "diagram" | "composer" | "lines" | "prose" | "hero" | "media" | "nav" | "sidebar" | "island" | "table" | "steps" | "chart" | "toast" | "pages" | "timeline" | "import" | "message" | "tool" | "boxplot" | "heat" | "plot" | "glance" | "gauge" | "terminal" | "face" | "keyrow" | "tokens" | "alert" | "filter" | "skeleton" | "pagination" | "tree" | "command" | "toolbar";

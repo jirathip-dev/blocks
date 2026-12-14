@@ -54,6 +54,7 @@ kinds! {
     pagination { Pagination(Pagination) = "pagination" }
     tree { Tree(Tree) = "tree" }
     command { Command(Command) = "command" }
+    toolbar { Toolbar(Toolbar) = "toolbar" }
 }
 
 olds! {

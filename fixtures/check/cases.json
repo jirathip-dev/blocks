@@ -5588,6 +5588,71 @@
   {
     "app": [],
     "faults": [],
+    "name": "fixtures/blocks/list-pairs.json",
+    "screen": {
+      "columns": 3,
+      "id": "pairs",
+      "rows": [
+        {
+          "id": "branch",
+          "title": "Branch",
+          "type": "row",
+          "value": "staging"
+        },
+        {
+          "button": {
+            "label": "Copy SHA",
+            "tap": {
+              "copy": "480b2eb9c1d27f0a5e6b3c48d9f1a7e2b5c0d3e4"
+            }
+          },
+          "id": "sha",
+          "title": "SHA",
+          "type": "row",
+          "value": "480b2eb"
+        },
+        {
+          "badge": {
+            "text": "running",
+            "tone": "working"
+          },
+          "id": "status",
+          "title": "Status",
+          "type": "row"
+        },
+        {
+          "id": "owner",
+          "tap": {
+            "url": "https://example.com/jkmacmini"
+          },
+          "title": "Owner",
+          "type": "row",
+          "value": "@jkmacmini"
+        },
+        {
+          "button": {
+            "action": "open-pr",
+            "label": "Open PR"
+          },
+          "id": "checks",
+          "title": "Checks passed",
+          "type": "row",
+          "value": 14
+        },
+        {
+          "id": "region",
+          "title": "Region",
+          "type": "row",
+          "value": "ap-southeast-1"
+        }
+      ],
+      "style": "pairs",
+      "type": "list"
+    }
+  },
+  {
+    "app": [],
+    "faults": [],
     "name": "fixtures/blocks/list.json",
     "screen": {
       "empty": "No rows yet.",
@@ -15969,6 +16034,137 @@
   {
     "app": [],
     "faults": [],
+    "name": "fixtures/blocks/toolbar-status.json",
+    "screen": {
+      "end": [
+        {
+          "label": "synced",
+          "priority": "low",
+          "value": "4s ago"
+        }
+      ],
+      "id": "status",
+      "label": "Fleet status",
+      "start": [
+        {
+          "label": "lanes",
+          "tone": "ok",
+          "value": "10/10"
+        },
+        {
+          "label": "staging"
+        },
+        {
+          "label": "failed",
+          "tap": {
+            "url": "https://example.com/lanes?state=failed"
+          },
+          "tone": "bad",
+          "value": "1"
+        }
+      ],
+      "style": "status",
+      "type": "toolbar"
+    }
+  },
+  {
+    "app": [],
+    "faults": [],
+    "name": "fixtures/blocks/toolbar.json",
+    "screen": {
+      "center": [
+        {
+          "group": [
+            {
+              "id": "view-list",
+              "label": "List",
+              "pressed": true,
+              "tap": {
+                "action": "view-list"
+              }
+            },
+            {
+              "id": "view-board",
+              "label": "Board",
+              "tap": {
+                "action": "view-board"
+              }
+            }
+          ],
+          "id": "view",
+          "label": "View"
+        }
+      ],
+      "end": [
+        {
+          "confirm": {
+            "ok": "Pause",
+            "title": "Pause every lane?"
+          },
+          "id": "pause",
+          "label": "Pause all",
+          "priority": "low",
+          "tap": {
+            "action": "pause"
+          }
+        },
+        {
+          "icon": "plus",
+          "id": "spawn",
+          "label": "Spawn",
+          "style": "primary",
+          "tap": {
+            "action": "spawn"
+          }
+        }
+      ],
+      "id": "lanes-bar",
+      "label": "Lanes",
+      "overflow": [
+        {
+          "action": "export",
+          "label": "Export"
+        },
+        {
+          "action": "settings",
+          "label": "Settings"
+        }
+      ],
+      "start": [
+        {
+          "icon": "search",
+          "id": "search",
+          "label": "Search lanes",
+          "tap": {
+            "action": "search"
+          }
+        },
+        {
+          "icon": "filter",
+          "id": "filter",
+          "label": "Filter",
+          "menu": [
+            {
+              "action": "filter-running",
+              "label": "Running"
+            },
+            {
+              "action": "filter-failed",
+              "label": "Failed"
+            }
+          ],
+          "tap": {
+            "action": "filter"
+          },
+          "value": 2
+        }
+      ],
+      "type": "toolbar"
+    }
+  },
+  {
+    "app": [],
+    "faults": [],
     "name": "fixtures/blocks/tree-fleet.json",
     "screen": {
       "density": "compact",
@@ -16290,8 +16486,8 @@
       },
       {
         "at": [
-          "/blocks/58",
-          "/blocks/61"
+          "/blocks/59",
+          "/blocks/62"
         ],
         "fault": "twice",
         "id": "joined"
@@ -16299,15 +16495,15 @@
       {
         "at": [
           "/blocks/7/blocks/1",
-          "/blocks/61/blocks/0"
+          "/blocks/62/blocks/0"
         ],
         "fault": "twice",
         "id": "hint"
       },
       {
         "at": [
-          "/blocks/54",
-          "/blocks/66"
+          "/blocks/55",
+          "/blocks/67"
         ],
         "fault": "twice",
         "id": "chips"
@@ -16315,39 +16511,39 @@
       {
         "at": [
           "/blocks/11",
-          "/blocks/71"
+          "/blocks/72"
         ],
         "fault": "twice",
         "id": "crew"
       },
       {
         "at": [
-          "/blocks/55",
-          "/blocks/74"
+          "/blocks/56",
+          "/blocks/75"
         ],
         "fault": "twice",
         "id": "changed"
       },
       {
         "at": [
-          "/blocks/71",
-          "/blocks/80"
+          "/blocks/72",
+          "/blocks/81"
         ],
         "fault": "twice",
         "id": "crew"
       },
       {
         "at": [
-          "/blocks/61/blocks/0",
-          "/blocks/86"
+          "/blocks/62/blocks/0",
+          "/blocks/87"
         ],
         "fault": "twice",
         "id": "hint"
       },
       {
         "at": [
-          "/blocks/75",
-          "/blocks/96"
+          "/blocks/76",
+          "/blocks/97"
         ],
         "fault": "twice",
         "id": "code"
@@ -16355,7 +16551,7 @@
       {
         "at": [
           "/blocks/7/blocks/2",
-          "/blocks/107"
+          "/blocks/108"
         ],
         "fault": "twice",
         "id": "say"
@@ -16364,7 +16560,7 @@
         "action": "say",
         "at": [
           "/blocks/7/blocks/2",
-          "/blocks/107"
+          "/blocks/108"
         ],
         "block": "say",
         "fault": "act-twice"
@@ -16372,7 +16568,7 @@
       {
         "at": [
           "/blocks/8",
-          "/blocks/119"
+          "/blocks/120"
         ],
         "fault": "twice",
         "id": "bar"
@@ -16380,7 +16576,7 @@
       {
         "at": [
           "/blocks/2",
-          "/blocks/123"
+          "/blocks/124"
         ],
         "fault": "twice",
         "id": "side"
@@ -16388,7 +16584,7 @@
       {
         "at": [
           "/blocks/2/blocks/0",
-          "/blocks/130"
+          "/blocks/131"
         ],
         "fault": "twice",
         "id": "lines"
@@ -16396,15 +16592,23 @@
       {
         "at": [
           "/blocks/10",
-          "/blocks/156"
+          "/blocks/157"
         ],
         "fault": "twice",
         "id": "chat"
       },
       {
         "at": [
+          "/blocks/49/rows/3",
+          "/blocks/160"
+        ],
+        "fault": "twice",
+        "id": "owner"
+      },
+      {
+        "at": [
           "/blocks/42",
-          "/blocks/166"
+          "/blocks/167"
         ],
         "fault": "twice",
         "id": "trace"
@@ -16412,7 +16616,7 @@
       {
         "at": [
           "/blocks/42/blocks/1",
-          "/blocks/166/blocks/1"
+          "/blocks/167/blocks/1"
         ],
         "fault": "twice",
         "id": "trace-edit"
@@ -16420,15 +16624,15 @@
       {
         "at": [
           "/blocks/16",
-          "/blocks/180"
+          "/blocks/181"
         ],
         "fault": "twice",
         "id": "bare"
       },
       {
         "at": [
-          "/blocks/59",
-          "/blocks/193"
+          "/blocks/60",
+          "/blocks/194"
         ],
         "fault": "twice",
         "id": "card"
@@ -16436,10 +16640,18 @@
       {
         "at": [
           "/blocks/9/blocks/0",
-          "/blocks/195"
+          "/blocks/196"
         ],
         "fault": "twice",
         "id": "runs"
+      },
+      {
+        "at": [
+          "/blocks/49/rows/2",
+          "/blocks/204"
+        ],
+        "fault": "twice",
+        "id": "status"
       },
       {
         "fault": "state",
@@ -20430,6 +20642,69 @@
             }
           ],
           "style": "feed",
+          "type": "list"
+        },
+        {
+          "columns": 3,
+          "fallback": {
+            "title": "list"
+          },
+          "id": "pairs",
+          "rows": [
+            {
+              "id": "branch",
+              "title": "Branch",
+              "type": "row",
+              "value": "staging"
+            },
+            {
+              "button": {
+                "label": "Copy SHA",
+                "tap": {
+                  "copy": "480b2eb9c1d27f0a5e6b3c48d9f1a7e2b5c0d3e4"
+                }
+              },
+              "id": "sha",
+              "title": "SHA",
+              "type": "row",
+              "value": "480b2eb"
+            },
+            {
+              "badge": {
+                "text": "running",
+                "tone": "working"
+              },
+              "id": "status",
+              "title": "Status",
+              "type": "row"
+            },
+            {
+              "id": "owner",
+              "tap": {
+                "url": "https://example.com/jkmacmini"
+              },
+              "title": "Owner",
+              "type": "row",
+              "value": "@jkmacmini"
+            },
+            {
+              "button": {
+                "action": "open-pr",
+                "label": "Open PR"
+              },
+              "id": "checks",
+              "title": "Checks passed",
+              "type": "row",
+              "value": 14
+            },
+            {
+              "id": "region",
+              "title": "Region",
+              "type": "row",
+              "value": "ap-southeast-1"
+            }
+          ],
+          "style": "pairs",
           "type": "list"
         },
         {
@@ -31111,6 +31386,133 @@
           "placeholder": "Type a command or search…",
           "query": "find",
           "type": "command"
+        },
+        {
+          "center": [
+            {
+              "group": [
+                {
+                  "id": "view-list",
+                  "label": "List",
+                  "pressed": true,
+                  "tap": {
+                    "action": "view-list"
+                  }
+                },
+                {
+                  "id": "view-board",
+                  "label": "Board",
+                  "tap": {
+                    "action": "view-board"
+                  }
+                }
+              ],
+              "id": "view",
+              "label": "View"
+            }
+          ],
+          "end": [
+            {
+              "confirm": {
+                "ok": "Pause",
+                "title": "Pause every lane?"
+              },
+              "id": "pause",
+              "label": "Pause all",
+              "priority": "low",
+              "tap": {
+                "action": "pause"
+              }
+            },
+            {
+              "icon": "plus",
+              "id": "spawn",
+              "label": "Spawn",
+              "style": "primary",
+              "tap": {
+                "action": "spawn"
+              }
+            }
+          ],
+          "fallback": {
+            "title": "Lanes"
+          },
+          "id": "lanes-bar",
+          "label": "Lanes",
+          "overflow": [
+            {
+              "action": "export",
+              "label": "Export"
+            },
+            {
+              "action": "settings",
+              "label": "Settings"
+            }
+          ],
+          "start": [
+            {
+              "icon": "search",
+              "id": "search",
+              "label": "Search lanes",
+              "tap": {
+                "action": "search"
+              }
+            },
+            {
+              "icon": "filter",
+              "id": "filter",
+              "label": "Filter",
+              "menu": [
+                {
+                  "action": "filter-running",
+                  "label": "Running"
+                },
+                {
+                  "action": "filter-failed",
+                  "label": "Failed"
+                }
+              ],
+              "tap": {
+                "action": "filter"
+              },
+              "value": 2
+            }
+          ],
+          "type": "toolbar"
+        },
+        {
+          "end": [
+            {
+              "label": "synced",
+              "priority": "low",
+              "value": "4s ago"
+            }
+          ],
+          "fallback": {
+            "title": "Fleet status"
+          },
+          "id": "status",
+          "label": "Fleet status",
+          "start": [
+            {
+              "label": "lanes",
+              "tone": "ok",
+              "value": "10/10"
+            },
+            {
+              "label": "staging"
+            },
+            {
+              "label": "failed",
+              "tap": {
+                "url": "https://example.com/lanes?state=failed"
+              },
+              "tone": "bad",
+              "value": "1"
+            }
+          ],
+          "style": "status",
+          "type": "toolbar"
         }
       ],
       "fallback": {

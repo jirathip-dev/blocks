@@ -1,0 +1,1079 @@
+{
+  "end": [
+    {
+      "label": "synced",
+      "priority": "low",
+      "value": "4s ago"
+    }
+  ],
+  "id": "status",
+  "label": "Fleet status",
+  "start": [
+    {
+      "label": "lanes",
+      "tone": "ok",
+      "value": "10/10-0"
+    },
+    {
+      "label": "staging"
+    },
+    {
+      "label": "failed",
+      "tap": {
+        "url": "https://example.com/lanes?state=failed"
+      },
+      "tone": "bad",
+      "value": "1-2"
+    },
+    {
+      "label": "lanes",
+      "tone": "ok",
+      "value": "10/10-3"
+    },
+    {
+      "label": "staging"
+    },
+    {
+      "label": "failed",
+      "tap": {
+        "url": "https://example.com/lanes?state=failed"
+      },
+      "tone": "bad",
+      "value": "1-5"
+    },
+    {
+      "label": "lanes",
+      "tone": "ok",
+      "value": "10/10-6"
+    },
+    {
+      "label": "staging"
+    },
+    {
+      "label": "failed",
+      "tap": {
+        "url": "https://example.com/lanes?state=failed"
+      },
+      "tone": "bad",
+      "value": "1-8"
+    },
+    {
+      "label": "lanes",
+      "tone": "ok",
+      "value": "10/10-9"
+    },
+    {
+      "label": "staging"
+    },
+    {
+      "label": "failed",
+      "tap": {
+        "url": "https://example.com/lanes?state=failed"
+      },
+      "tone": "bad",
+      "value": "1-11"
+    },
+    {
+      "label": "lanes",
+      "tone": "ok",
+      "value": "10/10-12"
+    },
+    {
+      "label": "staging"
+    },
+    {
+      "label": "failed",
+      "tap": {
+        "url": "https://example.com/lanes?state=failed"
+      },
+      "tone": "bad",
+      "value": "1-14"
+    },
+    {
+      "label": "lanes",
+      "tone": "ok",
+      "value": "10/10-15"
+    },
+    {
+      "label": "staging"
+    },
+    {
+      "label": "failed",
+      "tap": {
+        "url": "https://example.com/lanes?state=failed"
+      },
+      "tone": "bad",
+      "value": "1-17"
+    },
+    {
+      "label": "lanes",
+      "tone": "ok",
+      "value": "10/10-18"
+    },
+    {
+      "label": "staging"
+    },
+    {
+      "label": "failed",
+      "tap": {
+        "url": "https://example.com/lanes?state=failed"
+      },
+      "tone": "bad",
+      "value": "1-20"
+    },
+    {
+      "label": "lanes",
+      "tone": "ok",
+      "value": "10/10-21"
+    },
+    {
+      "label": "staging"
+    },
+    {
+      "label": "failed",
+      "tap": {
+        "url": "https://example.com/lanes?state=failed"
+      },
+      "tone": "bad",
+      "value": "1-23"
+    },
+    {
+      "label": "lanes",
+      "tone": "ok",
+      "value": "10/10-24"
+    },
+    {
+      "label": "staging"
+    },
+    {
+      "label": "failed",
+      "tap": {
+        "url": "https://example.com/lanes?state=failed"
+      },
+      "tone": "bad",
+      "value": "1-26"
+    },
+    {
+      "label": "lanes",
+      "tone": "ok",
+      "value": "10/10-27"
+    },
+    {
+      "label": "staging"
+    },
+    {
+      "label": "failed",
+      "tap": {
+        "url": "https://example.com/lanes?state=failed"
+      },
+      "tone": "bad",
+      "value": "1-29"
+    },
+    {
+      "label": "lanes",
+      "tone": "ok",
+      "value": "10/10-30"
+    },
+    {
+      "label": "staging"
+    },
+    {
+      "label": "failed",
+      "tap": {
+        "url": "https://example.com/lanes?state=failed"
+      },
+      "tone": "bad",
+      "value": "1-32"
+    },
+    {
+      "label": "lanes",
+      "tone": "ok",
+      "value": "10/10-33"
+    },
+    {
+      "label": "staging"
+    },
+    {
+      "label": "failed",
+      "tap": {
+        "url": "https://example.com/lanes?state=failed"
+      },
+      "tone": "bad",
+      "value": "1-35"
+    },
+    {
+      "label": "lanes",
+      "tone": "ok",
+      "value": "10/10-36"
+    },
+    {
+      "label": "staging"
+    },
+    {
+      "label": "failed",
+      "tap": {
+        "url": "https://example.com/lanes?state=failed"
+      },
+      "tone": "bad",
+      "value": "1-38"
+    },
+    {
+      "label": "lanes",
+      "tone": "ok",
+      "value": "10/10-39"
+    },
+    {
+      "label": "staging"
+    },
+    {
+      "label": "failed",
+      "tap": {
+        "url": "https://example.com/lanes?state=failed"
+      },
+      "tone": "bad",
+      "value": "1-41"
+    },
+    {
+      "label": "lanes",
+      "tone": "ok",
+      "value": "10/10-42"
+    },
+    {
+      "label": "staging"
+    },
+    {
+      "label": "failed",
+      "tap": {
+        "url": "https://example.com/lanes?state=failed"
+      },
+      "tone": "bad",
+      "value": "1-44"
+    },
+    {
+      "label": "lanes",
+      "tone": "ok",
+      "value": "10/10-45"
+    },
+    {
+      "label": "staging"
+    },
+    {
+      "label": "failed",
+      "tap": {
+        "url": "https://example.com/lanes?state=failed"
+      },
+      "tone": "bad",
+      "value": "1-47"
+    },
+    {
+      "label": "lanes",
+      "tone": "ok",
+      "value": "10/10-48"
+    },
+    {
+      "label": "staging"
+    },
+    {
+      "label": "failed",
+      "tap": {
+        "url": "https://example.com/lanes?state=failed"
+      },
+      "tone": "bad",
+      "value": "1-50"
+    },
+    {
+      "label": "lanes",
+      "tone": "ok",
+      "value": "10/10-51"
+    },
+    {
+      "label": "staging"
+    },
+    {
+      "label": "failed",
+      "tap": {
+        "url": "https://example.com/lanes?state=failed"
+      },
+      "tone": "bad",
+      "value": "1-53"
+    },
+    {
+      "label": "lanes",
+      "tone": "ok",
+      "value": "10/10-54"
+    },
+    {
+      "label": "staging"
+    },
+    {
+      "label": "failed",
+      "tap": {
+        "url": "https://example.com/lanes?state=failed"
+      },
+      "tone": "bad",
+      "value": "1-56"
+    },
+    {
+      "label": "lanes",
+      "tone": "ok",
+      "value": "10/10-57"
+    },
+    {
+      "label": "staging"
+    },
+    {
+      "label": "failed",
+      "tap": {
+        "url": "https://example.com/lanes?state=failed"
+      },
+      "tone": "bad",
+      "value": "1-59"
+    },
+    {
+      "label": "lanes",
+      "tone": "ok",
+      "value": "10/10-60"
+    },
+    {
+      "label": "staging"
+    },
+    {
+      "label": "failed",
+      "tap": {
+        "url": "https://example.com/lanes?state=failed"
+      },
+      "tone": "bad",
+      "value": "1-62"
+    },
+    {
+      "label": "lanes",
+      "tone": "ok",
+      "value": "10/10-63"
+    },
+    {
+      "label": "staging"
+    },
+    {
+      "label": "failed",
+      "tap": {
+        "url": "https://example.com/lanes?state=failed"
+      },
+      "tone": "bad",
+      "value": "1-65"
+    },
+    {
+      "label": "lanes",
+      "tone": "ok",
+      "value": "10/10-66"
+    },
+    {
+      "label": "staging"
+    },
+    {
+      "label": "failed",
+      "tap": {
+        "url": "https://example.com/lanes?state=failed"
+      },
+      "tone": "bad",
+      "value": "1-68"
+    },
+    {
+      "label": "lanes",
+      "tone": "ok",
+      "value": "10/10-69"
+    },
+    {
+      "label": "staging"
+    },
+    {
+      "label": "failed",
+      "tap": {
+        "url": "https://example.com/lanes?state=failed"
+      },
+      "tone": "bad",
+      "value": "1-71"
+    },
+    {
+      "label": "lanes",
+      "tone": "ok",
+      "value": "10/10-72"
+    },
+    {
+      "label": "staging"
+    },
+    {
+      "label": "failed",
+      "tap": {
+        "url": "https://example.com/lanes?state=failed"
+      },
+      "tone": "bad",
+      "value": "1-74"
+    },
+    {
+      "label": "lanes",
+      "tone": "ok",
+      "value": "10/10-75"
+    },
+    {
+      "label": "staging"
+    },
+    {
+      "label": "failed",
+      "tap": {
+        "url": "https://example.com/lanes?state=failed"
+      },
+      "tone": "bad",
+      "value": "1-77"
+    },
+    {
+      "label": "lanes",
+      "tone": "ok",
+      "value": "10/10-78"
+    },
+    {
+      "label": "staging"
+    },
+    {
+      "label": "failed",
+      "tap": {
+        "url": "https://example.com/lanes?state=failed"
+      },
+      "tone": "bad",
+      "value": "1-80"
+    },
+    {
+      "label": "lanes",
+      "tone": "ok",
+      "value": "10/10-81"
+    },
+    {
+      "label": "staging"
+    },
+    {
+      "label": "failed",
+      "tap": {
+        "url": "https://example.com/lanes?state=failed"
+      },
+      "tone": "bad",
+      "value": "1-83"
+    },
+    {
+      "label": "lanes",
+      "tone": "ok",
+      "value": "10/10-84"
+    },
+    {
+      "label": "staging"
+    },
+    {
+      "label": "failed",
+      "tap": {
+        "url": "https://example.com/lanes?state=failed"
+      },
+      "tone": "bad",
+      "value": "1-86"
+    },
+    {
+      "label": "lanes",
+      "tone": "ok",
+      "value": "10/10-87"
+    },
+    {
+      "label": "staging"
+    },
+    {
+      "label": "failed",
+      "tap": {
+        "url": "https://example.com/lanes?state=failed"
+      },
+      "tone": "bad",
+      "value": "1-89"
+    },
+    {
+      "label": "lanes",
+      "tone": "ok",
+      "value": "10/10-90"
+    },
+    {
+      "label": "staging"
+    },
+    {
+      "label": "failed",
+      "tap": {
+        "url": "https://example.com/lanes?state=failed"
+      },
+      "tone": "bad",
+      "value": "1-92"
+    },
+    {
+      "label": "lanes",
+      "tone": "ok",
+      "value": "10/10-93"
+    },
+    {
+      "label": "staging"
+    },
+    {
+      "label": "failed",
+      "tap": {
+        "url": "https://example.com/lanes?state=failed"
+      },
+      "tone": "bad",
+      "value": "1-95"
+    },
+    {
+      "label": "lanes",
+      "tone": "ok",
+      "value": "10/10-96"
+    },
+    {
+      "label": "staging"
+    },
+    {
+      "label": "failed",
+      "tap": {
+        "url": "https://example.com/lanes?state=failed"
+      },
+      "tone": "bad",
+      "value": "1-98"
+    },
+    {
+      "label": "lanes",
+      "tone": "ok",
+      "value": "10/10-99"
+    },
+    {
+      "label": "staging"
+    },
+    {
+      "label": "failed",
+      "tap": {
+        "url": "https://example.com/lanes?state=failed"
+      },
+      "tone": "bad",
+      "value": "1-101"
+    },
+    {
+      "label": "lanes",
+      "tone": "ok",
+      "value": "10/10-102"
+    },
+    {
+      "label": "staging"
+    },
+    {
+      "label": "failed",
+      "tap": {
+        "url": "https://example.com/lanes?state=failed"
+      },
+      "tone": "bad",
+      "value": "1-104"
+    },
+    {
+      "label": "lanes",
+      "tone": "ok",
+      "value": "10/10-105"
+    },
+    {
+      "label": "staging"
+    },
+    {
+      "label": "failed",
+      "tap": {
+        "url": "https://example.com/lanes?state=failed"
+      },
+      "tone": "bad",
+      "value": "1-107"
+    },
+    {
+      "label": "lanes",
+      "tone": "ok",
+      "value": "10/10-108"
+    },
+    {
+      "label": "staging"
+    },
+    {
+      "label": "failed",
+      "tap": {
+        "url": "https://example.com/lanes?state=failed"
+      },
+      "tone": "bad",
+      "value": "1-110"
+    },
+    {
+      "label": "lanes",
+      "tone": "ok",
+      "value": "10/10-111"
+    },
+    {
+      "label": "staging"
+    },
+    {
+      "label": "failed",
+      "tap": {
+        "url": "https://example.com/lanes?state=failed"
+      },
+      "tone": "bad",
+      "value": "1-113"
+    },
+    {
+      "label": "lanes",
+      "tone": "ok",
+      "value": "10/10-114"
+    },
+    {
+      "label": "staging"
+    },
+    {
+      "label": "failed",
+      "tap": {
+        "url": "https://example.com/lanes?state=failed"
+      },
+      "tone": "bad",
+      "value": "1-116"
+    },
+    {
+      "label": "lanes",
+      "tone": "ok",
+      "value": "10/10-117"
+    },
+    {
+      "label": "staging"
+    },
+    {
+      "label": "failed",
+      "tap": {
+        "url": "https://example.com/lanes?state=failed"
+      },
+      "tone": "bad",
+      "value": "1-119"
+    },
+    {
+      "label": "lanes",
+      "tone": "ok",
+      "value": "10/10-120"
+    },
+    {
+      "label": "staging"
+    },
+    {
+      "label": "failed",
+      "tap": {
+        "url": "https://example.com/lanes?state=failed"
+      },
+      "tone": "bad",
+      "value": "1-122"
+    },
+    {
+      "label": "lanes",
+      "tone": "ok",
+      "value": "10/10-123"
+    },
+    {
+      "label": "staging"
+    },
+    {
+      "label": "failed",
+      "tap": {
+        "url": "https://example.com/lanes?state=failed"
+      },
+      "tone": "bad",
+      "value": "1-125"
+    },
+    {
+      "label": "lanes",
+      "tone": "ok",
+      "value": "10/10-126"
+    },
+    {
+      "label": "staging"
+    },
+    {
+      "label": "failed",
+      "tap": {
+        "url": "https://example.com/lanes?state=failed"
+      },
+      "tone": "bad",
+      "value": "1-128"
+    },
+    {
+      "label": "lanes",
+      "tone": "ok",
+      "value": "10/10-129"
+    },
+    {
+      "label": "staging"
+    },
+    {
+      "label": "failed",
+      "tap": {
+        "url": "https://example.com/lanes?state=failed"
+      },
+      "tone": "bad",
+      "value": "1-131"
+    },
+    {
+      "label": "lanes",
+      "tone": "ok",
+      "value": "10/10-132"
+    },
+    {
+      "label": "staging"
+    },
+    {
+      "label": "failed",
+      "tap": {
+        "url": "https://example.com/lanes?state=failed"
+      },
+      "tone": "bad",
+      "value": "1-134"
+    },
+    {
+      "label": "lanes",
+      "tone": "ok",
+      "value": "10/10-135"
+    },
+    {
+      "label": "staging"
+    },
+    {
+      "label": "failed",
+      "tap": {
+        "url": "https://example.com/lanes?state=failed"
+      },
+      "tone": "bad",
+      "value": "1-137"
+    },
+    {
+      "label": "lanes",
+      "tone": "ok",
+      "value": "10/10-138"
+    },
+    {
+      "label": "staging"
+    },
+    {
+      "label": "failed",
+      "tap": {
+        "url": "https://example.com/lanes?state=failed"
+      },
+      "tone": "bad",
+      "value": "1-140"
+    },
+    {
+      "label": "lanes",
+      "tone": "ok",
+      "value": "10/10-141"
+    },
+    {
+      "label": "staging"
+    },
+    {
+      "label": "failed",
+      "tap": {
+        "url": "https://example.com/lanes?state=failed"
+      },
+      "tone": "bad",
+      "value": "1-143"
+    },
+    {
+      "label": "lanes",
+      "tone": "ok",
+      "value": "10/10-144"
+    },
+    {
+      "label": "staging"
+    },
+    {
+      "label": "failed",
+      "tap": {
+        "url": "https://example.com/lanes?state=failed"
+      },
+      "tone": "bad",
+      "value": "1-146"
+    },
+    {
+      "label": "lanes",
+      "tone": "ok",
+      "value": "10/10-147"
+    },
+    {
+      "label": "staging"
+    },
+    {
+      "label": "failed",
+      "tap": {
+        "url": "https://example.com/lanes?state=failed"
+      },
+      "tone": "bad",
+      "value": "1-149"
+    },
+    {
+      "label": "lanes",
+      "tone": "ok",
+      "value": "10/10-150"
+    },
+    {
+      "label": "staging"
+    },
+    {
+      "label": "failed",
+      "tap": {
+        "url": "https://example.com/lanes?state=failed"
+      },
+      "tone": "bad",
+      "value": "1-152"
+    },
+    {
+      "label": "lanes",
+      "tone": "ok",
+      "value": "10/10-153"
+    },
+    {
+      "label": "staging"
+    },
+    {
+      "label": "failed",
+      "tap": {
+        "url": "https://example.com/lanes?state=failed"
+      },
+      "tone": "bad",
+      "value": "1-155"
+    },
+    {
+      "label": "lanes",
+      "tone": "ok",
+      "value": "10/10-156"
+    },
+    {
+      "label": "staging"
+    },
+    {
+      "label": "failed",
+      "tap": {
+        "url": "https://example.com/lanes?state=failed"
+      },
+      "tone": "bad",
+      "value": "1-158"
+    },
+    {
+      "label": "lanes",
+      "tone": "ok",
+      "value": "10/10-159"
+    },
+    {
+      "label": "staging"
+    },
+    {
+      "label": "failed",
+      "tap": {
+        "url": "https://example.com/lanes?state=failed"
+      },
+      "tone": "bad",
+      "value": "1-161"
+    },
+    {
+      "label": "lanes",
+      "tone": "ok",
+      "value": "10/10-162"
+    },
+    {
+      "label": "staging"
+    },
+    {
+      "label": "failed",
+      "tap": {
+        "url": "https://example.com/lanes?state=failed"
+      },
+      "tone": "bad",
+      "value": "1-164"
+    },
+    {
+      "label": "lanes",
+      "tone": "ok",
+      "value": "10/10-165"
+    },
+    {
+      "label": "staging"
+    },
+    {
+      "label": "failed",
+      "tap": {
+        "url": "https://example.com/lanes?state=failed"
+      },
+      "tone": "bad",
+      "value": "1-167"
+    },
+    {
+      "label": "lanes",
+      "tone": "ok",
+      "value": "10/10-168"
+    },
+    {
+      "label": "staging"
+    },
+    {
+      "label": "failed",
+      "tap": {
+        "url": "https://example.com/lanes?state=failed"
+      },
+      "tone": "bad",
+      "value": "1-170"
+    },
+    {
+      "label": "lanes",
+      "tone": "ok",
+      "value": "10/10-171"
+    },
+    {
+      "label": "staging"
+    },
+    {
+      "label": "failed",
+      "tap": {
+        "url": "https://example.com/lanes?state=failed"
+      },
+      "tone": "bad",
+      "value": "1-173"
+    },
+    {
+      "label": "lanes",
+      "tone": "ok",
+      "value": "10/10-174"
+    },
+    {
+      "label": "staging"
+    },
+    {
+      "label": "failed",
+      "tap": {
+        "url": "https://example.com/lanes?state=failed"
+      },
+      "tone": "bad",
+      "value": "1-176"
+    },
+    {
+      "label": "lanes",
+      "tone": "ok",
+      "value": "10/10-177"
+    },
+    {
+      "label": "staging"
+    },
+    {
+      "label": "failed",
+      "tap": {
+        "url": "https://example.com/lanes?state=failed"
+      },
+      "tone": "bad",
+      "value": "1-179"
+    },
+    {
+      "label": "lanes",
+      "tone": "ok",
+      "value": "10/10-180"
+    },
+    {
+      "label": "staging"
+    },
+    {
+      "label": "failed",
+      "tap": {
+        "url": "https://example.com/lanes?state=failed"
+      },
+      "tone": "bad",
+      "value": "1-182"
+    },
+    {
+      "label": "lanes",
+      "tone": "ok",
+      "value": "10/10-183"
+    },
+    {
+      "label": "staging"
+    },
+    {
+      "label": "failed",
+      "tap": {
+        "url": "https://example.com/lanes?state=failed"
+      },
+      "tone": "bad",
+      "value": "1-185"
+    },
+    {
+      "label": "lanes",
+      "tone": "ok",
+      "value": "10/10-186"
+    },
+    {
+      "label": "staging"
+    },
+    {
+      "label": "failed",
+      "tap": {
+        "url": "https://example.com/lanes?state=failed"
+      },
+      "tone": "bad",
+      "value": "1-188"
+    },
+    {
+      "label": "lanes",
+      "tone": "ok",
+      "value": "10/10-189"
+    },
+    {
+      "label": "staging"
+    },
+    {
+      "label": "failed",
+      "tap": {
+        "url": "https://example.com/lanes?state=failed"
+      },
+      "tone": "bad",
+      "value": "1-191"
+    },
+    {
+      "label": "lanes",
+      "tone": "ok",
+      "value": "10/10-192"
+    },
+    {
+      "label": "staging"
+    },
+    {
+      "label": "failed",
+      "tap": {
+        "url": "https://example.com/lanes?state=failed"
+      },
+      "tone": "bad",
+      "value": "1-194"
+    },
+    {
+      "label": "lanes",
+      "tone": "ok",
+      "value": "10/10-195"
+    },
+    {
+      "label": "staging"
+    },
+    {
+      "label": "failed",
+      "tap": {
+        "url": "https://example.com/lanes?state=failed"
+      },
+      "tone": "bad",
+      "value": "1-197"
+    },
+    {
+      "label": "lanes",
+      "tone": "ok",
+      "value": "10/10-198"
+    },
+    {
+      "label": "staging"
+    }
+  ],
+  "style": "status",
+  "type": "toolbar"
+}

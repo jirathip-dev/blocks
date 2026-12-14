@@ -1,0 +1,64 @@
+{
+  "kind": "list",
+  "id": "pairs",
+  "variant": null,
+  "drawn": "native",
+  "role": "group",
+  "name": "pairs",
+  "children": [
+    {
+      "kind": "row",
+      "id": "branch",
+      "variant": null,
+      "drawn": "native",
+      "role": "group",
+      "name": "Branch",
+      "children": []
+    },
+    {
+      "kind": "row",
+      "id": "sha",
+      "variant": null,
+      "drawn": "native",
+      "role": "group",
+      "name": "SHA",
+      "children": []
+    },
+    {
+      "kind": "row",
+      "id": "status",
+      "variant": null,
+      "drawn": "native",
+      "role": "group",
+      "name": "Status",
+      "children": []
+    },
+    {
+      "kind": "row",
+      "id": "owner",
+      "variant": null,
+      "drawn": "native",
+      "role": "link",
+      "name": "Owner",
+      "children": []
+    },
+    {
+      "kind": "row",
+      "id": "checks",
+      "variant": null,
+      "drawn": "native",
+      "role": "group",
+      "name": "Checks passed",
+      "children": []
+    },
+    {
+      "kind": "row",
+      "id": "region",
+      "variant": null,
+      "drawn": "native",
+      "role": "group",
+      "name": "Region",
+      "children": []
+    }
+  ]
+}

@@ -33,7 +33,8 @@ function faces(b: List, l: HTMLElement, at: (id: string) => HTMLElement | undefi
 
 export function list(b: List, c: Ctx): HTMLElement {
   if (b.style === "feed" && b.rows.some((r) => r.type === "row")) return feed(b, b.density === "compact", c);
-  const l = el("div", "list");
+  const l = el("div", b.style === "pairs" ? "list prs" : "list");
+  if (b.style === "pairs") l.style.setProperty("--cols", String(Math.min(3, Math.max(1, b.columns ?? 2))));
   const rows = kids(b.rows, c);
   const at = (id: string) => rows.find((e) => e.dataset["id"] === id);
   faces(b, l, at, c);

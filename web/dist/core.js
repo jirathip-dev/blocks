@@ -59,9 +59,10 @@ var hooks = {
   skeleton: { variant: null, parts: [] },
   pagination: { variant: null, parts: [] },
   tree: { variant: null, parts: ["title"] },
-  command: { variant: null, parts: [] }
+  command: { variant: null, parts: [] },
+  toolbar: { variant: null, parts: [] }
 };
-var roles = { modal: "dialog", sheet: "dialog", section: "region", form: "form", config: "form", nav: "navigation", chart: "figure", plot: "figure", toast: "status", message: "article", sidebar: "navigation", heat: "figure", boxplot: "figure", glance: "status", terminal: "log", face: "img", keyrow: "toolbar", filter: "region", alert: "status", skeleton: "status", pagination: "navigation" };
+var roles = { modal: "dialog", sheet: "dialog", section: "region", form: "form", config: "form", nav: "navigation", chart: "figure", plot: "figure", toast: "status", message: "article", sidebar: "navigation", heat: "figure", boxplot: "figure", glance: "status", terminal: "log", face: "img", keyrow: "toolbar", filter: "region", alert: "status", skeleton: "status", pagination: "navigation", toolbar: "toolbar" };
 var names = ["label", "title", "header", "question", "alt", "file", "command", "placeholder", "name"];
 var hosts = { screen: "blocks", modal: "blocks", sheet: "blocks", section: "blocks", card: "blocks", message: "blocks", tool: "blocks", list: "rows", scene: "lanes", row: "rounds", table: "rows", tokens: "rows" };
 var walked = ["blocks", "rows", "buttons", "rounds", "lanes"];
@@ -823,6 +824,7 @@ function role(b, kind) {
   if (kind === "editor") return "button";
   if ((kind === "modal" || kind === "sheet") && b["variant"] === "alert") return "alertdialog";
   if (kind === "alert" && b["tone"] === "bad") return "alert";
+  if (kind === "toolbar" && b["style"] === "status") return "status";
   return roles[kind] ?? "group";
 }
 function node(v, kinds3, state) {
@@ -1307,6 +1309,7 @@ var skeleton = (fields) => ({ type: "skeleton", ...fields });
 var pagination = (fields) => ({ type: "pagination", ...fields });
 var tree_ = (fields) => ({ type: "tree", ...fields });
 var command = (fields) => ({ type: "command", ...fields });
+var toolbar = (fields) => ({ type: "toolbar", ...fields });
 var expr = {
   get: (v) => ({ get: v }),
   not: (v) => ({ not: v }),
@@ -2137,6 +2140,19 @@ var keyrowKeys = [
   ["-", "-"]
 ];
 
+// src/core/kind/toolbar.ts
+var slots = (b) => {
+  const all = [
+    ["start", b.start ?? []],
+    ["center", b.center ?? []],
+    ["end", b.end ?? []]
+  ];
+  return all.filter(([name, items]) => name !== "center" || items.length);
+};
+var sent = (i) => i.confirm && i.tap?.action ? { tap: null, action: i.tap.action, values: i.tap.values ?? null, confirm: i.confirm } : { tap: i.tap ?? null, confirm: i.confirm ?? null };
+var act = (i) => i.group?.length ? i.group.flatMap(act) : [{ label: i.label, icon: i.icon ?? null, ...sent(i), menu: i.menu ?? null, style: i.style ?? null, pressed: i.pressed ?? null }];
+var folded = (b) => slots(b).flatMap(([, items]) => items.filter((i) => i.priority === "low").flatMap(act));
+
 // src/core/kind/alert.ts
 var marks = { ok: "\u2713", warn: "!", bad: "\xD7" };
 var alertMark = (b) => b.icon?.trim() ? b.icon : marks[b.tone ?? ""] ?? "i";
@@ -2301,6 +2317,7 @@ var kinds = {
   "toast": "Toast",
   "tokens": "Tokens",
   "tool": "Tool",
+  "toolbar": "Toolbar",
   "tree": "Tree",
   "web": "Web"
 };
@@ -2695,7 +2712,8 @@ var defs = {
             "skeleton",
             "pagination",
             "tree",
-            "command"
+            "command",
+            "toolbar"
           ]
         },
         "type": "string"
@@ -3602,6 +3620,19 @@ var defs = {
         "properties": {
           "type": {
             "const": "command",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type"
+        ],
+        "type": "object"
+      },
+      {
+        "$ref": "#/$defs/Toolbar",
+        "properties": {
+          "type": {
+            "const": "toolbar",
             "type": "string"
           }
         },
@@ -8412,6 +8443,14 @@ var defs = {
           "null"
         ]
       },
+      "columns": {
+        "maximum": 255,
+        "minimum": 0,
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
       "density": {
         "anyOf": [
           {
@@ -8494,7 +8533,8 @@ var defs = {
     "anyOf": [
       {
         "enum": [
-          "feed"
+          "feed",
+          "pairs"
         ],
         "type": "string"
       },
@@ -16212,6 +16252,215 @@ var defs = {
       }
     ]
   },
+  "Toolbar": {
+    "additionalProperties": true,
+    "properties": {
+      "center": {
+        "items": {
+          "$ref": "#/$defs/ToolbarItem"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "end": {
+        "items": {
+          "$ref": "#/$defs/ToolbarItem"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "id": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "label": {
+        "type": "string"
+      },
+      "overflow": {
+        "items": {
+          "$ref": "#/$defs/Act"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "show": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Expr"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "start": {
+        "items": {
+          "$ref": "#/$defs/ToolbarItem"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "style": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/ToolbarStyle"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "required": [
+      "label"
+    ],
+    "type": "object"
+  },
+  "ToolbarItem": {
+    "properties": {
+      "confirm": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Confirm"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "group": {
+        "items": {
+          "$ref": "#/$defs/ToolbarItem"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "icon": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "id": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "label": {
+        "type": "string"
+      },
+      "menu": {
+        "items": {
+          "$ref": "#/$defs/Act"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "pressed": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "priority": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/ToolbarPriority"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "style": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/ButtonStyle"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "tap": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Tap"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "tone": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Tone"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "value": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Shown"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "required": [
+      "label"
+    ],
+    "type": "object"
+  },
+  "ToolbarPriority": {
+    "anyOf": [
+      {
+        "enum": [
+          "normal",
+          "low"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
+      }
+    ]
+  },
+  "ToolbarStyle": {
+    "anyOf": [
+      {
+        "enum": [
+          "actions",
+          "status"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
+      }
+    ]
+  },
   "Total": {
     "anyOf": [
       {
@@ -17919,6 +18168,9 @@ export {
   toneGlyph,
   toneVar,
   tool,
+  toolbar,
+  folded as toolbarFolded,
+  slots as toolbarSlots,
   traceItemGlyph,
   traceStateGlyph,
   traceSummary,

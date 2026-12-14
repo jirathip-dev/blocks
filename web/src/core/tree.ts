@@ -114,6 +114,7 @@ export function role(b: Blk, kind: string): string {
   if (kind === "editor") return "button";
   if ((kind === "modal" || kind === "sheet") && b["variant"] === "alert") return "alertdialog";
   if (kind === "alert" && b["tone"] === "bad") return "alert";
+  if (kind === "toolbar" && b["style"] === "status") return "status";
   return roles[kind] ?? "group";
 }
 

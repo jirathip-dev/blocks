@@ -52,10 +52,21 @@ pub(super) fn draw(w: &mut W<'_>, b: &Value) {
         .map(|r| super::row::drawn(r.get("figure")))
         .max()
         .unwrap_or_default();
-    let faces = format!("--faces:{wide}");
-    let at: &[(&str, &str)] = if wide > 1 { &[("style", &faces)] } else { &[] };
+    let pairs = get(b, "style") == Some("pairs");
+    let faces = if pairs {
+        let n = b.get("columns").and_then(Value::as_u64).unwrap_or(2).clamp(1, 3);
+        format!("--cols:{n}")
+    } else {
+        format!("--faces:{wide}")
+    };
+    let at: &[(&str, &str)] = if wide > 1 || pairs { &[("style", &faces)] } else { &[] };
     let across = on(b, "across");
-    w.open_block("div", if across { "list across" } else { "list" }, b, at);
+    let cls = match (pairs, across) {
+        (true, _) => "list prs",
+        (_, true) => "list across",
+        _ => "list",
+    };
+    w.open_block("div", cls, b, at);
     if rows.is_empty() {
         if let Some(e) = b.get("empty").filter(|e| e.is_string() || e.is_object()) {
             empty_val(w, e, b.get("id"));

@@ -19,6 +19,7 @@ use crate::text::shown;
 pub(super) const DRAW: Option<Draw<Row>> = Some(draw);
 
 mod feed;
+mod pair;
 
 pub(super) use feed::list as feed;
 
@@ -30,6 +31,9 @@ fn draw(b: &Row, ui: &mut Ui, cx: &mut Cx<'_>) {
         rail.dots.push(feed::entry(b, rail.tight, ui, cx));
         cx.rail = Some(rail);
         return;
+    }
+    if let Some(narrow) = cx.pair {
+        return pair::draw(b, narrow, ui, cx);
     }
     if let Some(cells) = b.cells.as_deref().filter(|c| !c.is_empty()) {
         return paired(b, cells, ui, cx);

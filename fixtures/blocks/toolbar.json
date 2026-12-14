@@ -1,0 +1,90 @@
+{
+  "type": "toolbar",
+  "id": "lanes-bar",
+  "label": "Lanes",
+  "start": [
+    {
+      "id": "search",
+      "label": "Search lanes",
+      "icon": "search",
+      "tap": {
+        "action": "search"
+      }
+    },
+    {
+      "id": "filter",
+      "label": "Filter",
+      "value": 2,
+      "icon": "filter",
+      "tap": {
+        "action": "filter"
+      },
+      "menu": [
+        {
+          "label": "Running",
+          "action": "filter-running"
+        },
+        {
+          "label": "Failed",
+          "action": "filter-failed"
+        }
+      ]
+    }
+  ],
+  "center": [
+    {
+      "id": "view",
+      "label": "View",
+      "group": [
+        {
+          "id": "view-list",
+          "label": "List",
+          "tap": {
+            "action": "view-list"
+          },
+          "pressed": true
+        },
+        {
+          "id": "view-board",
+          "label": "Board",
+          "tap": {
+            "action": "view-board"
+          }
+        }
+      ]
+    }
+  ],
+  "end": [
+    {
+      "id": "pause",
+      "label": "Pause all",
+      "tap": {
+        "action": "pause"
+      },
+      "confirm": {
+        "title": "Pause every lane?",
+        "ok": "Pause"
+      },
+      "priority": "low"
+    },
+    {
+      "id": "spawn",
+      "label": "Spawn",
+      "icon": "plus",
+      "style": "primary",
+      "tap": {
+        "action": "spawn"
+      }
+    }
+  ],
+  "overflow": [
+    {
+      "label": "Export",
+      "action": "export"
+    },
+    {
+      "label": "Settings",
+      "action": "settings"
+    }
+  ]
+}

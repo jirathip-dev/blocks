@@ -55,6 +55,7 @@ export const kinds: Record<string, string> = {
   "toast": "Toast",
   "tokens": "Tokens",
   "tool": "Tool",
+  "toolbar": "Toolbar",
   "tree": "Tree",
   "web": "Web"
 };
@@ -450,7 +451,8 @@ export const defs: Record<string, Shape> = {
             "skeleton",
             "pagination",
             "tree",
-            "command"
+            "command",
+            "toolbar"
           ]
         },
         "type": "string"
@@ -1357,6 +1359,19 @@ export const defs: Record<string, Shape> = {
         "properties": {
           "type": {
             "const": "command",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type"
+        ],
+        "type": "object"
+      },
+      {
+        "$ref": "#/$defs/Toolbar",
+        "properties": {
+          "type": {
+            "const": "toolbar",
             "type": "string"
           }
         },
@@ -6167,6 +6182,14 @@ export const defs: Record<string, Shape> = {
           "null"
         ]
       },
+      "columns": {
+        "maximum": 255,
+        "minimum": 0,
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
       "density": {
         "anyOf": [
           {
@@ -6249,7 +6272,8 @@ export const defs: Record<string, Shape> = {
     "anyOf": [
       {
         "enum": [
-          "feed"
+          "feed",
+          "pairs"
         ],
         "type": "string"
       },
@@ -13959,6 +13983,215 @@ export const defs: Record<string, Shape> = {
           "running",
           "done",
           "failed"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
+      }
+    ]
+  },
+  "Toolbar": {
+    "additionalProperties": true,
+    "properties": {
+      "center": {
+        "items": {
+          "$ref": "#/$defs/ToolbarItem"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "end": {
+        "items": {
+          "$ref": "#/$defs/ToolbarItem"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "id": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "label": {
+        "type": "string"
+      },
+      "overflow": {
+        "items": {
+          "$ref": "#/$defs/Act"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "show": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Expr"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "start": {
+        "items": {
+          "$ref": "#/$defs/ToolbarItem"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "style": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/ToolbarStyle"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "required": [
+      "label"
+    ],
+    "type": "object"
+  },
+  "ToolbarItem": {
+    "properties": {
+      "confirm": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Confirm"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "group": {
+        "items": {
+          "$ref": "#/$defs/ToolbarItem"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "icon": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "id": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "label": {
+        "type": "string"
+      },
+      "menu": {
+        "items": {
+          "$ref": "#/$defs/Act"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "pressed": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "priority": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/ToolbarPriority"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "style": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/ButtonStyle"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "tap": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Tap"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "tone": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Tone"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "value": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Shown"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "required": [
+      "label"
+    ],
+    "type": "object"
+  },
+  "ToolbarPriority": {
+    "anyOf": [
+      {
+        "enum": [
+          "normal",
+          "low"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
+      }
+    ]
+  },
+  "ToolbarStyle": {
+    "anyOf": [
+      {
+        "enum": [
+          "actions",
+          "status"
         ],
         "type": "string"
       },

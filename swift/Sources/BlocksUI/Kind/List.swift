@@ -35,6 +35,8 @@ internal struct ListBlock: View {
                 RowFeed(rows: entries, compact: block.density == .compact, more: block.more)
             } else if block.rows.isEmpty, let empty = block.empty {
                 EmptyText(state: empty)
+            } else if block.style == .pairs {
+                ListPairs(block: block)
             } else if block.across == true {
                 AcrossRow(rows: rows)
             } else if let tiles = look.tiles {

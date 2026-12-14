@@ -454,7 +454,8 @@
               "skeleton",
               "pagination",
               "tree",
-              "command"
+              "command",
+              "toolbar"
             ]
           },
           "type": "string"
@@ -1378,6 +1379,19 @@
           "properties": {
             "type": {
               "const": "command",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "$ref": "#/$defs/Toolbar",
+          "properties": {
+            "type": {
+              "const": "toolbar",
               "type": "string"
             }
           },
@@ -6649,11 +6663,20 @@
     },
     "List": {
       "additionalProperties": true,
-      "description": "A list of rows; `across` lays them side by side as a scrolling top row of avatar tiles, each its figure over its title; `style: \"feed\"` draws its rows in time order down one vertical rail as activity entries, `density: \"compact\"` tightening them for busy streams, and `more` ends the rail with a control that loads earlier entries.",
+      "description": "A list of rows; `across` lays them side by side as a scrolling top row of avatar tiles, each its figure over its title; `style: \"feed\"` draws its rows in time order down one vertical rail as activity entries, `density: \"compact\"` tightening them for busy streams, and `more` ends the rail with a control that loads earlier entries; `style: \"pairs\"` draws its rows as one entity's label/value details (each row's title the label; its value, badge, button and tap the value) in `columns` (1 to 3, default 2) hairlined columns on a wide screen and compact label/value rows on a phone.",
       "properties": {
         "across": {
           "type": [
             "boolean",
+            "null"
+          ]
+        },
+        "columns": {
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0,
+          "type": [
+            "integer",
             "null"
           ]
         },
@@ -6739,7 +6762,8 @@
       "anyOf": [
         {
           "enum": [
-            "feed"
+            "feed",
+            "pairs"
           ],
           "type": "string"
         },
@@ -15847,6 +15871,217 @@
             "running",
             "done",
             "failed"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "string"
+        }
+      ]
+    },
+    "Toolbar": {
+      "additionalProperties": true,
+      "description": "A slim bar named `label`: items in `start`, `center` and `end` slots and `overflow` acts behind one ⋯ menu, with no box of its own; `style: \"status\"` draws it as a quiet strip of live values (`10/10 lanes · staging · synced 4s ago`), one line on a wide screen, wrapping on a phone with its `low` items hidden.",
+      "properties": {
+        "center": {
+          "items": {
+            "$ref": "#/$defs/ToolbarItem"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "end": {
+          "items": {
+            "$ref": "#/$defs/ToolbarItem"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "label": {
+          "type": "string"
+        },
+        "overflow": {
+          "items": {
+            "$ref": "#/$defs/Act"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "show": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Expr"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "start": {
+          "items": {
+            "$ref": "#/$defs/ToolbarItem"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "style": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ToolbarStyle"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "label"
+      ],
+      "type": "object"
+    },
+    "ToolbarItem": {
+      "description": "One toolbar item: a button (`label`, `icon`, `style`, `tap`, `confirm`), a menu trigger (`menu`) or a joined group (`group`, its `pressed` item the picked view); in the status form a quiet `label` with its `value` and a `tone` dot; a `low` item folds into the ⋯ menu on a phone, or hides there in the status form.",
+      "properties": {
+        "confirm": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Confirm"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "group": {
+          "items": {
+            "$ref": "#/$defs/ToolbarItem"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "icon": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "label": {
+          "type": "string"
+        },
+        "menu": {
+          "items": {
+            "$ref": "#/$defs/Act"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "pressed": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "priority": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ToolbarPriority"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "style": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ButtonStyle"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "tap": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Tap"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "tone": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Tone"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "value": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Shown"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "label"
+      ],
+      "type": "object"
+    },
+    "ToolbarPriority": {
+      "anyOf": [
+        {
+          "enum": [
+            "normal",
+            "low"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "string"
+        }
+      ]
+    },
+    "ToolbarStyle": {
+      "anyOf": [
+        {
+          "enum": [
+            "actions",
+            "status"
           ],
           "type": "string"
         },

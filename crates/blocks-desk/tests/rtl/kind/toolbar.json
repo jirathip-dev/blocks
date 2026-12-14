@@ -1,0 +1,30 @@
+{
+  "type": "toolbar",
+  "id": "bar",
+  "label": "נתיבים",
+  "start": [
+    {
+      "id": "search",
+      "label": "חיפוש",
+      "tap": {
+        "action": "search"
+      }
+    }
+  ],
+  "end": [
+    {
+      "id": "spawn",
+      "label": "اب جد",
+      "style": "primary",
+      "tap": {
+        "action": "spawn"
+      }
+    }
+  ],
+  "overflow": [
+    {
+      "label": "ייצוא",
+      "action": "export"
+    }
+  ]
+}

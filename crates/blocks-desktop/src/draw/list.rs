@@ -6,6 +6,8 @@ use crate::look::FACE_ROW;
 
 pub(super) const DRAW: Option<Draw<List>> = Some(draw);
 
+mod pairs;
+
 fn draw(b: &List, ui: &mut Ui, cx: &mut Cx<'_>) {
     if b.rows.is_empty() {
         if let Some(e) = &b.empty {
@@ -14,6 +16,9 @@ fn draw(b: &List, ui: &mut Ui, cx: &mut Cx<'_>) {
             ui.allocate_space(vec2(ui.available_width(), ui.spacing().interact_size.y));
         }
         return;
+    }
+    if b.style == Some(ListStyle::Pairs) {
+        return pairs::draw(b, ui, cx);
     }
     if b.style == Some(ListStyle::Feed) && b.rows.iter().any(|r| matches!(r, Block::Row(_))) {
         let tight = b.density == Some(Density::Compact);

@@ -9,10 +9,10 @@ use crate::kind::{
 
 listed! { 3: List(List) = "list" }
 
-words!(ListStyle { Feed });
+words!(ListStyle { Feed, Pairs });
 
 kind! {
-    /// A list of rows; `across` lays them side by side as a scrolling top row of avatar tiles, each its figure over its title; `style: "feed"` draws its rows in time order down one vertical rail as activity entries, `density: "compact"` tightening them for busy streams, and `more` ends the rail with a control that loads earlier entries.
+    /// A list of rows; `across` lays them side by side as a scrolling top row of avatar tiles, each its figure over its title; `style: "feed"` draws its rows in time order down one vertical rail as activity entries, `density: "compact"` tightening them for busy streams, and `more` ends the rail with a control that loads earlier entries; `style: "pairs"` draws its rows as one entity's label/value details (each row's title the label; its value, badge, button and tap the value) in `columns` (1 to 3, default 2) hairlined columns on a wide screen and compact label/value rows on a phone.
     pub struct List {
         id: Option<String>,
         rows: Vec<Block>,
@@ -21,15 +21,20 @@ kind! {
         across: Option<bool>,
         style: Option<ListStyle>,
         density: Option<Density>,
+        columns: Option<u8>,
         #[serde(rename = "more")]
         next: Option<More>,
     }
 }
 
 mod feed;
+mod pairs;
 
 impl Fit for List {
     const UNFIT: Option<fn(&Self) -> Option<String>> = Some(|l| {
+        if l.style == Some(ListStyle::Pairs) || l.columns.is_some() {
+            return pairs::unfit(l);
+        }
         if l.style != Some(ListStyle::Feed) {
             return None;
         }
@@ -173,6 +178,7 @@ pub(super) fn sample() -> Vec<Block> {
         )),
         Block::List(Box::new(feed::history())),
         Block::List(Box::new(feed::stream())),
+        Block::List(Box::new(pairs::sample())),
     ]
 }
 

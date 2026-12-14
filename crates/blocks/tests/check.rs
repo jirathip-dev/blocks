@@ -399,3 +399,49 @@ fn a_message_with_one_emoji_twice_and_a_token_bar_with_one_id_twice_or_a_non_row
         shape("tokens", "a block other than a `row` in `rows`")
     );
 }
+
+#[test]
+fn a_toolbar_with_nothing_in_it_or_a_bad_group_and_a_pairs_list_out_of_range_are_shape_faults() {
+    let faults = |b: Value| Built::new(json!({"type": "screen", "id": "s", "blocks": [b]})).check(&[]);
+    let shape = |kind: &str, why: &str| {
+        vec![Fault::Shape {
+            kind: kind.into(),
+            why: why.into(),
+        }]
+    };
+    let item = |label: &str| json!({"label": label, "tap": {"action": label}});
+    let bar = |start: Value| json!({"type": "toolbar", "id": "t", "label": "Lanes", "start": start});
+    assert_eq!(faults(bar(json!([item("a")]))), vec![]);
+    assert_eq!(
+        faults(bar(json!([]))),
+        shape("toolbar", "no item in `start`, `center`, `end` or `overflow`")
+    );
+    let one = json!([{"label": "View", "group": [item("list")]}]);
+    assert_eq!(
+        faults(bar(one)),
+        shape("toolbar", "the group \"View\" with fewer than two items")
+    );
+    let on = |label: &str| json!({"label": label, "pressed": true, "tap": {"action": label}});
+    let two = json!([{"label": "View", "group": [on("list"), on("board")]}]);
+    assert_eq!(
+        faults(bar(two)),
+        shape("toolbar", "more than one `pressed` item in the group \"View\"")
+    );
+    let pairs = |columns: Value, rows: Value| json!({"type": "list", "id": "p", "style": "pairs", "columns": columns, "rows": rows});
+    let pair = json!({"type": "row", "id": "b", "title": "Branch", "value": "staging"});
+    assert_eq!(faults(pairs(json!(3), json!([pair.clone()]))), vec![]);
+    assert_eq!(
+        faults(pairs(json!(4), json!([pair.clone()]))),
+        shape("list", "4 `columns`, not 1 to 3")
+    );
+    let text = json!({"type": "text", "id": "x", "markdown": "x"});
+    assert_eq!(
+        faults(pairs(json!(2), json!([text]))),
+        shape("list", "a block other than a `row` in a pairs list")
+    );
+    let plain = json!({"type": "list", "id": "l", "columns": 2, "rows": [pair]});
+    assert_eq!(
+        faults(plain),
+        shape("list", "`columns` on a list that is not `style: \"pairs\"`")
+    );
+}

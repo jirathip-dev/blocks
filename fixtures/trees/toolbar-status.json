@@ -1,0 +1,9 @@
+{
+  "kind": "toolbar",
+  "id": "status",
+  "variant": null,
+  "drawn": "native",
+  "role": "status",
+  "name": "Fleet status",
+  "children": []
+}

@@ -49,6 +49,7 @@ mod site_settled;
 mod site_steps;
 mod site_toast;
 mod site_tokens;
+mod site_toolbar;
 mod site_tree;
 mod site_web;
 mod site_words;

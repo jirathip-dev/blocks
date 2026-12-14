@@ -1,0 +1,62 @@
+{
+  "center": [
+    {
+      "group": [
+        {
+          "id": "view-list",
+          "label": "List",
+          "pressed": true,
+          "tap": {
+            "action": "view-list"
+          }
+        },
+        {
+          "id": "view-board",
+          "label": "Board",
+          "tap": {
+            "action": "view-board"
+          }
+        }
+      ],
+      "id": "view",
+      "label": "View"
+    }
+  ],
+  "end": [
+    {
+      "confirm": {
+        "ok": "Pause",
+        "title": "Pause every lane?"
+      },
+      "id": "pause",
+      "label": "Pause all",
+      "priority": "low",
+      "tap": {
+        "action": "pause"
+      }
+    },
+    {
+      "icon": "plus",
+      "id": "spawn",
+      "label": "Spawn",
+      "style": "primary",
+      "tap": {
+        "action": "spawn"
+      }
+    }
+  ],
+  "id": "lanes-bar",
+  "label": "Lanes",
+  "overflow": [
+    {
+      "action": "export",
+      "label": "Export"
+    },
+    {
+      "action": "settings",
+      "label": "Settings"
+    }
+  ],
+  "start": [],
+  "type": "toolbar"
+}

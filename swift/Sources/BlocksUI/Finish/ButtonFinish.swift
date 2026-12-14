@@ -8,6 +8,8 @@ extension EnvironmentValues {
 internal struct CardButton: View {
     @Environment(\.look) private var look
     @Environment(\.buttonJoined) private var envJoined
+    @Environment(\.behaved) private var behaved
+    @Environment(\.fixedNow) private var fixedNow
     internal let title: String
     internal var primary = false
     internal var tint: Color?
@@ -17,6 +19,7 @@ internal struct CardButton: View {
     internal var pressed: Bool?
     internal var chevron = false
     internal var joined = false
+    internal var count: Shown?
 
     internal var body: some View {
         let palette = look.palette
@@ -45,6 +48,10 @@ internal struct CardButton: View {
             }
             LookText(.button, title, Scale.title, primary || active ? .semibold : .regular)
                 .lineLimit(compact ? 1 : nil)
+            if let count {
+                RelativeValue { count.text(at: $0, behaved.view.values) }.ui(Scale.count, .medium, look).monospacedDigit()
+                    .foregroundStyle(palette.mute)
+            }
             if let kbd, !kbd.isEmpty {
                 KbdCaps(keys: kbd, tone: kbdTone)
             }
@@ -67,6 +74,7 @@ internal struct CardButton: View {
         }
         .contentShape(.rect)
         .accessibilityLabel(title)
+        .accessibilityValue(count?.text(at: fixedNow.orNow, behaved.view.values) ?? "")
         .accessibilityHint(Kbd.hint(kbd))
         .accessibilityAddTraits(active ? .isSelected : [])
     }
