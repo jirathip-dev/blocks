@@ -1,0 +1,50 @@
+name: release
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag (v<S>.<n>[.<p>])
+        required: true
+        type: string
+      runner:
+        description: Runner label
+        required: false
+        default: ubuntu-latest
+        type: string
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  release-npm:
+    runs-on: ${{ inputs.runner || 'ubuntu-latest' }}
+    env:
+      TAG: ${{ inputs.tag }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ inputs.tag }}
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 24
+      - run: sh scripts/publish.sh --check "$TAG"
+      - run: npm install -g npm@11.6.2
+      - run: sh scripts/publish.sh --npm "$TAG"
+  release-crates:
+    runs-on: ${{ inputs.runner || 'ubuntu-latest' }}
+    env:
+      TAG: ${{ inputs.tag }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ inputs.tag }}
+      - run: sh scripts/publish.sh --check "$TAG"
+      - run: |
+          if ! command -v rustup >/dev/null 2>&1; then
+            curl -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal --default-toolchain none
+          fi
+          echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
+      - run: rustup toolchain install
+      - run: |
+          CRATES_IO_ID_TOKEN=$(curl -sSf -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=crates.io" | sed -n 's/.*"value":"\([^"]*\)".*/\1/p')
+          export CRATES_IO_ID_TOKEN
+          sh scripts/publish.sh --crates "$TAG"
