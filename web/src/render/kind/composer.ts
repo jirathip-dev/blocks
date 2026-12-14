@@ -4,6 +4,7 @@ import { type FileRow, send as upload } from "../../core/field/files.ts";
 import { clock, secs } from "../../core/clock.ts";
 import { nonce } from "../../core/nonce.ts";
 import { barSeries } from "../../core/kind/timeline.ts";
+import { scrollFade } from "../../fade.ts";
 import { acts } from "../act.ts";
 import { type Ctx, obj, warnNoFile } from "../ctx.ts";
 import { btn, el, h } from "../dom.ts";
@@ -46,6 +47,7 @@ function attached(d: Draft, draw: () => void): HTMLElement {
     t.append(x);
     th.append(t);
   });
+  scrollFade(th, "x");
   return th;
 }
 
@@ -83,8 +85,7 @@ export function composer(b: Composer, c: Ctx): HTMLElement {
     ta.style.height = "auto";
     ta.style.height = `${ta.scrollHeight}px`;
   };
-  const pick = el("input");
-  Object.assign(pick, { type: "file", multiple: true, hidden: true });
+  const pick = Object.assign(el("input"), { type: "file", multiple: true, hidden: true });
   const post: Post = async (action, values, x) => c.act({ action, block: b.id, values: { ...b.values, ...values } }, x);
   const row = el("div", pill ? "cr cpr as-surface" : "cr");
   const add = attachBtn(b, c, pill);
@@ -106,6 +107,7 @@ export function composer(b: Composer, c: Ctx): HTMLElement {
       ta.value = "";
       c.store.put(key, null);
       grow();
+      f.dispatchEvent(new CustomEvent("blocks-sent", { bubbles: true }));
     } else d.st = "failed";
     draw();
   };

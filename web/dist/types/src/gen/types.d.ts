@@ -272,6 +272,7 @@ export type Chip = {
     tone?: Tone | null;
 };
 export type Choice = {
+    across?: boolean | null;
     action?: string | null;
     default?: ChoiceDefault | null;
     id?: string | null;
@@ -1490,6 +1491,7 @@ export type Screen = {
     done?: Submit | null;
     figure?: Figure | null;
     focus?: boolean | null;
+    follow?: boolean | null;
     footer?: ScreenFooter | null;
     header?: ScreenHeader | null;
     id?: string | null;

@@ -72,7 +72,7 @@ wire! {
 words!(ScreenWidth { Narrow, Medium, Wide });
 
 kind! {
-    /// A whole screen; on the web (HTML and React) its `title`, a Back control for `back` (it sends the action `back`) and its `actions` draw as one top bar that stays at the top while the blocks scroll, and no bar when all three are unset; `at` names a message to open at: on first draw it sits a quarter of the view below the bar and its row is lit for 2 s, and no `at` or an id that is no message opens as before; `narrow` keeps the bar and blocks in one centred column of a capped width on wide screens (web); `width` (narrow, medium or wide) centres the blocks in a column of that width on wide screens, full width below it, and leaves the bar and a side nav at full width; `bar: false` draws no top bar, the title still naming the screen for screen readers; the Swift views and the desktop draw the title and actions and leave Back to the host app. Around the title: `figure` is an avatar stack before it, `mark` is a short badge before it (a project's initials), `trail` the muted crumbs that lead to it, each followed by a `/`, `aside` muted words after it, and `status` a light at the bar's end (a dot in its tone, then its text). Floating glass over the blocks: `chrome` (a corner button and a bottom search pill), `pill` (a centred header pill toggling the end column) and `call` (a voice call pill under the header). `header` swaps the bar for a floating chat header, `search` adds a search field hidden at the top of the scroll, and `footer` pins a sticky action bar (summary and up to three buttons, one primary) at the bottom of the main column, above the phone bottom nav.
+    /// A whole screen; on the web (HTML and React) its `title`, a Back control for `back` (it sends the action `back`) and its `actions` draw as one top bar that stays at the top while the blocks scroll, and no bar when all three are unset; `at` names a message to open at: on first draw it sits a quarter of the view below the bar and its row is lit for 2 s, and no `at` or an id that is no message opens as before; `narrow` keeps the bar and blocks in one centred column of a capped width on wide screens (web); `width` (narrow, medium or wide) centres the blocks in a column of that width on wide screens, full width below it, and leaves the bar and a side nav at full width; `bar: false` draws no top bar, the title still naming the screen for screen readers; the Swift views and the desktop draw the title and actions and leave Back to the host app. Around the title: `figure` is an avatar stack before it, `mark` is a short badge before it (a project's initials), `trail` the muted crumbs that lead to it, each followed by a `/`, `aside` muted words after it, and `status` a light at the bar's end (a dot in its tone, then its text). Floating glass over the blocks: `chrome` (a corner button and a bottom search pill), `pill` (a centred header pill toggling the end column) and `call` (a voice call pill under the header). `header` swaps the bar for a floating chat header, `search` adds a search field hidden at the top of the scroll, `footer` pins a sticky action bar (summary and up to three buttons, one primary) at the bottom of the main column, above the phone bottom nav, and `follow` toggles bottom-anchored streaming follow (auto-enabled on focus/floating screens or screens carrying messages or streaming text).
     pub struct Screen {
         id: Option<String>,
         title: Option<String>,
@@ -95,6 +95,7 @@ kind! {
         refresh: Option<bool>,
         pending: Option<Pending>,
         focus: Option<bool>,
+        follow: Option<bool>,
         badge: Option<u64>,
         source: Option<String>,
         url: Option<String>,
@@ -108,6 +109,40 @@ kind! {
         pill: Option<ScreenPill>,
         call: Option<ScreenCall>,
         footer: Option<ScreenFooter>,
+    }
+}
+
+impl Screen {
+    /// Whether the screen's main scroll viewport follows new content at the bottom.
+    #[must_use]
+    pub fn follows(&self) -> bool {
+        if let Some(follow) = self.follow {
+            return follow;
+        }
+        if self.focus == Some(true)
+            || self
+                .header
+                .as_ref()
+                .is_some_and(|h| matches!(h.look, Some(HeaderLook::Floating)))
+        {
+            return true;
+        }
+        self.blocks.as_deref().is_some_and(has_stream)
+    }
+}
+
+fn has_stream(blocks: &[Block]) -> bool {
+    blocks.iter().any(block_streams)
+}
+
+fn block_streams(b: &Block) -> bool {
+    match b {
+        Block::Message(_) => true,
+        Block::Text(t) | Block::Prose(t) => t.streaming == Some(true),
+        Block::List(l) => has_stream(&l.rows),
+        Block::Card(c) => c.blocks.as_deref().is_some_and(has_stream),
+        Block::Section(s) => s.side.is_none() && has_stream(&s.blocks),
+        _ => false,
     }
 }
 

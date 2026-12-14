@@ -34,6 +34,14 @@ const fn circle(x: f32, y: f32, r: f32) -> IconMark {
 
 pub(crate) const ICONS: &[Icon] = &[
     Icon {
+        name: "arrow-down",
+        symbol: "arrow.down",
+        marks: &[
+            IconMark::Line(&[[8.0, 2.25], [8.0, 13.5]]),
+            IconMark::Line(&[[3.75, 9.25], [8.0, 13.5], [12.25, 9.25]]),
+        ],
+    },
+    Icon {
         name: "chat",
         symbol: "bubble.left",
         marks: &[

@@ -1,7 +1,8 @@
-import { createContext, createElement, useContext, useLayoutEffect, useRef } from "react";
+import { createContext, createElement, useContext, useEffect, useLayoutEffect, useRef } from "react";
 import { type Block, fill, hits, type List, type Row, said } from "../../../src/core/index.ts";
 import { list as rules } from "../../../src/core/kind/list.ts";
 import { gestured } from "../../../src/gesture.ts";
+import { scrollFade } from "../../../src/fade.ts";
 import { Cx } from "../act.ts";
 import { kids } from "../block.ts";
 import { btn, emptyView, type V } from "../draw.ts";
@@ -20,6 +21,7 @@ export function list({ b, hooks }: V<List>) {
   const ref = useRef<HTMLDivElement>(null);
   const act = useRef(cx.act);
   act.current = cx.act;
+  useEffect(() => (b.across && ref.current ? scrollFade(ref.current, "x") : undefined), [b.across]);
   useLayoutEffect(() => {
     const l = ref.current;
     const g = b.reorder;

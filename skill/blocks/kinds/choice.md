@@ -1,6 +1,6 @@
 # `choice`
 
-Options to pick from: buttons that send an answer, a grid of pictures, or chips kept under a name.
+Options to pick from: buttons that send an answer, a grid of pictures, or chips kept under a name; with `across: true`, a chip row stays on one horizontally scrolling line with edge fades on overflow.
 
 The Rust type `Choice`; in TS, `choice(fields: Choice)` from `web/src/gen/builders.ts`.
 
@@ -8,6 +8,7 @@ The Rust type `Choice`; in TS, `choice(fields: Choice)` from `web/src/gen/builde
 
 | field | type | |
 |---|---|---|
+| `across` | `boolean` | optional |
 | `action` | `string` | optional |
 | `default` | `ChoiceDefault` | optional |
 | `id` | `string` | optional |

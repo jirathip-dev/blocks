@@ -159,6 +159,7 @@ internal struct AcrossRow: View {
             .scrollTargetLayout()
         }
         .scrollTargetBehavior(.viewAligned)
+        .modifier(ScrollEdgeFade(axis: .horizontal))
     }
 }
 

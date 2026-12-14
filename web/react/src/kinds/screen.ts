@@ -1,5 +1,5 @@
 import { cloneElement, type ReactNode, type RefObject, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
-import { type Act, apple, type Block, columns, faceName, type Figure, haptic, initial, linkable, type Nav, navDrawer, pressed, type Screen, type ScreenSearch, sideColumn, toneVar, typing } from "../../../src/core/index.ts";
+import { type Act, apple, type Block, columns, faceName, type Figure, haptic, initial, linkable, type Nav, navDrawer, pressed, type Screen, screenFollows, type ScreenSearch, sideColumn, toneVar, typing } from "../../../src/core/index.ts";
 import { Cx, type Ctx } from "../act.ts";
 import { kids } from "../block.ts";
 import { act, avatars, ticked, urlOf, type V } from "../draw.ts";
@@ -8,6 +8,7 @@ import { svgIcon } from "../icon.ts";
 import { asDrawer, drawerOpener, menu } from "../menu.ts";
 import { call, corner, find, footer, pill } from "../chrome.ts";
 import { openAt } from "../../../src/opened.ts";
+import { isPinning, scrollFade, scrollFollow } from "../../../src/fade.ts";
 
 const widths = new Set(["narrow", "medium", "wide"]);
 const PULL = 36;
@@ -63,6 +64,7 @@ function useMoves(root: RefObject<HTMLDivElement | null>, b: Screen, find: Find,
     let [from, pulled] = [0, 0];
     const scroll = (e: Event) => {
       if (e.target !== m && e.target !== document) return;
+      if (e.target === m && isPinning(m)) return;
       const at = y();
       if (searching) dismiss(s, at, find);
       if (!float) return;
@@ -161,6 +163,28 @@ function split(b: Screen, split: NonNullable<ReturnType<typeof columns>>, cls: s
   return h("div", `${cls} split`, attrs, ...lead, ...kids(split[0]), h("div", "scr-cols", null, ...open, side[0], h("div", "scr-main", { "data-kids": "" }, lid, ...kids(split[2]), barFoot), side[1]), foot);
 }
 
+function useScroll(root: RefObject<HTMLDivElement | null>, follow: boolean, at: string | null | undefined, hasMsgs: boolean) {
+  const [jump, setJump] = useState({ show: false, unread: false });
+  const go = useRef<() => void>(() => {});
+  useEffect(() => {
+    const s = root.current;
+    const m = s?.querySelector<HTMLElement>(":scope > .msgs");
+    if (!s || !m || !hasMsgs) return setJump({ show: false, unread: false });
+    const stopFade = scrollFade(m, "y");
+    if (!follow) {
+      setJump({ show: false, unread: false });
+      return stopFade;
+    }
+    const ctrl = scrollFollow(s, m, { at, onChange: setJump });
+    go.current = ctrl.jump;
+    return () => {
+      stopFade();
+      ctrl.stop();
+    };
+  }, [root, follow, at, hasMsgs]);
+  return { jump, onJump: () => go.current() };
+}
+
 export function screen({ b, hooks }: V<Screen>) {
   const cx = useContext(Cx);
   const root = useRef<HTMLDivElement>(null);
@@ -175,21 +199,28 @@ export function screen({ b, hooks }: V<Screen>) {
   const barFoot = b.footer ? footer(b.footer, cx) : null;
   const foot = b.chrome?.search ? find(b.chrome.search, cx) : null;
   const float = b.header?.look === "floating";
+  const follow = b.follow ?? screenFollows(b);
+  const search = useSearch(b, cx, seek);
+  const hasMsgs = (!!search.hits || !columns(b)) && (!!b.focus || float || follow);
+  const { jump, onJump } = useScroll(root, follow, b.at, hasMsgs);
   const attrs = { ...hooks, ref: root, "data-id": String(b.id), "data-width": b.width && widths.has(b.width) ? b.width : undefined };
-  const cls = ["scr", b.narrow && "narrow", float && "float", moving && "moving"].filter(Boolean).join(" ");
-  return body(b, useSearch(b, cx, seek), { cls, attrs, head, barFoot, foot, float });
+  const cls = ["scr", b.narrow && "narrow", float && "float", follow && "follow", moving && "moving"].filter(Boolean).join(" ");
+  return body(b, search, { cls, attrs, head, barFoot, foot, float, follow, jump, onJump });
 }
 
-type Frame = { cls: string; attrs: Record<string, unknown>; head: ReactNode[]; barFoot: ReactNode; foot: ReactNode; float: boolean };
+type Frame = { cls: string; attrs: Record<string, unknown>; head: ReactNode[]; barFoot: ReactNode; foot: ReactNode; float: boolean; follow: boolean; jump: { show: boolean; unread: boolean }; onJump: () => void };
 
-function body(b: Screen, { box, hits, none }: ReturnType<typeof useSearch>, { cls, attrs, head, barFoot, foot, float }: Frame) {
+function body(b: Screen, { box, hits, none }: ReturnType<typeof useSearch>, { cls, attrs, head, barFoot, foot, float, follow, jump, onJump }: Frame) {
   const bs = hits ?? b.blocks ?? [];
   const cols = hits ? null : columns(b);
   if (cols) return split(b, cols, cls, attrs, [box, ...head], barFoot, foot);
   const lead = b.pill ? pill(b.pill, null) : null;
-  if (!b.focus && !float) return h("div", cls, attrs, box, ...head, lead, none, ...kids(bs), barFoot, foot);
+  if (!b.focus && !float && !follow) return h("div", cls, attrs, box, ...head, lead, none, ...kids(bs), barFoot, foot);
   const kept = bs.filter(stays);
   const at = kept.findIndex((x) => x.type === "composer");
   const cut = at < 0 ? kept.length : at;
-  return h("div", cls, attrs, ...kids(kept.slice(0, cut)), ...(float ? head : []), h("div", "msgs", null, box, ...(float ? [] : head), lead, none, ...kids(bs.filter((x) => !stays(x)))), ...kids(kept.slice(cut)), barFoot, foot);
+  const jumpPill = jump.show
+    ? h("div", "scr-jump-at", null, h("button", "scr-jump as-surface", { type: "button", "data-unread": jump.unread ? "" : undefined, "aria-label": jump.unread ? "Jump to latest, new messages" : "Jump to latest", onClick: onJump }, svgIcon("arrow-down"), h("span", "", null, "Jump to latest"), h("i", "scr-jump-dot", { "aria-hidden": "true" })))
+    : null;
+  return h("div", cls, attrs, ...kids(kept.slice(0, cut)), ...(float ? head : []), h("div", "msgs", null, box, ...(float ? [] : head), lead, none, ...kids(bs.filter((x) => !stays(x)))), jumpPill, ...kids(kept.slice(cut)), barFoot, foot);
 }

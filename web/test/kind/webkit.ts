@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { after, before } from "node:test";
+import { fileURLToPath } from "node:url";
 import { webkit } from "playwright";
 import { defaultPair } from "../../src/gen/schemes.ts";
 import { css } from "../../src/theme.ts";
@@ -11,20 +12,45 @@ const PAGE =
   `<!doctype html><meta charset=utf-8><link rel=stylesheet href=blocks.css><style>${css(defaultPair.light)}</style>` +
   `<body><div id=root></div><script type=module>import * as B from "./blocks.js"; window.B = B;</script>`;
 
+const serve = (page, base, html, reactJs = "") =>
+  page.route("**/*", (r) => {
+    const p = r.request().url().slice(base.length);
+    if (p === "") return r.fulfill({ body: html, contentType: "text/html" });
+    if (reactJs && p === "react.js") return r.fulfill({ body: reactJs, contentType: "text/javascript" });
+    if (p === "blocks.js" || p === "blocks.css") return r.fulfill({ body: read(`../../dist/${p}`), contentType: p.endsWith(".css") ? "text/css" : "text/javascript" });
+    return r.fulfill({ status: 404 });
+  });
+
 export const open = (viewport) => {
   const held = { browser: null, page: null };
   before(async () => {
     held.browser = await webkit.launch();
     held.page = await held.browser.newPage({ viewport });
-    await held.page.route("**/*", (r) => {
-      const p = r.request().url().slice(BASE.length);
-      if (p === "") return r.fulfill({ body: PAGE, contentType: "text/html" });
-      if (p === "blocks.js" || p === "blocks.css") return r.fulfill({ body: read(`../../dist/${p}`), contentType: p.endsWith(".css") ? "text/css" : "text/javascript" });
-      return r.fulfill({ status: 404 });
-    });
+    await serve(held.page, BASE, PAGE);
     await held.page.goto(BASE);
     await held.page.waitForFunction(() => window.B);
   });
   after(() => held.browser.close());
   return held;
+};
+
+export const openReact = async (viewport = { width: 390, height: 700 }, rootStyle = "") => {
+  const { buildSync } = await import("esbuild");
+  const built = buildSync({
+    entryPoints: [fileURLToPath(new URL("../../shot/react.ts", import.meta.url))],
+    bundle: true,
+    format: "esm",
+    write: false,
+    define: { "process.env.NODE_ENV": '"production"' },
+  });
+  const reactJs = built.outputFiles[0]?.text ?? "";
+  const browser = await webkit.launch();
+  const page = await browser.newPage({ viewport });
+  const base = "http://react-blocks.test/";
+  const style = rootStyle ? ` style="${rootStyle}"` : "";
+  const html = `<!doctype html><meta charset=utf-8><link rel=stylesheet href=blocks.css><body><div id=root${style}></div><script type=module>import * as B from "./blocks.js"; import * as R from "./react.js"; window.B = B; window.R = R;</script>`;
+  await serve(page, base, html, reactJs);
+  await page.goto(base);
+  await page.waitForFunction(() => window.B && window.R);
+  return { browser, page };
 };

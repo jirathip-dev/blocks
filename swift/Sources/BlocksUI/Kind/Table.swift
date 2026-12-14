@@ -51,12 +51,12 @@ internal struct TableBlock: View {
             } else {
                 let handles = block.reorder != nil && sort == nil && !narrowed
                 if block.phone == .grid {
-                    PinScroll(wide: false) { p in TableGrid(block: block, cols: cols, rows: rows, thai: thai, handles: handles, sort: $sort, layout: layout, ticked: $ticked, grid: $grid, pinning: p, resizable: false) }
+                    PinScroll(wide: false, pinStart: true, pinEnd: cols.contains { $0.pin == .end }) { p in TableGrid(block: block, cols: cols, rows: rows, thai: thai, handles: handles, sort: $sort, layout: layout, ticked: $ticked, grid: $grid, pinning: p, resizable: false) }
                 } else {
                     ViewThatFits(in: .horizontal) {
                         TableGrid(block: block, cols: cols, rows: rows, thai: thai, handles: handles, sort: $sort, layout: layout, ticked: $ticked, grid: $grid).frame(minWidth: 600)
                         if cols.contains(where: { $0.pin != nil }) {
-                            PinScroll { p in TableGrid(block: block, cols: cols, rows: rows, thai: thai, handles: handles, sort: $sort, layout: layout, ticked: $ticked, grid: $grid, pinning: p) }
+                            PinScroll(pinStart: cols.contains { $0.pin == .start }, pinEnd: cols.contains { $0.pin == .end }) { p in TableGrid(block: block, cols: cols, rows: rows, thai: thai, handles: handles, sort: $sort, layout: layout, ticked: $ticked, grid: $grid, pinning: p) }
                         }
                         TableCards(block: block, cols: cols, rows: rows, thai: thai, handles: handles, density: block.rowDensity(layout.wrappedValue), ticked: $ticked, grid: $grid)
                     }

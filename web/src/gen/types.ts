@@ -74,7 +74,7 @@ export type Child = Block | Lane | Round | TableRow;
 
 export type Chip = { color?: string | null; glyph?: string | null; mono?: boolean | null; popover?: Popover | null; tap?: Tap | null; text: Shown; tone?: Tone | null };
 
-export type Choice = { action?: string | null; default?: ChoiceDefault | null; id?: string | null; multi?: boolean | null; name?: string | null; options: ChoiceOption[]; other?: Other | null; question?: string | null; recommended?: string | null; selected?: Picked | null; settled?: Settled | null; show?: Expr | null; values?: Record<string, unknown> | null };
+export type Choice = { across?: boolean | null; action?: string | null; default?: ChoiceDefault | null; id?: string | null; multi?: boolean | null; name?: string | null; options: ChoiceOption[]; other?: Other | null; question?: string | null; recommended?: string | null; selected?: Picked | null; settled?: Settled | null; show?: Expr | null; values?: Record<string, unknown> | null };
 
 export type ChoiceDefault = { label?: string | null; until: string; value: string };
 
@@ -430,7 +430,7 @@ export type SceneRepo = { blocks: Band[]; color?: string | null; id: string; sub
 
 export type SceneRow = { blocked_by?: number | null; figure?: Figure | null; host?: string | null; id: string; needs?: number | null; subtitle?: string | null; tap?: Tap | null; title: string; tone?: Tone | null; value?: string | null };
 
-export type Screen = { actions?: Act[] | null; aside?: string | null; at?: string | null; back?: string | null; badge?: number | null; bar?: boolean | null; blocks?: Block[] | null; call?: ScreenCall | null; chrome?: ScreenChrome | null; done?: Submit | null; figure?: Figure | null; focus?: boolean | null; footer?: ScreenFooter | null; header?: ScreenHeader | null; id?: string | null; large?: boolean | null; locale?: Locale | null; mark?: string | null; narrow?: boolean | null; pending?: Pending | null; personas?: Record<string, unknown>[] | null; pill?: ScreenPill | null; refresh?: boolean | null; search?: ScreenSearch | null; show?: Expr | null; sites?: number | null; source?: string | null; state?: Record<string, Lit> | null; status?: Label | null; stream?: string | null; threads?: Record<string, unknown>[] | null; title?: string | null; trail?: string[] | null; url?: string | null; width?: ScreenWidth | null };
+export type Screen = { actions?: Act[] | null; aside?: string | null; at?: string | null; back?: string | null; badge?: number | null; bar?: boolean | null; blocks?: Block[] | null; call?: ScreenCall | null; chrome?: ScreenChrome | null; done?: Submit | null; figure?: Figure | null; focus?: boolean | null; follow?: boolean | null; footer?: ScreenFooter | null; header?: ScreenHeader | null; id?: string | null; large?: boolean | null; locale?: Locale | null; mark?: string | null; narrow?: boolean | null; pending?: Pending | null; personas?: Record<string, unknown>[] | null; pill?: ScreenPill | null; refresh?: boolean | null; search?: ScreenSearch | null; show?: Expr | null; sites?: number | null; source?: string | null; state?: Record<string, Lit> | null; status?: Label | null; stream?: string | null; threads?: Record<string, unknown>[] | null; title?: string | null; trail?: string[] | null; url?: string | null; width?: ScreenWidth | null };
 
 export type ScreenCall = { avatar?: string | null; end: Act; since: number; tap: Act; title: string };
 

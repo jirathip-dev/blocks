@@ -3,7 +3,8 @@ use serde_json::Value;
 use crate::site::write::{fields, get, list, one, shown, W};
 
 pub(super) fn draw(w: &mut W<'_>, b: &Value) {
-    w.open_block("div", "chips", b, &[]);
+    let across = b.get("across").and_then(Value::as_bool) == Some(true);
+    w.open_block("div", if across { "chips across" } else { "chips" }, b, &[]);
     let sel = match b.get("selected") {
         Some(Value::Array(all)) => all.as_slice(),
         Some(v) => std::slice::from_ref(v),

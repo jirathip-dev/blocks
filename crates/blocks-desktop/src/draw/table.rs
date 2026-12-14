@@ -113,6 +113,10 @@ fn parts(b: &Table, d: &Shown<'_>, id: egui::Id, st: &mut St, ui: &mut Ui, cx: &
         let max_scroll = (scroll.content_size.x - scroll.inner_rect.width()).max(0.0);
         let band_top = scroll.inner_rect.top();
         let band_bottom = scroll.inner_rect.bottom();
+        let mut edges = super::fade::FadeEdges::compute(scroll.state.clamped_offset().x, scroll.inner_rect.width(), scroll.content_size.x);
+        edges.start &= start.is_empty();
+        edges.end &= end.is_empty();
+        super::fade::paint_x(ui, scroll.inner_rect, edges, cx.look.card(ui));
         if let Some(sr) = start_rect.filter(|_| max_scroll > 1.0 && scroll.state.clamped_offset().x > 1.0) {
             paint_seam(ui, cx.look, sr.right(), band_top, band_bottom, true);
         }

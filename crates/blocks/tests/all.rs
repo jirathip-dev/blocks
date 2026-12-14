@@ -21,6 +21,7 @@ mod model;
 mod parts;
 mod plot;
 mod prompt;
+mod scroll;
 mod shelf;
 mod site;
 mod site_avatars;

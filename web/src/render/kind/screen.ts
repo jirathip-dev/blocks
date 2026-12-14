@@ -3,7 +3,7 @@ import { faceName } from "../../core/kind/face.ts";
 import { initial } from "../../core/kind/message.ts";
 import { apple, pressed } from "../../core/keys.ts";
 import { toneVar } from "../../core/text.ts";
-import { type Blk, columns, navDrawer, sideColumn } from "../../core/tree.ts";
+import { type Blk, columns, navDrawer, screenFollows, sideColumn } from "../../core/tree.ts";
 import type { Act, Block, Figure, Nav, Screen, ScreenSearch } from "../../gen/types.ts";
 import { fire, linkable, offable, sends, urlOf } from "../act.ts";
 import { kids } from "../block.ts";
@@ -15,6 +15,7 @@ import { avatars } from "../stack.ts";
 import { ticked } from "../text.ts";
 import { call, corner, find, footer, pill } from "../chrome.ts";
 import { openAt } from "../../opened.ts";
+import { isPinning, scrollFade, scrollFollow } from "../../fade.ts";
 
 const PULL = 36;
 const IDLE = 240;
@@ -140,8 +141,10 @@ function found(f: ScreenSearch, c: Ctx): HTMLElement[] {
 function scrolled(s: HTMLElement, m: HTMLElement | null, on: (y: number) => void) {
   const go = (e: Event) => {
     if (!s.isConnected) return document.removeEventListener("scroll", go, true);
-    if (m && e.target === m) on(m.scrollTop);
-    else if (e.target === document) on(scrollY);
+    if (m && e.target === m) {
+      if (isPinning(m)) return;
+      on(m.scrollTop);
+    } else if (e.target === document) on(scrollY);
   };
   document.addEventListener("scroll", go, { capture: true, passive: true });
 }
@@ -199,7 +202,7 @@ function cols(b: Screen, [start, mains, end]: [Blk[], Blk[], Blk[]], c: Ctx, foo
   return box;
 }
 
-function drawn(b: Screen, s: HTMLElement, c: Ctx): HTMLElement | null {
+function drawn(b: Screen, s: HTMLElement, c: Ctx, follow: boolean): HTMLElement | null {
   const head = bar(b, c);
   if (b.chrome?.corner) head.push(corner(b.chrome.corner, c));
   if (b.call) head.push(call(b.call, c));
@@ -215,12 +218,30 @@ function drawn(b: Screen, s: HTMLElement, c: Ctx): HTMLElement | null {
   }
   if (b.pill) head.push(pill(b.pill, null));
   s.append(...head, ...(hit ? found(hit, c) : kids(b.blocks, c)), ...(barFoot ? [barFoot] : []), ...foot);
-  if (!b.focus && b.header?.look !== "floating") return null;
+  if (!b.focus && b.header?.look !== "floating" && !follow) return null;
   const pinned = new Set<Element>(s.querySelector(":scope > .tkb") ? head : []);
   const m = el("div", "msgs");
   m.append(...Array.from(s.children).filter((e) => !pinned.has(e) && !e.matches(".row.sticky, .cmp, .tabh.float, .tkb, .scr-foot, .scr-find")));
   s.insertBefore(m, s.querySelector(":scope > .cmp, :scope > .scr-foot, :scope > .scr-find"));
   return m;
+}
+
+function jumpControl(s: HTMLElement, m: HTMLElement, at?: string | null): void {
+  const dot = el("i", "scr-jump-dot");
+  dot.setAttribute("aria-hidden", "true");
+  const icon = svgIcon("arrow-down");
+  const pillBtn = Object.assign(h("button", "scr-jump as-surface", ...(icon ? [icon] : []), h("span", "", "Jump to latest"), dot), { type: "button" });
+  const wrap = h("div", "scr-jump-at", pillBtn);
+  const ctrl = scrollFollow(s, m, {
+    at,
+    onChange: ({ show, unread }) => {
+      pillBtn.toggleAttribute("data-unread", unread);
+      pillBtn.setAttribute("aria-label", unread ? "Jump to latest, new messages" : "Jump to latest");
+      if (show && !wrap.isConnected) m.after(wrap);
+      else if (!show && wrap.isConnected) wrap.remove();
+    },
+  });
+  pillBtn.onclick = () => ctrl.jump();
 }
 
 export function screen(b: Screen, c: Ctx): HTMLElement {
@@ -230,14 +251,18 @@ export function screen(b: Screen, c: Ctx): HTMLElement {
   if (b.narrow) s.classList.add("narrow");
   if (b.width && widths.has(b.width)) s.dataset["width"] = b.width;
   const float = b.header?.look === "floating";
+  const follow = b.follow ?? screenFollows(b);
   if (float) s.classList.add("float");
+  if (follow) s.classList.add("follow");
   const seek = b.search ? finder(b.search, cx) : null;
   if (seek) s.append(seek.box);
-  const m = drawn(b, s, cx);
+  const m = drawn(b, s, cx, follow);
   if (seek && m) m.prepend(seek.box);
+  if (b.at && !onPage(b)) openAt(s, b.at);
+  if (m) scrollFade(m, "y");
+  if (m && follow) jumpControl(s, m, b.at);
   if (float) settles(s, m);
   if (seek) pulls(s, m, seek);
-  if (b.at && !onPage(b)) openAt(s, b.at);
   return s;
 }
 

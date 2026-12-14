@@ -17,7 +17,13 @@ fn draw(b: &List, ui: &mut Ui, cx: &mut Cx<'_>) {
     }
     if b.across == Some(true) {
         cx.tile = true;
-        ScrollArea::horizontal().show(ui, |ui| ui.horizontal(|ui| cx.blocks(ui, &b.rows)));
+        let shown = ScrollArea::horizontal().show(ui, |ui| ui.horizontal(|ui| cx.blocks(ui, &b.rows)));
+        let edges = super::fade::FadeEdges::compute(
+            shown.state.clamped_offset().x,
+            shown.inner_rect.width(),
+            shown.content_size.x,
+        );
+        super::fade::paint_x(ui, shown.inner_rect, edges, cx.look.bg(ui));
         cx.tile = false;
         return;
     }

@@ -1,5 +1,5 @@
 import { hooks, names, roles } from "../gen/hooks.ts";
-import type { Block, Lit, TreeDrawn, TreeNode } from "../gen/types.ts";
+import type { Block, Lit, Screen, TreeDrawn, TreeNode } from "../gen/types.ts";
 import { evaluate, openParentId, type State } from "./eval.ts";
 
 export type Blk = { [k: string]: unknown };
@@ -124,4 +124,64 @@ export function expect(got: TreeNode | undefined, want: TreeNode, at = "tree", o
   if (want.children.length !== got.children.length) out.push(`${here}: ${got.children.length} children, expected ${want.children.length}`);
   want.children.forEach((c, i) => expect(got.children[i], c, here, out));
   return out;
+}
+
+/// Minimum hidden overflow in pixels before an edge fade draws.
+export const FADE_EPS = 2;
+
+/// Distance from the bottom within which a following viewport stays anchored.
+export const FOLLOW_NEAR = 48;
+
+/// Which edges on one axis have hidden scrolled-off content.
+export type FadeEdge = "none" | "start" | "end" | "both";
+
+/// Bottom-follow state of a streaming viewport.
+export type FollowState = { following: boolean; unread: boolean };
+
+/// Returns which edges along an axis have hidden content beyond `eps`.
+export function fadeEdge(offset: number, client: number, scroll: number, eps = FADE_EPS): FadeEdge {
+  const overflow = scroll - client;
+  if (overflow <= eps) return "none";
+  const at = Math.min(overflow, Math.max(0, Math.abs(offset)));
+  const start = at > eps;
+  const end = overflow - at > eps;
+  if (start && end) return "both";
+  if (start) return "start";
+  if (end) return "end";
+  return "none";
+}
+
+/// Returns how many pixels remain below the visible viewport.
+export function bottomGap(top: number, client: number, scroll: number): number {
+  return Math.max(0, scroll - client - top);
+}
+
+/// Computes the next follow state after a scroll check, content arrival, or jump.
+export function followStep(state: FollowState, event: "scroll" | "arrive" | "jump", gap = 0, near = FOLLOW_NEAR): FollowState {
+  if (event === "jump") return { following: true, unread: false };
+  if (event === "arrive") return state.following ? state : { following: false, unread: true };
+  if (gap <= near) return { following: true, unread: false };
+  return { following: false, unread: state.unread };
+}
+
+function blockStreams(b: unknown): boolean {
+  if (typeof b !== "object" || b === null) return false;
+  const x: Record<string, unknown> = { ...b };
+  if (x["type"] === "message") return true;
+  if (x["type"] === "text" || x["type"] === "prose") return x["streaming"] === true;
+  if (x["type"] === "list") return hasStream(x["rows"]);
+  if (x["type"] === "card") return hasStream(x["blocks"]);
+  if (x["type"] === "section") return !x["side"] && hasStream(x["blocks"]);
+  return false;
+}
+
+function hasStream(blocks: unknown): boolean {
+  return Array.isArray(blocks) && blocks.some(blockStreams);
+}
+
+/// Returns whether a screen's main viewport follows new content at the bottom.
+export function screenFollows(b: Screen): boolean {
+  if (b.follow != null) return b.follow;
+  if (b.focus === true || b.header?.look === "floating") return true;
+  return hasStream(b.blocks);
 }

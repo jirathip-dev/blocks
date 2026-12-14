@@ -2,6 +2,7 @@ import { createElement, type KeyboardEvent, type MouseEvent, type ReactNode, use
 import { type Composer, type FileRow, nonce as mint, type Queued, send as upload } from "../../../src/core/index.ts";
 import { clock, secs } from "../../../src/core/clock.ts";
 import { barSeries } from "../../../src/core/kind/timeline.ts";
+import { scrollFade } from "../../../src/fade.ts";
 import { type Ctx, Cx } from "../act.ts";
 import { btn, figure, type V } from "../draw.ts";
 import { h } from "../h.ts";
@@ -33,10 +34,12 @@ function queued({ q, text }: Queued, steer: string, unqueue: string, post: Post,
   return h("div", "qd", { key: `q${q}`, "data-q": String(q) }, h("span", "qt", null, text), now, btn("edit", "", undefined, undefined, { onClick: edit }), rm);
 }
 
-function attached(files: FileRow[], drop: (r: FileRow) => void): ReactNode {
+function Attached({ files, drop }: { files: FileRow[]; drop: (r: FileRow) => void }) {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => (ref.current ? scrollFade(ref.current, "x") : undefined), [files.length]);
   const tile = (a: FileRow, i: number) =>
     h("span", `tb ${a.state}`, { key: i }, a.src ? h("img", "", { alt: a.name, src: a.src }) : h("span", "", null, a.name), btn("×", "", undefined, undefined, { "aria-label": `remove ${a.name}`, onClick: () => drop(a) }));
-  return h("div", "th", null, ...files.map(tile));
+  return h("div", "th", { ref }, ...files.map(tile));
 }
 
 function chips(b: Composer, picks: Blk, pick: (n: string, v: string) => void): ReactNode {
@@ -92,6 +95,7 @@ export function composer({ b, hooks }: V<Composer>) {
   const [steering, setSteering] = useState(false);
   const nonce = useRef<string | undefined>(undefined);
   const { files, add, drop, clear } = useSend(b, cx);
+  const root = useRef<HTMLDivElement>(null);
   const ta = useRef<HTMLTextAreaElement>(null);
   const pick = useRef<HTMLInputElement>(null);
   useLayoutEffect(() => {
@@ -114,6 +118,7 @@ export function composer({ b, hooks }: V<Composer>) {
       clear();
       setQ(undefined);
       setText("");
+      root.current?.dispatchEvent(new CustomEvent("blocks-sent", { bubbles: true }));
     }
     setSt(ok ? "sent" : "failed");
   };
@@ -155,7 +160,7 @@ export function composer({ b, hooks }: V<Composer>) {
   );
   const retry = st === "failed" ? [" ", btn("retry", "bad", undefined, undefined, { onClick: () => void send() })] : [];
   const status = st ? h("p", `cs ${st === "failed" ? "r" : "m"}`, null, SAID[st] ?? "", ...retry) : null;
-  const top = [b.working ? createElement(Pill, { key: "pill", b, post }) : null, ...(b.queued ?? []).map((x) => queued(x, act("steer"), act("unqueue"), post, edit(x))), files.length ? attached(files, drop) : null, status];
+  const top = [b.working ? createElement(Pill, { key: "pill", b, post }) : null, ...(b.queued ?? []).map((x) => queued(x, act("steer"), act("unqueue"), post, edit(x))), files.length ? createElement(Attached, { key: "th", files, drop }) : null, status];
   const chose = (n: string, v: string) => (act("model") ? void post(act("model"), { [n]: v }) : setPicks((p) => ({ ...p, [n]: v })));
-  return h("div", "cmp", { ...hooks, "data-id": b.id ?? "" }, ...top, row, chips(b, picks, chose));
+  return h("div", "cmp", { ...hooks, ref: root, "data-id": b.id ?? "" }, ...top, row, chips(b, picks, chose));
 }

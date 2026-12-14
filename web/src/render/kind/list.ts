@@ -1,6 +1,7 @@
 import { list as rules } from "../../core/kind/list.ts";
 import type { Block, List, Row } from "../../gen/types.ts";
 import { gestured, held } from "../../gesture.ts";
+import { scrollFade } from "../../fade.ts";
 import { kids } from "../block.ts";
 import type { Ctx } from "../ctx.ts";
 import { el, h } from "../dom.ts";
@@ -43,6 +44,7 @@ export function list(b: List, c: Ctx): HTMLElement {
   const lifted = () => !!l.querySelector(".b-hd:is([data-phase=pressed],[data-phase=previewing],[data-phase=dragging])");
   const mo = paged(c, { id: String(b.id ?? ""), page, n: b.rows.length, root: l, held: lifted, wrap: (k, no) => h("div", no ? "lsm no" : "lsm", ...k) });
   if (mo) l.append(mo);
+  if (b.across) scrollFade(l, "x");
   const g = b.reorder;
   if (!g) return l;
   const show = (order: string[] | null) => {

@@ -715,6 +715,7 @@ public struct Chip: Codable, Equatable, Sendable {
 }
 
 public struct Choice: Codable, Equatable, Sendable {
+    public var across: Bool?
     public var action: String?
     public var `default`: ChoiceDefault?
     public var id: String?
@@ -729,7 +730,8 @@ public struct Choice: Codable, Equatable, Sendable {
     public var show: Expr?
     public var values: [String: JSONValue]?
 
-    public init(action: String? = nil, `default`: ChoiceDefault? = nil, id: String? = nil, multi: Bool? = nil, name: String? = nil, options: [ChoiceOption], other: Other? = nil, question: String? = nil, recommended: String? = nil, selected: Picked? = nil, settled: Settled? = nil, show: Expr? = nil, values: [String: JSONValue]? = nil) {
+    public init(across: Bool? = nil, action: String? = nil, `default`: ChoiceDefault? = nil, id: String? = nil, multi: Bool? = nil, name: String? = nil, options: [ChoiceOption], other: Other? = nil, question: String? = nil, recommended: String? = nil, selected: Picked? = nil, settled: Settled? = nil, show: Expr? = nil, values: [String: JSONValue]? = nil) {
+        self.across = across
         self.action = action
         self.`default` = `default`
         self.id = id
@@ -3990,6 +3992,7 @@ public struct Screen: Codable, Equatable, Sendable {
     public var done: Submit?
     public var figure: Figure?
     public var focus: Bool?
+    public var follow: Bool?
     public var footer: ScreenFooter?
     public var header: ScreenHeader?
     public var id: String?
@@ -4014,7 +4017,7 @@ public struct Screen: Codable, Equatable, Sendable {
     public var url: String?
     public var width: ScreenWidth?
 
-    public init(actions: [Act]? = nil, aside: String? = nil, at: String? = nil, back: String? = nil, badge: UInt64? = nil, bar: Bool? = nil, blocks: [Block]? = nil, call: ScreenCall? = nil, chrome: ScreenChrome? = nil, done: Submit? = nil, figure: Figure? = nil, focus: Bool? = nil, footer: ScreenFooter? = nil, header: ScreenHeader? = nil, id: String? = nil, large: Bool? = nil, locale: Locale? = nil, mark: String? = nil, narrow: Bool? = nil, pending: Pending? = nil, personas: [[String: JSONValue]]? = nil, pill: ScreenPill? = nil, refresh: Bool? = nil, search: ScreenSearch? = nil, show: Expr? = nil, sites: UInt64? = nil, source: String? = nil, state: [String: Lit]? = nil, status: Label? = nil, stream: String? = nil, threads: [[String: JSONValue]]? = nil, title: String? = nil, trail: [String]? = nil, url: String? = nil, width: ScreenWidth? = nil) {
+    public init(actions: [Act]? = nil, aside: String? = nil, at: String? = nil, back: String? = nil, badge: UInt64? = nil, bar: Bool? = nil, blocks: [Block]? = nil, call: ScreenCall? = nil, chrome: ScreenChrome? = nil, done: Submit? = nil, figure: Figure? = nil, focus: Bool? = nil, follow: Bool? = nil, footer: ScreenFooter? = nil, header: ScreenHeader? = nil, id: String? = nil, large: Bool? = nil, locale: Locale? = nil, mark: String? = nil, narrow: Bool? = nil, pending: Pending? = nil, personas: [[String: JSONValue]]? = nil, pill: ScreenPill? = nil, refresh: Bool? = nil, search: ScreenSearch? = nil, show: Expr? = nil, sites: UInt64? = nil, source: String? = nil, state: [String: Lit]? = nil, status: Label? = nil, stream: String? = nil, threads: [[String: JSONValue]]? = nil, title: String? = nil, trail: [String]? = nil, url: String? = nil, width: ScreenWidth? = nil) {
         self.actions = actions
         self.aside = aside
         self.at = at
@@ -4027,6 +4030,7 @@ public struct Screen: Codable, Equatable, Sendable {
         self.done = done
         self.figure = figure
         self.focus = focus
+        self.follow = follow
         self.footer = footer
         self.header = header
         self.id = id

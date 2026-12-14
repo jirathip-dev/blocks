@@ -1,0 +1,105 @@
+{
+  "back": "/chats",
+  "blocks": [
+    {
+      "blocks": [
+        {
+          "id": "sf-m1-t",
+          "parts": [{ "part": "para", "spans": [{ "text": "Morning! Checking the harbour cold-chain manifest for the 10:15 departure." }] }],
+          "type": "text"
+        }
+      ],
+      "id": "sf-m1",
+      "name": "Pip",
+      "role": "agent",
+      "time": "10:01",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "sf-m2-t",
+          "parts": [{ "part": "para", "spans": [{ "text": "Great, make sure Dock St and Harbour Rd are swapped before the crates leave." }] }],
+          "type": "text"
+        }
+      ],
+      "id": "sf-m2",
+      "name": "Me",
+      "role": "owner",
+      "time": "10:02",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "sf-m3-t",
+          "parts": [{ "part": "para", "spans": [{ "text": "Swapped stop order: Harbour Rd is now 10:15 and Dock St is 10:25. Cold storage reads 3.2 °C." }] }],
+          "type": "text"
+        }
+      ],
+      "id": "sf-m3",
+      "name": "Pip",
+      "role": "agent",
+      "time": "10:03",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "sf-m4-t",
+          "parts": [{ "part": "para", "spans": [{ "text": "Can you also double-check whether Pier 5 has cleared the sea salt pallets?" }] }],
+          "type": "text"
+        }
+      ],
+      "id": "sf-m4",
+      "name": "Me",
+      "role": "owner",
+      "time": "10:04",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "sf-m5-t",
+          "parts": [{ "part": "para", "spans": [{ "text": "Pier 5 logged 64 crates sealed at 09:58 and assigned them to Osprey on South 1." }] }],
+          "type": "text"
+        }
+      ],
+      "id": "sf-m5",
+      "name": "Pip",
+      "role": "agent",
+      "time": "10:05",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "sf-m6-t",
+          "parts": [{ "part": "para", "spans": [{ "text": "Compiling the final berth handover summary and alerting the pier leads now…" }] }],
+          "streaming": true,
+          "type": "text"
+        }
+      ],
+      "id": "sf-m6",
+      "name": "Pip",
+      "role": "agent",
+      "time": "10:06",
+      "type": "message"
+    },
+    {
+      "action": "send",
+      "id": "sf-composer",
+      "look": "pill",
+      "placeholder": "Reply to Pip",
+      "type": "composer"
+    }
+  ],
+  "follow": true,
+  "header": {
+    "figures": [{ "avatar": "Pip", "coat": "bay" }],
+    "look": "floating"
+  },
+  "id": "stream-follow",
+  "title": "Pip",
+  "type": "screen"
+}

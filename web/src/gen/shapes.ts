@@ -1804,6 +1804,12 @@ export const defs: Record<string, Shape> = {
   "Choice": {
     "additionalProperties": true,
     "properties": {
+      "across": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
       "action": {
         "type": [
           "string",
@@ -8940,6 +8946,12 @@ export const defs: Record<string, Shape> = {
         ]
       },
       "focus": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "follow": {
         "type": [
           "boolean",
           "null"

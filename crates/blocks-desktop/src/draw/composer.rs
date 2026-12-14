@@ -266,6 +266,7 @@ fn send(b: &Composer, d: &mut Draft, cx: &mut Cx<'_>, action: &str, queued: bool
     if let Some(q) = d.edit.take().filter(|_| queued) {
         values.insert("q".into(), q.into());
     }
+    cx.sent = true;
     post(b, cx, action, values);
 }
 

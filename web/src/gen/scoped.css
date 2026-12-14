@@ -1563,6 +1563,65 @@ a.row.link[target=_blank]:not(.paired)::after{content:"↗"}
 .scr:has(>.sd:not([data-phone=drawer])):has(.scr-foot){--scr-nav:calc(var(--hit) + 2 * var(--s1) + var(--tb-gap) + max(var(--tb-gap),env(safe-area-inset-bottom)));padding-bottom:var(--scr-nav)}
 .scr:has(>.sd:not([data-phone=drawer])) .scr-foot{bottom:var(--scr-nav);padding-bottom:var(--s3);background:var(--card);border:1px solid var(--edge);border-radius:var(--radius)}
 }
+:scope{--fade-d:calc(var(--s4) + var(--s2));--fade-dir:to right}
+:dir(rtl){--fade-dir:to left}
+.chips.across{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.chips.across>*{flex:none}
+.cmp .th{scrollbar-width:none}
+:is(.list.across,.chips.across,.cmp .th)[data-fade-x=none]{mask-image:none;-webkit-mask-image:none}
+:is(.list.across,.chips.across,.cmp .th)[data-fade-x=start]{mask-image:linear-gradient(var(--fade-dir),transparent 0,var(--fg) var(--fade-d));-webkit-mask-image:linear-gradient(var(--fade-dir),transparent 0,var(--fg) var(--fade-d))}
+:is(.list.across,.chips.across,.cmp .th)[data-fade-x=end]{mask-image:linear-gradient(var(--fade-dir),var(--fg) calc(100% - var(--fade-d)),transparent 100%);-webkit-mask-image:linear-gradient(var(--fade-dir),var(--fg) calc(100% - var(--fade-d)),transparent 100%)}
+:is(.list.across,.chips.across,.cmp .th)[data-fade-x=both]{mask-image:linear-gradient(var(--fade-dir),transparent 0,var(--fg) var(--fade-d),var(--fg) calc(100% - var(--fade-d)),transparent 100%);-webkit-mask-image:linear-gradient(var(--fade-dir),transparent 0,var(--fg) var(--fade-d),var(--fg) calc(100% - var(--fade-d)),transparent 100%)}
+.scr.follow:has(>.msgs){display:flex;flex-direction:column;height:var(--view);max-height:100%}
+.scr>.msgs{--fade-top:var(--fade-d)}
+.scr.float>.msgs{--fade-top:calc(var(--hit) + 2 * var(--s3))}
+@media (min-width:600px){.scr.float>.msgs{--fade-top:calc(var(--hit) + var(--s4))}}
+:is(.scr,.scr.float)>.msgs[data-fade-y=none]{mask-image:none;-webkit-mask-image:none}
+:is(.scr,.scr.float)>.msgs[data-fade-y=start]{mask-image:linear-gradient(to bottom,transparent 0,var(--fg) var(--fade-top));-webkit-mask-image:linear-gradient(to bottom,transparent 0,var(--fg) var(--fade-top))}
+:is(.scr,.scr.float)>.msgs[data-fade-y=end]{mask-image:linear-gradient(to bottom,var(--fg) calc(100% - var(--fade-d)),transparent 100%);-webkit-mask-image:linear-gradient(to bottom,var(--fg) calc(100% - var(--fade-d)),transparent 100%)}
+:is(.scr,.scr.float)>.msgs[data-fade-y=both]{mask-image:linear-gradient(to bottom,transparent 0,var(--fg) var(--fade-top),var(--fg) calc(100% - var(--fade-d)),transparent 100%);-webkit-mask-image:linear-gradient(to bottom,transparent 0,var(--fg) var(--fade-top),var(--fg) calc(100% - var(--fade-d)),transparent 100%)}
+.scr>.msgs>*{overflow-anchor:auto}
+.scr>.msgs :is([aria-busy=true],.msg:last-child:has([aria-busy=true])){overflow-anchor:none}
+.scr-jump-at{position:relative;z-index:3;height:0;overflow:visible;display:flex;justify-content:center;align-items:flex-end;pointer-events:none}
+.scr-jump{position:absolute;bottom:var(--s3);pointer-events:auto;display:inline-flex;align-items:center;gap:var(--s2);min-height:var(--hit);padding:0 var(--s4);border-radius:var(--r-pill,var(--radius));background:var(--card);border:1px solid var(--edge);color:var(--fg);font-size:var(--fs-meta);font-weight:600;white-space:nowrap;text-decoration:none;animation:scr-jump-in calc(var(--enter) * var(--motion,1)) var(--ease) backwards}
+.scr-jump-at:last-child>.scr-jump{bottom:calc(var(--s3) + env(safe-area-inset-bottom))}
+.scr-jump>.b-ic{width:var(--s4);height:var(--s4);flex:none}
+.scr-jump-dot{display:none;width:calc(var(--s1) + var(--ring));height:calc(var(--s1) + var(--ring));border-radius:var(--hit);background:var(--l);flex:none}
+.scr-jump[data-unread]>.scr-jump-dot{display:inline-block}
+@media (min-width:600px){.scr-jump{min-height:calc(var(--ctl) + var(--s2));padding:0 var(--s3)}}
+@keyframes scr-jump-in{from{opacity:0;transform:translateY(var(--rise,var(--s2)))}}
+@media (prefers-reduced-motion:reduce){.scr-jump{animation:b-enter calc(var(--enter) * var(--motion,1)) var(--ease) backwards!important}}
+.tb-frame{position:relative}
+.tb-fade{position:absolute;pointer-events:none;opacity:0;z-index:2;transition:opacity calc(var(--enter) * var(--motion,1)) var(--ease)}
+.tb-fade.s{inset-block:var(--tb-head-h,0) var(--tb-foot-h,0);inset-inline-start:var(--tb-pin-s,0);width:var(--fade-d);background:linear-gradient(var(--fade-dir),var(--card),transparent)}
+.tb-fade.e{inset-block:var(--tb-head-h,0) var(--tb-foot-h,0);inset-inline-end:var(--tb-pin-e,0);width:var(--fade-d);background:linear-gradient(var(--fade-dir),transparent,var(--card))}
+.tb-fade.t{inset-inline:0;top:var(--tb-head-h,0);height:var(--fade-d);background:linear-gradient(to bottom,var(--card),transparent)}
+.tb-fade.b{inset-inline:0;bottom:var(--tb-foot-h,0);height:var(--fade-d);background:linear-gradient(to top,var(--card),transparent)}
+.tb-frame:is([data-fade-x=start],[data-fade-x=both])>.tb-fade.s,.tb-frame:is([data-fade-x=end],[data-fade-x=both])>.tb-fade.e,.tb-frame:is([data-fade-y=start],[data-fade-y=both])>.tb-fade.t,.tb-frame:is([data-fade-y=end],[data-fade-y=both])>.tb-fade.b{opacity:1}
+.tb-frame:has(.pin-s-edge:not(.pin-off))>.tb-fade.s,.tb-frame:has(.pin-e-edge:not(.pin-off))>.tb-fade.e{display:none}
+@container (width < 600px){.tbl:not([data-phone=grid]) .tb-fade{display:none}}
+@keyframes fade-in{from{opacity:0}to{opacity:1}}
+@keyframes fade-out{from{opacity:1}to{opacity:0}}
+@supports (animation-timeline:scroll()){
+:is(.list.across,.chips.across):not([data-fade-x])::before,:is(.list.across,.chips.across):not([data-fade-x])::after{content:"";position:sticky;flex:none;align-self:stretch;width:var(--fade-d);opacity:0;pointer-events:none;z-index:2;animation-timeline:scroll(self inline);animation-fill-mode:both;animation-timing-function:linear}
+:is(.list.across,.chips.across):not([data-fade-x])::before{inset-inline-start:0;margin-inline-end:calc(-1 * var(--fade-d));background:linear-gradient(var(--fade-dir),var(--bg),transparent);animation-name:fade-in;animation-range:0 var(--fade-d)}
+:is(.list.across,.chips.across):not([data-fade-x])::after{inset-inline-end:0;margin-inline-start:calc(-1 * var(--fade-d));background:linear-gradient(var(--fade-dir),transparent,var(--bg));animation-name:fade-out;animation-range:calc(100% - var(--fade-d)) 100%}
+.scr:not(.float)>.msgs:not([data-fade-y])::before,.scr>.msgs:not([data-fade-y])::after{content:"";display:block;position:sticky;width:100%;opacity:0;pointer-events:none;z-index:2;animation-timeline:scroll(self block);animation-fill-mode:both;animation-timing-function:linear}
+.scr:not(.float)>.msgs:not([data-fade-y])::before{top:0;height:var(--fade-top);margin-bottom:calc(-1 * var(--fade-top));background:linear-gradient(to bottom,var(--bg),transparent);animation-name:fade-in;animation-range:0 var(--fade-top)}
+.scr>.msgs:not([data-fade-y])::after{bottom:0;height:var(--fade-d);margin-top:calc(-1 * var(--fade-d));background:linear-gradient(to top,var(--bg),transparent);animation-name:fade-out;animation-range:calc(100% - var(--fade-d)) 100%}
+}
+.scr-jump-static>.scr-jump{animation:none}
+@supports (animation-timeline:scroll()) and (timeline-scope:--tb-x){
+.tb-frame:not([data-fade-x]){timeline-scope:--tb-x,--tb-y}
+.tb-frame:not([data-fade-x])>.tbw{scroll-timeline:--tb-x inline,--tb-y block}
+.tb-frame:not([data-fade-x])>.tb-fade.s{animation:fade-in linear both;animation-timeline:--tb-x;animation-range:0 var(--fade-d)}
+.tb-frame:not([data-fade-x])>.tb-fade.e{animation:fade-out linear both;animation-timeline:--tb-x;animation-range:calc(100% - var(--fade-d)) 100%}
+.tb-frame:not([data-fade-x])>.tb-fade.t{animation:fade-in linear both;animation-timeline:--tb-y;animation-range:0 var(--fade-d)}
+.tb-frame:not([data-fade-x])>.tb-fade.b{animation:fade-out linear both;animation-timeline:--tb-y;animation-range:calc(100% - var(--fade-d)) 100%}
+.scr.follow:has(>.scr-jump-static){timeline-scope:--scr-y}
+.scr.follow:has(>.scr-jump-static)>.msgs{scroll-timeline:--scr-y block}
+.scr-jump-static>.scr-jump{opacity:0;animation:fade-out linear both;animation-timeline:--scr-y;animation-range:calc(100% - var(--hit) - var(--s1)) 100%}
+}
 .secret .fd input{border-radius:var(--radius);letter-spacing:.12em}
 .secret .fd input::placeholder{letter-spacing:0;color:var(--mute)}
 .secret .fd input:focus{outline:2px solid var(--l);outline-offset:-1px;border-color:var(--l)}

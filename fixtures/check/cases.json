@@ -31699,6 +31699,175 @@
   {
     "app": [],
     "faults": [],
+    "name": "fixtures/screens/sample-chat/stream-follow.json#0",
+    "screen": {
+      "back": "/chats",
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "sf-m1-t",
+              "parts": [
+                {
+                  "part": "para",
+                  "spans": [
+                    {
+                      "text": "Morning! Checking the harbour cold-chain manifest for the 10:15 departure."
+                    }
+                  ]
+                }
+              ],
+              "type": "text"
+            }
+          ],
+          "id": "sf-m1",
+          "name": "Pip",
+          "role": "agent",
+          "time": "10:01",
+          "type": "message"
+        },
+        {
+          "blocks": [
+            {
+              "id": "sf-m2-t",
+              "parts": [
+                {
+                  "part": "para",
+                  "spans": [
+                    {
+                      "text": "Great, make sure Dock St and Harbour Rd are swapped before the crates leave."
+                    }
+                  ]
+                }
+              ],
+              "type": "text"
+            }
+          ],
+          "id": "sf-m2",
+          "name": "Me",
+          "role": "owner",
+          "time": "10:02",
+          "type": "message"
+        },
+        {
+          "blocks": [
+            {
+              "id": "sf-m3-t",
+              "parts": [
+                {
+                  "part": "para",
+                  "spans": [
+                    {
+                      "text": "Swapped stop order: Harbour Rd is now 10:15 and Dock St is 10:25. Cold storage reads 3.2 °C."
+                    }
+                  ]
+                }
+              ],
+              "type": "text"
+            }
+          ],
+          "id": "sf-m3",
+          "name": "Pip",
+          "role": "agent",
+          "time": "10:03",
+          "type": "message"
+        },
+        {
+          "blocks": [
+            {
+              "id": "sf-m4-t",
+              "parts": [
+                {
+                  "part": "para",
+                  "spans": [
+                    {
+                      "text": "Can you also double-check whether Pier 5 has cleared the sea salt pallets?"
+                    }
+                  ]
+                }
+              ],
+              "type": "text"
+            }
+          ],
+          "id": "sf-m4",
+          "name": "Me",
+          "role": "owner",
+          "time": "10:04",
+          "type": "message"
+        },
+        {
+          "blocks": [
+            {
+              "id": "sf-m5-t",
+              "parts": [
+                {
+                  "part": "para",
+                  "spans": [
+                    {
+                      "text": "Pier 5 logged 64 crates sealed at 09:58 and assigned them to Osprey on South 1."
+                    }
+                  ]
+                }
+              ],
+              "type": "text"
+            }
+          ],
+          "id": "sf-m5",
+          "name": "Pip",
+          "role": "agent",
+          "time": "10:05",
+          "type": "message"
+        },
+        {
+          "blocks": [
+            {
+              "id": "sf-m6-t",
+              "parts": [
+                {
+                  "part": "para",
+                  "spans": [
+                    {
+                      "text": "Compiling the final berth handover summary and alerting the pier leads now…"
+                    }
+                  ]
+                }
+              ],
+              "streaming": true,
+              "type": "text"
+            }
+          ],
+          "id": "sf-m6",
+          "name": "Pip",
+          "role": "agent",
+          "time": "10:06",
+          "type": "message"
+        },
+        {
+          "action": "send",
+          "id": "sf-composer",
+          "look": "pill",
+          "placeholder": "Reply to Pip",
+          "type": "composer"
+        }
+      ],
+      "follow": true,
+      "header": {
+        "figures": [
+          {
+            "avatar": "Pip",
+            "coat": "bay"
+          }
+        ],
+        "look": "floating"
+      },
+      "id": "stream-follow",
+      "title": "Pip",
+      "type": "screen"
+    }
+  },
+  {
+    "app": [],
+    "faults": [],
     "name": "fixtures/screens/sample-chat/workflow-diagram-fix.json#0",
     "screen": {
       "back": "Map",
@@ -34034,6 +34203,543 @@
       "id": "queue",
       "stream": "/screens/queue/stream",
       "title": "Queue",
+      "type": "screen"
+    }
+  },
+  {
+    "app": [],
+    "faults": [],
+    "name": "fixtures/screens/sample-dashboard/scroll-strips.json#0",
+    "screen": {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "across": true,
+              "id": "ops-people",
+              "rows": [
+                {
+                  "figure": {
+                    "avatars": [
+                      {
+                        "name": "Ana"
+                      }
+                    ]
+                  },
+                  "id": "p-ana",
+                  "tap": {
+                    "action": "open"
+                  },
+                  "title": "Ana",
+                  "type": "row"
+                },
+                {
+                  "figure": {
+                    "avatars": [
+                      {
+                        "name": "Ben"
+                      }
+                    ]
+                  },
+                  "id": "p-ben",
+                  "tap": {
+                    "action": "open"
+                  },
+                  "title": "Ben",
+                  "type": "row"
+                },
+                {
+                  "figure": {
+                    "avatars": [
+                      {
+                        "name": "Chai"
+                      }
+                    ]
+                  },
+                  "id": "p-chai",
+                  "tap": {
+                    "action": "open"
+                  },
+                  "title": "Chai",
+                  "type": "row"
+                },
+                {
+                  "figure": {
+                    "avatars": [
+                      {
+                        "name": "Dao"
+                      }
+                    ]
+                  },
+                  "id": "p-dao",
+                  "tap": {
+                    "action": "open"
+                  },
+                  "title": "Dao",
+                  "type": "row"
+                },
+                {
+                  "figure": {
+                    "avatars": [
+                      {
+                        "name": "Eli"
+                      }
+                    ]
+                  },
+                  "id": "p-eli",
+                  "tap": {
+                    "action": "open"
+                  },
+                  "title": "Eli",
+                  "type": "row"
+                },
+                {
+                  "figure": {
+                    "avatars": [
+                      {
+                        "name": "Fern"
+                      }
+                    ]
+                  },
+                  "id": "p-fern",
+                  "tap": {
+                    "action": "open"
+                  },
+                  "title": "Fern",
+                  "type": "row"
+                },
+                {
+                  "figure": {
+                    "avatars": [
+                      {
+                        "name": "Gus"
+                      }
+                    ]
+                  },
+                  "id": "p-gus",
+                  "tap": {
+                    "action": "open"
+                  },
+                  "title": "Gus",
+                  "type": "row"
+                },
+                {
+                  "figure": {
+                    "avatars": [
+                      {
+                        "name": "Hana"
+                      }
+                    ]
+                  },
+                  "id": "p-hana",
+                  "tap": {
+                    "action": "open"
+                  },
+                  "title": "Hana",
+                  "type": "row"
+                },
+                {
+                  "figure": {
+                    "avatars": [
+                      {
+                        "name": "Ivo"
+                      }
+                    ]
+                  },
+                  "id": "p-ivo",
+                  "tap": {
+                    "action": "open"
+                  },
+                  "title": "Ivo",
+                  "type": "row"
+                },
+                {
+                  "figure": {
+                    "avatars": [
+                      {
+                        "name": "Juno"
+                      }
+                    ]
+                  },
+                  "id": "p-juno",
+                  "tap": {
+                    "action": "open"
+                  },
+                  "title": "Juno",
+                  "type": "row"
+                },
+                {
+                  "figure": {
+                    "avatars": [
+                      {
+                        "name": "Kai"
+                      }
+                    ]
+                  },
+                  "id": "p-kai",
+                  "tap": {
+                    "action": "open"
+                  },
+                  "title": "Kai",
+                  "type": "row"
+                },
+                {
+                  "figure": {
+                    "avatars": [
+                      {
+                        "name": "Lina"
+                      }
+                    ]
+                  },
+                  "id": "p-lina",
+                  "tap": {
+                    "action": "open"
+                  },
+                  "title": "Lina",
+                  "type": "row"
+                },
+                {
+                  "figure": {
+                    "avatars": [
+                      {
+                        "name": "Milo"
+                      }
+                    ]
+                  },
+                  "id": "p-milo",
+                  "tap": {
+                    "action": "open"
+                  },
+                  "title": "Milo",
+                  "type": "row"
+                },
+                {
+                  "figure": {
+                    "avatars": [
+                      {
+                        "name": "Nora"
+                      }
+                    ]
+                  },
+                  "id": "p-nora",
+                  "tap": {
+                    "action": "open"
+                  },
+                  "title": "Nora",
+                  "type": "row"
+                },
+                {
+                  "figure": {
+                    "avatars": [
+                      {
+                        "name": "Omar"
+                      }
+                    ]
+                  },
+                  "id": "p-omar",
+                  "tap": {
+                    "action": "open"
+                  },
+                  "title": "Omar",
+                  "type": "row"
+                },
+                {
+                  "figure": {
+                    "avatars": [
+                      {
+                        "name": "Pia"
+                      }
+                    ]
+                  },
+                  "id": "p-pia",
+                  "tap": {
+                    "action": "open"
+                  },
+                  "title": "Pia",
+                  "type": "row"
+                },
+                {
+                  "figure": {
+                    "avatars": [
+                      {
+                        "name": "Quinn"
+                      }
+                    ]
+                  },
+                  "id": "p-quinn",
+                  "tap": {
+                    "action": "open"
+                  },
+                  "title": "Quinn",
+                  "type": "row"
+                },
+                {
+                  "figure": {
+                    "avatars": [
+                      {
+                        "name": "Rami"
+                      }
+                    ]
+                  },
+                  "id": "p-rami",
+                  "tap": {
+                    "action": "open"
+                  },
+                  "title": "Rami",
+                  "type": "row"
+                },
+                {
+                  "figure": {
+                    "avatars": [
+                      {
+                        "name": "Sora"
+                      }
+                    ]
+                  },
+                  "id": "p-sora",
+                  "tap": {
+                    "action": "open"
+                  },
+                  "title": "Sora",
+                  "type": "row"
+                },
+                {
+                  "figure": {
+                    "avatars": [
+                      {
+                        "name": "Toby"
+                      }
+                    ]
+                  },
+                  "id": "p-toby",
+                  "tap": {
+                    "action": "open"
+                  },
+                  "title": "Toby",
+                  "type": "row"
+                }
+              ],
+              "type": "list"
+            },
+            {
+              "across": true,
+              "action": "filter",
+              "id": "ops-filters",
+              "name": "route",
+              "options": [
+                {
+                  "label": "All routes",
+                  "value": "all"
+                },
+                {
+                  "label": "North pier",
+                  "value": "north-pier"
+                },
+                {
+                  "label": "South basin",
+                  "value": "south-basin"
+                },
+                {
+                  "label": "Cold chain",
+                  "value": "cold-chain"
+                },
+                {
+                  "label": "Express ferry",
+                  "value": "express-ferry"
+                },
+                {
+                  "label": "East terminal",
+                  "value": "east-terminal"
+                },
+                {
+                  "label": "West quay",
+                  "value": "west-quay"
+                },
+                {
+                  "label": "Dry dock",
+                  "value": "dry-dock"
+                },
+                {
+                  "label": "Harbour loop",
+                  "value": "harbour-loop"
+                },
+                {
+                  "label": "Night shift",
+                  "value": "night-shift"
+                }
+              ],
+              "selected": "all",
+              "type": "choice"
+            },
+            {
+              "columns": [
+                {
+                  "id": "run",
+                  "kind": "text",
+                  "label": "Run",
+                  "pin": "start"
+                },
+                {
+                  "id": "vessel",
+                  "kind": "text",
+                  "label": "Vessel"
+                },
+                {
+                  "id": "berth",
+                  "kind": "text",
+                  "label": "Berth"
+                },
+                {
+                  "id": "cargo",
+                  "kind": "text",
+                  "label": "Cargo"
+                },
+                {
+                  "id": "temp",
+                  "kind": "number",
+                  "label": "Temp",
+                  "unit": "°C"
+                },
+                {
+                  "id": "crates",
+                  "kind": "number",
+                  "label": "Crates",
+                  "total": "sum"
+                },
+                {
+                  "id": "weight",
+                  "kind": "number",
+                  "label": "Weight",
+                  "total": "sum",
+                  "unit": "kg"
+                },
+                {
+                  "id": "eta",
+                  "kind": "text",
+                  "label": "ETA"
+                },
+                {
+                  "id": "crew",
+                  "kind": "text",
+                  "label": "Lead"
+                },
+                {
+                  "id": "bay",
+                  "kind": "text",
+                  "label": "Bay"
+                },
+                {
+                  "id": "dock",
+                  "kind": "text",
+                  "label": "Dock"
+                },
+                {
+                  "id": "state",
+                  "kind": "tone",
+                  "label": "State",
+                  "pin": "end"
+                }
+              ],
+              "id": "ops-table",
+              "phone": "grid",
+              "rows": [
+                {
+                  "cells": {
+                    "bay": "B-01",
+                    "berth": "North 4",
+                    "cargo": "Rye bread",
+                    "crates": 42,
+                    "crew": "Ana",
+                    "dock": "Pier 2",
+                    "eta": "10:15",
+                    "run": "H-101",
+                    "state": "ok",
+                    "temp": 4,
+                    "vessel": "Kestrel",
+                    "weight": 620
+                  },
+                  "id": "r-1"
+                },
+                {
+                  "cells": {
+                    "bay": "B-02",
+                    "berth": "South 1",
+                    "cargo": "Sea salt",
+                    "crates": 64,
+                    "crew": "Ben",
+                    "dock": "Pier 5",
+                    "eta": "10:30",
+                    "run": "H-102",
+                    "state": "warn",
+                    "temp": 7,
+                    "vessel": "Osprey",
+                    "weight": 940
+                  },
+                  "id": "r-2"
+                },
+                {
+                  "cells": {
+                    "bay": "B-03",
+                    "berth": "East 2",
+                    "cargo": "Citrus",
+                    "crates": 38,
+                    "crew": "Chai",
+                    "dock": "Pier 1",
+                    "eta": "10:45",
+                    "run": "H-103",
+                    "state": "ok",
+                    "temp": 5,
+                    "vessel": "Heron",
+                    "weight": 510
+                  },
+                  "id": "r-3"
+                },
+                {
+                  "cells": {
+                    "bay": "B-04",
+                    "berth": "West 3",
+                    "cargo": "Ice packs",
+                    "crates": 80,
+                    "crew": "Dao",
+                    "dock": "Pier 3",
+                    "eta": "11:05",
+                    "run": "H-104",
+                    "state": "ok",
+                    "temp": -2,
+                    "vessel": "Tern",
+                    "weight": 1120
+                  },
+                  "id": "r-4"
+                },
+                {
+                  "cells": {
+                    "bay": "B-05",
+                    "berth": "North 2",
+                    "cargo": "Oat milk",
+                    "crates": 55,
+                    "crew": "Eli",
+                    "dock": "Pier 4",
+                    "eta": "11:20",
+                    "run": "H-105",
+                    "state": "ok",
+                    "temp": 3,
+                    "vessel": "Puffin",
+                    "weight": 780
+                  },
+                  "id": "r-5"
+                }
+              ],
+              "title": "Harbour dispatches",
+              "type": "table"
+            }
+          ],
+          "header": "Active strips",
+          "id": "ops-sec",
+          "type": "section"
+        }
+      ],
+      "id": "scroll-strips",
+      "title": "Harbour ops",
       "type": "screen"
     }
   },

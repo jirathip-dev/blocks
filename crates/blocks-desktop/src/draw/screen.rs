@@ -36,6 +36,8 @@ fn draw(b: &Screen, ui: &mut Ui, cx: &mut Cx<'_>) {
         if let Some(f) = &b.footer {
             footer(f, ui, cx);
         }
+    } else if b.follow.unwrap_or_else(|| b.follows()) {
+        float::draw_follow(b, all, ui, cx);
     } else {
         capped(b, all, ui, cx);
     }

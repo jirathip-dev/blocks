@@ -100,7 +100,6 @@ swift/Sources/BlocksUI/Kind/Chart.swift width: 8
 swift/Sources/BlocksUI/Kind/Chips.swift .padding(.horizontal, 12
 swift/Sources/BlocksUI/Kind/Chips.swift .ui(13
 swift/Sources/BlocksUI/Kind/Chips.swift height: 30
-swift/Sources/BlocksUI/Kind/Chips.swift spacing: 8
 swift/Sources/BlocksUI/Kind/Choice.swift .padding(.horizontal, 12
 swift/Sources/BlocksUI/Kind/Choice.swift .ui(12
 swift/Sources/BlocksUI/Kind/Choice.swift .ui(14

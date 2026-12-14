@@ -1,19 +1,21 @@
 use std::time::Duration;
 
-use blocks::{Fields, Figure, HeaderLook, Screen};
-use egui::epaint::Mesh;
+use blocks::{Block, Fields, Figure, HeaderLook, Screen};
 use egui::{
-    pos2, vec2, Align, Align2, Button, Color32, CornerRadius, FontId, Frame, Id, Layout, Margin, Pos2, Rect, RichText,
-    ScrollArea, Shape, TextStyle, TextWrapMode, Ui, UiBuilder,
+    pos2, vec2, Align, Align2, Button, CornerRadius, FontId, Frame, Id, Layout, Margin, Pos2, Rect, RichText,
+    ScrollArea, TextStyle, TextWrapMode, Ui, UiBuilder,
 };
 
 use crate::act;
 use crate::bidi;
 use crate::cx::Cx;
+use crate::draw::fade::{self, FadeEdges, FollowAnchor};
 use crate::look::TAP;
 use crate::menu;
 
 const HEAD: f32 = 88.0;
+const FADE_PHONE: f32 = 72.0;
+const FADE_WIDE: f32 = 64.0;
 const IDLE: f64 = 0.24;
 const WIDE: f32 = 600.0;
 const COMPACT: f32 = 36.0;
@@ -25,21 +27,103 @@ pub(super) fn floating(b: &Screen) -> bool {
 
 pub(super) fn draw(b: &Screen, ui: &mut Ui, cx: &mut Cx<'_>) {
     let all = b.blocks.as_deref().unwrap_or_default();
-    let shown = ScrollArea::vertical()
-        .id_salt("float")
+    scroll_viewport(b, all, true, ui, cx);
+}
+
+pub(super) fn draw_follow(b: &Screen, all: &[Block], ui: &mut Ui, cx: &mut Cx<'_>) {
+    scroll_viewport(b, all, false, ui, cx);
+}
+
+fn scroll_viewport(b: &Screen, all: &[Block], is_float: bool, ui: &mut Ui, cx: &mut Cx<'_>) {
+    let follows = b.follows();
+    let follow_key = ui.scope_id().with(("follow-anchor", is_float));
+    let start_following = !b.at.as_deref().is_some_and(|id| fade::has_message(all, id));
+    let mut anchor = follows.then(|| {
+        ui.data_mut(|d| d.get_temp::<FollowAnchor>(follow_key))
+            .unwrap_or_else(|| FollowAnchor::new(start_following))
+    });
+    let mut area = ScrollArea::vertical()
+        .id_salt(if is_float { "float" } else { "follow" })
         .auto_shrink([false, false])
-        .show(ui, |ui| {
+        .stick_to_bottom(anchor.as_ref().is_some_and(|a| a.following));
+    if let Some(y) = anchor.as_mut().and_then(|a| a.pending_offset.take()) {
+        area = area.vertical_scroll_offset(y);
+    }
+    let start_out = cx.drawn_len();
+    let was_sent = cx.sent;
+    cx.sent = false;
+    let shown = area.show(ui, |ui| {
+        let origin_y = ui.cursor().top();
+        if is_float {
             ui.add_space(HEAD);
-            super::body(b, all, ui, cx);
-            if let Some(f) = &b.footer {
-                super::footer(f, ui, cx);
-            }
-        });
+        }
+        super::body(b, all, ui, cx);
+        if let Some(f) = &b.footer {
+            super::footer(f, ui, cx);
+        }
+        origin_y
+    });
+    let origin_y = shown.inner;
     let view = shown.inner_rect;
-    let rest = resting(ui, shown.id, shown.state.clamped_offset().y);
-    fade(ui, cx, view);
-    let strip = Rect::from_min_size(view.min, vec2(view.width(), HEAD));
-    ui.scope_builder(UiBuilder::new().max_rect(strip), |ui| chrome(b, rest, ui, cx));
+    let offset = shown.state.clamped_offset().y;
+    let content_h = shown.content_size.y;
+    let edges = FadeEdges::compute(offset, view.height(), content_h);
+    let top_depth = if is_float {
+        if view.width() < WIDE { FADE_PHONE } else { FADE_WIDE }
+    } else {
+        fade::DEPTH
+    };
+    fade::paint_y(ui, view, edges, top_depth, fade::DEPTH, cx.look.bg(ui));
+    if let Some(a) = anchor.as_mut() {
+        apply_follow(a, all, start_out, is_float, (view, origin_y, offset, content_h), ui, cx);
+    }
+    if is_float {
+        let rest = resting(ui, shown.id, offset);
+        let strip = Rect::from_min_size(view.min, vec2(view.width(), HEAD));
+        ui.scope_builder(UiBuilder::new().max_rect(strip), |ui| chrome(b, rest, ui, cx));
+    }
+    if cx.sent {
+        if let Some(a) = anchor.as_mut() {
+            a.jump();
+            a.pending_offset = Some((content_h - view.height()).max(0.0));
+            ui.ctx().request_repaint();
+        }
+    }
+    cx.sent = was_sent;
+    if let Some(a) = anchor {
+        ui.data_mut(|d| d.insert_temp(follow_key, a));
+    }
+}
+
+fn apply_follow(
+    a: &mut FollowAnchor,
+    scroll: &[Block],
+    start_out: usize,
+    is_float: bool,
+    geom: (Rect, f32, f32, f32),
+    ui: &mut Ui,
+    cx: &mut Cx<'_>,
+) {
+    let (view, origin_y, offset, content_h) = geom;
+    let overflow = content_h - view.height() > fade::EPS;
+    a.on_content(fade::stream_signature(scroll), overflow);
+    let spans = cx.drawn_spans(start_out);
+    let anchor_top = view.top() + if is_float { HEAD } else { 0.0 };
+    let target = if let Some(compensated) = a.compensate_paused(&spans, origin_y, offset, view.height(), content_h) {
+        Some(compensated)
+    } else {
+        let pin = a.step_scroll(offset, view.height(), content_h);
+        a.record_visible(&spans, origin_y, anchor_top);
+        pin.filter(|t| (t - offset).abs() > 0.5)
+    };
+    if !a.following && overflow && fade::jump_pill(view, a.unread, ui, cx) {
+        a.jump();
+        a.pending_offset = Some((content_h - view.height()).max(0.0));
+        ui.ctx().request_repaint();
+    } else if let Some(next) = target {
+        a.pending_offset = Some(next);
+        ui.ctx().request_repaint();
+    }
 }
 
 fn resting(ui: &Ui, id: Id, y: f32) -> bool {
@@ -55,18 +139,6 @@ fn resting(ui: &Ui, id: Id, y: f32) -> bool {
         ui.ctx().request_repaint_after(Duration::from_secs_f64(IDLE - idle));
     }
     y <= 8.0 || idle >= IDLE
-}
-
-fn fade(ui: &Ui, cx: &Cx<'_>, view: Rect) {
-    let (bg, r) = (cx.look.bg(ui), Rect::from_min_size(view.min, vec2(view.width(), HEAD)));
-    let mut m = Mesh::default();
-    m.colored_vertex(r.left_top(), bg);
-    m.colored_vertex(r.right_top(), bg);
-    m.colored_vertex(r.right_bottom(), Color32::TRANSPARENT);
-    m.colored_vertex(r.left_bottom(), Color32::TRANSPARENT);
-    m.add_triangle(0, 1, 2);
-    m.add_triangle(0, 2, 3);
-    ui.painter().add(Shape::mesh(m));
 }
 
 fn chrome(b: &Screen, rest: bool, ui: &mut Ui, cx: &mut Cx<'_>) {

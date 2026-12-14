@@ -242,6 +242,8 @@ internal struct Pinning: Equatable {
     internal var over: CGFloat = 0
     internal var width: CGFloat = 0
 
+    internal var edges: ScrollFadeEdges { ScrollFadeEdges.compute(offset: x, container: 0, content: over) }
+
     internal var startScrolled: Bool { over > 1 && x > 1 }
     internal var endScrolled: Bool { over > 1 && over - x > 1 }
     internal func shift(_ c: Column) -> CGFloat { c.pin == .start ? x : c.pin == .end ? x - over : 0 }
@@ -363,15 +365,35 @@ extension TableBar {
 
 /// A horizontal scroll that hands its content the offsets and container width pinned columns hold against.
 internal struct PinScroll<Content: View>: View {
+    @Environment(\.look) private var look
     @State private var pinning = Pinning()
     internal var wide = true
+    internal var pinStart = false
+    internal var pinEnd = false
     internal let content: (Pinning) -> Content
 
     internal var body: some View {
         ScrollView(.horizontal) { content(pinning) }
             .onScrollGeometryChange(for: Pinning.self) { g in
-                Pinning(x: g.contentOffset.x, over: Swift.max(0, g.contentSize.width - g.containerSize.width), width: g.containerSize.width)
+                Pinning(
+                    x: g.contentOffset.x + g.contentInsets.leading,
+                    over: Swift.max(0, g.contentSize.width - g.containerSize.width),
+                    width: g.containerSize.width)
             } action: { _, now in pinning = now }
+            .overlay(alignment: .leading) {
+                if !pinStart, pinning.edges.start {
+                    LinearGradient(colors: [look.palette.card, .clear], startPoint: .leading, endPoint: .trailing)
+                        .frame(width: ScrollFadeEdges.depth)
+                        .allowsHitTesting(false)
+                }
+            }
+            .overlay(alignment: .trailing) {
+                if !pinEnd, pinning.edges.end {
+                    LinearGradient(colors: [.clear, look.palette.card], startPoint: .leading, endPoint: .trailing)
+                        .frame(width: ScrollFadeEdges.depth)
+                        .allowsHitTesting(false)
+                }
+            }
             .frame(minWidth: wide ? Scale.wide : nil, idealWidth: wide ? Scale.wide : nil, maxWidth: .infinity)
     }
 }

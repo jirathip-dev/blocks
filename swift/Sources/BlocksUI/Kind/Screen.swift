@@ -2,18 +2,27 @@ import Blocks
 import SwiftUI
 
 internal struct ScreenBlock: View {
+    private static let bottomID = "blocks-screen-bottom"
     @Environment(\.look) private var look
     @Environment(\.refresh) private var refresh
     @Environment(\.screenTitle) private var shown
+    @Environment(\.accessibilityReduceMotion) private var reduce
     @State private var finding = false
     @State private var wide = false
     @State private var rest: CGFloat?
     @State private var top: CGFloat = 0
     @State private var moving = false
+    @State private var metrics = ScrollMetrics()
+    @State private var follow: ScrollFollowState
     @FocusState private var typing: Bool
     @Environment(\.horizontalSizeClass) private var size
     @State private var inspecting: Bool?
     internal let block: Screen
+
+    internal init(block: Screen) {
+        self.block = block
+        _follow = State(initialValue: ScrollFollowState(following: !block.opensAtMessage))
+    }
 
     private var query: String? { block.search?.value.flatMap { $0.isEmpty ? nil : $0 } }
     private var opener: (() -> Void)? { block.search != nil && wide ? { reveal() } : nil }
@@ -56,14 +65,21 @@ internal struct ScreenBlock: View {
     }
 
     private var standard: some View {
-        VStack(alignment: .leading, spacing: 14) {
+        let all = block.blocks ?? []
+        let pinned = all.filter(Self.composer)
+        let scroll = all.filter { !Self.composer($0) }
+        return VStack(alignment: .leading, spacing: 14) {
             if let search = block.search, finding || query != nil {
                 ScreenFind(search: search, open: $finding, typing: $typing)
             }
             if block.bar != false { bar }
             if let call = block.call { CallPill(call: call) }
             if let pill = block.pill { HeaderPill(pill: pill, open: open) }
-            found(block.blocks ?? [])
+            if block.follows && !look.still {
+                followArea(scroll, pinned: pinned, floating: false)
+            } else {
+                found(all)
+            }
         }
         .onGeometryChange(for: CGFloat?.self) { $0.bounds(of: .scrollView).map { -$0.minY } } action: { pulled($0) }
     }
@@ -72,14 +88,22 @@ internal struct ScreenBlock: View {
         let all = block.blocks ?? []
         let pinned = all.filter(Self.composer)
         let scroll = all.filter { !Self.composer($0) }
-        let content = found(scroll)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(.top, Scale.fade + Token.s2)
-            .padding(.bottom, Token.s2)
         return VStack(alignment: .leading, spacing: gap) {
             if let search = block.search, finding || query != nil {
                 ScreenFind(search: search, open: $finding, typing: $typing)
             }
+            followArea(scroll, pinned: pinned, floating: true)
+                .overlay(alignment: .top) { FloatingHeader(block: block, moving: moving, find: opener) }
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+    }
+
+    private func followArea(_ scroll: [Block], pinned: [Block], floating: Bool) -> some View {
+        let content = found(scroll)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.top, floating ? Scale.fade + Token.s2 : 0)
+            .padding(.bottom, Token.s2)
+        return ScrollViewReader { proxy in
             VStack(alignment: .leading, spacing: Token.s2) {
                 Group {
                     if look.still {
@@ -87,23 +111,70 @@ internal struct ScreenBlock: View {
                             .overlay(alignment: .topLeading) { content.fixedSize(horizontal: false, vertical: true) }
                             .clipped()
                     } else {
-                        ScrollView { content }
-                            .mask { faded }
-                            .onScrollGeometryChange(for: CGFloat.self) { $0.contentOffset.y + $0.contentInsets.top } action: { _, offset in
-                                scrolled(-offset)
-                                pulledOffset(offset)
+                        ScrollView {
+                            VStack(alignment: .leading, spacing: 0) {
+                                content
+                                Color.clear.frame(height: 0).id(Self.bottomID)
                             }
+                        }
+                        .defaultScrollAnchor(block.follows && !block.opensAtMessage ? .bottom : .top)
+                        .mask {
+                            ScrollFadeMask(
+                                axis: .vertical, edges: metrics.edges,
+                                startDepth: floating ? fadeEdge : ScrollFadeEdges.depth,
+                                endDepth: ScrollFadeEdges.depth, solid: look.palette.foreground)
+                        }
+                        .onScrollGeometryChange(for: ScrollMetrics.self) { g in
+                            ScrollMetrics(
+                                offset: g.contentOffset.y + g.contentInsets.top,
+                                container: g.containerSize.height,
+                                content: g.contentSize.height)
+                        } action: { old, now in
+                            metrics = now
+                            if floating {
+                                scrolled(-now.offset)
+                                pulledOffset(now.offset)
+                            }
+                            if block.follows, follow.geometryChanged(from: old, to: now) {
+                                proxy.scrollTo(Self.bottomID, anchor: .bottom)
+                            }
+                        }
+                        .onChange(of: block.streamSignature) {
+                            guard block.follows else { return }
+                            if follow.following {
+                                proxy.scrollTo(Self.bottomID, anchor: .bottom)
+                            } else if metrics.overflow > ScrollFadeEdges.epsilon {
+                                follow.arrived()
+                            }
+                        }
                     }
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+                .overlay(alignment: .bottom) {
+                    if block.follows, !follow.following, metrics.overflow > ScrollFadeEdges.epsilon {
+                        JumpToLatestPill(unread: follow.unread, wide: wide) { jump(proxy) }
+                            .padding(.bottom, Token.s2 + Scale.pad)
+                    }
+                }
                 if query == nil, !pinned.isEmpty {
-                    arranged(pinned)
+                    arranged(pinned).environment(\.onSendFollow) { jump(proxy) }
                 }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-            .overlay(alignment: .top) { FloatingHeader(block: block, moving: moving, find: opener) }
         }
-        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+    }
+
+    private func jump(_ proxy: ScrollViewProxy) {
+        follow.jumped()
+        let still = reduce || look.still || look.motion == 0
+        if still {
+            proxy.scrollTo(Self.bottomID, anchor: .bottom)
+        } else {
+            let tiles = look.tiles ?? .default
+            withAnimation(eased(look.easing, tiles.enter * look.motion)) {
+                proxy.scrollTo(Self.bottomID, anchor: .bottom)
+            }
+        }
     }
 
     private var bar: some View {
@@ -160,19 +231,6 @@ internal struct ScreenBlock: View {
     }
 
     private var fadeEdge: CGFloat { wide ? Scale.fade - Token.s2 : Scale.fade }
-
-    private var faded: some View {
-        GeometryReader { g in
-            let edge = min(1, fadeEdge / max(g.size.height, 1))
-            LinearGradient(
-                stops: [
-                    .init(color: .clear, location: 0),
-                    .init(color: look.palette.foreground, location: edge),
-                    .init(color: look.palette.foreground, location: 1),
-                ],
-                startPoint: .top, endPoint: .bottom)
-        }
-    }
 
     @ViewBuilder private var keys: some View {
         #if !os(watchOS)

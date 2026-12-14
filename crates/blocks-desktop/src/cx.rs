@@ -171,6 +171,7 @@ pub(crate) struct Cx<'a> {
     pub(crate) lane: bool,
     pub(crate) slot: f32,
     pub(crate) tile: bool,
+    pub(crate) sent: bool,
     pub(crate) lit: Option<Lit>,
     pub(crate) prose: ProseRole,
     local: &'a Local,
@@ -224,6 +225,7 @@ impl<'a> Cx<'a> {
             lane: false,
             slot: 0.0,
             tile: false,
+            sent: false,
             lit: None,
             prose: ProseRole::Body,
             local: g.local,
@@ -235,6 +237,25 @@ impl<'a> Cx<'a> {
 
     pub(crate) fn full(&mut self, ui: &mut Ui) {
         draw::full(ui, self);
+    }
+
+    pub(crate) fn drawn_len(&self) -> usize {
+        self.out.len()
+    }
+
+    pub(crate) fn drawn_spans(&self, from: usize) -> Vec<(String, f32, f32)> {
+        self.out
+            .get(from..)
+            .unwrap_or_default()
+            .iter()
+            .enumerate()
+            .filter_map(|(i, n)| {
+                let [_, y, _, h] = n.rect?;
+                let y = egui::emath::Numeric::from_f64(y);
+                let h = egui::emath::Numeric::from_f64(h);
+                (h > 0.0).then(|| (n.id.clone().unwrap_or_else(|| format!("#{i}")), y, h))
+            })
+            .collect()
     }
 
     pub(crate) fn done(self) -> Vec<Node> {

@@ -347,7 +347,7 @@ pub(super) fn draw(w: &mut W<'_>, b: &Value) {
         }
         w.close("div");
     }
-    w.raw("<div class=\"tbw\"><table>");
+    w.raw("<div class=\"tb-frame\"><div class=\"tbw\"><table>");
     w.el("caption", "", t.title.as_deref().unwrap_or("Table"));
     let cols: Vec<&Column> = t.laid(&sent(&t));
     let roles = Table::roles(&cols);
@@ -371,5 +371,5 @@ pub(super) fn draw(w: &mut W<'_>, b: &Value) {
     if !rows.is_empty() {
         foot(w, &cols, &roles, &rows, edges);
     }
-    w.raw("</table></div></div>");
+    w.raw("</table></div><i class=\"tb-fade s\" aria-hidden=\"true\"></i><i class=\"tb-fade e\" aria-hidden=\"true\"></i><i class=\"tb-fade t\" aria-hidden=\"true\"></i><i class=\"tb-fade b\" aria-hidden=\"true\"></i></div></div>");
 }

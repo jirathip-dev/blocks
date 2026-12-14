@@ -9,32 +9,39 @@ internal struct ChipsBlock: View {
 
     internal var body: some View {
         let selected = picked ?? block.picks
-        ScrollView(.horizontal) {
-            HStack(spacing: 8) {
-                ForEach(block.options, id: \.value) { option in
-                    HStack(spacing: 0) {
-                        Button {
-                            pick(option.value, from: selected)
-                        } label: {
-                            chip(option, selected: selected.contains(option.value))
-                        }
-                        .buttonStyle(.plain).pointer()
-                        ForEach(Array((option.acts ?? []).enumerated()), id: \.offset) { _, item in
-                            ActButton(source: Source(item)) { glyph(item) }
-                                .buttonStyle(.plain)
-                                .accessibilityLabel(item.label)
-                        }
-                    }
-                    .background(fill(option, selected: selected.contains(option.value)), in: look.pill)
-                    .overlay {
-                        if option.tone != nil, !selected.contains(option.value) {
-                            look.pill.stroke(tint(option), lineWidth: 1)
-                        }
-                    }
+        if block.across == true {
+            ScrollView(.horizontal) {
+                HStack(spacing: Scale.gap) { items(selected: selected) }
+            }
+            .scrollIndicators(.hidden)
+            .modifier(ScrollEdgeFade(axis: .horizontal))
+        } else {
+            PillRow(gap: Scale.gap) { items(selected: selected) }
+        }
+    }
+
+    @ViewBuilder private func items(selected: [String]) -> some View {
+        ForEach(block.options, id: \.value) { option in
+            HStack(spacing: 0) {
+                Button {
+                    pick(option.value, from: selected)
+                } label: {
+                    chip(option, selected: selected.contains(option.value))
+                }
+                .buttonStyle(.plain).pointer()
+                ForEach(Array((option.acts ?? []).enumerated()), id: \.offset) { _, item in
+                    ActButton(source: Source(item)) { glyph(item) }
+                        .buttonStyle(.plain)
+                        .accessibilityLabel(item.label)
+                }
+            }
+            .background(fill(option, selected: selected.contains(option.value)), in: look.pill)
+            .overlay {
+                if option.tone != nil, !selected.contains(option.value) {
+                    look.pill.stroke(tint(option), lineWidth: 1)
                 }
             }
         }
-        .scrollIndicators(.hidden)
     }
 
     private func tint(_ option: ChoiceOption) -> Color {

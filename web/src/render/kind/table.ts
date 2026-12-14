@@ -6,6 +6,7 @@ import { at, cellBadge, cellValue, isAct, keepBadge, total, unit } from "../../c
 import { word } from "../../core/text.ts";
 import { along, atEnd as end, cellRole as role, densityOf, drawn, type Facets, faceted, fillScope, grid as rules, itemsOf, laid, type Layout, named, pinEdges, roles, sorted, tone, worked } from "../../core/kind/table.ts";
 import { bands, colgroup, columnsPanel, densityPanel, facetPanel, keep, kept, resizeHandle } from "../columns.ts";
+import { tableFrame } from "../../fade.ts";
 import { densityLabel, observePins, pin, type PinEdges } from "../../pin.ts";
 import { applyFill, edited, type Fill, gestured, held, ticked, tryFillKey } from "../../gesture.ts";
 import { options } from "../menu.ts";
@@ -464,8 +465,10 @@ export function table(b: Table, c: Ctx): HTMLElement {
   const box = el("div", "tbl as-surface"), st = state(b, c);
   const q = Object.assign(el("input", "tbq"), { type: "search", placeholder: word(c.locale?.lang, "filter"), value: st.q });
   q.setAttribute("aria-label", `Filter ${b.title ?? "rows"}`);
+  let stopFade: (() => void) | null = null;
   const v: View = { b, c, st, q, box, draw: () => {} };
   v.draw = () => {
+    stopFade?.();
     const focused = document.activeElement === q, inside = document.activeElement?.tagName === "TD" && box.contains(document.activeElement);
     const rs = activeResize(box);
     const d = shows(v);
@@ -479,14 +482,14 @@ export function table(b: Table, c: Ctx): HTMLElement {
     const mo = paged(c, { id: String(b.id ?? ""), page: b.more, n: b.rows.filter((r) => !r.group).length, root: t, held: lifted, wrap });
     if (mo) tb.append(mo);
     if (d.ed) {
-      t.setAttribute("role", "grid");
-      keys(v, tb);
+      t.setAttribute("role", "grid"); keys(v, tb);
       const first = tb.querySelector<HTMLElement>("td[data-c]");
       if (!tb.querySelector("td[tabindex='0']") && first) first.tabIndex = 0;
     }
     v.stopPins?.();
-    const tbw = h("div", "tbw", t);
-    box.replaceChildren(...bar(v, d), tbw, ...fillBar(b, st.fill), ...sheet(v, d));
+    const tbw = h("div", "tbw", t), { frame, stop } = tableFrame(tbw, t);
+    stopFade = stop;
+    box.replaceChildren(...bar(v, d), frame, ...fillBar(b, st.fill), ...sheet(v, d));
     v.stopPins = d.cols.some((x) => x.pin) ? observePins(tbw, t) : undefined;
     restoreTableFocus(box, q, focused, rs, () => { if (inside && st.cur) cursor(v, st.cur); });
   };

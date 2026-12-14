@@ -26,11 +26,12 @@ impl From<Vec<String>> for Picked {
 }
 
 kind! {
-    /// Options to pick from: buttons that send an answer, a grid of pictures, or chips kept under a name.
+    /// Options to pick from: buttons that send an answer, a grid of pictures, or chips kept under a name; with `across: true`, a chip row stays on one horizontally scrolling line with edge fades on overflow.
     pub struct Choice {
         id: Option<String>,
         name: Option<String>,
         multi: Option<bool>,
+        across: Option<bool>,
         action: Option<String>,
         question: Option<String>,
         recommended: Option<String>,

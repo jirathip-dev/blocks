@@ -1,4 +1,4 @@
-import type { Block, TreeNode } from "../gen/types.ts";
+import type { Block, Screen, TreeNode } from "../gen/types.ts";
 import { type State } from "./eval.ts";
 export type Blk = {
     [k: string]: unknown;
@@ -19,3 +19,14 @@ export declare const navDrawer: (b: Blk) => boolean;
 export declare function role(b: Blk, kind: string): string;
 export declare function tree(screen: Block, kinds: readonly string[], state?: State): TreeNode;
 export declare function expect(got: TreeNode | undefined, want: TreeNode, at?: string, out?: string[]): string[];
+export declare const FADE_EPS = 2;
+export declare const FOLLOW_NEAR = 48;
+export type FadeEdge = "none" | "start" | "end" | "both";
+export type FollowState = {
+    following: boolean;
+    unread: boolean;
+};
+export declare function fadeEdge(offset: number, client: number, scroll: number, eps?: number): FadeEdge;
+export declare function bottomGap(top: number, client: number, scroll: number): number;
+export declare function followStep(state: FollowState, event: "scroll" | "arrive" | "jump", gap?: number, near?: number): FollowState;
+export declare function screenFollows(b: Screen): boolean;

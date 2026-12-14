@@ -101,12 +101,12 @@ fn the_title_pill_hides_while_the_blocks_scroll_and_returns_once_they_rest() {
     c.pass(0.0, vec![]);
     assert!(c.pill(0.02, vec![]) > 0.9, "shown at rest");
     for _ in 0..4 {
-        c.pill(0.02, wheel(-120.0));
+        c.pill(0.02, wheel(120.0));
     }
     for _ in 0..6 {
         c.pill(0.02, vec![]);
     }
-    assert!(c.pill(0.02, wheel(-120.0)) < 0.1, "hidden while scrolling");
+    assert!(c.pill(0.02, wheel(120.0)) < 0.1, "hidden while scrolling");
     for _ in 0..30 {
         c.pill(0.05, vec![]);
     }
@@ -140,4 +140,229 @@ fn a_query_with_no_results_draws_one_line_saying_so() {
     let run = sized(v, Some(PHONE));
     assert!(run.has(&format!("No chats or messages match \u{201c}{q}\u{201d}.")));
     assert!(!run.has("Thanks both."), "the blocks give way to the line");
+}
+
+fn count_meshes(s: &Shape) -> usize {
+    match s {
+        Shape::Vec(v) => v.iter().map(count_meshes).sum(),
+        Shape::Mesh(_) => 1,
+        _ => 0,
+    }
+}
+
+fn text_rect(s: &Shape, needle: &str) -> Option<Rect> {
+    match s {
+        Shape::Vec(v) => v.iter().find_map(|x| text_rect(x, needle)),
+        Shape::Text(t) if t.galley.text().contains(needle) => Some(Rect::from_min_size(t.pos, t.galley.rect.size())),
+        _ => None,
+    }
+}
+
+fn find_text(shapes: &[ClippedShape], needle: &str) -> Option<Rect> {
+    shapes.iter().find_map(|s| text_rect(&s.shape, needle))
+}
+
+fn click(at: egui::Pos2) -> Vec<egui::Event> {
+    vec![
+        egui::Event::PointerMoved(at),
+        egui::Event::PointerButton {
+            pos: at,
+            button: egui::PointerButton::Primary,
+            pressed: true,
+            modifiers: Modifiers::NONE,
+        },
+        egui::Event::PointerButton {
+            pos: at,
+            button: egui::PointerButton::Primary,
+            pressed: false,
+            modifiers: Modifiers::NONE,
+        },
+    ]
+}
+
+fn screen_fixture(rel: &str) -> Value {
+    let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
+    let raw = std::fs::read_to_string(root.join("fixtures/screens").join(rel)).unwrap();
+    serde_json::from_str(&raw).unwrap()
+}
+
+fn streaming_screen(head_extra: &str, tail_text: &str) -> Value {
+    let mut v = screen_fixture("sample-chat/stream-follow.json");
+    let mut blocks: Vec<Value> = (0..40)
+        .map(|i| {
+            let text_block = if i == 39 {
+                json!({
+                    "type": "text",
+                    "id": format!("sf-lt-{i}"),
+                    "streaming": true,
+                    "parts": [{"part": "para", "spans": [{"text": tail_text}]}]
+                })
+            } else {
+                let body = if i == 0 {
+                    format!("Dispatch log entry 0: berth manifest verified and sealed.{head_extra}")
+                } else {
+                    format!("Dispatch log entry {i}: berth manifest verified and sealed.")
+                };
+                json!({
+                    "type": "text",
+                    "id": format!("sf-lt-{i}"),
+                    "text": body
+                })
+            };
+            json!({
+                "type": "message",
+                "id": format!("sf-l-{i}"),
+                "role": if i % 2 == 0 { "agent" } else { "owner" },
+                "name": if i % 2 == 0 { "Pip" } else { "Me" },
+                "blocks": [text_block]
+            })
+        })
+        .collect();
+    blocks.push(json!({"type": "composer", "id": "sf-cmp", "action": "send", "look": "pill", "placeholder": "Reply"}));
+    v["blocks"] = Value::Array(blocks);
+    let built = blocks::Built::new(v.clone());
+    assert!(built.check(&[]).is_empty(), "{:?}", built.check(&[]));
+    v
+}
+
+fn pass_labels(c: &mut Clocked) -> (Vec<ClippedShape>, Vec<String>) {
+    c.time += 0.02;
+    let mut out = c.ctx.run_ui(
+        egui::RawInput {
+            screen_rect: Some(PHONE),
+            time: Some(c.time),
+            ..Default::default()
+        },
+        |ui| {
+            let _ = c.stage.show(ui, &Kit::default(), 0.0);
+        },
+    );
+    out.textures_delta.clear();
+    let mut labels = vec![];
+    if let Some(update) = &out.platform_output.accesskit_update {
+        for (_, node) in &update.nodes {
+            if let Some(label) = node.label() {
+                labels.push(label.to_owned());
+            }
+        }
+    }
+    (out.shapes, labels)
+}
+
+#[test]
+fn overflowing_scroll_strips_paint_edge_fade_meshes_on_desktop() {
+    let mut c = Clocked::new(screen_fixture("sample-dashboard/scroll-strips.json"));
+    c.pass(0.0, vec![]);
+    let (_, shapes) = c.pass(0.02, vec![]);
+    let meshes: usize = shapes.iter().map(|s| count_meshes(&s.shape)).sum();
+    assert!(
+        meshes >= 3,
+        "expected fade gradient meshes for list.across, choice.across, and wide table, got {meshes}"
+    );
+}
+
+fn settle(c: &mut Clocked, steps: usize) -> Vec<ClippedShape> {
+    for _ in 0..steps {
+        c.pass(0.02, vec![]);
+    }
+    c.pass(0.02, vec![]).1
+}
+
+fn set_stream(c: &mut Clocked, head_extra: &str, tail_text: &str) {
+    c.stage.set(Some(
+        &serde_json::from_value(streaming_screen(head_extra, tail_text)).unwrap(),
+    ));
+}
+
+fn scroll_up_and_anchor(c: &mut Clocked) -> (Rect, String, f32) {
+    for _ in 0..16 {
+        c.pass(0.02, wheel(20.0));
+    }
+    for _ in 0..20 {
+        c.pass(0.05, vec![]);
+    }
+    let (_, paused_shapes) = c.pass(0.02, vec![]);
+    let pill = find_text(&paused_shapes, "Jump to latest").expect("pill appears once scrolled up");
+    assert!(
+        find_text(&paused_shapes, "Dispatch log entry 0:").is_none(),
+        "entry 0 is above viewport"
+    );
+    let (needle, top) = (1..39)
+        .find_map(|i| {
+            let needle = format!("Dispatch log entry {i}:");
+            find_text(&paused_shapes, &needle)
+                .filter(|r| r.top() > 140.0 && r.bottom() < 640.0)
+                .map(|r| (needle, r.top()))
+        })
+        .expect("a middle log entry is visible while paused");
+    (pill, needle, top)
+}
+
+#[test]
+fn streaming_chat_follows_compensates_marks_unread_and_jumps_to_latest() {
+    let mut c = Clocked::new(streaming_screen("", "Initial streamed token."));
+    assert!(find_text(&settle(&mut c, 4), "Jump to latest").is_none());
+
+    let grew = "Initial streamed token. More tokens appended to the same paragraph part.";
+    set_stream(&mut c, "", grew);
+    assert!(find_text(&settle(&mut c, 4), "Jump to latest").is_none());
+
+    let (pill_before, needle, before_y) = scroll_up_and_anchor(&mut c);
+
+    let tall = " Extra cold-chain verification line added above the viewport.".repeat(18);
+    set_stream(&mut c, &tall, grew);
+    let after_grow = settle(&mut c, 1);
+    let after_y = find_text(&after_grow, &needle)
+        .expect("anchored visible entry remains")
+        .top();
+    assert!((after_y - before_y).abs() <= 2.0, "before={before_y}, after={after_y}");
+
+    let unread_tail = format!("{grew} Unread delta while paused.");
+    set_stream(&mut c, &tall, &unread_tail);
+    let (shapes, labels) = pass_labels(&mut c);
+    assert!(labels.iter().any(|l| l == "Jump to latest, new messages"), "{labels:?}");
+    let pill_after = find_text(&shapes, "Jump to latest").expect("pill visible with unread dot");
+    assert!((pill_after.center().y - pill_before.center().y).abs() <= 2.0);
+
+    c.pass(0.02, click(pill_after.center()));
+    assert!(find_text(&settle(&mut c, 4), "Jump to latest").is_none());
+}
+
+fn table_fade_meshes(pins: [Option<&str>; 2]) -> usize {
+    let mut t: Value = serde_json::from_str(
+        &std::fs::read_to_string(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../fixtures/blocks/table-budget.json"
+        ))
+        .unwrap(),
+    )
+    .unwrap();
+    let cols = t["columns"].as_array_mut().unwrap();
+    for c in cols.iter_mut() {
+        c.as_object_mut().unwrap().remove("pin");
+    }
+    let last = cols.len() - 1;
+    for (i, pin) in [0, last].into_iter().zip(pins) {
+        if let Some(p) = pin {
+            cols[i]["pin"] = json!(p);
+        }
+    }
+    let mut c = Clocked::new(json!({"v": 3, "type": "screen", "id": "s", "blocks": [t]}));
+    c.pass(0.0, vec![]);
+    let (_, shapes) = c.pass(0.02, vec![]);
+    shapes.iter().map(|s| count_meshes(&s.shape)).sum()
+}
+
+#[test]
+fn a_pinned_table_seam_draws_its_shadow_instead_of_an_edge_fade() {
+    let plain = table_fade_meshes([None, None]);
+    let pinned = table_fade_meshes([None, Some("end")]);
+    assert!(
+        plain >= 1,
+        "an unpinned wide table fades its hidden end, got {plain} meshes"
+    );
+    assert!(
+        pinned < plain,
+        "a pinned end seam has its shadow, so no fade stacks on it: {pinned} vs {plain}"
+    );
 }

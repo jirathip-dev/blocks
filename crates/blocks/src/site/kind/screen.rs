@@ -10,9 +10,10 @@ pub(super) fn draw(w: &mut W<'_>, b: &Value) {
     let hits = found(b);
     let split = if hits.is_some() { None } else { columns(b) };
     let float = b.get("header").and_then(|h| get(h, "look")) == Some("floating");
+    let follow = follows(b, float);
     let search = b.get("search").filter(|s| s.is_object());
     let on = |k: &str| b.get(k).and_then(Value::as_bool) == Some(true);
-    let cls = [("scr", true), ("narrow", on("narrow")), ("float", float), ("split", split.is_some())]
+    let cls = [("scr", true), ("narrow", on("narrow")), ("float", float), ("follow", follow), ("split", split.is_some())]
         .iter()
         .filter(|(_, on)| *on)
         .map(|(c, _)| *c)
@@ -21,25 +22,8 @@ pub(super) fn draw(w: &mut W<'_>, b: &Value) {
     let width = get(b, "width").filter(|x| ["narrow", "medium", "wide"].contains(x));
     w.open_block("div", &cls, b, &width.map(|x| ("data-width", x)).into_iter().collect::<Vec<_>>());
     let find_id = format!("scr-{}-find", get(b, "id").unwrap_or("screen"));
-    if let Some(s) = search.filter(|_| !float) {
-        finder(w, s, &find_id);
-    }
-    let back = get(b, "back").filter(|t| !t.is_empty());
-    let acts = list(b, "actions");
-    let ham = list(b, "blocks").iter().any(super::sidebar::drawer);
-    let barred = b.get("bar").and_then(Value::as_bool) != Some(false);
-    if barred && (get(b, "title").is_some_and(|t| !t.is_empty()) || back.is_some() || !acts.is_empty() || ham || search.is_some()) {
-        bar(w, b, back, acts, float, &find_id);
-    }
     let chrome = b.get("chrome").filter(|c| c.is_object());
-    if let Some(a) = chrome.and_then(|c| c.get("corner")).filter(|a| a.is_object()) {
-        w.open("div", "scr-corner", &[]);
-        pressed(w, a, "scr-rnd", true);
-        w.close("div");
-    }
-    if let Some(c) = b.get("call").filter(|c| c.is_object()) {
-        call(w, c);
-    }
+    draw_head(w, b, search, chrome, float, &find_id);
     let pill = b.get("pill").filter(|p| p.is_object());
     let foot = b.get("footer").filter(|f| f.is_object());
     if let Some(hits) = hits {
@@ -49,8 +33,8 @@ pub(super) fn draw(w: &mut W<'_>, b: &Value) {
         }
     } else if let Some(cols) = split {
         split_cols(w, b, cols, pill, foot);
-    } else if float {
-        draw_float(w, b, search, pill, &find_id);
+    } else if float || follow {
+        draw_scroll(w, b, search, pill, &find_id, follow);
         if let Some(f) = foot {
             footer(w, f);
         }
@@ -67,6 +51,48 @@ pub(super) fn draw(w: &mut W<'_>, b: &Value) {
         pinned_search(w, s);
     }
     w.close("div");
+}
+
+fn draw_head(w: &mut W<'_>, b: &Value, search: Option<&Value>, chrome: Option<&Value>, float: bool, find_id: &str) {
+    if let Some(s) = search.filter(|_| !float) {
+        finder(w, s, find_id);
+    }
+    let back = get(b, "back").filter(|t| !t.is_empty());
+    let acts = list(b, "actions");
+    let ham = list(b, "blocks").iter().any(super::sidebar::drawer);
+    let barred = b.get("bar").and_then(Value::as_bool) != Some(false);
+    if barred && (get(b, "title").is_some_and(|t| !t.is_empty()) || back.is_some() || !acts.is_empty() || ham || search.is_some()) {
+        bar(w, b, back, acts, float, find_id);
+    }
+    if let Some(a) = chrome.and_then(|c| c.get("corner")).filter(|a| a.is_object()) {
+        w.open("div", "scr-corner", &[]);
+        pressed(w, a, "scr-rnd", true);
+        w.close("div");
+    }
+    if let Some(c) = b.get("call").filter(|c| c.is_object()) {
+        call(w, c);
+    }
+}
+
+fn follows(b: &Value, float: bool) -> bool {
+    if let Some(follow) = b.get("follow").and_then(Value::as_bool) {
+        return follow;
+    }
+    if float || b.get("focus").and_then(Value::as_bool) == Some(true) {
+        return true;
+    }
+    has_stream(list(b, "blocks"))
+}
+
+fn has_stream(blocks: &[Value]) -> bool {
+    blocks.iter().any(|b| match get(b, "type") {
+        Some("message") => true,
+        Some("text" | "prose") => b.get("streaming").and_then(Value::as_bool) == Some(true),
+        Some("list") => has_stream(list(b, "rows")),
+        Some("card") => has_stream(list(b, "blocks")),
+        Some("section") => b.get("side").is_none() && has_stream(list(b, "blocks")),
+        _ => false,
+    })
 }
 
 fn draw_hits(w: &mut W<'_>, hits: &[&Value], search: Option<&Value>, float: bool, find_id: &str) {
@@ -87,7 +113,7 @@ fn draw_hits(w: &mut W<'_>, hits: &[&Value], search: Option<&Value>, float: bool
     }
 }
 
-fn draw_float(w: &mut W<'_>, b: &Value, search: Option<&Value>, pill: Option<&Value>, find_id: &str) {
+fn draw_scroll(w: &mut W<'_>, b: &Value, search: Option<&Value>, pill: Option<&Value>, find_id: &str, follow: bool) {
     let (kept, body): (Vec<Value>, Vec<Value>) = list(b, "blocks").iter().cloned().partition(stays);
     let cut = kept.iter().position(|x| get(x, "type") == Some("composer")).unwrap_or(kept.len());
     kids(w, kept.get(..cut).unwrap_or_default());
@@ -99,7 +125,23 @@ fn draw_float(w: &mut W<'_>, b: &Value, search: Option<&Value>, pill: Option<&Va
         header_pill(w, p, None);
     }
     kids(w, &body);
+    if follow {
+        let latest = format!("scr-{}-latest", get(b, "id").unwrap_or("screen"));
+        w.open("span", "scr-end-mark", &[("id", &latest)]);
+        w.close("span");
+    }
     w.close("div");
+    if follow {
+        let href = format!("#scr-{}-latest", get(b, "id").unwrap_or("screen"));
+        w.open("div", "scr-jump-at scr-jump-static", &[]);
+        w.open("a", "scr-jump as-surface", &[("href", &href), ("aria-label", "Jump to latest")]);
+        if let Some(i) = icon("arrow-down") {
+            w.raw(&i.svg(""));
+        }
+        w.el("span", "", "Jump to latest");
+        w.close("a");
+        w.close("div");
+    }
     kids(w, kept.get(cut..).unwrap_or_default());
 }
 

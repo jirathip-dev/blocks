@@ -1,5 +1,6 @@
-import { useContext } from "react";
+import { useContext, useEffect, useRef } from "react";
 import { type Act, actionOf, type Choice, haptic, toneVar } from "../../../src/core/index.ts";
+import { scrollFade } from "../../../src/fade.ts";
 import { Cx, type Ctx } from "../act.ts";
 import { btn, out, sends, urlOf, type V } from "../draw.ts";
 import { h } from "../h.ts";
@@ -8,6 +9,8 @@ import { settled } from "../settled.ts";
 
 export function chips({ b, hooks }: V<Choice>) {
   const cx = useContext(Cx);
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => (b.across && ref.current ? scrollFade(ref.current, "x") : undefined), [b.across]);
   const sel = b.selected == null ? [] : Array.isArray(b.selected) ? b.selected : [b.selected];
   const pick = (o: Choice["options"][number]) => {
     const v = o.value;
@@ -20,7 +23,7 @@ export function chips({ b, hooks }: V<Choice>) {
     const x = btn(o.label, cls, undefined, b.action, { key: o.value, "aria-pressed": String(sel.includes(o.value)), style: tv ? { "--t": tv } : undefined, onClick: () => pick(o) }, false, "as-chip-label");
     return o.acts?.length ? h("span", "tab", { key: o.value }, x, ...o.acts.map((a, i) => act(a, i, b, cx))) : x;
   };
-  return h("div", "chips", hooks, ...settled(b.settled, b.options.map(chip)));
+  return h("div", b.across ? "chips across" : "chips", { ...hooks, ref }, ...settled(b.settled, b.options.map(chip)));
 }
 
 const word = /^[\w-]+$/;

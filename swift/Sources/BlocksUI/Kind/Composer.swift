@@ -70,6 +70,7 @@ internal struct ComposerBlock: View {
     @Environment(\.fileRows) private var given
     @Environment(\.screenId) private var screen
     @Environment(\.screenID) private var screenID
+    @Environment(\.onSendFollow) private var onSendFollow
     @Environment(\.accessibilityReduceMotion) private var reduce
     @State private var draft: String
     @State private var picks: [String: JSONValue] = [:]
@@ -216,6 +217,7 @@ internal struct ComposerBlock: View {
         return ViewThatFits(in: .horizontal) {
             strip
             ScrollView(.horizontal, showsIndicators: false) { strip }
+                .modifier(ScrollEdgeFade(axis: .horizontal))
         }
     }
 
@@ -324,6 +326,7 @@ internal struct ComposerBlock: View {
             if ok {
                 (draft, editing) = ("", nil)
                 files.clear()
+                onSendFollow?()
             }
         }
     }

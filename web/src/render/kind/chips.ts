@@ -1,12 +1,13 @@
 import { toneVar } from "../../core/text.ts";
 import type { Act, Choice } from "../../gen/types.ts";
+import { scrollFade } from "../../fade.ts";
 import { fire, offable, sends, urlOf } from "../act.ts";
 import type { Ctx } from "../ctx.ts";
 import { btn, el, h } from "../dom.ts";
 import { svgIcon } from "../icon.ts";
 
 export function chips(b: Choice, c: Ctx): HTMLElement {
-  const s = el("div", "chips");
+  const s = el("div", b.across ? "chips across" : "chips");
   const name = b.name ?? "choice";
   const sel = b.selected == null ? [] : Array.isArray(b.selected) ? b.selected : [b.selected];
   for (const o of b.options) {
@@ -20,6 +21,7 @@ export function chips(b: Choice, c: Ctx): HTMLElement {
     };
     s.append(o.acts?.length ? h("span", "tab", x, ...o.acts.map((a) => act(a, b, c))) : x);
   }
+  if (b.across) scrollFade(s, "x");
   return s;
 }
 

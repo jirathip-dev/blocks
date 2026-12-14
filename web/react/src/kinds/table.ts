@@ -6,7 +6,8 @@ import { applyFill, type Driven, edited, type Fill, gestured, type Held, held, t
 import { type Ctx, Cx } from "../act.ts";
 import { bands, colgroup, columnsPanel, densityPanel, facetPanel, resizeHandle } from "../columns.ts";
 import { cell, fillBar, fillButton, fillHandle, isEdit, isIds, pk, type Pos, sheetNode, shown, slide, wrapCell } from "../table-cell.ts";
-import { densityLabel, observePins, pin, type PinEdges } from "../../../src/pin.ts";
+import { frameFades } from "../../../src/fade.ts";
+import { densityLabel, pin, type PinEdges } from "../../../src/pin.ts";
 import { options } from "../menu.ts";
 import { btn, emptyView, sends, urlOf, type V } from "../draw.ts";
 import { type Attrs, h } from "../h.ts";
@@ -480,12 +481,7 @@ export function table({ b, hooks }: V<Table>) {
   const sought = cx.seek[b.id ?? ""];
   if (sought) st.q = sought.q;
   const v: View = { b, lang: cx.locale.lang, cx, c: { act: (a) => live.current.act(a), held: keep.current }, tap: (t) => live.current.tap(t), unseek: () => sought && cx.put(sought.name, ""), keep: () => void save(), st, box, wired: wired.current, draw };
-  useLayoutEffect(() => {
-    const wrap = box.current?.querySelector(".tbw");
-    const t = box.current?.querySelector("table");
-    if (!(wrap instanceof HTMLElement) || !(t instanceof HTMLTableElement) || !b.columns.some((x) => x.pin)) return;
-    return observePins(wrap, t);
-  });
+  useLayoutEffect(() => frameFades(box.current?.querySelector<HTMLElement>(".tb-frame"), b.columns.some((x) => x.pin)));
   useLayoutEffect(() => {
     if (!st.focus || !st.cur) return;
     st.focus = false;
@@ -495,6 +491,7 @@ export function table({ b, hooks }: V<Table>) {
   const lead = (d.handles ? 1 : 0) + (d.pick ? 1 : 0);
   const dens = densityOf(b, st);
   const t = h("table", "", d.ed ? { role: "grid" } : null, h("caption", "", null, b.title ?? "Table"), colgroup(d.cols, lead, st.widths), head(v, d), body(v, d, cx), foot(v, d));
+  const fades = ["s", "e", "t", "b"].map((e) => h("i", `tb-fade ${e}`, { key: e, "aria-hidden": "true" }));
   const cls = ["tbl as-surface", d.sel > 0 ? "bulk" : "", b.edit || b.reorder ? "ed" : ""].filter(Boolean).join(" ");
-  return h("div", cls, { ...hooks, ref: box, "data-phone": b.phone === "grid" ? "grid" : undefined, "data-density": dens !== "default" ? dens : undefined }, ...bar(v, d), h("div", "tbw", { key: `w${st.gen}` }, t), fillBar(b, st.fill), sheet(v, d));
+  return h("div", cls, { ...hooks, ref: box, "data-phone": b.phone === "grid" ? "grid" : undefined, "data-density": dens !== "default" ? dens : undefined }, ...bar(v, d), h("div", "tb-frame", { key: `w${st.gen}` }, h("div", "tbw", null, t), ...fades), fillBar(b, st.fill), sheet(v, d));
 }

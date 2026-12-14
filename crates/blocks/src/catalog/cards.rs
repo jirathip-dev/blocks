@@ -14,6 +14,7 @@ pub(crate) static KINDS: &[Card] = &[
         Slot { name: "chrome", ty: "ScreenChrome", need: false, names: &["ScreenChrome"], sends: false },
         Slot { name: "done", ty: "Submit", need: false, names: &["Submit"], sends: true },
         Slot { name: "figure", ty: "Figure", need: false, names: &["Figure"], sends: false },
+        Slot { name: "follow", ty: "bool", need: false, names: &[], sends: false },
         Slot { name: "footer", ty: "ScreenFooter", need: false, names: &["ScreenFooter"], sends: false },
         Slot { name: "header", ty: "ScreenHeader", need: false, names: &["ScreenHeader"], sends: false },
         Slot { name: "large", ty: "bool", need: false, names: &[], sends: false },
@@ -152,6 +153,7 @@ pub(crate) static KINDS: &[Card] = &[
     ] },
     Card { kind: "choice", about: "Options to pick from", fields: &[
         Slot { name: "options", ty: "ChoiceOption[]", need: true, names: &["ChoiceOption"], sends: false },
+        Slot { name: "across", ty: "bool", need: false, names: &[], sends: false },
         Slot { name: "action", ty: "string", need: false, names: &[], sends: true },
         Slot { name: "default", ty: "ChoiceDefault", need: false, names: &["ChoiceDefault"], sends: false },
         Slot { name: "multi", ty: "bool", need: false, names: &[], sends: false },
@@ -216,6 +218,7 @@ pub(crate) static KINDS: &[Card] = &[
     ] },
     Card { kind: "chips", about: "The choice kind's chips under their older name", fields: &[
         Slot { name: "options", ty: "ChoiceOption[]", need: true, names: &["ChoiceOption"], sends: false },
+        Slot { name: "across", ty: "bool", need: false, names: &[], sends: false },
         Slot { name: "action", ty: "string", need: false, names: &[], sends: true },
         Slot { name: "default", ty: "ChoiceDefault", need: false, names: &["ChoiceDefault"], sends: false },
         Slot { name: "multi", ty: "bool", need: false, names: &[], sends: false },

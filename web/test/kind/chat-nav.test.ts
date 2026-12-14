@@ -4,7 +4,7 @@ import { test } from "node:test";
 import { css as look } from "../../src/core/look.ts";
 import { defaultPair } from "../../src/gen/schemes.ts";
 import { css } from "../../src/theme.ts";
-import { fixture, open } from "./webkit.ts";
+import { fixture, open, openReact } from "./webkit.ts";
 
 const phone = open({ width: 390, height: 700 });
 const desk = open({ width: 1440, height: 900 });
@@ -337,25 +337,8 @@ test("static site wraps floating-header transcripts in .msgs with top fade and o
 });
 
 test("React matches HTML on inbox search fixtures, syncs search.value updates, wraps floating screens without focus, and dismisses empty search on scroll", async () => {
-  const { buildSync } = await import("esbuild");
-  const { fileURLToPath } = await import("node:url");
-  const { webkit } = await import("playwright");
-  const reactJs = buildSync({ entryPoints: [fileURLToPath(new URL("../../shot/react.ts", import.meta.url))], bundle: true, format: "esm", write: false, define: { "process.env.NODE_ENV": '"production"' } }).outputFiles[0].text;
-  const browser = await webkit.launch();
+  const { browser, page } = await openReact({ width: 390, height: 700 });
   try {
-    const page = await browser.newPage({ viewport: { width: 390, height: 700 } });
-    const BASE = "http://react-nav.test/";
-    const read = (p) => readFileSync(new URL(p, import.meta.url), "utf8");
-    const html = `<!doctype html><meta charset=utf-8><link rel=stylesheet href=blocks.css><body><div id=root></div><script type=module>import * as B from "./blocks.js"; import * as R from "./react.js"; window.B = B; window.R = R;</script>`;
-    await page.route("**/*", (r) => {
-      const p = r.request().url().slice(BASE.length);
-      if (p === "") return r.fulfill({ body: html, contentType: "text/html" });
-      if (p === "react.js") return r.fulfill({ body: reactJs, contentType: "text/javascript" });
-      if (p === "blocks.js" || p === "blocks.css") return r.fulfill({ body: read(`../../dist/${p}`), contentType: p.endsWith(".css") ? "text/css" : "text/javascript" });
-      return r.fulfill({ status: 404 });
-    });
-    await page.goto(BASE);
-    await page.waitForFunction(() => window.B && window.R);
     const out = await page.evaluate(([inbox, found, none, chat]) => {
       const root = document.getElementById("root");
       const app = window.R.boot(root, inbox, { sent: () => true, dropped: () => {} });
