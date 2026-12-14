@@ -44,7 +44,8 @@ jobs:
           fi
           echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
       - run: rustup toolchain install
-      - run: |
-          CRATES_IO_ID_TOKEN=$(curl -sSf -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=crates.io" | sed -n 's/.*"value":"\([^"]*\)".*/\1/p')
-          export CRATES_IO_ID_TOKEN
-          sh scripts/publish.sh --crates "$TAG"
+      - uses: rust-lang/crates-io-auth-action@3268eb413133e2960fa4ae0e963ca76380c54cd9
+        id: auth
+      - run: sh scripts/publish.sh --crates "$TAG"
+        env:
+          CARGO_REGISTRY_TOKEN: ${{ steps.auth.outputs.token }}

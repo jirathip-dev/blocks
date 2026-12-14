@@ -42,7 +42,7 @@ run() {
   [ "$bv" != NONE ] || bline='blocks = { path = "crates/blocks" }'
   printf '[workspace]\nmembers = ["crates/*"]\n\n[workspace.package]\nversion = "%s"\nedition = "2021"\n\n[workspace.lints.rust]\nversion = "9.9.9"\n\n[workspace.dependencies]\n%s\nblocks-macros = { path = "crates/blocks-macros", version = "%s" }\nserde = "1"\n' "$2" "$bline" "$mv" > "$t/Cargo.toml"
   printf '{\n  "name": "@jirathip-dev/blocks",\n  "version": "%s",\n  "type": "module"\n}\n' "$3" > "$t/package.json"
-  (cd "$t" && FAKE="$t" CRATES_IO_ID_TOKEN="${ID-gitlab-jwt}" CI_PROJECT_VISIBILITY="$vis" PATH="$t/bin:$PATH" sh "$here/scripts/publish.sh" $1 > "$t/out.log" 2> "$t/err.log")
+  (cd "$t" && FAKE="$t" CARGO_REGISTRY_TOKEN="${CRT-}" CRATES_IO_ID_TOKEN="${ID-gitlab-jwt}" CI_PROJECT_VISIBILITY="$vis" PATH="$t/bin:$PATH" sh "$here/scripts/publish.sh" $1 > "$t/out.log" 2> "$t/err.log")
 }
 vis=
 fail() { echo "$1" >&2; cat "$t/out.log" "$t/err.log" >&2; exit 1; }
@@ -85,7 +85,7 @@ if grep -q gitlab-jwt "$t/out.log" "$t/err.log"; then fail "the JWT reached the 
 rm -f "$t/exchange-refused"
 if ID= run v3.2 3.2.0 3.2.0; then fail "a crate published with no ID token"; fi
 test ! -e "$t/calls" || fail "no ID token still called: $(cat "$t/calls")"
-grep -qx 'publish: no CRATES_IO_ID_TOKEN: crates.io publishes from the GitLab tag job' "$t/err.log" || fail "no ID-token line"
+grep -qx 'publish: no CARGO_REGISTRY_TOKEN or CRATES_IO_ID_TOKEN: crates.io publishes through Trusted Publishing from release.yml' "$t/err.log" || fail "no ID-token line"
 printf '{"name":"blocks-cli","vers":"3.2.0"}\n' > "$t/crate-blocks-cli"
 run v3.2 3.2.0 3.2.0 || fail "an already-published v3.2 failed"
 test ! -e "$t/calls" || fail "an already-published v3.2 published: $(cat "$t/calls")"
@@ -125,6 +125,9 @@ cargo publish -p blocks-desktop --locked --token cio-short
 cargo publish -p blocks-cli --locked --token cio-short'
 test "$(cat "$t/calls")" = "$want_crates" || fail "--crates published: $(cat "$t/calls" 2>/dev/null)"
 if grep -qx npm "$t/tools"; then fail "--crates called npm: $(cat "$t/tools")"; fi
+CRT=cio-short ID= run "--crates v3.2" 3.2.0 3.2.0 || fail "--crates with the auth action's token failed"
+test "$(cat "$t/calls")" = "$(printf '%s\n' "$want_crates" | sed 1d)" || fail "--crates with a token exchanged or published: $(cat "$t/calls" 2>/dev/null)"
+if grep -q cio-short "$t/out.log" "$t/err.log"; then fail "the crates.io token reached the log"; fi
 if run "--crates v3.2" 3.2.0 3.1.0; then fail "--crates bypassed version check"; fi
 test ! -e "$t/tools" || fail "--crates mismatch called tools: $(cat "$t/tools")"
 usage='usage: publish.sh [--check] [--npm|--crates] [v<S>.<n>[.<p>]]'

@@ -2,20 +2,37 @@ name: nightly
 on:
   workflow_dispatch:
     inputs:
+      runners:
+        description: Runner labels, a JSON list; a macOS one runs the apple leg, any other the local and web legs
+        required: false
+        default: ""
+        type: string
       runner:
-        description: Runner label
+        description: Runner label, used when runners is empty
         required: false
         default: ubuntu-latest
         type: string
 permissions:
   contents: read
 jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      include: ${{ steps.plan.outputs.include }}
+    steps:
+      - id: plan
+        env:
+          RUNNERS: ${{ inputs.runners || format('["{0}"]', inputs.runner || 'ubuntu-latest') }}
+        run: |
+          include=$(printf '%s' "$RUNNERS" | jq -c '[.[] | if test("mac"; "i") then {runner: ., leg: "apple"} else ({runner: ., leg: "local"}, {runner: ., leg: "web"}) end]')
+          echo "include=$include" >> "$GITHUB_OUTPUT"
   nightly:
+    needs: plan
     strategy:
       fail-fast: false
       matrix:
-        leg: [local, web]
-    runs-on: ${{ inputs.runner || 'ubuntu-latest' }}
+        include: ${{ fromJSON(needs.plan.outputs.include) }}
+    runs-on: ${{ matrix.runner }}
     env:
       GATEKEEPER_HOST: ci
     steps:
@@ -41,6 +58,6 @@ jobs:
       - if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
-          name: gatekeeper-${{ matrix.leg }}
+          name: gatekeeper-${{ matrix.leg }}-${{ matrix.runner }}
           path: target/gatekeeper/
           retention-days: 14

@@ -11,19 +11,25 @@
   disagreed. The `package` gate fails a PR whose versions disagree.
 - Then the run waits for the owner's run card: the owner approves the tag. The approved `tag` step
   (`scripts/release.sh --tag`) tags the commit in the forge and publishes nothing; the mirror push carries the tag to
-  GitLab.
-- GitLab CI publishes it via two tag-only jobs in `.gitlab-ci.yml`, each running `scripts/publish.sh --check` first:
-  - `release-npm` runs on a GitLab-hosted runner (required for npm Trusted Publishing + provenance) and calls
-    `scripts/publish.sh --npm`: `npm publish --access public` (with `--provenance` on public projects, publishing the
-    committed `web/dist` with no rebuild) through npm Trusted Publishing.
-  - `release-crates` runs on the `mini` shell runner (`tags: [mini]`, alongside `deploy-site` on `staging`, using the
-    host's `rustup`) and calls `scripts/publish.sh --crates`: `cargo publish` of `blocks-macros`, `blocks`,
-    `blocks-desktop` and `blocks-cli` (in dependency order) with a short-lived token crates.io Trusted Publishing gives
-    for the job's ID token.
-  No registry token is stored anywhere. A version already on a registry is skipped with a log line. `blocks-desk` and
-  `blocks-site` are not published.
-- A failed or partial publish is run again by retrying either `release-npm` or `release-crates` in the GitLab tag
-  pipeline: what is published already is skipped. Rerunning the local release run does not tag a tagged commit again.
+  GitHub (and to GitLab, a push-only backup: a tag pushed there starts no publish job).
+- drover then dispatches `.github/workflows/release.yml` on the GitHub mirror with the tag. Its two jobs check out the
+  tag and run `scripts/publish.sh --check` first:
+  - `release-npm` calls `scripts/publish.sh --npm`: `npm publish --access public` (publishing the committed `web/dist`
+    with no rebuild) through npm Trusted Publishing, which adds provenance.
+  - `release-crates` (`permissions: id-token: write`, no GitHub environment) gets a short-lived crates.io token from
+    the sha-pinned `rust-lang/crates-io-auth-action` and calls `scripts/publish.sh --crates` with it as
+    `CARGO_REGISTRY_TOKEN`: `cargo publish` of `blocks-macros`, `blocks`, `blocks-desktop` and `blocks-cli` (in
+    dependency order).
+  No registry token is stored anywhere, as a GitHub secret or otherwise. A version already on a registry is skipped
+  with a log line. `blocks-desk` and `blocks-site` are not published.
+- crates.io Trusted Publishing needs, once, on each of `blocks`, `blocks-macros`, `blocks-desktop` and `blocks-cli`, a
+  GitHub publisher: owner `jirathip-dev`, repository `blocks`, workflow `release.yml`, environment left empty. After the
+  first green trusted publish the owner may turn on "require trusted publishing" for those crates. npm's trusted
+  publisher names the same repository and workflow.
+- A failed or partial publish is run again with "Re-run failed jobs" on the `release` run in the GitHub mirror's
+  Actions tab, or a new `workflow_dispatch` of `release.yml` with the same tag: what is published already is skipped.
+  Rerunning the local release run does not tag a tagged commit again. `.gitlab-ci.yml`'s `release-npm` and
+  `release-crates` stay only as an explicit API-dispatch backup (`RELEASE_TAG` set), never on a tag push.
 - Each package holds only its files: the npm tarball `package.json`, `README.md`, `LICENSE` and `web/dist`'s listed
   files; each crate its `Cargo.toml`, `src/` and `LICENSE` (plus `README.md` on `blocks`, `blocks-desktop` and
   `blocks-cli`, and `templates/` on `blocks-cli`). The lists are `ci/package/*.txt`; the `package` gate checks every
@@ -39,6 +45,6 @@
 ## Its tests
 
 `sh scripts/release.test.sh` checks the tag rule, the version refusal and the notes in a scratch git repo;
-`sh scripts/publish.test.sh` checks the tag→version rule, the mismatch refusal, the crates.io token exchange and the
-already-published no-op with stand-in `npm`, `cargo` and `curl`; `sh scripts/for-apps.test.sh` checks
+`sh scripts/publish.test.sh` checks the tag→version rule, the mismatch refusal, the auth action's token, the backup's
+crates.io token exchange and the already-published no-op with stand-in `npm`, `cargo` and `curl`; `sh scripts/for-apps.test.sh` checks
 the For apps rule.
