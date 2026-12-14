@@ -2,12 +2,13 @@ use std::collections::BTreeMap;
 
 use blocks::site::fragment;
 use blocks::{
-    Accept, Act, Bar, Block, Built, Button, ButtonStyle, Card, CardKind, Choice, ChoiceOption, ColourField, Composer,
-    ComposerChip, DateField, Diagram, Diff, Editor, Face, FaceName, Fallback, Field, FieldValue, Form, Hero, Hunk,
-    Image, Images, Island, IslandSize, Keyboard, Label, Lane, LaneState, LineError, List, Mark, MarkKind, Media, Modal,
-    NavItem, Node, Other, Pages, Part, PickerField, Queued, Row, Run, ScanField, Scene, Screen, SearchField, Secret,
-    SecretField, Section, Shown, SignatureField, SliderField, Span, Stage, Stat, Steps, Submit, Tap, Text, TextField,
-    TickField, Tile, TimeField, ToggleField, Tone, Toned, UploadField, Web,
+    Accept, Act, Bar, Block, Built, Button, ButtonStyle, Card, CardKind, CascaderField, CascaderOption, Choice,
+    ChoiceOption, ColourField, Composer, ComposerChip, DateField, DatePresetToken, Diagram, Diff, Editor, Face,
+    FaceName, Fallback, Field, FieldValue, Form, Hero, Hunk, Image, Images, Island, IslandSize, Keyboard, Label, Lane,
+    LaneState, LineError, List, Mark, MarkKind, Media, Modal, NavItem, Node, NumberField, Other, Pages, Part,
+    PickerField, Queued, Row, Run, ScanField, Scene, Screen, SearchField, Secret, SecretField, Section, Shown,
+    SignatureField, SliderField, Span, Stage, Stat, Steps, Submit, Tap, Text, TextField, TickField, Tile, TimeField,
+    ToggleField, Tone, Toned, UploadField, Web,
 };
 use serde_json::{Number, Value};
 
@@ -903,6 +904,31 @@ pub fn kind_page(all: &[(String, Vec<Block>)], at: usize, fields: &str) -> Optio
     })
 }
 
+fn controls() -> [Field; 3] {
+    let boxes = NumberField::new("boxes")
+        .label("Boxes")
+        .value(4)
+        .min(1)
+        .max(40)
+        .suffix("boxes");
+    let depot = CascaderField::new(
+        "depot",
+        vec![CascaderOption::new("th", "Thailand").children(vec![
+            CascaderOption::new("bkk", "Bangkok").children(vec![
+                CascaderOption::new("lkb", "Lat Krabang"),
+                CascaderOption::new("bna", "Bang Na"),
+            ]),
+            CascaderOption::new("cnx", "Chiang Mai").children(vec![CascaderOption::new("mrm", "Mae Rim")]),
+        ])],
+    )
+    .label("Depot");
+    let away = DateField::new("away").label("Days away").range(true).presets(vec![
+        DatePresetToken::Last7Days.into(),
+        DatePresetToken::ThisMonth.into(),
+    ]);
+    [away.into(), boxes.into(), depot.into()]
+}
+
 fn paperwork() -> Block {
     let photos = UploadField::new("photos")
         .label("Photos of the damage")
@@ -931,12 +957,16 @@ fn paperwork() -> Block {
         .max("22:00")
         .step(15u32);
     let tag = ColourField::new("tag").label("Tag colour");
+    let [away, boxes, depot] = controls();
     b!(Form(
         Form::new(vec![
             order.into(),
             hours.into(),
             day.into(),
             start.into(),
+            away,
+            boxes,
+            depot,
             tag.into(),
             photos.into(),
             note.into(),

@@ -180,6 +180,17 @@ pub(crate) fn ids(v: &Value) -> Result<Vec<String>, Misfit> {
         .collect()
 }
 
+pub(crate) fn path(v: &Value) -> Result<Vec<String>, Misfit> {
+    match v {
+        Value::String(s) => ids(&serde_json::from_str(s).map_err(|_| Misfit::Shape)?),
+        _ => ids(v),
+    }
+}
+
+pub(crate) fn leaf(v: &Value) -> Result<String, Misfit> {
+    path(v)?.pop().ok_or(Misfit::Shape)
+}
+
 pub(crate) fn held(v: &Value) -> Option<FieldValue> {
     match v {
         Value::String(s) => Some(FieldValue::Text(s.clone())),

@@ -3,9 +3,11 @@ use serde_json::Value;
 use crate::site::write::{get, on, shown, W};
 
 mod affix;
+mod cascader;
 mod changed;
 mod colour;
 mod date;
+mod number;
 mod picker;
 mod plain;
 mod scan;
@@ -34,6 +36,8 @@ const VIEWS: &[(&str, &str, View)] = &[
     ("time", " tm", time::view),
     ("colour", " co", colour::view),
     ("signature", " up", signature::view),
+    ("number", " nm", number::view),
+    ("cascader", " cd", cascader::view),
 ];
 
 pub(super) fn field(w: &mut W<'_>, x: &Value, tie: &[(&str, &str)], solo: &str) {

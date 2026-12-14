@@ -5,6 +5,7 @@ use blocks::model::{self, Fit, Refusal};
 use blocks::Action;
 use serde_json::{json, Value};
 
+mod controls;
 mod input;
 
 fn root() -> PathBuf {

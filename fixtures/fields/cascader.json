@@ -1,0 +1,425 @@
+{
+  "blocks": [
+    {
+      "fallback": {
+        "title": "form"
+      },
+      "fields": [
+        {
+          "label": "Target branch",
+          "name": "target-empty",
+          "options": [
+            {
+              "children": [
+                {
+                  "children": [
+                    {
+                      "label": "main",
+                      "value": "main"
+                    },
+                    {
+                      "label": "staging",
+                      "value": "staging"
+                    }
+                  ],
+                  "label": "blocks",
+                  "value": "blocks"
+                },
+                {
+                  "children": [
+                    {
+                      "label": "main",
+                      "value": "main"
+                    },
+                    {
+                      "label": "staging",
+                      "value": "staging"
+                    }
+                  ],
+                  "label": "relay",
+                  "value": "relay"
+                },
+                {
+                  "disabled": true,
+                  "label": "archive",
+                  "value": "archive"
+                }
+              ],
+              "label": "prod",
+              "value": "prod"
+            },
+            {
+              "children": [
+                {
+                  "children": [
+                    {
+                      "label": "main",
+                      "value": "main"
+                    }
+                  ],
+                  "label": "shed",
+                  "value": "shed"
+                }
+              ],
+              "label": "lab",
+              "value": "lab"
+            }
+          ],
+          "type": "cascader"
+        },
+        {
+          "label": "Target branch",
+          "name": "target",
+          "options": [
+            {
+              "children": [
+                {
+                  "children": [
+                    {
+                      "label": "main",
+                      "value": "main"
+                    },
+                    {
+                      "label": "staging",
+                      "value": "staging"
+                    }
+                  ],
+                  "label": "blocks",
+                  "value": "blocks"
+                },
+                {
+                  "children": [
+                    {
+                      "label": "main",
+                      "value": "main"
+                    },
+                    {
+                      "label": "staging",
+                      "value": "staging"
+                    }
+                  ],
+                  "label": "relay",
+                  "value": "relay"
+                },
+                {
+                  "disabled": true,
+                  "label": "archive",
+                  "value": "archive"
+                }
+              ],
+              "label": "prod",
+              "value": "prod"
+            },
+            {
+              "children": [
+                {
+                  "children": [
+                    {
+                      "label": "main",
+                      "value": "main"
+                    }
+                  ],
+                  "label": "shed",
+                  "value": "shed"
+                }
+              ],
+              "label": "lab",
+              "value": "lab"
+            }
+          ],
+          "type": "cascader",
+          "value": [
+            "prod",
+            "blocks",
+            "staging"
+          ]
+        },
+        {
+          "error": "Check this one",
+          "label": "Target branch",
+          "name": "target-error",
+          "options": [
+            {
+              "children": [
+                {
+                  "children": [
+                    {
+                      "label": "main",
+                      "value": "main"
+                    },
+                    {
+                      "label": "staging",
+                      "value": "staging"
+                    }
+                  ],
+                  "label": "blocks",
+                  "value": "blocks"
+                },
+                {
+                  "children": [
+                    {
+                      "label": "main",
+                      "value": "main"
+                    },
+                    {
+                      "label": "staging",
+                      "value": "staging"
+                    }
+                  ],
+                  "label": "relay",
+                  "value": "relay"
+                },
+                {
+                  "disabled": true,
+                  "label": "archive",
+                  "value": "archive"
+                }
+              ],
+              "label": "prod",
+              "value": "prod"
+            },
+            {
+              "children": [
+                {
+                  "children": [
+                    {
+                      "label": "main",
+                      "value": "main"
+                    }
+                  ],
+                  "label": "shed",
+                  "value": "shed"
+                }
+              ],
+              "label": "lab",
+              "value": "lab"
+            }
+          ],
+          "type": "cascader",
+          "value": [
+            "prod",
+            "blocks",
+            "staging"
+          ]
+        },
+        {
+          "label": "Target branch",
+          "name": "target-was",
+          "options": [
+            {
+              "children": [
+                {
+                  "children": [
+                    {
+                      "label": "main",
+                      "value": "main"
+                    },
+                    {
+                      "label": "staging",
+                      "value": "staging"
+                    }
+                  ],
+                  "label": "blocks",
+                  "value": "blocks"
+                },
+                {
+                  "children": [
+                    {
+                      "label": "main",
+                      "value": "main"
+                    },
+                    {
+                      "label": "staging",
+                      "value": "staging"
+                    }
+                  ],
+                  "label": "relay",
+                  "value": "relay"
+                },
+                {
+                  "disabled": true,
+                  "label": "archive",
+                  "value": "archive"
+                }
+              ],
+              "label": "prod",
+              "value": "prod"
+            },
+            {
+              "children": [
+                {
+                  "children": [
+                    {
+                      "label": "main",
+                      "value": "main"
+                    }
+                  ],
+                  "label": "shed",
+                  "value": "shed"
+                }
+              ],
+              "label": "lab",
+              "value": "lab"
+            }
+          ],
+          "type": "cascader",
+          "value": [
+            "prod",
+            "blocks",
+            "staging"
+          ],
+          "was": "the old value"
+        },
+        {
+          "doc": "A line that says what it is for",
+          "label": "Target branch",
+          "name": "target-doc",
+          "options": [
+            {
+              "children": [
+                {
+                  "children": [
+                    {
+                      "label": "main",
+                      "value": "main"
+                    },
+                    {
+                      "label": "staging",
+                      "value": "staging"
+                    }
+                  ],
+                  "label": "blocks",
+                  "value": "blocks"
+                },
+                {
+                  "children": [
+                    {
+                      "label": "main",
+                      "value": "main"
+                    },
+                    {
+                      "label": "staging",
+                      "value": "staging"
+                    }
+                  ],
+                  "label": "relay",
+                  "value": "relay"
+                },
+                {
+                  "disabled": true,
+                  "label": "archive",
+                  "value": "archive"
+                }
+              ],
+              "label": "prod",
+              "value": "prod"
+            },
+            {
+              "children": [
+                {
+                  "children": [
+                    {
+                      "label": "main",
+                      "value": "main"
+                    }
+                  ],
+                  "label": "shed",
+                  "value": "shed"
+                }
+              ],
+              "label": "lab",
+              "value": "lab"
+            }
+          ],
+          "type": "cascader",
+          "value": [
+            "prod",
+            "blocks",
+            "staging"
+          ]
+        },
+        {
+          "label": "A label long enough to wrap onto a second line on a phone held upright",
+          "name": "target-label",
+          "options": [
+            {
+              "children": [
+                {
+                  "children": [
+                    {
+                      "label": "main",
+                      "value": "main"
+                    },
+                    {
+                      "label": "staging",
+                      "value": "staging"
+                    }
+                  ],
+                  "label": "blocks",
+                  "value": "blocks"
+                },
+                {
+                  "children": [
+                    {
+                      "label": "main",
+                      "value": "main"
+                    },
+                    {
+                      "label": "staging",
+                      "value": "staging"
+                    }
+                  ],
+                  "label": "relay",
+                  "value": "relay"
+                },
+                {
+                  "disabled": true,
+                  "label": "archive",
+                  "value": "archive"
+                }
+              ],
+              "label": "prod",
+              "value": "prod"
+            },
+            {
+              "children": [
+                {
+                  "children": [
+                    {
+                      "label": "main",
+                      "value": "main"
+                    }
+                  ],
+                  "label": "shed",
+                  "value": "shed"
+                }
+              ],
+              "label": "lab",
+              "value": "lab"
+            }
+          ],
+          "type": "cascader",
+          "value": [
+            "prod",
+            "blocks",
+            "staging"
+          ]
+        }
+      ],
+      "id": "cascader",
+      "submit": {
+        "action": "send",
+        "label": "send"
+      },
+      "type": "form"
+    }
+  ],
+  "fallback": {
+    "title": "screen"
+  },
+  "id": "fields-cascader",
+  "locale": {
+    "lang": "en"
+  },
+  "type": "screen"
+}

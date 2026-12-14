@@ -137,6 +137,7 @@ struct Drive {
     ctx: egui::Context,
     stage: Stage,
     sent: Vec<blocks::Action>,
+    tree: Option<egui::accesskit::TreeUpdate>,
 }
 
 impl Drive {
@@ -155,6 +156,7 @@ impl Drive {
             ctx,
             stage,
             sent: vec![],
+            tree: None,
         };
         d.run(vec![]);
         d
@@ -177,7 +179,33 @@ impl Drive {
         let update = out.platform_output.accesskit_update.unwrap();
         let mut seen = labels(&update);
         seen.extend(update.nodes.iter().filter_map(|(_, n)| n.label().map(String::from)));
+        self.tree = Some(update);
         seen
+    }
+
+    fn press(&mut self, label: &str) {
+        let tree = self.tree.as_ref().unwrap();
+        let said = |n: &&egui::accesskit::Node| n.label() == Some(label) || n.value() == Some(label);
+        let found = tree
+            .nodes
+            .iter()
+            .map(|(_, n)| n)
+            .filter(said)
+            .find_map(egui::accesskit::Node::bounds);
+        let at = found.unwrap_or_else(|| panic!("no {label} in {:?}", labels(tree)));
+        let pos = egui::pos2(
+            egui::emath::Numeric::from_f64(f64::midpoint(at.x0, at.x1)),
+            egui::emath::Numeric::from_f64(f64::midpoint(at.y0, at.y1)),
+        );
+        let press = |pressed| egui::Event::PointerButton {
+            pos,
+            button: egui::PointerButton::Primary,
+            pressed,
+            modifiers: egui::Modifiers::NONE,
+        };
+        self.run(vec![egui::Event::PointerMoved(pos), press(true)]);
+        self.run(vec![press(false)]);
+        self.run(vec![]);
     }
 
     fn click(&mut self, key: &str, field: bool) {
@@ -299,6 +327,60 @@ fn a_date_range_sends_its_first_and_last_day_as_an_interval() {
     d.click("off:to", true);
     d.typed("2026-12-26");
     assert_eq!(d.save(), serde_json::json!({"off": "2026-12-24/2026-12-26"}));
+}
+
+#[test]
+fn a_number_clamps_what_is_typed_and_its_buttons_step_it_and_grey_at_the_ends() {
+    let mut d = Drive::new(
+        &serde_json::json!([{"type": "number", "name": "runs", "label": "Runs", "value": 4,
+        "min": 1, "max": 16, "suffix": "runs"}]),
+    );
+    d.click("runs", true);
+    d.typed("9");
+    d.key(egui::Key::Enter);
+    assert_eq!(d.save(), serde_json::json!({"runs": 16}));
+    let at_top = d.tree.as_ref().unwrap().nodes.iter().map(|(_, n)| n);
+    let inc = at_top
+        .filter(|n| n.label() == Some("Increase Runs"))
+        .map(egui::accesskit::Node::is_disabled)
+        .next();
+    assert_eq!(inc, Some(true));
+    d.press("Decrease Runs");
+    d.press("Decrease Runs");
+    assert_eq!(d.save(), serde_json::json!({"runs": 14}));
+}
+
+#[test]
+fn a_cascader_sends_the_whole_path_it_walks_to() {
+    let opts = serde_json::json!([{"value": "prod", "label": "Prod", "children": [
+        {"value": "blocks", "label": "Blocks", "children": [{"value": "main", "label": "Main"}, {"value": "staging", "label": "Staging"}]},
+        {"value": "old", "label": "Old", "disabled": true}]}]);
+    let mut d =
+        Drive::new(&serde_json::json!([{"type": "cascader", "name": "to", "label": "Target", "options": opts}]));
+    d.click("to", true);
+    d.press("Prod");
+    d.press("Blocks");
+    d.press("Staging");
+    assert_eq!(d.save(), serde_json::json!({"to": ["prod", "blocks", "staging"]}));
+}
+
+#[test]
+fn a_range_preset_picks_its_span_from_the_screens_today() {
+    let form = serde_json::json!({"type": "form", "id": "f", "submit": {"action": "save", "label": "Save"}, "fields": [
+        {"type": "date", "name": "runs", "label": "Runs", "range": true, "presets": ["last-7-days", "yesterday"],
+        "min": "2026-12-14"}]});
+    let mut d = Drive::block(
+        serde_json::json!({"type": "screen", "id": "s", "locale": {"today": "2026-12-14"}, "blocks": [form]}),
+    );
+    d.press("Pick a day");
+    let off = d.tree.as_ref().unwrap().nodes.iter().map(|(_, n)| n);
+    let yesterday = off
+        .filter(|n| n.label() == Some("Yesterday"))
+        .map(egui::accesskit::Node::is_disabled)
+        .next();
+    assert_eq!(yesterday, Some(true));
+    d.press("Last 7 days");
+    assert_eq!(d.save(), serde_json::json!({"runs": "2026-12-14/2026-12-14"}));
 }
 
 fn changed_screen() -> serde_json::Value {

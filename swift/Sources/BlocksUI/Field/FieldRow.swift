@@ -1,6 +1,6 @@
 import Blocks
 
-/// How a row edits its field: a tap flips it, an alert types it, a box of several lines types it in place, an amount is typed grouped in place, a dialog picks one of its options, a search box picks one or several, a thumb slides it, it searches, it is ticked and typed in place, it picks a day, it lists files, it scans pages, or it is signed on a pad.
+/// How a row edits its field: a tap flips it, an alert types it, a box of several lines types it in place, an amount is typed grouped in place, a dialog picks one of its options, a search box picks one or several, a thumb slides it, it searches, it is ticked and typed in place, it picks a day, it is stepped, it picks a path, it lists files, it scans pages, or it is signed on a pad.
 internal enum FieldEdit {
     case flip
     case type(secure: Bool, hint: String?, number: Bool)
@@ -8,6 +8,7 @@ internal enum FieldEdit {
     case lines(TextField), money(TextField), code(TextField)
     case pick([String]), choose(PickerField)
     case slide(SliderField), search(SearchField), tick(TickField), date(DateField), time(TimeField)
+    case number(NumberField), cascade(CascaderField)
     #if !os(watchOS)
         case files(UploadField), scan(ScanField), sign(SignatureField)
     #endif
@@ -48,6 +49,8 @@ extension Field {
         case .date(let f): f
         case .time(let f): f
         case .colour(let f): f
+        case .number(let f): f
+        case .cascader(let f): f
         #if os(watchOS)
             case .upload(let f): PlainField(json: (try? JSONValue(f)) ?? .null)
             case .scan(let f): PlainField(json: (try? JSONValue(f)) ?? .null)

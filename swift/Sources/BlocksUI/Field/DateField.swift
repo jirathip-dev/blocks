@@ -36,6 +36,10 @@ internal struct DateRow: View {
     @Environment(\.behaved) private var behaved
     @Environment(\.edit) private var edit
     @Environment(\.today) private var today
+    #if os(iOS)
+        @Environment(\.horizontalSizeClass) private var size
+    #endif
+    @State private var open = false
     internal let field: DateField
     @Binding internal var edits: [String: JSONValue]
 
@@ -79,9 +83,12 @@ internal struct DateRow: View {
                     picker(Binding { e.from } set: { set("\(DateField.iso($0))/\(DateField.iso(Swift.max($0, e.to)))") }, warn: warn, hint: hint)
                     Text("–").foregroundStyle(palette.mute)
                     picker(Binding { e.to } set: { set("\(DateField.iso(Swift.min(e.from, $0)))/\(DateField.iso($0))") }, label: fieldWord("to"), warn: warn, hint: hint)
+                    calendar
                 }
             } else if field.range != true, let day = DateField.day(now) {
                 picker(Binding { day } set: { set(DateField.iso($0)) }, warn: warn, hint: hint)
+            } else if field.range == true, field.presets != nil {
+                calendar
             } else {
                 Button(fieldWord("day")) { set(field.range == true ? "\(DateField.iso(first))/\(DateField.iso(first))" : DateField.iso(first)) }
                     .buttonStyle(.plain).ui(Scale.cell, .regular, look).foregroundStyle(warn ? palette.amber : palette.lead)
@@ -90,6 +97,29 @@ internal struct DateRow: View {
         }
         .disabled(behaved.view.disabled.contains(field.name))
         .onAppear { if edits[field.name] == nil, field.value == nil, let day = field.begins(today) { edits[field.name] = .string(day) } }
+    }
+
+    private var calendar: some View {
+        #if os(iOS)
+            let wide = size == .regular
+        #elseif os(watchOS)
+            let wide = false
+        #else
+            let wide = true
+        #endif
+        let p = (now ?? "").split(separator: "/").map(String.init)
+        let picked = p.count == 2 ? (p[0], p[1]) : nil
+        let cal = RangeCalendar(field: field, ends: picked, today: today, wide: wide, pick: { day in
+            set(day)
+            if wide || day.isEmpty { open = false }
+        }, done: { open = false })
+        return Button { open = true } label: { Image(systemName: "calendar").frame(minWidth: 44, minHeight: 44) }
+            .buttonStyle(.plain).foregroundStyle(look.palette.lead).accessibilityLabel(fieldWord("day"))
+        #if os(watchOS)
+            .sheet(isPresented: $open) { cal }
+        #else
+            .popover(isPresented: $open) { cal.presentationCompactAdaptation(.sheet) }
+        #endif
     }
 
     private var ends: (from: Date, to: Date)? {

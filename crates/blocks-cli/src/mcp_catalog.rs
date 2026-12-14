@@ -5,8 +5,9 @@ use blocks::theme::{
     self, Easing, LabelCase, LabelRole, LookCode, PerMode, Scheme, SchemeName, Style, AXES, DEFAULT_STYLE,
 };
 use blocks::{
-    Block, BuilderCtor, BuilderInfo, ColourField, DateField, Field, PickerField, ScanField, SearchField, SecretField,
-    SignatureField, SliderField, TextField, TickField, TimeField, ToggleField, UploadField,
+    Block, BuilderCtor, BuilderInfo, CascaderField, CascaderOption, ColourField, DateField, Field, NumberField,
+    PickerField, ScanField, SearchField, SecretField, SignatureField, SliderField, TextField, TickField, TimeField,
+    ToggleField, UploadField,
 };
 use serde::Serialize;
 use serde_json::{Map, Value};
@@ -490,6 +491,10 @@ fn field_sample(input: &str) -> Option<Field> {
         "time" => TimeField::new("start").label("Start time").into(),
         "colour" => ColourField::new("accent").label("Accent").into(),
         "signature" => SignatureField::new("signed").label("Signature").into(),
+        "number" => NumberField::new("count").label("Count").min(0).into(),
+        "cascader" => CascaderField::new("place", vec![CascaderOption::new("th", "Thailand")])
+            .label("Place")
+            .into(),
         _ => return None,
     };
     Some(field)

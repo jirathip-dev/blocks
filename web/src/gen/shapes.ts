@@ -1846,6 +1846,191 @@ export const defs: Record<string, Shape> = {
       }
     ]
   },
+  "CascaderField": {
+    "additionalProperties": true,
+    "properties": {
+      "badge": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Label"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "change_on_select": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "changed": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "checks": {
+        "items": {
+          "$ref": "#/$defs/Check"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "clear": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "default": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/FieldDefault"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "divider": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "doc": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "enabled": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Expr"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "error": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "label": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "name": {
+        "type": "string"
+      },
+      "open": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "options": {
+        "items": {
+          "$ref": "#/$defs/CascaderOption"
+        },
+        "type": "array"
+      },
+      "path_separator": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "placeholder": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "search": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "show": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Expr"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "value": {
+        "items": {
+          "type": "string"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "was": {
+        "type": [
+          "string",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "name",
+      "options"
+    ],
+    "type": "object"
+  },
+  "CascaderOption": {
+    "properties": {
+      "children": {
+        "items": {
+          "$ref": "#/$defs/CascaderOption"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "disabled": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "icon": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "label": {
+        "type": "string"
+      },
+      "value": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "value",
+      "label"
+    ],
+    "type": "object"
+  },
   "Cell": {
     "anyOf": [
       {
@@ -2997,6 +3182,21 @@ export const defs: Record<string, Shape> = {
       }
     ]
   },
+  "CustomPreset": {
+    "properties": {
+      "label": {
+        "type": "string"
+      },
+      "value": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "label",
+      "value"
+    ],
+    "type": "object"
+  },
   "DateField": {
     "additionalProperties": true,
     "properties": {
@@ -3090,6 +3290,15 @@ export const defs: Record<string, Shape> = {
           "null"
         ]
       },
+      "presets": {
+        "items": {
+          "$ref": "#/$defs/DatePreset"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
       "range": {
         "type": [
           "boolean",
@@ -3129,6 +3338,35 @@ export const defs: Record<string, Shape> = {
       "name"
     ],
     "type": "object"
+  },
+  "DatePreset": {
+    "anyOf": [
+      {
+        "$ref": "#/$defs/DatePresetToken"
+      },
+      {
+        "$ref": "#/$defs/CustomPreset"
+      }
+    ]
+  },
+  "DatePresetToken": {
+    "anyOf": [
+      {
+        "enum": [
+          "today",
+          "yesterday",
+          "last-7-days",
+          "last-30-days",
+          "this-month",
+          "last-month",
+          "this-quarter"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
+      }
+    ]
   },
   "Density": {
     "anyOf": [
@@ -3954,6 +4192,32 @@ export const defs: Record<string, Shape> = {
         "properties": {
           "type": {
             "const": "signature",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type"
+        ],
+        "type": "object"
+      },
+      {
+        "$ref": "#/$defs/NumberField",
+        "properties": {
+          "type": {
+            "const": "number",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type"
+        ],
+        "type": "object"
+      },
+      {
+        "$ref": "#/$defs/CascaderField",
+        "properties": {
+          "type": {
+            "const": "cascader",
             "type": "string"
           }
         },
@@ -7655,6 +7919,177 @@ export const defs: Record<string, Shape> = {
         "type": "object"
       }
     ]
+  },
+  "NumberField": {
+    "additionalProperties": true,
+    "properties": {
+      "badge": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Label"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "changed": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "checks": {
+        "items": {
+          "$ref": "#/$defs/Check"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "default": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/FieldDefault"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "disabled": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "divider": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "doc": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "enabled": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Expr"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "error": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "label": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "max": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "min": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "name": {
+        "type": "string"
+      },
+      "open": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "placeholder": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "precision": {
+        "maximum": 255,
+        "minimum": 0,
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "prefix": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "read_only": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "required": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "show": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Expr"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "step": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "suffix": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "value": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "was": {
+        "type": [
+          "string",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "name"
+    ],
+    "type": "object"
   },
   "Other": {
     "properties": {

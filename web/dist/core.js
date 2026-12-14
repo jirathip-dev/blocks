@@ -339,14 +339,14 @@ function seedFilter(b, s) {
   }
 }
 function seedValue(kind, vals) {
-  const first = vals[0] ?? "";
+  const first2 = vals[0] ?? "";
   if (kind === "bool") {
-    const lo = first.trim().toLowerCase();
+    const lo = first2.trim().toLowerCase();
     if (["true", "yes", "1"].includes(lo)) return true;
     return ["false", "no", "0"].includes(lo) ? false : null;
   }
   if (kind !== "number" || vals.length !== 1) return vals.join(",");
-  const cleaned = first.replace(/[,\s]/g, "");
+  const cleaned = first2.replace(/[,\s]/g, "");
   const n = /^[+-]?([0-9]+\.?[0-9]*|\.[0-9]+)$/.test(cleaned) ? Number(cleaned) : NaN;
   return Number.isFinite(n) ? n : vals.join(",");
 }
@@ -500,6 +500,19 @@ var words = {
   deniedWhy: ["allow it in the browser's settings, or pick photos of the pages", "\u0E40\u0E1B\u0E34\u0E14\u0E44\u0E14\u0E49\u0E43\u0E19\u0E01\u0E32\u0E23\u0E15\u0E31\u0E49\u0E07\u0E04\u0E48\u0E32\u0E40\u0E1A\u0E23\u0E32\u0E27\u0E4C\u0E40\u0E0B\u0E2D\u0E23\u0E4C \u0E2B\u0E23\u0E37\u0E2D\u0E40\u0E25\u0E37\u0E2D\u0E01\u0E23\u0E39\u0E1B\u0E02\u0E2D\u0E07\u0E41\u0E15\u0E48\u0E25\u0E30\u0E2B\u0E19\u0E49\u0E32"],
   day: ["Pick a day", "\u0E40\u0E25\u0E37\u0E2D\u0E01\u0E27\u0E31\u0E19"],
   to: ["to", "\u0E16\u0E36\u0E07"],
+  dpToday: ["Today", "\u0E27\u0E31\u0E19\u0E19\u0E35\u0E49"],
+  dpYesterday: ["Yesterday", "\u0E40\u0E21\u0E37\u0E48\u0E2D\u0E27\u0E32\u0E19"],
+  dpLast7: ["Last 7 days", "7 \u0E27\u0E31\u0E19\u0E17\u0E35\u0E48\u0E1C\u0E48\u0E32\u0E19\u0E21\u0E32"],
+  dpLast30: ["Last 30 days", "30 \u0E27\u0E31\u0E19\u0E17\u0E35\u0E48\u0E1C\u0E48\u0E32\u0E19\u0E21\u0E32"],
+  dpThisMonth: ["This month", "\u0E40\u0E14\u0E37\u0E2D\u0E19\u0E19\u0E35\u0E49"],
+  dpLastMonth: ["Last month", "\u0E40\u0E14\u0E37\u0E2D\u0E19\u0E17\u0E35\u0E48\u0E41\u0E25\u0E49\u0E27"],
+  dpThisQuarter: ["This quarter", "\u0E44\u0E15\u0E23\u0E21\u0E32\u0E2A\u0E19\u0E35\u0E49"],
+  dtPrev: ["Previous month", "\u0E40\u0E14\u0E37\u0E2D\u0E19\u0E01\u0E48\u0E2D\u0E19\u0E2B\u0E19\u0E49\u0E32"],
+  dtNext: ["Next month", "\u0E40\u0E14\u0E37\u0E2D\u0E19\u0E16\u0E31\u0E14\u0E44\u0E1B"],
+  dtDone: ["Done", "\u0E40\u0E2A\u0E23\u0E47\u0E08\u0E2A\u0E34\u0E49\u0E19"],
+  dtClear: ["Clear", "\u0E25\u0E49\u0E32\u0E07"],
+  dtDays: ["{n} days", "{n} \u0E27\u0E31\u0E19"],
+  dtWeek: ["Su Mo Tu We Th Fr Sa", "\u0E2D\u0E32 \u0E08 \u0E2D \u0E1E \u0E1E\u0E24 \u0E28 \u0E2A"],
   time: ["Pick a time", "\u0E40\u0E25\u0E37\u0E2D\u0E01\u0E40\u0E27\u0E25\u0E32"],
   signHere: ["sign here", "\u0E40\u0E0B\u0E47\u0E19\u0E0A\u0E37\u0E48\u0E2D\u0E17\u0E35\u0E48\u0E19\u0E35\u0E48"],
   signPad: ["signature pad", "\u0E0A\u0E48\u0E2D\u0E07\u0E40\u0E0B\u0E47\u0E19\u0E0A\u0E37\u0E48\u0E2D"],
@@ -512,7 +525,14 @@ var words = {
   signOff: ["signing is off here", "\u0E40\u0E0B\u0E47\u0E19\u0E0A\u0E37\u0E48\u0E2D\u0E44\u0E21\u0E48\u0E44\u0E14\u0E49\u0E17\u0E35\u0E48\u0E19\u0E35\u0E48"],
   signType: ["type your name instead", "\u0E1E\u0E34\u0E21\u0E1E\u0E4C\u0E0A\u0E37\u0E48\u0E2D\u0E41\u0E17\u0E19"],
   signDraw: ["draw instead", "\u0E27\u0E32\u0E14\u0E41\u0E17\u0E19"],
-  signName: ["your name", "\u0E0A\u0E37\u0E48\u0E2D\u0E02\u0E2D\u0E07\u0E04\u0E38\u0E13"]
+  signName: ["your name", "\u0E0A\u0E37\u0E48\u0E2D\u0E02\u0E2D\u0E07\u0E04\u0E38\u0E13"],
+  numDec: ["Decrease {label}", "\u0E25\u0E14 {label}"],
+  numInc: ["Increase {label}", "\u0E40\u0E1E\u0E34\u0E48\u0E21 {label}"],
+  casPick: ["Select\u2026", "\u0E40\u0E25\u0E37\u0E2D\u0E01\u2026"],
+  casFind: ["Type to filter paths\u2026", "\u0E1E\u0E34\u0E21\u0E1E\u0E4C\u0E40\u0E1E\u0E37\u0E48\u0E2D\u0E01\u0E23\u0E2D\u0E07\u2026"],
+  casNone: ["No matching paths", "\u0E44\u0E21\u0E48\u0E1E\u0E1A\u0E23\u0E32\u0E22\u0E01\u0E32\u0E23\u0E17\u0E35\u0E48\u0E15\u0E23\u0E07\u0E01\u0E31\u0E19"],
+  casBack: ["Back", "\u0E22\u0E49\u0E2D\u0E19\u0E01\u0E25\u0E31\u0E1A"],
+  casSelect: ["Select {path}", "\u0E40\u0E25\u0E37\u0E2D\u0E01 {path}"]
 };
 
 // src/core/clock.ts
@@ -1776,8 +1796,8 @@ function allowsOp(field, op) {
   return !field.ops || field.ops.includes(op);
 }
 function defaultOp(field) {
-  const first = field.ops?.[0];
-  if (first && allowsOp(field, first)) return first;
+  const first2 = field.ops?.[0];
+  if (first2 && allowsOp(field, first2)) return first2;
   if (field.kind === "pick" || field.kind === "bool") return "is";
   if (field.kind === "text") return field.options?.length ? "is" : "contains";
   if (field.kind === "number") return "gt";
@@ -2222,8 +2242,8 @@ function pageRange(p) {
   if (p.total == null) return pageOf(p);
   if (p.total === 0) return "0 of 0";
   const size = pageSize(p);
-  const first = (pageAt(p) - 1) * size + 1;
-  return `${Math.min(first, p.total)}\u2013${Math.min(first + size - 1, p.total)} of ${p.total}`;
+  const first2 = (pageAt(p) - 1) * size + 1;
+  return `${Math.min(first2, p.total)}\u2013${Math.min(first2 + size - 1, p.total)} of ${p.total}`;
 }
 function pageFilled(v, page, size) {
   if (typeof v === "string") return v.split("{page}").join(String(page)).split("{per_page}").join(String(size));
@@ -4107,6 +4127,191 @@ var defs = {
       }
     ]
   },
+  "CascaderField": {
+    "additionalProperties": true,
+    "properties": {
+      "badge": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Label"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "change_on_select": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "changed": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "checks": {
+        "items": {
+          "$ref": "#/$defs/Check"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "clear": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "default": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/FieldDefault"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "divider": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "doc": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "enabled": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Expr"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "error": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "label": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "name": {
+        "type": "string"
+      },
+      "open": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "options": {
+        "items": {
+          "$ref": "#/$defs/CascaderOption"
+        },
+        "type": "array"
+      },
+      "path_separator": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "placeholder": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "search": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "show": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Expr"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "value": {
+        "items": {
+          "type": "string"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "was": {
+        "type": [
+          "string",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "name",
+      "options"
+    ],
+    "type": "object"
+  },
+  "CascaderOption": {
+    "properties": {
+      "children": {
+        "items": {
+          "$ref": "#/$defs/CascaderOption"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "disabled": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "icon": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "label": {
+        "type": "string"
+      },
+      "value": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "value",
+      "label"
+    ],
+    "type": "object"
+  },
   "Cell": {
     "anyOf": [
       {
@@ -5258,6 +5463,21 @@ var defs = {
       }
     ]
   },
+  "CustomPreset": {
+    "properties": {
+      "label": {
+        "type": "string"
+      },
+      "value": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "label",
+      "value"
+    ],
+    "type": "object"
+  },
   "DateField": {
     "additionalProperties": true,
     "properties": {
@@ -5351,6 +5571,15 @@ var defs = {
           "null"
         ]
       },
+      "presets": {
+        "items": {
+          "$ref": "#/$defs/DatePreset"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
       "range": {
         "type": [
           "boolean",
@@ -5390,6 +5619,35 @@ var defs = {
       "name"
     ],
     "type": "object"
+  },
+  "DatePreset": {
+    "anyOf": [
+      {
+        "$ref": "#/$defs/DatePresetToken"
+      },
+      {
+        "$ref": "#/$defs/CustomPreset"
+      }
+    ]
+  },
+  "DatePresetToken": {
+    "anyOf": [
+      {
+        "enum": [
+          "today",
+          "yesterday",
+          "last-7-days",
+          "last-30-days",
+          "this-month",
+          "last-month",
+          "this-quarter"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
+      }
+    ]
   },
   "Density": {
     "anyOf": [
@@ -6215,6 +6473,32 @@ var defs = {
         "properties": {
           "type": {
             "const": "signature",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type"
+        ],
+        "type": "object"
+      },
+      {
+        "$ref": "#/$defs/NumberField",
+        "properties": {
+          "type": {
+            "const": "number",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type"
+        ],
+        "type": "object"
+      },
+      {
+        "$ref": "#/$defs/CascaderField",
+        "properties": {
+          "type": {
+            "const": "cascader",
             "type": "string"
           }
         },
@@ -9916,6 +10200,177 @@ var defs = {
         "type": "object"
       }
     ]
+  },
+  "NumberField": {
+    "additionalProperties": true,
+    "properties": {
+      "badge": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Label"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "changed": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "checks": {
+        "items": {
+          "$ref": "#/$defs/Check"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "default": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/FieldDefault"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "disabled": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "divider": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "doc": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "enabled": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Expr"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "error": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "label": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "max": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "min": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "name": {
+        "type": "string"
+      },
+      "open": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "placeholder": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "precision": {
+        "maximum": 255,
+        "minimum": 0,
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "prefix": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "read_only": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "required": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "show": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Expr"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "step": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "suffix": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "value": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "was": {
+        "type": [
+          "string",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "name"
+    ],
+    "type": "object"
   },
   "Other": {
     "properties": {
@@ -17314,9 +17769,9 @@ var Walk = class {
     const tlNeed = kind === "timeline" && (v["fold"] === "one" || Array.isArray(v["tracks"]) && tracksHaveGesture(v["tracks"]));
     if (id === "") this.out.push({ fault: "unnamed", kind });
     else if (id !== void 0) {
-      const first = this.ids.get(id);
+      const first2 = this.ids.get(id);
       this.ids.set(id, at2);
-      if (first !== void 0) this.out.push({ fault: "twice", id, at: [first, at2] });
+      if (first2 !== void 0) this.out.push({ fault: "twice", id, at: [first2, at2] });
     } else if (kind === "island" || tlNeed || WORDS.some((w) => isObj(v[w]))) this.out.push({ fault: "unnamed", kind });
     const core = KINDS2.includes(kind);
     const fallback3 = isObj(v["fallback"]) ? str2(v["fallback"]["title"]) : void 0;
@@ -17361,9 +17816,9 @@ var Walk = class {
     const action = str2(v["action"]);
     if (action !== void 0) {
       const key = JSON.stringify([scope, action]);
-      const first = this.acts.get(key);
+      const first2 = this.acts.get(key);
       this.acts.set(key, at2);
-      if (first !== void 0) this.out.push({ fault: "act-twice", block: scope, action, at: [first, at2] });
+      if (first2 !== void 0) this.out.push({ fault: "act-twice", block: scope, action, at: [first2, at2] });
     }
     const value2 = str2(v["value"]);
     for (const k of sorted2(v)) if (k !== "fallback" && (isObj(v[k]) || Array.isArray(v[k]))) this.sends(v[k], `${at2}/${k}`, k === "acts" && value2 !== void 0 ? `${scope}/${value2}` : scope);
@@ -17785,6 +18240,159 @@ var tickHeld = (x, v) => !!x.error && v !== false && String(v ?? "") === String(
 // src/core/field/date.ts
 var dayStart = (x, locale) => x.value ?? (x.today === true ? locale.today ?? "" : "");
 var dayShown = (day, locale) => dated(day, locale.era === "be", locale.lang === "th");
+var civil = (z0) => {
+  const z = z0 + 719468;
+  const era = Math.floor(z / 146097);
+  const doe = z - era * 146097;
+  const yoe = Math.floor((doe - Math.floor(doe / 1460) + Math.floor(doe / 36524) - Math.floor(doe / 146096)) / 365);
+  const doy = doe - (365 * yoe + Math.floor(yoe / 4) - Math.floor(yoe / 100));
+  const mp = Math.floor((5 * doy + 2) / 153);
+  const m = mp < 10 ? mp + 3 : mp - 9;
+  return [yoe + era * 400 + (m <= 2 ? 1 : 0), m, doy - Math.floor((153 * mp + 2) / 5) + 1];
+};
+var first = (y0, m0) => {
+  const at2 = y0 * 12 + m0 - 1;
+  const ym = Math.floor(at2 / 12);
+  const m = at2 - ym * 12 + 1;
+  const y = m <= 2 ? ym - 1 : ym;
+  const era = Math.floor(y / 400);
+  const yoe = y - era * 400;
+  const doy = Math.floor((153 * (m > 2 ? m - 3 : m + 9) + 2) / 5);
+  return era * 146097 + yoe * 365 + Math.floor(yoe / 4) - Math.floor(yoe / 100) + doy - 719468;
+};
+var pad = (n, w) => String(n).padStart(w, "0");
+var iso = (n) => {
+  const [y, m, d] = civil(n);
+  return `${pad(y, 4)}-${pad(m, 2)}-${pad(d, 2)}`;
+};
+var num2 = (day) => {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(day);
+  if (!m) return null;
+  const n = first(Number(m[1]), Number(m[2])) + Number(m[3]) - 1;
+  return iso(n) === day ? n : null;
+};
+var TOKENS = {
+  today: ["dpToday", (t) => [t, t]],
+  yesterday: ["dpYesterday", (t) => [t - 1, t - 1]],
+  "last-7-days": ["dpLast7", (t) => [t - 6, t]],
+  "last-30-days": ["dpLast30", (t) => [t - 29, t]],
+  "this-month": ["dpThisMonth", (t, y, m) => [first(y, m), t]],
+  "last-month": ["dpLastMonth", (_, y, m) => [first(y, m - 1), first(y, m) - 1]],
+  "this-quarter": ["dpThisQuarter", (t, y, m) => [first(y, Math.floor((m - 1) / 3) * 3 + 1), t]]
+};
+function presetSpan(p, today2, min, max) {
+  let span;
+  if (typeof p === "string") {
+    const t = today2 == null ? null : num2(today2);
+    const rule2 = TOKENS[p];
+    if (t == null || !rule2) return null;
+    const [y, m] = civil(t);
+    span = rule2[1](t, y, m);
+  } else {
+    const [a = "", b = a] = p.value.split("/");
+    const [x, y] = [num2(a), num2(b)];
+    span = x == null || y == null ? null : [x, y];
+  }
+  if (!span) return null;
+  const lo = Math.max(span[0], (min ? num2(min) : null) ?? -Infinity);
+  const hi = Math.min(span[1], (max ? num2(max) : null) ?? Infinity);
+  return lo <= hi ? [iso(lo), iso(hi)] : null;
+}
+var presetLabel = (p, word2) => typeof p === "string" ? word2(TOKENS[p]?.[0] ?? "") : p.label;
+function monthOf(day, by) {
+  const n = num2(day);
+  if (n == null) return null;
+  const [y, m] = civil(n);
+  return iso(first(y, m + by));
+}
+function dayGrid(start2) {
+  const n = num2(start2);
+  if (n == null) return [];
+  const lead = ((n + 4) % 7 + 7) % 7;
+  const m = start2.slice(5, 7);
+  const out = Array.from({ length: lead }, () => null);
+  for (let d = n; iso(d).slice(5, 7) === m; d++) out.push(iso(d));
+  return out;
+}
+var daySpan = (a, b) => {
+  const [x, y] = [num2(a), num2(b)];
+  return x == null || y == null ? 0 : y - x + 1;
+};
+var monthHeading = (start2, locale) => dayShown(start2, locale).replace(/^\d+ /, "");
+var dayClicked = (pending, day) => pending == null ? { pending: day, range: null } : { pending: null, range: pending <= day ? `${pending}/${day}` : `${day}/${pending}` };
+
+// src/core/field/number.ts
+var PLACES = 6;
+var numStride = (x) => x.step != null && x.step > 0 ? x.step : 1;
+function numClamp(x, n) {
+  const lo = x.min ?? -Infinity;
+  const held2 = Math.min(Math.max(n, lo), Math.max(x.max ?? Infinity, lo));
+  if (x.precision == null) return held2;
+  const k = 10 ** Math.min(x.precision, PLACES);
+  return Math.round(held2 * k) / k;
+}
+var numStepped = (x, n, times) => numClamp(x, n + numStride(x) * times);
+var numShown = (x, n) => x.precision == null ? String(Number(n.toFixed(PLACES))) : n.toFixed(Math.min(x.precision, PLACES));
+var numCan = (x, n, up) => !x.disabled && !x.read_only && (up ? x.max == null || n < x.max : x.min == null || n > x.min);
+function numCommitted(x, text5, was) {
+  const t = text5.trim();
+  if (!t) return null;
+  const n = Number(t);
+  return Number.isFinite(n) ? numClamp(x, n) : was;
+}
+function numKeyed(x, key, shift, n) {
+  const times = shift ? 10 : 1;
+  if (key === "ArrowUp") return numStepped(x, n, times);
+  if (key === "ArrowDown") return numStepped(x, n, -times);
+  if (key === "Home") return x.min ?? null;
+  if (key === "End") return x.max ?? null;
+  return null;
+}
+
+// src/core/field/cascader.ts
+var AUTO_SEARCH2 = 8;
+var branch = (o) => (o.children?.length ?? 0) > 0;
+function casWalk(x, path) {
+  let level = x.options;
+  const out = [];
+  for (const v of path) {
+    const o = level.find((c) => c.value === v);
+    if (!o) return null;
+    out.push(o);
+    level = o.children ?? [];
+  }
+  return out;
+}
+var casSeparator = (x) => x.path_separator ?? " / ";
+var casLabels = (x, path) => (casWalk(x, path) ?? []).map((o) => o.label);
+function casPaths(x) {
+  const out = [];
+  const go = (level, at2) => {
+    for (const o of level.filter((c) => !c.disabled)) {
+      const here = { values: [...at2.values, o.value], labels: [...at2.labels, o.label] };
+      if (!branch(o) || x.change_on_select) out.push(here);
+      go(o.children ?? [], here);
+    }
+  };
+  go(x.options, { values: [], labels: [] });
+  return out;
+}
+function casSearched(x) {
+  const count = (l) => l.reduce((n, o) => n + 1 + count(o.children ?? []), 0);
+  return x.search ?? count(x.options) >= AUTO_SEARCH2;
+}
+function casFound(x, q) {
+  const words2 = q.toLowerCase().split(/\s+/).filter(Boolean);
+  return casPaths(x).filter((p) => words2.every((w) => p.labels.join(" ").toLowerCase().includes(w)));
+}
+function casColumns(x, trail) {
+  const out = [x.options];
+  for (const o of casWalk(x, trail) ?? []) if (branch(o)) out.push(o.children ?? []);
+  return out;
+}
+var casEnds = (x, o) => !o.disabled && (!branch(o) || !!x.change_on_select);
+var casOpens = (o) => !o.disabled && branch(o);
+var pathOf = (v) => Array.isArray(v) ? v.filter((s) => typeof s === "string") : null;
 
 // src/core/field/colour.ts
 var swatches = (x) => {
@@ -17853,9 +18461,9 @@ function send(r, file, about, again) {
 var scanner = () => import(new URL("./scan.js", import.meta.url).href);
 var slug = (label, or2) => label.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-|-$/g, "") || or2;
 var scanHeld = (x) => x.file ? held({ name: x.name, files: [x.file] }) : [];
-var scanned = (x, pdf, pages2, first) => {
+var scanned = (x, pdf, pages2, first2) => {
   const name = `${slug(x.label ?? x.name, "scan")}.pdf`;
-  return { name, size: pdf.size, mime: "application/pdf", state: "uploading", part: 0, blob: pdf, pages: pages2, src: first };
+  return { name, size: pdf.size, mime: "application/pdf", state: "uploading", part: 0, blob: pdf, pages: pages2, src: first2 };
 };
 function scanLine(r, w) {
   const head = r.state === "uploading" ? fill2(w("uploading"), { p: Math.round(r.part * 100) }) : r.state === "failed" ? w("failed") : "";
@@ -17874,7 +18482,7 @@ function initialValue(x) {
   if (x.type === "toggle") return x.value === true;
   if (x.type === "slider") return x.value ?? x.min;
   if (x.type === "tick") return x.on === true ? x.value ?? "" : false;
-  if (x.type === "text" || x.type === "picker" || x.type === "secret" || x.type === "search" || x.type === "date" || x.type === "time" || x.type === "colour") return x.value ?? null;
+  if (x.type === "text" || x.type === "picker" || x.type === "secret" || x.type === "search" || x.type === "date" || x.type === "time" || x.type === "colour" || x.type === "number" || x.type === "cascader") return x.value ?? null;
   return null;
 }
 function asText(now2) {
@@ -17919,6 +18527,7 @@ function defaultNote(x, current, word2) {
   const code = currencyOf(x);
   let shown3;
   if (isSlider(x) && typeof v === "number") shown3 = reads(x, v);
+  else if (x.type === "number" && typeof v === "number") shown3 = numShown(x, v);
   else if (code != null && typeof v === "number") shown3 = `${code} ${grouped2(String(v))}`;
   else if (typeof v === "boolean") shown3 = v ? "on" : "off";
   else shown3 = String(v);
@@ -17948,6 +18557,15 @@ export {
   buttonGroup,
   card,
   caret,
+  casColumns,
+  casEnds,
+  casFound,
+  casLabels,
+  casOpens,
+  casPaths,
+  casSearched,
+  casSeparator,
+  casWalk,
   cases,
   cellMatchesClause,
   chart,
@@ -17968,7 +18586,10 @@ export {
   crumbTrail,
   css,
   curves,
+  dayClicked,
+  dayGrid,
   dayShown,
+  daySpan,
   dayStart,
   defaultNote,
   defaultOp,
@@ -18061,11 +18682,20 @@ export {
   message,
   messageRuns,
   modal,
+  monthHeading,
+  monthOf,
   named2 as named,
   names,
   nav,
   navDrawer,
   nonce,
+  numCan,
+  numClamp,
+  numCommitted,
+  numKeyed,
+  numShown,
+  numStepped,
+  numStride,
   opLabel,
   opsFor,
   optionTones,
@@ -18080,9 +18710,12 @@ export {
   pagination,
   parseFilterBool,
   parseFilterNumber,
+  pathOf,
   pick,
   picked,
   plot,
+  presetLabel,
+  presetSpan,
   pressed,
   prose,
   proseBounds,

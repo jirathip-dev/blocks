@@ -1,0 +1,78 @@
+{
+  "blocks": [
+    {
+      "fallback": {
+        "title": "form"
+      },
+      "fields": [
+        {
+          "label": "Concurrent runs",
+          "name": "runs-empty",
+          "type": "number"
+        },
+        {
+          "label": "Concurrent runs",
+          "max": 16,
+          "min": 1,
+          "name": "runs",
+          "suffix": "runs",
+          "type": "number",
+          "value": 4
+        },
+        {
+          "error": "Check this one",
+          "label": "Concurrent runs",
+          "max": 16,
+          "min": 1,
+          "name": "runs-error",
+          "suffix": "runs",
+          "type": "number",
+          "value": 4
+        },
+        {
+          "label": "Concurrent runs",
+          "max": 16,
+          "min": 1,
+          "name": "runs-was",
+          "suffix": "runs",
+          "type": "number",
+          "value": 4,
+          "was": "the old value"
+        },
+        {
+          "doc": "A line that says what it is for",
+          "label": "Concurrent runs",
+          "max": 16,
+          "min": 1,
+          "name": "runs-doc",
+          "suffix": "runs",
+          "type": "number",
+          "value": 4
+        },
+        {
+          "label": "A label long enough to wrap onto a second line on a phone held upright",
+          "max": 16,
+          "min": 1,
+          "name": "runs-label",
+          "suffix": "runs",
+          "type": "number",
+          "value": 4
+        }
+      ],
+      "id": "number",
+      "submit": {
+        "action": "send",
+        "label": "send"
+      },
+      "type": "form"
+    }
+  ],
+  "fallback": {
+    "title": "screen"
+  },
+  "id": "fields-number",
+  "locale": {
+    "lang": "en"
+  },
+  "type": "screen"
+}

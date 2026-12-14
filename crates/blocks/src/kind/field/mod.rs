@@ -2,9 +2,11 @@ use serde::{Deserialize, Serialize};
 
 use crate::expr::Expr;
 
+mod cascader;
 mod changed;
 mod colour;
 mod date;
+mod number;
 mod other;
 mod picker;
 mod scan;
@@ -18,8 +20,10 @@ mod time;
 mod toggle;
 mod upload;
 
+pub use cascader::{CascaderField, CascaderOption, CascaderPath};
 pub use colour::ColourField;
-pub use date::DateField;
+pub use date::{CustomPreset, DateField, DatePreset, DatePresetToken};
+pub use number::NumberField;
 pub use other::OtherField;
 pub(crate) use picker::{picker_searched, segments};
 pub use picker::{PickerField, PickerLook};
@@ -65,4 +69,6 @@ fields! {
     Time(TimeField) = "time",
     Colour(ColourField) = "colour",
     Signature(SignatureField) = "signature",
+    Number(NumberField) = "number",
+    Cascader(CascaderField) = "cascader",
 }

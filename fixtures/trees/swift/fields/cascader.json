@@ -1,0 +1,63 @@
+{
+  "kind": "screen",
+  "id": "fields-cascader",
+  "variant": null,
+  "drawn": "native",
+  "role": "group",
+  "name": "fields-cascader",
+  "children": [
+    {
+      "kind": "form",
+      "id": "cascader",
+      "variant": null,
+      "drawn": "native",
+      "role": "form",
+      "name": "cascader",
+      "fields": [
+        {
+          "name": "target-empty",
+          "type": "cascader",
+          "drawn": "native",
+          "role": "combobox",
+          "label": "Target branch"
+        },
+        {
+          "name": "target",
+          "type": "cascader",
+          "drawn": "native",
+          "role": "combobox",
+          "label": "Target branch"
+        },
+        {
+          "name": "target-error",
+          "type": "cascader",
+          "drawn": "native",
+          "role": "combobox",
+          "label": "Target branch"
+        },
+        {
+          "name": "target-was",
+          "type": "cascader",
+          "drawn": "native",
+          "role": "combobox",
+          "label": "Target branch"
+        },
+        {
+          "name": "target-doc",
+          "type": "cascader",
+          "drawn": "native",
+          "role": "combobox",
+          "label": "Target branch"
+        },
+        {
+          "name": "target-label",
+          "type": "cascader",
+          "drawn": "native",
+          "role": "combobox",
+          "label": "A label long enough to wrap onto a second line on a phone held upright"
+        }
+      ],
+      "children": []
+    }
+  ]
+}

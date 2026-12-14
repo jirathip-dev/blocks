@@ -24,7 +24,7 @@ const later = () => new Promise((r) => setImmediate(r));
 
 test("each fixtures/fields form draws every field with its type's view, its words in the screen's language", () => {
   const at = new URL("../../../fixtures/fields/", import.meta.url);
-  const want = { text: ["text", null], toggle: ["checkbox", "switch"], check: ["checkbox", null], segmented: ["radio", null], picker: [undefined, null], secret: ["password", null], search: ["search", null], upload: ["file", null], slider: ["range", null], date: ["date", null], time: ["time", null], colour: ["radio", null], lines: [undefined, null] };
+  const want = { text: ["text", null], toggle: ["checkbox", "switch"], check: ["checkbox", null], segmented: ["radio", null], picker: [undefined, null], secret: ["password", null], search: ["search", null], upload: ["file", null], slider: ["range", null], date: ["date", null], time: ["time", null], number: ["text", "spinbutton"], colour: ["radio", null], lines: [undefined, null] };
   for (const f of readdirSync(at).filter((n) => n.endsWith(".json"))) {
     const screen = JSON.parse(readFileSync(new URL(f, at), "utf8"));
     const form = screen.blocks[0];
@@ -38,6 +38,11 @@ test("each fixtures/fields form draws every field with its type's view, its word
       }
       if (x.type === "scan" || x.type === "signature") {
         deepStrictEqual([part(r[i], "fu").dataset.field, ctl(r[i])], [x.name, null], `${f} ${x.name}: no file input: the scanner or the pad makes the file`);
+        continue;
+      }
+      if (x.type === "cascader" || (x.type === "date" && x.range)) {
+        const face = r[i].querySelector(x.type === "cascader" ? ".cst" : ".dtt");
+        deepStrictEqual([part(r[i], x.type === "cascader" ? "cs" : "dtq").dataset.field, face.getAttribute("aria-label"), face.getAttribute(x.type === "cascader" ? "role" : "aria-haspopup")], [x.name, x.label, x.type === "cascader" ? "combobox" : "dialog"], `${f} ${x.name}: one trigger opens the menu or the calendar`);
         continue;
       }
       if (x.type === "picker" && x.multi) {

@@ -64,6 +64,10 @@ export type Card = { avatars?: string[] | null; badge?: Label | null; badges?: C
 
 export type CardKind = "ask" | "run" | "secret" | "config" | "proposal";
 
+export type CascaderField = { badge?: Label | null; change_on_select?: boolean | null; changed?: boolean | null; checks?: Check[] | null; clear?: boolean | null; default?: FieldDefault | null; divider?: boolean | null; doc?: string | null; enabled?: Expr | null; error?: string | null; label?: string | null; name: string; open?: boolean | null; options: CascaderOption[]; path_separator?: string | null; placeholder?: string | null; search?: boolean | null; show?: Expr | null; value?: string[] | null; was?: string | null };
+
+export type CascaderOption = { children?: CascaderOption[] | null; disabled?: boolean | null; icon?: string | null; label: string; value: string };
+
 export type Cell = string | number | number[] | Label | boolean | Act | BadgedCell;
 
 export type CellAlign = "auto" | "start" | "center" | "end";
@@ -118,7 +122,13 @@ export type Confirm = { destructive?: boolean | null; message?: string | null; o
 
 export type CursorShape = "block" | "bar" | "underline";
 
-export type DateField = { badge?: Label | null; changed?: boolean | null; checks?: Check[] | null; default?: FieldDefault | null; divider?: boolean | null; doc?: string | null; enabled?: Expr | null; error?: string | null; label?: string | null; max?: string | null; min?: string | null; name: string; open?: boolean | null; range?: boolean | null; show?: Expr | null; today?: boolean | null; value?: string | null; was?: string | null };
+export type CustomPreset = { label: string; value: string };
+
+export type DateField = { badge?: Label | null; changed?: boolean | null; checks?: Check[] | null; default?: FieldDefault | null; divider?: boolean | null; doc?: string | null; enabled?: Expr | null; error?: string | null; label?: string | null; max?: string | null; min?: string | null; name: string; open?: boolean | null; presets?: DatePreset[] | null; range?: boolean | null; show?: Expr | null; today?: boolean | null; value?: string | null; was?: string | null };
+
+export type DatePreset = DatePresetToken | CustomPreset;
+
+export type DatePresetToken = "today" | "yesterday" | "last-7-days" | "last-30-days" | "this-month" | "last-month" | "this-quarter";
 
 export type DaySpan = { end: string; id?: string | null; row?: string | null; start: string };
 
@@ -152,7 +162,7 @@ export type FaceName = "kook" | "owo" | "zap" | "tin" | "bit" | "dj" | "moss" | 
 
 export type Fallback = { subtitle?: string | null; tap?: Tap | null; title: string };
 
-export type Field = ({ type: "text" } & TextField) | ({ type: "toggle" } & ToggleField) | ({ type: "picker" } & PickerField) | ({ type: "secret" } & SecretField) | ({ type: "search" } & SearchField) | ({ type: "upload" } & UploadField) | ({ type: "scan" } & ScanField) | ({ type: "slider" } & SliderField) | ({ type: "tick" } & TickField) | ({ type: "date" } & DateField) | ({ type: "time" } & TimeField) | ({ type: "colour" } & ColourField) | ({ type: "signature" } & SignatureField) | (OtherField & { [key: string]: unknown });
+export type Field = ({ type: "text" } & TextField) | ({ type: "toggle" } & ToggleField) | ({ type: "picker" } & PickerField) | ({ type: "secret" } & SecretField) | ({ type: "search" } & SearchField) | ({ type: "upload" } & UploadField) | ({ type: "scan" } & ScanField) | ({ type: "slider" } & SliderField) | ({ type: "tick" } & TickField) | ({ type: "date" } & DateField) | ({ type: "time" } & TimeField) | ({ type: "colour" } & ColourField) | ({ type: "signature" } & SignatureField) | ({ type: "number" } & NumberField) | ({ type: "cascader" } & CascaderField) | (OtherField & { [key: string]: unknown });
 
 export type FieldDefault = FieldValue | NamedDefault;
 
@@ -359,6 +369,8 @@ export type Node = { chips?: string[] | null; coat?: string | null; id?: string 
 export type NodeLook = "ghost" | "dim";
 
 export type Nodes = Node[] | Record<string, Node>;
+
+export type NumberField = { badge?: Label | null; changed?: boolean | null; checks?: Check[] | null; default?: FieldDefault | null; disabled?: boolean | null; divider?: boolean | null; doc?: string | null; enabled?: Expr | null; error?: string | null; label?: string | null; max?: number | null; min?: number | null; name: string; open?: boolean | null; placeholder?: string | null; precision?: number | null; prefix?: string | null; read_only?: boolean | null; required?: boolean | null; show?: Expr | null; step?: number | null; suffix?: string | null; value?: number | null; was?: string | null };
 
 export type OldFrame = { ops: Op[]; seq: number };
 

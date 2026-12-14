@@ -153,6 +153,8 @@ extension Field {
         case .time(let f): (f.changed, f.default, f.value.map(JSONValue.string), nil, false, nil)
         case .colour(let f): (f.changed, f.default, f.value.map { .string($0.rawValue) }, nil, false, nil)
         case .signature(let f): (f.changed, f.default, nil, nil, false, nil)
+        case .number(let f): (f.changed, f.default, f.value.map(JSONValue.number), nil, false, nil)
+        case .cascader(let f): (f.changed, f.default, f.value.map { .array($0.map(JSONValue.string)) }, nil, false, nil)
         case .otherField(let v):
             (v["changed"]?.bool, try? v["default"]?.decode(FieldDefault.self), v["value"], nil, false, nil)
         }

@@ -1,0 +1,63 @@
+{
+  "kind": "screen",
+  "id": "fields-date-presets",
+  "variant": null,
+  "drawn": "native",
+  "role": "group",
+  "name": "fields-date-presets",
+  "children": [
+    {
+      "kind": "form",
+      "id": "date-presets",
+      "variant": null,
+      "drawn": "native",
+      "role": "form",
+      "name": "date-presets",
+      "fields": [
+        {
+          "name": "runs-empty",
+          "type": "date",
+          "drawn": "native",
+          "role": "button",
+          "label": "Run history"
+        },
+        {
+          "name": "runs",
+          "type": "date",
+          "drawn": "native",
+          "role": "button",
+          "label": "Run history"
+        },
+        {
+          "name": "runs-error",
+          "type": "date",
+          "drawn": "native",
+          "role": "button",
+          "label": "Run history"
+        },
+        {
+          "name": "runs-was",
+          "type": "date",
+          "drawn": "native",
+          "role": "button",
+          "label": "Run history"
+        },
+        {
+          "name": "runs-doc",
+          "type": "date",
+          "drawn": "native",
+          "role": "button",
+          "label": "Run history"
+        },
+        {
+          "name": "runs-label",
+          "type": "date",
+          "drawn": "native",
+          "role": "button",
+          "label": "A label long enough to wrap onto a second line on a phone held upright"
+        }
+      ],
+      "children": []
+    }
+  ]
+}

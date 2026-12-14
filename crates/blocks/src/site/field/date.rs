@@ -29,4 +29,28 @@ pub(super) fn view(w: &mut W<'_>, x: &Value, attrs: &[(&str, &str)]) {
     w.el("span", "", "–");
     w.open("input", "", &last);
     w.close("span");
+    presets(w, &f);
+}
+
+fn presets(w: &mut W<'_>, f: &DateField) {
+    let Some(all) = f.presets.as_deref().filter(|p| !p.is_empty()) else {
+        return;
+    };
+    let today = w.locale.today.clone();
+    w.open("span", "dtps", &[]);
+    for p in all {
+        let span = p.resolve(today.as_deref(), f.min.as_deref(), f.max.as_deref());
+        let range = span.map(|(a, b)| format!("{a}/{b}"));
+        let on = range.is_some() && range == f.value;
+        let mut at = vec![("type", "button"), ("aria-pressed", if on { "true" } else { "false" })];
+        match range.as_deref() {
+            Some(r) => at.push(("data-range", r)),
+            None => at.push(("disabled", "")),
+        }
+        let label = p.label(&w.locale).to_owned();
+        w.open("button", "dtp", &at);
+        w.text(&label);
+        w.close("button");
+    }
+    w.close("span");
 }

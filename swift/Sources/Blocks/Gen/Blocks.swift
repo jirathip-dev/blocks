@@ -658,6 +658,68 @@ public struct CardKind: RawRepresentable, Hashable, Codable, Equatable, Sendable
     public static let all: [Self] = [.ask, .run, .secret, .config, .proposal]
 }
 
+public struct CascaderField: Codable, Equatable, Sendable {
+    public var badge: Label?
+    public var change_on_select: Bool?
+    public var changed: Bool?
+    public var checks: [Check]?
+    public var clear: Bool?
+    public var `default`: FieldDefault?
+    public var divider: Bool?
+    public var doc: String?
+    public var enabled: Expr?
+    public var error: String?
+    public var label: String?
+    public var name: String
+    public var open: Bool?
+    public var options: [CascaderOption]
+    public var path_separator: String?
+    public var placeholder: String?
+    public var search: Bool?
+    public var show: Expr?
+    public var value: [String]?
+    public var was: String?
+
+    public init(badge: Label? = nil, change_on_select: Bool? = nil, changed: Bool? = nil, checks: [Check]? = nil, clear: Bool? = nil, `default`: FieldDefault? = nil, divider: Bool? = nil, doc: String? = nil, enabled: Expr? = nil, error: String? = nil, label: String? = nil, name: String, open: Bool? = nil, options: [CascaderOption], path_separator: String? = nil, placeholder: String? = nil, search: Bool? = nil, show: Expr? = nil, value: [String]? = nil, was: String? = nil) {
+        self.badge = badge
+        self.change_on_select = change_on_select
+        self.changed = changed
+        self.checks = checks
+        self.clear = clear
+        self.`default` = `default`
+        self.divider = divider
+        self.doc = doc
+        self.enabled = enabled
+        self.error = error
+        self.label = label
+        self.name = name
+        self.open = open
+        self.options = options
+        self.path_separator = path_separator
+        self.placeholder = placeholder
+        self.search = search
+        self.show = show
+        self.value = value
+        self.was = was
+    }
+}
+
+public struct CascaderOption: Codable, Equatable, Sendable {
+    public var children: [CascaderOption]?
+    public var disabled: Bool?
+    public var icon: String?
+    public var label: String
+    public var value: String
+
+    public init(children: [CascaderOption]? = nil, disabled: Bool? = nil, icon: String? = nil, label: String, value: String) {
+        self.children = children
+        self.disabled = disabled
+        self.icon = icon
+        self.label = label
+        self.value = value
+    }
+}
+
 public enum Cell: Codable, Equatable, Sendable {
     case string(String)
     case number(Double)
@@ -1160,6 +1222,16 @@ public struct CursorShape: RawRepresentable, Hashable, Codable, Equatable, Senda
     public static let all: [Self] = [.block, .bar, .underline]
 }
 
+public struct CustomPreset: Codable, Equatable, Sendable {
+    public var label: String
+    public var value: String
+
+    public init(label: String, value: String) {
+        self.label = label
+        self.value = value
+    }
+}
+
 public struct DateField: Codable, Equatable, Sendable {
     public var badge: Label?
     public var changed: Bool?
@@ -1174,13 +1246,14 @@ public struct DateField: Codable, Equatable, Sendable {
     public var min: String?
     public var name: String
     public var open: Bool?
+    public var presets: [DatePreset]?
     public var range: Bool?
     public var show: Expr?
     public var today: Bool?
     public var value: String?
     public var was: String?
 
-    public init(badge: Label? = nil, changed: Bool? = nil, checks: [Check]? = nil, `default`: FieldDefault? = nil, divider: Bool? = nil, doc: String? = nil, enabled: Expr? = nil, error: String? = nil, label: String? = nil, max: String? = nil, min: String? = nil, name: String, open: Bool? = nil, range: Bool? = nil, show: Expr? = nil, today: Bool? = nil, value: String? = nil, was: String? = nil) {
+    public init(badge: Label? = nil, changed: Bool? = nil, checks: [Check]? = nil, `default`: FieldDefault? = nil, divider: Bool? = nil, doc: String? = nil, enabled: Expr? = nil, error: String? = nil, label: String? = nil, max: String? = nil, min: String? = nil, name: String, open: Bool? = nil, presets: [DatePreset]? = nil, range: Bool? = nil, show: Expr? = nil, today: Bool? = nil, value: String? = nil, was: String? = nil) {
         self.badge = badge
         self.changed = changed
         self.checks = checks
@@ -1194,12 +1267,42 @@ public struct DateField: Codable, Equatable, Sendable {
         self.min = min
         self.name = name
         self.open = open
+        self.presets = presets
         self.range = range
         self.show = show
         self.today = today
         self.value = value
         self.was = was
     }
+}
+
+public enum DatePreset: Codable, Equatable, Sendable {
+    case datePresetToken(DatePresetToken)
+    case customPreset(CustomPreset)
+
+    public init(from decoder: any Decoder) throws {
+        if let v = try? DatePresetToken(from: decoder) { self = .datePresetToken(v) } else if let v = try? CustomPreset(from: decoder) { self = .customPreset(v) } else { throw DecodingError.dataCorrupted(.init(codingPath: decoder.codingPath, debugDescription: "no DatePreset")) }
+    }
+
+    public func encode(to encoder: any Encoder) throws {
+        switch self {
+        case .datePresetToken(let v): try v.encode(to: encoder)
+        case .customPreset(let v): try v.encode(to: encoder)
+        }
+    }
+}
+
+public struct DatePresetToken: RawRepresentable, Hashable, Codable, Equatable, Sendable {
+    public let rawValue: String
+    public init(rawValue: String) { self.rawValue = rawValue }
+    public static let today = Self(rawValue: "today")
+    public static let yesterday = Self(rawValue: "yesterday")
+    public static let last7Days = Self(rawValue: "last-7-days")
+    public static let last30Days = Self(rawValue: "last-30-days")
+    public static let thisMonth = Self(rawValue: "this-month")
+    public static let lastMonth = Self(rawValue: "last-month")
+    public static let thisQuarter = Self(rawValue: "this-quarter")
+    public static let all: [Self] = [.today, .yesterday, .last7Days, .last30Days, .thisMonth, .lastMonth, .thisQuarter]
 }
 
 public struct DaySpan: Codable, Equatable, Sendable {
@@ -1497,9 +1600,11 @@ public enum Field: Codable, Equatable, Sendable {
     case time(TimeField)
     case colour(ColourField)
     case signature(SignatureField)
+    case number(NumberField)
+    case cascader(CascaderField)
     case otherField(JSONValue)
 
-    public static let tags: Set<String> = ["text", "toggle", "picker", "secret", "search", "upload", "scan", "slider", "tick", "date", "time", "colour", "signature"]
+    public static let tags: Set<String> = ["text", "toggle", "picker", "secret", "search", "upload", "scan", "slider", "tick", "date", "time", "colour", "signature", "number", "cascader"]
 
     private enum Tag: String, CodingKey { case tag = "type" }
 
@@ -1518,6 +1623,8 @@ public enum Field: Codable, Equatable, Sendable {
         case "time": self = try (try? TimeField(from: decoder)).map(Self.time) ?? .otherField(JSONValue(from: decoder))
         case "colour": self = try (try? ColourField(from: decoder)).map(Self.colour) ?? .otherField(JSONValue(from: decoder))
         case "signature": self = try (try? SignatureField(from: decoder)).map(Self.signature) ?? .otherField(JSONValue(from: decoder))
+        case "number": self = try (try? NumberField(from: decoder)).map(Self.number) ?? .otherField(JSONValue(from: decoder))
+        case "cascader": self = try (try? CascaderField(from: decoder)).map(Self.cascader) ?? .otherField(JSONValue(from: decoder))
         default: self = .otherField(try JSONValue(from: decoder))
         }
     }
@@ -1537,6 +1644,8 @@ public enum Field: Codable, Equatable, Sendable {
         case .time(let v): try v.encode(to: encoder); var c = encoder.container(keyedBy: Tag.self); try c.encode("time", forKey: .tag)
         case .colour(let v): try v.encode(to: encoder); var c = encoder.container(keyedBy: Tag.self); try c.encode("colour", forKey: .tag)
         case .signature(let v): try v.encode(to: encoder); var c = encoder.container(keyedBy: Tag.self); try c.encode("signature", forKey: .tag)
+        case .number(let v): try v.encode(to: encoder); var c = encoder.container(keyedBy: Tag.self); try c.encode("number", forKey: .tag)
+        case .cascader(let v): try v.encode(to: encoder); var c = encoder.container(keyedBy: Tag.self); try c.encode("cascader", forKey: .tag)
         case .otherField(let v): try v.encode(to: encoder)
         }
     }
@@ -3178,6 +3287,60 @@ public enum Nodes: Codable, Equatable, Sendable {
         case .list(let v): try v.encode(to: encoder)
         case .map(let v): try v.encode(to: encoder)
         }
+    }
+}
+
+public struct NumberField: Codable, Equatable, Sendable {
+    public var badge: Label?
+    public var changed: Bool?
+    public var checks: [Check]?
+    public var `default`: FieldDefault?
+    public var disabled: Bool?
+    public var divider: Bool?
+    public var doc: String?
+    public var enabled: Expr?
+    public var error: String?
+    public var label: String?
+    public var max: Double?
+    public var min: Double?
+    public var name: String
+    public var open: Bool?
+    public var placeholder: String?
+    public var precision: UInt8?
+    public var prefix: String?
+    public var read_only: Bool?
+    public var required: Bool?
+    public var show: Expr?
+    public var step: Double?
+    public var suffix: String?
+    public var value: Double?
+    public var was: String?
+
+    public init(badge: Label? = nil, changed: Bool? = nil, checks: [Check]? = nil, `default`: FieldDefault? = nil, disabled: Bool? = nil, divider: Bool? = nil, doc: String? = nil, enabled: Expr? = nil, error: String? = nil, label: String? = nil, max: Double? = nil, min: Double? = nil, name: String, open: Bool? = nil, placeholder: String? = nil, precision: UInt8? = nil, prefix: String? = nil, read_only: Bool? = nil, required: Bool? = nil, show: Expr? = nil, step: Double? = nil, suffix: String? = nil, value: Double? = nil, was: String? = nil) {
+        self.badge = badge
+        self.changed = changed
+        self.checks = checks
+        self.`default` = `default`
+        self.disabled = disabled
+        self.divider = divider
+        self.doc = doc
+        self.enabled = enabled
+        self.error = error
+        self.label = label
+        self.max = max
+        self.min = min
+        self.name = name
+        self.open = open
+        self.placeholder = placeholder
+        self.precision = precision
+        self.prefix = prefix
+        self.read_only = read_only
+        self.required = required
+        self.show = show
+        self.step = step
+        self.suffix = suffix
+        self.value = value
+        self.was = was
     }
 }
 

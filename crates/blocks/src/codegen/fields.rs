@@ -33,6 +33,7 @@ pub(super) fn files(root: &Path) -> std::io::Result<Files> {
     let segmented = PickerField::sample().look(PickerLook::Segmented);
     let lines = TextField::sample_lines();
     let range = DateField::sample_range();
+    let presets = DateField::sample_presets();
     let multi = PickerField::sample_multi();
     let currency = TextField::sample_currency();
     let locked = TextField::sample_locked();
@@ -42,6 +43,7 @@ pub(super) fn files(root: &Path) -> std::io::Result<Files> {
         segmented.into(),
         lines.into(),
         range.into(),
+        presets.into(),
         multi.into(),
         currency.into(),
         locked.into(),
@@ -52,6 +54,7 @@ pub(super) fn files(root: &Path) -> std::io::Result<Files> {
         let kind = text("type").unwrap_or_default();
         let look = text("as")
             .or(filled.get("lines").map(|_| "lines"))
+            .or(filled.get("presets").map(|_| "presets"))
             .or(filled.get("range").map(|_| "range"))
             .or(filled.get("multi").map(|_| "multi"))
             .or(filled.get("currency").map(|_| "currency"))
@@ -83,6 +86,8 @@ fn screen(kind: &str, filled: &Value) -> std::io::Result<Screen> {
     if let Some(o) = empty.as_object_mut() {
         let need: &[&str] = match kind {
             "slider" => &["min", "max"],
+            "cascader" => &["options"],
+            "date-presets" => &["range", "presets"],
             "text-lines" => &["lines", "max"],
             _ => &[],
         };
@@ -122,6 +127,7 @@ fn screen(kind: &str, filled: &Value) -> std::io::Result<Screen> {
     let form = if kind == "signature" { form } else { form.submit(send) };
     let locale = Locale {
         lang: Some(Lang::En),
+        today: (kind == "date-presets").then(|| "2026-12-14".into()),
         ..Locale::default()
     };
     Ok(Screen::new()

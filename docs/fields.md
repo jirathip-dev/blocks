@@ -16,7 +16,9 @@ A `form`'s `fields` (and a `lines` block's `columns`) are a union tagged by `typ
 | `scan` | `ScanField` | `max` (pages, default 20), `file` (the PDF it holds) | `group` |
 | `slider` | `SliderField` | `min`, `max` (both required), `step` (default 1), `value` (default `min`), `unit` | `slider` |
 | `tick` | `TickField` | `on`, `sub` (`subtitle` in Rust), `value`, `placeholder`, `keyboard` | `group` |
-| `date` | `DateField` | `value`, `min`, `max` (ISO days, `2026-12-09`), `today`, `range` | `button` |
+| `date` | `DateField` | `value`, `min`, `max` (ISO days, `2026-12-09`), `today`, `range`, `presets` | `button` |
+| `number` | `NumberField` | `value`, `min`, `max`, `step` (default 1), `precision`, `prefix`, `suffix`, `placeholder`, `disabled`, `read_only`, `required` | `spinbutton` |
+| `cascader` | `CascaderField` | `options` (each `value`, `label`, `icon`, `disabled`, `children`), `value` (a path), `path_separator`, `change_on_select`, `search`, `clear`, `placeholder` | `combobox` |
 | `time` | `TimeField` | `value`, `min`, `max` (24-hour `HH:MM`), `step` (minutes) | `button` |
 | `colour` | `ColourField` | `value`, `palette` (series hue names) | `radiogroup` |
 | `signature` | `SignatureField` | `file` (the PNG it holds), `typed` (default on; `false` drops "type your name instead") | `group` |
@@ -136,6 +138,41 @@ With `range` it picks a first and a last day and sends them as one ISO interval 
 `fixtures/fields/date-range.json`): two of the pickers above with a dash between, the second named "to". The web and
 React renderers send it once both days are set; SwiftUI keeps the first day not after the last. An input refuses a
 lone day, an interval whose first day is after its last, or a day outside `min` and `max`.
+
+Every renderer but the static page opens a range's calendar from its trigger: at 640 px and wider two months side by
+side with `presets` in a rail before them, narrower one month with the presets as chips over it and a Done button. Two
+taps pick the first and last day; the footer reads the span (`8 Dec 2026 – 14 Dec 2026 · 7 days`) with a Clear. Weeks
+start on Sunday. A preset is a built-in token (`today`, `yesterday`, `last-7-days`, `last-30-days`, `this-month`,
+`last-month`, `this-quarter`), counted only from the screen's `locale.today` (with none it is greyed out), or an app's own
+`{label, value}` with `value` an ISO interval. Each is held inside `min` and `max`, and one wholly outside them is greyed
+out. The static page draws the presets as chips under the two inputs (fixture: `fixtures/fields/date-presets.json`).
+
+```rust
+DateField::new("runs").label("Run history").range(true).presets(vec![DatePresetToken::Last7Days.into()])
+```
+
+## Number
+
+A number field types or steps a number (fixture: `fixtures/fields/number.json`): − and + buttons joined to a box of
+tabular digits, with `prefix` and `suffix` drawn inside it. A press, or ArrowUp and ArrowDown (Shift for ten), moves it by
+`step`; each button is greyed at its end of `min` and `max`. What is typed is clamped and rounded to `precision` places
+when the box loses focus; a blank box sends `null`. `disabled` greys it (as `enabled: false` does), `read_only` keeps it
+shown but unstepped, `required` marks the label. An input refuses a non-number, a fraction when `precision` is 0, or a
+number outside `min` and `max`.
+
+```rust
+NumberField::new("runs").label("Concurrent runs").value(4).min(1).max(16).suffix("runs")
+```
+
+## Cascader
+
+A cascader picks one path down a tree of `options` (fleet → repo → branch, fixture: `fixtures/fields/cascader.json`). Its
+trigger shows the picked labels joined by `path_separator` (default ` / `); it opens one column a level side by side at
+640 px and wider, and narrower a sheet showing one level under a back button. It always sends the whole path of option
+values as a list (`["prod","blocks","staging"]`). Only a leaf can be picked unless `change_on_select`, which adds a
+"Select …" for a branch. `search` adds a box that filters every path (on by default at eight or more choices); a
+`disabled` choice and all under it cannot be picked. The static page draws a `<select>` of every path, sending it as
+JSON text, which an input reads the same. An input refuses a path that is not one of its options.
 
 ## Time
 

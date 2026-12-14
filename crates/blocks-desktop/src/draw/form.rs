@@ -12,8 +12,11 @@ use serde_json::Value;
 use crate::{act, bidi};
 use crate::cx::{Cx, Draw};
 
+mod calendar;
+mod cascade;
 mod combo;
 mod group;
+mod number;
 
 pub(super) const DRAW: Option<Draw<Form>> = Some(draw);
 
@@ -33,6 +36,8 @@ macro_rules! each {
             Field::Time($x) => $e,
             Field::Colour($x) => $e,
             Field::Signature($x) => $e,
+            Field::Number($x) => $e,
+            Field::Cascader($x) => $e,
             Field::Other($x) => $e,
         }
     };
@@ -300,6 +305,8 @@ fn input(f: &Field, ui: &mut Ui, cx: &mut Cx<'_>, on: bool, inline: bool, filled
         Field::Slider(s) => slider(s, held, ui, cx, on, warn),
         Field::Tick(t) => tick(t, held, ui, cx, on, warn),
         Field::Colour(c) => colour(c, &text, ui, cx, on),
+        Field::Number(n) => warn_scope(ui, amber, |ui| number::number(n, held, ui, cx, on)),
+        Field::Cascader(c) => warn_scope(ui, amber, |ui| cascade::cascader(c, held, ui, cx, on)),
         Field::Text(_)
         | Field::Search(_)
         | Field::Upload(_)

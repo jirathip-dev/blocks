@@ -1,0 +1,20 @@
+.nmf{flex:2;display:flex;flex-direction:column;gap:var(--s1);min-width:0}
+.num{display:flex;align-items:stretch;min-height:var(--ctl);background:var(--card);border:1px solid var(--edge);border-radius:var(--radius);overflow:hidden}
+.num>.nb{flex:none;min-width:var(--ctl);min-height:var(--ctl);padding:0;background:none;border:0;border-radius:0;color:var(--fg);font-size:var(--fs-input);cursor:pointer}
+.num>.nb:first-child{border-inline-end:1px solid var(--line)}
+.num>.nb:last-child{border-inline-start:1px solid var(--line)}
+.num>.nb:disabled{opacity:.4;cursor:not-allowed}
+.num>.nb:hover:not(:disabled){background:var(--hover)}
+.nw{flex:1;display:flex;align-items:center;gap:var(--s1);min-width:0;padding:0 var(--s2)}
+.nw>input{flex:1;min-width:0;padding:0;background:none;border:0;outline:0;text-align:end;font-size:var(--fs-input);font-variant-numeric:tabular-nums;color:var(--fg)}
+.nw>.nx{flex:none;color:var(--mute);font-size:var(--fs-meta);white-space:nowrap}
+.num:focus-within{outline:var(--ring) solid var(--l);outline-offset:var(--ring)}
+.num.off,.num:has(input:disabled){opacity:.6;cursor:not-allowed}
+.num:has(input:disabled) .nb{cursor:not-allowed}
+.fd.nm.chg:not(.err) .num{border-color:var(--a)}
+.fd.nm.chg:not(.err) .nw>input{color:var(--fk-a)}
+.fd.nm.err .num{border-color:var(--r)}
+.nmf>.fe{padding:0;box-shadow:none;border:0}
+.fd.nm>.num{flex:2}
+.fd.nm .num>input{flex:1;min-width:0;text-align:end;font-variant-numeric:tabular-nums}
+@media (max-width:639px){.num>.nb{min-width:max(44px,var(--hit));min-height:max(44px,var(--hit))}}

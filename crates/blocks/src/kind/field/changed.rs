@@ -36,6 +36,7 @@ impl Field {
         }
         let shown = match (self, def.value()) {
             (Self::Slider(s), FieldValue::Number(n)) => s.said(n.as_f64().unwrap_or_default()),
+            (Self::Number(f), FieldValue::Number(n)) => f.shown(n.as_f64().unwrap_or_default()),
             (Self::Text(t), FieldValue::Number(n)) if t.currency.is_some() => {
                 format!(
                     "{} {}",
@@ -63,6 +64,8 @@ impl Field {
             Self::Time(f) => (f.changed, f.default.as_ref()),
             Self::Colour(f) => (f.changed, f.default.as_ref()),
             Self::Signature(f) => (f.changed, f.default.as_ref()),
+            Self::Number(f) => (f.changed, f.default.as_ref()),
+            Self::Cascader(f) => (f.changed, f.default.as_ref()),
             Self::Other(f) => (f.changed, f.default.as_ref()),
         }
     }
@@ -85,6 +88,11 @@ impl Field {
             Self::Date(f) => f.value.clone().map(serde_json::Value::String),
             Self::Time(f) => f.value.clone().map(serde_json::Value::String),
             Self::Colour(f) => f.value.as_ref().map(|c| serde_json::Value::String(c.name())),
+            Self::Number(f) => f.value.as_ref().map(|n| serde_json::Value::Number(n.0.clone())),
+            Self::Cascader(f) => f
+                .value
+                .as_ref()
+                .map(|p| p.iter().cloned().map(serde_json::Value::String).collect()),
             Self::Upload(_) | Self::Scan(_) | Self::Signature(_) | Self::Other(_) => None,
         }
     }

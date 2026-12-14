@@ -1,0 +1,63 @@
+{
+  "kind": "screen",
+  "id": "fields-number",
+  "variant": null,
+  "drawn": "native",
+  "role": "group",
+  "name": "fields-number",
+  "children": [
+    {
+      "kind": "form",
+      "id": "number",
+      "variant": null,
+      "drawn": "native",
+      "role": "form",
+      "name": "number",
+      "fields": [
+        {
+          "name": "runs-empty",
+          "type": "number",
+          "drawn": "native",
+          "role": "spinbutton",
+          "label": "Concurrent runs"
+        },
+        {
+          "name": "runs",
+          "type": "number",
+          "drawn": "native",
+          "role": "spinbutton",
+          "label": "Concurrent runs"
+        },
+        {
+          "name": "runs-error",
+          "type": "number",
+          "drawn": "native",
+          "role": "spinbutton",
+          "label": "Concurrent runs"
+        },
+        {
+          "name": "runs-was",
+          "type": "number",
+          "drawn": "native",
+          "role": "spinbutton",
+          "label": "Concurrent runs"
+        },
+        {
+          "name": "runs-doc",
+          "type": "number",
+          "drawn": "native",
+          "role": "spinbutton",
+          "label": "Concurrent runs"
+        },
+        {
+          "name": "runs-label",
+          "type": "number",
+          "drawn": "native",
+          "role": "spinbutton",
+          "label": "A label long enough to wrap onto a second line on a phone held upright"
+        }
+      ],
+      "children": []
+    }
+  ]
+}

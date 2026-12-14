@@ -192,19 +192,24 @@ pub(super) fn money(
 pub(super) fn range(d: &DateField, text: &str, ui: &mut Ui, cx: &mut Cx<'_>, on: bool) -> (Response, Value) {
     let (mut a, mut b) = DateField::ends(text).map_or((text.to_owned(), String::new()), |(a, b)| (a.to_owned(), b.to_owned()));
     let look = cx.look;
-    let (ra, rb) = ui
+    let (ra, rb, picked) = ui
         .horizontal(|ui| {
-            let wide = (ui.available_width() / 2.0 - ui.spacing().item_spacing.x * 2.0).max(0.0);
+            let wide = (ui.available_width() / 2.0 - ui.spacing().item_spacing.x * 3.0 - 12.0).max(0.0);
             let ra = bidi::edit(ui, &mut a, on, |e| e.desired_width(wide));
             bidi::label(ui, RichText::new("–").color(look.mute(ui)));
             let rb = bidi::edit(ui, &mut b, on, |e| e.desired_width(wide));
-            (ra, rb)
+            (ra, rb, super::calendar::popover(d, text, ui, cx, on))
         })
         .inner;
     cx.rec.field(&d.name, ra.rect, on);
     cx.rec.field(&format!("{}:to", d.name), rb.rect, on);
+    let mut r = ra.union(rb);
+    if let Some(p) = picked {
+        r.mark_changed();
+        return (r, Value::from(p));
+    }
     let v = if a.is_empty() && b.is_empty() { String::new() } else { format!("{a}/{b}") };
-    (ra.union(rb), Value::from(v))
+    (r, Value::from(v))
 }
 
 struct CodePaint {

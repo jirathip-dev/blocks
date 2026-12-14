@@ -99,11 +99,11 @@ for (const r of ["html", "react"] as const) {
     await p.close();
   });
 
-  test(`${r}: a date range field sends its first and last day as an ISO interval`, async () => {
-    const p = await drawn(browser, r, form([off]), { width: 390, height: 844 });
-    const days = p.locator(".dtr input[type=date]");
-    await days.nth(0).fill("2026-12-24");
-    await days.nth(1).fill("2026-12-26");
+  test(`${r}: a date range field sends its first and last day clicked on its calendar as an ISO interval`, async () => {
+    const p = await drawn(browser, r, form([{ ...off, value: "2026-12-01/2026-12-02" }]), { width: 390, height: 844 });
+    await p.locator(".dtt").click();
+    await p.locator('.dd[aria-label="24 Dec 2026"]').click();
+    await p.locator('.dd[aria-label="26 Dec 2026"]').click();
     await p.locator("button", { hasText: "Save" }).click();
     await p.waitForFunction(() => window.sent.length === 1);
     deepStrictEqual(await p.evaluate(() => window.sent.map((a) => a.values)), [{ off: "2026-12-24/2026-12-26" }]);

@@ -400,7 +400,18 @@ pub(crate) fn pane<R>(
     name: &str,
     add: impl FnOnce(&mut Ui) -> R,
 ) -> Option<R> {
-    let wide = (ui.ctx().content_rect().width() - 2.0 * cx.look.margin()).clamp(0.0, PANE);
+    pane_of(ui, cx, r, (open, PANE), name, add)
+}
+
+pub(crate) fn pane_of<R>(
+    ui: &Ui,
+    cx: &Cx<'_>,
+    r: &Response,
+    (open, most): (bool, f32),
+    name: &str,
+    add: impl FnOnce(&mut Ui) -> R,
+) -> Option<R> {
+    let wide = (ui.ctx().content_rect().width() - 2.0 * cx.look.margin()).clamp(0.0, most);
     Popup::from_response(r)
         .open_memory(open.then_some(SetOpenCommand::Bool(true)))
         .close_behavior(PopupCloseBehavior::CloseOnClickOutside)

@@ -1,5 +1,6 @@
 import type { Field, FieldDefault, FieldValue } from "../../gen/types.ts";
 import { grouped, ungrouped } from "./currency.ts";
+import { numShown } from "./number.ts";
 import { reads } from "./slider.ts";
 
 function defaultValue(d: FieldDefault): FieldValue {
@@ -14,7 +15,7 @@ function initialValue(x: Field): unknown {
   if (x.type === "toggle") return x.value === true;
   if (x.type === "slider") return x.value ?? x.min;
   if (x.type === "tick") return x.on === true ? (x.value ?? "") : false;
-  if (x.type === "text" || x.type === "picker" || x.type === "secret" || x.type === "search" || x.type === "date" || x.type === "time" || x.type === "colour") return x.value ?? null;
+  if (x.type === "text" || x.type === "picker" || x.type === "secret" || x.type === "search" || x.type === "date" || x.type === "time" || x.type === "colour" || x.type === "number" || x.type === "cascader") return x.value ?? null;
   return null;
 }
 
@@ -67,6 +68,7 @@ export function defaultNote(x: Field, current: unknown, word: (k: string) => str
   const code = currencyOf(x);
   let shown: string;
   if (isSlider(x) && typeof v === "number") shown = reads(x, v);
+  else if (x.type === "number" && typeof v === "number") shown = numShown(x, v);
   else if (code != null && typeof v === "number") shown = `${code} ${grouped(String(v))}`;
   else if (typeof v === "boolean") shown = v ? "on" : "off";
   else shown = String(v);
