@@ -7774,6 +7774,165 @@
       "type": "table"
     },
     {
+      "columns": [
+        {
+          "id": "po",
+          "kind": "text",
+          "label": "PO",
+          "phone": "meta"
+        },
+        {
+          "id": "supplier",
+          "kind": "text",
+          "label": "Supplier",
+          "phone": "title",
+          "width": 20
+        },
+        {
+          "id": "status",
+          "kind": "tone",
+          "label": "Status"
+        },
+        {
+          "id": "promised",
+          "kind": "date",
+          "label": "Promised"
+        },
+        {
+          "id": "next",
+          "kind": "act",
+          "label": "Next",
+          "phone": "value",
+          "sort": false
+        }
+      ],
+      "fallback": {
+        "subtitle": "5 rows",
+        "title": "Deliveries"
+      },
+      "id": "deliveries",
+      "rows": [
+        {
+          "cells": {
+            "next": {
+              "action": "add-invoice",
+              "label": "Add invoice",
+              "tone": "ok",
+              "values": {
+                "po": "PO-4102"
+              }
+            },
+            "po": "PO-4102",
+            "promised": "2026-04-12",
+            "status": {
+              "text": "Received",
+              "tone": "info"
+            },
+            "supplier": "Siam Steel Co."
+          },
+          "id": "PO-4102",
+          "tap": {
+            "open": "/po/PO-4102"
+          }
+        },
+        {
+          "cells": {
+            "next": {
+              "action": "reschedule",
+              "label": "New promised date",
+              "tone": "warn",
+              "values": {
+                "po": "PO-4105"
+              }
+            },
+            "po": "PO-4105",
+            "promised": "2026-04-08",
+            "status": {
+              "text": "Overdue",
+              "tone": "bad"
+            },
+            "supplier": "BKK Fasteners"
+          },
+          "id": "PO-4105",
+          "tap": {
+            "open": "/po/PO-4105"
+          }
+        },
+        {
+          "cells": {
+            "next": {
+              "action": "dispatch",
+              "confirm": {
+                "message": "Marks all 12 items as dispatched.",
+                "ok": "Dispatch",
+                "title": "Dispatch PO-4109 to site?"
+              },
+              "label": "Dispatch to site",
+              "values": {
+                "po": "PO-4109"
+              }
+            },
+            "po": "PO-4109",
+            "promised": "2026-04-14",
+            "status": {
+              "text": "At warehouse",
+              "tone": "accent"
+            },
+            "supplier": "Delta Valves"
+          },
+          "id": "PO-4109",
+          "tap": {
+            "open": "/po/PO-4109"
+          }
+        },
+        {
+          "cells": {
+            "next": {
+              "action": "close-po",
+              "confirm": {
+                "destructive": true,
+                "ok": "Close",
+                "title": "Close PO-4114?"
+              },
+              "label": "Close PO",
+              "tone": "bad",
+              "values": {
+                "po": "PO-4114"
+              }
+            },
+            "po": "PO-4114",
+            "promised": "2026-04-10",
+            "status": {
+              "text": "Cancelled",
+              "tone": "bad"
+            },
+            "supplier": "Klong Electrical"
+          },
+          "id": "PO-4114",
+          "tap": {
+            "open": "/po/PO-4114"
+          }
+        },
+        {
+          "cells": {
+            "po": "PO-4118",
+            "promised": "2026-04-01",
+            "status": {
+              "text": "Closed",
+              "tone": "done"
+            },
+            "supplier": "Pacific Timber"
+          },
+          "id": "PO-4118",
+          "tap": {
+            "open": "/po/PO-4118"
+          }
+        }
+      ],
+      "title": "Deliveries",
+      "type": "table"
+    },
+    {
       "done": true,
       "fallback": {
         "title": "Stop 3 of 8"

@@ -179,6 +179,7 @@ function evaluate(e, s) {
 var SIGN = { THB: "\u0E3F", USD: "$", EUR: "\u20AC" };
 var at = (r, id) => r.cells[id];
 var isBadged = (v) => typeof v === "object" && v !== null && !Array.isArray(v) && "badge" in v;
+var isAct = (v) => typeof v === "object" && v !== null && !Array.isArray(v) && "label" in v;
 var cellValue = (v) => isBadged(v) ? v.value : v;
 var cellBadge = (v) => isBadged(v) ? v.badge : void 0;
 var keepBadge = (was, next) => {
@@ -370,6 +371,7 @@ function shown(c, v, thai2 = false) {
   if (u === void 0) return "";
   if (typeof u === "boolean") return u ? "yes" : "no";
   if (Array.isArray(u)) return u.map((n) => number(c, n)).join(", ");
+  if (isAct(u)) return u.label;
   if (typeof u === "object") return typeof u.text === "string" ? u.text : typeof u.text === "number" ? String(u.text) : "";
   if (typeof u === "number") return number(c, u);
   if (c.kind === "pick") return option(c, u)?.label ?? u;
@@ -430,7 +432,7 @@ function worked(b, r) {
     const s = Object.fromEntries(
       Object.entries(cells).map(([k, v2]) => {
         const u = cellValue(v2);
-        return [k, u === void 0 || Array.isArray(u) ? null : typeof u !== "object" ? u : typeof u.text === "string" || typeof u.text === "number" ? u.text : null];
+        return [k, u === void 0 || Array.isArray(u) || isAct(u) ? null : typeof u !== "object" ? u : typeof u.text === "string" || typeof u.text === "number" ? u.text : null];
       })
     );
     const v = evaluate(e, s);
@@ -578,6 +580,7 @@ var numeric = (c) => c.kind === "number" || c.kind === "money" || c.kind === "ba
 var atEnd = (c) => (c.align ?? (numeric(c) ? "end" : "start")) === "end";
 var cellText = (c, v, thai2) => {
   const u = cellValue(v);
+  if (isAct(u)) return u.label;
   return typeof u === "object" && !Array.isArray(u) ? value(u.text) : shown(c, v, thai2);
 };
 function spark(v) {
@@ -621,6 +624,7 @@ function roles2(cols2) {
   claim("title", (c) => c.kind === "text", (f) => f[0]);
   claim("tag", (c) => c.kind === "tone", (f) => f[0]);
   claim("tag", (c) => c.kind === "pick", (f) => f[0]);
+  claim("value", (c) => c.kind === "act", (f) => f[0]);
   claim("value", (c) => c.kind === "number" || c.kind === "money", (f) => f.filter((i) => cols2[i]?.total).pop() ?? f.pop());
   return r.map((x) => x ?? "meta");
 }
@@ -7696,7 +7700,7 @@ function stat({ b, hooks: hooks4 }) {
 
 // react/src/kinds/table.ts
 import { useContext as useContext35, useLayoutEffect as useLayoutEffect13, useReducer as useReducer3, useRef as useRef32 } from "react";
-import { toneVar as toneVar17, word as word7 } from "./core.js";
+import { actionOf as actionOf8, haptic as haptic12, toneVar as toneVar17, word as word7 } from "./core.js";
 
 // src/pin.ts
 var pinClass = { start: " pin-s", end: " pin-e" };
@@ -8336,15 +8340,29 @@ function group2(v, d3, i) {
   const rtv = toneVar17(r.tone);
   return h("tr", `grp ${tone(r)}`.trim(), { key: r.id, "data-id": r.id, style: rtv ? { "--t": rtv } : void 0 }, d3.handles ? grip2(v, r) : null, d3.pick ? h("td", "tbc", null) : null, ...tds);
 }
+function actBtn(a, block, cx) {
+  const url2 = urlOf(a.tap);
+  const cls = ["tba", a.style ?? "", a.tone ?? ""].filter(Boolean).join(" ");
+  const k = actionOf8(a), tv = toneVar17(a.tone);
+  const onClick = (e) => {
+    e.stopPropagation();
+    if (!url2) {
+      if (a.tap) haptic12(a.haptic), cx.tap(a.tap);
+      else void cx.act({ action: a.action ?? "", block, values: a.values ?? {}, confirm: a.confirm, haptic: a.haptic, form: a.form });
+    }
+  };
+  return btn(a.label, cls, url2, sends2(a.tap, a.action), { "data-act": k || void 0, style: tv ? { "--tc": tv } : void 0, onClick }, k !== void 0 && cx.v.acts.has(k));
+}
 function content(v, r, x, typed3) {
   const raw = at(r, x.id), c = cellValue(raw), t = shown7(x, raw);
   if (x.kind === "check" && (typeof c === "boolean" || typed3)) return [box3(v, r, x, c === true, typed3)];
   if (c === void 0) return [];
+  if (x.kind === "act" && isAct(c)) return [actBtn(c, v.b.id, v.cx)];
   if (Array.isArray(c)) {
     const tv2 = toneVar17(x.tone);
     return x.kind === "spark" && c.length ? [h("svg", `tbsp ${x.tone ?? ""}`, { viewBox: "0 0 100 24", preserveAspectRatio: "none", role: "img", "aria-label": t, style: tv2 ? { "--tc": tv2 } : void 0 }, h("polyline", "", { points: sparkPoints(c) }))] : [t];
   }
-  if (typeof c === "object") {
+  if (typeof c === "object" && "text" in c) {
     const tv2 = toneVar17(c.tone);
     return [h("span", `tag ${c.tone ?? ""}`, tv2 ? { style: { "--tc": tv2 } } : null, t)];
   }
@@ -8482,7 +8500,7 @@ function keys2(v) {
   const onClick = (e) => {
     const td = e.target instanceof Element ? e.target.closest("td[data-c]") : null;
     const row6 = td?.parentElement?.dataset["id"];
-    if (!td || !row6 || !td.dataset["c"] || td.querySelector(".tbi, .mnu") || e.target instanceof Element && e.target.closest(".mnu, .tbfh")) return;
+    if (!td || !row6 || !td.dataset["c"] || td.querySelector(".tbi, .mnu") || e.target instanceof Element && e.target.closest(".mnu, .tbfh, .tba")) return;
     v.st.cur = { row: row6, col: td.dataset["c"] };
     open(v, v.st.cur);
     v.draw();
@@ -8490,8 +8508,9 @@ function keys2(v) {
   return { onKeyDown, onClick };
 }
 function field2(v, r, x, typed3, ing) {
-  if (!typed3) return [shown7(x, at(r, x.id))];
-  if (x.kind === "check") return [box3(v, r, x, cellValue(at(r, x.id)) === true, true)];
+  const val = cellValue(at(r, x.id));
+  if (!typed3) return x.kind === "act" && isAct(val) ? [actBtn(val, v.b.id, v.cx)] : [shown7(x, at(r, x.id))];
+  if (x.kind === "check") return [box3(v, r, x, val === true, true)];
   if (x.kind !== "pick") return ing ? input3(v, r, x, true) : [];
   const choose = () => (v.st.pick = `f
 ${pk({ row: r.id, col: x.id })}`, v.draw());
@@ -8544,7 +8563,7 @@ function table4({ b, hooks: hooks4 }) {
   const save2 = () => k && cx.store.put(k, JSON.stringify(layout(st)));
   const sought = cx.seek[b.id ?? ""];
   if (sought) st.q = sought.q;
-  const v = { b, lang: cx.locale.lang, c: { act: (a) => live3.current.act(a), held: keep.current }, tap: (t2) => live3.current.tap(t2), unseek: () => sought && cx.put(sought.name, ""), keep: () => void save2(), st, box: box4, wired: wired2.current, draw: draw3 };
+  const v = { b, lang: cx.locale.lang, cx, c: { act: (a) => live3.current.act(a), held: keep.current }, tap: (t2) => live3.current.tap(t2), unseek: () => sought && cx.put(sought.name, ""), keep: () => void save2(), st, box: box4, wired: wired2.current, draw: draw3 };
   useLayoutEffect13(() => {
     const wrap = box4.current?.querySelector(".tbw");
     const t2 = box4.current?.querySelector("table");
@@ -9090,7 +9109,7 @@ function zooms(ax, px2, set, wrap, grid5) {
 
 // react/src/kinds/toast.ts
 import { createElement as createElement36, useContext as useContext39, useEffect as useEffect17, useState as useState31 } from "react";
-import { haptic as haptic12, toneGlyph as toneGlyph2, toneVar as toneVar20 } from "./core.js";
+import { haptic as haptic13, toneGlyph as toneGlyph2, toneVar as toneVar20 } from "./core.js";
 function line4(t, cls, attrs, undo = null) {
   const tt = toneVar20(t.tone, "var(--l)");
   const tf = toneVar20(t.tone, "var(--fg)");
@@ -9103,7 +9122,7 @@ function toast({ b, hooks: hooks4 }) {
   const cx = useContext39(Cx);
   const [busy2, setBusy] = useState31(false);
   const [gone2, setGone] = useState31(false);
-  useEffect17(() => haptic12(b.haptic), [b.id]);
+  useEffect17(() => haptic13(b.haptic), [b.id]);
   if (gone2) return null;
   if (!b.title) return createElement36(Fallen, { b: { ...b, fallback: b.fallback ?? { title: "Done" } } });
   const u = b.undo;

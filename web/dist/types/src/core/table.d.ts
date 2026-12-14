@@ -1,6 +1,7 @@
-import type { Cell, CellBadge, CellValue, Column, TableRow } from "../gen/types.ts";
+import type { Act, Cell, CellBadge, CellValue, Column, TableRow } from "../gen/types.ts";
 export declare const SIGN: Record<string, string>;
 export declare const at: (r: TableRow, id: string) => Cell | undefined;
+export declare const isAct: (v: CellValue | undefined) => v is Act;
 export declare const cellValue: (v: Cell | undefined) => CellValue | undefined;
 export declare const cellBadge: (v: Cell | undefined) => CellBadge | undefined;
 export declare const keepBadge: (was: Cell | undefined, next: Cell) => Cell;

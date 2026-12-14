@@ -1,4 +1,5 @@
-import type { Cell, CellBadge, Column, Table, TableDensity, TableRow } from "../gen/types.ts";
+import type { Act, Cell, CellBadge, Column, Table, TableDensity, TableRow } from "../gen/types.ts";
+import type { Ctx } from "./ctx.ts";
 import { type PinEdges, slideRows } from "../pin.ts";
 import { type CellEdit } from "../core/kind/table.ts";
 import { type Fill } from "../gesture.ts";
@@ -10,6 +11,7 @@ export declare const shown: (c: Column, v: Cell | undefined) => string;
 export declare const pk: (p: Pos) => string;
 export declare const isIds: (v: unknown) => v is string[];
 export declare const withTone: <E extends HTMLElement>(e: E, prop: string, t: string | null | undefined) => E;
+export declare function actBtn(a: Act, block: string | null | undefined, c: Ctx): HTMLElement;
 export declare const isEdit: (v: unknown) => v is CellEdit;
 export declare function box(b: Table, r: TableRow, x: Column, on: boolean, live: boolean): HTMLInputElement & {
     type: string;
@@ -17,7 +19,7 @@ export declare function box(b: Table, r: TableRow, x: Column, on: boolean, live:
     disabled: boolean;
     tabIndex: number;
 };
-export declare function kids(b: Table, r: TableRow, x: Column, typed: boolean): (Element | string)[];
+export declare function kids(b: Table, r: TableRow, x: Column, typed: boolean, ctx: Ctx): (Element | string)[];
 export declare function wrapCell(kids: (Node | string)[], typed: boolean, badge: CellBadge | undefined): (Node | string)[];
 export declare function sheetVal(inner: (Node | string)[], typed: boolean, badge: CellBadge | undefined): [HTMLElement, HTMLElement];
 export declare function cell(tag: "td" | "th", c: Column, role: string, kids: (Node | string)[], blank: boolean, edges?: PinEdges, px?: number, wrap?: boolean): HTMLTableCellElement;

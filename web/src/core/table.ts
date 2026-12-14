@@ -1,10 +1,12 @@
-import type { BadgedCell, Cell, CellBadge, CellValue, Column, TableRow } from "../gen/types.ts";
+import type { Act, BadgedCell, Cell, CellBadge, CellValue, Column, TableRow } from "../gen/types.ts";
 
 /// A currency code's sign, as the crate's `table::sign`: `THB` is ฿, `USD` $, `EUR` €; another code has none.
 export const SIGN: Record<string, string> = { THB: "฿", USD: "$", EUR: "€" };
 
 export const at = (r: TableRow, id: string): Cell | undefined => r.cells[id];
 const isBadged = (v: Cell | undefined): v is BadgedCell => typeof v === "object" && v !== null && !Array.isArray(v) && "badge" in v;
+/// Whether a plain cell value is an `Act` button cell.
+export const isAct = (v: CellValue | undefined): v is Act => typeof v === "object" && v !== null && !Array.isArray(v) && "label" in v;
 /// A cell's underlying value, unwrapped from any per-cell badge.
 export const cellValue = (v: Cell | undefined): CellValue | undefined => (isBadged(v) ? v.value : v);
 /// A cell's per-cell badge, if any.

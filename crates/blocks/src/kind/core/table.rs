@@ -6,7 +6,7 @@ use serde_json::Number;
 
 use crate::expr::Expr;
 use crate::kind::{
-    EmptyState, Era, Fallback, Fit, Gesture, Label, Page, SectionFold, Shown, Tap, Tone,
+    Act, EmptyState, Era, Fallback, Fit, Gesture, Label, Page, SectionFold, Shown, Tap, Tone,
 };
 
 listed! { 28: Table(Table) = "table" }
@@ -25,7 +25,8 @@ words!(ColumnKind {
     Bar,
     Spark,
     Check,
-    Pick
+    Pick,
+    Act
 });
 words!(Align { Start, End });
 words!(Total { Sum, Avg, Count });
@@ -64,7 +65,7 @@ impl From<FillScope> for ColumnFill {
     }
 }
 
-/// A plain table cell value: text (an ISO date's too), a number, a spark column's numbers, a toned label, or a check column's tick.
+/// A plain table cell value: text (an ISO date's too), a number, a spark column's numbers, a toned label, a check column's tick, or an act column's button.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 #[serde(untagged)]
@@ -74,6 +75,7 @@ pub enum CellValue {
     Points(Vec<Number>),
     Label(Label),
     Bool(bool),
+    Act(Box<Act>),
 }
 
 impl Default for CellValue {
@@ -99,7 +101,7 @@ wire! {
     }
 }
 
-/// A table cell: text (an ISO date's too), a number, a spark column's numbers, a toned label, a check column's tick, or `{ value, badge }` carrying a small badge beside the value; a missing cell is blank.
+/// A table cell: text (an ISO date's too), a number, a spark column's numbers, a toned label, a check column's tick, an act column's button, or `{ value, badge }` carrying a small badge beside the value; a missing cell is blank.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 #[serde(untagged)]
@@ -109,6 +111,7 @@ pub enum Cell {
     Points(Vec<Number>),
     Label(Label),
     Bool(bool),
+    Act(Box<Act>),
     Badged(Box<BadgedCell>),
 }
 
@@ -120,6 +123,7 @@ impl From<CellValue> for Cell {
             CellValue::Points(ps) => Self::Points(ps),
             CellValue::Label(l) => Self::Label(l),
             CellValue::Bool(b) => Self::Bool(b),
+            CellValue::Act(a) => Self::Act(a),
         }
     }
 }
@@ -143,6 +147,7 @@ impl Cell {
             Self::Points(ps) => CellValue::Points(ps.clone()),
             Self::Label(l) => CellValue::Label(l.clone()),
             Self::Bool(b) => CellValue::Bool(*b),
+            Self::Act(a) => CellValue::Act(a.clone()),
             Self::Badged(b) => b.value.clone(),
         }
     }
@@ -376,6 +381,7 @@ impl Column {
                 each.collect::<Vec<_>>().join(", ")
             }
             CellValue::Bool(b) => (if b { "yes" } else { "no" }).into(),
+            CellValue::Act(a) => a.label,
         }
     }
 
@@ -481,7 +487,7 @@ impl Table {
             .unwrap_or_else(|| top.fold(1.0, f64::max))
     }
 
-    /// Each column's part of a phone row: its `phone`, else a first text title, tone (else pick) tag, (totalled) number value.
+    /// Each column's part of a phone row: its `phone`, else a first text title, tone (else pick) tag, act (else totalled number) value.
     pub fn roles(cols: &[&Column]) -> Vec<PhonePart> {
         let mut r: Vec<Option<PhonePart>> = cols.iter().map(|c| c.phone.clone()).collect();
         let has = |r: &[Option<PhonePart>], p: &PhonePart| r.iter().any(|x| x.as_ref() == Some(p));
@@ -489,6 +495,7 @@ impl Table {
             (ColumnKind::Text, PhonePart::Title),
             (ColumnKind::Tone, PhonePart::Tag),
             (ColumnKind::Pick, PhonePart::Tag),
+            (ColumnKind::Act, PhonePart::Value),
         ];
         for (kind, part) in parts {
             let free = cols.iter().zip(&r).position(|(c, x)| x.is_none() && c.kind == kind);

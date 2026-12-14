@@ -1,0 +1,9 @@
+{
+  "kind": "table",
+  "id": "deliveries",
+  "variant": null,
+  "drawn": "native",
+  "role": "group",
+  "name": "Deliveries",
+  "children": []
+}

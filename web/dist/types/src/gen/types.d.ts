@@ -240,14 +240,14 @@ export type Card = {
     tone?: Tone | null;
 };
 export type CardKind = "ask" | "run" | "secret" | "config" | "proposal";
-export type Cell = string | number | number[] | Label | boolean | BadgedCell;
+export type Cell = string | number | number[] | Label | boolean | Act | BadgedCell;
 export type CellAlign = "auto" | "start" | "center" | "end";
 export type CellBadge = {
     hint?: string | null;
     text: string;
     tone?: Tone | null;
 };
-export type CellValue = string | number | number[] | Label | boolean;
+export type CellValue = string | number | number[] | Label | boolean | Act;
 export type Chart = ({
     chart: "plot";
 } & Plot) | ({
@@ -345,7 +345,7 @@ export type ColumnBand = {
     label: string;
 };
 export type ColumnFill = boolean | FillScope;
-export type ColumnKind = "text" | "number" | "money" | "date" | "tone" | "bar" | "spark" | "check" | "pick";
+export type ColumnKind = "text" | "number" | "money" | "date" | "tone" | "bar" | "spark" | "check" | "pick" | "act";
 export type Composer = {
     action: string;
     acts?: Record<string, string> | null;

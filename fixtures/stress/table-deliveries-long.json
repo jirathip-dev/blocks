@@ -1,0 +1,155 @@
+{
+  "columns": [
+    {
+      "id": "po",
+      "kind": "text",
+      "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+      "phone": "meta"
+    },
+    {
+      "id": "supplier",
+      "kind": "text",
+      "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+      "phone": "title",
+      "width": 20
+    },
+    {
+      "id": "status",
+      "kind": "tone",
+      "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it"
+    },
+    {
+      "id": "promised",
+      "kind": "date",
+      "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it"
+    },
+    {
+      "id": "next",
+      "kind": "act",
+      "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+      "phone": "value",
+      "sort": false
+    }
+  ],
+  "id": "deliveries",
+  "rows": [
+    {
+      "cells": {
+        "next": {
+          "action": "add-invoice",
+          "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+          "tone": "ok",
+          "values": {
+            "po": "PO-4102"
+          }
+        },
+        "po": "PO-4102",
+        "promised": "2026-04-12",
+        "status": {
+          "text": "Received",
+          "tone": "info"
+        },
+        "supplier": "Siam Steel Co."
+      },
+      "id": "PO-4102",
+      "tap": {
+        "open": "/po/PO-4102"
+      }
+    },
+    {
+      "cells": {
+        "next": {
+          "action": "reschedule",
+          "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+          "tone": "warn",
+          "values": {
+            "po": "PO-4105"
+          }
+        },
+        "po": "PO-4105",
+        "promised": "2026-04-08",
+        "status": {
+          "text": "Overdue",
+          "tone": "bad"
+        },
+        "supplier": "BKK Fasteners"
+      },
+      "id": "PO-4105",
+      "tap": {
+        "open": "/po/PO-4105"
+      }
+    },
+    {
+      "cells": {
+        "next": {
+          "action": "dispatch",
+          "confirm": {
+            "message": "Marks all 12 items as dispatched.",
+            "ok": "Dispatch",
+            "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it"
+          },
+          "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+          "values": {
+            "po": "PO-4109"
+          }
+        },
+        "po": "PO-4109",
+        "promised": "2026-04-14",
+        "status": {
+          "text": "At warehouse",
+          "tone": "accent"
+        },
+        "supplier": "Delta Valves"
+      },
+      "id": "PO-4109",
+      "tap": {
+        "open": "/po/PO-4109"
+      }
+    },
+    {
+      "cells": {
+        "next": {
+          "action": "close-po",
+          "confirm": {
+            "destructive": true,
+            "ok": "Close",
+            "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it"
+          },
+          "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+          "tone": "bad",
+          "values": {
+            "po": "PO-4114"
+          }
+        },
+        "po": "PO-4114",
+        "promised": "2026-04-10",
+        "status": {
+          "text": "Cancelled",
+          "tone": "bad"
+        },
+        "supplier": "Klong Electrical"
+      },
+      "id": "PO-4114",
+      "tap": {
+        "open": "/po/PO-4114"
+      }
+    },
+    {
+      "cells": {
+        "po": "PO-4118",
+        "promised": "2026-04-01",
+        "status": {
+          "text": "Closed",
+          "tone": "done"
+        },
+        "supplier": "Pacific Timber"
+      },
+      "id": "PO-4118",
+      "tap": {
+        "open": "/po/PO-4118"
+      }
+    }
+  ],
+  "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+  "type": "table"
+}

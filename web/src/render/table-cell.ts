@@ -1,7 +1,9 @@
-import type { Cell, CellBadge, Column, Table, TableDensity, TableRow } from "../gen/types.ts";
+import type { Act, Cell, CellBadge, Column, Table, TableDensity, TableRow } from "../gen/types.ts";
+import { fire, offable, sends, urlOf } from "./act.ts";
+import type { Ctx } from "./ctx.ts";
 import { btn, el, h } from "./dom.ts";
 import { pin, type PinEdges, slideRows } from "../pin.ts";
-import { at, cellValue } from "../core/table.ts";
+import { at, cellValue, isAct } from "../core/table.ts";
 import { atEnd as end, type CellEdit, cellText, fillScope, fillStatus, fillTargets, named, sparkPoints } from "../core/kind/table.ts";
 import { toneVar } from "../core/text.ts";
 import { commitFill, type Fill, wireFill } from "../gesture.ts";
@@ -14,6 +16,18 @@ export const shown = (c: Column, v: Cell | undefined) => cellText(c, v, thai());
 export const pk = (p: Pos) => `${p.row}\n${p.col}`;
 export const isIds = (v: unknown): v is string[] => Array.isArray(v) && v.every((x) => typeof x === "string");
 export const withTone = <E extends HTMLElement>(e: E, prop: string, t: string | null | undefined): E => { const tv = toneVar(t); if (tv) e.style.setProperty(prop, tv); return e; };
+
+/// Renders an `Act` cell button whose click stops propagation so it does not trigger the row's tap.
+export function actBtn(a: Act, block: string | null | undefined, c: Ctx): HTMLElement {
+  const url = urlOf(a.tap);
+  const cls = ["tba", a.style ?? "", a.tone ?? ""].filter(Boolean).join(" ");
+  const x = withTone(offable(btn(a.label, cls, url, sends(a.tap, a.action)), a), "--tc", a.tone);
+  x.onclick = (e) => {
+    e.stopPropagation();
+    if (!url) fire(a, x, c, block);
+  };
+  return x;
+}
 const NS = "http://www.w3.org/2000/svg";
 
 function spark(x: Column, v: number[], said: string): SVGSVGElement {
@@ -35,12 +49,13 @@ export function box(b: Table, r: TableRow, x: Column, on: boolean, live: boolean
   return i;
 }
 
-export function kids(b: Table, r: TableRow, x: Column, typed: boolean): (Element | string)[] {
+export function kids(b: Table, r: TableRow, x: Column, typed: boolean, ctx: Ctx): (Element | string)[] {
   const raw = at(r, x.id), c = cellValue(raw), t = shown(x, raw);
   if (x.kind === "check" && (typeof c === "boolean" || typed)) return [box(b, r, x, c === true, typed)];
   if (c === undefined) return [];
+  if (x.kind === "act" && isAct(c)) return [actBtn(c, b.id, ctx)];
   if (Array.isArray(c)) return x.kind === "spark" && c.length ? [spark(x, c, t)] : [t];
-  if (typeof c === "object") return [withTone(h("span", `tag ${c.tone ?? ""}`, t), "--tc", c.tone)];
+  if (typeof c === "object" && "text" in c) return [withTone(h("span", `tag ${c.tone ?? ""}`, t), "--tc", c.tone)];
   if (x.kind !== "bar") return [t];
   const max = x.max ?? Math.max(1, ...b.rows.map((row) => cellValue(at(row, x.id))).filter((n) => typeof n === "number"));
   const fill = el("i");

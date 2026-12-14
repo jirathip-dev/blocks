@@ -1,0 +1,38 @@
+{
+  "columns": [
+    {
+      "id": "po",
+      "kind": "text",
+      "label": "PO",
+      "phone": "meta"
+    },
+    {
+      "id": "supplier",
+      "kind": "text",
+      "label": "Supplier",
+      "phone": "title",
+      "width": 20
+    },
+    {
+      "id": "status",
+      "kind": "tone",
+      "label": "Status"
+    },
+    {
+      "id": "promised",
+      "kind": "date",
+      "label": "Promised"
+    },
+    {
+      "id": "next",
+      "kind": "act",
+      "label": "Next",
+      "phone": "value",
+      "sort": false
+    }
+  ],
+  "id": "deliveries",
+  "rows": [],
+  "title": "Deliveries",
+  "type": "table"
+}

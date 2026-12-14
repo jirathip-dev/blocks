@@ -538,10 +538,24 @@ fn extract_table(o: &Fields, at: &str, inv: &mut Inventory) {
             });
         }
     }
+    let act_cols: Vec<&str> = list(o, "columns")
+        .filter(|c| text(c, "kind") == Some("act"))
+        .filter_map(|c| text(c, "id"))
+        .collect();
     for row in list(o, "rows") {
         if let Some(tap) = row.get("tap").and_then(Value::as_object) {
             let label = text(tap, "action").or_else(|| text(row, "id")).unwrap_or("row");
             push_tap_action(tap, label, "table", at, inv);
+        }
+        if let Some(cells) = row.get("cells").and_then(Value::as_object) {
+            for col_id in &act_cols {
+                if let Some(act) = cells.get(*col_id).and_then(Value::as_object) {
+                    let inner = act.get("value").and_then(Value::as_object).unwrap_or(act);
+                    if inner.contains_key("label") {
+                        push_act(inner, "table", at, inv);
+                    }
+                }
+            }
         }
     }
 }

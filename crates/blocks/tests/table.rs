@@ -646,3 +646,133 @@ fn column_fill_status_and_site_html_attributes() {
         assert!(html.contains(snippet), "{snippet} missing from {html}");
     }
 }
+
+#[test]
+fn an_act_column_roundtrips_and_checks_clean() {
+    let deliveries = sample("deliveries");
+    let json = serde_json::to_value(&deliveries).unwrap();
+    assert_eq!(json["columns"][4]["kind"], "act");
+    assert_eq!(json["rows"][0]["cells"]["next"]["label"], "Add invoice");
+    assert_eq!(json["rows"][0]["cells"]["next"]["action"], "add-invoice");
+    assert_eq!(json["rows"][0]["cells"]["next"]["values"]["po"], "PO-4102");
+    assert!(json["rows"][4]["cells"].get("next").is_none());
+    let back: Table = serde_json::from_value(json).unwrap();
+    assert_eq!(back, deliveries);
+
+    let built = Built::of(
+        &Screen::new()
+            .id("s")
+            .blocks(vec![Block::Table(Box::new(deliveries.clone()))]),
+    );
+    assert_eq!(built.check(&[]), vec![]);
+}
+
+#[test]
+fn an_act_column_shows_its_label_claims_phone_value_and_reads_as_its_label_in_calc() {
+    let deliveries = sample("deliveries");
+    let next_col = &deliveries.columns[4];
+    assert_eq!(next_col.shown(&deliveries.rows[0].cells["next"], false), "Add invoice");
+    assert!(!deliveries.editable(next_col));
+
+    let cols: Vec<&Column> = deliveries.columns.iter().collect();
+    assert_eq!(Table::roles(&cols)[4], blocks::PhonePart::Value);
+
+    let default_cols = [
+        Column {
+            id: "name".into(),
+            label: "Name".into(),
+            kind: ColumnKind::Text,
+            ..Column::default()
+        },
+        Column {
+            id: "amount".into(),
+            label: "Amount".into(),
+            kind: ColumnKind::Money,
+            ..Column::default()
+        },
+        Column {
+            id: "next".into(),
+            label: "Next".into(),
+            kind: ColumnKind::Act,
+            ..Column::default()
+        },
+    ];
+    let refs: Vec<&Column> = default_cols.iter().collect();
+    assert_eq!(
+        Table::roles(&refs),
+        [
+            blocks::PhonePart::Title,
+            blocks::PhonePart::Meta,
+            blocks::PhonePart::Value
+        ]
+    );
+
+    let mut with_calc = deliveries.clone();
+    with_calc.columns.push(Column {
+        id: "echo".into(),
+        label: "Echo".into(),
+        ..Column::default()
+    });
+    let expr = serde_json::json!({"cat": [{"get": "po"}, " ", {"get": "next"}]});
+    with_calc.calc = Some([("echo".to_string(), serde_json::from_value(expr).unwrap())].into());
+    assert_eq!(
+        with_calc.worked(&with_calc.rows[0]).cells["echo"],
+        Cell::Text("PO-4102 ".into())
+    );
+}
+
+#[test]
+fn an_act_column_extracts_its_row_actions() {
+    let deliveries = sample("deliveries");
+    let built = Built::of(&Screen::new().id("s").blocks(vec![Block::Table(Box::new(deliveries))]));
+    let inv = blocks::guard::contract::extract("deliveries", &built);
+    let actions: Vec<(Option<&str>, &str, bool, bool)> = inv
+        .actions
+        .iter()
+        .map(|a| (a.id.as_deref(), a.label.as_str(), a.confirm, a.destructive))
+        .collect();
+    for want in [
+        (Some("add-invoice"), "Add invoice", false, false),
+        (Some("reschedule"), "New promised date", false, false),
+        (Some("dispatch"), "Dispatch to site", true, false),
+        (Some("close-po"), "Close PO", true, true),
+    ] {
+        assert!(actions.contains(&want), "missing {want:?} in {actions:?}");
+    }
+}
+
+#[test]
+fn an_act_column_draws_row_buttons() {
+    let deliveries = sample("deliveries");
+    let html = page(deliveries, "en");
+    let po4102 = html_row(&html, "PO-4102");
+    assert!(
+        po4102.contains(r#"<td class="start k-act p-value" data-l="Next"><button class="tba ok" type="submit" form="b-f1" data-action="add-invoice"><span class="as-button-label">Add invoice</span></button></td>"#),
+        "{po4102}"
+    );
+    let po4105 = html_row(&html, "PO-4105");
+    assert!(
+        po4105.contains(r#"<button class="tba warn" type="submit" form="b-f2" data-action="reschedule"><span class="as-button-label">New promised date</span></button>"#),
+        "{po4105}"
+    );
+    let po4109 = html_row(&html, "PO-4109");
+    assert!(
+        po4109.contains(r#"<button class="tba" type="submit" form="b-f3" data-action="dispatch"><span class="as-button-label">Dispatch to site</span></button>"#),
+        "{po4109}"
+    );
+    let po4114 = html_row(&html, "PO-4114");
+    assert!(
+        po4114.contains(r#"<button class="tba bad" type="submit" form="b-f4" data-action="close-po"><span class="as-button-label">Close PO</span></button>"#),
+        "{po4114}"
+    );
+    let po4118 = html_row(&html, "PO-4118");
+    assert!(
+        po4118.contains(r#"<td class="start k-act p-value nil" data-l="Next"></td>"#),
+        "{po4118}"
+    );
+    assert!(!po4118.contains("<button"), "{po4118}");
+    assert!(
+        html.contains(r#"<form id="b-f1" method="post" action="/act" hidden><input type="hidden" name="_screen" value="s"><input type="hidden" name="_block" value="deliveries"><input type="hidden" name="_action" value="add-invoice"><input type="hidden" name="po" value="PO-4102"></form>"#),
+        "{html}"
+    );
+}

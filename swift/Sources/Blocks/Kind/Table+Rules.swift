@@ -26,6 +26,7 @@ extension Cell {
         case .list(let ns): .list(ns)
         case .label(let l): .label(l)
         case .bool(let b): .bool(b)
+        case .act(let a): .act(a)
         case .badgedCell(let b): b.value
         }
     }
@@ -38,6 +39,7 @@ extension Cell {
         case .list(let ns): .list(ns)
         case .label(let l): .label(l)
         case .bool(let b): .bool(b)
+        case .act(let a): .act(a)
         }
     }
 
@@ -68,6 +70,7 @@ public struct CellEdit: Equatable, Sendable {
             case .label(let l): Column.plain(l.text).map(JSONValue.string) ?? .null
             case .list(let ns): .array(ns.map(JSONValue.number))
             case .bool(let b): .bool(b)
+            case .act: .null
             }
         return .object(["row": .string(row), "column": .string(column), "value": v])
     }
@@ -137,6 +140,7 @@ extension Column {
         case .string(let s): s
         case .list(let ns): ns.map(number).joined(separator: ", ")
         case .bool(let b): b ? "yes" : "no"
+        case .act(let a): a.label
         }
     }
 
@@ -274,7 +278,7 @@ extension Table {
                 case .number(let n): .number(n)
                 case .string(let s): .string(s)
                 case .label(let l): Column.plain(l.text).map(Lit.string) ?? .null
-                case .list: .null
+                case .list, .act: .null
                 case .bool(let b): .bool(b)
                 }
             }

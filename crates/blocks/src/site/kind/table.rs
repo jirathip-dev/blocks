@@ -83,8 +83,22 @@ fn badge(w: &mut W<'_>, b: &CellBadge) {
     w.close("span");
 }
 
-fn value(w: &mut W<'_>, t: &Table, r: &TableRow, c: &Column, v: Option<&Cell>, text: &str) {
+fn value(w: &mut W<'_>, t: &Table, b: &Value, r: &TableRow, c: &Column, v: Option<&Cell>, text: &str) {
     match v.map(Cell::plain) {
+        Some(CellValue::Act(a)) if c.kind == ColumnKind::Act => {
+            if let Ok(av) = serde_json::to_value(&*a) {
+                let tone = a.tone.as_ref().map(word).unwrap_or_default();
+                let style_cls = a.style.as_ref().map(word).unwrap_or_default();
+                let cls = ["tba", style_cls.as_str(), tone.as_str()]
+                    .into_iter()
+                    .filter(|s| !s.is_empty())
+                    .collect::<Vec<_>>()
+                    .join(" ");
+                let custom = crate::site::write::tone_style("--tc", &tone, None);
+                let at: Vec<(&str, &str)> = custom.iter().map(|s| ("style", s.as_str())).collect();
+                w.act(&av, &cls, b.get("id"), &at);
+            }
+        }
         Some(CellValue::Label(l)) => {
             let tone = l.tone.as_ref().map(word).unwrap_or_default();
             let style = crate::site::write::tone_style("--tc", &tone, None);
@@ -122,7 +136,7 @@ fn value(w: &mut W<'_>, t: &Table, r: &TableRow, c: &Column, v: Option<&Cell>, t
     }
 }
 
-fn cell(w: &mut W<'_>, t: &Table, r: &TableRow, c: &Column, role: &PhonePart, edges: PinEdges<'_>) {
+fn cell(w: &mut W<'_>, t: &Table, b: &Value, r: &TableRow, c: &Column, role: &PhonePart, edges: PinEdges<'_>) {
     let v = r.cells.get(&c.id);
     let text = v.map(|v| c.shown(v, w.thai)).unwrap_or_default();
     let style = width(c);
@@ -132,19 +146,19 @@ fn cell(w: &mut W<'_>, t: &Table, r: &TableRow, c: &Column, role: &PhonePart, ed
     let est = if r.is_estimated(&c.id) { " est" } else { "" };
     w.open("td", &format!("{}{est}", class(c, role, v.is_none(), edges)), &attrs);
     let wrap = c.width.is_some() && is_edge(c, edges);
-    if let Some(b) = v.and_then(Cell::badge) {
+    if let Some(badge_val) = v.and_then(Cell::badge) {
         w.open("span", "tbv", &[]);
         w.open("span", "tbtx", &[]);
-        value(w, t, r, c, v, &text);
+        value(w, t, b, r, c, v, &text);
         w.close("span");
-        badge(w, b);
+        badge(w, badge_val);
         w.close("span");
     } else if wrap {
         w.open("span", "tbtr", &[]);
-        value(w, t, r, c, v, &text);
+        value(w, t, b, r, c, v, &text);
         w.close("span");
     } else {
-        value(w, t, r, c, v, &text);
+        value(w, t, b, r, c, v, &text);
     }
     w.close("td");
 }
@@ -200,7 +214,7 @@ fn group(w: &mut W<'_>, t: &Table, b: &Value, rows: &[TableRow], at: usize, edge
     w.open("tr", &tr(r, "grp"), &rat);
     for (i, (c, role)) in cols.iter().zip(&roles).enumerate() {
         if i > 0 && r.cells.contains_key(&c.id) {
-            cell(w, t, r, c, role, edges);
+            cell(w, t, b, r, c, role, edges);
             continue;
         }
         let sub = Table::subtotal(c, rows, at).filter(|_| c.total != Some(Total::Count) && i > 0);
@@ -297,7 +311,7 @@ fn body(w: &mut W<'_>, t: &Table, b: &Value, rows: &[TableRow], cols: &[&Column]
         rat.extend(rstyle.as_deref().map(|s| ("style", s)));
         w.open("tr", &tr(r, if r.tap.is_some() { "tap" } else { "" }), &rat);
         for (c, role) in cols.iter().zip(roles) {
-            cell(w, t, r, c, role, edges);
+            cell(w, t, b, r, c, role, edges);
         }
         w.close("tr");
     }

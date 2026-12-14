@@ -174,7 +174,9 @@ internal struct TableCell: View {
         let text = col.shown(cell, thai: thai, at: fixed.orNow)
         let val = cell?.plain
         HStack(spacing: Scale.gap) {
-            if case .label(let l) = val {
+            if col.kind == .act, case .act(let a) = val {
+                TableActButton(act: a)
+            } else if case .label(let l) = val {
                 Text(text).ui(11, .regular, look).padding(.horizontal, 4)
                     .foregroundStyle(look.palette.tone(l.tone?.rawValue) ?? look.palette.mute)
                     .overlay(Rectangle().stroke(look.palette.tone(l.tone?.rawValue) ?? look.palette.mute, lineWidth: 1))
@@ -278,7 +280,7 @@ internal struct TableGrid: View {
                         Group {
                             if r.group == true, j == 0 || r.cells[c.id] == nil {
                                 GroupCell(block: block, col: c, first: j == 0, rows: rows, at: i, thai: thai, grid: grid)
-                            } else if j == 0, r.tap != nil, block.edit == nil {
+                            } else if j == 0, r.tap != nil, block.edit == nil, c.kind != .act {
                                 ActButton(source: Source(tap: r.tap)) { TableCell(block: block, col: c, cell: r.cells[c.id], thai: thai) }
                             } else {
                                 GridCell(block: block, row: r, col: c, rows: rows, thai: thai, cursor: $cursor, grid: $grid, next: next(r))
@@ -378,8 +380,10 @@ internal struct TableCards: View {
                         } else { group(r, i, part) }
                     } else if block.edit != nil {
                         Button { grid.sheet = r.id } label: { line(r, part, more: true) }.buttonStyle(.plain).accessibilityLabel("Edit \(block.name(r))")
+                        trailingActs(r, part)
                     } else {
                         ActButton(source: Source(tap: r.tap)) { line(r, part, more: r.tap != nil) }
+                        trailingActs(r, part)
                     }
                 }
                 .padding(.horizontal, Scale.cardH).padding(.vertical, cardV).frame(minHeight: 44, alignment: .leading)
@@ -401,6 +405,19 @@ internal struct TableCards: View {
         }
     }
 
+    @ViewBuilder
+    private func trailingActs(_ r: Blocks.TableRow, _ part: (PhonePart) -> [Column]) -> some View {
+        let actCols = (part(.value) + part(.meta)).filter { $0.kind == .act }
+        ForEach(actCols, id: \.id) { c in
+            if let cell = r.cells[c.id], case .act(let a) = cell.plain {
+                HStack(spacing: Scale.gap) {
+                    TableActButton(act: a, phone: true)
+                    if let badge = cell.badge { CellBadgeView(badge: badge) }
+                }
+            }
+        }
+    }
+
     private func group(_ r: Blocks.TableRow, _ i: Int, _ part: (PhonePart) -> [Column]) -> some View {
         HStack(alignment: .firstTextBaseline, spacing: Token.s2) {
             Text(block.name(r)).ui(15, .semibold, look)
@@ -413,12 +430,13 @@ internal struct TableCards: View {
 
     private func line(_ r: Blocks.TableRow, _ part: (PhonePart) -> [Column], more: Bool) -> some View {
         let sparks = part(.meta).filter { $0.kind == .spark && r.cells[$0.id] != nil }
-        let meta = part(.meta).filter { r.cells[$0.id] != nil && $0.kind != .spark }
+        let meta = part(.meta).filter { r.cells[$0.id] != nil && $0.kind != .spark && $0.kind != .act }
+        let tail = (part(.tag) + part(.value)).filter { $0.kind != .act }
         return VStack(alignment: .leading, spacing: 4) {
             HStack(spacing: 8) {
                 TableCardTitle(col: part(.title).first, cell: part(.title).first.flatMap { r.cells[$0.id] }, fallback: r.id, thai: thai)
                 Spacer(minLength: 4)
-                ForEach(part(.tag) + part(.value), id: \.id) { c in
+                ForEach(tail, id: \.id) { c in
                     TableCell(block: block, col: c, cell: r.cells[c.id], thai: thai, est: r.estimated?.contains(c.id) == true)
                         .opacity(grid.waits(block, c, [r]) ? 0.5 : 1)
                 }
@@ -433,5 +451,6 @@ internal struct TableCards: View {
             }
         }
         .foregroundStyle(look.palette.foreground)
+        .contentShape(.rect)
     }
 }

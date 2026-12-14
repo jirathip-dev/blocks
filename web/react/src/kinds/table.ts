@@ -1,18 +1,18 @@
 import { type ChangeEvent, type MouseEvent, type KeyboardEvent, type ReactNode, type RefObject, useContext, useLayoutEffect, useReducer, useRef } from "react";
-import { type Cell, type Column, type Tap, type Table, type TableDensity, type TableRow, type TableSort, toneVar, word } from "../../../src/core/index.ts";
+import { type Act, actionOf, type Cell, type Column, haptic, type Tap, type Table, type TableDensity, type TableRow, type TableSort, toneVar, word } from "../../../src/core/index.ts";
 import { along, atEnd, cellRole as role, densityOf, drawn, type Facets, faceted, fillScope, fillTargets, grid as rules, itemsOf, laid, type Layout, layoutOf, named, pinEdges, readLayout, roles, sorted, sparkPoints, tone, worked } from "../../../src/core/kind/table.ts";
-import { at, cellBadge, cellValue, keepBadge, total, unit } from "../../../src/core/table.ts";
+import { at, cellBadge, cellValue, isAct, keepBadge, total, unit } from "../../../src/core/table.ts";
 import { applyFill, type Driven, edited, type Fill, gestured, type Held, held, ticked, tryFillKey } from "../../../src/gesture.ts";
 import { type Ctx, Cx } from "../act.ts";
 import { bands, colgroup, columnsPanel, densityPanel, facetPanel, resizeHandle } from "../columns.ts";
 import { cell, fillBar, fillButton, fillHandle, isEdit, isIds, pk, type Pos, sheetNode, shown, slide, wrapCell } from "../table-cell.ts";
 import { densityLabel, observePins, pin, type PinEdges } from "../../../src/pin.ts";
 import { options } from "../menu.ts";
-import { btn, emptyView, type V } from "../draw.ts";
+import { btn, emptyView, sends, urlOf, type V } from "../draw.ts";
 import { type Attrs, h } from "../h.ts";
 
 type St = { b: Table | null; gen: number; sort: TableSort | null; q: string; hidden: Set<string>; order: string[]; density?: TableDensity | undefined; widths: Record<string, number>; facets: Facets; sel: Set<string>; menu: string; seen: Map<string, string>; changed: Set<string>; fresh: Set<string>; cur: Pos | null; focus: boolean; typed: (Pos & { value: Cell }) | null; fill: Fill | null; no: string; sheet: string; open: (Pos & { typed: string | null }) | null; pick: string; bad: Set<string>; fields: Map<string, number> };
-type View = { b: Table; lang: string | null | undefined; c: Driven; tap: (t: Tap) => void; unseek: () => void; keep: () => void; st: St; box: RefObject<HTMLDivElement | null>; wired: WeakSet<Element>; draw: () => void };
+type View = { b: Table; lang: string | null | undefined; cx: Ctx; c: Driven; tap: (t: Tap) => void; unseek: () => void; keep: () => void; st: St; box: RefObject<HTMLDivElement | null>; wired: WeakSet<Element>; draw: () => void };
 type Shown = { cols: Column[]; edges: PinEdges; role: string[]; rows: TableRow[]; items: TableRow[]; pick: boolean; sel: number; all: boolean; handles: boolean; ed: boolean; tab: string };
 
 const FORMAT: Record<string, string> = { csv: "CSV", xlsx: "Excel" };
@@ -236,17 +236,32 @@ function group(v: View, d: Shown, i: number): ReactNode {
   return h("tr", `grp ${tone(r)}`.trim(), { key: r.id, "data-id": r.id, style: rtv ? { "--t": rtv } : undefined }, d.handles ? grip(v, r) : null, d.pick ? h("td", "tbc", null) : null, ...tds);
 }
 
+function actBtn(a: Act, block: string | null | undefined, cx: Ctx): ReactNode {
+  const url = urlOf(a.tap);
+  const cls = ["tba", a.style ?? "", a.tone ?? ""].filter(Boolean).join(" ");
+  const k = actionOf(a), tv = toneVar(a.tone);
+  const onClick = (e: MouseEvent) => {
+    e.stopPropagation();
+    if (!url) {
+      if (a.tap) (haptic(a.haptic), cx.tap(a.tap));
+      else void cx.act({ action: a.action ?? "", block, values: a.values ?? {}, confirm: a.confirm, haptic: a.haptic, form: a.form });
+    }
+  };
+  return btn(a.label, cls, url, sends(a.tap, a.action), { "data-act": k || undefined, style: tv ? { "--tc": tv } : undefined, onClick }, k !== undefined && cx.v.acts.has(k));
+}
+
 function content(v: View, r: TableRow, x: Column, typed: boolean): ReactNode[] {
   const raw = at(r, x.id),
     c = cellValue(raw),
     t = shown(x, raw);
   if (x.kind === "check" && (typeof c === "boolean" || typed)) return [box(v, r, x, c === true, typed)];
   if (c === undefined) return [];
+  if (x.kind === "act" && isAct(c)) return [actBtn(c, v.b.id, v.cx)];
   if (Array.isArray(c)) {
     const tv = toneVar(x.tone);
     return x.kind === "spark" && c.length ? [h("svg", `tbsp ${x.tone ?? ""}`, { viewBox: "0 0 100 24", preserveAspectRatio: "none", role: "img", "aria-label": t, style: tv ? { "--tc": tv } : undefined }, h("polyline", "", { points: sparkPoints(c) }))] : [t];
   }
-  if (typeof c === "object") {
+  if (typeof c === "object" && "text" in c) {
     const tv = toneVar(c.tone);
     return [h("span", `tag ${c.tone ?? ""}`, tv ? { style: { "--tc": tv } } : null, t)];
   }
@@ -397,7 +412,7 @@ function keys(v: View): Attrs {
   const onClick = (e: MouseEvent) => {
     const td = e.target instanceof Element ? e.target.closest<HTMLElement>("td[data-c]") : null;
     const row = td?.parentElement?.dataset["id"];
-    if (!td || !row || !td.dataset["c"] || td.querySelector(".tbi, .mnu") || (e.target instanceof Element && e.target.closest(".mnu, .tbfh"))) return;
+    if (!td || !row || !td.dataset["c"] || td.querySelector(".tbi, .mnu") || (e.target instanceof Element && e.target.closest(".mnu, .tbfh, .tba"))) return;
     v.st.cur = { row, col: td.dataset["c"] };
     open(v, v.st.cur);
     v.draw();
@@ -406,8 +421,9 @@ function keys(v: View): Attrs {
 }
 
 function field(v: View, r: TableRow, x: Column, typed: boolean, ing: boolean): ReactNode[] {
-  if (!typed) return [shown(x, at(r, x.id))];
-  if (x.kind === "check") return [box(v, r, x, cellValue(at(r, x.id)) === true, true)];
+  const val = cellValue(at(r, x.id));
+  if (!typed) return x.kind === "act" && isAct(val) ? [actBtn(val, v.b.id, v.cx)] : [shown(x, at(r, x.id))];
+  if (x.kind === "check") return [box(v, r, x, val === true, true)];
   if (x.kind !== "pick") return ing ? input(v, r, x, true) : [];
   const choose = () => ((v.st.pick = `f\n${pk({ row: r.id, col: x.id })}`), v.draw());
   return [h("button", "", { key: "pick", type: "button", onClick: choose }, h("span", "", null, shown(x, at(r, x.id)))), picker(v, r, x, true)];
@@ -463,7 +479,7 @@ export function table({ b, hooks }: V<Table>) {
   const save = () => k && cx.store.put(k, JSON.stringify(layout(st)));
   const sought = cx.seek[b.id ?? ""];
   if (sought) st.q = sought.q;
-  const v: View = { b, lang: cx.locale.lang, c: { act: (a) => live.current.act(a), held: keep.current }, tap: (t) => live.current.tap(t), unseek: () => sought && cx.put(sought.name, ""), keep: () => void save(), st, box, wired: wired.current, draw };
+  const v: View = { b, lang: cx.locale.lang, cx, c: { act: (a) => live.current.act(a), held: keep.current }, tap: (t) => live.current.tap(t), unseek: () => sought && cx.put(sought.name, ""), keep: () => void save(), st, box, wired: wired.current, draw };
   useLayoutEffect(() => {
     const wrap = box.current?.querySelector(".tbw");
     const t = box.current?.querySelector("table");

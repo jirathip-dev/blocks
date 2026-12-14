@@ -5,8 +5,8 @@ use std::collections::{BTreeMap, BTreeSet};
 
 use blocks::gesture::{Dir, Nudge, Rules};
 use blocks::{
-    Cell, CellBadge, CellValue, Column, ColumnKind, ColumnLayout, Facets, Fields, GridChange, GridGrab, GridReach,
-    SortDir, Table, TableDensity, TablePart, TableRow, TableSort, Tap, Tone, Total,
+    Act, ButtonStyle, Cell, CellBadge, CellValue, Column, ColumnKind, ColumnLayout, Facets, Fields, GridChange,
+    GridGrab, GridReach, SortDir, Table, TableDensity, TablePart, TableRow, TableSort, Tap, Tone, Total,
 };
 use egui::emath::Numeric;
 use egui::{
@@ -625,10 +625,13 @@ fn field(b: &Table, d: &Shown<'_>, r: &TableRow, c: &Column, tap: Option<&Tap>, 
     let targets = if edits && !r.is_group() { b.fill_targets(&d.rows, &r.id, &c.id) } else { vec![] };
     let slot = ui.painter().add(Shape::Noop);
     let res = ui
-        .scope(|ui| match c.kind {
-            ColumnKind::Check if edits => ticked(b, r, c, &grab, w, ui, cx),
-            ColumnKind::Pick if edits => picked(b, r, c, &grab, w, ui, cx),
+        .scope(|ui| match (&c.kind, r.cells.get(&c.id).map(Cell::plain)) {
+            (ColumnKind::Check, _) if edits => ticked(b, r, c, &grab, w, ui, cx),
+            (ColumnKind::Pick, _) if edits => picked(b, r, c, &grab, w, ui, cx),
             _ if edits => typed(b, r, c, &grab, st, ui, cx),
+            (ColumnKind::Act, Some(CellValue::Act(a))) => {
+                aligned(ui, c, w, |ui| act_cell(r, c, &a, r.cells.get(&c.id).and_then(Cell::badge), ui, cx));
+            }
             _ => tapped(ui, cx, tap, |ui, cx| aligned(ui, c, w, |ui| cell(b, c, r, ui, cx))),
         })
         .response;
@@ -639,6 +642,26 @@ fn field(b: &Table, d: &Shown<'_>, r: &TableRow, c: &Column, tap: Option<&Tap>, 
         st.active = Some((r.id.clone(), c.id.clone()));
     }
     paint_fill(slot, res.rect, r, c, st, ui, cx.look);
+}
+
+fn act_cell(r: &TableRow, c: &Column, a: &Act, badge: Option<&CellBadge>, ui: &mut Ui, cx: &mut Cx<'_>) {
+    let (look, action) = (cx.look, act::sends(a));
+    let key = format!("{}:{}:{}", r.id, c.id, action.unwrap_or(&a.label));
+    let text = match (&a.style, &a.tone) {
+        (Some(ButtonStyle::Primary), _) => RichText::new(&a.label).color(look.bg(ui)).strong(),
+        (Some(ButtonStyle::Destructive), _) => RichText::new(&a.label).color(look.tone(ui, Some(&Tone::Bad))),
+        (_, Some(t)) => RichText::new(&a.label).color(look.tone(ui, Some(t))),
+        _ => RichText::new(&a.label).color(look.fg(ui)),
+    };
+    let btn = match (&a.style, &a.tone) {
+        (Some(ButtonStyle::Primary), _) => Button::new(bidi::text(ui, text)).fill(look.lead(ui)).stroke(Stroke::NONE),
+        (Some(ButtonStyle::Plain), _) => Button::new(bidi::text(ui, text)).fill(egui::Color32::TRANSPARENT).stroke(Stroke::NONE),
+        (_, Some(t)) => Button::new(bidi::text(ui, text)).stroke(Stroke::new(1.0, look.tone(ui, Some(t)))),
+        _ => Button::new(bidi::text(ui, text)),
+    };
+    if with_badge(ui, badge, look, |ui| act::press_as(ui, cx, Some(&key), cx.act_on(action), action, btn)) {
+        act::run(ui, cx, a);
+    }
 }
 
 fn guessed(r: &TableRow, c: &Column, text: RichText, ui: &Ui, look: &Look) -> RichText {

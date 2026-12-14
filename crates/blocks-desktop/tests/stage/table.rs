@@ -609,3 +609,31 @@ fn fill_down_drag_preview_keeps_target_cell_badge() {
     assert!(r.has("KEEP"));
     assert_eq!(r.node("KEEP").description(), Some("Custom rate"));
 }
+
+#[test]
+fn an_act_cell_button_fires_its_own_action_without_firing_the_rows_tap() {
+    let mut r = run(fixture("table-deliveries.json"));
+    assert!(r.has("Add invoice"));
+    assert!(r.has("New promised date"));
+    assert!(r.has("Dispatch to site"));
+    assert!(r.has("Close PO"));
+    let events = r.press("Add invoice");
+    assert_eq!(
+        sent(&events),
+        [("deliveries".into(), "add-invoice".into(), json!({"po": "PO-4102"}))]
+    );
+    assert!(
+        !events.iter().any(|e| matches!(e, Event::Open(_))),
+        "button press must not fire row tap: {events:?}"
+    );
+    let events = r.press("New promised date");
+    assert_eq!(
+        sent(&events),
+        [("deliveries".into(), "reschedule".into(), json!({"po": "PO-4105"}))]
+    );
+    assert!(!events.iter().any(|e| matches!(e, Event::Open(_))));
+    let events = r.press("Siam Steel Co.");
+    assert_eq!(events, [Event::Open("/po/PO-4102".into())]);
+    let events = r.press("Pacific Timber");
+    assert_eq!(events, [Event::Open("/po/PO-4118".into())]);
+}

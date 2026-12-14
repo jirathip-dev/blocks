@@ -1,0 +1,155 @@
+{
+  "type": "table",
+  "id": "deliveries",
+  "title": "Deliveries",
+  "columns": [
+    {
+      "id": "po",
+      "label": "PO",
+      "kind": "text",
+      "phone": "meta"
+    },
+    {
+      "id": "supplier",
+      "label": "Supplier",
+      "kind": "text",
+      "width": 20,
+      "phone": "title"
+    },
+    {
+      "id": "status",
+      "label": "Status",
+      "kind": "tone"
+    },
+    {
+      "id": "promised",
+      "label": "Promised",
+      "kind": "date"
+    },
+    {
+      "id": "next",
+      "label": "Next",
+      "kind": "act",
+      "sort": false,
+      "phone": "value"
+    }
+  ],
+  "rows": [
+    {
+      "id": "PO-4102",
+      "cells": {
+        "next": {
+          "label": "Add invoice",
+          "action": "add-invoice",
+          "values": {
+            "po": "PO-4102"
+          },
+          "tone": "ok"
+        },
+        "po": "PO-4102",
+        "promised": "2026-04-12",
+        "status": {
+          "text": "Received",
+          "tone": "info"
+        },
+        "supplier": "Siam Steel Co."
+      },
+      "tap": {
+        "open": "/po/PO-4102"
+      }
+    },
+    {
+      "id": "PO-4105",
+      "cells": {
+        "next": {
+          "label": "New promised date",
+          "action": "reschedule",
+          "values": {
+            "po": "PO-4105"
+          },
+          "tone": "warn"
+        },
+        "po": "PO-4105",
+        "promised": "2026-04-08",
+        "status": {
+          "text": "Overdue",
+          "tone": "bad"
+        },
+        "supplier": "BKK Fasteners"
+      },
+      "tap": {
+        "open": "/po/PO-4105"
+      }
+    },
+    {
+      "id": "PO-4109",
+      "cells": {
+        "next": {
+          "label": "Dispatch to site",
+          "action": "dispatch",
+          "values": {
+            "po": "PO-4109"
+          },
+          "confirm": {
+            "title": "Dispatch PO-4109 to site?",
+            "message": "Marks all 12 items as dispatched.",
+            "ok": "Dispatch"
+          }
+        },
+        "po": "PO-4109",
+        "promised": "2026-04-14",
+        "status": {
+          "text": "At warehouse",
+          "tone": "accent"
+        },
+        "supplier": "Delta Valves"
+      },
+      "tap": {
+        "open": "/po/PO-4109"
+      }
+    },
+    {
+      "id": "PO-4114",
+      "cells": {
+        "next": {
+          "label": "Close PO",
+          "action": "close-po",
+          "values": {
+            "po": "PO-4114"
+          },
+          "tone": "bad",
+          "confirm": {
+            "title": "Close PO-4114?",
+            "ok": "Close",
+            "destructive": true
+          }
+        },
+        "po": "PO-4114",
+        "promised": "2026-04-10",
+        "status": {
+          "text": "Cancelled",
+          "tone": "bad"
+        },
+        "supplier": "Klong Electrical"
+      },
+      "tap": {
+        "open": "/po/PO-4114"
+      }
+    },
+    {
+      "id": "PO-4118",
+      "cells": {
+        "po": "PO-4118",
+        "promised": "2026-04-01",
+        "status": {
+          "text": "Closed",
+          "tone": "done"
+        },
+        "supplier": "Pacific Timber"
+      },
+      "tap": {
+        "open": "/po/PO-4118"
+      }
+    }
+  ]
+}

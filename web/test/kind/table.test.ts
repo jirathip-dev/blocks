@@ -16,11 +16,12 @@ function boot(screen) {
   const B = window.B;
   const root = document.getElementById("root");
   window.sent = [];
+  window.confirms = [];
   window.tapped = [];
   window.model = screen;
   const ctx = {
     screen: "s",
-    act: async (a) => (window.sent.push({ action: a.action, block: a.block, values: a.values }), window.hold ? new Promise((done) => (window.done = done)) : !window.no),
+    act: async (a) => (window.sent.push({ action: a.action, block: a.block, values: a.values }), a.confirm && window.confirms.push(a.confirm), window.hold ? new Promise((done) => (window.done = done)) : !window.no),
     tap: (t) => window.tapped.push(t),
     open: new Set(),
     theme: B.plain,
@@ -812,3 +813,49 @@ test("on a phone a fillable column gets a Fill down action in the row sheet, omi
   ]);
   await page.close();
 });
+
+const deliveries = JSON.parse(read("../../../fixtures/blocks/table-deliveries.json"));
+const nextCell = (page, row) => page.locator(`tr[data-id="${row}"] > td[data-l="Next"]`);
+
+test("an act column draws a per-row button whose tap sends its action without firing the row tap, and a blank cell draws no button", async () => {
+  const { page } = await open({ block: deliveries });
+  const btn4102 = nextCell(page, "PO-4102").locator("button.tba");
+  strictEqual(await btn4102.innerText(), "Add invoice");
+  ok((await btn4102.getAttribute("class")).split(" ").includes("ok"));
+  strictEqual(await btn4102.getAttribute("data-action"), "add-invoice");
+  ok((await nextCell(page, "PO-4105").locator("button.tba").getAttribute("class")).split(" ").includes("warn"));
+  ok((await nextCell(page, "PO-4114").locator("button.tba").getAttribute("class")).split(" ").includes("bad"));
+  strictEqual(await nextCell(page, "PO-4118").locator("button").count(), 0);
+  ok((await nextCell(page, "PO-4118").getAttribute("class")).split(" ").includes("nil"));
+  await btn4102.click();
+  deepStrictEqual(await page.evaluate(() => window.sent), [{ action: "add-invoice", block: "deliveries", values: { po: "PO-4102" } }]);
+  deepStrictEqual(await page.evaluate(() => window.tapped), []);
+  await nextCell(page, "PO-4109").locator("button.tba").click();
+  deepStrictEqual(await page.evaluate(() => window.sent[1]), { action: "dispatch", block: "deliveries", values: { po: "PO-4109" } });
+  deepStrictEqual(await page.evaluate(() => window.confirms), [{ title: "Dispatch PO-4109 to site?", message: "Marks all 12 items as dispatched.", ok: "Dispatch" }]);
+  deepStrictEqual(await page.evaluate(() => window.tapped), []);
+  await page.click('tr[data-id="PO-4102"] td >> text=Siam Steel Co.');
+  deepStrictEqual(await page.evaluate(() => window.tapped), [{ open: "/po/PO-4102" }]);
+  strictEqual(await page.evaluate(() => window.sent.length), 2);
+  await page.click('tr[data-id="PO-4118"] td >> text=Pacific Timber');
+  deepStrictEqual(await page.evaluate(() => window.tapped[1]), { open: "/po/PO-4118" });
+  await page.close();
+});
+
+test("on a phone an act column sits as the card's trailing 44px button, hides when blank, and does not fire the row tap", async () => {
+  const { page } = await open({ block: deliveries, width: 390 });
+  const cell4105 = nextCell(page, "PO-4105");
+  ok((await cell4105.getAttribute("class")).split(" ").includes("p-value"));
+  const btn = cell4105.locator("button.tba");
+  const box = await btn.boundingBox();
+  ok(box && box.height >= 44, `phone act button box ${JSON.stringify(box)}`);
+  strictEqual(await nextCell(page, "PO-4118").evaluate((e) => getComputedStyle(e).display), "none");
+  await btn.click();
+  deepStrictEqual(await page.evaluate(() => window.sent), [{ action: "reschedule", block: "deliveries", values: { po: "PO-4105" } }]);
+  deepStrictEqual(await page.evaluate(() => window.tapped), []);
+  await page.click('tr[data-id="PO-4105"] td >> text=BKK Fasteners');
+  deepStrictEqual(await page.evaluate(() => window.tapped), [{ open: "/po/PO-4105" }]);
+  strictEqual(await page.evaluate(() => window.sent.length), 1);
+  await page.close();
+});
+

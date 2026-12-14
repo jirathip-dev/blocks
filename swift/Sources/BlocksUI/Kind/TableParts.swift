@@ -140,3 +140,29 @@ internal struct TableCardMeta: View {
         }
     }
 }
+
+internal struct TableActButton: View {
+    @Environment(\.look) private var look
+    internal let act: Act
+    internal var phone = false
+
+    internal var body: some View {
+        let tint = act.style == .destructive ? look.palette.red : (look.palette.tone(act.tone?.rawValue) ?? look.palette.link)
+        let minHit = phone ? Token.ctl + Token.s2 : Token.ctlFit
+        ActButton(source: Source(act)) {
+            if act.style == .primary {
+                Text(act.label).ui(Token.fsFit, .semibold, look).lineLimit(1)
+                    .padding(.horizontal, Token.s2).frame(minHeight: Token.ctlFit)
+                    .foregroundStyle(look.palette.background)
+                    .background(look.palette.link, in: .rect(cornerRadius: look.radius(Scale.gap)))
+                    .frame(minHeight: minHit).contentShape(.rect)
+            } else {
+                Text(act.label).ui(Token.fsFit, .semibold, look).lineLimit(1)
+                    .padding(.horizontal, Token.s2).frame(minHeight: Token.ctlFit)
+                    .tinted(look, tint)
+                    .frame(minHeight: minHit).contentShape(.rect)
+            }
+        }
+        .accessibilityLabel(act.label)
+    }
+}

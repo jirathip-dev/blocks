@@ -1,7 +1,7 @@
 import type { Cell, Column, SortDir, Table, TableDensity, TableRow } from "../../gen/types.ts";
 import { evaluate } from "../eval.ts";
 import type { Nudge, Rules } from "../gesture.ts";
-import { at, cellValue, keepBadge, number } from "../table.ts";
+import { at, cellValue, isAct, keepBadge, number } from "../table.ts";
 import { value } from "../text.ts";
 
 /// What a table's gesture grabs: one cell to type into, or a row id by its handle.
@@ -28,6 +28,7 @@ export function shown(c: Column, v: Cell | undefined, thai = false): string {
   if (u === undefined) return "";
   if (typeof u === "boolean") return u ? "yes" : "no";
   if (Array.isArray(u)) return u.map((n) => number(c, n)).join(", ");
+  if (isAct(u)) return u.label;
   if (typeof u === "object") return typeof u.text === "string" ? u.text : typeof u.text === "number" ? String(u.text) : "";
   if (typeof u === "number") return number(c, u);
   if (c.kind === "pick") return option(c, u)?.label ?? u;
@@ -103,7 +104,7 @@ export function worked(b: Table, r: TableRow): TableRow {
     const s = Object.fromEntries(
       Object.entries(cells).map(([k, v]) => {
         const u = cellValue(v);
-        return [k, u === undefined || Array.isArray(u) ? null : typeof u !== "object" ? u : typeof u.text === "string" || typeof u.text === "number" ? u.text : null];
+        return [k, u === undefined || Array.isArray(u) || isAct(u) ? null : typeof u !== "object" ? u : typeof u.text === "string" || typeof u.text === "number" ? u.text : null];
       }),
     );
     const v = evaluate(e, s);
@@ -267,9 +268,10 @@ export const grid: Rules<Table, GridGrab, string | number, GridChange> = {
 const numeric = (c: Column) => c.kind === "number" || c.kind === "money" || c.kind === "bar";
 /// Whether a column's cells sit at the end: its `align`, else a number's do.
 export const atEnd = (c: Column) => (c.align ?? (numeric(c) ? "end" : "start")) === "end";
-/// A cell as a view draws it: a tag's own text, else `shown`.
+/// A cell as a view draws it: a tag's own text, an act's label, else `shown`.
 export const cellText = (c: Column, v: Cell | undefined, thai: boolean) => {
   const u = cellValue(v);
+  if (isAct(u)) return u.label;
   return typeof u === "object" && !Array.isArray(u) ? value(u.text) : shown(c, v, thai);
 };
 
@@ -312,7 +314,7 @@ export const itemsOf = (rows: TableRow[], i: number) => {
   return rows.slice(i + 1, n < 0 ? undefined : i + 1 + n);
 };
 
-/// Each column's part of a phone row: its own `phone`, else the first text the title, the first tone (else pick) the tag, the totalled number the value.
+/// Each column's part of a phone row: its own `phone`, else the first text the title, the first tone (else pick) the tag, the act (else totalled number) the value.
 export function roles(cols: Column[]): string[] {
   const r: (string | undefined)[] = cols.map((c) => c.phone ?? undefined);
   const claim = (part: string, ok: (c: Column) => boolean, pick: (free: number[]) => number | undefined) => {
@@ -322,6 +324,7 @@ export function roles(cols: Column[]): string[] {
   claim("title", (c) => c.kind === "text", (f) => f[0]);
   claim("tag", (c) => c.kind === "tone", (f) => f[0]);
   claim("tag", (c) => c.kind === "pick", (f) => f[0]);
+  claim("value", (c) => c.kind === "act", (f) => f[0]);
   claim("value", (c) => c.kind === "number" || c.kind === "money", (f) => f.filter((i) => cols[i]?.total).pop() ?? f.pop());
   return r.map((x) => x ?? "meta");
 }

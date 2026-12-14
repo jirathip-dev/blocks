@@ -590,7 +590,7 @@ pub(crate) static PARTS: &[Part] = &[
     Part { name: "Column", input: "", line: "{id: string, kind: ColumnKind, label: string, align?: \"start\"|\"end\", currency?: string, digits?: number, edit?: bool, era?: \"ce\"|\"be\", facet?: bool, fill?: ColumnFill, hide?: bool, max?: number, options?: PickOption[], phone?: PhonePart, pin?: \"start\"|\"end\", sort?: bool, tone?: Tone, total?: \"sum\"|\"avg\"|\"count\", unit?: string, width?: number}", names: &["ColumnFill", "ColumnKind", "PhonePart", "PickOption", "Tone"] },
     Part { name: "ColumnBand", input: "", line: "{columns: string[], label: string}", names: &[] },
     Part { name: "ColumnFill", input: "", line: "bool | \"group\"|\"all\"", names: &[] },
-    Part { name: "ColumnKind", input: "", line: "\"text\"|\"number\"|\"money\"|\"date\"|\"tone\"|\"bar\"|\"spark\"|\"check\"|\"pick\"", names: &[] },
+    Part { name: "ColumnKind", input: "", line: "\"text\"|\"number\"|\"money\"|\"date\"|\"tone\"|\"bar\"|\"spark\"|\"check\"|\"pick\"|\"act\"", names: &[] },
     Part { name: "ComposerChip", input: "", line: "{all: string[], name: string, cur?: string, icon?: string}", names: &[] },
     Part { name: "Confirm", input: "", line: "{title: string, destructive?: bool, message?: string, ok?: string}", names: &[] },
     Part { name: "DateField", input: "date", line: "{type: \"date\", name: string, badge?: Label, changed?: bool, default?: FieldDefault, divider?: bool, doc?: string, error?: string, label?: string, max?: string, min?: string, range?: bool, today?: bool, value?: string, was?: string}", names: &["FieldDefault", "Label"] },

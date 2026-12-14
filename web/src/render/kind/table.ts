@@ -2,7 +2,7 @@ import type { Cell, Column, Table, TableDensity, TableRow, TableSort } from "../
 import type { Ctx } from "../ctx.ts";
 import { btn, el, h } from "../dom.ts";
 import { emptyNode } from "../chrome.ts";
-import { at, cellBadge, cellValue, keepBadge, total, unit } from "../../core/table.ts";
+import { at, cellBadge, cellValue, isAct, keepBadge, total, unit } from "../../core/table.ts";
 import { word } from "../../core/text.ts";
 import { along, atEnd as end, cellRole as role, densityOf, drawn, type Facets, faceted, fillScope, grid as rules, itemsOf, laid, type Layout, named, pinEdges, roles, sorted, tone, worked } from "../../core/kind/table.ts";
 import { bands, colgroup, columnsPanel, densityPanel, facetPanel, keep, kept, resizeHandle } from "../columns.ts";
@@ -10,7 +10,7 @@ import { densityLabel, observePins, pin, type PinEdges } from "../../pin.ts";
 import { applyFill, edited, type Fill, gestured, held, ticked, tryFillKey } from "../../gesture.ts";
 import { options } from "../menu.ts";
 import { paged } from "../more.ts";
-import { activeResize, attachFill, box, cell, fillBar, fillButton, isEdit, isIds, kids, pk, type Pos, press, restoreTableFocus, sheetVal, shown, slide, sync, syncTableBox, withTone, wrapCell } from "../table-cell.ts";
+import { actBtn, activeResize, attachFill, box, cell, fillBar, fillButton, isEdit, isIds, kids, pk, type Pos, press, restoreTableFocus, sheetVal, shown, slide, sync, syncTableBox, withTone, wrapCell } from "../table-cell.ts";
 
 type St = { sort: TableSort | null; q: string; hidden: Set<string>; order: string[]; density?: TableDensity | undefined; widths: Record<string, number>; facets: Facets; sel: Set<string>; menu: string; seen: Map<string, string>; changed: Set<string>; fresh: Set<string>; cur: Pos | null; typed: (Pos & { value: Cell }) | null; fill: Fill | null; no: string; sheet: string };
 const FORMAT: Record<string, string> = { csv: "CSV", xlsx: "Excel" };
@@ -205,7 +205,7 @@ function sendFill(v: View, col: string, value: Cell, ids: string[]) {
 function own(v: View, d: Shown, r: TableRow, x: Column, i: number, wait: boolean, wrap = true): HTMLElement {
   const { b, st } = v;
   const c = at(r, x.id), t = shown(x, c), k = role(b, x), p = { row: r.id, col: x.id };
-  const typed = k === "ed" && !r.fixed, kid = kids(b, r, x, typed), field = typed && x.kind !== "check", badge = cellBadge(c);
+  const typed = k === "ed" && !r.fixed, kid = kids(b, r, x, typed, v.c), field = typed && x.kind !== "check", badge = cellBadge(c);
   const td = cell("td", x, d.role[i] ?? "meta", wrapCell(kid, field, badge), c === undefined && !typed, d.edges, st.widths[x.id], wrap && !field && !badge);
   if (x.width && c !== undefined) td.title = t;
   if (d.ed) (td.dataset["c"] = x.id), (td.tabIndex = st.cur && pk(st.cur) === pk(p) ? 0 : -1), td.setAttribute("aria-label", [x.label, named(b, r), ...(t ? [t] : [])].join(", "));
@@ -416,18 +416,26 @@ function keys(v: View, tb: HTMLElement) {
   tb.addEventListener("click", (e) => {
     const td = e.target instanceof Element ? e.target.closest<HTMLElement>("td[data-c]") : null;
     const row = td?.parentElement?.dataset["id"];
-    if (!td || !row || !td.dataset["c"] || td.querySelector(".tbi, .mnu") || (e.target instanceof Element && e.target.closest(".mnu, .tbfh"))) return;
+    if (!td || !row || !td.dataset["c"] || td.querySelector(".tbi, .mnu") || (e.target instanceof Element && e.target.closest(".mnu, .tbfh, .tba"))) return;
     cursor(v, { row, col: td.dataset["c"] }, false);
     open(v, { row, col: td.dataset["c"] });
   });
+}
+
+function sheetInner(v: View, r: TableRow, x: Column, raw: Cell | undefined, typed: boolean, choose: HTMLElement): (Node | string)[] {
+  const val = cellValue(raw);
+  if (typed && x.kind === "check") return [box(v.b, r, x, val === true, true)];
+  if (typed && x.kind === "pick") return [choose];
+  if (typed) return [];
+  if (x.kind === "act" && isAct(val)) return [actBtn(val, v.b.id, v.c)];
+  return [shown(x, raw)];
 }
 
 function sheetField(v: View, d: Shown, r: TableRow, x: Column): HTMLElement {
   const { b } = v, k = role(b, x), u = unit(x), raw = at(r, x.id);
   const f = h("label", `fd shf ${end(x) ? "end" : "start"}`, h("span", "fk", x.label, ...(u ? [h("span", "tbu", u)] : [])));
   const typed = k === "ed" && !r.fixed, tickable = typed && x.kind === "check", pickable = typed && x.kind === "pick", choose = btn(shown(x, raw));
-  const inner = tickable ? [box(b, r, x, cellValue(raw) === true, true)] : pickable ? [choose] : typed ? [] : [shown(x, raw)];
-  const [into, slot] = sheetVal(inner, typed && !tickable && !pickable, cellBadge(raw));
+  const [into, slot] = sheetVal(sheetInner(v, r, x, raw, typed, choose), typed && !tickable && !pickable, cellBadge(raw));
   f.append(into);
   if (tickable) into.onclick = () => flip(v, { row: r.id, col: x.id });
   else if (pickable) choose.onclick = () => picker(v, { row: r.id, col: x.id }, into, choose);

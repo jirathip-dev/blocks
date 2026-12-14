@@ -1574,6 +1574,9 @@ export const defs: Record<string, Shape> = {
         "type": "boolean"
       },
       {
+        "$ref": "#/$defs/Act"
+      },
+      {
         "$ref": "#/$defs/BadgedCell"
       }
     ]
@@ -1640,6 +1643,9 @@ export const defs: Record<string, Shape> = {
       },
       {
         "type": "boolean"
+      },
+      {
+        "$ref": "#/$defs/Act"
       }
     ]
   },
@@ -2309,7 +2315,8 @@ export const defs: Record<string, Shape> = {
           "bar",
           "spark",
           "check",
-          "pick"
+          "pick",
+          "act"
         ],
         "type": "string"
       },

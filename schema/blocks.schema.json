@@ -1615,10 +1615,13 @@
           "type": "boolean"
         },
         {
+          "$ref": "#/$defs/Act"
+        },
+        {
           "$ref": "#/$defs/BadgedCell"
         }
       ],
-      "description": "A table cell: text (an ISO date's too), a number, a spark column's numbers, a toned label, a check column's tick, or `{ value, badge }` carrying a small badge beside the value; a missing cell is blank."
+      "description": "A table cell: text (an ISO date's too), a number, a spark column's numbers, a toned label, a check column's tick, an act column's button, or `{ value, badge }` carrying a small badge beside the value; a missing cell is blank."
     },
     "CellAlign": {
       "anyOf": [
@@ -1683,9 +1686,12 @@
         },
         {
           "type": "boolean"
+        },
+        {
+          "$ref": "#/$defs/Act"
         }
       ],
-      "description": "A plain table cell value: text (an ISO date's too), a number, a spark column's numbers, a toned label, or a check column's tick."
+      "description": "A plain table cell value: text (an ISO date's too), a number, a spark column's numbers, a toned label, a check column's tick, or an act column's button."
     },
     "Chart": {
       "anyOf": [
@@ -2382,7 +2388,8 @@
             "bar",
             "spark",
             "check",
-            "pick"
+            "pick",
+            "act"
           ],
           "type": "string"
         },

@@ -5,7 +5,7 @@ use super::{
     FillScope, PhonePart, PickOption, SortDir, Table, TablePart, TableRow, TableSelect, TableSort, Total,
 };
 use crate::expr::{Expr, Lit};
-use crate::kind::{Block, Era, Gesture, Label, Page, SectionFold, Tap, Tone};
+use crate::kind::{Act, Block, Confirm, Era, Gesture, Label, Page, SectionFold, Tap, Tone};
 
 fn invoice(id: &str, client: &str, status: Cell, due: Option<&str>, late: Option<u32>, amount: u32) -> TableRow {
     let mut cells = std::collections::BTreeMap::from([
@@ -783,6 +783,141 @@ fn rates() -> Block {
     Block::Table(Box::new(table))
 }
 
+fn delivery_columns() -> Vec<Column> {
+    vec![
+        Column {
+            phone: Some(PhonePart::Meta),
+            ..col("po", "PO", ColumnKind::Text)
+        },
+        Column {
+            width: Some(20),
+            phone: Some(PhonePart::Title),
+            ..col("supplier", "Supplier", ColumnKind::Text)
+        },
+        col("status", "Status", ColumnKind::Tone),
+        col("promised", "Promised", ColumnKind::Date),
+        Column {
+            sort: Some(false),
+            phone: Some(PhonePart::Value),
+            ..col("next", "Next", ColumnKind::Act)
+        },
+    ]
+}
+
+fn delivery_step(label: &str, action: &str, id: &str, tone: Option<Tone>, confirm: Option<Confirm>) -> Cell {
+    Cell::Act(Box::new(Act {
+        label: label.into(),
+        action: Some(action.into()),
+        values: Some(serde_json::Map::from_iter([(
+            "po".into(),
+            serde_json::Value::String(id.into()),
+        )])),
+        tone,
+        confirm,
+        ..Act::default()
+    }))
+}
+
+fn delivery_row(id: &str, supplier: &str, status: (&str, Tone), promised: &str, next: Option<Cell>) -> TableRow {
+    let mut cells = BTreeMap::from([
+        ("po".to_string(), Cell::Text(id.into())),
+        ("supplier".into(), Cell::Text(supplier.into())),
+        (
+            "status".into(),
+            Cell::Label(Label {
+                text: status.0.into(),
+                tone: Some(status.1),
+                ..Label::default()
+            }),
+        ),
+        ("promised".into(), Cell::Text(promised.into())),
+    ]);
+    if let Some(a) = next {
+        cells.insert("next".into(), a);
+    }
+    TableRow {
+        id: id.into(),
+        cells,
+        tap: Some(Tap {
+            open: Some(format!("/po/{id}")),
+            ..Tap::default()
+        }),
+        ..TableRow::default()
+    }
+}
+
+fn open_delivery_rows() -> Vec<TableRow> {
+    vec![
+        delivery_row(
+            "PO-4102",
+            "Siam Steel Co.",
+            ("Received", Tone::Info),
+            "2026-04-12",
+            Some(delivery_step("Add invoice", "add-invoice", "PO-4102", Some(Tone::Ok), None)),
+        ),
+        delivery_row(
+            "PO-4105",
+            "BKK Fasteners",
+            ("Overdue", Tone::Bad),
+            "2026-04-08",
+            Some(delivery_step(
+                "New promised date",
+                "reschedule",
+                "PO-4105",
+                Some(Tone::Warn),
+                None,
+            )),
+        ),
+    ]
+}
+
+fn closing_delivery_rows() -> Vec<TableRow> {
+    vec![
+        delivery_row(
+            "PO-4109",
+            "Delta Valves",
+            ("At warehouse", Tone::Accent),
+            "2026-04-14",
+            Some(delivery_step(
+                "Dispatch to site",
+                "dispatch",
+                "PO-4109",
+                None,
+                Some(Confirm {
+                    title: "Dispatch PO-4109 to site?".into(),
+                    message: Some("Marks all 12 items as dispatched.".into()),
+                    ok: Some("Dispatch".into()),
+                    destructive: None,
+                }),
+            )),
+        ),
+        delivery_row(
+            "PO-4114",
+            "Klong Electrical",
+            ("Cancelled", Tone::Bad),
+            "2026-04-10",
+            Some(delivery_step(
+                "Close PO",
+                "close-po",
+                "PO-4114",
+                Some(Tone::Bad),
+                Some(Confirm {
+                    title: "Close PO-4114?".into(),
+                    message: None,
+                    ok: Some("Close".into()),
+                    destructive: Some(true),
+                }),
+            )),
+        ),
+        delivery_row("PO-4118", "Pacific Timber", ("Closed", Tone::Done), "2026-04-01", None),
+    ]
+}
+
+fn deliveries() -> Block {
+    let table = Table::new(delivery_columns(), [open_delivery_rows(), closing_delivery_rows()].concat()).id("deliveries").title("Deliveries");
+    Block::Table(Box::new(table))
+}
+
 pub(in crate::kind::core) fn sample() -> Vec<Block> {
     vec![
         table(),
@@ -797,5 +932,6 @@ pub(in crate::kind::core) fn sample() -> Vec<Block> {
         dense(),
         badges(),
         rates(),
+        deliveries(),
     ]
 }

@@ -373,6 +373,76 @@ extension RenderTests {
         XCTAssertGreaterThan(try pixels(BlocksView(block, source: .core), width: 390), 0)
         XCTAssertGreaterThan(phone, wide)
     }
+
+    func testAnActColumnDecodesClaimsPhoneValueDrawsWideAndPhoneAndIsolatesItsTap() async throws {
+        let block = try fixture("table-deliveries")
+        guard case .table(let t) = block else { return XCTFail("table-deliveries is a table") }
+        let next = try XCTUnwrap(t.columns.first { $0.id == "next" })
+        XCTAssertEqual(next.kind, .act)
+        guard case .act(let firstAct) = t.rows[0].cells["next"] else { return XCTFail("PO-4102 next is an act") }
+        XCTAssertEqual(firstAct.label, "Add invoice")
+        XCTAssertEqual(firstAct.action, "add-invoice")
+        XCTAssertEqual(firstAct.values?["po"], .string("PO-4102"))
+        XCTAssertNil(t.rows[4].cells["next"])
+        XCTAssertEqual(next.shown(t.rows[0].cells["next"], thai: false) { _ in "" }, "Add invoice")
+        XCTAssertEqual(Blocks.Table.roles(t.columns).last, .value)
+        let defaulted = [
+            Column(id: "name", kind: .text, label: "Name"),
+            Column(id: "amount", kind: .money, label: "Amount"),
+            Column(id: "next", kind: .act, label: "Next"),
+        ]
+        XCTAssertEqual(Blocks.Table.roles(defaulted), [.title, .meta, .value])
+        XCTAssertGreaterThan(try pixels(BlocksView(block, source: .core), width: 1440), 0)
+        XCTAssertGreaterThan(try pixels(BlocksView(block, source: .core), width: 390), 0)
+        var withoutNext = t
+        withoutNext.columns = t.columns.filter { $0.kind != .act }
+        XCTAssertNotEqual(try image(t, width: 1440), try image(withoutNext, width: 1440))
+        XCTAssertNotEqual(try image(t, width: 390), try image(withoutNext, width: 390))
+
+        for width: CGFloat in [1440, 390] {
+            var sent: [BlockAction] = []
+            var opened: [String] = []
+            let view = BlocksView(
+                block,
+                source: .core,
+                act: { sent.append($0) },
+                open: { opened.append($0) },
+                acted: { sent.append($0); return true }
+            ).frame(width: width).environment(\.look, Look(still: true))
+            let host = NSHostingView(rootView: AnyView(view))
+            let window = TableWindow(contentRect: CGRect(origin: .zero, size: host.fittingSize), styleMask: [], backing: .buffered, defer: false)
+            window.contentView = host
+            window.setFrameOrigin(CGPoint(x: -10_000, y: -10_000))
+            window.orderFrontRegardless()
+            window.makeKey()
+            defer { window.orderOut(nil) }
+            host.layout()
+            for _ in 0..<10 { await Task.yield() }
+            let allRects = proxies(host).map(\.frame)
+            let actRects = allRects
+                .filter { $0.height >= 28 && $0.minX > 100 }
+                .sorted { $0.minY < $1.minY }
+            XCTAssertEqual(actRects.count, 4, "four act buttons at \(width), flipped=\(host.isFlipped): \(allRects)")
+            guard actRects.count == 4 else { return }
+            let firstRect = actRects[0]
+            if width == 390 {
+                XCTAssertGreaterThanOrEqual(firstRect.height, 44, "phone act button height")
+            }
+            try await press(window, host, firstRect)
+            for _ in 0..<20 where sent.isEmpty { await Task.yield() }
+            XCTAssertEqual(sent, [BlockAction(action: "add-invoice", block: "deliveries", values: ["po": .string("PO-4102")])], "act fired at \(width)")
+            XCTAssertEqual(opened, [], "button press must not open row at \(width)")
+            let rowRect = try XCTUnwrap(allRects.first { $0.minX < 80 && abs($0.midY - firstRect.midY) < 20 }, "PO-4102 row button at \(width): \(allRects)")
+            try await press(window, host, rowRect)
+            for _ in 0..<20 where opened.isEmpty { await Task.yield() }
+            XCTAssertEqual(opened, ["/po/PO-4102"], "row tap opens row at \(width)")
+            XCTAssertEqual(sent.count, 1, "row tap must not fire act button at \(width)")
+        }
+    }
+
+    private func proxies(_ host: NSView) -> [NSView] {
+        host.subviews.filter { "\(type(of: $0))".contains("KeyViewProxy") }
+    }
 }
 
 private final class TableWindow: NSWindow {

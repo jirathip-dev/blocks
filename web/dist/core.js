@@ -1000,6 +1000,7 @@ var expr = {
 var SIGN = { THB: "\u0E3F", USD: "$", EUR: "\u20AC" };
 var at = (r, id) => r.cells[id];
 var isBadged = (v) => typeof v === "object" && v !== null && !Array.isArray(v) && "badge" in v;
+var isAct = (v) => typeof v === "object" && v !== null && !Array.isArray(v) && "label" in v;
 var cellValue = (v) => isBadged(v) ? v.value : v;
 var cellBadge = (v) => isBadged(v) ? v.badge : void 0;
 var keepBadge = (was, next) => {
@@ -2987,6 +2988,9 @@ var defs = {
         "type": "boolean"
       },
       {
+        "$ref": "#/$defs/Act"
+      },
+      {
         "$ref": "#/$defs/BadgedCell"
       }
     ]
@@ -3053,6 +3057,9 @@ var defs = {
       },
       {
         "type": "boolean"
+      },
+      {
+        "$ref": "#/$defs/Act"
       }
     ]
   },
@@ -3722,7 +3729,8 @@ var defs = {
           "bar",
           "spark",
           "check",
-          "pick"
+          "pick",
+          "act"
         ],
         "type": "string"
       },
@@ -14758,7 +14766,7 @@ function worked(b, r) {
     const s = Object.fromEntries(
       Object.entries(cells).map(([k, v2]) => {
         const u = cellValue(v2);
-        return [k, u === void 0 || Array.isArray(u) ? null : typeof u !== "object" ? u : typeof u.text === "string" || typeof u.text === "number" ? u.text : null];
+        return [k, u === void 0 || Array.isArray(u) || isAct(u) ? null : typeof u !== "object" ? u : typeof u.text === "string" || typeof u.text === "number" ? u.text : null];
       })
     );
     const v = evaluate(e, s);

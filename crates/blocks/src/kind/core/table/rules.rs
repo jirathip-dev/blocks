@@ -57,7 +57,7 @@ fn lit(c: &Cell) -> Lit {
             Shown::Number(n) => Lit::Num(n),
             _ => Lit::Null,
         },
-        CellValue::Points(_) => Lit::Null,
+        CellValue::Points(_) | CellValue::Act(_) => Lit::Null,
         CellValue::Bool(b) => Lit::Bool(b),
     }
 }

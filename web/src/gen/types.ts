@@ -54,13 +54,13 @@ export type Card = { avatars?: string[] | null; badge?: Label | null; badges?: C
 
 export type CardKind = "ask" | "run" | "secret" | "config" | "proposal";
 
-export type Cell = string | number | number[] | Label | boolean | BadgedCell;
+export type Cell = string | number | number[] | Label | boolean | Act | BadgedCell;
 
 export type CellAlign = "auto" | "start" | "center" | "end";
 
 export type CellBadge = { hint?: string | null; text: string; tone?: Tone | null };
 
-export type CellValue = string | number | number[] | Label | boolean;
+export type CellValue = string | number | number[] | Label | boolean | Act;
 
 export type Chart = ({ chart: "plot" } & Plot) | ({ chart: "box" } & Boxplot) | ({ chart: "heat" } & Heat) | Named;
 
@@ -88,7 +88,7 @@ export type ColumnBand = { columns: string[]; label: string };
 
 export type ColumnFill = boolean | FillScope;
 
-export type ColumnKind = "text" | "number" | "money" | "date" | "tone" | "bar" | "spark" | "check" | "pick";
+export type ColumnKind = "text" | "number" | "money" | "date" | "tone" | "bar" | "spark" | "check" | "pick" | "act";
 
 export type Composer = { action: string; acts?: Record<string, string> | null; add?: Act | null; caret?: SeriesColour | null; chips?: ComposerChip[] | null; id?: string | null; label?: string | null; look?: ComposerLook | null; placeholder?: string | null; queued?: Queued[] | null; show?: Expr | null; values?: Record<string, unknown> | null; working?: Working | null };
 
