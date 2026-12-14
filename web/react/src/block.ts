@@ -15,8 +15,7 @@ const core = (b: Blk): b is Of<Kind> => Object.prototype.hasOwnProperty.call(hoo
 const isIsland = (b: Blk): b is Of<"island"> & Blk => b["type"] === "island" && typeof b["name"] === "string" && isBlk(b["fallback"]);
 const isFallback = (v: unknown): v is Fallback => isBlk(v) && typeof v["title"] === "string";
 
-/// What a block's root carries in any adapter: its classes, `data-*`, `hidden`, `aria-busy`, role and name.
-export function hooksOf(b: Blk, cx: Ctx, fallback: boolean, cont = false, ahead = false): Attrs {
+function hooksOf(b: Blk, cx: Ctx, fallback: boolean, cont = false, ahead = false): Attrs {
   const t = String(b["type"]);
   const id = typeof b["id"] === "string" ? b["id"] : undefined;
   const v = core(b) ? hooks[b.type].variant : null;

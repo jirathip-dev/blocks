@@ -32,7 +32,6 @@ export type MarkReach = {
 };
 export declare const toolKind: (t: MarkTool) => MarkKind;
 export declare const toolLabel: (t: MarkTool) => string;
-export declare const ninth: ([x, y]: Spot) => string;
 export declare const named: (b: Media, id: string) => string | null;
 export declare const asks: (b: Media, id: string) => Confirm | null;
 export declare const media: Rules<Media, MarkGrab, MarkReach, MarkChange>;

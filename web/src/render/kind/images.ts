@@ -33,8 +33,7 @@ function picture(src: string, alt: string): HTMLElement {
   return a;
 }
 
-/// The image viewer over the page: fitted; the one zoom (a pinch, Ctrl and wheel, a double tap, + and -), a swipe goes to the next, [save].
-export function viewer(list: [string, string][], from: number) {
+function viewer(list: [string, string][], from: number) {
   const v = el("div", "iv");
   const im = el("img");
   const bar = el("div", "bar");

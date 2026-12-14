@@ -7,7 +7,7 @@ import { grow } from "./kind/prose.ts";
 export type Rec = { [key: string]: unknown };
 type Spot = { list: unknown[]; at: number } | "root";
 
-export const isRec = (v: unknown): v is Rec => typeof v === "object" && v !== null && !Array.isArray(v);
+const isRec = (v: unknown): v is Rec => typeof v === "object" && v !== null && !Array.isArray(v);
 
 function locate(node: Rec, id: string): Spot | undefined {
   if (node["id"] === id) return "root";

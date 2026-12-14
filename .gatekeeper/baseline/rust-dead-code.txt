@@ -1,4 +1,3 @@
-docs/architecture/gpui/proto/gpui/Cargo.toml: unused dependency: serde_json
 site/src/kinds.rs: pub fn fallback_only: no other crate names it
 site/src/kinds.rs: pub fn kind_page: no other crate names it
 site/src/live.rs: pub fn behaviours: no other crate names it

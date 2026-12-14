@@ -22,8 +22,7 @@ const THAI = "ม.ค. ก.พ. มี.ค. เม.ย. พ.ค. มิ.ย. ก
 
 const option = (c: Column, value: string) => c.options?.find((o) => o.value === value);
 
-/// A cell as drawn text, as the crate's `Column::shown`; `thai` writes a Buddhist-Era date's month in Thai.
-export function shown(c: Column, v: Cell | undefined, thai = false): string {
+function shown(c: Column, v: Cell | undefined, thai = false): string {
   const u = cellValue(v);
   if (u === undefined) return "";
   if (typeof u === "boolean") return u ? "yes" : "no";
@@ -54,8 +53,7 @@ export function parse(c: Column, text: string): Cell | null {
   return c.kind === "text" ? text : null;
 }
 
-/// Whether a column's cells are set through `edit`: `edit`, not worked out by `calc`, and a kind a text, a tick or a pick can give.
-export const editable = (b: Table, c: Column) => c.edit === true && b.calc?.[c.id] == null && ["text", "number", "money", "date", "check", "pick"].includes(c.kind);
+const editable = (b: Table, c: Column) => c.edit === true && b.calc?.[c.id] == null && ["text", "number", "money", "date", "check", "pick"].includes(c.kind);
 const fillable = (b: Table, c: Column) => editable(b, c) && c.fill !== false;
 /// The fill scope of a fillable column (`"group"` or `"all"`), or null when fill-down is off.
 export const fillScope = (b: Table, c: Column): "group" | "all" | null => (fillable(b, c) ? (c.fill === "all" ? "all" : "group") : null);

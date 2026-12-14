@@ -78,8 +78,7 @@ export const toolKind = (t: MarkTool): MarkKind => (typeof t === "string" ? t : 
 /// The word a tool's button shows, as the crate's `MarkTool::label`: its label, else its kind's word.
 export const toolLabel = (t: MarkTool): string => (typeof t === "string" ? null : t.label) ?? said(toolKind(t));
 
-/// The ninth of the picture a place is in: "upper left", "centre", "middle right".
-export const ninth = ([x, y]: Spot): string => {
+const ninth = ([x, y]: Spot): string => {
   const row = y < 1 / 3 ? "upper" : y < 2 / 3 ? "middle" : "lower";
   const col = x < 1 / 3 ? "left" : x < 2 / 3 ? "centre" : "right";
   return row === "middle" && col === "centre" ? "centre" : `${row} ${col}`;
