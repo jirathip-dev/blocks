@@ -1,0 +1,22 @@
+{
+  "type": "choice",
+  "id": "follow-up",
+  "style": "follow_up",
+  "action": "ask",
+  "options": [
+    {
+      "value": "Explain the diff",
+      "label": "Explain the diff",
+      "icon": "search"
+    },
+    {
+      "value": "Run tests",
+      "label": "Run tests",
+      "icon": "▶"
+    },
+    {
+      "value": "Compare options",
+      "label": "Compare options"
+    }
+  ]
+}

@@ -1,10 +1,11 @@
 import { toneVar } from "../../core/text.ts";
 import type { Act, Choice } from "../../gen/types.ts";
 import { scrollFade } from "../../fade.ts";
+import { fill, roam } from "../../prompt.ts";
 import { fire, offable, sends, urlOf } from "../act.ts";
 import type { Ctx } from "../ctx.ts";
 import { btn, el, h } from "../dom.ts";
-import { svgIcon } from "../icon.ts";
+import { iconMark, svgIcon } from "../icon.ts";
 
 export function chips(b: Choice, c: Ctx): HTMLElement {
   const s = el("div", b.across ? "chips across" : "chips");
@@ -36,4 +37,25 @@ function act(a: Act, b: Choice, c: Ctx): HTMLElement {
   m.setAttribute("aria-label", a.label);
   m.onclick = () => fire(a, m, c, b.id);
   return offable(m, a);
+}
+
+/// A choice's `style: follow_up`: one pill per suggested prompt that sends it, or with `mode: fill` puts it in the composer.
+export function followUp(b: Choice, c: Ctx): HTMLElement {
+  const s = el("div", b.across ? "fup across" : "fup");
+  const fills = b.mode === "fill";
+  for (const o of b.options) {
+    const tv = toneVar(o.tone);
+    const x = btn(o.label, o.tone ? `${o.tone} toned` : "", undefined, fills ? undefined : b.action, "as-chip-label");
+    if (tv) x.style.setProperty("--t", tv);
+    const mark = iconMark(o.icon, "fup-i");
+    if (mark) x.prepend(mark);
+    x.onclick = () => {
+      if (fills && fill(x, o.value)) return;
+      if (b.action) c.act({ action: b.action, block: b.id, values: { ...b.values, ...o.values, [b.name ?? "choice"]: o.value } }, x);
+    };
+    s.append(x);
+  }
+  s.onkeydown = (e) => roam(e, s);
+  if (b.across) scrollFade(s, "x");
+  return s;
 }

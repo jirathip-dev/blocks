@@ -88,11 +88,17 @@ export type Child = Block | Lane | Round | TableRow;
 
 export type Chip = { color?: string | null; glyph?: string | null; mono?: boolean | null; popover?: Popover | null; tap?: Tap | null; text: Shown; tone?: Tone | null };
 
-export type Choice = { across?: boolean | null; action?: string | null; default?: ChoiceDefault | null; id?: string | null; multi?: boolean | null; name?: string | null; options: ChoiceOption[]; other?: Other | null; question?: string | null; recommended?: string | null; selected?: Picked | null; settled?: Settled | null; show?: Expr | null; values?: Record<string, unknown> | null };
+export type Choice = { across?: boolean | null; action?: string | null; default?: ChoiceDefault | null; id?: string | null; layout?: ChoiceLayout | null; mode?: ChoiceMode | null; multi?: boolean | null; name?: string | null; options: ChoiceOption[]; other?: Other | null; question?: string | null; recommended?: string | null; selected?: Picked | null; settled?: Settled | null; show?: Expr | null; style?: ChoiceStyle | null; values?: Record<string, unknown> | null };
 
 export type ChoiceDefault = { label?: string | null; until: string; value: string };
 
-export type ChoiceOption = { acts?: Act[] | null; confirm?: Confirm | null; label: string; src?: string | null; tap?: Tap | null; tone?: Tone | null; value: string; values?: Record<string, unknown> | null };
+export type ChoiceLayout = "cards";
+
+export type ChoiceMode = "send" | "fill";
+
+export type ChoiceOption = { acts?: Act[] | null; badge?: Label | null; confirm?: Confirm | null; icon?: string | null; label: string; src?: string | null; subtitle?: string | null; tap?: Tap | null; tone?: Tone | null; value: string; values?: Record<string, unknown> | null };
+
+export type ChoiceStyle = "follow_up";
 
 export type ColourField = { badge?: Label | null; changed?: boolean | null; checks?: Check[] | null; default?: FieldDefault | null; divider?: boolean | null; doc?: string | null; enabled?: Expr | null; error?: string | null; label?: string | null; name: string; open?: boolean | null; palette?: SeriesHue[] | null; show?: Expr | null; value?: SeriesHue | null; was?: string | null };
 

@@ -58,3 +58,45 @@ fn a_tabs_act_sends_its_own_action_and_never_picks_the_tab_while_the_tab_still_p
         vec![("tabs".into(), "open-option".into(), serde_json::json!({"option": "c"}))]
     );
 }
+
+#[test]
+fn a_card_sends_its_pick_and_a_multi_card_sends_the_next_selection() {
+    use crate::support::run::{fixture, run, sent};
+    let mut r = run(serde_json::json!({"type": "screen", "id": "s", "blocks": [fixture("choice-cards.json")]}));
+    let patch = "⚙ Patch in place · Fastest\nChange the one failing call and keep the API as it is.";
+    assert!(r.has("↺ Revert the change\nBack out the last merge and reopen the issue."));
+    assert_eq!(
+        sent(&r.press(patch)),
+        vec![("cards".into(), "plan".into(), serde_json::json!({"choice": "patch"}))]
+    );
+    let mut multi = fixture("choice-cards.json");
+    multi["name"] = "plan".into();
+    multi["multi"] = true.into();
+    multi["selected"] = serde_json::json!(["refactor"]);
+    let mut r = run(serde_json::json!({"type": "screen", "id": "s", "blocks": [multi]}));
+    assert_eq!(
+        sent(&r.press(patch))[0].2,
+        serde_json::json!({"plan": ["refactor", "patch"]})
+    );
+}
+
+#[test]
+fn a_follow_up_prompt_sends_itself_and_a_filling_one_puts_its_text_in_the_composer() {
+    use crate::support::run::{fixture, run, sent};
+    let mut r = run(serde_json::json!({"type": "screen", "id": "s", "blocks": [fixture("choice-follow-up.json")]}));
+    assert_eq!(
+        sent(&r.press("▶ Run tests")),
+        vec![(
+            "follow-up".into(),
+            "ask".into(),
+            serde_json::json!({"choice": "Run tests"})
+        )]
+    );
+    let mut fills = fixture("choice-follow-up.json");
+    fills["mode"] = "fill".into();
+    let mut r = run(serde_json::json!({"type": "screen", "id": "s", "blocks": [fills, fixture("composer-pill.json")]}));
+    assert!(sent(&r.press("Compare options")).is_empty(), "a fill sends nothing");
+    r.pass(vec![]);
+    let s = sent(&r.press("Send"));
+    assert_eq!(s[0].2["text"], "Compare options");
+}

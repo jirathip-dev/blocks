@@ -1,4 +1,4 @@
-use crate::guard::cx::{list, text, Cx, Node};
+use crate::guard::cx::{list, text, Cx, Fields, Node};
 use crate::guard::{Rule, Seen, Severity};
 
 pub(super) const RULE: Rule = Rule {
@@ -15,9 +15,12 @@ fn is_chips(b: &Node) -> bool {
     if b.kind == "chips" {
         return true;
     }
+    let set = |o: &Fields, k: &str| o.get(k).is_some_and(|v| !v.is_null());
     b.kind == "choice"
         && text(b.o, "name").is_some_and(|n| !n.trim().is_empty())
-        && list(b.o, "options").all(|o| o.get("src").is_none_or(serde_json::Value::is_null))
+        && text(b.o, "style").is_none()
+        && text(b.o, "layout").is_none()
+        && list(b.o, "options").all(|o| !["src", "icon", "subtitle", "badge"].iter().any(|k| set(o, k)))
 }
 
 pub(super) fn check(cx: &Cx, out: &mut Vec<Seen>) {

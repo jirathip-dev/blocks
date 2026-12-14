@@ -19,6 +19,7 @@ Guard version 19. A new error fails `blocks check`; a warning never fails.
 | `catalog/media` | error | 4 | a `src`, `avatar`, `poster` or sidebar `image` that starts with none of its catalog's `media` | Load a file only from a start the finding lists; else describe it in text. |
 | `catalog/open` | error | 4 | a tap with `open`, `sheet` or `thread` in a block held to a catalog | Send an action instead; the app opens the screen. |
 | `catalog/size` | error | 4 | more blocks than its catalog's `max.blocks` | Say it in fewer blocks. |
+| `chips/follow-up-many` | warn | 19 | a `style: follow_up` choice with more than 5 prompts | Keep follow-ups to 3–5 short prompts; move a larger set to a `choice` with cards or a `picker` field. |
 | `chips/too-many` | error | 16 | a chips block with more than 10 options | Use a `PickerField` (searchable picker) instead of a multi-row chip wall. |
 | `chrome/over-pillified` | error | 18 | more than 3 badges or pills on a single row or card, or more than 6 in one header or section | Keep at most 3 badges or pills on a row or card and at most 6 in a header or section; promote extra status pills to plain metadata or a table column. |
 | `render/clipped-text` | error | 2 | text is cut by its box with no ellipsis | Let the text wrap, or shorten it. |
@@ -45,7 +46,7 @@ Guard version 19. A new error fails `blocks check`; a warning never fails.
 | `lint/glance-heavy` | warn | 5 | a glance whose JSON is over 3,000 bytes | Send fewer rows or shorter lines: a Live Activity's state is at most 4 KB, and a form draws two rows. |
 | `guard/handlers-unlisted` | warn | 7 | no `handlers` declared: `lint/dead-control` does not check that an action names a handler | List the actions the host handles in `.blocks/guard.json`'s `handlers`; a name ending in `*` is a prefix. |
 | `guard/hatch-grew` | error | 12 | an escape hatch new since base with no reason in the baseline | Draw it with core kinds, or run `blocks check --tighten` and give its `hatches` entry in the baseline a `reason`. |
-| `lint/icon-unknown` | warn | 15 | a nav link's `icon` written as a name the built-in line icons lack, drawn as its text instead | Write a built-in icon name, as the finding lists, or a one-character glyph. |
+| `lint/icon-unknown` | warn | 15 | a nav link's or choice option's `icon` written as a name the built-in line icons lack, drawn as its text instead | Write a built-in icon name, as the finding lists, or a one-character glyph. |
 | `lint/island-unsized` | warn | 1 | an island with no size | Reserve its box with `size`, so the page does not jump when it loads. |
 | `lint/label-empty` | error | 1 | a blank button, act, chip, option or field label, row title, or message, tool or attachment name | Give it a label of one to three words. |
 | `lint/label-long` | error | 1 | a button, act or chip label, or a message's or tool's name, over 30 characters, a system message's divider label over 80, or a badge over 20 | Shorten it to a verb and its object; move the rest to a `confirm` or a `text` block. |
@@ -813,6 +814,88 @@ Correct:
   ],
   "id": "s",
   "title": "Queue",
+  "type": "screen"
+}
+```
+
+### `chips/follow-up-many`
+
+Incorrect:
+
+```json
+{
+  "blocks": [
+    {
+      "action": "ask",
+      "id": "next",
+      "options": [
+        {
+          "label": "Explain the diff",
+          "value": "Explain the diff"
+        },
+        {
+          "label": "Run tests",
+          "value": "Run tests"
+        },
+        {
+          "label": "Compare options",
+          "value": "Compare options"
+        },
+        {
+          "label": "Show the logs",
+          "value": "Show the logs"
+        },
+        {
+          "label": "Open the PR",
+          "value": "Open the PR"
+        },
+        {
+          "label": "Draft a reply",
+          "value": "Draft a reply"
+        },
+        {
+          "label": "Summarize the thread",
+          "value": "Summarize the thread"
+        }
+      ],
+      "style": "follow_up",
+      "type": "choice"
+    }
+  ],
+  "id": "s",
+  "title": "Chat",
+  "type": "screen"
+}
+```
+
+Correct:
+
+```json
+{
+  "blocks": [
+    {
+      "action": "ask",
+      "id": "next",
+      "options": [
+        {
+          "label": "Explain the diff",
+          "value": "Explain the diff"
+        },
+        {
+          "label": "Run tests",
+          "value": "Run tests"
+        },
+        {
+          "label": "Compare options",
+          "value": "Compare options"
+        }
+      ],
+      "style": "follow_up",
+      "type": "choice"
+    }
+  ],
+  "id": "s",
+  "title": "Chat",
   "type": "screen"
 }
 ```

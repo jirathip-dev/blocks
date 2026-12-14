@@ -1601,6 +1601,14 @@ function apply(screen2, ops) {
   return out;
 }
 
+// src/core/kind/choice.ts
+function choiceForm(b) {
+  if (b.style === "follow_up") return "follow_up";
+  if (b.options.some((o) => o.src != null)) return "tiles";
+  if (b.layout === "cards" || b.options.some((o) => o.icon != null || o.subtitle != null || o.badge != null)) return "cards";
+  return b.name ? "chips" : "answers";
+}
+
 // src/core/keys.ts
 var apple = () => typeof navigator !== "undefined" && /Mac|iPhone|iPad/.test(navigator.platform);
 function pressed(key, e, mac) {
@@ -4591,6 +4599,26 @@ var defs = {
           "null"
         ]
       },
+      "layout": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/ChoiceLayout"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "mode": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/ChoiceMode"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "multi": {
         "type": [
           "boolean",
@@ -4661,6 +4689,16 @@ var defs = {
           }
         ]
       },
+      "style": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/ChoiceStyle"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "values": {
         "additionalProperties": true,
         "type": [
@@ -4695,6 +4733,33 @@ var defs = {
     ],
     "type": "object"
   },
+  "ChoiceLayout": {
+    "anyOf": [
+      {
+        "enum": [
+          "cards"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
+      }
+    ]
+  },
+  "ChoiceMode": {
+    "anyOf": [
+      {
+        "enum": [
+          "send",
+          "fill"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
+      }
+    ]
+  },
   "ChoiceOption": {
     "properties": {
       "acts": {
@@ -4704,6 +4769,16 @@ var defs = {
         "type": [
           "array",
           "null"
+        ]
+      },
+      "badge": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Label"
+          },
+          {
+            "type": "null"
+          }
         ]
       },
       "confirm": {
@@ -4716,10 +4791,22 @@ var defs = {
           }
         ]
       },
+      "icon": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
       "label": {
         "type": "string"
       },
       "src": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "subtitle": {
         "type": [
           "string",
           "null"
@@ -4761,6 +4848,19 @@ var defs = {
       "label"
     ],
     "type": "object"
+  },
+  "ChoiceStyle": {
+    "anyOf": [
+      {
+        "enum": [
+          "follow_up"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
+      }
+    ]
   },
   "ColourField": {
     "additionalProperties": true,
@@ -18572,6 +18672,7 @@ export {
   check,
   chips,
   choice,
+  choiceForm,
   choices,
   choose,
   codeDigits,

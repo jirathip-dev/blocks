@@ -2344,7 +2344,7 @@
     },
     "Choice": {
       "additionalProperties": true,
-      "description": "Options to pick from: buttons that send an answer, a grid of pictures, or chips kept under a name; with `across: true`, a chip row stays on one horizontally scrolling line with edge fades on overflow.",
+      "description": "Options to pick from: buttons that send an answer, a grid of pictures, cards, chips kept under a name, or `style: follow_up` prompts that `send` or `fill`; with `across: true`, a chip or prompt row stays on one horizontally scrolling line with edge fades on overflow.",
       "properties": {
         "across": {
           "type": [
@@ -2372,6 +2372,26 @@
           "type": [
             "string",
             "null"
+          ]
+        },
+        "layout": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ChoiceLayout"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "mode": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ChoiceMode"
+            },
+            {
+              "type": "null"
+            }
           ]
         },
         "multi": {
@@ -2444,6 +2464,16 @@
             }
           ]
         },
+        "style": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ChoiceStyle"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "values": {
           "additionalProperties": true,
           "type": [
@@ -2479,8 +2509,35 @@
       ],
       "type": "object"
     },
+    "ChoiceLayout": {
+      "anyOf": [
+        {
+          "enum": [
+            "cards"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "string"
+        }
+      ]
+    },
+    "ChoiceMode": {
+      "anyOf": [
+        {
+          "enum": [
+            "send",
+            "fill"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "string"
+        }
+      ]
+    },
     "ChoiceOption": {
-      "description": "One answer of a choice; `src` is its picture; a `tap` runs instead of the choice's action; a chip's `tone` colours it and its `acts` (at most 3) sit after its label.",
+      "description": "One answer of a choice; `src` is its picture; a `tap` runs instead of the choice's action; a chip's `tone` colours it and its `acts` (at most 3) sit after its label; an `icon`, `subtitle` or `badge` draws it as a card.",
       "properties": {
         "acts": {
           "items": {
@@ -2489,6 +2546,16 @@
           "type": [
             "array",
             "null"
+          ]
+        },
+        "badge": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Label"
+            },
+            {
+              "type": "null"
+            }
           ]
         },
         "confirm": {
@@ -2501,10 +2568,22 @@
             }
           ]
         },
+        "icon": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
         "label": {
           "type": "string"
         },
         "src": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "subtitle": {
           "type": [
             "string",
             "null"
@@ -2546,6 +2625,19 @@
         "label"
       ],
       "type": "object"
+    },
+    "ChoiceStyle": {
+      "anyOf": [
+        {
+          "enum": [
+            "follow_up"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "string"
+        }
+      ]
     },
     "ColourField": {
       "additionalProperties": true,

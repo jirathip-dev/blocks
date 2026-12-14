@@ -1,10 +1,11 @@
 import { useContext, useEffect, useRef } from "react";
 import { type Act, actionOf, type Choice, haptic, toneVar } from "../../../src/core/index.ts";
 import { scrollFade } from "../../../src/fade.ts";
+import { fill, roam } from "../../../src/prompt.ts";
 import { Cx, type Ctx } from "../act.ts";
 import { btn, out, sends, urlOf, type V } from "../draw.ts";
 import { h } from "../h.ts";
-import { svgIcon } from "../icon.ts";
+import { iconMark, svgIcon } from "../icon.ts";
 import { settled } from "../settled.ts";
 
 export function chips({ b, hooks }: V<Choice>) {
@@ -36,4 +37,23 @@ function act(a: Act, i: number, b: Choice, cx: Ctx) {
   const own = { key: i, "aria-label": a.label, title: a.label, "data-action": sends(a.tap, a.action), "data-act": k || undefined };
   if (url) return h("a", "btn ia", { ...own, ...out(url) }, face);
   return h("button", "ia", { ...own, type: "button", disabled: (k !== undefined && cx.v.acts.has(k)) || undefined, onClick: go }, face);
+}
+
+/// A choice's `style: follow_up`: one pill per suggested prompt that sends it, or with `mode: fill` puts it in the composer.
+export function followUp({ b, hooks }: V<Choice>) {
+  const cx = useContext(Cx);
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => (b.across && ref.current ? scrollFade(ref.current, "x") : undefined), [b.across]);
+  const fills = b.mode === "fill";
+  const pill = (o: Choice["options"][number]) => {
+    const tv = toneVar(o.tone);
+    const go = (e: { currentTarget: HTMLElement }) => {
+      if (fills && fill(e.currentTarget, o.value)) return;
+      if (b.action) void cx.act({ action: b.action, block: b.id, values: { ...b.values, ...o.values, [b.name ?? "choice"]: o.value } });
+    };
+    const own = { key: o.value, type: "button", "data-action": (!fills && b.action) || undefined, style: tv ? { "--t": tv } : undefined, onClick: go };
+    return h("button", o.tone ? `${o.tone} toned` : "", own, iconMark(o.icon, "fup-i"), h("span", "as-chip-label", null, o.label));
+  };
+  const keys = (e: { key: string; target: EventTarget | null; preventDefault(): void; currentTarget: HTMLElement }) => roam(e, e.currentTarget);
+  return h("div", b.across ? "fup across" : "fup", { ...hooks, ref, onKeyDown: keys }, ...b.options.map(pill));
 }

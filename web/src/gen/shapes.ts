@@ -2310,6 +2310,26 @@ export const defs: Record<string, Shape> = {
           "null"
         ]
       },
+      "layout": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/ChoiceLayout"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "mode": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/ChoiceMode"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "multi": {
         "type": [
           "boolean",
@@ -2380,6 +2400,16 @@ export const defs: Record<string, Shape> = {
           }
         ]
       },
+      "style": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/ChoiceStyle"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "values": {
         "additionalProperties": true,
         "type": [
@@ -2414,6 +2444,33 @@ export const defs: Record<string, Shape> = {
     ],
     "type": "object"
   },
+  "ChoiceLayout": {
+    "anyOf": [
+      {
+        "enum": [
+          "cards"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
+      }
+    ]
+  },
+  "ChoiceMode": {
+    "anyOf": [
+      {
+        "enum": [
+          "send",
+          "fill"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
+      }
+    ]
+  },
   "ChoiceOption": {
     "properties": {
       "acts": {
@@ -2423,6 +2480,16 @@ export const defs: Record<string, Shape> = {
         "type": [
           "array",
           "null"
+        ]
+      },
+      "badge": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Label"
+          },
+          {
+            "type": "null"
+          }
         ]
       },
       "confirm": {
@@ -2435,10 +2502,22 @@ export const defs: Record<string, Shape> = {
           }
         ]
       },
+      "icon": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
       "label": {
         "type": "string"
       },
       "src": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "subtitle": {
         "type": [
           "string",
           "null"
@@ -2480,6 +2559,19 @@ export const defs: Record<string, Shape> = {
       "label"
     ],
     "type": "object"
+  },
+  "ChoiceStyle": {
+    "anyOf": [
+      {
+        "enum": [
+          "follow_up"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
+      }
+    ]
   },
   "ColourField": {
     "additionalProperties": true,

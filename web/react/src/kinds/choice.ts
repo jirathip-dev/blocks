@@ -1,19 +1,23 @@
 import { type FormEvent, useContext, useState } from "react";
-import { type Choice, linkable } from "../../../src/core/index.ts";
-import { Cx } from "../act.ts";
-import { btn, out, sends, ticked, urlOf, type V } from "../draw.ts";
+import { type Choice, choiceForm, linkable, toneVar } from "../../../src/core/index.ts";
+import { roam } from "../../../src/prompt.ts";
+import { Cx, type Ctx } from "../act.ts";
+import { btn, out, sends, tag, ticked, urlOf, type V } from "../draw.ts";
 import { h } from "../h.ts";
+import { iconMark } from "../icon.ts";
 import { settled } from "../settled.ts";
-import { chips } from "./chips.ts";
+import { chips, followUp } from "./chips.ts";
 
 export function choice({ b, hooks }: V<Choice>) {
   const cx = useContext(Cx);
   const [v, setV] = useState("");
   const opts = [...b.options].sort((x, y) => Number(y.value === b.recommended) - Number(x.value === b.recommended));
-  const tiled = b.options.some((o) => o.src != null);
-  if (b.name && !tiled) return chips({ b, hooks });
+  const shape = choiceForm(b);
+  if (shape === "follow_up") return followUp({ b, hooks });
+  if (shape === "chips") return chips({ b, hooks });
+  const tiled = shape === "tiles";
   const picked = Array.isArray(b.selected) ? b.selected[0] : b.selected;
-  const picks = opts.map((o) => {
+  const picks = shape === "cards" ? [cards(b, cx)] : opts.map((o) => {
     const url = urlOf(o.tap);
     const go = () => (o.tap ? cx.tap(o.tap) : b.action && void cx.act({ action: b.action, block: b.id, values: { ...b.values, ...o.values, [b.name ?? "choice"]: o.value }, confirm: o.confirm }));
     const on = o.value === picked;
@@ -37,3 +41,32 @@ export function choice({ b, hooks }: V<Choice>) {
 }
 
 const pic = (src: string | null | undefined) => (src && linkable(src) ? h("img", "pic", { src, alt: "", "aria-hidden": "true", loading: "lazy" }) : h("span", "pic", { "aria-hidden": "true" }));
+
+function cards(b: Choice, cx: Ctx) {
+  const key = b.name ?? "choice";
+  const sel = [b.selected ?? []].flat();
+  const card = (o: Choice["options"][number]) => {
+    const on = sel.includes(o.value);
+    const tv = toneVar(o.tone);
+    const go = () => {
+      if (o.tap) return cx.tap(o.tap);
+      const next = on ? sel.filter((v) => v !== o.value) : [...sel, o.value];
+      if (b.action) void cx.act({ action: b.action, block: b.id, values: { ...b.values, ...o.values, [key]: b.multi ? next : o.value }, confirm: o.confirm });
+    };
+    const cls = ["pick oc-card", on ? "on" : "", o.tone ?? "", o.tone ? "toned" : ""].filter(Boolean).join(" ");
+    const pressed = b.selected != null || b.multi ? String(on) : undefined;
+    const kids = [
+      iconMark(o.icon, "oc-i"),
+      h("span", on ? "as-picked-label" : "oc-l", null, o.label),
+      o.value === b.recommended ? tag("oc-rec", { text: "Recommended" }, cx, { key: "rec" }) : null,
+      o.badge ? tag("oc-b", o.badge, cx, { key: "badge" }) : null,
+      o.subtitle ? h("small", "oc-s", null, o.subtitle) : null,
+    ];
+    const own = { key: o.value, "aria-pressed": pressed, style: tv ? { "--t": tv } : undefined };
+    const url = urlOf(o.tap);
+    if (url) return h("a", `btn ${cls}`, { ...own, ...out(url) }, ...kids);
+    return h("button", cls, { ...own, type: "button", "data-action": sends(o.tap, b.action) || undefined, onClick: go }, ...kids);
+  };
+  const keys = (e: { key: string; target: EventTarget | null; preventDefault(): void; currentTarget: HTMLElement }) => roam(e, e.currentTarget);
+  return h("div", "oc", { onKeyDown: keys }, ...b.options.map(card));
+}

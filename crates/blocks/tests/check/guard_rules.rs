@@ -408,3 +408,53 @@ fn shell_side_chrome_allows_nav_search_and_bar_nav() {
     });
     assert_eq!(rules_of(bar_with_content), Vec::<String>::new());
 }
+
+#[test]
+fn follow_up_prompts_warn_past_5_and_cards_or_follow_ups_never_count_as_a_chip_wall() {
+    let screen = |extra: Value, n: usize| {
+        let mut b = json!({"type": "choice", "id": "next", "action": "ask", "options": (1..=n).map(chip_opt).collect::<Vec<_>>()});
+        if let (Some(b), Some(e)) = (b.as_object_mut(), extra.as_object()) {
+            b.extend(e.clone());
+        }
+        json!({"type": "screen", "id": "s", "title": "Chat", "blocks": [b]})
+    };
+    let follow = json!({"style": "follow_up"});
+    let seen = guard::lint(&Built::new(screen(follow.clone(), 6)), &[]);
+    assert_eq!(
+        seen.iter().map(|s| s.rule.as_str()).collect::<Vec<_>>(),
+        ["chips/follow-up-many"]
+    );
+    assert_eq!(
+        (seen[0].at.as_str(), seen[0].detail.as_str()),
+        ("screen#s/choice#next", "6 prompts")
+    );
+    let finding = guard::finding(seen[0].clone(), "screens/s.json").unwrap();
+    assert_eq!(finding.severity, Severity::Warn);
+    assert_eq!(rules_of(screen(follow, 5)), Vec::<String>::new());
+    assert_eq!(
+        rules_of(screen(json!({"name": "repo", "layout": "cards"}), 11)),
+        Vec::<String>::new()
+    );
+    assert_eq!(
+        rules_of(screen(json!({"name": "repo"}), 11)),
+        vec!["chips/too-many".to_string()]
+    );
+}
+
+#[test]
+fn a_card_or_prompt_label_over_30_a_card_badge_over_20_and_an_unknown_option_icon_are_flagged() {
+    let long = "Refactor the whole parser module now";
+    let b = json!({"type": "choice", "id": "plan", "action": "plan", "layout": "cards", "options": [
+        {"value": "a", "label": long},
+        {"value": "b", "label": "Patch", "badge": {"text": "Fastest by a long long way"}},
+        {"value": "c", "label": "Revert", "icon": "rocket"}
+    ]});
+    let rules = rules_of(json!({"type": "screen", "id": "s", "title": "Plan", "blocks": [b]}));
+    assert_eq!(rules.iter().filter(|r| *r == "lint/label-long").count(), 2, "{rules:?}");
+    assert!(rules.contains(&"lint/icon-unknown".to_string()), "{rules:?}");
+    let answers = json!({"type": "choice", "id": "q", "action": "answer", "options": [{"value": "a", "label": long}]});
+    assert_eq!(
+        rules_of(json!({"type": "screen", "id": "s", "title": "Plan", "blocks": [answers]})),
+        Vec::<String>::new()
+    );
+}

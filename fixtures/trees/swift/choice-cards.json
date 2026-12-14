@@ -1,0 +1,9 @@
+{
+  "kind": "choice",
+  "id": "cards",
+  "variant": null,
+  "drawn": "native",
+  "role": "group",
+  "name": "How should the agent fix it?",
+  "children": []
+}

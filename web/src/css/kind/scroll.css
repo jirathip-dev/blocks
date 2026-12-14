@@ -3,10 +3,10 @@
 .chips.across{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
 .chips.across>*{flex:none}
 .cmp .th{scrollbar-width:none}
-:is(.list.across,.chips.across,.cmp .th)[data-fade-x=none]{mask-image:none;-webkit-mask-image:none}
-:is(.list.across,.chips.across,.cmp .th)[data-fade-x=start]{mask-image:linear-gradient(var(--fade-dir),transparent 0,var(--fg) var(--fade-d));-webkit-mask-image:linear-gradient(var(--fade-dir),transparent 0,var(--fg) var(--fade-d))}
-:is(.list.across,.chips.across,.cmp .th)[data-fade-x=end]{mask-image:linear-gradient(var(--fade-dir),var(--fg) calc(100% - var(--fade-d)),transparent 100%);-webkit-mask-image:linear-gradient(var(--fade-dir),var(--fg) calc(100% - var(--fade-d)),transparent 100%)}
-:is(.list.across,.chips.across,.cmp .th)[data-fade-x=both]{mask-image:linear-gradient(var(--fade-dir),transparent 0,var(--fg) var(--fade-d),var(--fg) calc(100% - var(--fade-d)),transparent 100%);-webkit-mask-image:linear-gradient(var(--fade-dir),transparent 0,var(--fg) var(--fade-d),var(--fg) calc(100% - var(--fade-d)),transparent 100%)}
+:is(.list.across,.chips.across,.fup.across,.cmp .th)[data-fade-x=none]{mask-image:none;-webkit-mask-image:none}
+:is(.list.across,.chips.across,.fup.across,.cmp .th)[data-fade-x=start]{mask-image:linear-gradient(var(--fade-dir),transparent 0,var(--fg) var(--fade-d));-webkit-mask-image:linear-gradient(var(--fade-dir),transparent 0,var(--fg) var(--fade-d))}
+:is(.list.across,.chips.across,.fup.across,.cmp .th)[data-fade-x=end]{mask-image:linear-gradient(var(--fade-dir),var(--fg) calc(100% - var(--fade-d)),transparent 100%);-webkit-mask-image:linear-gradient(var(--fade-dir),var(--fg) calc(100% - var(--fade-d)),transparent 100%)}
+:is(.list.across,.chips.across,.fup.across,.cmp .th)[data-fade-x=both]{mask-image:linear-gradient(var(--fade-dir),transparent 0,var(--fg) var(--fade-d),var(--fg) calc(100% - var(--fade-d)),transparent 100%);-webkit-mask-image:linear-gradient(var(--fade-dir),transparent 0,var(--fg) var(--fade-d),var(--fg) calc(100% - var(--fade-d)),transparent 100%)}
 .scr.follow:has(>.msgs){display:flex;flex-direction:column;height:var(--view);max-height:100%}
 .scr>.msgs{--fade-top:var(--fade-d)}
 .scr.float>.msgs{--fade-top:calc(var(--hit) + 2 * var(--s3))}

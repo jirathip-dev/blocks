@@ -1,0 +1,1544 @@
+{
+  "action": "plan",
+  "id": "cards",
+  "options": [
+    {
+      "badge": {
+        "text": "Fastest",
+        "tone": "ok"
+      },
+      "icon": "gear",
+      "label": "Patch in place",
+      "subtitle": "Change the one failing call and keep the API as it is.",
+      "value": "patch-0"
+    },
+    {
+      "icon": "grid",
+      "label": "Refactor module",
+      "subtitle": "Split the parser so the fix lands once for every caller.",
+      "value": "refactor-1"
+    },
+    {
+      "icon": "↺",
+      "label": "Revert the change",
+      "subtitle": "Back out the last merge and reopen the issue.",
+      "tone": "warn",
+      "value": "revert-2"
+    },
+    {
+      "badge": {
+        "text": "Fastest",
+        "tone": "ok"
+      },
+      "icon": "gear",
+      "label": "Patch in place",
+      "subtitle": "Change the one failing call and keep the API as it is.",
+      "value": "patch-3"
+    },
+    {
+      "icon": "grid",
+      "label": "Refactor module",
+      "subtitle": "Split the parser so the fix lands once for every caller.",
+      "value": "refactor-4"
+    },
+    {
+      "icon": "↺",
+      "label": "Revert the change",
+      "subtitle": "Back out the last merge and reopen the issue.",
+      "tone": "warn",
+      "value": "revert-5"
+    },
+    {
+      "badge": {
+        "text": "Fastest",
+        "tone": "ok"
+      },
+      "icon": "gear",
+      "label": "Patch in place",
+      "subtitle": "Change the one failing call and keep the API as it is.",
+      "value": "patch-6"
+    },
+    {
+      "icon": "grid",
+      "label": "Refactor module",
+      "subtitle": "Split the parser so the fix lands once for every caller.",
+      "value": "refactor-7"
+    },
+    {
+      "icon": "↺",
+      "label": "Revert the change",
+      "subtitle": "Back out the last merge and reopen the issue.",
+      "tone": "warn",
+      "value": "revert-8"
+    },
+    {
+      "badge": {
+        "text": "Fastest",
+        "tone": "ok"
+      },
+      "icon": "gear",
+      "label": "Patch in place",
+      "subtitle": "Change the one failing call and keep the API as it is.",
+      "value": "patch-9"
+    },
+    {
+      "icon": "grid",
+      "label": "Refactor module",
+      "subtitle": "Split the parser so the fix lands once for every caller.",
+      "value": "refactor-10"
+    },
+    {
+      "icon": "↺",
+      "label": "Revert the change",
+      "subtitle": "Back out the last merge and reopen the issue.",
+      "tone": "warn",
+      "value": "revert-11"
+    },
+    {
+      "badge": {
+        "text": "Fastest",
+        "tone": "ok"
+      },
+      "icon": "gear",
+      "label": "Patch in place",
+      "subtitle": "Change the one failing call and keep the API as it is.",
+      "value": "patch-12"
+    },
+    {
+      "icon": "grid",
+      "label": "Refactor module",
+      "subtitle": "Split the parser so the fix lands once for every caller.",
+      "value": "refactor-13"
+    },
+    {
+      "icon": "↺",
+      "label": "Revert the change",
+      "subtitle": "Back out the last merge and reopen the issue.",
+      "tone": "warn",
+      "value": "revert-14"
+    },
+    {
+      "badge": {
+        "text": "Fastest",
+        "tone": "ok"
+      },
+      "icon": "gear",
+      "label": "Patch in place",
+      "subtitle": "Change the one failing call and keep the API as it is.",
+      "value": "patch-15"
+    },
+    {
+      "icon": "grid",
+      "label": "Refactor module",
+      "subtitle": "Split the parser so the fix lands once for every caller.",
+      "value": "refactor-16"
+    },
+    {
+      "icon": "↺",
+      "label": "Revert the change",
+      "subtitle": "Back out the last merge and reopen the issue.",
+      "tone": "warn",
+      "value": "revert-17"
+    },
+    {
+      "badge": {
+        "text": "Fastest",
+        "tone": "ok"
+      },
+      "icon": "gear",
+      "label": "Patch in place",
+      "subtitle": "Change the one failing call and keep the API as it is.",
+      "value": "patch-18"
+    },
+    {
+      "icon": "grid",
+      "label": "Refactor module",
+      "subtitle": "Split the parser so the fix lands once for every caller.",
+      "value": "refactor-19"
+    },
+    {
+      "icon": "↺",
+      "label": "Revert the change",
+      "subtitle": "Back out the last merge and reopen the issue.",
+      "tone": "warn",
+      "value": "revert-20"
+    },
+    {
+      "badge": {
+        "text": "Fastest",
+        "tone": "ok"
+      },
+      "icon": "gear",
+      "label": "Patch in place",
+      "subtitle": "Change the one failing call and keep the API as it is.",
+      "value": "patch-21"
+    },
+    {
+      "icon": "grid",
+      "label": "Refactor module",
+      "subtitle": "Split the parser so the fix lands once for every caller.",
+      "value": "refactor-22"
+    },
+    {
+      "icon": "↺",
+      "label": "Revert the change",
+      "subtitle": "Back out the last merge and reopen the issue.",
+      "tone": "warn",
+      "value": "revert-23"
+    },
+    {
+      "badge": {
+        "text": "Fastest",
+        "tone": "ok"
+      },
+      "icon": "gear",
+      "label": "Patch in place",
+      "subtitle": "Change the one failing call and keep the API as it is.",
+      "value": "patch-24"
+    },
+    {
+      "icon": "grid",
+      "label": "Refactor module",
+      "subtitle": "Split the parser so the fix lands once for every caller.",
+      "value": "refactor-25"
+    },
+    {
+      "icon": "↺",
+      "label": "Revert the change",
+      "subtitle": "Back out the last merge and reopen the issue.",
+      "tone": "warn",
+      "value": "revert-26"
+    },
+    {
+      "badge": {
+        "text": "Fastest",
+        "tone": "ok"
+      },
+      "icon": "gear",
+      "label": "Patch in place",
+      "subtitle": "Change the one failing call and keep the API as it is.",
+      "value": "patch-27"
+    },
+    {
+      "icon": "grid",
+      "label": "Refactor module",
+      "subtitle": "Split the parser so the fix lands once for every caller.",
+      "value": "refactor-28"
+    },
+    {
+      "icon": "↺",
+      "label": "Revert the change",
+      "subtitle": "Back out the last merge and reopen the issue.",
+      "tone": "warn",
+      "value": "revert-29"
+    },
+    {
+      "badge": {
+        "text": "Fastest",
+        "tone": "ok"
+      },
+      "icon": "gear",
+      "label": "Patch in place",
+      "subtitle": "Change the one failing call and keep the API as it is.",
+      "value": "patch-30"
+    },
+    {
+      "icon": "grid",
+      "label": "Refactor module",
+      "subtitle": "Split the parser so the fix lands once for every caller.",
+      "value": "refactor-31"
+    },
+    {
+      "icon": "↺",
+      "label": "Revert the change",
+      "subtitle": "Back out the last merge and reopen the issue.",
+      "tone": "warn",
+      "value": "revert-32"
+    },
+    {
+      "badge": {
+        "text": "Fastest",
+        "tone": "ok"
+      },
+      "icon": "gear",
+      "label": "Patch in place",
+      "subtitle": "Change the one failing call and keep the API as it is.",
+      "value": "patch-33"
+    },
+    {
+      "icon": "grid",
+      "label": "Refactor module",
+      "subtitle": "Split the parser so the fix lands once for every caller.",
+      "value": "refactor-34"
+    },
+    {
+      "icon": "↺",
+      "label": "Revert the change",
+      "subtitle": "Back out the last merge and reopen the issue.",
+      "tone": "warn",
+      "value": "revert-35"
+    },
+    {
+      "badge": {
+        "text": "Fastest",
+        "tone": "ok"
+      },
+      "icon": "gear",
+      "label": "Patch in place",
+      "subtitle": "Change the one failing call and keep the API as it is.",
+      "value": "patch-36"
+    },
+    {
+      "icon": "grid",
+      "label": "Refactor module",
+      "subtitle": "Split the parser so the fix lands once for every caller.",
+      "value": "refactor-37"
+    },
+    {
+      "icon": "↺",
+      "label": "Revert the change",
+      "subtitle": "Back out the last merge and reopen the issue.",
+      "tone": "warn",
+      "value": "revert-38"
+    },
+    {
+      "badge": {
+        "text": "Fastest",
+        "tone": "ok"
+      },
+      "icon": "gear",
+      "label": "Patch in place",
+      "subtitle": "Change the one failing call and keep the API as it is.",
+      "value": "patch-39"
+    },
+    {
+      "icon": "grid",
+      "label": "Refactor module",
+      "subtitle": "Split the parser so the fix lands once for every caller.",
+      "value": "refactor-40"
+    },
+    {
+      "icon": "↺",
+      "label": "Revert the change",
+      "subtitle": "Back out the last merge and reopen the issue.",
+      "tone": "warn",
+      "value": "revert-41"
+    },
+    {
+      "badge": {
+        "text": "Fastest",
+        "tone": "ok"
+      },
+      "icon": "gear",
+      "label": "Patch in place",
+      "subtitle": "Change the one failing call and keep the API as it is.",
+      "value": "patch-42"
+    },
+    {
+      "icon": "grid",
+      "label": "Refactor module",
+      "subtitle": "Split the parser so the fix lands once for every caller.",
+      "value": "refactor-43"
+    },
+    {
+      "icon": "↺",
+      "label": "Revert the change",
+      "subtitle": "Back out the last merge and reopen the issue.",
+      "tone": "warn",
+      "value": "revert-44"
+    },
+    {
+      "badge": {
+        "text": "Fastest",
+        "tone": "ok"
+      },
+      "icon": "gear",
+      "label": "Patch in place",
+      "subtitle": "Change the one failing call and keep the API as it is.",
+      "value": "patch-45"
+    },
+    {
+      "icon": "grid",
+      "label": "Refactor module",
+      "subtitle": "Split the parser so the fix lands once for every caller.",
+      "value": "refactor-46"
+    },
+    {
+      "icon": "↺",
+      "label": "Revert the change",
+      "subtitle": "Back out the last merge and reopen the issue.",
+      "tone": "warn",
+      "value": "revert-47"
+    },
+    {
+      "badge": {
+        "text": "Fastest",
+        "tone": "ok"
+      },
+      "icon": "gear",
+      "label": "Patch in place",
+      "subtitle": "Change the one failing call and keep the API as it is.",
+      "value": "patch-48"
+    },
+    {
+      "icon": "grid",
+      "label": "Refactor module",
+      "subtitle": "Split the parser so the fix lands once for every caller.",
+      "value": "refactor-49"
+    },
+    {
+      "icon": "↺",
+      "label": "Revert the change",
+      "subtitle": "Back out the last merge and reopen the issue.",
+      "tone": "warn",
+      "value": "revert-50"
+    },
+    {
+      "badge": {
+        "text": "Fastest",
+        "tone": "ok"
+      },
+      "icon": "gear",
+      "label": "Patch in place",
+      "subtitle": "Change the one failing call and keep the API as it is.",
+      "value": "patch-51"
+    },
+    {
+      "icon": "grid",
+      "label": "Refactor module",
+      "subtitle": "Split the parser so the fix lands once for every caller.",
+      "value": "refactor-52"
+    },
+    {
+      "icon": "↺",
+      "label": "Revert the change",
+      "subtitle": "Back out the last merge and reopen the issue.",
+      "tone": "warn",
+      "value": "revert-53"
+    },
+    {
+      "badge": {
+        "text": "Fastest",
+        "tone": "ok"
+      },
+      "icon": "gear",
+      "label": "Patch in place",
+      "subtitle": "Change the one failing call and keep the API as it is.",
+      "value": "patch-54"
+    },
+    {
+      "icon": "grid",
+      "label": "Refactor module",
+      "subtitle": "Split the parser so the fix lands once for every caller.",
+      "value": "refactor-55"
+    },
+    {
+      "icon": "↺",
+      "label": "Revert the change",
+      "subtitle": "Back out the last merge and reopen the issue.",
+      "tone": "warn",
+      "value": "revert-56"
+    },
+    {
+      "badge": {
+        "text": "Fastest",
+        "tone": "ok"
+      },
+      "icon": "gear",
+      "label": "Patch in place",
+      "subtitle": "Change the one failing call and keep the API as it is.",
+      "value": "patch-57"
+    },
+    {
+      "icon": "grid",
+      "label": "Refactor module",
+      "subtitle": "Split the parser so the fix lands once for every caller.",
+      "value": "refactor-58"
+    },
+    {
+      "icon": "↺",
+      "label": "Revert the change",
+      "subtitle": "Back out the last merge and reopen the issue.",
+      "tone": "warn",
+      "value": "revert-59"
+    },
+    {
+      "badge": {
+        "text": "Fastest",
+        "tone": "ok"
+      },
+      "icon": "gear",
+      "label": "Patch in place",
+      "subtitle": "Change the one failing call and keep the API as it is.",
+      "value": "patch-60"
+    },
+    {
+      "icon": "grid",
+      "label": "Refactor module",
+      "subtitle": "Split the parser so the fix lands once for every caller.",
+      "value": "refactor-61"
+    },
+    {
+      "icon": "↺",
+      "label": "Revert the change",
+      "subtitle": "Back out the last merge and reopen the issue.",
+      "tone": "warn",
+      "value": "revert-62"
+    },
+    {
+      "badge": {
+        "text": "Fastest",
+        "tone": "ok"
+      },
+      "icon": "gear",
+      "label": "Patch in place",
+      "subtitle": "Change the one failing call and keep the API as it is.",
+      "value": "patch-63"
+    },
+    {
+      "icon": "grid",
+      "label": "Refactor module",
+      "subtitle": "Split the parser so the fix lands once for every caller.",
+      "value": "refactor-64"
+    },
+    {
+      "icon": "↺",
+      "label": "Revert the change",
+      "subtitle": "Back out the last merge and reopen the issue.",
+      "tone": "warn",
+      "value": "revert-65"
+    },
+    {
+      "badge": {
+        "text": "Fastest",
+        "tone": "ok"
+      },
+      "icon": "gear",
+      "label": "Patch in place",
+      "subtitle": "Change the one failing call and keep the API as it is.",
+      "value": "patch-66"
+    },
+    {
+      "icon": "grid",
+      "label": "Refactor module",
+      "subtitle": "Split the parser so the fix lands once for every caller.",
+      "value": "refactor-67"
+    },
+    {
+      "icon": "↺",
+      "label": "Revert the change",
+      "subtitle": "Back out the last merge and reopen the issue.",
+      "tone": "warn",
+      "value": "revert-68"
+    },
+    {
+      "badge": {
+        "text": "Fastest",
+        "tone": "ok"
+      },
+      "icon": "gear",
+      "label": "Patch in place",
+      "subtitle": "Change the one failing call and keep the API as it is.",
+      "value": "patch-69"
+    },
+    {
+      "icon": "grid",
+      "label": "Refactor module",
+      "subtitle": "Split the parser so the fix lands once for every caller.",
+      "value": "refactor-70"
+    },
+    {
+      "icon": "↺",
+      "label": "Revert the change",
+      "subtitle": "Back out the last merge and reopen the issue.",
+      "tone": "warn",
+      "value": "revert-71"
+    },
+    {
+      "badge": {
+        "text": "Fastest",
+        "tone": "ok"
+      },
+      "icon": "gear",
+      "label": "Patch in place",
+      "subtitle": "Change the one failing call and keep the API as it is.",
+      "value": "patch-72"
+    },
+    {
+      "icon": "grid",
+      "label": "Refactor module",
+      "subtitle": "Split the parser so the fix lands once for every caller.",
+      "value": "refactor-73"
+    },
+    {
+      "icon": "↺",
+      "label": "Revert the change",
+      "subtitle": "Back out the last merge and reopen the issue.",
+      "tone": "warn",
+      "value": "revert-74"
+    },
+    {
+      "badge": {
+        "text": "Fastest",
+        "tone": "ok"
+      },
+      "icon": "gear",
+      "label": "Patch in place",
+      "subtitle": "Change the one failing call and keep the API as it is.",
+      "value": "patch-75"
+    },
+    {
+      "icon": "grid",
+      "label": "Refactor module",
+      "subtitle": "Split the parser so the fix lands once for every caller.",
+      "value": "refactor-76"
+    },
+    {
+      "icon": "↺",
+      "label": "Revert the change",
+      "subtitle": "Back out the last merge and reopen the issue.",
+      "tone": "warn",
+      "value": "revert-77"
+    },
+    {
+      "badge": {
+        "text": "Fastest",
+        "tone": "ok"
+      },
+      "icon": "gear",
+      "label": "Patch in place",
+      "subtitle": "Change the one failing call and keep the API as it is.",
+      "value": "patch-78"
+    },
+    {
+      "icon": "grid",
+      "label": "Refactor module",
+      "subtitle": "Split the parser so the fix lands once for every caller.",
+      "value": "refactor-79"
+    },
+    {
+      "icon": "↺",
+      "label": "Revert the change",
+      "subtitle": "Back out the last merge and reopen the issue.",
+      "tone": "warn",
+      "value": "revert-80"
+    },
+    {
+      "badge": {
+        "text": "Fastest",
+        "tone": "ok"
+      },
+      "icon": "gear",
+      "label": "Patch in place",
+      "subtitle": "Change the one failing call and keep the API as it is.",
+      "value": "patch-81"
+    },
+    {
+      "icon": "grid",
+      "label": "Refactor module",
+      "subtitle": "Split the parser so the fix lands once for every caller.",
+      "value": "refactor-82"
+    },
+    {
+      "icon": "↺",
+      "label": "Revert the change",
+      "subtitle": "Back out the last merge and reopen the issue.",
+      "tone": "warn",
+      "value": "revert-83"
+    },
+    {
+      "badge": {
+        "text": "Fastest",
+        "tone": "ok"
+      },
+      "icon": "gear",
+      "label": "Patch in place",
+      "subtitle": "Change the one failing call and keep the API as it is.",
+      "value": "patch-84"
+    },
+    {
+      "icon": "grid",
+      "label": "Refactor module",
+      "subtitle": "Split the parser so the fix lands once for every caller.",
+      "value": "refactor-85"
+    },
+    {
+      "icon": "↺",
+      "label": "Revert the change",
+      "subtitle": "Back out the last merge and reopen the issue.",
+      "tone": "warn",
+      "value": "revert-86"
+    },
+    {
+      "badge": {
+        "text": "Fastest",
+        "tone": "ok"
+      },
+      "icon": "gear",
+      "label": "Patch in place",
+      "subtitle": "Change the one failing call and keep the API as it is.",
+      "value": "patch-87"
+    },
+    {
+      "icon": "grid",
+      "label": "Refactor module",
+      "subtitle": "Split the parser so the fix lands once for every caller.",
+      "value": "refactor-88"
+    },
+    {
+      "icon": "↺",
+      "label": "Revert the change",
+      "subtitle": "Back out the last merge and reopen the issue.",
+      "tone": "warn",
+      "value": "revert-89"
+    },
+    {
+      "badge": {
+        "text": "Fastest",
+        "tone": "ok"
+      },
+      "icon": "gear",
+      "label": "Patch in place",
+      "subtitle": "Change the one failing call and keep the API as it is.",
+      "value": "patch-90"
+    },
+    {
+      "icon": "grid",
+      "label": "Refactor module",
+      "subtitle": "Split the parser so the fix lands once for every caller.",
+      "value": "refactor-91"
+    },
+    {
+      "icon": "↺",
+      "label": "Revert the change",
+      "subtitle": "Back out the last merge and reopen the issue.",
+      "tone": "warn",
+      "value": "revert-92"
+    },
+    {
+      "badge": {
+        "text": "Fastest",
+        "tone": "ok"
+      },
+      "icon": "gear",
+      "label": "Patch in place",
+      "subtitle": "Change the one failing call and keep the API as it is.",
+      "value": "patch-93"
+    },
+    {
+      "icon": "grid",
+      "label": "Refactor module",
+      "subtitle": "Split the parser so the fix lands once for every caller.",
+      "value": "refactor-94"
+    },
+    {
+      "icon": "↺",
+      "label": "Revert the change",
+      "subtitle": "Back out the last merge and reopen the issue.",
+      "tone": "warn",
+      "value": "revert-95"
+    },
+    {
+      "badge": {
+        "text": "Fastest",
+        "tone": "ok"
+      },
+      "icon": "gear",
+      "label": "Patch in place",
+      "subtitle": "Change the one failing call and keep the API as it is.",
+      "value": "patch-96"
+    },
+    {
+      "icon": "grid",
+      "label": "Refactor module",
+      "subtitle": "Split the parser so the fix lands once for every caller.",
+      "value": "refactor-97"
+    },
+    {
+      "icon": "↺",
+      "label": "Revert the change",
+      "subtitle": "Back out the last merge and reopen the issue.",
+      "tone": "warn",
+      "value": "revert-98"
+    },
+    {
+      "badge": {
+        "text": "Fastest",
+        "tone": "ok"
+      },
+      "icon": "gear",
+      "label": "Patch in place",
+      "subtitle": "Change the one failing call and keep the API as it is.",
+      "value": "patch-99"
+    },
+    {
+      "icon": "grid",
+      "label": "Refactor module",
+      "subtitle": "Split the parser so the fix lands once for every caller.",
+      "value": "refactor-100"
+    },
+    {
+      "icon": "↺",
+      "label": "Revert the change",
+      "subtitle": "Back out the last merge and reopen the issue.",
+      "tone": "warn",
+      "value": "revert-101"
+    },
+    {
+      "badge": {
+        "text": "Fastest",
+        "tone": "ok"
+      },
+      "icon": "gear",
+      "label": "Patch in place",
+      "subtitle": "Change the one failing call and keep the API as it is.",
+      "value": "patch-102"
+    },
+    {
+      "icon": "grid",
+      "label": "Refactor module",
+      "subtitle": "Split the parser so the fix lands once for every caller.",
+      "value": "refactor-103"
+    },
+    {
+      "icon": "↺",
+      "label": "Revert the change",
+      "subtitle": "Back out the last merge and reopen the issue.",
+      "tone": "warn",
+      "value": "revert-104"
+    },
+    {
+      "badge": {
+        "text": "Fastest",
+        "tone": "ok"
+      },
+      "icon": "gear",
+      "label": "Patch in place",
+      "subtitle": "Change the one failing call and keep the API as it is.",
+      "value": "patch-105"
+    },
+    {
+      "icon": "grid",
+      "label": "Refactor module",
+      "subtitle": "Split the parser so the fix lands once for every caller.",
+      "value": "refactor-106"
+    },
+    {
+      "icon": "↺",
+      "label": "Revert the change",
+      "subtitle": "Back out the last merge and reopen the issue.",
+      "tone": "warn",
+      "value": "revert-107"
+    },
+    {
+      "badge": {
+        "text": "Fastest",
+        "tone": "ok"
+      },
+      "icon": "gear",
+      "label": "Patch in place",
+      "subtitle": "Change the one failing call and keep the API as it is.",
+      "value": "patch-108"
+    },
+    {
+      "icon": "grid",
+      "label": "Refactor module",
+      "subtitle": "Split the parser so the fix lands once for every caller.",
+      "value": "refactor-109"
+    },
+    {
+      "icon": "↺",
+      "label": "Revert the change",
+      "subtitle": "Back out the last merge and reopen the issue.",
+      "tone": "warn",
+      "value": "revert-110"
+    },
+    {
+      "badge": {
+        "text": "Fastest",
+        "tone": "ok"
+      },
+      "icon": "gear",
+      "label": "Patch in place",
+      "subtitle": "Change the one failing call and keep the API as it is.",
+      "value": "patch-111"
+    },
+    {
+      "icon": "grid",
+      "label": "Refactor module",
+      "subtitle": "Split the parser so the fix lands once for every caller.",
+      "value": "refactor-112"
+    },
+    {
+      "icon": "↺",
+      "label": "Revert the change",
+      "subtitle": "Back out the last merge and reopen the issue.",
+      "tone": "warn",
+      "value": "revert-113"
+    },
+    {
+      "badge": {
+        "text": "Fastest",
+        "tone": "ok"
+      },
+      "icon": "gear",
+      "label": "Patch in place",
+      "subtitle": "Change the one failing call and keep the API as it is.",
+      "value": "patch-114"
+    },
+    {
+      "icon": "grid",
+      "label": "Refactor module",
+      "subtitle": "Split the parser so the fix lands once for every caller.",
+      "value": "refactor-115"
+    },
+    {
+      "icon": "↺",
+      "label": "Revert the change",
+      "subtitle": "Back out the last merge and reopen the issue.",
+      "tone": "warn",
+      "value": "revert-116"
+    },
+    {
+      "badge": {
+        "text": "Fastest",
+        "tone": "ok"
+      },
+      "icon": "gear",
+      "label": "Patch in place",
+      "subtitle": "Change the one failing call and keep the API as it is.",
+      "value": "patch-117"
+    },
+    {
+      "icon": "grid",
+      "label": "Refactor module",
+      "subtitle": "Split the parser so the fix lands once for every caller.",
+      "value": "refactor-118"
+    },
+    {
+      "icon": "↺",
+      "label": "Revert the change",
+      "subtitle": "Back out the last merge and reopen the issue.",
+      "tone": "warn",
+      "value": "revert-119"
+    },
+    {
+      "badge": {
+        "text": "Fastest",
+        "tone": "ok"
+      },
+      "icon": "gear",
+      "label": "Patch in place",
+      "subtitle": "Change the one failing call and keep the API as it is.",
+      "value": "patch-120"
+    },
+    {
+      "icon": "grid",
+      "label": "Refactor module",
+      "subtitle": "Split the parser so the fix lands once for every caller.",
+      "value": "refactor-121"
+    },
+    {
+      "icon": "↺",
+      "label": "Revert the change",
+      "subtitle": "Back out the last merge and reopen the issue.",
+      "tone": "warn",
+      "value": "revert-122"
+    },
+    {
+      "badge": {
+        "text": "Fastest",
+        "tone": "ok"
+      },
+      "icon": "gear",
+      "label": "Patch in place",
+      "subtitle": "Change the one failing call and keep the API as it is.",
+      "value": "patch-123"
+    },
+    {
+      "icon": "grid",
+      "label": "Refactor module",
+      "subtitle": "Split the parser so the fix lands once for every caller.",
+      "value": "refactor-124"
+    },
+    {
+      "icon": "↺",
+      "label": "Revert the change",
+      "subtitle": "Back out the last merge and reopen the issue.",
+      "tone": "warn",
+      "value": "revert-125"
+    },
+    {
+      "badge": {
+        "text": "Fastest",
+        "tone": "ok"
+      },
+      "icon": "gear",
+      "label": "Patch in place",
+      "subtitle": "Change the one failing call and keep the API as it is.",
+      "value": "patch-126"
+    },
+    {
+      "icon": "grid",
+      "label": "Refactor module",
+      "subtitle": "Split the parser so the fix lands once for every caller.",
+      "value": "refactor-127"
+    },
+    {
+      "icon": "↺",
+      "label": "Revert the change",
+      "subtitle": "Back out the last merge and reopen the issue.",
+      "tone": "warn",
+      "value": "revert-128"
+    },
+    {
+      "badge": {
+        "text": "Fastest",
+        "tone": "ok"
+      },
+      "icon": "gear",
+      "label": "Patch in place",
+      "subtitle": "Change the one failing call and keep the API as it is.",
+      "value": "patch-129"
+    },
+    {
+      "icon": "grid",
+      "label": "Refactor module",
+      "subtitle": "Split the parser so the fix lands once for every caller.",
+      "value": "refactor-130"
+    },
+    {
+      "icon": "↺",
+      "label": "Revert the change",
+      "subtitle": "Back out the last merge and reopen the issue.",
+      "tone": "warn",
+      "value": "revert-131"
+    },
+    {
+      "badge": {
+        "text": "Fastest",
+        "tone": "ok"
+      },
+      "icon": "gear",
+      "label": "Patch in place",
+      "subtitle": "Change the one failing call and keep the API as it is.",
+      "value": "patch-132"
+    },
+    {
+      "icon": "grid",
+      "label": "Refactor module",
+      "subtitle": "Split the parser so the fix lands once for every caller.",
+      "value": "refactor-133"
+    },
+    {
+      "icon": "↺",
+      "label": "Revert the change",
+      "subtitle": "Back out the last merge and reopen the issue.",
+      "tone": "warn",
+      "value": "revert-134"
+    },
+    {
+      "badge": {
+        "text": "Fastest",
+        "tone": "ok"
+      },
+      "icon": "gear",
+      "label": "Patch in place",
+      "subtitle": "Change the one failing call and keep the API as it is.",
+      "value": "patch-135"
+    },
+    {
+      "icon": "grid",
+      "label": "Refactor module",
+      "subtitle": "Split the parser so the fix lands once for every caller.",
+      "value": "refactor-136"
+    },
+    {
+      "icon": "↺",
+      "label": "Revert the change",
+      "subtitle": "Back out the last merge and reopen the issue.",
+      "tone": "warn",
+      "value": "revert-137"
+    },
+    {
+      "badge": {
+        "text": "Fastest",
+        "tone": "ok"
+      },
+      "icon": "gear",
+      "label": "Patch in place",
+      "subtitle": "Change the one failing call and keep the API as it is.",
+      "value": "patch-138"
+    },
+    {
+      "icon": "grid",
+      "label": "Refactor module",
+      "subtitle": "Split the parser so the fix lands once for every caller.",
+      "value": "refactor-139"
+    },
+    {
+      "icon": "↺",
+      "label": "Revert the change",
+      "subtitle": "Back out the last merge and reopen the issue.",
+      "tone": "warn",
+      "value": "revert-140"
+    },
+    {
+      "badge": {
+        "text": "Fastest",
+        "tone": "ok"
+      },
+      "icon": "gear",
+      "label": "Patch in place",
+      "subtitle": "Change the one failing call and keep the API as it is.",
+      "value": "patch-141"
+    },
+    {
+      "icon": "grid",
+      "label": "Refactor module",
+      "subtitle": "Split the parser so the fix lands once for every caller.",
+      "value": "refactor-142"
+    },
+    {
+      "icon": "↺",
+      "label": "Revert the change",
+      "subtitle": "Back out the last merge and reopen the issue.",
+      "tone": "warn",
+      "value": "revert-143"
+    },
+    {
+      "badge": {
+        "text": "Fastest",
+        "tone": "ok"
+      },
+      "icon": "gear",
+      "label": "Patch in place",
+      "subtitle": "Change the one failing call and keep the API as it is.",
+      "value": "patch-144"
+    },
+    {
+      "icon": "grid",
+      "label": "Refactor module",
+      "subtitle": "Split the parser so the fix lands once for every caller.",
+      "value": "refactor-145"
+    },
+    {
+      "icon": "↺",
+      "label": "Revert the change",
+      "subtitle": "Back out the last merge and reopen the issue.",
+      "tone": "warn",
+      "value": "revert-146"
+    },
+    {
+      "badge": {
+        "text": "Fastest",
+        "tone": "ok"
+      },
+      "icon": "gear",
+      "label": "Patch in place",
+      "subtitle": "Change the one failing call and keep the API as it is.",
+      "value": "patch-147"
+    },
+    {
+      "icon": "grid",
+      "label": "Refactor module",
+      "subtitle": "Split the parser so the fix lands once for every caller.",
+      "value": "refactor-148"
+    },
+    {
+      "icon": "↺",
+      "label": "Revert the change",
+      "subtitle": "Back out the last merge and reopen the issue.",
+      "tone": "warn",
+      "value": "revert-149"
+    },
+    {
+      "badge": {
+        "text": "Fastest",
+        "tone": "ok"
+      },
+      "icon": "gear",
+      "label": "Patch in place",
+      "subtitle": "Change the one failing call and keep the API as it is.",
+      "value": "patch-150"
+    },
+    {
+      "icon": "grid",
+      "label": "Refactor module",
+      "subtitle": "Split the parser so the fix lands once for every caller.",
+      "value": "refactor-151"
+    },
+    {
+      "icon": "↺",
+      "label": "Revert the change",
+      "subtitle": "Back out the last merge and reopen the issue.",
+      "tone": "warn",
+      "value": "revert-152"
+    },
+    {
+      "badge": {
+        "text": "Fastest",
+        "tone": "ok"
+      },
+      "icon": "gear",
+      "label": "Patch in place",
+      "subtitle": "Change the one failing call and keep the API as it is.",
+      "value": "patch-153"
+    },
+    {
+      "icon": "grid",
+      "label": "Refactor module",
+      "subtitle": "Split the parser so the fix lands once for every caller.",
+      "value": "refactor-154"
+    },
+    {
+      "icon": "↺",
+      "label": "Revert the change",
+      "subtitle": "Back out the last merge and reopen the issue.",
+      "tone": "warn",
+      "value": "revert-155"
+    },
+    {
+      "badge": {
+        "text": "Fastest",
+        "tone": "ok"
+      },
+      "icon": "gear",
+      "label": "Patch in place",
+      "subtitle": "Change the one failing call and keep the API as it is.",
+      "value": "patch-156"
+    },
+    {
+      "icon": "grid",
+      "label": "Refactor module",
+      "subtitle": "Split the parser so the fix lands once for every caller.",
+      "value": "refactor-157"
+    },
+    {
+      "icon": "↺",
+      "label": "Revert the change",
+      "subtitle": "Back out the last merge and reopen the issue.",
+      "tone": "warn",
+      "value": "revert-158"
+    },
+    {
+      "badge": {
+        "text": "Fastest",
+        "tone": "ok"
+      },
+      "icon": "gear",
+      "label": "Patch in place",
+      "subtitle": "Change the one failing call and keep the API as it is.",
+      "value": "patch-159"
+    },
+    {
+      "icon": "grid",
+      "label": "Refactor module",
+      "subtitle": "Split the parser so the fix lands once for every caller.",
+      "value": "refactor-160"
+    },
+    {
+      "icon": "↺",
+      "label": "Revert the change",
+      "subtitle": "Back out the last merge and reopen the issue.",
+      "tone": "warn",
+      "value": "revert-161"
+    },
+    {
+      "badge": {
+        "text": "Fastest",
+        "tone": "ok"
+      },
+      "icon": "gear",
+      "label": "Patch in place",
+      "subtitle": "Change the one failing call and keep the API as it is.",
+      "value": "patch-162"
+    },
+    {
+      "icon": "grid",
+      "label": "Refactor module",
+      "subtitle": "Split the parser so the fix lands once for every caller.",
+      "value": "refactor-163"
+    },
+    {
+      "icon": "↺",
+      "label": "Revert the change",
+      "subtitle": "Back out the last merge and reopen the issue.",
+      "tone": "warn",
+      "value": "revert-164"
+    },
+    {
+      "badge": {
+        "text": "Fastest",
+        "tone": "ok"
+      },
+      "icon": "gear",
+      "label": "Patch in place",
+      "subtitle": "Change the one failing call and keep the API as it is.",
+      "value": "patch-165"
+    },
+    {
+      "icon": "grid",
+      "label": "Refactor module",
+      "subtitle": "Split the parser so the fix lands once for every caller.",
+      "value": "refactor-166"
+    },
+    {
+      "icon": "↺",
+      "label": "Revert the change",
+      "subtitle": "Back out the last merge and reopen the issue.",
+      "tone": "warn",
+      "value": "revert-167"
+    },
+    {
+      "badge": {
+        "text": "Fastest",
+        "tone": "ok"
+      },
+      "icon": "gear",
+      "label": "Patch in place",
+      "subtitle": "Change the one failing call and keep the API as it is.",
+      "value": "patch-168"
+    },
+    {
+      "icon": "grid",
+      "label": "Refactor module",
+      "subtitle": "Split the parser so the fix lands once for every caller.",
+      "value": "refactor-169"
+    },
+    {
+      "icon": "↺",
+      "label": "Revert the change",
+      "subtitle": "Back out the last merge and reopen the issue.",
+      "tone": "warn",
+      "value": "revert-170"
+    },
+    {
+      "badge": {
+        "text": "Fastest",
+        "tone": "ok"
+      },
+      "icon": "gear",
+      "label": "Patch in place",
+      "subtitle": "Change the one failing call and keep the API as it is.",
+      "value": "patch-171"
+    },
+    {
+      "icon": "grid",
+      "label": "Refactor module",
+      "subtitle": "Split the parser so the fix lands once for every caller.",
+      "value": "refactor-172"
+    },
+    {
+      "icon": "↺",
+      "label": "Revert the change",
+      "subtitle": "Back out the last merge and reopen the issue.",
+      "tone": "warn",
+      "value": "revert-173"
+    },
+    {
+      "badge": {
+        "text": "Fastest",
+        "tone": "ok"
+      },
+      "icon": "gear",
+      "label": "Patch in place",
+      "subtitle": "Change the one failing call and keep the API as it is.",
+      "value": "patch-174"
+    },
+    {
+      "icon": "grid",
+      "label": "Refactor module",
+      "subtitle": "Split the parser so the fix lands once for every caller.",
+      "value": "refactor-175"
+    },
+    {
+      "icon": "↺",
+      "label": "Revert the change",
+      "subtitle": "Back out the last merge and reopen the issue.",
+      "tone": "warn",
+      "value": "revert-176"
+    },
+    {
+      "badge": {
+        "text": "Fastest",
+        "tone": "ok"
+      },
+      "icon": "gear",
+      "label": "Patch in place",
+      "subtitle": "Change the one failing call and keep the API as it is.",
+      "value": "patch-177"
+    },
+    {
+      "icon": "grid",
+      "label": "Refactor module",
+      "subtitle": "Split the parser so the fix lands once for every caller.",
+      "value": "refactor-178"
+    },
+    {
+      "icon": "↺",
+      "label": "Revert the change",
+      "subtitle": "Back out the last merge and reopen the issue.",
+      "tone": "warn",
+      "value": "revert-179"
+    },
+    {
+      "badge": {
+        "text": "Fastest",
+        "tone": "ok"
+      },
+      "icon": "gear",
+      "label": "Patch in place",
+      "subtitle": "Change the one failing call and keep the API as it is.",
+      "value": "patch-180"
+    },
+    {
+      "icon": "grid",
+      "label": "Refactor module",
+      "subtitle": "Split the parser so the fix lands once for every caller.",
+      "value": "refactor-181"
+    },
+    {
+      "icon": "↺",
+      "label": "Revert the change",
+      "subtitle": "Back out the last merge and reopen the issue.",
+      "tone": "warn",
+      "value": "revert-182"
+    },
+    {
+      "badge": {
+        "text": "Fastest",
+        "tone": "ok"
+      },
+      "icon": "gear",
+      "label": "Patch in place",
+      "subtitle": "Change the one failing call and keep the API as it is.",
+      "value": "patch-183"
+    },
+    {
+      "icon": "grid",
+      "label": "Refactor module",
+      "subtitle": "Split the parser so the fix lands once for every caller.",
+      "value": "refactor-184"
+    },
+    {
+      "icon": "↺",
+      "label": "Revert the change",
+      "subtitle": "Back out the last merge and reopen the issue.",
+      "tone": "warn",
+      "value": "revert-185"
+    },
+    {
+      "badge": {
+        "text": "Fastest",
+        "tone": "ok"
+      },
+      "icon": "gear",
+      "label": "Patch in place",
+      "subtitle": "Change the one failing call and keep the API as it is.",
+      "value": "patch-186"
+    },
+    {
+      "icon": "grid",
+      "label": "Refactor module",
+      "subtitle": "Split the parser so the fix lands once for every caller.",
+      "value": "refactor-187"
+    },
+    {
+      "icon": "↺",
+      "label": "Revert the change",
+      "subtitle": "Back out the last merge and reopen the issue.",
+      "tone": "warn",
+      "value": "revert-188"
+    },
+    {
+      "badge": {
+        "text": "Fastest",
+        "tone": "ok"
+      },
+      "icon": "gear",
+      "label": "Patch in place",
+      "subtitle": "Change the one failing call and keep the API as it is.",
+      "value": "patch-189"
+    },
+    {
+      "icon": "grid",
+      "label": "Refactor module",
+      "subtitle": "Split the parser so the fix lands once for every caller.",
+      "value": "refactor-190"
+    },
+    {
+      "icon": "↺",
+      "label": "Revert the change",
+      "subtitle": "Back out the last merge and reopen the issue.",
+      "tone": "warn",
+      "value": "revert-191"
+    },
+    {
+      "badge": {
+        "text": "Fastest",
+        "tone": "ok"
+      },
+      "icon": "gear",
+      "label": "Patch in place",
+      "subtitle": "Change the one failing call and keep the API as it is.",
+      "value": "patch-192"
+    },
+    {
+      "icon": "grid",
+      "label": "Refactor module",
+      "subtitle": "Split the parser so the fix lands once for every caller.",
+      "value": "refactor-193"
+    },
+    {
+      "icon": "↺",
+      "label": "Revert the change",
+      "subtitle": "Back out the last merge and reopen the issue.",
+      "tone": "warn",
+      "value": "revert-194"
+    },
+    {
+      "badge": {
+        "text": "Fastest",
+        "tone": "ok"
+      },
+      "icon": "gear",
+      "label": "Patch in place",
+      "subtitle": "Change the one failing call and keep the API as it is.",
+      "value": "patch-195"
+    },
+    {
+      "icon": "grid",
+      "label": "Refactor module",
+      "subtitle": "Split the parser so the fix lands once for every caller.",
+      "value": "refactor-196"
+    },
+    {
+      "icon": "↺",
+      "label": "Revert the change",
+      "subtitle": "Back out the last merge and reopen the issue.",
+      "tone": "warn",
+      "value": "revert-197"
+    },
+    {
+      "badge": {
+        "text": "Fastest",
+        "tone": "ok"
+      },
+      "icon": "gear",
+      "label": "Patch in place",
+      "subtitle": "Change the one failing call and keep the API as it is.",
+      "value": "patch-198"
+    },
+    {
+      "icon": "grid",
+      "label": "Refactor module",
+      "subtitle": "Split the parser so the fix lands once for every caller.",
+      "value": "refactor-199"
+    }
+  ],
+  "question": "How should the agent fix it?",
+  "recommended": "refactor",
+  "selected": "refactor",
+  "type": "choice"
+}

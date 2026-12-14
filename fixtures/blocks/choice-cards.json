@@ -1,0 +1,33 @@
+{
+  "type": "choice",
+  "id": "cards",
+  "action": "plan",
+  "question": "How should the agent fix it?",
+  "recommended": "refactor",
+  "selected": "refactor",
+  "options": [
+    {
+      "value": "patch",
+      "label": "Patch in place",
+      "icon": "gear",
+      "subtitle": "Change the one failing call and keep the API as it is.",
+      "badge": {
+        "text": "Fastest",
+        "tone": "ok"
+      }
+    },
+    {
+      "value": "refactor",
+      "label": "Refactor module",
+      "icon": "grid",
+      "subtitle": "Split the parser so the fix lands once for every caller."
+    },
+    {
+      "value": "revert",
+      "label": "Revert the change",
+      "icon": "↺",
+      "subtitle": "Back out the last merge and reopen the issue.",
+      "tone": "warn"
+    }
+  ]
+}

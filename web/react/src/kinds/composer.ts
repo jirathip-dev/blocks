@@ -3,6 +3,7 @@ import { type Composer, type FileRow, nonce as mint, type Queued, send as upload
 import { clock, secs } from "../../../src/core/clock.ts";
 import { barSeries } from "../../../src/core/kind/timeline.ts";
 import { scrollFade } from "../../../src/fade.ts";
+import { onFill } from "../../../src/prompt.ts";
 import { type Ctx, Cx } from "../act.ts";
 import { btn, figure, type V } from "../draw.ts";
 import { h } from "../h.ts";
@@ -103,6 +104,7 @@ export function composer({ b, hooks }: V<Composer>) {
     if (t) t.style.height = "auto";
     if (t) t.style.height = `${t.scrollHeight}px`;
   }, [text]);
+  useEffect(() => onFill(root.current, (t) => (setText(t), ta.current?.focus())), []);
   const post: Post = (action, values) => cx.act({ action, block: b.id, values: { ...b.values, ...values } });
   const send = async (steer = false) => {
     const done = files.filter((r) => r.state === "done");

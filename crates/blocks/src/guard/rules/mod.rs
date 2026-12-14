@@ -13,6 +13,7 @@ mod catalog_link;
 mod catalog_media;
 mod catalog_open;
 mod catalog_size;
+mod chips_follow_up_many;
 mod chips_too_many;
 mod chrome_over_pillified;
 mod clipped_text;
@@ -107,6 +108,7 @@ pub static RULES: &[&Rule] = &[
     &catalog_media::RULE,
     &catalog_open::RULE,
     &catalog_size::RULE,
+    &chips_follow_up_many::RULE,
     &chips_too_many::RULE,
     &chrome_over_pillified::RULE,
     &clipped_text::RULE,
@@ -196,6 +198,7 @@ pub(super) const CHECKS: &[fn(&Cx, &mut Vec<Seen>)] = &[
     catalog_media::check,
     catalog_open::check,
     catalog_size::check,
+    chips_follow_up_many::check,
     chips_too_many::check,
     chrome_over_pillified::check,
     copy_ai_slop::check,
@@ -250,6 +253,7 @@ pub const VERSION: u16 = newest(&[
     catalog_media::RULE.since,
     catalog_open::RULE.since,
     catalog_size::RULE.since,
+    chips_follow_up_many::RULE.since,
     chips_too_many::RULE.since,
     chrome_over_pillified::RULE.since,
     clipped_text::RULE.since,

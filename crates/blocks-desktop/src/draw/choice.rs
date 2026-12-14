@@ -1,4 +1,4 @@
-use blocks::{Choice, Picked};
+use blocks::{Choice, ChoiceLayout, ChoiceOption, ChoiceStyle, Picked};
 use egui::{vec2, Button, RichText, Ui};
 use serde_json::Value;
 
@@ -7,7 +7,7 @@ use crate::act;
 use crate::cx::{Cx, Draw};
 use crate::look::TAP;
 use crate::picture::{Crop, Fit, Frame, Have, Size};
-use crate::text::age;
+use crate::text::{age, shown};
 
 pub(super) const DRAW: Option<Draw<Choice>> = Some(draw);
 
@@ -16,7 +16,12 @@ fn draw(b: &Choice, ui: &mut Ui, cx: &mut Cx<'_>) {
 }
 
 fn full(b: &Choice, ui: &mut Ui, cx: &mut Cx<'_>) {
-    if let Some(name) = b.name.as_deref().filter(|_| !b.tiled()) {
+    if b.style == Some(ChoiceStyle::FollowUp) {
+        return super::chips::follow_up(b, ui, cx);
+    }
+    let rich = |o: &ChoiceOption| o.icon.is_some() || o.subtitle.is_some() || o.badge.is_some();
+    let carded = !b.tiled() && (b.layout == Some(ChoiceLayout::Cards) || b.options.iter().any(rich));
+    if let Some(name) = b.name.as_deref().filter(|_| !b.tiled() && !carded) {
         return super::chips::draw(b, name, ui, cx);
     }
     let look = cx.look;
@@ -28,6 +33,76 @@ fn full(b: &Choice, ui: &mut Ui, cx: &mut Cx<'_>) {
         Some(Picked::Many(all)) => all.first(),
         None => None,
     };
+    if carded {
+        cards(b, ui, cx);
+    } else {
+        answers(b, selected, ui, cx);
+    }
+    if let Some(d) = &b.default {
+        let t = blocks::Time {
+            until: Some(d.until.clone()),
+            label: d.label.clone(),
+            since: None,
+        };
+        bidi::label(ui, RichText::new(age(&t, cx.now)).color(look.mute(ui)));
+    }
+    other(b, ui, cx);
+}
+
+fn cards(b: &Choice, ui: &mut Ui, cx: &mut Cx<'_>) {
+    let picked: Vec<&str> = match &b.selected {
+        Some(Picked::One(v)) => vec![v.as_str()],
+        Some(Picked::Many(all)) => all.iter().map(String::as_str).collect(),
+        None => vec![],
+    };
+    let gap = ui.spacing().item_spacing.x;
+    let wide = ui.available_width() >= 600.0;
+    let per = if wide { b.options.len().clamp(1, 3) } else { 1 };
+    let n = f32::from(u8::try_from(per).unwrap_or(1));
+    let width = (ui.available_width() - gap * (n - 1.0)) / n;
+    ui.horizontal_wrapped(|ui| {
+        for o in &b.options {
+            let on = picked.contains(&o.value.as_str());
+            let glyph = o.icon.as_deref().and_then(crate::art::icon_glyph);
+            let mut head = glyph.map_or_else(|| o.label.clone(), |g| format!("{g} {}", o.label));
+            if Some(&o.value) == b.recommended.as_ref() {
+                head.push_str(" · Recommended");
+            }
+            if let Some(l) = &o.badge {
+                head.push_str(&format!(" · {}", shown(&l.text, cx.values(), cx.now)));
+            }
+            let text = o.subtitle.as_ref().map_or_else(|| head.clone(), |s| format!("{head}\n{s}"));
+            let mut card = Button::selectable(on, bidi::text(ui, text)).min_size(vec2(width, TAP));
+            if let Some(t) = o.tone.as_ref().filter(|_| !on) {
+                card = card.stroke(egui::Stroke::new(1.0, cx.look.tone(ui, Some(t))));
+            }
+            let tap = o.tap.as_ref();
+            if !act::press(ui, cx, tap.map_or(b.action.as_deref(), |t| t.action.as_deref()), card) {
+                continue;
+            }
+            if let Some(t) = tap {
+                act::tap(ui, cx, t);
+            } else if let Some(a) = &b.action {
+                let mut values = b.values.clone().unwrap_or_default();
+                values.extend(o.values.clone().unwrap_or_default());
+                let pick = if b.multi == Some(true) {
+                    let mut next: Vec<&str> = picked.iter().copied().filter(|v| *v != o.value).collect();
+                    if !on {
+                        next.push(&o.value);
+                    }
+                    Value::from(next)
+                } else {
+                    Value::from(o.value.clone())
+                };
+                values.insert(b.name.clone().unwrap_or_else(|| "choice".into()), pick);
+                act::send(cx, a, values);
+            }
+        }
+    });
+}
+
+fn answers(b: &Choice, selected: Option<&String>, ui: &mut Ui, cx: &mut Cx<'_>) {
+    let look = cx.look;
     let mut opts: Vec<_> = b.options.iter().collect();
     opts.sort_by_key(|o| Some(&o.value) != b.recommended.as_ref());
     ui.horizontal_wrapped(|ui| {
@@ -42,7 +117,7 @@ fn full(b: &Choice, ui: &mut Ui, cx: &mut Cx<'_>) {
             };
             let have = o.src.as_deref().map_or(Have::Missing, |src| cx.have(ui, src, &tile));
             let size = tile.room(&have, ui.available_width());
-            let pick = match (have, &selected) {
+            let pick = match (have, selected) {
                 (Have::Ready(t), Some(s)) => Button::selectable(**s == o.value, (tile.image(t, size), text)),
                 (Have::Ready(t), None) => Button::new((tile.image(t, size), text)),
                 (Have::Loading, Some(s)) => Button::selectable(**s == o.value, text).fill(look.card(ui)).min_size(size),
@@ -64,15 +139,6 @@ fn full(b: &Choice, ui: &mut Ui, cx: &mut Cx<'_>) {
             }
         }
     });
-    if let Some(d) = &b.default {
-        let t = blocks::Time {
-            until: Some(d.until.clone()),
-            label: d.label.clone(),
-            since: None,
-        };
-        bidi::label(ui, RichText::new(age(&t, cx.now)).color(look.mute(ui)));
-    }
-    other(b, ui, cx);
 }
 
 fn other(b: &Choice, ui: &mut Ui, cx: &mut Cx<'_>) {

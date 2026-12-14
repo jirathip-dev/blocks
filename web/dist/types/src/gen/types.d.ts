@@ -345,6 +345,8 @@ export type Choice = {
     action?: string | null;
     default?: ChoiceDefault | null;
     id?: string | null;
+    layout?: ChoiceLayout | null;
+    mode?: ChoiceMode | null;
     multi?: boolean | null;
     name?: string | null;
     options: ChoiceOption[];
@@ -354,6 +356,7 @@ export type Choice = {
     selected?: Picked | null;
     settled?: Settled | null;
     show?: Expr | null;
+    style?: ChoiceStyle | null;
     values?: Record<string, unknown> | null;
 };
 export type ChoiceDefault = {
@@ -361,16 +364,22 @@ export type ChoiceDefault = {
     until: string;
     value: string;
 };
+export type ChoiceLayout = "cards";
+export type ChoiceMode = "send" | "fill";
 export type ChoiceOption = {
     acts?: Act[] | null;
+    badge?: Label | null;
     confirm?: Confirm | null;
+    icon?: string | null;
     label: string;
     src?: string | null;
+    subtitle?: string | null;
     tap?: Tap | null;
     tone?: Tone | null;
     value: string;
     values?: Record<string, unknown> | null;
 };
+export type ChoiceStyle = "follow_up";
 export type ColourField = {
     badge?: Label | null;
     changed?: boolean | null;

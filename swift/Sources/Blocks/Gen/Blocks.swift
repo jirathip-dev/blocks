@@ -894,6 +894,8 @@ public struct Choice: Codable, Equatable, Sendable {
     public var action: String?
     public var `default`: ChoiceDefault?
     public var id: String?
+    public var layout: ChoiceLayout?
+    public var mode: ChoiceMode?
     public var multi: Bool?
     public var name: String?
     public var options: [ChoiceOption]
@@ -903,13 +905,16 @@ public struct Choice: Codable, Equatable, Sendable {
     public var selected: Picked?
     public var settled: Settled?
     public var show: Expr?
+    public var style: ChoiceStyle?
     public var values: [String: JSONValue]?
 
-    public init(across: Bool? = nil, action: String? = nil, `default`: ChoiceDefault? = nil, id: String? = nil, multi: Bool? = nil, name: String? = nil, options: [ChoiceOption], other: Other? = nil, question: String? = nil, recommended: String? = nil, selected: Picked? = nil, settled: Settled? = nil, show: Expr? = nil, values: [String: JSONValue]? = nil) {
+    public init(across: Bool? = nil, action: String? = nil, `default`: ChoiceDefault? = nil, id: String? = nil, layout: ChoiceLayout? = nil, mode: ChoiceMode? = nil, multi: Bool? = nil, name: String? = nil, options: [ChoiceOption], other: Other? = nil, question: String? = nil, recommended: String? = nil, selected: Picked? = nil, settled: Settled? = nil, show: Expr? = nil, style: ChoiceStyle? = nil, values: [String: JSONValue]? = nil) {
         self.across = across
         self.action = action
         self.`default` = `default`
         self.id = id
+        self.layout = layout
+        self.mode = mode
         self.multi = multi
         self.name = name
         self.options = options
@@ -919,6 +924,7 @@ public struct Choice: Codable, Equatable, Sendable {
         self.selected = selected
         self.settled = settled
         self.show = show
+        self.style = style
         self.values = values
     }
 }
@@ -935,26 +941,54 @@ public struct ChoiceDefault: Codable, Equatable, Sendable {
     }
 }
 
+public struct ChoiceLayout: RawRepresentable, Hashable, Codable, Equatable, Sendable {
+    public let rawValue: String
+    public init(rawValue: String) { self.rawValue = rawValue }
+    public static let cards = Self(rawValue: "cards")
+    public static let all: [Self] = [.cards]
+}
+
+public struct ChoiceMode: RawRepresentable, Hashable, Codable, Equatable, Sendable {
+    public let rawValue: String
+    public init(rawValue: String) { self.rawValue = rawValue }
+    public static let send = Self(rawValue: "send")
+    public static let fill = Self(rawValue: "fill")
+    public static let all: [Self] = [.send, .fill]
+}
+
 public struct ChoiceOption: Codable, Equatable, Sendable {
     public var acts: [Act]?
+    public var badge: Label?
     public var confirm: Confirm?
+    public var icon: String?
     public var label: String
     public var src: String?
+    public var subtitle: String?
     public var tap: Tap?
     public var tone: Tone?
     public var value: String
     public var values: [String: JSONValue]?
 
-    public init(acts: [Act]? = nil, confirm: Confirm? = nil, label: String, src: String? = nil, tap: Tap? = nil, tone: Tone? = nil, value: String, values: [String: JSONValue]? = nil) {
+    public init(acts: [Act]? = nil, badge: Label? = nil, confirm: Confirm? = nil, icon: String? = nil, label: String, src: String? = nil, subtitle: String? = nil, tap: Tap? = nil, tone: Tone? = nil, value: String, values: [String: JSONValue]? = nil) {
         self.acts = acts
+        self.badge = badge
         self.confirm = confirm
+        self.icon = icon
         self.label = label
         self.src = src
+        self.subtitle = subtitle
         self.tap = tap
         self.tone = tone
         self.value = value
         self.values = values
     }
+}
+
+public struct ChoiceStyle: RawRepresentable, Hashable, Codable, Equatable, Sendable {
+    public let rawValue: String
+    public init(rawValue: String) { self.rawValue = rawValue }
+    public static let followUp = Self(rawValue: "follow_up")
+    public static let all: [Self] = [.followUp]
 }
 
 public struct ColourField: Codable, Equatable, Sendable {

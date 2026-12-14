@@ -13,8 +13,18 @@ pub(super) fn check(cx: &Cx, out: &mut Vec<Seen>) {
         let mut labels: Vec<&str> = acts(b.o).into_iter().filter_map(|a| text(a, "label")).collect();
         match b.kind {
             "button" => labels.extend(text(b.o, "label")),
-            "chips" | "choice" if b.o.get("name").is_some() => {
-                labels.extend(list(b.o, "options").filter_map(|o| text(o, "label")));
+            "chips" | "choice" => {
+                let rich = ["style", "layout", "name"].iter().any(|k| b.o.get(*k).is_some())
+                    || list(b.o, "options").any(|o| ["icon", "subtitle", "badge"].iter().any(|k| o.get(*k).is_some()));
+                if rich {
+                    labels.extend(list(b.o, "options").filter_map(|o| text(o, "label")));
+                }
+                let badges = list(b.o, "options").filter_map(|o| o.get("badge")?.get("text")?.as_str());
+                out.extend(
+                    badges
+                        .filter_map(|s| long(s, 20))
+                        .map(|d| RULE.saw(&b.at, format!("a badge of {d}"))),
+                );
             }
             "message" if text(b.o, "role") == Some("system") => {
                 out.extend(text(b.o, "name").and_then(|l| long(l, 80)).map(|d| RULE.saw(&b.at, d)));

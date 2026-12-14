@@ -1,0 +1,43 @@
+{
+  "type": "screen",
+  "id": "s",
+  "title": "Chat",
+  "blocks": [
+    {
+      "type": "choice",
+      "id": "next",
+      "style": "follow_up",
+      "action": "ask",
+      "options": [
+        {
+          "value": "Explain the diff",
+          "label": "Explain the diff"
+        },
+        {
+          "value": "Run tests",
+          "label": "Run tests"
+        },
+        {
+          "value": "Compare options",
+          "label": "Compare options"
+        },
+        {
+          "value": "Show the logs",
+          "label": "Show the logs"
+        },
+        {
+          "value": "Open the PR",
+          "label": "Open the PR"
+        },
+        {
+          "value": "Draft a reply",
+          "label": "Draft a reply"
+        },
+        {
+          "value": "Summarize the thread",
+          "label": "Summarize the thread"
+        }
+      ]
+    }
+  ]
+}

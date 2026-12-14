@@ -2819,6 +2819,44 @@
   {
     "app": [],
     "faults": [],
+    "name": "fixtures/blocks/choice-cards.json",
+    "screen": {
+      "action": "plan",
+      "id": "cards",
+      "options": [
+        {
+          "badge": {
+            "text": "Fastest",
+            "tone": "ok"
+          },
+          "icon": "gear",
+          "label": "Patch in place",
+          "subtitle": "Change the one failing call and keep the API as it is.",
+          "value": "patch"
+        },
+        {
+          "icon": "grid",
+          "label": "Refactor module",
+          "subtitle": "Split the parser so the fix lands once for every caller.",
+          "value": "refactor"
+        },
+        {
+          "icon": "↺",
+          "label": "Revert the change",
+          "subtitle": "Back out the last merge and reopen the issue.",
+          "tone": "warn",
+          "value": "revert"
+        }
+      ],
+      "question": "How should the agent fix it?",
+      "recommended": "refactor",
+      "selected": "refactor",
+      "type": "choice"
+    }
+  },
+  {
+    "app": [],
+    "faults": [],
     "name": "fixtures/blocks/choice-chips.json",
     "screen": {
       "action": "filter",
@@ -2835,6 +2873,33 @@
         }
       ],
       "selected": "low",
+      "type": "choice"
+    }
+  },
+  {
+    "app": [],
+    "faults": [],
+    "name": "fixtures/blocks/choice-follow-up.json",
+    "screen": {
+      "action": "ask",
+      "id": "follow-up",
+      "options": [
+        {
+          "icon": "search",
+          "label": "Explain the diff",
+          "value": "Explain the diff"
+        },
+        {
+          "icon": "▶",
+          "label": "Run tests",
+          "value": "Run tests"
+        },
+        {
+          "label": "Compare options",
+          "value": "Compare options"
+        }
+      ],
+      "style": "follow_up",
       "type": "choice"
     }
   },
@@ -16511,7 +16576,7 @@
       {
         "at": [
           "/blocks/11",
-          "/blocks/72"
+          "/blocks/74"
         ],
         "fault": "twice",
         "id": "crew"
@@ -16519,15 +16584,15 @@
       {
         "at": [
           "/blocks/56",
-          "/blocks/75"
+          "/blocks/77"
         ],
         "fault": "twice",
         "id": "changed"
       },
       {
         "at": [
-          "/blocks/72",
-          "/blocks/81"
+          "/blocks/74",
+          "/blocks/83"
         ],
         "fault": "twice",
         "id": "crew"
@@ -16535,15 +16600,15 @@
       {
         "at": [
           "/blocks/62/blocks/0",
-          "/blocks/87"
+          "/blocks/89"
         ],
         "fault": "twice",
         "id": "hint"
       },
       {
         "at": [
-          "/blocks/76",
-          "/blocks/97"
+          "/blocks/78",
+          "/blocks/99"
         ],
         "fault": "twice",
         "id": "code"
@@ -16551,7 +16616,7 @@
       {
         "at": [
           "/blocks/7/blocks/2",
-          "/blocks/108"
+          "/blocks/110"
         ],
         "fault": "twice",
         "id": "say"
@@ -16560,7 +16625,7 @@
         "action": "say",
         "at": [
           "/blocks/7/blocks/2",
-          "/blocks/108"
+          "/blocks/110"
         ],
         "block": "say",
         "fault": "act-twice"
@@ -16568,7 +16633,7 @@
       {
         "at": [
           "/blocks/8",
-          "/blocks/120"
+          "/blocks/122"
         ],
         "fault": "twice",
         "id": "bar"
@@ -16576,7 +16641,7 @@
       {
         "at": [
           "/blocks/2",
-          "/blocks/124"
+          "/blocks/126"
         ],
         "fault": "twice",
         "id": "side"
@@ -16584,7 +16649,7 @@
       {
         "at": [
           "/blocks/2/blocks/0",
-          "/blocks/131"
+          "/blocks/133"
         ],
         "fault": "twice",
         "id": "lines"
@@ -16592,7 +16657,7 @@
       {
         "at": [
           "/blocks/10",
-          "/blocks/157"
+          "/blocks/159"
         ],
         "fault": "twice",
         "id": "chat"
@@ -16600,7 +16665,7 @@
       {
         "at": [
           "/blocks/49/rows/3",
-          "/blocks/160"
+          "/blocks/162"
         ],
         "fault": "twice",
         "id": "owner"
@@ -16608,7 +16673,7 @@
       {
         "at": [
           "/blocks/42",
-          "/blocks/167"
+          "/blocks/169"
         ],
         "fault": "twice",
         "id": "trace"
@@ -16616,7 +16681,7 @@
       {
         "at": [
           "/blocks/42/blocks/1",
-          "/blocks/167/blocks/1"
+          "/blocks/169/blocks/1"
         ],
         "fault": "twice",
         "id": "trace-edit"
@@ -16624,7 +16689,7 @@
       {
         "at": [
           "/blocks/16",
-          "/blocks/181"
+          "/blocks/183"
         ],
         "fault": "twice",
         "id": "bare"
@@ -16632,7 +16697,7 @@
       {
         "at": [
           "/blocks/60",
-          "/blocks/194"
+          "/blocks/196"
         ],
         "fault": "twice",
         "id": "card"
@@ -16640,7 +16705,7 @@
       {
         "at": [
           "/blocks/9/blocks/0",
-          "/blocks/196"
+          "/blocks/198"
         ],
         "fault": "twice",
         "id": "runs"
@@ -16648,7 +16713,7 @@
       {
         "at": [
           "/blocks/49/rows/2",
-          "/blocks/204"
+          "/blocks/206"
         ],
         "fault": "twice",
         "id": "status"
@@ -21516,6 +21581,67 @@
             }
           ],
           "selected": "a",
+          "type": "choice"
+        },
+        {
+          "action": "plan",
+          "fallback": {
+            "title": "How should the agent fix it?"
+          },
+          "id": "cards",
+          "options": [
+            {
+              "badge": {
+                "text": "Fastest",
+                "tone": "ok"
+              },
+              "icon": "gear",
+              "label": "Patch in place",
+              "subtitle": "Change the one failing call and keep the API as it is.",
+              "value": "patch"
+            },
+            {
+              "icon": "grid",
+              "label": "Refactor module",
+              "subtitle": "Split the parser so the fix lands once for every caller.",
+              "value": "refactor"
+            },
+            {
+              "icon": "↺",
+              "label": "Revert the change",
+              "subtitle": "Back out the last merge and reopen the issue.",
+              "tone": "warn",
+              "value": "revert"
+            }
+          ],
+          "question": "How should the agent fix it?",
+          "recommended": "refactor",
+          "selected": "refactor",
+          "type": "choice"
+        },
+        {
+          "action": "ask",
+          "fallback": {
+            "title": "choice"
+          },
+          "id": "follow-up",
+          "options": [
+            {
+              "icon": "search",
+              "label": "Explain the diff",
+              "value": "Explain the diff"
+            },
+            {
+              "icon": "▶",
+              "label": "Run tests",
+              "value": "Run tests"
+            },
+            {
+              "label": "Compare options",
+              "value": "Compare options"
+            }
+          ],
+          "style": "follow_up",
           "type": "choice"
         },
         {

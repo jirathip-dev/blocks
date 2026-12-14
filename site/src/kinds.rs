@@ -135,7 +135,7 @@ pub fn about(kind: &str) -> &'static str {
         "glance" => "What an island and a widget show of one thing: a head and five forms, drawn by SwiftUI.",
         "chips" => "The choice kind's chips under their older name: write `choice` with its `name`.",
         "button" => "A button that posts its action.",
-        "choice" => "Options to pick: a question's buttons with a free answer, a grid of pictures, or chips kept under a name.",
+        "choice" => "Options to pick: a question's buttons with a free answer, a grid of pictures, cards with an icon, subtitle and badge, chips kept under a name, or suggested follow-up prompts.",
         "form" => "Fields and a submit.",
         "composer" => "A message box, its pickers and its send action.",
         "tokens" => "A To: bar: picked recipients as tokens with a remove, and a filtered pick list of rows under it.",
@@ -666,6 +666,7 @@ pub fn samples() -> Vec<(String, Vec<Block>)> {
             .filter_map(|(_, b)| match &b {
                 Block::Steps(s) if s.ticks() => Some(b),
                 Block::Nav(n) if n.trail() => Some(b),
+                Block::Choice(c) if c.cards() || c.follow_up() => Some(b),
                 _ => None,
             })
             .collect(),

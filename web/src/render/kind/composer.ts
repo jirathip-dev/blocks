@@ -5,6 +5,7 @@ import { clock, secs } from "../../core/clock.ts";
 import { nonce } from "../../core/nonce.ts";
 import { barSeries } from "../../core/kind/timeline.ts";
 import { scrollFade } from "../../fade.ts";
+import { fillInto } from "../../prompt.ts";
 import { acts } from "../act.ts";
 import { type Ctx, obj, warnNoFile } from "../ctx.ts";
 import { btn, el, h } from "../dom.ts";
@@ -229,5 +230,5 @@ export function composer(b: Composer, c: Ctx): HTMLElement {
   }
   draw();
   setTimeout(grow);
-  return f;
+  return fillInto(f, ta);
 }

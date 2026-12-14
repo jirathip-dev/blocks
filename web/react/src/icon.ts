@@ -7,3 +7,9 @@ export function svgIcon(name: string | null | undefined, cls = "") {
   if (!parts) return null;
   return h("svg", cls ? `${cls} b-ic` : "b-ic", { viewBox: "0 0 16 16", "aria-hidden": "true" }, ...parts.map(([tag, at], i) => h(tag, "", { key: i, ...at })));
 }
+
+/// `name` as the built-in line icon, else as its glyph, hidden from a screen reader; null with none.
+export function iconMark(name: string | null | undefined, cls = "") {
+  if (!name) return null;
+  return svgIcon(name, cls) ?? h("i", cls, { "aria-hidden": "true" }, name);
+}

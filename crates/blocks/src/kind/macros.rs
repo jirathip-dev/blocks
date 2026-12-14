@@ -17,13 +17,14 @@ macro_rules! wire {
 }
 
 macro_rules! words {
-    ($(#[$m:meta])* $name:ident { $first:ident $(, $(#[$vm:meta])* $v:ident)* $(,)? }) => {
+    ($(#[$m:meta])* $name:ident { $(#[$fm:meta])* $first:ident $(, $(#[$vm:meta])* $v:ident)* $(,)? }) => {
         $(#[$m])*
         #[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
         #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
         #[serde(rename_all = "kebab-case")]
         pub enum $name {
             #[default]
+            $(#[$fm])*
             $first,
             $($(#[$vm])* $v,)*
             #[serde(untagged)]

@@ -1,0 +1,942 @@
+{
+  "action": "ask",
+  "id": "follow-up",
+  "options": [
+    {
+      "icon": "search",
+      "label": "Explain the diff",
+      "value": "Explain the diff-0"
+    },
+    {
+      "icon": "▶",
+      "label": "Run tests",
+      "value": "Run tests-1"
+    },
+    {
+      "label": "Compare options",
+      "value": "Compare options-2"
+    },
+    {
+      "icon": "search",
+      "label": "Explain the diff",
+      "value": "Explain the diff-3"
+    },
+    {
+      "icon": "▶",
+      "label": "Run tests",
+      "value": "Run tests-4"
+    },
+    {
+      "label": "Compare options",
+      "value": "Compare options-5"
+    },
+    {
+      "icon": "search",
+      "label": "Explain the diff",
+      "value": "Explain the diff-6"
+    },
+    {
+      "icon": "▶",
+      "label": "Run tests",
+      "value": "Run tests-7"
+    },
+    {
+      "label": "Compare options",
+      "value": "Compare options-8"
+    },
+    {
+      "icon": "search",
+      "label": "Explain the diff",
+      "value": "Explain the diff-9"
+    },
+    {
+      "icon": "▶",
+      "label": "Run tests",
+      "value": "Run tests-10"
+    },
+    {
+      "label": "Compare options",
+      "value": "Compare options-11"
+    },
+    {
+      "icon": "search",
+      "label": "Explain the diff",
+      "value": "Explain the diff-12"
+    },
+    {
+      "icon": "▶",
+      "label": "Run tests",
+      "value": "Run tests-13"
+    },
+    {
+      "label": "Compare options",
+      "value": "Compare options-14"
+    },
+    {
+      "icon": "search",
+      "label": "Explain the diff",
+      "value": "Explain the diff-15"
+    },
+    {
+      "icon": "▶",
+      "label": "Run tests",
+      "value": "Run tests-16"
+    },
+    {
+      "label": "Compare options",
+      "value": "Compare options-17"
+    },
+    {
+      "icon": "search",
+      "label": "Explain the diff",
+      "value": "Explain the diff-18"
+    },
+    {
+      "icon": "▶",
+      "label": "Run tests",
+      "value": "Run tests-19"
+    },
+    {
+      "label": "Compare options",
+      "value": "Compare options-20"
+    },
+    {
+      "icon": "search",
+      "label": "Explain the diff",
+      "value": "Explain the diff-21"
+    },
+    {
+      "icon": "▶",
+      "label": "Run tests",
+      "value": "Run tests-22"
+    },
+    {
+      "label": "Compare options",
+      "value": "Compare options-23"
+    },
+    {
+      "icon": "search",
+      "label": "Explain the diff",
+      "value": "Explain the diff-24"
+    },
+    {
+      "icon": "▶",
+      "label": "Run tests",
+      "value": "Run tests-25"
+    },
+    {
+      "label": "Compare options",
+      "value": "Compare options-26"
+    },
+    {
+      "icon": "search",
+      "label": "Explain the diff",
+      "value": "Explain the diff-27"
+    },
+    {
+      "icon": "▶",
+      "label": "Run tests",
+      "value": "Run tests-28"
+    },
+    {
+      "label": "Compare options",
+      "value": "Compare options-29"
+    },
+    {
+      "icon": "search",
+      "label": "Explain the diff",
+      "value": "Explain the diff-30"
+    },
+    {
+      "icon": "▶",
+      "label": "Run tests",
+      "value": "Run tests-31"
+    },
+    {
+      "label": "Compare options",
+      "value": "Compare options-32"
+    },
+    {
+      "icon": "search",
+      "label": "Explain the diff",
+      "value": "Explain the diff-33"
+    },
+    {
+      "icon": "▶",
+      "label": "Run tests",
+      "value": "Run tests-34"
+    },
+    {
+      "label": "Compare options",
+      "value": "Compare options-35"
+    },
+    {
+      "icon": "search",
+      "label": "Explain the diff",
+      "value": "Explain the diff-36"
+    },
+    {
+      "icon": "▶",
+      "label": "Run tests",
+      "value": "Run tests-37"
+    },
+    {
+      "label": "Compare options",
+      "value": "Compare options-38"
+    },
+    {
+      "icon": "search",
+      "label": "Explain the diff",
+      "value": "Explain the diff-39"
+    },
+    {
+      "icon": "▶",
+      "label": "Run tests",
+      "value": "Run tests-40"
+    },
+    {
+      "label": "Compare options",
+      "value": "Compare options-41"
+    },
+    {
+      "icon": "search",
+      "label": "Explain the diff",
+      "value": "Explain the diff-42"
+    },
+    {
+      "icon": "▶",
+      "label": "Run tests",
+      "value": "Run tests-43"
+    },
+    {
+      "label": "Compare options",
+      "value": "Compare options-44"
+    },
+    {
+      "icon": "search",
+      "label": "Explain the diff",
+      "value": "Explain the diff-45"
+    },
+    {
+      "icon": "▶",
+      "label": "Run tests",
+      "value": "Run tests-46"
+    },
+    {
+      "label": "Compare options",
+      "value": "Compare options-47"
+    },
+    {
+      "icon": "search",
+      "label": "Explain the diff",
+      "value": "Explain the diff-48"
+    },
+    {
+      "icon": "▶",
+      "label": "Run tests",
+      "value": "Run tests-49"
+    },
+    {
+      "label": "Compare options",
+      "value": "Compare options-50"
+    },
+    {
+      "icon": "search",
+      "label": "Explain the diff",
+      "value": "Explain the diff-51"
+    },
+    {
+      "icon": "▶",
+      "label": "Run tests",
+      "value": "Run tests-52"
+    },
+    {
+      "label": "Compare options",
+      "value": "Compare options-53"
+    },
+    {
+      "icon": "search",
+      "label": "Explain the diff",
+      "value": "Explain the diff-54"
+    },
+    {
+      "icon": "▶",
+      "label": "Run tests",
+      "value": "Run tests-55"
+    },
+    {
+      "label": "Compare options",
+      "value": "Compare options-56"
+    },
+    {
+      "icon": "search",
+      "label": "Explain the diff",
+      "value": "Explain the diff-57"
+    },
+    {
+      "icon": "▶",
+      "label": "Run tests",
+      "value": "Run tests-58"
+    },
+    {
+      "label": "Compare options",
+      "value": "Compare options-59"
+    },
+    {
+      "icon": "search",
+      "label": "Explain the diff",
+      "value": "Explain the diff-60"
+    },
+    {
+      "icon": "▶",
+      "label": "Run tests",
+      "value": "Run tests-61"
+    },
+    {
+      "label": "Compare options",
+      "value": "Compare options-62"
+    },
+    {
+      "icon": "search",
+      "label": "Explain the diff",
+      "value": "Explain the diff-63"
+    },
+    {
+      "icon": "▶",
+      "label": "Run tests",
+      "value": "Run tests-64"
+    },
+    {
+      "label": "Compare options",
+      "value": "Compare options-65"
+    },
+    {
+      "icon": "search",
+      "label": "Explain the diff",
+      "value": "Explain the diff-66"
+    },
+    {
+      "icon": "▶",
+      "label": "Run tests",
+      "value": "Run tests-67"
+    },
+    {
+      "label": "Compare options",
+      "value": "Compare options-68"
+    },
+    {
+      "icon": "search",
+      "label": "Explain the diff",
+      "value": "Explain the diff-69"
+    },
+    {
+      "icon": "▶",
+      "label": "Run tests",
+      "value": "Run tests-70"
+    },
+    {
+      "label": "Compare options",
+      "value": "Compare options-71"
+    },
+    {
+      "icon": "search",
+      "label": "Explain the diff",
+      "value": "Explain the diff-72"
+    },
+    {
+      "icon": "▶",
+      "label": "Run tests",
+      "value": "Run tests-73"
+    },
+    {
+      "label": "Compare options",
+      "value": "Compare options-74"
+    },
+    {
+      "icon": "search",
+      "label": "Explain the diff",
+      "value": "Explain the diff-75"
+    },
+    {
+      "icon": "▶",
+      "label": "Run tests",
+      "value": "Run tests-76"
+    },
+    {
+      "label": "Compare options",
+      "value": "Compare options-77"
+    },
+    {
+      "icon": "search",
+      "label": "Explain the diff",
+      "value": "Explain the diff-78"
+    },
+    {
+      "icon": "▶",
+      "label": "Run tests",
+      "value": "Run tests-79"
+    },
+    {
+      "label": "Compare options",
+      "value": "Compare options-80"
+    },
+    {
+      "icon": "search",
+      "label": "Explain the diff",
+      "value": "Explain the diff-81"
+    },
+    {
+      "icon": "▶",
+      "label": "Run tests",
+      "value": "Run tests-82"
+    },
+    {
+      "label": "Compare options",
+      "value": "Compare options-83"
+    },
+    {
+      "icon": "search",
+      "label": "Explain the diff",
+      "value": "Explain the diff-84"
+    },
+    {
+      "icon": "▶",
+      "label": "Run tests",
+      "value": "Run tests-85"
+    },
+    {
+      "label": "Compare options",
+      "value": "Compare options-86"
+    },
+    {
+      "icon": "search",
+      "label": "Explain the diff",
+      "value": "Explain the diff-87"
+    },
+    {
+      "icon": "▶",
+      "label": "Run tests",
+      "value": "Run tests-88"
+    },
+    {
+      "label": "Compare options",
+      "value": "Compare options-89"
+    },
+    {
+      "icon": "search",
+      "label": "Explain the diff",
+      "value": "Explain the diff-90"
+    },
+    {
+      "icon": "▶",
+      "label": "Run tests",
+      "value": "Run tests-91"
+    },
+    {
+      "label": "Compare options",
+      "value": "Compare options-92"
+    },
+    {
+      "icon": "search",
+      "label": "Explain the diff",
+      "value": "Explain the diff-93"
+    },
+    {
+      "icon": "▶",
+      "label": "Run tests",
+      "value": "Run tests-94"
+    },
+    {
+      "label": "Compare options",
+      "value": "Compare options-95"
+    },
+    {
+      "icon": "search",
+      "label": "Explain the diff",
+      "value": "Explain the diff-96"
+    },
+    {
+      "icon": "▶",
+      "label": "Run tests",
+      "value": "Run tests-97"
+    },
+    {
+      "label": "Compare options",
+      "value": "Compare options-98"
+    },
+    {
+      "icon": "search",
+      "label": "Explain the diff",
+      "value": "Explain the diff-99"
+    },
+    {
+      "icon": "▶",
+      "label": "Run tests",
+      "value": "Run tests-100"
+    },
+    {
+      "label": "Compare options",
+      "value": "Compare options-101"
+    },
+    {
+      "icon": "search",
+      "label": "Explain the diff",
+      "value": "Explain the diff-102"
+    },
+    {
+      "icon": "▶",
+      "label": "Run tests",
+      "value": "Run tests-103"
+    },
+    {
+      "label": "Compare options",
+      "value": "Compare options-104"
+    },
+    {
+      "icon": "search",
+      "label": "Explain the diff",
+      "value": "Explain the diff-105"
+    },
+    {
+      "icon": "▶",
+      "label": "Run tests",
+      "value": "Run tests-106"
+    },
+    {
+      "label": "Compare options",
+      "value": "Compare options-107"
+    },
+    {
+      "icon": "search",
+      "label": "Explain the diff",
+      "value": "Explain the diff-108"
+    },
+    {
+      "icon": "▶",
+      "label": "Run tests",
+      "value": "Run tests-109"
+    },
+    {
+      "label": "Compare options",
+      "value": "Compare options-110"
+    },
+    {
+      "icon": "search",
+      "label": "Explain the diff",
+      "value": "Explain the diff-111"
+    },
+    {
+      "icon": "▶",
+      "label": "Run tests",
+      "value": "Run tests-112"
+    },
+    {
+      "label": "Compare options",
+      "value": "Compare options-113"
+    },
+    {
+      "icon": "search",
+      "label": "Explain the diff",
+      "value": "Explain the diff-114"
+    },
+    {
+      "icon": "▶",
+      "label": "Run tests",
+      "value": "Run tests-115"
+    },
+    {
+      "label": "Compare options",
+      "value": "Compare options-116"
+    },
+    {
+      "icon": "search",
+      "label": "Explain the diff",
+      "value": "Explain the diff-117"
+    },
+    {
+      "icon": "▶",
+      "label": "Run tests",
+      "value": "Run tests-118"
+    },
+    {
+      "label": "Compare options",
+      "value": "Compare options-119"
+    },
+    {
+      "icon": "search",
+      "label": "Explain the diff",
+      "value": "Explain the diff-120"
+    },
+    {
+      "icon": "▶",
+      "label": "Run tests",
+      "value": "Run tests-121"
+    },
+    {
+      "label": "Compare options",
+      "value": "Compare options-122"
+    },
+    {
+      "icon": "search",
+      "label": "Explain the diff",
+      "value": "Explain the diff-123"
+    },
+    {
+      "icon": "▶",
+      "label": "Run tests",
+      "value": "Run tests-124"
+    },
+    {
+      "label": "Compare options",
+      "value": "Compare options-125"
+    },
+    {
+      "icon": "search",
+      "label": "Explain the diff",
+      "value": "Explain the diff-126"
+    },
+    {
+      "icon": "▶",
+      "label": "Run tests",
+      "value": "Run tests-127"
+    },
+    {
+      "label": "Compare options",
+      "value": "Compare options-128"
+    },
+    {
+      "icon": "search",
+      "label": "Explain the diff",
+      "value": "Explain the diff-129"
+    },
+    {
+      "icon": "▶",
+      "label": "Run tests",
+      "value": "Run tests-130"
+    },
+    {
+      "label": "Compare options",
+      "value": "Compare options-131"
+    },
+    {
+      "icon": "search",
+      "label": "Explain the diff",
+      "value": "Explain the diff-132"
+    },
+    {
+      "icon": "▶",
+      "label": "Run tests",
+      "value": "Run tests-133"
+    },
+    {
+      "label": "Compare options",
+      "value": "Compare options-134"
+    },
+    {
+      "icon": "search",
+      "label": "Explain the diff",
+      "value": "Explain the diff-135"
+    },
+    {
+      "icon": "▶",
+      "label": "Run tests",
+      "value": "Run tests-136"
+    },
+    {
+      "label": "Compare options",
+      "value": "Compare options-137"
+    },
+    {
+      "icon": "search",
+      "label": "Explain the diff",
+      "value": "Explain the diff-138"
+    },
+    {
+      "icon": "▶",
+      "label": "Run tests",
+      "value": "Run tests-139"
+    },
+    {
+      "label": "Compare options",
+      "value": "Compare options-140"
+    },
+    {
+      "icon": "search",
+      "label": "Explain the diff",
+      "value": "Explain the diff-141"
+    },
+    {
+      "icon": "▶",
+      "label": "Run tests",
+      "value": "Run tests-142"
+    },
+    {
+      "label": "Compare options",
+      "value": "Compare options-143"
+    },
+    {
+      "icon": "search",
+      "label": "Explain the diff",
+      "value": "Explain the diff-144"
+    },
+    {
+      "icon": "▶",
+      "label": "Run tests",
+      "value": "Run tests-145"
+    },
+    {
+      "label": "Compare options",
+      "value": "Compare options-146"
+    },
+    {
+      "icon": "search",
+      "label": "Explain the diff",
+      "value": "Explain the diff-147"
+    },
+    {
+      "icon": "▶",
+      "label": "Run tests",
+      "value": "Run tests-148"
+    },
+    {
+      "label": "Compare options",
+      "value": "Compare options-149"
+    },
+    {
+      "icon": "search",
+      "label": "Explain the diff",
+      "value": "Explain the diff-150"
+    },
+    {
+      "icon": "▶",
+      "label": "Run tests",
+      "value": "Run tests-151"
+    },
+    {
+      "label": "Compare options",
+      "value": "Compare options-152"
+    },
+    {
+      "icon": "search",
+      "label": "Explain the diff",
+      "value": "Explain the diff-153"
+    },
+    {
+      "icon": "▶",
+      "label": "Run tests",
+      "value": "Run tests-154"
+    },
+    {
+      "label": "Compare options",
+      "value": "Compare options-155"
+    },
+    {
+      "icon": "search",
+      "label": "Explain the diff",
+      "value": "Explain the diff-156"
+    },
+    {
+      "icon": "▶",
+      "label": "Run tests",
+      "value": "Run tests-157"
+    },
+    {
+      "label": "Compare options",
+      "value": "Compare options-158"
+    },
+    {
+      "icon": "search",
+      "label": "Explain the diff",
+      "value": "Explain the diff-159"
+    },
+    {
+      "icon": "▶",
+      "label": "Run tests",
+      "value": "Run tests-160"
+    },
+    {
+      "label": "Compare options",
+      "value": "Compare options-161"
+    },
+    {
+      "icon": "search",
+      "label": "Explain the diff",
+      "value": "Explain the diff-162"
+    },
+    {
+      "icon": "▶",
+      "label": "Run tests",
+      "value": "Run tests-163"
+    },
+    {
+      "label": "Compare options",
+      "value": "Compare options-164"
+    },
+    {
+      "icon": "search",
+      "label": "Explain the diff",
+      "value": "Explain the diff-165"
+    },
+    {
+      "icon": "▶",
+      "label": "Run tests",
+      "value": "Run tests-166"
+    },
+    {
+      "label": "Compare options",
+      "value": "Compare options-167"
+    },
+    {
+      "icon": "search",
+      "label": "Explain the diff",
+      "value": "Explain the diff-168"
+    },
+    {
+      "icon": "▶",
+      "label": "Run tests",
+      "value": "Run tests-169"
+    },
+    {
+      "label": "Compare options",
+      "value": "Compare options-170"
+    },
+    {
+      "icon": "search",
+      "label": "Explain the diff",
+      "value": "Explain the diff-171"
+    },
+    {
+      "icon": "▶",
+      "label": "Run tests",
+      "value": "Run tests-172"
+    },
+    {
+      "label": "Compare options",
+      "value": "Compare options-173"
+    },
+    {
+      "icon": "search",
+      "label": "Explain the diff",
+      "value": "Explain the diff-174"
+    },
+    {
+      "icon": "▶",
+      "label": "Run tests",
+      "value": "Run tests-175"
+    },
+    {
+      "label": "Compare options",
+      "value": "Compare options-176"
+    },
+    {
+      "icon": "search",
+      "label": "Explain the diff",
+      "value": "Explain the diff-177"
+    },
+    {
+      "icon": "▶",
+      "label": "Run tests",
+      "value": "Run tests-178"
+    },
+    {
+      "label": "Compare options",
+      "value": "Compare options-179"
+    },
+    {
+      "icon": "search",
+      "label": "Explain the diff",
+      "value": "Explain the diff-180"
+    },
+    {
+      "icon": "▶",
+      "label": "Run tests",
+      "value": "Run tests-181"
+    },
+    {
+      "label": "Compare options",
+      "value": "Compare options-182"
+    },
+    {
+      "icon": "search",
+      "label": "Explain the diff",
+      "value": "Explain the diff-183"
+    },
+    {
+      "icon": "▶",
+      "label": "Run tests",
+      "value": "Run tests-184"
+    },
+    {
+      "label": "Compare options",
+      "value": "Compare options-185"
+    },
+    {
+      "icon": "search",
+      "label": "Explain the diff",
+      "value": "Explain the diff-186"
+    },
+    {
+      "icon": "▶",
+      "label": "Run tests",
+      "value": "Run tests-187"
+    },
+    {
+      "label": "Compare options",
+      "value": "Compare options-188"
+    },
+    {
+      "icon": "search",
+      "label": "Explain the diff",
+      "value": "Explain the diff-189"
+    },
+    {
+      "icon": "▶",
+      "label": "Run tests",
+      "value": "Run tests-190"
+    },
+    {
+      "label": "Compare options",
+      "value": "Compare options-191"
+    },
+    {
+      "icon": "search",
+      "label": "Explain the diff",
+      "value": "Explain the diff-192"
+    },
+    {
+      "icon": "▶",
+      "label": "Run tests",
+      "value": "Run tests-193"
+    },
+    {
+      "label": "Compare options",
+      "value": "Compare options-194"
+    },
+    {
+      "icon": "search",
+      "label": "Explain the diff",
+      "value": "Explain the diff-195"
+    },
+    {
+      "icon": "▶",
+      "label": "Run tests",
+      "value": "Run tests-196"
+    },
+    {
+      "label": "Compare options",
+      "value": "Compare options-197"
+    },
+    {
+      "icon": "search",
+      "label": "Explain the diff",
+      "value": "Explain the diff-198"
+    },
+    {
+      "icon": "▶",
+      "label": "Run tests",
+      "value": "Run tests-199"
+    }
+  ],
+  "style": "follow_up",
+  "type": "choice"
+}

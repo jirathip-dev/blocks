@@ -367,6 +367,7 @@ pub(super) fn doc(id: &str) -> &'static str {
         | "layout/hero-slop"
         | "nav/group-too-long"
         | "chips/too-many"
+        | "chips/follow-up-many"
         | "nav/missing-icon"
         | "shell/side-chrome"
         | "lint/label-twice"

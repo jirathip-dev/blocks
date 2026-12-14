@@ -4834,6 +4834,67 @@
       "type": "choice"
     },
     {
+      "action": "plan",
+      "fallback": {
+        "title": "How should the agent fix it?"
+      },
+      "id": "cards",
+      "options": [
+        {
+          "badge": {
+            "text": "Fastest",
+            "tone": "ok"
+          },
+          "icon": "gear",
+          "label": "Patch in place",
+          "subtitle": "Change the one failing call and keep the API as it is.",
+          "value": "patch"
+        },
+        {
+          "icon": "grid",
+          "label": "Refactor module",
+          "subtitle": "Split the parser so the fix lands once for every caller.",
+          "value": "refactor"
+        },
+        {
+          "icon": "↺",
+          "label": "Revert the change",
+          "subtitle": "Back out the last merge and reopen the issue.",
+          "tone": "warn",
+          "value": "revert"
+        }
+      ],
+      "question": "How should the agent fix it?",
+      "recommended": "refactor",
+      "selected": "refactor",
+      "type": "choice"
+    },
+    {
+      "action": "ask",
+      "fallback": {
+        "title": "choice"
+      },
+      "id": "follow-up",
+      "options": [
+        {
+          "icon": "search",
+          "label": "Explain the diff",
+          "value": "Explain the diff"
+        },
+        {
+          "icon": "▶",
+          "label": "Run tests",
+          "value": "Run tests"
+        },
+        {
+          "label": "Compare options",
+          "value": "Compare options"
+        }
+      ],
+      "style": "follow_up",
+      "type": "choice"
+    },
+    {
       "action": "sign-up",
       "fallback": {
         "title": "form"

@@ -1,0 +1,33 @@
+{
+  "action": "plan",
+  "id": "cards",
+  "options": [
+    {
+      "badge": {
+        "text": "Fastest",
+        "tone": "ok"
+      },
+      "icon": "gear",
+      "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+      "subtitle": "Change the one failing call and keep the API as it is.",
+      "value": "patch"
+    },
+    {
+      "icon": "grid",
+      "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+      "subtitle": "Split the parser so the fix lands once for every caller.",
+      "value": "refactor"
+    },
+    {
+      "icon": "↺",
+      "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+      "subtitle": "Back out the last merge and reopen the issue.",
+      "tone": "warn",
+      "value": "revert"
+    }
+  ],
+  "question": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+  "recommended": "refactor",
+  "selected": "refactor",
+  "type": "choice"
+}

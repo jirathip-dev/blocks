@@ -275,12 +275,18 @@ button.tag.hue:active{background:var(--hue);color:var(--ink)}
 .chips button.on{background:var(--t,var(--l));color:var(--bg)}
 .chips button>span::before{content:"✓\a0"/"";visibility:hidden}
 .chips button[aria-pressed=true]>span::before{visibility:visible}
-.chips :is(.ok,.working){--t:var(--g)}.chips :is(.warn,.needs){--t:var(--a)}.chips :is(.bad,.fail){--t:var(--r)}.chips .done{--t:var(--l)}.chips .info{--t:var(--c)}.chips .accent{--t:var(--p)}.chips :is(.mute,.idle){--t:var(--mute)}
+:is(.chips,.fup,.oc) :is(.ok,.working){--t:var(--g)}:is(.chips,.fup,.oc) :is(.warn,.needs){--t:var(--a)}:is(.chips,.fup,.oc) :is(.bad,.fail){--t:var(--r)}:is(.chips,.fup,.oc) .done{--t:var(--l)}:is(.chips,.fup,.oc) .info{--t:var(--c)}:is(.chips,.fup,.oc) .accent{--t:var(--p)}:is(.chips,.fup,.oc) :is(.mute,.idle){--t:var(--mute)}
 .chips button:not(.on):is(.ok,.working,.warn,.needs,.bad,.fail,.done,.info,.accent,.mute,.idle,.toned){color:var(--t);box-shadow:inset 0 0 0 1px var(--t)}
 .chips .tab{display:inline-flex;align-items:center;gap:var(--s1)}
 .chips button.ia{min-width:var(--hit);padding:0;color:var(--mute)}
 .chips button.ia::before,.chips button.ia::after{content:none}
 @media (max-width:599px){.chips .tab>button{--ctl:var(--hit)}}
+.fup{display:flex;flex-wrap:wrap;gap:var(--s2);margin:var(--s2) 0;padding:var(--s1)}
+.fup.across{flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none}
+.fup button{flex:none;gap:var(--s1);padding:0 var(--s3);border-radius:var(--r-pill);background:var(--card);color:var(--fg);font-size:var(--fs-meta);text-transform:none;box-shadow:inset 0 0 0 1px var(--edge);scroll-snap-align:start}
+.fup button.toned{background:color-mix(in oklab,var(--t) var(--hover),var(--card));box-shadow:inset 0 0 0 1px var(--t)}
+.fup .fup-i{flex:none;width:var(--fs);height:var(--fs);color:var(--mute);font-style:normal}
+@media (max-width:599px){.fup button{--ctl:var(--hit);min-width:var(--hit)}}
 :is(button,a).pick{display:flex;box-sizing:border-box;width:100%;height:auto;min-height:var(--ctl);padding:calc((var(--ctl) - 1.35em) / 2) 1ch;justify-content:flex-start;text-align:left;white-space:normal;line-height:1.35;text-transform:none}
 :is(button,a).pick::after{inset:calc(-1 * var(--s1)) calc(-1 * var(--s2));align-items:flex-start;padding-top:calc(var(--s1) + (var(--ctl) - 1.35em) / 2)}
 :is(button,a).pick::before{top:calc((var(--ctl) - 1.35em) / 2)}
@@ -293,6 +299,14 @@ button.tag.hue:active{background:var(--hue);color:var(--ink)}
 .tiles :is(button,a).pick{flex-direction:column;align-items:stretch;gap:var(--s1);padding:var(--s1);text-align:center}
 .tiles .pic{display:block;width:100%;aspect-ratio:1;border-radius:var(--radius);background:var(--card);object-fit:cover}
 @media (max-width:599px){:is(button,a).pick{--ctl:var(--hit)}}
+.oc{display:grid;grid-template-columns:repeat(auto-fit,minmax(calc(var(--hit) * 5),1fr));gap:var(--s2)}
+:is(button,a).oc-card{flex-wrap:wrap;color:var(--fg);align-items:center;gap:var(--s1) var(--s2);padding:var(--s3);border-radius:var(--radius);box-shadow:inset 0 0 0 1px var(--edge)}
+:is(button,a).oc-card>span:not(.tag){flex:1;min-width:0;font-weight:600}
+.oc-card .oc-i{flex:none;width:var(--fs);height:var(--fs);color:var(--mute);font-style:normal}
+.oc-card .oc-s{flex-basis:100%;color:var(--mute);font-size:var(--fs-meta);line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.oc-card.toned{box-shadow:inset var(--mark) 0 0 var(--t),inset 0 0 0 1px var(--edge)}
+.oc :is(button,a).oc-card[aria-pressed=true]{background:var(--card);color:var(--fg);font-weight:inherit;box-shadow:inset 0 0 0 var(--ring) var(--l)}
+@media (max-width:599px){.oc{grid-template-columns:1fr}}
 :scope{--cmd-bar:2px;--cmd-wash:10%;--cmd-tall:60vh}
 .cmd{display:flex;flex-direction:column;min-width:0;margin:var(--seam) 0;background:var(--card);border:1px solid var(--edge);border-radius:var(--radius);overflow:hidden}
 dialog .cmd{margin:0;border:0;border-radius:0;background:transparent}
@@ -1926,10 +1940,10 @@ a.row.link[target=_blank]:not(.paired)::after{content:"↗"}
 .chips.across{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
 .chips.across>*{flex:none}
 .cmp .th{scrollbar-width:none}
-:is(.list.across,.chips.across,.cmp .th)[data-fade-x=none]{mask-image:none;-webkit-mask-image:none}
-:is(.list.across,.chips.across,.cmp .th)[data-fade-x=start]{mask-image:linear-gradient(var(--fade-dir),transparent 0,var(--fg) var(--fade-d));-webkit-mask-image:linear-gradient(var(--fade-dir),transparent 0,var(--fg) var(--fade-d))}
-:is(.list.across,.chips.across,.cmp .th)[data-fade-x=end]{mask-image:linear-gradient(var(--fade-dir),var(--fg) calc(100% - var(--fade-d)),transparent 100%);-webkit-mask-image:linear-gradient(var(--fade-dir),var(--fg) calc(100% - var(--fade-d)),transparent 100%)}
-:is(.list.across,.chips.across,.cmp .th)[data-fade-x=both]{mask-image:linear-gradient(var(--fade-dir),transparent 0,var(--fg) var(--fade-d),var(--fg) calc(100% - var(--fade-d)),transparent 100%);-webkit-mask-image:linear-gradient(var(--fade-dir),transparent 0,var(--fg) var(--fade-d),var(--fg) calc(100% - var(--fade-d)),transparent 100%)}
+:is(.list.across,.chips.across,.fup.across,.cmp .th)[data-fade-x=none]{mask-image:none;-webkit-mask-image:none}
+:is(.list.across,.chips.across,.fup.across,.cmp .th)[data-fade-x=start]{mask-image:linear-gradient(var(--fade-dir),transparent 0,var(--fg) var(--fade-d));-webkit-mask-image:linear-gradient(var(--fade-dir),transparent 0,var(--fg) var(--fade-d))}
+:is(.list.across,.chips.across,.fup.across,.cmp .th)[data-fade-x=end]{mask-image:linear-gradient(var(--fade-dir),var(--fg) calc(100% - var(--fade-d)),transparent 100%);-webkit-mask-image:linear-gradient(var(--fade-dir),var(--fg) calc(100% - var(--fade-d)),transparent 100%)}
+:is(.list.across,.chips.across,.fup.across,.cmp .th)[data-fade-x=both]{mask-image:linear-gradient(var(--fade-dir),transparent 0,var(--fg) var(--fade-d),var(--fg) calc(100% - var(--fade-d)),transparent 100%);-webkit-mask-image:linear-gradient(var(--fade-dir),transparent 0,var(--fg) var(--fade-d),var(--fg) calc(100% - var(--fade-d)),transparent 100%)}
 .scr.follow:has(>.msgs){display:flex;flex-direction:column;height:var(--view);max-height:100%}
 .scr>.msgs{--fade-top:var(--fade-d)}
 .scr.float>.msgs{--fade-top:calc(var(--hit) + 2 * var(--s3))}

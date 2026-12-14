@@ -87,3 +87,73 @@ extension Choice {
         }
     }
 }
+
+extension Notification.Name {
+    internal static let blocksFill = Notification.Name("blocks-fill")
+}
+
+internal struct OptionIcon: View {
+    @Environment(\.look) private var look
+    internal let icon: String?
+    internal let tint: Color?
+
+    internal var body: some View {
+        if let icon {
+            Group {
+                if let symbol = blocksIconSymbols[icon] { Image(systemName: symbol) } else { Text(icon) }
+            }
+            .foregroundStyle(tint ?? look.palette.mute)
+            .accessibilityHidden(true)
+        }
+    }
+}
+
+internal struct FollowUpBlock: View {
+    @Environment(\.look) private var look
+    @Environment(\.act) private var act
+    @Environment(\.screenId) private var screen
+    internal let block: Choice
+
+    internal var body: some View {
+        if block.across == true {
+            ScrollView(.horizontal) {
+                HStack(spacing: Scale.gap) { pills }
+            }
+            .scrollIndicators(.hidden)
+            .modifier(ScrollEdgeFade(axis: .horizontal))
+        } else {
+            PillRow(gap: Scale.gap) { pills }
+        }
+    }
+
+    @ViewBuilder private var pills: some View {
+        ForEach(block.options, id: \.value) { option in
+            Button { go(option) } label: { pill(option) }
+                .buttonStyle(.plain).pointer()
+                .accessibilityLabel(option.label)
+        }
+    }
+
+    private func pill(_ option: ChoiceOption) -> some View {
+        let tint = option.tone.map { _ in ChartModel.colour(option.tone, 0, look.palette) }
+        return HStack(spacing: Scale.pad) {
+            OptionIcon(icon: option.icon, tint: tint)
+            Text(option.label)
+        }
+        .ui(Token.meta, .medium, look)
+        .foregroundStyle(look.palette.foreground)
+        .padding(.horizontal, Token.s3).frame(minHeight: look.controlHeight)
+        .background((tint ?? look.palette.card).opacity(tint == nil ? 1 : Token.wash), in: look.pill)
+        .overlay { look.pill.stroke(tint ?? look.palette.edge, lineWidth: 1) }
+    }
+
+    private func go(_ option: ChoiceOption) {
+        if block.mode == .fill {
+            NotificationCenter.default.post(name: .blocksFill, object: screen, userInfo: ["text": option.value])
+            return
+        }
+        guard let action = block.action else { return }
+        let own = (block.values ?? [:]).merging(option.values ?? [:]) { $1 }
+        act(BlockAction(action: action, values: own.merging([block.name ?? "choice": .string(option.value)]) { $1 }))
+    }
+}

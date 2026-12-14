@@ -1,8 +1,15 @@
 use serde::{Deserialize, Serialize};
 
-use crate::kind::{Act, Block, ChoiceDefault, ChoiceOption, Confirm, Fields, Fit, Other, Settled, Tap, Tone};
+use crate::kind::{Act, Block, ChoiceDefault, ChoiceOption, Confirm, Fields, Fit, Label, Other, Settled, Tap, Tone};
 
 listed! { 6: Choice(Choice) = "choice" }
+
+words!(ChoiceStyle {
+    #[serde(rename = "follow_up")]
+    FollowUp
+});
+words!(ChoiceMode { Send, Fill });
+words!(ChoiceLayout { Cards });
 
 /// What is picked: one value, or several under `multi`.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
@@ -26,12 +33,15 @@ impl From<Vec<String>> for Picked {
 }
 
 kind! {
-    /// Options to pick from: buttons that send an answer, a grid of pictures, or chips kept under a name; with `across: true`, a chip row stays on one horizontally scrolling line with edge fades on overflow.
+    /// Options to pick from: buttons that send an answer, a grid of pictures, cards, chips kept under a name, or `style: follow_up` prompts that `send` or `fill`; with `across: true`, a chip or prompt row stays on one horizontally scrolling line with edge fades on overflow.
     pub struct Choice {
         id: Option<String>,
         name: Option<String>,
         multi: Option<bool>,
         across: Option<bool>,
+        style: Option<ChoiceStyle>,
+        mode: Option<ChoiceMode>,
+        layout: Option<ChoiceLayout>,
         action: Option<String>,
         question: Option<String>,
         recommended: Option<String>,
@@ -51,8 +61,33 @@ impl Choice {
         self.options.iter().any(|o| o.src.is_some())
     }
 
+    /// Whether it is drawn as follow-up prompts.
+    #[must_use]
+    pub fn follow_up(&self) -> bool {
+        self.style == Some(ChoiceStyle::FollowUp)
+    }
+
+    /// Whether it is drawn as cards: `layout: cards`, or an option carries an icon, subtitle or badge.
+    #[must_use]
+    pub fn cards(&self) -> bool {
+        let rich = |o: &ChoiceOption| o.icon.is_some() || o.subtitle.is_some() || o.badge.is_some();
+        !self.follow_up() && !self.tiled() && (self.layout == Some(ChoiceLayout::Cards) || self.options.iter().any(rich))
+    }
+
     fn unfit(&self) -> Option<String> {
         let multi = self.multi == Some(true);
+        if self.follow_up() {
+            return self.unfit_follow_up();
+        }
+        if self.mode.is_some() {
+            return Some("`mode` outside `style: follow_up`".into());
+        }
+        if self.layout.is_some() && self.tiled() {
+            return Some("`layout: cards` with a picture (`src`)".into());
+        }
+        if self.tiled() && self.options.iter().any(|o| o.icon.is_some() || o.subtitle.is_some() || o.badge.is_some()) {
+            return Some("an option's `icon`, `subtitle` or `badge` beside a picture (`src`)".into());
+        }
         if self.action.is_none() && self.name.is_none() {
             return Some("a choice with neither `action` nor `name`".into());
         }
@@ -65,9 +100,26 @@ impl Choice {
         if self.options.iter().any(|o| o.acts.as_ref().is_some_and(|a| a.len() > 3)) {
             return Some("an option with more than 3 `acts`".into());
         }
-        let chips = self.name.is_some() && !self.tiled();
-        let extra = |o: &ChoiceOption| o.tone.is_some() || o.acts.is_some();
-        (!chips && self.options.iter().any(extra)).then(|| "an option's `tone` or `acts` outside chips (a `name` and no `src`)".into())
+        let chips = self.name.is_some() && !self.tiled() && !self.cards();
+        if !chips && self.options.iter().any(|o| o.acts.is_some()) {
+            return Some("an option's `acts` outside chips (a `name`, no `src` and no card)".into());
+        }
+        let toned = chips || self.cards();
+        (!toned && self.options.iter().any(|o| o.tone.is_some())).then(|| "an option's `tone` outside chips or cards".into())
+    }
+
+    fn unfit_follow_up(&self) -> Option<String> {
+        if self.multi == Some(true) || self.other.is_some() || self.default.is_some() {
+            return Some("`style: follow_up` with `multi`, `other` or `default`".into());
+        }
+        if self.layout.is_some() || self.tiled() {
+            return Some("`style: follow_up` with `layout` or a picture (`src`)".into());
+        }
+        if self.mode != Some(ChoiceMode::Fill) && self.action.is_none() {
+            return Some("a `follow_up` that sends with no `action`".into());
+        }
+        let off = |o: &ChoiceOption| o.subtitle.is_some() || o.badge.is_some() || o.acts.is_some() || o.label.trim().is_empty();
+        self.options.iter().any(off).then(|| "a follow-up prompt with an empty label, a `subtitle`, `badge` or `acts`".into())
     }
 }
 
@@ -134,8 +186,57 @@ pub(super) fn sample() -> Vec<Block> {
     ]
     .into_iter()
     .chain(chips())
-    .chain([phases(), tabs()])
+    .chain([phases(), tabs(), cards(), follow_up()])
     .collect()
+}
+
+fn cards() -> Block {
+    let card = |v: &str, label: &str, icon: &str, subtitle: &str| ChoiceOption {
+        value: v.into(),
+        label: label.into(),
+        icon: Some(icon.into()),
+        subtitle: Some(subtitle.into()),
+        ..ChoiceOption::default()
+    };
+    let fast = ChoiceOption {
+        badge: Some(Label {
+            text: "Fastest".into(),
+            tone: Some(Tone::Ok),
+            ..Label::default()
+        }),
+        ..card("patch", "Patch in place", "gear", "Change the one failing call and keep the API as it is.")
+    };
+    let options = vec![
+        fast,
+        card("refactor", "Refactor module", "grid", "Split the parser so the fix lands once for every caller."),
+        ChoiceOption {
+            tone: Some(Tone::Warn),
+            ..card("revert", "Revert the change", "↺", "Back out the last merge and reopen the issue.")
+        },
+    ];
+    Block::Choice(Box::new(
+        Choice::new(options)
+            .id("cards")
+            .action("plan")
+            .question("How should the agent fix it?")
+            .recommended("refactor")
+            .selected("refactor"),
+    ))
+}
+
+fn follow_up() -> Block {
+    let prompt = |label: &str, icon: Option<&str>| ChoiceOption {
+        value: label.into(),
+        label: label.into(),
+        icon: icon.map(Into::into),
+        ..ChoiceOption::default()
+    };
+    Block::Choice(Box::new(
+        Choice::new(vec![prompt("Explain the diff", Some("search")), prompt("Run tests", Some("▶")), prompt("Compare options", None)])
+            .id("follow-up")
+            .style(ChoiceStyle::FollowUp)
+            .action("ask"),
+    ))
 }
 
 fn phases() -> Block {

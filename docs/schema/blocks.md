@@ -90,7 +90,17 @@ A chip (a choice with a `name` and no pictures) may carry a `tone`: its picked f
 that tone's colour, so filter chips keep a colour key (`fixtures/blocks/choice-phases.json`). It may carry up to three
 `acts` drawn after its label (an icon, else the label, each named by its label): a tap on one runs that act, with its
 `confirm`, and never picks the chip (`fixtures/blocks/choice-tabs.json`). `Built::check` checks an option's acts' actions
-per option, and refuses `tone` or `acts` outside chips and more than three acts.
+per option, and refuses `tone` outside chips or cards, `acts` outside chips and more than three acts.
+`layout: "cards"`, or an option with an `icon`, `subtitle` or `badge` and no picture, draws the options as cards in
+author order: the icon, the label, a Recommended badge on `recommended`, the option's `badge`, then its subtitle in two
+lines; one column on a phone, a row of up to three wide (`fixtures/blocks/choice-cards.json`). A card keeps a choice's
+`selected`, `multi` (sending the whole next list under `name`), `tap`, `other`, `default` and `settled`.
+`style: "follow_up"` draws the options as suggested next prompts: pills with an optional `icon`, wrapping, or on one
+scrolling line with `across` (`fixtures/blocks/choice-follow-up.json`). With `mode: "send"` (the default) a tap sends
+`action` like any choice; with `mode: "fill"` it puts the option's `value` in the screen's composer instead.
+`Built::check` refuses a follow-up with `multi`, `other`,
+`default`, `layout`, a picture, a `subtitle`, `badge` or `acts`, or an empty label, a sending one with no `action`,
+and `mode` outside `style: "follow_up"`.
 
 A `section` with `fold` folds: its header is a button that says whether it is expanded, and `fold.open` says whether
 the screen draws it open; a shut one draws its header alone. A tap on the header sends the action `fold` with `block`

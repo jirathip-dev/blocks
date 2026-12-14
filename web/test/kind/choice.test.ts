@@ -119,3 +119,49 @@ test("a tab's acts sit after its label, each named, and a tap on one sends that 
   await new Promise((r) => setImmediate(r));
   deepStrictEqual(posts[1], { action: "open-option", block: "tabs", values: { option: "c" } });
 });
+
+const cards = (e) => all(e).filter((x) => x.classList.contains("oc-card"));
+const kids = (x) => x.children.map((k) => k.getAttribute("class"));
+
+test("a choice whose options carry an icon, subtitle or badge is cards in author order, each with its icon, label, recommended mark, badge and subtitle", () => {
+  const e = render(fixture("choice-cards"), ctx());
+  ok(all(e).some((x) => x.classList.contains("as-surface") && x.children.some((k) => k.classList.contains("oc"))));
+  const c = cards(e);
+  deepStrictEqual(c.map((x) => x.children.find((k) => k.tagName === "SPAN").textContent), ["Patch in place", "Refactor module", "Revert the change"]);
+  deepStrictEqual(c.map((x) => x.getAttribute("aria-pressed")), ["false", "true", "false"]);
+  deepStrictEqual(kids(c[0]), ["oc-i b-ic", "oc-l", "tag oc-b ok", "oc-s"]);
+  deepStrictEqual(kids(c[1]), ["oc-i b-ic", "as-picked-label", "tag oc-rec", "oc-s"]);
+  deepStrictEqual([c[2].children[0].tagName, c[2].children[0].textContent, c[2].children[0].getAttribute("aria-hidden")], ["I", "↺", "true"]);
+  ok(c[1].classList.contains("on") && c[2].classList.contains("toned"));
+  const plain = render({ ...fixture("choice-cards"), options: fixture("choice-cards").options.map(({ value, label }) => ({ value, label })) }, ctx());
+  deepStrictEqual(cards(plain), []);
+  deepStrictEqual(cards(render({ ...fixture("choice-cards"), layout: "cards", options: [{ value: "a", label: "A" }] }, ctx())).length, 1);
+});
+
+test("a tap on a card sends the pick under its name, and under multi the whole next selection", async () => {
+  const posts = [];
+  const c = ctx({ act: async (a) => (posts.push(a), true) });
+  cards(render(fixture("choice-cards"), c))[0].onclick();
+  const multi = { ...fixture("choice-cards"), name: "plan", multi: true, selected: ["patch"] };
+  const m = cards(render(multi, c));
+  m[1].onclick();
+  m[0].onclick();
+  await new Promise((r) => setImmediate(r));
+  deepStrictEqual(
+    posts.map((p) => p.values),
+    [{ choice: "patch" }, { plan: ["patch", "refactor"] }, { plan: [] }],
+  );
+});
+
+test("arrow keys, Home and End move focus across the cards", () => {
+  const e = render(fixture("choice-cards"), ctx());
+  const grid = all(e).find((x) => x.classList.contains("oc"));
+  const c = cards(e);
+  const key = (k, at) => grid.onkeydown({ key: k, target: at, preventDefault() {} });
+  key("ArrowRight", c[0]);
+  strictEqual(document.activeElement, c[1]);
+  key("ArrowUp", c[0]);
+  strictEqual(document.activeElement, c[2]);
+  key("Home", c[2]);
+  strictEqual(document.activeElement, c[0]);
+});

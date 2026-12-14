@@ -152,10 +152,9 @@ class El extends Parent {
   addEventListener(type, f) {
     this.listeners.push([type, f]);
   }
-  dispatchEvent() {
-    return true;
-  }
-  focus() {}
+  dispatchEvent(e) { for (const [type, f] of this.listeners) if (type === e?.type) f(e); this[`on${e?.type}`]?.(e); return true; }
+  focus() { globalThis.document.activeElement = this; }
+  setSelectionRange(from, to) { this.selection = [from, to]; }
   closest(sel) { return this.matches(sel) ? this : (this.parentElement?.closest(sel) ?? null); }
   isEqualNode(o) {
     const same = (a, b) => (a instanceof El ? a.isEqualNode(b) : a.textContent === b?.textContent);
@@ -172,7 +171,8 @@ export function install() {
   g.Option = function (text = "", value = text) {
     return Object.assign(new El("option"), { textContent: text, value });
   };
-  g.CustomEvent = class {};
+  g.Event = class { constructor(type) { this.type = type; } };
+  g.CustomEvent = class extends g.Event { constructor(type, init) { super(type); this.detail = init?.detail; } };
   g.ResizeObserver = class { observe() {} };
   g.MutationObserver = class {
     observe() {}

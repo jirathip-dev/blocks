@@ -1,6 +1,6 @@
 use serde_json::Value;
 
-use crate::site::write::{fields, get, list, one, shown, W};
+use crate::site::write::{fields, get, go_tag, list, one, shown, tone_style, Go, W};
 
 pub(super) fn draw(w: &mut W<'_>, b: &Value) {
     let across = b.get("across").and_then(Value::as_bool) == Some(true);
@@ -48,4 +48,29 @@ fn act(w: &mut W<'_>, a: &Value, block: Option<&Value>) {
         o.insert("label".into(), g.into());
     }
     w.act(&drawn, "ia", block, &[("aria-label", &name), ("title", &name)]);
+}
+
+pub(super) fn follow_up(w: &mut W<'_>, b: &Value) {
+    let across = b.get("across").and_then(Value::as_bool) == Some(true);
+    w.open_block("div", if across { "fup across" } else { "fup" }, b, &[]);
+    let action = shown(b.get("action"));
+    let key = shown(b.get("name").filter(|n| n.is_string()).or(Some(&Value::from("choice"))));
+    for o in list(b, "options").iter().filter(|o| o.is_object()) {
+        let go = if action.is_empty() {
+            Go::Stay
+        } else {
+            let v = fields(&[b.get("values"), o.get("values"), Some(&one(&key, o.get("value")))]);
+            Go::Post(w.post(b.get("id"), &action, &v), action.clone())
+        };
+        let tone = get(o, "tone").unwrap_or_default();
+        let style = tone_style("--t", tone, None);
+        let mut at: Vec<(&str, &str)> = style.as_deref().map(|s| ("style", s)).into_iter().collect();
+        let tag = go_tag(&go, &mut at);
+        let cls = if tone.is_empty() { String::new() } else { format!("{tone} toned") };
+        w.open(tag, &cls, &at);
+        super::choice::mark(w, get(o, "icon"), "fup-i");
+        w.el("span", "as-chip-label", &shown(o.get("label")));
+        w.close(tag);
+    }
+    w.close("div");
 }

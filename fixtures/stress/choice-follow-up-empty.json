@@ -1,0 +1,7 @@
+{
+  "action": "ask",
+  "id": "follow-up",
+  "options": [],
+  "style": "follow_up",
+  "type": "choice"
+}

@@ -110,6 +110,9 @@ internal struct ComposerBlock: View {
             }
         }
         .onChange(of: draft) { outbox.edited() }
+        .onReceive(NotificationCenter.default.publisher(for: .blocksFill)) { note in
+            if note.object as? String == screen, let text = note.userInfo?["text"] as? String { draft = text }
+        }
         #if !os(watchOS)
             .fileImporter(isPresented: $pickingFiles, allowedContentTypes: [.item], allowsMultipleSelection: true) { result in
                 if let urls = try? result.get(), !urls.isEmpty {

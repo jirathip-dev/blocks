@@ -33,6 +33,9 @@ struct Draft {
 fn draw(b: &Composer, ui: &mut Ui, cx: &mut Cx<'_>) {
     let id = ui.scope_id().with("draft");
     let mut d: Draft = ui.data_mut(|m| m.get_temp(id)).unwrap_or_else(|| seeded(b));
+    if let Some(t) = ui.data_mut(|m| m.remove_temp::<String>(egui::Id::unique(super::chips::FILL))) {
+        d.text = t;
+    }
     if b.working.is_none() {
         d.stopping = false;
     }

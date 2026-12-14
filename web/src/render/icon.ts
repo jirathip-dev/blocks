@@ -17,3 +17,13 @@ export function svgIcon(name: string | null | undefined, cls = ""): SVGSVGElemen
   }
   return svg;
 }
+
+/// `name` as the built-in line icon, else as its glyph, hidden from a screen reader; null with none.
+export function iconMark(name: string | null | undefined, cls = ""): Element | null {
+  if (!name) return null;
+  const svg = svgIcon(name, cls);
+  if (svg) return svg;
+  const i = Object.assign(document.createElement("i"), { className: cls, textContent: name });
+  i.setAttribute("aria-hidden", "true");
+  return i;
+}

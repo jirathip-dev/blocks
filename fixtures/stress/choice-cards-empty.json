@@ -1,0 +1,9 @@
+{
+  "action": "plan",
+  "id": "cards",
+  "options": [],
+  "question": "How should the agent fix it?",
+  "recommended": "refactor",
+  "selected": "refactor",
+  "type": "choice"
+}

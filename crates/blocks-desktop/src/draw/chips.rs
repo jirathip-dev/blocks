@@ -1,6 +1,6 @@
 use blocks::theme::LabelRole;
-use blocks::Choice;
-use egui::{vec2, Button, ScrollArea, Ui};
+use blocks::{Choice, ChoiceMode, ChoiceOption};
+use egui::{vec2, Button, Id, ScrollArea, Ui};
 use serde_json::Value;
 
 use crate::act;
@@ -9,7 +9,21 @@ use crate::cx::{Cx, Draw};
 
 pub(super) const DRAW: Option<Draw<Choice>> = super::choice::DRAW;
 
+pub(super) const FILL: &str = "blocks-fill";
+
 pub(super) fn draw(b: &Choice, name: &str, ui: &mut Ui, cx: &mut Cx<'_>) {
+    strip(b, name, ui, cx, options);
+}
+
+pub(super) fn follow_up(b: &Choice, ui: &mut Ui, cx: &mut Cx<'_>) {
+    strip(b, "follow-up", ui, cx, |b, _, ui, cx| {
+        for o in &b.options {
+            prompt(b, o, ui, cx);
+        }
+    });
+}
+
+fn strip(b: &Choice, name: &str, ui: &mut Ui, cx: &mut Cx<'_>, options: fn(&Choice, &str, &mut Ui, &mut Cx<'_>)) {
     if b.options.is_empty() {
         ui.allocate_space(vec2(ui.available_width(), ui.spacing().interact_size.y));
     }
@@ -62,5 +76,28 @@ fn options(b: &Choice, name: &str, ui: &mut Ui, cx: &mut Cx<'_>) {
             values.insert(name.into(), picked);
             act::send(cx, a, values);
         }
+    }
+}
+
+fn prompt(b: &Choice, o: &ChoiceOption, ui: &mut Ui, cx: &mut Cx<'_>) {
+    let glyph = o.icon.as_deref().and_then(crate::art::icon_glyph);
+    let text = glyph.map_or_else(|| o.label.clone(), |g| format!("{g} {}", o.label));
+    let mut pill = Button::new(bidi::text(ui, text)).corner_radius(cx.look.pill_radius());
+    if let Some(t) = o.tone.as_ref().map(|t| cx.look.tone(ui, Some(t))) {
+        pill = pill.fill(cx.look.tint(ui, t, 0.1)).stroke(egui::Stroke::new(1.0, t));
+    }
+    let fills = b.mode == Some(ChoiceMode::Fill);
+    if !act::press(ui, cx, b.action.as_deref().filter(|_| !fills), pill) {
+        return;
+    }
+    if fills {
+        ui.data_mut(|m| m.insert_temp(Id::unique(FILL), o.value.clone()));
+        return;
+    }
+    if let Some(a) = &b.action {
+        let mut values = b.values.clone().unwrap_or_default();
+        values.extend(o.values.clone().unwrap_or_default());
+        values.insert(b.name.clone().unwrap_or_else(|| "choice".into()), Value::from(o.value.clone()));
+        act::send(cx, a, values);
     }
 }
