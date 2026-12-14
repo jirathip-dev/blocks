@@ -18,10 +18,19 @@ use crate::text::shown;
 
 pub(super) const DRAW: Option<Draw<Row>> = Some(draw);
 
+mod feed;
+
+pub(super) use feed::list as feed;
+
 const NARROW: f32 = 600.0;
 const RAIL_W: f32 = 52.0;
 
 fn draw(b: &Row, ui: &mut Ui, cx: &mut Cx<'_>) {
+    if let Some(mut rail) = cx.rail.take() {
+        rail.dots.push(feed::entry(b, rail.tight, ui, cx));
+        cx.rail = Some(rail);
+        return;
+    }
     if let Some(cells) = b.cells.as_deref().filter(|c| !c.is_empty()) {
         return paired(b, cells, ui, cx);
     }
@@ -199,7 +208,7 @@ fn head(b: &Row, fold: Option<Id>, ui: &mut Ui, cx: &mut Cx<'_>) {
     });
 }
 
-fn row_act(ui: &mut Ui, cx: &mut Cx<'_>, a: &Act, cap: f32) {
+pub(super) fn row_act(ui: &mut Ui, cx: &mut Cx<'_>, a: &Act, cap: f32) {
     let avail = ui.available_rect_before_wrap();
     let left = (avail.right() - cap).max(avail.left()).min(avail.right());
     let max_rect = Rect::from_min_max(pos2(left, avail.top()), avail.right_bottom());

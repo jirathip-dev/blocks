@@ -15,6 +15,7 @@ mod media;
 mod message;
 mod modal;
 mod nav;
+mod outline;
 mod palette;
 mod peek;
 mod pictures;
@@ -36,10 +37,9 @@ use blocks_desktop::{kinds, Kit, Pack, Stage};
 use support::{every, json, labels, pass, pass_with, root, staged};
 
 fn fixtures() -> Vec<(String, serde_json::Value)> {
-    let root = root();
     let mut out = vec![];
     for dir in ["blocks", "stress"] {
-        for e in std::fs::read_dir(root.join(dir)).unwrap() {
+        for e in std::fs::read_dir(root().join(dir)).unwrap() {
             let p = e.unwrap().path();
             if dir == "stress" && p.ends_with("table.json") {
                 continue;

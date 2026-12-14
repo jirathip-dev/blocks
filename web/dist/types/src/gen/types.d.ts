@@ -201,7 +201,9 @@ export type Block = ({
     type: "alert";
 } & Alert) | ({
     type: "skeleton";
-} & Skeleton) | (AppBlock & {
+} & Skeleton) | ({
+    type: "tree";
+} & Tree) | (AppBlock & {
     [key: string]: unknown;
 });
 export type Bound = {
@@ -432,6 +434,7 @@ export type DaySpan = {
     row?: string | null;
     start: string;
 };
+export type Density = "default" | "compact";
 export type Diagram = {
     counts?: Record<string, number> | null;
     edges?: DiagramEdge[] | null;
@@ -906,13 +909,16 @@ export type Link = {
 };
 export type List = {
     across?: boolean | null;
+    density?: Density | null;
     empty?: EmptyState | null;
     id?: string | null;
     more?: More | null;
     reorder?: Gesture | null;
     rows: Block[];
     show?: Expr | null;
+    style?: ListStyle | null;
 };
+export type ListStyle = "feed";
 export type Lit = null | boolean | number | string;
 export type Load = "calm" | "busy" | "held";
 export type Locale = {
@@ -1403,23 +1409,29 @@ export type RoundLane = {
 };
 export type Row = {
     accessory?: Accessory | null;
+    actor?: RowActor | null;
     badge?: Label | null;
     badges?: Chip[] | null;
     bar?: Bar | null;
+    body?: string | null;
     button?: Act | null;
     buttons?: Act[] | null;
     buttons_joined?: boolean | null;
     cells?: Block[] | null;
     changed?: boolean | null;
     current?: boolean | null;
+    detail?: Block[] | null;
+    detail_label?: string | null;
     figure?: Figure | null;
     handle?: boolean | null;
+    icon?: string | null;
     id?: string | null;
     indent?: number | null;
     key?: string | null;
     lifted?: boolean | null;
     menu?: Act[] | null;
     meta?: Toned[] | null;
+    open?: boolean | null;
     peek?: Block[] | null;
     rail?: RowRail | null;
     rounds?: Round[] | null;
@@ -1430,9 +1442,16 @@ export type Row = {
     swipe?: Act[] | null;
     tap?: Tap | null;
     tick?: RowTick | null;
+    time?: Shown | null;
     title?: string | null;
+    tone?: Tone | null;
     unread?: boolean | null;
     value?: Shown | null;
+};
+export type RowActor = {
+    avatar?: string | null;
+    icon?: string | null;
+    name: string;
 };
 export type RowError = {
     message?: string | null;
@@ -2207,7 +2226,31 @@ export type Trace = {
     x: number[];
     y: number[];
 };
+export type Tree = {
+    density?: Density | null;
+    empty?: string | null;
+    id?: string | null;
+    nodes: TreeItem[];
+    search?: TreeSearch | null;
+    show?: Expr | null;
+    title?: string | null;
+    toggle?: string | null;
+};
 export type TreeDrawn = "native" | "fallback" | "hidden";
+export type TreeItem = {
+    actions?: Act[] | null;
+    badge?: Label | null;
+    children?: TreeItem[] | null;
+    expanded?: boolean | null;
+    icon?: string | null;
+    id: string;
+    label: string;
+    more?: More | null;
+    selected?: boolean | null;
+    subtitle?: Toned | null;
+    tap?: Tap | null;
+    tone?: Tone | null;
+};
 export type TreeNode = {
     children: TreeNode[];
     drawn: TreeDrawn;
@@ -2219,6 +2262,11 @@ export type TreeNode = {
     role: string;
     text?: string | null;
     variant?: string | null;
+};
+export type TreeSearch = {
+    action?: string | null;
+    placeholder?: string | null;
+    value?: string | null;
 };
 export type Undo = {
     action: string;
@@ -2266,4 +2314,4 @@ export type Why = "evicted" | "unpaired" | "handover";
 export type Working = {
     since: string;
 };
-export type Kind = "screen" | "modal" | "sheet" | "section" | "list" | "row" | "card" | "choice" | "form" | "config" | "secret" | "run" | "button" | "chips" | "stat" | "text" | "images" | "web" | "diff" | "editor" | "scene" | "diagram" | "composer" | "lines" | "prose" | "hero" | "media" | "nav" | "sidebar" | "island" | "table" | "steps" | "chart" | "toast" | "pages" | "timeline" | "import" | "message" | "tool" | "boxplot" | "heat" | "plot" | "glance" | "gauge" | "terminal" | "face" | "keyrow" | "tokens" | "alert" | "skeleton";
+export type Kind = "screen" | "modal" | "sheet" | "section" | "list" | "row" | "card" | "choice" | "form" | "config" | "secret" | "run" | "button" | "chips" | "stat" | "text" | "images" | "web" | "diff" | "editor" | "scene" | "diagram" | "composer" | "lines" | "prose" | "hero" | "media" | "nav" | "sidebar" | "island" | "table" | "steps" | "chart" | "toast" | "pages" | "timeline" | "import" | "message" | "tool" | "boxplot" | "heat" | "plot" | "glance" | "gauge" | "terminal" | "face" | "keyrow" | "tokens" | "alert" | "skeleton" | "tree";

@@ -9,6 +9,7 @@ import { btn, emptyView, type V } from "../draw.ts";
 import { word } from "../fields/_view.ts";
 import { h } from "../h.ts";
 import { drawn } from "../../../src/core/stack.ts";
+import { feed } from "./row/feed.ts";
 
 const rec = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null;
 /// The rows a list draws as its own tiles: a row among them wears the surface finish.
@@ -16,7 +17,13 @@ export const Tiles = createContext<readonly unknown[]>([]);
 /// Whether the rows drawn are a top row's tiles.
 export const Across = createContext(false);
 
-export function list({ b, hooks }: V<List>) {
+/// A list: its rows, or with `style: "feed"` its rows down one rail.
+export function list(p: V<List>) {
+  if (p.b.style === "feed" && p.b.rows.some((r) => r.type === "row")) return createElement(feed, { ...p, compact: p.b.density === "compact" });
+  return createElement(rows, p);
+}
+
+function rows({ b, hooks }: V<List>) {
   const cx = useContext(Cx);
   const ref = useRef<HTMLDivElement>(null);
   const act = useRef(cx.act);

@@ -358,9 +358,10 @@ public enum Block: Codable, Equatable, Sendable {
     case tokens(Tokens)
     case alert(Alert)
     case skeleton(Skeleton)
+    case tree(Tree)
     case appBlock(JSONValue)
 
-    public static let tags: Set<String> = ["screen", "modal", "sheet", "section", "list", "row", "card", "choice", "form", "config", "secret", "run", "button", "chips", "stat", "text", "images", "web", "diff", "editor", "scene", "diagram", "composer", "lines", "prose", "hero", "media", "nav", "sidebar", "island", "table", "steps", "chart", "toast", "pages", "timeline", "import", "message", "tool", "boxplot", "heat", "plot", "glance", "gauge", "terminal", "face", "keyrow", "tokens", "alert", "skeleton"]
+    public static let tags: Set<String> = ["screen", "modal", "sheet", "section", "list", "row", "card", "choice", "form", "config", "secret", "run", "button", "chips", "stat", "text", "images", "web", "diff", "editor", "scene", "diagram", "composer", "lines", "prose", "hero", "media", "nav", "sidebar", "island", "table", "steps", "chart", "toast", "pages", "timeline", "import", "message", "tool", "boxplot", "heat", "plot", "glance", "gauge", "terminal", "face", "keyrow", "tokens", "alert", "skeleton", "tree"]
 
     private enum Tag: String, CodingKey { case tag = "type" }
 
@@ -416,6 +417,7 @@ public enum Block: Codable, Equatable, Sendable {
         case "tokens": self = try (try? Tokens(from: decoder)).map(Self.tokens) ?? .appBlock(JSONValue(from: decoder))
         case "alert": self = try (try? Alert(from: decoder)).map(Self.alert) ?? .appBlock(JSONValue(from: decoder))
         case "skeleton": self = try (try? Skeleton(from: decoder)).map(Self.skeleton) ?? .appBlock(JSONValue(from: decoder))
+        case "tree": self = try (try? Tree(from: decoder)).map(Self.tree) ?? .appBlock(JSONValue(from: decoder))
         default: self = .appBlock(try JSONValue(from: decoder))
         }
     }
@@ -472,6 +474,7 @@ public enum Block: Codable, Equatable, Sendable {
         case .tokens(let v): try v.encode(to: encoder); var c = encoder.container(keyedBy: Tag.self); try c.encode("tokens", forKey: .tag)
         case .alert(let v): try v.encode(to: encoder); var c = encoder.container(keyedBy: Tag.self); try c.encode("alert", forKey: .tag)
         case .skeleton(let v): try v.encode(to: encoder); var c = encoder.container(keyedBy: Tag.self); try c.encode("skeleton", forKey: .tag)
+        case .tree(let v): try v.encode(to: encoder); var c = encoder.container(keyedBy: Tag.self); try c.encode("tree", forKey: .tag)
         case .appBlock(let v): try v.encode(to: encoder)
         }
     }
@@ -1135,6 +1138,14 @@ public struct DaySpan: Codable, Equatable, Sendable {
         self.row = row
         self.start = start
     }
+}
+
+public struct Density: RawRepresentable, Hashable, Codable, Equatable, Sendable {
+    public let rawValue: String
+    public init(rawValue: String) { self.rawValue = rawValue }
+    public static let `default` = Self(rawValue: "default")
+    public static let compact = Self(rawValue: "compact")
+    public static let all: [Self] = [.`default`, .compact]
 }
 
 public struct Diagram: Codable, Equatable, Sendable {
@@ -2403,22 +2414,33 @@ public struct Link: Codable, Equatable, Sendable {
 
 public struct List: Codable, Equatable, Sendable {
     public var across: Bool?
+    public var density: Density?
     public var empty: EmptyState?
     public var id: String?
     public var more: More?
     public var reorder: Gesture?
     public var rows: [Block]
     public var show: Expr?
+    public var style: ListStyle?
 
-    public init(across: Bool? = nil, empty: EmptyState? = nil, id: String? = nil, more: More? = nil, reorder: Gesture? = nil, rows: [Block], show: Expr? = nil) {
+    public init(across: Bool? = nil, density: Density? = nil, empty: EmptyState? = nil, id: String? = nil, more: More? = nil, reorder: Gesture? = nil, rows: [Block], show: Expr? = nil, style: ListStyle? = nil) {
         self.across = across
+        self.density = density
         self.empty = empty
         self.id = id
         self.more = more
         self.reorder = reorder
         self.rows = rows
         self.show = show
+        self.style = style
     }
+}
+
+public struct ListStyle: RawRepresentable, Hashable, Codable, Equatable, Sendable {
+    public let rawValue: String
+    public init(rawValue: String) { self.rawValue = rawValue }
+    public static let feed = Self(rawValue: "feed")
+    public static let all: [Self] = [.feed]
 }
 
 public enum Lit: Codable, Equatable, Sendable {
@@ -3827,23 +3849,29 @@ public struct RoundLane: Codable, Equatable, Sendable {
 
 public struct Row: Codable, Equatable, Sendable {
     public var accessory: Accessory?
+    public var actor: RowActor?
     public var badge: Label?
     public var badges: [Chip]?
     public var bar: Bar?
+    public var body: String?
     public var button: Act?
     public var buttons: [Act]?
     public var buttons_joined: Bool?
     public var cells: [Block]?
     public var changed: Bool?
     public var current: Bool?
+    public var detail: [Block]?
+    public var detail_label: String?
     public var figure: Figure?
     public var handle: Bool?
+    public var icon: String?
     public var id: String?
     public var indent: UInt8?
     public var key: String?
     public var lifted: Bool?
     public var menu: [Act]?
     public var meta: [Toned]?
+    public var open: Bool?
     public var peek: [Block]?
     public var rail: RowRail?
     public var rounds: [Round]?
@@ -3854,29 +3882,37 @@ public struct Row: Codable, Equatable, Sendable {
     public var swipe: [Act]?
     public var tap: Tap?
     public var tick: RowTick?
+    public var time: Shown?
     public var title: String?
+    public var tone: Tone?
     public var unread: Bool?
     public var value: Shown?
 
-    public init(accessory: Accessory? = nil, badge: Label? = nil, badges: [Chip]? = nil, bar: Bar? = nil, button: Act? = nil, buttons: [Act]? = nil, buttons_joined: Bool? = nil, cells: [Block]? = nil, changed: Bool? = nil, current: Bool? = nil, figure: Figure? = nil, handle: Bool? = nil, id: String? = nil, indent: UInt8? = nil, key: String? = nil, lifted: Bool? = nil, menu: [Act]? = nil, meta: [Toned]? = nil, peek: [Block]? = nil, rail: RowRail? = nil, rounds: [Round]? = nil, show: Expr? = nil, sticky: Bool? = nil, style: RowStyle? = nil, subtitle: Toned? = nil, swipe: [Act]? = nil, tap: Tap? = nil, tick: RowTick? = nil, title: String? = nil, unread: Bool? = nil, value: Shown? = nil) {
+    public init(accessory: Accessory? = nil, actor: RowActor? = nil, badge: Label? = nil, badges: [Chip]? = nil, bar: Bar? = nil, body: String? = nil, button: Act? = nil, buttons: [Act]? = nil, buttons_joined: Bool? = nil, cells: [Block]? = nil, changed: Bool? = nil, current: Bool? = nil, detail: [Block]? = nil, detail_label: String? = nil, figure: Figure? = nil, handle: Bool? = nil, icon: String? = nil, id: String? = nil, indent: UInt8? = nil, key: String? = nil, lifted: Bool? = nil, menu: [Act]? = nil, meta: [Toned]? = nil, open: Bool? = nil, peek: [Block]? = nil, rail: RowRail? = nil, rounds: [Round]? = nil, show: Expr? = nil, sticky: Bool? = nil, style: RowStyle? = nil, subtitle: Toned? = nil, swipe: [Act]? = nil, tap: Tap? = nil, tick: RowTick? = nil, time: Shown? = nil, title: String? = nil, tone: Tone? = nil, unread: Bool? = nil, value: Shown? = nil) {
         self.accessory = accessory
+        self.actor = actor
         self.badge = badge
         self.badges = badges
         self.bar = bar
+        self.body = body
         self.button = button
         self.buttons = buttons
         self.buttons_joined = buttons_joined
         self.cells = cells
         self.changed = changed
         self.current = current
+        self.detail = detail
+        self.detail_label = detail_label
         self.figure = figure
         self.handle = handle
+        self.icon = icon
         self.id = id
         self.indent = indent
         self.key = key
         self.lifted = lifted
         self.menu = menu
         self.meta = meta
+        self.open = open
         self.peek = peek
         self.rail = rail
         self.rounds = rounds
@@ -3887,9 +3923,23 @@ public struct Row: Codable, Equatable, Sendable {
         self.swipe = swipe
         self.tap = tap
         self.tick = tick
+        self.time = time
         self.title = title
+        self.tone = tone
         self.unread = unread
         self.value = value
+    }
+}
+
+public struct RowActor: Codable, Equatable, Sendable {
+    public var avatar: String?
+    public var icon: String?
+    public var name: String
+
+    public init(avatar: String? = nil, icon: String? = nil, name: String) {
+        self.avatar = avatar
+        self.icon = icon
+        self.name = name
     }
 }
 
@@ -5898,6 +5948,28 @@ public struct Trace: Codable, Equatable, Sendable {
     }
 }
 
+public struct Tree: Codable, Equatable, Sendable {
+    public var density: Density?
+    public var empty: String?
+    public var id: String?
+    public var nodes: [TreeItem]
+    public var search: TreeSearch?
+    public var show: Expr?
+    public var title: String?
+    public var toggle: String?
+
+    public init(density: Density? = nil, empty: String? = nil, id: String? = nil, nodes: [TreeItem], search: TreeSearch? = nil, show: Expr? = nil, title: String? = nil, toggle: String? = nil) {
+        self.density = density
+        self.empty = empty
+        self.id = id
+        self.nodes = nodes
+        self.search = search
+        self.show = show
+        self.title = title
+        self.toggle = toggle
+    }
+}
+
 public struct TreeDrawn: RawRepresentable, Hashable, Codable, Equatable, Sendable {
     public let rawValue: String
     public init(rawValue: String) { self.rawValue = rawValue }
@@ -5905,6 +5977,36 @@ public struct TreeDrawn: RawRepresentable, Hashable, Codable, Equatable, Sendabl
     public static let fallback = Self(rawValue: "fallback")
     public static let hidden = Self(rawValue: "hidden")
     public static let all: [Self] = [.native, .fallback, .hidden]
+}
+
+public struct TreeItem: Codable, Equatable, Sendable {
+    public var actions: [Act]?
+    public var badge: Label?
+    public var children: [TreeItem]?
+    public var expanded: Bool?
+    public var icon: String?
+    public var id: String
+    public var label: String
+    public var more: More?
+    public var selected: Bool?
+    public var subtitle: Toned?
+    public var tap: Tap?
+    public var tone: Tone?
+
+    public init(actions: [Act]? = nil, badge: Label? = nil, children: [TreeItem]? = nil, expanded: Bool? = nil, icon: String? = nil, id: String, label: String, more: More? = nil, selected: Bool? = nil, subtitle: Toned? = nil, tap: Tap? = nil, tone: Tone? = nil) {
+        self.actions = actions
+        self.badge = badge
+        self.children = children
+        self.expanded = expanded
+        self.icon = icon
+        self.id = id
+        self.label = label
+        self.more = more
+        self.selected = selected
+        self.subtitle = subtitle
+        self.tap = tap
+        self.tone = tone
+    }
 }
 
 public struct TreeNode: Codable, Equatable, Sendable {
@@ -5930,6 +6032,18 @@ public struct TreeNode: Codable, Equatable, Sendable {
         self.role = role
         self.text = text
         self.variant = variant
+    }
+}
+
+public struct TreeSearch: Codable, Equatable, Sendable {
+    public var action: String?
+    public var placeholder: String?
+    public var value: String?
+
+    public init(action: String? = nil, placeholder: String? = nil, value: String? = nil) {
+        self.action = action
+        self.placeholder = placeholder
+        self.value = value
     }
 }
 

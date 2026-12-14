@@ -28,6 +28,8 @@
   "keyrow": { "why": "eleven fixed keys and no text of its own: nothing to empty, repeat or lengthen" },
   "lines": { "long": ["label", "memo", "message"], "empty": "items", "many": "items" },
   "list": { "long": ["title", "subtitle", "value", "summary", "name", "markdown", "label"], "empty": "rows", "many": "rows" },
+  "list-feed": { "long": ["title", "meta", "body", "name", "detail_label"], "empty": "rows", "many": "rows" },
+  "list-feed-stream": { "long": ["title", "body", "name"], "empty": "rows", "many": "rows" },
   "media": { "long": ["caption", "text"], "empty": "marks", "many": "marks" },
   "message": { "long": ["name", "text", "summary", "body"], "empty": "blocks", "many": "blocks" },
   "message-activity": { "long": ["name", "phrase"], "why": "a working message's one phrase and no blocks yet: message-empty and message-many cover its blocks" },
@@ -71,5 +73,7 @@
   "text": { "long": ["markdown", "text"], "why": "one text: its empty is no block at all; its parts' empty and many rows are prose's, the same parts drawn the same way" },
   "tokens": { "long": ["label", "name", "title", "subtitle"], "empty": "rows", "many": "rows" },
   "tool": { "long": ["name", "summary", "body"], "why": "one call: no list to empty or repeat" },
+  "tree": { "long": ["title", "label", "subtitle"], "empty": "nodes", "many": "nodes" },
+  "tree-fleet": { "long": ["title", "label"], "empty": "nodes", "many": "nodes" },
   "web": { "why": "an embedded page: its text and rows are the page's, not the kind's" }
 }

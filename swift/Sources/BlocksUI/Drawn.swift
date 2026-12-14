@@ -33,10 +33,12 @@ internal struct Reported: ViewModifier {
     @Environment(\.islands) private var islands
     internal let block: Block
     internal var hidden = false
+    internal var role: String?
 
     @ViewBuilder
     internal func body(content: Content) -> some View {
-        let (role, name) = block.a11y
+        let (own, name) = block.a11y
+        let role = self.role ?? own
         let shown = Group {
             if role == "button" || role == "link" {
                 content.accessibilityElement(children: .combine).accessibilityAddTraits(role == "link" ? .isLink : .isButton)

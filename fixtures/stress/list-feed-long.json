@@ -1,0 +1,107 @@
+{
+  "empty": "No activity yet",
+  "id": "feed",
+  "more": {
+    "action": "earlier",
+    "cursor": "fd-6"
+  },
+  "rows": [
+    {
+      "actor": {
+        "icon": "gear",
+        "name": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it"
+      },
+      "id": "fd-1",
+      "meta": [
+        "iA much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it"
+      ],
+      "time": "2m ago",
+      "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+      "tone": "working",
+      "type": "row"
+    },
+    {
+      "actor": {
+        "name": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it"
+      },
+      "body": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+      "id": "fd-2",
+      "tap": {
+        "action": "open-commit"
+      },
+      "time": "14m ago",
+      "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+      "tone": "ok",
+      "type": "row"
+    },
+    {
+      "actor": {
+        "icon": "gear",
+        "name": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it"
+      },
+      "badge": {
+        "text": "flaky",
+        "tone": "warn"
+      },
+      "id": "fd-3",
+      "time": "31m ago",
+      "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+      "tone": "warn",
+      "type": "row"
+    },
+    {
+      "actor": {
+        "icon": "gear",
+        "name": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it"
+      },
+      "detail": [
+        {
+          "id": "run-figures",
+          "items": [
+            {
+              "label": "Tests",
+              "value": "412"
+            },
+            {
+              "label": "Time",
+              "value": "3m 12s"
+            }
+          ],
+          "type": "stat"
+        }
+      ],
+      "detail_label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+      "icon": "search",
+      "id": "fd-4",
+      "open": true,
+      "time": "1h ago",
+      "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+      "tone": "bad",
+      "type": "row"
+    },
+    {
+      "detail": [
+        {
+          "id": "measure-note",
+          "markdown": "Median 41 ms, p90 88 ms over 200 runs.",
+          "type": "text"
+        }
+      ],
+      "detail_label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+      "id": "fd-5",
+      "time": "2h ago",
+      "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+      "tone": "info",
+      "type": "row"
+    },
+    {
+      "id": "fd-6",
+      "time": "Yesterday",
+      "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+      "tone": "mute",
+      "type": "row"
+    }
+  ],
+  "style": "feed",
+  "type": "list"
+}

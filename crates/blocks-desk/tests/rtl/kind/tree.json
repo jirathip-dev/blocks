@@ -1,0 +1,14 @@
+{
+  "type": "tree",
+  "id": "files",
+  "title": "קבצים",
+  "toggle": "toggle",
+  "search": {"placeholder": "סינון"},
+  "nodes": [
+    {"id": "src", "label": "מקור 12", "icon": "folder", "expanded": true, "children": [
+      {"id": "lib", "label": "ספרייה (ראשית)", "subtitle": "אב גד", "selected": true, "badge": {"text": "חדש"}},
+      {"id": "ar", "label": "السعر ۱۲۳ ريال", "tone": "ok"}
+    ], "more": {"action": "load", "cursor": "c2"}},
+    {"id": "docs", "label": "מסמכים", "children": [{"id": "readme", "label": "קרא אותי"}]}
+  ]
+}

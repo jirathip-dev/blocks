@@ -10,6 +10,7 @@ import { paged } from "../more.ts";
 import { peeks } from "../peek.ts";
 import { drawn, unread } from "../../core/stack.ts";
 import { value } from "../../core/text.ts";
+import { feed } from "./row/feed.ts";
 
 const ids = (v: unknown): v is string[] => Array.isArray(v) && v.every((x) => typeof x === "string");
 const tile = (e: Node) => e instanceof HTMLElement && (e.classList.contains("row") || e.classList.contains("rw")) && e.classList.add("as-surface");
@@ -31,6 +32,7 @@ function faces(b: List, l: HTMLElement, at: (id: string) => HTMLElement | undefi
 }
 
 export function list(b: List, c: Ctx): HTMLElement {
+  if (b.style === "feed" && b.rows.some((r) => r.type === "row")) return feed(b, b.density === "compact", c);
   const l = el("div", "list");
   const rows = kids(b.rows, c);
   const at = (id: string) => rows.find((e) => e.dataset["id"] === id);

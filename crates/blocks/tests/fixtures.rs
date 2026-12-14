@@ -381,12 +381,12 @@ fn every_golden_parses_with_no_fault() {
     assert!(bad.is_empty(), "{}", bad.join("\n"));
 }
 
-const KINDS: [&str; 50] = [
+const KINDS: [&str; 51] = [
     "screen", "modal", "sheet", "section", "list", "row", "card", "choice", "form", "config", "secret", "run",
     "button", "chips", "stat", "text", "images", "web", "diff", "editor", "scene", "diagram", "composer", "prose",
     "hero", "media", "nav", "island", "lines", "steps", "table", "chart", "toast", "pages", "timeline", "import",
     "message", "tool", "sidebar", "heat", "plot", "boxplot", "glance", "terminal", "gauge", "face", "keyrow", "tokens",
-    "alert", "skeleton",
+    "alert", "skeleton", "tree",
 ];
 
 #[test]

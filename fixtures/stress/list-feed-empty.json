@@ -1,0 +1,11 @@
+{
+  "empty": "No activity yet",
+  "id": "feed",
+  "more": {
+    "action": "earlier",
+    "cursor": "fd-6"
+  },
+  "rows": [],
+  "style": "feed",
+  "type": "list"
+}

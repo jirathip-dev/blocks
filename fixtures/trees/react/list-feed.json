@@ -1,0 +1,74 @@
+{
+  "kind": "list",
+  "id": "feed",
+  "variant": null,
+  "drawn": "native",
+  "role": "group",
+  "name": "feed",
+  "children": [
+    {
+      "kind": "row",
+      "id": "fd-1",
+      "variant": null,
+      "drawn": "native",
+      "role": "group",
+      "name": "Review started",
+      "children": []
+    },
+    {
+      "kind": "row",
+      "id": "fd-2",
+      "variant": null,
+      "drawn": "native",
+      "role": "group",
+      "name": "Pushed 3 commits",
+      "children": []
+    },
+    {
+      "kind": "row",
+      "id": "fd-3",
+      "variant": null,
+      "drawn": "native",
+      "role": "group",
+      "name": "Gate rerun",
+      "children": []
+    },
+    {
+      "kind": "row",
+      "id": "fd-4",
+      "variant": null,
+      "drawn": "native",
+      "role": "group",
+      "name": "Check failed",
+      "children": [
+        {
+          "kind": "stat",
+          "id": "run-figures",
+          "variant": null,
+          "drawn": "native",
+          "role": "group",
+          "name": "run-figures",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "row",
+      "id": "fd-5",
+      "variant": null,
+      "drawn": "native",
+      "role": "group",
+      "name": "Baseline recorded",
+      "children": []
+    },
+    {
+      "kind": "row",
+      "id": "fd-6",
+      "variant": null,
+      "drawn": "native",
+      "role": "group",
+      "name": "Lane parked",
+      "children": []
+    }
+  ]
+}

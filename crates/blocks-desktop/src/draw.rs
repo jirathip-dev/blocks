@@ -100,4 +100,5 @@ switch! {
     Terminal => terminal,
     Alert => alert,
     Skeleton => skeleton,
+    Tree => tree,
 }

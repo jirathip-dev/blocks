@@ -1,0 +1,11 @@
+{
+  "empty": "No file matches",
+  "id": "files",
+  "nodes": [],
+  "search": {
+    "placeholder": "Filter files"
+  },
+  "title": "Repository",
+  "toggle": "toggle",
+  "type": "tree"
+}

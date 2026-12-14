@@ -1,0 +1,39 @@
+{
+  "type": "list",
+  "id": "feed-stream",
+  "rows": [
+    {
+      "type": "row",
+      "id": "fs-1",
+      "title": "impl-2959 pushed",
+      "time": "09:41",
+      "actor": {
+        "name": "conductor",
+        "icon": "gear"
+      },
+      "tone": "ok"
+    },
+    {
+      "type": "row",
+      "id": "fs-2",
+      "title": "rev-2960 stalled",
+      "time": "09:38",
+      "actor": {
+        "name": "conductor",
+        "icon": "gear"
+      },
+      "tone": "warn",
+      "body": "Lane quiet for 30 minutes; nudged once."
+    },
+    {
+      "type": "row",
+      "id": "fs-3",
+      "title": "fix-2961 started",
+      "time": "09:30",
+      "tone": "working"
+    }
+  ],
+  "empty": "No activity yet",
+  "style": "feed",
+  "density": "compact"
+}

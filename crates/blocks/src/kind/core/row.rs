@@ -1,13 +1,24 @@
+use serde::{Deserialize, Serialize};
+
 use crate::kind::sample::stack;
 use crate::kind::{
-    Accessory, Act, Bar, Block, Chip, Figure, Fit, Label, Message, Role, Round, RowRail, RowStyle, RowTick, Shown, Tap,
-    Tone, Toned,
+    Accessory, Act, Bar, Block, Chip, Figure, Fit, Label, Message, Role, Round, RowRail, RowStyle, RowTick, Shown,
+    Tap, Tone, Toned,
 };
 
 listed! { 4: Row(Row) = "row" }
 
+wire! {
+    /// Who did a feed entry: a name, with an avatar image or an icon; with neither, its initial in a circle.
+    pub struct RowActor {
+        name: String,
+        avatar: Option<String>,
+        icon: Option<String>,
+    }
+}
+
 kind! {
-    /// One row of a list; `key` (an issue ID) leads its title in muted text, `meta` adds up to two more muted lines under the subtitle, `bar` draws a thin progress bar under its title and subtitle, its count shown in `value`; `current` marks the row whose page is in view, drawn highlighted; `unread` draws one accent dot at its trailing edge; `tick` draws a checkbox before its title; `badges` wrap in a line of chips under its subtitle, each tap running its own `tap`, not the row's; `buttons` draws up to three acts as buttons, at the row's end on a wide screen and under its subtitle on a phone, folding into its ⋯ menu when they do not fit; `peek` is the preview a long press or right-click lifts above its `menu`, a tap on it running `tap`; `rail` adds a leading label (such as a day number and weekday) and `cells` lays one or two child rows side by side at wide widths and stacked on a phone.
+    /// One row of a list; `key` (an issue ID) leads its title in muted text, `meta` adds up to two more muted lines under the subtitle, `bar` draws a thin progress bar under its title and subtitle, its count shown in `value`; `current` marks the row whose page is in view, drawn highlighted; `unread` draws one accent dot at its trailing edge; `tick` draws a checkbox before its title; `badges` wrap in a line of chips under its subtitle, each tap running its own `tap`, not the row's; `buttons` draws up to three acts as buttons, at the row's end on a wide screen and under its subtitle on a phone, folding into its ⋯ menu when they do not fit; `peek` is the preview a long press or right-click lifts above its `menu`, a tap on it running `tap`; `rail` adds a leading label (such as a day number and weekday) `cells` lays one or two child rows side by side at wide widths and stacked on a phone; in a list styled `feed` the row is one entry on its rail: a `tone` dot (or a ringed `icon`), its `actor`, `time`, `body` text and `detail` blocks behind a disclosure named `detail_label`, shown at first with `open`.
     pub struct Row {
         id: Option<String>,
         key: Option<String>,
@@ -40,12 +51,24 @@ kind! {
         current: Option<bool>,
         peek: Option<Vec<Block>>,
         cells: Option<Vec<Block>>,
+        time: Option<Shown>,
+        actor: Option<RowActor>,
+        tone: Option<Tone>,
+        icon: Option<String>,
+        body: Option<String>,
+        detail: Option<Vec<Block>>,
+        detail_label: Option<String>,
+        open: Option<bool>,
     }
 }
 
 impl Row {
     pub(crate) fn holds_acts(o: &crate::kind::Fields, key: &str) -> bool {
         key == "buttons" && o.get("type").and_then(serde_json::Value::as_str) == Some("row")
+    }
+
+    pub(crate) fn holds_blocks(o: &crate::kind::Fields, key: &str) -> bool {
+        key != "detail" || o.get("type").and_then(serde_json::Value::as_str) == Some("row")
     }
 
     pub(crate) fn stray(o: &crate::kind::Fields) -> Option<String> {

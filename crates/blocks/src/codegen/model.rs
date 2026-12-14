@@ -240,7 +240,11 @@ pub(super) fn kinds<'a>(all: &'a [(&'a str, Def<'a>)]) -> Result<Vec<(&'a str, &
 
 pub(super) fn js(kind: &str) -> String {
     let f = camel(kind, false);
-    if ["import", "export", "default", "new", "delete", "class", "function"].contains(&f.as_str()) {
+    if [
+        "import", "export", "default", "new", "delete", "class", "function", "tree",
+    ]
+    .contains(&f.as_str())
+    {
         f + "_"
     } else {
         f

@@ -64,7 +64,10 @@ pub(super) fn acts(o: &Fields) -> Vec<&Fields> {
 }
 
 fn cut(o: &Fields) -> Vec<&'static str> {
-    LISTS.into_iter().filter(|k| !Row::holds_acts(o, k)).collect()
+    LISTS
+        .into_iter()
+        .filter(|k| !Row::holds_acts(o, k) && Row::holds_blocks(o, k))
+        .collect()
 }
 
 pub(super) fn each(o: &Fields, f: &mut dyn FnMut(&Fields, &str, &Value)) {

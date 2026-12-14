@@ -202,9 +202,10 @@ fn walk_capabilities(o: &Map<String, Value>, up: &str, n: usize, out: &mut Vec<(
     for (block, cap) in block_capabilities(o) {
         out.push((at.clone(), block, cap));
     }
-    let direct = ["blocks", "rows", "buttons", "peek", "cells"]
+    let direct = ["blocks", "rows", "buttons", "peek", "cells", "detail"]
         .into_iter()
         .filter(|k| (*k != "rows" || !matches!(kind, "table" | "terminal")) && (*k != "buttons" || kind != "row"))
+        .filter(|k| *k != "detail" || kind == "row")
         .filter_map(|k| o.get(k).and_then(Value::as_array))
         .flatten();
     let nested = [("rounds", "blocks"), ("items", "blocks"), ("tracks", "detail")]

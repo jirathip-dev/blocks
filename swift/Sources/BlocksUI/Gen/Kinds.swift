@@ -88,6 +88,7 @@ extension Block {
         case .tokens(let b): [b.label, b.placeholder]
         case .alert(let b): [b.title]
         case .skeleton(let b): [b.label]
+        case .tree(let b): [b.title]
         default: []
         }
     }
@@ -147,6 +148,7 @@ internal struct KindView: View {
         case .toast(let block): ToastBlock(block: block)
         case .tokens(let block): TokensBlock(block: block)
         case .tool(let block): ToolBlock(block: block)
+        case .tree(let block): TreeBlock(block: block)
         case .appBlock(let block): AppBlockView(block: block)
         #if !os(watchOS)
             case .editor(let block): EditorBlock(block: block)

@@ -333,9 +333,14 @@ fn buttons(w: &mut W<'_>, b: &Value) {
 }
 
 pub(super) fn pressable(w: &mut W<'_>, a: &Value, block: Option<&Value>) {
+    pressable_as(w, a, block, "");
+}
+
+pub(super) fn pressable_as(w: &mut W<'_>, a: &Value, block: Option<&Value>, extra: &str) {
     let bad = if get(a, "tone") == Some("bad") { "bad" } else { "" };
     let Some(icon) = get(a, "icon").filter(|i| !i.is_empty()) else {
-        return w.act(a, bad, block, &[]);
+        let cls = format!("{bad} {extra}");
+        return w.act(a, cls.trim(), block, &[]);
     };
     let name = shown(a.get("label"));
     let mut drawn = a.clone();
@@ -348,8 +353,8 @@ pub(super) fn pressable(w: &mut W<'_>, a: &Value, block: Option<&Value>) {
         }
         None => {}
     }
-    let cls = format!("ia {bad}");
-    w.act(&drawn, cls.trim(), block, &[("aria-label", &name), ("title", &name)]);
+    let cls = format!("ia {bad} {extra}").split_whitespace().collect::<Vec<_>>().join(" ");
+    w.act(&drawn, &cls, block, &[("aria-label", &name), ("title", &name)]);
 }
 
 fn trail(w: &mut W<'_>, b: &Value) {

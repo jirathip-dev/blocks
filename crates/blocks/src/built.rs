@@ -58,8 +58,8 @@ pub enum Fault {
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Built(Value);
 
-pub(crate) const LISTS: [&str; 4] = ["blocks", "rows", "buttons", "cells"];
-const PLACED: [&str; 5] = ["blocks", "rows", "buttons", "peek", "cells"];
+pub(crate) const LISTS: [&str; 5] = ["blocks", "rows", "buttons", "cells", "detail"];
+const PLACED: [&str; 6] = ["blocks", "rows", "buttons", "peek", "cells", "detail"];
 const NESTED: [(&str, &str); 2] = [("rounds", "blocks"), ("tracks", "detail")];
 const DRAWN: [&str; 3] = ["row", "text", "island"];
 const LINKS: [&str; 5] = ["url", "href", "link", "open", "src"];
@@ -69,7 +69,7 @@ fn elems<'a>(o: &'a Fields, k: &str) -> impl Iterator<Item = &'a Value> {
 }
 
 fn owns(o: &Fields, k: &str) -> bool {
-    (!matches!(kind(o), "table" | "terminal") || k != "rows") && !Row::holds_acts(o, k)
+    (!matches!(kind(o), "table" | "terminal") || k != "rows") && !Row::holds_acts(o, k) && Row::holds_blocks(o, k)
 }
 
 fn placed(o: &Fields) -> impl Iterator<Item = (String, &Value)> {
@@ -129,13 +129,14 @@ fn plain(o: &Fields) -> Fallback {
 fn write_fallbacks(v: &mut Value) {
     let Value::Object(o) = v else { return };
     let k = kind(o);
+    let row = k == "row";
     if Block::KINDS.contains(&k) && !DRAWN.contains(&k) && !o.contains_key("fallback") {
         if let Ok(f) = serde_json::to_value(plain(o)) {
             o.insert("fallback".into(), f);
         }
     }
     let each = |l: &mut Value| l.as_array_mut().into_iter().flatten().for_each(write_fallbacks);
-    for key in PLACED {
+    for key in PLACED.into_iter().filter(|k| row || *k != "detail") {
         o.get_mut(key).into_iter().for_each(each);
     }
     tracks::write_fallbacks(o, &write_fallbacks);
@@ -169,7 +170,11 @@ pub(crate) fn shallow(o: &Fields) -> Value {
     }
     let cut: Vec<&str> = LISTS
         .into_iter()
-        .filter(|k| (!matches!(kind(o), "terminal" | "skeleton") || *k != "rows") && !Row::holds_acts(o, k))
+        .filter(|k| {
+            (!matches!(kind(o), "terminal" | "skeleton") || *k != "rows")
+                && !Row::holds_acts(o, k)
+                && Row::holds_blocks(o, k)
+        })
         .collect();
     bare(o, &cut, true)
 }
@@ -228,7 +233,9 @@ impl Walk<'_> {
         if Block::KINDS.contains(&k.as_str()) {
             let scope = id.filter(|i| !i.is_empty()).unwrap_or(scope);
             let top = shallow(o);
-            self.sends(&tracks::sent_once(&top), at, scope);
+            for (v, p, s) in tracks::scoped(&k, tracks::sent_once(&top), at, scope) {
+                self.sends(&v, &p, &s);
+            }
             self.core(&k, o, top);
             for (p, c) in placed(o) {
                 self.placement(&k, o, &p, c);

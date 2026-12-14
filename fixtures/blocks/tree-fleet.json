@@ -1,0 +1,48 @@
+{
+  "type": "tree",
+  "id": "fleet",
+  "title": "Fleet",
+  "nodes": [
+    {
+      "id": "conductor",
+      "label": "conductor",
+      "icon": "grid",
+      "children": [
+        {
+          "id": "impl-2959",
+          "label": "impl-2959",
+          "tone": "working",
+          "selected": true
+        },
+        {
+          "id": "rev-2960",
+          "label": "rev-2960",
+          "tone": "needs"
+        },
+        {
+          "id": "fix-2961",
+          "label": "fix-2961",
+          "tone": "fail"
+        }
+      ],
+      "expanded": true,
+      "more": {
+        "action": "load",
+        "cursor": "idle"
+      }
+    },
+    {
+      "id": "blocks",
+      "label": "blocks",
+      "icon": "grid",
+      "children": [
+        {
+          "id": "impl-1137",
+          "label": "impl-1137",
+          "tone": "working"
+        }
+      ]
+    }
+  ],
+  "density": "compact"
+}

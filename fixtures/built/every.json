@@ -3694,6 +3694,161 @@
       "type": "list"
     },
     {
+      "empty": "No activity yet",
+      "fallback": {
+        "title": "list"
+      },
+      "id": "feed",
+      "more": {
+        "action": "earlier",
+        "cursor": "fd-6"
+      },
+      "rows": [
+        {
+          "actor": {
+            "icon": "gear",
+            "name": "conductor"
+          },
+          "id": "fd-1",
+          "meta": [
+            "impl-1137 · round 2"
+          ],
+          "time": "2m ago",
+          "title": "Review started",
+          "tone": "working",
+          "type": "row"
+        },
+        {
+          "actor": {
+            "name": "Guy"
+          },
+          "body": "Pushed the fix for the guide rails at 390 px.",
+          "id": "fd-2",
+          "tap": {
+            "action": "open-commit"
+          },
+          "time": "14m ago",
+          "title": "Pushed 3 commits",
+          "tone": "ok",
+          "type": "row"
+        },
+        {
+          "actor": {
+            "icon": "gear",
+            "name": "gates"
+          },
+          "badge": {
+            "text": "flaky",
+            "tone": "warn"
+          },
+          "id": "fd-3",
+          "time": "31m ago",
+          "title": "Gate rerun",
+          "tone": "warn",
+          "type": "row"
+        },
+        {
+          "actor": {
+            "icon": "gear",
+            "name": "gates"
+          },
+          "detail": [
+            {
+              "fallback": {
+                "title": "stat"
+              },
+              "id": "run-figures",
+              "items": [
+                {
+                  "label": "Tests",
+                  "value": "412"
+                },
+                {
+                  "label": "Time",
+                  "value": "3m 12s"
+                }
+              ],
+              "type": "stat"
+            }
+          ],
+          "detail_label": "Show the run",
+          "icon": "search",
+          "id": "fd-4",
+          "open": true,
+          "time": "1h ago",
+          "title": "Check failed",
+          "tone": "bad",
+          "type": "row"
+        },
+        {
+          "detail": [
+            {
+              "id": "measure-note",
+              "markdown": "Median 41 ms, p90 88 ms over 200 runs.",
+              "type": "text"
+            }
+          ],
+          "detail_label": "Show 2 measurements",
+          "id": "fd-5",
+          "time": "2h ago",
+          "title": "Baseline recorded",
+          "tone": "info",
+          "type": "row"
+        },
+        {
+          "id": "fd-6",
+          "time": "Yesterday",
+          "title": "Lane parked",
+          "tone": "mute",
+          "type": "row"
+        }
+      ],
+      "style": "feed",
+      "type": "list"
+    },
+    {
+      "density": "compact",
+      "empty": "No activity yet",
+      "fallback": {
+        "title": "list"
+      },
+      "id": "feed-stream",
+      "rows": [
+        {
+          "actor": {
+            "icon": "gear",
+            "name": "conductor"
+          },
+          "id": "fs-1",
+          "time": "09:41",
+          "title": "impl-2959 pushed",
+          "tone": "ok",
+          "type": "row"
+        },
+        {
+          "actor": {
+            "icon": "gear",
+            "name": "conductor"
+          },
+          "body": "Lane quiet for 30 minutes; nudged once.",
+          "id": "fs-2",
+          "time": "09:38",
+          "title": "rev-2960 stalled",
+          "tone": "warn",
+          "type": "row"
+        },
+        {
+          "id": "fs-3",
+          "time": "09:30",
+          "title": "fix-2961 started",
+          "tone": "working",
+          "type": "row"
+        }
+      ],
+      "style": "feed",
+      "type": "list"
+    },
+    {
       "badge": {
         "text": "passed",
         "tone": "ok"
@@ -13323,6 +13478,194 @@
       "rows": 3,
       "type": "skeleton",
       "variant": "table"
+    },
+    {
+      "empty": "No file matches",
+      "fallback": {
+        "subtitle": "crates · workflows · README.md",
+        "title": "Repository"
+      },
+      "id": "files",
+      "nodes": [
+        {
+          "children": [
+            {
+              "children": [
+                {
+                  "children": [
+                    {
+                      "children": [
+                        {
+                          "actions": [
+                            {
+                              "action": "inspect",
+                              "label": "Inspect"
+                            },
+                            {
+                              "icon": "more",
+                              "label": "More",
+                              "menu": [
+                                {
+                                  "action": "rename",
+                                  "label": "Rename"
+                                },
+                                {
+                                  "action": "delete",
+                                  "label": "Delete",
+                                  "tone": "bad"
+                                }
+                              ]
+                            }
+                          ],
+                          "badge": {
+                            "text": "new",
+                            "tone": "info"
+                          },
+                          "id": "tree-rs",
+                          "label": "tree.rs",
+                          "selected": true,
+                          "subtitle": "Hierarchical explorer",
+                          "tap": {
+                            "action": "open"
+                          }
+                        },
+                        {
+                          "id": "feed-rs",
+                          "label": "feed.rs",
+                          "subtitle": "Activity feed"
+                        },
+                        {
+                          "id": "list-rs",
+                          "label": "list.rs"
+                        }
+                      ],
+                      "expanded": true,
+                      "icon": "folder",
+                      "id": "kind",
+                      "label": "kind",
+                      "more": {
+                        "action": "load",
+                        "cursor": "kind-2"
+                      }
+                    },
+                    {
+                      "id": "lib-rs",
+                      "label": "lib.rs"
+                    }
+                  ],
+                  "expanded": true,
+                  "icon": "folder",
+                  "id": "src",
+                  "label": "src"
+                }
+              ],
+              "expanded": true,
+              "icon": "folder",
+              "id": "blocks",
+              "label": "blocks"
+            },
+            {
+              "children": [
+                {
+                  "id": "desk-lib",
+                  "label": "lib.rs"
+                }
+              ],
+              "icon": "folder",
+              "id": "desktop",
+              "label": "blocks-desktop"
+            }
+          ],
+          "expanded": true,
+          "icon": "folder",
+          "id": "crates",
+          "label": "crates"
+        },
+        {
+          "children": [
+            {
+              "id": "ci",
+              "label": "ci.yml",
+              "subtitle": {
+                "text": "2 failing",
+                "tone": "bad"
+              },
+              "tone": "bad"
+            },
+            {
+              "id": "release",
+              "label": "release.yml"
+            }
+          ],
+          "expanded": true,
+          "icon": "folder",
+          "id": "workflows",
+          "label": "workflows"
+        },
+        {
+          "id": "readme",
+          "label": "README.md",
+          "subtitle": "Start here"
+        }
+      ],
+      "search": {
+        "placeholder": "Filter files"
+      },
+      "title": "Repository",
+      "toggle": "toggle",
+      "type": "tree"
+    },
+    {
+      "density": "compact",
+      "fallback": {
+        "subtitle": "conductor · blocks",
+        "title": "Fleet"
+      },
+      "id": "fleet",
+      "nodes": [
+        {
+          "children": [
+            {
+              "id": "impl-2959",
+              "label": "impl-2959",
+              "selected": true,
+              "tone": "working"
+            },
+            {
+              "id": "rev-2960",
+              "label": "rev-2960",
+              "tone": "needs"
+            },
+            {
+              "id": "fix-2961",
+              "label": "fix-2961",
+              "tone": "fail"
+            }
+          ],
+          "expanded": true,
+          "icon": "grid",
+          "id": "conductor",
+          "label": "conductor",
+          "more": {
+            "action": "load",
+            "cursor": "idle"
+          }
+        },
+        {
+          "children": [
+            {
+              "id": "impl-1137",
+              "label": "impl-1137",
+              "tone": "working"
+            }
+          ],
+          "icon": "grid",
+          "id": "blocks",
+          "label": "blocks"
+        }
+      ],
+      "title": "Fleet",
+      "type": "tree"
     }
   ],
   "fallback": {

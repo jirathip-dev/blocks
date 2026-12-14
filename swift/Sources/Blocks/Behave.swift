@@ -218,7 +218,7 @@ public struct Behaviour: Equatable, Sendable {
     }
 
     private static func kids(_ b: JSONValue) -> [JSONValue] {
-        b.list("blocks") + b.list("rows") + b.list("cells") + (b.type == "row" ? [] : b.list("buttons")) + (b.list("rounds") + b.list("items")).flatMap { $0.list("blocks") } + trackDetails(b.list("tracks"))
+        b.list("blocks") + b.list("rows") + b.list("cells") + (b.type == "row" ? [] : b.list("buttons")) + (b.list("rounds") + b.list("items")).flatMap { $0.list("blocks") } + (b.type == "row" ? b.list("detail") : []) + trackDetails(b.list("tracks"))
     }
 
     private static func fields(_ b: JSONValue) -> [JSONValue] {

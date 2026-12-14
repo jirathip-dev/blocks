@@ -187,6 +187,12 @@
       "button-label"
     ],
     "tool": [],
+    "tree": [
+      "button",
+      "button-label",
+      "surface",
+      "title-label"
+    ],
     "web": []
   },
   "values": {

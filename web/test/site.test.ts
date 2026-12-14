@@ -83,7 +83,7 @@ test("site and render give the same element per kind: tag, classes, hooks, role,
             }));
         const t = document.createElement("template");
         t.innerHTML = html;
-        const opened = new (class extends Set { has(k) { return k.startsWith("tool:") || super.has(k); } })();
+        const opened = new (class extends Set { has(k) { return k.startsWith("tool:") || k.startsWith("tr+") || (k.startsWith("fd/") && k.endsWith("+")) || super.has(k); } })();
         const ctx = { screen: String(b.id ?? ""), act: async () => true, tap: () => {}, open: opened, theme: B.plain, store: { get: () => null, put: () => {} } };
         const still = (e) => (e.querySelectorAll("[data-tick]").forEach((x) => (x.textContent = JSON.stringify(Object.entries(JSON.parse(x.dataset.tick)).sort()))), e);
         return [sig(still(t.content.querySelector("[data-block]"))), sig(still(B.render(b, ctx)))];

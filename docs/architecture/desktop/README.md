@@ -39,7 +39,7 @@ Three throwaway prototypes drew the bench's 200-row screen headless on the CPU, 
 ## What was read
 
 - blocks `staging` at `0b75a2a`: `docs/architecture/blocks/renderers.md` (the contract), `crates/blocks/src/` (`tree`,
-  `behave`, `mirror`, `kind`, `built`, `theme`), `web/src/render/index.ts`, `web/shot/`, `swift/Sources/BlocksUI/Tree.swift`,
+  `behave`, `mirror`, `kind`, `built`, `theme`), `web/src/render/index.ts`, `web/shot/`, `swift/Sources/BlocksUI/Drawn.swift`,
   `swift/Sources/BlocksSnapshot/`, `arch.toml`, `deny.toml`, `scripts/line-cap.sh`, `scripts/deps-gate.sh`, the
   workflows, and `docs/architecture/guard/` (in flight: it moves the harness checks into the crate).
 - The sources of egui 0.37.0, iced 0.14.0 and Slint 1.19.0 as fetched from crates.io on 2026-11-19.

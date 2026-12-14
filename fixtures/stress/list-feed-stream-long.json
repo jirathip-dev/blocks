@@ -1,0 +1,39 @@
+{
+  "density": "compact",
+  "empty": "No activity yet",
+  "id": "feed-stream",
+  "rows": [
+    {
+      "actor": {
+        "icon": "gear",
+        "name": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it"
+      },
+      "id": "fs-1",
+      "time": "09:41",
+      "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+      "tone": "ok",
+      "type": "row"
+    },
+    {
+      "actor": {
+        "icon": "gear",
+        "name": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it"
+      },
+      "body": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+      "id": "fs-2",
+      "time": "09:38",
+      "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+      "tone": "warn",
+      "type": "row"
+    },
+    {
+      "id": "fs-3",
+      "time": "09:30",
+      "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+      "tone": "working",
+      "type": "row"
+    }
+  ],
+  "style": "feed",
+  "type": "list"
+}

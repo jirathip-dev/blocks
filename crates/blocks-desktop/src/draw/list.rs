@@ -1,4 +1,4 @@
-use blocks::{Block, List};
+use blocks::{Block, Density, List, ListStyle};
 use egui::{vec2, ScrollArea, Ui};
 
 use crate::cx::{Cx, Draw};
@@ -14,6 +14,10 @@ fn draw(b: &List, ui: &mut Ui, cx: &mut Cx<'_>) {
             ui.allocate_space(vec2(ui.available_width(), ui.spacing().interact_size.y));
         }
         return;
+    }
+    if b.style == Some(ListStyle::Feed) && b.rows.iter().any(|r| matches!(r, Block::Row(_))) {
+        let tight = b.density == Some(Density::Compact);
+        return super::row::feed(&b.rows, tight, b.next.as_ref(), ui, cx);
     }
     if b.across == Some(true) {
         cx.tile = true;

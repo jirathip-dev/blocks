@@ -38,9 +38,9 @@ const word = /^[\w-]+$/;
 
 const go = (x: Act, block: string | null | undefined, cx: Ctx) => () => (x.tap ? (haptic(x.haptic), cx.tap(x.tap)) : void cx.act({ action: x.action ?? "", block, values: x.values ?? {}, confirm: x.confirm, haptic: x.haptic, form: x.form }));
 
-export function pressable(a: Act, i: number, block: string | null | undefined, cx: Ctx) {
+export function pressable(a: Act, i: number, block: string | null | undefined, cx: Ctx, more = "") {
   const url = urlOf(a.tap);
-  const bad = a.tone === "bad" ? "bad" : "";
+  const bad = [a.tone === "bad" ? "bad" : "", more].filter(Boolean).join(" ");
   if (!a.icon) return createElement(Fragment, { key: i }, act(a, bad, cx, url, url ? undefined : go(a, block, cx)));
   const k = actionOf(a);
   const face = svgIcon(a.icon) ?? h("span", "as-button-label", null, word.test(a.icon) ? a.label : a.icon);

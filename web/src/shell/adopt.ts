@@ -27,6 +27,7 @@ const trackDrawn = (ts: Blk[]): [string, string][] => ts.flatMap((r) => [...blks
 const drawn = (b: Blk): [string, string][] => [
   ...(typeof b["id"] === "string" ? [[b["id"], String(b["type"])] satisfies [string, string]] : []),
   ...["blocks", "rows", "cells", "buttons"].flatMap((k) => blks(b[k]).flatMap(drawn)),
+  ...(b["type"] === "row" ? blks(b["detail"]).flatMap(drawn) : []),
   ...trackDrawn(blks(b["tracks"])),
 ];
 
@@ -59,11 +60,12 @@ const unnamedFoldTimelines = (b: Blk): Blk[] => [
   ...(b["type"] === "timeline" && !b["id"] && foldTrackIds(blks(b["tracks"])).length > 0 ? [b] : []),
   ...["blocks", "rows", "cells", "buttons"].flatMap((k) => blks(b[k]).flatMap(unnamedFoldTimelines)),
   ...[...blks(b["rounds"]), ...blks(b["items"])].flatMap((r) => blks(r["blocks"]).flatMap(unnamedFoldTimelines)),
+  ...(b["type"] === "row" ? blks(b["detail"]).flatMap(unnamedFoldTimelines) : []),
   ...trackDetailBlocks(blks(b["tracks"])).flatMap(unnamedFoldTimelines),
 ];
 
 const live = (root: HTMLElement, model: Block, c: Ctx) => {
-  root.querySelectorAll<HTMLElement>(":is([data-block=keyrow], [data-block=tokens], [data-block=timeline]:has(.tmcbt), [data-block=message]:is(.grp, .dv, :has(> .rxr, > .mma, > .mmo)))[data-id]").forEach((e) => {
+  root.querySelectorAll<HTMLElement>(":is([data-block=keyrow], [data-block=tokens], [data-block=tree], [data-block=list].fdw, [data-block=timeline]:has(.tmcbt), [data-block=message]:is(.grp, .dv, :has(> .rxr, > .mma, > .mmo)))[data-id]").forEach((e) => {
     const b = find(obj(model), e.dataset["id"] ?? "");
     const d = b && render(b, c);
     if (d) e.replaceWith(d);

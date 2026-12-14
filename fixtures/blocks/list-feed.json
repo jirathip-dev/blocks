@@ -1,0 +1,107 @@
+{
+  "type": "list",
+  "id": "feed",
+  "rows": [
+    {
+      "type": "row",
+      "id": "fd-1",
+      "title": "Review started",
+      "meta": [
+        "impl-1137 · round 2"
+      ],
+      "time": "2m ago",
+      "actor": {
+        "name": "conductor",
+        "icon": "gear"
+      },
+      "tone": "working"
+    },
+    {
+      "type": "row",
+      "id": "fd-2",
+      "title": "Pushed 3 commits",
+      "tap": {
+        "action": "open-commit"
+      },
+      "time": "14m ago",
+      "actor": {
+        "name": "Guy"
+      },
+      "tone": "ok",
+      "body": "Pushed the fix for the guide rails at 390 px."
+    },
+    {
+      "type": "row",
+      "id": "fd-3",
+      "title": "Gate rerun",
+      "badge": {
+        "text": "flaky",
+        "tone": "warn"
+      },
+      "time": "31m ago",
+      "actor": {
+        "name": "gates",
+        "icon": "gear"
+      },
+      "tone": "warn"
+    },
+    {
+      "type": "row",
+      "id": "fd-4",
+      "title": "Check failed",
+      "time": "1h ago",
+      "actor": {
+        "name": "gates",
+        "icon": "gear"
+      },
+      "tone": "bad",
+      "icon": "search",
+      "detail": [
+        {
+          "type": "stat",
+          "id": "run-figures",
+          "items": [
+            {
+              "label": "Tests",
+              "value": "412"
+            },
+            {
+              "label": "Time",
+              "value": "3m 12s"
+            }
+          ]
+        }
+      ],
+      "detail_label": "Show the run",
+      "open": true
+    },
+    {
+      "type": "row",
+      "id": "fd-5",
+      "title": "Baseline recorded",
+      "time": "2h ago",
+      "tone": "info",
+      "detail": [
+        {
+          "type": "text",
+          "id": "measure-note",
+          "markdown": "Median 41 ms, p90 88 ms over 200 runs."
+        }
+      ],
+      "detail_label": "Show 2 measurements"
+    },
+    {
+      "type": "row",
+      "id": "fd-6",
+      "title": "Lane parked",
+      "time": "Yesterday",
+      "tone": "mute"
+    }
+  ],
+  "empty": "No activity yet",
+  "style": "feed",
+  "more": {
+    "action": "earlier",
+    "cursor": "fd-6"
+  }
+}

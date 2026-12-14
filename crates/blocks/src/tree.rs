@@ -412,6 +412,7 @@ fn node(v: &Value, kinds: &[&str], types: Option<&[&str]>, hide: &BTreeSet<Strin
     };
     let (under, veiled) = beneath(v, drawn);
     let (role, name) = a11y(v);
+    let entries = drawn == Drawn::Native && kind == "list" && text("style").as_deref() == Some("feed");
     Node {
         role: role.into(),
         name: name.into(),
@@ -436,7 +437,10 @@ fn node(v: &Value, kinds: &[&str], types: Option<&[&str]>, hide: &BTreeSet<Strin
         children: under
             .into_iter()
             .map(|c| {
-                let n = node(c, kinds, types, hide);
+                let mut n = node(c, kinds, types, hide);
+                if entries && n.kind == "row" {
+                    "group".clone_into(&mut n.role);
+                }
                 if veiled.iter().any(|x| std::ptr::eq(*x, c)) {
                     veil(n)
                 } else {
@@ -512,6 +516,17 @@ fn beneath(v: &Value, drawn: Drawn) -> (Vec<&Value>, Vec<&Value>) {
             .collect(),
         _ => vec![],
     };
+    let shut: Vec<&Value> = Some(v)
+        .filter(|v| text_of(v, "type") == Some("row") && v.get("open") != Some(&Value::Bool(true)))
+        .and_then(|v| v.get("detail"))
+        .and_then(Value::as_array)
+        .into_iter()
+        .flatten()
+        .collect();
+    let under = under
+        .into_iter()
+        .filter(|c| !shut.iter().any(|s| std::ptr::eq(*s, *c)))
+        .collect();
     (under, veiled)
 }
 

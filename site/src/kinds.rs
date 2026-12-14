@@ -27,8 +27,8 @@ const GROUPS: [(&str, &[&str]); 5] = [
     (
         "Lists and figures",
         &[
-            "list", "row", "stat", "chart", "heat", "plot", "boxplot", "glance", "gauge", "table", "steps", "chips",
-            "timeline",
+            "list", "row", "tree", "stat", "chart", "heat", "plot", "boxplot", "glance", "gauge", "table", "steps",
+            "chips", "timeline",
         ],
     ),
     (
@@ -107,7 +107,7 @@ pub fn about(kind: &str) -> &'static str {
         "message" => "One message of a chat: who said it, its text as it streams in, its tool calls and files.",
         "tool" => "One tool call of an agent: its name, a summary, its state and a body that opens.",
         "diagram" => "A diagram from its source, with counts on its nodes.",
-        "list" => "A list of rows.",
+        "list" => "A list of rows, or with the feed style entries in time order down one rail: tone dots, times, actors and folded details.",
         "row" => "One row: a title, a line, a value.",
         "stat" => "Figures: one tile, or a list of tiles.",
         "steps" => "A stepper with its current step, or progress bars.",
@@ -139,6 +139,7 @@ pub fn about(kind: &str) -> &'static str {
         "toast" => "A short line after an action, in a tone, with an optional undo.",
         "alert" => "A persistent inline banner in a tone, with a title, a markdown body, a dismiss and up to three actions: stale data, a degraded service, a load error with Retry.",
         "skeleton" => "A loading placeholder shaped like what is coming: a line, text, a rect, a circle, a card, a list or a table, its shimmer still under Reduce Motion.",
+        "tree" => "Nested nodes with guide lines that open and close in place, by pointer or arrow keys.",
         "timeline" => "Rows of bars on a day axis: move a bar or pull an edge, by pointer, keys or VoiceOver.",
         "import" => {
             "A spreadsheet import the app's server reads: upload, the column match and row errors, then one confirm."
@@ -633,6 +634,7 @@ pub fn samples() -> Vec<(String, Vec<Block>)> {
         picked("glance"),
         picked("gauge"),
         picked("terminal"),
+        picked("tree"),
         faces(),
         picked("keyrow"),
         picked("alert"),

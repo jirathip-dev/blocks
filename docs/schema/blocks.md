@@ -63,6 +63,22 @@ changes it (stream.md); `fit`, `typed`, `batch`, `copied` and the outbox are the
 TS and Swift, held together by `fixtures/terminal/`. A client with no terminal view draws the title and the cursor's
 row.
 
+A `tree` holds nested `nodes`, each a `TreeItem` with an `id` unique in the tree, a `label`, and a `subtitle`, `icon`
+(else a tone dot), `badge`, `tap` and at most two action buttons plus one menu. A node with `children` or `more` is a
+branch: it opens and closes at once on the client, which then sends `toggle` (when set) with `{ id, open }`; a
+branch's `more` is the next page of its children, sent with `{ cursor, parent }`. `search` filters by label and
+subtitle in place, keeping a match's ancestors in view, and sends its `action` with `{ q }`. Arrow keys move, open and
+close nodes, Home and End jump, and Enter or Space runs the node's `tap` (a branch with none toggles). `Built::check`
+refuses two nodes sharing an id, an empty id or label, and too many actions on a node.
+
+A `list` with `style: "feed"` draws its rows as entries in time order down one vertical rail (newest first by
+convention); it is a style of `list`, not a kind. Each entry is a `row` with an `id` and a `title`, and may set a
+`time`, `meta` lines, an `actor` (name with an `avatar` or `icon`), a `tone` dot or a ringed `icon`, a `badge`, `body`
+text and `detail` blocks behind a disclosure labelled `detail_label` (else "Details"), shown at first with `open`; only
+an open entry's details are in the drawn tree. `density: "compact"` tightens it (and a `tree`); the list's `more` ends
+the rail with a control that loads earlier entries, and an empty feed draws the list's `empty`. `Built::check` refuses
+a feed entry with no id or title, or a block other than a `row`.
+
 A `choice` sends its `action` with `values.choice` the tapped option's `value`. An option with a `src` (a link as
 `Built::check` allows one) makes it a grid of tiles, each the picture over its label; with none it is a column of
 buttons. `selected` names the current answer's `value`: that option is marked and says pressed, the rest say not

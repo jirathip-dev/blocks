@@ -50,6 +50,7 @@ kinds! {
     tokens { Tokens(Tokens) = "tokens" }
     alert { Alert(Alert) = "alert" }
     skeleton { Skeleton(Skeleton) = "skeleton" }
+    tree { Tree(Tree) = "tree" }
 }
 
 olds! {
@@ -62,4 +63,4 @@ olds! {
     steps { Steps = "steps" . "bars" => "a `section` of rows, each with its `bar`", 4 }
 }
 
-fit! { Modal, List, Secret, Run, Button, Images, Web, Diff, Editor, Scene, Diagram, Composer, Hero, Media, Island, Toast, Pages, Import, Tool, Heat, Glance, Face, Keyrow }
+fit! { Modal, Secret, Run, Button, Images, Web, Diff, Editor, Scene, Diagram, Composer, Hero, Media, Island, Toast, Pages, Import, Tool, Heat, Glance, Face, Keyrow }

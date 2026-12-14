@@ -57,6 +57,12 @@ function timelineDetails(tracks: Blk[], one: boolean, open: string | null): unkn
   return out;
 }
 
+function lists(b: Blk): unknown[] {
+  const t = b["type"];
+  const keys = ["blocks", t === "table" || t === "terminal" ? "" : "rows", t === "row" ? "" : "buttons", "cells", t === "row" && b["open"] === true ? "detail" : ""];
+  return keys.flatMap((k) => (Array.isArray(b[k]) ? b[k] : []));
+}
+
 function under(b: Blk, drawn: TreeDrawn): unknown[] {
   if (drawn === "fallback") return Array.isArray(b["blocks"]) ? b["blocks"] : [];
   if (drawn === "hidden") return [];
@@ -73,8 +79,7 @@ function under(b: Blk, drawn: TreeDrawn): unknown[] {
   if (hits) return hits;
   const split = columns(b);
   if (split) return split.flat();
-  const lists = ["blocks", b["type"] === "table" || b["type"] === "terminal" ? "" : "rows", b["type"] === "row" ? "" : "buttons", "cells"].flatMap((k) => (Array.isArray(b[k]) ? b[k] : []));
-  return lists.concat([...blks(b["rounds"]), ...blks(b["items"])].flatMap((r) => (Array.isArray(r["blocks"]) ? r["blocks"] : [])));
+  return lists(b).concat([...blks(b["rounds"]), ...blks(b["items"])].flatMap((r) => (Array.isArray(r["blocks"]) ? r["blocks"] : [])));
 }
 
 const hasList = (b: Blk, k: string) => Array.isArray(b[k]) && b[k].length > 0;
@@ -106,9 +111,11 @@ function node(v: unknown, kinds: readonly string[], state: State): TreeNode {
   const drawn: TreeDrawn = off ? "hidden" : kinds.includes(kind) ? "native" : "fallback";
   const split = drawn === "native" ? columns(b) : null;
   const veiled = split && isBlk(b["pill"]) && b["pill"]["open"] !== true ? split[3] : [];
+  const entries = drawn === "native" && kind === "list" && b["style"] === "feed";
   const kid = (c: unknown): TreeNode => {
     const n = node(c, kinds, state);
-    return veiled.some((x) => x === c) ? { ...n, drawn: "hidden", children: [] } : n;
+    const m = entries && n.kind === "row" ? { ...n, role: "group" } : n;
+    return veiled.some((x) => x === c) ? { ...m, drawn: "hidden", children: [] } : m;
   };
   return { kind, id: str(b, "id"), variant, drawn, role: role(b, kind), name: named(b, kind), children: under(b, drawn).map(kid) };
 }

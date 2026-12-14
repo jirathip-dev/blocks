@@ -46,6 +46,7 @@ import { timeline } from "../kinds/timeline.ts";
 import { toast } from "../kinds/toast.ts";
 import { tokens } from "../kinds/tokens.ts";
 import { tool } from "../kinds/tool.ts";
+import { tree_ } from "../kinds/tree.ts";
 import { web } from "../kinds/web.ts";
 
-export const views: Views = { alert, boxplot, button, card, chart, chips, choice, composer, config, diagram, diff, editor, face, form, gauge, heat, hero, images, import: import_, keyrow, lines, list, media, message, modal, nav, pages, plot, prose, row, run, scene, screen, secret, section, sheet, sidebar, skeleton, stat, steps, table, terminal, text, timeline, toast, tokens, tool, web };
+export const views: Views = { alert, boxplot, button, card, chart, chips, choice, composer, config, diagram, diff, editor, face, form, gauge, heat, hero, images, import: import_, keyrow, lines, list, media, message, modal, nav, pages, plot, prose, row, run, scene, screen, secret, section, sheet, sidebar, skeleton, stat, steps, table, terminal, text, timeline, toast, tokens, tool, tree: tree_, web };

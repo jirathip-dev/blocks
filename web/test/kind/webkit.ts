@@ -54,3 +54,13 @@ export const openReact = async (viewport = { width: 390, height: 700 }, rootStyl
   await page.waitForFunction(() => window.B && window.R);
   return { browser, page };
 };
+
+/// Draws block `b` alone on a screen in `web`'s page, keeping what it posts in `window.posts` and taps in `window.taps`.
+export const recorded = (web, b) =>
+  web.page.evaluate((b) => {
+    const B = window.B;
+    window.posts = [];
+    window.taps = [];
+    const ctx = { screen: "s", act: async (a) => (window.posts.push(JSON.parse(JSON.stringify(a))), true), tap: (t) => window.taps.push(t), open: new Set(), theme: B.plain, store: { get: () => null, put: () => {} } };
+    document.getElementById("root").replaceChildren(B.render({ type: "screen", id: "s", blocks: [b] }, ctx));
+  }, b);

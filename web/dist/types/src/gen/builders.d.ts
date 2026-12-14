@@ -1,4 +1,4 @@
-import type { Alert, Block, Boxplot, Button, Card, Chart, Choice, Composer, Diagram, Diff, Editor, Expr, Face, Form, Gauge, Glance, Heat, Hero, Images, Import, Island, Keyrow, Kind, Lines, List, Match, Media, Message, Modal, Nav, Pages, Plot, Row, Run, Scene, Screen, Secret, Section, Skeleton, Stat, Steps, Table, Terminal, Text, Timeline, Toast, Tokens, Tool, Web } from "./types.ts";
+import type { Alert, Block, Boxplot, Button, Card, Chart, Choice, Composer, Diagram, Diff, Editor, Expr, Face, Form, Gauge, Glance, Heat, Hero, Images, Import, Island, Keyrow, Kind, Lines, List, Match, Media, Message, Modal, Nav, Pages, Plot, Row, Run, Scene, Screen, Secret, Section, Skeleton, Stat, Steps, Table, Terminal, Text, Timeline, Toast, Tokens, Tool, Tree, Web } from "./types.ts";
 export type Of<K extends Kind> = Extract<Block, {
     type: K;
 }>;
@@ -52,6 +52,7 @@ export declare const keyrow: (fields: Keyrow) => Of<"keyrow">;
 export declare const tokens: (fields: Tokens) => Of<"tokens">;
 export declare const alert: (fields: Alert) => Of<"alert">;
 export declare const skeleton: (fields: Skeleton) => Of<"skeleton">;
+export declare const tree_: (fields: Tree) => Of<"tree">;
 export declare const expr: {
     get: (v: string) => Expr;
     not: (v: Expr) => Expr;

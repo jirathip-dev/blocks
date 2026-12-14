@@ -450,7 +450,8 @@
               "keyrow",
               "tokens",
               "alert",
-              "skeleton"
+              "skeleton",
+              "tree"
             ]
           },
           "type": "string"
@@ -1322,6 +1323,19 @@
           "properties": {
             "type": {
               "const": "skeleton",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "$ref": "#/$defs/Tree",
+          "properties": {
+            "type": {
+              "const": "tree",
               "type": "string"
             }
           },
@@ -2990,6 +3004,20 @@
         "end"
       ],
       "type": "object"
+    },
+    "Density": {
+      "anyOf": [
+        {
+          "enum": [
+            "default",
+            "compact"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "string"
+        }
+      ]
     },
     "Diagram": {
       "additionalProperties": true,
@@ -6203,12 +6231,22 @@
     },
     "List": {
       "additionalProperties": true,
-      "description": "A list of rows; `across` lays them side by side as a scrolling top row of avatar tiles, each its figure over its title.",
+      "description": "A list of rows; `across` lays them side by side as a scrolling top row of avatar tiles, each its figure over its title; `style: \"feed\"` draws its rows in time order down one vertical rail as activity entries, `density: \"compact\"` tightening them for busy streams, and `more` ends the rail with a control that loads earlier entries.",
       "properties": {
         "across": {
           "type": [
             "boolean",
             "null"
+          ]
+        },
+        "density": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Density"
+            },
+            {
+              "type": "null"
+            }
           ]
         },
         "empty": {
@@ -6262,12 +6300,35 @@
               "type": "null"
             }
           ]
+        },
+        "style": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ListStyle"
+            },
+            {
+              "type": "null"
+            }
+          ]
         }
       },
       "required": [
         "rows"
       ],
       "type": "object"
+    },
+    "ListStyle": {
+      "anyOf": [
+        {
+          "enum": [
+            "feed"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "string"
+        }
+      ]
     },
     "Lit": {
       "anyOf": [
@@ -9446,12 +9507,22 @@
     },
     "Row": {
       "additionalProperties": true,
-      "description": "One row of a list; `key` (an issue ID) leads its title in muted text, `meta` adds up to two more muted lines under the subtitle, `bar` draws a thin progress bar under its title and subtitle, its count shown in `value`; `current` marks the row whose page is in view, drawn highlighted; `unread` draws one accent dot at its trailing edge; `tick` draws a checkbox before its title; `badges` wrap in a line of chips under its subtitle, each tap running its own `tap`, not the row's; `buttons` draws up to three acts as buttons, at the row's end on a wide screen and under its subtitle on a phone, folding into its ⋯ menu when they do not fit; `peek` is the preview a long press or right-click lifts above its `menu`, a tap on it running `tap`; `rail` adds a leading label (such as a day number and weekday) and `cells` lays one or two child rows side by side at wide widths and stacked on a phone.",
+      "description": "One row of a list; `key` (an issue ID) leads its title in muted text, `meta` adds up to two more muted lines under the subtitle, `bar` draws a thin progress bar under its title and subtitle, its count shown in `value`; `current` marks the row whose page is in view, drawn highlighted; `unread` draws one accent dot at its trailing edge; `tick` draws a checkbox before its title; `badges` wrap in a line of chips under its subtitle, each tap running its own `tap`, not the row's; `buttons` draws up to three acts as buttons, at the row's end on a wide screen and under its subtitle on a phone, folding into its ⋯ menu when they do not fit; `peek` is the preview a long press or right-click lifts above its `menu`, a tap on it running `tap`; `rail` adds a leading label (such as a day number and weekday) `cells` lays one or two child rows side by side at wide widths and stacked on a phone; in a list styled `feed` the row is one entry on its rail: a `tone` dot (or a ringed `icon`), its `actor`, `time`, `body` text and `detail` blocks behind a disclosure named `detail_label`, shown at first with `open`.",
       "properties": {
         "accessory": {
           "anyOf": [
             {
               "$ref": "#/$defs/Accessory"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "actor": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RowActor"
             },
             {
               "type": "null"
@@ -9485,6 +9556,12 @@
             {
               "type": "null"
             }
+          ]
+        },
+        "body": {
+          "type": [
+            "string",
+            "null"
           ]
         },
         "button": {
@@ -9533,6 +9610,21 @@
             "null"
           ]
         },
+        "detail": {
+          "items": {
+            "$ref": "#/$defs/Block"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "detail_label": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
         "figure": {
           "anyOf": [
             {
@@ -9546,6 +9638,12 @@
         "handle": {
           "type": [
             "boolean",
+            "null"
+          ]
+        },
+        "icon": {
+          "type": [
+            "string",
             "null"
           ]
         },
@@ -9591,6 +9689,12 @@
           },
           "type": [
             "array",
+            "null"
+          ]
+        },
+        "open": {
+          "type": [
+            "boolean",
             "null"
           ]
         },
@@ -9687,9 +9791,29 @@
             }
           ]
         },
+        "time": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Shown"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "title": {
           "default": "",
           "type": "string"
+        },
+        "tone": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Tone"
+            },
+            {
+              "type": "null"
+            }
+          ]
         },
         "unread": {
           "type": [
@@ -9708,6 +9832,30 @@
           ]
         }
       },
+      "type": "object"
+    },
+    "RowActor": {
+      "description": "Who did a feed entry: a name, with an avatar image or an icon; with neither, its initial in a circle.",
+      "properties": {
+        "avatar": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "icon": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "name"
+      ],
       "type": "object"
     },
     "RowError": {
@@ -14947,6 +15095,76 @@
       ],
       "type": "object"
     },
+    "Tree": {
+      "additionalProperties": true,
+      "description": "Nested nodes drawn with indent guide lines and chevrons that expand and collapse at once on the client, sending `toggle` with `{ id, open }` when it is set; arrow keys move, open and close, Home and End jump, Enter and Space run a node's tap; a branch's `more` loads its next children with `{ cursor, parent }`; `search` filters in place, and `empty` shows when no node is left.",
+      "properties": {
+        "density": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Density"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "empty": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "nodes": {
+          "items": {
+            "$ref": "#/$defs/TreeItem"
+          },
+          "type": "array"
+        },
+        "search": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TreeSearch"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "show": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Expr"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "title": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "toggle": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "nodes"
+      ],
+      "type": "object"
+    },
     "TreeDrawn": {
       "description": "How a renderer drew a block: its own view, its fallback, or not at all.",
       "enum": [
@@ -14955,6 +15173,108 @@
         "hidden"
       ],
       "type": "string"
+    },
+    "TreeItem": {
+      "description": "One node of a tree: a branch when it has `children` or `more` (children still to load), else a leaf; `expanded` shows its children, `selected` highlights it, `tap` runs on Enter, and `actions` holds at most two buttons and one menu.",
+      "properties": {
+        "actions": {
+          "items": {
+            "$ref": "#/$defs/Act"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "badge": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Label"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "children": {
+          "items": {
+            "$ref": "#/$defs/TreeItem"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "expanded": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "icon": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "id": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "more": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/More"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "selected": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "subtitle": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Toned"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "tap": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Tap"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "tone": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Tone"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "label"
+      ],
+      "type": "object"
     },
     "TreeNode": {
       "description": "One block of the drawn tree; `rect` and `text` come from a harness, never from `expect`.",
@@ -15024,6 +15344,30 @@
         "name",
         "children"
       ],
+      "type": "object"
+    },
+    "TreeSearch": {
+      "description": "A tree's filter box: typing filters the nodes by label and subtitle in place, and with `action` sends `{ q }` too.",
+      "properties": {
+        "action": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "placeholder": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "value": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
       "type": "object"
     },
     "Undo": {

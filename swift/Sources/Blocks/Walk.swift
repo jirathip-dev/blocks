@@ -90,15 +90,17 @@ extension Block {
             defer { self = .tool(b) }
             return try walk(&b.blocks)
         case .row(var b):
-            guard var rounds = b.rounds else { return false }
+            guard b.rounds != nil || b.detail != nil else { return false }
             self = .appBlock(.null)
+            let had = b.rounds != nil
+            var rounds = b.rounds ?? []
             b.rounds = nil
             defer {
-                b.rounds = rounds
+                b.rounds = had ? rounds : nil
                 self = .row(b)
             }
             for i in rounds.indices where try walk(&rounds[i].blocks) { return true }
-            return false
+            return try walk(&b.detail)
         default:
             return false
         }

@@ -4,7 +4,7 @@ use blocks::theme::ProseRole;
 use blocks::tree::{Drawn as Way, Node};
 use blocks::{Block, Fields};
 use egui::accesskit::Role;
-use egui::{Align, Ui, UiBuilder};
+use egui::{Align, Pos2, Ui, UiBuilder};
 use serde_json::Value;
 
 use crate::art::Art;
@@ -148,6 +148,11 @@ pub(crate) struct Ground<'a> {
     pub(crate) arrivals: &'a Arrivals,
 }
 
+pub(crate) struct Rail {
+    pub(crate) tight: bool,
+    pub(crate) dots: Vec<Pos2>,
+}
+
 pub(crate) struct Lit {
     pub(crate) at: String,
     pub(crate) k: f32,
@@ -171,6 +176,7 @@ pub(crate) struct Cx<'a> {
     pub(crate) lane: bool,
     pub(crate) slot: f32,
     pub(crate) tile: bool,
+    pub(crate) rail: Option<Rail>,
     pub(crate) joined: Option<(bool, bool)>,
     pub(crate) joined_focus: Option<(egui::Rect, egui::CornerRadius)>,
     pub(crate) sent: bool,
@@ -236,6 +242,7 @@ impl<'a> Cx<'a> {
             lane: false,
             slot: 0.0,
             tile: false,
+            rail: None,
             joined: None,
             joined_focus: None,
             sent: false,
@@ -491,6 +498,7 @@ impl<'a> Cx<'a> {
         }
         if matches!(b, Block::Row(_)) {
             (inner.slot, inner.tile) = (self.slot, self.tile);
+            inner.rail = self.rail.take();
         }
         let same = |p: &Node| {
             p.drawn != Way::Hidden && p.kind == plan.kind && p.variant == plan.variant && p.name == plan.name
@@ -501,6 +509,9 @@ impl<'a> Cx<'a> {
         let r = ui.scope_builder(builder, |ui| draw_in(apps, b, plan, ui, &mut inner));
         if let Some(focus) = inner.joined_focus {
             self.joined_focus = Some(focus);
+        }
+        if let Some(rail) = inner.rail.take() {
+            self.rail = Some(rail);
         }
         let children = inner.done();
         let rect = spot(r.response.rect);

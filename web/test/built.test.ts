@@ -13,7 +13,7 @@ function rebuild(v: unknown): unknown {
   const { type, ...rest } = v as Record<string, unknown>;
   const fields = Object.fromEntries(Object.entries(rest).map(([k, x]) => [k, rebuild(x)]));
   if (typeof type !== "string" || !(type in core.hooks)) return type === undefined ? fields : { type, ...fields };
-  const make = builders[type] ?? builders[`${type}_`];
+  const make = builders[`${type}_`] ?? builders[type];
   ok(make, `a builder for ${type}`);
   const b = make(fields);
   strictEqual(b.type, type);

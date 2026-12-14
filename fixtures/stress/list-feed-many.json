@@ -1,0 +1,3175 @@
+{
+  "empty": "No activity yet",
+  "id": "feed",
+  "more": {
+    "action": "earlier",
+    "cursor": "fd-6"
+  },
+  "rows": [
+    {
+      "actor": {
+        "icon": "gear",
+        "name": "conductor-0"
+      },
+      "id": "fd-1-0",
+      "meta": [
+        "impl-1137 · round 2"
+      ],
+      "time": "2m ago",
+      "title": "Review started",
+      "tone": "working",
+      "type": "row"
+    },
+    {
+      "actor": {
+        "name": "Guy-1"
+      },
+      "body": "Pushed the fix for the guide rails at 390 px.",
+      "id": "fd-2-1",
+      "tap": {
+        "action": "open-commit"
+      },
+      "time": "14m ago",
+      "title": "Pushed 3 commits",
+      "tone": "ok",
+      "type": "row"
+    },
+    {
+      "actor": {
+        "icon": "gear",
+        "name": "gates-2"
+      },
+      "badge": {
+        "text": "flaky",
+        "tone": "warn"
+      },
+      "id": "fd-3-2",
+      "time": "31m ago",
+      "title": "Gate rerun",
+      "tone": "warn",
+      "type": "row"
+    },
+    {
+      "actor": {
+        "icon": "gear",
+        "name": "gates-3"
+      },
+      "detail": [
+        {
+          "id": "run-figures-3",
+          "items": [
+            {
+              "label": "Tests",
+              "value": "412-3"
+            },
+            {
+              "label": "Time",
+              "value": "3m 12s-3"
+            }
+          ],
+          "type": "stat"
+        }
+      ],
+      "detail_label": "Show the run",
+      "icon": "search",
+      "id": "fd-4-3",
+      "open": true,
+      "time": "1h ago",
+      "title": "Check failed",
+      "tone": "bad",
+      "type": "row"
+    },
+    {
+      "detail": [
+        {
+          "id": "measure-note-4",
+          "markdown": "Median 41 ms, p90 88 ms over 200 runs.",
+          "type": "text"
+        }
+      ],
+      "detail_label": "Show 2 measurements",
+      "id": "fd-5-4",
+      "time": "2h ago",
+      "title": "Baseline recorded",
+      "tone": "info",
+      "type": "row"
+    },
+    {
+      "id": "fd-6-5",
+      "time": "Yesterday",
+      "title": "Lane parked",
+      "tone": "mute",
+      "type": "row"
+    },
+    {
+      "actor": {
+        "icon": "gear",
+        "name": "conductor-6"
+      },
+      "id": "fd-1-6",
+      "meta": [
+        "impl-1137 · round 2"
+      ],
+      "time": "2m ago",
+      "title": "Review started",
+      "tone": "working",
+      "type": "row"
+    },
+    {
+      "actor": {
+        "name": "Guy-7"
+      },
+      "body": "Pushed the fix for the guide rails at 390 px.",
+      "id": "fd-2-7",
+      "tap": {
+        "action": "open-commit"
+      },
+      "time": "14m ago",
+      "title": "Pushed 3 commits",
+      "tone": "ok",
+      "type": "row"
+    },
+    {
+      "actor": {
+        "icon": "gear",
+        "name": "gates-8"
+      },
+      "badge": {
+        "text": "flaky",
+        "tone": "warn"
+      },
+      "id": "fd-3-8",
+      "time": "31m ago",
+      "title": "Gate rerun",
+      "tone": "warn",
+      "type": "row"
+    },
+    {
+      "actor": {
+        "icon": "gear",
+        "name": "gates-9"
+      },
+      "detail": [
+        {
+          "id": "run-figures-9",
+          "items": [
+            {
+              "label": "Tests",
+              "value": "412-9"
+            },
+            {
+              "label": "Time",
+              "value": "3m 12s-9"
+            }
+          ],
+          "type": "stat"
+        }
+      ],
+      "detail_label": "Show the run",
+      "icon": "search",
+      "id": "fd-4-9",
+      "open": true,
+      "time": "1h ago",
+      "title": "Check failed",
+      "tone": "bad",
+      "type": "row"
+    },
+    {
+      "detail": [
+        {
+          "id": "measure-note-10",
+          "markdown": "Median 41 ms, p90 88 ms over 200 runs.",
+          "type": "text"
+        }
+      ],
+      "detail_label": "Show 2 measurements",
+      "id": "fd-5-10",
+      "time": "2h ago",
+      "title": "Baseline recorded",
+      "tone": "info",
+      "type": "row"
+    },
+    {
+      "id": "fd-6-11",
+      "time": "Yesterday",
+      "title": "Lane parked",
+      "tone": "mute",
+      "type": "row"
+    },
+    {
+      "actor": {
+        "icon": "gear",
+        "name": "conductor-12"
+      },
+      "id": "fd-1-12",
+      "meta": [
+        "impl-1137 · round 2"
+      ],
+      "time": "2m ago",
+      "title": "Review started",
+      "tone": "working",
+      "type": "row"
+    },
+    {
+      "actor": {
+        "name": "Guy-13"
+      },
+      "body": "Pushed the fix for the guide rails at 390 px.",
+      "id": "fd-2-13",
+      "tap": {
+        "action": "open-commit"
+      },
+      "time": "14m ago",
+      "title": "Pushed 3 commits",
+      "tone": "ok",
+      "type": "row"
+    },
+    {
+      "actor": {
+        "icon": "gear",
+        "name": "gates-14"
+      },
+      "badge": {
+        "text": "flaky",
+        "tone": "warn"
+      },
+      "id": "fd-3-14",
+      "time": "31m ago",
+      "title": "Gate rerun",
+      "tone": "warn",
+      "type": "row"
+    },
+    {
+      "actor": {
+        "icon": "gear",
+        "name": "gates-15"
+      },
+      "detail": [
+        {
+          "id": "run-figures-15",
+          "items": [
+            {
+              "label": "Tests",
+              "value": "412-15"
+            },
+            {
+              "label": "Time",
+              "value": "3m 12s-15"
+            }
+          ],
+          "type": "stat"
+        }
+      ],
+      "detail_label": "Show the run",
+      "icon": "search",
+      "id": "fd-4-15",
+      "open": true,
+      "time": "1h ago",
+      "title": "Check failed",
+      "tone": "bad",
+      "type": "row"
+    },
+    {
+      "detail": [
+        {
+          "id": "measure-note-16",
+          "markdown": "Median 41 ms, p90 88 ms over 200 runs.",
+          "type": "text"
+        }
+      ],
+      "detail_label": "Show 2 measurements",
+      "id": "fd-5-16",
+      "time": "2h ago",
+      "title": "Baseline recorded",
+      "tone": "info",
+      "type": "row"
+    },
+    {
+      "id": "fd-6-17",
+      "time": "Yesterday",
+      "title": "Lane parked",
+      "tone": "mute",
+      "type": "row"
+    },
+    {
+      "actor": {
+        "icon": "gear",
+        "name": "conductor-18"
+      },
+      "id": "fd-1-18",
+      "meta": [
+        "impl-1137 · round 2"
+      ],
+      "time": "2m ago",
+      "title": "Review started",
+      "tone": "working",
+      "type": "row"
+    },
+    {
+      "actor": {
+        "name": "Guy-19"
+      },
+      "body": "Pushed the fix for the guide rails at 390 px.",
+      "id": "fd-2-19",
+      "tap": {
+        "action": "open-commit"
+      },
+      "time": "14m ago",
+      "title": "Pushed 3 commits",
+      "tone": "ok",
+      "type": "row"
+    },
+    {
+      "actor": {
+        "icon": "gear",
+        "name": "gates-20"
+      },
+      "badge": {
+        "text": "flaky",
+        "tone": "warn"
+      },
+      "id": "fd-3-20",
+      "time": "31m ago",
+      "title": "Gate rerun",
+      "tone": "warn",
+      "type": "row"
+    },
+    {
+      "actor": {
+        "icon": "gear",
+        "name": "gates-21"
+      },
+      "detail": [
+        {
+          "id": "run-figures-21",
+          "items": [
+            {
+              "label": "Tests",
+              "value": "412-21"
+            },
+            {
+              "label": "Time",
+              "value": "3m 12s-21"
+            }
+          ],
+          "type": "stat"
+        }
+      ],
+      "detail_label": "Show the run",
+      "icon": "search",
+      "id": "fd-4-21",
+      "open": true,
+      "time": "1h ago",
+      "title": "Check failed",
+      "tone": "bad",
+      "type": "row"
+    },
+    {
+      "detail": [
+        {
+          "id": "measure-note-22",
+          "markdown": "Median 41 ms, p90 88 ms over 200 runs.",
+          "type": "text"
+        }
+      ],
+      "detail_label": "Show 2 measurements",
+      "id": "fd-5-22",
+      "time": "2h ago",
+      "title": "Baseline recorded",
+      "tone": "info",
+      "type": "row"
+    },
+    {
+      "id": "fd-6-23",
+      "time": "Yesterday",
+      "title": "Lane parked",
+      "tone": "mute",
+      "type": "row"
+    },
+    {
+      "actor": {
+        "icon": "gear",
+        "name": "conductor-24"
+      },
+      "id": "fd-1-24",
+      "meta": [
+        "impl-1137 · round 2"
+      ],
+      "time": "2m ago",
+      "title": "Review started",
+      "tone": "working",
+      "type": "row"
+    },
+    {
+      "actor": {
+        "name": "Guy-25"
+      },
+      "body": "Pushed the fix for the guide rails at 390 px.",
+      "id": "fd-2-25",
+      "tap": {
+        "action": "open-commit"
+      },
+      "time": "14m ago",
+      "title": "Pushed 3 commits",
+      "tone": "ok",
+      "type": "row"
+    },
+    {
+      "actor": {
+        "icon": "gear",
+        "name": "gates-26"
+      },
+      "badge": {
+        "text": "flaky",
+        "tone": "warn"
+      },
+      "id": "fd-3-26",
+      "time": "31m ago",
+      "title": "Gate rerun",
+      "tone": "warn",
+      "type": "row"
+    },
+    {
+      "actor": {
+        "icon": "gear",
+        "name": "gates-27"
+      },
+      "detail": [
+        {
+          "id": "run-figures-27",
+          "items": [
+            {
+              "label": "Tests",
+              "value": "412-27"
+            },
+            {
+              "label": "Time",
+              "value": "3m 12s-27"
+            }
+          ],
+          "type": "stat"
+        }
+      ],
+      "detail_label": "Show the run",
+      "icon": "search",
+      "id": "fd-4-27",
+      "open": true,
+      "time": "1h ago",
+      "title": "Check failed",
+      "tone": "bad",
+      "type": "row"
+    },
+    {
+      "detail": [
+        {
+          "id": "measure-note-28",
+          "markdown": "Median 41 ms, p90 88 ms over 200 runs.",
+          "type": "text"
+        }
+      ],
+      "detail_label": "Show 2 measurements",
+      "id": "fd-5-28",
+      "time": "2h ago",
+      "title": "Baseline recorded",
+      "tone": "info",
+      "type": "row"
+    },
+    {
+      "id": "fd-6-29",
+      "time": "Yesterday",
+      "title": "Lane parked",
+      "tone": "mute",
+      "type": "row"
+    },
+    {
+      "actor": {
+        "icon": "gear",
+        "name": "conductor-30"
+      },
+      "id": "fd-1-30",
+      "meta": [
+        "impl-1137 · round 2"
+      ],
+      "time": "2m ago",
+      "title": "Review started",
+      "tone": "working",
+      "type": "row"
+    },
+    {
+      "actor": {
+        "name": "Guy-31"
+      },
+      "body": "Pushed the fix for the guide rails at 390 px.",
+      "id": "fd-2-31",
+      "tap": {
+        "action": "open-commit"
+      },
+      "time": "14m ago",
+      "title": "Pushed 3 commits",
+      "tone": "ok",
+      "type": "row"
+    },
+    {
+      "actor": {
+        "icon": "gear",
+        "name": "gates-32"
+      },
+      "badge": {
+        "text": "flaky",
+        "tone": "warn"
+      },
+      "id": "fd-3-32",
+      "time": "31m ago",
+      "title": "Gate rerun",
+      "tone": "warn",
+      "type": "row"
+    },
+    {
+      "actor": {
+        "icon": "gear",
+        "name": "gates-33"
+      },
+      "detail": [
+        {
+          "id": "run-figures-33",
+          "items": [
+            {
+              "label": "Tests",
+              "value": "412-33"
+            },
+            {
+              "label": "Time",
+              "value": "3m 12s-33"
+            }
+          ],
+          "type": "stat"
+        }
+      ],
+      "detail_label": "Show the run",
+      "icon": "search",
+      "id": "fd-4-33",
+      "open": true,
+      "time": "1h ago",
+      "title": "Check failed",
+      "tone": "bad",
+      "type": "row"
+    },
+    {
+      "detail": [
+        {
+          "id": "measure-note-34",
+          "markdown": "Median 41 ms, p90 88 ms over 200 runs.",
+          "type": "text"
+        }
+      ],
+      "detail_label": "Show 2 measurements",
+      "id": "fd-5-34",
+      "time": "2h ago",
+      "title": "Baseline recorded",
+      "tone": "info",
+      "type": "row"
+    },
+    {
+      "id": "fd-6-35",
+      "time": "Yesterday",
+      "title": "Lane parked",
+      "tone": "mute",
+      "type": "row"
+    },
+    {
+      "actor": {
+        "icon": "gear",
+        "name": "conductor-36"
+      },
+      "id": "fd-1-36",
+      "meta": [
+        "impl-1137 · round 2"
+      ],
+      "time": "2m ago",
+      "title": "Review started",
+      "tone": "working",
+      "type": "row"
+    },
+    {
+      "actor": {
+        "name": "Guy-37"
+      },
+      "body": "Pushed the fix for the guide rails at 390 px.",
+      "id": "fd-2-37",
+      "tap": {
+        "action": "open-commit"
+      },
+      "time": "14m ago",
+      "title": "Pushed 3 commits",
+      "tone": "ok",
+      "type": "row"
+    },
+    {
+      "actor": {
+        "icon": "gear",
+        "name": "gates-38"
+      },
+      "badge": {
+        "text": "flaky",
+        "tone": "warn"
+      },
+      "id": "fd-3-38",
+      "time": "31m ago",
+      "title": "Gate rerun",
+      "tone": "warn",
+      "type": "row"
+    },
+    {
+      "actor": {
+        "icon": "gear",
+        "name": "gates-39"
+      },
+      "detail": [
+        {
+          "id": "run-figures-39",
+          "items": [
+            {
+              "label": "Tests",
+              "value": "412-39"
+            },
+            {
+              "label": "Time",
+              "value": "3m 12s-39"
+            }
+          ],
+          "type": "stat"
+        }
+      ],
+      "detail_label": "Show the run",
+      "icon": "search",
+      "id": "fd-4-39",
+      "open": true,
+      "time": "1h ago",
+      "title": "Check failed",
+      "tone": "bad",
+      "type": "row"
+    },
+    {
+      "detail": [
+        {
+          "id": "measure-note-40",
+          "markdown": "Median 41 ms, p90 88 ms over 200 runs.",
+          "type": "text"
+        }
+      ],
+      "detail_label": "Show 2 measurements",
+      "id": "fd-5-40",
+      "time": "2h ago",
+      "title": "Baseline recorded",
+      "tone": "info",
+      "type": "row"
+    },
+    {
+      "id": "fd-6-41",
+      "time": "Yesterday",
+      "title": "Lane parked",
+      "tone": "mute",
+      "type": "row"
+    },
+    {
+      "actor": {
+        "icon": "gear",
+        "name": "conductor-42"
+      },
+      "id": "fd-1-42",
+      "meta": [
+        "impl-1137 · round 2"
+      ],
+      "time": "2m ago",
+      "title": "Review started",
+      "tone": "working",
+      "type": "row"
+    },
+    {
+      "actor": {
+        "name": "Guy-43"
+      },
+      "body": "Pushed the fix for the guide rails at 390 px.",
+      "id": "fd-2-43",
+      "tap": {
+        "action": "open-commit"
+      },
+      "time": "14m ago",
+      "title": "Pushed 3 commits",
+      "tone": "ok",
+      "type": "row"
+    },
+    {
+      "actor": {
+        "icon": "gear",
+        "name": "gates-44"
+      },
+      "badge": {
+        "text": "flaky",
+        "tone": "warn"
+      },
+      "id": "fd-3-44",
+      "time": "31m ago",
+      "title": "Gate rerun",
+      "tone": "warn",
+      "type": "row"
+    },
+    {
+      "actor": {
+        "icon": "gear",
+        "name": "gates-45"
+      },
+      "detail": [
+        {
+          "id": "run-figures-45",
+          "items": [
+            {
+              "label": "Tests",
+              "value": "412-45"
+            },
+            {
+              "label": "Time",
+              "value": "3m 12s-45"
+            }
+          ],
+          "type": "stat"
+        }
+      ],
+      "detail_label": "Show the run",
+      "icon": "search",
+      "id": "fd-4-45",
+      "open": true,
+      "time": "1h ago",
+      "title": "Check failed",
+      "tone": "bad",
+      "type": "row"
+    },
+    {
+      "detail": [
+        {
+          "id": "measure-note-46",
+          "markdown": "Median 41 ms, p90 88 ms over 200 runs.",
+          "type": "text"
+        }
+      ],
+      "detail_label": "Show 2 measurements",
+      "id": "fd-5-46",
+      "time": "2h ago",
+      "title": "Baseline recorded",
+      "tone": "info",
+      "type": "row"
+    },
+    {
+      "id": "fd-6-47",
+      "time": "Yesterday",
+      "title": "Lane parked",
+      "tone": "mute",
+      "type": "row"
+    },
+    {
+      "actor": {
+        "icon": "gear",
+        "name": "conductor-48"
+      },
+      "id": "fd-1-48",
+      "meta": [
+        "impl-1137 · round 2"
+      ],
+      "time": "2m ago",
+      "title": "Review started",
+      "tone": "working",
+      "type": "row"
+    },
+    {
+      "actor": {
+        "name": "Guy-49"
+      },
+      "body": "Pushed the fix for the guide rails at 390 px.",
+      "id": "fd-2-49",
+      "tap": {
+        "action": "open-commit"
+      },
+      "time": "14m ago",
+      "title": "Pushed 3 commits",
+      "tone": "ok",
+      "type": "row"
+    },
+    {
+      "actor": {
+        "icon": "gear",
+        "name": "gates-50"
+      },
+      "badge": {
+        "text": "flaky",
+        "tone": "warn"
+      },
+      "id": "fd-3-50",
+      "time": "31m ago",
+      "title": "Gate rerun",
+      "tone": "warn",
+      "type": "row"
+    },
+    {
+      "actor": {
+        "icon": "gear",
+        "name": "gates-51"
+      },
+      "detail": [
+        {
+          "id": "run-figures-51",
+          "items": [
+            {
+              "label": "Tests",
+              "value": "412-51"
+            },
+            {
+              "label": "Time",
+              "value": "3m 12s-51"
+            }
+          ],
+          "type": "stat"
+        }
+      ],
+      "detail_label": "Show the run",
+      "icon": "search",
+      "id": "fd-4-51",
+      "open": true,
+      "time": "1h ago",
+      "title": "Check failed",
+      "tone": "bad",
+      "type": "row"
+    },
+    {
+      "detail": [
+        {
+          "id": "measure-note-52",
+          "markdown": "Median 41 ms, p90 88 ms over 200 runs.",
+          "type": "text"
+        }
+      ],
+      "detail_label": "Show 2 measurements",
+      "id": "fd-5-52",
+      "time": "2h ago",
+      "title": "Baseline recorded",
+      "tone": "info",
+      "type": "row"
+    },
+    {
+      "id": "fd-6-53",
+      "time": "Yesterday",
+      "title": "Lane parked",
+      "tone": "mute",
+      "type": "row"
+    },
+    {
+      "actor": {
+        "icon": "gear",
+        "name": "conductor-54"
+      },
+      "id": "fd-1-54",
+      "meta": [
+        "impl-1137 · round 2"
+      ],
+      "time": "2m ago",
+      "title": "Review started",
+      "tone": "working",
+      "type": "row"
+    },
+    {
+      "actor": {
+        "name": "Guy-55"
+      },
+      "body": "Pushed the fix for the guide rails at 390 px.",
+      "id": "fd-2-55",
+      "tap": {
+        "action": "open-commit"
+      },
+      "time": "14m ago",
+      "title": "Pushed 3 commits",
+      "tone": "ok",
+      "type": "row"
+    },
+    {
+      "actor": {
+        "icon": "gear",
+        "name": "gates-56"
+      },
+      "badge": {
+        "text": "flaky",
+        "tone": "warn"
+      },
+      "id": "fd-3-56",
+      "time": "31m ago",
+      "title": "Gate rerun",
+      "tone": "warn",
+      "type": "row"
+    },
+    {
+      "actor": {
+        "icon": "gear",
+        "name": "gates-57"
+      },
+      "detail": [
+        {
+          "id": "run-figures-57",
+          "items": [
+            {
+              "label": "Tests",
+              "value": "412-57"
+            },
+            {
+              "label": "Time",
+              "value": "3m 12s-57"
+            }
+          ],
+          "type": "stat"
+        }
+      ],
+      "detail_label": "Show the run",
+      "icon": "search",
+      "id": "fd-4-57",
+      "open": true,
+      "time": "1h ago",
+      "title": "Check failed",
+      "tone": "bad",
+      "type": "row"
+    },
+    {
+      "detail": [
+        {
+          "id": "measure-note-58",
+          "markdown": "Median 41 ms, p90 88 ms over 200 runs.",
+          "type": "text"
+        }
+      ],
+      "detail_label": "Show 2 measurements",
+      "id": "fd-5-58",
+      "time": "2h ago",
+      "title": "Baseline recorded",
+      "tone": "info",
+      "type": "row"
+    },
+    {
+      "id": "fd-6-59",
+      "time": "Yesterday",
+      "title": "Lane parked",
+      "tone": "mute",
+      "type": "row"
+    },
+    {
+      "actor": {
+        "icon": "gear",
+        "name": "conductor-60"
+      },
+      "id": "fd-1-60",
+      "meta": [
+        "impl-1137 · round 2"
+      ],
+      "time": "2m ago",
+      "title": "Review started",
+      "tone": "working",
+      "type": "row"
+    },
+    {
+      "actor": {
+        "name": "Guy-61"
+      },
+      "body": "Pushed the fix for the guide rails at 390 px.",
+      "id": "fd-2-61",
+      "tap": {
+        "action": "open-commit"
+      },
+      "time": "14m ago",
+      "title": "Pushed 3 commits",
+      "tone": "ok",
+      "type": "row"
+    },
+    {
+      "actor": {
+        "icon": "gear",
+        "name": "gates-62"
+      },
+      "badge": {
+        "text": "flaky",
+        "tone": "warn"
+      },
+      "id": "fd-3-62",
+      "time": "31m ago",
+      "title": "Gate rerun",
+      "tone": "warn",
+      "type": "row"
+    },
+    {
+      "actor": {
+        "icon": "gear",
+        "name": "gates-63"
+      },
+      "detail": [
+        {
+          "id": "run-figures-63",
+          "items": [
+            {
+              "label": "Tests",
+              "value": "412-63"
+            },
+            {
+              "label": "Time",
+              "value": "3m 12s-63"
+            }
+          ],
+          "type": "stat"
+        }
+      ],
+      "detail_label": "Show the run",
+      "icon": "search",
+      "id": "fd-4-63",
+      "open": true,
+      "time": "1h ago",
+      "title": "Check failed",
+      "tone": "bad",
+      "type": "row"
+    },
+    {
+      "detail": [
+        {
+          "id": "measure-note-64",
+          "markdown": "Median 41 ms, p90 88 ms over 200 runs.",
+          "type": "text"
+        }
+      ],
+      "detail_label": "Show 2 measurements",
+      "id": "fd-5-64",
+      "time": "2h ago",
+      "title": "Baseline recorded",
+      "tone": "info",
+      "type": "row"
+    },
+    {
+      "id": "fd-6-65",
+      "time": "Yesterday",
+      "title": "Lane parked",
+      "tone": "mute",
+      "type": "row"
+    },
+    {
+      "actor": {
+        "icon": "gear",
+        "name": "conductor-66"
+      },
+      "id": "fd-1-66",
+      "meta": [
+        "impl-1137 · round 2"
+      ],
+      "time": "2m ago",
+      "title": "Review started",
+      "tone": "working",
+      "type": "row"
+    },
+    {
+      "actor": {
+        "name": "Guy-67"
+      },
+      "body": "Pushed the fix for the guide rails at 390 px.",
+      "id": "fd-2-67",
+      "tap": {
+        "action": "open-commit"
+      },
+      "time": "14m ago",
+      "title": "Pushed 3 commits",
+      "tone": "ok",
+      "type": "row"
+    },
+    {
+      "actor": {
+        "icon": "gear",
+        "name": "gates-68"
+      },
+      "badge": {
+        "text": "flaky",
+        "tone": "warn"
+      },
+      "id": "fd-3-68",
+      "time": "31m ago",
+      "title": "Gate rerun",
+      "tone": "warn",
+      "type": "row"
+    },
+    {
+      "actor": {
+        "icon": "gear",
+        "name": "gates-69"
+      },
+      "detail": [
+        {
+          "id": "run-figures-69",
+          "items": [
+            {
+              "label": "Tests",
+              "value": "412-69"
+            },
+            {
+              "label": "Time",
+              "value": "3m 12s-69"
+            }
+          ],
+          "type": "stat"
+        }
+      ],
+      "detail_label": "Show the run",
+      "icon": "search",
+      "id": "fd-4-69",
+      "open": true,
+      "time": "1h ago",
+      "title": "Check failed",
+      "tone": "bad",
+      "type": "row"
+    },
+    {
+      "detail": [
+        {
+          "id": "measure-note-70",
+          "markdown": "Median 41 ms, p90 88 ms over 200 runs.",
+          "type": "text"
+        }
+      ],
+      "detail_label": "Show 2 measurements",
+      "id": "fd-5-70",
+      "time": "2h ago",
+      "title": "Baseline recorded",
+      "tone": "info",
+      "type": "row"
+    },
+    {
+      "id": "fd-6-71",
+      "time": "Yesterday",
+      "title": "Lane parked",
+      "tone": "mute",
+      "type": "row"
+    },
+    {
+      "actor": {
+        "icon": "gear",
+        "name": "conductor-72"
+      },
+      "id": "fd-1-72",
+      "meta": [
+        "impl-1137 · round 2"
+      ],
+      "time": "2m ago",
+      "title": "Review started",
+      "tone": "working",
+      "type": "row"
+    },
+    {
+      "actor": {
+        "name": "Guy-73"
+      },
+      "body": "Pushed the fix for the guide rails at 390 px.",
+      "id": "fd-2-73",
+      "tap": {
+        "action": "open-commit"
+      },
+      "time": "14m ago",
+      "title": "Pushed 3 commits",
+      "tone": "ok",
+      "type": "row"
+    },
+    {
+      "actor": {
+        "icon": "gear",
+        "name": "gates-74"
+      },
+      "badge": {
+        "text": "flaky",
+        "tone": "warn"
+      },
+      "id": "fd-3-74",
+      "time": "31m ago",
+      "title": "Gate rerun",
+      "tone": "warn",
+      "type": "row"
+    },
+    {
+      "actor": {
+        "icon": "gear",
+        "name": "gates-75"
+      },
+      "detail": [
+        {
+          "id": "run-figures-75",
+          "items": [
+            {
+              "label": "Tests",
+              "value": "412-75"
+            },
+            {
+              "label": "Time",
+              "value": "3m 12s-75"
+            }
+          ],
+          "type": "stat"
+        }
+      ],
+      "detail_label": "Show the run",
+      "icon": "search",
+      "id": "fd-4-75",
+      "open": true,
+      "time": "1h ago",
+      "title": "Check failed",
+      "tone": "bad",
+      "type": "row"
+    },
+    {
+      "detail": [
+        {
+          "id": "measure-note-76",
+          "markdown": "Median 41 ms, p90 88 ms over 200 runs.",
+          "type": "text"
+        }
+      ],
+      "detail_label": "Show 2 measurements",
+      "id": "fd-5-76",
+      "time": "2h ago",
+      "title": "Baseline recorded",
+      "tone": "info",
+      "type": "row"
+    },
+    {
+      "id": "fd-6-77",
+      "time": "Yesterday",
+      "title": "Lane parked",
+      "tone": "mute",
+      "type": "row"
+    },
+    {
+      "actor": {
+        "icon": "gear",
+        "name": "conductor-78"
+      },
+      "id": "fd-1-78",
+      "meta": [
+        "impl-1137 · round 2"
+      ],
+      "time": "2m ago",
+      "title": "Review started",
+      "tone": "working",
+      "type": "row"
+    },
+    {
+      "actor": {
+        "name": "Guy-79"
+      },
+      "body": "Pushed the fix for the guide rails at 390 px.",
+      "id": "fd-2-79",
+      "tap": {
+        "action": "open-commit"
+      },
+      "time": "14m ago",
+      "title": "Pushed 3 commits",
+      "tone": "ok",
+      "type": "row"
+    },
+    {
+      "actor": {
+        "icon": "gear",
+        "name": "gates-80"
+      },
+      "badge": {
+        "text": "flaky",
+        "tone": "warn"
+      },
+      "id": "fd-3-80",
+      "time": "31m ago",
+      "title": "Gate rerun",
+      "tone": "warn",
+      "type": "row"
+    },
+    {
+      "actor": {
+        "icon": "gear",
+        "name": "gates-81"
+      },
+      "detail": [
+        {
+          "id": "run-figures-81",
+          "items": [
+            {
+              "label": "Tests",
+              "value": "412-81"
+            },
+            {
+              "label": "Time",
+              "value": "3m 12s-81"
+            }
+          ],
+          "type": "stat"
+        }
+      ],
+      "detail_label": "Show the run",
+      "icon": "search",
+      "id": "fd-4-81",
+      "open": true,
+      "time": "1h ago",
+      "title": "Check failed",
+      "tone": "bad",
+      "type": "row"
+    },
+    {
+      "detail": [
+        {
+          "id": "measure-note-82",
+          "markdown": "Median 41 ms, p90 88 ms over 200 runs.",
+          "type": "text"
+        }
+      ],
+      "detail_label": "Show 2 measurements",
+      "id": "fd-5-82",
+      "time": "2h ago",
+      "title": "Baseline recorded",
+      "tone": "info",
+      "type": "row"
+    },
+    {
+      "id": "fd-6-83",
+      "time": "Yesterday",
+      "title": "Lane parked",
+      "tone": "mute",
+      "type": "row"
+    },
+    {
+      "actor": {
+        "icon": "gear",
+        "name": "conductor-84"
+      },
+      "id": "fd-1-84",
+      "meta": [
+        "impl-1137 · round 2"
+      ],
+      "time": "2m ago",
+      "title": "Review started",
+      "tone": "working",
+      "type": "row"
+    },
+    {
+      "actor": {
+        "name": "Guy-85"
+      },
+      "body": "Pushed the fix for the guide rails at 390 px.",
+      "id": "fd-2-85",
+      "tap": {
+        "action": "open-commit"
+      },
+      "time": "14m ago",
+      "title": "Pushed 3 commits",
+      "tone": "ok",
+      "type": "row"
+    },
+    {
+      "actor": {
+        "icon": "gear",
+        "name": "gates-86"
+      },
+      "badge": {
+        "text": "flaky",
+        "tone": "warn"
+      },
+      "id": "fd-3-86",
+      "time": "31m ago",
+      "title": "Gate rerun",
+      "tone": "warn",
+      "type": "row"
+    },
+    {
+      "actor": {
+        "icon": "gear",
+        "name": "gates-87"
+      },
+      "detail": [
+        {
+          "id": "run-figures-87",
+          "items": [
+            {
+              "label": "Tests",
+              "value": "412-87"
+            },
+            {
+              "label": "Time",
+              "value": "3m 12s-87"
+            }
+          ],
+          "type": "stat"
+        }
+      ],
+      "detail_label": "Show the run",
+      "icon": "search",
+      "id": "fd-4-87",
+      "open": true,
+      "time": "1h ago",
+      "title": "Check failed",
+      "tone": "bad",
+      "type": "row"
+    },
+    {
+      "detail": [
+        {
+          "id": "measure-note-88",
+          "markdown": "Median 41 ms, p90 88 ms over 200 runs.",
+          "type": "text"
+        }
+      ],
+      "detail_label": "Show 2 measurements",
+      "id": "fd-5-88",
+      "time": "2h ago",
+      "title": "Baseline recorded",
+      "tone": "info",
+      "type": "row"
+    },
+    {
+      "id": "fd-6-89",
+      "time": "Yesterday",
+      "title": "Lane parked",
+      "tone": "mute",
+      "type": "row"
+    },
+    {
+      "actor": {
+        "icon": "gear",
+        "name": "conductor-90"
+      },
+      "id": "fd-1-90",
+      "meta": [
+        "impl-1137 · round 2"
+      ],
+      "time": "2m ago",
+      "title": "Review started",
+      "tone": "working",
+      "type": "row"
+    },
+    {
+      "actor": {
+        "name": "Guy-91"
+      },
+      "body": "Pushed the fix for the guide rails at 390 px.",
+      "id": "fd-2-91",
+      "tap": {
+        "action": "open-commit"
+      },
+      "time": "14m ago",
+      "title": "Pushed 3 commits",
+      "tone": "ok",
+      "type": "row"
+    },
+    {
+      "actor": {
+        "icon": "gear",
+        "name": "gates-92"
+      },
+      "badge": {
+        "text": "flaky",
+        "tone": "warn"
+      },
+      "id": "fd-3-92",
+      "time": "31m ago",
+      "title": "Gate rerun",
+      "tone": "warn",
+      "type": "row"
+    },
+    {
+      "actor": {
+        "icon": "gear",
+        "name": "gates-93"
+      },
+      "detail": [
+        {
+          "id": "run-figures-93",
+          "items": [
+            {
+              "label": "Tests",
+              "value": "412-93"
+            },
+            {
+              "label": "Time",
+              "value": "3m 12s-93"
+            }
+          ],
+          "type": "stat"
+        }
+      ],
+      "detail_label": "Show the run",
+      "icon": "search",
+      "id": "fd-4-93",
+      "open": true,
+      "time": "1h ago",
+      "title": "Check failed",
+      "tone": "bad",
+      "type": "row"
+    },
+    {
+      "detail": [
+        {
+          "id": "measure-note-94",
+          "markdown": "Median 41 ms, p90 88 ms over 200 runs.",
+          "type": "text"
+        }
+      ],
+      "detail_label": "Show 2 measurements",
+      "id": "fd-5-94",
+      "time": "2h ago",
+      "title": "Baseline recorded",
+      "tone": "info",
+      "type": "row"
+    },
+    {
+      "id": "fd-6-95",
+      "time": "Yesterday",
+      "title": "Lane parked",
+      "tone": "mute",
+      "type": "row"
+    },
+    {
+      "actor": {
+        "icon": "gear",
+        "name": "conductor-96"
+      },
+      "id": "fd-1-96",
+      "meta": [
+        "impl-1137 · round 2"
+      ],
+      "time": "2m ago",
+      "title": "Review started",
+      "tone": "working",
+      "type": "row"
+    },
+    {
+      "actor": {
+        "name": "Guy-97"
+      },
+      "body": "Pushed the fix for the guide rails at 390 px.",
+      "id": "fd-2-97",
+      "tap": {
+        "action": "open-commit"
+      },
+      "time": "14m ago",
+      "title": "Pushed 3 commits",
+      "tone": "ok",
+      "type": "row"
+    },
+    {
+      "actor": {
+        "icon": "gear",
+        "name": "gates-98"
+      },
+      "badge": {
+        "text": "flaky",
+        "tone": "warn"
+      },
+      "id": "fd-3-98",
+      "time": "31m ago",
+      "title": "Gate rerun",
+      "tone": "warn",
+      "type": "row"
+    },
+    {
+      "actor": {
+        "icon": "gear",
+        "name": "gates-99"
+      },
+      "detail": [
+        {
+          "id": "run-figures-99",
+          "items": [
+            {
+              "label": "Tests",
+              "value": "412-99"
+            },
+            {
+              "label": "Time",
+              "value": "3m 12s-99"
+            }
+          ],
+          "type": "stat"
+        }
+      ],
+      "detail_label": "Show the run",
+      "icon": "search",
+      "id": "fd-4-99",
+      "open": true,
+      "time": "1h ago",
+      "title": "Check failed",
+      "tone": "bad",
+      "type": "row"
+    },
+    {
+      "detail": [
+        {
+          "id": "measure-note-100",
+          "markdown": "Median 41 ms, p90 88 ms over 200 runs.",
+          "type": "text"
+        }
+      ],
+      "detail_label": "Show 2 measurements",
+      "id": "fd-5-100",
+      "time": "2h ago",
+      "title": "Baseline recorded",
+      "tone": "info",
+      "type": "row"
+    },
+    {
+      "id": "fd-6-101",
+      "time": "Yesterday",
+      "title": "Lane parked",
+      "tone": "mute",
+      "type": "row"
+    },
+    {
+      "actor": {
+        "icon": "gear",
+        "name": "conductor-102"
+      },
+      "id": "fd-1-102",
+      "meta": [
+        "impl-1137 · round 2"
+      ],
+      "time": "2m ago",
+      "title": "Review started",
+      "tone": "working",
+      "type": "row"
+    },
+    {
+      "actor": {
+        "name": "Guy-103"
+      },
+      "body": "Pushed the fix for the guide rails at 390 px.",
+      "id": "fd-2-103",
+      "tap": {
+        "action": "open-commit"
+      },
+      "time": "14m ago",
+      "title": "Pushed 3 commits",
+      "tone": "ok",
+      "type": "row"
+    },
+    {
+      "actor": {
+        "icon": "gear",
+        "name": "gates-104"
+      },
+      "badge": {
+        "text": "flaky",
+        "tone": "warn"
+      },
+      "id": "fd-3-104",
+      "time": "31m ago",
+      "title": "Gate rerun",
+      "tone": "warn",
+      "type": "row"
+    },
+    {
+      "actor": {
+        "icon": "gear",
+        "name": "gates-105"
+      },
+      "detail": [
+        {
+          "id": "run-figures-105",
+          "items": [
+            {
+              "label": "Tests",
+              "value": "412-105"
+            },
+            {
+              "label": "Time",
+              "value": "3m 12s-105"
+            }
+          ],
+          "type": "stat"
+        }
+      ],
+      "detail_label": "Show the run",
+      "icon": "search",
+      "id": "fd-4-105",
+      "open": true,
+      "time": "1h ago",
+      "title": "Check failed",
+      "tone": "bad",
+      "type": "row"
+    },
+    {
+      "detail": [
+        {
+          "id": "measure-note-106",
+          "markdown": "Median 41 ms, p90 88 ms over 200 runs.",
+          "type": "text"
+        }
+      ],
+      "detail_label": "Show 2 measurements",
+      "id": "fd-5-106",
+      "time": "2h ago",
+      "title": "Baseline recorded",
+      "tone": "info",
+      "type": "row"
+    },
+    {
+      "id": "fd-6-107",
+      "time": "Yesterday",
+      "title": "Lane parked",
+      "tone": "mute",
+      "type": "row"
+    },
+    {
+      "actor": {
+        "icon": "gear",
+        "name": "conductor-108"
+      },
+      "id": "fd-1-108",
+      "meta": [
+        "impl-1137 · round 2"
+      ],
+      "time": "2m ago",
+      "title": "Review started",
+      "tone": "working",
+      "type": "row"
+    },
+    {
+      "actor": {
+        "name": "Guy-109"
+      },
+      "body": "Pushed the fix for the guide rails at 390 px.",
+      "id": "fd-2-109",
+      "tap": {
+        "action": "open-commit"
+      },
+      "time": "14m ago",
+      "title": "Pushed 3 commits",
+      "tone": "ok",
+      "type": "row"
+    },
+    {
+      "actor": {
+        "icon": "gear",
+        "name": "gates-110"
+      },
+      "badge": {
+        "text": "flaky",
+        "tone": "warn"
+      },
+      "id": "fd-3-110",
+      "time": "31m ago",
+      "title": "Gate rerun",
+      "tone": "warn",
+      "type": "row"
+    },
+    {
+      "actor": {
+        "icon": "gear",
+        "name": "gates-111"
+      },
+      "detail": [
+        {
+          "id": "run-figures-111",
+          "items": [
+            {
+              "label": "Tests",
+              "value": "412-111"
+            },
+            {
+              "label": "Time",
+              "value": "3m 12s-111"
+            }
+          ],
+          "type": "stat"
+        }
+      ],
+      "detail_label": "Show the run",
+      "icon": "search",
+      "id": "fd-4-111",
+      "open": true,
+      "time": "1h ago",
+      "title": "Check failed",
+      "tone": "bad",
+      "type": "row"
+    },
+    {
+      "detail": [
+        {
+          "id": "measure-note-112",
+          "markdown": "Median 41 ms, p90 88 ms over 200 runs.",
+          "type": "text"
+        }
+      ],
+      "detail_label": "Show 2 measurements",
+      "id": "fd-5-112",
+      "time": "2h ago",
+      "title": "Baseline recorded",
+      "tone": "info",
+      "type": "row"
+    },
+    {
+      "id": "fd-6-113",
+      "time": "Yesterday",
+      "title": "Lane parked",
+      "tone": "mute",
+      "type": "row"
+    },
+    {
+      "actor": {
+        "icon": "gear",
+        "name": "conductor-114"
+      },
+      "id": "fd-1-114",
+      "meta": [
+        "impl-1137 · round 2"
+      ],
+      "time": "2m ago",
+      "title": "Review started",
+      "tone": "working",
+      "type": "row"
+    },
+    {
+      "actor": {
+        "name": "Guy-115"
+      },
+      "body": "Pushed the fix for the guide rails at 390 px.",
+      "id": "fd-2-115",
+      "tap": {
+        "action": "open-commit"
+      },
+      "time": "14m ago",
+      "title": "Pushed 3 commits",
+      "tone": "ok",
+      "type": "row"
+    },
+    {
+      "actor": {
+        "icon": "gear",
+        "name": "gates-116"
+      },
+      "badge": {
+        "text": "flaky",
+        "tone": "warn"
+      },
+      "id": "fd-3-116",
+      "time": "31m ago",
+      "title": "Gate rerun",
+      "tone": "warn",
+      "type": "row"
+    },
+    {
+      "actor": {
+        "icon": "gear",
+        "name": "gates-117"
+      },
+      "detail": [
+        {
+          "id": "run-figures-117",
+          "items": [
+            {
+              "label": "Tests",
+              "value": "412-117"
+            },
+            {
+              "label": "Time",
+              "value": "3m 12s-117"
+            }
+          ],
+          "type": "stat"
+        }
+      ],
+      "detail_label": "Show the run",
+      "icon": "search",
+      "id": "fd-4-117",
+      "open": true,
+      "time": "1h ago",
+      "title": "Check failed",
+      "tone": "bad",
+      "type": "row"
+    },
+    {
+      "detail": [
+        {
+          "id": "measure-note-118",
+          "markdown": "Median 41 ms, p90 88 ms over 200 runs.",
+          "type": "text"
+        }
+      ],
+      "detail_label": "Show 2 measurements",
+      "id": "fd-5-118",
+      "time": "2h ago",
+      "title": "Baseline recorded",
+      "tone": "info",
+      "type": "row"
+    },
+    {
+      "id": "fd-6-119",
+      "time": "Yesterday",
+      "title": "Lane parked",
+      "tone": "mute",
+      "type": "row"
+    },
+    {
+      "actor": {
+        "icon": "gear",
+        "name": "conductor-120"
+      },
+      "id": "fd-1-120",
+      "meta": [
+        "impl-1137 · round 2"
+      ],
+      "time": "2m ago",
+      "title": "Review started",
+      "tone": "working",
+      "type": "row"
+    },
+    {
+      "actor": {
+        "name": "Guy-121"
+      },
+      "body": "Pushed the fix for the guide rails at 390 px.",
+      "id": "fd-2-121",
+      "tap": {
+        "action": "open-commit"
+      },
+      "time": "14m ago",
+      "title": "Pushed 3 commits",
+      "tone": "ok",
+      "type": "row"
+    },
+    {
+      "actor": {
+        "icon": "gear",
+        "name": "gates-122"
+      },
+      "badge": {
+        "text": "flaky",
+        "tone": "warn"
+      },
+      "id": "fd-3-122",
+      "time": "31m ago",
+      "title": "Gate rerun",
+      "tone": "warn",
+      "type": "row"
+    },
+    {
+      "actor": {
+        "icon": "gear",
+        "name": "gates-123"
+      },
+      "detail": [
+        {
+          "id": "run-figures-123",
+          "items": [
+            {
+              "label": "Tests",
+              "value": "412-123"
+            },
+            {
+              "label": "Time",
+              "value": "3m 12s-123"
+            }
+          ],
+          "type": "stat"
+        }
+      ],
+      "detail_label": "Show the run",
+      "icon": "search",
+      "id": "fd-4-123",
+      "open": true,
+      "time": "1h ago",
+      "title": "Check failed",
+      "tone": "bad",
+      "type": "row"
+    },
+    {
+      "detail": [
+        {
+          "id": "measure-note-124",
+          "markdown": "Median 41 ms, p90 88 ms over 200 runs.",
+          "type": "text"
+        }
+      ],
+      "detail_label": "Show 2 measurements",
+      "id": "fd-5-124",
+      "time": "2h ago",
+      "title": "Baseline recorded",
+      "tone": "info",
+      "type": "row"
+    },
+    {
+      "id": "fd-6-125",
+      "time": "Yesterday",
+      "title": "Lane parked",
+      "tone": "mute",
+      "type": "row"
+    },
+    {
+      "actor": {
+        "icon": "gear",
+        "name": "conductor-126"
+      },
+      "id": "fd-1-126",
+      "meta": [
+        "impl-1137 · round 2"
+      ],
+      "time": "2m ago",
+      "title": "Review started",
+      "tone": "working",
+      "type": "row"
+    },
+    {
+      "actor": {
+        "name": "Guy-127"
+      },
+      "body": "Pushed the fix for the guide rails at 390 px.",
+      "id": "fd-2-127",
+      "tap": {
+        "action": "open-commit"
+      },
+      "time": "14m ago",
+      "title": "Pushed 3 commits",
+      "tone": "ok",
+      "type": "row"
+    },
+    {
+      "actor": {
+        "icon": "gear",
+        "name": "gates-128"
+      },
+      "badge": {
+        "text": "flaky",
+        "tone": "warn"
+      },
+      "id": "fd-3-128",
+      "time": "31m ago",
+      "title": "Gate rerun",
+      "tone": "warn",
+      "type": "row"
+    },
+    {
+      "actor": {
+        "icon": "gear",
+        "name": "gates-129"
+      },
+      "detail": [
+        {
+          "id": "run-figures-129",
+          "items": [
+            {
+              "label": "Tests",
+              "value": "412-129"
+            },
+            {
+              "label": "Time",
+              "value": "3m 12s-129"
+            }
+          ],
+          "type": "stat"
+        }
+      ],
+      "detail_label": "Show the run",
+      "icon": "search",
+      "id": "fd-4-129",
+      "open": true,
+      "time": "1h ago",
+      "title": "Check failed",
+      "tone": "bad",
+      "type": "row"
+    },
+    {
+      "detail": [
+        {
+          "id": "measure-note-130",
+          "markdown": "Median 41 ms, p90 88 ms over 200 runs.",
+          "type": "text"
+        }
+      ],
+      "detail_label": "Show 2 measurements",
+      "id": "fd-5-130",
+      "time": "2h ago",
+      "title": "Baseline recorded",
+      "tone": "info",
+      "type": "row"
+    },
+    {
+      "id": "fd-6-131",
+      "time": "Yesterday",
+      "title": "Lane parked",
+      "tone": "mute",
+      "type": "row"
+    },
+    {
+      "actor": {
+        "icon": "gear",
+        "name": "conductor-132"
+      },
+      "id": "fd-1-132",
+      "meta": [
+        "impl-1137 · round 2"
+      ],
+      "time": "2m ago",
+      "title": "Review started",
+      "tone": "working",
+      "type": "row"
+    },
+    {
+      "actor": {
+        "name": "Guy-133"
+      },
+      "body": "Pushed the fix for the guide rails at 390 px.",
+      "id": "fd-2-133",
+      "tap": {
+        "action": "open-commit"
+      },
+      "time": "14m ago",
+      "title": "Pushed 3 commits",
+      "tone": "ok",
+      "type": "row"
+    },
+    {
+      "actor": {
+        "icon": "gear",
+        "name": "gates-134"
+      },
+      "badge": {
+        "text": "flaky",
+        "tone": "warn"
+      },
+      "id": "fd-3-134",
+      "time": "31m ago",
+      "title": "Gate rerun",
+      "tone": "warn",
+      "type": "row"
+    },
+    {
+      "actor": {
+        "icon": "gear",
+        "name": "gates-135"
+      },
+      "detail": [
+        {
+          "id": "run-figures-135",
+          "items": [
+            {
+              "label": "Tests",
+              "value": "412-135"
+            },
+            {
+              "label": "Time",
+              "value": "3m 12s-135"
+            }
+          ],
+          "type": "stat"
+        }
+      ],
+      "detail_label": "Show the run",
+      "icon": "search",
+      "id": "fd-4-135",
+      "open": true,
+      "time": "1h ago",
+      "title": "Check failed",
+      "tone": "bad",
+      "type": "row"
+    },
+    {
+      "detail": [
+        {
+          "id": "measure-note-136",
+          "markdown": "Median 41 ms, p90 88 ms over 200 runs.",
+          "type": "text"
+        }
+      ],
+      "detail_label": "Show 2 measurements",
+      "id": "fd-5-136",
+      "time": "2h ago",
+      "title": "Baseline recorded",
+      "tone": "info",
+      "type": "row"
+    },
+    {
+      "id": "fd-6-137",
+      "time": "Yesterday",
+      "title": "Lane parked",
+      "tone": "mute",
+      "type": "row"
+    },
+    {
+      "actor": {
+        "icon": "gear",
+        "name": "conductor-138"
+      },
+      "id": "fd-1-138",
+      "meta": [
+        "impl-1137 · round 2"
+      ],
+      "time": "2m ago",
+      "title": "Review started",
+      "tone": "working",
+      "type": "row"
+    },
+    {
+      "actor": {
+        "name": "Guy-139"
+      },
+      "body": "Pushed the fix for the guide rails at 390 px.",
+      "id": "fd-2-139",
+      "tap": {
+        "action": "open-commit"
+      },
+      "time": "14m ago",
+      "title": "Pushed 3 commits",
+      "tone": "ok",
+      "type": "row"
+    },
+    {
+      "actor": {
+        "icon": "gear",
+        "name": "gates-140"
+      },
+      "badge": {
+        "text": "flaky",
+        "tone": "warn"
+      },
+      "id": "fd-3-140",
+      "time": "31m ago",
+      "title": "Gate rerun",
+      "tone": "warn",
+      "type": "row"
+    },
+    {
+      "actor": {
+        "icon": "gear",
+        "name": "gates-141"
+      },
+      "detail": [
+        {
+          "id": "run-figures-141",
+          "items": [
+            {
+              "label": "Tests",
+              "value": "412-141"
+            },
+            {
+              "label": "Time",
+              "value": "3m 12s-141"
+            }
+          ],
+          "type": "stat"
+        }
+      ],
+      "detail_label": "Show the run",
+      "icon": "search",
+      "id": "fd-4-141",
+      "open": true,
+      "time": "1h ago",
+      "title": "Check failed",
+      "tone": "bad",
+      "type": "row"
+    },
+    {
+      "detail": [
+        {
+          "id": "measure-note-142",
+          "markdown": "Median 41 ms, p90 88 ms over 200 runs.",
+          "type": "text"
+        }
+      ],
+      "detail_label": "Show 2 measurements",
+      "id": "fd-5-142",
+      "time": "2h ago",
+      "title": "Baseline recorded",
+      "tone": "info",
+      "type": "row"
+    },
+    {
+      "id": "fd-6-143",
+      "time": "Yesterday",
+      "title": "Lane parked",
+      "tone": "mute",
+      "type": "row"
+    },
+    {
+      "actor": {
+        "icon": "gear",
+        "name": "conductor-144"
+      },
+      "id": "fd-1-144",
+      "meta": [
+        "impl-1137 · round 2"
+      ],
+      "time": "2m ago",
+      "title": "Review started",
+      "tone": "working",
+      "type": "row"
+    },
+    {
+      "actor": {
+        "name": "Guy-145"
+      },
+      "body": "Pushed the fix for the guide rails at 390 px.",
+      "id": "fd-2-145",
+      "tap": {
+        "action": "open-commit"
+      },
+      "time": "14m ago",
+      "title": "Pushed 3 commits",
+      "tone": "ok",
+      "type": "row"
+    },
+    {
+      "actor": {
+        "icon": "gear",
+        "name": "gates-146"
+      },
+      "badge": {
+        "text": "flaky",
+        "tone": "warn"
+      },
+      "id": "fd-3-146",
+      "time": "31m ago",
+      "title": "Gate rerun",
+      "tone": "warn",
+      "type": "row"
+    },
+    {
+      "actor": {
+        "icon": "gear",
+        "name": "gates-147"
+      },
+      "detail": [
+        {
+          "id": "run-figures-147",
+          "items": [
+            {
+              "label": "Tests",
+              "value": "412-147"
+            },
+            {
+              "label": "Time",
+              "value": "3m 12s-147"
+            }
+          ],
+          "type": "stat"
+        }
+      ],
+      "detail_label": "Show the run",
+      "icon": "search",
+      "id": "fd-4-147",
+      "open": true,
+      "time": "1h ago",
+      "title": "Check failed",
+      "tone": "bad",
+      "type": "row"
+    },
+    {
+      "detail": [
+        {
+          "id": "measure-note-148",
+          "markdown": "Median 41 ms, p90 88 ms over 200 runs.",
+          "type": "text"
+        }
+      ],
+      "detail_label": "Show 2 measurements",
+      "id": "fd-5-148",
+      "time": "2h ago",
+      "title": "Baseline recorded",
+      "tone": "info",
+      "type": "row"
+    },
+    {
+      "id": "fd-6-149",
+      "time": "Yesterday",
+      "title": "Lane parked",
+      "tone": "mute",
+      "type": "row"
+    },
+    {
+      "actor": {
+        "icon": "gear",
+        "name": "conductor-150"
+      },
+      "id": "fd-1-150",
+      "meta": [
+        "impl-1137 · round 2"
+      ],
+      "time": "2m ago",
+      "title": "Review started",
+      "tone": "working",
+      "type": "row"
+    },
+    {
+      "actor": {
+        "name": "Guy-151"
+      },
+      "body": "Pushed the fix for the guide rails at 390 px.",
+      "id": "fd-2-151",
+      "tap": {
+        "action": "open-commit"
+      },
+      "time": "14m ago",
+      "title": "Pushed 3 commits",
+      "tone": "ok",
+      "type": "row"
+    },
+    {
+      "actor": {
+        "icon": "gear",
+        "name": "gates-152"
+      },
+      "badge": {
+        "text": "flaky",
+        "tone": "warn"
+      },
+      "id": "fd-3-152",
+      "time": "31m ago",
+      "title": "Gate rerun",
+      "tone": "warn",
+      "type": "row"
+    },
+    {
+      "actor": {
+        "icon": "gear",
+        "name": "gates-153"
+      },
+      "detail": [
+        {
+          "id": "run-figures-153",
+          "items": [
+            {
+              "label": "Tests",
+              "value": "412-153"
+            },
+            {
+              "label": "Time",
+              "value": "3m 12s-153"
+            }
+          ],
+          "type": "stat"
+        }
+      ],
+      "detail_label": "Show the run",
+      "icon": "search",
+      "id": "fd-4-153",
+      "open": true,
+      "time": "1h ago",
+      "title": "Check failed",
+      "tone": "bad",
+      "type": "row"
+    },
+    {
+      "detail": [
+        {
+          "id": "measure-note-154",
+          "markdown": "Median 41 ms, p90 88 ms over 200 runs.",
+          "type": "text"
+        }
+      ],
+      "detail_label": "Show 2 measurements",
+      "id": "fd-5-154",
+      "time": "2h ago",
+      "title": "Baseline recorded",
+      "tone": "info",
+      "type": "row"
+    },
+    {
+      "id": "fd-6-155",
+      "time": "Yesterday",
+      "title": "Lane parked",
+      "tone": "mute",
+      "type": "row"
+    },
+    {
+      "actor": {
+        "icon": "gear",
+        "name": "conductor-156"
+      },
+      "id": "fd-1-156",
+      "meta": [
+        "impl-1137 · round 2"
+      ],
+      "time": "2m ago",
+      "title": "Review started",
+      "tone": "working",
+      "type": "row"
+    },
+    {
+      "actor": {
+        "name": "Guy-157"
+      },
+      "body": "Pushed the fix for the guide rails at 390 px.",
+      "id": "fd-2-157",
+      "tap": {
+        "action": "open-commit"
+      },
+      "time": "14m ago",
+      "title": "Pushed 3 commits",
+      "tone": "ok",
+      "type": "row"
+    },
+    {
+      "actor": {
+        "icon": "gear",
+        "name": "gates-158"
+      },
+      "badge": {
+        "text": "flaky",
+        "tone": "warn"
+      },
+      "id": "fd-3-158",
+      "time": "31m ago",
+      "title": "Gate rerun",
+      "tone": "warn",
+      "type": "row"
+    },
+    {
+      "actor": {
+        "icon": "gear",
+        "name": "gates-159"
+      },
+      "detail": [
+        {
+          "id": "run-figures-159",
+          "items": [
+            {
+              "label": "Tests",
+              "value": "412-159"
+            },
+            {
+              "label": "Time",
+              "value": "3m 12s-159"
+            }
+          ],
+          "type": "stat"
+        }
+      ],
+      "detail_label": "Show the run",
+      "icon": "search",
+      "id": "fd-4-159",
+      "open": true,
+      "time": "1h ago",
+      "title": "Check failed",
+      "tone": "bad",
+      "type": "row"
+    },
+    {
+      "detail": [
+        {
+          "id": "measure-note-160",
+          "markdown": "Median 41 ms, p90 88 ms over 200 runs.",
+          "type": "text"
+        }
+      ],
+      "detail_label": "Show 2 measurements",
+      "id": "fd-5-160",
+      "time": "2h ago",
+      "title": "Baseline recorded",
+      "tone": "info",
+      "type": "row"
+    },
+    {
+      "id": "fd-6-161",
+      "time": "Yesterday",
+      "title": "Lane parked",
+      "tone": "mute",
+      "type": "row"
+    },
+    {
+      "actor": {
+        "icon": "gear",
+        "name": "conductor-162"
+      },
+      "id": "fd-1-162",
+      "meta": [
+        "impl-1137 · round 2"
+      ],
+      "time": "2m ago",
+      "title": "Review started",
+      "tone": "working",
+      "type": "row"
+    },
+    {
+      "actor": {
+        "name": "Guy-163"
+      },
+      "body": "Pushed the fix for the guide rails at 390 px.",
+      "id": "fd-2-163",
+      "tap": {
+        "action": "open-commit"
+      },
+      "time": "14m ago",
+      "title": "Pushed 3 commits",
+      "tone": "ok",
+      "type": "row"
+    },
+    {
+      "actor": {
+        "icon": "gear",
+        "name": "gates-164"
+      },
+      "badge": {
+        "text": "flaky",
+        "tone": "warn"
+      },
+      "id": "fd-3-164",
+      "time": "31m ago",
+      "title": "Gate rerun",
+      "tone": "warn",
+      "type": "row"
+    },
+    {
+      "actor": {
+        "icon": "gear",
+        "name": "gates-165"
+      },
+      "detail": [
+        {
+          "id": "run-figures-165",
+          "items": [
+            {
+              "label": "Tests",
+              "value": "412-165"
+            },
+            {
+              "label": "Time",
+              "value": "3m 12s-165"
+            }
+          ],
+          "type": "stat"
+        }
+      ],
+      "detail_label": "Show the run",
+      "icon": "search",
+      "id": "fd-4-165",
+      "open": true,
+      "time": "1h ago",
+      "title": "Check failed",
+      "tone": "bad",
+      "type": "row"
+    },
+    {
+      "detail": [
+        {
+          "id": "measure-note-166",
+          "markdown": "Median 41 ms, p90 88 ms over 200 runs.",
+          "type": "text"
+        }
+      ],
+      "detail_label": "Show 2 measurements",
+      "id": "fd-5-166",
+      "time": "2h ago",
+      "title": "Baseline recorded",
+      "tone": "info",
+      "type": "row"
+    },
+    {
+      "id": "fd-6-167",
+      "time": "Yesterday",
+      "title": "Lane parked",
+      "tone": "mute",
+      "type": "row"
+    },
+    {
+      "actor": {
+        "icon": "gear",
+        "name": "conductor-168"
+      },
+      "id": "fd-1-168",
+      "meta": [
+        "impl-1137 · round 2"
+      ],
+      "time": "2m ago",
+      "title": "Review started",
+      "tone": "working",
+      "type": "row"
+    },
+    {
+      "actor": {
+        "name": "Guy-169"
+      },
+      "body": "Pushed the fix for the guide rails at 390 px.",
+      "id": "fd-2-169",
+      "tap": {
+        "action": "open-commit"
+      },
+      "time": "14m ago",
+      "title": "Pushed 3 commits",
+      "tone": "ok",
+      "type": "row"
+    },
+    {
+      "actor": {
+        "icon": "gear",
+        "name": "gates-170"
+      },
+      "badge": {
+        "text": "flaky",
+        "tone": "warn"
+      },
+      "id": "fd-3-170",
+      "time": "31m ago",
+      "title": "Gate rerun",
+      "tone": "warn",
+      "type": "row"
+    },
+    {
+      "actor": {
+        "icon": "gear",
+        "name": "gates-171"
+      },
+      "detail": [
+        {
+          "id": "run-figures-171",
+          "items": [
+            {
+              "label": "Tests",
+              "value": "412-171"
+            },
+            {
+              "label": "Time",
+              "value": "3m 12s-171"
+            }
+          ],
+          "type": "stat"
+        }
+      ],
+      "detail_label": "Show the run",
+      "icon": "search",
+      "id": "fd-4-171",
+      "open": true,
+      "time": "1h ago",
+      "title": "Check failed",
+      "tone": "bad",
+      "type": "row"
+    },
+    {
+      "detail": [
+        {
+          "id": "measure-note-172",
+          "markdown": "Median 41 ms, p90 88 ms over 200 runs.",
+          "type": "text"
+        }
+      ],
+      "detail_label": "Show 2 measurements",
+      "id": "fd-5-172",
+      "time": "2h ago",
+      "title": "Baseline recorded",
+      "tone": "info",
+      "type": "row"
+    },
+    {
+      "id": "fd-6-173",
+      "time": "Yesterday",
+      "title": "Lane parked",
+      "tone": "mute",
+      "type": "row"
+    },
+    {
+      "actor": {
+        "icon": "gear",
+        "name": "conductor-174"
+      },
+      "id": "fd-1-174",
+      "meta": [
+        "impl-1137 · round 2"
+      ],
+      "time": "2m ago",
+      "title": "Review started",
+      "tone": "working",
+      "type": "row"
+    },
+    {
+      "actor": {
+        "name": "Guy-175"
+      },
+      "body": "Pushed the fix for the guide rails at 390 px.",
+      "id": "fd-2-175",
+      "tap": {
+        "action": "open-commit"
+      },
+      "time": "14m ago",
+      "title": "Pushed 3 commits",
+      "tone": "ok",
+      "type": "row"
+    },
+    {
+      "actor": {
+        "icon": "gear",
+        "name": "gates-176"
+      },
+      "badge": {
+        "text": "flaky",
+        "tone": "warn"
+      },
+      "id": "fd-3-176",
+      "time": "31m ago",
+      "title": "Gate rerun",
+      "tone": "warn",
+      "type": "row"
+    },
+    {
+      "actor": {
+        "icon": "gear",
+        "name": "gates-177"
+      },
+      "detail": [
+        {
+          "id": "run-figures-177",
+          "items": [
+            {
+              "label": "Tests",
+              "value": "412-177"
+            },
+            {
+              "label": "Time",
+              "value": "3m 12s-177"
+            }
+          ],
+          "type": "stat"
+        }
+      ],
+      "detail_label": "Show the run",
+      "icon": "search",
+      "id": "fd-4-177",
+      "open": true,
+      "time": "1h ago",
+      "title": "Check failed",
+      "tone": "bad",
+      "type": "row"
+    },
+    {
+      "detail": [
+        {
+          "id": "measure-note-178",
+          "markdown": "Median 41 ms, p90 88 ms over 200 runs.",
+          "type": "text"
+        }
+      ],
+      "detail_label": "Show 2 measurements",
+      "id": "fd-5-178",
+      "time": "2h ago",
+      "title": "Baseline recorded",
+      "tone": "info",
+      "type": "row"
+    },
+    {
+      "id": "fd-6-179",
+      "time": "Yesterday",
+      "title": "Lane parked",
+      "tone": "mute",
+      "type": "row"
+    },
+    {
+      "actor": {
+        "icon": "gear",
+        "name": "conductor-180"
+      },
+      "id": "fd-1-180",
+      "meta": [
+        "impl-1137 · round 2"
+      ],
+      "time": "2m ago",
+      "title": "Review started",
+      "tone": "working",
+      "type": "row"
+    },
+    {
+      "actor": {
+        "name": "Guy-181"
+      },
+      "body": "Pushed the fix for the guide rails at 390 px.",
+      "id": "fd-2-181",
+      "tap": {
+        "action": "open-commit"
+      },
+      "time": "14m ago",
+      "title": "Pushed 3 commits",
+      "tone": "ok",
+      "type": "row"
+    },
+    {
+      "actor": {
+        "icon": "gear",
+        "name": "gates-182"
+      },
+      "badge": {
+        "text": "flaky",
+        "tone": "warn"
+      },
+      "id": "fd-3-182",
+      "time": "31m ago",
+      "title": "Gate rerun",
+      "tone": "warn",
+      "type": "row"
+    },
+    {
+      "actor": {
+        "icon": "gear",
+        "name": "gates-183"
+      },
+      "detail": [
+        {
+          "id": "run-figures-183",
+          "items": [
+            {
+              "label": "Tests",
+              "value": "412-183"
+            },
+            {
+              "label": "Time",
+              "value": "3m 12s-183"
+            }
+          ],
+          "type": "stat"
+        }
+      ],
+      "detail_label": "Show the run",
+      "icon": "search",
+      "id": "fd-4-183",
+      "open": true,
+      "time": "1h ago",
+      "title": "Check failed",
+      "tone": "bad",
+      "type": "row"
+    },
+    {
+      "detail": [
+        {
+          "id": "measure-note-184",
+          "markdown": "Median 41 ms, p90 88 ms over 200 runs.",
+          "type": "text"
+        }
+      ],
+      "detail_label": "Show 2 measurements",
+      "id": "fd-5-184",
+      "time": "2h ago",
+      "title": "Baseline recorded",
+      "tone": "info",
+      "type": "row"
+    },
+    {
+      "id": "fd-6-185",
+      "time": "Yesterday",
+      "title": "Lane parked",
+      "tone": "mute",
+      "type": "row"
+    },
+    {
+      "actor": {
+        "icon": "gear",
+        "name": "conductor-186"
+      },
+      "id": "fd-1-186",
+      "meta": [
+        "impl-1137 · round 2"
+      ],
+      "time": "2m ago",
+      "title": "Review started",
+      "tone": "working",
+      "type": "row"
+    },
+    {
+      "actor": {
+        "name": "Guy-187"
+      },
+      "body": "Pushed the fix for the guide rails at 390 px.",
+      "id": "fd-2-187",
+      "tap": {
+        "action": "open-commit"
+      },
+      "time": "14m ago",
+      "title": "Pushed 3 commits",
+      "tone": "ok",
+      "type": "row"
+    },
+    {
+      "actor": {
+        "icon": "gear",
+        "name": "gates-188"
+      },
+      "badge": {
+        "text": "flaky",
+        "tone": "warn"
+      },
+      "id": "fd-3-188",
+      "time": "31m ago",
+      "title": "Gate rerun",
+      "tone": "warn",
+      "type": "row"
+    },
+    {
+      "actor": {
+        "icon": "gear",
+        "name": "gates-189"
+      },
+      "detail": [
+        {
+          "id": "run-figures-189",
+          "items": [
+            {
+              "label": "Tests",
+              "value": "412-189"
+            },
+            {
+              "label": "Time",
+              "value": "3m 12s-189"
+            }
+          ],
+          "type": "stat"
+        }
+      ],
+      "detail_label": "Show the run",
+      "icon": "search",
+      "id": "fd-4-189",
+      "open": true,
+      "time": "1h ago",
+      "title": "Check failed",
+      "tone": "bad",
+      "type": "row"
+    },
+    {
+      "detail": [
+        {
+          "id": "measure-note-190",
+          "markdown": "Median 41 ms, p90 88 ms over 200 runs.",
+          "type": "text"
+        }
+      ],
+      "detail_label": "Show 2 measurements",
+      "id": "fd-5-190",
+      "time": "2h ago",
+      "title": "Baseline recorded",
+      "tone": "info",
+      "type": "row"
+    },
+    {
+      "id": "fd-6-191",
+      "time": "Yesterday",
+      "title": "Lane parked",
+      "tone": "mute",
+      "type": "row"
+    },
+    {
+      "actor": {
+        "icon": "gear",
+        "name": "conductor-192"
+      },
+      "id": "fd-1-192",
+      "meta": [
+        "impl-1137 · round 2"
+      ],
+      "time": "2m ago",
+      "title": "Review started",
+      "tone": "working",
+      "type": "row"
+    },
+    {
+      "actor": {
+        "name": "Guy-193"
+      },
+      "body": "Pushed the fix for the guide rails at 390 px.",
+      "id": "fd-2-193",
+      "tap": {
+        "action": "open-commit"
+      },
+      "time": "14m ago",
+      "title": "Pushed 3 commits",
+      "tone": "ok",
+      "type": "row"
+    },
+    {
+      "actor": {
+        "icon": "gear",
+        "name": "gates-194"
+      },
+      "badge": {
+        "text": "flaky",
+        "tone": "warn"
+      },
+      "id": "fd-3-194",
+      "time": "31m ago",
+      "title": "Gate rerun",
+      "tone": "warn",
+      "type": "row"
+    },
+    {
+      "actor": {
+        "icon": "gear",
+        "name": "gates-195"
+      },
+      "detail": [
+        {
+          "id": "run-figures-195",
+          "items": [
+            {
+              "label": "Tests",
+              "value": "412-195"
+            },
+            {
+              "label": "Time",
+              "value": "3m 12s-195"
+            }
+          ],
+          "type": "stat"
+        }
+      ],
+      "detail_label": "Show the run",
+      "icon": "search",
+      "id": "fd-4-195",
+      "open": true,
+      "time": "1h ago",
+      "title": "Check failed",
+      "tone": "bad",
+      "type": "row"
+    },
+    {
+      "detail": [
+        {
+          "id": "measure-note-196",
+          "markdown": "Median 41 ms, p90 88 ms over 200 runs.",
+          "type": "text"
+        }
+      ],
+      "detail_label": "Show 2 measurements",
+      "id": "fd-5-196",
+      "time": "2h ago",
+      "title": "Baseline recorded",
+      "tone": "info",
+      "type": "row"
+    },
+    {
+      "id": "fd-6-197",
+      "time": "Yesterday",
+      "title": "Lane parked",
+      "tone": "mute",
+      "type": "row"
+    },
+    {
+      "actor": {
+        "icon": "gear",
+        "name": "conductor-198"
+      },
+      "id": "fd-1-198",
+      "meta": [
+        "impl-1137 · round 2"
+      ],
+      "time": "2m ago",
+      "title": "Review started",
+      "tone": "working",
+      "type": "row"
+    },
+    {
+      "actor": {
+        "name": "Guy-199"
+      },
+      "body": "Pushed the fix for the guide rails at 390 px.",
+      "id": "fd-2-199",
+      "tap": {
+        "action": "open-commit"
+      },
+      "time": "14m ago",
+      "title": "Pushed 3 commits",
+      "tone": "ok",
+      "type": "row"
+    }
+  ],
+  "style": "feed",
+  "type": "list"
+}

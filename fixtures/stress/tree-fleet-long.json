@@ -1,0 +1,48 @@
+{
+  "density": "compact",
+  "id": "fleet",
+  "nodes": [
+    {
+      "children": [
+        {
+          "id": "impl-2959",
+          "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+          "selected": true,
+          "tone": "working"
+        },
+        {
+          "id": "rev-2960",
+          "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+          "tone": "needs"
+        },
+        {
+          "id": "fix-2961",
+          "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+          "tone": "fail"
+        }
+      ],
+      "expanded": true,
+      "icon": "grid",
+      "id": "conductor",
+      "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+      "more": {
+        "action": "load",
+        "cursor": "idle"
+      }
+    },
+    {
+      "children": [
+        {
+          "id": "impl-1137",
+          "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+          "tone": "working"
+        }
+      ],
+      "icon": "grid",
+      "id": "blocks",
+      "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it"
+    }
+  ],
+  "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+  "type": "tree"
+}

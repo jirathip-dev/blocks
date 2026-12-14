@@ -4,7 +4,7 @@ import { WORDS } from "./gesture.ts";
 
 type Obj = Record<string, unknown>;
 
-const LISTS = ["blocks", "rows", "buttons", "cells"];
+const LISTS = ["blocks", "rows", "buttons", "cells", "detail"];
 const LINKS = ["url", "href", "link", "open", "src"];
 const KINDS = Object.keys(kinds);
 
@@ -69,7 +69,7 @@ const stripTracks = (xs: unknown[]): unknown[] =>
 
 function shallow(o: Obj): Obj {
   const top: Obj = { ...o };
-  for (const k of LISTS) if (k in top && !(k === "buttons" && top["type"] === "row") && !(k === "rows" && top["type"] === "skeleton")) top[k] = [];
+  for (const k of LISTS) if (k in top && !(k === "buttons" && top["type"] === "row") && !(k === "rows" && top["type"] === "skeleton") && (k !== "detail" || top["type"] === "row")) top[k] = [];
   if (Array.isArray(top["rounds"])) top["rounds"] = top["rounds"].map((r) => (isObj(r) && "blocks" in r ? { ...r, blocks: [] } : r));
   if (Array.isArray(top["tracks"])) top["tracks"] = stripTracks(top["tracks"]);
   return top;
@@ -110,7 +110,7 @@ function trackDetails(xs: unknown[], prefix: string, lists: [string, unknown][])
 }
 
 function placed(o: Obj): [string, unknown][] {
-  const lists: [string, unknown][] = LISTS.filter((k) => ((o["type"] !== "table" && o["type"] !== "terminal") || k !== "rows") && (o["type"] !== "row" || k !== "buttons") && k in o).map((k) => [k, o[k]]);
+  const lists: [string, unknown][] = LISTS.filter((k) => ((o["type"] !== "table" && o["type"] !== "terminal") || k !== "rows") && (o["type"] !== "row" || k !== "buttons") && (k !== "detail" || o["type"] === "row") && k in o).map((k) => [k, o[k]]);
   const rounds = Array.isArray(o["rounds"]) ? o["rounds"] : [];
   rounds.forEach((r, i) => isObj(r) && "blocks" in r && lists.push([`rounds/${i}/blocks`, r["blocks"]]));
   const tracks = Array.isArray(o["tracks"]) ? o["tracks"] : [];
@@ -250,7 +250,8 @@ class Walk {
     if (core) {
       const inner = id || scope;
       const top = shallow(v);
-      this.sends(sentOnce(top), at, inner);
+      if (kind === "tree") this.nodes(top, at, inner);
+      else this.sends(sentOnce(top), at, inner);
       this.core(kind, v, top);
       const own = (kind === "screen" && v["focus"] !== true) || kind === "modal" || kind === "sheet";
       for (const [p, c] of placed(v)) {
@@ -259,6 +260,12 @@ class Walk {
         this.block(c, `${at}/${p}`, inner);
       }
     } else if (!this.app.includes(kind)) this.out.push({ fault: "unknown", kind });
+  }
+
+  nodes(v: Obj, at: string, scope: string) {
+    const held = ["nodes", "children"];
+    this.sends(Object.fromEntries(Object.entries(v).filter(([k]) => !held.includes(k))), at, scope);
+    for (const k of held) (Array.isArray(v[k]) ? v[k] : []).forEach((n, i) => isObj(n) && this.nodes(n, `${at}/${k}/${i}`, `${scope}/${str(n["id"]) ?? ""}`));
   }
 
   sends(v: unknown, at: string, scope: string) {

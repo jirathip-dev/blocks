@@ -1,23 +1,47 @@
+use serde::{Deserialize, Serialize};
+
 use crate::gesture::{Dir, Nudge, Rules, Word};
 use crate::kind::sample::{stack, text};
 use crate::kind::{
-    Act, Block, EmptyState, Gesture, Label, LaneState, Link, More, Round, RoundLane, Row, RowRail, Shown, Tap, Tone,
-    Toned,
+    Act, Block, Density, EmptyState, Fit, Gesture, Label, LaneState, Link, More, Round, RoundLane, Row, RowRail,
+    Shown, Tap, Tone, Toned,
 };
 
 listed! { 3: List(List) = "list" }
 
+words!(ListStyle { Feed });
+
 kind! {
-    /// A list of rows; `across` lays them side by side as a scrolling top row of avatar tiles, each its figure over its title.
+    /// A list of rows; `across` lays them side by side as a scrolling top row of avatar tiles, each its figure over its title; `style: "feed"` draws its rows in time order down one vertical rail as activity entries, `density: "compact"` tightening them for busy streams, and `more` ends the rail with a control that loads earlier entries.
     pub struct List {
         id: Option<String>,
         rows: Vec<Block>,
         reorder: Option<Gesture>,
         empty: Option<EmptyState>,
         across: Option<bool>,
+        style: Option<ListStyle>,
+        density: Option<Density>,
         #[serde(rename = "more")]
         next: Option<More>,
     }
+}
+
+mod feed;
+
+impl Fit for List {
+    const UNFIT: Option<fn(&Self) -> Option<String>> = Some(|l| {
+        if l.style != Some(ListStyle::Feed) {
+            return None;
+        }
+        l.rows.iter().find_map(|b| match b {
+            Block::Row(r) if r.id.as_deref().is_none_or(str::is_empty) => {
+                Some(format!("a feed entry with no id: {}", r.title))
+            }
+            Block::Row(r) if r.title.is_empty() => Some(format!("feed entry {}: no title", r.id.as_deref().unwrap_or_default())),
+            Block::Row(_) => None,
+            _ => Some("a block other than a `row` in a feed".into()),
+        })
+    });
 }
 
 const STEPS: [(&str, Dir, bool); 4] = [
@@ -147,6 +171,8 @@ pub(super) fn sample() -> Vec<Block> {
             List::new(paired_rows().into_iter().map(|r| Block::Row(Box::new(r))).collect::<Vec<_>>())
                 .id("paired"),
         )),
+        Block::List(Box::new(feed::history())),
+        Block::List(Box::new(feed::stream())),
     ]
 }
 

@@ -1,6 +1,8 @@
 use serde_json::Value;
 
 use super::kids_of;
+
+mod feed;
 use crate::site::write::{get, list, on, shown, W};
 
 fn unread(w: &W<'_>, r: &Value) -> Option<String> {
@@ -41,6 +43,9 @@ pub(super) fn empty_val(w: &mut W<'_>, e: &Value, block_id: Option<&Value>) {
 
 pub(super) fn draw(w: &mut W<'_>, b: &Value) {
     let rows = list(b, "rows");
+    if get(b, "style") == Some("feed") && rows.iter().any(|r| get(r, "type") == Some("row")) {
+        return feed::draw(w, b);
+    }
     let wide = rows
         .iter()
         .filter(|r| get(r, "type") == Some("row"))

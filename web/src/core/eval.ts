@@ -145,7 +145,7 @@ export const openParentId = (ts: Rec[]): string | null => {
   }
   return null;
 };
-const kids = (b: Rec): Rec[] => [...list(b["blocks"]), ...list(b["rows"]), ...list(b["cells"]), ...(b["type"] === "row" ? [] : list(b["buttons"])), ...[...list(b["rounds"]), ...list(b["items"])].flatMap((r) => list(r["blocks"])), ...trackDetails(list(b["tracks"]))];
+const kids = (b: Rec): Rec[] => [...list(b["blocks"]), ...list(b["rows"]), ...list(b["cells"]), ...(b["type"] === "row" ? [] : list(b["buttons"])), ...[...list(b["rounds"]), ...list(b["items"])].flatMap((r) => list(r["blocks"])), ...(b["type"] === "row" ? list(b["detail"]) : []), ...trackDetails(list(b["tracks"]))];
 const named = (b: Rec) => [...list(b["fields"]), ...list(b["groups"]).flatMap((g) => list(g["fields"]))].filter((f) => typeof f["name"] === "string");
 /// The action an act sends, which its `enabled` turns off: its own, else its tap's.
 export const actionOf = (a: Rec): string | undefined => {

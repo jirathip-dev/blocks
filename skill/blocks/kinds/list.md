@@ -1,6 +1,6 @@
 # `list`
 
-A list of rows; `across` lays them side by side as a scrolling top row of avatar tiles, each its figure over its title.
+A list of rows; `across` lays them side by side as a scrolling top row of avatar tiles, each its figure over its title; `style: "feed"` draws its rows in time order down one vertical rail as activity entries, `density: "compact"` tightening them for busy streams, and `more` ends the rail with a control that loads earlier entries.
 
 The Rust type `List`; in TS, `list(fields: List)` from `web/src/gen/builders.ts`.
 
@@ -9,12 +9,14 @@ The Rust type `List`; in TS, `list(fields: List)` from `web/src/gen/builders.ts`
 | field | type | |
 |---|---|---|
 | `across` | `boolean` | optional |
+| `density` | `Density` | optional |
 | `empty` | `EmptyState` | optional |
 | `id` | `string` | optional |
 | `more` | `More` | optional |
 | `reorder` | `Gesture` | optional |
 | `rows` | `Block[]` | required |
 | `show` | `Expr` | optional |
+| `style` | `ListStyle` | optional |
 
 ## A sample
 

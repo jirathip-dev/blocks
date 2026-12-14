@@ -52,6 +52,7 @@ export const kinds: Record<string, string> = {
   "toast": "Toast",
   "tokens": "Tokens",
   "tool": "Tool",
+  "tree": "Tree",
   "web": "Web"
 };
 
@@ -442,7 +443,8 @@ export const defs: Record<string, Shape> = {
             "keyrow",
             "tokens",
             "alert",
-            "skeleton"
+            "skeleton",
+            "tree"
           ]
         },
         "type": "string"
@@ -1297,6 +1299,19 @@ export const defs: Record<string, Shape> = {
         "properties": {
           "type": {
             "const": "skeleton",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type"
+        ],
+        "type": "object"
+      },
+      {
+        "$ref": "#/$defs/Tree",
+        "properties": {
+          "type": {
+            "const": "tree",
             "type": "string"
           }
         },
@@ -2883,6 +2898,20 @@ export const defs: Record<string, Shape> = {
       "name"
     ],
     "type": "object"
+  },
+  "Density": {
+    "anyOf": [
+      {
+        "enum": [
+          "default",
+          "compact"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
+      }
+    ]
   },
   "Diagram": {
     "additionalProperties": true,
@@ -5724,6 +5753,16 @@ export const defs: Record<string, Shape> = {
           "null"
         ]
       },
+      "density": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Density"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "empty": {
         "anyOf": [
           {
@@ -5775,12 +5814,35 @@ export const defs: Record<string, Shape> = {
             "type": "null"
           }
         ]
+      },
+      "style": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/ListStyle"
+          },
+          {
+            "type": "null"
+          }
+        ]
       }
     },
     "required": [
       "rows"
     ],
     "type": "object"
+  },
+  "ListStyle": {
+    "anyOf": [
+      {
+        "enum": [
+          "feed"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
+      }
+    ]
   },
   "Lit": {
     "anyOf": [
@@ -8345,6 +8407,16 @@ export const defs: Record<string, Shape> = {
           }
         ]
       },
+      "actor": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/RowActor"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "badge": {
         "anyOf": [
           {
@@ -8372,6 +8444,12 @@ export const defs: Record<string, Shape> = {
           {
             "type": "null"
           }
+        ]
+      },
+      "body": {
+        "type": [
+          "string",
+          "null"
         ]
       },
       "button": {
@@ -8420,6 +8498,21 @@ export const defs: Record<string, Shape> = {
           "null"
         ]
       },
+      "detail": {
+        "items": {
+          "$ref": "#/$defs/Block"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "detail_label": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
       "figure": {
         "anyOf": [
           {
@@ -8433,6 +8526,12 @@ export const defs: Record<string, Shape> = {
       "handle": {
         "type": [
           "boolean",
+          "null"
+        ]
+      },
+      "icon": {
+        "type": [
+          "string",
           "null"
         ]
       },
@@ -8477,6 +8576,12 @@ export const defs: Record<string, Shape> = {
         },
         "type": [
           "array",
+          "null"
+        ]
+      },
+      "open": {
+        "type": [
+          "boolean",
           "null"
         ]
       },
@@ -8573,8 +8678,28 @@ export const defs: Record<string, Shape> = {
           }
         ]
       },
+      "time": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Shown"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "title": {
         "type": "string"
+      },
+      "tone": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Tone"
+          },
+          {
+            "type": "null"
+          }
+        ]
       },
       "unread": {
         "type": [
@@ -8593,6 +8718,29 @@ export const defs: Record<string, Shape> = {
         ]
       }
     },
+    "type": "object"
+  },
+  "RowActor": {
+    "properties": {
+      "avatar": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "icon": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "name": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "name"
+    ],
     "type": "object"
   },
   "RowError": {
@@ -13073,6 +13221,199 @@ export const defs: Record<string, Shape> = {
       "x",
       "y"
     ],
+    "type": "object"
+  },
+  "Tree": {
+    "additionalProperties": true,
+    "properties": {
+      "density": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Density"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "empty": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "id": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "nodes": {
+        "items": {
+          "$ref": "#/$defs/TreeItem"
+        },
+        "type": "array"
+      },
+      "search": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/TreeSearch"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "show": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Expr"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "title": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "toggle": {
+        "type": [
+          "string",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "nodes"
+    ],
+    "type": "object"
+  },
+  "TreeItem": {
+    "properties": {
+      "actions": {
+        "items": {
+          "$ref": "#/$defs/Act"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "badge": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Label"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "children": {
+        "items": {
+          "$ref": "#/$defs/TreeItem"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "expanded": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "icon": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "id": {
+        "type": "string"
+      },
+      "label": {
+        "type": "string"
+      },
+      "more": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/More"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "selected": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "subtitle": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Toned"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "tap": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Tap"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "tone": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Tone"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "required": [
+      "id",
+      "label"
+    ],
+    "type": "object"
+  },
+  "TreeSearch": {
+    "properties": {
+      "action": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "placeholder": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "value": {
+        "type": [
+          "string",
+          "null"
+        ]
+      }
+    },
     "type": "object"
   },
   "Undo": {
