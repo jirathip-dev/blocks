@@ -17,6 +17,7 @@
         "src/scan/index.ts",
         "src/core/index.ts",
         "src/play/index.ts",
+        "src/play/hero.ts",
         "react/src/index.ts",
         "shot/cli.ts",
         "shot/probe/*.ts",

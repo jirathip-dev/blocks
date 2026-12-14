@@ -4,7 +4,7 @@ import { test } from "node:test";
 import { decode, encode } from "../src/core/code.ts";
 
 const looks = JSON.parse(readFileSync(new URL("../../site/looks.json", import.meta.url), "utf8"));
-const FIVE = { default: "1adp0n3~DAAADwAAEgAAHgAA", paper: "171kx6q~BQAA.paper", terminal: "186qpy~BAMvLyAAEAJbIAIgXQ.terminal", playful: "1a61vv0.playful", clean: "1dcqgni~DAAADwAAEgAAHgAA.clean" };
+const FIVE = { default: "1adp0n3~DAAADwAAEgAAHgAA", paper: "171kx6q~BQAA.paper", terminal: "186s24~BAMvLyAAEAJbIAIgXQ.terminal", playful: "1a61vv0.playful", clean: "1dcqgni~DAAADwAAEgAAHgAA.clean" };
 const OFF = { page: "dots", current: "bar", frames: "line", corners: "one", sizes: "fit" };
 const OMITTED = { buttons: "plain", figures: "tabular", page: "dots", current: "bar", frames: "line", corners: "nested", sizes: "readable" };
 const ALL_ROLES = "11u0yw~AAFbAAQD4oC5A-KAuggBWwPigLoJA-KAuQANAVsD4oC6EQPigLkD4oC6EgFbABYD4oC5A-KAuhoBWwPigLobA-KAuQAfAVsD4oC6.swag-1";

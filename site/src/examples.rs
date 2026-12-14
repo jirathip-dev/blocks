@@ -147,6 +147,25 @@ pub fn media(out: &Path, packs: &[Pack]) -> Result<(), String> {
     Ok(())
 }
 
+/// Copies the web bundle and the site's own media into `out`.
+pub fn assets(root: &Path, out: &Path) -> std::io::Result<()> {
+    for f in [
+        "blocks.js",
+        "blocks.css",
+        "play.js",
+        "hero.js",
+        "import.js",
+        "InterVariable.woff2",
+    ] {
+        fs::copy(root.join("web/dist").join(f), out.join(f))?;
+    }
+    for f in fs::read_dir(root.join("site/media"))? {
+        let f = f?;
+        fs::copy(f.path(), out.join("media").join(f.file_name()))?;
+    }
+    Ok(())
+}
+
 fn worn(s: &Sample) -> String {
     format!("sc-{}", s.name)
 }

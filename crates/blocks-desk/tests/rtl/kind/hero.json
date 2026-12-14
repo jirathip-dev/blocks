@@ -1,0 +1,12 @@
+{
+  "type": "hero",
+  "id": "welcome",
+  "title": "ברוכים הבאים",
+  "subtitle": "מסך אחד, שלושה מציירים",
+  "actions": [
+    {
+      "label": "התחלה",
+      "action": "start"
+    }
+  ]
+}

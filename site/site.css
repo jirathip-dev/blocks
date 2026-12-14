@@ -138,6 +138,49 @@ main>.scr[data-id=home]>:nth-child(6){animation-delay:calc(360ms * var(--motion,
 main>.scr[data-id=home]>:nth-child(n+7){animation-delay:calc(720ms * var(--motion,1))}
 @keyframes rise{from{opacity:0;transform:translateY(24px)}}
 @media (prefers-reduced-motion:reduce){main>.scr[data-id=home]>*{animation:none}}
+main>.scr[data-id=home]>.b-hero{animation:none}
+main>.scr>.b-hero>:is(h1,p,.bar){animation:hm-lift calc(var(--enter) * 1.5 * var(--motion,1)) var(--ease) backwards}
+main>.scr>.b-hero>p{animation-delay:calc(var(--stagger) * 1.5 * var(--motion,1))}
+main>.scr>.b-hero>.bar{animation-delay:calc(var(--stagger) * 3 * var(--motion,1))}
+main>.scr>.b-hero>.media>figcaption{animation:hm-fade calc(var(--enter) * var(--motion,1)) var(--ease) calc(var(--stagger) * 8 * var(--motion,1)) backwards}
+html[data-look=clean] main>.scr>.b-hero>:is(h1,p){animation-duration:calc(var(--enter) * 2 * var(--motion,1))}
+html[data-look=clean] main>.scr>.b-hero>p{animation-delay:calc(var(--stagger) * 2 * var(--motion,1))}
+html[data-look=clean] main>.scr>.b-hero>.bar{animation:none}
+html[data-look=clean] main>.scr>.b-hero>.bar>*{animation:hm-act calc(var(--enter) * 1.75 * var(--motion,1)) var(--ease) calc(var(--stagger) * 4 * var(--motion,1)) backwards}
+html[data-look=clean] main>.scr>.b-hero>.bar>:nth-child(2){animation-delay:calc(var(--stagger) * 5 * var(--motion,1))}
+html[data-look=clean] main>.scr>.b-hero>.bar>:nth-child(3){animation-delay:calc(var(--stagger) * 6 * var(--motion,1))}
+html[data-look=terminal] main>.scr>.b-hero>*,html[data-look=terminal] main>.scr>.b-hero>.media>figcaption{animation:none}
+html[data-look=paper] main>.scr>.b-hero>h1{animation-delay:calc(100ms * var(--motion,1))}
+html[data-look=paper] main>.scr>.b-hero>p{animation-delay:calc(200ms * var(--motion,1))}
+html[data-look=paper] main>.scr>.b-hero>.bar{animation-delay:calc(300ms * var(--motion,1))}
+html[data-look=paper] main>.scr>.b-hero>.media>figcaption{animation-duration:calc(var(--enter) * 1.4 * var(--motion,1));animation-delay:calc(1100ms * var(--motion,1))}
+html[data-look=paper] main>.scr>.b-hero>h1:has(>.hm-cap){animation:none}
+.hm-cap{display:inline-block;color:var(--r);font-size:1.5em;font-style:normal;font-weight:700;transform-origin:50% 100%;animation:hm-cap calc(var(--settle) * 2.25 * var(--motion,1)) var(--ease) backwards}
+.hm-cap+span{display:inline-block;animation:hm-lift calc(var(--enter) * 1.5 * var(--motion,1)) var(--ease) calc(100ms * var(--motion,1)) backwards}
+html[data-look=playful] main>.scr>.b-hero>:is(h1,p,.bar){animation-name:hm-pop;animation-duration:calc(var(--settle) * 2 * var(--motion,1))}
+html[data-look=playful] main>.scr>.b-hero>.media>figcaption{animation-delay:calc(var(--stagger) * 14 * var(--motion,1))}
+[data-id=hero]>.hm-on img,[data-id=hero]>.hm-on::before{visibility:hidden}
+.hm{position:absolute;pointer-events:none}
+.hm>svg{display:block;width:100%;height:100%;overflow:visible;color:var(--fg)}
+.hm-tile{transform-box:fill-box;transform-origin:50% 100%;animation:hm-tile calc(var(--settle) * 1.75 * var(--motion,1)) var(--ease) calc(var(--stagger) * var(--i,0) * var(--motion,1)) backwards}
+.hm-sticker{transform:rotate(var(--tilt));animation:hm-drop calc(var(--settle) * 2.4 * var(--motion,1)) var(--ease) calc(var(--stagger) * 2.5 * var(--i,0) * var(--motion,1)) backwards}
+.hm-cut{overflow:hidden}
+.hm-cut>i{position:absolute;inset:0;background:var(--bg)}
+.hm-wire>i{animation:hm-down calc(1000ms * var(--motion,1)) steps(14,end) calc(1100ms * var(--motion,1)) both}
+.hm-cli{font:13px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace}
+.hm-cli>.hm-type{left:2ch;height:1.45em;animation:hm-across calc(950ms * var(--motion,1)) steps(17,end) both,hm-gone 1ms steps(1,end) calc(1100ms * var(--motion,1)) both}
+.hm-type::before{content:"";position:absolute;top:2px;left:0;width:8px;height:15px;background:var(--a);animation:hm-gone 1ms steps(1,end) calc(1050ms * var(--motion,1)) both}
+.hm-cli>.hm-tree{top:1.45em;animation:hm-down calc(1040ms * var(--motion,1)) steps(8,start) calc(1120ms * var(--motion,1)) both}
+@keyframes hm-lift{from{opacity:0;transform:translateY(var(--rise))}}
+@keyframes hm-act{from{opacity:0;transform:translateY(calc(var(--rise) * .75))}}
+@keyframes hm-pop{from{opacity:0;transform:translateY(calc(var(--rise) * 1.5)) scale(.96)}}
+@keyframes hm-fade{from{opacity:0}}
+@keyframes hm-cap{from{opacity:0;transform:translateY(calc(var(--rise) * -1.25)) scale(1.12)}}
+@keyframes hm-tile{from{opacity:0;transform:translateY(var(--rise)) scale(.96)}}
+@keyframes hm-drop{from{opacity:0;transform:translateY(calc(var(--rise) * -6)) scale(.72) rotate(calc(var(--tilt) * 2.2))}to{opacity:1;transform:translateY(0) scale(1) rotate(var(--tilt))}}
+@keyframes hm-down{from{transform:translateY(0)}to{transform:translateY(100%)}}
+@keyframes hm-across{from{transform:translateX(0)}to{transform:translateX(17ch)}}
+@keyframes hm-gone{to{opacity:0}}
 
 @media (max-width:700px){
 :root{--pad:16px}
@@ -155,13 +198,16 @@ main>.scr>.tabh .tw{font-size:26px}
 .st b{font-size:24px}
 }
 
-html[data-look] [data-id=hero]>.media{position:relative}
+[data-id=hero]>.media{position:relative}
 html[data-look]:not([data-look=default]),html[data-look]:not([data-look=default]) body{background:var(--bg)}
 
 html[data-look=terminal] main>.scr>.b:not(button):not(.b-section):not([data-id=site-top]),html[data-look=terminal] .b-section>.b:not(.b-section):not(button),html[data-look=terminal] .b-section>.b-section,html[data-look=terminal] .st{background:none;border-width:1px 0 0;border-color:var(--line)}
 html[data-look=terminal] main>.scr>[data-id=site-top]{position:static;background:none;border-width:0 0 1px}
 html[data-look=terminal] main>.scr>.b-hero{border:0;padding-left:0;padding-right:0}
 html[data-look=terminal] main>.scr>.b-hero>h1::before{content:"> ";color:var(--a)}
+html[data-look=terminal] main>.scr>.b-hero>h1::after,html[data-look=terminal] main>.scr>.b-hero>h1>.face{display:inline-grid;vertical-align:middle;min-width:0;min-height:0;margin-left:var(--s3);padding:5px 10px;border:1px solid var(--a);color:var(--a);font:700 18px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:0}
+html[data-look=terminal] main>.scr>.b-hero>h1::after{content:"(°v°)" / ""}
+html[data-look=terminal] main>.scr>.b-hero>h1:has(>.face)::after{content:none}
 html[data-look=terminal] main>.scr>.b-hero>.media img{position:absolute;width:1px!important;height:1px!important;clip-path:inset(50%)}
 html[data-look=terminal] main>.scr>.b-hero>.media::before{display:block;white-space:pre;color:var(--a);font:13px/1.2 ui-monospace,SFMono-Regular,Menlo,monospace;content:"┌────────────────────────────────────┐\A│ ■ blocks    gallery styles  github │\A├────────────────────────────────────┤\A│                                    │\A│  blocks              ┌──────────┐  │\A│  Typed screens,      │ ▒▒▒▒░░░░ │  │\A│  drawn the same.     │ ▒▒░░░░▓▓ │  │\A│  [ see the kinds ]   └──────────┘  │\A├────────┬────────┬─────────┬────────┤\A│ 42     │ 3      │ 13.7 KB │ 0      │\A├────────┴────────┴─────────┴────────┤\A│ > Gallery                42 kinds  │\A│ > Styles                  5 looks  │\A└────────────────────────────────────┘"}
 html[data-look=terminal] main>.scr>.b-hero>.media>figcaption{font-size:0;margin-top:12px}
@@ -226,6 +272,8 @@ html[data-look=playful] .stats>.st:nth-child(4n+3) b{color:var(--fk-g)}
 html[data-look=playful] .stats>.st:nth-child(4n) b{color:var(--fk-a)}
 @media (max-width:700px){
 html[data-look=terminal] main>.scr>.b-hero>.media>figcaption::before{font-size:12px}
+.hm-cli{font-size:12px}
+html[data-look=terminal] main>.scr>.b-hero>h1::after,html[data-look=terminal] main>.scr>.b-hero>h1>.face{font-size:14px;padding:3px 7px}
 html[data-look=paper] main>.scr>.b-hero>h1{font-size:60px}
 html[data-look=paper] .stats>.st{padding-left:4px;padding-right:4px}
 }

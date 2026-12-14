@@ -157,13 +157,7 @@ fn main() -> Result<(), Box<dyn Error>> {
     }
     write(&out, &examples::examples(&samples, &packs), look, &all)?;
     examples::media(&out, &packs)?;
-    for f in ["blocks.js", "blocks.css", "play.js", "import.js", "InterVariable.woff2"] {
-        fs::copy(root.join("web/dist").join(f), out.join(f))?;
-    }
-    for f in fs::read_dir(root.join("site/media"))? {
-        let f = f?;
-        fs::copy(f.path(), out.join("media").join(f.file_name()))?;
-    }
+    examples::assets(&root, &out)?;
     fs::write(out.join("site.css"), css(&looks, &samples))?;
     fs::write(out.join("llms.txt"), llms::index(&root)?)?;
     Ok(())

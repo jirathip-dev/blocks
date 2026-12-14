@@ -1,0 +1,1 @@
+{ "entry": "src/play/hero.ts", "minify": true, "external": [], "uses": ["blocks"] }

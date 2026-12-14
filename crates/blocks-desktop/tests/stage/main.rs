@@ -79,7 +79,7 @@ fn every_fixture_draws_the_tree_the_crate_expects_with_rects_and_author_ids() {
 #[test]
 fn a_gap_kind_draws_its_fallback_row_then_its_blocks() {
     let stage = staged(
-        serde_json::json!({"type": "hero", "id": "c", "title": "Ask", "blocks": [
+        serde_json::json!({"type": "pages", "id": "c", "title": "Ask", "pages": [], "blocks": [
             {"type": "text", "id": "t", "text": "inside"},
             {"type": "toast", "id": "f", "title": "Saved"}
         ]}),

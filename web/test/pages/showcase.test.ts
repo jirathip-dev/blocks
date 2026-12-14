@@ -119,12 +119,12 @@ test("JS off: Styles pins each look's colours side by side; JS on: the nav's swi
   strictEqual(await bg(on.page), "#f6f6f6");
   await on.page.evaluate(() => (window.kept = true));
   await on.page.click('[data-id="look-terminal"]');
-  deepStrictEqual([await bg(on.page), await root("--motion"), await root("--radius")], ["#fbfaf6", "0", "0px"]);
+  deepStrictEqual([await bg(on.page), await root("--motion"), await root("--radius")], ["#fbfaf6", "0.5", "0px"]);
   await on.page.click('[data-id="look-paper"]');
   deepStrictEqual([await bg(on.page), await root("--motion"), await root("--radius")], ["#f4ecdc", "1.75", "0px"]);
   ok(/serif/.test(await on.page.evaluate(() => getComputedStyle(document.body).fontFamily)), "Paper sets serif type");
   ok(await on.page.evaluate(() => window.kept === true), "no reload");
-  const rise = (page) => page.evaluate(() => getComputedStyle(document.querySelector('[data-id="hero"]')).animationDuration);
+  const rise = (page) => page.evaluate(() => getComputedStyle(document.querySelector('[data-id="hero"]>h1')).animationDuration);
   strictEqual(await rise(on.page), "0s", "none under reduced motion");
   deepStrictEqual(await pressed(), ["look-paper"]);
   await on.page.goto(`${BASE}gallery.html`);
@@ -141,7 +141,7 @@ test("JS off: Styles pins each look's colours side by side; JS on: the nav's swi
   strictEqual(await bg(dark), "#161616");
   await dark.click('[data-id="look-playful"]');
   strictEqual(await bg(dark), "#0e0e11");
-  strictEqual(await rise(dark), "0.65s", "Playful's motion 1.25 scales the 520 ms rise");
+  strictEqual(await rise(dark), "0.4s", "Playful's motion 1.25 scales its 320 ms pop");
   await ctx.close();
 });
 
@@ -172,6 +172,87 @@ test("terminal on the real site: a section header draws its ┌─ corner at the
   deepStrictEqual(await page.$eval(".sec:not([data-id=looks])>.sh", (h) => [getComputedStyle(h, "::before").content, getComputedStyle(h).fontSize === getComputedStyle(h).getPropertyValue("--fs-meta").trim(), getComputedStyle(h).marginTop, getComputedStyle(h).marginBottom, getComputedStyle(h).letterSpacing, getComputedStyle(h, "::after").height]), ['"┌─ // "', true, "12px", "8px", "0.44px", "7px"]);
   deepStrictEqual(await page.evaluate(() => document.getAnimations().filter((a) => "animationName" in a).map((a) => a.animationName)), []);
   await close();
+});
+
+const LOOKS = JSON.parse(readFileSync(join(import.meta.dirname, "..", "..", "..", "site", "looks.json"), "utf8"));
+
+async function home(look, { motion = "no-preference", scheme = "light", scale = "" } = {}) {
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: motion, colorScheme: scheme });
+  const page = await ctx.newPage();
+  await page.addInitScript((l) => localStorage.setItem("b:look", l), look);
+  await page.route("**/*", (r) => {
+    const path = r.request().url().slice(BASE.length).split(/[?#]/)[0] || "index.html";
+    let body = readFileSync(join(SITE, path));
+    if (scale && path === "index.html") body = Buffer.from(body.toString().replace("</head>", `<style>:root{--motion:${scale}!important}</style></head>`));
+    return r.fulfill({ body, contentType: TYPES[extname(path)] ?? "application/octet-stream" });
+  });
+  await page.goto(BASE + "index.html");
+  await page.waitForFunction((l) => document.documentElement.dataset.look === l, look);
+  return { page, close: () => ctx.close() };
+}
+
+const entrance = async (page) => {
+  await page.waitForFunction(() => matchMedia("(prefers-reduced-motion: reduce)").matches || !["default", "paper", "playful"].includes(document.documentElement.dataset.look) || document.querySelector(".hm-art"));
+  return page.evaluate(() => {
+    const hero = document.querySelector("[data-id=hero]");
+    const root = getComputedStyle(document.documentElement).getPropertyValue("--ease").trim();
+    return hero
+      .getAnimations({ subtree: true })
+      .filter((a) => a.effect.getComputedTiming().iterations === 1)
+      .map((a) => {
+        const t = a.effect.getComputedTiming();
+        const css = "animationName" in a && getComputedStyle(a.effect.target, a.effect.pseudoElement);
+        const ease = css ? css.animationTimingFunction.split(/,(?![^(]*\))/)[css.animationName.split(",").map((n) => n.trim()).indexOf(a.animationName)].trim() : t.easing;
+        return { name: a.animationName ?? "ink", start: t.delay, end: t.endTime, looks: ease === root || ease.startsWith("steps(") };
+      });
+  });
+};
+
+const final = (page) =>
+  page.evaluate(async () => {
+    const frames = () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+    for (let i = 0; i < 3; i++) {
+      document.getAnimations().forEach((a) => (a.effect.getComputedTiming().iterations === 1 ? a.finish() : (a.pause(), (a.currentTime = 0))));
+      await frames();
+    }
+    return document.querySelectorAll(".hm, .hm-cap").length;
+  });
+
+test("home's hero: each look's entrance takes its timing from the look's motion and easing, ends on the still frame, replays on a look switch, and under Reduce Motion is that frame at once", async () => {
+  const names = ["default", "clean", "terminal", "paper", "playful"];
+  for (const scheme of ["light", "dark"])
+    for (const [i, look] of names.entries()) {
+      const still = await home(look, { motion: "reduce", scheme });
+      deepStrictEqual(await entrance(still.page), [], `${look} ${scheme}: nothing runs under Reduce Motion`);
+      strictEqual(await still.page.evaluate(() => document.querySelectorAll(".hm, .hm-cap, h1>.face").length), 0);
+      const want = await still.page.locator("[data-id=hero]").screenshot();
+      await still.close();
+
+      const motion = LOOKS[look].style.motion;
+      const on = await home(look, { scheme });
+      const runs = await entrance(on.page);
+      ok(runs.length >= 4, `${look} ${scheme}: ${runs.length} entrance animations`);
+      ok(runs.every((r) => r.looks), `${look}: every curve is the look's easing: ${JSON.stringify(runs.filter((r) => !r.looks))}`);
+      const twice = await home(look, { scheme, scale: String(motion * 2) });
+      const doubled = await entrance(twice.page);
+      await twice.close();
+      deepStrictEqual(
+        doubled.map((r) => [r.name, r.start]),
+        runs.map((r) => [r.name, r.start * 2]),
+        `${look}: every delay scales with motion ${motion}`,
+      );
+      ok(
+        doubled.every((r, k) => Math.abs(r.end - runs[k].end * 2) <= 1.5),
+        `${look}: every end scales with motion ${motion}`,
+      );
+      strictEqual(await final(on.page), 0, `${look}: the entrance leaves nothing behind`);
+      const got = await on.page.locator("[data-id=hero]").screenshot();
+      if (!got.equals(want) && process.env.SHOTS) for (const [n, b] of [["still", want], ["final", got]]) writeFileSync(join(process.env.SHOTS, `hero-${look}-${scheme}-${n}.png`), b);
+      ok(got.equals(want), `${look} ${scheme}: the entrance ends on the Reduce Motion frame`);
+      await on.page.click(`[data-id="look-${names[(i + 1) % names.length]}"]`);
+      ok((await entrance(on.page)).some((r) => r.end > 0), `${look} ${scheme}: switching looks replays the next look's entrance`);
+      await on.close();
+    }
 });
 
 test("the adopted key row: ctrl latches for the next key, which posts its name with ctrl on", async () => {
@@ -228,12 +309,12 @@ test("Styles shows the worn look's code and copies it or its link; a link with ?
   const state = () => page.evaluate(() => [document.documentElement.dataset.look ?? null, "shared" in document.documentElement.dataset, localStorage.getItem("b:look"), location.search]);
   const toast = () => page.textContent(".tsts .tsx");
   strictEqual((await shown()).trim(), "1adp0n3~DAAADwAAEgAAHgAA");
-  deepStrictEqual(await page.$$eval('[data-id="four"] a', (as) => as.map((a) => a.getAttribute("href"))), ["styles.html?look=1adp0n3~DAAADwAAEgAAHgAA", "styles.html?look=171kx6q~BQAA.paper", "styles.html?look=186qpy~BAMvLyAAEAJbIAIgXQ.terminal", "styles.html?look=1a61vv0.playful", "styles.html?look=1dcqgni~DAAADwAAEgAAHgAA.clean"]);
+  deepStrictEqual(await page.$$eval('[data-id="four"] a', (as) => as.map((a) => a.getAttribute("href"))), ["styles.html?look=1adp0n3~DAAADwAAEgAAHgAA", "styles.html?look=171kx6q~BQAA.paper", "styles.html?look=186s24~BAMvLyAAEAJbIAIgXQ.terminal", "styles.html?look=1a61vv0.playful", "styles.html?look=1dcqgni~DAAADwAAEgAAHgAA.clean"]);
   await page.click('[data-id="look-terminal"]');
-  strictEqual(await shown(), "186qpy~BAMvLyAAEAJbIAIgXQ.terminal");
+  strictEqual(await shown(), "186s24~BAMvLyAAEAJbIAIgXQ.terminal");
   await page.click('[data-id="copy-code"]');
   await page.click('[data-id="copy-link"]');
-  deepStrictEqual(await page.evaluate(() => window.copied), ["186qpy~BAMvLyAAEAJbIAIgXQ.terminal", `${BASE}styles.html?look=186qpy~BAMvLyAAEAJbIAIgXQ.terminal`]);
+  deepStrictEqual(await page.evaluate(() => window.copied), ["186s24~BAMvLyAAEAJbIAIgXQ.terminal", `${BASE}styles.html?look=186s24~BAMvLyAAEAJbIAIgXQ.terminal`]);
   await page.goto(`${BASE}styles.html?look=108bd0.paper`);
   deepStrictEqual(await state(), ["paper", true, "108bd0.paper", ""]);
   deepStrictEqual([await bg(page), await shown(), await toast()], ["#f4ecdc", "108bd0.paper", "Wearing a shared look"]);

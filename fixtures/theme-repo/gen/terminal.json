@@ -58,7 +58,7 @@
     "type": "mono",
     "space": 0.5,
     "radius": 0.0,
-    "motion": 0.0,
+    "motion": 0.5,
     "easing": "standard",
     "figures": "default",
     "page": "plain",

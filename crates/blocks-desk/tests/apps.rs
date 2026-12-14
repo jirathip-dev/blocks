@@ -90,11 +90,11 @@ fn an_app_kind_draws_and_sends_and_one_nobody_registered_or_named_like_a_core_ki
 fn a_wrap_frames_every_drawn_block_of_its_kind_and_is_told_its_id_variant_and_tone() {
     let s = screen(&json!([
         {"type": "text", "id": "t", "text": "hello", "tone": "warn"},
-        {"type": "hero", "id": "g", "title": "Gap"}
+        {"type": "pages", "id": "g", "title": "Gap", "pages": []}
     ]));
     let seen = Rc::new(RefCell::new(vec![]));
     let log = Rc::clone(&seen);
-    let wrapped = ["text", "hero"].into_iter().fold(echo(), |k, kind| {
+    let wrapped = ["text", "pages"].into_iter().fold(echo(), |k, kind| {
         let log = Rc::clone(&log);
         k.wrap(kind, move |ui, st, content| {
             log.borrow_mut().push((
@@ -116,7 +116,7 @@ fn a_wrap_frames_every_drawn_block_of_its_kind_and_is_told_its_id_variant_and_to
         seen.borrow()[..2],
         [
             ("text".into(), Some("t".into()), Some(Tone::Warn), false),
-            ("hero".into(), Some("g".into()), None, true)
+            ("pages".into(), Some("g".into()), None, true)
         ]
     );
     run.check(&Want::default());

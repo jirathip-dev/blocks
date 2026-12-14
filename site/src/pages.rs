@@ -127,7 +127,7 @@ pub fn home(kinds: usize, bench: Option<&Value>) -> Page {
             "islands.html",
         ),
     ];
-    page(
+    let home = page(
         "home",
         "index.html",
         "blocks",
@@ -138,7 +138,8 @@ pub fn home(kinds: usize, bench: Option<&Value>) -> Page {
             section("pair-what", "", vec![b!(Text(what)), b!(Text(rust))]),
             section("tour", "Look around", vec![b!(List(List::new(tour).id("pages")))]),
         ],
-    )
+    );
+    Page { js: "hero.js", ..home }
 }
 
 pub const SWATCHES: [&str; 10] = [

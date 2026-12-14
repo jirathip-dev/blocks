@@ -1,3 +1,6 @@
+#[path = "hero.rs"]
+mod hero;
+
 use blocks::theme::{Hex, Mode, ToneName};
 use blocks::Block;
 use blocks_desktop::{Kit, Look, Stage};

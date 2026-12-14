@@ -35,6 +35,8 @@ fn every_page_has_its_head_and_no_url_from_the_domain_root() {
         }
         let js = if f == "playground.html" || f == "streams.html" || f.starts_with("kind-") {
             "play.js"
+        } else if f == "index.html" {
+            "hero.js"
         } else {
             "blocks.js"
         };

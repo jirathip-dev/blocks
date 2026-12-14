@@ -1,1 +1,1 @@
-allow = ["web/dist/types/**"]
+allow = ["web/dist/types/**", "web/dist/hero.js"]

@@ -3,7 +3,7 @@
   color-scheme: light dark;
   --space: 0.5;
   --radius: 0px;
-  --motion: 0;
+  --motion: 0.5;
   --ease: cubic-bezier(0.2, 0, 0, 1);
   --font: var(--font-code, ui-monospace, SFMono-Regular, Menlo, monospace);
   font-family: var(--font);
