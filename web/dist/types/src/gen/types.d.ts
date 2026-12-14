@@ -1825,6 +1825,7 @@ export type Table = {
     bands?: ColumnBand[] | null;
     calc?: Record<string, Expr> | null;
     columns: Column[];
+    density?: TableDensity | null;
     edit?: Gesture | null;
     empty?: EmptyState | null;
     export?: ExportFormat[] | null;
@@ -1840,7 +1841,8 @@ export type Table = {
     sort?: TableSort | null;
     title?: string | null;
 };
-export type TablePart = "count" | "columns";
+export type TableDensity = "default" | "compact" | "comfortable";
+export type TablePart = "count" | "columns" | "density";
 export type TablePhone = "cards" | "grid";
 export type TableRow = {
     cells: Record<string, Cell>;

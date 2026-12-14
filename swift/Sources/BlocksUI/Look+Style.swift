@@ -81,6 +81,22 @@ internal enum Scale {
     static let held = 0.6
     static let settled = 1.0
     static let copied = 1.5
+    static let colMin: CGFloat = 72
+    static let colMax: CGFloat = 640
+    static let colDefault: CGFloat = 120
+    static let colChar: CGFloat = 8
+    static let colStep: CGFloat = 16
+    static let colBigStep: CGFloat = 48
+    static let resizeHit: CGFloat = 8
+    static let seamWidth: CGFloat = 12
+    static let seamFade = 0.36
+    static let compactRowV: CGFloat = 4
+    static let defaultRowV: CGFloat = 10
+    static let comfyRowV: CGFloat = 16
+    static let compactCardV: CGFloat = 8
+    static let defaultCardV: CGFloat = 12
+    static let comfyCardV: CGFloat = 16
+    static let cardH: CGFloat = 12
 }
 
 extension View {

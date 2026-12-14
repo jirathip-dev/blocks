@@ -1,11 +1,12 @@
-import type { Cell, CellBadge, Column, Table, TableRow } from "../gen/types.ts";
+import type { Cell, CellBadge, Column, Table, TableDensity, TableRow } from "../gen/types.ts";
 import { btn, el, h } from "./dom.ts";
-import { pin } from "./columns.ts";
-import { atEnd as end, type CellEdit, cellText, chunks, fillScope, fillStatus, fillTargets, sparkPoints } from "../core/kind/table.ts";
+import { pin, type PinEdges, slideRows } from "../pin.ts";
+import { at, cellValue } from "../core/table.ts";
+import { atEnd as end, type CellEdit, cellText, fillScope, fillStatus, fillTargets, named, sparkPoints } from "../core/kind/table.ts";
 import { toneVar } from "../core/text.ts";
 import { commitFill, type Fill, wireFill } from "../gesture.ts";
 
-/// A table cell's place: its row id and column id.
+/// A table cell's place: its row and column id.
 export type Pos = { row: string; col: string };
 
 const thai = () => document.documentElement.lang.startsWith("th");
@@ -15,7 +16,7 @@ export const isIds = (v: unknown): v is string[] => Array.isArray(v) && v.every(
 export const withTone = <E extends HTMLElement>(e: E, prop: string, t: string | null | undefined): E => { const tv = toneVar(t); if (tv) e.style.setProperty(prop, tv); return e; };
 const NS = "http://www.w3.org/2000/svg";
 
-export function spark(x: Column, v: number[], said: string): SVGSVGElement {
+function spark(x: Column, v: number[], said: string): SVGSVGElement {
   const svg = document.createElementNS(NS, "svg");
   const line = document.createElementNS(NS, "polyline");
   line.setAttribute("points", sparkPoints(v));
@@ -26,6 +27,26 @@ export function spark(x: Column, v: number[], said: string): SVGSVGElement {
   return svg;
 }
 export const isEdit = (v: unknown): v is CellEdit => typeof v === "object" && v !== null && !Array.isArray(v) && "value" in v;
+
+export function box(b: Table, r: TableRow, x: Column, on: boolean, live: boolean) {
+  const i = Object.assign(el("input", "tbck"), { type: "checkbox", checked: on, disabled: !live, tabIndex: -1 });
+  i.setAttribute("aria-label", `${x.label}, ${named(b, r)}`);
+  i.onclick = (e) => e.preventDefault();
+  return i;
+}
+
+export function kids(b: Table, r: TableRow, x: Column, typed: boolean): (Element | string)[] {
+  const raw = at(r, x.id), c = cellValue(raw), t = shown(x, raw);
+  if (x.kind === "check" && (typeof c === "boolean" || typed)) return [box(b, r, x, c === true, typed)];
+  if (c === undefined) return [];
+  if (Array.isArray(c)) return x.kind === "spark" && c.length ? [spark(x, c, t)] : [t];
+  if (typeof c === "object") return [withTone(h("span", `tag ${c.tone ?? ""}`, t), "--tc", c.tone)];
+  if (x.kind !== "bar") return [t];
+  const max = x.max ?? Math.max(1, ...b.rows.map((row) => cellValue(at(row, x.id))).filter((n) => typeof n === "number"));
+  const fill = el("i");
+  fill.style.width = `${Math.min(1, Math.max(0, Number(c) / max)) * 100}%`;
+  return [withTone(h("span", `tbb ${x.tone ?? ""}`, fill), "--tc", x.tone), t];
+}
 
 function badgeEl(b: CellBadge): HTMLElement {
   const e = withTone(h("span", b.tone ? `tag ${b.tone} tbdg` : "tag tbdg", b.text), "--tc", b.tone);
@@ -51,10 +72,14 @@ export function sheetVal(inner: (Node | string)[], typed: boolean, badge: CellBa
   return [h("span", "shv has-bdg", slot, badgeEl(badge)), slot];
 }
 
-export function cell(tag: "td" | "th", c: Column, role: string, kids: (Node | string)[], blank: boolean) {
-  const e = h(tag, `${end(c) ? "end" : "start"} k-${c.kind} p-${role}${c.width ? " w" : ""}${blank ? " nil" : ""}${pin(c)}`, ...kids);
+export function cell(tag: "td" | "th", c: Column, role: string, kids: (Node | string)[], blank: boolean, edges?: PinEdges, px?: number, wrap = false) {
+  const sized = px !== undefined || !!c.width;
+  const edge = edges && (edges.start === c.id || edges.end === c.id);
+  const body = wrap && tag === "td" && sized && edge && kids.length ? [h("span", "tbtr", ...kids)] : kids;
+  const e = h(tag, `${end(c) ? "end" : "start"} k-${c.kind} p-${role}${sized ? " w" : ""}${px !== undefined ? " rw" : ""}${blank ? " nil" : ""}${pin(c, edges)}`, ...body);
   e.dataset["l"] = c.label;
-  if (c.width) e.style.cssText = `--w:${c.width}ch`;
+  if (px !== undefined) e.style.cssText = `--w:${px}px`;
+  else if (c.width) e.style.cssText = `--w:${c.width}ch`;
   return e;
 }
 
@@ -69,20 +94,7 @@ export function sync(a: Element, b: Element): void {
   a.replaceChildren(...b.childNodes);
 }
 
-export function slide(b: Table, box: Element, order: string[] | null, g: string): void {
-  const trs = Array.from(box.querySelectorAll<HTMLElement>("tbody>tr"));
-  const [, all] = chunks(order ?? [], (i) => b.rows.some((r) => r.id === i && r.group));
-  const lifted = order ? (all.find((c) => c[0] === g) ?? [g]) : [];
-  let y = trs[0]?.offsetTop ?? 0;
-  for (const e of trs) {
-    e.style.transform = "";
-    e.classList.toggle("lift", lifted.includes(e.dataset["id"] ?? ""));
-  }
-  for (const e of (order ?? []).flatMap((id) => trs.find((t) => t.dataset["id"] === id) ?? [])) {
-    e.style.transform = `translateY(${y - e.offsetTop}px)`;
-    y += e.offsetHeight;
-  }
-}
+export const slide = slideRows;
 
 /// Builds the drag-status element for an active fill preview, or nothing when idle.
 export function fillBar(b: Table, f: Fill | null): HTMLElement[] {
@@ -125,3 +137,24 @@ export function fillButton(b: Table, rows: TableRow[], r: TableRow, x: Column, i
   };
   return [fd];
 }
+
+export function activeResize(box: HTMLElement): string | null {
+  const active = document.activeElement;
+  if (!(active instanceof HTMLElement) || !box.contains(active) || !active.classList.contains("tbrs")) return null;
+  return active.getAttribute("aria-label");
+}
+
+export function syncTableBox(box: HTMLElement, b: Table, items: number, sel: number, dens: TableDensity): void {
+  if (box.dataset["seek"] != null) box.dataset["hits"] = `${items}/${b.rows.filter((r) => !r.group).length}`;
+  box.classList.toggle("bulk", sel > 0);
+  box.classList.toggle("ed", !!b.edit || !!b.reorder);
+  if (b.phone === "grid") box.dataset["phone"] = "grid"; else delete box.dataset["phone"];
+  if (dens !== "default") box.dataset["density"] = dens; else delete box.dataset["density"];
+}
+
+export function restoreTableFocus(box: HTMLElement, q: HTMLInputElement, focused: boolean, rs: string | null, restoreCell: () => void): void {
+  if (focused) q.focus();
+  if (rs) Array.from(box.querySelectorAll<HTMLElement>(".tbrs")).find((e) => e.getAttribute("aria-label") === rs)?.focus();
+  restoreCell();
+}
+

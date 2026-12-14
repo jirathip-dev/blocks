@@ -388,6 +388,102 @@ fn html_row(html: &str, id: &str) -> String {
 }
 
 #[test]
+fn table_density_and_hide_density_round_trip_and_emit_static_data_density() {
+    let dense = sample("dense");
+    assert_eq!(dense.density, Some(blocks::TableDensity::Compact));
+    assert_eq!(dense.row_density(), blocks::TableDensity::Compact);
+    assert!(dense.shows(&TablePart::Density));
+    let json = serde_json::to_value(&dense).unwrap();
+    assert_eq!(json["density"], "compact");
+    let back: Table = serde_json::from_value(json).unwrap();
+    assert_eq!(back.density, Some(blocks::TableDensity::Compact));
+    let html = page(dense.clone(), "en");
+    assert!(
+        html.contains(r#"data-block="table" data-id="dense" data-density="compact""#),
+        "{html}"
+    );
+    assert!(!html.contains("<button"), "{html}");
+    let comfy = page(
+        Table {
+            density: Some(blocks::TableDensity::Comfortable),
+            ..dense.clone()
+        },
+        "en",
+    );
+    assert!(comfy.contains(r#"data-density="comfortable""#), "{comfy}");
+    for plain_density in [None, Some(blocks::TableDensity::Default)] {
+        let plain = page(
+            Table {
+                density: plain_density,
+                ..dense.clone()
+            },
+            "en",
+        );
+        assert!(!plain.contains("data-density="), "{plain}");
+    }
+    let hidden = Table {
+        hide: Some(vec![TablePart::Density]),
+        ..dense
+    };
+    assert!(!hidden.shows(&TablePart::Density));
+    let legacy: blocks::ColumnLayout = serde_json::from_str(r#"{"hidden":["a"],"order":["b"]}"#).unwrap();
+    assert_eq!(legacy.density, None);
+    assert!(legacy.widths.is_empty());
+    let full = blocks::ColumnLayout {
+        hidden: vec!["a".into()],
+        order: vec!["b".into()],
+        density: Some(blocks::TableDensity::Compact),
+        widths: [("inv".into(), 180)].into(),
+    };
+    let round: blocks::ColumnLayout = serde_json::from_value(serde_json::to_value(&full).unwrap()).unwrap();
+    assert_eq!(round, full);
+}
+
+#[test]
+fn static_html_marks_only_innermost_pinned_columns_with_edge_classes_across_head_body_and_foot() {
+    let mut budget = sample("budget");
+    budget.columns[1].pin = Some(blocks::Align::Start);
+    let cols: Vec<&Column> = budget.columns.iter().collect();
+    assert_eq!(Table::pin_edges(&cols), (Some("dept"), Some("year")));
+    let html = page(budget, "en");
+    assert!(
+        html.contains(r#"<th class="start k-text p-meta pin-s" scope="col"><span>Line</span>"#),
+        "{html}"
+    );
+    assert!(
+        html.contains(r#"<th class="start k-text p-meta pin-s pin-s-edge" scope="col"><span>Department</span>"#),
+        "{html}"
+    );
+    assert!(
+        html.contains(r#"<th class="end k-money p-meta pin-e pin-e-edge" scope="col"><span>Year</span>"#),
+        "{html}"
+    );
+    let rent = html_row(&html, "rent");
+    assert!(rent.contains(r#"class="start k-text p-title pin-s""#), "{rent}");
+    assert!(
+        rent.contains(r#"class="start k-text p-meta pin-s pin-s-edge""#),
+        "{rent}"
+    );
+    assert!(
+        rent.contains(r#"class="end k-money p-value pin-e pin-e-edge""#),
+        "{rent}"
+    );
+    let tfoot = html.split("<tfoot>").nth(1).unwrap().split("</tfoot>").next().unwrap();
+    assert!(
+        tfoot.contains(r#"<th class="p-title pin-s" scope="row">Total</th>"#),
+        "{tfoot}"
+    );
+    assert!(
+        tfoot.contains(r#"class="start k-text p-meta pin-s pin-s-edge nil""#),
+        "{tfoot}"
+    );
+    assert!(
+        tfoot.contains(r#"class="end k-money p-value pin-e pin-e-edge""#),
+        "{tfoot}"
+    );
+}
+
+#[test]
 fn a_cell_badge_survives_wire_round_trip() {
     let t = sample("badges");
     let json = serde_json::to_value(&t).unwrap();

@@ -305,6 +305,10 @@ impl Look {
         color(self.tokens(ui).edge.as_str())
     }
 
+    pub(crate) fn scrim(&self, ui: &Ui) -> Color32 {
+        color(self.tokens(ui).scrim.as_str())
+    }
+
     pub(crate) fn card(&self, ui: &Ui) -> Color32 {
         color(self.tokens(ui).card.as_str())
     }

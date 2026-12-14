@@ -1,0 +1,82 @@
+{
+  "type": "table",
+  "id": "dense",
+  "title": "Service fleet",
+  "columns": [
+    {
+      "id": "svc",
+      "label": "Service",
+      "kind": "text",
+      "width": 18,
+      "pin": "start"
+    },
+    {
+      "id": "region",
+      "label": "Region",
+      "kind": "text"
+    },
+    {
+      "id": "status",
+      "label": "Status",
+      "kind": "tone"
+    },
+    {
+      "id": "spend",
+      "label": "Daily spend",
+      "kind": "money",
+      "currency": "USD",
+      "total": "sum"
+    }
+  ],
+  "rows": [
+    {
+      "id": "api",
+      "cells": {
+        "region": "ap-southeast-1",
+        "spend": 420,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "API gateway"
+      }
+    },
+    {
+      "id": "auth",
+      "cells": {
+        "region": "ap-southeast-1",
+        "spend": 185,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "Auth service"
+      }
+    },
+    {
+      "id": "jobs",
+      "cells": {
+        "region": "eu-central-1",
+        "spend": 610,
+        "status": {
+          "text": "degraded",
+          "tone": "warn"
+        },
+        "svc": "Queue worker"
+      }
+    },
+    {
+      "id": "ingest",
+      "cells": {
+        "region": "us-east-1",
+        "spend": 340,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "Log ingest"
+      }
+    }
+  ],
+  "density": "compact"
+}

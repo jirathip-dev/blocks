@@ -625,8 +625,33 @@ function roles2(cols2) {
   return r.map((x) => x ?? "meta");
 }
 var cellRole = (b, x) => b.edit && editable(b, x) ? "ed" : b.calc?.[x.id] != null ? "fx" : x.kind === "number" || x.kind === "money" ? "app" : "";
+var WIDTH_MIN = 72;
+var WIDTH_MAX = 640;
+var DENSITIES = [
+  ["compact", "Compact"],
+  ["default", "Default"],
+  ["comfortable", "Comfortable"]
+];
+var clampWidth = (px2) => Math.max(WIDTH_MIN, Math.min(WIDTH_MAX, Math.round(px2)));
+var isDensity = (v) => v === "compact" || v === "default" || v === "comfortable";
+var densityOf = (b, l) => l?.density ?? (isDensity(b.density) ? b.density : "default");
+function pinEdges(cols2) {
+  let start2 = null;
+  let end = null;
+  for (const c of cols2) {
+    if (c.pin === "start") start2 = c.id;
+    if (c.pin === "end" && end === null) end = c.id;
+  }
+  return { start: start2, end };
+}
 var edge = (c) => c.pin === "start" ? 0 : c.pin === "end" ? 2 : 1;
 var layoutOf = (b) => ({ hidden: b.columns.filter((x) => x.hide).map((x) => x.id), order: [] });
+function readWidths(v) {
+  if (typeof v !== "object" || v === null || Array.isArray(v)) return void 0;
+  const out2 = {};
+  for (const [k, raw] of Object.entries(v)) if (typeof raw === "number" && Number.isFinite(raw)) out2[k] = clampWidth(raw);
+  return Object.keys(out2).length ? out2 : void 0;
+}
 function readLayout(s) {
   try {
     const v = s ? JSON.parse(s) : null;
@@ -635,7 +660,9 @@ function readLayout(s) {
       const x = Reflect.get(v, k);
       return Array.isArray(x) ? x.filter((i) => typeof i === "string") : [];
     };
-    return { hidden: ids3("hidden"), order: ids3("order") };
+    const rawDensity = Reflect.get(v, "density");
+    const widths2 = readWidths(Reflect.get(v, "widths"));
+    return { hidden: ids3("hidden"), order: ids3("order"), ...isDensity(rawDensity) ? { density: rawDensity } : {}, ...widths2 ? { widths: widths2 } : {} };
   } catch {
     return null;
   }
@@ -7671,16 +7698,332 @@ function stat({ b, hooks: hooks4 }) {
 import { useContext as useContext35, useLayoutEffect as useLayoutEffect13, useReducer as useReducer3, useRef as useRef32 } from "react";
 import { toneVar as toneVar17, word as word7 } from "./core.js";
 
-// react/src/columns.ts
+// src/pin.ts
 var pinClass = { start: " pin-s", end: " pin-e" };
-var pin = (c) => c.pin ? pinClass[c.pin] : "";
+function pin(c, edges) {
+  if (!c.pin) return "";
+  const edge2 = c.pin === "start" ? edges?.start === c.id && " pin-s-edge" : edges?.end === c.id && " pin-e-edge";
+  return `${pinClass[c.pin]}${edge2 || ""}`;
+}
+function bandPin(run3, edges) {
+  const side2 = run3[0]?.pin;
+  if (!side2 || !run3.every((c) => c.pin === side2)) return "";
+  if (side2 === "start" && run3.some((c) => c.id === edges.start)) return `${pinClass.start} pin-s-edge`;
+  if (side2 === "end" && run3.some((c) => c.id === edges.end)) return `${pinClass.end} pin-e-edge`;
+  return pinClass[side2];
+}
+var densityLabel = (d3) => d3 === "default" ? "density" : `density \xB7 ${d3}`;
+function colWidthCss(px2, fallbackCh) {
+  if (px2 != null) return `${px2}px`;
+  return fallbackCh ? `${fallbackCh}ch` : void 0;
+}
+function slideRows(b, box4, order2, g) {
+  const trs = Array.from(box4?.querySelectorAll("tbody>tr") ?? []);
+  const [, all] = chunks(order2 ?? [], (i) => b.rows.some((r) => r.id === i && r.group));
+  const lifted = order2 ? all.find((c) => c[0] === g) ?? [g] : [];
+  let y = trs[0]?.offsetTop ?? 0;
+  for (const e of trs) {
+    e.style.transform = "";
+    e.classList.toggle("lift", lifted.includes(e.dataset["id"] ?? ""));
+  }
+  for (const e of (order2 ?? []).flatMap((id) => trs.find((t) => t.dataset["id"] === id) ?? [])) {
+    e.style.transform = `translateY(${y - e.offsetTop}px)`;
+    y += e.offsetHeight;
+  }
+}
+function colIndexOf(tr, target) {
+  let at3 = 0;
+  for (const c of Array.from(tr.cells)) {
+    if (c === target) return at3;
+    at3 += c.colSpan;
+  }
+  return -1;
+}
+function pinState(wrap, t) {
+  const off = /* @__PURE__ */ new Set();
+  const rows4 = t.tHead?.rows;
+  const head6 = rows4 && rows4.length ? rows4[rows4.length - 1] : null;
+  if (!head6) return { off, startEdge: null, endEdge: null };
+  const cells = Array.from(head6.cells);
+  const starts = [];
+  const ends2 = [];
+  let idx = 0;
+  for (const c of cells) {
+    if (c.classList.contains("pin-s")) starts.push({ idx, w: c.offsetWidth });
+    if (c.classList.contains("pin-e")) ends2.push({ idx, w: c.offsetWidth });
+    idx += c.colSpan;
+  }
+  const endsRev = [...ends2].reverse();
+  const wide2 = wrap ? wrap.clientWidth : 0;
+  const overflows = wide2 > 0 && t.scrollWidth > wide2 + 1;
+  if (overflows && starts.length + ends2.length > 0) {
+    const budget = wide2 * 0.5;
+    let used = 0;
+    const kept4 = /* @__PURE__ */ new Set();
+    const order2 = [starts[0], endsRev[0], ...starts.slice(1), ...endsRev.slice(1)].filter((x) => x !== void 0);
+    for (const item3 of order2) {
+      if (used + item3.w <= budget) {
+        kept4.add(item3.idx);
+        used += item3.w;
+      } else {
+        off.add(item3.idx);
+      }
+    }
+  }
+  const activeStart = starts.filter((s) => !off.has(s.idx));
+  const activeEnd = ends2.filter((e) => !off.has(e.idx));
+  return {
+    off,
+    startEdge: activeStart.length ? activeStart[activeStart.length - 1]?.idx ?? null : null,
+    endEdge: activeEnd[0]?.idx ?? null
+  };
+}
+function syncRowPins(tr, st) {
+  let at3 = 0;
+  for (const c of Array.from(tr.cells)) {
+    const span2 = c.colSpan;
+    const indices = [];
+    for (let k = 0; k < span2; k += 1) indices.push(at3 + k);
+    at3 += span2;
+    const isStart = c.classList.contains("pin-s");
+    const isEnd = c.classList.contains("pin-e");
+    if (!isStart && !isEnd) continue;
+    const released = indices.every((i) => st.off.has(i));
+    c.classList.toggle("pin-off", released);
+    c.classList.toggle("pin-s-edge", isStart && !released && st.startEdge !== null && indices.includes(st.startEdge));
+    c.classList.toggle("pin-e-edge", isEnd && !released && st.endEdge !== null && indices.includes(st.endEdge));
+  }
+}
+function scrollEdges(wrap) {
+  wrap.dataset["scroll"] = "live";
+  const max = Math.max(0, (wrap.scrollWidth || 0) - (wrap.clientWidth || 0));
+  if (max <= 1) {
+    delete wrap.dataset["scrollStart"];
+    delete wrap.dataset["scrollEnd"];
+    return;
+  }
+  const rtl = typeof getComputedStyle === "function" && getComputedStyle(wrap).direction === "rtl";
+  const fromStart = rtl ? Math.abs(wrap.scrollLeft) : wrap.scrollLeft;
+  const fromEnd = max - fromStart;
+  if (fromStart > 1) wrap.dataset["scrollStart"] = "true";
+  else delete wrap.dataset["scrollStart"];
+  if (fromEnd > 1) wrap.dataset["scrollEnd"] = "true";
+  else delete wrap.dataset["scrollEnd"];
+}
+function stick(t) {
+  if (!("rows" in t)) return;
+  const wrap = t.closest(".tbw");
+  const holder = wrap instanceof HTMLElement ? wrap : null;
+  const st = pinState(holder, t);
+  for (const tr of Array.from(t.rows)) {
+    syncRowPins(tr, st);
+    const lay = (all, cls) => all.reduce((x, e) => {
+      if (e.classList.contains(cls) && !e.classList.contains("pin-off")) e.style.setProperty("--at", `${x}px`);
+      return x + e.offsetWidth;
+    }, 0);
+    lay(Array.from(tr.cells), "pin-s");
+    lay(Array.from(tr.cells).reverse(), "pin-e");
+  }
+  if (holder) scrollEdges(holder);
+}
+function observePins(wrap, t) {
+  if (!("rows" in t)) return () => {
+  };
+  const onScroll = () => scrollEdges(wrap);
+  const onResize = () => stick(t);
+  stick(t);
+  wrap.addEventListener("scroll", onScroll, { passive: true });
+  const ro2 = new ResizeObserver(onResize);
+  ro2.observe(t);
+  ro2.observe(wrap);
+  return () => {
+    wrap.removeEventListener("scroll", onScroll);
+    ro2.disconnect();
+  };
+}
+var colWidthValue = (c, px2) => px2 ?? (c.width ? clampWidth(c.width * 8) : 120);
+function applyColWidth(t, colIdx, px2, fallbackCh) {
+  const cols2 = t.querySelectorAll("colgroup > col");
+  const colEl = cols2[colIdx];
+  if (colEl instanceof HTMLElement) colEl.style.width = colWidthCss(px2, fallbackCh) ?? "";
+  for (const tr of Array.from(t.rows)) {
+    if (tr.classList.contains("tbbd") || tr.classList.contains("tbmo")) continue;
+    let at3 = 0;
+    for (const c of Array.from(tr.cells)) {
+      if (at3 === colIdx && c.colSpan === 1) {
+        if (px2 !== null) {
+          c.classList.add("w", "rw");
+          c.style.setProperty("--w", `${px2}px`);
+        } else if (fallbackCh) {
+          c.classList.add("w");
+          c.classList.remove("rw");
+          c.style.setProperty("--w", `${fallbackCh}ch`);
+        } else {
+          c.classList.remove("w", "rw");
+          c.style.removeProperty("--w");
+        }
+        break;
+      }
+      at3 += c.colSpan;
+    }
+  }
+  stick(t);
+}
+function contentWidth(cell4) {
+  const cs = getComputedStyle(cell4);
+  const pad2 = (Number.parseFloat(cs.paddingLeft) || 0) + (Number.parseFloat(cs.paddingRight) || 0);
+  const range3 = document.createRange();
+  let inner = 0;
+  for (const node2 of Array.from(cell4.childNodes)) {
+    if (node2 instanceof HTMLElement && node2.classList.contains("tbrs")) continue;
+    if (node2 instanceof HTMLElement) {
+      if (node2.scrollWidth > node2.clientWidth + 1) inner += node2.scrollWidth;
+      else if (getComputedStyle(node2).display === "block") {
+        range3.selectNodeContents(node2);
+        inner += range3.getBoundingClientRect().width;
+      } else inner += Math.max(node2.scrollWidth, node2.getBoundingClientRect().width);
+    } else if (node2.textContent && node2.textContent.trim()) {
+      range3.selectNodeContents(node2);
+      inner += range3.getBoundingClientRect().width;
+    }
+  }
+  return Math.ceil(inner + pad2 + 8);
+}
+function measureAutoFit(t, th3) {
+  const tr = th3.parentElement;
+  if (!(tr instanceof HTMLTableRowElement)) return 120;
+  const colIdx = colIndexOf(tr, th3);
+  if (colIdx < 0) return 120;
+  let best = WIDTH_MIN;
+  for (const row6 of Array.from(t.rows)) {
+    if (row6.classList.contains("tbbd") || row6.classList.contains("tbmo")) continue;
+    let at3 = 0;
+    for (const c of Array.from(row6.cells)) {
+      if (at3 === colIdx && c.colSpan === 1) {
+        best = Math.max(best, contentWidth(c));
+        break;
+      }
+      at3 += c.colSpan;
+    }
+  }
+  return clampWidth(best);
+}
+function autoFitResize(t, th3, currentPx, onCommit) {
+  const fit6 = measureAutoFit(t, th3);
+  if (currentPx !== null && Math.abs(currentPx - fit6) <= 2) onCommit(null);
+  else onCommit(fit6);
+}
+function startResize(e, handle, startPx, fallbackCh, onCommit) {
+  if (e.button !== 0) return;
+  const th3 = handle.closest("th");
+  const tr = th3?.parentElement;
+  const t = th3?.closest("table");
+  if (!(th3 instanceof HTMLTableCellElement) || !(tr instanceof HTMLTableRowElement) || !(t instanceof HTMLTableElement)) return;
+  const colIdx = colIndexOf(tr, th3);
+  if (colIdx < 0) return;
+  e.preventDefault();
+  e.stopPropagation();
+  const initial5 = startPx ?? Math.round(th3.getBoundingClientRect().width || 120);
+  const dir = getComputedStyle(t).direction === "rtl" ? -1 : 1;
+  const wrap = t.closest(".tbw");
+  const guideH = Math.min(t.offsetHeight, wrap instanceof HTMLElement ? wrap.clientHeight : t.offsetHeight);
+  handle.dataset["resizing"] = "true";
+  handle.style.setProperty("--guide-h", `${guideH}px`);
+  let live3 = initial5;
+  let moved6 = false;
+  const done = (save2) => {
+    window.removeEventListener("pointermove", onMove);
+    window.removeEventListener("pointerup", onUp);
+    window.removeEventListener("pointercancel", onCancel);
+    window.removeEventListener("keydown", onKey);
+    delete handle.dataset["resizing"];
+    handle.style.removeProperty("--guide-h");
+    if (save2 && moved6) onCommit(live3);
+    else if (!save2) applyColWidth(t, colIdx, startPx, fallbackCh);
+  };
+  const onMove = (ev2) => {
+    moved6 = true;
+    live3 = clampWidth(initial5 + (ev2.clientX - e.clientX) * dir);
+    handle.setAttribute("aria-valuenow", String(live3));
+    handle.setAttribute("aria-valuetext", `${live3} px`);
+    applyColWidth(t, colIdx, live3, fallbackCh);
+  };
+  const onUp = () => done(true);
+  const onCancel = () => done(false);
+  const onKey = (ev2) => {
+    if (ev2.key === "Escape") {
+      ev2.preventDefault();
+      done(false);
+    }
+  };
+  window.addEventListener("pointermove", onMove);
+  window.addEventListener("pointerup", onUp);
+  window.addEventListener("pointercancel", onCancel);
+  window.addEventListener("keydown", onKey);
+}
+function keyResize(e, handle, currentPx, onCommit) {
+  const th3 = handle.closest("th");
+  const t = th3?.closest("table");
+  if (!(th3 instanceof HTMLTableCellElement) || !(t instanceof HTMLTableElement)) return;
+  const base = currentPx ?? Math.round(th3.getBoundingClientRect().width || 120);
+  const rtl = getComputedStyle(t).direction === "rtl";
+  const step4 = e.shiftKey ? 48 : 16;
+  if (e.key === "ArrowRight") {
+    e.preventDefault();
+    onCommit(clampWidth(base + (rtl ? -step4 : step4)));
+  } else if (e.key === "ArrowLeft") {
+    e.preventDefault();
+    onCommit(clampWidth(base + (rtl ? step4 : -step4)));
+  } else if (e.key === "Enter") {
+    e.preventDefault();
+    autoFitResize(t, th3, currentPx, onCommit);
+  } else if (e.key === "Home") {
+    e.preventDefault();
+    onCommit(null);
+  }
+}
+var RESIZE_BOUNDS = { min: String(WIDTH_MIN), max: String(WIDTH_MAX) };
+
+// react/src/columns.ts
+function colgroup(cols2, lead, widths2) {
+  const pre2 = Array.from({ length: lead }, (_, i) => h("col", "", { key: `p${i}` }));
+  const items = cols2.map((x) => {
+    const width = colWidthCss(widths2[x.id], x.width);
+    return h("col", "", { key: x.id, style: width ? { width } : void 0 });
+  });
+  return h("colgroup", "", null, ...pre2, ...items);
+}
+function resizeHandle(x, currentPx, commit) {
+  const val = colWidthValue(x, currentPx);
+  return h("div", "tbrs", {
+    key: "rs",
+    role: "separator",
+    "aria-orientation": "vertical",
+    tabIndex: 0,
+    "aria-label": `Resize ${x.label} column`,
+    "aria-valuemin": RESIZE_BOUNDS.min,
+    "aria-valuemax": RESIZE_BOUNDS.max,
+    "aria-valuenow": String(val),
+    "aria-valuetext": `${val} px`,
+    onClick: (e) => e.stopPropagation(),
+    onPointerDown: (e) => startResize(e.nativeEvent, e.currentTarget, currentPx ?? null, x.width ?? void 0, commit),
+    onDoubleClick: (e) => {
+      e.stopPropagation();
+      const th3 = e.currentTarget.closest("th");
+      const t = th3?.closest("table");
+      if (th3 instanceof HTMLTableCellElement && t instanceof HTMLTableElement) autoFitResize(t, th3, currentPx ?? null, commit);
+    },
+    onKeyDown: (e) => keyResize(e.nativeEvent, e.currentTarget, currentPx ?? null, commit)
+  });
+}
 function bands(b, cols2, handles2, pick2) {
   const runs = banded(b, cols2);
   if (!runs.length) return null;
+  const edges = pinEdges(cols2);
   let at3 = 0;
   const ths = runs.map(([label5, span2], i) => {
     const run3 = cols2.slice(at3, at3 += span2);
-    const cls = `${label5 === null ? "" : "band"}${run3[0] && run3.every((c) => c.pin === run3[0]?.pin) ? pin(run3[0]) : ""}`;
+    const cls = `${label5 === null ? "" : "band"}${bandPin(run3, edges)}`;
     return h("th", cls, { key: i, scope: "colgroup", colSpan: span2 }, label5 ?? "");
   });
   return h("tr", "tbbd", null, handles2 ? h("th", "tbg", null) : null, pick2 ? h("th", "tbc", null) : null, ...ths);
@@ -7692,7 +8035,26 @@ function columnsPanel(b, l, tick4, press2, set) {
     const step4 = (by, t, said8) => press2(t, `Move ${x.label} ${said8}`, () => set(moved(b, l, x.id, by)), i === 0 || i + by < 1 || i + by >= all.length);
     return h("div", "tbmr", { key: x.id }, h("label", "", null, tick4(i === 0 || !l.hidden.includes(x.id), `Show ${x.label}`, show2, i === 0), x.label), step4(-1, "\u2191", "earlier"), step4(1, "\u2193", "later"));
   });
-  return h("div", "tbm", { role: "group", "aria-label": "Columns" }, ...rows4);
+  const reset = l.widths && Object.keys(l.widths).length ? btn("reset widths", "", void 0, void 0, {
+    key: "rw",
+    onClick: () => {
+      const { widths: _, ...rest } = l;
+      set(rest);
+    }
+  }) : null;
+  return h("div", "tbm", { role: "group", "aria-label": "Columns" }, ...rows4, reset);
+}
+function densityPanel(now2, pick2, close3) {
+  const onKeyDown = (e) => {
+    if (e.key === "Escape") {
+      e.preventDefault();
+      close3();
+    }
+  };
+  const items = DENSITIES.map(
+    ([value6, label5]) => h("button", "tbmd", { key: value6, type: "button", role: "radio", "aria-checked": String(value6 === now2), onClick: () => pick2(value6) }, label5)
+  );
+  return h("div", "tbm", { role: "radiogroup", "aria-label": "Row density", onKeyDown }, ...items);
 }
 function facetPanel(b, x, on, tick4, clear) {
   const ticks3 = facets(b, x).map((value6) => h("label", "", { key: value6 }, tick4(on.has(value6), `${x.label} ${value6}`, (want) => void (want ? on.add(value6) : on.delete(value6))), value6));
@@ -7723,24 +8085,16 @@ function sheetNode(inner, typed3, badge4, ing, bad, attrs) {
   const slot2 = h("span", [typed3 ? "tbe" : "tbtx", typed3 ? cls : ""].filter(Boolean).join(" "), null, ...inner);
   return h("span", "shv has-bdg", attrs, slot2, badgeNode(badge4));
 }
-function cell3(tag2, c, part3, kids3, blank2, attrs = {}) {
-  const cls = `${atEnd(c) ? "end" : "start"} k-${c.kind} p-${part3}${c.width ? " w" : ""}${blank2 ? " nil" : ""}${pin(c)}`;
-  return h(tag2, cls, { "data-l": c.label, ...attrs, style: c.width ? { "--w": `${c.width}ch` } : void 0 }, ...kids3);
+function cell3(tag2, c, part3, kids3, blank2, attrs = {}, edges, px2, wrap = false) {
+  const sized3 = px2 !== void 0 || !!c.width;
+  const edge2 = edges && (edges.start === c.id || edges.end === c.id);
+  const body5 = wrap && tag2 === "td" && sized3 && edge2 && kids3.length ? [h("span", "tbtr", null, ...kids3)] : kids3;
+  const cls = `${atEnd(c) ? "end" : "start"} k-${c.kind} p-${part3}${sized3 ? " w" : ""}${px2 !== void 0 ? " rw" : ""}${blank2 ? " nil" : ""}${pin(c, edges)}`;
+  const width = colWidthCss(px2, c.width);
+  const style = width ? { "--w": width } : void 0;
+  return h(tag2, cls, { "data-l": c.label, ...attrs, style }, ...body5);
 }
-function slide(b, box4, order2, g) {
-  const trs = Array.from(box4?.querySelectorAll("tbody>tr") ?? []);
-  const [, all] = chunks(order2 ?? [], (i) => b.rows.some((r) => r.id === i && r.group));
-  const lifted = order2 ? all.find((c) => c[0] === g) ?? [g] : [];
-  let y = trs[0]?.offsetTop ?? 0;
-  for (const e of trs) {
-    e.style.transform = "";
-    e.classList.toggle("lift", lifted.includes(e.dataset["id"] ?? ""));
-  }
-  for (const e of (order2 ?? []).flatMap((id) => trs.find((t) => t.dataset["id"] === id) ?? [])) {
-    e.style.transform = `translateY(${y - e.offsetTop}px)`;
-    y += e.offsetHeight;
-  }
-}
+var slide = slideRows;
 function fillBar(b, f) {
   const col = f && f.rows.length ? b.columns.find((c) => c.id === f.col) : void 0;
   if (!f || !col) return null;
@@ -7777,18 +8131,6 @@ function fillButton(b, rows4, r, x, liveRow, send5) {
   return btn("Fill down", "shfd", void 0, void 0, { key: "fd", "aria-label": `Fill down ${x.label}`, onMouseDown, onClick });
 }
 
-// src/pin.ts
-function stick(t) {
-  for (const tr of Array.from(t.rows)) {
-    const lay = (all, cls) => all.reduce((x, e) => {
-      if (e.classList.contains(cls)) e.style.setProperty("--at", `${x}px`);
-      return x + e.offsetWidth;
-    }, 0);
-    lay(Array.from(tr.cells), "pin-s");
-    lay(Array.from(tr.cells).reverse(), "pin-e");
-  }
-}
-
 // react/src/kinds/table.ts
 var FORMAT = { csv: "CSV", xlsx: "Excel" };
 var w = (v, k, vars2) => word7(v.lang, k, vars2);
@@ -7800,7 +8142,15 @@ var sent3 = (v, row6, col) => {
 };
 var waits3 = (v, r) => v.b.columns.some((x) => sent3(v, r.id, x.id) !== void 0);
 var sort = (v) => v.b.columns.find((x) => x.id === v.st.sort?.by);
-var layout = (st) => ({ hidden: [...st.hidden], order: st.order });
+var layout = (st) => ({ hidden: [...st.hidden], order: st.order, ...st.density ? { density: st.density } : {}, ...Object.keys(st.widths).length ? { widths: st.widths } : {} });
+var saveLayout = (v, l) => (v.st.hidden = new Set(l.hidden), v.st.order = l.order, v.st.density = l.density, v.st.widths = { ...l.widths }, v.keep(), v.draw());
+var setWidth = (v, id, px2) => {
+  const next = { ...v.st.widths };
+  if (px2 === null) delete next[id];
+  else next[id] = px2;
+  const { widths: _, ...base } = layout(v.st);
+  saveLayout(v, Object.keys(next).length ? { ...base, widths: next } : base);
+};
 var narrowed = (st) => !!st.q || [...st.facets.values()].some((s) => s.size > 0);
 var unfilter = (v) => (v.st.q = "", v.st.facets.clear());
 var cellAt = (v, p) => Array.from(v.box.current?.querySelectorAll("tbody td[data-c]") ?? []).find((td) => td.dataset["c"] === p.col && td.parentElement?.dataset["id"] === p.row);
@@ -7856,7 +8206,7 @@ function sorter(v, d3) {
   return h("select", "tbs", { "aria-label": w(v, "sortLabel"), value: v.st.sort ? `${v.st.sort.by}:${v.st.sort.dir}` : "", onChange: change }, ...opts);
 }
 function bar4(v, d3) {
-  const { b, st } = v, n = b.rows.filter((r) => !r.group).length;
+  const { b, st } = v, n = b.rows.filter((r) => !r.group).length, dens = densityOf(b, st);
   if (!n && !b.title && !d3.sel) return [];
   const q = h("input", "tbq", { key: "q", type: "search", placeholder: w(v, "filter"), value: st.q, "aria-label": `Filter ${b.title ?? "rows"}`, onChange: (e) => (st.q = e.target.value, v.draw()) });
   const out2 = [];
@@ -7875,6 +8225,7 @@ function bar4(v, d3) {
     }
     out2.push(sorter(v, d3));
     if (b.columns.length > 2 && !b.hide?.includes("columns")) out2.push(menu2(v, "columns", st.hidden.size ? w(v, "colsHidden", { n: st.hidden.size }) : w(v, "columns")));
+    if (!b.hide?.includes("density")) out2.push(menu2(v, "density", densityLabel(dens)));
   }
   const formats = n ? b.export ?? [] : [];
   if (formats.length === 1 && formats[0]) out2.push(exporter(v, d3, formats[0]));
@@ -7883,7 +8234,15 @@ function bar4(v, d3) {
   const menus = [];
   const tk = (on2, label5, set, off = false) => tick3(v, on2, label5, set, false, "", off);
   const press2 = (t, label5, f2, off) => btn(t, "", void 0, void 0, { "aria-label": label5, ...go2(v, f2) }, off);
-  if (st.menu === "columns" && !d3.sel && n && !b.hide?.includes("columns")) menus.push(columnsPanel(b, layout(st), tk, press2, (l) => (st.hidden = new Set(l.hidden), st.order = l.order, v.keep())));
+  if (st.menu === "columns" && !d3.sel && n && !b.hide?.includes("columns")) menus.push(columnsPanel(b, layout(st), tk, press2, (l) => saveLayout(v, l)));
+  if (st.menu === "density" && !d3.sel && n && !b.hide?.includes("density"))
+    menus.push(
+      densityPanel(
+        dens,
+        (val) => (st.menu = "", saveLayout(v, { ...layout(st), density: val })),
+        () => (st.menu = "", v.draw(), Array.from(v.box.current?.querySelectorAll(".tbh button") ?? []).find((e) => e.textContent?.startsWith("density"))?.focus())
+      )
+    );
   const f = b.columns.find((x) => x.facet && st.menu === `facet:${x.id}`);
   const on = f && (st.facets.get(f.id) ?? st.facets.set(f.id, /* @__PURE__ */ new Set()).get(f.id));
   if (f && on && !d3.sel && n) menus.push(facetPanel(b, f, on, tk, on.size ? btn(w(v, "clear"), "", void 0, void 0, go2(v, () => on.clear())) : null));
@@ -7897,9 +8256,10 @@ function head5(v, d3) {
     const u = unit(x);
     const label5 = [h("span", "", null, x.label), u ? h("span", "tbu", null, u) : null, h("i", "", null, on === "asc" ? "\u2191" : on === "desc" ? "\u2193" : "")];
     const cycle = () => v.st.sort = on === "desc" ? null : { by: x.id, dir: on === "asc" ? "desc" : "asc" };
-    const kids3 = x.sort === false ? label5 : [h("button", "tsh", { type: "button", ...go2(v, cycle) }, ...label5)];
+    const inner = x.sort === false ? label5 : [h("button", "tsh", { type: "button", ...go2(v, cycle) }, ...label5)];
+    const kids3 = [...inner, resizeHandle(x, v.st.widths[x.id], (px2) => setWidth(v, x.id, px2))];
     const fs = v.b.edit ? fillScope(v.b, x) : null;
-    return cell3("th", x, "meta", kids3, false, { scope: "col", "aria-sort": on === "asc" ? "ascending" : on === "desc" ? "descending" : void 0, "data-fill": fs ?? void 0 });
+    return cell3("th", x, "meta", kids3, false, { key: x.id, scope: "col", "aria-sort": on === "asc" ? "ascending" : on === "desc" ? "descending" : void 0, "data-fill": fs ?? void 0 }, d3.edges, v.st.widths[x.id]);
   });
   return h("thead", "", null, bands(v.b, d3.cols, d3.handles, d3.pick), h("tr", "", null, d3.handles ? h("th", "tbg", null) : null, d3.pick ? h("th", "tbc", null, every(v, d3)) : null, ...ths));
 }
@@ -7967,11 +8327,11 @@ function group2(v, d3, i) {
   const r = d3.rows[i] ?? { id: "", cells: {} };
   const items = itemsOf(d3.rows, i);
   const tds = d3.cols.map((x, j) => {
-    if (j === 0) return own2(v, d3, r, x, j, waits3(v, r), [fold3(v, r)], [h("span", "tbgn", null, String(items.length))]);
+    if (j === 0) return own2(v, d3, r, x, j, waits3(v, r), [fold3(v, r)], [h("span", "tbgn", null, String(items.length))], false);
     if (r.cells[x.id] !== void 0) return own2(v, d3, r, x, j, waits3(v, r));
     const sub = x.total && x.total !== "count" ? total(x, items) : null;
     const wait = sub && cellRole(v.b, x) === "app" && items.some((it) => waits3(v, it));
-    return cell3("td", x, d3.role[j] ?? "meta", sub ? [sub[1]] : [], !sub, { className: wait ? "wait" : void 0 });
+    return cell3("td", x, d3.role[j] ?? "meta", sub ? [sub[1]] : [], !sub, { key: x.id, className: wait ? "wait" : void 0 }, d3.edges, v.st.widths[x.id]);
   });
   const rtv = toneVar17(r.tone);
   return h("tr", `grp ${tone(r)}`.trim(), { key: r.id, "data-id": r.id, style: rtv ? { "--t": rtv } : void 0 }, d3.handles ? grip2(v, r) : null, d3.pick ? h("td", "tbc", null) : null, ...tds);
@@ -8010,16 +8370,26 @@ function aria(v, d3, r, x, typed3, out2, fs) {
     "aria-busy": out2 ? "true" : void 0
   };
 }
-function own2(v, d3, r, x, i, wait, lead = [], tail2 = []) {
+function ownFill(v, d3, r, x, typed3) {
+  const fs = d3.ed && !r.group && typed3 ? fillScope(v.b, x) : null;
+  if (!fs || !fillTargets(v.b, d3.rows, r.id, x.id).length) return [fs, null];
+  return [fs, fillHandle({ box: () => v.box.current, rows: () => shows(v).rows, b: () => v.b, row: r.id, col: x.id, show: (f) => (v.st.fill = f, v.draw()), send: (val, ids3) => sendFill(v, x.id, val, ids3) })];
+}
+function ownWrap(wrap, field4, badge4, ing, fh, picking, kidsLen) {
+  return wrap && !field4 && !badge4 && !ing && !fh && !picking && kidsLen > 0;
+}
+function own2(v, d3, r, x, i, wait, lead = [], tail2 = [], wrap = true) {
   const { b, st } = v;
   const c = at(r, x.id), k = cellRole(b, x), p = { row: r.id, col: x.id };
-  const typed3 = k === "ed" && !r.fixed, badge4 = cellBadge(c), kids3 = content(v, r, x, typed3);
+  const typed3 = k === "ed" && !r.fixed, field4 = typed3 && x.kind !== "check", badge4 = cellBadge(c), kids3 = content(v, r, x, typed3);
   const out2 = sent3(v, r.id, x.id) !== void 0, ing = st.open !== null && pk(st.open) === pk(p), bad = ing && st.bad.has(`c
 ${pk(p)}`);
-  const fs = d3.ed && !r.group && typed3 ? fillScope(b, x) : null;
-  const fh = fs && fillTargets(b, d3.rows, r.id, x.id).length ? fillHandle({ box: () => v.box.current, rows: () => shows(v).rows, b: () => v.b, row: r.id, col: x.id, show: (f) => (st.fill = f, v.draw()), send: (val, ids3) => sendFill(v, x.id, val, ids3) }) : null;
-  const attrs = { className: marks2(v, r, x, k === "app" && wait, out2, ing && !badge4) || void 0, ...aria(v, d3, r, x, typed3, out2, fs) };
-  return cell3("td", x, d3.role[i] ?? "meta", [...lead, ...wrapCell(kids3, typed3 && x.kind !== "check", badge4, ing, bad, ing ? input3(v, r, x, false) : []), ...tail2, fh, picker3(v, r, x, false)], c === void 0 && !typed3, attrs);
+  const [fs, fh] = ownFill(v, d3, r, x, typed3);
+  const attrs = { key: x.id, className: marks2(v, r, x, k === "app" && wait, out2, ing && !badge4) || void 0, ...aria(v, d3, r, x, typed3, out2, fs) };
+  const inner = [...lead, ...wrapCell(kids3, field4, badge4, ing, bad, ing ? input3(v, r, x, false) : []), ...tail2, fh, picker3(v, r, x, false)];
+  const canWrap = ownWrap(wrap, field4, badge4, ing, fh, st.pick === `c
+${pk(p)}`, kids3.length);
+  return cell3("td", x, d3.role[i] ?? "meta", inner, c === void 0 && !typed3, attrs, d3.edges, st.widths[x.id], canWrap);
 }
 function item2(v, d3, r) {
   const { b, st } = v;
@@ -8046,13 +8416,14 @@ function body4(v, d3, cx) {
 function foot2(v, d3) {
   if (!d3.items.length || !d3.cols.some((x) => x.total)) return null;
   const wait = d3.items.some((r) => waits3(v, r));
+  const firstPin = d3.cols[0] ? pin(d3.cols[0], d3.edges) : "";
   const tds = d3.cols.slice(1).map((x, j) => {
     const i = j + 1;
     const t = total(x, d3.items);
     const part3 = d3.role[i] === "title" ? "meta" : d3.role[i] ?? "meta";
-    return cell3("td", x, part3, t ? [...t[0] ? [h("span", "agg", null, t[0]), " "] : [], t[1]] : [], !t, { className: t && wait && cellRole(v.b, x) === "app" ? "wait" : void 0 });
+    return cell3("td", x, part3, t ? [...t[0] ? [h("span", "agg", null, t[0]), " "] : [], t[1]] : [], !t, { key: x.id, className: t && wait && cellRole(v.b, x) === "app" ? "wait" : void 0 }, d3.edges, v.st.widths[x.id]);
   });
-  return h("tfoot", "", null, h("tr", "", null, d3.handles ? h("td", "tbg", null) : null, d3.pick ? h("td", "tbc", null) : null, h("th", "p-title", { scope: "row" }, w(v, "total")), ...tds));
+  return h("tfoot", "", null, h("tr", "", null, d3.handles ? h("td", "tbg", null) : null, d3.pick ? h("td", "tbc", null) : null, h("th", `p-title${firstPin}`, { scope: "row" }, w(v, "total")), ...tds));
 }
 function live2(v, r) {
   const cells = { ...r.cells };
@@ -8080,7 +8451,7 @@ function shows(v) {
   const handles2 = !!b.reorder && !st.sort && !narrowed(st);
   const cur = st.cur && drawn(rows4).some((r) => r.id === st.cur?.row) && cols2.some((x) => x.id === st.cur?.col) ? pk(st.cur) : null;
   const first3 = items[0] && cols2[0] ? pk({ row: items[0].id, col: cols2[0].id }) : "";
-  return { cols: cols2, role: roles2(cols2), rows: rows4, items, pick: !!b.select && b.rows.length > 0, sel, all: sel > 0 && sel === items.length, handles: handles2, ed: !!b.edit, tab: cur ?? first3 };
+  return { cols: cols2, edges: pinEdges(cols2), role: roles2(cols2), rows: rows4, items, pick: !!b.select && b.rows.length > 0, sel, all: sel > 0 && sel === items.length, handles: handles2, ed: !!b.edit, tab: cur ?? first3 };
 }
 function open(v, p, typed3 = null) {
   const td = cellAt(v, p);
@@ -8136,8 +8507,7 @@ function sheet(v, d3) {
   const tap = r.tap;
   const top4 = h("div", "b-sheet__head", null, h("b", "b-sheet__title", null, named(b, r), where), tap ? btn("open", "", void 0, void 0, { onClick: () => v.tap(tap) }) : null, btn("done", "", void 0, void 0, go2(v, () => st.sheet = "")));
   const fields2 = b.columns.map((x) => {
-    const k = cellRole(b, x), u = unit(x), typed3 = k === "ed" && !r.fixed, out2 = sent3(v, r.id, x.id) !== void 0;
-    const tickable = typed3 && x.kind === "check";
+    const k = cellRole(b, x), u = unit(x), typed3 = k === "ed" && !r.fixed, out2 = sent3(v, r.id, x.id) !== void 0, tickable = typed3 && x.kind === "check";
     const ing = typed3 && !tickable && x.kind !== "pick" && !out2 && grid.word(b, { row: r.id, column: x.id }) !== null;
     const bad = ing && st.bad.has(`f
 ${pk({ row: r.id, col: x.id })}`);
@@ -8159,30 +8529,7 @@ function state2(b, st) {
   }
   return Object.assign(st, { b, seen: now2, gen: st.gen + 1, open: null });
 }
-var init = (b, l) => ({
-  b: null,
-  gen: 0,
-  sort: b.sort ?? null,
-  q: "",
-  hidden: new Set(l.hidden),
-  order: l.order,
-  facets: /* @__PURE__ */ new Map(),
-  sel: /* @__PURE__ */ new Set(),
-  menu: "",
-  seen: /* @__PURE__ */ new Map(),
-  changed: /* @__PURE__ */ new Set(),
-  fresh: /* @__PURE__ */ new Set(),
-  cur: null,
-  focus: false,
-  typed: null,
-  fill: null,
-  no: "",
-  sheet: "",
-  open: null,
-  pick: "",
-  bad: /* @__PURE__ */ new Set(),
-  fields: /* @__PURE__ */ new Map()
-});
+var init = (b, l) => ({ b: null, gen: 0, sort: b.sort ?? null, q: "", hidden: new Set(l.hidden), order: l.order, ...l.density ? { density: l.density } : {}, widths: { ...l.widths }, facets: /* @__PURE__ */ new Map(), sel: /* @__PURE__ */ new Set(), menu: "", seen: /* @__PURE__ */ new Map(), changed: /* @__PURE__ */ new Set(), fresh: /* @__PURE__ */ new Set(), cur: null, focus: false, typed: null, fill: null, no: "", sheet: "", open: null, pick: "", bad: /* @__PURE__ */ new Set(), fields: /* @__PURE__ */ new Map() });
 function table4({ b, hooks: hooks4 }) {
   const cx = useContext35(Cx);
   const live3 = useRef32(cx);
@@ -8199,11 +8546,10 @@ function table4({ b, hooks: hooks4 }) {
   if (sought) st.q = sought.q;
   const v = { b, lang: cx.locale.lang, c: { act: (a) => live3.current.act(a), held: keep.current }, tap: (t2) => live3.current.tap(t2), unseek: () => sought && cx.put(sought.name, ""), keep: () => void save2(), st, box: box4, wired: wired2.current, draw: draw3 };
   useLayoutEffect13(() => {
+    const wrap = box4.current?.querySelector(".tbw");
     const t2 = box4.current?.querySelector("table");
-    if (!t2 || !b.columns.some((x) => x.pin)) return;
-    const ro2 = new ResizeObserver(() => stick(t2));
-    ro2.observe(t2);
-    return () => ro2.disconnect();
+    if (!(wrap instanceof HTMLElement) || !(t2 instanceof HTMLTableElement) || !b.columns.some((x) => x.pin)) return;
+    return observePins(wrap, t2);
   });
   useLayoutEffect13(() => {
     if (!st.focus || !st.cur) return;
@@ -8211,9 +8557,11 @@ function table4({ b, hooks: hooks4 }) {
     cellAt(v, st.cur)?.focus();
   });
   const d3 = shows(v);
-  const t = h("table", "", d3.ed ? { role: "grid" } : null, h("caption", "", null, b.title ?? "Table"), head5(v, d3), body4(v, d3, cx), foot2(v, d3));
+  const lead = (d3.handles ? 1 : 0) + (d3.pick ? 1 : 0);
+  const dens = densityOf(b, st);
+  const t = h("table", "", d3.ed ? { role: "grid" } : null, h("caption", "", null, b.title ?? "Table"), colgroup(d3.cols, lead, st.widths), head5(v, d3), body4(v, d3, cx), foot2(v, d3));
   const cls = ["tbl as-surface", d3.sel > 0 ? "bulk" : "", b.edit || b.reorder ? "ed" : ""].filter(Boolean).join(" ");
-  return h("div", cls, { ...hooks4, ref: box4, "data-phone": b.phone === "grid" ? "grid" : void 0 }, ...bar4(v, d3), h("div", "tbw", { key: `w${st.gen}` }, t), fillBar(b, st.fill), sheet(v, d3));
+  return h("div", cls, { ...hooks4, ref: box4, "data-phone": b.phone === "grid" ? "grid" : void 0, "data-density": dens !== "default" ? dens : void 0 }, ...bar4(v, d3), h("div", "tbw", { key: `w${st.gen}` }, t), fillBar(b, st.fill), sheet(v, d3));
 }
 
 // react/src/kinds/terminal.ts

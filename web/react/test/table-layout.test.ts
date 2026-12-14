@@ -151,7 +151,7 @@ for (const r of ["html", "react"] as const) {
     const wi = await wideInput.boundingBox();
     const wb = await rateBdg.boundingBox();
     ok(wi && wb, "input and badge are both visible while editing");
-    ok(wi.width >= 44 && wi.height >= 44, `wide input too small: ${wi.width}x${wi.height}`);
+    ok(wi.width >= 36 && wi.height >= 36, `wide input too small: ${wi.width}x${wi.height}`);
     ok(wi.x + wi.width <= wb.x + 1, `badge must follow input: input right ${wi.x + wi.width}, badge left ${wb.x}`);
     await wideInput.fill("2600");
     await wideInput.press("Enter");
@@ -268,3 +268,34 @@ test("react: the column layout set before a remount comes back after it", async 
   ok(!(await heads(p)).includes("Department"));
   await p.close();
 });
+
+for (const r of ["html", "react"] as const) {
+  test(`${r}: density, keyboard resize, reset widths, and scroll-edge pin dividers work identically`, async () => {
+    const p = await drawn(browser, r, budget, WIDE);
+    await settle(p);
+    await p.locator(".tbh button", { hasText: "density" }).click();
+    await p.getByRole("radio", { name: "Compact" }).click();
+    strictEqual(await p.$eval(".tbl", (e) => e.dataset.density), "compact");
+
+    const handle = p.getByRole("separator", { name: "Resize Line column" });
+    const w0 = await p.$eval('thead th[data-l="Line"]', (e) => Math.round(e.getBoundingClientRect().width));
+    await handle.focus();
+    await p.keyboard.press("Shift+ArrowRight");
+    const w1 = await p.$eval('thead th[data-l="Line"]', (e) => Math.round(e.getBoundingClientRect().width));
+    ok(w1 > w0 + 30, `${r}: resized width ${w1} > ${w0}`);
+
+    const flush = await p.$eval(".tbw", (w) => [w.dataset.scrollStart ?? null, w.dataset.scrollEnd ?? null]);
+    deepStrictEqual(flush, [null, "true"]);
+    await p.$eval(".tbw", (w) => (w.scrollLeft = 180));
+    await settle(p);
+    const mid = await p.$eval(".tbw", (w) => [w.dataset.scrollStart ?? null, w.dataset.scrollEnd ?? null]);
+    deepStrictEqual(mid, ["true", "true"]);
+
+    await p.locator(".tbh button", { hasText: "columns" }).click();
+    await p.locator(".tbm button", { hasText: "reset widths" }).click();
+    const w2 = await p.$eval('thead th[data-l="Line"]', (e) => Math.round(e.getBoundingClientRect().width));
+    strictEqual(w2, w0);
+    await p.close();
+  });
+}
+

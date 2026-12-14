@@ -293,7 +293,6 @@ swift/Sources/BlocksUI/Kind/Table.swift .padding(.horizontal, 4
 swift/Sources/BlocksUI/Kind/Table.swift .padding(12
 swift/Sources/BlocksUI/Kind/Table.swift .padding(12
 swift/Sources/BlocksUI/Kind/Table.swift .padding(12
-swift/Sources/BlocksUI/Kind/Table.swift .padding(12
 swift/Sources/BlocksUI/Kind/Table.swift .ui(11
 swift/Sources/BlocksUI/Kind/Table.swift .ui(12
 swift/Sources/BlocksUI/Kind/Table.swift .ui(12
@@ -316,7 +315,6 @@ swift/Sources/BlocksUI/Kind/Table.swift spacing: 10
 swift/Sources/BlocksUI/Kind/Table.swift spacing: 4
 swift/Sources/BlocksUI/Kind/Table.swift spacing: 8
 swift/Sources/BlocksUI/Kind/Table.swift spacing: 8
-swift/Sources/BlocksUI/Kind/Table.swift verticalSpacing: 10
 swift/Sources/BlocksUI/Kind/Table.swift width: 48
 swift/Sources/BlocksUI/Kind/Table.swift width: 48
 swift/Sources/BlocksUI/Kind/Timeline.swift .padding(.horizontal, 12

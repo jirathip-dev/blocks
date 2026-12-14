@@ -28,6 +28,7 @@ public struct Palette: Sendable, Equatable {
     public var red: Color
     public var purple: Color
     public var cyan: Color
+    public var scrim: Color
     public var dark: Bool
     public var tones: [String: Color]
 
@@ -35,12 +36,13 @@ public struct Palette: Sendable, Equatable {
     public init(
         background: Color, card: Color, edge: Color, line: Color, foreground: Color, mute: Color, lead: Color,
         link: Color, green: Color, amber: Color, red: Color, purple: Color, cyan: Color, dark: Bool,
-        tones: [String: Color] = [:]
+        scrim: Color? = nil, tones: [String: Color] = [:]
     ) {
         (self.background, self.card, self.edge, self.line, self.foreground, self.mute, self.lead) =
             (background, card, edge, line, foreground, mute, lead)
         (self.link, self.green, self.amber, self.red, self.purple, self.cyan, self.dark) =
             (link, green, amber, red, purple, cyan, dark)
+        self.scrim = scrim ?? Color.hex(0x000000, alpha: dark ? 0.6 : 0.3)
         self.tones = tones
     }
 }
@@ -55,20 +57,25 @@ extension Palette {
         self.init(
             background: colors[0], card: colors[1], edge: colors[2], line: colors[3], foreground: colors[4],
             mute: colors[5], lead: colors[6], link: colors[7], green: colors[8], amber: colors[9], red: colors[10],
-            purple: colors[11], cyan: colors[12], dark: dark, tones: extra
+            purple: colors[11], cyan: colors[12], dark: dark,
+            scrim: tokens["--scrim"].flatMap(Color.hex), tones: extra
         )
     }
 }
 
 extension Color {
-    internal static func hex(_ value: UInt32) -> Color {
-        Color(red: Double((value >> 16) & 0xff) / 255, green: Double((value >> 8) & 0xff) / 255, blue: Double(value & 0xff) / 255)
+    internal static func hex(_ value: UInt32, alpha: Double = 1) -> Color {
+        Color(red: Double((value >> 16) & 0xff) / 255, green: Double((value >> 8) & 0xff) / 255, blue: Double(value & 0xff) / 255, opacity: alpha)
     }
 
     internal static func chip(_ chip: Blocks.Chip) -> Color? { chip.fill.map { hex($0.rgb) } }
 
     internal static func hex(_ token: String) -> Color? {
-        token.count == 7 && token.hasPrefix("#") ? UInt32(token.dropFirst(), radix: 16).map(hex) : nil
+        guard token.hasPrefix("#") else { return nil }
+        let body = token.dropFirst()
+        if body.count == 6, let rgb = UInt32(body, radix: 16) { return hex(rgb) }
+        if body.count == 8, let rgba = UInt32(body, radix: 16) { return hex(rgba >> 8, alpha: Double(rgba & 0xff) / 255) }
+        return nil
     }
 }
 

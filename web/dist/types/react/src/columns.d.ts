@@ -1,10 +1,12 @@
 import type { ReactNode } from "react";
-import type { Column, Table } from "../../src/core/index.ts";
+import type { Column, Table, TableDensity } from "../../src/core/index.ts";
 import { type Layout } from "../../src/core/kind/table.ts";
-export declare const pin: (c: Column) => "" | " pin-e" | " pin-s";
+export declare function colgroup(cols: Column[], lead: number, widths: Record<string, number>): ReactNode;
+export declare function resizeHandle(x: Column, currentPx: number | undefined, commit: (px: number | null) => void): ReactNode;
 export declare function bands(b: Table, cols: Column[], handles: boolean, pick: boolean): ReactNode;
 type Tick = (on: boolean, label: string, set: (on: boolean) => void, off?: boolean) => ReactNode;
 type Press = (t: string, label: string, go: () => void, off: boolean) => ReactNode;
 export declare function columnsPanel(b: Table, l: Layout, tick: Tick, press: Press, set: (l: Layout) => void): ReactNode;
+export declare function densityPanel(now: TableDensity, pick: (d: TableDensity) => void, close: () => void): ReactNode;
 export declare function facetPanel(b: Table, x: Column, on: Set<string>, tick: Tick, clear: ReactNode): ReactNode;
 export {};

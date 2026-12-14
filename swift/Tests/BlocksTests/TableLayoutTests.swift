@@ -67,4 +67,59 @@ final class TableLayoutTests: XCTestCase {
         XCTAssertFalse(again.contains("Department Admin"), again)
         XCTAssertTrue(again.contains("Jan 85,000.00"), again)
     }
+
+    func testDensityAndWidthsRoundTripAndClampInColumnLayout() throws {
+        let t = try budget()
+        XCTAssertEqual(t.rowDensity(t.layout), .`default`)
+        let legacy = try XCTUnwrap(ColumnLayout.read(#"{"hidden":["dept"],"order":["line","status"]}"#))
+        XCTAssertNil(legacy.density)
+        XCTAssertNil(legacy.widths)
+        var l = ColumnLayout(hidden: ["dept"], order: ["line", "status"], density: .compact, widths: ["line": 24, "year": 900])
+        let decoded = try XCTUnwrap(ColumnLayout.read(l.text))
+        XCTAssertEqual(decoded.density, .compact)
+        XCTAssertEqual(decoded.widths?["line"], Scale.colMin)
+        XCTAssertEqual(decoded.widths?["year"], Scale.colMax)
+        XCTAssertEqual(t.rowDensity(decoded), .compact)
+        l = t.moved(decoded, "status", by: 1)
+        XCTAssertEqual(l.density, .compact)
+        XCTAssertEqual(l.widths?["line"], Scale.colMin)
+    }
+
+    func testPinEdgesMarkInnermostColumnsAndEnforceFiftyPercentBudget() throws {
+        var t = try budget()
+        t.columns[1].pin = .start
+        let cols = t.laid(t.layout)
+        let wide = Pinning(x: 120, over: 400, width: 1440)
+        XCTAssertTrue(wide.startScrolled)
+        XCTAssertTrue(wide.endScrolled)
+        let wideEdges = t.pinEdges(cols, pinning: wide, widths: nil, firstPinned: false)
+        XCTAssertEqual(wideEdges.start, "dept")
+        XCTAssertEqual(wideEdges.end, "year")
+        XCTAssertTrue(wideEdges.released.isEmpty)
+
+        let narrow = Pinning(x: 80, over: 400, width: 390)
+        let narrowEdges = t.pinEdges(cols, pinning: narrow, widths: ["line": 120, "dept": 120, "year": 120], firstPinned: false)
+        XCTAssertEqual(narrowEdges.start, "line")
+        XCTAssertNil(narrowEdges.end)
+        XCTAssertTrue(narrowEdges.released.contains("dept"))
+        XCTAssertTrue(narrowEdges.released.contains("year"))
+
+        let flushStart = Pinning(x: 0, over: 400, width: 1440)
+        XCTAssertFalse(flushStart.startScrolled)
+        XCTAssertTrue(flushStart.endScrolled)
+        let noOverflow = Pinning(x: 0, over: 0, width: 1440)
+        XCTAssertFalse(noOverflow.startScrolled)
+        XCTAssertFalse(noOverflow.endScrolled)
+    }
+
+    func testToolbarShowsDensityByDefaultAndHidesItWhenSuppressed() async throws {
+        var t = try budget()
+        t.columns = t.columns.filter { ["line", "dept", "jan", "year"].contains($0.id) }
+        let shown = try await read(t, width: 1440)
+        XCTAssertTrue(shown.lowercased().contains("density"), shown)
+        t.hide = [.density]
+        let hidden = try await read(t, width: 1440)
+        XCTAssertFalse(hidden.lowercased().contains("density"), hidden)
+    }
 }
+

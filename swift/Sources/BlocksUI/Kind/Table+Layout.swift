@@ -119,16 +119,75 @@ extension Blocks.Table {
     internal func moved(_ l: ColumnLayout, _ id: String, by: Int) -> ColumnLayout {
         var ids = arranged(l).map(\.id)
         if let at = ids.firstIndex(of: id), at > 0, at + by > 0, at + by < ids.count { ids.insert(ids.remove(at: at), at: at + by) }
-        return ColumnLayout(hidden: l.hidden, order: ids)
+        return ColumnLayout(hidden: l.hidden, order: ids, density: l.density, widths: l.widths)
+    }
+
+    internal func rowDensity(_ l: ColumnLayout) -> TableDensity { l.density ?? density ?? .`default` }
+
+    internal func columnWidth(_ c: Column, widths: [String: CGFloat]?) -> CGFloat? {
+        widths?[c.id].map { min(Scale.colMax, max(Scale.colMin, $0.rounded())) }
+    }
+
+    internal func estimatedWidth(_ c: Column, widths: [String: CGFloat]?) -> CGFloat {
+        if let w = columnWidth(c, widths: widths) { return w }
+        if let ch = c.width { return min(Scale.colMax, max(Scale.colMin, CGFloat(ch) * Scale.colChar)) }
+        return Scale.colDefault
+    }
+
+    internal func autoFitWidth(_ c: Column, rows: [Blocks.TableRow], thai: Bool, at now: Date) -> CGFloat {
+        let head = [c.label, c.sign].compactMap { $0 }.joined(separator: " ").count
+        let cells = rows.filter { $0.group != true }.map { c.shown($0.cells[c.id], thai: thai, at: now).count }.max() ?? 0
+        let chars = max(head, cells)
+        return min(Scale.colMax, max(Scale.colMin, (CGFloat(chars) * Scale.colChar + Token.s4 * 2).rounded()))
+    }
+
+    /// Innermost active pinned columns per side, releasing secondary pins when combined pinned widths exceed half the viewport while overflowing.
+    internal func pinEdges(_ cols: [Column], pinning: Pinning?, widths: [String: CGFloat]?, firstPinned: Bool) -> PinEdges {
+        var starts: [(id: String, w: CGFloat)] = []
+        var ends: [(id: String, w: CGFloat)] = []
+        for (i, c) in cols.enumerated() {
+            let w = estimatedWidth(c, widths: widths)
+            if c.pin == .start || (firstPinned && i == 0 && c.pin != .end) {
+                starts.append((c.id, w))
+            } else if c.pin == .end {
+                ends.append((c.id, w))
+            }
+        }
+        var released: Set<String> = []
+        if let p = pinning, p.width > 0, p.over > 1, !starts.isEmpty || !ends.isEmpty {
+            let budget = p.width * 0.5
+            let endsRev = Array(ends.reversed())
+            var order: [(id: String, w: CGFloat)] = []
+            if let s0 = starts.first { order.append(s0) }
+            if let e0 = endsRev.first { order.append(e0) }
+            order.append(contentsOf: starts.dropFirst())
+            order.append(contentsOf: endsRev.dropFirst())
+            var used: CGFloat = 0
+            for item in order {
+                if used + item.w <= budget {
+                    used += item.w
+                } else {
+                    released.insert(item.id)
+                }
+            }
+        }
+        let activeStart = starts.filter { !released.contains($0.id) }
+        let activeEnd = ends.filter { !released.contains($0.id) }
+        return PinEdges(start: activeStart.last?.id, end: activeEnd.first?.id, released: released)
     }
 
     /// The header bands over `cols`: each run of neighbours in one band is its label and span; none without `bands`.
-    internal func banded(_ cols: [Column]) -> [(label: String?, span: Int)] {
+    internal func banded(_ cols: [Column]) -> [(label: String?, span: Int, cols: [Column])] {
         guard let bands = self.bands, !bands.isEmpty else { return [] }
-        var out: [(label: String?, span: Int)] = []
+        var out: [(label: String?, span: Int, cols: [Column])] = []
         for c in cols {
             let band = bands.first { $0.columns.contains(c.id) }?.label
-            if band != nil, let last = out.last, last.label == band { out[out.count - 1].span += 1 } else { out.append((band, 1)) }
+            if band != nil, let last = out.last, last.label == band {
+                out[out.count - 1].span += 1
+                out[out.count - 1].cols.append(c)
+            } else {
+                out.append((band, 1, [c]))
+            }
         }
         return out
     }
@@ -150,13 +209,29 @@ extension Blocks.Table {
     }
 }
 
-/// A table's column layout a view keeps in its store: the columns hidden and the order set, by id.
+/// Active innermost pinned column IDs and any columns released by the 50% viewport pin budget.
+internal struct PinEdges: Equatable {
+    internal var start: String?
+    internal var end: String?
+    internal var released: Set<String> = []
+}
+
+/// A table's column layout a view keeps in its store: hidden columns, order, row density, and resized widths by id.
 internal struct ColumnLayout: Codable, Equatable {
     internal var hidden: [String]
     internal var order: [String]
+    internal var density: TableDensity?
+    internal var widths: [String: CGFloat]?
 
     /// The layout a stored text holds, or nil when it holds none.
-    internal static func read(_ s: String) -> Self? { try? JSONDecoder().decode(Self.self, from: Data(s.utf8)) }
+    internal static func read(_ s: String) -> Self? {
+        guard var l = try? JSONDecoder().decode(Self.self, from: Data(s.utf8)) else { return nil }
+        if let ws = l.widths {
+            let clamped = ws.mapValues { min(Scale.colMax, max(Scale.colMin, $0.rounded())) }
+            l.widths = clamped.isEmpty ? nil : clamped
+        }
+        return l
+    }
     internal var text: String { (try? String(data: JSONEncoder().encode(self), encoding: .utf8)) ?? "" }
 }
 
@@ -164,24 +239,71 @@ internal struct ColumnLayout: Codable, Equatable {
 internal struct Pinning: Equatable {
     internal var x: CGFloat = 0
     internal var over: CGFloat = 0
+    internal var width: CGFloat = 0
 
+    internal var startScrolled: Bool { over > 1 && x > 1 }
+    internal var endScrolled: Bool { over > 1 && over - x > 1 }
     internal func shift(_ c: Column) -> CGFloat { c.pin == .start ? x : c.pin == .end ? x - over : 0 }
 }
 
-/// A pinned column's cell in a wide table: it moves against the sideways scroll, over the cells it passes.
+/// A pinned column's cell in a wide table: it moves against the sideways scroll, with an edge divider and scrim when content scrolls underneath.
 internal struct Pinned: ViewModifier {
     @Environment(\.look) private var look
     internal let col: Column
     internal let pinning: Pinning?
     internal var first = false
+    internal var edges = PinEdges()
 
     internal func body(content: Content) -> some View {
-        if let pinning, col.pin != nil || first {
-            content.padding(.horizontal, Scale.gap).background(look.palette.card).padding(.horizontal, -Scale.gap)
-                .offset(x: col.pin != nil ? pinning.shift(col) : pinning.x).zIndex(1)
+        let on = (col.pin != nil || first) && !edges.released.contains(col.id)
+        if let pinning, on {
+            let isStart = edges.start == col.id
+            let isEnd = edges.end == col.id
+            content
+                .padding(.horizontal, Scale.gap)
+                .background(look.palette.card)
+                .overlay(alignment: .trailing) {
+                    if isStart {
+                        PinSeam(side: .start, active: pinning.startScrolled)
+                    }
+                }
+                .overlay(alignment: .leading) {
+                    if isEnd {
+                        PinSeam(side: .end, active: pinning.endScrolled)
+                    }
+                }
+                .padding(.horizontal, -Scale.gap)
+                .offset(x: col.pin != nil ? pinning.shift(col) : pinning.x)
+                .zIndex(1)
         } else {
             content
         }
+    }
+}
+
+/// Crisp 1 pt edge hairline and 12 pt scrim gradient drawn on the inner edge of an active pinned column while scrolled.
+internal struct PinSeam: View {
+    @Environment(\.look) private var look
+    internal let side: Align
+    internal let active: Bool
+
+    internal var body: some View {
+        let fade = look.palette.scrim.opacity(Scale.seamFade)
+        HStack(spacing: 0) {
+            if side == .start {
+                Rectangle().fill(look.palette.edge).frame(width: 1)
+                LinearGradient(colors: [fade, .clear], startPoint: .leading, endPoint: .trailing)
+                    .frame(width: Scale.seamWidth)
+            } else {
+                LinearGradient(colors: [.clear, fade], startPoint: .leading, endPoint: .trailing)
+                    .frame(width: Scale.seamWidth)
+                Rectangle().fill(look.palette.edge).frame(width: 1)
+            }
+        }
+        .offset(x: side == .start ? Scale.seamWidth : -Scale.seamWidth)
+        .allowsHitTesting(false)
+        .opacity(active ? 1 : 0)
+        .animation(look.still ? nil : .easeOut(duration: Scale.rest), value: active)
     }
 }
 
@@ -202,8 +324,23 @@ extension TableBar {
         .fixedSize()
     }
 
+    internal var densityMenu: some View {
+        let cur = block.rowDensity(layout)
+        let title = cur == .`default` ? "density" : "density · \(cur.rawValue)"
+        let choices: [TableDensity] = [.compact, .`default`, .comfortable]
+        return Menu(title) {
+            ForEach(choices, id: \.rawValue) { choice in
+                Button(cur == choice ? "✓ \(choice.rawValue)" : choice.rawValue) {
+                    layout.density = choice
+                }
+            }
+        }
+        .fixedSize()
+    }
+
     internal var columnsMenu: some View {
         let all = block.arranged(layout)
+        let hasWidths = !(layout.widths ?? [:]).isEmpty
         return Menu(layout.hidden.isEmpty ? w("columns") : w("colsHidden", ["n": "\(layout.hidden.count)"])) {
             ForEach(Array(all.enumerated()).dropFirst(), id: \.element.id) { i, c in
                 Toggle(c.label, isOn: Binding { !layout.hidden.contains(c.id) } set: { on in
@@ -214,12 +351,16 @@ extension TableBar {
                     Button("later") { layout = block.moved(layout, c.id, by: 1) }.disabled(i + 1 >= all.count)
                 }
             }
+            if hasWidths {
+                Divider()
+                Button("reset widths") { layout.widths = nil }
+            }
         }
         .fixedSize()
     }
 }
 
-/// A horizontal scroll that hands its content the offsets pinned columns hold against.
+/// A horizontal scroll that hands its content the offsets and container width pinned columns hold against.
 internal struct PinScroll<Content: View>: View {
     @State private var pinning = Pinning()
     internal var wide = true
@@ -228,8 +369,52 @@ internal struct PinScroll<Content: View>: View {
     internal var body: some View {
         ScrollView(.horizontal) { content(pinning) }
             .onScrollGeometryChange(for: Pinning.self) { g in
-                Pinning(x: g.contentOffset.x, over: Swift.max(0, g.contentSize.width - g.containerSize.width))
+                Pinning(x: g.contentOffset.x, over: Swift.max(0, g.contentSize.width - g.containerSize.width), width: g.containerSize.width)
             } action: { _, now in pinning = now }
             .frame(minWidth: wide ? Scale.wide : nil, idealWidth: wide ? Scale.wide : nil, maxWidth: .infinity)
     }
 }
+
+/// Applies a user-resized column width consistently across header, body, and total cells.
+internal struct SizedColumn: ViewModifier {
+    internal let width: CGFloat?
+    internal let end: Bool
+
+    internal func body(content: Content) -> some View {
+        if let width {
+            content.frame(width: width, alignment: end ? .trailing : .leading).clipped()
+        } else {
+            content
+        }
+    }
+}
+
+/// Pins a header band when every column in its span is pinned on the same side.
+internal struct PinnedBand: ViewModifier {
+    @Environment(\.look) private var look
+    internal let cols: [Column]
+    internal let pinning: Pinning?
+    internal let edges: PinEdges
+
+    internal func body(content: Content) -> some View {
+        let first = cols.first
+        let side = first?.pin
+        let allSame = side != nil && cols.allSatisfy { $0.pin == side && !edges.released.contains($0.id) }
+        if let pinning, let first, allSame {
+            let isStart = side == .start && cols.contains { $0.id == edges.start }
+            let isEnd = side == .end && cols.contains { $0.id == edges.end }
+            content
+                .padding(.horizontal, Scale.gap)
+                .background(look.palette.card)
+                .overlay(alignment: .trailing) { if isStart { PinSeam(side: .start, active: pinning.startScrolled) } }
+                .overlay(alignment: .leading) { if isEnd { PinSeam(side: .end, active: pinning.endScrolled) } }
+                .padding(.horizontal, -Scale.gap)
+                .offset(x: pinning.shift(first))
+                .zIndex(1)
+        } else {
+            content
+        }
+    }
+}
+
+

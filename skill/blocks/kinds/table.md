@@ -1,6 +1,6 @@
 # `table`
 
-A data table: typed columns, rows by id, sort, filter, totals, row select and export, header bands and pinned columns; a cell may carry `{ value, badge: { text, tone?, hint? } }` (any column kind, editable or not); `hide` drops the rows count or the columns menu; `phone` `"grid"` keeps the sideways-scrolling grid with its first column fixed on a phone.
+A data table: typed columns, rows by id, sort, filter, totals, row select and export, header bands, pinned columns and row density; a cell may carry `{ value, badge: { text, tone?, hint? } }` (any column kind, editable or not); `hide` drops the rows count, columns or density menu; `phone` `"grid"` keeps the sideways-scrolling grid with its first column fixed on a phone.
 
 The Rust type `Table`; in TS, `table(fields: Table)` from `web/src/gen/builders.ts`.
 
@@ -11,6 +11,7 @@ The Rust type `Table`; in TS, `table(fields: Table)` from `web/src/gen/builders.
 | `bands` | `ColumnBand[]` | optional |
 | `calc` | `Record<string, Expr>` | optional |
 | `columns` | `Column[]` | required |
+| `density` | `TableDensity` | optional |
 | `edit` | `Gesture` | optional |
 | `empty` | `EmptyState` | optional |
 | `export` | `ExportFormat[]` | optional |

@@ -1,0 +1,2434 @@
+{
+  "columns": [
+    {
+      "id": "svc",
+      "kind": "text",
+      "label": "Service",
+      "pin": "start",
+      "width": 18
+    },
+    {
+      "id": "region",
+      "kind": "text",
+      "label": "Region"
+    },
+    {
+      "id": "status",
+      "kind": "tone",
+      "label": "Status"
+    },
+    {
+      "currency": "USD",
+      "id": "spend",
+      "kind": "money",
+      "label": "Daily spend",
+      "total": "sum"
+    }
+  ],
+  "density": "compact",
+  "id": "dense",
+  "rows": [
+    {
+      "cells": {
+        "region": "ap-southeast-1",
+        "spend": 420,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "API gateway"
+      },
+      "id": "api-0"
+    },
+    {
+      "cells": {
+        "region": "ap-southeast-1",
+        "spend": 185,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "Auth service"
+      },
+      "id": "auth-1"
+    },
+    {
+      "cells": {
+        "region": "eu-central-1",
+        "spend": 610,
+        "status": {
+          "text": "degraded",
+          "tone": "warn"
+        },
+        "svc": "Queue worker"
+      },
+      "id": "jobs-2"
+    },
+    {
+      "cells": {
+        "region": "us-east-1",
+        "spend": 340,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "Log ingest"
+      },
+      "id": "ingest-3"
+    },
+    {
+      "cells": {
+        "region": "ap-southeast-1",
+        "spend": 420,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "API gateway"
+      },
+      "id": "api-4"
+    },
+    {
+      "cells": {
+        "region": "ap-southeast-1",
+        "spend": 185,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "Auth service"
+      },
+      "id": "auth-5"
+    },
+    {
+      "cells": {
+        "region": "eu-central-1",
+        "spend": 610,
+        "status": {
+          "text": "degraded",
+          "tone": "warn"
+        },
+        "svc": "Queue worker"
+      },
+      "id": "jobs-6"
+    },
+    {
+      "cells": {
+        "region": "us-east-1",
+        "spend": 340,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "Log ingest"
+      },
+      "id": "ingest-7"
+    },
+    {
+      "cells": {
+        "region": "ap-southeast-1",
+        "spend": 420,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "API gateway"
+      },
+      "id": "api-8"
+    },
+    {
+      "cells": {
+        "region": "ap-southeast-1",
+        "spend": 185,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "Auth service"
+      },
+      "id": "auth-9"
+    },
+    {
+      "cells": {
+        "region": "eu-central-1",
+        "spend": 610,
+        "status": {
+          "text": "degraded",
+          "tone": "warn"
+        },
+        "svc": "Queue worker"
+      },
+      "id": "jobs-10"
+    },
+    {
+      "cells": {
+        "region": "us-east-1",
+        "spend": 340,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "Log ingest"
+      },
+      "id": "ingest-11"
+    },
+    {
+      "cells": {
+        "region": "ap-southeast-1",
+        "spend": 420,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "API gateway"
+      },
+      "id": "api-12"
+    },
+    {
+      "cells": {
+        "region": "ap-southeast-1",
+        "spend": 185,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "Auth service"
+      },
+      "id": "auth-13"
+    },
+    {
+      "cells": {
+        "region": "eu-central-1",
+        "spend": 610,
+        "status": {
+          "text": "degraded",
+          "tone": "warn"
+        },
+        "svc": "Queue worker"
+      },
+      "id": "jobs-14"
+    },
+    {
+      "cells": {
+        "region": "us-east-1",
+        "spend": 340,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "Log ingest"
+      },
+      "id": "ingest-15"
+    },
+    {
+      "cells": {
+        "region": "ap-southeast-1",
+        "spend": 420,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "API gateway"
+      },
+      "id": "api-16"
+    },
+    {
+      "cells": {
+        "region": "ap-southeast-1",
+        "spend": 185,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "Auth service"
+      },
+      "id": "auth-17"
+    },
+    {
+      "cells": {
+        "region": "eu-central-1",
+        "spend": 610,
+        "status": {
+          "text": "degraded",
+          "tone": "warn"
+        },
+        "svc": "Queue worker"
+      },
+      "id": "jobs-18"
+    },
+    {
+      "cells": {
+        "region": "us-east-1",
+        "spend": 340,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "Log ingest"
+      },
+      "id": "ingest-19"
+    },
+    {
+      "cells": {
+        "region": "ap-southeast-1",
+        "spend": 420,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "API gateway"
+      },
+      "id": "api-20"
+    },
+    {
+      "cells": {
+        "region": "ap-southeast-1",
+        "spend": 185,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "Auth service"
+      },
+      "id": "auth-21"
+    },
+    {
+      "cells": {
+        "region": "eu-central-1",
+        "spend": 610,
+        "status": {
+          "text": "degraded",
+          "tone": "warn"
+        },
+        "svc": "Queue worker"
+      },
+      "id": "jobs-22"
+    },
+    {
+      "cells": {
+        "region": "us-east-1",
+        "spend": 340,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "Log ingest"
+      },
+      "id": "ingest-23"
+    },
+    {
+      "cells": {
+        "region": "ap-southeast-1",
+        "spend": 420,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "API gateway"
+      },
+      "id": "api-24"
+    },
+    {
+      "cells": {
+        "region": "ap-southeast-1",
+        "spend": 185,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "Auth service"
+      },
+      "id": "auth-25"
+    },
+    {
+      "cells": {
+        "region": "eu-central-1",
+        "spend": 610,
+        "status": {
+          "text": "degraded",
+          "tone": "warn"
+        },
+        "svc": "Queue worker"
+      },
+      "id": "jobs-26"
+    },
+    {
+      "cells": {
+        "region": "us-east-1",
+        "spend": 340,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "Log ingest"
+      },
+      "id": "ingest-27"
+    },
+    {
+      "cells": {
+        "region": "ap-southeast-1",
+        "spend": 420,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "API gateway"
+      },
+      "id": "api-28"
+    },
+    {
+      "cells": {
+        "region": "ap-southeast-1",
+        "spend": 185,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "Auth service"
+      },
+      "id": "auth-29"
+    },
+    {
+      "cells": {
+        "region": "eu-central-1",
+        "spend": 610,
+        "status": {
+          "text": "degraded",
+          "tone": "warn"
+        },
+        "svc": "Queue worker"
+      },
+      "id": "jobs-30"
+    },
+    {
+      "cells": {
+        "region": "us-east-1",
+        "spend": 340,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "Log ingest"
+      },
+      "id": "ingest-31"
+    },
+    {
+      "cells": {
+        "region": "ap-southeast-1",
+        "spend": 420,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "API gateway"
+      },
+      "id": "api-32"
+    },
+    {
+      "cells": {
+        "region": "ap-southeast-1",
+        "spend": 185,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "Auth service"
+      },
+      "id": "auth-33"
+    },
+    {
+      "cells": {
+        "region": "eu-central-1",
+        "spend": 610,
+        "status": {
+          "text": "degraded",
+          "tone": "warn"
+        },
+        "svc": "Queue worker"
+      },
+      "id": "jobs-34"
+    },
+    {
+      "cells": {
+        "region": "us-east-1",
+        "spend": 340,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "Log ingest"
+      },
+      "id": "ingest-35"
+    },
+    {
+      "cells": {
+        "region": "ap-southeast-1",
+        "spend": 420,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "API gateway"
+      },
+      "id": "api-36"
+    },
+    {
+      "cells": {
+        "region": "ap-southeast-1",
+        "spend": 185,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "Auth service"
+      },
+      "id": "auth-37"
+    },
+    {
+      "cells": {
+        "region": "eu-central-1",
+        "spend": 610,
+        "status": {
+          "text": "degraded",
+          "tone": "warn"
+        },
+        "svc": "Queue worker"
+      },
+      "id": "jobs-38"
+    },
+    {
+      "cells": {
+        "region": "us-east-1",
+        "spend": 340,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "Log ingest"
+      },
+      "id": "ingest-39"
+    },
+    {
+      "cells": {
+        "region": "ap-southeast-1",
+        "spend": 420,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "API gateway"
+      },
+      "id": "api-40"
+    },
+    {
+      "cells": {
+        "region": "ap-southeast-1",
+        "spend": 185,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "Auth service"
+      },
+      "id": "auth-41"
+    },
+    {
+      "cells": {
+        "region": "eu-central-1",
+        "spend": 610,
+        "status": {
+          "text": "degraded",
+          "tone": "warn"
+        },
+        "svc": "Queue worker"
+      },
+      "id": "jobs-42"
+    },
+    {
+      "cells": {
+        "region": "us-east-1",
+        "spend": 340,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "Log ingest"
+      },
+      "id": "ingest-43"
+    },
+    {
+      "cells": {
+        "region": "ap-southeast-1",
+        "spend": 420,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "API gateway"
+      },
+      "id": "api-44"
+    },
+    {
+      "cells": {
+        "region": "ap-southeast-1",
+        "spend": 185,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "Auth service"
+      },
+      "id": "auth-45"
+    },
+    {
+      "cells": {
+        "region": "eu-central-1",
+        "spend": 610,
+        "status": {
+          "text": "degraded",
+          "tone": "warn"
+        },
+        "svc": "Queue worker"
+      },
+      "id": "jobs-46"
+    },
+    {
+      "cells": {
+        "region": "us-east-1",
+        "spend": 340,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "Log ingest"
+      },
+      "id": "ingest-47"
+    },
+    {
+      "cells": {
+        "region": "ap-southeast-1",
+        "spend": 420,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "API gateway"
+      },
+      "id": "api-48"
+    },
+    {
+      "cells": {
+        "region": "ap-southeast-1",
+        "spend": 185,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "Auth service"
+      },
+      "id": "auth-49"
+    },
+    {
+      "cells": {
+        "region": "eu-central-1",
+        "spend": 610,
+        "status": {
+          "text": "degraded",
+          "tone": "warn"
+        },
+        "svc": "Queue worker"
+      },
+      "id": "jobs-50"
+    },
+    {
+      "cells": {
+        "region": "us-east-1",
+        "spend": 340,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "Log ingest"
+      },
+      "id": "ingest-51"
+    },
+    {
+      "cells": {
+        "region": "ap-southeast-1",
+        "spend": 420,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "API gateway"
+      },
+      "id": "api-52"
+    },
+    {
+      "cells": {
+        "region": "ap-southeast-1",
+        "spend": 185,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "Auth service"
+      },
+      "id": "auth-53"
+    },
+    {
+      "cells": {
+        "region": "eu-central-1",
+        "spend": 610,
+        "status": {
+          "text": "degraded",
+          "tone": "warn"
+        },
+        "svc": "Queue worker"
+      },
+      "id": "jobs-54"
+    },
+    {
+      "cells": {
+        "region": "us-east-1",
+        "spend": 340,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "Log ingest"
+      },
+      "id": "ingest-55"
+    },
+    {
+      "cells": {
+        "region": "ap-southeast-1",
+        "spend": 420,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "API gateway"
+      },
+      "id": "api-56"
+    },
+    {
+      "cells": {
+        "region": "ap-southeast-1",
+        "spend": 185,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "Auth service"
+      },
+      "id": "auth-57"
+    },
+    {
+      "cells": {
+        "region": "eu-central-1",
+        "spend": 610,
+        "status": {
+          "text": "degraded",
+          "tone": "warn"
+        },
+        "svc": "Queue worker"
+      },
+      "id": "jobs-58"
+    },
+    {
+      "cells": {
+        "region": "us-east-1",
+        "spend": 340,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "Log ingest"
+      },
+      "id": "ingest-59"
+    },
+    {
+      "cells": {
+        "region": "ap-southeast-1",
+        "spend": 420,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "API gateway"
+      },
+      "id": "api-60"
+    },
+    {
+      "cells": {
+        "region": "ap-southeast-1",
+        "spend": 185,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "Auth service"
+      },
+      "id": "auth-61"
+    },
+    {
+      "cells": {
+        "region": "eu-central-1",
+        "spend": 610,
+        "status": {
+          "text": "degraded",
+          "tone": "warn"
+        },
+        "svc": "Queue worker"
+      },
+      "id": "jobs-62"
+    },
+    {
+      "cells": {
+        "region": "us-east-1",
+        "spend": 340,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "Log ingest"
+      },
+      "id": "ingest-63"
+    },
+    {
+      "cells": {
+        "region": "ap-southeast-1",
+        "spend": 420,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "API gateway"
+      },
+      "id": "api-64"
+    },
+    {
+      "cells": {
+        "region": "ap-southeast-1",
+        "spend": 185,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "Auth service"
+      },
+      "id": "auth-65"
+    },
+    {
+      "cells": {
+        "region": "eu-central-1",
+        "spend": 610,
+        "status": {
+          "text": "degraded",
+          "tone": "warn"
+        },
+        "svc": "Queue worker"
+      },
+      "id": "jobs-66"
+    },
+    {
+      "cells": {
+        "region": "us-east-1",
+        "spend": 340,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "Log ingest"
+      },
+      "id": "ingest-67"
+    },
+    {
+      "cells": {
+        "region": "ap-southeast-1",
+        "spend": 420,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "API gateway"
+      },
+      "id": "api-68"
+    },
+    {
+      "cells": {
+        "region": "ap-southeast-1",
+        "spend": 185,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "Auth service"
+      },
+      "id": "auth-69"
+    },
+    {
+      "cells": {
+        "region": "eu-central-1",
+        "spend": 610,
+        "status": {
+          "text": "degraded",
+          "tone": "warn"
+        },
+        "svc": "Queue worker"
+      },
+      "id": "jobs-70"
+    },
+    {
+      "cells": {
+        "region": "us-east-1",
+        "spend": 340,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "Log ingest"
+      },
+      "id": "ingest-71"
+    },
+    {
+      "cells": {
+        "region": "ap-southeast-1",
+        "spend": 420,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "API gateway"
+      },
+      "id": "api-72"
+    },
+    {
+      "cells": {
+        "region": "ap-southeast-1",
+        "spend": 185,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "Auth service"
+      },
+      "id": "auth-73"
+    },
+    {
+      "cells": {
+        "region": "eu-central-1",
+        "spend": 610,
+        "status": {
+          "text": "degraded",
+          "tone": "warn"
+        },
+        "svc": "Queue worker"
+      },
+      "id": "jobs-74"
+    },
+    {
+      "cells": {
+        "region": "us-east-1",
+        "spend": 340,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "Log ingest"
+      },
+      "id": "ingest-75"
+    },
+    {
+      "cells": {
+        "region": "ap-southeast-1",
+        "spend": 420,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "API gateway"
+      },
+      "id": "api-76"
+    },
+    {
+      "cells": {
+        "region": "ap-southeast-1",
+        "spend": 185,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "Auth service"
+      },
+      "id": "auth-77"
+    },
+    {
+      "cells": {
+        "region": "eu-central-1",
+        "spend": 610,
+        "status": {
+          "text": "degraded",
+          "tone": "warn"
+        },
+        "svc": "Queue worker"
+      },
+      "id": "jobs-78"
+    },
+    {
+      "cells": {
+        "region": "us-east-1",
+        "spend": 340,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "Log ingest"
+      },
+      "id": "ingest-79"
+    },
+    {
+      "cells": {
+        "region": "ap-southeast-1",
+        "spend": 420,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "API gateway"
+      },
+      "id": "api-80"
+    },
+    {
+      "cells": {
+        "region": "ap-southeast-1",
+        "spend": 185,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "Auth service"
+      },
+      "id": "auth-81"
+    },
+    {
+      "cells": {
+        "region": "eu-central-1",
+        "spend": 610,
+        "status": {
+          "text": "degraded",
+          "tone": "warn"
+        },
+        "svc": "Queue worker"
+      },
+      "id": "jobs-82"
+    },
+    {
+      "cells": {
+        "region": "us-east-1",
+        "spend": 340,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "Log ingest"
+      },
+      "id": "ingest-83"
+    },
+    {
+      "cells": {
+        "region": "ap-southeast-1",
+        "spend": 420,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "API gateway"
+      },
+      "id": "api-84"
+    },
+    {
+      "cells": {
+        "region": "ap-southeast-1",
+        "spend": 185,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "Auth service"
+      },
+      "id": "auth-85"
+    },
+    {
+      "cells": {
+        "region": "eu-central-1",
+        "spend": 610,
+        "status": {
+          "text": "degraded",
+          "tone": "warn"
+        },
+        "svc": "Queue worker"
+      },
+      "id": "jobs-86"
+    },
+    {
+      "cells": {
+        "region": "us-east-1",
+        "spend": 340,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "Log ingest"
+      },
+      "id": "ingest-87"
+    },
+    {
+      "cells": {
+        "region": "ap-southeast-1",
+        "spend": 420,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "API gateway"
+      },
+      "id": "api-88"
+    },
+    {
+      "cells": {
+        "region": "ap-southeast-1",
+        "spend": 185,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "Auth service"
+      },
+      "id": "auth-89"
+    },
+    {
+      "cells": {
+        "region": "eu-central-1",
+        "spend": 610,
+        "status": {
+          "text": "degraded",
+          "tone": "warn"
+        },
+        "svc": "Queue worker"
+      },
+      "id": "jobs-90"
+    },
+    {
+      "cells": {
+        "region": "us-east-1",
+        "spend": 340,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "Log ingest"
+      },
+      "id": "ingest-91"
+    },
+    {
+      "cells": {
+        "region": "ap-southeast-1",
+        "spend": 420,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "API gateway"
+      },
+      "id": "api-92"
+    },
+    {
+      "cells": {
+        "region": "ap-southeast-1",
+        "spend": 185,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "Auth service"
+      },
+      "id": "auth-93"
+    },
+    {
+      "cells": {
+        "region": "eu-central-1",
+        "spend": 610,
+        "status": {
+          "text": "degraded",
+          "tone": "warn"
+        },
+        "svc": "Queue worker"
+      },
+      "id": "jobs-94"
+    },
+    {
+      "cells": {
+        "region": "us-east-1",
+        "spend": 340,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "Log ingest"
+      },
+      "id": "ingest-95"
+    },
+    {
+      "cells": {
+        "region": "ap-southeast-1",
+        "spend": 420,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "API gateway"
+      },
+      "id": "api-96"
+    },
+    {
+      "cells": {
+        "region": "ap-southeast-1",
+        "spend": 185,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "Auth service"
+      },
+      "id": "auth-97"
+    },
+    {
+      "cells": {
+        "region": "eu-central-1",
+        "spend": 610,
+        "status": {
+          "text": "degraded",
+          "tone": "warn"
+        },
+        "svc": "Queue worker"
+      },
+      "id": "jobs-98"
+    },
+    {
+      "cells": {
+        "region": "us-east-1",
+        "spend": 340,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "Log ingest"
+      },
+      "id": "ingest-99"
+    },
+    {
+      "cells": {
+        "region": "ap-southeast-1",
+        "spend": 420,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "API gateway"
+      },
+      "id": "api-100"
+    },
+    {
+      "cells": {
+        "region": "ap-southeast-1",
+        "spend": 185,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "Auth service"
+      },
+      "id": "auth-101"
+    },
+    {
+      "cells": {
+        "region": "eu-central-1",
+        "spend": 610,
+        "status": {
+          "text": "degraded",
+          "tone": "warn"
+        },
+        "svc": "Queue worker"
+      },
+      "id": "jobs-102"
+    },
+    {
+      "cells": {
+        "region": "us-east-1",
+        "spend": 340,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "Log ingest"
+      },
+      "id": "ingest-103"
+    },
+    {
+      "cells": {
+        "region": "ap-southeast-1",
+        "spend": 420,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "API gateway"
+      },
+      "id": "api-104"
+    },
+    {
+      "cells": {
+        "region": "ap-southeast-1",
+        "spend": 185,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "Auth service"
+      },
+      "id": "auth-105"
+    },
+    {
+      "cells": {
+        "region": "eu-central-1",
+        "spend": 610,
+        "status": {
+          "text": "degraded",
+          "tone": "warn"
+        },
+        "svc": "Queue worker"
+      },
+      "id": "jobs-106"
+    },
+    {
+      "cells": {
+        "region": "us-east-1",
+        "spend": 340,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "Log ingest"
+      },
+      "id": "ingest-107"
+    },
+    {
+      "cells": {
+        "region": "ap-southeast-1",
+        "spend": 420,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "API gateway"
+      },
+      "id": "api-108"
+    },
+    {
+      "cells": {
+        "region": "ap-southeast-1",
+        "spend": 185,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "Auth service"
+      },
+      "id": "auth-109"
+    },
+    {
+      "cells": {
+        "region": "eu-central-1",
+        "spend": 610,
+        "status": {
+          "text": "degraded",
+          "tone": "warn"
+        },
+        "svc": "Queue worker"
+      },
+      "id": "jobs-110"
+    },
+    {
+      "cells": {
+        "region": "us-east-1",
+        "spend": 340,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "Log ingest"
+      },
+      "id": "ingest-111"
+    },
+    {
+      "cells": {
+        "region": "ap-southeast-1",
+        "spend": 420,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "API gateway"
+      },
+      "id": "api-112"
+    },
+    {
+      "cells": {
+        "region": "ap-southeast-1",
+        "spend": 185,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "Auth service"
+      },
+      "id": "auth-113"
+    },
+    {
+      "cells": {
+        "region": "eu-central-1",
+        "spend": 610,
+        "status": {
+          "text": "degraded",
+          "tone": "warn"
+        },
+        "svc": "Queue worker"
+      },
+      "id": "jobs-114"
+    },
+    {
+      "cells": {
+        "region": "us-east-1",
+        "spend": 340,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "Log ingest"
+      },
+      "id": "ingest-115"
+    },
+    {
+      "cells": {
+        "region": "ap-southeast-1",
+        "spend": 420,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "API gateway"
+      },
+      "id": "api-116"
+    },
+    {
+      "cells": {
+        "region": "ap-southeast-1",
+        "spend": 185,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "Auth service"
+      },
+      "id": "auth-117"
+    },
+    {
+      "cells": {
+        "region": "eu-central-1",
+        "spend": 610,
+        "status": {
+          "text": "degraded",
+          "tone": "warn"
+        },
+        "svc": "Queue worker"
+      },
+      "id": "jobs-118"
+    },
+    {
+      "cells": {
+        "region": "us-east-1",
+        "spend": 340,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "Log ingest"
+      },
+      "id": "ingest-119"
+    },
+    {
+      "cells": {
+        "region": "ap-southeast-1",
+        "spend": 420,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "API gateway"
+      },
+      "id": "api-120"
+    },
+    {
+      "cells": {
+        "region": "ap-southeast-1",
+        "spend": 185,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "Auth service"
+      },
+      "id": "auth-121"
+    },
+    {
+      "cells": {
+        "region": "eu-central-1",
+        "spend": 610,
+        "status": {
+          "text": "degraded",
+          "tone": "warn"
+        },
+        "svc": "Queue worker"
+      },
+      "id": "jobs-122"
+    },
+    {
+      "cells": {
+        "region": "us-east-1",
+        "spend": 340,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "Log ingest"
+      },
+      "id": "ingest-123"
+    },
+    {
+      "cells": {
+        "region": "ap-southeast-1",
+        "spend": 420,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "API gateway"
+      },
+      "id": "api-124"
+    },
+    {
+      "cells": {
+        "region": "ap-southeast-1",
+        "spend": 185,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "Auth service"
+      },
+      "id": "auth-125"
+    },
+    {
+      "cells": {
+        "region": "eu-central-1",
+        "spend": 610,
+        "status": {
+          "text": "degraded",
+          "tone": "warn"
+        },
+        "svc": "Queue worker"
+      },
+      "id": "jobs-126"
+    },
+    {
+      "cells": {
+        "region": "us-east-1",
+        "spend": 340,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "Log ingest"
+      },
+      "id": "ingest-127"
+    },
+    {
+      "cells": {
+        "region": "ap-southeast-1",
+        "spend": 420,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "API gateway"
+      },
+      "id": "api-128"
+    },
+    {
+      "cells": {
+        "region": "ap-southeast-1",
+        "spend": 185,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "Auth service"
+      },
+      "id": "auth-129"
+    },
+    {
+      "cells": {
+        "region": "eu-central-1",
+        "spend": 610,
+        "status": {
+          "text": "degraded",
+          "tone": "warn"
+        },
+        "svc": "Queue worker"
+      },
+      "id": "jobs-130"
+    },
+    {
+      "cells": {
+        "region": "us-east-1",
+        "spend": 340,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "Log ingest"
+      },
+      "id": "ingest-131"
+    },
+    {
+      "cells": {
+        "region": "ap-southeast-1",
+        "spend": 420,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "API gateway"
+      },
+      "id": "api-132"
+    },
+    {
+      "cells": {
+        "region": "ap-southeast-1",
+        "spend": 185,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "Auth service"
+      },
+      "id": "auth-133"
+    },
+    {
+      "cells": {
+        "region": "eu-central-1",
+        "spend": 610,
+        "status": {
+          "text": "degraded",
+          "tone": "warn"
+        },
+        "svc": "Queue worker"
+      },
+      "id": "jobs-134"
+    },
+    {
+      "cells": {
+        "region": "us-east-1",
+        "spend": 340,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "Log ingest"
+      },
+      "id": "ingest-135"
+    },
+    {
+      "cells": {
+        "region": "ap-southeast-1",
+        "spend": 420,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "API gateway"
+      },
+      "id": "api-136"
+    },
+    {
+      "cells": {
+        "region": "ap-southeast-1",
+        "spend": 185,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "Auth service"
+      },
+      "id": "auth-137"
+    },
+    {
+      "cells": {
+        "region": "eu-central-1",
+        "spend": 610,
+        "status": {
+          "text": "degraded",
+          "tone": "warn"
+        },
+        "svc": "Queue worker"
+      },
+      "id": "jobs-138"
+    },
+    {
+      "cells": {
+        "region": "us-east-1",
+        "spend": 340,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "Log ingest"
+      },
+      "id": "ingest-139"
+    },
+    {
+      "cells": {
+        "region": "ap-southeast-1",
+        "spend": 420,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "API gateway"
+      },
+      "id": "api-140"
+    },
+    {
+      "cells": {
+        "region": "ap-southeast-1",
+        "spend": 185,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "Auth service"
+      },
+      "id": "auth-141"
+    },
+    {
+      "cells": {
+        "region": "eu-central-1",
+        "spend": 610,
+        "status": {
+          "text": "degraded",
+          "tone": "warn"
+        },
+        "svc": "Queue worker"
+      },
+      "id": "jobs-142"
+    },
+    {
+      "cells": {
+        "region": "us-east-1",
+        "spend": 340,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "Log ingest"
+      },
+      "id": "ingest-143"
+    },
+    {
+      "cells": {
+        "region": "ap-southeast-1",
+        "spend": 420,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "API gateway"
+      },
+      "id": "api-144"
+    },
+    {
+      "cells": {
+        "region": "ap-southeast-1",
+        "spend": 185,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "Auth service"
+      },
+      "id": "auth-145"
+    },
+    {
+      "cells": {
+        "region": "eu-central-1",
+        "spend": 610,
+        "status": {
+          "text": "degraded",
+          "tone": "warn"
+        },
+        "svc": "Queue worker"
+      },
+      "id": "jobs-146"
+    },
+    {
+      "cells": {
+        "region": "us-east-1",
+        "spend": 340,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "Log ingest"
+      },
+      "id": "ingest-147"
+    },
+    {
+      "cells": {
+        "region": "ap-southeast-1",
+        "spend": 420,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "API gateway"
+      },
+      "id": "api-148"
+    },
+    {
+      "cells": {
+        "region": "ap-southeast-1",
+        "spend": 185,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "Auth service"
+      },
+      "id": "auth-149"
+    },
+    {
+      "cells": {
+        "region": "eu-central-1",
+        "spend": 610,
+        "status": {
+          "text": "degraded",
+          "tone": "warn"
+        },
+        "svc": "Queue worker"
+      },
+      "id": "jobs-150"
+    },
+    {
+      "cells": {
+        "region": "us-east-1",
+        "spend": 340,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "Log ingest"
+      },
+      "id": "ingest-151"
+    },
+    {
+      "cells": {
+        "region": "ap-southeast-1",
+        "spend": 420,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "API gateway"
+      },
+      "id": "api-152"
+    },
+    {
+      "cells": {
+        "region": "ap-southeast-1",
+        "spend": 185,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "Auth service"
+      },
+      "id": "auth-153"
+    },
+    {
+      "cells": {
+        "region": "eu-central-1",
+        "spend": 610,
+        "status": {
+          "text": "degraded",
+          "tone": "warn"
+        },
+        "svc": "Queue worker"
+      },
+      "id": "jobs-154"
+    },
+    {
+      "cells": {
+        "region": "us-east-1",
+        "spend": 340,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "Log ingest"
+      },
+      "id": "ingest-155"
+    },
+    {
+      "cells": {
+        "region": "ap-southeast-1",
+        "spend": 420,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "API gateway"
+      },
+      "id": "api-156"
+    },
+    {
+      "cells": {
+        "region": "ap-southeast-1",
+        "spend": 185,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "Auth service"
+      },
+      "id": "auth-157"
+    },
+    {
+      "cells": {
+        "region": "eu-central-1",
+        "spend": 610,
+        "status": {
+          "text": "degraded",
+          "tone": "warn"
+        },
+        "svc": "Queue worker"
+      },
+      "id": "jobs-158"
+    },
+    {
+      "cells": {
+        "region": "us-east-1",
+        "spend": 340,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "Log ingest"
+      },
+      "id": "ingest-159"
+    },
+    {
+      "cells": {
+        "region": "ap-southeast-1",
+        "spend": 420,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "API gateway"
+      },
+      "id": "api-160"
+    },
+    {
+      "cells": {
+        "region": "ap-southeast-1",
+        "spend": 185,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "Auth service"
+      },
+      "id": "auth-161"
+    },
+    {
+      "cells": {
+        "region": "eu-central-1",
+        "spend": 610,
+        "status": {
+          "text": "degraded",
+          "tone": "warn"
+        },
+        "svc": "Queue worker"
+      },
+      "id": "jobs-162"
+    },
+    {
+      "cells": {
+        "region": "us-east-1",
+        "spend": 340,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "Log ingest"
+      },
+      "id": "ingest-163"
+    },
+    {
+      "cells": {
+        "region": "ap-southeast-1",
+        "spend": 420,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "API gateway"
+      },
+      "id": "api-164"
+    },
+    {
+      "cells": {
+        "region": "ap-southeast-1",
+        "spend": 185,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "Auth service"
+      },
+      "id": "auth-165"
+    },
+    {
+      "cells": {
+        "region": "eu-central-1",
+        "spend": 610,
+        "status": {
+          "text": "degraded",
+          "tone": "warn"
+        },
+        "svc": "Queue worker"
+      },
+      "id": "jobs-166"
+    },
+    {
+      "cells": {
+        "region": "us-east-1",
+        "spend": 340,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "Log ingest"
+      },
+      "id": "ingest-167"
+    },
+    {
+      "cells": {
+        "region": "ap-southeast-1",
+        "spend": 420,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "API gateway"
+      },
+      "id": "api-168"
+    },
+    {
+      "cells": {
+        "region": "ap-southeast-1",
+        "spend": 185,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "Auth service"
+      },
+      "id": "auth-169"
+    },
+    {
+      "cells": {
+        "region": "eu-central-1",
+        "spend": 610,
+        "status": {
+          "text": "degraded",
+          "tone": "warn"
+        },
+        "svc": "Queue worker"
+      },
+      "id": "jobs-170"
+    },
+    {
+      "cells": {
+        "region": "us-east-1",
+        "spend": 340,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "Log ingest"
+      },
+      "id": "ingest-171"
+    },
+    {
+      "cells": {
+        "region": "ap-southeast-1",
+        "spend": 420,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "API gateway"
+      },
+      "id": "api-172"
+    },
+    {
+      "cells": {
+        "region": "ap-southeast-1",
+        "spend": 185,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "Auth service"
+      },
+      "id": "auth-173"
+    },
+    {
+      "cells": {
+        "region": "eu-central-1",
+        "spend": 610,
+        "status": {
+          "text": "degraded",
+          "tone": "warn"
+        },
+        "svc": "Queue worker"
+      },
+      "id": "jobs-174"
+    },
+    {
+      "cells": {
+        "region": "us-east-1",
+        "spend": 340,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "Log ingest"
+      },
+      "id": "ingest-175"
+    },
+    {
+      "cells": {
+        "region": "ap-southeast-1",
+        "spend": 420,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "API gateway"
+      },
+      "id": "api-176"
+    },
+    {
+      "cells": {
+        "region": "ap-southeast-1",
+        "spend": 185,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "Auth service"
+      },
+      "id": "auth-177"
+    },
+    {
+      "cells": {
+        "region": "eu-central-1",
+        "spend": 610,
+        "status": {
+          "text": "degraded",
+          "tone": "warn"
+        },
+        "svc": "Queue worker"
+      },
+      "id": "jobs-178"
+    },
+    {
+      "cells": {
+        "region": "us-east-1",
+        "spend": 340,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "Log ingest"
+      },
+      "id": "ingest-179"
+    },
+    {
+      "cells": {
+        "region": "ap-southeast-1",
+        "spend": 420,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "API gateway"
+      },
+      "id": "api-180"
+    },
+    {
+      "cells": {
+        "region": "ap-southeast-1",
+        "spend": 185,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "Auth service"
+      },
+      "id": "auth-181"
+    },
+    {
+      "cells": {
+        "region": "eu-central-1",
+        "spend": 610,
+        "status": {
+          "text": "degraded",
+          "tone": "warn"
+        },
+        "svc": "Queue worker"
+      },
+      "id": "jobs-182"
+    },
+    {
+      "cells": {
+        "region": "us-east-1",
+        "spend": 340,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "Log ingest"
+      },
+      "id": "ingest-183"
+    },
+    {
+      "cells": {
+        "region": "ap-southeast-1",
+        "spend": 420,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "API gateway"
+      },
+      "id": "api-184"
+    },
+    {
+      "cells": {
+        "region": "ap-southeast-1",
+        "spend": 185,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "Auth service"
+      },
+      "id": "auth-185"
+    },
+    {
+      "cells": {
+        "region": "eu-central-1",
+        "spend": 610,
+        "status": {
+          "text": "degraded",
+          "tone": "warn"
+        },
+        "svc": "Queue worker"
+      },
+      "id": "jobs-186"
+    },
+    {
+      "cells": {
+        "region": "us-east-1",
+        "spend": 340,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "Log ingest"
+      },
+      "id": "ingest-187"
+    },
+    {
+      "cells": {
+        "region": "ap-southeast-1",
+        "spend": 420,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "API gateway"
+      },
+      "id": "api-188"
+    },
+    {
+      "cells": {
+        "region": "ap-southeast-1",
+        "spend": 185,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "Auth service"
+      },
+      "id": "auth-189"
+    },
+    {
+      "cells": {
+        "region": "eu-central-1",
+        "spend": 610,
+        "status": {
+          "text": "degraded",
+          "tone": "warn"
+        },
+        "svc": "Queue worker"
+      },
+      "id": "jobs-190"
+    },
+    {
+      "cells": {
+        "region": "us-east-1",
+        "spend": 340,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "Log ingest"
+      },
+      "id": "ingest-191"
+    },
+    {
+      "cells": {
+        "region": "ap-southeast-1",
+        "spend": 420,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "API gateway"
+      },
+      "id": "api-192"
+    },
+    {
+      "cells": {
+        "region": "ap-southeast-1",
+        "spend": 185,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "Auth service"
+      },
+      "id": "auth-193"
+    },
+    {
+      "cells": {
+        "region": "eu-central-1",
+        "spend": 610,
+        "status": {
+          "text": "degraded",
+          "tone": "warn"
+        },
+        "svc": "Queue worker"
+      },
+      "id": "jobs-194"
+    },
+    {
+      "cells": {
+        "region": "us-east-1",
+        "spend": 340,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "Log ingest"
+      },
+      "id": "ingest-195"
+    },
+    {
+      "cells": {
+        "region": "ap-southeast-1",
+        "spend": 420,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "API gateway"
+      },
+      "id": "api-196"
+    },
+    {
+      "cells": {
+        "region": "ap-southeast-1",
+        "spend": 185,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "Auth service"
+      },
+      "id": "auth-197"
+    },
+    {
+      "cells": {
+        "region": "eu-central-1",
+        "spend": 610,
+        "status": {
+          "text": "degraded",
+          "tone": "warn"
+        },
+        "svc": "Queue worker"
+      },
+      "id": "jobs-198"
+    },
+    {
+      "cells": {
+        "region": "us-east-1",
+        "spend": 340,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "Log ingest"
+      },
+      "id": "ingest-199"
+    }
+  ],
+  "title": "Service fleet",
+  "type": "table"
+}

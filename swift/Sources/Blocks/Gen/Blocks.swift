@@ -4863,6 +4863,7 @@ public struct Table: Codable, Equatable, Sendable {
     public var bands: [ColumnBand]?
     public var calc: [String: Expr]?
     public var columns: [Column]
+    public var density: TableDensity?
     public var edit: Gesture?
     public var empty: EmptyState?
     public var export: [ExportFormat]?
@@ -4878,10 +4879,11 @@ public struct Table: Codable, Equatable, Sendable {
     public var sort: TableSort?
     public var title: String?
 
-    public init(bands: [ColumnBand]? = nil, calc: [String: Expr]? = nil, columns: [Column], edit: Gesture? = nil, empty: EmptyState? = nil, export: [ExportFormat]? = nil, filter: Bool? = nil, hide: [TablePart]? = nil, id: String? = nil, more: Page? = nil, phone: TablePhone? = nil, reorder: Gesture? = nil, rows: [TableRow], select: TableSelect? = nil, show: Expr? = nil, sort: TableSort? = nil, title: String? = nil) {
+    public init(bands: [ColumnBand]? = nil, calc: [String: Expr]? = nil, columns: [Column], density: TableDensity? = nil, edit: Gesture? = nil, empty: EmptyState? = nil, export: [ExportFormat]? = nil, filter: Bool? = nil, hide: [TablePart]? = nil, id: String? = nil, more: Page? = nil, phone: TablePhone? = nil, reorder: Gesture? = nil, rows: [TableRow], select: TableSelect? = nil, show: Expr? = nil, sort: TableSort? = nil, title: String? = nil) {
         self.bands = bands
         self.calc = calc
         self.columns = columns
+        self.density = density
         self.edit = edit
         self.empty = empty
         self.export = export
@@ -4899,12 +4901,22 @@ public struct Table: Codable, Equatable, Sendable {
     }
 }
 
+public struct TableDensity: RawRepresentable, Hashable, Codable, Equatable, Sendable {
+    public let rawValue: String
+    public init(rawValue: String) { self.rawValue = rawValue }
+    public static let `default` = Self(rawValue: "default")
+    public static let compact = Self(rawValue: "compact")
+    public static let comfortable = Self(rawValue: "comfortable")
+    public static let all: [Self] = [.`default`, .compact, .comfortable]
+}
+
 public struct TablePart: RawRepresentable, Hashable, Codable, Equatable, Sendable {
     public let rawValue: String
     public init(rawValue: String) { self.rawValue = rawValue }
     public static let count = Self(rawValue: "count")
     public static let columns = Self(rawValue: "columns")
-    public static let all: [Self] = [.count, .columns]
+    public static let density = Self(rawValue: "density")
+    public static let all: [Self] = [.count, .columns, .density]
 }
 
 public struct TablePhone: RawRepresentable, Hashable, Codable, Equatable, Sendable {

@@ -484,3 +484,15 @@ internal func fillCells(
     announce("Filled \(targets.count) \(targets.count == 1 ? "row" : "rows")")
 }
 
+/// One horizontal pointer drag in global space, shared by local resize handles.
+internal struct ResizedDrag: ViewModifier {
+    internal let onDrag: (CGFloat) -> Void
+    internal let onEnd: () -> Void
+
+    internal func body(content: Content) -> some View {
+        content.gesture(
+            DragGesture(minimumDistance: 0, coordinateSpace: .global)
+                .onChanged { onDrag($0.translation.width) }
+                .onEnded { _ in onEnd() })
+    }
+}

@@ -1,4 +1,4 @@
-import type { Cell, Column, SortDir, Table, TableRow } from "../../gen/types.ts";
+import type { Cell, Column, SortDir, Table, TableDensity, TableRow } from "../../gen/types.ts";
 import { evaluate } from "../eval.ts";
 import type { Nudge, Rules } from "../gesture.ts";
 import { at, cellValue, keepBadge, number } from "../table.ts";
@@ -329,8 +329,34 @@ export function roles(cols: Column[]): string[] {
 /// What a column's cells are to a view: typed into, worked out, the app's numbers, or none of those.
 export const cellRole = (b: Table, x: Column) => (b.edit && editable(b, x) ? "ed" : b.calc?.[x.id] != null ? "fx" : x.kind === "number" || x.kind === "money" ? "app" : "");
 
-/// A table's column layout a view keeps in its store: the columns hidden and the order set, by id.
-export type Layout = { hidden: string[]; order: string[] };
+/// Minimum interactive column width in pixels.
+export const WIDTH_MIN = 72;
+/// Maximum interactive column width in pixels.
+export const WIDTH_MAX = 640;
+/// Row density choices in display order.
+export const DENSITIES: readonly [TableDensity, string][] = [
+  ["compact", "Compact"],
+  ["default", "Default"],
+  ["comfortable", "Comfortable"],
+];
+/// Clamps a column width in pixels into `[72, 640]`.
+export const clampWidth = (px: number) => Math.max(WIDTH_MIN, Math.min(WIDTH_MAX, Math.round(px)));
+const isDensity = (v: unknown): v is TableDensity => v === "compact" || v === "default" || v === "comfortable";
+/// A table's effective row density: layout override, else schema `density`, else `"default"`.
+export const densityOf = (b: Table, l?: { density?: TableDensity | undefined }): TableDensity => l?.density ?? (isDensity(b.density) ? b.density : "default");
+/// The innermost pinned column id on the start and end edges among `cols`.
+export function pinEdges(cols: Column[]): { start: string | null; end: string | null } {
+  let start: string | null = null;
+  let end: string | null = null;
+  for (const c of cols) {
+    if (c.pin === "start") start = c.id;
+    if (c.pin === "end" && end === null) end = c.id;
+  }
+  return { start, end };
+}
+
+/// A table's column layout a view keeps in its store: hidden columns, column order, row density and custom column widths.
+export type Layout = { hidden: string[]; order: string[]; density?: TableDensity; widths?: Record<string, number> };
 /// The values a facet filter keeps, by column id; a column with none set keeps every row.
 export type Facets = Map<string, Set<string>>;
 
@@ -338,6 +364,13 @@ const edge = (c: Column) => (c.pin === "start" ? 0 : c.pin === "end" ? 2 : 1);
 
 /// The layout as sent, as the crate's `Table::layout`: the columns marked `hide` hidden, no order set.
 export const layoutOf = (b: Table): Layout => ({ hidden: b.columns.filter((x) => x.hide).map((x) => x.id), order: [] });
+
+function readWidths(v: unknown): Record<string, number> | undefined {
+  if (typeof v !== "object" || v === null || Array.isArray(v)) return undefined;
+  const out: Record<string, number> = {};
+  for (const [k, raw] of Object.entries(v)) if (typeof raw === "number" && Number.isFinite(raw)) out[k] = clampWidth(raw);
+  return Object.keys(out).length ? out : undefined;
+}
 
 /// A layout as a store keeps it, or null when it holds none.
 export function readLayout(s: string | null): Layout | null {
@@ -348,7 +381,9 @@ export function readLayout(s: string | null): Layout | null {
       const x: unknown = Reflect.get(v, k);
       return Array.isArray(x) ? x.filter((i) => typeof i === "string") : [];
     };
-    return { hidden: ids("hidden"), order: ids("order") };
+    const rawDensity: unknown = Reflect.get(v, "density");
+    const widths = readWidths(Reflect.get(v, "widths"));
+    return { hidden: ids("hidden"), order: ids("order"), ...(isDensity(rawDensity) ? { density: rawDensity } : {}), ...(widths ? { widths } : {}) };
   } catch {
     return null;
   }

@@ -12064,6 +12064,16 @@ var defs = {
         },
         "type": "array"
       },
+      "density": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/TableDensity"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "edit": {
         "anyOf": [
           {
@@ -12193,12 +12203,28 @@ var defs = {
     ],
     "type": "object"
   },
+  "TableDensity": {
+    "anyOf": [
+      {
+        "enum": [
+          "default",
+          "compact",
+          "comfortable"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
+      }
+    ]
+  },
   "TablePart": {
     "anyOf": [
       {
         "enum": [
           "count",
-          "columns"
+          "columns",
+          "density"
         ],
         "type": "string"
       },

@@ -1,0 +1,33 @@
+{
+  "columns": [
+    {
+      "id": "svc",
+      "kind": "text",
+      "label": "Service",
+      "pin": "start",
+      "width": 18
+    },
+    {
+      "id": "region",
+      "kind": "text",
+      "label": "Region"
+    },
+    {
+      "id": "status",
+      "kind": "tone",
+      "label": "Status"
+    },
+    {
+      "currency": "USD",
+      "id": "spend",
+      "kind": "money",
+      "label": "Daily spend",
+      "total": "sum"
+    }
+  ],
+  "density": "compact",
+  "id": "dense",
+  "rows": [],
+  "title": "Service fleet",
+  "type": "table"
+}

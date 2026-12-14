@@ -38,8 +38,9 @@ words!(PhonePart {
 });
 words!(SortDir { Asc, Desc });
 words!(ExportFormat { Csv, Xlsx });
-words!(TablePart { Count, Columns });
+words!(TablePart { Count, Columns, Density });
 words!(TablePhone { Cards, Grid });
+words!(TableDensity { Default, Compact, Comfortable });
 words!(FillScope { Group, All });
 
 /// How an editable column fills down: omitted or `true` within its group (else all rows below), "group", "all", or `false` to opt out.
@@ -237,7 +238,7 @@ wire! {
 }
 
 kind! {
-    /// A data table: typed columns, rows by id, sort, filter, totals, row select and export, header bands and pinned columns; a cell may carry `{ value, badge: { text, tone?, hint? } }` (any column kind, editable or not); `hide` drops the rows count or the columns menu; `phone` `"grid"` keeps the sideways-scrolling grid with its first column fixed on a phone.
+    /// A data table: typed columns, rows by id, sort, filter, totals, row select and export, header bands, pinned columns and row density; a cell may carry `{ value, badge: { text, tone?, hint? } }` (any column kind, editable or not); `hide` drops the rows count, columns or density menu; `phone` `"grid"` keeps the sideways-scrolling grid with its first column fixed on a phone.
     pub struct Table {
         id: Option<String>,
         title: Option<String>,
@@ -254,6 +255,7 @@ kind! {
         bands: Option<Vec<ColumnBand>>,
         hide: Option<Vec<TablePart>>,
         phone: Option<TablePhone>,
+        density: Option<TableDensity>,
         #[serde(rename = "more")]
         next: Option<Page>,
     }
@@ -539,13 +541,17 @@ impl Table {
     }
 }
 
-/// A table's column layout a view keeps in its store: the columns hidden and the order set, by id.
+/// A table's column layout a view keeps in its store: hidden columns, column order, row density and custom column widths.
 #[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub struct ColumnLayout {
     #[serde(default)]
     pub hidden: Vec<String>,
     #[serde(default)]
     pub order: Vec<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub density: Option<TableDensity>,
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    pub widths: BTreeMap<String, u16>,
 }
 
 /// The values a facet filter keeps, by column id; a column with none set keeps every row.
@@ -560,6 +566,25 @@ fn edge(c: &Column) -> u8 {
 }
 
 impl Table {
+    /// The innermost pinned column id on the start and end edges among `cols`.
+    pub fn pin_edges<'a>(cols: &[&'a Column]) -> (Option<&'a str>, Option<&'a str>) {
+        let start = cols
+            .iter()
+            .rev()
+            .find(|c| c.pin == Some(Align::Start))
+            .map(|c| c.id.as_str());
+        let end = cols
+            .iter()
+            .find(|c| c.pin == Some(Align::End))
+            .map(|c| c.id.as_str());
+        (start, end)
+    }
+
+    /// The table's configured row density, defaulting to `TableDensity::Default`.
+    pub fn row_density(&self) -> TableDensity {
+        self.density.clone().unwrap_or_default()
+    }
+
     /// Every column in `l`'s order: the first column first, then those `order` names, then the rest as sent.
     pub fn arranged(&self, l: &ColumnLayout) -> Vec<&Column> {
         let rank = |c: &Column| l.order.iter().position(|i| *i == c.id).unwrap_or(usize::MAX);

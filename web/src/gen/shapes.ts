@@ -10651,6 +10651,16 @@ export const defs: Record<string, Shape> = {
         },
         "type": "array"
       },
+      "density": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/TableDensity"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "edit": {
         "anyOf": [
           {
@@ -10780,12 +10790,28 @@ export const defs: Record<string, Shape> = {
     ],
     "type": "object"
   },
+  "TableDensity": {
+    "anyOf": [
+      {
+        "enum": [
+          "default",
+          "compact",
+          "comfortable"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
+      }
+    ]
+  },
   "TablePart": {
     "anyOf": [
       {
         "enum": [
           "count",
-          "columns"
+          "columns",
+          "density"
         ],
         "type": "string"
       },

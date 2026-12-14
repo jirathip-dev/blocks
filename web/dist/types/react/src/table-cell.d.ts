@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { type Cell, type CellBadge, type Column, type Table, type TableRow } from "../../src/core/index.ts";
 import { type CellEdit } from "../../src/core/kind/table.ts";
 import { type Fill } from "../../src/gesture.ts";
+import { type PinEdges, slideRows } from "../../src/pin.ts";
 import { type Attrs } from "./h.ts";
 export type Pos = {
     row: string;
@@ -13,10 +14,10 @@ export declare const isIds: (v: unknown) => v is string[];
 export declare const isEdit: (v: unknown) => v is CellEdit;
 export declare function wrapCell(kids: ReactNode[], typed: boolean, badge: CellBadge | undefined, ing: boolean, bad: boolean, edit: ReactNode[]): ReactNode[];
 export declare function sheetNode(inner: ReactNode[], typed: boolean, badge: CellBadge | undefined, ing: boolean, bad: boolean, attrs: Attrs | null): ReactNode;
-export declare function cell(tag: "td" | "th", c: Column, part: string, kids: ReactNode[], blank: boolean, attrs?: Attrs): import("react").ReactElement<{
+export declare function cell(tag: "td" | "th", c: Column, part: string, kids: ReactNode[], blank: boolean, attrs?: Attrs, edges?: PinEdges, px?: number, wrap?: boolean): import("react").ReactElement<{
     className: string | undefined;
 }, string | import("react").JSXElementConstructor<any>>;
-export declare function slide(b: Table, box: Element | null, order: string[] | null, g: string): void;
+export declare const slide: typeof slideRows;
 export declare function fillBar(b: Table, f: Fill | null): ReactNode;
 type FillOps = {
     box: () => Element | null;

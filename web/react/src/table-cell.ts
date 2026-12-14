@@ -1,8 +1,8 @@
 import type { MouseEvent, ReactNode } from "react";
 import { type Cell, type CellBadge, type Column, type Table, type TableRow, toneVar } from "../../src/core/index.ts";
-import { atEnd, type CellEdit, cellText, chunks, fillStatus, fillTargets } from "../../src/core/kind/table.ts";
+import { atEnd, type CellEdit, cellText, fillStatus, fillTargets } from "../../src/core/kind/table.ts";
 import { commitFill, type Fill, wireFill } from "../../src/gesture.ts";
-import { pin } from "./columns.ts";
+import { colWidthCss, pin, type PinEdges, slideRows } from "../../src/pin.ts";
 import { btn } from "./draw.ts";
 import { type Attrs, h } from "./h.ts";
 
@@ -34,25 +34,17 @@ export function sheetNode(inner: ReactNode[], typed: boolean, badge: CellBadge |
   return h("span", "shv has-bdg", attrs, slot, badgeNode(badge));
 }
 
-export function cell(tag: "td" | "th", c: Column, part: string, kids: ReactNode[], blank: boolean, attrs: Attrs = {}) {
-  const cls = `${atEnd(c) ? "end" : "start"} k-${c.kind} p-${part}${c.width ? " w" : ""}${blank ? " nil" : ""}${pin(c)}`;
-  return h(tag, cls, { "data-l": c.label, ...attrs, style: c.width ? { "--w": `${c.width}ch` } : undefined }, ...kids);
+export function cell(tag: "td" | "th", c: Column, part: string, kids: ReactNode[], blank: boolean, attrs: Attrs = {}, edges?: PinEdges, px?: number, wrap = false) {
+  const sized = px !== undefined || !!c.width;
+  const edge = edges && (edges.start === c.id || edges.end === c.id);
+  const body = wrap && tag === "td" && sized && edge && kids.length ? [h("span", "tbtr", null, ...kids)] : kids;
+  const cls = `${atEnd(c) ? "end" : "start"} k-${c.kind} p-${part}${sized ? " w" : ""}${px !== undefined ? " rw" : ""}${blank ? " nil" : ""}${pin(c, edges)}`;
+  const width = colWidthCss(px, c.width);
+  const style = width ? { "--w": width } : undefined;
+  return h(tag, cls, { "data-l": c.label, ...attrs, style }, ...body);
 }
 
-export function slide(b: Table, box: Element | null, order: string[] | null, g: string): void {
-  const trs = Array.from(box?.querySelectorAll<HTMLElement>("tbody>tr") ?? []);
-  const [, all] = chunks(order ?? [], (i) => b.rows.some((r) => r.id === i && r.group));
-  const lifted = order ? (all.find((c) => c[0] === g) ?? [g]) : [];
-  let y = trs[0]?.offsetTop ?? 0;
-  for (const e of trs) {
-    e.style.transform = "";
-    e.classList.toggle("lift", lifted.includes(e.dataset["id"] ?? ""));
-  }
-  for (const e of (order ?? []).flatMap((id) => trs.find((t) => t.dataset["id"] === id) ?? [])) {
-    e.style.transform = `translateY(${y - e.offsetTop}px)`;
-    y += e.offsetHeight;
-  }
-}
+export const slide = slideRows;
 
 /// Renders the drag-status bar for an active fill preview, or null when idle.
 export function fillBar(b: Table, f: Fill | null): ReactNode {

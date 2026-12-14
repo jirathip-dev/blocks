@@ -1,4 +1,4 @@
-import type { Cell, Column, SortDir, Table, TableRow } from "../../gen/types.ts";
+import type { Cell, Column, SortDir, Table, TableDensity, TableRow } from "../../gen/types.ts";
 import type { Rules } from "../gesture.ts";
 export type GridGrab = {
     row: string;
@@ -31,9 +31,22 @@ export declare function sorted(rows: TableRow[], c?: Column, dir?: SortDir): Tab
 export declare const itemsOf: (rows: TableRow[], i: number) => TableRow[];
 export declare function roles(cols: Column[]): string[];
 export declare const cellRole: (b: Table, x: Column) => "" | "app" | "ed" | "fx";
+export declare const WIDTH_MIN = 72;
+export declare const WIDTH_MAX = 640;
+export declare const DENSITIES: readonly [TableDensity, string][];
+export declare const clampWidth: (px: number) => number;
+export declare const densityOf: (b: Table, l?: {
+    density?: TableDensity | undefined;
+}) => TableDensity;
+export declare function pinEdges(cols: Column[]): {
+    start: string | null;
+    end: string | null;
+};
 export type Layout = {
     hidden: string[];
     order: string[];
+    density?: TableDensity;
+    widths?: Record<string, number>;
 };
 export type Facets = Map<string, Set<string>>;
 export declare const layoutOf: (b: Table) => Layout;

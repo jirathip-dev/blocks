@@ -1,4 +1,4 @@
-:root{--tb-wash:10%}
+:root{--tb-wash:10%;--tb-scrim:36%}
 .tbl{position:relative;container-type:inline-size;margin:var(--seam) 0}
 .tbh{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s3);padding:var(--s2) var(--s3);border-bottom:1px solid var(--line)}
 .tbh:empty{display:none}
@@ -12,6 +12,11 @@
 .tbm{position:absolute;z-index:4;right:var(--s3);top:calc(var(--ctl) + var(--s3) * 2);display:flex;flex-direction:column;gap:var(--s1);min-width:160px;padding:var(--s2) var(--s3);background:var(--card);border:1px solid var(--edge)}
 .tbm label{display:flex;align-items:center;gap:var(--s2);min-height:var(--ctl)}
 .tbm input{margin:0}
+.tbm .tbmd{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:var(--ctl);padding:0 var(--s2);border:0;background:none;color:var(--fg);font:inherit;text-align:start;cursor:pointer}
+.tbm .tbmd::before,.tbm .tbmd::after{content:none}
+.tbm .tbmd:hover,.tbm .tbmd:focus-visible{background:var(--bg)}
+.tbm .tbmd[aria-checked=true]{color:var(--l);font-weight:600}
+.tbm .tbmd[aria-checked=true]::after{content:"✓"}
 .tbb{display:inline-block;width:48px;height:6px;margin-inline-end:var(--s2);vertical-align:middle;background:var(--line);color:var(--tc,var(--l))}
 .tbb.warn{color:var(--a)}.tbb.bad{color:var(--r)}.tbb.ok{color:var(--g)}
 .tbb>i{display:block;height:100%;background:currentColor}
@@ -29,6 +34,10 @@
 .tbl .tbck{margin:0;vertical-align:middle}
 .tbl .tbc+:is(th,td){position:sticky;left:calc(var(--s4) + var(--s3));z-index:1}
 .tbl .w{width:var(--w);max-width:var(--w);overflow:hidden;text-overflow:ellipsis}
+.tbl .rw{min-width:var(--w)}
+.tbl thead th.w,.tbl :is(th,td).w:is(.pin-s-edge,.pin-e-edge){overflow:visible}
+.tbl thead th.w .tsh,.tbl thead th.w>span:first-child{overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.tbl .tbtr{display:block;overflow:hidden;text-overflow:ellipsis}
 .tbl thead th{position:sticky;top:0;z-index:2;box-shadow:inset 0 -1px var(--line)}
 .tbl thead th:first-child,.tbl thead .tbc+th{z-index:3}
 .tbl tfoot :is(th,td){position:sticky;bottom:0;box-shadow:inset 0 1px var(--edge)}
@@ -38,9 +47,32 @@
 .tbl thead .tbbd th{text-align:center}
 .tbl thead .tbbd th.band{color:var(--fg);font-weight:600;box-shadow:inset 0 calc(1px * -1) var(--edge)}
 .tbl thead .tbbd+tr th{top:var(--ctl)}
-.tbl :is(th,td).pin-s{position:sticky;left:var(--at,0);z-index:1}
-.tbl :is(th,td).pin-e{position:sticky;right:var(--at,0);z-index:1;box-shadow:inset 1px 0 var(--line)}
-.tbl thead :is(.pin-s,.pin-e),.tbl tfoot :is(.pin-s,.pin-e){z-index:3}
+.tbl :is(th,td).pin-s{position:sticky;inset-inline-start:var(--at,0);z-index:1}
+.tbl :is(th,td).pin-e{position:sticky;inset-inline-end:var(--at,0);z-index:1}
+.tbl :is(th,td).pin-off{position:static;left:auto;right:auto;inset-inline:auto;z-index:auto}
+.tbl thead :is(.pin-s,.pin-e):not(.pin-off),.tbl tfoot :is(.pin-s,.pin-e):not(.pin-off){z-index:3}
+.tbl :is(th,td):is(.pin-s-edge,.pin-e-edge):not(.pin-off)::before{content:"";position:absolute;top:0;bottom:0;width:var(--s3);pointer-events:none;opacity:0;transition:opacity calc(var(--enter) * var(--motion,1)) var(--ease)}
+.tbl :is(th,td).pin-s-edge:not(.pin-off)::before{inset-inline-start:100%;border-inline-start:1px solid var(--edge);background:linear-gradient(to right,color-mix(in oklab,var(--scrim) var(--tb-scrim),transparent),transparent)}
+.tbl :is(th,td).pin-e-edge:not(.pin-off)::before{inset-inline-end:100%;border-inline-end:1px solid var(--edge);background:linear-gradient(to left,color-mix(in oklab,var(--scrim) var(--tb-scrim),transparent),transparent)}
+[dir=rtl] .tbl :is(th,td).pin-s-edge:not(.pin-off)::before{background:linear-gradient(to left,color-mix(in oklab,var(--scrim) var(--tb-scrim),transparent),transparent)}
+[dir=rtl] .tbl :is(th,td).pin-e-edge:not(.pin-off)::before{background:linear-gradient(to right,color-mix(in oklab,var(--scrim) var(--tb-scrim),transparent),transparent)}
+.tbw[data-scroll-start=true] :is(th,td).pin-s-edge:not(.pin-off)::before,.tbw[data-scroll-end=true] :is(th,td).pin-e-edge:not(.pin-off)::before{opacity:1}
+.tbw:not([data-scroll]) :is(th,td):is(.pin-s-edge,.pin-e-edge):not(.pin-off)::before{opacity:1;background:none}
+@keyframes tb-pin-s{0%{opacity:0}1%,100%{opacity:1}}
+@keyframes tb-pin-e{0%,99%{opacity:1}100%{opacity:0}}
+@supports (animation-timeline:scroll(x)){
+.tbw:not([data-scroll]) :is(th,td).pin-s-edge:not(.pin-off)::before{background:linear-gradient(to right,color-mix(in oklab,var(--scrim) var(--tb-scrim),transparent),transparent);animation:tb-pin-s linear both;animation-timeline:scroll(nearest x)}
+.tbw:not([data-scroll]) :is(th,td).pin-e-edge:not(.pin-off)::before{background:linear-gradient(to left,color-mix(in oklab,var(--scrim) var(--tb-scrim),transparent),transparent);animation:tb-pin-e linear both;animation-timeline:scroll(nearest x)}
+}
+.tbl .tbrs{position:absolute;inset-block:0;inset-inline-end:calc(var(--s2) / -2);z-index:4;width:var(--s2);cursor:col-resize;touch-action:none}
+.tbl thead th:last-child>.tbrs{inset-inline-end:0}
+.tbl .tbrs::after{content:"";position:absolute;inset-block:var(--s2);inset-inline-start:calc(var(--s2) / 2);width:1px;background:var(--line);pointer-events:none}
+.tbl thead th:last-child>.tbrs::after{inset-inline-start:auto;inset-inline-end:0}
+.tbl .tbrs:hover::after,.tbl .tbrs:focus-visible::after{inset-block:0;inset-inline-start:calc(var(--s2) / 2 - 1px);width:var(--ring);background:var(--l)}
+.tbl thead th:last-child>.tbrs:is(:hover,:focus-visible,[data-resizing=true])::after{inset-inline-start:auto;inset-inline-end:0}
+.tbl .tbrs:focus-visible{outline:var(--ring) solid var(--l);outline-offset:calc(var(--ring) * -1)}
+.tbl .tbrs[data-resizing=true]::after{top:0;bottom:auto;height:var(--guide-h,100%);inset-inline-start:calc(var(--s2) / 2 - 1px);width:var(--ring);background:var(--l)}
+.tbl thead th[scope=col]:has(>.tbrs) .tsh{padding-inline-end:var(--s2)}
 .tbm .tbmr{display:flex;align-items:center;gap:var(--s1)}
 .tbm .tbmr label{flex:1}
 .tbl thead i{display:inline-block;width:1.2ch;font-style:normal;text-align:center}
@@ -59,6 +91,13 @@
 .tbl td:has(>.empty){padding:0;border:0;white-space:normal}
 .tbl td>.empty{margin:0;border:0;border-radius:0;background:transparent}
 .tbl.ed tbody td,.tbl.ed tfoot :is(th,td){height:var(--hit);box-sizing:border-box;padding-block:0}
+.tbl[data-density=compact] tbody td,.tbl[data-density=compact] tfoot :is(th,td){padding:var(--s1) var(--s2)}
+.tbl[data-density=compact] thead th{padding-inline:var(--s2)}
+.tbl[data-density=compact].ed tbody td,.tbl[data-density=compact].ed tfoot :is(th,td){height:var(--ctl)}
+.tbl[data-density=comfortable] tbody td,.tbl[data-density=comfortable] tfoot :is(th,td){padding:var(--s3) var(--s4)}
+.tbl[data-density=comfortable] thead th{height:calc(var(--ctl) + var(--s2));padding-inline:var(--s4)}
+.tbl[data-density=comfortable] thead .tbbd+tr th{top:calc(var(--ctl) + var(--s2))}
+.tbl[data-density=comfortable] .tsh{height:calc(var(--ctl) + var(--s2))}
 .tbl .tbg{width:var(--hit);padding:0;text-align:center}
 .tbl .tbg+:is(th,td){position:sticky;left:var(--hit);z-index:1}
 .tbl .tbg+.tbc+:is(th,td){position:sticky;left:calc(var(--hit) + var(--s4) + var(--s3));z-index:1}
@@ -120,7 +159,12 @@
 .tbsh .shfd{flex:none;min-height:var(--hit);padding:0 var(--s2);font-size:var(--fs-meta)}
 .tbsh .shf.sent .shv,.tbsh .shf.wait .shv{color:var(--mute)}
 .tbsh .shf.wait .shv::after{content:" ↻"}
+@media (max-width:599px){
+.tbs{height:var(--hit);min-height:var(--hit)}
+.tbm .tbmd{min-height:var(--hit)}
+}
 @container (width < 600px){
+.tbl .tbrs{display:none}
 .tbq{order:1;flex:1 1 55%;width:auto;min-width:0}
 .tbm label{min-height:var(--hit)}
 .tbl .tbfd{min-width:var(--hit);min-height:var(--hit);margin:calc(var(--s2) * -1) 0 calc(var(--s2) * -1) calc(var(--s2) * -1)}
@@ -131,7 +175,7 @@
 .tbl[data-phone=grid] .tbc+:is(th,td){left:var(--hit)}
 .tbl[data-phone=grid] .tbg+.tbc+:is(th,td){left:calc(var(--hit) * 2)}
 .tbl:not([data-phone=grid]) .tbw{max-height:none;overflow:visible}
-.tbl:not([data-phone=grid]) .w{width:auto;max-width:none}
+.tbl:not([data-phone=grid]) .w{width:auto;max-width:none;min-width:0}
 .tbl:not([data-phone=grid]) .tbc{display:block;order:0;width:auto;margin-inline-start:calc(var(--s3) * -1)}
 .tbl:not([data-phone=grid]) .tbc .tbtk{margin-block:calc(var(--s2) * -1)}
 .tbl:not([data-phone=grid]) .tbc+:is(th,td){position:static}
@@ -143,10 +187,13 @@
 .tbl:not([data-phone=grid]) thead{display:none}
 .tbl:not([data-phone=grid]) :is(table,tbody,tfoot){display:block}
 .tbl:not([data-phone=grid]) tr{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 var(--s2);min-height:var(--hit);box-sizing:border-box;padding:var(--s2) var(--s3);border-bottom:1px solid var(--line)}
+.tbl[data-density=compact]:not([data-phone=grid]) tr{padding:var(--s1) var(--s3);min-height:var(--hit)}
+.tbl[data-density=comfortable]:not([data-phone=grid]) tr{padding:var(--s3) var(--s3);gap:var(--s1) var(--s2);min-height:calc(var(--hit) + var(--s3))}
 .tbl:not([data-phone=grid]) tr::before{content:"";order:4;flex-basis:100%;height:var(--s1)}
 .tbl:not([data-phone=grid]) tbody tr:last-child{border-bottom:0}
 .tbl:not([data-phone=grid]) :is(th,td),.tbl:not([data-phone=grid]) tfoot :is(th,td){display:none;position:static;padding:0;border:0;background:none}
 .tbl:not([data-phone=grid]) :is(th,td):is(.pin-s,.pin-e){position:static;box-shadow:none}
+.tbl:not([data-phone=grid]) :is(th,td):is(.pin-s-edge,.pin-e-edge)::before{content:none}
 .tbl:not([data-phone=grid]) tbody tr.tap:hover>td{background:none}
 .tbl:not([data-phone=grid]) .p-title{display:block;order:1;flex:1;min-width:0;white-space:normal}
 .tbl:not([data-phone=grid]) .p-tag{display:block;order:2}

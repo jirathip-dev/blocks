@@ -549,6 +549,167 @@ test("on a phone a pick cell is the row's tag, and its sheet field opens the sam
   await page.close();
 });
 
+const budget = JSON.parse(read("../../../fixtures/blocks/table-budget.json"));
+const matrix = JSON.parse(read("../../../fixtures/blocks/table-matrix.json"));
+
+test("density switcher toggles compact, default and comfortable row heights, respects hide: density, and keeps 44px phone tap targets", async () => {
+  const { page } = await open();
+  const rowH = () => page.$eval(".tbl tbody tr", (r) => r.getBoundingClientRect().height);
+  strictEqual(await page.$eval(".tbl", (e) => e.dataset.density), undefined);
+  const defH = await rowH();
+  await page.locator(".tbh button", { hasText: "density" }).click();
+  await page.getByRole("radio", { name: "Compact" }).click();
+  strictEqual(await page.$eval(".tbl", (e) => e.dataset.density), "compact");
+  ok(await page.locator(".tbh button", { hasText: "density · compact" }).isVisible());
+  const compactH = await rowH();
+  ok(compactH < defH, `compact ${compactH} < default ${defH}`);
+  await page.locator(".tbh button", { hasText: "density · compact" }).click();
+  await page.getByRole("radio", { name: "Comfortable" }).click();
+  strictEqual(await page.$eval(".tbl", (e) => e.dataset.density), "comfortable");
+  const comfyH = await rowH();
+  ok(comfyH > defH, `comfortable ${comfyH} > default ${defH}`);
+  await page.locator(".tbh button", { hasText: "density · comfortable" }).click();
+  await page.getByRole("radio", { name: "Comfortable" }).focus();
+  await page.keyboard.press("Escape");
+  strictEqual(await page.evaluate(() => document.activeElement?.textContent?.trim()), "density · comfortable");
+  await page.close();
+
+  const hidden = await open({ block: { ...table, hide: ["density"] } });
+  strictEqual(await hidden.page.locator(".tbh button", { hasText: "density" }).count(), 0);
+  await hidden.page.close();
+
+  const phone = await open({ width: 390, block: { ...table, density: "compact" } });
+  await phone.page.locator(".tbh button", { hasText: "density · compact" }).click();
+  const metrics = await phone.page.evaluate(() => ({
+    row: document.querySelector(".tbl tbody tr").getBoundingClientRect().height,
+    sort: document.querySelector(".tbs").getBoundingClientRect().height,
+    density: document.querySelector(".tbmd").getBoundingClientRect().height,
+  }));
+  ok(metrics.row >= 44, `phone compact row ${metrics.row}px >= 44px`);
+  ok(metrics.sort >= 44, `phone sort ${metrics.sort}px >= 44px`);
+  ok(metrics.density >= 44, `phone density ${metrics.density}px >= 44px`);
+  await phone.page.close();
+});
+
+test("column resize handles drag, cancel on Escape, double-click auto-fit/reset, keyboard resize, sync totals/pins, and reset widths", async () => {
+  const { page } = await open({ block: budget });
+  const handle = page.getByRole("separator", { name: "Resize Line column" });
+  const widths = () =>
+    page.evaluate(() => ({
+      th: Math.round(document.querySelector('thead th[data-l="Line"]').getBoundingClientRect().width),
+      td: Math.round(document.querySelector('tbody td[data-l="Line"]').getBoundingClientRect().width),
+      tf: Math.round(document.querySelector('tfoot th[scope="row"]').getBoundingClientRect().width),
+    }));
+  const before = await widths();
+  const box = await handle.boundingBox();
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(box.x + box.width / 2 + 80, box.y + box.height / 2);
+  await page.mouse.up();
+  const dragged = await widths();
+  ok(dragged.th > before.th + 40, `dragged width ${dragged.th} > ${before.th}`);
+  ok(Math.abs(dragged.th - dragged.td) <= 1 && Math.abs(dragged.th - dragged.tf) <= 1, JSON.stringify(dragged));
+
+  const box2 = await handle.boundingBox();
+  await page.mouse.move(box2.x + box2.width / 2, box2.y + box2.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(box2.x + box2.width / 2 + 60, box2.y + box2.height / 2);
+  await page.keyboard.press("Escape");
+  await page.mouse.up();
+  strictEqual((await widths()).th, dragged.th);
+
+  await handle.focus();
+  await page.keyboard.press("ArrowRight");
+  strictEqual((await widths()).th, dragged.th + 16);
+  await page.keyboard.press("Shift+ArrowRight");
+  strictEqual((await widths()).th, dragged.th + 64);
+  await page.keyboard.press("Home");
+  strictEqual((await widths()).th, before.th);
+
+  await handle.dblclick();
+  const fitted = await widths();
+  ok(fitted.th >= 72 && fitted.th <= 640, `auto-fit ${fitted.th}`);
+  await handle.dblclick();
+  strictEqual((await widths()).th, before.th);
+
+  await handle.focus();
+  await page.keyboard.press("Shift+ArrowRight");
+  await page.locator(".tbh button", { hasText: "columns" }).click();
+  await page.locator(".tbm button", { hasText: "reset widths" }).click();
+  strictEqual((await widths()).th, before.th);
+  await page.close();
+
+  const phone = await open({ block: matrix, width: 390 });
+  strictEqual(await phone.page.$eval(".tbrs", (e) => getComputedStyle(e).display), "none");
+  await phone.page.close();
+});
+
+test("pinned columns draw dividers and scrim only while scrolled, support dark mode, and enforce 50% narrow pin budget", async () => {
+  const { page } = await open({ block: budget });
+  await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
+  const state = () =>
+    page.evaluate(() => {
+      const w = document.querySelector(".tbw");
+      const s = document.querySelector("thead th.pin-s-edge");
+      const e = document.querySelector("thead th.pin-e-edge");
+      return {
+        start: w.dataset.scrollStart ?? null,
+        end: w.dataset.scrollEnd ?? null,
+        sOp: s ? Number.parseFloat(getComputedStyle(s, "::before").opacity) : -1,
+        eOp: e ? Number.parseFloat(getComputedStyle(e, "::before").opacity) : -1,
+        max: w.scrollWidth - w.clientWidth,
+      };
+    });
+  const atStart = await state();
+  strictEqual(atStart.start, null);
+  strictEqual(atStart.end, "true");
+  strictEqual(atStart.sOp, 0);
+  strictEqual(atStart.eOp, 1);
+
+  await page.$eval(".tbw", (w) => (w.scrollLeft = 180));
+  await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
+  const mid = await state();
+  strictEqual(mid.start, "true");
+  strictEqual(mid.end, "true");
+  strictEqual(mid.sOp, 1);
+  strictEqual(mid.eOp, 1);
+
+  await page.$eval(".tbw", (w) => (w.scrollLeft = w.scrollWidth));
+  await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
+  const atEnd = await state();
+  strictEqual(atEnd.start, "true");
+  strictEqual(atEnd.end, null);
+  strictEqual(atEnd.sOp, 1);
+  strictEqual(atEnd.eOp, 0);
+
+  await page.addStyleTag({ content: css(defaultPair.dark) });
+  await page.$eval(".tbw", (w) => (w.scrollLeft = 180));
+  await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
+  const darkMid = await state();
+  strictEqual(darkMid.sOp, 1);
+  strictEqual(darkMid.eOp, 1);
+  await page.close();
+
+  const narrowCols = budget.columns.map((c, i) => (i === 1 ? { ...c, pin: "start" } : c));
+  const narrow = await open({ block: { ...budget, columns: narrowCols, phone: "grid" }, width: 390 });
+  await narrow.page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
+  const pins = await narrow.page.evaluate(() => ({
+    lineOff: document.querySelector('thead th[data-l="Line"]').classList.contains("pin-off"),
+    deptOff: document.querySelector('thead th[data-l="Department"]').classList.contains("pin-off"),
+    startEdges: [...document.querySelectorAll("thead tr:last-child th.pin-s-edge")].map((e) => e.dataset.l),
+  }));
+  strictEqual(pins.lineOff, false);
+  strictEqual(pins.deptOff, true);
+  deepStrictEqual(pins.startEdges, ["Line"]);
+  await narrow.page.close();
+
+  const fits = await open({ block: { ...budget, columns: budget.columns.slice(0, 2) }, width: 1440 });
+  await fits.page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
+  const noOver = await fits.page.$eval(".tbw", (w) => [w.dataset.scrollStart ?? null, w.dataset.scrollEnd ?? null]);
+  deepStrictEqual(noOver, [null, null]);
+  await fits.page.close();
+});
+
 const rates = JSON.parse(read("../../../fixtures/blocks/table-rates.json"));
 
 test("editable columns default to fill within their group, fill: false opts out, and dragging previews, clamps, cancels on Escape, and sends one edit per filled row", async () => {

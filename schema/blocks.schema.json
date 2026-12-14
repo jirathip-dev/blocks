@@ -12198,7 +12198,7 @@
     },
     "Table": {
       "additionalProperties": true,
-      "description": "A data table: typed columns, rows by id, sort, filter, totals, row select and export, header bands and pinned columns; a cell may carry `{ value, badge: { text, tone?, hint? } }` (any column kind, editable or not); `hide` drops the rows count or the columns menu; `phone` `\"grid\"` keeps the sideways-scrolling grid with its first column fixed on a phone.",
+      "description": "A data table: typed columns, rows by id, sort, filter, totals, row select and export, header bands, pinned columns and row density; a cell may carry `{ value, badge: { text, tone?, hint? } }` (any column kind, editable or not); `hide` drops the rows count, columns or density menu; `phone` `\"grid\"` keeps the sideways-scrolling grid with its first column fixed on a phone.",
       "properties": {
         "bands": {
           "items": {
@@ -12223,6 +12223,16 @@
             "$ref": "#/$defs/Column"
           },
           "type": "array"
+        },
+        "density": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TableDensity"
+            },
+            {
+              "type": "null"
+            }
+          ]
         },
         "edit": {
           "anyOf": [
@@ -12353,12 +12363,28 @@
       ],
       "type": "object"
     },
+    "TableDensity": {
+      "anyOf": [
+        {
+          "enum": [
+            "default",
+            "compact",
+            "comfortable"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "string"
+        }
+      ]
+    },
     "TablePart": {
       "anyOf": [
         {
           "enum": [
             "count",
-            "columns"
+            "columns",
+            "density"
           ],
           "type": "string"
         },

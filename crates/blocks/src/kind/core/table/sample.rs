@@ -582,6 +582,51 @@ fn matrix() -> Block {
     Block::Table(Box::new(table))
 }
 
+fn dense() -> Block {
+    let columns = vec![
+        Column {
+            pin: Some(Align::Start),
+            width: Some(18),
+            ..col("svc", "Service", ColumnKind::Text)
+        },
+        col("region", "Region", ColumnKind::Text),
+        col("status", "Status", ColumnKind::Tone),
+        Column {
+            currency: Some("USD".into()),
+            total: Some(Total::Sum),
+            ..col("spend", "Daily spend", ColumnKind::Money)
+        },
+    ];
+    let row = |id: &str, svc: &str, region: &str, status: &str, tone: Tone, spend: u32| TableRow {
+        id: id.into(),
+        cells: BTreeMap::from([
+            ("svc".to_string(), Cell::Text(svc.into())),
+            ("region".into(), Cell::Text(region.into())),
+            (
+                "status".into(),
+                Cell::Label(Label {
+                    text: status.into(),
+                    tone: Some(tone),
+                    ..Label::default()
+                }),
+            ),
+            ("spend".into(), Cell::Number(spend.into())),
+        ]),
+        ..TableRow::default()
+    };
+    let rows = vec![
+        row("api", "API gateway", "ap-southeast-1", "healthy", Tone::Ok, 420),
+        row("auth", "Auth service", "ap-southeast-1", "healthy", Tone::Ok, 185),
+        row("jobs", "Queue worker", "eu-central-1", "degraded", Tone::Warn, 610),
+        row("ingest", "Log ingest", "us-east-1", "healthy", Tone::Ok, 340),
+    ];
+    let table = Table::new(columns, rows)
+        .id("dense")
+        .title("Service fleet")
+        .density(super::TableDensity::Compact);
+    Block::Table(Box::new(table))
+}
+
 fn badge_cell(value: CellValue, text: &str, tone: Tone, hint: &str) -> Cell {
     Cell::Badged(Box::new(BadgedCell {
         value,
@@ -749,6 +794,7 @@ pub(in crate::kind::core) fn sample() -> Vec<Block> {
         costs(),
         budget(),
         matrix(),
+        dense(),
         badges(),
         rates(),
     ]

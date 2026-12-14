@@ -3,10 +3,12 @@ use serde_json::{Map, Number, Value};
 
 use super::fallback;
 use crate::kind::{
-    Align, Cell, CellBadge, CellValue, Column, ColumnKind, ColumnLayout, PhonePart, SortDir, Table, TablePart,
-    TablePhone, TableRow, Total,
+    Align, Cell, CellBadge, CellValue, Column, ColumnKind, ColumnLayout, PhonePart, SortDir, Table, TableDensity,
+    TablePart, TablePhone, TableRow, Total,
 };
 use crate::site::write::{esc, W};
+
+type PinEdges<'a> = (Option<&'a str>, Option<&'a str>);
 
 fn word<T: Serialize>(t: &T) -> String {
     serde_json::to_value(t)
@@ -15,15 +17,25 @@ fn word<T: Serialize>(t: &T) -> String {
         .unwrap_or_default()
 }
 
-fn class(c: &Column, role: &PhonePart, blank: bool) -> String {
+fn pin_cls(c: &Column, edges: PinEdges<'_>) -> &'static str {
+    match c.pin {
+        Some(Align::Start) if edges.0 == Some(c.id.as_str()) => " pin-s pin-s-edge",
+        Some(Align::Start) => " pin-s",
+        Some(Align::End) if edges.1 == Some(c.id.as_str()) => " pin-e pin-e-edge",
+        Some(Align::End) => " pin-e",
+        _ => "",
+    }
+}
+
+fn is_edge(c: &Column, edges: PinEdges<'_>) -> bool {
+    edges.0 == Some(c.id.as_str()) || edges.1 == Some(c.id.as_str())
+}
+
+fn class(c: &Column, role: &PhonePart, blank: bool, edges: PinEdges<'_>) -> String {
     let side = if c.end() { "end" } else { "start" };
     let mut out = format!("{side} k-{} p-{}", word(&c.kind), word(role));
     out.push_str(if c.width.is_some() { " w" } else { "" });
-    out.push_str(match c.pin {
-        Some(Align::Start) => " pin-s",
-        Some(Align::End) => " pin-e",
-        _ => "",
-    });
+    out.push_str(pin_cls(c, edges));
     out.push_str(if blank { " nil" } else { "" });
     out
 }
@@ -110,7 +122,7 @@ fn value(w: &mut W<'_>, t: &Table, r: &TableRow, c: &Column, v: Option<&Cell>, t
     }
 }
 
-fn cell(w: &mut W<'_>, t: &Table, r: &TableRow, c: &Column, role: &PhonePart) {
+fn cell(w: &mut W<'_>, t: &Table, r: &TableRow, c: &Column, role: &PhonePart, edges: PinEdges<'_>) {
     let v = r.cells.get(&c.id);
     let text = v.map(|v| c.shown(v, w.thai)).unwrap_or_default();
     let style = width(c);
@@ -118,7 +130,8 @@ fn cell(w: &mut W<'_>, t: &Table, r: &TableRow, c: &Column, role: &PhonePart) {
     attrs.extend(style.as_deref().map(|s| ("style", s)));
     attrs.extend(c.width.and(v).map(|_| ("title", text.as_str())));
     let est = if r.is_estimated(&c.id) { " est" } else { "" };
-    w.open("td", &format!("{}{est}", class(c, role, v.is_none())), &attrs);
+    w.open("td", &format!("{}{est}", class(c, role, v.is_none(), edges)), &attrs);
+    let wrap = c.width.is_some() && is_edge(c, edges);
     if let Some(b) = v.and_then(Cell::badge) {
         w.open("span", "tbv", &[]);
         w.open("span", "tbtx", &[]);
@@ -126,19 +139,25 @@ fn cell(w: &mut W<'_>, t: &Table, r: &TableRow, c: &Column, role: &PhonePart) {
         w.close("span");
         badge(w, b);
         w.close("span");
+    } else if wrap {
+        w.open("span", "tbtr", &[]);
+        value(w, t, r, c, v, &text);
+        w.close("span");
     } else {
         value(w, t, r, c, v, &text);
     }
     w.close("td");
 }
 
-fn foot(w: &mut W<'_>, cols: &[&Column], roles: &[PhonePart], rows: &[&TableRow]) {
+fn foot(w: &mut W<'_>, cols: &[&Column], roles: &[PhonePart], rows: &[&TableRow], edges: PinEdges<'_>) {
     if !cols.iter().any(|c| c.total.is_some()) {
         return;
     }
-    w.raw("<tfoot><tr><th class=\"p-title\" scope=\"row\">");
+    let first_pin = cols.first().map_or("", |c| pin_cls(c, edges));
+    w.raw("<tfoot><tr>");
+    w.open("th", &format!("p-title{first_pin}"), &[("scope", "row")]);
     w.text(w.locale.word("total"));
-    w.raw("</th>");
+    w.close("th");
     for (c, role) in cols.iter().zip(roles).skip(1) {
         let role = if *role == PhonePart::Title {
             &PhonePart::Meta
@@ -146,7 +165,7 @@ fn foot(w: &mut W<'_>, cols: &[&Column], roles: &[PhonePart], rows: &[&TableRow]
             role
         };
         let total = c.total(rows);
-        w.open("td", &class(c, role, total.is_none()), &[("data-l", &c.label)]);
+        w.open("td", &class(c, role, total.is_none(), edges), &[("data-l", &c.label)]);
         if let Some((agg, v)) = total {
             if !agg.is_empty() {
                 w.el("span", "agg", agg);
@@ -163,11 +182,11 @@ fn sent(t: &Table) -> ColumnLayout {
     let hidden = t.columns.iter().filter(|c| c.hide == Some(true));
     ColumnLayout {
         hidden: hidden.map(|c| c.id.clone()).collect(),
-        order: vec![],
+        ..ColumnLayout::default()
     }
 }
 
-fn group(w: &mut W<'_>, t: &Table, b: &Value, rows: &[TableRow], at: usize) {
+fn group(w: &mut W<'_>, t: &Table, b: &Value, rows: &[TableRow], at: usize, edges: PinEdges<'_>) {
     let Some(r) = rows.get(at) else { return };
     let cols: Vec<&Column> = t.laid(&sent(t));
     let roles = Table::roles(&cols);
@@ -181,12 +200,12 @@ fn group(w: &mut W<'_>, t: &Table, b: &Value, rows: &[TableRow], at: usize) {
     w.open("tr", &tr(r, "grp"), &rat);
     for (i, (c, role)) in cols.iter().zip(&roles).enumerate() {
         if i > 0 && r.cells.contains_key(&c.id) {
-            cell(w, t, r, c, role);
+            cell(w, t, r, c, role, edges);
             continue;
         }
         let sub = Table::subtotal(c, rows, at).filter(|_| c.total != Some(Total::Count) && i > 0);
         let blank = i > 0 && sub.is_none();
-        w.open("td", &class(c, role, blank), &[("data-l", &c.label)]);
+        w.open("td", &class(c, role, blank, edges), &[("data-l", &c.label)]);
         if i == 0 {
             if let Some(open) = r.fold.as_ref().map(|f| f.open) {
                 let v = Map::from_iter([("row".into(), Value::String(r.id.clone())), ("open".into(), Value::Bool(!open))]);
@@ -208,14 +227,31 @@ fn group(w: &mut W<'_>, t: &Table, b: &Value, rows: &[TableRow], at: usize) {
     w.close("tr");
 }
 
-fn head(w: &mut W<'_>, t: &Table, cols: &[&Column]) {
+fn band_pin(run: &[&Column], edges: PinEdges<'_>) -> &'static str {
+    let same = run
+        .first()
+        .and_then(|first| run.iter().all(|c| c.pin == first.pin).then_some(first.pin.as_ref()?));
+    match same {
+        Some(Align::Start) if run.iter().any(|c| edges.0 == Some(c.id.as_str())) => " pin-s pin-s-edge",
+        Some(Align::Start) => " pin-s",
+        Some(Align::End) if run.iter().any(|c| edges.1 == Some(c.id.as_str())) => " pin-e pin-e-edge",
+        Some(Align::End) => " pin-e",
+        _ => "",
+    }
+}
+
+fn head(w: &mut W<'_>, t: &Table, cols: &[&Column], edges: PinEdges<'_>) {
     w.raw("<thead>");
     let bands = Table::banded(t.bands.as_deref().unwrap_or_default(), cols);
     if !bands.is_empty() {
         w.raw("<tr class=\"tbbd\">");
+        let mut at = 0usize;
         for (label, span) in &bands {
-            let span = span.to_string();
-            w.open("th", if label.is_some() { "band" } else { "" }, &[("scope", "colgroup"), ("colspan", &span)]);
+            let run: Vec<&Column> = cols.iter().skip(at).take(*span).copied().collect();
+            at = at.saturating_add(*span);
+            let band_class = format!("{}{}", if label.is_some() { "band" } else { "" }, band_pin(&run, edges));
+            let span_s = span.to_string();
+            w.open("th", &band_class, &[("scope", "colgroup"), ("colspan", &span_s)]);
             w.text(label.as_deref().unwrap_or_default());
             w.close("th");
         }
@@ -230,7 +266,7 @@ fn head(w: &mut W<'_>, t: &Table, cols: &[&Column]) {
         attrs.extend(on.map(|d| ("aria-sort", if d { "descending" } else { "ascending" })));
         attrs.extend(fill.map(|f| ("data-fill", f)));
         attrs.extend(style.as_deref().map(|s| ("style", s)));
-        w.open("th", &class(c, &PhonePart::Meta, false), &attrs);
+        w.open("th", &class(c, &PhonePart::Meta, false, edges), &attrs);
         w.el("span", "", &c.label);
         if let Some(u) = c.unit() {
             w.el("span", "tbu", &u);
@@ -241,12 +277,12 @@ fn head(w: &mut W<'_>, t: &Table, cols: &[&Column]) {
     w.raw("</tr></thead><tbody>");
 }
 
-fn body(w: &mut W<'_>, t: &Table, b: &Value, rows: &[TableRow], cols: &[&Column], roles: &[PhonePart]) {
+fn body(w: &mut W<'_>, t: &Table, b: &Value, rows: &[TableRow], cols: &[&Column], roles: &[PhonePart], edges: PinEdges<'_>) {
     let mut shut = false;
     for (at, r) in rows.iter().enumerate() {
         if r.is_group() {
             shut = r.is_shut();
-            group(w, t, b, rows, at);
+            group(w, t, b, rows, at, edges);
             continue;
         }
         if shut {
@@ -261,7 +297,7 @@ fn body(w: &mut W<'_>, t: &Table, b: &Value, rows: &[TableRow], cols: &[&Column]
         rat.extend(rstyle.as_deref().map(|s| ("style", s)));
         w.open("tr", &tr(r, if r.tap.is_some() { "tap" } else { "" }), &rat);
         for (c, role) in cols.iter().zip(roles) {
-            cell(w, t, r, c, role);
+            cell(w, t, r, c, role, edges);
         }
         w.close("tr");
     }
@@ -273,12 +309,16 @@ pub(super) fn draw(w: &mut W<'_>, b: &Value) {
     };
     let n = t.rows.iter().filter(|r| !r.is_group()).count();
     let ed = t.edit.is_some() || t.reorder.is_some();
-    let at: &[(&str, &str)] = if t.phone == Some(TablePhone::Grid) {
-        &[("data-phone", "grid")]
-    } else {
-        &[]
-    };
-    w.open_block("div", if ed { "tbl as-surface ed" } else { "tbl as-surface" }, b, at);
+    let mut at: Vec<(&str, &str)> = vec![];
+    if t.phone == Some(TablePhone::Grid) {
+        at.push(("data-phone", "grid"));
+    }
+    match t.density {
+        Some(TableDensity::Compact) => at.push(("data-density", "compact")),
+        Some(TableDensity::Comfortable) => at.push(("data-density", "comfortable")),
+        _ => {}
+    }
+    w.open_block("div", if ed { "tbl as-surface ed" } else { "tbl as-surface" }, b, &at);
     if t.title.is_some() || (n > 0 && t.shows(&TablePart::Count)) {
         w.open("div", "tbh", &[]);
         if let Some(title) = &t.title {
@@ -297,9 +337,10 @@ pub(super) fn draw(w: &mut W<'_>, b: &Value) {
     w.el("caption", "", t.title.as_deref().unwrap_or("Table"));
     let cols: Vec<&Column> = t.laid(&sent(&t));
     let roles = Table::roles(&cols);
-    head(w, &t, &cols);
+    let edges = Table::pin_edges(&cols);
+    head(w, &t, &cols, edges);
     let rows = t.sorted();
-    body(w, &t, b, &rows, &cols, &roles);
+    body(w, &t, b, &rows, &cols, &roles, edges);
     let rows: Vec<&TableRow> = rows.iter().filter(|r| !r.is_group()).collect();
     if rows.is_empty() {
         let span = cols.len().to_string();
@@ -314,7 +355,7 @@ pub(super) fn draw(w: &mut W<'_>, b: &Value) {
     }
     w.raw("</tbody>");
     if !rows.is_empty() {
-        foot(w, &cols, &roles, &rows);
+        foot(w, &cols, &roles, &rows, edges);
     }
     w.raw("</table></div></div>");
 }

@@ -1,0 +1,82 @@
+{
+  "columns": [
+    {
+      "id": "svc",
+      "kind": "text",
+      "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+      "pin": "start",
+      "width": 18
+    },
+    {
+      "id": "region",
+      "kind": "text",
+      "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it"
+    },
+    {
+      "id": "status",
+      "kind": "tone",
+      "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it"
+    },
+    {
+      "currency": "USD",
+      "id": "spend",
+      "kind": "money",
+      "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+      "total": "sum"
+    }
+  ],
+  "density": "compact",
+  "id": "dense",
+  "rows": [
+    {
+      "cells": {
+        "region": "ap-southeast-1",
+        "spend": 420,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "API gateway"
+      },
+      "id": "api"
+    },
+    {
+      "cells": {
+        "region": "ap-southeast-1",
+        "spend": 185,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "Auth service"
+      },
+      "id": "auth"
+    },
+    {
+      "cells": {
+        "region": "eu-central-1",
+        "spend": 610,
+        "status": {
+          "text": "degraded",
+          "tone": "warn"
+        },
+        "svc": "Queue worker"
+      },
+      "id": "jobs"
+    },
+    {
+      "cells": {
+        "region": "us-east-1",
+        "spend": 340,
+        "status": {
+          "text": "healthy",
+          "tone": "ok"
+        },
+        "svc": "Log ingest"
+      },
+      "id": "ingest"
+    }
+  ],
+  "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+  "type": "table"
+}

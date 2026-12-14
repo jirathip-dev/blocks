@@ -327,6 +327,158 @@ fn at_390_a_phone_grid_table_pins_its_first_column_while_the_rest_scrolls_sidewa
 }
 
 #[test]
+fn density_switcher_adjusts_row_pitch_and_hide_density_suppresses_it() {
+    let mut r = run(fixture("table.json"));
+    assert!(r.has("density"));
+    let pitch = |r: &crate::support::run::Run| {
+        let y0 = r.node("Orchard Lane Clinic").bounds().unwrap().y0;
+        let y1 = r.node("Bluepeak Logistics").bounds().unwrap().y0;
+        (y1 - y0).abs()
+    };
+    let def = pitch(&r);
+    r.press("density");
+    r.press("compact");
+    assert!(r.has("density · compact"));
+    let compact = pitch(&r);
+    assert!(compact < def, "compact {compact} not tighter than default {def}");
+    r.press("density · compact");
+    r.press("comfortable");
+    assert!(r.has("density · comfortable"));
+    let comfy = pitch(&r);
+    assert!(comfy > def, "comfortable {comfy} not roomier than default {def}");
+    let mut hidden = fixture("table.json");
+    hidden["hide"] = json!(["density"]);
+    let r = run(hidden);
+    assert!(!r.has("density"));
+}
+
+#[test]
+fn column_resize_handle_resizes_via_keyboard_and_resets_from_columns_menu() {
+    let mut r = budget();
+    let line_x = |r: &crate::support::run::Run| r.node("Department").bounds().unwrap().x0;
+    let before = line_x(&r);
+    r.press("Resize Line column");
+    r.pass(vec![key(egui::Key::ArrowRight, egui::Modifiers::SHIFT)]);
+    r.pass(vec![key(egui::Key::ArrowRight, egui::Modifiers::SHIFT)]);
+    let after = line_x(&r);
+    assert!(
+        after > before + 20.0,
+        "expected Department to shift right: {before} -> {after}"
+    );
+    r.press("columns");
+    assert!(r.has("reset widths"));
+    r.press("reset widths");
+    let reset = line_x(&r);
+    assert!(
+        (reset - before).abs() < 2.0,
+        "expected width reset: {before} vs {reset}"
+    );
+}
+
+fn long_budget() -> Value {
+    let mut v = fixture("table-budget.json");
+    for c in v["columns"]
+        .as_array_mut()
+        .unwrap()
+        .iter_mut()
+        .filter(|c| c.get("pin").is_none())
+    {
+        c["label"] = json!(format!("{} spent against plan", c["label"].as_str().unwrap()));
+    }
+    v
+}
+
+fn flat(s: egui::Shape, all: &mut Vec<egui::Shape>) {
+    match s {
+        egui::Shape::Vec(v) => v.into_iter().for_each(|s| flat(s, all)),
+        s => all.push(s),
+    }
+}
+
+fn draw_shapes(ctx: &egui::Context, stage: &mut blocks_desktop::Stage, input: egui::RawInput) -> Vec<egui::Shape> {
+    let mut out = ctx.run_ui(input, |ui| {
+        stage.show(ui, &blocks_desktop::Kit::default(), 0.0);
+    });
+    out.textures_delta.clear();
+    let mut all = vec![];
+    out.shapes.into_iter().for_each(|c| flat(c.shape, &mut all));
+    all
+}
+
+fn seam_strips(shapes: &[egui::Shape], min_x: f32, max_x: f32) -> usize {
+    shapes
+        .iter()
+        .filter(|s| matches!(s, egui::Shape::Rect(r) if r.rect.width() <= 1.5 && r.rect.height() > 50.0 && r.rect.left() >= min_x && r.rect.right() <= max_x && r.fill.a() > 0))
+        .count()
+}
+
+#[test]
+fn pinned_seam_scrim_paints_only_when_scrolled_past_edge() {
+    let wide = egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(1440.0, 900.0));
+    let ctx = egui::Context::default();
+    let mut stage = blocks_desktop::Stage::default();
+    stage.set(Some(&serde_json::from_value(long_budget()).unwrap()));
+    let mut raw = egui::RawInput {
+        screen_rect: Some(wide),
+        ..egui::RawInput::default()
+    };
+    let _ = draw_shapes(&ctx, &mut stage, raw.clone());
+    let flush = draw_shapes(&ctx, &mut stage, raw.clone());
+    assert_eq!(
+        seam_strips(&flush, 60.0, 400.0),
+        0,
+        "start seam should be hidden when flush"
+    );
+    assert!(
+        seam_strips(&flush, 1000.0, 1440.0) >= 6,
+        "end seam should be visible when overflowed at start"
+    );
+    raw.events = vec![
+        egui::Event::PointerMoved(egui::pos2(720.0, 200.0)),
+        egui::Event::MouseWheel {
+            unit: egui::MouseWheelUnit::Point,
+            delta: egui::vec2(-300.0, 0.0),
+            phase: egui::TouchPhase::Move,
+            source: egui::MouseWheelSource::Unknown,
+            modifiers: egui::Modifiers::NONE,
+        },
+    ];
+    let _ = draw_shapes(&ctx, &mut stage, raw);
+    let scrolled = draw_shapes(
+        &ctx,
+        &mut stage,
+        egui::RawInput {
+            screen_rect: Some(wide),
+            ..egui::RawInput::default()
+        },
+    );
+    assert!(
+        seam_strips(&scrolled, 60.0, 400.0) >= 6,
+        "start seam should appear once scrolled right"
+    );
+}
+
+#[test]
+fn a_narrow_budget_releases_the_secondary_start_pin() {
+    let mut multi = long_budget();
+    multi["columns"][1]["pin"] = json!("start");
+    let narrow = egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(390.0, 844.0));
+    let mut nr = crate::support::run::sized(multi, Some(narrow));
+    let x = |r: &crate::support::run::Run, name: &str| r.node(name).bounds().unwrap().x0;
+    let line0 = x(&nr, "Office rent");
+    let dept0 = x(&nr, "Admin");
+    scroll_x(&mut nr, egui::pos2(260.0, 200.0), -200.0);
+    assert!(
+        (x(&nr, "Office rent") - line0).abs() < 1.0,
+        "primary start pin should stay put"
+    );
+    assert!(
+        dept0 - x(&nr, "Admin") > 20.0,
+        "secondary pin should release under 50% narrow budget"
+    );
+}
+
+#[test]
 fn a_cell_badge_draws_beside_text_and_editable_money_cells_and_editing_sends_the_plain_value() {
     let mut r = run(fixture("table-badges.json"));
     for label in ["AUTO", "MANUAL", "LOCKED", "12,000.00", "41,350.00"] {
