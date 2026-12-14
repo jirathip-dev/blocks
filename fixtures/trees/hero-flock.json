@@ -1,0 +1,9 @@
+{
+  "kind": "hero",
+  "id": "flock",
+  "variant": "center",
+  "drawn": "native",
+  "role": "group",
+  "name": "Cooee",
+  "children": []
+}

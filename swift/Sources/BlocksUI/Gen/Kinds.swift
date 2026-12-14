@@ -12,6 +12,7 @@ extension Block {
         case .text(let b): b.style?.rawValue
         case .images(let b): b.size?.rawValue
         case .composer(let b): b.look?.rawValue
+        case .hero(let b): b.layout?.rawValue
         case .message(let b): b.role.rawValue
         case .tool(let b): b.state.rawValue
         default: nil

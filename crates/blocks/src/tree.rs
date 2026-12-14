@@ -8,7 +8,7 @@ use crate::built::{children, Built};
 use crate::expr::State;
 use crate::wire::{Action, Answer, Frame};
 
-pub(crate) const VARIANTS: [(&str, &str); 10] = [
+pub(crate) const VARIANTS: [(&str, &str); 11] = [
     ("modal", "variant"),
     ("sheet", "variant"),
     ("row", "style"),
@@ -19,6 +19,7 @@ pub(crate) const VARIANTS: [(&str, &str); 10] = [
     ("message", "role"),
     ("tool", "state"),
     ("composer", "look"),
+    ("hero", "layout"),
 ];
 
 const WORDS_DRAWN_AS: [(&str, &str); 3] = [("plot", "plot"), ("box", "boxplot"), ("heat", "heat")];

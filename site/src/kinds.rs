@@ -4,9 +4,9 @@ use blocks::site::fragment;
 use blocks::{
     Accept, Act, Bar, Block, Built, Button, ButtonStyle, Card, CardKind, CascaderField, CascaderOption, Choice,
     ChoiceOption, ColourField, Composer, ComposerChip, DateField, DatePresetToken, Diagram, Diff, Editor, Face,
-    FaceName, Fallback, Field, FieldValue, Form, Hero, Hunk, Image, Images, Island, IslandSize, Keyboard, Label, Lane,
-    LaneState, LineError, List, Mark, MarkKind, Media, Modal, NavItem, Node, NumberField, Other, Pages, Part,
-    PickerField, Queued, Row, Run, ScanField, Scene, Screen, SearchField, Secret, SecretField, Section, Shown,
+    FaceName, Fallback, Field, FieldValue, Form, Hero, HeroLayout, Hunk, Image, Images, Island, IslandSize, Keyboard,
+    Label, Lane, LaneState, LineError, List, Mark, MarkKind, Media, Modal, NavItem, Node, NumberField, Other, Pages,
+    Part, PickerField, Queued, Row, Run, ScanField, Scene, Screen, SearchField, Secret, SecretField, Section, Shown,
     SignatureField, SliderField, Span, Stage, Stat, Steps, Submit, Tap, Text, TextField, TickField, Tile, TimeField,
     ToggleField, Tone, Toned, UploadField, Web,
 };
@@ -259,6 +259,21 @@ fn holders() -> Vec<Block> {
     ]
 }
 
+fn flock() -> Hero {
+    let go = |label: &str, at: &str| Act {
+        label: label.into(),
+        tap: Some(open(&format!("gallery.html#{at}"))),
+        ..Act::default()
+    };
+    Hero::new("Cooee")
+        .id("flock")
+        .layout(HeroLayout::Center)
+        .logo("media/flock.svg")
+        .wordmark("media/cooee-wordmark.svg")
+        .subtitle("Talk to your crew, right where the work happens.")
+        .actions(vec![go("Get Cooee", "kind-hero"), go("How it works", "kind-nav")])
+}
+
 fn words() -> Vec<Block> {
     let prose = Text::new()
         .parts(vec![
@@ -304,6 +319,7 @@ fn words() -> Vec<Block> {
         ))),
         b!(Prose(prose)),
         b!(Hero(hero)),
+        b!(Hero(flock())),
         b!(Nav(nav)),
         b!(Media(
             chart

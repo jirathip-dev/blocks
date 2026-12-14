@@ -31,7 +31,7 @@ var hooks = {
   composer: { variant: "look", parts: [] },
   lines: { variant: null, parts: [] },
   prose: { variant: null, parts: [] },
-  hero: { variant: null, parts: ["title", "subtitle", "actions"] },
+  hero: { variant: "layout", parts: ["title", "subtitle", "actions"] },
   media: { variant: null, parts: [] },
   nav: { variant: null, parts: [] },
   sidebar: { variant: null, parts: [] },
@@ -2167,129 +2167,6 @@ var keyrowKeys = [
   ["~", "~"],
   ["-", "-"]
 ];
-
-// src/core/kind/toolbar.ts
-var slots = (b) => {
-  const all = [
-    ["start", b.start ?? []],
-    ["center", b.center ?? []],
-    ["end", b.end ?? []]
-  ];
-  return all.filter(([name, items]) => name !== "center" || items.length);
-};
-var sent = (i) => i.confirm && i.tap?.action ? { tap: null, action: i.tap.action, values: i.tap.values ?? null, confirm: i.confirm } : { tap: i.tap ?? null, confirm: i.confirm ?? null };
-var act = (i) => i.group?.length ? i.group.flatMap(act) : [{ label: i.label, icon: i.icon ?? null, ...sent(i), menu: i.menu ?? null, style: i.style ?? null, pressed: i.pressed ?? null }];
-var folded = (b) => slots(b).flatMap(([, items]) => items.filter((i) => i.priority === "low").flatMap(act));
-
-// src/core/kind/alert.ts
-var marks = { ok: "\u2713", warn: "!", bad: "\xD7" };
-var alertMark = (b) => b.icon?.trim() ? b.icon : marks[b.tone ?? ""] ?? "i";
-var alertDismiss = (b) => typeof b.dismiss === "string" ? b.dismiss : null;
-var alertDismissible = (b) => b.dismiss === true || typeof b.dismiss === "string";
-
-// src/core/kind/button.ts
-var buttonGroup = (b) => {
-  const btn = b?.["type"] === "button" ? b : {};
-  return typeof btn.group === "string" && btn.group.trim() ? btn.group : null;
-};
-
-// src/core/kind/steps/ticks.ts
-var ticksReading = (i) => i.meta ? `${i.label} \xB7 ${i.meta}` : i.label;
-var ticksTappable = (t) => (t.items ?? []).some((i) => i.tap != null);
-var ticksName = (t) => t.title?.trim() ? t.title : "Status tracker";
-function ticksShown(t) {
-  const items = t.items ?? [];
-  for (let i = items.length - 1; i >= 0; i--) if (items[i]?.current === true) return i;
-  return items.length - 1;
-}
-var ticksEmpty = (t) => t.empty?.trim() ? t.empty : "No status history";
-function ticksKey(key, at2, n) {
-  if (key === "ArrowLeft") return Math.max(0, at2 - 1);
-  if (key === "ArrowRight") return Math.min(n - 1, at2 + 1);
-  if (key === "Home") return 0;
-  return key === "End" ? n - 1 : null;
-}
-
-// src/core/kind/nav/trail.ts
-var crumbMost = (b) => Math.max(2, b.max_visible ?? 4);
-function crumbTrail(b) {
-  const n = (b.items ?? []).length;
-  const most = crumbMost(b);
-  const run2 = (a, z) => Array.from({ length: Math.max(0, z - a) }, (_, i) => a + i);
-  if (n <= most) return { shown: run2(0, n), folded: [] };
-  const tail2 = most > 2 ? 2 : 1;
-  return { shown: [0, null, ...run2(n - tail2, n)], folded: run2(1, n - tail2) };
-}
-var STEP = { ArrowDown: 1, ArrowUp: -1 };
-function crumbStep(key, at2, n) {
-  const d = STEP[key];
-  return d == null || n === 0 ? -1 : (at2 + d + n) % n;
-}
-
-// src/core/kind/pagination.ts
-function pageWindow(page, pages2) {
-  const n = Math.max(1, pages2);
-  const cur = Math.min(Math.max(page, 1), n);
-  const run2 = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
-  if (n <= 7) return run2(1, n);
-  let mid2 = run2(cur - 1, cur + 1);
-  if (cur <= 4) mid2 = run2(2, 5);
-  else if (cur >= n - 3) mid2 = run2(n - 4, n - 1);
-  const out = [1];
-  if ((mid2[0] ?? 0) > 2) out.push(null);
-  out.push(...mid2);
-  if (out[out.length - 1] !== n - 1) out.push(null);
-  out.push(n);
-  return out;
-}
-var pageSize = (p) => p.per_page != null && p.per_page > 0 ? p.per_page : 20;
-var pageCount = (p) => Math.max(1, p.pages ?? (p.total != null ? Math.ceil(p.total / pageSize(p)) : 1));
-var pageAt = (p) => Math.min(Math.max(p.page, 1), pageCount(p));
-var pageOf = (p) => `Page ${pageAt(p)} of ${pageCount(p)}`;
-function pageRange(p) {
-  if (p.total == null) return pageOf(p);
-  if (p.total === 0) return "0 of 0";
-  const size = pageSize(p);
-  const first2 = (pageAt(p) - 1) * size + 1;
-  return `${Math.min(first2, p.total)}\u2013${Math.min(first2 + size - 1, p.total)} of ${p.total}`;
-}
-function pageFilled(v, page, size) {
-  if (typeof v === "string") return v.split("{page}").join(String(page)).split("{per_page}").join(String(size));
-  if (Array.isArray(v)) return v.map((x) => pageFilled(x, page, size));
-  if (typeof v === "object" && v !== null) return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, pageFilled(x, page, size)]));
-  return v;
-}
-
-// src/core/kind/form.ts
-var formColumns = (b) => (b.columns ?? 0) > 1 ? b.columns ?? 0 : 0;
-var formFields = (b) => [...b.fields ?? [], ...(b.groups ?? []).flatMap((g) => g.fields)];
-var groupKey = (g) => g.id ? g.id : g.label;
-function groupCheck(g, read2, hidden) {
-  const toggles = g.fields.filter((f) => f.type === "toggle" && !hidden?.has(f.name));
-  if (!toggles.length) return null;
-  const on = toggles.filter(read2).length;
-  if (on === toggles.length) return "all";
-  return on > 0 ? "some" : "none";
-}
-function groupPatch(g, next, hidden, disabled) {
-  const out = {};
-  for (const f of g.fields) {
-    if (f.type === "toggle" && !hidden?.has(f.name) && !disabled?.has(f.name)) out[f.name] = next;
-  }
-  return out;
-}
-
-// src/core/icon.ts
-var points2 = (p) => p.map((xy) => xy.join(",")).join(" ");
-function lineIcon(name) {
-  if (!name || !Object.prototype.hasOwnProperty.call(icons, name)) return null;
-  return (icons[name] ?? []).map((m) => {
-    if ("line" in m) return ["polyline", { points: points2(m.line) }];
-    if ("shape" in m) return ["polygon", { points: points2(m.shape) }];
-    if ("rect" in m) return ["rect", { x: String(m.rect.x), y: String(m.rect.y), width: String(m.rect.w), height: String(m.rect.h), rx: String(m.rect.r) }];
-    return ["circle", { cx: String(m.circle.x), cy: String(m.circle.y), r: String(m.circle.r) }];
-  });
-}
 
 // src/gen/shapes.ts
 var kinds = {
@@ -7834,6 +7711,22 @@ var defs = {
           "null"
         ]
       },
+      "layout": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/HeroLayout"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "logo": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
       "media": {
         "anyOf": [
           {
@@ -7862,12 +7755,32 @@ var defs = {
       },
       "title": {
         "type": "string"
+      },
+      "wordmark": {
+        "type": [
+          "string",
+          "null"
+        ]
       }
     },
     "required": [
       "title"
     ],
     "type": "object"
+  },
+  "HeroLayout": {
+    "anyOf": [
+      {
+        "enum": [
+          "start",
+          "center"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
+      }
+    ]
   },
   "Hunk": {
     "properties": {
@@ -17981,6 +17894,140 @@ function actions(screen2) {
   return [...out].sort();
 }
 
+// src/core/kind/hero.ts
+var heroArt = (url2) => {
+  const s = url2?.trim();
+  return s && imageUrl(s) ? s : void 0;
+};
+var masked = (c) => {
+  const n = c.charCodeAt(0);
+  return c === '"' || c === "\\" || n < 32 || n >= 127 && n <= 159 ? `%${n.toString(16).toUpperCase().padStart(2, "0")}` : c;
+};
+var heroMask = (url2) => `url("${[...url2].map(masked).join("")}")`;
+
+// src/core/kind/toolbar.ts
+var slots = (b) => {
+  const all = [
+    ["start", b.start ?? []],
+    ["center", b.center ?? []],
+    ["end", b.end ?? []]
+  ];
+  return all.filter(([name, items]) => name !== "center" || items.length);
+};
+var sent = (i) => i.confirm && i.tap?.action ? { tap: null, action: i.tap.action, values: i.tap.values ?? null, confirm: i.confirm } : { tap: i.tap ?? null, confirm: i.confirm ?? null };
+var act = (i) => i.group?.length ? i.group.flatMap(act) : [{ label: i.label, icon: i.icon ?? null, ...sent(i), menu: i.menu ?? null, style: i.style ?? null, pressed: i.pressed ?? null }];
+var folded = (b) => slots(b).flatMap(([, items]) => items.filter((i) => i.priority === "low").flatMap(act));
+
+// src/core/kind/alert.ts
+var marks = { ok: "\u2713", warn: "!", bad: "\xD7" };
+var alertMark = (b) => b.icon?.trim() ? b.icon : marks[b.tone ?? ""] ?? "i";
+var alertDismiss = (b) => typeof b.dismiss === "string" ? b.dismiss : null;
+var alertDismissible = (b) => b.dismiss === true || typeof b.dismiss === "string";
+
+// src/core/kind/button.ts
+var buttonGroup = (b) => {
+  const btn = b?.["type"] === "button" ? b : {};
+  return typeof btn.group === "string" && btn.group.trim() ? btn.group : null;
+};
+
+// src/core/kind/steps/ticks.ts
+var ticksReading = (i) => i.meta ? `${i.label} \xB7 ${i.meta}` : i.label;
+var ticksTappable = (t) => (t.items ?? []).some((i) => i.tap != null);
+var ticksName = (t) => t.title?.trim() ? t.title : "Status tracker";
+function ticksShown(t) {
+  const items = t.items ?? [];
+  for (let i = items.length - 1; i >= 0; i--) if (items[i]?.current === true) return i;
+  return items.length - 1;
+}
+var ticksEmpty = (t) => t.empty?.trim() ? t.empty : "No status history";
+function ticksKey(key, at2, n) {
+  if (key === "ArrowLeft") return Math.max(0, at2 - 1);
+  if (key === "ArrowRight") return Math.min(n - 1, at2 + 1);
+  if (key === "Home") return 0;
+  return key === "End" ? n - 1 : null;
+}
+
+// src/core/kind/nav/trail.ts
+var crumbMost = (b) => Math.max(2, b.max_visible ?? 4);
+function crumbTrail(b) {
+  const n = (b.items ?? []).length;
+  const most = crumbMost(b);
+  const run2 = (a, z) => Array.from({ length: Math.max(0, z - a) }, (_, i) => a + i);
+  if (n <= most) return { shown: run2(0, n), folded: [] };
+  const tail2 = most > 2 ? 2 : 1;
+  return { shown: [0, null, ...run2(n - tail2, n)], folded: run2(1, n - tail2) };
+}
+var STEP = { ArrowDown: 1, ArrowUp: -1 };
+function crumbStep(key, at2, n) {
+  const d = STEP[key];
+  return d == null || n === 0 ? -1 : (at2 + d + n) % n;
+}
+
+// src/core/kind/pagination.ts
+function pageWindow(page, pages2) {
+  const n = Math.max(1, pages2);
+  const cur = Math.min(Math.max(page, 1), n);
+  const run2 = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
+  if (n <= 7) return run2(1, n);
+  let mid2 = run2(cur - 1, cur + 1);
+  if (cur <= 4) mid2 = run2(2, 5);
+  else if (cur >= n - 3) mid2 = run2(n - 4, n - 1);
+  const out = [1];
+  if ((mid2[0] ?? 0) > 2) out.push(null);
+  out.push(...mid2);
+  if (out[out.length - 1] !== n - 1) out.push(null);
+  out.push(n);
+  return out;
+}
+var pageSize = (p) => p.per_page != null && p.per_page > 0 ? p.per_page : 20;
+var pageCount = (p) => Math.max(1, p.pages ?? (p.total != null ? Math.ceil(p.total / pageSize(p)) : 1));
+var pageAt = (p) => Math.min(Math.max(p.page, 1), pageCount(p));
+var pageOf = (p) => `Page ${pageAt(p)} of ${pageCount(p)}`;
+function pageRange(p) {
+  if (p.total == null) return pageOf(p);
+  if (p.total === 0) return "0 of 0";
+  const size = pageSize(p);
+  const first2 = (pageAt(p) - 1) * size + 1;
+  return `${Math.min(first2, p.total)}\u2013${Math.min(first2 + size - 1, p.total)} of ${p.total}`;
+}
+function pageFilled(v, page, size) {
+  if (typeof v === "string") return v.split("{page}").join(String(page)).split("{per_page}").join(String(size));
+  if (Array.isArray(v)) return v.map((x) => pageFilled(x, page, size));
+  if (typeof v === "object" && v !== null) return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, pageFilled(x, page, size)]));
+  return v;
+}
+
+// src/core/kind/form.ts
+var formColumns = (b) => (b.columns ?? 0) > 1 ? b.columns ?? 0 : 0;
+var formFields = (b) => [...b.fields ?? [], ...(b.groups ?? []).flatMap((g) => g.fields)];
+var groupKey = (g) => g.id ? g.id : g.label;
+function groupCheck(g, read2, hidden) {
+  const toggles = g.fields.filter((f) => f.type === "toggle" && !hidden?.has(f.name));
+  if (!toggles.length) return null;
+  const on = toggles.filter(read2).length;
+  if (on === toggles.length) return "all";
+  return on > 0 ? "some" : "none";
+}
+function groupPatch(g, next, hidden, disabled) {
+  const out = {};
+  for (const f of g.fields) {
+    if (f.type === "toggle" && !hidden?.has(f.name) && !disabled?.has(f.name)) out[f.name] = next;
+  }
+  return out;
+}
+
+// src/core/icon.ts
+var points2 = (p) => p.map((xy) => xy.join(",")).join(" ");
+function lineIcon(name) {
+  if (!name || !Object.prototype.hasOwnProperty.call(icons, name)) return null;
+  return (icons[name] ?? []).map((m) => {
+    if ("line" in m) return ["polyline", { points: points2(m.line) }];
+    if ("shape" in m) return ["polygon", { points: points2(m.shape) }];
+    if ("rect" in m) return ["rect", { x: String(m.rect.x), y: String(m.rect.y), width: String(m.rect.w), height: String(m.rect.h), rx: String(m.rect.r) }];
+    return ["circle", { cx: String(m.circle.x), cy: String(m.circle.y), r: String(m.circle.r) }];
+  });
+}
+
 // src/core/kind/sidebar.ts
 var sideTabs = (b, extra = false) => {
   const all = [...b.groups.flatMap((g) => g.links), ...b.footer ?? []];
@@ -18746,6 +18793,8 @@ export {
   heat,
   held,
   hero,
+  heroArt,
+  heroMask,
   highlightSet,
   hint,
   hitRuns,

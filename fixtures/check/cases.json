@@ -4928,6 +4928,30 @@
   {
     "app": [],
     "faults": [],
+    "name": "fixtures/blocks/hero-flock.json",
+    "screen": {
+      "actions": [
+        {
+          "action": "get",
+          "label": "Get Cooee"
+        },
+        {
+          "action": "how",
+          "label": "How it works"
+        }
+      ],
+      "id": "flock",
+      "layout": "center",
+      "logo": "/media/flock.svg",
+      "subtitle": "Talk to your crew, right where the work happens.",
+      "title": "Cooee",
+      "type": "hero",
+      "wordmark": "/media/cooee-wordmark.svg"
+    }
+  },
+  {
+    "app": [],
+    "faults": [],
     "name": "fixtures/blocks/hero.json",
     "screen": {
       "actions": [
@@ -16633,7 +16657,7 @@
       {
         "at": [
           "/blocks/8",
-          "/blocks/122"
+          "/blocks/123"
         ],
         "fault": "twice",
         "id": "bar"
@@ -16641,7 +16665,7 @@
       {
         "at": [
           "/blocks/2",
-          "/blocks/126"
+          "/blocks/127"
         ],
         "fault": "twice",
         "id": "side"
@@ -16649,7 +16673,7 @@
       {
         "at": [
           "/blocks/2/blocks/0",
-          "/blocks/133"
+          "/blocks/134"
         ],
         "fault": "twice",
         "id": "lines"
@@ -16657,7 +16681,7 @@
       {
         "at": [
           "/blocks/10",
-          "/blocks/159"
+          "/blocks/160"
         ],
         "fault": "twice",
         "id": "chat"
@@ -16665,7 +16689,7 @@
       {
         "at": [
           "/blocks/49/rows/3",
-          "/blocks/162"
+          "/blocks/163"
         ],
         "fault": "twice",
         "id": "owner"
@@ -16673,7 +16697,7 @@
       {
         "at": [
           "/blocks/42",
-          "/blocks/169"
+          "/blocks/170"
         ],
         "fault": "twice",
         "id": "trace"
@@ -16681,7 +16705,7 @@
       {
         "at": [
           "/blocks/42/blocks/1",
-          "/blocks/169/blocks/1"
+          "/blocks/170/blocks/1"
         ],
         "fault": "twice",
         "id": "trace-edit"
@@ -16689,7 +16713,7 @@
       {
         "at": [
           "/blocks/16",
-          "/blocks/183"
+          "/blocks/184"
         ],
         "fault": "twice",
         "id": "bare"
@@ -16697,7 +16721,7 @@
       {
         "at": [
           "/blocks/60",
-          "/blocks/196"
+          "/blocks/197"
         ],
         "fault": "twice",
         "id": "card"
@@ -16705,7 +16729,7 @@
       {
         "at": [
           "/blocks/9/blocks/0",
-          "/blocks/198"
+          "/blocks/199"
         ],
         "fault": "twice",
         "id": "runs"
@@ -16713,7 +16737,7 @@
       {
         "at": [
           "/blocks/49/rows/2",
-          "/blocks/206"
+          "/blocks/207"
         ],
         "fault": "twice",
         "id": "status"
@@ -23317,6 +23341,29 @@
           "subtitle": "One shape, three renderers",
           "title": "Blocks",
           "type": "hero"
+        },
+        {
+          "actions": [
+            {
+              "action": "get",
+              "label": "Get Cooee"
+            },
+            {
+              "action": "how",
+              "label": "How it works"
+            }
+          ],
+          "fallback": {
+            "subtitle": "Talk to your crew, right where the work happens.",
+            "title": "Cooee"
+          },
+          "id": "flock",
+          "layout": "center",
+          "logo": "/media/flock.svg",
+          "subtitle": "Talk to your crew, right where the work happens.",
+          "title": "Cooee",
+          "type": "hero",
+          "wordmark": "/media/cooee-wordmark.svg"
         },
         {
           "alt": "a bar chart",

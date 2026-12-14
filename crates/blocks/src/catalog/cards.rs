@@ -357,8 +357,11 @@ pub(crate) static KINDS: &[Card] = &[
     Card { kind: "hero", about: "A page's opening", fields: &[
         Slot { name: "title", ty: "string", need: true, names: &[], sends: false },
         Slot { name: "actions", ty: "Act[]", need: false, names: &["Act"], sends: true },
+        Slot { name: "layout", ty: "\"start\"|\"center\"", need: false, names: &[], sends: false },
+        Slot { name: "logo", ty: "string", need: false, names: &[], sends: false },
         Slot { name: "media", ty: "Media", need: false, names: &[], sends: false },
         Slot { name: "subtitle", ty: "string", need: false, names: &[], sends: false },
+        Slot { name: "wordmark", ty: "string", need: false, names: &[], sends: false },
     ] },
     Card { kind: "media", about: "A picture or a video of a known size.", fields: &[
         Slot { name: "alt", ty: "string", need: true, names: &[], sends: false },

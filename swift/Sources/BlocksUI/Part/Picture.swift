@@ -62,7 +62,7 @@ internal struct Picture: View {
         src.range(of: "data:image/", options: [.anchored, .caseInsensitive]) != nil
     }
 
-    private static func decoded(_ src: String) -> CGImage? {
+    internal static func decoded(_ src: String) -> CGImage? {
         guard isDataImage(src), let comma = src.firstIndex(of: ","),
             let data = Data(base64Encoded: String(src[src.index(after: comma)...])),
             let source = CGImageSourceCreateWithData(data as CFData, nil)

@@ -38,6 +38,7 @@ export { type TokenKey, tokenKey, tokenListId, tokenMatch, tokenRows, tokenShort
 export { allowedOps, allowsOp, cellMatchesClause, defaultOp, facetCounts, filterStateEntries, filterStateKeys, formatClauseValues, formatFilterValue, legacyFacets, matchesClauses, matchesTable, opLabel, opsFor, optionTones, parseFilterBool, parseFilterNumber, readStoredFilters, tableFilterFields, upsertClause, validateFilterClauses } from "./kind/filter.ts";
 export { faceFrames, faceName, faceState, faceStates, type FaceState } from "./kind/face.ts";
 export { keyrowKeys } from "./kind/keyrow.ts";
+export { heroArt, heroMask } from "./kind/hero.ts";
 export { folded as toolbarFolded, slots as toolbarSlots } from "./kind/toolbar.ts";
 export { alertDismiss, alertDismissible, alertMark } from "./kind/alert.ts";
 export { type Bone, skeletonBones, skeletonClass, skeletonColumns, skeletonName } from "./kind/skeleton.ts";

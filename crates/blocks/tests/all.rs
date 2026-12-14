@@ -36,6 +36,7 @@ mod site_editor;
 mod site_fields;
 mod site_filter;
 mod site_haptic;
+mod site_hero;
 mod site_island;
 mod site_labels;
 mod site_lines;

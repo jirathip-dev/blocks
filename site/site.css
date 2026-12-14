@@ -32,11 +32,11 @@ html[data-look=terminal] .b-section:not([data-id=looks])>.sh{font-size:var(--fs-
 [data-id^=kind-]>[data-id^=go-] .rv{font-size:13px;color:var(--mute)}
 
 .b-section>.b-section>[data-id^=spec],[data-id=spec],[data-id=fb-drawn]{border:1px dashed var(--edge)!important;padding:12px!important;background:var(--bg)!important;display:block}
-[data-id^=spec] .b-hero{display:block;padding:0!important;margin:0}
-[data-id^=spec] .b-hero h1{font-size:22px;margin:0}
-[data-id^=spec] .b-hero p{font-size:15px}
+[data-id^=spec] .b-hero:not([data-variant=center]){display:block;padding:0!important;margin:0}
+[data-id^=spec] .b-hero:not([data-variant=center]) h1{font-size:22px;margin:0}
+[data-id^=spec] .b-hero:not([data-variant=center]) p{font-size:15px}
 [data-id^=spec] .b-nav{position:static;margin:0;border:0;padding:0!important;background:none}
-[data-id^=spec] img{max-width:100%;height:auto;background:var(--line)}
+[data-id^=spec] img:not(.b-hero__logo,.b-hero__wordmark>img){max-width:100%;height:auto;background:var(--line)}
 [data-id^=spec] .b-images img{height:72px;width:96px}
 [data-id^=spec] .b-screen{display:block}
 [data-id^=spec] .b-screen>.tabh{margin:0;padding:0}
@@ -75,7 +75,6 @@ main>.scr>.b-hero>p{grid-column:1;grid-row:3;font-size:21px;line-height:1.4;colo
 main>.scr>.b-hero>.bar{grid-column:1;grid-row:4;align-self:start;margin:var(--sp) 0 0;gap:8px}
 main>.scr>.b-hero>.media{grid-column:2;grid-row:1/span 4;margin:0}
 main>.scr>.b-hero>.media img{width:100%;height:auto}
-.b-hero>.bar a.btn:not(:first-child){background:var(--card);border-color:var(--edge);color:var(--fg)}
 
 .b-prose{max-width:none}
 .b-prose h2{font-size:22px;margin:0 0 8px}

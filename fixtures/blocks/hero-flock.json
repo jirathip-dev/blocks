@@ -1,0 +1,19 @@
+{
+  "type": "hero",
+  "id": "flock",
+  "title": "Cooee",
+  "subtitle": "Talk to your crew, right where the work happens.",
+  "actions": [
+    {
+      "label": "Get Cooee",
+      "action": "get"
+    },
+    {
+      "label": "How it works",
+      "action": "how"
+    }
+  ],
+  "layout": "center",
+  "logo": "/media/flock.svg",
+  "wordmark": "/media/cooee-wordmark.svg"
+}

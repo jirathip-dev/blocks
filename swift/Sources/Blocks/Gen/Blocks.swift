@@ -2305,19 +2305,33 @@ public struct Hello: Codable, Equatable, Sendable {
 public struct Hero: Codable, Equatable, Sendable {
     public var actions: [Act]?
     public var id: String?
+    public var layout: HeroLayout?
+    public var logo: String?
     public var media: Media?
     public var show: Expr?
     public var subtitle: String?
     public var title: String
+    public var wordmark: String?
 
-    public init(actions: [Act]? = nil, id: String? = nil, media: Media? = nil, show: Expr? = nil, subtitle: String? = nil, title: String) {
+    public init(actions: [Act]? = nil, id: String? = nil, layout: HeroLayout? = nil, logo: String? = nil, media: Media? = nil, show: Expr? = nil, subtitle: String? = nil, title: String, wordmark: String? = nil) {
         self.actions = actions
         self.id = id
+        self.layout = layout
+        self.logo = logo
         self.media = media
         self.show = show
         self.subtitle = subtitle
         self.title = title
+        self.wordmark = wordmark
     }
+}
+
+public struct HeroLayout: RawRepresentable, Hashable, Codable, Equatable, Sendable {
+    public let rawValue: String
+    public init(rawValue: String) { self.rawValue = rawValue }
+    public static let start = Self(rawValue: "start")
+    public static let center = Self(rawValue: "center")
+    public static let all: [Self] = [.start, .center]
 }
 
 public struct Hunk: Codable, Equatable, Sendable {

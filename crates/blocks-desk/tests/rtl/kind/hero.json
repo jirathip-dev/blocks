@@ -1,12 +1,11 @@
 {
   "type": "hero",
-  "id": "welcome",
-  "title": "ברוכים הבאים",
-  "subtitle": "מסך אחד, שלושה מציירים",
+  "id": "intro",
+  "title": "דוח שבועי",
+  "subtitle": "מה זז, מה מחכה, מה נשבר.",
+  "layout": "center",
   "actions": [
-    {
-      "label": "התחלה",
-      "action": "start"
-    }
+    { "label": "פתח", "action": "open" },
+    { "label": "מאוחר יותר", "action": "later" }
   ]
 }

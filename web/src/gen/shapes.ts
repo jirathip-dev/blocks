@@ -5545,6 +5545,22 @@ export const defs: Record<string, Shape> = {
           "null"
         ]
       },
+      "layout": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/HeroLayout"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "logo": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
       "media": {
         "anyOf": [
           {
@@ -5573,12 +5589,32 @@ export const defs: Record<string, Shape> = {
       },
       "title": {
         "type": "string"
+      },
+      "wordmark": {
+        "type": [
+          "string",
+          "null"
+        ]
       }
     },
     "required": [
       "title"
     ],
     "type": "object"
+  },
+  "HeroLayout": {
+    "anyOf": [
+      {
+        "enum": [
+          "start",
+          "center"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
+      }
+    ]
   },
   "Hunk": {
     "properties": {

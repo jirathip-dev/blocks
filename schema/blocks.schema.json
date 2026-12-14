@@ -5931,7 +5931,7 @@
     },
     "Hero": {
       "additionalProperties": true,
-      "description": "A page's opening: a title, a line, a picture and its actions.",
+      "description": "A page's opening: a title, a line, a picture and its actions, the first of them primary; with `layout` \"center\" it fills the first screen with its content centred, `logo` an image URL drawn above the title and `wordmark` an image URL (a one-colour SVG) drawn as the title in the text colour, the title text kept for screen readers.",
       "properties": {
         "actions": {
           "items": {
@@ -5943,6 +5943,22 @@
           ]
         },
         "id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "layout": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/HeroLayout"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "logo": {
           "type": [
             "string",
             "null"
@@ -5976,12 +5992,32 @@
         },
         "title": {
           "type": "string"
+        },
+        "wordmark": {
+          "type": [
+            "string",
+            "null"
+          ]
         }
       },
       "required": [
         "title"
       ],
       "type": "object"
+    },
+    "HeroLayout": {
+      "anyOf": [
+        {
+          "enum": [
+            "start",
+            "center"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "string"
+        }
+      ]
     },
     "Hunk": {
       "description": "One hunk of a diff: its `@@` line, its lines, and the old and new line numbers it starts at.",

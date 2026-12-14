@@ -28,7 +28,7 @@ export const hooks: Record<Kind, Hook> = {
     composer: { variant: "look", parts: [] },
     lines: { variant: null, parts: [] },
     prose: { variant: null, parts: [] },
-    hero: { variant: null, parts: ["title", "subtitle", "actions"] },
+    hero: { variant: "layout", parts: ["title", "subtitle", "actions"] },
     media: { variant: null, parts: [] },
     nav: { variant: null, parts: [] },
     sidebar: { variant: null, parts: [] },

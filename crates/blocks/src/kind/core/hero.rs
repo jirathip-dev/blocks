@@ -1,15 +1,22 @@
+use serde::{Deserialize, Serialize};
+
 use crate::kind::{Act, Block, Haptic, Media};
 
 listed! { 24: Hero(Hero) = "hero" }
 
+words!(HeroLayout { Start, Center });
+
 kind! {
-    /// A page's opening: a title, a line, a picture and its actions.
+    /// A page's opening: a title, a line, a picture and its actions, the first of them primary; with `layout` "center" it fills the first screen with its content centred, `logo` an image URL drawn above the title and `wordmark` an image URL (a one-colour SVG) drawn as the title in the text colour, the title text kept for screen readers.
     pub struct Hero {
         id: Option<String>,
         title: String,
         subtitle: Option<String>,
         media: Option<Media>,
         actions: Option<Vec<Act>>,
+        layout: Option<HeroLayout>,
+        logo: Option<String>,
+        wordmark: Option<String>,
     }
 }
 
@@ -26,5 +33,17 @@ pub(super) fn sample() -> Vec<Block> {
         .subtitle("One shape, three renderers")
         .media(media)
         .actions(vec![act]);
-    vec![Block::Hero(Box::new(hero))]
+    let open = |label: &str, action: &str| Act {
+        label: label.into(),
+        action: Some(action.into()),
+        ..Act::default()
+    };
+    let flock = Hero::new("Cooee")
+        .id("flock")
+        .layout(HeroLayout::Center)
+        .logo("/media/flock.svg")
+        .wordmark("/media/cooee-wordmark.svg")
+        .subtitle("Talk to your crew, right where the work happens.")
+        .actions(vec![open("Get Cooee", "get"), open("How it works", "how")]);
+    vec![Block::Hero(Box::new(hero)), Block::Hero(Box::new(flock))]
 }

@@ -250,7 +250,9 @@ export type HeatTone = "info" | "ok" | "warn" | "bad" | "accent" | "mute";
 
 export type Hello = { epoch: string; keys: number; sid: string; v: number };
 
-export type Hero = { actions?: Act[] | null; id?: string | null; media?: Media | null; show?: Expr | null; subtitle?: string | null; title: string };
+export type Hero = { actions?: Act[] | null; id?: string | null; layout?: HeroLayout | null; logo?: string | null; media?: Media | null; show?: Expr | null; subtitle?: string | null; title: string; wordmark?: string | null };
+
+export type HeroLayout = "start" | "center";
 
 export type Hunk = { at: string; lines: string[]; new?: number | null; old?: number | null };
 

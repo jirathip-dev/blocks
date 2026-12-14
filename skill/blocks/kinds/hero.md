@@ -1,6 +1,6 @@
 # `hero`
 
-A page's opening: a title, a line, a picture and its actions.
+A page's opening: a title, a line, a picture and its actions, the first of them primary; with `layout` "center" it fills the first screen with its content centred, `logo` an image URL drawn above the title and `wordmark` an image URL (a one-colour SVG) drawn as the title in the text colour, the title text kept for screen readers.
 
 The Rust type `Hero`; in TS, `hero(fields: Hero)` from `web/src/gen/builders.ts`.
 
@@ -10,10 +10,13 @@ The Rust type `Hero`; in TS, `hero(fields: Hero)` from `web/src/gen/builders.ts`
 |---|---|---|
 | `actions` | `Act[]` | optional |
 | `id` | `string` | optional |
+| `layout` | `HeroLayout` | optional |
+| `logo` | `string` | optional |
 | `media` | `Media` | optional |
 | `show` | `Expr` | optional |
 | `subtitle` | `string` | optional |
 | `title` | `string` | required |
+| `wordmark` | `string` | optional |
 
 ## A sample
 

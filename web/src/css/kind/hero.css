@@ -2,3 +2,16 @@
 .hero h1{margin:0 0 var(--s2)}
 .hero .media img,.hero .media video,.hero .media .mkw,.hero .media .mfo{margin-inline:0}
 .hero .media figcaption{text-align:start}
+.b-hero__logo{display:block;width:auto;max-width:100%;height:calc(3 * var(--s4));object-fit:contain;margin:0 0 var(--s3)}
+.b-hero__wordmark{display:inline-grid;max-width:100%;vertical-align:top;color:var(--fg);background:currentColor;-webkit-mask:var(--wm) center/contain no-repeat;mask:var(--wm) center/contain no-repeat}
+.b-hero__wordmark>img{display:block;width:auto;max-width:100%;height:calc(2.5 * var(--s4));object-fit:contain;visibility:hidden}
+@supports not ((mask:url(#m)) or (-webkit-mask:url(#m))){.b-hero__wordmark{display:none}.has-wordmark>.b-sr{position:static;width:auto;height:auto;overflow:visible;clip-path:none;white-space:normal}}
+.hero[data-variant=center]{display:flex;flex-direction:column;align-items:center;justify-content:center;box-sizing:border-box;min-height:var(--view);padding:calc(4 * var(--s4)) var(--s4);text-align:center}
+.hero[data-variant=center] .b-hero__logo{height:calc(5 * var(--s4));margin:0 0 calc(1.5 * var(--s4))}
+.hero[data-variant=center] .b-hero__wordmark>img{height:calc(3.5 * var(--s4))}
+.hero[data-variant=center] h1{max-width:calc(18 * var(--sep));margin:0;color:var(--fg);font-size:calc(2 * var(--fs-title));font-weight:700;line-height:1.05;letter-spacing:var(--ls-title)}
+.hero[data-variant=center] .b-hero__subtitle{max-width:calc(42 * var(--sep));margin:var(--s3) auto 0;color:var(--mute);font-size:calc(1.25 * var(--fs));line-height:1.5}
+.hero[data-variant=center] .b-hero__actions{justify-content:center;gap:var(--s2) var(--s3);margin:calc(1.5 * var(--s4)) 0 0}
+.hero[data-variant=center] .media :is(img,video,.mkw,.mfo){margin-inline:auto}
+.hero[data-variant=center] .media figcaption{text-align:center}
+@media (max-width:599px){.hero[data-variant=center]{padding:calc(3 * var(--s4)) var(--s4)}.hero[data-variant=center] .b-hero__logo{height:calc(4 * var(--s4));margin-bottom:var(--s4)}.hero[data-variant=center] .b-hero__wordmark>img{height:calc(2.5 * var(--s4))}.hero[data-variant=center] h1{font-size:calc(1.4 * var(--fs-title))}.hero[data-variant=center] .b-hero__subtitle{font-size:calc(1.125 * var(--fs))}}

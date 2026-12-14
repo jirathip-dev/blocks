@@ -285,3 +285,19 @@ fn two_bundles_merge_into_one_kit_whose_names_are_the_kinds_it_draws_and_a_name_
     assert_eq!(echo().and(echo()).err(), twice(ECHO));
     assert_eq!(herd().unwrap().kind("herd", |_, _, _| {}).err(), twice("herd"));
 }
+
+#[test]
+fn a_centred_hero_is_drawn_natively_fills_the_screen_and_both_its_actions_send() {
+    let path = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../fixtures/blocks/hero-flock.json");
+    let hero: Block = serde_json::from_str(&std::fs::read_to_string(path).unwrap()).unwrap();
+    let script = steps(json!([{"tap": {"id": "get"}}, {"tap": {"id": "how"}}, {"shot": {"name": "s"}}]));
+    let mut run = Desk::new(hero).run(&script);
+    run.check(&Want::default());
+    assert!(run.faults.is_empty(), "{:?}", run.faults);
+    let actions: Vec<_> = run.report.sent.iter().map(|a| a.action.clone()).collect();
+    assert_eq!(actions, ["get", "how"]);
+    let tree = &run.shots[0].tree;
+    assert_eq!(tree.drawn, Drawn::Native);
+    let [_, _, _, tall] = tree.rect.unwrap();
+    assert!(tall >= 844.0 - 1.0, "the hero is {tall} tall on an 844 screen");
+}
