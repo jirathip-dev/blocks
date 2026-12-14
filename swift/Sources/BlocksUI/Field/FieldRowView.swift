@@ -36,6 +36,7 @@ internal struct FieldRow: View {
         case .choose(let f): ChooseRow(field: f, edits: $edits)
         case .tick(let f): TickRow(field: f, edits: $edits)
         case .date(let f): DateRow(field: f, edits: $edits)
+        case .time(let f): TimeFieldRow(field: f, edits: $edits)
         default:
             if let f = field as? ColourField { ColourRow(field: f, edits: $edits) } else { row }
         }

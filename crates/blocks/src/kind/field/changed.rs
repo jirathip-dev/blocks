@@ -60,6 +60,7 @@ impl Field {
             Self::Slider(f) => (f.changed, f.default.as_ref()),
             Self::Tick(f) => (f.changed, f.default.as_ref()),
             Self::Date(f) => (f.changed, f.default.as_ref()),
+            Self::Time(f) => (f.changed, f.default.as_ref()),
             Self::Colour(f) => (f.changed, f.default.as_ref()),
             Self::Signature(f) => (f.changed, f.default.as_ref()),
             Self::Other(f) => (f.changed, f.default.as_ref()),
@@ -82,6 +83,7 @@ impl Field {
                 }
             }
             Self::Date(f) => f.value.clone().map(serde_json::Value::String),
+            Self::Time(f) => f.value.clone().map(serde_json::Value::String),
             Self::Colour(f) => f.value.as_ref().map(|c| serde_json::Value::String(c.name())),
             Self::Upload(_) | Self::Scan(_) | Self::Signature(_) | Self::Other(_) => None,
         }

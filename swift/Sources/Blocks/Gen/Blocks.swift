@@ -1302,11 +1302,12 @@ public enum Field: Codable, Equatable, Sendable {
     case slider(SliderField)
     case tick(TickField)
     case date(DateField)
+    case time(TimeField)
     case colour(ColourField)
     case signature(SignatureField)
     case otherField(JSONValue)
 
-    public static let tags: Set<String> = ["text", "toggle", "picker", "secret", "search", "upload", "scan", "slider", "tick", "date", "colour", "signature"]
+    public static let tags: Set<String> = ["text", "toggle", "picker", "secret", "search", "upload", "scan", "slider", "tick", "date", "time", "colour", "signature"]
 
     private enum Tag: String, CodingKey { case tag = "type" }
 
@@ -1322,6 +1323,7 @@ public enum Field: Codable, Equatable, Sendable {
         case "slider": self = try (try? SliderField(from: decoder)).map(Self.slider) ?? .otherField(JSONValue(from: decoder))
         case "tick": self = try (try? TickField(from: decoder)).map(Self.tick) ?? .otherField(JSONValue(from: decoder))
         case "date": self = try (try? DateField(from: decoder)).map(Self.date) ?? .otherField(JSONValue(from: decoder))
+        case "time": self = try (try? TimeField(from: decoder)).map(Self.time) ?? .otherField(JSONValue(from: decoder))
         case "colour": self = try (try? ColourField(from: decoder)).map(Self.colour) ?? .otherField(JSONValue(from: decoder))
         case "signature": self = try (try? SignatureField(from: decoder)).map(Self.signature) ?? .otherField(JSONValue(from: decoder))
         default: self = .otherField(try JSONValue(from: decoder))
@@ -1340,6 +1342,7 @@ public enum Field: Codable, Equatable, Sendable {
         case .slider(let v): try v.encode(to: encoder); var c = encoder.container(keyedBy: Tag.self); try c.encode("slider", forKey: .tag)
         case .tick(let v): try v.encode(to: encoder); var c = encoder.container(keyedBy: Tag.self); try c.encode("tick", forKey: .tag)
         case .date(let v): try v.encode(to: encoder); var c = encoder.container(keyedBy: Tag.self); try c.encode("date", forKey: .tag)
+        case .time(let v): try v.encode(to: encoder); var c = encoder.container(keyedBy: Tag.self); try c.encode("time", forKey: .tag)
         case .colour(let v): try v.encode(to: encoder); var c = encoder.container(keyedBy: Tag.self); try c.encode("colour", forKey: .tag)
         case .signature(let v): try v.encode(to: encoder); var c = encoder.container(keyedBy: Tag.self); try c.encode("signature", forKey: .tag)
         case .otherField(let v): try v.encode(to: encoder)
@@ -5365,6 +5368,46 @@ public struct TimeBar: Codable, Equatable, Sendable {
         self.start = start
         self.tap = tap
         self.tone = tone
+    }
+}
+
+public struct TimeField: Codable, Equatable, Sendable {
+    public var badge: Label?
+    public var changed: Bool?
+    public var checks: [Check]?
+    public var `default`: FieldDefault?
+    public var divider: Bool?
+    public var doc: String?
+    public var enabled: Expr?
+    public var error: String?
+    public var label: String?
+    public var max: String?
+    public var min: String?
+    public var name: String
+    public var open: Bool?
+    public var show: Expr?
+    public var step: UInt32?
+    public var value: String?
+    public var was: String?
+
+    public init(badge: Label? = nil, changed: Bool? = nil, checks: [Check]? = nil, `default`: FieldDefault? = nil, divider: Bool? = nil, doc: String? = nil, enabled: Expr? = nil, error: String? = nil, label: String? = nil, max: String? = nil, min: String? = nil, name: String, open: Bool? = nil, show: Expr? = nil, step: UInt32? = nil, value: String? = nil, was: String? = nil) {
+        self.badge = badge
+        self.changed = changed
+        self.checks = checks
+        self.`default` = `default`
+        self.divider = divider
+        self.doc = doc
+        self.enabled = enabled
+        self.error = error
+        self.label = label
+        self.max = max
+        self.min = min
+        self.name = name
+        self.open = open
+        self.show = show
+        self.step = step
+        self.value = value
+        self.was = was
     }
 }
 

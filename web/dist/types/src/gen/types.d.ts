@@ -509,6 +509,8 @@ export type Field = ({
 } & TickField) | ({
     type: "date";
 } & DateField) | ({
+    type: "time";
+} & TimeField) | ({
     type: "colour";
 } & ColourField) | ({
     type: "signature";
@@ -2019,6 +2021,25 @@ export type TimeBar = {
     start: string;
     tap?: Tap | null;
     tone?: Tone | null;
+};
+export type TimeField = {
+    badge?: Label | null;
+    changed?: boolean | null;
+    checks?: Check[] | null;
+    default?: FieldDefault | null;
+    divider?: boolean | null;
+    doc?: string | null;
+    enabled?: Expr | null;
+    error?: string | null;
+    label?: string | null;
+    max?: string | null;
+    min?: string | null;
+    name: string;
+    open?: boolean | null;
+    show?: Expr | null;
+    step?: number | null;
+    value?: string | null;
+    was?: string | null;
 };
 export type TimeRow = {
     actions?: Act[] | null;

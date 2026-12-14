@@ -7,7 +7,7 @@ use blocks::{
     Image, Images, Island, IslandSize, Keyboard, Label, Lane, LaneState, LineError, List, Mark, MarkKind, Media, Modal,
     NavItem, Node, Other, Pages, Part, PickerField, Queued, Row, Run, ScanField, Scene, Screen, SearchField, Secret,
     SecretField, Section, Shown, SignatureField, SliderField, Span, Stage, Stat, Steps, Submit, Tap, Text, TextField,
-    TickField, Tile, ToggleField, Tone, Toned, UploadField, Web,
+    TickField, Tile, TimeField, ToggleField, Tone, Toned, UploadField, Web,
 };
 use serde_json::{Number, Value};
 
@@ -888,12 +888,18 @@ fn paperwork() -> Block {
         .label("Delivered on")
         .max("2026-12-31")
         .today(true);
+    let start = TimeField::new("start")
+        .label("Shift start")
+        .min("06:00")
+        .max("22:00")
+        .step(15u32);
     let tag = ColourField::new("tag").label("Tag colour");
     b!(Form(
         Form::new(vec![
             order.into(),
             hours.into(),
             day.into(),
+            start.into(),
             tag.into(),
             photos.into(),
             note.into(),

@@ -14,6 +14,7 @@ mod signature;
 mod slider;
 mod text;
 mod tick;
+mod time;
 mod toggle;
 mod upload;
 
@@ -29,6 +30,7 @@ pub use signature::SignatureField;
 pub use slider::{Num, SliderField};
 pub use text::TextField;
 pub use tick::TickField;
+pub use time::TimeField;
 pub use toggle::{ToggleField, ToggleLook};
 pub use upload::{Accept, FileRef, UploadField, UploadStyle};
 
@@ -60,6 +62,7 @@ fields! {
     Slider(SliderField) = "slider",
     Tick(TickField) = "tick",
     Date(DateField) = "date",
+    Time(TimeField) = "time",
     Colour(ColourField) = "colour",
     Signature(SignatureField) = "signature",
 }

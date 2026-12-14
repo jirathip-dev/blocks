@@ -9,7 +9,8 @@ import { signature } from "../fields/signature.ts";
 import { slider } from "../fields/slider.ts";
 import { text } from "../fields/text.ts";
 import { tick } from "../fields/tick.ts";
+import { time } from "../fields/time.ts";
 import { toggle } from "../fields/toggle.ts";
 import { upload } from "../fields/upload.ts";
 
-export const views: Record<string, FieldView | undefined> = { colour, date, picker, scan, search, secret, signature, slider, text, tick, toggle, upload };
+export const views: Record<string, FieldView | undefined> = { colour, date, picker, scan, search, secret, signature, slider, text, tick, time, toggle, upload };

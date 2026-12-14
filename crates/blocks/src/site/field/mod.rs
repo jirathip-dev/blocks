@@ -14,6 +14,7 @@ mod signature;
 mod slider;
 mod text;
 mod tick;
+mod time;
 mod toggle;
 mod upload;
 
@@ -29,6 +30,7 @@ const VIEWS: &[(&str, &str, View)] = &[
     ("slider", " sl", slider::view),
     ("search", " sr", search::view),
     ("date", " dt", date::view),
+    ("time", " tm", time::view),
     ("colour", " co", colour::view),
     ("signature", " up", signature::view),
 ];

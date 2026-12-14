@@ -14,7 +14,7 @@ function initialValue(x: Field): unknown {
   if (x.type === "toggle") return x.value === true;
   if (x.type === "slider") return x.value ?? x.min;
   if (x.type === "tick") return x.on === true ? (x.value ?? "") : false;
-  if (x.type === "text" || x.type === "picker" || x.type === "secret" || x.type === "search" || x.type === "date" || x.type === "colour") return x.value ?? null;
+  if (x.type === "text" || x.type === "picker" || x.type === "secret" || x.type === "search" || x.type === "date" || x.type === "time" || x.type === "colour") return x.value ?? null;
   return null;
 }
 

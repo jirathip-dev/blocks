@@ -1,0 +1,78 @@
+{
+  "blocks": [
+    {
+      "fallback": {
+        "title": "form"
+      },
+      "fields": [
+        {
+          "label": "Start time",
+          "name": "start-empty",
+          "type": "time"
+        },
+        {
+          "label": "Start time",
+          "max": "22:00",
+          "min": "06:00",
+          "name": "start",
+          "step": 15,
+          "type": "time",
+          "value": "08:00"
+        },
+        {
+          "error": "Check this one",
+          "label": "Start time",
+          "max": "22:00",
+          "min": "06:00",
+          "name": "start-error",
+          "step": 15,
+          "type": "time",
+          "value": "08:00"
+        },
+        {
+          "label": "Start time",
+          "max": "22:00",
+          "min": "06:00",
+          "name": "start-was",
+          "step": 15,
+          "type": "time",
+          "value": "08:00",
+          "was": "the old value"
+        },
+        {
+          "doc": "A line that says what it is for",
+          "label": "Start time",
+          "max": "22:00",
+          "min": "06:00",
+          "name": "start-doc",
+          "step": 15,
+          "type": "time",
+          "value": "08:00"
+        },
+        {
+          "label": "A label long enough to wrap onto a second line on a phone held upright",
+          "max": "22:00",
+          "min": "06:00",
+          "name": "start-label",
+          "step": 15,
+          "type": "time",
+          "value": "08:00"
+        }
+      ],
+      "id": "time",
+      "submit": {
+        "action": "send",
+        "label": "send"
+      },
+      "type": "form"
+    }
+  ],
+  "fallback": {
+    "title": "screen"
+  },
+  "id": "fields-time",
+  "locale": {
+    "lang": "en"
+  },
+  "type": "screen"
+}

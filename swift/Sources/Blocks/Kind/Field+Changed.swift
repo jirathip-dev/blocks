@@ -150,6 +150,7 @@ extension Field {
         case .slider(let f): (f.changed, f.default, .number(f.value ?? f.min), nil, true, f.unit)
         case .tick(let f): (f.changed, f.default, f.on == true ? (Self.jsonOf(f.value) ?? .string("")) : .bool(false), nil, false, nil)
         case .date(let f): (f.changed, f.default, f.value.map(JSONValue.string), nil, false, nil)
+        case .time(let f): (f.changed, f.default, f.value.map(JSONValue.string), nil, false, nil)
         case .colour(let f): (f.changed, f.default, f.value.map { .string($0.rawValue) }, nil, false, nil)
         case .signature(let f): (f.changed, f.default, nil, nil, false, nil)
         case .otherField(let v):

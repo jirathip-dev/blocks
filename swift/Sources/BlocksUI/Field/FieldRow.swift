@@ -6,7 +6,7 @@ internal enum FieldEdit {
     case type(secure: Bool, hint: String?, number: Bool)
     case lines(TextField), money(TextField), code(TextField)
     case pick([String]), choose(PickerField)
-    case slide(SliderField), search(SearchField), tick(TickField), date(DateField)
+    case slide(SliderField), search(SearchField), tick(TickField), date(DateField), time(TimeField)
     #if !os(watchOS)
         case files(UploadField), scan(ScanField), sign(SignatureField)
     #endif
@@ -45,6 +45,7 @@ extension Field {
         case .search(let f): f
         case .tick(let f): f
         case .date(let f): f
+        case .time(let f): f
         case .colour(let f): f
         #if os(watchOS)
             case .upload(let f): PlainField(json: (try? JSONValue(f)) ?? .null)

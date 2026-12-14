@@ -3,8 +3,8 @@
 use blocks::input::Read;
 use blocks::{
     Action, ColourField, DateField, Field, FieldValue, Fields, FromField, FromValues, Invalid, Keyboard, Misfit,
-    PickerField, SecretField, SeriesHue, SignatureField, SliderField, Sometimes, TextField, TickField, ToggleField,
-    UploadField,
+    PickerField, SecretField, SeriesHue, SignatureField, SliderField, Sometimes, TextField, TickField, TimeField,
+    ToggleField, UploadField,
 };
 use serde_json::{json, Value};
 
@@ -313,6 +313,44 @@ fn a_date_range_reads_an_iso_interval_in_order_inside_min_and_max() {
     for bad in ["2026-12-09", "2026-12-09/", "2026-12-09/2026-02-30"] {
         assert_eq!(one::<String, _>(json!({"x": bad}), &days), shape, "{bad}");
     }
+}
+
+#[test]
+fn a_time_reads_hhmm_and_refuses_out_of_range_off_step_or_malformed() {
+    let shift = TimeField::new("x").min("08:00").max("19:00").step(15u32);
+    for ok in ["08:00", "08:15", "12:30", "19:00"] {
+        assert_eq!(one::<String, _>(json!({"x": ok}), &shift), Ok(ok.into()), "{ok}");
+    }
+    let range = Err(vec![("x".to_string(), Misfit::Range)]);
+    for bad in ["07:45", "19:15", "08:07", "12:01"] {
+        assert_eq!(one::<String, _>(json!({"x": bad}), &shift), range, "{bad}");
+    }
+    let shape = Err(vec![("x".to_string(), Misfit::Shape)]);
+    for bad in [
+        json!("8:00"),
+        json!("24:00"),
+        json!("25:00"),
+        json!("08:60"),
+        json!("08:00:00"),
+        json!("+8:00"),
+        json!(800),
+    ] {
+        assert_eq!(one::<String, _>(json!({"x": bad}), &shift), shape, "{bad}");
+    }
+    assert_eq!(one::<Option<String>, _>(json!({"x": ""}), &shift), Ok(None));
+    assert_eq!(
+        one::<String, _>(json!({"x": ""}), &shift),
+        Err(vec![("x".to_string(), Misfit::Required)])
+    );
+    let any = TimeField::new("x").step(30u32);
+    assert_eq!(one::<String, _>(json!({"x": "00:00"}), &any), Ok("00:00".into()));
+    assert_eq!(one::<String, _>(json!({"x": "23:30"}), &any), Ok("23:30".into()));
+    assert_eq!(one::<String, _>(json!({"x": "00:15"}), &any), range);
+    let free = TimeField::new("x");
+    assert_eq!(one::<String, _>(json!({"x": "23:59"}), &free), Ok("23:59".into()));
+    let kept = Invalid::of(&values(json!({"x": "07:30"}))).onto(vec![shift.into()], "en");
+    let Field::Time(ref f) = kept[0] else { panic!() };
+    assert_eq!(f.value.as_deref(), Some("07:30"));
 }
 
 #[test]

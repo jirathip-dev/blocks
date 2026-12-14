@@ -17,6 +17,7 @@ A `form`'s `fields` (and a `lines` block's `columns`) are a union tagged by `typ
 | `slider` | `SliderField` | `min`, `max` (both required), `step` (default 1), `value` (default `min`), `unit` | `slider` |
 | `tick` | `TickField` | `on`, `sub` (`subtitle` in Rust), `value`, `placeholder`, `keyboard` | `group` |
 | `date` | `DateField` | `value`, `min`, `max` (ISO days, `2026-12-09`), `today`, `range` | `button` |
+| `time` | `TimeField` | `value`, `min`, `max` (24-hour `HH:MM`), `step` (minutes) | `button` |
 | `colour` | `ColourField` | `value`, `palette` (series hue names) | `radiogroup` |
 | `signature` | `SignatureField` | `file` (the PNG it holds), `typed` (default on; `false` drops "type your name instead") | `group` |
 
@@ -135,6 +136,20 @@ With `range` it picks a first and a last day and sends them as one ISO interval 
 `fixtures/fields/date-range.json`): two of the pickers above with a dash between, the second named "to". The web and
 React renderers send it once both days are set; SwiftUI keeps the first day not after the last. An input refuses a
 lone day, an interval whose first day is after its last, or a day outside `min` and `max`.
+
+## Time
+
+A time field picks one time of day, no date; it holds and sends 24-hour `HH:MM` (`08:00`). The web and React renderers
+draw the `HH:MM` value over the browser's own `<input type="time">`, so a tap opens the platform's time picker; an empty
+one says "Pick a time". SwiftUI draws a `DatePicker` with `.hourAndMinute`. The static page draws the bare
+`<input type="time">` (passing `step` in seconds); the desktop renderer draws a text input. `min` and `max` bound the
+picker, `step` is in minutes (from `min`, else midnight), and a server's input refuses malformed values as shape misfits
+and out-of-range or off-step times as out of range (`TimeField::fits`). `required` is a `filled` check and read-only is
+`enabled: false`, as on any field.
+
+```rust
+TimeField::new("start").label("Start time").value("08:00").min("06:00").max("22:00").step(15u32)
+```
 
 ## Colour
 

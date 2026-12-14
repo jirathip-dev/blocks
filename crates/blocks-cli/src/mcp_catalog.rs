@@ -6,7 +6,7 @@ use blocks::theme::{
 };
 use blocks::{
     Block, BuilderCtor, BuilderInfo, ColourField, DateField, Field, PickerField, ScanField, SearchField, SecretField,
-    SignatureField, SliderField, TextField, TickField, ToggleField, UploadField,
+    SignatureField, SliderField, TextField, TickField, TimeField, ToggleField, UploadField,
 };
 use serde::Serialize;
 use serde_json::{Map, Value};
@@ -487,6 +487,7 @@ fn field_sample(input: &str) -> Option<Field> {
         "slider" => SliderField::new("level", 0, 100).label("Level").into(),
         "tick" => TickField::new("confirm").label("Confirm").into(),
         "date" => DateField::new("due").label("Due date").into(),
+        "time" => TimeField::new("start").label("Start time").into(),
         "colour" => ColourField::new("accent").label("Accent").into(),
         "signature" => SignatureField::new("signed").label("Signature").into(),
         _ => return None,

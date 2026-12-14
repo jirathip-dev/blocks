@@ -132,7 +132,7 @@ export type FaceName = "kook" | "owo" | "zap" | "tin" | "bit" | "dj" | "moss" | 
 
 export type Fallback = { subtitle?: string | null; tap?: Tap | null; title: string };
 
-export type Field = ({ type: "text" } & TextField) | ({ type: "toggle" } & ToggleField) | ({ type: "picker" } & PickerField) | ({ type: "secret" } & SecretField) | ({ type: "search" } & SearchField) | ({ type: "upload" } & UploadField) | ({ type: "scan" } & ScanField) | ({ type: "slider" } & SliderField) | ({ type: "tick" } & TickField) | ({ type: "date" } & DateField) | ({ type: "colour" } & ColourField) | ({ type: "signature" } & SignatureField) | (OtherField & { [key: string]: unknown });
+export type Field = ({ type: "text" } & TextField) | ({ type: "toggle" } & ToggleField) | ({ type: "picker" } & PickerField) | ({ type: "secret" } & SecretField) | ({ type: "search" } & SearchField) | ({ type: "upload" } & UploadField) | ({ type: "scan" } & ScanField) | ({ type: "slider" } & SliderField) | ({ type: "tick" } & TickField) | ({ type: "date" } & DateField) | ({ type: "time" } & TimeField) | ({ type: "colour" } & ColourField) | ({ type: "signature" } & SignatureField) | (OtherField & { [key: string]: unknown });
 
 export type FieldDefault = FieldValue | NamedDefault;
 
@@ -577,6 +577,8 @@ export type Time = { label?: string | null; since?: string | null; until?: strin
 export type TimeAside = { label: string };
 
 export type TimeBar = { end: string; fixed?: boolean | null; id: string; label?: string | null; progress?: number | null; series?: BarSeries | null; start: string; tap?: Tap | null; tone?: Tone | null };
+
+export type TimeField = { badge?: Label | null; changed?: boolean | null; checks?: Check[] | null; default?: FieldDefault | null; divider?: boolean | null; doc?: string | null; enabled?: Expr | null; error?: string | null; label?: string | null; max?: string | null; min?: string | null; name: string; open?: boolean | null; show?: Expr | null; step?: number | null; value?: string | null; was?: string | null };
 
 export type TimeRow = { actions?: Act[] | null; aside?: Label | null; bars: TimeBar[]; children?: TimeRow[] | null; detail?: Block[] | null; draw?: Gesture | null; flags?: Label[] | null; fold?: SectionFold | null; id: string; move?: Gesture | null; stretch?: Gesture | null; subtitle?: string | null; tap?: Tap | null; title: string };
 

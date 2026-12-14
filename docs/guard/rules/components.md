@@ -75,6 +75,7 @@ Use this matrix to pick the exact Blocks primitive, form field type, or theme ax
 | `slider` | Bounded numeric selection (`min`, `max`, `step`, `unit`) with live thumb readout. | Use `text` (`keyboard: "number"`) when exact arbitrary numbers matter more than range feel. |
 | `tick` | Optional line item with checkbox, title, `sub` text, and trailing amount (sends amount when ticked, `false` otherwise). | Use `toggle` when there is no associated amount. |
 | `date` | Calendar day (`YYYY-MM-DD`, with `min`, `max`, `today`) or date interval (`range: true` -> `YYYY-MM-DD/YYYY-MM-DD`). | Respects the screen's `locale` and `era` automatically; never format dates manually in `text`. |
+| `time` | Time of day (`HH:MM`, 24-hour, with optional `min`, `max`, and `step` in minutes), drawn with the platform's native time picker. | Use `time` instead of free-text `text` for work windows or schedules; use `date` for calendar days. |
 | `colour` | Pick one of the theme's twelve semantic `SeriesHue` swatches (or a restricted `palette` subset). | Never ask users for raw hex strings when tagging series/lanes. |
 | `signature` | Finger/pen/mouse signature pad (or typed script name unless `typed: false`), sent as a transparent PNG via the file handler. | Use `text` for plain typed acknowledgment names. |
 

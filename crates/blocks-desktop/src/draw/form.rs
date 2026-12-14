@@ -30,6 +30,7 @@ macro_rules! each {
             Field::Slider($x) => $e,
             Field::Tick($x) => $e,
             Field::Date($x) => $e,
+            Field::Time($x) => $e,
             Field::Colour($x) => $e,
             Field::Signature($x) => $e,
             Field::Other($x) => $e,
@@ -211,9 +212,14 @@ fn input(f: &Field, ui: &mut Ui, cx: &mut Cx<'_>, on: bool, inline: bool, filled
         Field::Slider(s) => slider(s, held, ui, cx, on, warn),
         Field::Tick(t) => tick(t, held, ui, cx, on, warn),
         Field::Colour(c) => colour(c, &text, ui, cx, on),
-        Field::Text(_) | Field::Search(_) | Field::Upload(_) | Field::Scan(_) | Field::Date(_) | Field::Signature(_) | Field::Other(_) => {
-            plain_input(f, text, ui, cx, on, amber)
-        }
+        Field::Text(_)
+        | Field::Search(_)
+        | Field::Upload(_)
+        | Field::Scan(_)
+        | Field::Date(_)
+        | Field::Time(_)
+        | Field::Signature(_)
+        | Field::Other(_) => plain_input(f, text, ui, cx, on, amber),
     };
     if changed {
         let desc = f

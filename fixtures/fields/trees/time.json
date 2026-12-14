@@ -1,0 +1,63 @@
+{
+  "kind": "screen",
+  "id": "fields-time",
+  "variant": null,
+  "drawn": "native",
+  "role": "group",
+  "name": "fields-time",
+  "children": [
+    {
+      "kind": "form",
+      "id": "time",
+      "variant": null,
+      "drawn": "native",
+      "role": "form",
+      "name": "time",
+      "fields": [
+        {
+          "name": "start-empty",
+          "type": "time",
+          "drawn": "native",
+          "role": "button",
+          "label": "Start time"
+        },
+        {
+          "name": "start",
+          "type": "time",
+          "drawn": "native",
+          "role": "button",
+          "label": "Start time"
+        },
+        {
+          "name": "start-error",
+          "type": "time",
+          "drawn": "native",
+          "role": "button",
+          "label": "Start time"
+        },
+        {
+          "name": "start-was",
+          "type": "time",
+          "drawn": "native",
+          "role": "button",
+          "label": "Start time"
+        },
+        {
+          "name": "start-doc",
+          "type": "time",
+          "drawn": "native",
+          "role": "button",
+          "label": "Start time"
+        },
+        {
+          "name": "start-label",
+          "type": "time",
+          "drawn": "native",
+          "role": "button",
+          "label": "A label long enough to wrap onto a second line on a phone held upright"
+        }
+      ],
+      "children": []
+    }
+  ]
+}

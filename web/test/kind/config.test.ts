@@ -24,7 +24,7 @@ const later = () => new Promise((r) => setImmediate(r));
 
 test("each fixtures/fields form draws every field with its type's view, its words in the screen's language", () => {
   const at = new URL("../../../fixtures/fields/", import.meta.url);
-  const want = { text: ["text", null], toggle: ["checkbox", "switch"], check: ["checkbox", null], segmented: ["radio", null], picker: [undefined, null], secret: ["password", null], search: ["search", null], upload: ["file", null], slider: ["range", null], date: ["date", null], colour: ["radio", null], lines: [undefined, null] };
+  const want = { text: ["text", null], toggle: ["checkbox", "switch"], check: ["checkbox", null], segmented: ["radio", null], picker: [undefined, null], secret: ["password", null], search: ["search", null], upload: ["file", null], slider: ["range", null], date: ["date", null], time: ["time", null], colour: ["radio", null], lines: [undefined, null] };
   for (const f of readdirSync(at).filter((n) => n.endsWith(".json"))) {
     const screen = JSON.parse(readFileSync(new URL(f, at), "utf8"));
     const form = screen.blocks[0];
@@ -84,6 +84,22 @@ test("a date field shows its day in the screen's date style over the native pick
   i.onchange();
   await later();
   deepStrictEqual([part(r, "dtv").textContent, sent], ["1 Jun 2026", [{ action: "visit", block: "visit", values: { on: "2026-06-01" } }]]);
+});
+
+test("a time field shows 24-hour HH:MM over the native time picker with step in seconds and sends the picked HH:MM", async () => {
+  const sent = [];
+  const clock = (more, locale) => rows(render({ type: "config", id: "shift", action: "shift", fields: [{ type: "time", name: "start", label: "Start time", min: "06:00", max: "22:00", step: 15, ...more }] }, ctx({ locale, act: async (a) => (sent.push(a), true) })))[0];
+  const r = clock({ value: "08:00" }, { lang: "en" });
+  const i = ctl(r);
+  deepStrictEqual([r.className, i.type, i.name, i.min, i.max, i.step, i.value, part(r, "dtv").textContent], ["fd tm", "time", "start", "06:00", "22:00", "900", "08:00", "08:00"]);
+  const emptyEn = clock({}, { lang: "en" });
+  deepStrictEqual([ctl(emptyEn).value, part(emptyEn, "dtv").className, part(emptyEn, "dtv").textContent], ["", "dtv none", "Pick a time"]);
+  const emptyTh = clock({}, { lang: "th" });
+  deepStrictEqual([ctl(emptyTh).value, part(emptyTh, "dtv").className, part(emptyTh, "dtv").textContent], ["", "dtv none", "เลือกเวลา"]);
+  i.value = "19:30";
+  i.onchange();
+  await later();
+  deepStrictEqual([part(r, "dtv").textContent, sent], ["19:30", [{ action: "shift", block: "shift", values: { start: "19:30" } }]]);
 });
 
 test("a config draws every field as a settings row: name, one note, its control", () => {

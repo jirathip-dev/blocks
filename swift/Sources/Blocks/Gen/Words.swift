@@ -108,6 +108,7 @@ public let fieldWords: [String: (en: String, th: String)] = [
     "deniedWhy": (en: "allow it in the browser's settings, or pick photos of the pages", th: "เปิดได้ในการตั้งค่าเบราว์เซอร์ หรือเลือกรูปของแต่ละหน้า"),
     "day": (en: "Pick a day", th: "เลือกวัน"),
     "to": (en: "to", th: "ถึง"),
+    "time": (en: "Pick a time", th: "เลือกเวลา"),
     "signHere": (en: "sign here", th: "เซ็นชื่อที่นี่"),
     "signPad": (en: "signature pad", th: "ช่องเซ็นชื่อ"),
     "signEmpty": (en: "empty", th: "ว่าง"),

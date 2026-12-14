@@ -107,6 +107,7 @@ export const words: Record<string, [en: string, th: string]> = {
   deniedWhy: ["allow it in the browser's settings, or pick photos of the pages", "เปิดได้ในการตั้งค่าเบราว์เซอร์ หรือเลือกรูปของแต่ละหน้า"],
   day: ["Pick a day", "เลือกวัน"],
   to: ["to", "ถึง"],
+  time: ["Pick a time", "เลือกเวลา"],
   signHere: ["sign here", "เซ็นชื่อที่นี่"],
   signPad: ["signature pad", "ช่องเซ็นชื่อ"],
   signEmpty: ["empty", "ว่าง"],
