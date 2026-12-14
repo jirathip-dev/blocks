@@ -1,0 +1,46 @@
+{
+  "type": "nav",
+  "id": "path",
+  "label": "File path",
+  "groups": [],
+  "variant": "trail",
+  "items": [
+    {
+      "label": "Workspace",
+      "icon": "home",
+      "tap": {
+        "open": "#workspace"
+      }
+    },
+    {
+      "label": "Blocks",
+      "tap": {
+        "open": "#blocks"
+      }
+    },
+    {
+      "label": "crates",
+      "icon": "folder",
+      "tap": {
+        "open": "#crates"
+      }
+    },
+    {
+      "label": "blocks",
+      "icon": "folder",
+      "tap": {
+        "open": "#crate"
+      }
+    },
+    {
+      "label": "src",
+      "icon": "folder",
+      "tap": {
+        "open": "#src"
+      }
+    },
+    {
+      "label": "steps.rs"
+    }
+  ]
+}

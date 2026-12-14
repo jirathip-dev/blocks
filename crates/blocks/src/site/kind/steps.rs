@@ -1,3 +1,5 @@
+mod ticks;
+
 use serde_json::Value;
 
 use super::fallback;
@@ -160,6 +162,9 @@ fn bar(w: &mut W<'_>, r: &Value) {
 }
 
 pub(super) fn draw(w: &mut W<'_>, b: &Value) {
+    if get(b, "style") == Some("ticks") {
+        return ticks::draw(w, b);
+    }
     let (steps, bars) = (list(b, "steps"), list(b, "bars"));
     let at = match get(b, "current") {
         Some(c) => steps.iter().position(|s| get(s, "id") == Some(c)),

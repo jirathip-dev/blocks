@@ -234,6 +234,9 @@ public struct Behaviour: Equatable, Sendable {
         if b.type == "stat", let pick = b["pick"], let name = pick.string("name"), !name.isEmpty {
             s[name] = Lit(pick["default"])
         }
+        if b.type == "pagination", let name = b.string("name"), !name.isEmpty {
+            s[name] = Lit(b["page"])
+        }
         if b.type == "timeline", b.string("fold") == "one", let id = b.string("id"), !id.isEmpty {
             s[id] = openParent(b.list("tracks")).map(Lit.string) ?? .null
         }

@@ -1,0 +1,25 @@
+{
+  "type": "steps",
+  "id": "stages",
+  "title": "#1138 stages",
+  "style": "ticks",
+  "items": [
+    {
+      "label": "impl",
+      "tone": "done"
+    },
+    {
+      "label": "review",
+      "tone": "working"
+    },
+    {
+      "label": "verify",
+      "tone": "idle"
+    },
+    {
+      "label": "merge",
+      "tone": "idle"
+    }
+  ],
+  "compact": true
+}

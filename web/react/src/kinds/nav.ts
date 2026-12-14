@@ -4,6 +4,7 @@ import type { V } from "../draw.ts";
 import { h } from "../h.ts";
 import { svgIcon } from "../icon.ts";
 import { sidebar } from "./sidebar.ts";
+import { trail } from "./nav/trail.ts";
 
 const badge = (l: NavLink | NavItem | NavFooter) => {
   if (!l.badge) return null;
@@ -23,6 +24,7 @@ const link = (l: NavLink | NavItem | NavFooter, cls = "") =>
   );
 
 export function nav({ b, hooks }: V<Nav>) {
+  if (b.variant === "trail") return createElement(trail, { b, hooks });
   if (b.variant !== "bar") return createElement(sidebar, { b, hooks });
   const links = [...b.groups.flatMap((g) => g.links), ...(b.footer ?? [])];
   return h("nav", "nav", hooks, b.brand ? link(b.brand, "brand") : null, ...links.map((l) => link(l)));

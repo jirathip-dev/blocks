@@ -6672,6 +6672,83 @@
       "type": "nav"
     },
     {
+      "fallback": {
+        "title": "Breadcrumb"
+      },
+      "groups": [],
+      "id": "trail",
+      "items": [
+        {
+          "icon": "home",
+          "label": "Workspace",
+          "tap": {
+            "open": "#workspace"
+          }
+        },
+        {
+          "label": "Blocks",
+          "tap": {
+            "open": "#blocks"
+          }
+        },
+        {
+          "label": "CI & Gates"
+        }
+      ],
+      "label": "Breadcrumb",
+      "type": "nav",
+      "variant": "trail"
+    },
+    {
+      "fallback": {
+        "title": "File path"
+      },
+      "groups": [],
+      "id": "path",
+      "items": [
+        {
+          "icon": "home",
+          "label": "Workspace",
+          "tap": {
+            "open": "#workspace"
+          }
+        },
+        {
+          "label": "Blocks",
+          "tap": {
+            "open": "#blocks"
+          }
+        },
+        {
+          "icon": "folder",
+          "label": "crates",
+          "tap": {
+            "open": "#crates"
+          }
+        },
+        {
+          "icon": "folder",
+          "label": "blocks",
+          "tap": {
+            "open": "#crate"
+          }
+        },
+        {
+          "icon": "folder",
+          "label": "src",
+          "tap": {
+            "open": "#src"
+          }
+        },
+        {
+          "label": "steps.rs"
+        }
+      ],
+      "label": "File path",
+      "type": "nav",
+      "variant": "trail"
+    },
+    {
       "brand": {
         "href": "#home",
         "icon": "◈",
@@ -8474,6 +8551,277 @@
         }
       ],
       "title": "Stop 3 of 8",
+      "type": "steps"
+    },
+    {
+      "fallback": {
+        "title": "API uptime"
+      },
+      "from": "30 days ago",
+      "id": "uptime",
+      "items": [
+        {
+          "label": "Day 1",
+          "meta": "Operational · 100%",
+          "tone": "ok"
+        },
+        {
+          "label": "Day 2",
+          "meta": "Operational · 100%",
+          "tone": "ok"
+        },
+        {
+          "label": "Day 3",
+          "meta": "Operational · 100%",
+          "tone": "ok"
+        },
+        {
+          "label": "Day 4",
+          "meta": "Operational · 100%",
+          "tone": "ok"
+        },
+        {
+          "label": "Day 5",
+          "meta": "Operational · 100%",
+          "tone": "ok"
+        },
+        {
+          "label": "Day 6",
+          "meta": "Operational · 100%",
+          "tone": "ok"
+        },
+        {
+          "label": "Day 7",
+          "meta": "Operational · 100%",
+          "tone": "ok"
+        },
+        {
+          "label": "Day 8",
+          "meta": "Operational · 100%",
+          "tone": "ok"
+        },
+        {
+          "label": "Day 9",
+          "meta": "Operational · 100%",
+          "tone": "ok"
+        },
+        {
+          "label": "Day 10",
+          "meta": "Operational · 100%",
+          "tone": "ok"
+        },
+        {
+          "label": "Day 11",
+          "meta": "Degraded · 14 min slow responses",
+          "tone": "warn"
+        },
+        {
+          "label": "Day 12",
+          "meta": "Operational · 100%",
+          "tone": "ok"
+        },
+        {
+          "label": "Day 13",
+          "meta": "Operational · 100%",
+          "tone": "ok"
+        },
+        {
+          "label": "Day 14",
+          "meta": "Operational · 100%",
+          "tone": "ok"
+        },
+        {
+          "label": "Day 15",
+          "meta": "Operational · 100%",
+          "tone": "ok"
+        },
+        {
+          "label": "Day 16",
+          "meta": "Operational · 100%",
+          "tone": "ok"
+        },
+        {
+          "label": "Day 17",
+          "meta": "Operational · 100%",
+          "tone": "ok"
+        },
+        {
+          "label": "Day 18",
+          "meta": "Operational · 100%",
+          "tone": "ok"
+        },
+        {
+          "label": "Day 19",
+          "meta": "Outage · 6 min down",
+          "tone": "bad"
+        },
+        {
+          "label": "Day 20",
+          "meta": "Operational · 100%",
+          "tone": "ok"
+        },
+        {
+          "label": "Day 21",
+          "meta": "Operational · 100%",
+          "tone": "ok"
+        },
+        {
+          "label": "Day 22",
+          "meta": "Operational · 100%",
+          "tone": "ok"
+        },
+        {
+          "label": "Day 23",
+          "meta": "Operational · 100%",
+          "tone": "ok"
+        },
+        {
+          "label": "Day 24",
+          "meta": "Operational · 100%",
+          "tone": "ok"
+        },
+        {
+          "label": "Day 25",
+          "meta": "Operational · 100%",
+          "tone": "ok"
+        },
+        {
+          "label": "Day 26",
+          "meta": "Degraded · 3 min slow responses",
+          "tone": "warn"
+        },
+        {
+          "label": "Day 27",
+          "meta": "Operational · 100%",
+          "tone": "ok"
+        },
+        {
+          "label": "Day 28",
+          "meta": "Operational · 100%",
+          "tone": "ok"
+        },
+        {
+          "label": "Day 29",
+          "meta": "Operational · 100%",
+          "tone": "ok"
+        },
+        {
+          "current": true,
+          "label": "Day 30",
+          "meta": "Operational · 100%",
+          "tone": "ok"
+        }
+      ],
+      "style": "ticks",
+      "summary": "99.94% uptime",
+      "title": "API uptime",
+      "to": "Today",
+      "tone": "ok",
+      "type": "steps"
+    },
+    {
+      "fallback": {
+        "title": "CI gate runs"
+      },
+      "id": "gates",
+      "items": [
+        {
+          "label": "Run #1181",
+          "meta": "passed · 4m 12s",
+          "tap": {
+            "open": "#run-1181"
+          },
+          "tone": "ok"
+        },
+        {
+          "label": "Run #1182",
+          "meta": "passed · 4m 03s",
+          "tap": {
+            "open": "#run-1182"
+          },
+          "tone": "ok"
+        },
+        {
+          "label": "Run #1183",
+          "meta": "failed · clippy",
+          "tap": {
+            "open": "#run-1183"
+          },
+          "tone": "bad"
+        },
+        {
+          "label": "Run #1184",
+          "meta": "passed · 4m 20s",
+          "tap": {
+            "open": "#run-1184"
+          },
+          "tone": "ok"
+        },
+        {
+          "label": "Run #1185",
+          "meta": "passed · 4m 08s",
+          "tap": {
+            "open": "#run-1185"
+          },
+          "tone": "ok"
+        },
+        {
+          "label": "Run #1186",
+          "meta": "flaky · 1 retry",
+          "tap": {
+            "open": "#run-1186"
+          },
+          "tone": "warn"
+        },
+        {
+          "label": "Run #1187",
+          "meta": "passed · 4m 01s",
+          "tap": {
+            "open": "#run-1187"
+          },
+          "tone": "ok"
+        },
+        {
+          "current": true,
+          "label": "Run #1188",
+          "meta": "running · 2m in",
+          "tap": {
+            "open": "#run-1188"
+          },
+          "tone": "working"
+        }
+      ],
+      "style": "ticks",
+      "summary": "7 of 8 passed",
+      "title": "CI gate runs",
+      "type": "steps"
+    },
+    {
+      "compact": true,
+      "fallback": {
+        "title": "#1138 stages"
+      },
+      "id": "stages",
+      "items": [
+        {
+          "label": "impl",
+          "tone": "done"
+        },
+        {
+          "label": "review",
+          "tone": "working"
+        },
+        {
+          "label": "verify",
+          "tone": "idle"
+        },
+        {
+          "label": "merge",
+          "tone": "idle"
+        }
+      ],
+      "style": "ticks",
+      "title": "#1138 stages",
       "type": "steps"
     },
     {
@@ -13676,6 +14024,50 @@
       "rows": 3,
       "type": "skeleton",
       "variant": "table"
+    },
+    {
+      "action": "page",
+      "fallback": {
+        "title": "Issue pages"
+      },
+      "id": "issues",
+      "label": "Issue pages",
+      "page": 5,
+      "per_page": 20,
+      "sizes": [
+        20,
+        50,
+        100
+      ],
+      "total": 384,
+      "type": "pagination"
+    },
+    {
+      "fallback": {
+        "title": "Pages"
+      },
+      "id": "start",
+      "label": "Pages",
+      "name": "page",
+      "page": 1,
+      "pages": 200,
+      "type": "pagination"
+    },
+    {
+      "fallback": {
+        "tap": {
+          "open": "#page-{page}"
+        },
+        "title": "Result pages"
+      },
+      "id": "end",
+      "label": "Result pages",
+      "page": 20,
+      "pages": 20,
+      "tap": {
+        "open": "#page-{page}"
+      },
+      "type": "pagination"
     },
     {
       "empty": "No file matches",

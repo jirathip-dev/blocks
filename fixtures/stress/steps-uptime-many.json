@@ -1,0 +1,1018 @@
+{
+  "from": "30 days ago",
+  "id": "uptime",
+  "items": [
+    {
+      "label": "Day 1",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 2",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 3",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 4",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 5",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 6",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 7",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 8",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 9",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 10",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 11",
+      "meta": "Degraded · 14 min slow responses",
+      "tone": "warn"
+    },
+    {
+      "label": "Day 12",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 13",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 14",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 15",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 16",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 17",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 18",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 19",
+      "meta": "Outage · 6 min down",
+      "tone": "bad"
+    },
+    {
+      "label": "Day 20",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 21",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 22",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 23",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 24",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 25",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 26",
+      "meta": "Degraded · 3 min slow responses",
+      "tone": "warn"
+    },
+    {
+      "label": "Day 27",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 28",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 29",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "current": true,
+      "label": "Day 30",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 1",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 2",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 3",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 4",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 5",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 6",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 7",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 8",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 9",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 10",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 11",
+      "meta": "Degraded · 14 min slow responses",
+      "tone": "warn"
+    },
+    {
+      "label": "Day 12",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 13",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 14",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 15",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 16",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 17",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 18",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 19",
+      "meta": "Outage · 6 min down",
+      "tone": "bad"
+    },
+    {
+      "label": "Day 20",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 21",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 22",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 23",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 24",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 25",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 26",
+      "meta": "Degraded · 3 min slow responses",
+      "tone": "warn"
+    },
+    {
+      "label": "Day 27",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 28",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 29",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "current": true,
+      "label": "Day 30",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 1",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 2",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 3",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 4",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 5",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 6",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 7",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 8",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 9",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 10",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 11",
+      "meta": "Degraded · 14 min slow responses",
+      "tone": "warn"
+    },
+    {
+      "label": "Day 12",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 13",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 14",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 15",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 16",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 17",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 18",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 19",
+      "meta": "Outage · 6 min down",
+      "tone": "bad"
+    },
+    {
+      "label": "Day 20",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 21",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 22",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 23",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 24",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 25",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 26",
+      "meta": "Degraded · 3 min slow responses",
+      "tone": "warn"
+    },
+    {
+      "label": "Day 27",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 28",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 29",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "current": true,
+      "label": "Day 30",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 1",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 2",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 3",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 4",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 5",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 6",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 7",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 8",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 9",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 10",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 11",
+      "meta": "Degraded · 14 min slow responses",
+      "tone": "warn"
+    },
+    {
+      "label": "Day 12",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 13",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 14",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 15",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 16",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 17",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 18",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 19",
+      "meta": "Outage · 6 min down",
+      "tone": "bad"
+    },
+    {
+      "label": "Day 20",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 21",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 22",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 23",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 24",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 25",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 26",
+      "meta": "Degraded · 3 min slow responses",
+      "tone": "warn"
+    },
+    {
+      "label": "Day 27",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 28",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 29",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "current": true,
+      "label": "Day 30",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 1",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 2",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 3",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 4",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 5",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 6",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 7",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 8",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 9",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 10",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 11",
+      "meta": "Degraded · 14 min slow responses",
+      "tone": "warn"
+    },
+    {
+      "label": "Day 12",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 13",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 14",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 15",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 16",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 17",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 18",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 19",
+      "meta": "Outage · 6 min down",
+      "tone": "bad"
+    },
+    {
+      "label": "Day 20",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 21",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 22",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 23",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 24",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 25",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 26",
+      "meta": "Degraded · 3 min slow responses",
+      "tone": "warn"
+    },
+    {
+      "label": "Day 27",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 28",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 29",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "current": true,
+      "label": "Day 30",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 1",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 2",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 3",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 4",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 5",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 6",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 7",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 8",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 9",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 10",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 11",
+      "meta": "Degraded · 14 min slow responses",
+      "tone": "warn"
+    },
+    {
+      "label": "Day 12",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 13",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 14",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 15",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 16",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 17",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 18",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 19",
+      "meta": "Outage · 6 min down",
+      "tone": "bad"
+    },
+    {
+      "label": "Day 20",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 21",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 22",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 23",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 24",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 25",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 26",
+      "meta": "Degraded · 3 min slow responses",
+      "tone": "warn"
+    },
+    {
+      "label": "Day 27",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 28",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 29",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "current": true,
+      "label": "Day 30",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 1",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 2",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 3",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 4",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 5",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 6",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 7",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 8",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 9",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 10",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 11",
+      "meta": "Degraded · 14 min slow responses",
+      "tone": "warn"
+    },
+    {
+      "label": "Day 12",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 13",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 14",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 15",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 16",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 17",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 18",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    },
+    {
+      "label": "Day 19",
+      "meta": "Outage · 6 min down",
+      "tone": "bad"
+    },
+    {
+      "label": "Day 20",
+      "meta": "Operational · 100%",
+      "tone": "ok"
+    }
+  ],
+  "style": "ticks",
+  "summary": "99.94% uptime",
+  "title": "API uptime",
+  "to": "Today",
+  "tone": "ok",
+  "type": "steps"
+}

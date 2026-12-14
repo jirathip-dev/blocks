@@ -1,0 +1,9 @@
+{
+  "kind": "pagination",
+  "id": "start",
+  "variant": null,
+  "drawn": "native",
+  "role": "navigation",
+  "name": "Pages",
+  "children": []
+}

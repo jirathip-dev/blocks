@@ -1,0 +1,9 @@
+{
+  "kind": "pagination",
+  "id": "issues",
+  "variant": null,
+  "drawn": "native",
+  "role": "navigation",
+  "name": "Issue pages",
+  "children": []
+}

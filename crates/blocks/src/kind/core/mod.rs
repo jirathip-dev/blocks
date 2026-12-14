@@ -50,6 +50,7 @@ kinds! {
     tokens { Tokens(Tokens) = "tokens" }
     alert { Alert(Alert) = "alert" }
     skeleton { Skeleton(Skeleton) = "skeleton" }
+    pagination { Pagination(Pagination) = "pagination" }
     tree { Tree(Tree) = "tree" }
 }
 

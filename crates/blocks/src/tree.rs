@@ -23,7 +23,10 @@ pub(crate) const VARIANTS: [(&str, &str); 10] = [
 
 const WORDS_DRAWN_AS: [(&str, &str); 3] = [("plot", "plot"), ("box", "boxplot"), ("heat", "heat")];
 
-pub(crate) const ROLES: [(&str, &str); 19] = [
+/// A kind's style a renderer may draw on its own, listed among its kinds as `<kind>-<word>`.
+pub const FORMS: [(&str, &str, &str); 1] = [("steps", "style", "ticks")];
+
+pub(crate) const ROLES: [(&str, &str); 20] = [
     ("modal", "dialog"),
     ("sheet", "dialog"),
     ("section", "region"),
@@ -43,6 +46,7 @@ pub(crate) const ROLES: [(&str, &str); 19] = [
     ("keyrow", "toolbar"),
     ("alert", "status"),
     ("skeleton", "status"),
+    ("pagination", "navigation"),
 ];
 pub(crate) const NAMES: [&str; 9] = [
     "label",
@@ -380,7 +384,7 @@ pub(crate) fn columns(v: &Value) -> Option<Columns<'_>> {
     let rest = all.iter().filter(|b| edge(b).is_none());
     let rail = |b: &&Value| match text_of(b, "type") {
         Some("sidebar") => true,
-        Some("nav") => text_of(b, "variant") != Some("bar"),
+        Some("nav") => !matches!(text_of(b, "variant"), Some("bar" | "trail")),
         _ => false,
     };
     let (rails, main): (Vec<&Value>, Vec<&Value>) = rest.partition(rail);
@@ -404,7 +408,12 @@ fn node(v: &Value, kinds: &[&str], types: Option<&[&str]>, hide: &BTreeSet<Strin
         .iter()
         .find(|(w, _)| word.as_deref() == Some(*w))
         .map(|(_, k)| *k);
-    let native = kinds.contains(&kind.as_str()) && drawn_as.is_none_or(|k| kinds.contains(&k));
+    let styled = FORMS
+        .iter()
+        .find(|(k, f, w)| *k == kind && text(f).as_deref() == Some(*w))
+        .map(|(k, _, w)| format!("{k}-{w}"));
+    let native = (kinds.contains(&kind.as_str()) && drawn_as.is_none_or(|k| kinds.contains(&k)))
+        || styled.is_some_and(|f| kinds.contains(&f.as_str()));
     let drawn = match (hidden, native) {
         (true, _) => Drawn::Hidden,
         (false, true) => Drawn::Native,

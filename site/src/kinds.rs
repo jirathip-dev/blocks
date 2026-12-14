@@ -27,8 +27,21 @@ const GROUPS: [(&str, &[&str]); 5] = [
     (
         "Lists and figures",
         &[
-            "list", "row", "tree", "stat", "chart", "heat", "plot", "boxplot", "glance", "gauge", "table", "steps",
-            "chips", "timeline",
+            "list",
+            "row",
+            "tree",
+            "stat",
+            "chart",
+            "heat",
+            "plot",
+            "boxplot",
+            "glance",
+            "gauge",
+            "table",
+            "steps",
+            "chips",
+            "timeline",
+            "pagination",
         ],
     ),
     (
@@ -99,7 +112,7 @@ pub fn about(kind: &str) -> &'static str {
         "text" => "Markdown, a tree of headings, paragraphs, lists, quotes and code, or one plain styled line.",
         "prose" => "The text kind's parts under their older name: write `text` with `parts`.",
         "hero" => "A page's opening: a title, a line, a picture, its actions.",
-        "nav" => "Navigation: a side nav, an icon rail that opens on hover or pin and a drawer on a phone, or one bar of links.",
+        "nav" => "Navigation: a side nav, an icon rail that opens on hover or pin and a drawer on a phone, one bar of links, or with the trail variant a breadcrumb whose middle levels fold into a … menu.",
         "sidebar" => "The nav kind's side nav under its older name: write `nav`.",
         "media" => "A picture or a video of a known size.",
         "images" => "A strip of images.",
@@ -110,11 +123,12 @@ pub fn about(kind: &str) -> &'static str {
         "list" => "A list of rows, or with the feed style entries in time order down one rail: tone dots, times, actors and folded details.",
         "row" => "One row: a title, a line, a value.",
         "stat" => "Figures: one tile, or a list of tiles.",
-        "steps" => "A stepper with its current step, or progress bars.",
+        "steps" => "A stepper with its current step, progress bars, or with the ticks style a strip of status ticks: an uptime bar, a run history or a compact stage strip.",
         "chart" => "Bars, stacked bars, a line, a combo or a donut, with its legend and table; with the word `plot`, lines over a number or time axis that stream in; with `box`, one box per category; with `heat`, a grid of cells coloured by value.",
         "heat" => "The chart kind's heat map under its older name: write `chart` with `chart: \"heat\"`.",
         "plot" => "The chart kind's plot under its older name: write `chart` with `chart: \"plot\"`.",
         "boxplot" => "The chart kind's box plot under its older name: write `chart` with `chart: \"box\"`.",
+        "pagination" => "A pager: prev and next, seven page slots with gaps, a range readout and an optional page-size picker.",
         "gauge" => "One value from 0 to 100 on a face, with its number, named marks and small gauges beside it.",
         "glance" => "What an island and a widget show of one thing: a head and five forms, drawn by SwiftUI.",
         "chips" => "The choice kind's chips under their older name: write `choice` with its `name`.",
@@ -639,6 +653,15 @@ pub fn samples() -> Vec<(String, Vec<Block>)> {
         picked("keyrow"),
         picked("alert"),
         picked("skeleton"),
+        blocks::samples()
+            .into_iter()
+            .filter_map(|(_, b)| match &b {
+                Block::Steps(s) if s.ticks() => Some(b),
+                Block::Nav(n) if n.trail() => Some(b),
+                _ => None,
+            })
+            .collect(),
+        picked("pagination"),
         vec![paperwork()],
     ]
     .concat();

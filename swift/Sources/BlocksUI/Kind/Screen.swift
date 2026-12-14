@@ -353,7 +353,7 @@ internal struct ScreenBlock: View {
     private static func rail(_ block: Block) -> Bool {
         switch block {
         case .sidebar: true
-        case .nav(let n): n.variant != .bar
+        case .nav(let n): n.variant != .bar && n.variant != .trail
         default: false
         }
     }

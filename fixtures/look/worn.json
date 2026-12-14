@@ -109,6 +109,9 @@
       "button",
       "button-label"
     ],
+    "pagination": [
+      "button"
+    ],
     "plot": [
       "surface"
     ],
@@ -161,6 +164,7 @@
     "steps": [
       "mark",
       "section-label",
+      "surface",
       "tint"
     ],
     "table": [

@@ -2,6 +2,7 @@ import { createElement, type ReactNode, useContext } from "react";
 import { type Bar, type Stage, type Steps, toneVar } from "../../../src/core/index.ts";
 import { type Ctx, Cx } from "../act.ts";
 import { Fallen } from "../block.ts";
+import { ticks } from "./steps/ticks.ts";
 import { out, press, sends, urlOf, type V } from "../draw.ts";
 import { type Attrs, h } from "../h.ts";
 
@@ -49,6 +50,7 @@ function bar(r: Bar) {
 
 export function steps({ b, hooks }: V<Steps>) {
   const cx = useContext(Cx);
+  if (b.style === "ticks") return createElement(ticks, { b, hooks });
   const list = b.steps ?? [];
   const bars = b.bars ?? [];
   const n = list.length;

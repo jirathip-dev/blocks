@@ -1,0 +1,25 @@
+{
+  "type": "nav",
+  "id": "trail",
+  "label": "Breadcrumb",
+  "groups": [],
+  "variant": "trail",
+  "items": [
+    {
+      "label": "Workspace",
+      "icon": "home",
+      "tap": {
+        "open": "#workspace"
+      }
+    },
+    {
+      "label": "Blocks",
+      "tap": {
+        "open": "#blocks"
+      }
+    },
+    {
+      "label": "CI & Gates"
+    }
+  ]
+}

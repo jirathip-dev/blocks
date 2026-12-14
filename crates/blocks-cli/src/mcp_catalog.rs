@@ -714,7 +714,7 @@ fn block_category(kind: &str) -> &'static str {
         | "diagram" | "diff" | "steps" | "lines" => "data",
         "form" | "config" | "choice" | "chips" | "secret" | "button" | "composer" | "editor" | "run" | "import"
         | "keyrow" | "tokens" => "input",
-        "nav" | "sidebar" => "navigation",
+        "nav" | "sidebar" | "pagination" => "navigation",
         "text" | "prose" | "images" | "media" | "pages" | "web" | "face" => "media",
         "toast" | "glance" => "feedback",
         "message" | "tool" | "terminal" | "scene" => "agent",

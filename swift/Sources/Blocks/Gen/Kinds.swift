@@ -54,6 +54,7 @@ extension Block {
         case .tokens(let b): ("tokens", b.id)
         case .alert(let b): ("alert", b.id)
         case .skeleton(let b): ("skeleton", b.id)
+        case .pagination(let b): ("pagination", b.id)
         case .tree(let b): ("tree", b.id)
         case .appBlock(let b): (b.type, b.id)
         }

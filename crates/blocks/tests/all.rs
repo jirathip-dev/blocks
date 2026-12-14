@@ -37,6 +37,7 @@ mod site_labels;
 mod site_lines;
 mod site_media;
 mod site_message;
+mod site_pager;
 mod site_pages;
 mod site_prose;
 mod site_row;

@@ -60,7 +60,7 @@ internal struct Reported: ViewModifier {
             let fixed =
                 switch block {
                 case .modal, .sheet, .sidebar: true
-                case .nav(let n): n.variant != .bar
+                case .nav(let n): n.variant != .bar && n.variant != .trail
                 default: false
                 }
             shown.transformAnchorPreference(key: DrawnBlocks.self, value: .bounds) { drawn, bounds in

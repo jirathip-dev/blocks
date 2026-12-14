@@ -358,10 +358,11 @@ public enum Block: Codable, Equatable, Sendable {
     case tokens(Tokens)
     case alert(Alert)
     case skeleton(Skeleton)
+    case pagination(Pagination)
     case tree(Tree)
     case appBlock(JSONValue)
 
-    public static let tags: Set<String> = ["screen", "modal", "sheet", "section", "list", "row", "card", "choice", "form", "config", "secret", "run", "button", "chips", "stat", "text", "images", "web", "diff", "editor", "scene", "diagram", "composer", "lines", "prose", "hero", "media", "nav", "sidebar", "island", "table", "steps", "chart", "toast", "pages", "timeline", "import", "message", "tool", "boxplot", "heat", "plot", "glance", "gauge", "terminal", "face", "keyrow", "tokens", "alert", "skeleton", "tree"]
+    public static let tags: Set<String> = ["screen", "modal", "sheet", "section", "list", "row", "card", "choice", "form", "config", "secret", "run", "button", "chips", "stat", "text", "images", "web", "diff", "editor", "scene", "diagram", "composer", "lines", "prose", "hero", "media", "nav", "sidebar", "island", "table", "steps", "chart", "toast", "pages", "timeline", "import", "message", "tool", "boxplot", "heat", "plot", "glance", "gauge", "terminal", "face", "keyrow", "tokens", "alert", "skeleton", "pagination", "tree"]
 
     private enum Tag: String, CodingKey { case tag = "type" }
 
@@ -417,6 +418,7 @@ public enum Block: Codable, Equatable, Sendable {
         case "tokens": self = try (try? Tokens(from: decoder)).map(Self.tokens) ?? .appBlock(JSONValue(from: decoder))
         case "alert": self = try (try? Alert(from: decoder)).map(Self.alert) ?? .appBlock(JSONValue(from: decoder))
         case "skeleton": self = try (try? Skeleton(from: decoder)).map(Self.skeleton) ?? .appBlock(JSONValue(from: decoder))
+        case "pagination": self = try (try? Pagination(from: decoder)).map(Self.pagination) ?? .appBlock(JSONValue(from: decoder))
         case "tree": self = try (try? Tree(from: decoder)).map(Self.tree) ?? .appBlock(JSONValue(from: decoder))
         default: self = .appBlock(try JSONValue(from: decoder))
         }
@@ -474,6 +476,7 @@ public enum Block: Codable, Equatable, Sendable {
         case .tokens(let v): try v.encode(to: encoder); var c = encoder.container(keyedBy: Tag.self); try c.encode("tokens", forKey: .tag)
         case .alert(let v): try v.encode(to: encoder); var c = encoder.container(keyedBy: Tag.self); try c.encode("alert", forKey: .tag)
         case .skeleton(let v): try v.encode(to: encoder); var c = encoder.container(keyedBy: Tag.self); try c.encode("skeleton", forKey: .tag)
+        case .pagination(let v): try v.encode(to: encoder); var c = encoder.container(keyedBy: Tag.self); try c.encode("pagination", forKey: .tag)
         case .tree(let v): try v.encode(to: encoder); var c = encoder.container(keyedBy: Tag.self); try c.encode("tree", forKey: .tag)
         case .appBlock(let v): try v.encode(to: encoder)
         }
@@ -2835,19 +2838,23 @@ public struct Nav: Codable, Equatable, Sendable {
     public var footer: [NavFooter]?
     public var groups: [NavGroup]
     public var id: String?
+    public var items: [NavCrumb]?
     public var label: String
+    public var max_visible: UInt8?
     public var phone: NavPhone?
     public var pinned: Bool?
     public var show: Expr?
     public var variant: NavVariant?
 
-    public init(brand: NavLink? = nil, empty: String? = nil, footer: [NavFooter]? = nil, groups: [NavGroup], id: String? = nil, label: String, phone: NavPhone? = nil, pinned: Bool? = nil, show: Expr? = nil, variant: NavVariant? = nil) {
+    public init(brand: NavLink? = nil, empty: String? = nil, footer: [NavFooter]? = nil, groups: [NavGroup], id: String? = nil, items: [NavCrumb]? = nil, label: String, max_visible: UInt8? = nil, phone: NavPhone? = nil, pinned: Bool? = nil, show: Expr? = nil, variant: NavVariant? = nil) {
         self.brand = brand
         self.empty = empty
         self.footer = footer
         self.groups = groups
         self.id = id
+        self.items = items
         self.label = label
+        self.max_visible = max_visible
         self.phone = phone
         self.pinned = pinned
         self.show = show
@@ -2862,6 +2869,18 @@ public struct NavBadge: Codable, Equatable, Sendable {
     public init(count: UInt64, tone: Tone? = nil) {
         self.count = count
         self.tone = tone
+    }
+}
+
+public struct NavCrumb: Codable, Equatable, Sendable {
+    public var icon: String?
+    public var label: String
+    public var tap: Tap?
+
+    public init(icon: String? = nil, label: String, tap: Tap? = nil) {
+        self.icon = icon
+        self.label = label
+        self.tap = tap
     }
 }
 
@@ -2949,7 +2968,8 @@ public struct NavVariant: RawRepresentable, Hashable, Codable, Equatable, Sendab
     public init(rawValue: String) { self.rawValue = rawValue }
     public static let side = Self(rawValue: "side")
     public static let bar = Self(rawValue: "bar")
-    public static let all: [Self] = [.side, .bar]
+    public static let trail = Self(rawValue: "trail")
+    public static let all: [Self] = [.side, .bar, .trail]
 }
 
 public struct Node: Codable, Equatable, Sendable {
@@ -3254,6 +3274,36 @@ public struct Pages: Codable, Equatable, Sendable {
         self.pages = pages
         self.show = show
         self.title = title
+    }
+}
+
+public struct Pagination: Codable, Equatable, Sendable {
+    public var action: String?
+    public var id: String?
+    public var label: String?
+    public var name: String?
+    public var page: UInt32
+    public var pages: UInt32?
+    public var per_page: UInt32?
+    public var show: Expr?
+    public var sizes: [UInt32]?
+    public var tap: Tap?
+    public var total: UInt64?
+    public var values: [String: JSONValue]?
+
+    public init(action: String? = nil, id: String? = nil, label: String? = nil, name: String? = nil, page: UInt32, pages: UInt32? = nil, per_page: UInt32? = nil, show: Expr? = nil, sizes: [UInt32]? = nil, tap: Tap? = nil, total: UInt64? = nil, values: [String: JSONValue]? = nil) {
+        self.action = action
+        self.id = id
+        self.label = label
+        self.name = name
+        self.page = page
+        self.pages = pages
+        self.per_page = per_page
+        self.show = show
+        self.sizes = sizes
+        self.tap = tap
+        self.total = total
+        self.values = values
     }
 }
 
@@ -5057,25 +5107,39 @@ public struct StepType: Codable, Equatable, Sendable {
 
 public struct Steps: Codable, Equatable, Sendable {
     public var bars: [Bar]?
+    public var compact: Bool?
     public var current: String?
     public var done: Bool?
+    public var empty: String?
     public var fallback: Fallback?
+    public var from: String?
     public var id: String?
+    public var items: [StepsTick]?
     public var show: Expr?
     public var steps: [Stage]?
     public var style: StepsStyle?
+    public var summary: String?
     public var title: String?
+    public var to: String?
+    public var tone: Tone?
 
-    public init(bars: [Bar]? = nil, current: String? = nil, done: Bool? = nil, fallback: Fallback? = nil, id: String? = nil, show: Expr? = nil, steps: [Stage]? = nil, style: StepsStyle? = nil, title: String? = nil) {
+    public init(bars: [Bar]? = nil, compact: Bool? = nil, current: String? = nil, done: Bool? = nil, empty: String? = nil, fallback: Fallback? = nil, from: String? = nil, id: String? = nil, items: [StepsTick]? = nil, show: Expr? = nil, steps: [Stage]? = nil, style: StepsStyle? = nil, summary: String? = nil, title: String? = nil, to: String? = nil, tone: Tone? = nil) {
         self.bars = bars
+        self.compact = compact
         self.current = current
         self.done = done
+        self.empty = empty
         self.fallback = fallback
+        self.from = from
         self.id = id
+        self.items = items
         self.show = show
         self.steps = steps
         self.style = style
+        self.summary = summary
         self.title = title
+        self.to = to
+        self.tone = tone
     }
 }
 
@@ -5084,7 +5148,24 @@ public struct StepsStyle: RawRepresentable, Hashable, Codable, Equatable, Sendab
     public init(rawValue: String) { self.rawValue = rawValue }
     public static let stepper = Self(rawValue: "stepper")
     public static let dots = Self(rawValue: "dots")
-    public static let all: [Self] = [.stepper, .dots]
+    public static let ticks = Self(rawValue: "ticks")
+    public static let all: [Self] = [.stepper, .dots, .ticks]
+}
+
+public struct StepsTick: Codable, Equatable, Sendable {
+    public var current: Bool?
+    public var label: String
+    public var meta: String?
+    public var tap: Tap?
+    public var tone: Tone?
+
+    public init(current: Bool? = nil, label: String, meta: String? = nil, tap: Tap? = nil, tone: Tone? = nil) {
+        self.current = current
+        self.label = label
+        self.meta = meta
+        self.tap = tap
+        self.tone = tone
+    }
 }
 
 public struct Submit: Codable, Equatable, Sendable {

@@ -451,6 +451,7 @@
               "tokens",
               "alert",
               "skeleton",
+              "pagination",
               "tree"
             ]
           },
@@ -1323,6 +1324,19 @@
           "properties": {
             "type": {
               "const": "skeleton",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "$ref": "#/$defs/Pagination",
+          "properties": {
+            "type": {
+              "const": "pagination",
               "type": "string"
             }
           },
@@ -7262,7 +7276,7 @@
     },
     "Nav": {
       "additionalProperties": true,
-      "description": "Navigation: a side nav (an icon rail that opens on hover or pin, whose footer items can link or open a `menu` popover above them; on a phone a bottom tab bar of icons, with `phone` \"labelled\" each icon over its label, or with `phone` \"drawer\" a ☰ in the screen's top bar that opens its groups and footer in a left drawer; `pinned` starts it pinned on wide screens until the user's own pin), or with `variant` \"bar\" one row of links.",
+      "description": "Navigation: a side nav (an icon rail that opens on hover or pin, whose footer items can link or open a `menu` popover above them; on a phone a bottom tab bar of icons, with `phone` \"labelled\" each icon over its label, or with `phone` \"drawer\" a ☰ in the screen's top bar that opens its groups and footer in a left drawer; `pinned` starts it pinned on wide screens until the user's own pin), or with `variant` \"bar\" one row of links, or with `variant` \"trail\" a breadcrumb of `items`, root first, the last the current page (`groups` empty): past `max_visible` (default 4) the middle levels fold into a … menu, and a phone shows a back link to the parent.",
       "properties": {
         "brand": {
           "anyOf": [
@@ -7301,8 +7315,26 @@
             "null"
           ]
         },
+        "items": {
+          "items": {
+            "$ref": "#/$defs/NavCrumb"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
         "label": {
           "type": "string"
+        },
+        "max_visible": {
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
         },
         "phone": {
           "anyOf": [
@@ -7368,6 +7400,34 @@
       },
       "required": [
         "count"
+      ],
+      "type": "object"
+    },
+    "NavCrumb": {
+      "description": "One level of a trail: its label, an optional line icon and the tap that goes there.",
+      "properties": {
+        "icon": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "label": {
+          "type": "string"
+        },
+        "tap": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Tap"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "label"
       ],
       "type": "object"
     },
@@ -7572,7 +7632,8 @@
         {
           "enum": [
             "side",
-            "bar"
+            "bar",
+            "trail"
           ],
           "type": "string"
         },
@@ -8193,6 +8254,107 @@
       },
       "required": [
         "pages"
+      ],
+      "type": "object"
+    },
+    "Pagination": {
+      "additionalProperties": true,
+      "description": "A pager: the current `page` of `pages` (or of `total` items at `per_page`, default 20), prev and next, a seven-slot window of page numbers and an optional page-size picker; a pick sends `action` with `values.page` and `values.per_page`, writes `page` to the local state `name`, or fills `{page}` and `{per_page}` in `tap`.",
+      "properties": {
+        "action": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "label": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "page": {
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "pages": {
+          "format": "uint32",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "per_page": {
+          "format": "uint32",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "show": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Expr"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "sizes": {
+          "items": {
+            "format": "uint32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "tap": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Tap"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "total": {
+          "format": "uint64",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "values": {
+          "additionalProperties": true,
+          "type": [
+            "object",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "page"
       ],
       "type": "object"
     },
@@ -12703,7 +12865,7 @@
     },
     "Steps": {
       "additionalProperties": true,
-      "description": "A stepper of named steps with its current one; `style` \"dots\" draws a compact track of dots (the desktop renderer draws the normal stepper).",
+      "description": "A stepper of named steps with its current one; `style` \"dots\" draws a compact track of dots (the desktop renderer draws the normal stepper); `style` \"ticks\" draws `items` as a strip of status ticks, oldest first (an uptime bar, a run history or a compact stage strip) under `title`, `summary` and `tone`, between `from` and `to`: with no tap on any tick the strip is one group read by arrow keys and scrub, else each tick is a button.",
       "properties": {
         "bars": {
           "items": {
@@ -12711,6 +12873,12 @@
           },
           "type": [
             "array",
+            "null"
+          ]
+        },
+        "compact": {
+          "type": [
+            "boolean",
             "null"
           ]
         },
@@ -12726,6 +12894,12 @@
             "null"
           ]
         },
+        "empty": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
         "fallback": {
           "anyOf": [
             {
@@ -12736,9 +12910,24 @@
             }
           ]
         },
+        "from": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
         "id": {
           "type": [
             "string",
+            "null"
+          ]
+        },
+        "items": {
+          "items": {
+            "$ref": "#/$defs/StepsTick"
+          },
+          "type": [
+            "array",
             "null"
           ]
         },
@@ -12771,10 +12960,32 @@
             }
           ]
         },
+        "summary": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
         "title": {
           "type": [
             "string",
             "null"
+          ]
+        },
+        "to": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "tone": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Tone"
+            },
+            {
+              "type": "null"
+            }
           ]
         }
       },
@@ -12785,7 +12996,8 @@
         {
           "enum": [
             "stepper",
-            "dots"
+            "dots",
+            "ticks"
           ],
           "type": "string"
         },
@@ -12793,6 +13005,50 @@
           "type": "string"
         }
       ]
+    },
+    "StepsTick": {
+      "description": "One tick of a `ticks` strip: its label, tone, a meta line for its hint, whether it is the current one, and a tap.",
+      "properties": {
+        "current": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "label": {
+          "type": "string"
+        },
+        "meta": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "tap": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Tap"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "tone": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Tone"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "label"
+      ],
+      "type": "object"
     },
     "Submit": {
       "description": "A form's or a sheet's submit button; a form refuses to send with every field empty unless `empty` is true.",

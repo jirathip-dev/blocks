@@ -1,0 +1,13 @@
+{
+  "type": "pagination",
+  "id": "pages",
+  "label": "עמודים",
+  "page": 5,
+  "total": 384,
+  "per_page": 20,
+  "sizes": [
+    20,
+    50
+  ],
+  "action": "page"
+}

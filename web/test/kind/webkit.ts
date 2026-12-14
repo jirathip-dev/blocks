@@ -55,6 +55,18 @@ export const openReact = async (viewport = { width: 390, height: 700 }, rootStyl
   return { browser, page };
 };
 
+/// Draws block `b` alone at `width` on `web`'s page, keeping its taps in `window.taps`, its posts in `window.sent` and its `field` events in `window.fields`.
+export const mounter = (web) => (b, width = 1440) =>
+  web.page.setViewportSize({ width, height: 900 }).then(() =>
+    web.page.evaluate((b) => {
+      Object.assign(window, { taps: [], sent: [], fields: [] });
+      const ctx = { screen: "s", act: async (a) => (window.sent.push(a), true), tap: (t) => window.taps.push(t), open: new Set(), theme: window.B.plain, store: { get: () => null, put: () => {} } };
+      const e = window.B.render(b, ctx);
+      e.addEventListener("field", (x) => window.fields.push(x.detail));
+      document.getElementById("root").replaceChildren(e);
+    }, b),
+  );
+
 /// Draws block `b` alone on a screen in `web`'s page, keeping what it posts in `window.posts` and taps in `window.taps`.
 export const recorded = (web, b) =>
   web.page.evaluate((b) => {

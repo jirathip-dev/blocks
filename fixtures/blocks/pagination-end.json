@@ -1,0 +1,10 @@
+{
+  "type": "pagination",
+  "id": "end",
+  "page": 20,
+  "pages": 20,
+  "tap": {
+    "open": "#page-{page}"
+  },
+  "label": "Result pages"
+}

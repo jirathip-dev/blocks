@@ -1,0 +1,1243 @@
+{
+  "groups": [],
+  "id": "path",
+  "items": [
+    {
+      "icon": "home",
+      "label": "Workspace",
+      "tap": {
+        "open": "#workspace"
+      }
+    },
+    {
+      "label": "Blocks",
+      "tap": {
+        "open": "#blocks"
+      }
+    },
+    {
+      "icon": "folder",
+      "label": "crates",
+      "tap": {
+        "open": "#crates"
+      }
+    },
+    {
+      "icon": "folder",
+      "label": "blocks",
+      "tap": {
+        "open": "#crate"
+      }
+    },
+    {
+      "icon": "folder",
+      "label": "src",
+      "tap": {
+        "open": "#src"
+      }
+    },
+    {
+      "label": "steps.rs"
+    },
+    {
+      "icon": "home",
+      "label": "Workspace",
+      "tap": {
+        "open": "#workspace"
+      }
+    },
+    {
+      "label": "Blocks",
+      "tap": {
+        "open": "#blocks"
+      }
+    },
+    {
+      "icon": "folder",
+      "label": "crates",
+      "tap": {
+        "open": "#crates"
+      }
+    },
+    {
+      "icon": "folder",
+      "label": "blocks",
+      "tap": {
+        "open": "#crate"
+      }
+    },
+    {
+      "icon": "folder",
+      "label": "src",
+      "tap": {
+        "open": "#src"
+      }
+    },
+    {
+      "label": "steps.rs"
+    },
+    {
+      "icon": "home",
+      "label": "Workspace",
+      "tap": {
+        "open": "#workspace"
+      }
+    },
+    {
+      "label": "Blocks",
+      "tap": {
+        "open": "#blocks"
+      }
+    },
+    {
+      "icon": "folder",
+      "label": "crates",
+      "tap": {
+        "open": "#crates"
+      }
+    },
+    {
+      "icon": "folder",
+      "label": "blocks",
+      "tap": {
+        "open": "#crate"
+      }
+    },
+    {
+      "icon": "folder",
+      "label": "src",
+      "tap": {
+        "open": "#src"
+      }
+    },
+    {
+      "label": "steps.rs"
+    },
+    {
+      "icon": "home",
+      "label": "Workspace",
+      "tap": {
+        "open": "#workspace"
+      }
+    },
+    {
+      "label": "Blocks",
+      "tap": {
+        "open": "#blocks"
+      }
+    },
+    {
+      "icon": "folder",
+      "label": "crates",
+      "tap": {
+        "open": "#crates"
+      }
+    },
+    {
+      "icon": "folder",
+      "label": "blocks",
+      "tap": {
+        "open": "#crate"
+      }
+    },
+    {
+      "icon": "folder",
+      "label": "src",
+      "tap": {
+        "open": "#src"
+      }
+    },
+    {
+      "label": "steps.rs"
+    },
+    {
+      "icon": "home",
+      "label": "Workspace",
+      "tap": {
+        "open": "#workspace"
+      }
+    },
+    {
+      "label": "Blocks",
+      "tap": {
+        "open": "#blocks"
+      }
+    },
+    {
+      "icon": "folder",
+      "label": "crates",
+      "tap": {
+        "open": "#crates"
+      }
+    },
+    {
+      "icon": "folder",
+      "label": "blocks",
+      "tap": {
+        "open": "#crate"
+      }
+    },
+    {
+      "icon": "folder",
+      "label": "src",
+      "tap": {
+        "open": "#src"
+      }
+    },
+    {
+      "label": "steps.rs"
+    },
+    {
+      "icon": "home",
+      "label": "Workspace",
+      "tap": {
+        "open": "#workspace"
+      }
+    },
+    {
+      "label": "Blocks",
+      "tap": {
+        "open": "#blocks"
+      }
+    },
+    {
+      "icon": "folder",
+      "label": "crates",
+      "tap": {
+        "open": "#crates"
+      }
+    },
+    {
+      "icon": "folder",
+      "label": "blocks",
+      "tap": {
+        "open": "#crate"
+      }
+    },
+    {
+      "icon": "folder",
+      "label": "src",
+      "tap": {
+        "open": "#src"
+      }
+    },
+    {
+      "label": "steps.rs"
+    },
+    {
+      "icon": "home",
+      "label": "Workspace",
+      "tap": {
+        "open": "#workspace"
+      }
+    },
+    {
+      "label": "Blocks",
+      "tap": {
+        "open": "#blocks"
+      }
+    },
+    {
+      "icon": "folder",
+      "label": "crates",
+      "tap": {
+        "open": "#crates"
+      }
+    },
+    {
+      "icon": "folder",
+      "label": "blocks",
+      "tap": {
+        "open": "#crate"
+      }
+    },
+    {
+      "icon": "folder",
+      "label": "src",
+      "tap": {
+        "open": "#src"
+      }
+    },
+    {
+      "label": "steps.rs"
+    },
+    {
+      "icon": "home",
+      "label": "Workspace",
+      "tap": {
+        "open": "#workspace"
+      }
+    },
+    {
+      "label": "Blocks",
+      "tap": {
+        "open": "#blocks"
+      }
+    },
+    {
+      "icon": "folder",
+      "label": "crates",
+      "tap": {
+        "open": "#crates"
+      }
+    },
+    {
+      "icon": "folder",
+      "label": "blocks",
+      "tap": {
+        "open": "#crate"
+      }
+    },
+    {
+      "icon": "folder",
+      "label": "src",
+      "tap": {
+        "open": "#src"
+      }
+    },
+    {
+      "label": "steps.rs"
+    },
+    {
+      "icon": "home",
+      "label": "Workspace",
+      "tap": {
+        "open": "#workspace"
+      }
+    },
+    {
+      "label": "Blocks",
+      "tap": {
+        "open": "#blocks"
+      }
+    },
+    {
+      "icon": "folder",
+      "label": "crates",
+      "tap": {
+        "open": "#crates"
+      }
+    },
+    {
+      "icon": "folder",
+      "label": "blocks",
+      "tap": {
+        "open": "#crate"
+      }
+    },
+    {
+      "icon": "folder",
+      "label": "src",
+      "tap": {
+        "open": "#src"
+      }
+    },
+    {
+      "label": "steps.rs"
+    },
+    {
+      "icon": "home",
+      "label": "Workspace",
+      "tap": {
+        "open": "#workspace"
+      }
+    },
+    {
+      "label": "Blocks",
+      "tap": {
+        "open": "#blocks"
+      }
+    },
+    {
+      "icon": "folder",
+      "label": "crates",
+      "tap": {
+        "open": "#crates"
+      }
+    },
+    {
+      "icon": "folder",
+      "label": "blocks",
+      "tap": {
+        "open": "#crate"
+      }
+    },
+    {
+      "icon": "folder",
+      "label": "src",
+      "tap": {
+        "open": "#src"
+      }
+    },
+    {
+      "label": "steps.rs"
+    },
+    {
+      "icon": "home",
+      "label": "Workspace",
+      "tap": {
+        "open": "#workspace"
+      }
+    },
+    {
+      "label": "Blocks",
+      "tap": {
+        "open": "#blocks"
+      }
+    },
+    {
+      "icon": "folder",
+      "label": "crates",
+      "tap": {
+        "open": "#crates"
+      }
+    },
+    {
+      "icon": "folder",
+      "label": "blocks",
+      "tap": {
+        "open": "#crate"
+      }
+    },
+    {
+      "icon": "folder",
+      "label": "src",
+      "tap": {
+        "open": "#src"
+      }
+    },
+    {
+      "label": "steps.rs"
+    },
+    {
+      "icon": "home",
+      "label": "Workspace",
+      "tap": {
+        "open": "#workspace"
+      }
+    },
+    {
+      "label": "Blocks",
+      "tap": {
+        "open": "#blocks"
+      }
+    },
+    {
+      "icon": "folder",
+      "label": "crates",
+      "tap": {
+        "open": "#crates"
+      }
+    },
+    {
+      "icon": "folder",
+      "label": "blocks",
+      "tap": {
+        "open": "#crate"
+      }
+    },
+    {
+      "icon": "folder",
+      "label": "src",
+      "tap": {
+        "open": "#src"
+      }
+    },
+    {
+      "label": "steps.rs"
+    },
+    {
+      "icon": "home",
+      "label": "Workspace",
+      "tap": {
+        "open": "#workspace"
+      }
+    },
+    {
+      "label": "Blocks",
+      "tap": {
+        "open": "#blocks"
+      }
+    },
+    {
+      "icon": "folder",
+      "label": "crates",
+      "tap": {
+        "open": "#crates"
+      }
+    },
+    {
+      "icon": "folder",
+      "label": "blocks",
+      "tap": {
+        "open": "#crate"
+      }
+    },
+    {
+      "icon": "folder",
+      "label": "src",
+      "tap": {
+        "open": "#src"
+      }
+    },
+    {
+      "label": "steps.rs"
+    },
+    {
+      "icon": "home",
+      "label": "Workspace",
+      "tap": {
+        "open": "#workspace"
+      }
+    },
+    {
+      "label": "Blocks",
+      "tap": {
+        "open": "#blocks"
+      }
+    },
+    {
+      "icon": "folder",
+      "label": "crates",
+      "tap": {
+        "open": "#crates"
+      }
+    },
+    {
+      "icon": "folder",
+      "label": "blocks",
+      "tap": {
+        "open": "#crate"
+      }
+    },
+    {
+      "icon": "folder",
+      "label": "src",
+      "tap": {
+        "open": "#src"
+      }
+    },
+    {
+      "label": "steps.rs"
+    },
+    {
+      "icon": "home",
+      "label": "Workspace",
+      "tap": {
+        "open": "#workspace"
+      }
+    },
+    {
+      "label": "Blocks",
+      "tap": {
+        "open": "#blocks"
+      }
+    },
+    {
+      "icon": "folder",
+      "label": "crates",
+      "tap": {
+        "open": "#crates"
+      }
+    },
+    {
+      "icon": "folder",
+      "label": "blocks",
+      "tap": {
+        "open": "#crate"
+      }
+    },
+    {
+      "icon": "folder",
+      "label": "src",
+      "tap": {
+        "open": "#src"
+      }
+    },
+    {
+      "label": "steps.rs"
+    },
+    {
+      "icon": "home",
+      "label": "Workspace",
+      "tap": {
+        "open": "#workspace"
+      }
+    },
+    {
+      "label": "Blocks",
+      "tap": {
+        "open": "#blocks"
+      }
+    },
+    {
+      "icon": "folder",
+      "label": "crates",
+      "tap": {
+        "open": "#crates"
+      }
+    },
+    {
+      "icon": "folder",
+      "label": "blocks",
+      "tap": {
+        "open": "#crate"
+      }
+    },
+    {
+      "icon": "folder",
+      "label": "src",
+      "tap": {
+        "open": "#src"
+      }
+    },
+    {
+      "label": "steps.rs"
+    },
+    {
+      "icon": "home",
+      "label": "Workspace",
+      "tap": {
+        "open": "#workspace"
+      }
+    },
+    {
+      "label": "Blocks",
+      "tap": {
+        "open": "#blocks"
+      }
+    },
+    {
+      "icon": "folder",
+      "label": "crates",
+      "tap": {
+        "open": "#crates"
+      }
+    },
+    {
+      "icon": "folder",
+      "label": "blocks",
+      "tap": {
+        "open": "#crate"
+      }
+    },
+    {
+      "icon": "folder",
+      "label": "src",
+      "tap": {
+        "open": "#src"
+      }
+    },
+    {
+      "label": "steps.rs"
+    },
+    {
+      "icon": "home",
+      "label": "Workspace",
+      "tap": {
+        "open": "#workspace"
+      }
+    },
+    {
+      "label": "Blocks",
+      "tap": {
+        "open": "#blocks"
+      }
+    },
+    {
+      "icon": "folder",
+      "label": "crates",
+      "tap": {
+        "open": "#crates"
+      }
+    },
+    {
+      "icon": "folder",
+      "label": "blocks",
+      "tap": {
+        "open": "#crate"
+      }
+    },
+    {
+      "icon": "folder",
+      "label": "src",
+      "tap": {
+        "open": "#src"
+      }
+    },
+    {
+      "label": "steps.rs"
+    },
+    {
+      "icon": "home",
+      "label": "Workspace",
+      "tap": {
+        "open": "#workspace"
+      }
+    },
+    {
+      "label": "Blocks",
+      "tap": {
+        "open": "#blocks"
+      }
+    },
+    {
+      "icon": "folder",
+      "label": "crates",
+      "tap": {
+        "open": "#crates"
+      }
+    },
+    {
+      "icon": "folder",
+      "label": "blocks",
+      "tap": {
+        "open": "#crate"
+      }
+    },
+    {
+      "icon": "folder",
+      "label": "src",
+      "tap": {
+        "open": "#src"
+      }
+    },
+    {
+      "label": "steps.rs"
+    },
+    {
+      "icon": "home",
+      "label": "Workspace",
+      "tap": {
+        "open": "#workspace"
+      }
+    },
+    {
+      "label": "Blocks",
+      "tap": {
+        "open": "#blocks"
+      }
+    },
+    {
+      "icon": "folder",
+      "label": "crates",
+      "tap": {
+        "open": "#crates"
+      }
+    },
+    {
+      "icon": "folder",
+      "label": "blocks",
+      "tap": {
+        "open": "#crate"
+      }
+    },
+    {
+      "icon": "folder",
+      "label": "src",
+      "tap": {
+        "open": "#src"
+      }
+    },
+    {
+      "label": "steps.rs"
+    },
+    {
+      "icon": "home",
+      "label": "Workspace",
+      "tap": {
+        "open": "#workspace"
+      }
+    },
+    {
+      "label": "Blocks",
+      "tap": {
+        "open": "#blocks"
+      }
+    },
+    {
+      "icon": "folder",
+      "label": "crates",
+      "tap": {
+        "open": "#crates"
+      }
+    },
+    {
+      "icon": "folder",
+      "label": "blocks",
+      "tap": {
+        "open": "#crate"
+      }
+    },
+    {
+      "icon": "folder",
+      "label": "src",
+      "tap": {
+        "open": "#src"
+      }
+    },
+    {
+      "label": "steps.rs"
+    },
+    {
+      "icon": "home",
+      "label": "Workspace",
+      "tap": {
+        "open": "#workspace"
+      }
+    },
+    {
+      "label": "Blocks",
+      "tap": {
+        "open": "#blocks"
+      }
+    },
+    {
+      "icon": "folder",
+      "label": "crates",
+      "tap": {
+        "open": "#crates"
+      }
+    },
+    {
+      "icon": "folder",
+      "label": "blocks",
+      "tap": {
+        "open": "#crate"
+      }
+    },
+    {
+      "icon": "folder",
+      "label": "src",
+      "tap": {
+        "open": "#src"
+      }
+    },
+    {
+      "label": "steps.rs"
+    },
+    {
+      "icon": "home",
+      "label": "Workspace",
+      "tap": {
+        "open": "#workspace"
+      }
+    },
+    {
+      "label": "Blocks",
+      "tap": {
+        "open": "#blocks"
+      }
+    },
+    {
+      "icon": "folder",
+      "label": "crates",
+      "tap": {
+        "open": "#crates"
+      }
+    },
+    {
+      "icon": "folder",
+      "label": "blocks",
+      "tap": {
+        "open": "#crate"
+      }
+    },
+    {
+      "icon": "folder",
+      "label": "src",
+      "tap": {
+        "open": "#src"
+      }
+    },
+    {
+      "label": "steps.rs"
+    },
+    {
+      "icon": "home",
+      "label": "Workspace",
+      "tap": {
+        "open": "#workspace"
+      }
+    },
+    {
+      "label": "Blocks",
+      "tap": {
+        "open": "#blocks"
+      }
+    },
+    {
+      "icon": "folder",
+      "label": "crates",
+      "tap": {
+        "open": "#crates"
+      }
+    },
+    {
+      "icon": "folder",
+      "label": "blocks",
+      "tap": {
+        "open": "#crate"
+      }
+    },
+    {
+      "icon": "folder",
+      "label": "src",
+      "tap": {
+        "open": "#src"
+      }
+    },
+    {
+      "label": "steps.rs"
+    },
+    {
+      "icon": "home",
+      "label": "Workspace",
+      "tap": {
+        "open": "#workspace"
+      }
+    },
+    {
+      "label": "Blocks",
+      "tap": {
+        "open": "#blocks"
+      }
+    },
+    {
+      "icon": "folder",
+      "label": "crates",
+      "tap": {
+        "open": "#crates"
+      }
+    },
+    {
+      "icon": "folder",
+      "label": "blocks",
+      "tap": {
+        "open": "#crate"
+      }
+    },
+    {
+      "icon": "folder",
+      "label": "src",
+      "tap": {
+        "open": "#src"
+      }
+    },
+    {
+      "label": "steps.rs"
+    },
+    {
+      "icon": "home",
+      "label": "Workspace",
+      "tap": {
+        "open": "#workspace"
+      }
+    },
+    {
+      "label": "Blocks",
+      "tap": {
+        "open": "#blocks"
+      }
+    },
+    {
+      "icon": "folder",
+      "label": "crates",
+      "tap": {
+        "open": "#crates"
+      }
+    },
+    {
+      "icon": "folder",
+      "label": "blocks",
+      "tap": {
+        "open": "#crate"
+      }
+    },
+    {
+      "icon": "folder",
+      "label": "src",
+      "tap": {
+        "open": "#src"
+      }
+    },
+    {
+      "label": "steps.rs"
+    },
+    {
+      "icon": "home",
+      "label": "Workspace",
+      "tap": {
+        "open": "#workspace"
+      }
+    },
+    {
+      "label": "Blocks",
+      "tap": {
+        "open": "#blocks"
+      }
+    },
+    {
+      "icon": "folder",
+      "label": "crates",
+      "tap": {
+        "open": "#crates"
+      }
+    },
+    {
+      "icon": "folder",
+      "label": "blocks",
+      "tap": {
+        "open": "#crate"
+      }
+    },
+    {
+      "icon": "folder",
+      "label": "src",
+      "tap": {
+        "open": "#src"
+      }
+    },
+    {
+      "label": "steps.rs"
+    },
+    {
+      "icon": "home",
+      "label": "Workspace",
+      "tap": {
+        "open": "#workspace"
+      }
+    },
+    {
+      "label": "Blocks",
+      "tap": {
+        "open": "#blocks"
+      }
+    },
+    {
+      "icon": "folder",
+      "label": "crates",
+      "tap": {
+        "open": "#crates"
+      }
+    },
+    {
+      "icon": "folder",
+      "label": "blocks",
+      "tap": {
+        "open": "#crate"
+      }
+    },
+    {
+      "icon": "folder",
+      "label": "src",
+      "tap": {
+        "open": "#src"
+      }
+    },
+    {
+      "label": "steps.rs"
+    },
+    {
+      "icon": "home",
+      "label": "Workspace",
+      "tap": {
+        "open": "#workspace"
+      }
+    },
+    {
+      "label": "Blocks",
+      "tap": {
+        "open": "#blocks"
+      }
+    },
+    {
+      "icon": "folder",
+      "label": "crates",
+      "tap": {
+        "open": "#crates"
+      }
+    },
+    {
+      "icon": "folder",
+      "label": "blocks",
+      "tap": {
+        "open": "#crate"
+      }
+    },
+    {
+      "icon": "folder",
+      "label": "src",
+      "tap": {
+        "open": "#src"
+      }
+    },
+    {
+      "label": "steps.rs"
+    },
+    {
+      "icon": "home",
+      "label": "Workspace",
+      "tap": {
+        "open": "#workspace"
+      }
+    },
+    {
+      "label": "Blocks",
+      "tap": {
+        "open": "#blocks"
+      }
+    },
+    {
+      "icon": "folder",
+      "label": "crates",
+      "tap": {
+        "open": "#crates"
+      }
+    },
+    {
+      "icon": "folder",
+      "label": "blocks",
+      "tap": {
+        "open": "#crate"
+      }
+    },
+    {
+      "icon": "folder",
+      "label": "src",
+      "tap": {
+        "open": "#src"
+      }
+    },
+    {
+      "label": "steps.rs"
+    },
+    {
+      "icon": "home",
+      "label": "Workspace",
+      "tap": {
+        "open": "#workspace"
+      }
+    },
+    {
+      "label": "Blocks",
+      "tap": {
+        "open": "#blocks"
+      }
+    },
+    {
+      "icon": "folder",
+      "label": "crates",
+      "tap": {
+        "open": "#crates"
+      }
+    },
+    {
+      "icon": "folder",
+      "label": "blocks",
+      "tap": {
+        "open": "#crate"
+      }
+    },
+    {
+      "icon": "folder",
+      "label": "src",
+      "tap": {
+        "open": "#src"
+      }
+    },
+    {
+      "label": "steps.rs"
+    },
+    {
+      "icon": "home",
+      "label": "Workspace",
+      "tap": {
+        "open": "#workspace"
+      }
+    },
+    {
+      "label": "Blocks",
+      "tap": {
+        "open": "#blocks"
+      }
+    },
+    {
+      "icon": "folder",
+      "label": "crates",
+      "tap": {
+        "open": "#crates"
+      }
+    },
+    {
+      "icon": "folder",
+      "label": "blocks",
+      "tap": {
+        "open": "#crate"
+      }
+    },
+    {
+      "icon": "folder",
+      "label": "src",
+      "tap": {
+        "open": "#src"
+      }
+    },
+    {
+      "label": "steps.rs"
+    },
+    {
+      "icon": "home",
+      "label": "Workspace",
+      "tap": {
+        "open": "#workspace"
+      }
+    },
+    {
+      "label": "Blocks",
+      "tap": {
+        "open": "#blocks"
+      }
+    },
+    {
+      "icon": "folder",
+      "label": "crates",
+      "tap": {
+        "open": "#crates"
+      }
+    },
+    {
+      "icon": "folder",
+      "label": "blocks",
+      "tap": {
+        "open": "#crate"
+      }
+    },
+    {
+      "icon": "folder",
+      "label": "src",
+      "tap": {
+        "open": "#src"
+      }
+    },
+    {
+      "label": "steps.rs"
+    },
+    {
+      "icon": "home",
+      "label": "Workspace",
+      "tap": {
+        "open": "#workspace"
+      }
+    },
+    {
+      "label": "Blocks",
+      "tap": {
+        "open": "#blocks"
+      }
+    }
+  ],
+  "label": "File path",
+  "type": "nav",
+  "variant": "trail"
+}

@@ -10,7 +10,7 @@ pub(super) const RULE: Rule = Rule {
 };
 
 fn is_sidebar_nav(b: &Node) -> bool {
-    b.kind == "sidebar" || (b.kind == "nav" && text(b.o, "variant") != Some("bar"))
+    b.kind == "sidebar" || (b.kind == "nav" && !matches!(text(b.o, "variant"), Some("bar" | "trail")))
 }
 
 fn is_nav_control(b: &Node) -> bool {

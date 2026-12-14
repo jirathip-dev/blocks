@@ -56,9 +56,10 @@ var hooks = {
   tokens: { variant: null, parts: [] },
   alert: { variant: null, parts: ["title", "actions"] },
   skeleton: { variant: null, parts: [] },
+  pagination: { variant: null, parts: [] },
   tree: { variant: null, parts: ["title"] }
 };
-var roles = { modal: "dialog", sheet: "dialog", section: "region", form: "form", config: "form", nav: "navigation", chart: "figure", plot: "figure", toast: "status", message: "article", sidebar: "navigation", heat: "figure", boxplot: "figure", glance: "status", terminal: "log", face: "img", keyrow: "toolbar", alert: "status", skeleton: "status" };
+var roles = { modal: "dialog", sheet: "dialog", section: "region", form: "form", config: "form", nav: "navigation", chart: "figure", plot: "figure", toast: "status", message: "article", sidebar: "navigation", heat: "figure", boxplot: "figure", glance: "status", terminal: "log", face: "img", keyrow: "toolbar", alert: "status", skeleton: "status", pagination: "navigation" };
 var names = ["label", "title", "header", "question", "alt", "file", "command", "placeholder", "name"];
 var hosts = { screen: "blocks", modal: "blocks", sheet: "blocks", section: "blocks", card: "blocks", message: "blocks", tool: "blocks", list: "rows", scene: "lanes", row: "rounds", table: "rows", tokens: "rows" };
 var walked = ["blocks", "rows", "buttons", "rounds", "lanes"];
@@ -302,6 +303,7 @@ function start(screen2) {
     const held2 = (f) => f["type"] === "tick" ? f["on"] === true ? f["value"] ?? "" : false : f["value"] ?? f["values"] ?? f["files"] ?? (rec(f["file"]) ? [f["file"]] : f["type"] === "slider" ? f["min"] : null);
     for (const f of named(b)) s[String(f["name"])] = lit(f, held2(f));
     if ((b["type"] === "chips" || b["type"] === "choice") && typeof b["name"] === "string") s[b["name"]] = plain(Array.isArray(b["selected"]) ? b["selected"][0] : b["selected"] ?? null);
+    if (b["type"] === "pagination" && typeof b["name"] === "string" && b["name"] !== "") s[b["name"]] = plain(b["page"] ?? null);
     if (b["type"] === "stat" && rec(b["pick"]) && typeof b["pick"]["name"] === "string" && b["pick"]["name"] !== "") s[b["pick"]["name"]] = plain(b["pick"]["default"] ?? null);
     if (b["type"] === "timeline" && b["fold"] === "one" && typeof b["id"] === "string" && b["id"] !== "") s[b["id"]] = openParentId(list(b["tracks"]));
     kids(b).forEach(seed);
@@ -711,7 +713,7 @@ function columns(b) {
   if (b["type"] !== "screen" || b["focus"] === true) return null;
   const all = blks(b["blocks"]);
   const rest = all.filter((x) => !edge(x));
-  const rail = (x) => x["type"] === "sidebar" || x["type"] === "nav" && x["variant"] !== "bar";
+  const rail = (x) => x["type"] === "sidebar" || x["type"] === "nav" && x["variant"] !== "bar" && x["variant"] !== "trail";
   const main = rest.filter((x) => !rail(x));
   const [start2, end] = ["start", "end"].map((e) => all.filter((x) => edge(x) === e));
   return (start2?.length || end?.length) && main.length ? [rest.filter(rail), start2 ?? [], main, end ?? []] : null;
@@ -1266,6 +1268,7 @@ var keyrow = (fields) => ({ type: "keyrow", ...fields });
 var tokens = (fields) => ({ type: "tokens", ...fields });
 var alert = (fields) => ({ type: "alert", ...fields });
 var skeleton = (fields) => ({ type: "skeleton", ...fields });
+var pagination = (fields) => ({ type: "pagination", ...fields });
 var tree_ = (fields) => ({ type: "tree", ...fields });
 var expr = {
   get: (v) => ({ get: v }),
@@ -1702,6 +1705,73 @@ var buttonGroup = (b) => {
   return typeof btn.group === "string" && btn.group.trim() ? btn.group : null;
 };
 
+// src/core/kind/steps/ticks.ts
+var ticksReading = (i) => i.meta ? `${i.label} \xB7 ${i.meta}` : i.label;
+var ticksTappable = (t) => (t.items ?? []).some((i) => i.tap != null);
+var ticksName = (t) => t.title?.trim() ? t.title : "Status tracker";
+function ticksShown(t) {
+  const items = t.items ?? [];
+  for (let i = items.length - 1; i >= 0; i--) if (items[i]?.current === true) return i;
+  return items.length - 1;
+}
+var ticksEmpty = (t) => t.empty?.trim() ? t.empty : "No status history";
+function ticksKey(key, at2, n) {
+  if (key === "ArrowLeft") return Math.max(0, at2 - 1);
+  if (key === "ArrowRight") return Math.min(n - 1, at2 + 1);
+  if (key === "Home") return 0;
+  return key === "End" ? n - 1 : null;
+}
+
+// src/core/kind/nav/trail.ts
+var crumbMost = (b) => Math.max(2, b.max_visible ?? 4);
+function crumbTrail(b) {
+  const n = (b.items ?? []).length;
+  const most = crumbMost(b);
+  const run2 = (a, z) => Array.from({ length: Math.max(0, z - a) }, (_, i) => a + i);
+  if (n <= most) return { shown: run2(0, n), folded: [] };
+  const tail2 = most > 2 ? 2 : 1;
+  return { shown: [0, null, ...run2(n - tail2, n)], folded: run2(1, n - tail2) };
+}
+var STEP = { ArrowDown: 1, ArrowUp: -1 };
+function crumbStep(key, at2, n) {
+  const d = STEP[key];
+  return d == null || n === 0 ? -1 : (at2 + d + n) % n;
+}
+
+// src/core/kind/pagination.ts
+function pageWindow(page, pages2) {
+  const n = Math.max(1, pages2);
+  const cur = Math.min(Math.max(page, 1), n);
+  const run2 = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
+  if (n <= 7) return run2(1, n);
+  let mid2 = run2(cur - 1, cur + 1);
+  if (cur <= 4) mid2 = run2(2, 5);
+  else if (cur >= n - 3) mid2 = run2(n - 4, n - 1);
+  const out = [1];
+  if ((mid2[0] ?? 0) > 2) out.push(null);
+  out.push(...mid2);
+  if (out[out.length - 1] !== n - 1) out.push(null);
+  out.push(n);
+  return out;
+}
+var pageSize = (p) => p.per_page != null && p.per_page > 0 ? p.per_page : 20;
+var pageCount = (p) => Math.max(1, p.pages ?? (p.total != null ? Math.ceil(p.total / pageSize(p)) : 1));
+var pageAt = (p) => Math.min(Math.max(p.page, 1), pageCount(p));
+var pageOf = (p) => `Page ${pageAt(p)} of ${pageCount(p)}`;
+function pageRange(p) {
+  if (p.total == null) return pageOf(p);
+  if (p.total === 0) return "0 of 0";
+  const size = pageSize(p);
+  const first = (pageAt(p) - 1) * size + 1;
+  return `${Math.min(first, p.total)}\u2013${Math.min(first + size - 1, p.total)} of ${p.total}`;
+}
+function pageFilled(v, page, size) {
+  if (typeof v === "string") return v.split("{page}").join(String(page)).split("{per_page}").join(String(size));
+  if (Array.isArray(v)) return v.map((x) => pageFilled(x, page, size));
+  if (typeof v === "object" && v !== null) return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, pageFilled(x, page, size)]));
+  return v;
+}
+
 // src/core/kind/form.ts
 var formColumns = (b) => (b.columns ?? 0) > 1 ? b.columns ?? 0 : 0;
 var formFields = (b) => [...b.fields ?? [], ...(b.groups ?? []).flatMap((g) => g.fields)];
@@ -1764,6 +1834,7 @@ var kinds = {
   "modal": "Modal",
   "nav": "Nav",
   "pages": "Pages",
+  "pagination": "Pagination",
   "plot": "Plot",
   "prose": "Text",
   "row": "Row",
@@ -2175,6 +2246,7 @@ var defs = {
             "tokens",
             "alert",
             "skeleton",
+            "pagination",
             "tree"
           ]
         },
@@ -3030,6 +3102,19 @@ var defs = {
         "properties": {
           "type": {
             "const": "skeleton",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type"
+        ],
+        "type": "object"
+      },
+      {
+        "$ref": "#/$defs/Pagination",
+        "properties": {
+          "type": {
+            "const": "pagination",
             "type": "string"
           }
         },
@@ -8526,8 +8611,25 @@ var defs = {
           "null"
         ]
       },
+      "items": {
+        "items": {
+          "$ref": "#/$defs/NavCrumb"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
       "label": {
         "type": "string"
+      },
+      "max_visible": {
+        "maximum": 255,
+        "minimum": 0,
+        "type": [
+          "integer",
+          "null"
+        ]
       },
       "phone": {
         "anyOf": [
@@ -8591,6 +8693,33 @@ var defs = {
     },
     "required": [
       "count"
+    ],
+    "type": "object"
+  },
+  "NavCrumb": {
+    "properties": {
+      "icon": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "label": {
+        "type": "string"
+      },
+      "tap": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Tap"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "required": [
+      "label"
     ],
     "type": "object"
   },
@@ -8791,7 +8920,8 @@ var defs = {
       {
         "enum": [
           "side",
-          "bar"
+          "bar",
+          "trail"
         ],
         "type": "string"
       },
@@ -9124,6 +9254,101 @@ var defs = {
     },
     "required": [
       "pages"
+    ],
+    "type": "object"
+  },
+  "Pagination": {
+    "additionalProperties": true,
+    "properties": {
+      "action": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "id": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "label": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "name": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "page": {
+        "minimum": 0,
+        "type": "integer"
+      },
+      "pages": {
+        "minimum": 0,
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "per_page": {
+        "minimum": 0,
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "show": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Expr"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "sizes": {
+        "items": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "tap": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Tap"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "total": {
+        "minimum": 0,
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "values": {
+        "additionalProperties": true,
+        "type": [
+          "object",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "page"
     ],
     "type": "object"
   },
@@ -12850,6 +13075,12 @@ var defs = {
           "null"
         ]
       },
+      "compact": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
       "current": {
         "type": [
           "string",
@@ -12859,6 +13090,12 @@ var defs = {
       "done": {
         "type": [
           "boolean",
+          "null"
+        ]
+      },
+      "empty": {
+        "type": [
+          "string",
           "null"
         ]
       },
@@ -12872,9 +13109,24 @@ var defs = {
           }
         ]
       },
+      "from": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
       "id": {
         "type": [
           "string",
+          "null"
+        ]
+      },
+      "items": {
+        "items": {
+          "$ref": "#/$defs/StepsTick"
+        },
+        "type": [
+          "array",
           "null"
         ]
       },
@@ -12907,10 +13159,32 @@ var defs = {
           }
         ]
       },
+      "summary": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
       "title": {
         "type": [
           "string",
           "null"
+        ]
+      },
+      "to": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "tone": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Tone"
+          },
+          {
+            "type": "null"
+          }
         ]
       }
     },
@@ -12921,7 +13195,8 @@ var defs = {
       {
         "enum": [
           "stepper",
-          "dots"
+          "dots",
+          "ticks"
         ],
         "type": "string"
       },
@@ -12929,6 +13204,49 @@ var defs = {
         "type": "string"
       }
     ]
+  },
+  "StepsTick": {
+    "properties": {
+      "current": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "label": {
+        "type": "string"
+      },
+      "meta": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "tap": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Tap"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "tone": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Tone"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "required": [
+      "label"
+    ],
+    "type": "object"
   },
   "Submit": {
     "properties": {
@@ -16416,6 +16734,9 @@ export {
   composer,
   config,
   counted,
+  crumbMost,
+  crumbStep,
+  crumbTrail,
   css,
   curves,
   dayShown,
@@ -16506,7 +16827,15 @@ export {
   nav,
   navDrawer,
   nonce,
+  pageAt,
+  pageCount,
+  pageFilled,
+  pageOf,
+  pageRange,
+  pageSize,
+  pageWindow,
   pages,
+  pagination,
   pick,
   picked,
   plot,
@@ -16574,6 +16903,12 @@ export {
   terminal,
   text2 as text,
   tickHeld,
+  ticksEmpty,
+  ticksKey,
+  ticksName,
+  ticksReading,
+  ticksShown,
+  ticksTappable,
   tileTone,
   tiles,
   timeline,

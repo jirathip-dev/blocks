@@ -34,16 +34,23 @@ macro_rules! switch {
     ($($v:ident => $m:ident,)*) => {
         $(mod $m;)*
 
-        /// The core kinds drawn natively: every `draw/<kind>.rs` with a view.
+        /// The core kinds drawn natively: every `draw/<kind>.rs` with a view, and each drawn form (`tree::FORMS`).
         pub fn kinds() -> Vec<&'static str> {
             let all = [$(($m::DRAW.is_some(), stringify!($m))),*];
-            all.into_iter().filter_map(|(d, k)| d.then_some(k)).collect()
+            let drawn = all.into_iter().filter_map(|(d, k)| d.then_some(k));
+            drawn.chain(["steps-ticks"]).collect()
         }
 
         pub(crate) fn draw(b: &Block, name: &str, ui: &mut Ui, cx: &mut Cx<'_>) -> Way {
             if matches!(b, Block::Chart(c) if !matches!(**c, Chart::Named(_))) {
                 fallback::draw(b, name, ui, cx);
                 return Way::Fallback;
+            }
+            if let Block::Steps(s) = b {
+                if s.ticks() {
+                    steps::ticks(s, ui, cx);
+                    return Way::Native;
+                }
             }
             $(if let Block::$v(x) = b {
                 return either($m::DRAW, x, b, name, ui, cx);
@@ -101,5 +108,6 @@ switch! {
     Terminal => terminal,
     Alert => alert,
     Skeleton => skeleton,
+    Pagination => pagination,
     Tree => tree,
 }

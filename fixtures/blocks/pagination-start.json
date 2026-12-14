@@ -1,0 +1,8 @@
+{
+  "type": "pagination",
+  "id": "start",
+  "page": 1,
+  "pages": 200,
+  "name": "page",
+  "label": "Pages"
+}

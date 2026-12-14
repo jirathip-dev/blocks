@@ -64,6 +64,9 @@ Use this matrix to pick the exact Blocks primitive, form field type, or theme ax
 | `alert` | Persistent inline callout banner in a `tone` (`info`, `ok`, `warn`, `bad`) with a `title`, markdown `body`, `dismiss` and up to 3 `actions`. | Use `toast` for ephemeral action feedback; use field `error` for one field's problem. |
 | `skeleton` | Loading placeholder shaped like what is coming (`line`, `text`, `rect`, `circle`, `card`, `list`, `table`), shimmer off under Reduce Motion. | Use a `bad` `alert` with Retry when loading failed; never a bare "Loading..." text. |
 | `tokens` | Recipient/tag `To:` bar with removable picked tokens and keyboard-filterable pick list (`⌘1`–`⌘9`). | Use `picker` (`multi: true`) inside standard forms when not building an addressing bar. |
+| `steps` (`style: "ticks"`) | Compact strip of toned status ticks (`items`): 30-day uptime bar, CI run history (`tap` per tick), or inline stage strip (`compact: true`), with `title`, `summary`, and `from`/`to` range labels. | Use plain `steps` for a named stepper with a current step; use `chart` for numeric series over time. |
+| `nav` (`variant: "trail"`) | Inline breadcrumb of levels (`items` with `label`, `icon`, `tap`, `groups: []`) to the current page; middle levels fold into a `…` menu past `max_visible`, and a phone shows a back link. | Use `screen.trail` for the shell's own trail; use `nav` (`variant: "bar"`) for a row of sibling links. |
+| `pagination` | Server- or state-driven pager (`page` of `pages`, or `total` at `per_page`) with prev/next, a seven-slot window, and optional `sizes` picker, sending `action`, writing `name`, or filling `tap`. | Use `list.more` for load-more or infinite scroll; use `table`'s own client-side paging for rows it already holds. |
 
 ---
 

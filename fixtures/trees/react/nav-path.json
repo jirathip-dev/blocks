@@ -1,0 +1,9 @@
+{
+  "kind": "nav",
+  "id": "path",
+  "variant": null,
+  "drawn": "native",
+  "role": "navigation",
+  "name": "File path",
+  "children": []
+}

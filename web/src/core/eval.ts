@@ -161,13 +161,14 @@ const plain = (v: unknown): Lit => (v === null || typeof v === "boolean" || type
 /// What `field` holding `held` puts in local state: null, a switch, a number or a string; a list puts its length, an empty one null.
 export const lit = (_field: unknown, held: unknown): Lit => (Array.isArray(held) ? held.length || null : plain(held));
 
-/// The screen's start state: its `state`, each field's `value` and each named choice's first `selected`.
+/// The screen's start state: its `state`, each field's `value`, each named choice's first `selected` and each named pager's `page`.
 export function start(screen: unknown): State {
   const s: State = {};
   const seed = (b: Rec) => {
     const held = (f: Rec) => (f["type"] === "tick" ? (f["on"] === true ? (f["value"] ?? "") : false) : (f["value"] ?? f["values"] ?? f["files"] ?? (rec(f["file"]) ? [f["file"]] : f["type"] === "slider" ? f["min"] : null)));
     for (const f of named(b)) s[String(f["name"])] = lit(f, held(f));
     if ((b["type"] === "chips" || b["type"] === "choice") && typeof b["name"] === "string") s[b["name"]] = plain(Array.isArray(b["selected"]) ? b["selected"][0] : (b["selected"] ?? null));
+    if (b["type"] === "pagination" && typeof b["name"] === "string" && b["name"] !== "") s[b["name"]] = plain(b["page"] ?? null);
     if (b["type"] === "stat" && rec(b["pick"]) && typeof b["pick"]["name"] === "string" && b["pick"]["name"] !== "") s[b["pick"]["name"]] = plain(b["pick"]["default"] ?? null);
     if (b["type"] === "timeline" && b["fold"] === "one" && typeof b["id"] === "string" && b["id"] !== "") s[b["id"]] = openParentId(list(b["tracks"]));
     kids(b).forEach(seed);

@@ -5,6 +5,7 @@ import { linkable } from "../act.ts";
 import type { Ctx } from "../ctx.ts";
 import { el, h } from "../dom.ts";
 import { sidebar } from "./sidebar.ts";
+import { trail } from "./nav/trail.ts";
 import { svgIcon } from "../icon.ts";
 
 const hidden = <E extends HTMLElement>(e: E) => (e.setAttribute("aria-hidden", "true"), e);
@@ -28,6 +29,7 @@ function link(l: NavLink | NavItem | NavFooter, cls = ""): HTMLElement {
 }
 
 export function nav(b: Nav, c: Ctx): HTMLElement {
+  if (b.variant === "trail") return trail(b, c);
   if (b.variant !== "bar") return sidebar(b, c);
   const n = el("nav", "nav");
   if (b.brand) n.append(link(b.brand, "brand"));

@@ -1,0 +1,33 @@
+{
+  "type": "steps",
+  "style": "ticks",
+  "id": "uptime",
+  "title": "זמינות",
+  "summary": "99.9% פעיל",
+  "tone": "ok",
+  "items": [
+    {
+      "label": "יום 1",
+      "tone": "ok",
+      "meta": "תקין"
+    },
+    {
+      "label": "יום 2",
+      "tone": "warn",
+      "meta": "איטי"
+    },
+    {
+      "label": "يوم 3",
+      "tone": "bad",
+      "meta": "معطل"
+    },
+    {
+      "label": "יום 4",
+      "tone": "ok",
+      "meta": "תקין",
+      "current": true
+    }
+  ],
+  "from": "לפני 4 ימים",
+  "to": "היום"
+}

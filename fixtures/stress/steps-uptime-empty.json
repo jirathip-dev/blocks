@@ -1,0 +1,11 @@
+{
+  "from": "30 days ago",
+  "id": "uptime",
+  "items": [],
+  "style": "ticks",
+  "summary": "99.94% uptime",
+  "title": "API uptime",
+  "to": "Today",
+  "tone": "ok",
+  "type": "steps"
+}

@@ -26,13 +26,14 @@ mod settled;
 mod support;
 mod table;
 mod text;
+mod ticks;
 mod toast;
 mod tokens;
 mod tones;
+mod trail;
 
-use blocks::behave::{start, view};
 use blocks::tree::{check, expect, Drawn as Way};
-use blocks::{Block, Built, Frame, Have, Mirror, Synced};
+use blocks::{Block, Built, Have, Mirror, Synced};
 use blocks_desktop::{kinds, Kit, Pack, Stage};
 use support::{every, json, labels, pass, pass_with, root, staged};
 
@@ -111,8 +112,8 @@ fn behave_view_cases_end_in_the_crates_view_through_the_stage() {
     let mut stage = Stage::default();
     stage.set(Some(&serde_json::from_value(v).unwrap()));
     let update = pass(&mut stage);
-    assert_eq!(stage.state(), &start(&built));
-    let want = view(&built, stage.state());
+    assert_eq!(stage.state(), &blocks::behave::start(&built));
+    let want = blocks::behave::view(&built, stage.state());
     let drawn = stage.drawn().unwrap();
     let mut hidden = vec![];
     every(&drawn.tree, &mut |n| {
@@ -198,8 +199,7 @@ fn mirror(case: &serde_json::Value, stages: &mut [(String, Stage)]) {
         } else if let Some(k) = step.get("close") {
             m.close(k.as_str().unwrap());
         } else if step.get("frame").is_some() {
-            let f: Frame = serde_json::from_value(step["frame"].clone()).unwrap();
-            m.frame(f);
+            m.frame(serde_json::from_value(step["frame"].clone()).unwrap());
         } else if step.get("synced").is_some() {
             let (sent, s): (Vec<Have>, Synced) = (
                 serde_json::from_value(step["sent"].clone()).unwrap(),

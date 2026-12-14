@@ -32,6 +32,7 @@ export const kinds: Record<string, string> = {
   "modal": "Modal",
   "nav": "Nav",
   "pages": "Pages",
+  "pagination": "Pagination",
   "plot": "Plot",
   "prose": "Text",
   "row": "Row",
@@ -444,6 +445,7 @@ export const defs: Record<string, Shape> = {
             "tokens",
             "alert",
             "skeleton",
+            "pagination",
             "tree"
           ]
         },
@@ -1299,6 +1301,19 @@ export const defs: Record<string, Shape> = {
         "properties": {
           "type": {
             "const": "skeleton",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type"
+        ],
+        "type": "object"
+      },
+      {
+        "$ref": "#/$defs/Pagination",
+        "properties": {
+          "type": {
+            "const": "pagination",
             "type": "string"
           }
         },
@@ -6795,8 +6810,25 @@ export const defs: Record<string, Shape> = {
           "null"
         ]
       },
+      "items": {
+        "items": {
+          "$ref": "#/$defs/NavCrumb"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
       "label": {
         "type": "string"
+      },
+      "max_visible": {
+        "maximum": 255,
+        "minimum": 0,
+        "type": [
+          "integer",
+          "null"
+        ]
       },
       "phone": {
         "anyOf": [
@@ -6860,6 +6892,33 @@ export const defs: Record<string, Shape> = {
     },
     "required": [
       "count"
+    ],
+    "type": "object"
+  },
+  "NavCrumb": {
+    "properties": {
+      "icon": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "label": {
+        "type": "string"
+      },
+      "tap": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Tap"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "required": [
+      "label"
     ],
     "type": "object"
   },
@@ -7060,7 +7119,8 @@ export const defs: Record<string, Shape> = {
       {
         "enum": [
           "side",
-          "bar"
+          "bar",
+          "trail"
         ],
         "type": "string"
       },
@@ -7393,6 +7453,101 @@ export const defs: Record<string, Shape> = {
     },
     "required": [
       "pages"
+    ],
+    "type": "object"
+  },
+  "Pagination": {
+    "additionalProperties": true,
+    "properties": {
+      "action": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "id": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "label": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "name": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "page": {
+        "minimum": 0,
+        "type": "integer"
+      },
+      "pages": {
+        "minimum": 0,
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "per_page": {
+        "minimum": 0,
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "show": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Expr"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "sizes": {
+        "items": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "tap": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Tap"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "total": {
+        "minimum": 0,
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "values": {
+        "additionalProperties": true,
+        "type": [
+          "object",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "page"
     ],
     "type": "object"
   },
@@ -11119,6 +11274,12 @@ export const defs: Record<string, Shape> = {
           "null"
         ]
       },
+      "compact": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
       "current": {
         "type": [
           "string",
@@ -11128,6 +11289,12 @@ export const defs: Record<string, Shape> = {
       "done": {
         "type": [
           "boolean",
+          "null"
+        ]
+      },
+      "empty": {
+        "type": [
+          "string",
           "null"
         ]
       },
@@ -11141,9 +11308,24 @@ export const defs: Record<string, Shape> = {
           }
         ]
       },
+      "from": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
       "id": {
         "type": [
           "string",
+          "null"
+        ]
+      },
+      "items": {
+        "items": {
+          "$ref": "#/$defs/StepsTick"
+        },
+        "type": [
+          "array",
           "null"
         ]
       },
@@ -11176,10 +11358,32 @@ export const defs: Record<string, Shape> = {
           }
         ]
       },
+      "summary": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
       "title": {
         "type": [
           "string",
           "null"
+        ]
+      },
+      "to": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "tone": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Tone"
+          },
+          {
+            "type": "null"
+          }
         ]
       }
     },
@@ -11190,7 +11394,8 @@ export const defs: Record<string, Shape> = {
       {
         "enum": [
           "stepper",
-          "dots"
+          "dots",
+          "ticks"
         ],
         "type": "string"
       },
@@ -11198,6 +11403,49 @@ export const defs: Record<string, Shape> = {
         "type": "string"
       }
     ]
+  },
+  "StepsTick": {
+    "properties": {
+      "current": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "label": {
+        "type": "string"
+      },
+      "meta": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "tap": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Tap"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "tone": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Tone"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "required": [
+      "label"
+    ],
+    "type": "object"
   },
   "Submit": {
     "properties": {

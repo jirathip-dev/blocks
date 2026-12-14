@@ -1,3 +1,5 @@
+mod trail;
+
 use serde_json::Value;
 
 use crate::site::write::{get, link, list, on, shown, W};
@@ -24,6 +26,9 @@ fn nav_link(w: &mut W<'_>, l: &Value, cls: &str) {
 }
 
 pub(super) fn draw(w: &mut W<'_>, b: &Value) {
+    if get(b, "variant") == Some("trail") {
+        return trail::draw(w, b);
+    }
     if get(b, "variant") != Some("bar") {
         return super::sidebar::draw(w, b);
     }

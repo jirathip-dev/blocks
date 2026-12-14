@@ -22,7 +22,7 @@ export function columns(b: Blk): [Blk[], Blk[], Blk[], Blk[]] | null {
   if (b["type"] !== "screen" || b["focus"] === true) return null;
   const all = blks(b["blocks"]);
   const rest = all.filter((x) => !edge(x));
-  const rail = (x: Blk) => x["type"] === "sidebar" || (x["type"] === "nav" && x["variant"] !== "bar");
+  const rail = (x: Blk) => x["type"] === "sidebar" || (x["type"] === "nav" && x["variant"] !== "bar" && x["variant"] !== "trail");
   const main = rest.filter((x) => !rail(x));
   const [start, end] = (["start", "end"] as const).map((e) => all.filter((x) => edge(x) === e));
   return (start?.length || end?.length) && main.length ? [rest.filter(rail), start ?? [], main, end ?? []] : null;

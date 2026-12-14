@@ -69,7 +69,8 @@ fn each_kind_egui_draws_has_one_right_to_left_block_drawn_alone_in_reading_order
     for kind in kinds {
         let text = std::fs::read_to_string(dir("rtl/kind").join(format!("{kind}.json"))).unwrap();
         let block: serde_json::Value = serde_json::from_str(&text).unwrap();
-        assert_eq!(block["type"], kind.as_str(), "rtl/kind/{kind}.json");
+        let of = kind.split_once('-').map_or(kind.as_str(), |(k, _)| k);
+        assert_eq!(block["type"], of, "rtl/kind/{kind}.json");
         let mut desk = Desk::new(serde_json::from_value(block).unwrap()).size(390, 844);
         for f in RTL_FONTS {
             desk = desk.font(std::fs::read(dir(f)).unwrap());

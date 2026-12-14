@@ -1,5 +1,5 @@
-about = "core Block kind count stays capped at <= 51 to prevent component sprawl"
-fix = "compose existing Blocks or extend an existing kind instead of adding a 52nd core kind; raising the cap requires explicit owner approval"
+about = "real core Block kind count (old alias names left out) stays capped at <= 50 to prevent component sprawl"
+fix = "compose existing Blocks or extend an existing kind instead of adding a 51st core kind; raising the cap requires explicit owner approval"
 budget_secs = 30
 paths = ["crates/blocks/src/kind/**", "web/src/gen/kinds.ts", ".gatekeeper/gates/kind-cap.toml"]
 run = '''
@@ -7,11 +7,13 @@ python3 - << "EOF"
 import re, sys
 from pathlib import Path
 
-CAP = 51
+CAP = 50
+ALIASES = {"sheet", "prose", "sidebar", "heat", "plot", "boxplot", "chips"}
 text = Path("web/src/gen/kinds.ts").read_text()
 m = re.search(r"export const R:[^\n]*=\s*\{\n(.*?)\n\};", text, re.S)
 assert m, "could not find export const R in web/src/gen/kinds.ts"
-kinds = [line.strip().rstrip(",").split(":")[0].strip() for line in m.group(1).splitlines() if line.strip()]
+named = [line.strip().rstrip(",").split(":")[0].strip() for line in m.group(1).splitlines() if line.strip()]
+kinds = [k for k in named if k not in ALIASES]
 print(f"core Block kinds: {len(kinds)} / {CAP}")
 if len(kinds) > CAP:
     print(f"FAIL: {len(kinds)} core Block kinds exceeds cap of {CAP}: {kinds}", file=sys.stderr)

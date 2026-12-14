@@ -99,7 +99,7 @@ fn body(b: &Screen, all: &[Block], ui: &mut Ui, cx: &mut Cx<'_>) {
 fn rail(x: &Block) -> bool {
     match x {
         Block::Sidebar(_) => true,
-        Block::Nav(n) => !n.bar(),
+        Block::Nav(n) => n.side(),
         _ => false,
     }
 }

@@ -1,12 +1,12 @@
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 
-use crate::kind::{Act, Block, Fields, Fit, Tone};
+use crate::kind::{Act, Block, Fields, Fit, Tap, Tone};
 
 listed! { 26: Nav(Nav) = "nav", 37: #[doc = "The nav kind's side nav under its older name: write `nav`."] Sidebar(Nav) = "sidebar" }
 old! { "sidebar" => "`nav`", gone: 4 }
 
-words!(NavVariant { Side, Bar });
+words!(NavVariant { Side, Bar, Trail });
 words!(NavPhone { Tabs, Labelled, Drawer });
 
 wire! {
@@ -64,8 +64,17 @@ wire! {
     }
 }
 
+wire! {
+    /// One level of a trail: its label, an optional line icon and the tap that goes there.
+    pub struct NavCrumb {
+        label: String,
+        icon: Option<String>,
+        tap: Option<Tap>,
+    }
+}
+
 kind! {
-    /// Navigation: a side nav (an icon rail that opens on hover or pin, whose footer items can link or open a `menu` popover above them; on a phone a bottom tab bar of icons, with `phone` "labelled" each icon over its label, or with `phone` "drawer" a ☰ in the screen's top bar that opens its groups and footer in a left drawer; `pinned` starts it pinned on wide screens until the user's own pin), or with `variant` "bar" one row of links.
+    /// Navigation: a side nav (an icon rail that opens on hover or pin, whose footer items can link or open a `menu` popover above them; on a phone a bottom tab bar of icons, with `phone` "labelled" each icon over its label, or with `phone` "drawer" a ☰ in the screen's top bar that opens its groups and footer in a left drawer; `pinned` starts it pinned on wide screens until the user's own pin), or with `variant` "bar" one row of links, or with `variant` "trail" a breadcrumb of `items`, root first, the last the current page (`groups` empty): past `max_visible` (default 4) the middle levels fold into a … menu, and a phone shows a back link to the parent.
     pub struct Nav {
         id: Option<String>,
         label: String,
@@ -76,7 +85,16 @@ kind! {
         pinned: Option<bool>,
         variant: Option<NavVariant>,
         phone: Option<NavPhone>,
+        items: Option<Vec<NavCrumb>>,
+        max_visible: Option<u8>,
     }
+}
+
+/// What a trail draws on a wide screen: shown levels by index, with `None` where the … menu of folded levels sits.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct Crumbs {
+    pub shown: Vec<Option<usize>>,
+    pub folded: Vec<usize>,
 }
 
 impl Nav {
@@ -84,6 +102,71 @@ impl Nav {
     #[must_use]
     pub fn bar(&self) -> bool {
         self.variant == Some(NavVariant::Bar)
+    }
+
+    /// Whether it draws as a breadcrumb trail.
+    #[must_use]
+    pub fn trail(&self) -> bool {
+        self.variant == Some(NavVariant::Trail)
+    }
+
+    /// Whether it draws as a side nav: neither a bar nor a trail.
+    #[must_use]
+    pub fn side(&self) -> bool {
+        !self.bar() && !self.trail()
+    }
+
+    /// A trail's levels, root first.
+    #[must_use]
+    pub fn crumbs(&self) -> &[NavCrumb] {
+        self.items.as_deref().unwrap_or_default()
+    }
+
+    /// The most levels a trail draws before the middle ones fold.
+    #[must_use]
+    pub fn most(&self) -> usize {
+        usize::from(self.max_visible.unwrap_or(4).max(2))
+    }
+
+    /// The levels a trail draws and folds: the root, a … menu, then the last two (one when `max_visible` is 2).
+    #[must_use]
+    pub fn folds(&self) -> Crumbs {
+        let n = self.crumbs().len();
+        let most = self.most();
+        if n <= most {
+            return Crumbs {
+                shown: (0..n).map(Some).collect(),
+                folded: vec![],
+            };
+        }
+        let tail = if most > 2 { 2 } else { 1 };
+        let mut shown = vec![Some(0), None];
+        shown.extend((n - tail..n).map(Some));
+        Crumbs {
+            shown,
+            folded: (1..n - tail).collect(),
+        }
+    }
+
+    /// The level a phone's back link goes to: the last tappable one before the current page.
+    #[must_use]
+    pub fn back(&self) -> Option<&NavCrumb> {
+        let (_, before) = self.crumbs().split_last()?;
+        before.iter().rev().find(|i| i.tap.is_some())
+    }
+
+    fn unfit_trail(&self) -> Option<String> {
+        if !self.groups.is_empty() || self.brand.is_some() || self.footer.is_some() {
+            return Some("a trail with groups, a brand or a footer".into());
+        }
+        if self.crumbs().is_empty() {
+            return Some("a trail with no levels".into());
+        }
+        if self.max_visible.is_some_and(|m| m < 2) {
+            return Some("a trail's max_visible under 2".into());
+        }
+        let blank = self.crumbs().iter().position(|i| i.label.trim().is_empty());
+        blank.map(|n| format!("trail level {n} has no label"))
     }
 
     /// Every link of every group in order, then the footer's: what a bar draws after its brand.
@@ -101,6 +184,12 @@ impl Nav {
     }
 
     fn unfit(&self) -> Option<String> {
+        if self.trail() {
+            return self.unfit_trail();
+        }
+        if self.items.is_some() || self.max_visible.is_some() {
+            return Some("`items` or `max_visible` on a nav that is not a trail".into());
+        }
         if !self.bar() {
             return None;
         }
@@ -259,6 +348,42 @@ pub(super) fn sample() -> Vec<Block> {
         Block::Nav(Box::new(side().id("nav"))),
         Block::Nav(Box::new(bar)),
         Block::Nav(Box::new(side().id("drawer").phone(NavPhone::Drawer))),
+        Block::Nav(Box::new(trail("trail", "Breadcrumb", short_trail()))),
+        Block::Nav(Box::new(trail("path", "File path", deep_trail()))),
         Block::Sidebar(Box::new(side())),
+    ]
+}
+
+fn level(label: &str, icon: Option<&str>, open: Option<&str>) -> NavCrumb {
+    NavCrumb {
+        label: label.into(),
+        icon: icon.map(Into::into),
+        tap: open.map(|o| Tap {
+            open: Some(format!("#{o}")),
+            ..Tap::default()
+        }),
+    }
+}
+
+fn trail(id: &str, label: &str, items: Vec<NavCrumb>) -> Nav {
+    Nav::new(label, vec![]).id(id).variant(NavVariant::Trail).items(items)
+}
+
+fn short_trail() -> Vec<NavCrumb> {
+    vec![
+        level("Workspace", Some("home"), Some("workspace")),
+        level("Blocks", None, Some("blocks")),
+        level("CI & Gates", None, None),
+    ]
+}
+
+fn deep_trail() -> Vec<NavCrumb> {
+    vec![
+        level("Workspace", Some("home"), Some("workspace")),
+        level("Blocks", None, Some("blocks")),
+        level("crates", Some("folder"), Some("crates")),
+        level("blocks", Some("folder"), Some("crate")),
+        level("src", Some("folder"), Some("src")),
+        level("steps.rs", None, None),
     ]
 }

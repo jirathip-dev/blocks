@@ -27,6 +27,7 @@ kinds! {
     "modal" => modal,
     "nav" => nav,
     "pages" => pages,
+    "pagination" => pagination,
     "plot" => plot,
     "prose" => prose,
     "row" => row,

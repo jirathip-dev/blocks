@@ -1,0 +1,74 @@
+{
+  "type": "steps",
+  "id": "gates",
+  "title": "CI gate runs",
+  "style": "ticks",
+  "items": [
+    {
+      "label": "Run #1181",
+      "tone": "ok",
+      "meta": "passed · 4m 12s",
+      "tap": {
+        "open": "#run-1181"
+      }
+    },
+    {
+      "label": "Run #1182",
+      "tone": "ok",
+      "meta": "passed · 4m 03s",
+      "tap": {
+        "open": "#run-1182"
+      }
+    },
+    {
+      "label": "Run #1183",
+      "tone": "bad",
+      "meta": "failed · clippy",
+      "tap": {
+        "open": "#run-1183"
+      }
+    },
+    {
+      "label": "Run #1184",
+      "tone": "ok",
+      "meta": "passed · 4m 20s",
+      "tap": {
+        "open": "#run-1184"
+      }
+    },
+    {
+      "label": "Run #1185",
+      "tone": "ok",
+      "meta": "passed · 4m 08s",
+      "tap": {
+        "open": "#run-1185"
+      }
+    },
+    {
+      "label": "Run #1186",
+      "tone": "warn",
+      "meta": "flaky · 1 retry",
+      "tap": {
+        "open": "#run-1186"
+      }
+    },
+    {
+      "label": "Run #1187",
+      "tone": "ok",
+      "meta": "passed · 4m 01s",
+      "tap": {
+        "open": "#run-1187"
+      }
+    },
+    {
+      "label": "Run #1188",
+      "tone": "working",
+      "meta": "running · 2m in",
+      "current": true,
+      "tap": {
+        "open": "#run-1188"
+      }
+    }
+  ],
+  "summary": "7 of 8 passed"
+}

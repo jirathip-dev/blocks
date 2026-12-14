@@ -13,7 +13,7 @@ macro_rules! core {
     };
 }
 
-const CRATE: [(&str, &str); 24] = [
+const CRATE: [(&str, &str); 26] = [
     core!("chart"),
     core!("import"),
     core!("lines"),
@@ -37,6 +37,8 @@ const CRATE: [(&str, &str); 24] = [
     core!("skeleton"),
     core!("tree"),
     core!("list/feed"),
+    core!("steps"),
+    core!("pagination"),
     (
         "crates/blocks/src/kind/sample.rs",
         include_str!("../../crates/blocks/src/kind/sample.rs"),

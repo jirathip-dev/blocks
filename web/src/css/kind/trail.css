@@ -1,0 +1,28 @@
+.crb{container-type:inline-size;min-width:0;min-height:44px;margin:var(--seam) 0;color:var(--mute);font-size:var(--fs)}
+.crl{display:flex;align-items:center;min-width:0;margin:0;padding:0;list-style:none}
+.crl>li{position:relative;display:flex;flex:0 1 auto;align-items:center;min-width:0}
+.crl>li:last-child{flex-shrink:2}
+.crl>li+li::before{content:"›"/"";flex:none;padding:0 var(--s1);color:var(--mute)}
+.crk,.crc,.cro{display:inline-flex;align-items:center;gap:var(--s1);box-sizing:border-box;min-width:0;max-width:100%;min-height:44px;margin:0;padding:0 var(--s1);border:0;border-radius:var(--radius);background:none;font:inherit;font-size:var(--fs);white-space:nowrap}
+:is(a,button).crk,:is(a,button).cro{color:var(--link);text-decoration:none;cursor:pointer}
+button.crk,button.cro,summary.crk{height:auto;min-width:44px;justify-content:flex-start}
+span.crk{color:var(--mute)}
+:is(a,button):is(.crk,.cro) .crt{text-decoration:underline;text-underline-offset:var(--ring)}
+:is(a,button):is(.crk,.cro):is(:hover,:focus-visible) .crt{text-decoration-thickness:var(--ring)}
+:is(.crk,.cro,.crc):focus-visible{outline:var(--ring) solid var(--l);outline-offset:calc(-1 * var(--ring))}
+.crc{color:var(--fg);font-weight:600}
+.crt{min-width:0;max-width:calc(6 * var(--hit));overflow:hidden;text-overflow:ellipsis}
+.cri{width:var(--fs);height:var(--fs)}
+.crm{position:relative;flex:none}
+.crm>summary{justify-content:center;color:var(--link);list-style:none;cursor:pointer}
+.crm>summary::-webkit-details-marker{display:none}
+.crd{position:absolute;inset-block-start:100%;inset-inline-start:0;z-index:3;display:flex;flex-direction:column;min-width:max-content;max-width:calc(8 * var(--hit));padding:var(--s1) 0;background:var(--card);border:1px solid var(--edge);border-radius:var(--radius);animation:crd-in calc(var(--enter) * var(--motion,1)) var(--ease)}
+.cro{width:100%;padding:0 var(--s3);border-radius:0}
+@keyframes crd-in{from{opacity:0;transform:translateY(calc(-1 * var(--s1)))}}
+@media (prefers-reduced-motion:reduce){.crd{animation:crd-fade calc(var(--enter) * var(--motion,1)) var(--ease)}}
+@keyframes crd-fade{from{opacity:0}}
+.crp{display:none;align-items:center;gap:var(--s1);min-width:0;min-height:44px}
+.crp>.crc{flex:1 1 auto}
+.crx{flex:0 1 auto}
+.crx::before{content:"‹"/"";flex:none}
+@container (width < 600px){.crl{display:none}.crp{display:flex}}

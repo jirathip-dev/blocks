@@ -19,7 +19,7 @@ test("view gives fixtures/behave/view.json the crate's view, and start its start
   const v = view(file.screen, file.state);
   deepStrictEqual({ hidden: [...v.hidden].sort(), disabled: [...v.disabled].sort(), says: v.says, acts: [...v.acts].sort(), values: v.values }, file.view);
   const s = start(file.screen);
-  deepStrictEqual([s.more, s.plan, s.email, s.ada, s.bo], [false, "free", null, "8", false]);
+  deepStrictEqual([s.more, s.plan, s.email, s.ada, s.bo, s.pg], [false, "free", null, "8", false, 3]);
   deepStrictEqual(view(file.screen, s).says.email, "Enter an email");
 });
 

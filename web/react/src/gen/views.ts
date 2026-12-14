@@ -26,6 +26,7 @@ import { message } from "../kinds/message.ts";
 import { modal } from "../kinds/modal.ts";
 import { nav } from "../kinds/nav.ts";
 import { pages } from "../kinds/pages.ts";
+import { pagination } from "../kinds/pagination.ts";
 import { plot } from "../kinds/plot.ts";
 import { prose } from "../kinds/prose.ts";
 import { row } from "../kinds/row.ts";
@@ -49,4 +50,4 @@ import { tool } from "../kinds/tool.ts";
 import { tree_ } from "../kinds/tree.ts";
 import { web } from "../kinds/web.ts";
 
-export const views: Views = { alert, boxplot, button, card, chart, chips, choice, composer, config, diagram, diff, editor, face, form, gauge, heat, hero, images, import: import_, keyrow, lines, list, media, message, modal, nav, pages, plot, prose, row, run, scene, screen, secret, section, sheet, sidebar, skeleton, stat, steps, table, terminal, text, timeline, toast, tokens, tool, tree: tree_, web };
+export const views: Views = { alert, boxplot, button, card, chart, chips, choice, composer, config, diagram, diff, editor, face, form, gauge, heat, hero, images, import: import_, keyrow, lines, list, media, message, modal, nav, pages, pagination, plot, prose, row, run, scene, screen, secret, section, sheet, sidebar, skeleton, stat, steps, table, terminal, text, timeline, toast, tokens, tool, tree: tree_, web };

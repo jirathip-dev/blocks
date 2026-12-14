@@ -8,7 +8,9 @@ internal struct StepsBlock: View {
     internal var body: some View {
         let steps = block.steps ?? []
         let bars = block.bars ?? []
-        if !steps.isEmpty, let at = place(steps) {
+        if block.style == .ticks {
+            TicksBlock(block: block)
+        } else if !steps.isEmpty, let at = place(steps) {
             if block.style == .dots {
                 dots(steps, at)
             } else {

@@ -44,7 +44,7 @@ export type BarSeries = SeriesColour | SeriesColour[];
 
 export type BarToken = { avatar?: string | null; color?: SeriesColour | null; id: string; name: string };
 
-export type Block = ({ type: "screen" } & Screen) | ({ type: "modal" } & Modal) | ({ type: "sheet" } & Modal) | ({ type: "section" } & Section) | ({ type: "list" } & List) | ({ type: "row" } & Row) | ({ type: "card" } & Card) | ({ type: "choice" } & Choice) | ({ type: "form" } & Form) | ({ type: "config" } & Form) | ({ type: "secret" } & Secret) | ({ type: "run" } & Run) | ({ type: "button" } & Button) | ({ type: "chips" } & Choice) | ({ type: "stat" } & Stat) | ({ type: "text" } & Text) | ({ type: "images" } & Images) | ({ type: "web" } & Web) | ({ type: "diff" } & Diff) | ({ type: "editor" } & Editor) | ({ type: "scene" } & Scene) | ({ type: "diagram" } & Diagram) | ({ type: "composer" } & Composer) | ({ type: "lines" } & Lines) | ({ type: "prose" } & Text) | ({ type: "hero" } & Hero) | ({ type: "media" } & Media) | ({ type: "nav" } & Nav) | ({ type: "sidebar" } & Nav) | ({ type: "island" } & Island) | ({ type: "table" } & Table) | ({ type: "steps" } & Steps) | ({ type: "chart" } & Chart) | ({ type: "toast" } & Toast) | ({ type: "pages" } & Pages) | ({ type: "timeline" } & Timeline) | ({ type: "import" } & Import) | ({ type: "message" } & Message) | ({ type: "tool" } & Tool) | ({ type: "boxplot" } & Boxplot) | ({ type: "heat" } & Heat) | ({ type: "plot" } & Plot) | ({ type: "glance" } & Glance) | ({ type: "gauge" } & Gauge) | ({ type: "terminal" } & Terminal) | ({ type: "face" } & Face) | ({ type: "keyrow" } & Keyrow) | ({ type: "tokens" } & Tokens) | ({ type: "alert" } & Alert) | ({ type: "skeleton" } & Skeleton) | ({ type: "tree" } & Tree) | (AppBlock & { [key: string]: unknown });
+export type Block = ({ type: "screen" } & Screen) | ({ type: "modal" } & Modal) | ({ type: "sheet" } & Modal) | ({ type: "section" } & Section) | ({ type: "list" } & List) | ({ type: "row" } & Row) | ({ type: "card" } & Card) | ({ type: "choice" } & Choice) | ({ type: "form" } & Form) | ({ type: "config" } & Form) | ({ type: "secret" } & Secret) | ({ type: "run" } & Run) | ({ type: "button" } & Button) | ({ type: "chips" } & Choice) | ({ type: "stat" } & Stat) | ({ type: "text" } & Text) | ({ type: "images" } & Images) | ({ type: "web" } & Web) | ({ type: "diff" } & Diff) | ({ type: "editor" } & Editor) | ({ type: "scene" } & Scene) | ({ type: "diagram" } & Diagram) | ({ type: "composer" } & Composer) | ({ type: "lines" } & Lines) | ({ type: "prose" } & Text) | ({ type: "hero" } & Hero) | ({ type: "media" } & Media) | ({ type: "nav" } & Nav) | ({ type: "sidebar" } & Nav) | ({ type: "island" } & Island) | ({ type: "table" } & Table) | ({ type: "steps" } & Steps) | ({ type: "chart" } & Chart) | ({ type: "toast" } & Toast) | ({ type: "pages" } & Pages) | ({ type: "timeline" } & Timeline) | ({ type: "import" } & Import) | ({ type: "message" } & Message) | ({ type: "tool" } & Tool) | ({ type: "boxplot" } & Boxplot) | ({ type: "heat" } & Heat) | ({ type: "plot" } & Plot) | ({ type: "glance" } & Glance) | ({ type: "gauge" } & Gauge) | ({ type: "terminal" } & Terminal) | ({ type: "face" } & Face) | ({ type: "keyrow" } & Keyrow) | ({ type: "tokens" } & Tokens) | ({ type: "alert" } & Alert) | ({ type: "skeleton" } & Skeleton) | ({ type: "pagination" } & Pagination) | ({ type: "tree" } & Tree) | (AppBlock & { [key: string]: unknown });
 
 export type Bound = { get: string };
 
@@ -318,9 +318,11 @@ export type NamedDefault = { label?: string | null; value: FieldValue };
 
 export type NamedTool = { icon?: string | null; kind: MarkKind; label?: string | null };
 
-export type Nav = { brand?: NavLink | null; empty?: string | null; footer?: NavFooter[] | null; groups: NavGroup[]; id?: string | null; label: string; phone?: NavPhone | null; pinned?: boolean | null; show?: Expr | null; variant?: NavVariant | null };
+export type Nav = { brand?: NavLink | null; empty?: string | null; footer?: NavFooter[] | null; groups: NavGroup[]; id?: string | null; items?: NavCrumb[] | null; label: string; max_visible?: number | null; phone?: NavPhone | null; pinned?: boolean | null; show?: Expr | null; variant?: NavVariant | null };
 
 export type NavBadge = { count: number; tone?: Tone | null };
+
+export type NavCrumb = { icon?: string | null; label: string; tap?: Tap | null };
 
 export type NavFooter = { badge?: NavBadge | null; current?: boolean | null; href?: string | null; icon?: string | null; image?: string | null; label: string; menu?: Act[] | null };
 
@@ -332,7 +334,7 @@ export type NavLink = { badge?: NavBadge | null; current?: boolean | null; href:
 
 export type NavPhone = "tabs" | "labelled" | "drawer";
 
-export type NavVariant = "side" | "bar";
+export type NavVariant = "side" | "bar" | "trail";
 
 export type Node = { chips?: string[] | null; coat?: string | null; id?: string | null; label?: string | null; limit?: string | null; look?: NodeLook | null; state?: Tone | null; tap?: Tap | null; value?: string | null };
 
@@ -353,6 +355,8 @@ export type Page = { action: string; cursor: string };
 export type PageImage = { alt: string; height: number; src: string; width: number };
 
 export type Pages = { fallback?: Fallback | null; file?: string | null; id?: string | null; note?: string | null; pages: PageImage[]; show?: Expr | null; title?: string | null };
+
+export type Pagination = { action?: string | null; id?: string | null; label?: string | null; name?: string | null; page: number; pages?: number | null; per_page?: number | null; show?: Expr | null; sizes?: number[] | null; tap?: Tap | null; total?: number | null; values?: Record<string, unknown> | null };
 
 export type Paint = { cursor?: TermCursor | null; drop?: number | null; id: string; rows?: PaintRow[] | null; scrolled?: TermRow[] | null; size?: TermSize | null };
 
@@ -548,9 +552,11 @@ export type StepSlide = { field: string; to: number };
 
 export type StepType = { id: string; text: string };
 
-export type Steps = { bars?: Bar[] | null; current?: string | null; done?: boolean | null; fallback?: Fallback | null; id?: string | null; show?: Expr | null; steps?: Stage[] | null; style?: StepsStyle | null; title?: string | null };
+export type Steps = { bars?: Bar[] | null; compact?: boolean | null; current?: string | null; done?: boolean | null; empty?: string | null; fallback?: Fallback | null; from?: string | null; id?: string | null; items?: StepsTick[] | null; show?: Expr | null; steps?: Stage[] | null; style?: StepsStyle | null; summary?: string | null; title?: string | null; to?: string | null; tone?: Tone | null };
 
-export type StepsStyle = "stepper" | "dots";
+export type StepsStyle = "stepper" | "dots" | "ticks";
+
+export type StepsTick = { current?: boolean | null; label: string; meta?: string | null; tap?: Tap | null; tone?: Tone | null };
 
 export type Submit = { action: string; empty?: boolean | null; label: string; off?: boolean | null; values?: Record<string, unknown> | null };
 
@@ -670,4 +676,4 @@ export type Why = "evicted" | "unpaired" | "handover";
 
 export type Working = { since: string };
 
-export type Kind = "screen" | "modal" | "sheet" | "section" | "list" | "row" | "card" | "choice" | "form" | "config" | "secret" | "run" | "button" | "chips" | "stat" | "text" | "images" | "web" | "diff" | "editor" | "scene" | "diagram" | "composer" | "lines" | "prose" | "hero" | "media" | "nav" | "sidebar" | "island" | "table" | "steps" | "chart" | "toast" | "pages" | "timeline" | "import" | "message" | "tool" | "boxplot" | "heat" | "plot" | "glance" | "gauge" | "terminal" | "face" | "keyrow" | "tokens" | "alert" | "skeleton" | "tree";
+export type Kind = "screen" | "modal" | "sheet" | "section" | "list" | "row" | "card" | "choice" | "form" | "config" | "secret" | "run" | "button" | "chips" | "stat" | "text" | "images" | "web" | "diff" | "editor" | "scene" | "diagram" | "composer" | "lines" | "prose" | "hero" | "media" | "nav" | "sidebar" | "island" | "table" | "steps" | "chart" | "toast" | "pages" | "timeline" | "import" | "message" | "tool" | "boxplot" | "heat" | "plot" | "glance" | "gauge" | "terminal" | "face" | "keyrow" | "tokens" | "alert" | "skeleton" | "pagination" | "tree";

@@ -1,0 +1,809 @@
+{
+  "compact": true,
+  "id": "stages",
+  "items": [
+    {
+      "label": "impl",
+      "tone": "done"
+    },
+    {
+      "label": "review",
+      "tone": "working"
+    },
+    {
+      "label": "verify",
+      "tone": "idle"
+    },
+    {
+      "label": "merge",
+      "tone": "idle"
+    },
+    {
+      "label": "impl",
+      "tone": "done"
+    },
+    {
+      "label": "review",
+      "tone": "working"
+    },
+    {
+      "label": "verify",
+      "tone": "idle"
+    },
+    {
+      "label": "merge",
+      "tone": "idle"
+    },
+    {
+      "label": "impl",
+      "tone": "done"
+    },
+    {
+      "label": "review",
+      "tone": "working"
+    },
+    {
+      "label": "verify",
+      "tone": "idle"
+    },
+    {
+      "label": "merge",
+      "tone": "idle"
+    },
+    {
+      "label": "impl",
+      "tone": "done"
+    },
+    {
+      "label": "review",
+      "tone": "working"
+    },
+    {
+      "label": "verify",
+      "tone": "idle"
+    },
+    {
+      "label": "merge",
+      "tone": "idle"
+    },
+    {
+      "label": "impl",
+      "tone": "done"
+    },
+    {
+      "label": "review",
+      "tone": "working"
+    },
+    {
+      "label": "verify",
+      "tone": "idle"
+    },
+    {
+      "label": "merge",
+      "tone": "idle"
+    },
+    {
+      "label": "impl",
+      "tone": "done"
+    },
+    {
+      "label": "review",
+      "tone": "working"
+    },
+    {
+      "label": "verify",
+      "tone": "idle"
+    },
+    {
+      "label": "merge",
+      "tone": "idle"
+    },
+    {
+      "label": "impl",
+      "tone": "done"
+    },
+    {
+      "label": "review",
+      "tone": "working"
+    },
+    {
+      "label": "verify",
+      "tone": "idle"
+    },
+    {
+      "label": "merge",
+      "tone": "idle"
+    },
+    {
+      "label": "impl",
+      "tone": "done"
+    },
+    {
+      "label": "review",
+      "tone": "working"
+    },
+    {
+      "label": "verify",
+      "tone": "idle"
+    },
+    {
+      "label": "merge",
+      "tone": "idle"
+    },
+    {
+      "label": "impl",
+      "tone": "done"
+    },
+    {
+      "label": "review",
+      "tone": "working"
+    },
+    {
+      "label": "verify",
+      "tone": "idle"
+    },
+    {
+      "label": "merge",
+      "tone": "idle"
+    },
+    {
+      "label": "impl",
+      "tone": "done"
+    },
+    {
+      "label": "review",
+      "tone": "working"
+    },
+    {
+      "label": "verify",
+      "tone": "idle"
+    },
+    {
+      "label": "merge",
+      "tone": "idle"
+    },
+    {
+      "label": "impl",
+      "tone": "done"
+    },
+    {
+      "label": "review",
+      "tone": "working"
+    },
+    {
+      "label": "verify",
+      "tone": "idle"
+    },
+    {
+      "label": "merge",
+      "tone": "idle"
+    },
+    {
+      "label": "impl",
+      "tone": "done"
+    },
+    {
+      "label": "review",
+      "tone": "working"
+    },
+    {
+      "label": "verify",
+      "tone": "idle"
+    },
+    {
+      "label": "merge",
+      "tone": "idle"
+    },
+    {
+      "label": "impl",
+      "tone": "done"
+    },
+    {
+      "label": "review",
+      "tone": "working"
+    },
+    {
+      "label": "verify",
+      "tone": "idle"
+    },
+    {
+      "label": "merge",
+      "tone": "idle"
+    },
+    {
+      "label": "impl",
+      "tone": "done"
+    },
+    {
+      "label": "review",
+      "tone": "working"
+    },
+    {
+      "label": "verify",
+      "tone": "idle"
+    },
+    {
+      "label": "merge",
+      "tone": "idle"
+    },
+    {
+      "label": "impl",
+      "tone": "done"
+    },
+    {
+      "label": "review",
+      "tone": "working"
+    },
+    {
+      "label": "verify",
+      "tone": "idle"
+    },
+    {
+      "label": "merge",
+      "tone": "idle"
+    },
+    {
+      "label": "impl",
+      "tone": "done"
+    },
+    {
+      "label": "review",
+      "tone": "working"
+    },
+    {
+      "label": "verify",
+      "tone": "idle"
+    },
+    {
+      "label": "merge",
+      "tone": "idle"
+    },
+    {
+      "label": "impl",
+      "tone": "done"
+    },
+    {
+      "label": "review",
+      "tone": "working"
+    },
+    {
+      "label": "verify",
+      "tone": "idle"
+    },
+    {
+      "label": "merge",
+      "tone": "idle"
+    },
+    {
+      "label": "impl",
+      "tone": "done"
+    },
+    {
+      "label": "review",
+      "tone": "working"
+    },
+    {
+      "label": "verify",
+      "tone": "idle"
+    },
+    {
+      "label": "merge",
+      "tone": "idle"
+    },
+    {
+      "label": "impl",
+      "tone": "done"
+    },
+    {
+      "label": "review",
+      "tone": "working"
+    },
+    {
+      "label": "verify",
+      "tone": "idle"
+    },
+    {
+      "label": "merge",
+      "tone": "idle"
+    },
+    {
+      "label": "impl",
+      "tone": "done"
+    },
+    {
+      "label": "review",
+      "tone": "working"
+    },
+    {
+      "label": "verify",
+      "tone": "idle"
+    },
+    {
+      "label": "merge",
+      "tone": "idle"
+    },
+    {
+      "label": "impl",
+      "tone": "done"
+    },
+    {
+      "label": "review",
+      "tone": "working"
+    },
+    {
+      "label": "verify",
+      "tone": "idle"
+    },
+    {
+      "label": "merge",
+      "tone": "idle"
+    },
+    {
+      "label": "impl",
+      "tone": "done"
+    },
+    {
+      "label": "review",
+      "tone": "working"
+    },
+    {
+      "label": "verify",
+      "tone": "idle"
+    },
+    {
+      "label": "merge",
+      "tone": "idle"
+    },
+    {
+      "label": "impl",
+      "tone": "done"
+    },
+    {
+      "label": "review",
+      "tone": "working"
+    },
+    {
+      "label": "verify",
+      "tone": "idle"
+    },
+    {
+      "label": "merge",
+      "tone": "idle"
+    },
+    {
+      "label": "impl",
+      "tone": "done"
+    },
+    {
+      "label": "review",
+      "tone": "working"
+    },
+    {
+      "label": "verify",
+      "tone": "idle"
+    },
+    {
+      "label": "merge",
+      "tone": "idle"
+    },
+    {
+      "label": "impl",
+      "tone": "done"
+    },
+    {
+      "label": "review",
+      "tone": "working"
+    },
+    {
+      "label": "verify",
+      "tone": "idle"
+    },
+    {
+      "label": "merge",
+      "tone": "idle"
+    },
+    {
+      "label": "impl",
+      "tone": "done"
+    },
+    {
+      "label": "review",
+      "tone": "working"
+    },
+    {
+      "label": "verify",
+      "tone": "idle"
+    },
+    {
+      "label": "merge",
+      "tone": "idle"
+    },
+    {
+      "label": "impl",
+      "tone": "done"
+    },
+    {
+      "label": "review",
+      "tone": "working"
+    },
+    {
+      "label": "verify",
+      "tone": "idle"
+    },
+    {
+      "label": "merge",
+      "tone": "idle"
+    },
+    {
+      "label": "impl",
+      "tone": "done"
+    },
+    {
+      "label": "review",
+      "tone": "working"
+    },
+    {
+      "label": "verify",
+      "tone": "idle"
+    },
+    {
+      "label": "merge",
+      "tone": "idle"
+    },
+    {
+      "label": "impl",
+      "tone": "done"
+    },
+    {
+      "label": "review",
+      "tone": "working"
+    },
+    {
+      "label": "verify",
+      "tone": "idle"
+    },
+    {
+      "label": "merge",
+      "tone": "idle"
+    },
+    {
+      "label": "impl",
+      "tone": "done"
+    },
+    {
+      "label": "review",
+      "tone": "working"
+    },
+    {
+      "label": "verify",
+      "tone": "idle"
+    },
+    {
+      "label": "merge",
+      "tone": "idle"
+    },
+    {
+      "label": "impl",
+      "tone": "done"
+    },
+    {
+      "label": "review",
+      "tone": "working"
+    },
+    {
+      "label": "verify",
+      "tone": "idle"
+    },
+    {
+      "label": "merge",
+      "tone": "idle"
+    },
+    {
+      "label": "impl",
+      "tone": "done"
+    },
+    {
+      "label": "review",
+      "tone": "working"
+    },
+    {
+      "label": "verify",
+      "tone": "idle"
+    },
+    {
+      "label": "merge",
+      "tone": "idle"
+    },
+    {
+      "label": "impl",
+      "tone": "done"
+    },
+    {
+      "label": "review",
+      "tone": "working"
+    },
+    {
+      "label": "verify",
+      "tone": "idle"
+    },
+    {
+      "label": "merge",
+      "tone": "idle"
+    },
+    {
+      "label": "impl",
+      "tone": "done"
+    },
+    {
+      "label": "review",
+      "tone": "working"
+    },
+    {
+      "label": "verify",
+      "tone": "idle"
+    },
+    {
+      "label": "merge",
+      "tone": "idle"
+    },
+    {
+      "label": "impl",
+      "tone": "done"
+    },
+    {
+      "label": "review",
+      "tone": "working"
+    },
+    {
+      "label": "verify",
+      "tone": "idle"
+    },
+    {
+      "label": "merge",
+      "tone": "idle"
+    },
+    {
+      "label": "impl",
+      "tone": "done"
+    },
+    {
+      "label": "review",
+      "tone": "working"
+    },
+    {
+      "label": "verify",
+      "tone": "idle"
+    },
+    {
+      "label": "merge",
+      "tone": "idle"
+    },
+    {
+      "label": "impl",
+      "tone": "done"
+    },
+    {
+      "label": "review",
+      "tone": "working"
+    },
+    {
+      "label": "verify",
+      "tone": "idle"
+    },
+    {
+      "label": "merge",
+      "tone": "idle"
+    },
+    {
+      "label": "impl",
+      "tone": "done"
+    },
+    {
+      "label": "review",
+      "tone": "working"
+    },
+    {
+      "label": "verify",
+      "tone": "idle"
+    },
+    {
+      "label": "merge",
+      "tone": "idle"
+    },
+    {
+      "label": "impl",
+      "tone": "done"
+    },
+    {
+      "label": "review",
+      "tone": "working"
+    },
+    {
+      "label": "verify",
+      "tone": "idle"
+    },
+    {
+      "label": "merge",
+      "tone": "idle"
+    },
+    {
+      "label": "impl",
+      "tone": "done"
+    },
+    {
+      "label": "review",
+      "tone": "working"
+    },
+    {
+      "label": "verify",
+      "tone": "idle"
+    },
+    {
+      "label": "merge",
+      "tone": "idle"
+    },
+    {
+      "label": "impl",
+      "tone": "done"
+    },
+    {
+      "label": "review",
+      "tone": "working"
+    },
+    {
+      "label": "verify",
+      "tone": "idle"
+    },
+    {
+      "label": "merge",
+      "tone": "idle"
+    },
+    {
+      "label": "impl",
+      "tone": "done"
+    },
+    {
+      "label": "review",
+      "tone": "working"
+    },
+    {
+      "label": "verify",
+      "tone": "idle"
+    },
+    {
+      "label": "merge",
+      "tone": "idle"
+    },
+    {
+      "label": "impl",
+      "tone": "done"
+    },
+    {
+      "label": "review",
+      "tone": "working"
+    },
+    {
+      "label": "verify",
+      "tone": "idle"
+    },
+    {
+      "label": "merge",
+      "tone": "idle"
+    },
+    {
+      "label": "impl",
+      "tone": "done"
+    },
+    {
+      "label": "review",
+      "tone": "working"
+    },
+    {
+      "label": "verify",
+      "tone": "idle"
+    },
+    {
+      "label": "merge",
+      "tone": "idle"
+    },
+    {
+      "label": "impl",
+      "tone": "done"
+    },
+    {
+      "label": "review",
+      "tone": "working"
+    },
+    {
+      "label": "verify",
+      "tone": "idle"
+    },
+    {
+      "label": "merge",
+      "tone": "idle"
+    },
+    {
+      "label": "impl",
+      "tone": "done"
+    },
+    {
+      "label": "review",
+      "tone": "working"
+    },
+    {
+      "label": "verify",
+      "tone": "idle"
+    },
+    {
+      "label": "merge",
+      "tone": "idle"
+    },
+    {
+      "label": "impl",
+      "tone": "done"
+    },
+    {
+      "label": "review",
+      "tone": "working"
+    },
+    {
+      "label": "verify",
+      "tone": "idle"
+    },
+    {
+      "label": "merge",
+      "tone": "idle"
+    },
+    {
+      "label": "impl",
+      "tone": "done"
+    },
+    {
+      "label": "review",
+      "tone": "working"
+    },
+    {
+      "label": "verify",
+      "tone": "idle"
+    },
+    {
+      "label": "merge",
+      "tone": "idle"
+    },
+    {
+      "label": "impl",
+      "tone": "done"
+    },
+    {
+      "label": "review",
+      "tone": "working"
+    },
+    {
+      "label": "verify",
+      "tone": "idle"
+    },
+    {
+      "label": "merge",
+      "tone": "idle"
+    },
+    {
+      "label": "impl",
+      "tone": "done"
+    },
+    {
+      "label": "review",
+      "tone": "working"
+    },
+    {
+      "label": "verify",
+      "tone": "idle"
+    },
+    {
+      "label": "merge",
+      "tone": "idle"
+    }
+  ],
+  "style": "ticks",
+  "title": "#1138 stages",
+  "type": "steps"
+}

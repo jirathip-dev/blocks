@@ -1,0 +1,9 @@
+{
+  "kind": "pagination",
+  "id": "end",
+  "variant": null,
+  "drawn": "native",
+  "role": "navigation",
+  "name": "Result pages",
+  "children": []
+}

@@ -1,0 +1,9 @@
+{
+  "kind": "nav",
+  "id": "trail",
+  "variant": null,
+  "drawn": "native",
+  "role": "navigation",
+  "name": "Breadcrumb",
+  "children": []
+}

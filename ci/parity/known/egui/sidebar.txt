@@ -1,2 +1,3 @@
 pinned #492
 phone #966
+max_visible #1138

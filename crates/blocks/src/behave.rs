@@ -113,7 +113,7 @@ pub fn lit(_field: &Value, held: &Value) -> Lit {
     }
 }
 
-/// The screen's start state: its `state`, each field's `value` and each named choice's first `selected`.
+/// The screen's start state: its `state`, each field's `value`, each named choice's first `selected` and each named pager's `page`.
 pub fn start(screen: &Built) -> State {
     start_of(screen.value())
 }
@@ -191,17 +191,14 @@ fn seed(b: &Value, s: &mut State) {
                 .unwrap_or_default(),
         );
     }
-    if o.get("type").and_then(Value::as_str) == Some("stat") {
-        if let Some(pick) = o.get("pick").and_then(Value::as_object) {
-            if let Some(name) = pick.get("name").and_then(Value::as_str).filter(|n| !n.is_empty()) {
-                s.insert(
-                    name.into(),
-                    pick.get("default")
-                        .and_then(|v| serde_json::from_value(v.clone()).ok())
-                        .unwrap_or_default(),
-                );
+    match o.get("type").and_then(Value::as_str) {
+        Some("pagination") => seed_named(o, "page", s),
+        Some("stat") => {
+            if let Some(pick) = o.get("pick").and_then(Value::as_object) {
+                seed_named(pick, "default", s);
             }
         }
+        _ => {}
     }
     if o.get("type").and_then(Value::as_str) == Some("timeline") && o.get("fold").and_then(Value::as_str) == Some("one")
     {
@@ -215,6 +212,17 @@ fn seed(b: &Value, s: &mut State) {
         }
     }
     children(o).for_each(|c| seed(c, s));
+}
+
+fn seed_named(o: &serde_json::Map<String, Value>, key: &str, s: &mut State) {
+    if let Some(name) = o.get("name").and_then(Value::as_str).filter(|n| !n.is_empty()) {
+        s.insert(
+            name.into(),
+            o.get(key)
+                .and_then(|v| serde_json::from_value(v.clone()).ok())
+                .unwrap_or_default(),
+        );
+    }
 }
 
 /// What `state` makes of `screen`: a `show` or `enabled` that does not hold, a check that fails, a bound value's text.

@@ -1,3 +1,5 @@
+mod trail;
+
 use blocks::{Nav, NavVariant};
 use egui::accesskit::AriaCurrent;
 use egui::{Color32, RichText, Ui};
@@ -8,6 +10,9 @@ use crate::cx::{Cx, Draw};
 pub(super) const DRAW: Option<Draw<Nav>> = Some(draw);
 
 fn draw(b: &Nav, ui: &mut Ui, cx: &mut Cx<'_>) {
+    if b.trail() {
+        return trail::draw(b, ui, cx);
+    }
     if b.variant != Some(NavVariant::Bar) {
         return super::sidebar::side(b, ui, cx);
     }

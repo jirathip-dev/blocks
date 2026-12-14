@@ -202,6 +202,8 @@ export type Block = ({
 } & Alert) | ({
     type: "skeleton";
 } & Skeleton) | ({
+    type: "pagination";
+} & Pagination) | ({
     type: "tree";
 } & Tree) | (AppBlock & {
     [key: string]: unknown;
@@ -1051,7 +1053,9 @@ export type Nav = {
     footer?: NavFooter[] | null;
     groups: NavGroup[];
     id?: string | null;
+    items?: NavCrumb[] | null;
     label: string;
+    max_visible?: number | null;
     phone?: NavPhone | null;
     pinned?: boolean | null;
     show?: Expr | null;
@@ -1060,6 +1064,11 @@ export type Nav = {
 export type NavBadge = {
     count: number;
     tone?: Tone | null;
+};
+export type NavCrumb = {
+    icon?: string | null;
+    label: string;
+    tap?: Tap | null;
 };
 export type NavFooter = {
     badge?: NavBadge | null;
@@ -1093,7 +1102,7 @@ export type NavLink = {
     label: string;
 };
 export type NavPhone = "tabs" | "labelled" | "drawer";
-export type NavVariant = "side" | "bar";
+export type NavVariant = "side" | "bar" | "trail";
 export type Node = {
     chips?: string[] | null;
     coat?: string | null;
@@ -1196,6 +1205,20 @@ export type Pages = {
     pages: PageImage[];
     show?: Expr | null;
     title?: string | null;
+};
+export type Pagination = {
+    action?: string | null;
+    id?: string | null;
+    label?: string | null;
+    name?: string | null;
+    page: number;
+    pages?: number | null;
+    per_page?: number | null;
+    show?: Expr | null;
+    sizes?: number[] | null;
+    tap?: Tap | null;
+    total?: number | null;
+    values?: Record<string, unknown> | null;
 };
 export type Paint = {
     cursor?: TermCursor | null;
@@ -1881,16 +1904,30 @@ export type StepType = {
 };
 export type Steps = {
     bars?: Bar[] | null;
+    compact?: boolean | null;
     current?: string | null;
     done?: boolean | null;
+    empty?: string | null;
     fallback?: Fallback | null;
+    from?: string | null;
     id?: string | null;
+    items?: StepsTick[] | null;
     show?: Expr | null;
     steps?: Stage[] | null;
     style?: StepsStyle | null;
+    summary?: string | null;
     title?: string | null;
+    to?: string | null;
+    tone?: Tone | null;
 };
-export type StepsStyle = "stepper" | "dots";
+export type StepsStyle = "stepper" | "dots" | "ticks";
+export type StepsTick = {
+    current?: boolean | null;
+    label: string;
+    meta?: string | null;
+    tap?: Tap | null;
+    tone?: Tone | null;
+};
 export type Submit = {
     action: string;
     empty?: boolean | null;
@@ -2329,4 +2366,4 @@ export type Why = "evicted" | "unpaired" | "handover";
 export type Working = {
     since: string;
 };
-export type Kind = "screen" | "modal" | "sheet" | "section" | "list" | "row" | "card" | "choice" | "form" | "config" | "secret" | "run" | "button" | "chips" | "stat" | "text" | "images" | "web" | "diff" | "editor" | "scene" | "diagram" | "composer" | "lines" | "prose" | "hero" | "media" | "nav" | "sidebar" | "island" | "table" | "steps" | "chart" | "toast" | "pages" | "timeline" | "import" | "message" | "tool" | "boxplot" | "heat" | "plot" | "glance" | "gauge" | "terminal" | "face" | "keyrow" | "tokens" | "alert" | "skeleton" | "tree";
+export type Kind = "screen" | "modal" | "sheet" | "section" | "list" | "row" | "card" | "choice" | "form" | "config" | "secret" | "run" | "button" | "chips" | "stat" | "text" | "images" | "web" | "diff" | "editor" | "scene" | "diagram" | "composer" | "lines" | "prose" | "hero" | "media" | "nav" | "sidebar" | "island" | "table" | "steps" | "chart" | "toast" | "pages" | "timeline" | "import" | "message" | "tool" | "boxplot" | "heat" | "plot" | "glance" | "gauge" | "terminal" | "face" | "keyrow" | "tokens" | "alert" | "skeleton" | "pagination" | "tree";

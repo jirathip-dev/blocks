@@ -41,6 +41,7 @@ extension Block {
         case .glance(let b): Source(tap: b.tap)
         case .keyrow(let b): Source(action: b.action)
         case .tokens(let b): Source(action: b.action)
+        case .pagination(let b): Source(action: b.action, tap: b.tap, values: b.values)
         default: Source()
         }
     }
@@ -89,12 +90,13 @@ extension Block {
         case .tokens(let b): [b.label, b.placeholder]
         case .alert(let b): [b.title]
         case .skeleton(let b): [b.label]
+        case .pagination(let b): [b.label, b.name]
         case .tree(let b): [b.title]
         default: []
         }
     }
 
-    internal static let roles = ["modal": "dialog", "sheet": "dialog", "section": "region", "form": "form", "config": "form", "nav": "navigation", "chart": "figure", "plot": "figure", "toast": "status", "message": "article", "sidebar": "navigation", "heat": "figure", "boxplot": "figure", "glance": "status", "terminal": "log", "face": "img", "keyrow": "toolbar", "alert": "status", "skeleton": "status"]
+    internal static let roles = ["modal": "dialog", "sheet": "dialog", "section": "region", "form": "form", "config": "form", "nav": "navigation", "chart": "figure", "plot": "figure", "toast": "status", "message": "article", "sidebar": "navigation", "heat": "figure", "boxplot": "figure", "glance": "status", "terminal": "log", "face": "img", "keyrow": "toolbar", "alert": "status", "skeleton": "status", "pagination": "navigation"]
     internal static let names = ["label", "title", "header", "question", "alt", "file", "command", "placeholder", "name"]
 }
 
@@ -129,6 +131,7 @@ internal struct KindView: View {
         case .modal(let block): ModalBlock(block: block)
         case .nav(let block): NavBlock(block: block)
         case .pages(let block): PagesBlock(block: block)
+        case .pagination(let block): PaginationBlock(block: block)
         case .plot(let block): PlotBlock(block: block)
         case .prose(let block): ProseBlock(block: block)
         case .row(let block): RowBlock(block: block)

@@ -18,7 +18,7 @@ pub(super) fn check(cx: &Cx, out: &mut Vec<Seen>) {
     for b in cx
         .blocks
         .iter()
-        .filter(|b| b.kind == "sidebar" || (b.kind == "nav" && text(b.o, "variant") != Some("bar")))
+        .filter(|b| b.kind == "sidebar" || (b.kind == "nav" && !matches!(text(b.o, "variant"), Some("bar" | "trail"))))
     {
         let brand = b.o.get("brand").and_then(serde_json::Value::as_object);
         let links = list(b.o, "groups").flat_map(|g| list(g, "links"));

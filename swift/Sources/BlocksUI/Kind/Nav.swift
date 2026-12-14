@@ -6,7 +6,7 @@ internal struct NavBlock: View {
     internal let block: Nav
 
     internal var body: some View {
-        if block.variant == .bar { bar } else { SidebarBlock(block: block) }
+        if block.variant == .trail { TrailBlock(block: block) } else if block.variant == .bar { bar } else { SidebarBlock(block: block) }
     }
 
     private var bar: some View {

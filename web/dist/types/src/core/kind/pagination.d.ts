@@ -1,0 +1,11 @@
+import type { Pagination } from "../../gen/types.ts";
+export type PageSlot = number | null;
+export declare function pageWindow(page: number, pages: number): PageSlot[];
+type Pager = Pick<Pagination, "page" | "pages" | "total" | "per_page">;
+export declare const pageSize: (p: Pager) => number;
+export declare const pageCount: (p: Pager) => number;
+export declare const pageAt: (p: Pager) => number;
+export declare const pageOf: (p: Pager) => string;
+export declare function pageRange(p: Pager): string;
+export declare function pageFilled<T>(v: T, page: number, size: number): T;
+export {};
