@@ -4,9 +4,9 @@ export function hits(text: string, q: string): boolean {
   return q.toLowerCase().split(/\s+/).filter(Boolean).every((w) => t.includes(w));
 }
 
-/// A typing sender: `key` sends the text 250 ms after the last key, `now` at once; one text is in flight at a time, only the newest waits behind it, and `busy` is on until the app has answered.
-export function typing(send: (q: string) => unknown, busy: (on: boolean) => void) {
-  let wait: ReturnType<typeof setTimeout> | undefined;
+/// A typing sender: `key` sends the text `wait` ms (250 by default) after the last key, `now` at once; one text is in flight at a time, only the newest waits behind it, and `busy` is on until the app has answered.
+export function typing(send: (q: string) => unknown, busy: (on: boolean) => void, wait = 250) {
+  let due: ReturnType<typeof setTimeout> | undefined;
   let flying = false;
   let next: string | undefined;
   const go = (q: string) => {
@@ -22,13 +22,13 @@ export function typing(send: (q: string) => unknown, busy: (on: boolean) => void
     else go(q);
   };
   const now = (q: string) => {
-    clearTimeout(wait);
+    clearTimeout(due);
     if (flying) next = q;
     else go(q);
   };
   const key = (q: string) => {
-    clearTimeout(wait);
-    wait = setTimeout(() => now(q), 250);
+    clearTimeout(due);
+    due = setTimeout(() => now(q), wait);
   };
   return { key, now };
 }

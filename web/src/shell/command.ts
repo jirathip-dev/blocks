@@ -5,10 +5,11 @@ import { btn, el, h } from "../render/dom.ts";
 export type Commands = ReturnType<typeof commands>;
 
 type Opts = { label: string; key: string; body: HTMLElement; read: (q: string) => void; stop: () => void };
-type Bar = { o: Opts; d: HTMLDialogElement; typed: string; at: number; last: HTMLInputElement | null; opener: HTMLElement | null; wait?: ReturnType<typeof setTimeout> | undefined; fresh: boolean };
+type Bar = { o: Opts; d: HTMLDialogElement; typed: string; at: number; last: HTMLInputElement | null; opener: HTMLElement | null; wait?: ReturnType<typeof setTimeout> | undefined; fresh: boolean; foot?: HTMLElement };
 
 const field = (b: Bar) => b.o.body.querySelector<HTMLInputElement>('input[type="search"]');
 const rows = (b: Bar) => Array.from(b.o.body.querySelectorAll<HTMLElement>(".row.tap"));
+const own = (b: Bar) => b.o.body.querySelector<HTMLInputElement>(".cmd .cmdq");
 
 function mark(b: Bar, scroll: boolean) {
   const all = rows(b);
@@ -44,8 +45,16 @@ function open(b: Bar) {
 }
 
 function drawn(b: Bar) {
-  const f = field(b);
   const lost = b.d.open && (b.fresh || !b.d.contains(document.activeElement));
+  const palette = own(b);
+  b.o.body.setAttribute("role", palette ? "presentation" : "listbox");
+  if (b.foot) b.foot.hidden = !!palette;
+  if (palette) {
+    if (lost) palette.focus();
+    b.fresh = false;
+    return;
+  }
+  const f = field(b);
   if (f) {
     const caret = b.last?.selectionStart ?? b.typed.length;
     f.value = b.typed;
@@ -69,7 +78,7 @@ const stop = (e: Event) => (e.preventDefault(), e.stopPropagation());
 const moves: Record<string, number> = { ArrowDown: 1, ArrowUp: -1 };
 
 function keyed(b: Bar, e: KeyboardEvent) {
-  const move = moves[e.key] ?? 0;
+  const move = own(b) ? 0 : (moves[e.key] ?? 0);
   if (e.key === "Escape") {
     stop(e);
     close(b);
@@ -77,7 +86,7 @@ function keyed(b: Bar, e: KeyboardEvent) {
     stop(e);
     b.at += move;
     mark(b, true);
-  } else if (e.key === "Enter" && e.target === field(b)) {
+  } else if (e.key === "Enter" && e.target === field(b) && !own(b)) {
     stop(e);
     const r = rows(b)[b.at];
     close(b);
@@ -115,7 +124,7 @@ function button(b: Bar) {
   return x;
 }
 
-/// The bar around `body`: `read(q)` asks for the node's screen at a query ("" for none), `stop` ends the read; `drawn` runs after each paint.
+/// The bar around `body`: `read(q)` asks for the node's screen at a query ("" for none), `stop` ends the read; `drawn` runs after each paint. A screen holding a `command` block keeps its own field, keys and highlight.
 export function commands(o: Opts) {
   const d = el("dialog", "md dlg b-cmd");
   d.setAttribute("aria-label", o.label);
@@ -126,8 +135,9 @@ export function commands(o: Opts) {
   o.body.id = "b-cmd-rows";
   o.body.setAttribute("role", "listbox");
   o.body.setAttribute("aria-label", o.label);
-  d.append(h("header", "mdh", h("span", "mdt", o.label), x), h("div", "mdb", o.body), h("footer", "b-cmd__keys", "↑ ↓ move · Enter runs · Esc closes"));
-  const b: Bar = { o, d, typed: "", at: 0, last: null, opener: null, fresh: false };
+  const foot = h("footer", "b-cmd__keys", "↑ ↓ move · Enter runs · Esc closes");
+  d.append(h("header", "mdh", h("span", "mdt", o.label), x), h("div", "mdb", o.body), foot);
+  const b: Bar = { o, d, typed: "", at: 0, last: null, opener: null, fresh: false, foot };
   x.addEventListener("click", () => close(b));
   d.addEventListener("cancel", (e) => (e.preventDefault(), close(b)));
   d.addEventListener("click", (e) => e.target === d && close(b));

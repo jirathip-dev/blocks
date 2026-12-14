@@ -47,7 +47,7 @@ const GROUPS: [(&str, &[&str]); 5] = [
     (
         "Input",
         &[
-            "button", "choice", "form", "lines", "composer", "tokens", "keyrow", "run", "toast", "import",
+            "button", "choice", "form", "lines", "composer", "tokens", "command", "keyrow", "run", "toast", "import",
         ],
     ),
     ("States", &["alert", "skeleton"]),
@@ -153,6 +153,7 @@ pub fn about(kind: &str) -> &'static str {
         "toast" => "A short line after an action, in a tone, with an optional undo.",
         "alert" => "A persistent inline banner in a tone, with a title, a markdown body, a dismiss and up to three actions: stale data, a degraded service, a load error with Retry.",
         "skeleton" => "A loading placeholder shaped like what is coming: a line, text, a rect, a circle, a card, a list or a table, its shimmer still under Reduce Motion.",
+        "command" => "A ⌘K palette: a search field over grouped commands with icons and shortcut keys, filtered as you type and run from the keyboard.",
         "tree" => "Nested nodes with guide lines that open and close in place, by pointer or arrow keys.",
         "timeline" => "Rows of bars on a day axis: move a bar or pull an edge, by pointer, keys or VoiceOver.",
         "import" => {
@@ -649,6 +650,7 @@ pub fn samples() -> Vec<(String, Vec<Block>)> {
         picked("gauge"),
         picked("terminal"),
         picked("tree"),
+        picked("command"),
         faces(),
         picked("keyrow"),
         picked("alert"),

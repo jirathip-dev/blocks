@@ -56,6 +56,7 @@ extension Block {
         case .skeleton(let b): ("skeleton", b.id)
         case .pagination(let b): ("pagination", b.id)
         case .tree(let b): ("tree", b.id)
+        case .command(let b): ("command", b.id)
         case .appBlock(let b): (b.type, b.id)
         }
     }

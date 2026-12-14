@@ -10,6 +10,7 @@
   "chips": { "long": ["label"], "empty": "options", "many": "options" },
   "choice": { "long": ["question", "label"], "empty": "options", "many": "options" },
   "choice-chips": { "long": ["label"], "empty": "options", "many": "options" },
+  "command": { "long": ["placeholder", "label", "subtitle"], "empty": "groups", "many": "groups" },
   "composer": { "long": ["placeholder"], "why": "one input: no content to empty or repeat" },
   "config": { "long": ["label"], "empty": "fields", "many": "fields" },
   "config-crew": { "long": ["label", "meta"], "empty": "groups", "many": "groups" },

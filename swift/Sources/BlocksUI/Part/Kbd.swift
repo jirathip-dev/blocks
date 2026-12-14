@@ -3,7 +3,13 @@ import SwiftUI
 
 internal enum Kbd {
     internal static func resolve(_ key: String) -> String {
-        key.caseInsensitiveCompare("mod") == .orderedSame ? "⌘" : key
+        switch key.lowercased() {
+        case "mod": "⌘"
+        case "ctrl": "⌃"
+        case "alt": "⌥"
+        case "shift": "⇧"
+        default: key
+        }
     }
 
     internal static func ariaLabel(_ keys: [String]) -> String {

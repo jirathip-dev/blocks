@@ -1,0 +1,8734 @@
+{
+  "empty": {
+    "detail": "Try a shorter word.",
+    "icon": "search",
+    "title": "No commands match"
+  },
+  "footer": [
+    {
+      "kbd": [
+        "↑",
+        "↓"
+      ],
+      "label": "Navigate"
+    },
+    {
+      "kbd": [
+        "Enter"
+      ],
+      "label": "Open"
+    },
+    {
+      "kbd": [
+        "Esc"
+      ],
+      "label": "Close"
+    }
+  ],
+  "groups": [
+    {
+      "heading": "Suggestions",
+      "items": [
+        {
+          "icon": "send",
+          "id": "new-deploy-0",
+          "keywords": [
+            "ship",
+            "release"
+          ],
+          "label": "New deploy",
+          "shortcut": [
+            "mod",
+            "D"
+          ],
+          "subtitle": "Ship a service to an environment",
+          "tap": {
+            "action": "new-deploy"
+          }
+        },
+        {
+          "icon": "plus",
+          "id": "new-project-0",
+          "label": "New project",
+          "shortcut": [
+            "mod",
+            "shift",
+            "N"
+          ],
+          "subtitle": "Start from a template",
+          "tap": {
+            "action": "new-project"
+          }
+        },
+        {
+          "badge": {
+            "text": "3 new",
+            "tone": "info"
+          },
+          "icon": "inbox",
+          "id": "inbox-0",
+          "label": "Open inbox",
+          "tap": {
+            "url": "https://blocks.dev/inbox"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Navigation",
+      "items": [
+        {
+          "icon": "home",
+          "id": "home-1",
+          "label": "Home",
+          "shortcut": [
+            "alt",
+            "H"
+          ],
+          "tap": {
+            "url": "https://blocks.dev/"
+          }
+        },
+        {
+          "disabled": true,
+          "icon": "gear",
+          "id": "billing-1",
+          "label": "Billing settings",
+          "subtitle": "Owner only",
+          "tap": {
+            "url": "https://blocks.dev/billing"
+          }
+        },
+        {
+          "icon": "gear",
+          "id": "settings-1",
+          "label": "Settings",
+          "shortcut": [
+            "mod",
+            ","
+          ],
+          "tap": {
+            "url": "https://blocks.dev/settings"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Suggestions",
+      "items": [
+        {
+          "icon": "send",
+          "id": "new-deploy-2",
+          "keywords": [
+            "ship",
+            "release"
+          ],
+          "label": "New deploy",
+          "shortcut": [
+            "mod",
+            "D"
+          ],
+          "subtitle": "Ship a service to an environment",
+          "tap": {
+            "action": "new-deploy"
+          }
+        },
+        {
+          "icon": "plus",
+          "id": "new-project-2",
+          "label": "New project",
+          "shortcut": [
+            "mod",
+            "shift",
+            "N"
+          ],
+          "subtitle": "Start from a template",
+          "tap": {
+            "action": "new-project"
+          }
+        },
+        {
+          "badge": {
+            "text": "3 new",
+            "tone": "info"
+          },
+          "icon": "inbox",
+          "id": "inbox-2",
+          "label": "Open inbox",
+          "tap": {
+            "url": "https://blocks.dev/inbox"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Navigation",
+      "items": [
+        {
+          "icon": "home",
+          "id": "home-3",
+          "label": "Home",
+          "shortcut": [
+            "alt",
+            "H"
+          ],
+          "tap": {
+            "url": "https://blocks.dev/"
+          }
+        },
+        {
+          "disabled": true,
+          "icon": "gear",
+          "id": "billing-3",
+          "label": "Billing settings",
+          "subtitle": "Owner only",
+          "tap": {
+            "url": "https://blocks.dev/billing"
+          }
+        },
+        {
+          "icon": "gear",
+          "id": "settings-3",
+          "label": "Settings",
+          "shortcut": [
+            "mod",
+            ","
+          ],
+          "tap": {
+            "url": "https://blocks.dev/settings"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Suggestions",
+      "items": [
+        {
+          "icon": "send",
+          "id": "new-deploy-4",
+          "keywords": [
+            "ship",
+            "release"
+          ],
+          "label": "New deploy",
+          "shortcut": [
+            "mod",
+            "D"
+          ],
+          "subtitle": "Ship a service to an environment",
+          "tap": {
+            "action": "new-deploy"
+          }
+        },
+        {
+          "icon": "plus",
+          "id": "new-project-4",
+          "label": "New project",
+          "shortcut": [
+            "mod",
+            "shift",
+            "N"
+          ],
+          "subtitle": "Start from a template",
+          "tap": {
+            "action": "new-project"
+          }
+        },
+        {
+          "badge": {
+            "text": "3 new",
+            "tone": "info"
+          },
+          "icon": "inbox",
+          "id": "inbox-4",
+          "label": "Open inbox",
+          "tap": {
+            "url": "https://blocks.dev/inbox"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Navigation",
+      "items": [
+        {
+          "icon": "home",
+          "id": "home-5",
+          "label": "Home",
+          "shortcut": [
+            "alt",
+            "H"
+          ],
+          "tap": {
+            "url": "https://blocks.dev/"
+          }
+        },
+        {
+          "disabled": true,
+          "icon": "gear",
+          "id": "billing-5",
+          "label": "Billing settings",
+          "subtitle": "Owner only",
+          "tap": {
+            "url": "https://blocks.dev/billing"
+          }
+        },
+        {
+          "icon": "gear",
+          "id": "settings-5",
+          "label": "Settings",
+          "shortcut": [
+            "mod",
+            ","
+          ],
+          "tap": {
+            "url": "https://blocks.dev/settings"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Suggestions",
+      "items": [
+        {
+          "icon": "send",
+          "id": "new-deploy-6",
+          "keywords": [
+            "ship",
+            "release"
+          ],
+          "label": "New deploy",
+          "shortcut": [
+            "mod",
+            "D"
+          ],
+          "subtitle": "Ship a service to an environment",
+          "tap": {
+            "action": "new-deploy"
+          }
+        },
+        {
+          "icon": "plus",
+          "id": "new-project-6",
+          "label": "New project",
+          "shortcut": [
+            "mod",
+            "shift",
+            "N"
+          ],
+          "subtitle": "Start from a template",
+          "tap": {
+            "action": "new-project"
+          }
+        },
+        {
+          "badge": {
+            "text": "3 new",
+            "tone": "info"
+          },
+          "icon": "inbox",
+          "id": "inbox-6",
+          "label": "Open inbox",
+          "tap": {
+            "url": "https://blocks.dev/inbox"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Navigation",
+      "items": [
+        {
+          "icon": "home",
+          "id": "home-7",
+          "label": "Home",
+          "shortcut": [
+            "alt",
+            "H"
+          ],
+          "tap": {
+            "url": "https://blocks.dev/"
+          }
+        },
+        {
+          "disabled": true,
+          "icon": "gear",
+          "id": "billing-7",
+          "label": "Billing settings",
+          "subtitle": "Owner only",
+          "tap": {
+            "url": "https://blocks.dev/billing"
+          }
+        },
+        {
+          "icon": "gear",
+          "id": "settings-7",
+          "label": "Settings",
+          "shortcut": [
+            "mod",
+            ","
+          ],
+          "tap": {
+            "url": "https://blocks.dev/settings"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Suggestions",
+      "items": [
+        {
+          "icon": "send",
+          "id": "new-deploy-8",
+          "keywords": [
+            "ship",
+            "release"
+          ],
+          "label": "New deploy",
+          "shortcut": [
+            "mod",
+            "D"
+          ],
+          "subtitle": "Ship a service to an environment",
+          "tap": {
+            "action": "new-deploy"
+          }
+        },
+        {
+          "icon": "plus",
+          "id": "new-project-8",
+          "label": "New project",
+          "shortcut": [
+            "mod",
+            "shift",
+            "N"
+          ],
+          "subtitle": "Start from a template",
+          "tap": {
+            "action": "new-project"
+          }
+        },
+        {
+          "badge": {
+            "text": "3 new",
+            "tone": "info"
+          },
+          "icon": "inbox",
+          "id": "inbox-8",
+          "label": "Open inbox",
+          "tap": {
+            "url": "https://blocks.dev/inbox"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Navigation",
+      "items": [
+        {
+          "icon": "home",
+          "id": "home-9",
+          "label": "Home",
+          "shortcut": [
+            "alt",
+            "H"
+          ],
+          "tap": {
+            "url": "https://blocks.dev/"
+          }
+        },
+        {
+          "disabled": true,
+          "icon": "gear",
+          "id": "billing-9",
+          "label": "Billing settings",
+          "subtitle": "Owner only",
+          "tap": {
+            "url": "https://blocks.dev/billing"
+          }
+        },
+        {
+          "icon": "gear",
+          "id": "settings-9",
+          "label": "Settings",
+          "shortcut": [
+            "mod",
+            ","
+          ],
+          "tap": {
+            "url": "https://blocks.dev/settings"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Suggestions",
+      "items": [
+        {
+          "icon": "send",
+          "id": "new-deploy-10",
+          "keywords": [
+            "ship",
+            "release"
+          ],
+          "label": "New deploy",
+          "shortcut": [
+            "mod",
+            "D"
+          ],
+          "subtitle": "Ship a service to an environment",
+          "tap": {
+            "action": "new-deploy"
+          }
+        },
+        {
+          "icon": "plus",
+          "id": "new-project-10",
+          "label": "New project",
+          "shortcut": [
+            "mod",
+            "shift",
+            "N"
+          ],
+          "subtitle": "Start from a template",
+          "tap": {
+            "action": "new-project"
+          }
+        },
+        {
+          "badge": {
+            "text": "3 new",
+            "tone": "info"
+          },
+          "icon": "inbox",
+          "id": "inbox-10",
+          "label": "Open inbox",
+          "tap": {
+            "url": "https://blocks.dev/inbox"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Navigation",
+      "items": [
+        {
+          "icon": "home",
+          "id": "home-11",
+          "label": "Home",
+          "shortcut": [
+            "alt",
+            "H"
+          ],
+          "tap": {
+            "url": "https://blocks.dev/"
+          }
+        },
+        {
+          "disabled": true,
+          "icon": "gear",
+          "id": "billing-11",
+          "label": "Billing settings",
+          "subtitle": "Owner only",
+          "tap": {
+            "url": "https://blocks.dev/billing"
+          }
+        },
+        {
+          "icon": "gear",
+          "id": "settings-11",
+          "label": "Settings",
+          "shortcut": [
+            "mod",
+            ","
+          ],
+          "tap": {
+            "url": "https://blocks.dev/settings"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Suggestions",
+      "items": [
+        {
+          "icon": "send",
+          "id": "new-deploy-12",
+          "keywords": [
+            "ship",
+            "release"
+          ],
+          "label": "New deploy",
+          "shortcut": [
+            "mod",
+            "D"
+          ],
+          "subtitle": "Ship a service to an environment",
+          "tap": {
+            "action": "new-deploy"
+          }
+        },
+        {
+          "icon": "plus",
+          "id": "new-project-12",
+          "label": "New project",
+          "shortcut": [
+            "mod",
+            "shift",
+            "N"
+          ],
+          "subtitle": "Start from a template",
+          "tap": {
+            "action": "new-project"
+          }
+        },
+        {
+          "badge": {
+            "text": "3 new",
+            "tone": "info"
+          },
+          "icon": "inbox",
+          "id": "inbox-12",
+          "label": "Open inbox",
+          "tap": {
+            "url": "https://blocks.dev/inbox"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Navigation",
+      "items": [
+        {
+          "icon": "home",
+          "id": "home-13",
+          "label": "Home",
+          "shortcut": [
+            "alt",
+            "H"
+          ],
+          "tap": {
+            "url": "https://blocks.dev/"
+          }
+        },
+        {
+          "disabled": true,
+          "icon": "gear",
+          "id": "billing-13",
+          "label": "Billing settings",
+          "subtitle": "Owner only",
+          "tap": {
+            "url": "https://blocks.dev/billing"
+          }
+        },
+        {
+          "icon": "gear",
+          "id": "settings-13",
+          "label": "Settings",
+          "shortcut": [
+            "mod",
+            ","
+          ],
+          "tap": {
+            "url": "https://blocks.dev/settings"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Suggestions",
+      "items": [
+        {
+          "icon": "send",
+          "id": "new-deploy-14",
+          "keywords": [
+            "ship",
+            "release"
+          ],
+          "label": "New deploy",
+          "shortcut": [
+            "mod",
+            "D"
+          ],
+          "subtitle": "Ship a service to an environment",
+          "tap": {
+            "action": "new-deploy"
+          }
+        },
+        {
+          "icon": "plus",
+          "id": "new-project-14",
+          "label": "New project",
+          "shortcut": [
+            "mod",
+            "shift",
+            "N"
+          ],
+          "subtitle": "Start from a template",
+          "tap": {
+            "action": "new-project"
+          }
+        },
+        {
+          "badge": {
+            "text": "3 new",
+            "tone": "info"
+          },
+          "icon": "inbox",
+          "id": "inbox-14",
+          "label": "Open inbox",
+          "tap": {
+            "url": "https://blocks.dev/inbox"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Navigation",
+      "items": [
+        {
+          "icon": "home",
+          "id": "home-15",
+          "label": "Home",
+          "shortcut": [
+            "alt",
+            "H"
+          ],
+          "tap": {
+            "url": "https://blocks.dev/"
+          }
+        },
+        {
+          "disabled": true,
+          "icon": "gear",
+          "id": "billing-15",
+          "label": "Billing settings",
+          "subtitle": "Owner only",
+          "tap": {
+            "url": "https://blocks.dev/billing"
+          }
+        },
+        {
+          "icon": "gear",
+          "id": "settings-15",
+          "label": "Settings",
+          "shortcut": [
+            "mod",
+            ","
+          ],
+          "tap": {
+            "url": "https://blocks.dev/settings"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Suggestions",
+      "items": [
+        {
+          "icon": "send",
+          "id": "new-deploy-16",
+          "keywords": [
+            "ship",
+            "release"
+          ],
+          "label": "New deploy",
+          "shortcut": [
+            "mod",
+            "D"
+          ],
+          "subtitle": "Ship a service to an environment",
+          "tap": {
+            "action": "new-deploy"
+          }
+        },
+        {
+          "icon": "plus",
+          "id": "new-project-16",
+          "label": "New project",
+          "shortcut": [
+            "mod",
+            "shift",
+            "N"
+          ],
+          "subtitle": "Start from a template",
+          "tap": {
+            "action": "new-project"
+          }
+        },
+        {
+          "badge": {
+            "text": "3 new",
+            "tone": "info"
+          },
+          "icon": "inbox",
+          "id": "inbox-16",
+          "label": "Open inbox",
+          "tap": {
+            "url": "https://blocks.dev/inbox"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Navigation",
+      "items": [
+        {
+          "icon": "home",
+          "id": "home-17",
+          "label": "Home",
+          "shortcut": [
+            "alt",
+            "H"
+          ],
+          "tap": {
+            "url": "https://blocks.dev/"
+          }
+        },
+        {
+          "disabled": true,
+          "icon": "gear",
+          "id": "billing-17",
+          "label": "Billing settings",
+          "subtitle": "Owner only",
+          "tap": {
+            "url": "https://blocks.dev/billing"
+          }
+        },
+        {
+          "icon": "gear",
+          "id": "settings-17",
+          "label": "Settings",
+          "shortcut": [
+            "mod",
+            ","
+          ],
+          "tap": {
+            "url": "https://blocks.dev/settings"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Suggestions",
+      "items": [
+        {
+          "icon": "send",
+          "id": "new-deploy-18",
+          "keywords": [
+            "ship",
+            "release"
+          ],
+          "label": "New deploy",
+          "shortcut": [
+            "mod",
+            "D"
+          ],
+          "subtitle": "Ship a service to an environment",
+          "tap": {
+            "action": "new-deploy"
+          }
+        },
+        {
+          "icon": "plus",
+          "id": "new-project-18",
+          "label": "New project",
+          "shortcut": [
+            "mod",
+            "shift",
+            "N"
+          ],
+          "subtitle": "Start from a template",
+          "tap": {
+            "action": "new-project"
+          }
+        },
+        {
+          "badge": {
+            "text": "3 new",
+            "tone": "info"
+          },
+          "icon": "inbox",
+          "id": "inbox-18",
+          "label": "Open inbox",
+          "tap": {
+            "url": "https://blocks.dev/inbox"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Navigation",
+      "items": [
+        {
+          "icon": "home",
+          "id": "home-19",
+          "label": "Home",
+          "shortcut": [
+            "alt",
+            "H"
+          ],
+          "tap": {
+            "url": "https://blocks.dev/"
+          }
+        },
+        {
+          "disabled": true,
+          "icon": "gear",
+          "id": "billing-19",
+          "label": "Billing settings",
+          "subtitle": "Owner only",
+          "tap": {
+            "url": "https://blocks.dev/billing"
+          }
+        },
+        {
+          "icon": "gear",
+          "id": "settings-19",
+          "label": "Settings",
+          "shortcut": [
+            "mod",
+            ","
+          ],
+          "tap": {
+            "url": "https://blocks.dev/settings"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Suggestions",
+      "items": [
+        {
+          "icon": "send",
+          "id": "new-deploy-20",
+          "keywords": [
+            "ship",
+            "release"
+          ],
+          "label": "New deploy",
+          "shortcut": [
+            "mod",
+            "D"
+          ],
+          "subtitle": "Ship a service to an environment",
+          "tap": {
+            "action": "new-deploy"
+          }
+        },
+        {
+          "icon": "plus",
+          "id": "new-project-20",
+          "label": "New project",
+          "shortcut": [
+            "mod",
+            "shift",
+            "N"
+          ],
+          "subtitle": "Start from a template",
+          "tap": {
+            "action": "new-project"
+          }
+        },
+        {
+          "badge": {
+            "text": "3 new",
+            "tone": "info"
+          },
+          "icon": "inbox",
+          "id": "inbox-20",
+          "label": "Open inbox",
+          "tap": {
+            "url": "https://blocks.dev/inbox"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Navigation",
+      "items": [
+        {
+          "icon": "home",
+          "id": "home-21",
+          "label": "Home",
+          "shortcut": [
+            "alt",
+            "H"
+          ],
+          "tap": {
+            "url": "https://blocks.dev/"
+          }
+        },
+        {
+          "disabled": true,
+          "icon": "gear",
+          "id": "billing-21",
+          "label": "Billing settings",
+          "subtitle": "Owner only",
+          "tap": {
+            "url": "https://blocks.dev/billing"
+          }
+        },
+        {
+          "icon": "gear",
+          "id": "settings-21",
+          "label": "Settings",
+          "shortcut": [
+            "mod",
+            ","
+          ],
+          "tap": {
+            "url": "https://blocks.dev/settings"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Suggestions",
+      "items": [
+        {
+          "icon": "send",
+          "id": "new-deploy-22",
+          "keywords": [
+            "ship",
+            "release"
+          ],
+          "label": "New deploy",
+          "shortcut": [
+            "mod",
+            "D"
+          ],
+          "subtitle": "Ship a service to an environment",
+          "tap": {
+            "action": "new-deploy"
+          }
+        },
+        {
+          "icon": "plus",
+          "id": "new-project-22",
+          "label": "New project",
+          "shortcut": [
+            "mod",
+            "shift",
+            "N"
+          ],
+          "subtitle": "Start from a template",
+          "tap": {
+            "action": "new-project"
+          }
+        },
+        {
+          "badge": {
+            "text": "3 new",
+            "tone": "info"
+          },
+          "icon": "inbox",
+          "id": "inbox-22",
+          "label": "Open inbox",
+          "tap": {
+            "url": "https://blocks.dev/inbox"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Navigation",
+      "items": [
+        {
+          "icon": "home",
+          "id": "home-23",
+          "label": "Home",
+          "shortcut": [
+            "alt",
+            "H"
+          ],
+          "tap": {
+            "url": "https://blocks.dev/"
+          }
+        },
+        {
+          "disabled": true,
+          "icon": "gear",
+          "id": "billing-23",
+          "label": "Billing settings",
+          "subtitle": "Owner only",
+          "tap": {
+            "url": "https://blocks.dev/billing"
+          }
+        },
+        {
+          "icon": "gear",
+          "id": "settings-23",
+          "label": "Settings",
+          "shortcut": [
+            "mod",
+            ","
+          ],
+          "tap": {
+            "url": "https://blocks.dev/settings"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Suggestions",
+      "items": [
+        {
+          "icon": "send",
+          "id": "new-deploy-24",
+          "keywords": [
+            "ship",
+            "release"
+          ],
+          "label": "New deploy",
+          "shortcut": [
+            "mod",
+            "D"
+          ],
+          "subtitle": "Ship a service to an environment",
+          "tap": {
+            "action": "new-deploy"
+          }
+        },
+        {
+          "icon": "plus",
+          "id": "new-project-24",
+          "label": "New project",
+          "shortcut": [
+            "mod",
+            "shift",
+            "N"
+          ],
+          "subtitle": "Start from a template",
+          "tap": {
+            "action": "new-project"
+          }
+        },
+        {
+          "badge": {
+            "text": "3 new",
+            "tone": "info"
+          },
+          "icon": "inbox",
+          "id": "inbox-24",
+          "label": "Open inbox",
+          "tap": {
+            "url": "https://blocks.dev/inbox"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Navigation",
+      "items": [
+        {
+          "icon": "home",
+          "id": "home-25",
+          "label": "Home",
+          "shortcut": [
+            "alt",
+            "H"
+          ],
+          "tap": {
+            "url": "https://blocks.dev/"
+          }
+        },
+        {
+          "disabled": true,
+          "icon": "gear",
+          "id": "billing-25",
+          "label": "Billing settings",
+          "subtitle": "Owner only",
+          "tap": {
+            "url": "https://blocks.dev/billing"
+          }
+        },
+        {
+          "icon": "gear",
+          "id": "settings-25",
+          "label": "Settings",
+          "shortcut": [
+            "mod",
+            ","
+          ],
+          "tap": {
+            "url": "https://blocks.dev/settings"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Suggestions",
+      "items": [
+        {
+          "icon": "send",
+          "id": "new-deploy-26",
+          "keywords": [
+            "ship",
+            "release"
+          ],
+          "label": "New deploy",
+          "shortcut": [
+            "mod",
+            "D"
+          ],
+          "subtitle": "Ship a service to an environment",
+          "tap": {
+            "action": "new-deploy"
+          }
+        },
+        {
+          "icon": "plus",
+          "id": "new-project-26",
+          "label": "New project",
+          "shortcut": [
+            "mod",
+            "shift",
+            "N"
+          ],
+          "subtitle": "Start from a template",
+          "tap": {
+            "action": "new-project"
+          }
+        },
+        {
+          "badge": {
+            "text": "3 new",
+            "tone": "info"
+          },
+          "icon": "inbox",
+          "id": "inbox-26",
+          "label": "Open inbox",
+          "tap": {
+            "url": "https://blocks.dev/inbox"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Navigation",
+      "items": [
+        {
+          "icon": "home",
+          "id": "home-27",
+          "label": "Home",
+          "shortcut": [
+            "alt",
+            "H"
+          ],
+          "tap": {
+            "url": "https://blocks.dev/"
+          }
+        },
+        {
+          "disabled": true,
+          "icon": "gear",
+          "id": "billing-27",
+          "label": "Billing settings",
+          "subtitle": "Owner only",
+          "tap": {
+            "url": "https://blocks.dev/billing"
+          }
+        },
+        {
+          "icon": "gear",
+          "id": "settings-27",
+          "label": "Settings",
+          "shortcut": [
+            "mod",
+            ","
+          ],
+          "tap": {
+            "url": "https://blocks.dev/settings"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Suggestions",
+      "items": [
+        {
+          "icon": "send",
+          "id": "new-deploy-28",
+          "keywords": [
+            "ship",
+            "release"
+          ],
+          "label": "New deploy",
+          "shortcut": [
+            "mod",
+            "D"
+          ],
+          "subtitle": "Ship a service to an environment",
+          "tap": {
+            "action": "new-deploy"
+          }
+        },
+        {
+          "icon": "plus",
+          "id": "new-project-28",
+          "label": "New project",
+          "shortcut": [
+            "mod",
+            "shift",
+            "N"
+          ],
+          "subtitle": "Start from a template",
+          "tap": {
+            "action": "new-project"
+          }
+        },
+        {
+          "badge": {
+            "text": "3 new",
+            "tone": "info"
+          },
+          "icon": "inbox",
+          "id": "inbox-28",
+          "label": "Open inbox",
+          "tap": {
+            "url": "https://blocks.dev/inbox"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Navigation",
+      "items": [
+        {
+          "icon": "home",
+          "id": "home-29",
+          "label": "Home",
+          "shortcut": [
+            "alt",
+            "H"
+          ],
+          "tap": {
+            "url": "https://blocks.dev/"
+          }
+        },
+        {
+          "disabled": true,
+          "icon": "gear",
+          "id": "billing-29",
+          "label": "Billing settings",
+          "subtitle": "Owner only",
+          "tap": {
+            "url": "https://blocks.dev/billing"
+          }
+        },
+        {
+          "icon": "gear",
+          "id": "settings-29",
+          "label": "Settings",
+          "shortcut": [
+            "mod",
+            ","
+          ],
+          "tap": {
+            "url": "https://blocks.dev/settings"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Suggestions",
+      "items": [
+        {
+          "icon": "send",
+          "id": "new-deploy-30",
+          "keywords": [
+            "ship",
+            "release"
+          ],
+          "label": "New deploy",
+          "shortcut": [
+            "mod",
+            "D"
+          ],
+          "subtitle": "Ship a service to an environment",
+          "tap": {
+            "action": "new-deploy"
+          }
+        },
+        {
+          "icon": "plus",
+          "id": "new-project-30",
+          "label": "New project",
+          "shortcut": [
+            "mod",
+            "shift",
+            "N"
+          ],
+          "subtitle": "Start from a template",
+          "tap": {
+            "action": "new-project"
+          }
+        },
+        {
+          "badge": {
+            "text": "3 new",
+            "tone": "info"
+          },
+          "icon": "inbox",
+          "id": "inbox-30",
+          "label": "Open inbox",
+          "tap": {
+            "url": "https://blocks.dev/inbox"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Navigation",
+      "items": [
+        {
+          "icon": "home",
+          "id": "home-31",
+          "label": "Home",
+          "shortcut": [
+            "alt",
+            "H"
+          ],
+          "tap": {
+            "url": "https://blocks.dev/"
+          }
+        },
+        {
+          "disabled": true,
+          "icon": "gear",
+          "id": "billing-31",
+          "label": "Billing settings",
+          "subtitle": "Owner only",
+          "tap": {
+            "url": "https://blocks.dev/billing"
+          }
+        },
+        {
+          "icon": "gear",
+          "id": "settings-31",
+          "label": "Settings",
+          "shortcut": [
+            "mod",
+            ","
+          ],
+          "tap": {
+            "url": "https://blocks.dev/settings"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Suggestions",
+      "items": [
+        {
+          "icon": "send",
+          "id": "new-deploy-32",
+          "keywords": [
+            "ship",
+            "release"
+          ],
+          "label": "New deploy",
+          "shortcut": [
+            "mod",
+            "D"
+          ],
+          "subtitle": "Ship a service to an environment",
+          "tap": {
+            "action": "new-deploy"
+          }
+        },
+        {
+          "icon": "plus",
+          "id": "new-project-32",
+          "label": "New project",
+          "shortcut": [
+            "mod",
+            "shift",
+            "N"
+          ],
+          "subtitle": "Start from a template",
+          "tap": {
+            "action": "new-project"
+          }
+        },
+        {
+          "badge": {
+            "text": "3 new",
+            "tone": "info"
+          },
+          "icon": "inbox",
+          "id": "inbox-32",
+          "label": "Open inbox",
+          "tap": {
+            "url": "https://blocks.dev/inbox"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Navigation",
+      "items": [
+        {
+          "icon": "home",
+          "id": "home-33",
+          "label": "Home",
+          "shortcut": [
+            "alt",
+            "H"
+          ],
+          "tap": {
+            "url": "https://blocks.dev/"
+          }
+        },
+        {
+          "disabled": true,
+          "icon": "gear",
+          "id": "billing-33",
+          "label": "Billing settings",
+          "subtitle": "Owner only",
+          "tap": {
+            "url": "https://blocks.dev/billing"
+          }
+        },
+        {
+          "icon": "gear",
+          "id": "settings-33",
+          "label": "Settings",
+          "shortcut": [
+            "mod",
+            ","
+          ],
+          "tap": {
+            "url": "https://blocks.dev/settings"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Suggestions",
+      "items": [
+        {
+          "icon": "send",
+          "id": "new-deploy-34",
+          "keywords": [
+            "ship",
+            "release"
+          ],
+          "label": "New deploy",
+          "shortcut": [
+            "mod",
+            "D"
+          ],
+          "subtitle": "Ship a service to an environment",
+          "tap": {
+            "action": "new-deploy"
+          }
+        },
+        {
+          "icon": "plus",
+          "id": "new-project-34",
+          "label": "New project",
+          "shortcut": [
+            "mod",
+            "shift",
+            "N"
+          ],
+          "subtitle": "Start from a template",
+          "tap": {
+            "action": "new-project"
+          }
+        },
+        {
+          "badge": {
+            "text": "3 new",
+            "tone": "info"
+          },
+          "icon": "inbox",
+          "id": "inbox-34",
+          "label": "Open inbox",
+          "tap": {
+            "url": "https://blocks.dev/inbox"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Navigation",
+      "items": [
+        {
+          "icon": "home",
+          "id": "home-35",
+          "label": "Home",
+          "shortcut": [
+            "alt",
+            "H"
+          ],
+          "tap": {
+            "url": "https://blocks.dev/"
+          }
+        },
+        {
+          "disabled": true,
+          "icon": "gear",
+          "id": "billing-35",
+          "label": "Billing settings",
+          "subtitle": "Owner only",
+          "tap": {
+            "url": "https://blocks.dev/billing"
+          }
+        },
+        {
+          "icon": "gear",
+          "id": "settings-35",
+          "label": "Settings",
+          "shortcut": [
+            "mod",
+            ","
+          ],
+          "tap": {
+            "url": "https://blocks.dev/settings"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Suggestions",
+      "items": [
+        {
+          "icon": "send",
+          "id": "new-deploy-36",
+          "keywords": [
+            "ship",
+            "release"
+          ],
+          "label": "New deploy",
+          "shortcut": [
+            "mod",
+            "D"
+          ],
+          "subtitle": "Ship a service to an environment",
+          "tap": {
+            "action": "new-deploy"
+          }
+        },
+        {
+          "icon": "plus",
+          "id": "new-project-36",
+          "label": "New project",
+          "shortcut": [
+            "mod",
+            "shift",
+            "N"
+          ],
+          "subtitle": "Start from a template",
+          "tap": {
+            "action": "new-project"
+          }
+        },
+        {
+          "badge": {
+            "text": "3 new",
+            "tone": "info"
+          },
+          "icon": "inbox",
+          "id": "inbox-36",
+          "label": "Open inbox",
+          "tap": {
+            "url": "https://blocks.dev/inbox"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Navigation",
+      "items": [
+        {
+          "icon": "home",
+          "id": "home-37",
+          "label": "Home",
+          "shortcut": [
+            "alt",
+            "H"
+          ],
+          "tap": {
+            "url": "https://blocks.dev/"
+          }
+        },
+        {
+          "disabled": true,
+          "icon": "gear",
+          "id": "billing-37",
+          "label": "Billing settings",
+          "subtitle": "Owner only",
+          "tap": {
+            "url": "https://blocks.dev/billing"
+          }
+        },
+        {
+          "icon": "gear",
+          "id": "settings-37",
+          "label": "Settings",
+          "shortcut": [
+            "mod",
+            ","
+          ],
+          "tap": {
+            "url": "https://blocks.dev/settings"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Suggestions",
+      "items": [
+        {
+          "icon": "send",
+          "id": "new-deploy-38",
+          "keywords": [
+            "ship",
+            "release"
+          ],
+          "label": "New deploy",
+          "shortcut": [
+            "mod",
+            "D"
+          ],
+          "subtitle": "Ship a service to an environment",
+          "tap": {
+            "action": "new-deploy"
+          }
+        },
+        {
+          "icon": "plus",
+          "id": "new-project-38",
+          "label": "New project",
+          "shortcut": [
+            "mod",
+            "shift",
+            "N"
+          ],
+          "subtitle": "Start from a template",
+          "tap": {
+            "action": "new-project"
+          }
+        },
+        {
+          "badge": {
+            "text": "3 new",
+            "tone": "info"
+          },
+          "icon": "inbox",
+          "id": "inbox-38",
+          "label": "Open inbox",
+          "tap": {
+            "url": "https://blocks.dev/inbox"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Navigation",
+      "items": [
+        {
+          "icon": "home",
+          "id": "home-39",
+          "label": "Home",
+          "shortcut": [
+            "alt",
+            "H"
+          ],
+          "tap": {
+            "url": "https://blocks.dev/"
+          }
+        },
+        {
+          "disabled": true,
+          "icon": "gear",
+          "id": "billing-39",
+          "label": "Billing settings",
+          "subtitle": "Owner only",
+          "tap": {
+            "url": "https://blocks.dev/billing"
+          }
+        },
+        {
+          "icon": "gear",
+          "id": "settings-39",
+          "label": "Settings",
+          "shortcut": [
+            "mod",
+            ","
+          ],
+          "tap": {
+            "url": "https://blocks.dev/settings"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Suggestions",
+      "items": [
+        {
+          "icon": "send",
+          "id": "new-deploy-40",
+          "keywords": [
+            "ship",
+            "release"
+          ],
+          "label": "New deploy",
+          "shortcut": [
+            "mod",
+            "D"
+          ],
+          "subtitle": "Ship a service to an environment",
+          "tap": {
+            "action": "new-deploy"
+          }
+        },
+        {
+          "icon": "plus",
+          "id": "new-project-40",
+          "label": "New project",
+          "shortcut": [
+            "mod",
+            "shift",
+            "N"
+          ],
+          "subtitle": "Start from a template",
+          "tap": {
+            "action": "new-project"
+          }
+        },
+        {
+          "badge": {
+            "text": "3 new",
+            "tone": "info"
+          },
+          "icon": "inbox",
+          "id": "inbox-40",
+          "label": "Open inbox",
+          "tap": {
+            "url": "https://blocks.dev/inbox"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Navigation",
+      "items": [
+        {
+          "icon": "home",
+          "id": "home-41",
+          "label": "Home",
+          "shortcut": [
+            "alt",
+            "H"
+          ],
+          "tap": {
+            "url": "https://blocks.dev/"
+          }
+        },
+        {
+          "disabled": true,
+          "icon": "gear",
+          "id": "billing-41",
+          "label": "Billing settings",
+          "subtitle": "Owner only",
+          "tap": {
+            "url": "https://blocks.dev/billing"
+          }
+        },
+        {
+          "icon": "gear",
+          "id": "settings-41",
+          "label": "Settings",
+          "shortcut": [
+            "mod",
+            ","
+          ],
+          "tap": {
+            "url": "https://blocks.dev/settings"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Suggestions",
+      "items": [
+        {
+          "icon": "send",
+          "id": "new-deploy-42",
+          "keywords": [
+            "ship",
+            "release"
+          ],
+          "label": "New deploy",
+          "shortcut": [
+            "mod",
+            "D"
+          ],
+          "subtitle": "Ship a service to an environment",
+          "tap": {
+            "action": "new-deploy"
+          }
+        },
+        {
+          "icon": "plus",
+          "id": "new-project-42",
+          "label": "New project",
+          "shortcut": [
+            "mod",
+            "shift",
+            "N"
+          ],
+          "subtitle": "Start from a template",
+          "tap": {
+            "action": "new-project"
+          }
+        },
+        {
+          "badge": {
+            "text": "3 new",
+            "tone": "info"
+          },
+          "icon": "inbox",
+          "id": "inbox-42",
+          "label": "Open inbox",
+          "tap": {
+            "url": "https://blocks.dev/inbox"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Navigation",
+      "items": [
+        {
+          "icon": "home",
+          "id": "home-43",
+          "label": "Home",
+          "shortcut": [
+            "alt",
+            "H"
+          ],
+          "tap": {
+            "url": "https://blocks.dev/"
+          }
+        },
+        {
+          "disabled": true,
+          "icon": "gear",
+          "id": "billing-43",
+          "label": "Billing settings",
+          "subtitle": "Owner only",
+          "tap": {
+            "url": "https://blocks.dev/billing"
+          }
+        },
+        {
+          "icon": "gear",
+          "id": "settings-43",
+          "label": "Settings",
+          "shortcut": [
+            "mod",
+            ","
+          ],
+          "tap": {
+            "url": "https://blocks.dev/settings"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Suggestions",
+      "items": [
+        {
+          "icon": "send",
+          "id": "new-deploy-44",
+          "keywords": [
+            "ship",
+            "release"
+          ],
+          "label": "New deploy",
+          "shortcut": [
+            "mod",
+            "D"
+          ],
+          "subtitle": "Ship a service to an environment",
+          "tap": {
+            "action": "new-deploy"
+          }
+        },
+        {
+          "icon": "plus",
+          "id": "new-project-44",
+          "label": "New project",
+          "shortcut": [
+            "mod",
+            "shift",
+            "N"
+          ],
+          "subtitle": "Start from a template",
+          "tap": {
+            "action": "new-project"
+          }
+        },
+        {
+          "badge": {
+            "text": "3 new",
+            "tone": "info"
+          },
+          "icon": "inbox",
+          "id": "inbox-44",
+          "label": "Open inbox",
+          "tap": {
+            "url": "https://blocks.dev/inbox"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Navigation",
+      "items": [
+        {
+          "icon": "home",
+          "id": "home-45",
+          "label": "Home",
+          "shortcut": [
+            "alt",
+            "H"
+          ],
+          "tap": {
+            "url": "https://blocks.dev/"
+          }
+        },
+        {
+          "disabled": true,
+          "icon": "gear",
+          "id": "billing-45",
+          "label": "Billing settings",
+          "subtitle": "Owner only",
+          "tap": {
+            "url": "https://blocks.dev/billing"
+          }
+        },
+        {
+          "icon": "gear",
+          "id": "settings-45",
+          "label": "Settings",
+          "shortcut": [
+            "mod",
+            ","
+          ],
+          "tap": {
+            "url": "https://blocks.dev/settings"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Suggestions",
+      "items": [
+        {
+          "icon": "send",
+          "id": "new-deploy-46",
+          "keywords": [
+            "ship",
+            "release"
+          ],
+          "label": "New deploy",
+          "shortcut": [
+            "mod",
+            "D"
+          ],
+          "subtitle": "Ship a service to an environment",
+          "tap": {
+            "action": "new-deploy"
+          }
+        },
+        {
+          "icon": "plus",
+          "id": "new-project-46",
+          "label": "New project",
+          "shortcut": [
+            "mod",
+            "shift",
+            "N"
+          ],
+          "subtitle": "Start from a template",
+          "tap": {
+            "action": "new-project"
+          }
+        },
+        {
+          "badge": {
+            "text": "3 new",
+            "tone": "info"
+          },
+          "icon": "inbox",
+          "id": "inbox-46",
+          "label": "Open inbox",
+          "tap": {
+            "url": "https://blocks.dev/inbox"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Navigation",
+      "items": [
+        {
+          "icon": "home",
+          "id": "home-47",
+          "label": "Home",
+          "shortcut": [
+            "alt",
+            "H"
+          ],
+          "tap": {
+            "url": "https://blocks.dev/"
+          }
+        },
+        {
+          "disabled": true,
+          "icon": "gear",
+          "id": "billing-47",
+          "label": "Billing settings",
+          "subtitle": "Owner only",
+          "tap": {
+            "url": "https://blocks.dev/billing"
+          }
+        },
+        {
+          "icon": "gear",
+          "id": "settings-47",
+          "label": "Settings",
+          "shortcut": [
+            "mod",
+            ","
+          ],
+          "tap": {
+            "url": "https://blocks.dev/settings"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Suggestions",
+      "items": [
+        {
+          "icon": "send",
+          "id": "new-deploy-48",
+          "keywords": [
+            "ship",
+            "release"
+          ],
+          "label": "New deploy",
+          "shortcut": [
+            "mod",
+            "D"
+          ],
+          "subtitle": "Ship a service to an environment",
+          "tap": {
+            "action": "new-deploy"
+          }
+        },
+        {
+          "icon": "plus",
+          "id": "new-project-48",
+          "label": "New project",
+          "shortcut": [
+            "mod",
+            "shift",
+            "N"
+          ],
+          "subtitle": "Start from a template",
+          "tap": {
+            "action": "new-project"
+          }
+        },
+        {
+          "badge": {
+            "text": "3 new",
+            "tone": "info"
+          },
+          "icon": "inbox",
+          "id": "inbox-48",
+          "label": "Open inbox",
+          "tap": {
+            "url": "https://blocks.dev/inbox"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Navigation",
+      "items": [
+        {
+          "icon": "home",
+          "id": "home-49",
+          "label": "Home",
+          "shortcut": [
+            "alt",
+            "H"
+          ],
+          "tap": {
+            "url": "https://blocks.dev/"
+          }
+        },
+        {
+          "disabled": true,
+          "icon": "gear",
+          "id": "billing-49",
+          "label": "Billing settings",
+          "subtitle": "Owner only",
+          "tap": {
+            "url": "https://blocks.dev/billing"
+          }
+        },
+        {
+          "icon": "gear",
+          "id": "settings-49",
+          "label": "Settings",
+          "shortcut": [
+            "mod",
+            ","
+          ],
+          "tap": {
+            "url": "https://blocks.dev/settings"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Suggestions",
+      "items": [
+        {
+          "icon": "send",
+          "id": "new-deploy-50",
+          "keywords": [
+            "ship",
+            "release"
+          ],
+          "label": "New deploy",
+          "shortcut": [
+            "mod",
+            "D"
+          ],
+          "subtitle": "Ship a service to an environment",
+          "tap": {
+            "action": "new-deploy"
+          }
+        },
+        {
+          "icon": "plus",
+          "id": "new-project-50",
+          "label": "New project",
+          "shortcut": [
+            "mod",
+            "shift",
+            "N"
+          ],
+          "subtitle": "Start from a template",
+          "tap": {
+            "action": "new-project"
+          }
+        },
+        {
+          "badge": {
+            "text": "3 new",
+            "tone": "info"
+          },
+          "icon": "inbox",
+          "id": "inbox-50",
+          "label": "Open inbox",
+          "tap": {
+            "url": "https://blocks.dev/inbox"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Navigation",
+      "items": [
+        {
+          "icon": "home",
+          "id": "home-51",
+          "label": "Home",
+          "shortcut": [
+            "alt",
+            "H"
+          ],
+          "tap": {
+            "url": "https://blocks.dev/"
+          }
+        },
+        {
+          "disabled": true,
+          "icon": "gear",
+          "id": "billing-51",
+          "label": "Billing settings",
+          "subtitle": "Owner only",
+          "tap": {
+            "url": "https://blocks.dev/billing"
+          }
+        },
+        {
+          "icon": "gear",
+          "id": "settings-51",
+          "label": "Settings",
+          "shortcut": [
+            "mod",
+            ","
+          ],
+          "tap": {
+            "url": "https://blocks.dev/settings"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Suggestions",
+      "items": [
+        {
+          "icon": "send",
+          "id": "new-deploy-52",
+          "keywords": [
+            "ship",
+            "release"
+          ],
+          "label": "New deploy",
+          "shortcut": [
+            "mod",
+            "D"
+          ],
+          "subtitle": "Ship a service to an environment",
+          "tap": {
+            "action": "new-deploy"
+          }
+        },
+        {
+          "icon": "plus",
+          "id": "new-project-52",
+          "label": "New project",
+          "shortcut": [
+            "mod",
+            "shift",
+            "N"
+          ],
+          "subtitle": "Start from a template",
+          "tap": {
+            "action": "new-project"
+          }
+        },
+        {
+          "badge": {
+            "text": "3 new",
+            "tone": "info"
+          },
+          "icon": "inbox",
+          "id": "inbox-52",
+          "label": "Open inbox",
+          "tap": {
+            "url": "https://blocks.dev/inbox"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Navigation",
+      "items": [
+        {
+          "icon": "home",
+          "id": "home-53",
+          "label": "Home",
+          "shortcut": [
+            "alt",
+            "H"
+          ],
+          "tap": {
+            "url": "https://blocks.dev/"
+          }
+        },
+        {
+          "disabled": true,
+          "icon": "gear",
+          "id": "billing-53",
+          "label": "Billing settings",
+          "subtitle": "Owner only",
+          "tap": {
+            "url": "https://blocks.dev/billing"
+          }
+        },
+        {
+          "icon": "gear",
+          "id": "settings-53",
+          "label": "Settings",
+          "shortcut": [
+            "mod",
+            ","
+          ],
+          "tap": {
+            "url": "https://blocks.dev/settings"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Suggestions",
+      "items": [
+        {
+          "icon": "send",
+          "id": "new-deploy-54",
+          "keywords": [
+            "ship",
+            "release"
+          ],
+          "label": "New deploy",
+          "shortcut": [
+            "mod",
+            "D"
+          ],
+          "subtitle": "Ship a service to an environment",
+          "tap": {
+            "action": "new-deploy"
+          }
+        },
+        {
+          "icon": "plus",
+          "id": "new-project-54",
+          "label": "New project",
+          "shortcut": [
+            "mod",
+            "shift",
+            "N"
+          ],
+          "subtitle": "Start from a template",
+          "tap": {
+            "action": "new-project"
+          }
+        },
+        {
+          "badge": {
+            "text": "3 new",
+            "tone": "info"
+          },
+          "icon": "inbox",
+          "id": "inbox-54",
+          "label": "Open inbox",
+          "tap": {
+            "url": "https://blocks.dev/inbox"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Navigation",
+      "items": [
+        {
+          "icon": "home",
+          "id": "home-55",
+          "label": "Home",
+          "shortcut": [
+            "alt",
+            "H"
+          ],
+          "tap": {
+            "url": "https://blocks.dev/"
+          }
+        },
+        {
+          "disabled": true,
+          "icon": "gear",
+          "id": "billing-55",
+          "label": "Billing settings",
+          "subtitle": "Owner only",
+          "tap": {
+            "url": "https://blocks.dev/billing"
+          }
+        },
+        {
+          "icon": "gear",
+          "id": "settings-55",
+          "label": "Settings",
+          "shortcut": [
+            "mod",
+            ","
+          ],
+          "tap": {
+            "url": "https://blocks.dev/settings"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Suggestions",
+      "items": [
+        {
+          "icon": "send",
+          "id": "new-deploy-56",
+          "keywords": [
+            "ship",
+            "release"
+          ],
+          "label": "New deploy",
+          "shortcut": [
+            "mod",
+            "D"
+          ],
+          "subtitle": "Ship a service to an environment",
+          "tap": {
+            "action": "new-deploy"
+          }
+        },
+        {
+          "icon": "plus",
+          "id": "new-project-56",
+          "label": "New project",
+          "shortcut": [
+            "mod",
+            "shift",
+            "N"
+          ],
+          "subtitle": "Start from a template",
+          "tap": {
+            "action": "new-project"
+          }
+        },
+        {
+          "badge": {
+            "text": "3 new",
+            "tone": "info"
+          },
+          "icon": "inbox",
+          "id": "inbox-56",
+          "label": "Open inbox",
+          "tap": {
+            "url": "https://blocks.dev/inbox"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Navigation",
+      "items": [
+        {
+          "icon": "home",
+          "id": "home-57",
+          "label": "Home",
+          "shortcut": [
+            "alt",
+            "H"
+          ],
+          "tap": {
+            "url": "https://blocks.dev/"
+          }
+        },
+        {
+          "disabled": true,
+          "icon": "gear",
+          "id": "billing-57",
+          "label": "Billing settings",
+          "subtitle": "Owner only",
+          "tap": {
+            "url": "https://blocks.dev/billing"
+          }
+        },
+        {
+          "icon": "gear",
+          "id": "settings-57",
+          "label": "Settings",
+          "shortcut": [
+            "mod",
+            ","
+          ],
+          "tap": {
+            "url": "https://blocks.dev/settings"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Suggestions",
+      "items": [
+        {
+          "icon": "send",
+          "id": "new-deploy-58",
+          "keywords": [
+            "ship",
+            "release"
+          ],
+          "label": "New deploy",
+          "shortcut": [
+            "mod",
+            "D"
+          ],
+          "subtitle": "Ship a service to an environment",
+          "tap": {
+            "action": "new-deploy"
+          }
+        },
+        {
+          "icon": "plus",
+          "id": "new-project-58",
+          "label": "New project",
+          "shortcut": [
+            "mod",
+            "shift",
+            "N"
+          ],
+          "subtitle": "Start from a template",
+          "tap": {
+            "action": "new-project"
+          }
+        },
+        {
+          "badge": {
+            "text": "3 new",
+            "tone": "info"
+          },
+          "icon": "inbox",
+          "id": "inbox-58",
+          "label": "Open inbox",
+          "tap": {
+            "url": "https://blocks.dev/inbox"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Navigation",
+      "items": [
+        {
+          "icon": "home",
+          "id": "home-59",
+          "label": "Home",
+          "shortcut": [
+            "alt",
+            "H"
+          ],
+          "tap": {
+            "url": "https://blocks.dev/"
+          }
+        },
+        {
+          "disabled": true,
+          "icon": "gear",
+          "id": "billing-59",
+          "label": "Billing settings",
+          "subtitle": "Owner only",
+          "tap": {
+            "url": "https://blocks.dev/billing"
+          }
+        },
+        {
+          "icon": "gear",
+          "id": "settings-59",
+          "label": "Settings",
+          "shortcut": [
+            "mod",
+            ","
+          ],
+          "tap": {
+            "url": "https://blocks.dev/settings"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Suggestions",
+      "items": [
+        {
+          "icon": "send",
+          "id": "new-deploy-60",
+          "keywords": [
+            "ship",
+            "release"
+          ],
+          "label": "New deploy",
+          "shortcut": [
+            "mod",
+            "D"
+          ],
+          "subtitle": "Ship a service to an environment",
+          "tap": {
+            "action": "new-deploy"
+          }
+        },
+        {
+          "icon": "plus",
+          "id": "new-project-60",
+          "label": "New project",
+          "shortcut": [
+            "mod",
+            "shift",
+            "N"
+          ],
+          "subtitle": "Start from a template",
+          "tap": {
+            "action": "new-project"
+          }
+        },
+        {
+          "badge": {
+            "text": "3 new",
+            "tone": "info"
+          },
+          "icon": "inbox",
+          "id": "inbox-60",
+          "label": "Open inbox",
+          "tap": {
+            "url": "https://blocks.dev/inbox"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Navigation",
+      "items": [
+        {
+          "icon": "home",
+          "id": "home-61",
+          "label": "Home",
+          "shortcut": [
+            "alt",
+            "H"
+          ],
+          "tap": {
+            "url": "https://blocks.dev/"
+          }
+        },
+        {
+          "disabled": true,
+          "icon": "gear",
+          "id": "billing-61",
+          "label": "Billing settings",
+          "subtitle": "Owner only",
+          "tap": {
+            "url": "https://blocks.dev/billing"
+          }
+        },
+        {
+          "icon": "gear",
+          "id": "settings-61",
+          "label": "Settings",
+          "shortcut": [
+            "mod",
+            ","
+          ],
+          "tap": {
+            "url": "https://blocks.dev/settings"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Suggestions",
+      "items": [
+        {
+          "icon": "send",
+          "id": "new-deploy-62",
+          "keywords": [
+            "ship",
+            "release"
+          ],
+          "label": "New deploy",
+          "shortcut": [
+            "mod",
+            "D"
+          ],
+          "subtitle": "Ship a service to an environment",
+          "tap": {
+            "action": "new-deploy"
+          }
+        },
+        {
+          "icon": "plus",
+          "id": "new-project-62",
+          "label": "New project",
+          "shortcut": [
+            "mod",
+            "shift",
+            "N"
+          ],
+          "subtitle": "Start from a template",
+          "tap": {
+            "action": "new-project"
+          }
+        },
+        {
+          "badge": {
+            "text": "3 new",
+            "tone": "info"
+          },
+          "icon": "inbox",
+          "id": "inbox-62",
+          "label": "Open inbox",
+          "tap": {
+            "url": "https://blocks.dev/inbox"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Navigation",
+      "items": [
+        {
+          "icon": "home",
+          "id": "home-63",
+          "label": "Home",
+          "shortcut": [
+            "alt",
+            "H"
+          ],
+          "tap": {
+            "url": "https://blocks.dev/"
+          }
+        },
+        {
+          "disabled": true,
+          "icon": "gear",
+          "id": "billing-63",
+          "label": "Billing settings",
+          "subtitle": "Owner only",
+          "tap": {
+            "url": "https://blocks.dev/billing"
+          }
+        },
+        {
+          "icon": "gear",
+          "id": "settings-63",
+          "label": "Settings",
+          "shortcut": [
+            "mod",
+            ","
+          ],
+          "tap": {
+            "url": "https://blocks.dev/settings"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Suggestions",
+      "items": [
+        {
+          "icon": "send",
+          "id": "new-deploy-64",
+          "keywords": [
+            "ship",
+            "release"
+          ],
+          "label": "New deploy",
+          "shortcut": [
+            "mod",
+            "D"
+          ],
+          "subtitle": "Ship a service to an environment",
+          "tap": {
+            "action": "new-deploy"
+          }
+        },
+        {
+          "icon": "plus",
+          "id": "new-project-64",
+          "label": "New project",
+          "shortcut": [
+            "mod",
+            "shift",
+            "N"
+          ],
+          "subtitle": "Start from a template",
+          "tap": {
+            "action": "new-project"
+          }
+        },
+        {
+          "badge": {
+            "text": "3 new",
+            "tone": "info"
+          },
+          "icon": "inbox",
+          "id": "inbox-64",
+          "label": "Open inbox",
+          "tap": {
+            "url": "https://blocks.dev/inbox"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Navigation",
+      "items": [
+        {
+          "icon": "home",
+          "id": "home-65",
+          "label": "Home",
+          "shortcut": [
+            "alt",
+            "H"
+          ],
+          "tap": {
+            "url": "https://blocks.dev/"
+          }
+        },
+        {
+          "disabled": true,
+          "icon": "gear",
+          "id": "billing-65",
+          "label": "Billing settings",
+          "subtitle": "Owner only",
+          "tap": {
+            "url": "https://blocks.dev/billing"
+          }
+        },
+        {
+          "icon": "gear",
+          "id": "settings-65",
+          "label": "Settings",
+          "shortcut": [
+            "mod",
+            ","
+          ],
+          "tap": {
+            "url": "https://blocks.dev/settings"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Suggestions",
+      "items": [
+        {
+          "icon": "send",
+          "id": "new-deploy-66",
+          "keywords": [
+            "ship",
+            "release"
+          ],
+          "label": "New deploy",
+          "shortcut": [
+            "mod",
+            "D"
+          ],
+          "subtitle": "Ship a service to an environment",
+          "tap": {
+            "action": "new-deploy"
+          }
+        },
+        {
+          "icon": "plus",
+          "id": "new-project-66",
+          "label": "New project",
+          "shortcut": [
+            "mod",
+            "shift",
+            "N"
+          ],
+          "subtitle": "Start from a template",
+          "tap": {
+            "action": "new-project"
+          }
+        },
+        {
+          "badge": {
+            "text": "3 new",
+            "tone": "info"
+          },
+          "icon": "inbox",
+          "id": "inbox-66",
+          "label": "Open inbox",
+          "tap": {
+            "url": "https://blocks.dev/inbox"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Navigation",
+      "items": [
+        {
+          "icon": "home",
+          "id": "home-67",
+          "label": "Home",
+          "shortcut": [
+            "alt",
+            "H"
+          ],
+          "tap": {
+            "url": "https://blocks.dev/"
+          }
+        },
+        {
+          "disabled": true,
+          "icon": "gear",
+          "id": "billing-67",
+          "label": "Billing settings",
+          "subtitle": "Owner only",
+          "tap": {
+            "url": "https://blocks.dev/billing"
+          }
+        },
+        {
+          "icon": "gear",
+          "id": "settings-67",
+          "label": "Settings",
+          "shortcut": [
+            "mod",
+            ","
+          ],
+          "tap": {
+            "url": "https://blocks.dev/settings"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Suggestions",
+      "items": [
+        {
+          "icon": "send",
+          "id": "new-deploy-68",
+          "keywords": [
+            "ship",
+            "release"
+          ],
+          "label": "New deploy",
+          "shortcut": [
+            "mod",
+            "D"
+          ],
+          "subtitle": "Ship a service to an environment",
+          "tap": {
+            "action": "new-deploy"
+          }
+        },
+        {
+          "icon": "plus",
+          "id": "new-project-68",
+          "label": "New project",
+          "shortcut": [
+            "mod",
+            "shift",
+            "N"
+          ],
+          "subtitle": "Start from a template",
+          "tap": {
+            "action": "new-project"
+          }
+        },
+        {
+          "badge": {
+            "text": "3 new",
+            "tone": "info"
+          },
+          "icon": "inbox",
+          "id": "inbox-68",
+          "label": "Open inbox",
+          "tap": {
+            "url": "https://blocks.dev/inbox"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Navigation",
+      "items": [
+        {
+          "icon": "home",
+          "id": "home-69",
+          "label": "Home",
+          "shortcut": [
+            "alt",
+            "H"
+          ],
+          "tap": {
+            "url": "https://blocks.dev/"
+          }
+        },
+        {
+          "disabled": true,
+          "icon": "gear",
+          "id": "billing-69",
+          "label": "Billing settings",
+          "subtitle": "Owner only",
+          "tap": {
+            "url": "https://blocks.dev/billing"
+          }
+        },
+        {
+          "icon": "gear",
+          "id": "settings-69",
+          "label": "Settings",
+          "shortcut": [
+            "mod",
+            ","
+          ],
+          "tap": {
+            "url": "https://blocks.dev/settings"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Suggestions",
+      "items": [
+        {
+          "icon": "send",
+          "id": "new-deploy-70",
+          "keywords": [
+            "ship",
+            "release"
+          ],
+          "label": "New deploy",
+          "shortcut": [
+            "mod",
+            "D"
+          ],
+          "subtitle": "Ship a service to an environment",
+          "tap": {
+            "action": "new-deploy"
+          }
+        },
+        {
+          "icon": "plus",
+          "id": "new-project-70",
+          "label": "New project",
+          "shortcut": [
+            "mod",
+            "shift",
+            "N"
+          ],
+          "subtitle": "Start from a template",
+          "tap": {
+            "action": "new-project"
+          }
+        },
+        {
+          "badge": {
+            "text": "3 new",
+            "tone": "info"
+          },
+          "icon": "inbox",
+          "id": "inbox-70",
+          "label": "Open inbox",
+          "tap": {
+            "url": "https://blocks.dev/inbox"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Navigation",
+      "items": [
+        {
+          "icon": "home",
+          "id": "home-71",
+          "label": "Home",
+          "shortcut": [
+            "alt",
+            "H"
+          ],
+          "tap": {
+            "url": "https://blocks.dev/"
+          }
+        },
+        {
+          "disabled": true,
+          "icon": "gear",
+          "id": "billing-71",
+          "label": "Billing settings",
+          "subtitle": "Owner only",
+          "tap": {
+            "url": "https://blocks.dev/billing"
+          }
+        },
+        {
+          "icon": "gear",
+          "id": "settings-71",
+          "label": "Settings",
+          "shortcut": [
+            "mod",
+            ","
+          ],
+          "tap": {
+            "url": "https://blocks.dev/settings"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Suggestions",
+      "items": [
+        {
+          "icon": "send",
+          "id": "new-deploy-72",
+          "keywords": [
+            "ship",
+            "release"
+          ],
+          "label": "New deploy",
+          "shortcut": [
+            "mod",
+            "D"
+          ],
+          "subtitle": "Ship a service to an environment",
+          "tap": {
+            "action": "new-deploy"
+          }
+        },
+        {
+          "icon": "plus",
+          "id": "new-project-72",
+          "label": "New project",
+          "shortcut": [
+            "mod",
+            "shift",
+            "N"
+          ],
+          "subtitle": "Start from a template",
+          "tap": {
+            "action": "new-project"
+          }
+        },
+        {
+          "badge": {
+            "text": "3 new",
+            "tone": "info"
+          },
+          "icon": "inbox",
+          "id": "inbox-72",
+          "label": "Open inbox",
+          "tap": {
+            "url": "https://blocks.dev/inbox"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Navigation",
+      "items": [
+        {
+          "icon": "home",
+          "id": "home-73",
+          "label": "Home",
+          "shortcut": [
+            "alt",
+            "H"
+          ],
+          "tap": {
+            "url": "https://blocks.dev/"
+          }
+        },
+        {
+          "disabled": true,
+          "icon": "gear",
+          "id": "billing-73",
+          "label": "Billing settings",
+          "subtitle": "Owner only",
+          "tap": {
+            "url": "https://blocks.dev/billing"
+          }
+        },
+        {
+          "icon": "gear",
+          "id": "settings-73",
+          "label": "Settings",
+          "shortcut": [
+            "mod",
+            ","
+          ],
+          "tap": {
+            "url": "https://blocks.dev/settings"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Suggestions",
+      "items": [
+        {
+          "icon": "send",
+          "id": "new-deploy-74",
+          "keywords": [
+            "ship",
+            "release"
+          ],
+          "label": "New deploy",
+          "shortcut": [
+            "mod",
+            "D"
+          ],
+          "subtitle": "Ship a service to an environment",
+          "tap": {
+            "action": "new-deploy"
+          }
+        },
+        {
+          "icon": "plus",
+          "id": "new-project-74",
+          "label": "New project",
+          "shortcut": [
+            "mod",
+            "shift",
+            "N"
+          ],
+          "subtitle": "Start from a template",
+          "tap": {
+            "action": "new-project"
+          }
+        },
+        {
+          "badge": {
+            "text": "3 new",
+            "tone": "info"
+          },
+          "icon": "inbox",
+          "id": "inbox-74",
+          "label": "Open inbox",
+          "tap": {
+            "url": "https://blocks.dev/inbox"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Navigation",
+      "items": [
+        {
+          "icon": "home",
+          "id": "home-75",
+          "label": "Home",
+          "shortcut": [
+            "alt",
+            "H"
+          ],
+          "tap": {
+            "url": "https://blocks.dev/"
+          }
+        },
+        {
+          "disabled": true,
+          "icon": "gear",
+          "id": "billing-75",
+          "label": "Billing settings",
+          "subtitle": "Owner only",
+          "tap": {
+            "url": "https://blocks.dev/billing"
+          }
+        },
+        {
+          "icon": "gear",
+          "id": "settings-75",
+          "label": "Settings",
+          "shortcut": [
+            "mod",
+            ","
+          ],
+          "tap": {
+            "url": "https://blocks.dev/settings"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Suggestions",
+      "items": [
+        {
+          "icon": "send",
+          "id": "new-deploy-76",
+          "keywords": [
+            "ship",
+            "release"
+          ],
+          "label": "New deploy",
+          "shortcut": [
+            "mod",
+            "D"
+          ],
+          "subtitle": "Ship a service to an environment",
+          "tap": {
+            "action": "new-deploy"
+          }
+        },
+        {
+          "icon": "plus",
+          "id": "new-project-76",
+          "label": "New project",
+          "shortcut": [
+            "mod",
+            "shift",
+            "N"
+          ],
+          "subtitle": "Start from a template",
+          "tap": {
+            "action": "new-project"
+          }
+        },
+        {
+          "badge": {
+            "text": "3 new",
+            "tone": "info"
+          },
+          "icon": "inbox",
+          "id": "inbox-76",
+          "label": "Open inbox",
+          "tap": {
+            "url": "https://blocks.dev/inbox"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Navigation",
+      "items": [
+        {
+          "icon": "home",
+          "id": "home-77",
+          "label": "Home",
+          "shortcut": [
+            "alt",
+            "H"
+          ],
+          "tap": {
+            "url": "https://blocks.dev/"
+          }
+        },
+        {
+          "disabled": true,
+          "icon": "gear",
+          "id": "billing-77",
+          "label": "Billing settings",
+          "subtitle": "Owner only",
+          "tap": {
+            "url": "https://blocks.dev/billing"
+          }
+        },
+        {
+          "icon": "gear",
+          "id": "settings-77",
+          "label": "Settings",
+          "shortcut": [
+            "mod",
+            ","
+          ],
+          "tap": {
+            "url": "https://blocks.dev/settings"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Suggestions",
+      "items": [
+        {
+          "icon": "send",
+          "id": "new-deploy-78",
+          "keywords": [
+            "ship",
+            "release"
+          ],
+          "label": "New deploy",
+          "shortcut": [
+            "mod",
+            "D"
+          ],
+          "subtitle": "Ship a service to an environment",
+          "tap": {
+            "action": "new-deploy"
+          }
+        },
+        {
+          "icon": "plus",
+          "id": "new-project-78",
+          "label": "New project",
+          "shortcut": [
+            "mod",
+            "shift",
+            "N"
+          ],
+          "subtitle": "Start from a template",
+          "tap": {
+            "action": "new-project"
+          }
+        },
+        {
+          "badge": {
+            "text": "3 new",
+            "tone": "info"
+          },
+          "icon": "inbox",
+          "id": "inbox-78",
+          "label": "Open inbox",
+          "tap": {
+            "url": "https://blocks.dev/inbox"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Navigation",
+      "items": [
+        {
+          "icon": "home",
+          "id": "home-79",
+          "label": "Home",
+          "shortcut": [
+            "alt",
+            "H"
+          ],
+          "tap": {
+            "url": "https://blocks.dev/"
+          }
+        },
+        {
+          "disabled": true,
+          "icon": "gear",
+          "id": "billing-79",
+          "label": "Billing settings",
+          "subtitle": "Owner only",
+          "tap": {
+            "url": "https://blocks.dev/billing"
+          }
+        },
+        {
+          "icon": "gear",
+          "id": "settings-79",
+          "label": "Settings",
+          "shortcut": [
+            "mod",
+            ","
+          ],
+          "tap": {
+            "url": "https://blocks.dev/settings"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Suggestions",
+      "items": [
+        {
+          "icon": "send",
+          "id": "new-deploy-80",
+          "keywords": [
+            "ship",
+            "release"
+          ],
+          "label": "New deploy",
+          "shortcut": [
+            "mod",
+            "D"
+          ],
+          "subtitle": "Ship a service to an environment",
+          "tap": {
+            "action": "new-deploy"
+          }
+        },
+        {
+          "icon": "plus",
+          "id": "new-project-80",
+          "label": "New project",
+          "shortcut": [
+            "mod",
+            "shift",
+            "N"
+          ],
+          "subtitle": "Start from a template",
+          "tap": {
+            "action": "new-project"
+          }
+        },
+        {
+          "badge": {
+            "text": "3 new",
+            "tone": "info"
+          },
+          "icon": "inbox",
+          "id": "inbox-80",
+          "label": "Open inbox",
+          "tap": {
+            "url": "https://blocks.dev/inbox"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Navigation",
+      "items": [
+        {
+          "icon": "home",
+          "id": "home-81",
+          "label": "Home",
+          "shortcut": [
+            "alt",
+            "H"
+          ],
+          "tap": {
+            "url": "https://blocks.dev/"
+          }
+        },
+        {
+          "disabled": true,
+          "icon": "gear",
+          "id": "billing-81",
+          "label": "Billing settings",
+          "subtitle": "Owner only",
+          "tap": {
+            "url": "https://blocks.dev/billing"
+          }
+        },
+        {
+          "icon": "gear",
+          "id": "settings-81",
+          "label": "Settings",
+          "shortcut": [
+            "mod",
+            ","
+          ],
+          "tap": {
+            "url": "https://blocks.dev/settings"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Suggestions",
+      "items": [
+        {
+          "icon": "send",
+          "id": "new-deploy-82",
+          "keywords": [
+            "ship",
+            "release"
+          ],
+          "label": "New deploy",
+          "shortcut": [
+            "mod",
+            "D"
+          ],
+          "subtitle": "Ship a service to an environment",
+          "tap": {
+            "action": "new-deploy"
+          }
+        },
+        {
+          "icon": "plus",
+          "id": "new-project-82",
+          "label": "New project",
+          "shortcut": [
+            "mod",
+            "shift",
+            "N"
+          ],
+          "subtitle": "Start from a template",
+          "tap": {
+            "action": "new-project"
+          }
+        },
+        {
+          "badge": {
+            "text": "3 new",
+            "tone": "info"
+          },
+          "icon": "inbox",
+          "id": "inbox-82",
+          "label": "Open inbox",
+          "tap": {
+            "url": "https://blocks.dev/inbox"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Navigation",
+      "items": [
+        {
+          "icon": "home",
+          "id": "home-83",
+          "label": "Home",
+          "shortcut": [
+            "alt",
+            "H"
+          ],
+          "tap": {
+            "url": "https://blocks.dev/"
+          }
+        },
+        {
+          "disabled": true,
+          "icon": "gear",
+          "id": "billing-83",
+          "label": "Billing settings",
+          "subtitle": "Owner only",
+          "tap": {
+            "url": "https://blocks.dev/billing"
+          }
+        },
+        {
+          "icon": "gear",
+          "id": "settings-83",
+          "label": "Settings",
+          "shortcut": [
+            "mod",
+            ","
+          ],
+          "tap": {
+            "url": "https://blocks.dev/settings"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Suggestions",
+      "items": [
+        {
+          "icon": "send",
+          "id": "new-deploy-84",
+          "keywords": [
+            "ship",
+            "release"
+          ],
+          "label": "New deploy",
+          "shortcut": [
+            "mod",
+            "D"
+          ],
+          "subtitle": "Ship a service to an environment",
+          "tap": {
+            "action": "new-deploy"
+          }
+        },
+        {
+          "icon": "plus",
+          "id": "new-project-84",
+          "label": "New project",
+          "shortcut": [
+            "mod",
+            "shift",
+            "N"
+          ],
+          "subtitle": "Start from a template",
+          "tap": {
+            "action": "new-project"
+          }
+        },
+        {
+          "badge": {
+            "text": "3 new",
+            "tone": "info"
+          },
+          "icon": "inbox",
+          "id": "inbox-84",
+          "label": "Open inbox",
+          "tap": {
+            "url": "https://blocks.dev/inbox"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Navigation",
+      "items": [
+        {
+          "icon": "home",
+          "id": "home-85",
+          "label": "Home",
+          "shortcut": [
+            "alt",
+            "H"
+          ],
+          "tap": {
+            "url": "https://blocks.dev/"
+          }
+        },
+        {
+          "disabled": true,
+          "icon": "gear",
+          "id": "billing-85",
+          "label": "Billing settings",
+          "subtitle": "Owner only",
+          "tap": {
+            "url": "https://blocks.dev/billing"
+          }
+        },
+        {
+          "icon": "gear",
+          "id": "settings-85",
+          "label": "Settings",
+          "shortcut": [
+            "mod",
+            ","
+          ],
+          "tap": {
+            "url": "https://blocks.dev/settings"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Suggestions",
+      "items": [
+        {
+          "icon": "send",
+          "id": "new-deploy-86",
+          "keywords": [
+            "ship",
+            "release"
+          ],
+          "label": "New deploy",
+          "shortcut": [
+            "mod",
+            "D"
+          ],
+          "subtitle": "Ship a service to an environment",
+          "tap": {
+            "action": "new-deploy"
+          }
+        },
+        {
+          "icon": "plus",
+          "id": "new-project-86",
+          "label": "New project",
+          "shortcut": [
+            "mod",
+            "shift",
+            "N"
+          ],
+          "subtitle": "Start from a template",
+          "tap": {
+            "action": "new-project"
+          }
+        },
+        {
+          "badge": {
+            "text": "3 new",
+            "tone": "info"
+          },
+          "icon": "inbox",
+          "id": "inbox-86",
+          "label": "Open inbox",
+          "tap": {
+            "url": "https://blocks.dev/inbox"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Navigation",
+      "items": [
+        {
+          "icon": "home",
+          "id": "home-87",
+          "label": "Home",
+          "shortcut": [
+            "alt",
+            "H"
+          ],
+          "tap": {
+            "url": "https://blocks.dev/"
+          }
+        },
+        {
+          "disabled": true,
+          "icon": "gear",
+          "id": "billing-87",
+          "label": "Billing settings",
+          "subtitle": "Owner only",
+          "tap": {
+            "url": "https://blocks.dev/billing"
+          }
+        },
+        {
+          "icon": "gear",
+          "id": "settings-87",
+          "label": "Settings",
+          "shortcut": [
+            "mod",
+            ","
+          ],
+          "tap": {
+            "url": "https://blocks.dev/settings"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Suggestions",
+      "items": [
+        {
+          "icon": "send",
+          "id": "new-deploy-88",
+          "keywords": [
+            "ship",
+            "release"
+          ],
+          "label": "New deploy",
+          "shortcut": [
+            "mod",
+            "D"
+          ],
+          "subtitle": "Ship a service to an environment",
+          "tap": {
+            "action": "new-deploy"
+          }
+        },
+        {
+          "icon": "plus",
+          "id": "new-project-88",
+          "label": "New project",
+          "shortcut": [
+            "mod",
+            "shift",
+            "N"
+          ],
+          "subtitle": "Start from a template",
+          "tap": {
+            "action": "new-project"
+          }
+        },
+        {
+          "badge": {
+            "text": "3 new",
+            "tone": "info"
+          },
+          "icon": "inbox",
+          "id": "inbox-88",
+          "label": "Open inbox",
+          "tap": {
+            "url": "https://blocks.dev/inbox"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Navigation",
+      "items": [
+        {
+          "icon": "home",
+          "id": "home-89",
+          "label": "Home",
+          "shortcut": [
+            "alt",
+            "H"
+          ],
+          "tap": {
+            "url": "https://blocks.dev/"
+          }
+        },
+        {
+          "disabled": true,
+          "icon": "gear",
+          "id": "billing-89",
+          "label": "Billing settings",
+          "subtitle": "Owner only",
+          "tap": {
+            "url": "https://blocks.dev/billing"
+          }
+        },
+        {
+          "icon": "gear",
+          "id": "settings-89",
+          "label": "Settings",
+          "shortcut": [
+            "mod",
+            ","
+          ],
+          "tap": {
+            "url": "https://blocks.dev/settings"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Suggestions",
+      "items": [
+        {
+          "icon": "send",
+          "id": "new-deploy-90",
+          "keywords": [
+            "ship",
+            "release"
+          ],
+          "label": "New deploy",
+          "shortcut": [
+            "mod",
+            "D"
+          ],
+          "subtitle": "Ship a service to an environment",
+          "tap": {
+            "action": "new-deploy"
+          }
+        },
+        {
+          "icon": "plus",
+          "id": "new-project-90",
+          "label": "New project",
+          "shortcut": [
+            "mod",
+            "shift",
+            "N"
+          ],
+          "subtitle": "Start from a template",
+          "tap": {
+            "action": "new-project"
+          }
+        },
+        {
+          "badge": {
+            "text": "3 new",
+            "tone": "info"
+          },
+          "icon": "inbox",
+          "id": "inbox-90",
+          "label": "Open inbox",
+          "tap": {
+            "url": "https://blocks.dev/inbox"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Navigation",
+      "items": [
+        {
+          "icon": "home",
+          "id": "home-91",
+          "label": "Home",
+          "shortcut": [
+            "alt",
+            "H"
+          ],
+          "tap": {
+            "url": "https://blocks.dev/"
+          }
+        },
+        {
+          "disabled": true,
+          "icon": "gear",
+          "id": "billing-91",
+          "label": "Billing settings",
+          "subtitle": "Owner only",
+          "tap": {
+            "url": "https://blocks.dev/billing"
+          }
+        },
+        {
+          "icon": "gear",
+          "id": "settings-91",
+          "label": "Settings",
+          "shortcut": [
+            "mod",
+            ","
+          ],
+          "tap": {
+            "url": "https://blocks.dev/settings"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Suggestions",
+      "items": [
+        {
+          "icon": "send",
+          "id": "new-deploy-92",
+          "keywords": [
+            "ship",
+            "release"
+          ],
+          "label": "New deploy",
+          "shortcut": [
+            "mod",
+            "D"
+          ],
+          "subtitle": "Ship a service to an environment",
+          "tap": {
+            "action": "new-deploy"
+          }
+        },
+        {
+          "icon": "plus",
+          "id": "new-project-92",
+          "label": "New project",
+          "shortcut": [
+            "mod",
+            "shift",
+            "N"
+          ],
+          "subtitle": "Start from a template",
+          "tap": {
+            "action": "new-project"
+          }
+        },
+        {
+          "badge": {
+            "text": "3 new",
+            "tone": "info"
+          },
+          "icon": "inbox",
+          "id": "inbox-92",
+          "label": "Open inbox",
+          "tap": {
+            "url": "https://blocks.dev/inbox"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Navigation",
+      "items": [
+        {
+          "icon": "home",
+          "id": "home-93",
+          "label": "Home",
+          "shortcut": [
+            "alt",
+            "H"
+          ],
+          "tap": {
+            "url": "https://blocks.dev/"
+          }
+        },
+        {
+          "disabled": true,
+          "icon": "gear",
+          "id": "billing-93",
+          "label": "Billing settings",
+          "subtitle": "Owner only",
+          "tap": {
+            "url": "https://blocks.dev/billing"
+          }
+        },
+        {
+          "icon": "gear",
+          "id": "settings-93",
+          "label": "Settings",
+          "shortcut": [
+            "mod",
+            ","
+          ],
+          "tap": {
+            "url": "https://blocks.dev/settings"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Suggestions",
+      "items": [
+        {
+          "icon": "send",
+          "id": "new-deploy-94",
+          "keywords": [
+            "ship",
+            "release"
+          ],
+          "label": "New deploy",
+          "shortcut": [
+            "mod",
+            "D"
+          ],
+          "subtitle": "Ship a service to an environment",
+          "tap": {
+            "action": "new-deploy"
+          }
+        },
+        {
+          "icon": "plus",
+          "id": "new-project-94",
+          "label": "New project",
+          "shortcut": [
+            "mod",
+            "shift",
+            "N"
+          ],
+          "subtitle": "Start from a template",
+          "tap": {
+            "action": "new-project"
+          }
+        },
+        {
+          "badge": {
+            "text": "3 new",
+            "tone": "info"
+          },
+          "icon": "inbox",
+          "id": "inbox-94",
+          "label": "Open inbox",
+          "tap": {
+            "url": "https://blocks.dev/inbox"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Navigation",
+      "items": [
+        {
+          "icon": "home",
+          "id": "home-95",
+          "label": "Home",
+          "shortcut": [
+            "alt",
+            "H"
+          ],
+          "tap": {
+            "url": "https://blocks.dev/"
+          }
+        },
+        {
+          "disabled": true,
+          "icon": "gear",
+          "id": "billing-95",
+          "label": "Billing settings",
+          "subtitle": "Owner only",
+          "tap": {
+            "url": "https://blocks.dev/billing"
+          }
+        },
+        {
+          "icon": "gear",
+          "id": "settings-95",
+          "label": "Settings",
+          "shortcut": [
+            "mod",
+            ","
+          ],
+          "tap": {
+            "url": "https://blocks.dev/settings"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Suggestions",
+      "items": [
+        {
+          "icon": "send",
+          "id": "new-deploy-96",
+          "keywords": [
+            "ship",
+            "release"
+          ],
+          "label": "New deploy",
+          "shortcut": [
+            "mod",
+            "D"
+          ],
+          "subtitle": "Ship a service to an environment",
+          "tap": {
+            "action": "new-deploy"
+          }
+        },
+        {
+          "icon": "plus",
+          "id": "new-project-96",
+          "label": "New project",
+          "shortcut": [
+            "mod",
+            "shift",
+            "N"
+          ],
+          "subtitle": "Start from a template",
+          "tap": {
+            "action": "new-project"
+          }
+        },
+        {
+          "badge": {
+            "text": "3 new",
+            "tone": "info"
+          },
+          "icon": "inbox",
+          "id": "inbox-96",
+          "label": "Open inbox",
+          "tap": {
+            "url": "https://blocks.dev/inbox"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Navigation",
+      "items": [
+        {
+          "icon": "home",
+          "id": "home-97",
+          "label": "Home",
+          "shortcut": [
+            "alt",
+            "H"
+          ],
+          "tap": {
+            "url": "https://blocks.dev/"
+          }
+        },
+        {
+          "disabled": true,
+          "icon": "gear",
+          "id": "billing-97",
+          "label": "Billing settings",
+          "subtitle": "Owner only",
+          "tap": {
+            "url": "https://blocks.dev/billing"
+          }
+        },
+        {
+          "icon": "gear",
+          "id": "settings-97",
+          "label": "Settings",
+          "shortcut": [
+            "mod",
+            ","
+          ],
+          "tap": {
+            "url": "https://blocks.dev/settings"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Suggestions",
+      "items": [
+        {
+          "icon": "send",
+          "id": "new-deploy-98",
+          "keywords": [
+            "ship",
+            "release"
+          ],
+          "label": "New deploy",
+          "shortcut": [
+            "mod",
+            "D"
+          ],
+          "subtitle": "Ship a service to an environment",
+          "tap": {
+            "action": "new-deploy"
+          }
+        },
+        {
+          "icon": "plus",
+          "id": "new-project-98",
+          "label": "New project",
+          "shortcut": [
+            "mod",
+            "shift",
+            "N"
+          ],
+          "subtitle": "Start from a template",
+          "tap": {
+            "action": "new-project"
+          }
+        },
+        {
+          "badge": {
+            "text": "3 new",
+            "tone": "info"
+          },
+          "icon": "inbox",
+          "id": "inbox-98",
+          "label": "Open inbox",
+          "tap": {
+            "url": "https://blocks.dev/inbox"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Navigation",
+      "items": [
+        {
+          "icon": "home",
+          "id": "home-99",
+          "label": "Home",
+          "shortcut": [
+            "alt",
+            "H"
+          ],
+          "tap": {
+            "url": "https://blocks.dev/"
+          }
+        },
+        {
+          "disabled": true,
+          "icon": "gear",
+          "id": "billing-99",
+          "label": "Billing settings",
+          "subtitle": "Owner only",
+          "tap": {
+            "url": "https://blocks.dev/billing"
+          }
+        },
+        {
+          "icon": "gear",
+          "id": "settings-99",
+          "label": "Settings",
+          "shortcut": [
+            "mod",
+            ","
+          ],
+          "tap": {
+            "url": "https://blocks.dev/settings"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Suggestions",
+      "items": [
+        {
+          "icon": "send",
+          "id": "new-deploy-100",
+          "keywords": [
+            "ship",
+            "release"
+          ],
+          "label": "New deploy",
+          "shortcut": [
+            "mod",
+            "D"
+          ],
+          "subtitle": "Ship a service to an environment",
+          "tap": {
+            "action": "new-deploy"
+          }
+        },
+        {
+          "icon": "plus",
+          "id": "new-project-100",
+          "label": "New project",
+          "shortcut": [
+            "mod",
+            "shift",
+            "N"
+          ],
+          "subtitle": "Start from a template",
+          "tap": {
+            "action": "new-project"
+          }
+        },
+        {
+          "badge": {
+            "text": "3 new",
+            "tone": "info"
+          },
+          "icon": "inbox",
+          "id": "inbox-100",
+          "label": "Open inbox",
+          "tap": {
+            "url": "https://blocks.dev/inbox"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Navigation",
+      "items": [
+        {
+          "icon": "home",
+          "id": "home-101",
+          "label": "Home",
+          "shortcut": [
+            "alt",
+            "H"
+          ],
+          "tap": {
+            "url": "https://blocks.dev/"
+          }
+        },
+        {
+          "disabled": true,
+          "icon": "gear",
+          "id": "billing-101",
+          "label": "Billing settings",
+          "subtitle": "Owner only",
+          "tap": {
+            "url": "https://blocks.dev/billing"
+          }
+        },
+        {
+          "icon": "gear",
+          "id": "settings-101",
+          "label": "Settings",
+          "shortcut": [
+            "mod",
+            ","
+          ],
+          "tap": {
+            "url": "https://blocks.dev/settings"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Suggestions",
+      "items": [
+        {
+          "icon": "send",
+          "id": "new-deploy-102",
+          "keywords": [
+            "ship",
+            "release"
+          ],
+          "label": "New deploy",
+          "shortcut": [
+            "mod",
+            "D"
+          ],
+          "subtitle": "Ship a service to an environment",
+          "tap": {
+            "action": "new-deploy"
+          }
+        },
+        {
+          "icon": "plus",
+          "id": "new-project-102",
+          "label": "New project",
+          "shortcut": [
+            "mod",
+            "shift",
+            "N"
+          ],
+          "subtitle": "Start from a template",
+          "tap": {
+            "action": "new-project"
+          }
+        },
+        {
+          "badge": {
+            "text": "3 new",
+            "tone": "info"
+          },
+          "icon": "inbox",
+          "id": "inbox-102",
+          "label": "Open inbox",
+          "tap": {
+            "url": "https://blocks.dev/inbox"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Navigation",
+      "items": [
+        {
+          "icon": "home",
+          "id": "home-103",
+          "label": "Home",
+          "shortcut": [
+            "alt",
+            "H"
+          ],
+          "tap": {
+            "url": "https://blocks.dev/"
+          }
+        },
+        {
+          "disabled": true,
+          "icon": "gear",
+          "id": "billing-103",
+          "label": "Billing settings",
+          "subtitle": "Owner only",
+          "tap": {
+            "url": "https://blocks.dev/billing"
+          }
+        },
+        {
+          "icon": "gear",
+          "id": "settings-103",
+          "label": "Settings",
+          "shortcut": [
+            "mod",
+            ","
+          ],
+          "tap": {
+            "url": "https://blocks.dev/settings"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Suggestions",
+      "items": [
+        {
+          "icon": "send",
+          "id": "new-deploy-104",
+          "keywords": [
+            "ship",
+            "release"
+          ],
+          "label": "New deploy",
+          "shortcut": [
+            "mod",
+            "D"
+          ],
+          "subtitle": "Ship a service to an environment",
+          "tap": {
+            "action": "new-deploy"
+          }
+        },
+        {
+          "icon": "plus",
+          "id": "new-project-104",
+          "label": "New project",
+          "shortcut": [
+            "mod",
+            "shift",
+            "N"
+          ],
+          "subtitle": "Start from a template",
+          "tap": {
+            "action": "new-project"
+          }
+        },
+        {
+          "badge": {
+            "text": "3 new",
+            "tone": "info"
+          },
+          "icon": "inbox",
+          "id": "inbox-104",
+          "label": "Open inbox",
+          "tap": {
+            "url": "https://blocks.dev/inbox"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Navigation",
+      "items": [
+        {
+          "icon": "home",
+          "id": "home-105",
+          "label": "Home",
+          "shortcut": [
+            "alt",
+            "H"
+          ],
+          "tap": {
+            "url": "https://blocks.dev/"
+          }
+        },
+        {
+          "disabled": true,
+          "icon": "gear",
+          "id": "billing-105",
+          "label": "Billing settings",
+          "subtitle": "Owner only",
+          "tap": {
+            "url": "https://blocks.dev/billing"
+          }
+        },
+        {
+          "icon": "gear",
+          "id": "settings-105",
+          "label": "Settings",
+          "shortcut": [
+            "mod",
+            ","
+          ],
+          "tap": {
+            "url": "https://blocks.dev/settings"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Suggestions",
+      "items": [
+        {
+          "icon": "send",
+          "id": "new-deploy-106",
+          "keywords": [
+            "ship",
+            "release"
+          ],
+          "label": "New deploy",
+          "shortcut": [
+            "mod",
+            "D"
+          ],
+          "subtitle": "Ship a service to an environment",
+          "tap": {
+            "action": "new-deploy"
+          }
+        },
+        {
+          "icon": "plus",
+          "id": "new-project-106",
+          "label": "New project",
+          "shortcut": [
+            "mod",
+            "shift",
+            "N"
+          ],
+          "subtitle": "Start from a template",
+          "tap": {
+            "action": "new-project"
+          }
+        },
+        {
+          "badge": {
+            "text": "3 new",
+            "tone": "info"
+          },
+          "icon": "inbox",
+          "id": "inbox-106",
+          "label": "Open inbox",
+          "tap": {
+            "url": "https://blocks.dev/inbox"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Navigation",
+      "items": [
+        {
+          "icon": "home",
+          "id": "home-107",
+          "label": "Home",
+          "shortcut": [
+            "alt",
+            "H"
+          ],
+          "tap": {
+            "url": "https://blocks.dev/"
+          }
+        },
+        {
+          "disabled": true,
+          "icon": "gear",
+          "id": "billing-107",
+          "label": "Billing settings",
+          "subtitle": "Owner only",
+          "tap": {
+            "url": "https://blocks.dev/billing"
+          }
+        },
+        {
+          "icon": "gear",
+          "id": "settings-107",
+          "label": "Settings",
+          "shortcut": [
+            "mod",
+            ","
+          ],
+          "tap": {
+            "url": "https://blocks.dev/settings"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Suggestions",
+      "items": [
+        {
+          "icon": "send",
+          "id": "new-deploy-108",
+          "keywords": [
+            "ship",
+            "release"
+          ],
+          "label": "New deploy",
+          "shortcut": [
+            "mod",
+            "D"
+          ],
+          "subtitle": "Ship a service to an environment",
+          "tap": {
+            "action": "new-deploy"
+          }
+        },
+        {
+          "icon": "plus",
+          "id": "new-project-108",
+          "label": "New project",
+          "shortcut": [
+            "mod",
+            "shift",
+            "N"
+          ],
+          "subtitle": "Start from a template",
+          "tap": {
+            "action": "new-project"
+          }
+        },
+        {
+          "badge": {
+            "text": "3 new",
+            "tone": "info"
+          },
+          "icon": "inbox",
+          "id": "inbox-108",
+          "label": "Open inbox",
+          "tap": {
+            "url": "https://blocks.dev/inbox"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Navigation",
+      "items": [
+        {
+          "icon": "home",
+          "id": "home-109",
+          "label": "Home",
+          "shortcut": [
+            "alt",
+            "H"
+          ],
+          "tap": {
+            "url": "https://blocks.dev/"
+          }
+        },
+        {
+          "disabled": true,
+          "icon": "gear",
+          "id": "billing-109",
+          "label": "Billing settings",
+          "subtitle": "Owner only",
+          "tap": {
+            "url": "https://blocks.dev/billing"
+          }
+        },
+        {
+          "icon": "gear",
+          "id": "settings-109",
+          "label": "Settings",
+          "shortcut": [
+            "mod",
+            ","
+          ],
+          "tap": {
+            "url": "https://blocks.dev/settings"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Suggestions",
+      "items": [
+        {
+          "icon": "send",
+          "id": "new-deploy-110",
+          "keywords": [
+            "ship",
+            "release"
+          ],
+          "label": "New deploy",
+          "shortcut": [
+            "mod",
+            "D"
+          ],
+          "subtitle": "Ship a service to an environment",
+          "tap": {
+            "action": "new-deploy"
+          }
+        },
+        {
+          "icon": "plus",
+          "id": "new-project-110",
+          "label": "New project",
+          "shortcut": [
+            "mod",
+            "shift",
+            "N"
+          ],
+          "subtitle": "Start from a template",
+          "tap": {
+            "action": "new-project"
+          }
+        },
+        {
+          "badge": {
+            "text": "3 new",
+            "tone": "info"
+          },
+          "icon": "inbox",
+          "id": "inbox-110",
+          "label": "Open inbox",
+          "tap": {
+            "url": "https://blocks.dev/inbox"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Navigation",
+      "items": [
+        {
+          "icon": "home",
+          "id": "home-111",
+          "label": "Home",
+          "shortcut": [
+            "alt",
+            "H"
+          ],
+          "tap": {
+            "url": "https://blocks.dev/"
+          }
+        },
+        {
+          "disabled": true,
+          "icon": "gear",
+          "id": "billing-111",
+          "label": "Billing settings",
+          "subtitle": "Owner only",
+          "tap": {
+            "url": "https://blocks.dev/billing"
+          }
+        },
+        {
+          "icon": "gear",
+          "id": "settings-111",
+          "label": "Settings",
+          "shortcut": [
+            "mod",
+            ","
+          ],
+          "tap": {
+            "url": "https://blocks.dev/settings"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Suggestions",
+      "items": [
+        {
+          "icon": "send",
+          "id": "new-deploy-112",
+          "keywords": [
+            "ship",
+            "release"
+          ],
+          "label": "New deploy",
+          "shortcut": [
+            "mod",
+            "D"
+          ],
+          "subtitle": "Ship a service to an environment",
+          "tap": {
+            "action": "new-deploy"
+          }
+        },
+        {
+          "icon": "plus",
+          "id": "new-project-112",
+          "label": "New project",
+          "shortcut": [
+            "mod",
+            "shift",
+            "N"
+          ],
+          "subtitle": "Start from a template",
+          "tap": {
+            "action": "new-project"
+          }
+        },
+        {
+          "badge": {
+            "text": "3 new",
+            "tone": "info"
+          },
+          "icon": "inbox",
+          "id": "inbox-112",
+          "label": "Open inbox",
+          "tap": {
+            "url": "https://blocks.dev/inbox"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Navigation",
+      "items": [
+        {
+          "icon": "home",
+          "id": "home-113",
+          "label": "Home",
+          "shortcut": [
+            "alt",
+            "H"
+          ],
+          "tap": {
+            "url": "https://blocks.dev/"
+          }
+        },
+        {
+          "disabled": true,
+          "icon": "gear",
+          "id": "billing-113",
+          "label": "Billing settings",
+          "subtitle": "Owner only",
+          "tap": {
+            "url": "https://blocks.dev/billing"
+          }
+        },
+        {
+          "icon": "gear",
+          "id": "settings-113",
+          "label": "Settings",
+          "shortcut": [
+            "mod",
+            ","
+          ],
+          "tap": {
+            "url": "https://blocks.dev/settings"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Suggestions",
+      "items": [
+        {
+          "icon": "send",
+          "id": "new-deploy-114",
+          "keywords": [
+            "ship",
+            "release"
+          ],
+          "label": "New deploy",
+          "shortcut": [
+            "mod",
+            "D"
+          ],
+          "subtitle": "Ship a service to an environment",
+          "tap": {
+            "action": "new-deploy"
+          }
+        },
+        {
+          "icon": "plus",
+          "id": "new-project-114",
+          "label": "New project",
+          "shortcut": [
+            "mod",
+            "shift",
+            "N"
+          ],
+          "subtitle": "Start from a template",
+          "tap": {
+            "action": "new-project"
+          }
+        },
+        {
+          "badge": {
+            "text": "3 new",
+            "tone": "info"
+          },
+          "icon": "inbox",
+          "id": "inbox-114",
+          "label": "Open inbox",
+          "tap": {
+            "url": "https://blocks.dev/inbox"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Navigation",
+      "items": [
+        {
+          "icon": "home",
+          "id": "home-115",
+          "label": "Home",
+          "shortcut": [
+            "alt",
+            "H"
+          ],
+          "tap": {
+            "url": "https://blocks.dev/"
+          }
+        },
+        {
+          "disabled": true,
+          "icon": "gear",
+          "id": "billing-115",
+          "label": "Billing settings",
+          "subtitle": "Owner only",
+          "tap": {
+            "url": "https://blocks.dev/billing"
+          }
+        },
+        {
+          "icon": "gear",
+          "id": "settings-115",
+          "label": "Settings",
+          "shortcut": [
+            "mod",
+            ","
+          ],
+          "tap": {
+            "url": "https://blocks.dev/settings"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Suggestions",
+      "items": [
+        {
+          "icon": "send",
+          "id": "new-deploy-116",
+          "keywords": [
+            "ship",
+            "release"
+          ],
+          "label": "New deploy",
+          "shortcut": [
+            "mod",
+            "D"
+          ],
+          "subtitle": "Ship a service to an environment",
+          "tap": {
+            "action": "new-deploy"
+          }
+        },
+        {
+          "icon": "plus",
+          "id": "new-project-116",
+          "label": "New project",
+          "shortcut": [
+            "mod",
+            "shift",
+            "N"
+          ],
+          "subtitle": "Start from a template",
+          "tap": {
+            "action": "new-project"
+          }
+        },
+        {
+          "badge": {
+            "text": "3 new",
+            "tone": "info"
+          },
+          "icon": "inbox",
+          "id": "inbox-116",
+          "label": "Open inbox",
+          "tap": {
+            "url": "https://blocks.dev/inbox"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Navigation",
+      "items": [
+        {
+          "icon": "home",
+          "id": "home-117",
+          "label": "Home",
+          "shortcut": [
+            "alt",
+            "H"
+          ],
+          "tap": {
+            "url": "https://blocks.dev/"
+          }
+        },
+        {
+          "disabled": true,
+          "icon": "gear",
+          "id": "billing-117",
+          "label": "Billing settings",
+          "subtitle": "Owner only",
+          "tap": {
+            "url": "https://blocks.dev/billing"
+          }
+        },
+        {
+          "icon": "gear",
+          "id": "settings-117",
+          "label": "Settings",
+          "shortcut": [
+            "mod",
+            ","
+          ],
+          "tap": {
+            "url": "https://blocks.dev/settings"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Suggestions",
+      "items": [
+        {
+          "icon": "send",
+          "id": "new-deploy-118",
+          "keywords": [
+            "ship",
+            "release"
+          ],
+          "label": "New deploy",
+          "shortcut": [
+            "mod",
+            "D"
+          ],
+          "subtitle": "Ship a service to an environment",
+          "tap": {
+            "action": "new-deploy"
+          }
+        },
+        {
+          "icon": "plus",
+          "id": "new-project-118",
+          "label": "New project",
+          "shortcut": [
+            "mod",
+            "shift",
+            "N"
+          ],
+          "subtitle": "Start from a template",
+          "tap": {
+            "action": "new-project"
+          }
+        },
+        {
+          "badge": {
+            "text": "3 new",
+            "tone": "info"
+          },
+          "icon": "inbox",
+          "id": "inbox-118",
+          "label": "Open inbox",
+          "tap": {
+            "url": "https://blocks.dev/inbox"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Navigation",
+      "items": [
+        {
+          "icon": "home",
+          "id": "home-119",
+          "label": "Home",
+          "shortcut": [
+            "alt",
+            "H"
+          ],
+          "tap": {
+            "url": "https://blocks.dev/"
+          }
+        },
+        {
+          "disabled": true,
+          "icon": "gear",
+          "id": "billing-119",
+          "label": "Billing settings",
+          "subtitle": "Owner only",
+          "tap": {
+            "url": "https://blocks.dev/billing"
+          }
+        },
+        {
+          "icon": "gear",
+          "id": "settings-119",
+          "label": "Settings",
+          "shortcut": [
+            "mod",
+            ","
+          ],
+          "tap": {
+            "url": "https://blocks.dev/settings"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Suggestions",
+      "items": [
+        {
+          "icon": "send",
+          "id": "new-deploy-120",
+          "keywords": [
+            "ship",
+            "release"
+          ],
+          "label": "New deploy",
+          "shortcut": [
+            "mod",
+            "D"
+          ],
+          "subtitle": "Ship a service to an environment",
+          "tap": {
+            "action": "new-deploy"
+          }
+        },
+        {
+          "icon": "plus",
+          "id": "new-project-120",
+          "label": "New project",
+          "shortcut": [
+            "mod",
+            "shift",
+            "N"
+          ],
+          "subtitle": "Start from a template",
+          "tap": {
+            "action": "new-project"
+          }
+        },
+        {
+          "badge": {
+            "text": "3 new",
+            "tone": "info"
+          },
+          "icon": "inbox",
+          "id": "inbox-120",
+          "label": "Open inbox",
+          "tap": {
+            "url": "https://blocks.dev/inbox"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Navigation",
+      "items": [
+        {
+          "icon": "home",
+          "id": "home-121",
+          "label": "Home",
+          "shortcut": [
+            "alt",
+            "H"
+          ],
+          "tap": {
+            "url": "https://blocks.dev/"
+          }
+        },
+        {
+          "disabled": true,
+          "icon": "gear",
+          "id": "billing-121",
+          "label": "Billing settings",
+          "subtitle": "Owner only",
+          "tap": {
+            "url": "https://blocks.dev/billing"
+          }
+        },
+        {
+          "icon": "gear",
+          "id": "settings-121",
+          "label": "Settings",
+          "shortcut": [
+            "mod",
+            ","
+          ],
+          "tap": {
+            "url": "https://blocks.dev/settings"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Suggestions",
+      "items": [
+        {
+          "icon": "send",
+          "id": "new-deploy-122",
+          "keywords": [
+            "ship",
+            "release"
+          ],
+          "label": "New deploy",
+          "shortcut": [
+            "mod",
+            "D"
+          ],
+          "subtitle": "Ship a service to an environment",
+          "tap": {
+            "action": "new-deploy"
+          }
+        },
+        {
+          "icon": "plus",
+          "id": "new-project-122",
+          "label": "New project",
+          "shortcut": [
+            "mod",
+            "shift",
+            "N"
+          ],
+          "subtitle": "Start from a template",
+          "tap": {
+            "action": "new-project"
+          }
+        },
+        {
+          "badge": {
+            "text": "3 new",
+            "tone": "info"
+          },
+          "icon": "inbox",
+          "id": "inbox-122",
+          "label": "Open inbox",
+          "tap": {
+            "url": "https://blocks.dev/inbox"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Navigation",
+      "items": [
+        {
+          "icon": "home",
+          "id": "home-123",
+          "label": "Home",
+          "shortcut": [
+            "alt",
+            "H"
+          ],
+          "tap": {
+            "url": "https://blocks.dev/"
+          }
+        },
+        {
+          "disabled": true,
+          "icon": "gear",
+          "id": "billing-123",
+          "label": "Billing settings",
+          "subtitle": "Owner only",
+          "tap": {
+            "url": "https://blocks.dev/billing"
+          }
+        },
+        {
+          "icon": "gear",
+          "id": "settings-123",
+          "label": "Settings",
+          "shortcut": [
+            "mod",
+            ","
+          ],
+          "tap": {
+            "url": "https://blocks.dev/settings"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Suggestions",
+      "items": [
+        {
+          "icon": "send",
+          "id": "new-deploy-124",
+          "keywords": [
+            "ship",
+            "release"
+          ],
+          "label": "New deploy",
+          "shortcut": [
+            "mod",
+            "D"
+          ],
+          "subtitle": "Ship a service to an environment",
+          "tap": {
+            "action": "new-deploy"
+          }
+        },
+        {
+          "icon": "plus",
+          "id": "new-project-124",
+          "label": "New project",
+          "shortcut": [
+            "mod",
+            "shift",
+            "N"
+          ],
+          "subtitle": "Start from a template",
+          "tap": {
+            "action": "new-project"
+          }
+        },
+        {
+          "badge": {
+            "text": "3 new",
+            "tone": "info"
+          },
+          "icon": "inbox",
+          "id": "inbox-124",
+          "label": "Open inbox",
+          "tap": {
+            "url": "https://blocks.dev/inbox"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Navigation",
+      "items": [
+        {
+          "icon": "home",
+          "id": "home-125",
+          "label": "Home",
+          "shortcut": [
+            "alt",
+            "H"
+          ],
+          "tap": {
+            "url": "https://blocks.dev/"
+          }
+        },
+        {
+          "disabled": true,
+          "icon": "gear",
+          "id": "billing-125",
+          "label": "Billing settings",
+          "subtitle": "Owner only",
+          "tap": {
+            "url": "https://blocks.dev/billing"
+          }
+        },
+        {
+          "icon": "gear",
+          "id": "settings-125",
+          "label": "Settings",
+          "shortcut": [
+            "mod",
+            ","
+          ],
+          "tap": {
+            "url": "https://blocks.dev/settings"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Suggestions",
+      "items": [
+        {
+          "icon": "send",
+          "id": "new-deploy-126",
+          "keywords": [
+            "ship",
+            "release"
+          ],
+          "label": "New deploy",
+          "shortcut": [
+            "mod",
+            "D"
+          ],
+          "subtitle": "Ship a service to an environment",
+          "tap": {
+            "action": "new-deploy"
+          }
+        },
+        {
+          "icon": "plus",
+          "id": "new-project-126",
+          "label": "New project",
+          "shortcut": [
+            "mod",
+            "shift",
+            "N"
+          ],
+          "subtitle": "Start from a template",
+          "tap": {
+            "action": "new-project"
+          }
+        },
+        {
+          "badge": {
+            "text": "3 new",
+            "tone": "info"
+          },
+          "icon": "inbox",
+          "id": "inbox-126",
+          "label": "Open inbox",
+          "tap": {
+            "url": "https://blocks.dev/inbox"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Navigation",
+      "items": [
+        {
+          "icon": "home",
+          "id": "home-127",
+          "label": "Home",
+          "shortcut": [
+            "alt",
+            "H"
+          ],
+          "tap": {
+            "url": "https://blocks.dev/"
+          }
+        },
+        {
+          "disabled": true,
+          "icon": "gear",
+          "id": "billing-127",
+          "label": "Billing settings",
+          "subtitle": "Owner only",
+          "tap": {
+            "url": "https://blocks.dev/billing"
+          }
+        },
+        {
+          "icon": "gear",
+          "id": "settings-127",
+          "label": "Settings",
+          "shortcut": [
+            "mod",
+            ","
+          ],
+          "tap": {
+            "url": "https://blocks.dev/settings"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Suggestions",
+      "items": [
+        {
+          "icon": "send",
+          "id": "new-deploy-128",
+          "keywords": [
+            "ship",
+            "release"
+          ],
+          "label": "New deploy",
+          "shortcut": [
+            "mod",
+            "D"
+          ],
+          "subtitle": "Ship a service to an environment",
+          "tap": {
+            "action": "new-deploy"
+          }
+        },
+        {
+          "icon": "plus",
+          "id": "new-project-128",
+          "label": "New project",
+          "shortcut": [
+            "mod",
+            "shift",
+            "N"
+          ],
+          "subtitle": "Start from a template",
+          "tap": {
+            "action": "new-project"
+          }
+        },
+        {
+          "badge": {
+            "text": "3 new",
+            "tone": "info"
+          },
+          "icon": "inbox",
+          "id": "inbox-128",
+          "label": "Open inbox",
+          "tap": {
+            "url": "https://blocks.dev/inbox"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Navigation",
+      "items": [
+        {
+          "icon": "home",
+          "id": "home-129",
+          "label": "Home",
+          "shortcut": [
+            "alt",
+            "H"
+          ],
+          "tap": {
+            "url": "https://blocks.dev/"
+          }
+        },
+        {
+          "disabled": true,
+          "icon": "gear",
+          "id": "billing-129",
+          "label": "Billing settings",
+          "subtitle": "Owner only",
+          "tap": {
+            "url": "https://blocks.dev/billing"
+          }
+        },
+        {
+          "icon": "gear",
+          "id": "settings-129",
+          "label": "Settings",
+          "shortcut": [
+            "mod",
+            ","
+          ],
+          "tap": {
+            "url": "https://blocks.dev/settings"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Suggestions",
+      "items": [
+        {
+          "icon": "send",
+          "id": "new-deploy-130",
+          "keywords": [
+            "ship",
+            "release"
+          ],
+          "label": "New deploy",
+          "shortcut": [
+            "mod",
+            "D"
+          ],
+          "subtitle": "Ship a service to an environment",
+          "tap": {
+            "action": "new-deploy"
+          }
+        },
+        {
+          "icon": "plus",
+          "id": "new-project-130",
+          "label": "New project",
+          "shortcut": [
+            "mod",
+            "shift",
+            "N"
+          ],
+          "subtitle": "Start from a template",
+          "tap": {
+            "action": "new-project"
+          }
+        },
+        {
+          "badge": {
+            "text": "3 new",
+            "tone": "info"
+          },
+          "icon": "inbox",
+          "id": "inbox-130",
+          "label": "Open inbox",
+          "tap": {
+            "url": "https://blocks.dev/inbox"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Navigation",
+      "items": [
+        {
+          "icon": "home",
+          "id": "home-131",
+          "label": "Home",
+          "shortcut": [
+            "alt",
+            "H"
+          ],
+          "tap": {
+            "url": "https://blocks.dev/"
+          }
+        },
+        {
+          "disabled": true,
+          "icon": "gear",
+          "id": "billing-131",
+          "label": "Billing settings",
+          "subtitle": "Owner only",
+          "tap": {
+            "url": "https://blocks.dev/billing"
+          }
+        },
+        {
+          "icon": "gear",
+          "id": "settings-131",
+          "label": "Settings",
+          "shortcut": [
+            "mod",
+            ","
+          ],
+          "tap": {
+            "url": "https://blocks.dev/settings"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Suggestions",
+      "items": [
+        {
+          "icon": "send",
+          "id": "new-deploy-132",
+          "keywords": [
+            "ship",
+            "release"
+          ],
+          "label": "New deploy",
+          "shortcut": [
+            "mod",
+            "D"
+          ],
+          "subtitle": "Ship a service to an environment",
+          "tap": {
+            "action": "new-deploy"
+          }
+        },
+        {
+          "icon": "plus",
+          "id": "new-project-132",
+          "label": "New project",
+          "shortcut": [
+            "mod",
+            "shift",
+            "N"
+          ],
+          "subtitle": "Start from a template",
+          "tap": {
+            "action": "new-project"
+          }
+        },
+        {
+          "badge": {
+            "text": "3 new",
+            "tone": "info"
+          },
+          "icon": "inbox",
+          "id": "inbox-132",
+          "label": "Open inbox",
+          "tap": {
+            "url": "https://blocks.dev/inbox"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Navigation",
+      "items": [
+        {
+          "icon": "home",
+          "id": "home-133",
+          "label": "Home",
+          "shortcut": [
+            "alt",
+            "H"
+          ],
+          "tap": {
+            "url": "https://blocks.dev/"
+          }
+        },
+        {
+          "disabled": true,
+          "icon": "gear",
+          "id": "billing-133",
+          "label": "Billing settings",
+          "subtitle": "Owner only",
+          "tap": {
+            "url": "https://blocks.dev/billing"
+          }
+        },
+        {
+          "icon": "gear",
+          "id": "settings-133",
+          "label": "Settings",
+          "shortcut": [
+            "mod",
+            ","
+          ],
+          "tap": {
+            "url": "https://blocks.dev/settings"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Suggestions",
+      "items": [
+        {
+          "icon": "send",
+          "id": "new-deploy-134",
+          "keywords": [
+            "ship",
+            "release"
+          ],
+          "label": "New deploy",
+          "shortcut": [
+            "mod",
+            "D"
+          ],
+          "subtitle": "Ship a service to an environment",
+          "tap": {
+            "action": "new-deploy"
+          }
+        },
+        {
+          "icon": "plus",
+          "id": "new-project-134",
+          "label": "New project",
+          "shortcut": [
+            "mod",
+            "shift",
+            "N"
+          ],
+          "subtitle": "Start from a template",
+          "tap": {
+            "action": "new-project"
+          }
+        },
+        {
+          "badge": {
+            "text": "3 new",
+            "tone": "info"
+          },
+          "icon": "inbox",
+          "id": "inbox-134",
+          "label": "Open inbox",
+          "tap": {
+            "url": "https://blocks.dev/inbox"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Navigation",
+      "items": [
+        {
+          "icon": "home",
+          "id": "home-135",
+          "label": "Home",
+          "shortcut": [
+            "alt",
+            "H"
+          ],
+          "tap": {
+            "url": "https://blocks.dev/"
+          }
+        },
+        {
+          "disabled": true,
+          "icon": "gear",
+          "id": "billing-135",
+          "label": "Billing settings",
+          "subtitle": "Owner only",
+          "tap": {
+            "url": "https://blocks.dev/billing"
+          }
+        },
+        {
+          "icon": "gear",
+          "id": "settings-135",
+          "label": "Settings",
+          "shortcut": [
+            "mod",
+            ","
+          ],
+          "tap": {
+            "url": "https://blocks.dev/settings"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Suggestions",
+      "items": [
+        {
+          "icon": "send",
+          "id": "new-deploy-136",
+          "keywords": [
+            "ship",
+            "release"
+          ],
+          "label": "New deploy",
+          "shortcut": [
+            "mod",
+            "D"
+          ],
+          "subtitle": "Ship a service to an environment",
+          "tap": {
+            "action": "new-deploy"
+          }
+        },
+        {
+          "icon": "plus",
+          "id": "new-project-136",
+          "label": "New project",
+          "shortcut": [
+            "mod",
+            "shift",
+            "N"
+          ],
+          "subtitle": "Start from a template",
+          "tap": {
+            "action": "new-project"
+          }
+        },
+        {
+          "badge": {
+            "text": "3 new",
+            "tone": "info"
+          },
+          "icon": "inbox",
+          "id": "inbox-136",
+          "label": "Open inbox",
+          "tap": {
+            "url": "https://blocks.dev/inbox"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Navigation",
+      "items": [
+        {
+          "icon": "home",
+          "id": "home-137",
+          "label": "Home",
+          "shortcut": [
+            "alt",
+            "H"
+          ],
+          "tap": {
+            "url": "https://blocks.dev/"
+          }
+        },
+        {
+          "disabled": true,
+          "icon": "gear",
+          "id": "billing-137",
+          "label": "Billing settings",
+          "subtitle": "Owner only",
+          "tap": {
+            "url": "https://blocks.dev/billing"
+          }
+        },
+        {
+          "icon": "gear",
+          "id": "settings-137",
+          "label": "Settings",
+          "shortcut": [
+            "mod",
+            ","
+          ],
+          "tap": {
+            "url": "https://blocks.dev/settings"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Suggestions",
+      "items": [
+        {
+          "icon": "send",
+          "id": "new-deploy-138",
+          "keywords": [
+            "ship",
+            "release"
+          ],
+          "label": "New deploy",
+          "shortcut": [
+            "mod",
+            "D"
+          ],
+          "subtitle": "Ship a service to an environment",
+          "tap": {
+            "action": "new-deploy"
+          }
+        },
+        {
+          "icon": "plus",
+          "id": "new-project-138",
+          "label": "New project",
+          "shortcut": [
+            "mod",
+            "shift",
+            "N"
+          ],
+          "subtitle": "Start from a template",
+          "tap": {
+            "action": "new-project"
+          }
+        },
+        {
+          "badge": {
+            "text": "3 new",
+            "tone": "info"
+          },
+          "icon": "inbox",
+          "id": "inbox-138",
+          "label": "Open inbox",
+          "tap": {
+            "url": "https://blocks.dev/inbox"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Navigation",
+      "items": [
+        {
+          "icon": "home",
+          "id": "home-139",
+          "label": "Home",
+          "shortcut": [
+            "alt",
+            "H"
+          ],
+          "tap": {
+            "url": "https://blocks.dev/"
+          }
+        },
+        {
+          "disabled": true,
+          "icon": "gear",
+          "id": "billing-139",
+          "label": "Billing settings",
+          "subtitle": "Owner only",
+          "tap": {
+            "url": "https://blocks.dev/billing"
+          }
+        },
+        {
+          "icon": "gear",
+          "id": "settings-139",
+          "label": "Settings",
+          "shortcut": [
+            "mod",
+            ","
+          ],
+          "tap": {
+            "url": "https://blocks.dev/settings"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Suggestions",
+      "items": [
+        {
+          "icon": "send",
+          "id": "new-deploy-140",
+          "keywords": [
+            "ship",
+            "release"
+          ],
+          "label": "New deploy",
+          "shortcut": [
+            "mod",
+            "D"
+          ],
+          "subtitle": "Ship a service to an environment",
+          "tap": {
+            "action": "new-deploy"
+          }
+        },
+        {
+          "icon": "plus",
+          "id": "new-project-140",
+          "label": "New project",
+          "shortcut": [
+            "mod",
+            "shift",
+            "N"
+          ],
+          "subtitle": "Start from a template",
+          "tap": {
+            "action": "new-project"
+          }
+        },
+        {
+          "badge": {
+            "text": "3 new",
+            "tone": "info"
+          },
+          "icon": "inbox",
+          "id": "inbox-140",
+          "label": "Open inbox",
+          "tap": {
+            "url": "https://blocks.dev/inbox"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Navigation",
+      "items": [
+        {
+          "icon": "home",
+          "id": "home-141",
+          "label": "Home",
+          "shortcut": [
+            "alt",
+            "H"
+          ],
+          "tap": {
+            "url": "https://blocks.dev/"
+          }
+        },
+        {
+          "disabled": true,
+          "icon": "gear",
+          "id": "billing-141",
+          "label": "Billing settings",
+          "subtitle": "Owner only",
+          "tap": {
+            "url": "https://blocks.dev/billing"
+          }
+        },
+        {
+          "icon": "gear",
+          "id": "settings-141",
+          "label": "Settings",
+          "shortcut": [
+            "mod",
+            ","
+          ],
+          "tap": {
+            "url": "https://blocks.dev/settings"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Suggestions",
+      "items": [
+        {
+          "icon": "send",
+          "id": "new-deploy-142",
+          "keywords": [
+            "ship",
+            "release"
+          ],
+          "label": "New deploy",
+          "shortcut": [
+            "mod",
+            "D"
+          ],
+          "subtitle": "Ship a service to an environment",
+          "tap": {
+            "action": "new-deploy"
+          }
+        },
+        {
+          "icon": "plus",
+          "id": "new-project-142",
+          "label": "New project",
+          "shortcut": [
+            "mod",
+            "shift",
+            "N"
+          ],
+          "subtitle": "Start from a template",
+          "tap": {
+            "action": "new-project"
+          }
+        },
+        {
+          "badge": {
+            "text": "3 new",
+            "tone": "info"
+          },
+          "icon": "inbox",
+          "id": "inbox-142",
+          "label": "Open inbox",
+          "tap": {
+            "url": "https://blocks.dev/inbox"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Navigation",
+      "items": [
+        {
+          "icon": "home",
+          "id": "home-143",
+          "label": "Home",
+          "shortcut": [
+            "alt",
+            "H"
+          ],
+          "tap": {
+            "url": "https://blocks.dev/"
+          }
+        },
+        {
+          "disabled": true,
+          "icon": "gear",
+          "id": "billing-143",
+          "label": "Billing settings",
+          "subtitle": "Owner only",
+          "tap": {
+            "url": "https://blocks.dev/billing"
+          }
+        },
+        {
+          "icon": "gear",
+          "id": "settings-143",
+          "label": "Settings",
+          "shortcut": [
+            "mod",
+            ","
+          ],
+          "tap": {
+            "url": "https://blocks.dev/settings"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Suggestions",
+      "items": [
+        {
+          "icon": "send",
+          "id": "new-deploy-144",
+          "keywords": [
+            "ship",
+            "release"
+          ],
+          "label": "New deploy",
+          "shortcut": [
+            "mod",
+            "D"
+          ],
+          "subtitle": "Ship a service to an environment",
+          "tap": {
+            "action": "new-deploy"
+          }
+        },
+        {
+          "icon": "plus",
+          "id": "new-project-144",
+          "label": "New project",
+          "shortcut": [
+            "mod",
+            "shift",
+            "N"
+          ],
+          "subtitle": "Start from a template",
+          "tap": {
+            "action": "new-project"
+          }
+        },
+        {
+          "badge": {
+            "text": "3 new",
+            "tone": "info"
+          },
+          "icon": "inbox",
+          "id": "inbox-144",
+          "label": "Open inbox",
+          "tap": {
+            "url": "https://blocks.dev/inbox"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Navigation",
+      "items": [
+        {
+          "icon": "home",
+          "id": "home-145",
+          "label": "Home",
+          "shortcut": [
+            "alt",
+            "H"
+          ],
+          "tap": {
+            "url": "https://blocks.dev/"
+          }
+        },
+        {
+          "disabled": true,
+          "icon": "gear",
+          "id": "billing-145",
+          "label": "Billing settings",
+          "subtitle": "Owner only",
+          "tap": {
+            "url": "https://blocks.dev/billing"
+          }
+        },
+        {
+          "icon": "gear",
+          "id": "settings-145",
+          "label": "Settings",
+          "shortcut": [
+            "mod",
+            ","
+          ],
+          "tap": {
+            "url": "https://blocks.dev/settings"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Suggestions",
+      "items": [
+        {
+          "icon": "send",
+          "id": "new-deploy-146",
+          "keywords": [
+            "ship",
+            "release"
+          ],
+          "label": "New deploy",
+          "shortcut": [
+            "mod",
+            "D"
+          ],
+          "subtitle": "Ship a service to an environment",
+          "tap": {
+            "action": "new-deploy"
+          }
+        },
+        {
+          "icon": "plus",
+          "id": "new-project-146",
+          "label": "New project",
+          "shortcut": [
+            "mod",
+            "shift",
+            "N"
+          ],
+          "subtitle": "Start from a template",
+          "tap": {
+            "action": "new-project"
+          }
+        },
+        {
+          "badge": {
+            "text": "3 new",
+            "tone": "info"
+          },
+          "icon": "inbox",
+          "id": "inbox-146",
+          "label": "Open inbox",
+          "tap": {
+            "url": "https://blocks.dev/inbox"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Navigation",
+      "items": [
+        {
+          "icon": "home",
+          "id": "home-147",
+          "label": "Home",
+          "shortcut": [
+            "alt",
+            "H"
+          ],
+          "tap": {
+            "url": "https://blocks.dev/"
+          }
+        },
+        {
+          "disabled": true,
+          "icon": "gear",
+          "id": "billing-147",
+          "label": "Billing settings",
+          "subtitle": "Owner only",
+          "tap": {
+            "url": "https://blocks.dev/billing"
+          }
+        },
+        {
+          "icon": "gear",
+          "id": "settings-147",
+          "label": "Settings",
+          "shortcut": [
+            "mod",
+            ","
+          ],
+          "tap": {
+            "url": "https://blocks.dev/settings"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Suggestions",
+      "items": [
+        {
+          "icon": "send",
+          "id": "new-deploy-148",
+          "keywords": [
+            "ship",
+            "release"
+          ],
+          "label": "New deploy",
+          "shortcut": [
+            "mod",
+            "D"
+          ],
+          "subtitle": "Ship a service to an environment",
+          "tap": {
+            "action": "new-deploy"
+          }
+        },
+        {
+          "icon": "plus",
+          "id": "new-project-148",
+          "label": "New project",
+          "shortcut": [
+            "mod",
+            "shift",
+            "N"
+          ],
+          "subtitle": "Start from a template",
+          "tap": {
+            "action": "new-project"
+          }
+        },
+        {
+          "badge": {
+            "text": "3 new",
+            "tone": "info"
+          },
+          "icon": "inbox",
+          "id": "inbox-148",
+          "label": "Open inbox",
+          "tap": {
+            "url": "https://blocks.dev/inbox"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Navigation",
+      "items": [
+        {
+          "icon": "home",
+          "id": "home-149",
+          "label": "Home",
+          "shortcut": [
+            "alt",
+            "H"
+          ],
+          "tap": {
+            "url": "https://blocks.dev/"
+          }
+        },
+        {
+          "disabled": true,
+          "icon": "gear",
+          "id": "billing-149",
+          "label": "Billing settings",
+          "subtitle": "Owner only",
+          "tap": {
+            "url": "https://blocks.dev/billing"
+          }
+        },
+        {
+          "icon": "gear",
+          "id": "settings-149",
+          "label": "Settings",
+          "shortcut": [
+            "mod",
+            ","
+          ],
+          "tap": {
+            "url": "https://blocks.dev/settings"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Suggestions",
+      "items": [
+        {
+          "icon": "send",
+          "id": "new-deploy-150",
+          "keywords": [
+            "ship",
+            "release"
+          ],
+          "label": "New deploy",
+          "shortcut": [
+            "mod",
+            "D"
+          ],
+          "subtitle": "Ship a service to an environment",
+          "tap": {
+            "action": "new-deploy"
+          }
+        },
+        {
+          "icon": "plus",
+          "id": "new-project-150",
+          "label": "New project",
+          "shortcut": [
+            "mod",
+            "shift",
+            "N"
+          ],
+          "subtitle": "Start from a template",
+          "tap": {
+            "action": "new-project"
+          }
+        },
+        {
+          "badge": {
+            "text": "3 new",
+            "tone": "info"
+          },
+          "icon": "inbox",
+          "id": "inbox-150",
+          "label": "Open inbox",
+          "tap": {
+            "url": "https://blocks.dev/inbox"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Navigation",
+      "items": [
+        {
+          "icon": "home",
+          "id": "home-151",
+          "label": "Home",
+          "shortcut": [
+            "alt",
+            "H"
+          ],
+          "tap": {
+            "url": "https://blocks.dev/"
+          }
+        },
+        {
+          "disabled": true,
+          "icon": "gear",
+          "id": "billing-151",
+          "label": "Billing settings",
+          "subtitle": "Owner only",
+          "tap": {
+            "url": "https://blocks.dev/billing"
+          }
+        },
+        {
+          "icon": "gear",
+          "id": "settings-151",
+          "label": "Settings",
+          "shortcut": [
+            "mod",
+            ","
+          ],
+          "tap": {
+            "url": "https://blocks.dev/settings"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Suggestions",
+      "items": [
+        {
+          "icon": "send",
+          "id": "new-deploy-152",
+          "keywords": [
+            "ship",
+            "release"
+          ],
+          "label": "New deploy",
+          "shortcut": [
+            "mod",
+            "D"
+          ],
+          "subtitle": "Ship a service to an environment",
+          "tap": {
+            "action": "new-deploy"
+          }
+        },
+        {
+          "icon": "plus",
+          "id": "new-project-152",
+          "label": "New project",
+          "shortcut": [
+            "mod",
+            "shift",
+            "N"
+          ],
+          "subtitle": "Start from a template",
+          "tap": {
+            "action": "new-project"
+          }
+        },
+        {
+          "badge": {
+            "text": "3 new",
+            "tone": "info"
+          },
+          "icon": "inbox",
+          "id": "inbox-152",
+          "label": "Open inbox",
+          "tap": {
+            "url": "https://blocks.dev/inbox"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Navigation",
+      "items": [
+        {
+          "icon": "home",
+          "id": "home-153",
+          "label": "Home",
+          "shortcut": [
+            "alt",
+            "H"
+          ],
+          "tap": {
+            "url": "https://blocks.dev/"
+          }
+        },
+        {
+          "disabled": true,
+          "icon": "gear",
+          "id": "billing-153",
+          "label": "Billing settings",
+          "subtitle": "Owner only",
+          "tap": {
+            "url": "https://blocks.dev/billing"
+          }
+        },
+        {
+          "icon": "gear",
+          "id": "settings-153",
+          "label": "Settings",
+          "shortcut": [
+            "mod",
+            ","
+          ],
+          "tap": {
+            "url": "https://blocks.dev/settings"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Suggestions",
+      "items": [
+        {
+          "icon": "send",
+          "id": "new-deploy-154",
+          "keywords": [
+            "ship",
+            "release"
+          ],
+          "label": "New deploy",
+          "shortcut": [
+            "mod",
+            "D"
+          ],
+          "subtitle": "Ship a service to an environment",
+          "tap": {
+            "action": "new-deploy"
+          }
+        },
+        {
+          "icon": "plus",
+          "id": "new-project-154",
+          "label": "New project",
+          "shortcut": [
+            "mod",
+            "shift",
+            "N"
+          ],
+          "subtitle": "Start from a template",
+          "tap": {
+            "action": "new-project"
+          }
+        },
+        {
+          "badge": {
+            "text": "3 new",
+            "tone": "info"
+          },
+          "icon": "inbox",
+          "id": "inbox-154",
+          "label": "Open inbox",
+          "tap": {
+            "url": "https://blocks.dev/inbox"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Navigation",
+      "items": [
+        {
+          "icon": "home",
+          "id": "home-155",
+          "label": "Home",
+          "shortcut": [
+            "alt",
+            "H"
+          ],
+          "tap": {
+            "url": "https://blocks.dev/"
+          }
+        },
+        {
+          "disabled": true,
+          "icon": "gear",
+          "id": "billing-155",
+          "label": "Billing settings",
+          "subtitle": "Owner only",
+          "tap": {
+            "url": "https://blocks.dev/billing"
+          }
+        },
+        {
+          "icon": "gear",
+          "id": "settings-155",
+          "label": "Settings",
+          "shortcut": [
+            "mod",
+            ","
+          ],
+          "tap": {
+            "url": "https://blocks.dev/settings"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Suggestions",
+      "items": [
+        {
+          "icon": "send",
+          "id": "new-deploy-156",
+          "keywords": [
+            "ship",
+            "release"
+          ],
+          "label": "New deploy",
+          "shortcut": [
+            "mod",
+            "D"
+          ],
+          "subtitle": "Ship a service to an environment",
+          "tap": {
+            "action": "new-deploy"
+          }
+        },
+        {
+          "icon": "plus",
+          "id": "new-project-156",
+          "label": "New project",
+          "shortcut": [
+            "mod",
+            "shift",
+            "N"
+          ],
+          "subtitle": "Start from a template",
+          "tap": {
+            "action": "new-project"
+          }
+        },
+        {
+          "badge": {
+            "text": "3 new",
+            "tone": "info"
+          },
+          "icon": "inbox",
+          "id": "inbox-156",
+          "label": "Open inbox",
+          "tap": {
+            "url": "https://blocks.dev/inbox"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Navigation",
+      "items": [
+        {
+          "icon": "home",
+          "id": "home-157",
+          "label": "Home",
+          "shortcut": [
+            "alt",
+            "H"
+          ],
+          "tap": {
+            "url": "https://blocks.dev/"
+          }
+        },
+        {
+          "disabled": true,
+          "icon": "gear",
+          "id": "billing-157",
+          "label": "Billing settings",
+          "subtitle": "Owner only",
+          "tap": {
+            "url": "https://blocks.dev/billing"
+          }
+        },
+        {
+          "icon": "gear",
+          "id": "settings-157",
+          "label": "Settings",
+          "shortcut": [
+            "mod",
+            ","
+          ],
+          "tap": {
+            "url": "https://blocks.dev/settings"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Suggestions",
+      "items": [
+        {
+          "icon": "send",
+          "id": "new-deploy-158",
+          "keywords": [
+            "ship",
+            "release"
+          ],
+          "label": "New deploy",
+          "shortcut": [
+            "mod",
+            "D"
+          ],
+          "subtitle": "Ship a service to an environment",
+          "tap": {
+            "action": "new-deploy"
+          }
+        },
+        {
+          "icon": "plus",
+          "id": "new-project-158",
+          "label": "New project",
+          "shortcut": [
+            "mod",
+            "shift",
+            "N"
+          ],
+          "subtitle": "Start from a template",
+          "tap": {
+            "action": "new-project"
+          }
+        },
+        {
+          "badge": {
+            "text": "3 new",
+            "tone": "info"
+          },
+          "icon": "inbox",
+          "id": "inbox-158",
+          "label": "Open inbox",
+          "tap": {
+            "url": "https://blocks.dev/inbox"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Navigation",
+      "items": [
+        {
+          "icon": "home",
+          "id": "home-159",
+          "label": "Home",
+          "shortcut": [
+            "alt",
+            "H"
+          ],
+          "tap": {
+            "url": "https://blocks.dev/"
+          }
+        },
+        {
+          "disabled": true,
+          "icon": "gear",
+          "id": "billing-159",
+          "label": "Billing settings",
+          "subtitle": "Owner only",
+          "tap": {
+            "url": "https://blocks.dev/billing"
+          }
+        },
+        {
+          "icon": "gear",
+          "id": "settings-159",
+          "label": "Settings",
+          "shortcut": [
+            "mod",
+            ","
+          ],
+          "tap": {
+            "url": "https://blocks.dev/settings"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Suggestions",
+      "items": [
+        {
+          "icon": "send",
+          "id": "new-deploy-160",
+          "keywords": [
+            "ship",
+            "release"
+          ],
+          "label": "New deploy",
+          "shortcut": [
+            "mod",
+            "D"
+          ],
+          "subtitle": "Ship a service to an environment",
+          "tap": {
+            "action": "new-deploy"
+          }
+        },
+        {
+          "icon": "plus",
+          "id": "new-project-160",
+          "label": "New project",
+          "shortcut": [
+            "mod",
+            "shift",
+            "N"
+          ],
+          "subtitle": "Start from a template",
+          "tap": {
+            "action": "new-project"
+          }
+        },
+        {
+          "badge": {
+            "text": "3 new",
+            "tone": "info"
+          },
+          "icon": "inbox",
+          "id": "inbox-160",
+          "label": "Open inbox",
+          "tap": {
+            "url": "https://blocks.dev/inbox"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Navigation",
+      "items": [
+        {
+          "icon": "home",
+          "id": "home-161",
+          "label": "Home",
+          "shortcut": [
+            "alt",
+            "H"
+          ],
+          "tap": {
+            "url": "https://blocks.dev/"
+          }
+        },
+        {
+          "disabled": true,
+          "icon": "gear",
+          "id": "billing-161",
+          "label": "Billing settings",
+          "subtitle": "Owner only",
+          "tap": {
+            "url": "https://blocks.dev/billing"
+          }
+        },
+        {
+          "icon": "gear",
+          "id": "settings-161",
+          "label": "Settings",
+          "shortcut": [
+            "mod",
+            ","
+          ],
+          "tap": {
+            "url": "https://blocks.dev/settings"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Suggestions",
+      "items": [
+        {
+          "icon": "send",
+          "id": "new-deploy-162",
+          "keywords": [
+            "ship",
+            "release"
+          ],
+          "label": "New deploy",
+          "shortcut": [
+            "mod",
+            "D"
+          ],
+          "subtitle": "Ship a service to an environment",
+          "tap": {
+            "action": "new-deploy"
+          }
+        },
+        {
+          "icon": "plus",
+          "id": "new-project-162",
+          "label": "New project",
+          "shortcut": [
+            "mod",
+            "shift",
+            "N"
+          ],
+          "subtitle": "Start from a template",
+          "tap": {
+            "action": "new-project"
+          }
+        },
+        {
+          "badge": {
+            "text": "3 new",
+            "tone": "info"
+          },
+          "icon": "inbox",
+          "id": "inbox-162",
+          "label": "Open inbox",
+          "tap": {
+            "url": "https://blocks.dev/inbox"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Navigation",
+      "items": [
+        {
+          "icon": "home",
+          "id": "home-163",
+          "label": "Home",
+          "shortcut": [
+            "alt",
+            "H"
+          ],
+          "tap": {
+            "url": "https://blocks.dev/"
+          }
+        },
+        {
+          "disabled": true,
+          "icon": "gear",
+          "id": "billing-163",
+          "label": "Billing settings",
+          "subtitle": "Owner only",
+          "tap": {
+            "url": "https://blocks.dev/billing"
+          }
+        },
+        {
+          "icon": "gear",
+          "id": "settings-163",
+          "label": "Settings",
+          "shortcut": [
+            "mod",
+            ","
+          ],
+          "tap": {
+            "url": "https://blocks.dev/settings"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Suggestions",
+      "items": [
+        {
+          "icon": "send",
+          "id": "new-deploy-164",
+          "keywords": [
+            "ship",
+            "release"
+          ],
+          "label": "New deploy",
+          "shortcut": [
+            "mod",
+            "D"
+          ],
+          "subtitle": "Ship a service to an environment",
+          "tap": {
+            "action": "new-deploy"
+          }
+        },
+        {
+          "icon": "plus",
+          "id": "new-project-164",
+          "label": "New project",
+          "shortcut": [
+            "mod",
+            "shift",
+            "N"
+          ],
+          "subtitle": "Start from a template",
+          "tap": {
+            "action": "new-project"
+          }
+        },
+        {
+          "badge": {
+            "text": "3 new",
+            "tone": "info"
+          },
+          "icon": "inbox",
+          "id": "inbox-164",
+          "label": "Open inbox",
+          "tap": {
+            "url": "https://blocks.dev/inbox"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Navigation",
+      "items": [
+        {
+          "icon": "home",
+          "id": "home-165",
+          "label": "Home",
+          "shortcut": [
+            "alt",
+            "H"
+          ],
+          "tap": {
+            "url": "https://blocks.dev/"
+          }
+        },
+        {
+          "disabled": true,
+          "icon": "gear",
+          "id": "billing-165",
+          "label": "Billing settings",
+          "subtitle": "Owner only",
+          "tap": {
+            "url": "https://blocks.dev/billing"
+          }
+        },
+        {
+          "icon": "gear",
+          "id": "settings-165",
+          "label": "Settings",
+          "shortcut": [
+            "mod",
+            ","
+          ],
+          "tap": {
+            "url": "https://blocks.dev/settings"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Suggestions",
+      "items": [
+        {
+          "icon": "send",
+          "id": "new-deploy-166",
+          "keywords": [
+            "ship",
+            "release"
+          ],
+          "label": "New deploy",
+          "shortcut": [
+            "mod",
+            "D"
+          ],
+          "subtitle": "Ship a service to an environment",
+          "tap": {
+            "action": "new-deploy"
+          }
+        },
+        {
+          "icon": "plus",
+          "id": "new-project-166",
+          "label": "New project",
+          "shortcut": [
+            "mod",
+            "shift",
+            "N"
+          ],
+          "subtitle": "Start from a template",
+          "tap": {
+            "action": "new-project"
+          }
+        },
+        {
+          "badge": {
+            "text": "3 new",
+            "tone": "info"
+          },
+          "icon": "inbox",
+          "id": "inbox-166",
+          "label": "Open inbox",
+          "tap": {
+            "url": "https://blocks.dev/inbox"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Navigation",
+      "items": [
+        {
+          "icon": "home",
+          "id": "home-167",
+          "label": "Home",
+          "shortcut": [
+            "alt",
+            "H"
+          ],
+          "tap": {
+            "url": "https://blocks.dev/"
+          }
+        },
+        {
+          "disabled": true,
+          "icon": "gear",
+          "id": "billing-167",
+          "label": "Billing settings",
+          "subtitle": "Owner only",
+          "tap": {
+            "url": "https://blocks.dev/billing"
+          }
+        },
+        {
+          "icon": "gear",
+          "id": "settings-167",
+          "label": "Settings",
+          "shortcut": [
+            "mod",
+            ","
+          ],
+          "tap": {
+            "url": "https://blocks.dev/settings"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Suggestions",
+      "items": [
+        {
+          "icon": "send",
+          "id": "new-deploy-168",
+          "keywords": [
+            "ship",
+            "release"
+          ],
+          "label": "New deploy",
+          "shortcut": [
+            "mod",
+            "D"
+          ],
+          "subtitle": "Ship a service to an environment",
+          "tap": {
+            "action": "new-deploy"
+          }
+        },
+        {
+          "icon": "plus",
+          "id": "new-project-168",
+          "label": "New project",
+          "shortcut": [
+            "mod",
+            "shift",
+            "N"
+          ],
+          "subtitle": "Start from a template",
+          "tap": {
+            "action": "new-project"
+          }
+        },
+        {
+          "badge": {
+            "text": "3 new",
+            "tone": "info"
+          },
+          "icon": "inbox",
+          "id": "inbox-168",
+          "label": "Open inbox",
+          "tap": {
+            "url": "https://blocks.dev/inbox"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Navigation",
+      "items": [
+        {
+          "icon": "home",
+          "id": "home-169",
+          "label": "Home",
+          "shortcut": [
+            "alt",
+            "H"
+          ],
+          "tap": {
+            "url": "https://blocks.dev/"
+          }
+        },
+        {
+          "disabled": true,
+          "icon": "gear",
+          "id": "billing-169",
+          "label": "Billing settings",
+          "subtitle": "Owner only",
+          "tap": {
+            "url": "https://blocks.dev/billing"
+          }
+        },
+        {
+          "icon": "gear",
+          "id": "settings-169",
+          "label": "Settings",
+          "shortcut": [
+            "mod",
+            ","
+          ],
+          "tap": {
+            "url": "https://blocks.dev/settings"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Suggestions",
+      "items": [
+        {
+          "icon": "send",
+          "id": "new-deploy-170",
+          "keywords": [
+            "ship",
+            "release"
+          ],
+          "label": "New deploy",
+          "shortcut": [
+            "mod",
+            "D"
+          ],
+          "subtitle": "Ship a service to an environment",
+          "tap": {
+            "action": "new-deploy"
+          }
+        },
+        {
+          "icon": "plus",
+          "id": "new-project-170",
+          "label": "New project",
+          "shortcut": [
+            "mod",
+            "shift",
+            "N"
+          ],
+          "subtitle": "Start from a template",
+          "tap": {
+            "action": "new-project"
+          }
+        },
+        {
+          "badge": {
+            "text": "3 new",
+            "tone": "info"
+          },
+          "icon": "inbox",
+          "id": "inbox-170",
+          "label": "Open inbox",
+          "tap": {
+            "url": "https://blocks.dev/inbox"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Navigation",
+      "items": [
+        {
+          "icon": "home",
+          "id": "home-171",
+          "label": "Home",
+          "shortcut": [
+            "alt",
+            "H"
+          ],
+          "tap": {
+            "url": "https://blocks.dev/"
+          }
+        },
+        {
+          "disabled": true,
+          "icon": "gear",
+          "id": "billing-171",
+          "label": "Billing settings",
+          "subtitle": "Owner only",
+          "tap": {
+            "url": "https://blocks.dev/billing"
+          }
+        },
+        {
+          "icon": "gear",
+          "id": "settings-171",
+          "label": "Settings",
+          "shortcut": [
+            "mod",
+            ","
+          ],
+          "tap": {
+            "url": "https://blocks.dev/settings"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Suggestions",
+      "items": [
+        {
+          "icon": "send",
+          "id": "new-deploy-172",
+          "keywords": [
+            "ship",
+            "release"
+          ],
+          "label": "New deploy",
+          "shortcut": [
+            "mod",
+            "D"
+          ],
+          "subtitle": "Ship a service to an environment",
+          "tap": {
+            "action": "new-deploy"
+          }
+        },
+        {
+          "icon": "plus",
+          "id": "new-project-172",
+          "label": "New project",
+          "shortcut": [
+            "mod",
+            "shift",
+            "N"
+          ],
+          "subtitle": "Start from a template",
+          "tap": {
+            "action": "new-project"
+          }
+        },
+        {
+          "badge": {
+            "text": "3 new",
+            "tone": "info"
+          },
+          "icon": "inbox",
+          "id": "inbox-172",
+          "label": "Open inbox",
+          "tap": {
+            "url": "https://blocks.dev/inbox"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Navigation",
+      "items": [
+        {
+          "icon": "home",
+          "id": "home-173",
+          "label": "Home",
+          "shortcut": [
+            "alt",
+            "H"
+          ],
+          "tap": {
+            "url": "https://blocks.dev/"
+          }
+        },
+        {
+          "disabled": true,
+          "icon": "gear",
+          "id": "billing-173",
+          "label": "Billing settings",
+          "subtitle": "Owner only",
+          "tap": {
+            "url": "https://blocks.dev/billing"
+          }
+        },
+        {
+          "icon": "gear",
+          "id": "settings-173",
+          "label": "Settings",
+          "shortcut": [
+            "mod",
+            ","
+          ],
+          "tap": {
+            "url": "https://blocks.dev/settings"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Suggestions",
+      "items": [
+        {
+          "icon": "send",
+          "id": "new-deploy-174",
+          "keywords": [
+            "ship",
+            "release"
+          ],
+          "label": "New deploy",
+          "shortcut": [
+            "mod",
+            "D"
+          ],
+          "subtitle": "Ship a service to an environment",
+          "tap": {
+            "action": "new-deploy"
+          }
+        },
+        {
+          "icon": "plus",
+          "id": "new-project-174",
+          "label": "New project",
+          "shortcut": [
+            "mod",
+            "shift",
+            "N"
+          ],
+          "subtitle": "Start from a template",
+          "tap": {
+            "action": "new-project"
+          }
+        },
+        {
+          "badge": {
+            "text": "3 new",
+            "tone": "info"
+          },
+          "icon": "inbox",
+          "id": "inbox-174",
+          "label": "Open inbox",
+          "tap": {
+            "url": "https://blocks.dev/inbox"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Navigation",
+      "items": [
+        {
+          "icon": "home",
+          "id": "home-175",
+          "label": "Home",
+          "shortcut": [
+            "alt",
+            "H"
+          ],
+          "tap": {
+            "url": "https://blocks.dev/"
+          }
+        },
+        {
+          "disabled": true,
+          "icon": "gear",
+          "id": "billing-175",
+          "label": "Billing settings",
+          "subtitle": "Owner only",
+          "tap": {
+            "url": "https://blocks.dev/billing"
+          }
+        },
+        {
+          "icon": "gear",
+          "id": "settings-175",
+          "label": "Settings",
+          "shortcut": [
+            "mod",
+            ","
+          ],
+          "tap": {
+            "url": "https://blocks.dev/settings"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Suggestions",
+      "items": [
+        {
+          "icon": "send",
+          "id": "new-deploy-176",
+          "keywords": [
+            "ship",
+            "release"
+          ],
+          "label": "New deploy",
+          "shortcut": [
+            "mod",
+            "D"
+          ],
+          "subtitle": "Ship a service to an environment",
+          "tap": {
+            "action": "new-deploy"
+          }
+        },
+        {
+          "icon": "plus",
+          "id": "new-project-176",
+          "label": "New project",
+          "shortcut": [
+            "mod",
+            "shift",
+            "N"
+          ],
+          "subtitle": "Start from a template",
+          "tap": {
+            "action": "new-project"
+          }
+        },
+        {
+          "badge": {
+            "text": "3 new",
+            "tone": "info"
+          },
+          "icon": "inbox",
+          "id": "inbox-176",
+          "label": "Open inbox",
+          "tap": {
+            "url": "https://blocks.dev/inbox"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Navigation",
+      "items": [
+        {
+          "icon": "home",
+          "id": "home-177",
+          "label": "Home",
+          "shortcut": [
+            "alt",
+            "H"
+          ],
+          "tap": {
+            "url": "https://blocks.dev/"
+          }
+        },
+        {
+          "disabled": true,
+          "icon": "gear",
+          "id": "billing-177",
+          "label": "Billing settings",
+          "subtitle": "Owner only",
+          "tap": {
+            "url": "https://blocks.dev/billing"
+          }
+        },
+        {
+          "icon": "gear",
+          "id": "settings-177",
+          "label": "Settings",
+          "shortcut": [
+            "mod",
+            ","
+          ],
+          "tap": {
+            "url": "https://blocks.dev/settings"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Suggestions",
+      "items": [
+        {
+          "icon": "send",
+          "id": "new-deploy-178",
+          "keywords": [
+            "ship",
+            "release"
+          ],
+          "label": "New deploy",
+          "shortcut": [
+            "mod",
+            "D"
+          ],
+          "subtitle": "Ship a service to an environment",
+          "tap": {
+            "action": "new-deploy"
+          }
+        },
+        {
+          "icon": "plus",
+          "id": "new-project-178",
+          "label": "New project",
+          "shortcut": [
+            "mod",
+            "shift",
+            "N"
+          ],
+          "subtitle": "Start from a template",
+          "tap": {
+            "action": "new-project"
+          }
+        },
+        {
+          "badge": {
+            "text": "3 new",
+            "tone": "info"
+          },
+          "icon": "inbox",
+          "id": "inbox-178",
+          "label": "Open inbox",
+          "tap": {
+            "url": "https://blocks.dev/inbox"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Navigation",
+      "items": [
+        {
+          "icon": "home",
+          "id": "home-179",
+          "label": "Home",
+          "shortcut": [
+            "alt",
+            "H"
+          ],
+          "tap": {
+            "url": "https://blocks.dev/"
+          }
+        },
+        {
+          "disabled": true,
+          "icon": "gear",
+          "id": "billing-179",
+          "label": "Billing settings",
+          "subtitle": "Owner only",
+          "tap": {
+            "url": "https://blocks.dev/billing"
+          }
+        },
+        {
+          "icon": "gear",
+          "id": "settings-179",
+          "label": "Settings",
+          "shortcut": [
+            "mod",
+            ","
+          ],
+          "tap": {
+            "url": "https://blocks.dev/settings"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Suggestions",
+      "items": [
+        {
+          "icon": "send",
+          "id": "new-deploy-180",
+          "keywords": [
+            "ship",
+            "release"
+          ],
+          "label": "New deploy",
+          "shortcut": [
+            "mod",
+            "D"
+          ],
+          "subtitle": "Ship a service to an environment",
+          "tap": {
+            "action": "new-deploy"
+          }
+        },
+        {
+          "icon": "plus",
+          "id": "new-project-180",
+          "label": "New project",
+          "shortcut": [
+            "mod",
+            "shift",
+            "N"
+          ],
+          "subtitle": "Start from a template",
+          "tap": {
+            "action": "new-project"
+          }
+        },
+        {
+          "badge": {
+            "text": "3 new",
+            "tone": "info"
+          },
+          "icon": "inbox",
+          "id": "inbox-180",
+          "label": "Open inbox",
+          "tap": {
+            "url": "https://blocks.dev/inbox"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Navigation",
+      "items": [
+        {
+          "icon": "home",
+          "id": "home-181",
+          "label": "Home",
+          "shortcut": [
+            "alt",
+            "H"
+          ],
+          "tap": {
+            "url": "https://blocks.dev/"
+          }
+        },
+        {
+          "disabled": true,
+          "icon": "gear",
+          "id": "billing-181",
+          "label": "Billing settings",
+          "subtitle": "Owner only",
+          "tap": {
+            "url": "https://blocks.dev/billing"
+          }
+        },
+        {
+          "icon": "gear",
+          "id": "settings-181",
+          "label": "Settings",
+          "shortcut": [
+            "mod",
+            ","
+          ],
+          "tap": {
+            "url": "https://blocks.dev/settings"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Suggestions",
+      "items": [
+        {
+          "icon": "send",
+          "id": "new-deploy-182",
+          "keywords": [
+            "ship",
+            "release"
+          ],
+          "label": "New deploy",
+          "shortcut": [
+            "mod",
+            "D"
+          ],
+          "subtitle": "Ship a service to an environment",
+          "tap": {
+            "action": "new-deploy"
+          }
+        },
+        {
+          "icon": "plus",
+          "id": "new-project-182",
+          "label": "New project",
+          "shortcut": [
+            "mod",
+            "shift",
+            "N"
+          ],
+          "subtitle": "Start from a template",
+          "tap": {
+            "action": "new-project"
+          }
+        },
+        {
+          "badge": {
+            "text": "3 new",
+            "tone": "info"
+          },
+          "icon": "inbox",
+          "id": "inbox-182",
+          "label": "Open inbox",
+          "tap": {
+            "url": "https://blocks.dev/inbox"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Navigation",
+      "items": [
+        {
+          "icon": "home",
+          "id": "home-183",
+          "label": "Home",
+          "shortcut": [
+            "alt",
+            "H"
+          ],
+          "tap": {
+            "url": "https://blocks.dev/"
+          }
+        },
+        {
+          "disabled": true,
+          "icon": "gear",
+          "id": "billing-183",
+          "label": "Billing settings",
+          "subtitle": "Owner only",
+          "tap": {
+            "url": "https://blocks.dev/billing"
+          }
+        },
+        {
+          "icon": "gear",
+          "id": "settings-183",
+          "label": "Settings",
+          "shortcut": [
+            "mod",
+            ","
+          ],
+          "tap": {
+            "url": "https://blocks.dev/settings"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Suggestions",
+      "items": [
+        {
+          "icon": "send",
+          "id": "new-deploy-184",
+          "keywords": [
+            "ship",
+            "release"
+          ],
+          "label": "New deploy",
+          "shortcut": [
+            "mod",
+            "D"
+          ],
+          "subtitle": "Ship a service to an environment",
+          "tap": {
+            "action": "new-deploy"
+          }
+        },
+        {
+          "icon": "plus",
+          "id": "new-project-184",
+          "label": "New project",
+          "shortcut": [
+            "mod",
+            "shift",
+            "N"
+          ],
+          "subtitle": "Start from a template",
+          "tap": {
+            "action": "new-project"
+          }
+        },
+        {
+          "badge": {
+            "text": "3 new",
+            "tone": "info"
+          },
+          "icon": "inbox",
+          "id": "inbox-184",
+          "label": "Open inbox",
+          "tap": {
+            "url": "https://blocks.dev/inbox"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Navigation",
+      "items": [
+        {
+          "icon": "home",
+          "id": "home-185",
+          "label": "Home",
+          "shortcut": [
+            "alt",
+            "H"
+          ],
+          "tap": {
+            "url": "https://blocks.dev/"
+          }
+        },
+        {
+          "disabled": true,
+          "icon": "gear",
+          "id": "billing-185",
+          "label": "Billing settings",
+          "subtitle": "Owner only",
+          "tap": {
+            "url": "https://blocks.dev/billing"
+          }
+        },
+        {
+          "icon": "gear",
+          "id": "settings-185",
+          "label": "Settings",
+          "shortcut": [
+            "mod",
+            ","
+          ],
+          "tap": {
+            "url": "https://blocks.dev/settings"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Suggestions",
+      "items": [
+        {
+          "icon": "send",
+          "id": "new-deploy-186",
+          "keywords": [
+            "ship",
+            "release"
+          ],
+          "label": "New deploy",
+          "shortcut": [
+            "mod",
+            "D"
+          ],
+          "subtitle": "Ship a service to an environment",
+          "tap": {
+            "action": "new-deploy"
+          }
+        },
+        {
+          "icon": "plus",
+          "id": "new-project-186",
+          "label": "New project",
+          "shortcut": [
+            "mod",
+            "shift",
+            "N"
+          ],
+          "subtitle": "Start from a template",
+          "tap": {
+            "action": "new-project"
+          }
+        },
+        {
+          "badge": {
+            "text": "3 new",
+            "tone": "info"
+          },
+          "icon": "inbox",
+          "id": "inbox-186",
+          "label": "Open inbox",
+          "tap": {
+            "url": "https://blocks.dev/inbox"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Navigation",
+      "items": [
+        {
+          "icon": "home",
+          "id": "home-187",
+          "label": "Home",
+          "shortcut": [
+            "alt",
+            "H"
+          ],
+          "tap": {
+            "url": "https://blocks.dev/"
+          }
+        },
+        {
+          "disabled": true,
+          "icon": "gear",
+          "id": "billing-187",
+          "label": "Billing settings",
+          "subtitle": "Owner only",
+          "tap": {
+            "url": "https://blocks.dev/billing"
+          }
+        },
+        {
+          "icon": "gear",
+          "id": "settings-187",
+          "label": "Settings",
+          "shortcut": [
+            "mod",
+            ","
+          ],
+          "tap": {
+            "url": "https://blocks.dev/settings"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Suggestions",
+      "items": [
+        {
+          "icon": "send",
+          "id": "new-deploy-188",
+          "keywords": [
+            "ship",
+            "release"
+          ],
+          "label": "New deploy",
+          "shortcut": [
+            "mod",
+            "D"
+          ],
+          "subtitle": "Ship a service to an environment",
+          "tap": {
+            "action": "new-deploy"
+          }
+        },
+        {
+          "icon": "plus",
+          "id": "new-project-188",
+          "label": "New project",
+          "shortcut": [
+            "mod",
+            "shift",
+            "N"
+          ],
+          "subtitle": "Start from a template",
+          "tap": {
+            "action": "new-project"
+          }
+        },
+        {
+          "badge": {
+            "text": "3 new",
+            "tone": "info"
+          },
+          "icon": "inbox",
+          "id": "inbox-188",
+          "label": "Open inbox",
+          "tap": {
+            "url": "https://blocks.dev/inbox"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Navigation",
+      "items": [
+        {
+          "icon": "home",
+          "id": "home-189",
+          "label": "Home",
+          "shortcut": [
+            "alt",
+            "H"
+          ],
+          "tap": {
+            "url": "https://blocks.dev/"
+          }
+        },
+        {
+          "disabled": true,
+          "icon": "gear",
+          "id": "billing-189",
+          "label": "Billing settings",
+          "subtitle": "Owner only",
+          "tap": {
+            "url": "https://blocks.dev/billing"
+          }
+        },
+        {
+          "icon": "gear",
+          "id": "settings-189",
+          "label": "Settings",
+          "shortcut": [
+            "mod",
+            ","
+          ],
+          "tap": {
+            "url": "https://blocks.dev/settings"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Suggestions",
+      "items": [
+        {
+          "icon": "send",
+          "id": "new-deploy-190",
+          "keywords": [
+            "ship",
+            "release"
+          ],
+          "label": "New deploy",
+          "shortcut": [
+            "mod",
+            "D"
+          ],
+          "subtitle": "Ship a service to an environment",
+          "tap": {
+            "action": "new-deploy"
+          }
+        },
+        {
+          "icon": "plus",
+          "id": "new-project-190",
+          "label": "New project",
+          "shortcut": [
+            "mod",
+            "shift",
+            "N"
+          ],
+          "subtitle": "Start from a template",
+          "tap": {
+            "action": "new-project"
+          }
+        },
+        {
+          "badge": {
+            "text": "3 new",
+            "tone": "info"
+          },
+          "icon": "inbox",
+          "id": "inbox-190",
+          "label": "Open inbox",
+          "tap": {
+            "url": "https://blocks.dev/inbox"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Navigation",
+      "items": [
+        {
+          "icon": "home",
+          "id": "home-191",
+          "label": "Home",
+          "shortcut": [
+            "alt",
+            "H"
+          ],
+          "tap": {
+            "url": "https://blocks.dev/"
+          }
+        },
+        {
+          "disabled": true,
+          "icon": "gear",
+          "id": "billing-191",
+          "label": "Billing settings",
+          "subtitle": "Owner only",
+          "tap": {
+            "url": "https://blocks.dev/billing"
+          }
+        },
+        {
+          "icon": "gear",
+          "id": "settings-191",
+          "label": "Settings",
+          "shortcut": [
+            "mod",
+            ","
+          ],
+          "tap": {
+            "url": "https://blocks.dev/settings"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Suggestions",
+      "items": [
+        {
+          "icon": "send",
+          "id": "new-deploy-192",
+          "keywords": [
+            "ship",
+            "release"
+          ],
+          "label": "New deploy",
+          "shortcut": [
+            "mod",
+            "D"
+          ],
+          "subtitle": "Ship a service to an environment",
+          "tap": {
+            "action": "new-deploy"
+          }
+        },
+        {
+          "icon": "plus",
+          "id": "new-project-192",
+          "label": "New project",
+          "shortcut": [
+            "mod",
+            "shift",
+            "N"
+          ],
+          "subtitle": "Start from a template",
+          "tap": {
+            "action": "new-project"
+          }
+        },
+        {
+          "badge": {
+            "text": "3 new",
+            "tone": "info"
+          },
+          "icon": "inbox",
+          "id": "inbox-192",
+          "label": "Open inbox",
+          "tap": {
+            "url": "https://blocks.dev/inbox"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Navigation",
+      "items": [
+        {
+          "icon": "home",
+          "id": "home-193",
+          "label": "Home",
+          "shortcut": [
+            "alt",
+            "H"
+          ],
+          "tap": {
+            "url": "https://blocks.dev/"
+          }
+        },
+        {
+          "disabled": true,
+          "icon": "gear",
+          "id": "billing-193",
+          "label": "Billing settings",
+          "subtitle": "Owner only",
+          "tap": {
+            "url": "https://blocks.dev/billing"
+          }
+        },
+        {
+          "icon": "gear",
+          "id": "settings-193",
+          "label": "Settings",
+          "shortcut": [
+            "mod",
+            ","
+          ],
+          "tap": {
+            "url": "https://blocks.dev/settings"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Suggestions",
+      "items": [
+        {
+          "icon": "send",
+          "id": "new-deploy-194",
+          "keywords": [
+            "ship",
+            "release"
+          ],
+          "label": "New deploy",
+          "shortcut": [
+            "mod",
+            "D"
+          ],
+          "subtitle": "Ship a service to an environment",
+          "tap": {
+            "action": "new-deploy"
+          }
+        },
+        {
+          "icon": "plus",
+          "id": "new-project-194",
+          "label": "New project",
+          "shortcut": [
+            "mod",
+            "shift",
+            "N"
+          ],
+          "subtitle": "Start from a template",
+          "tap": {
+            "action": "new-project"
+          }
+        },
+        {
+          "badge": {
+            "text": "3 new",
+            "tone": "info"
+          },
+          "icon": "inbox",
+          "id": "inbox-194",
+          "label": "Open inbox",
+          "tap": {
+            "url": "https://blocks.dev/inbox"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Navigation",
+      "items": [
+        {
+          "icon": "home",
+          "id": "home-195",
+          "label": "Home",
+          "shortcut": [
+            "alt",
+            "H"
+          ],
+          "tap": {
+            "url": "https://blocks.dev/"
+          }
+        },
+        {
+          "disabled": true,
+          "icon": "gear",
+          "id": "billing-195",
+          "label": "Billing settings",
+          "subtitle": "Owner only",
+          "tap": {
+            "url": "https://blocks.dev/billing"
+          }
+        },
+        {
+          "icon": "gear",
+          "id": "settings-195",
+          "label": "Settings",
+          "shortcut": [
+            "mod",
+            ","
+          ],
+          "tap": {
+            "url": "https://blocks.dev/settings"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Suggestions",
+      "items": [
+        {
+          "icon": "send",
+          "id": "new-deploy-196",
+          "keywords": [
+            "ship",
+            "release"
+          ],
+          "label": "New deploy",
+          "shortcut": [
+            "mod",
+            "D"
+          ],
+          "subtitle": "Ship a service to an environment",
+          "tap": {
+            "action": "new-deploy"
+          }
+        },
+        {
+          "icon": "plus",
+          "id": "new-project-196",
+          "label": "New project",
+          "shortcut": [
+            "mod",
+            "shift",
+            "N"
+          ],
+          "subtitle": "Start from a template",
+          "tap": {
+            "action": "new-project"
+          }
+        },
+        {
+          "badge": {
+            "text": "3 new",
+            "tone": "info"
+          },
+          "icon": "inbox",
+          "id": "inbox-196",
+          "label": "Open inbox",
+          "tap": {
+            "url": "https://blocks.dev/inbox"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Navigation",
+      "items": [
+        {
+          "icon": "home",
+          "id": "home-197",
+          "label": "Home",
+          "shortcut": [
+            "alt",
+            "H"
+          ],
+          "tap": {
+            "url": "https://blocks.dev/"
+          }
+        },
+        {
+          "disabled": true,
+          "icon": "gear",
+          "id": "billing-197",
+          "label": "Billing settings",
+          "subtitle": "Owner only",
+          "tap": {
+            "url": "https://blocks.dev/billing"
+          }
+        },
+        {
+          "icon": "gear",
+          "id": "settings-197",
+          "label": "Settings",
+          "shortcut": [
+            "mod",
+            ","
+          ],
+          "tap": {
+            "url": "https://blocks.dev/settings"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Suggestions",
+      "items": [
+        {
+          "icon": "send",
+          "id": "new-deploy-198",
+          "keywords": [
+            "ship",
+            "release"
+          ],
+          "label": "New deploy",
+          "shortcut": [
+            "mod",
+            "D"
+          ],
+          "subtitle": "Ship a service to an environment",
+          "tap": {
+            "action": "new-deploy"
+          }
+        },
+        {
+          "icon": "plus",
+          "id": "new-project-198",
+          "label": "New project",
+          "shortcut": [
+            "mod",
+            "shift",
+            "N"
+          ],
+          "subtitle": "Start from a template",
+          "tap": {
+            "action": "new-project"
+          }
+        },
+        {
+          "badge": {
+            "text": "3 new",
+            "tone": "info"
+          },
+          "icon": "inbox",
+          "id": "inbox-198",
+          "label": "Open inbox",
+          "tap": {
+            "url": "https://blocks.dev/inbox"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Navigation",
+      "items": [
+        {
+          "icon": "home",
+          "id": "home-199",
+          "label": "Home",
+          "shortcut": [
+            "alt",
+            "H"
+          ],
+          "tap": {
+            "url": "https://blocks.dev/"
+          }
+        },
+        {
+          "disabled": true,
+          "icon": "gear",
+          "id": "billing-199",
+          "label": "Billing settings",
+          "subtitle": "Owner only",
+          "tap": {
+            "url": "https://blocks.dev/billing"
+          }
+        },
+        {
+          "icon": "gear",
+          "id": "settings-199",
+          "label": "Settings",
+          "shortcut": [
+            "mod",
+            ","
+          ],
+          "tap": {
+            "url": "https://blocks.dev/settings"
+          }
+        }
+      ]
+    }
+  ],
+  "id": "cmd",
+  "placeholder": "Type a command or search…",
+  "query": "find",
+  "type": "command"
+}

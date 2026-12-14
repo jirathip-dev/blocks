@@ -452,7 +452,8 @@
               "alert",
               "skeleton",
               "pagination",
-              "tree"
+              "tree",
+              "command"
             ]
           },
           "type": "string"
@@ -1350,6 +1351,19 @@
           "properties": {
             "type": {
               "const": "tree",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "$ref": "#/$defs/Command",
+          "properties": {
+            "type": {
+              "const": "command",
               "type": "string"
             }
           },
@@ -2651,6 +2665,181 @@
           "type": "string"
         }
       ]
+    },
+    "Command": {
+      "additionalProperties": true,
+      "description": "A command palette: a search field over `groups` of commands that filters at once on the client (with `query`, the action read with `q` as you type, whose reply's groups replace these), ↑ ↓ Home End move a highlight that skips disabled commands, Enter runs it, `empty` shows when nothing matches and `footer` hints sit under it in a pop-up; inside a `modal` or the ⌘K bar it closes with Esc.",
+      "properties": {
+        "empty": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/EmptyState"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "footer": {
+          "items": {
+            "$ref": "#/$defs/CommandHint"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "groups": {
+          "items": {
+            "$ref": "#/$defs/CommandGroup"
+          },
+          "type": "array"
+        },
+        "id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "placeholder": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "query": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "show": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Expr"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "groups"
+      ],
+      "type": "object"
+    },
+    "CommandGroup": {
+      "description": "A run of commands under an optional `heading`.",
+      "properties": {
+        "heading": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "items": {
+          "items": {
+            "$ref": "#/$defs/CommandItem"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "items"
+      ],
+      "type": "object"
+    },
+    "CommandHint": {
+      "description": "One foot-line hint: its keycaps and what they do.",
+      "properties": {
+        "kbd": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "label": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "kbd",
+        "label"
+      ],
+      "type": "object"
+    },
+    "CommandItem": {
+      "description": "One command: its `label`, an optional grey `subtitle`, a built-in `icon` tile, extra match `keywords`, a `shortcut` chord holding `mod`, `ctrl` or `alt`, a `badge`, `disabled` to grey it out, and the `tap` it runs.",
+      "properties": {
+        "badge": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Label"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "disabled": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "icon": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "id": {
+          "type": "string"
+        },
+        "keywords": {
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "label": {
+          "type": "string"
+        },
+        "shortcut": {
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "subtitle": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "tap": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Tap"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "label"
+      ],
+      "type": "object"
     },
     "Composer": {
       "additionalProperties": true,

@@ -92,6 +92,7 @@ extension Block {
         case .skeleton(let b): [b.label]
         case .pagination(let b): [b.label, b.name]
         case .tree(let b): [b.title]
+        case .command(let b): [b.placeholder]
         default: []
         }
     }
@@ -112,6 +113,7 @@ internal struct KindView: View {
         case .chart(let block): ChartBlock(block: block)
         case .chips(let block): ChipsBlock(block: block)
         case .choice(let block): ChoiceBlock(block: block)
+        case .command(let block): CommandBlock(block: block)
         case .composer(let block): ComposerBlock(block: block)
         case .config(let block): ConfigBlock(block: block)
         case .diagram(let block): DiagramBlock(block: block)

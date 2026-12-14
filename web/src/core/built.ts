@@ -1,6 +1,6 @@
 import type { Of } from "../gen/builders.ts";
 import { hooks } from "../gen/hooks.ts";
-import type { Boxplot, Fallback, Gauge, Plot, Table, Tree } from "../gen/types.ts";
+import type { Boxplot, Command, Fallback, Gauge, Plot, Table, Tree } from "../gen/types.ts";
 import { boxFallback } from "./kind/boxplot.ts";
 import { gaugeFallback } from "./kind/gauge.ts";
 import { LOADING } from "./kind/skeleton.ts";
@@ -8,6 +8,7 @@ import { isPlotted, fallback as plotted } from "./kind/plot.ts";
 import { fallback as termed, isTerminal } from "./kind/terminal.ts";
 import { worked } from "./kind/table.ts";
 import { treeFallback } from "./kind/tree.ts";
+import { commandFallback } from "./kind/command.ts";
 import { total, unit } from "./table.ts";
 
 const checked: unique symbol = Symbol("built");
@@ -27,6 +28,7 @@ const isPlot = (o: Obj): o is Obj & Plot => isPlotted(o) && typeof o["title"] ==
 const isBoxplot = (o: Obj): o is Obj & Boxplot => (o["type"] === "boxplot" || (o["type"] === "chart" && o["chart"] === "box")) && typeof o["title"] === "string" && Array.isArray(o["boxes"]);
 const isGauge = (o: Obj): o is Obj & Gauge => o["type"] === "gauge" && typeof o["title"] === "string";
 const isTree = (o: Obj): o is Obj & Tree => o["type"] === "tree" && Array.isArray(o["nodes"]);
+const isCommand = (o: Obj): o is Obj & Command => o["type"] === "command" && Array.isArray(o["groups"]);
 const text = (o: Obj, k: string) => (typeof o[k] === "string" && o[k] !== "" ? o[k] : undefined);
 
 function tabled(t: Table): Fallback {
@@ -46,6 +48,7 @@ function plain(o: Obj, kind: string): Fallback {
   if (isGauge(o)) return gaugeFallback(o);
   if (isTerminal(o)) return termed(o);
   if (isTree(o)) return treeFallback(o);
+  if (isCommand(o)) return commandFallback(o);
   if (kind === "skeleton") return { title: text(o, "label") ?? LOADING };
   const subtitle = text(o, kind === "alert" ? "body" : "subtitle");
   const f: Fallback = { title: NAMED.map((k) => text(o, k)).find((t) => t !== undefined) ?? kind };

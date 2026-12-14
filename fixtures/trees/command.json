@@ -1,0 +1,9 @@
+{
+  "kind": "command",
+  "id": "cmd",
+  "variant": null,
+  "drawn": "native",
+  "role": "group",
+  "name": "Type a command or search…",
+  "children": []
+}

@@ -10,6 +10,7 @@ export const kinds: Record<string, string> = {
   "chart": "Chart",
   "chips": "Choice",
   "choice": "Choice",
+  "command": "Command",
   "composer": "Composer",
   "config": "Form",
   "diagram": "Diagram",
@@ -446,7 +447,8 @@ export const defs: Record<string, Shape> = {
             "alert",
             "skeleton",
             "pagination",
-            "tree"
+            "tree",
+            "command"
           ]
         },
         "type": "string"
@@ -1327,6 +1329,19 @@ export const defs: Record<string, Shape> = {
         "properties": {
           "type": {
             "const": "tree",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type"
+        ],
+        "type": "object"
+      },
+      {
+        "$ref": "#/$defs/Command",
+        "properties": {
+          "type": {
+            "const": "command",
             "type": "string"
           }
         },
@@ -2578,6 +2593,177 @@ export const defs: Record<string, Shape> = {
         "type": "string"
       }
     ]
+  },
+  "Command": {
+    "additionalProperties": true,
+    "properties": {
+      "empty": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/EmptyState"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "footer": {
+        "items": {
+          "$ref": "#/$defs/CommandHint"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "groups": {
+        "items": {
+          "$ref": "#/$defs/CommandGroup"
+        },
+        "type": "array"
+      },
+      "id": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "placeholder": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "query": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "show": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Expr"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "required": [
+      "groups"
+    ],
+    "type": "object"
+  },
+  "CommandGroup": {
+    "properties": {
+      "heading": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "items": {
+        "items": {
+          "$ref": "#/$defs/CommandItem"
+        },
+        "type": "array"
+      }
+    },
+    "required": [
+      "items"
+    ],
+    "type": "object"
+  },
+  "CommandHint": {
+    "properties": {
+      "kbd": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "label": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "kbd",
+      "label"
+    ],
+    "type": "object"
+  },
+  "CommandItem": {
+    "properties": {
+      "badge": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Label"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "disabled": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "icon": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "id": {
+        "type": "string"
+      },
+      "keywords": {
+        "items": {
+          "type": "string"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "label": {
+        "type": "string"
+      },
+      "shortcut": {
+        "items": {
+          "type": "string"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "subtitle": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "tap": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Tap"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "required": [
+      "id",
+      "label"
+    ],
+    "type": "object"
   },
   "Composer": {
     "additionalProperties": true,

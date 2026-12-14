@@ -141,8 +141,13 @@ pub(crate) fn open_parent(tracks: &[Value]) -> Option<&str> {
 }
 
 pub(crate) fn scoped(kind: &str, v: Value, at: &str, scope: &str) -> Vec<(Value, String, String)> {
-    let held = ["nodes", "children"];
-    let Some(o) = v.as_object().filter(|_| matches!(kind, "tree" | "node")) else {
+    let (held, under, named): (&[&str], &str, bool) = match kind {
+        "tree" | "node" => (&["nodes", "children"], "node", true),
+        "command" => (&["groups"], "group", false),
+        "group" => (&["items"], "item", true),
+        _ => (&[], "", false),
+    };
+    let Some(o) = v.as_object().filter(|_| !held.is_empty()) else {
         return vec![(v, at.into(), scope.into())];
     };
     let own: Fields = o
@@ -152,14 +157,14 @@ pub(crate) fn scoped(kind: &str, v: Value, at: &str, scope: &str) -> Vec<(Value,
         .collect();
     let mut out = vec![(Value::Object(own), at.to_string(), scope.to_string())];
     for key in held {
-        for (i, n) in o.get(key).and_then(Value::as_array).into_iter().flatten().enumerate() {
+        for (i, n) in o.get(*key).and_then(Value::as_array).into_iter().flatten().enumerate() {
             let id = n.get("id").and_then(Value::as_str).unwrap_or_default();
-            out.extend(scoped(
-                "node",
-                n.clone(),
-                &format!("{at}/{key}/{i}"),
-                &format!("{scope}/{id}"),
-            ));
+            let inner = if named {
+                format!("{scope}/{id}")
+            } else {
+                scope.to_string()
+            };
+            out.extend(scoped(under, n.clone(), &format!("{at}/{key}/{i}"), &inner));
         }
     }
     out

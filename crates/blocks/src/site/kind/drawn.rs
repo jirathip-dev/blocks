@@ -6,6 +6,7 @@ kinds! {
     "chart" => chart,
     "chips" => chips,
     "choice" => choice,
+    "command" => command,
     "composer" => composer,
     "config" => config,
     "diagram" => diagram,

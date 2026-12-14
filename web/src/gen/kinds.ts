@@ -8,6 +8,7 @@ import { card } from "../render/kind/card.ts";
 import { chart } from "../render/kind/chart.ts";
 import { chips } from "../render/kind/chips.ts";
 import { choice } from "../render/kind/choice.ts";
+import { command } from "../render/kind/command.ts";
 import { composer } from "../render/kind/composer.ts";
 import { config } from "../render/kind/config.ts";
 import { diagram } from "../render/kind/diagram.ts";
@@ -108,6 +109,7 @@ export const R: { [K in Kind]: (b: Of<K>, c: Ctx) => HTMLElement | null } = {
   skeleton,
   pagination,
   tree: tree_,
+  command,
 };
 
-export const native: readonly Kind[] = ["screen", "modal", "sheet", "section", "list", "row", "card", "choice", "form", "config", "secret", "run", "button", "chips", "stat", "text", "images", "web", "diff", "editor", "scene", "diagram", "composer", "lines", "prose", "hero", "media", "nav", "sidebar", "table", "steps", "chart", "toast", "pages", "timeline", "import", "message", "tool", "boxplot", "heat", "plot", "gauge", "terminal", "face", "keyrow", "tokens", "alert", "skeleton", "pagination", "tree"];
+export const native: readonly Kind[] = ["screen", "modal", "sheet", "section", "list", "row", "card", "choice", "form", "config", "secret", "run", "button", "chips", "stat", "text", "images", "web", "diff", "editor", "scene", "diagram", "composer", "lines", "prose", "hero", "media", "nav", "sidebar", "table", "steps", "chart", "toast", "pages", "timeline", "import", "message", "tool", "boxplot", "heat", "plot", "gauge", "terminal", "face", "keyrow", "tokens", "alert", "skeleton", "pagination", "tree", "command"];

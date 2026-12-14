@@ -143,14 +143,14 @@ impl Affix {
 /// Resolves the `"mod"` keycap token for Apple or non-Apple platforms.
 #[must_use]
 pub fn kbd_resolve(key: &str, apple: bool) -> &str {
-    if key == "mod" {
-        if apple {
-            "⌘"
-        } else {
-            "Ctrl"
-        }
-    } else {
-        key
+    match (key, apple) {
+        ("mod", true) => "⌘",
+        ("mod" | "ctrl", false) => "Ctrl",
+        ("ctrl", true) => "⌃",
+        ("alt", true) => "⌥",
+        ("alt", false) => "Alt",
+        ("shift", _) => "⇧",
+        _ => key,
     }
 }
 
@@ -164,9 +164,9 @@ fn aria_key(key: &str, apple: bool) -> &str {
             }
         }
         "⌘" | "Cmd" | "Command" | "Meta" => "Meta",
-        "⌃" | "Ctrl" | "Control" => "Control",
-        "⌥" | "Opt" | "Option" | "Alt" => "Alt",
-        "⇧" | "Shift" => "Shift",
+        "⌃" | "Ctrl" | "ctrl" | "Control" => "Control",
+        "⌥" | "Opt" | "Option" | "Alt" | "alt" => "Alt",
+        "⇧" | "Shift" | "shift" => "Shift",
         "↩" | "↵" | "Return" | "Enter" => "Enter",
         "⌫" | "Backspace" => "Backspace",
         "⌦" | "Del" | "Delete" => "Delete",
@@ -197,9 +197,16 @@ fn spoken_key(key: &str, apple: bool) -> &str {
             }
         }
         "⌘" => "Command",
-        "⇧" => "Shift",
+        "⇧" | "shift" => "Shift",
         "⌥" => "Option",
-        "⌃" | "Ctrl" => "Control",
+        "alt" => {
+            if apple {
+                "Option"
+            } else {
+                "Alt"
+            }
+        }
+        "⌃" | "Ctrl" | "ctrl" => "Control",
         "↩" | "↵" => "Return",
         "⌫" => "Delete",
         "Esc" => "Escape",

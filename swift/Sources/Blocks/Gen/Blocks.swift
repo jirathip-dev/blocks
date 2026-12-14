@@ -360,9 +360,10 @@ public enum Block: Codable, Equatable, Sendable {
     case skeleton(Skeleton)
     case pagination(Pagination)
     case tree(Tree)
+    case command(Command)
     case appBlock(JSONValue)
 
-    public static let tags: Set<String> = ["screen", "modal", "sheet", "section", "list", "row", "card", "choice", "form", "config", "secret", "run", "button", "chips", "stat", "text", "images", "web", "diff", "editor", "scene", "diagram", "composer", "lines", "prose", "hero", "media", "nav", "sidebar", "island", "table", "steps", "chart", "toast", "pages", "timeline", "import", "message", "tool", "boxplot", "heat", "plot", "glance", "gauge", "terminal", "face", "keyrow", "tokens", "alert", "skeleton", "pagination", "tree"]
+    public static let tags: Set<String> = ["screen", "modal", "sheet", "section", "list", "row", "card", "choice", "form", "config", "secret", "run", "button", "chips", "stat", "text", "images", "web", "diff", "editor", "scene", "diagram", "composer", "lines", "prose", "hero", "media", "nav", "sidebar", "island", "table", "steps", "chart", "toast", "pages", "timeline", "import", "message", "tool", "boxplot", "heat", "plot", "glance", "gauge", "terminal", "face", "keyrow", "tokens", "alert", "skeleton", "pagination", "tree", "command"]
 
     private enum Tag: String, CodingKey { case tag = "type" }
 
@@ -420,6 +421,7 @@ public enum Block: Codable, Equatable, Sendable {
         case "skeleton": self = try (try? Skeleton(from: decoder)).map(Self.skeleton) ?? .appBlock(JSONValue(from: decoder))
         case "pagination": self = try (try? Pagination(from: decoder)).map(Self.pagination) ?? .appBlock(JSONValue(from: decoder))
         case "tree": self = try (try? Tree(from: decoder)).map(Self.tree) ?? .appBlock(JSONValue(from: decoder))
+        case "command": self = try (try? Command(from: decoder)).map(Self.command) ?? .appBlock(JSONValue(from: decoder))
         default: self = .appBlock(try JSONValue(from: decoder))
         }
     }
@@ -478,6 +480,7 @@ public enum Block: Codable, Equatable, Sendable {
         case .skeleton(let v): try v.encode(to: encoder); var c = encoder.container(keyedBy: Tag.self); try c.encode("skeleton", forKey: .tag)
         case .pagination(let v): try v.encode(to: encoder); var c = encoder.container(keyedBy: Tag.self); try c.encode("pagination", forKey: .tag)
         case .tree(let v): try v.encode(to: encoder); var c = encoder.container(keyedBy: Tag.self); try c.encode("tree", forKey: .tag)
+        case .command(let v): try v.encode(to: encoder); var c = encoder.container(keyedBy: Tag.self); try c.encode("command", forKey: .tag)
         case .appBlock(let v): try v.encode(to: encoder)
         }
     }
@@ -1008,6 +1011,70 @@ public struct ColumnKind: RawRepresentable, Hashable, Codable, Equatable, Sendab
     public static let pick = Self(rawValue: "pick")
     public static let act = Self(rawValue: "act")
     public static let all: [Self] = [.text, .number, .money, .date, .tone, .bar, .spark, .check, .pick, .act]
+}
+
+public struct Command: Codable, Equatable, Sendable {
+    public var empty: EmptyState?
+    public var footer: [CommandHint]?
+    public var groups: [CommandGroup]
+    public var id: String?
+    public var placeholder: String?
+    public var query: String?
+    public var show: Expr?
+
+    public init(empty: EmptyState? = nil, footer: [CommandHint]? = nil, groups: [CommandGroup], id: String? = nil, placeholder: String? = nil, query: String? = nil, show: Expr? = nil) {
+        self.empty = empty
+        self.footer = footer
+        self.groups = groups
+        self.id = id
+        self.placeholder = placeholder
+        self.query = query
+        self.show = show
+    }
+}
+
+public struct CommandGroup: Codable, Equatable, Sendable {
+    public var heading: String?
+    public var items: [CommandItem]
+
+    public init(heading: String? = nil, items: [CommandItem]) {
+        self.heading = heading
+        self.items = items
+    }
+}
+
+public struct CommandHint: Codable, Equatable, Sendable {
+    public var kbd: [String]
+    public var label: String
+
+    public init(kbd: [String], label: String) {
+        self.kbd = kbd
+        self.label = label
+    }
+}
+
+public struct CommandItem: Codable, Equatable, Sendable {
+    public var badge: Label?
+    public var disabled: Bool?
+    public var icon: String?
+    public var id: String
+    public var keywords: [String]?
+    public var label: String
+    public var shortcut: [String]?
+    public var subtitle: String?
+    public var tap: Tap?
+
+    public init(badge: Label? = nil, disabled: Bool? = nil, icon: String? = nil, id: String, keywords: [String]? = nil, label: String, shortcut: [String]? = nil, subtitle: String? = nil, tap: Tap? = nil) {
+        self.badge = badge
+        self.disabled = disabled
+        self.icon = icon
+        self.id = id
+        self.keywords = keywords
+        self.label = label
+        self.shortcut = shortcut
+        self.subtitle = subtitle
+        self.tap = tap
+    }
 }
 
 public struct Composer: Codable, Equatable, Sendable {

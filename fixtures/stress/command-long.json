@@ -1,0 +1,121 @@
+{
+  "empty": {
+    "detail": "Try a shorter word.",
+    "icon": "search",
+    "title": "No commands match"
+  },
+  "footer": [
+    {
+      "kbd": [
+        "↑",
+        "↓"
+      ],
+      "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it"
+    },
+    {
+      "kbd": [
+        "Enter"
+      ],
+      "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it"
+    },
+    {
+      "kbd": [
+        "Esc"
+      ],
+      "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it"
+    }
+  ],
+  "groups": [
+    {
+      "heading": "Suggestions",
+      "items": [
+        {
+          "icon": "send",
+          "id": "new-deploy",
+          "keywords": [
+            "ship",
+            "release"
+          ],
+          "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+          "shortcut": [
+            "mod",
+            "D"
+          ],
+          "subtitle": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+          "tap": {
+            "action": "new-deploy"
+          }
+        },
+        {
+          "icon": "plus",
+          "id": "new-project",
+          "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+          "shortcut": [
+            "mod",
+            "shift",
+            "N"
+          ],
+          "subtitle": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+          "tap": {
+            "action": "new-project"
+          }
+        },
+        {
+          "badge": {
+            "text": "3 new",
+            "tone": "info"
+          },
+          "icon": "inbox",
+          "id": "inbox",
+          "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+          "tap": {
+            "url": "https://blocks.dev/inbox"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Navigation",
+      "items": [
+        {
+          "icon": "home",
+          "id": "home",
+          "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+          "shortcut": [
+            "alt",
+            "H"
+          ],
+          "tap": {
+            "url": "https://blocks.dev/"
+          }
+        },
+        {
+          "disabled": true,
+          "icon": "gear",
+          "id": "billing",
+          "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+          "subtitle": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+          "tap": {
+            "url": "https://blocks.dev/billing"
+          }
+        },
+        {
+          "icon": "gear",
+          "id": "settings",
+          "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+          "shortcut": [
+            "mod",
+            ","
+          ],
+          "tap": {
+            "url": "https://blocks.dev/settings"
+          }
+        }
+      ]
+    }
+  ],
+  "id": "cmd",
+  "placeholder": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+  "query": "find",
+  "type": "command"
+}

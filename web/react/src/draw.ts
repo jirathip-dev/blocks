@@ -163,7 +163,7 @@ export const avatars = (f: Figure, key: string, th: boolean, cls = "") => {
   return h("span", `b-stack${cls}`, { role: "img", "aria-label": said(f, th) }, ...faces.map((p) => createElement(Face, { key: p.name, p, at: `${key}:${p.name}` })), more == null ? null : h("span", "b-avatar more", { "aria-hidden": "true" }, `+${more}`));
 };
 
-function iconTileView(icon: string, tone: string | null | undefined, bare: boolean, extra = ""): ReactNode {
+export function iconTileView(icon: string, tone: string | null | undefined, bare: boolean, extra = ""): ReactNode {
   const tc = tileTone(tone);
   const cls = `itile${bare ? " bare" : ""}${tc ? ` ${tc}` : ""}${extra}`;
   const svg = svgIcon(icon, "it-svg");

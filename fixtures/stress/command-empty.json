@@ -1,0 +1,33 @@
+{
+  "empty": {
+    "detail": "Try a shorter word.",
+    "icon": "search",
+    "title": "No commands match"
+  },
+  "footer": [
+    {
+      "kbd": [
+        "↑",
+        "↓"
+      ],
+      "label": "Navigate"
+    },
+    {
+      "kbd": [
+        "Enter"
+      ],
+      "label": "Open"
+    },
+    {
+      "kbd": [
+        "Esc"
+      ],
+      "label": "Close"
+    }
+  ],
+  "groups": [],
+  "id": "cmd",
+  "placeholder": "Type a command or search…",
+  "query": "find",
+  "type": "command"
+}

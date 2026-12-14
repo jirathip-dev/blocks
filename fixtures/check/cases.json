@@ -3110,6 +3110,132 @@
   {
     "app": [],
     "faults": [],
+    "name": "fixtures/blocks/command.json",
+    "screen": {
+      "empty": {
+        "detail": "Try a shorter word.",
+        "icon": "search",
+        "title": "No commands match"
+      },
+      "footer": [
+        {
+          "kbd": [
+            "↑",
+            "↓"
+          ],
+          "label": "Navigate"
+        },
+        {
+          "kbd": [
+            "Enter"
+          ],
+          "label": "Open"
+        },
+        {
+          "kbd": [
+            "Esc"
+          ],
+          "label": "Close"
+        }
+      ],
+      "groups": [
+        {
+          "heading": "Suggestions",
+          "items": [
+            {
+              "icon": "send",
+              "id": "new-deploy",
+              "keywords": [
+                "ship",
+                "release"
+              ],
+              "label": "New deploy",
+              "shortcut": [
+                "mod",
+                "D"
+              ],
+              "subtitle": "Ship a service to an environment",
+              "tap": {
+                "action": "new-deploy"
+              }
+            },
+            {
+              "icon": "plus",
+              "id": "new-project",
+              "label": "New project",
+              "shortcut": [
+                "mod",
+                "shift",
+                "N"
+              ],
+              "subtitle": "Start from a template",
+              "tap": {
+                "action": "new-project"
+              }
+            },
+            {
+              "badge": {
+                "text": "3 new",
+                "tone": "info"
+              },
+              "icon": "inbox",
+              "id": "inbox",
+              "label": "Open inbox",
+              "tap": {
+                "url": "https://blocks.dev/inbox"
+              }
+            }
+          ]
+        },
+        {
+          "heading": "Navigation",
+          "items": [
+            {
+              "icon": "home",
+              "id": "home",
+              "label": "Home",
+              "shortcut": [
+                "alt",
+                "H"
+              ],
+              "tap": {
+                "url": "https://blocks.dev/"
+              }
+            },
+            {
+              "disabled": true,
+              "icon": "gear",
+              "id": "billing",
+              "label": "Billing settings",
+              "subtitle": "Owner only",
+              "tap": {
+                "url": "https://blocks.dev/billing"
+              }
+            },
+            {
+              "icon": "gear",
+              "id": "settings",
+              "label": "Settings",
+              "shortcut": [
+                "mod",
+                ","
+              ],
+              "tap": {
+                "url": "https://blocks.dev/settings"
+              }
+            }
+          ]
+        }
+      ],
+      "id": "cmd",
+      "placeholder": "Type a command or search…",
+      "query": "find",
+      "type": "command"
+    }
+  },
+  {
+    "app": [],
+    "faults": [],
     "name": "fixtures/blocks/composer-pill-caret.json",
     "screen": {
       "action": "say",
@@ -30344,6 +30470,131 @@
           ],
           "title": "Fleet",
           "type": "tree"
+        },
+        {
+          "empty": {
+            "detail": "Try a shorter word.",
+            "icon": "search",
+            "title": "No commands match"
+          },
+          "fallback": {
+            "subtitle": "New deploy · New project · Open inbox · Home · Billing settings · Settings",
+            "title": "Type a command or search…"
+          },
+          "footer": [
+            {
+              "kbd": [
+                "↑",
+                "↓"
+              ],
+              "label": "Navigate"
+            },
+            {
+              "kbd": [
+                "Enter"
+              ],
+              "label": "Open"
+            },
+            {
+              "kbd": [
+                "Esc"
+              ],
+              "label": "Close"
+            }
+          ],
+          "groups": [
+            {
+              "heading": "Suggestions",
+              "items": [
+                {
+                  "icon": "send",
+                  "id": "new-deploy",
+                  "keywords": [
+                    "ship",
+                    "release"
+                  ],
+                  "label": "New deploy",
+                  "shortcut": [
+                    "mod",
+                    "D"
+                  ],
+                  "subtitle": "Ship a service to an environment",
+                  "tap": {
+                    "action": "new-deploy"
+                  }
+                },
+                {
+                  "icon": "plus",
+                  "id": "new-project",
+                  "label": "New project",
+                  "shortcut": [
+                    "mod",
+                    "shift",
+                    "N"
+                  ],
+                  "subtitle": "Start from a template",
+                  "tap": {
+                    "action": "new-project"
+                  }
+                },
+                {
+                  "badge": {
+                    "text": "3 new",
+                    "tone": "info"
+                  },
+                  "icon": "inbox",
+                  "id": "inbox",
+                  "label": "Open inbox",
+                  "tap": {
+                    "url": "https://blocks.dev/inbox"
+                  }
+                }
+              ]
+            },
+            {
+              "heading": "Navigation",
+              "items": [
+                {
+                  "icon": "home",
+                  "id": "home",
+                  "label": "Home",
+                  "shortcut": [
+                    "alt",
+                    "H"
+                  ],
+                  "tap": {
+                    "url": "https://blocks.dev/"
+                  }
+                },
+                {
+                  "disabled": true,
+                  "icon": "gear",
+                  "id": "billing",
+                  "label": "Billing settings",
+                  "subtitle": "Owner only",
+                  "tap": {
+                    "url": "https://blocks.dev/billing"
+                  }
+                },
+                {
+                  "icon": "gear",
+                  "id": "settings",
+                  "label": "Settings",
+                  "shortcut": [
+                    "mod",
+                    ","
+                  ],
+                  "tap": {
+                    "url": "https://blocks.dev/settings"
+                  }
+                }
+              ]
+            }
+          ],
+          "id": "cmd",
+          "placeholder": "Type a command or search…",
+          "query": "find",
+          "type": "command"
         }
       ],
       "fallback": {

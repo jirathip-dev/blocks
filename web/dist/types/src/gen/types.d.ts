@@ -205,7 +205,9 @@ export type Block = ({
     type: "pagination";
 } & Pagination) | ({
     type: "tree";
-} & Tree) | (AppBlock & {
+} & Tree) | ({
+    type: "command";
+} & Command) | (AppBlock & {
     [key: string]: unknown;
 });
 export type Bound = {
@@ -381,6 +383,34 @@ export type ColumnBand = {
 };
 export type ColumnFill = boolean | FillScope;
 export type ColumnKind = "text" | "number" | "money" | "date" | "tone" | "bar" | "spark" | "check" | "pick" | "act";
+export type Command = {
+    empty?: EmptyState | null;
+    footer?: CommandHint[] | null;
+    groups: CommandGroup[];
+    id?: string | null;
+    placeholder?: string | null;
+    query?: string | null;
+    show?: Expr | null;
+};
+export type CommandGroup = {
+    heading?: string | null;
+    items: CommandItem[];
+};
+export type CommandHint = {
+    kbd: string[];
+    label: string;
+};
+export type CommandItem = {
+    badge?: Label | null;
+    disabled?: boolean | null;
+    icon?: string | null;
+    id: string;
+    keywords?: string[] | null;
+    label: string;
+    shortcut?: string[] | null;
+    subtitle?: string | null;
+    tap?: Tap | null;
+};
 export type Composer = {
     action: string;
     acts?: Record<string, string> | null;
@@ -2366,4 +2396,4 @@ export type Why = "evicted" | "unpaired" | "handover";
 export type Working = {
     since: string;
 };
-export type Kind = "screen" | "modal" | "sheet" | "section" | "list" | "row" | "card" | "choice" | "form" | "config" | "secret" | "run" | "button" | "chips" | "stat" | "text" | "images" | "web" | "diff" | "editor" | "scene" | "diagram" | "composer" | "lines" | "prose" | "hero" | "media" | "nav" | "sidebar" | "island" | "table" | "steps" | "chart" | "toast" | "pages" | "timeline" | "import" | "message" | "tool" | "boxplot" | "heat" | "plot" | "glance" | "gauge" | "terminal" | "face" | "keyrow" | "tokens" | "alert" | "skeleton" | "pagination" | "tree";
+export type Kind = "screen" | "modal" | "sheet" | "section" | "list" | "row" | "card" | "choice" | "form" | "config" | "secret" | "run" | "button" | "chips" | "stat" | "text" | "images" | "web" | "diff" | "editor" | "scene" | "diagram" | "composer" | "lines" | "prose" | "hero" | "media" | "nav" | "sidebar" | "island" | "table" | "steps" | "chart" | "toast" | "pages" | "timeline" | "import" | "message" | "tool" | "boxplot" | "heat" | "plot" | "glance" | "gauge" | "terminal" | "face" | "keyrow" | "tokens" | "alert" | "skeleton" | "pagination" | "tree" | "command";

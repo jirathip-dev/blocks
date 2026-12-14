@@ -57,7 +57,8 @@ var hooks = {
   alert: { variant: null, parts: ["title", "actions"] },
   skeleton: { variant: null, parts: [] },
   pagination: { variant: null, parts: [] },
-  tree: { variant: null, parts: ["title"] }
+  tree: { variant: null, parts: ["title"] },
+  command: { variant: null, parts: [] }
 };
 var roles = { modal: "dialog", sheet: "dialog", section: "region", form: "form", config: "form", nav: "navigation", chart: "figure", plot: "figure", toast: "status", message: "article", sidebar: "navigation", heat: "figure", boxplot: "figure", glance: "status", terminal: "log", face: "img", keyrow: "toolbar", alert: "status", skeleton: "status", pagination: "navigation" };
 var names = ["label", "title", "header", "question", "alt", "file", "command", "placeholder", "name"];
@@ -1270,6 +1271,7 @@ var alert = (fields) => ({ type: "alert", ...fields });
 var skeleton = (fields) => ({ type: "skeleton", ...fields });
 var pagination = (fields) => ({ type: "pagination", ...fields });
 var tree_ = (fields) => ({ type: "tree", ...fields });
+var command = (fields) => ({ type: "command", ...fields });
 var expr = {
   get: (v) => ({ get: v }),
   not: (v) => ({ not: v }),
@@ -1550,8 +1552,10 @@ function pressed(key, e, mac) {
   return e.key.toLowerCase() === k.toLowerCase() && held2 === mod && !e.altKey && (mac ? !e.ctrlKey : !e.metaKey);
 }
 var kbdKey = (key, mac = apple()) => {
-  if (key !== "mod") return key;
-  return mac ? "\u2318" : "Ctrl";
+  if (key === "mod") return mac ? "\u2318" : "Ctrl";
+  if (key === "ctrl") return mac ? "\u2303" : "Ctrl";
+  if (key === "alt") return mac ? "\u2325" : "Alt";
+  return key === "shift" ? "\u21E7" : key;
 };
 var ARIA_KEYS = {
   "\u2318": "Meta",
@@ -1560,13 +1564,16 @@ var ARIA_KEYS = {
   Meta: "Meta",
   "\u2303": "Control",
   Ctrl: "Control",
+  ctrl: "Control",
   Control: "Control",
   "\u2325": "Alt",
   Opt: "Alt",
   Option: "Alt",
   Alt: "Alt",
+  alt: "Alt",
   "\u21E7": "Shift",
   Shift: "Shift",
+  shift: "Shift",
   "\u21A9": "Enter",
   "\u21B5": "Enter",
   Return: "Enter",
@@ -1593,6 +1600,8 @@ var SPOKEN_KEYS = {
   "\u2325": "Option",
   "\u2303": "Control",
   Ctrl: "Control",
+  ctrl: "Control",
+  shift: "Shift",
   "\u21A9": "Return",
   "\u21B5": "Return",
   "\u232B": "Delete",
@@ -1606,6 +1615,7 @@ var ariaKey = (k, mac) => {
 };
 var spokenKey = (k, mac) => {
   if (k === "mod") return mac ? "Command" : "Control";
+  if (k === "alt") return mac ? "Option" : "Alt";
   return SPOKEN_KEYS[k] ?? k;
 };
 var kbdAriaShortcuts = (keys, mac = apple()) => keys.map((k) => ariaKey(k, mac)).join("+");
@@ -1812,6 +1822,7 @@ var kinds = {
   "chart": "Chart",
   "chips": "Choice",
   "choice": "Choice",
+  "command": "Command",
   "composer": "Composer",
   "config": "Form",
   "diagram": "Diagram",
@@ -2247,7 +2258,8 @@ var defs = {
             "alert",
             "skeleton",
             "pagination",
-            "tree"
+            "tree",
+            "command"
           ]
         },
         "type": "string"
@@ -3128,6 +3140,19 @@ var defs = {
         "properties": {
           "type": {
             "const": "tree",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type"
+        ],
+        "type": "object"
+      },
+      {
+        "$ref": "#/$defs/Command",
+        "properties": {
+          "type": {
+            "const": "command",
             "type": "string"
           }
         },
@@ -4379,6 +4404,177 @@ var defs = {
         "type": "string"
       }
     ]
+  },
+  "Command": {
+    "additionalProperties": true,
+    "properties": {
+      "empty": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/EmptyState"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "footer": {
+        "items": {
+          "$ref": "#/$defs/CommandHint"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "groups": {
+        "items": {
+          "$ref": "#/$defs/CommandGroup"
+        },
+        "type": "array"
+      },
+      "id": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "placeholder": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "query": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "show": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Expr"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "required": [
+      "groups"
+    ],
+    "type": "object"
+  },
+  "CommandGroup": {
+    "properties": {
+      "heading": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "items": {
+        "items": {
+          "$ref": "#/$defs/CommandItem"
+        },
+        "type": "array"
+      }
+    },
+    "required": [
+      "items"
+    ],
+    "type": "object"
+  },
+  "CommandHint": {
+    "properties": {
+      "kbd": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "label": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "kbd",
+      "label"
+    ],
+    "type": "object"
+  },
+  "CommandItem": {
+    "properties": {
+      "badge": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Label"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "disabled": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "icon": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "id": {
+        "type": "string"
+      },
+      "keywords": {
+        "items": {
+          "type": "string"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "label": {
+        "type": "string"
+      },
+      "shortcut": {
+        "items": {
+          "type": "string"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "subtitle": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "tap": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Tap"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "required": [
+      "id",
+      "label"
+    ],
+    "type": "object"
   },
   "Composer": {
     "additionalProperties": true,
@@ -16096,6 +16292,7 @@ var Walk = class {
       const inner = id || scope;
       const top = shallow(v);
       if (kind === "tree") this.nodes(top, at2, inner);
+      else if (kind === "command") this.commands(top, at2, inner);
       else this.sends(sentOnce(top), at2, inner);
       this.core(kind, v, top);
       const own2 = kind === "screen" && v["focus"] !== true || kind === "modal" || kind === "sheet";
@@ -16110,6 +16307,15 @@ var Walk = class {
     const held2 = ["nodes", "children"];
     this.sends(Object.fromEntries(Object.entries(v).filter(([k]) => !held2.includes(k))), at2, scope);
     for (const k of held2) (Array.isArray(v[k]) ? v[k] : []).forEach((n, i) => isObj(n) && this.nodes(n, `${at2}/${k}/${i}`, `${scope}/${str2(n["id"]) ?? ""}`));
+  }
+  commands(v, at2, scope) {
+    const without = (o, k) => Object.fromEntries(Object.entries(o).filter(([f]) => f !== k));
+    this.sends(without(v, "groups"), at2, scope);
+    (Array.isArray(v["groups"]) ? v["groups"] : []).forEach((g, i) => {
+      if (!isObj(g)) return;
+      this.sends(without(g, "items"), `${at2}/groups/${i}`, scope);
+      (Array.isArray(g["items"]) ? g["items"] : []).forEach((n, j) => isObj(n) && this.sends(n, `${at2}/groups/${i}/items/${j}`, `${scope}/${str2(n["id"]) ?? ""}`));
+    });
   }
   sends(v, at2, scope) {
     if (Array.isArray(v)) return v.forEach((x, i) => (isObj(x) || Array.isArray(x)) && this.sends(x, `${at2}/${i}`, scope));
@@ -16336,8 +16542,8 @@ function hits(text5, q) {
   const t = text5.toLowerCase();
   return q.toLowerCase().split(/\s+/).filter(Boolean).every((w) => t.includes(w));
 }
-function typing(send2, busy) {
-  let wait;
+function typing(send2, busy, wait = 250) {
+  let due;
   let flying = false;
   let next;
   const go = (q) => {
@@ -16353,13 +16559,13 @@ function typing(send2, busy) {
     else go(q);
   };
   const now2 = (q) => {
-    clearTimeout(wait);
+    clearTimeout(due);
     if (flying) next = q;
     else go(q);
   };
   const key = (q) => {
-    clearTimeout(wait);
-    wait = setTimeout(() => now2(q), 250);
+    clearTimeout(due);
+    due = setTimeout(() => now2(q), wait);
   };
   return { key, now: now2 };
 }
@@ -16408,6 +16614,15 @@ function treeFallback(t) {
   return { title: t.title ?? "Tree", subtitle: top.length ? top.join(" \xB7 ") : treeEmpty(t) };
 }
 
+// src/core/kind/command.ts
+var commandEmpty = (b) => b.empty ?? "No results";
+function commandFallback(b) {
+  const all = b.groups.flatMap((g) => g.items.map((c) => c.label));
+  const e = commandEmpty(b);
+  const none = typeof e === "string" ? e : e.title;
+  return { title: b.placeholder ?? "Commands", subtitle: all.length ? all.join(" \xB7 ") : none };
+}
+
 // src/core/built.ts
 var checked = /* @__PURE__ */ Symbol("built");
 var KINDS3 = Object.keys(hooks);
@@ -16420,6 +16635,7 @@ var isPlot = (o) => isPlotted(o) && typeof o["title"] === "string" && Array.isAr
 var isBoxplot = (o) => (o["type"] === "boxplot" || o["type"] === "chart" && o["chart"] === "box") && typeof o["title"] === "string" && Array.isArray(o["boxes"]);
 var isGauge = (o) => o["type"] === "gauge" && typeof o["title"] === "string";
 var isTree = (o) => o["type"] === "tree" && Array.isArray(o["nodes"]);
+var isCommand = (o) => o["type"] === "command" && Array.isArray(o["groups"]);
 var text4 = (o, k) => typeof o[k] === "string" && o[k] !== "" ? o[k] : void 0;
 function tabled(t) {
   const rows = t.rows.filter((r) => !r.group).map((r) => worked(t, r));
@@ -16437,6 +16653,7 @@ function plain2(o, kind) {
   if (isGauge(o)) return gaugeFallback(o);
   if (isTerminal(o)) return fallback2(o);
   if (isTree(o)) return treeFallback(o);
+  if (isCommand(o)) return commandFallback(o);
   if (kind === "skeleton") return { title: text4(o, "label") ?? LOADING };
   const subtitle = text4(o, kind === "alert" ? "body" : "subtitle");
   const f = { title: NAMED.map((k) => text4(o, k)).find((t) => t !== void 0) ?? kind };
@@ -16731,6 +16948,7 @@ export {
   codeDigits,
   codeFold,
   columns,
+  command,
   composer,
   config,
   counted,

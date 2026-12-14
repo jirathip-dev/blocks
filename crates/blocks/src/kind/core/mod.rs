@@ -52,6 +52,7 @@ kinds! {
     skeleton { Skeleton(Skeleton) = "skeleton" }
     pagination { Pagination(Pagination) = "pagination" }
     tree { Tree(Tree) = "tree" }
+    command { Command(Command) = "command" }
 }
 
 olds! {

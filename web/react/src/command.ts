@@ -10,12 +10,17 @@ export type Command = { screen: Built; key?: string; label?: string };
 
 const rows = (d: HTMLElement) => Array.from(d.querySelectorAll<HTMLElement>(".mdb .row.tap"));
 const field = (d: HTMLElement) => d.querySelector<HTMLInputElement>('.mdb input[type="search"]');
+const own = (d: HTMLElement) => d.querySelector<HTMLInputElement>(".mdb .cmd .cmdq");
 const moves = new Map([
   ["ArrowDown", 1],
   ["ArrowUp", -1],
 ]);
 
 function mark(d: HTMLDialogElement, at: number) {
+  const palette = !!own(d);
+  d.querySelector(".mdb")?.setAttribute("role", palette ? "presentation" : "listbox");
+  d.querySelector<HTMLElement>(".b-cmd__keys")?.toggleAttribute("hidden", palette);
+  if (palette) return;
   const all = rows(d), f = field(d);
   all.forEach((r, i) => {
     r.id ||= `b-cmd-${i}`;
@@ -53,7 +58,7 @@ export function Palette({ p, c }: { p: Props; c: Command }): ReactNode {
       back.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
       setAt(0);
       d.showModal();
-      (field(d) ?? rows(d)[0])?.focus();
+      (own(d) ?? field(d) ?? rows(d)[0])?.focus();
     };
     addEventListener("keydown", down, true);
     return () => removeEventListener("keydown", down, true);
@@ -64,6 +69,7 @@ export function Palette({ p, c }: { p: Props; c: Command }): ReactNode {
   });
   const keys = (e: KeyboardEvent<HTMLDialogElement>) => {
     const d = e.currentTarget, by = moves.get(e.key), all = rows(d);
+    if (own(d)) return;
     if (by === undefined && !(e.key === "Enter" && e.target === field(d))) return;
     e.preventDefault();
     e.stopPropagation();
@@ -71,7 +77,7 @@ export function Palette({ p, c }: { p: Props; c: Command }): ReactNode {
     else all[Math.min(at, all.length - 1)]?.click();
   };
   const clicked = (e: MouseEvent<HTMLDialogElement>) => {
-    if (e.target === e.currentTarget || (e.target instanceof Element && e.target.closest(".row.tap"))) close();
+    if (e.target === e.currentTarget || (e.target instanceof Element && e.target.closest(".row.tap, .cmdo:not([aria-disabled=true])"))) close();
   };
   const head = h("header", "mdh", null, h("span", "mdt", null, label), btn("×", "mdx", undefined, undefined, { "aria-label": "close", onClick: close }));
   const body = h("div", "mdb", { id: "b-cmd-rows", role: "listbox", "aria-label": label }, createElement(Cx.Provider, { value: cx }, ...kids(c.screen.blocks)));

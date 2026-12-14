@@ -35,6 +35,9 @@
       "surface",
       "tint"
     ],
+    "command": [
+      "button"
+    ],
     "composer": [
       "button",
       "button-label",

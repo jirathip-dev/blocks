@@ -50,6 +50,7 @@ export declare function useArrival(at: string, on: boolean): "playing" | "done" 
 export declare const avatars: (f: Figure, key: string, th: boolean, cls?: string) => import("react").ReactElement<{
     className: string | undefined;
 }, string | import("react").JSXElementConstructor<any>>;
+export declare function iconTileView(icon: string, tone: string | null | undefined, bare: boolean, extra?: string): ReactNode;
 export declare function figureTileView(f: Figure | null | undefined, extra?: string): ReactNode | null;
 export declare const figure: (f: Figure, cls: string) => string | number | bigint | true | Iterable<ReactNode> | Promise<string | number | bigint | boolean | Iterable<ReactNode> | import("react").ReactElement<unknown, string | import("react").JSXElementConstructor<any>> | import("react").ReactPortal | null | undefined> | import("react").ReactElement<unknown, string | import("react").JSXElementConstructor<any>>;
 export declare function md(s: unknown, refs: boolean, th?: boolean): ReactNode[];

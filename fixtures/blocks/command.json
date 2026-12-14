@@ -1,0 +1,121 @@
+{
+  "type": "command",
+  "id": "cmd",
+  "placeholder": "Type a command or search…",
+  "query": "find",
+  "groups": [
+    {
+      "heading": "Suggestions",
+      "items": [
+        {
+          "id": "new-deploy",
+          "label": "New deploy",
+          "subtitle": "Ship a service to an environment",
+          "icon": "send",
+          "keywords": [
+            "ship",
+            "release"
+          ],
+          "shortcut": [
+            "mod",
+            "D"
+          ],
+          "tap": {
+            "action": "new-deploy"
+          }
+        },
+        {
+          "id": "new-project",
+          "label": "New project",
+          "subtitle": "Start from a template",
+          "icon": "plus",
+          "shortcut": [
+            "mod",
+            "shift",
+            "N"
+          ],
+          "tap": {
+            "action": "new-project"
+          }
+        },
+        {
+          "id": "inbox",
+          "label": "Open inbox",
+          "icon": "inbox",
+          "badge": {
+            "text": "3 new",
+            "tone": "info"
+          },
+          "tap": {
+            "url": "https://blocks.dev/inbox"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Navigation",
+      "items": [
+        {
+          "id": "home",
+          "label": "Home",
+          "icon": "home",
+          "shortcut": [
+            "alt",
+            "H"
+          ],
+          "tap": {
+            "url": "https://blocks.dev/"
+          }
+        },
+        {
+          "id": "billing",
+          "label": "Billing settings",
+          "subtitle": "Owner only",
+          "icon": "gear",
+          "disabled": true,
+          "tap": {
+            "url": "https://blocks.dev/billing"
+          }
+        },
+        {
+          "id": "settings",
+          "label": "Settings",
+          "icon": "gear",
+          "shortcut": [
+            "mod",
+            ","
+          ],
+          "tap": {
+            "url": "https://blocks.dev/settings"
+          }
+        }
+      ]
+    }
+  ],
+  "empty": {
+    "icon": "search",
+    "title": "No commands match",
+    "detail": "Try a shorter word."
+  },
+  "footer": [
+    {
+      "kbd": [
+        "↑",
+        "↓"
+      ],
+      "label": "Navigate"
+    },
+    {
+      "kbd": [
+        "Enter"
+      ],
+      "label": "Open"
+    },
+    {
+      "kbd": [
+        "Esc"
+      ],
+      "label": "Close"
+    }
+  ]
+}

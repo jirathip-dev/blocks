@@ -251,6 +251,7 @@ class Walk {
       const inner = id || scope;
       const top = shallow(v);
       if (kind === "tree") this.nodes(top, at, inner);
+      else if (kind === "command") this.commands(top, at, inner);
       else this.sends(sentOnce(top), at, inner);
       this.core(kind, v, top);
       const own = (kind === "screen" && v["focus"] !== true) || kind === "modal" || kind === "sheet";
@@ -266,6 +267,16 @@ class Walk {
     const held = ["nodes", "children"];
     this.sends(Object.fromEntries(Object.entries(v).filter(([k]) => !held.includes(k))), at, scope);
     for (const k of held) (Array.isArray(v[k]) ? v[k] : []).forEach((n, i) => isObj(n) && this.nodes(n, `${at}/${k}/${i}`, `${scope}/${str(n["id"]) ?? ""}`));
+  }
+
+  commands(v: Obj, at: string, scope: string) {
+    const without = (o: Obj, k: string) => Object.fromEntries(Object.entries(o).filter(([f]) => f !== k));
+    this.sends(without(v, "groups"), at, scope);
+    (Array.isArray(v["groups"]) ? v["groups"] : []).forEach((g, i) => {
+      if (!isObj(g)) return;
+      this.sends(without(g, "items"), `${at}/groups/${i}`, scope);
+      (Array.isArray(g["items"]) ? g["items"] : []).forEach((n, j) => isObj(n) && this.sends(n, `${at}/groups/${i}/items/${j}`, `${scope}/${str(n["id"]) ?? ""}`));
+    });
   }
 
   sends(v: unknown, at: string, scope: string) {

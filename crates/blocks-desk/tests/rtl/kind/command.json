@@ -1,0 +1,33 @@
+{
+  "type": "command",
+  "id": "cmd",
+  "placeholder": "הקלד פקודה…",
+  "groups": [
+    {
+      "heading": "הצעות",
+      "items": [
+        {
+          "id": "deploy",
+          "label": "פריסה חדשה",
+          "subtitle": "שלח שירות לסביבה",
+          "icon": "send",
+          "shortcut": [
+            "mod",
+            "D"
+          ],
+          "tap": {
+            "action": "deploy"
+          }
+        },
+        {
+          "id": "inbox",
+          "label": "תיבת דואר",
+          "icon": "inbox",
+          "tap": {
+            "action": "inbox"
+          }
+        }
+      ]
+    }
+  ]
+}

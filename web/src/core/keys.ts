@@ -16,8 +16,10 @@ export const said = (key: string, mac: boolean) => (key.startsWith("mod+") ? `${
 
 /// Resolves `"mod"` to `"⌘"` on Apple platforms and `"Ctrl"` elsewhere.
 export const kbdKey = (key: string, mac = apple()): string => {
-  if (key !== "mod") return key;
-  return mac ? "⌘" : "Ctrl";
+  if (key === "mod") return mac ? "⌘" : "Ctrl";
+  if (key === "ctrl") return mac ? "⌃" : "Ctrl";
+  if (key === "alt") return mac ? "⌥" : "Alt";
+  return key === "shift" ? "⇧" : key;
 };
 
 const ARIA_KEYS: Record<string, string> = {
@@ -27,13 +29,16 @@ const ARIA_KEYS: Record<string, string> = {
   Meta: "Meta",
   "⌃": "Control",
   Ctrl: "Control",
+  ctrl: "Control",
   Control: "Control",
   "⌥": "Alt",
   Opt: "Alt",
   Option: "Alt",
   Alt: "Alt",
+  alt: "Alt",
   "⇧": "Shift",
   Shift: "Shift",
+  shift: "Shift",
   "↩": "Enter",
   "↵": "Enter",
   Return: "Enter",
@@ -61,6 +66,8 @@ const SPOKEN_KEYS: Record<string, string> = {
   "⌥": "Option",
   "⌃": "Control",
   Ctrl: "Control",
+  ctrl: "Control",
+  shift: "Shift",
   "↩": "Return",
   "↵": "Return",
   "⌫": "Delete",
@@ -76,6 +83,7 @@ const ariaKey = (k: string, mac: boolean): string => {
 
 const spokenKey = (k: string, mac: boolean): string => {
   if (k === "mod") return mac ? "Command" : "Control";
+  if (k === "alt") return mac ? "Option" : "Alt";
   return SPOKEN_KEYS[k] ?? k;
 };
 

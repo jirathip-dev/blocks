@@ -1,5 +1,5 @@
 export declare function hits(text: string, q: string): boolean;
-export declare function typing(send: (q: string) => unknown, busy: (on: boolean) => void): {
+export declare function typing(send: (q: string) => unknown, busy: (on: boolean) => void, wait?: number): {
     key: (q: string) => void;
     now: (q: string) => void;
 };

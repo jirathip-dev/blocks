@@ -110,4 +110,5 @@ switch! {
     Skeleton => skeleton,
     Pagination => pagination,
     Tree => tree,
+    Command => command,
 }

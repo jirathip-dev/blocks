@@ -98,6 +98,7 @@ internal struct Commanded<Drawn: View>: ViewModifier {
             NavigationStack {
                 content(node.querying(read))
                     .environment(\.commandRow, rows.indices.contains(at) ? rows[at].id : "")
+                    .environment(\.commandQuery, query)
                     .onPreferenceChange(CommandRows.self) { [$rows, $at] in
                         $rows.wrappedValue = $0
                         $at.wrappedValue = 0
