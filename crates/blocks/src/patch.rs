@@ -75,7 +75,7 @@ fn pull<T: Id>(list: &mut Vec<T>, id: &str) -> bool {
 mod proofs {
     use super::*;
 
-    #[derive(Clone, Copy, PartialEq, Eq)]
+    #[derive(Clone, Copy, Debug, PartialEq, Eq)]
     struct Item(u8);
 
     const KEYS: [&str; 4] = ["a", "b", "c", "d"];
