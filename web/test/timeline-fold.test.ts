@@ -222,6 +222,52 @@ test("track actions always show at 390 with 44px touch targets and visible icon 
   await phone.close();
 });
 
+const sixActions = () => {
+  const block = fixture("blocks/timeline-fold.json");
+  const j2 = block.tracks.find((t) => t.id === "j2");
+  const more = j2.actions.pop();
+  j2.actions.push({ label: "Call", icon: "phone", action: "call", values: { row: "j2" } }, { label: "Files", icon: "folder", action: "files", values: { row: "j2" } }, more);
+  return block;
+};
+
+const trackHeights = (page, sel) =>
+  page.evaluate((s) => {
+    const row = document.querySelector(`${s} [data-track="j2"]`);
+    const lab = row.querySelector(".tml");
+    const meta = row.querySelector(".tmmt");
+    const cs = getComputedStyle(lab);
+    const line = Math.max(...[...row.querySelectorAll(".tmact > *")].map((b) => b.getBoundingClientRect().height));
+    const room = row.querySelector(".tmtop").getBoundingClientRect().height + parseFloat(getComputedStyle(meta).marginTop) + line + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom) + 1;
+    return {
+      tops: new Set([...row.querySelectorAll(".tmact > *, .tmfl")].filter((b) => getComputedStyle(b).opacity === "1" && b.getBoundingClientRect().height > 0).map((b) => Math.round(b.getBoundingClientRect().top + b.getBoundingClientRect().height / 2))).size,
+      row: row.getBoundingClientRect().height,
+      room,
+    };
+  }, sel);
+
+test("six track actions and the menu stay on one line and hidden actions add no height at 1440 in HTML and React", async () => {
+  const page = await openFoldPage(1440, sixActions());
+  for (const sel of ["#html", "#react"]) {
+    const rest = await trackHeights(page, sel);
+    ok(rest.row <= rest.room, `${sel} 1440 unhovered row fits title, subtitle and one line: ${JSON.stringify(rest)}`);
+    await page.locator(`${sel} [data-track="j2"] .tmtxt`).hover();
+    const hovered = await trackHeights(page, sel);
+    deepStrictEqual(hovered.tops, 1, `${sel} 1440 actions on one line: ${JSON.stringify(hovered)}`);
+    deepStrictEqual(hovered.row, rest.row, `${sel} 1440 hover keeps the row height`);
+  }
+  await page.close();
+});
+
+test("five track actions sit on one line under the subtitle at 390 in HTML and React", async () => {
+  const page = await openFoldPage(390, fixture("blocks/timeline-fold.json"));
+  for (const sel of ["#html", "#react"]) {
+    const got = await trackHeights(page, sel);
+    deepStrictEqual(got.tops, 1, `${sel} 390 flags and actions on one line: ${JSON.stringify(got)}`);
+    ok(got.row <= got.room, `${sel} 390 row is title, subtitle and one line: ${JSON.stringify(got)}`);
+  }
+  await page.close();
+});
+
 test("two unnamed timelines with matching track ids get distinct track menu popover ids in HTML and React", async () => {
   const tl = (title, action) => ({
     type: "timeline",
