@@ -46,20 +46,79 @@ fn wrap(w: &mut W<'_>, tag: &str, all: &[Value]) {
     w.close(tag);
 }
 
-fn pre(w: &mut W<'_>, lang: &str, text: &str) {
+pub(super) fn highlights(v: &Value) -> std::collections::BTreeSet<usize> {
+    let raw: Vec<u32> = v
+        .get("highlight")
+        .and_then(Value::as_array)
+        .into_iter()
+        .flatten()
+        .filter_map(Value::as_u64)
+        .filter_map(|n| u32::try_from(n).ok())
+        .collect();
+    crate::kind::highlight_set((!raw.is_empty()).then_some(raw.as_slice()))
+}
+
+pub(super) fn wrap_input(w: &mut W<'_>, text: &str) -> Option<String> {
+    if crate::kind::max_line_chars(text) <= crate::kind::WRAP_CHAR_THRESHOLD {
+        return None;
+    }
+    let id = format!("b-w{}", w.seq());
+    w.open("input", "wrp-chk b-sr", &[("id", &id), ("type", "checkbox")]);
+    Some(id)
+}
+
+pub(super) fn wrap_and_copy(w: &mut W<'_>, wrap_id: Option<&str>) {
+    if let Some(id) = wrap_id {
+        w.open("label", "wrp", &[("for", id), ("aria-label", "Wrap lines")]);
+        w.open("span", "ctl-pill", &[]);
+        w.open("span", "wrp-chk-mark", &[("aria-hidden", "true")]);
+        w.text("✓ ");
+        w.close("span");
+        w.text("Wrap");
+        w.close("span");
+        w.close("label");
+    }
+    w.open("button", "cpy", &[("type", "button")]);
+    w.el("span", "ctl-pill as-button-label", w.locale.word("copy"));
+    w.close("button");
+}
+
+pub(super) fn code_lines(
+    w: &mut W<'_>,
+    cls: &str,
+    text: &str,
+    hl: &std::collections::BTreeSet<usize>,
+    start_line: usize,
+) {
+    if hl.is_empty() {
+        w.el("code", cls, text);
+        return;
+    }
+    let code_cls = if cls.is_empty() {
+        "clns".to_string()
+    } else {
+        format!("{cls} clns")
+    };
+    w.open("code", &code_cls, &[]);
+    for (i, line) in text.split('\n').enumerate() {
+        let on = hl.contains(&(start_line + i));
+        w.el("span", if on { "cln hl" } else { "cln" }, line);
+    }
+    w.close("code");
+}
+
+fn pre(w: &mut W<'_>, lang: &str, text: &str, hl: &std::collections::BTreeSet<usize>, start_line: usize) {
     w.open("pre", "", &[]);
-    w.el("code", lang, text);
+    code_lines(w, lang, text, hl, start_line);
     w.close("pre");
 }
 
-fn code_head(w: &mut W<'_>, lang: Option<&str>) {
+fn code_head(w: &mut W<'_>, lang: Option<&str>, wrap_id: Option<&str>) {
     w.open("div", "pcode-h", &[]);
     if let Some(l) = lang.filter(|s| !s.is_empty()) {
         w.el("span", "pcode-l", l);
     }
-    w.open("button", "cpy", &[("type", "button")]);
-    w.el("span", "as-button-label", w.locale.word("copy"));
-    w.close("button");
+    wrap_and_copy(w, wrap_id);
     w.close("div");
 }
 
@@ -67,6 +126,7 @@ fn code(w: &mut W<'_>, p: &Value, streaming: bool) {
     let raw_lang = get(p, "lang").filter(|s| !s.is_empty());
     let lang = raw_lang.map(|l| format!("lang-{l}")).unwrap_or_default();
     let text = shown(p.get("text"));
+    let hl = highlights(p);
     let lines: Vec<&str> = text.split('\n').collect();
     let fold = p.get("fold").and_then(Value::as_u64).and_then(|n| u32::try_from(n).ok());
     let Some((head, rest)) = crate::Part::code_fold(fold, lines.len(), streaming)
@@ -74,19 +134,21 @@ fn code(w: &mut W<'_>, p: &Value, streaming: bool) {
         .filter(|(_, rest)| !rest.is_empty())
     else {
         w.open("div", "pcode", &[]);
-        code_head(w, raw_lang);
-        pre(w, &lang, &text);
+        let wrap_id = wrap_input(w, &text);
+        code_head(w, raw_lang, wrap_id.as_deref());
+        pre(w, &lang, &text, &hl, 1);
         w.close("div");
         return;
     };
     w.open("div", "pcode pfolded", &[]);
-    code_head(w, raw_lang);
+    let wrap_id = wrap_input(w, &text);
+    code_head(w, raw_lang, wrap_id.as_deref());
     if !head.is_empty() {
-        pre(w, &lang, &head.join("\n"));
+        pre(w, &lang, &head.join("\n"), &hl, 1);
     }
     w.open("details", "", &[]);
     w.el("summary", "pfold", &format!("Show all {} lines", lines.len()));
-    pre(w, &lang, &rest.join("\n"));
+    pre(w, &lang, &rest.join("\n"), &hl, head.len() + 1);
     w.close("details");
     w.close("div");
 }

@@ -186,7 +186,10 @@
       "button",
       "button-label"
     ],
-    "tool": [],
+    "tool": [
+      "button",
+      "button-label"
+    ],
     "tree": [
       "button",
       "button-label",

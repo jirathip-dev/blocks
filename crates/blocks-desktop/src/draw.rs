@@ -12,6 +12,7 @@ mod peek;
 mod save;
 mod settle;
 mod stack;
+mod trace;
 
 pub(crate) use screen::reopen;
 

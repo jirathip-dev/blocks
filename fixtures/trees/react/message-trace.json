@@ -1,0 +1,37 @@
+{
+  "kind": "message",
+  "id": "trace",
+  "variant": "agent",
+  "drawn": "native",
+  "role": "article",
+  "name": "Scout",
+  "children": [
+    {
+      "kind": "tool",
+      "id": "trace-fail",
+      "variant": "failed",
+      "drawn": "native",
+      "role": "group",
+      "name": "Healthcheck",
+      "children": []
+    },
+    {
+      "kind": "tool",
+      "id": "trace-verify",
+      "variant": "done",
+      "drawn": "native",
+      "role": "group",
+      "name": "Verify",
+      "children": []
+    },
+    {
+      "kind": "text",
+      "id": "trace-code",
+      "variant": null,
+      "drawn": "native",
+      "role": "group",
+      "name": "trace-code",
+      "children": []
+    }
+  ]
+}

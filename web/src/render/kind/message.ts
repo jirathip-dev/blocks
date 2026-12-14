@@ -1,6 +1,6 @@
 import { clock, secs } from "../../core/clock.ts";
 import { faceName } from "../../core/kind/face.ts";
-import { counted, ext, hue, initial, reacted, reactionName, roleWord, shownReactions } from "../../core/kind/message.ts";
+import { autoGroupSummary, counted, ext, hue, initial, isSettledTool, messageRuns, reacted, reactionName, roleWord, shownReactions } from "../../core/kind/message.ts";
 import type { Activity, Attachment, Message, Reaction } from "../../gen/types.ts";
 import { acts, linkable, sends, urlOf } from "../act.ts";
 import { kids } from "../block.ts";
@@ -201,6 +201,46 @@ function reacts(m: HTMLElement, body: HTMLElement, b: Message, c: Ctx, key: stri
   if (b.react) held(body, () => picker(m, rx.add && !rx.row.hidden ? rx.add : (opener ?? m), rx));
 }
 
+function messageBlocks(b: Message, c: Ctx): HTMLElement[] {
+  const blocks = b.blocks ?? [];
+  const out: HTMLElement[] = [];
+  for (const [start, end, grouped] of messageRuns(blocks, isSettledTool)) {
+    const slice = blocks.slice(start, end);
+    if (!grouped) {
+      out.push(...kids(slice, c));
+      continue;
+    }
+    const first = slice[0];
+    const tag = first && "id" in first && first.id ? String(first.id) : String(start);
+    const key = `trace:${b.id ?? ""}:${tag}`;
+    const names = slice.map((t) => ("name" in t && typeof t.name === "string" ? t.name : ""));
+    const [lead, meta] = autoGroupSummary(names, slice.length);
+    const full = `${lead}${meta}`;
+    const g = h("i", "tr-g", "✓");
+    g.dataset["state"] = "done";
+    g.setAttribute("aria-hidden", "true");
+    const sum = h("span", "tr-sum", lead, ...(meta ? [h("span", "tr-meta", meta)] : []));
+    const chev = h("span", "tr-chev", "›");
+    chev.setAttribute("aria-hidden", "true");
+    const headBtn = h("button", "tr-head", g, sum, chev);
+    headBtn.type = "button";
+    headBtn.setAttribute("aria-label", full);
+    const rail = h("div", "tr-rail", headBtn);
+    let list: HTMLElement | null = null;
+    const show = () => {
+      const open = c.open.has(key);
+      headBtn.setAttribute("aria-expanded", String(open));
+      list?.remove();
+      list = open ? h("div", "tr-list", ...kids(slice, c)) : null;
+      if (list) headBtn.after(list);
+    };
+    headBtn.onclick = () => (c.open.has(key) ? c.open.delete(key) : c.open.add(key), show());
+    show();
+    out.push(rail);
+  }
+  return out;
+}
+
 export function message(b: Message, c: Ctx): HTMLElement {
   const key = `${c.screen}:${String(b.id)}`;
   if (b.role === "system" && !b.activity && !doing.has(key)) return divider(b, c);
@@ -216,7 +256,7 @@ export function message(b: Message, c: Ctx): HTMLElement {
   if (face) arrive(face, key, !!b.arriving);
   m.append(...[face, head(b, group)].filter((e) => e != null));
   const attached = files(b.files ?? [], c);
-  const body = h("div", "mb", ...kids(b.blocks, c), ...(owner ? [] : attached));
+  const body = h("div", "mb", ...messageBlocks(b, c), ...(owner ? [] : attached));
   doings(b, body, key);
   m.append(body);
   if (owner) {

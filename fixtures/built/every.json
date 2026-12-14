@@ -3423,6 +3423,117 @@
       "type": "section"
     },
     {
+      "blocks": [
+        {
+          "body": "Checked the retry budget and verified the handler timeout before editing.",
+          "duration_ms": 4200,
+          "fallback": {
+            "title": "Thought"
+          },
+          "id": "trace-thought",
+          "kind": "thought",
+          "name": "Thought",
+          "state": "done",
+          "type": "tool"
+        },
+        {
+          "body": "fn backoff(attempt: u32) -> Duration {\n    Duration::from_millis(250_u64.saturating_mul(1_u64 << attempt.min(6)))\n}\n",
+          "duration_ms": 810,
+          "fallback": {
+            "title": "Edit"
+          },
+          "highlight": [
+            2
+          ],
+          "id": "trace-edit",
+          "name": "Edit",
+          "state": "done",
+          "summary": "src/retry.rs",
+          "type": "tool"
+        },
+        {
+          "fallback": {
+            "tap": {
+              "url": "https://blocks.dev/docs/retry"
+            },
+            "title": "Retry policy RFC"
+          },
+          "id": "trace-src",
+          "kind": "source",
+          "name": "Retry policy RFC",
+          "state": "done",
+          "summary": "docs/retry.md",
+          "tap": {
+            "url": "https://blocks.dev/docs/retry"
+          },
+          "type": "tool"
+        },
+        {
+          "fallback": {
+            "title": "Plan"
+          },
+          "id": "trace-plan",
+          "items": [
+            {
+              "label": "Update retry backoff",
+              "state": "done"
+            },
+            {
+              "label": "Run unit tests",
+              "state": "done"
+            }
+          ],
+          "kind": "plan",
+          "name": "Plan",
+          "state": "done",
+          "type": "tool"
+        }
+      ],
+      "fallback": {
+        "title": "section"
+      },
+      "fold": {
+        "open": true
+      },
+      "id": "trace",
+      "look": "trace",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "fallback": {
+            "title": "Thinking"
+          },
+          "id": "trace-live-thought",
+          "kind": "thought",
+          "name": "Thinking",
+          "since": "2026-01-01T09:00:00Z",
+          "state": "running",
+          "type": "tool"
+        },
+        {
+          "fallback": {
+            "title": "Read"
+          },
+          "id": "trace-live-read",
+          "name": "Read",
+          "state": "done",
+          "summary": "src/retry.rs",
+          "type": "tool"
+        }
+      ],
+      "fallback": {
+        "title": "section"
+      },
+      "fold": {
+        "open": false
+      },
+      "id": "trace-live",
+      "look": "trace",
+      "type": "section"
+    },
+    {
       "empty": "No rows yet.",
       "fallback": {
         "title": "list"
@@ -10296,6 +10407,93 @@
       "look": "group",
       "name": "Mira and Scout",
       "role": "system",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "fallback": {
+            "title": "Read"
+          },
+          "id": "trace-read",
+          "name": "Read",
+          "state": "done",
+          "summary": "src/retry.rs",
+          "type": "tool"
+        },
+        {
+          "fallback": {
+            "title": "Edit"
+          },
+          "id": "trace-edit",
+          "name": "Edit",
+          "state": "done",
+          "summary": "src/retry.rs",
+          "type": "tool"
+        },
+        {
+          "fallback": {
+            "title": "Test"
+          },
+          "id": "trace-test",
+          "name": "Test",
+          "state": "done",
+          "summary": "cargo test",
+          "type": "tool"
+        },
+        {
+          "body": "14:32:01 GET /readyz timeout=2000ms\n14:32:03 upstream=checkout-worker-04 status=503 reason=connection_refused_after_retry_budget_exhausted\n14:32:03 probe=readiness result=failed",
+          "fallback": {
+            "title": "Healthcheck"
+          },
+          "highlight": [
+            2,
+            3
+          ],
+          "id": "trace-fail",
+          "name": "Healthcheck",
+          "state": "failed",
+          "summary": "GET /readyz 503",
+          "type": "tool"
+        },
+        {
+          "fallback": {
+            "title": "Verify"
+          },
+          "id": "trace-verify",
+          "name": "Verify",
+          "state": "done",
+          "summary": "status check",
+          "type": "tool"
+        },
+        {
+          "id": "trace-code",
+          "parts": [
+            {
+              "lang": "sh",
+              "part": "code",
+              "text": "cargo test -p blocks"
+            },
+            {
+              "highlight": [
+                2,
+                3
+              ],
+              "lang": "rust",
+              "part": "code",
+              "text": "fn retry_delay(attempt: u32) -> Duration {\n    let capped_backoff_ms = 250_u64.saturating_mul(1_u64 << attempt.min(6));\n    Duration::from_millis(capped_backoff_ms.min(16_000))\n}"
+            }
+          ],
+          "type": "text"
+        }
+      ],
+      "fallback": {
+        "title": "Scout"
+      },
+      "id": "trace",
+      "name": "Scout",
+      "role": "agent",
+      "time": "14:36",
       "type": "message"
     },
     {

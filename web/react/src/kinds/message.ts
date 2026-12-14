@@ -1,12 +1,33 @@
-import { createElement, useContext, useEffect, useRef, useState } from "react";
+import { createElement, type ReactNode, useContext, useEffect, useRef, useState } from "react";
 import { clock, secs } from "../../../src/core/clock.ts";
-import { type Activity, type Attachment, counted, ext, faceName, hue, initial, linkable, type Message, type Reaction, reacted, reactionName, roleWord, shownReactions } from "../../../src/core/index.ts";
+import { type Activity, type Attachment, autoGroupSummary, type Block, counted, ext, faceName, hue, initial, isSettledTool, linkable, type Message, messageRuns, type Reaction, reacted, reactionName, roleWord, shownReactions } from "../../../src/core/index.ts";
 import { held, picker } from "../../../src/picker.ts";
 import { Cx } from "../act.ts";
 import { kids } from "../block.ts";
 import { btn, out, sends, urlOf, useArrival, type V } from "../draw.ts";
 import { h } from "../h.ts";
 import { menu } from "../menu.ts";
+
+function AutoTraceRail({ tools }: { tools: readonly Block[] }) {
+  const [open, setOpen] = useState(false);
+  const names = tools.map((t) => ("name" in t && typeof t.name === "string" ? t.name : ""));
+  const [lead, meta] = autoGroupSummary(names, tools.length);
+  const full = `${lead}${meta}`;
+  return h(
+    "div",
+    "tr-rail",
+    null,
+    h(
+      "button",
+      "tr-head",
+      { type: "button", "aria-label": full, "aria-expanded": String(open), onClick: () => setOpen((o) => !o) },
+      h("i", "tr-g", { "data-state": "done", "aria-hidden": "true" }, "✓"),
+      h("span", "tr-sum", null, lead, meta ? h("span", "tr-meta", null, meta) : null),
+      h("span", "tr-chev", { "aria-hidden": "true" }, "›"),
+    ),
+    open ? h("div", "tr-list", null, ...kids(tools)) : null,
+  );
+}
 
 const image = (f: Attachment) => f.src != null && linkable(f.src);
 
@@ -103,8 +124,19 @@ function chip(r: Reaction, was: Map<string, number> | undefined, live: boolean, 
 
 const smiley = () => h("svg", "rxi", { viewBox: "0 0 24 24", "aria-hidden": "true" }, ...SMILEY.map((d) => h("path", "", { key: d, d })));
 
+function messageBlocks(b: Message): ReactNode[] {
+  const blocks = b.blocks ?? [];
+  return messageRuns(blocks, isSettledTool).flatMap(([start, end, grouped]): ReactNode[] => {
+    const slice = blocks.slice(start, end);
+    if (!grouped) return kids(slice);
+    const first = slice[0];
+    const tag = first && "id" in first && first.id ? String(first.id) : String(start);
+    return [createElement(AutoTraceRail, { key: `trace:${b.id ?? ""}:${tag}`, tools: slice })];
+  });
+}
+
 function body(b: Message, attached: ReturnType<typeof box>, owner: boolean) {
-  const parts = [...kids(b.blocks), owner ? null : attached, b.activity ? createElement(Doing, { name: b.name, a: b.activity }) : null];
+  const parts = [...messageBlocks(b), owner ? null : attached, b.activity ? createElement(Doing, { name: b.name, a: b.activity }) : null];
   const time = owner && b.time && !b.activity?.shimmer ? h("time", "mt", null, b.time) : null;
   return [h("div", "mb", null, ...parts), owner ? attached : null, time];
 }

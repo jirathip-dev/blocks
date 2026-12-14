@@ -1,0 +1,59 @@
+{
+  "type": "section",
+  "id": "trace",
+  "blocks": [
+    {
+      "type": "tool",
+      "id": "trace-thought",
+      "name": "Thought",
+      "state": "done",
+      "kind": "thought",
+      "body": "Checked the retry budget and verified the handler timeout before editing.",
+      "duration_ms": 4200
+    },
+    {
+      "type": "tool",
+      "id": "trace-edit",
+      "name": "Edit",
+      "state": "done",
+      "summary": "src/retry.rs",
+      "body": "fn backoff(attempt: u32) -> Duration {\n    Duration::from_millis(250_u64.saturating_mul(1_u64 << attempt.min(6)))\n}\n",
+      "duration_ms": 810,
+      "highlight": [
+        2
+      ]
+    },
+    {
+      "type": "tool",
+      "id": "trace-src",
+      "name": "Retry policy RFC",
+      "state": "done",
+      "kind": "source",
+      "summary": "docs/retry.md",
+      "tap": {
+        "url": "https://blocks.dev/docs/retry"
+      }
+    },
+    {
+      "type": "tool",
+      "id": "trace-plan",
+      "name": "Plan",
+      "state": "done",
+      "kind": "plan",
+      "items": [
+        {
+          "label": "Update retry backoff",
+          "state": "done"
+        },
+        {
+          "label": "Run unit tests",
+          "state": "done"
+        }
+      ]
+    }
+  ],
+  "fold": {
+    "open": true
+  },
+  "look": "trace"
+}

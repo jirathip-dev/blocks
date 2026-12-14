@@ -1,21 +1,37 @@
 use serde::{Deserialize, Serialize};
 
-use crate::kind::{Block, Diff, Settled, Tone};
+use crate::kind::{Block, Diff, Settled, Tap, Tone};
 
 listed! { 36: Tool(Tool) = "tool" }
 
 words!(ToolState { Running, Done, Failed });
+words!(ToolKind { Tool, Thought, Source, Plan });
+words!(TraceItemState { Todo, Running, Done, Failed });
+
+wire! {
+    /// One checklist entry of a plan trace step.
+    pub struct TraceItem {
+        label: String,
+        state: TraceItemState,
+    }
+}
 
 kind! {
-    /// One tool call: its name, a one-line summary, its state, and a body and blocks shown when it is opened.
+    /// One tool call or trace step (`thought`, `tool`, `source`, `plan`): its name, a one-line summary, its state, optional timing/tap/plan items/highlighted lines, and a body and blocks shown when it is opened.
     pub struct Tool {
         id: Option<String>,
         name: String,
         state: ToolState,
+        kind: Option<ToolKind>,
         summary: Option<String>,
         body: Option<String>,
         blocks: Option<Vec<Block>>,
         settled: Option<Settled>,
+        since: Option<String>,
+        duration_ms: Option<u64>,
+        tap: Option<Tap>,
+        items: Option<Vec<TraceItem>>,
+        highlight: Option<Vec<u32>>,
     }
 }
 

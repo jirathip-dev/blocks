@@ -5,7 +5,7 @@ use serde::Deserialize;
 use super::kids;
 use crate::kind::{slot, Message};
 use crate::site::menu::{menu, On};
-use crate::site::write::{get, link, list, on, Go, W};
+use crate::site::write::{get, go_tag, link, list, on, W};
 
 fn word(role: &str) -> &str {
     if ["owner", "system"].contains(&role) {
@@ -20,32 +20,7 @@ fn file(w: &mut W<'_>, b: &Value, f: &Value) {
     let src = link(f, "src");
     let go = w.tap(f.get("tap"), Some(b));
     let mut at = vec![("title", name), ("aria-label", name)];
-    let tag = match &go {
-        Go::Url(u) => {
-            at.extend([("href", u.as_str()), ("target", "_blank"), ("rel", "noopener")]);
-            "a"
-        }
-        Go::Open(u) => {
-            at.push(("href", u.as_str()));
-            "a"
-        }
-        Go::Post(form, x) => {
-            at.extend([("type", "submit"), ("form", form.as_str()), ("data-action", x.as_str())]);
-            "button"
-        }
-        Go::Sheet(s) => {
-            at.extend([("type", "button"), ("data-sheet", s.as_str())]);
-            "button"
-        }
-        Go::Copy(s) => {
-            at.extend([("type", "button"), ("data-copy", s.as_str())]);
-            "button"
-        }
-        Go::Stay => {
-            at.push(("type", "button"));
-            "button"
-        }
-    };
+    let tag = go_tag(&go, &mut at);
     w.open(tag, if src.is_some() { "" } else { "mff" }, &at);
     if let Some(src) = src {
         w.open("img", "", &[("src", src), ("alt", name), ("loading", "lazy")]);
@@ -245,7 +220,7 @@ pub(super) fn said(w: &mut W<'_>, b: &Value, cont: bool, end: bool) {
         head(w, b, role, name, group);
     }
     w.open("div", "mb", &[]);
-    kids(w, list(b, "blocks"));
+    message_blocks(w, list(b, "blocks"));
     if !owner {
         files(w, b);
     }
@@ -267,4 +242,34 @@ pub(super) fn said(w: &mut W<'_>, b: &Value, cont: bool, end: bool) {
     reactions(w, b);
     acts(w, b, "mmo", name);
     w.close("article");
+}
+
+fn message_blocks(w: &mut W<'_>, blocks: &[Value]) {
+    for (start, end, grouped) in crate::kind::message_runs(blocks, crate::kind::is_settled_tool) {
+        let Some(slice) = blocks.get(start..end) else {
+            continue;
+        };
+        if !grouped {
+            kids(w, slice);
+            continue;
+        }
+        let names: Vec<&str> = slice.iter().filter_map(|t| get(t, "name")).collect();
+        let (lead, meta) = crate::kind::auto_group_summary(&names, slice.len());
+        let full = format!("{lead}{meta}");
+        w.open("div", "tr-rail", &[]);
+        super::section::trace_rail_details(
+            w,
+            &super::section::RailHead {
+                open: false,
+                full: &full,
+                state: "done",
+                glyph: "✓",
+                lead: &lead,
+                meta: &meta,
+            },
+            slice,
+            false,
+        );
+        w.close("div");
+    }
 }

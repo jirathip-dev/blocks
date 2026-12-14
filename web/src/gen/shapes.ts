@@ -7511,6 +7511,16 @@ export const defs: Record<string, Shape> = {
               "null"
             ]
           },
+          "highlight": {
+            "items": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
           "lang": {
             "type": [
               "string",
@@ -10152,6 +10162,16 @@ export const defs: Record<string, Shape> = {
           "null"
         ]
       },
+      "look": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/SectionLook"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "move": {
         "anyOf": [
           {
@@ -10276,6 +10296,20 @@ export const defs: Record<string, Shape> = {
       {
         "enum": [
           "inset"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
+      }
+    ]
+  },
+  "SectionLook": {
+    "anyOf": [
+      {
+        "enum": [
+          "default",
+          "trace"
         ],
         "type": "string"
       },
@@ -13113,10 +13147,46 @@ export const defs: Record<string, Shape> = {
           "null"
         ]
       },
+      "duration_ms": {
+        "minimum": 0,
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "highlight": {
+        "items": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
       "id": {
         "type": [
           "string",
           "null"
+        ]
+      },
+      "items": {
+        "items": {
+          "$ref": "#/$defs/TraceItem"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "kind": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/ToolKind"
+          },
+          {
+            "type": "null"
+          }
         ]
       },
       "name": {
@@ -13142,6 +13212,12 @@ export const defs: Record<string, Shape> = {
           }
         ]
       },
+      "since": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
       "state": {
         "$ref": "#/$defs/ToolState"
       },
@@ -13150,6 +13226,16 @@ export const defs: Record<string, Shape> = {
           "string",
           "null"
         ]
+      },
+      "tap": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Tap"
+          },
+          {
+            "type": "null"
+          }
+        ]
       }
     },
     "required": [
@@ -13157,6 +13243,22 @@ export const defs: Record<string, Shape> = {
       "state"
     ],
     "type": "object"
+  },
+  "ToolKind": {
+    "anyOf": [
+      {
+        "enum": [
+          "tool",
+          "thought",
+          "source",
+          "plan"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
+      }
+    ]
   },
   "ToolState": {
     "anyOf": [
@@ -13222,6 +13324,37 @@ export const defs: Record<string, Shape> = {
       "y"
     ],
     "type": "object"
+  },
+  "TraceItem": {
+    "properties": {
+      "label": {
+        "type": "string"
+      },
+      "state": {
+        "$ref": "#/$defs/TraceItemState"
+      }
+    },
+    "required": [
+      "label",
+      "state"
+    ],
+    "type": "object"
+  },
+  "TraceItemState": {
+    "anyOf": [
+      {
+        "enum": [
+          "todo",
+          "running",
+          "done",
+          "failed"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
+      }
+    ]
   },
   "Tree": {
     "additionalProperties": true,

@@ -1,6 +1,6 @@
 # `tool`
 
-One tool call: its name, a one-line summary, its state, and a body and blocks shown when it is opened.
+One tool call or trace step (`thought`, `tool`, `source`, `plan`): its name, a one-line summary, its state, optional timing/tap/plan items/highlighted lines, and a body and blocks shown when it is opened.
 
 The Rust type `Tool`; in TS, `tool(fields: Tool)` from `web/src/gen/builders.ts`.
 
@@ -10,12 +10,18 @@ The Rust type `Tool`; in TS, `tool(fields: Tool)` from `web/src/gen/builders.ts`
 |---|---|---|
 | `blocks` | `Block[]` | optional |
 | `body` | `string` | optional |
+| `duration_ms` | `number` | optional |
+| `highlight` | `number[]` | optional |
 | `id` | `string` | optional |
+| `items` | `TraceItem[]` | optional |
+| `kind` | `ToolKind` | optional |
 | `name` | `string` | required |
 | `settled` | `Settled` | optional |
 | `show` | `Expr` | optional |
+| `since` | `string` | optional |
 | `state` | `ToolState` | required |
 | `summary` | `string` | optional |
+| `tap` | `Tap` | optional |
 
 ## A sample
 

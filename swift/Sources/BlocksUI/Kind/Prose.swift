@@ -125,13 +125,13 @@ internal struct ProseBlock: View {
                 VStack(alignment: .leading, spacing: Scale.pad) {
                     ProseCode(
                         shown: lines.prefix(fold).joined(separator: "\n"), copy: code.text,
-                        lang: code.lang, metrics: metrics, caret: nil
+                        lang: code.lang, metrics: metrics, caret: nil, highlight: code.highlight
                     )
                     Button("Show all \(lines.count) lines") { folds.flip(key) }.ui(Token.fs, .regular, look)
                         .foregroundStyle(palette.foreground).frame(minHeight: 44)
                 }
             } else {
-                ProseCode(shown: code.text, copy: code.text, lang: code.lang, metrics: metrics, caret: caret)
+                ProseCode(shown: code.text, copy: code.text, lang: code.lang, metrics: metrics, caret: caret, highlight: code.highlight)
             }
         case .rule:
             Rectangle().fill(palette.edge).frame(height: 1)
@@ -217,59 +217,15 @@ extension ProseBlock {
 }
 
 internal struct ProseCode: View {
-    @Environment(\.look) private var look
-    @State private var copied = false
-    @State private var reset: Task<Void, Never>?
     internal let shown: String
     internal let copy: String
     internal let lang: String?
     internal let metrics: ProseMetrics
     internal let caret: Color?
+    internal var highlight: [UInt32]? = nil
 
     internal var body: some View {
-        let label = lang.flatMap { $0.isEmpty ? nil : $0 }
-        let corner = look.radius(Token.s2)
-        VStack(alignment: .leading, spacing: 0) {
-            if label != nil || Clipboard.can {
-                HStack(spacing: Scale.gap) {
-                    Spacer(minLength: 0)
-                    if let label {
-                        Text(label).ui(Scale.count, .regular, look).foregroundStyle(look.palette.mute)
-                    }
-                    if Clipboard.can {
-                        Button {
-                            Clipboard.copy(copy)
-                            copied = true
-                            reset?.cancel()
-                            reset = Task {
-                                try? await Task.sleep(for: .seconds(Scale.copied))
-                                if !Task.isCancelled { copied = false }
-                            }
-                        } label: {
-                            LookText(.button, fieldWord(copied ? "copied" : "copy"), Scale.count)
-                                .frame(minWidth: 44, minHeight: 44)
-                                .plainButton(radius: corner)
-                                .contentShape(Rectangle())
-                        }
-                        .buttonStyle(.plain)
-                        .foregroundStyle(look.palette.mute)
-                        .accessibilityLabel(fieldWord(copied ? "copied" : "copy"))
-                    }
-                }
-                .padding(.horizontal, Token.s2)
-                Rectangle().fill(look.palette.edge).frame(height: 1)
-            }
-            Spans.codeText(shown, fontSize: metrics.codeSize, caret: caret)
-                .font(.system(size: CGFloat(metrics.codeSize), design: .monospaced))
-                .lineSpacing(CGFloat(max(0, metrics.codeLineHeight - metrics.codeSize)))
-                .frame(maxWidth: .infinity, minHeight: CGFloat(metrics.codeLineHeight), alignment: .leading)
-                .padding(.vertical, CGFloat(metrics.codePadBlock))
-                .padding(.horizontal, CGFloat(metrics.codePadInline))
-        }
-        .background(look.palette.card)
-        .overlay { RoundedRectangle(cornerRadius: corner).stroke(look.palette.edge, lineWidth: 1) }
-        .clipShape(RoundedRectangle(cornerRadius: corner))
-        .onDisappear { reset?.cancel() }
+        CodeBox(shown: shown, copy: copy, label: lang, caret: caret, highlight: highlight, metrics: metrics)
     }
 }
 

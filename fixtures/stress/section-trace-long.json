@@ -1,0 +1,59 @@
+{
+  "blocks": [
+    {
+      "body": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+      "duration_ms": 4200,
+      "id": "trace-thought",
+      "kind": "thought",
+      "name": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+      "state": "done",
+      "type": "tool"
+    },
+    {
+      "body": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+      "duration_ms": 810,
+      "highlight": [
+        2
+      ],
+      "id": "trace-edit",
+      "name": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+      "state": "done",
+      "summary": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+      "type": "tool"
+    },
+    {
+      "id": "trace-src",
+      "kind": "source",
+      "name": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+      "state": "done",
+      "summary": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+      "tap": {
+        "url": "https://blocks.dev/docs/retry"
+      },
+      "type": "tool"
+    },
+    {
+      "id": "trace-plan",
+      "items": [
+        {
+          "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+          "state": "done"
+        },
+        {
+          "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+          "state": "done"
+        }
+      ],
+      "kind": "plan",
+      "name": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+      "state": "done",
+      "type": "tool"
+    }
+  ],
+  "fold": {
+    "open": true
+  },
+  "id": "trace",
+  "look": "trace",
+  "type": "section"
+}

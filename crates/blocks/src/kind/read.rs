@@ -60,6 +60,7 @@ pub(crate) fn read(markdown: &str) -> Vec<Part> {
                 lang,
                 text: body.join("\n"),
                 fold: None,
+                highlight: None,
             });
             continue;
         }

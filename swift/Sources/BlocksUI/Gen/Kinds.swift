@@ -35,6 +35,7 @@ extension Block {
         case .chart(let b): Source(tap: b.tap)
         case .import(let b): Source(action: b.action)
         case .message(let b): Source(tap: b.tap)
+        case .tool(let b): Source(tap: b.tap)
         case .boxplot(let b): Source(tap: b.tap)
         case .heat(let b): Source(tap: b.tap)
         case .glance(let b): Source(tap: b.tap)

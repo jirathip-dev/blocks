@@ -52,11 +52,23 @@ export declare const avatars: (f: Figure, key: string, th: boolean, cls?: string
 }, string | import("react").JSXElementConstructor<any>>;
 export declare function figureTileView(f: Figure | null | undefined, extra?: string): ReactNode | null;
 export declare const figure: (f: Figure, cls: string) => string | number | bigint | true | Iterable<ReactNode> | Promise<string | number | bigint | boolean | Iterable<ReactNode> | import("react").ReactElement<unknown, string | import("react").JSXElementConstructor<any>> | import("react").ReactPortal | null | undefined> | import("react").ReactElement<unknown, string | import("react").JSXElementConstructor<any>>;
-export declare function CodeCopy({ text, th }: {
+export declare function md(s: unknown, refs: boolean, th?: boolean): ReactNode[];
+export declare const SourceIndexContext: import("react").Context<ReadonlyMap<unknown, number>>;
+type CodeBoxProps = {
     text: string;
+    lang?: string | null | undefined;
+    label?: string | undefined;
+    boxClass: "pcode" | "tob-box";
+    headClass: "pcode-h" | "tob-h";
+    labelClass: "pcode-l" | "tob-l";
+    preClass?: string | undefined;
+    fold?: number | null | undefined;
+    highlight?: readonly number[] | null | undefined;
+    streaming?: boolean | undefined;
     th: boolean;
-}): import("react").ReactElement<{
+};
+export declare function CodeBox({ text, lang, label, boxClass, headClass, labelClass, preClass, fold, highlight, streaming, th }: CodeBoxProps): import("react").ReactElement<{
     className: string | undefined;
 }, string | import("react").JSXElementConstructor<any>>;
-export declare function md(s: unknown, refs: boolean, th?: boolean): ReactNode[];
 export declare function emptyView(e: EmptyState, cx: Ctx, blockId?: string | null): ReactNode;
+export {};

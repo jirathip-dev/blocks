@@ -1,0 +1,2003 @@
+{
+  "blocks": [
+    {
+      "id": "trace-read-0",
+      "name": "Read-0",
+      "state": "done",
+      "summary": "src/retry.rs",
+      "type": "tool"
+    },
+    {
+      "id": "trace-edit-1",
+      "name": "Edit-1",
+      "state": "done",
+      "summary": "src/retry.rs",
+      "type": "tool"
+    },
+    {
+      "id": "trace-test-2",
+      "name": "Test-2",
+      "state": "done",
+      "summary": "cargo test",
+      "type": "tool"
+    },
+    {
+      "body": "14:32:01 GET /readyz timeout=2000ms\n14:32:03 upstream=checkout-worker-04 status=503 reason=connection_refused_after_retry_budget_exhausted\n14:32:03 probe=readiness result=failed",
+      "highlight": [
+        2,
+        3
+      ],
+      "id": "trace-fail-3",
+      "name": "Healthcheck-3",
+      "state": "failed",
+      "summary": "GET /readyz 503",
+      "type": "tool"
+    },
+    {
+      "id": "trace-verify-4",
+      "name": "Verify-4",
+      "state": "done",
+      "summary": "status check",
+      "type": "tool"
+    },
+    {
+      "id": "trace-code-5",
+      "parts": [
+        {
+          "lang": "sh",
+          "part": "code",
+          "text": "cargo test -p blocks"
+        },
+        {
+          "highlight": [
+            2,
+            3
+          ],
+          "lang": "rust",
+          "part": "code",
+          "text": "fn retry_delay(attempt: u32) -> Duration {\n    let capped_backoff_ms = 250_u64.saturating_mul(1_u64 << attempt.min(6));\n    Duration::from_millis(capped_backoff_ms.min(16_000))\n}"
+        }
+      ],
+      "type": "text"
+    },
+    {
+      "id": "trace-read-6",
+      "name": "Read-6",
+      "state": "done",
+      "summary": "src/retry.rs",
+      "type": "tool"
+    },
+    {
+      "id": "trace-edit-7",
+      "name": "Edit-7",
+      "state": "done",
+      "summary": "src/retry.rs",
+      "type": "tool"
+    },
+    {
+      "id": "trace-test-8",
+      "name": "Test-8",
+      "state": "done",
+      "summary": "cargo test",
+      "type": "tool"
+    },
+    {
+      "body": "14:32:01 GET /readyz timeout=2000ms\n14:32:03 upstream=checkout-worker-04 status=503 reason=connection_refused_after_retry_budget_exhausted\n14:32:03 probe=readiness result=failed",
+      "highlight": [
+        2,
+        3
+      ],
+      "id": "trace-fail-9",
+      "name": "Healthcheck-9",
+      "state": "failed",
+      "summary": "GET /readyz 503",
+      "type": "tool"
+    },
+    {
+      "id": "trace-verify-10",
+      "name": "Verify-10",
+      "state": "done",
+      "summary": "status check",
+      "type": "tool"
+    },
+    {
+      "id": "trace-code-11",
+      "parts": [
+        {
+          "lang": "sh",
+          "part": "code",
+          "text": "cargo test -p blocks"
+        },
+        {
+          "highlight": [
+            2,
+            3
+          ],
+          "lang": "rust",
+          "part": "code",
+          "text": "fn retry_delay(attempt: u32) -> Duration {\n    let capped_backoff_ms = 250_u64.saturating_mul(1_u64 << attempt.min(6));\n    Duration::from_millis(capped_backoff_ms.min(16_000))\n}"
+        }
+      ],
+      "type": "text"
+    },
+    {
+      "id": "trace-read-12",
+      "name": "Read-12",
+      "state": "done",
+      "summary": "src/retry.rs",
+      "type": "tool"
+    },
+    {
+      "id": "trace-edit-13",
+      "name": "Edit-13",
+      "state": "done",
+      "summary": "src/retry.rs",
+      "type": "tool"
+    },
+    {
+      "id": "trace-test-14",
+      "name": "Test-14",
+      "state": "done",
+      "summary": "cargo test",
+      "type": "tool"
+    },
+    {
+      "body": "14:32:01 GET /readyz timeout=2000ms\n14:32:03 upstream=checkout-worker-04 status=503 reason=connection_refused_after_retry_budget_exhausted\n14:32:03 probe=readiness result=failed",
+      "highlight": [
+        2,
+        3
+      ],
+      "id": "trace-fail-15",
+      "name": "Healthcheck-15",
+      "state": "failed",
+      "summary": "GET /readyz 503",
+      "type": "tool"
+    },
+    {
+      "id": "trace-verify-16",
+      "name": "Verify-16",
+      "state": "done",
+      "summary": "status check",
+      "type": "tool"
+    },
+    {
+      "id": "trace-code-17",
+      "parts": [
+        {
+          "lang": "sh",
+          "part": "code",
+          "text": "cargo test -p blocks"
+        },
+        {
+          "highlight": [
+            2,
+            3
+          ],
+          "lang": "rust",
+          "part": "code",
+          "text": "fn retry_delay(attempt: u32) -> Duration {\n    let capped_backoff_ms = 250_u64.saturating_mul(1_u64 << attempt.min(6));\n    Duration::from_millis(capped_backoff_ms.min(16_000))\n}"
+        }
+      ],
+      "type": "text"
+    },
+    {
+      "id": "trace-read-18",
+      "name": "Read-18",
+      "state": "done",
+      "summary": "src/retry.rs",
+      "type": "tool"
+    },
+    {
+      "id": "trace-edit-19",
+      "name": "Edit-19",
+      "state": "done",
+      "summary": "src/retry.rs",
+      "type": "tool"
+    },
+    {
+      "id": "trace-test-20",
+      "name": "Test-20",
+      "state": "done",
+      "summary": "cargo test",
+      "type": "tool"
+    },
+    {
+      "body": "14:32:01 GET /readyz timeout=2000ms\n14:32:03 upstream=checkout-worker-04 status=503 reason=connection_refused_after_retry_budget_exhausted\n14:32:03 probe=readiness result=failed",
+      "highlight": [
+        2,
+        3
+      ],
+      "id": "trace-fail-21",
+      "name": "Healthcheck-21",
+      "state": "failed",
+      "summary": "GET /readyz 503",
+      "type": "tool"
+    },
+    {
+      "id": "trace-verify-22",
+      "name": "Verify-22",
+      "state": "done",
+      "summary": "status check",
+      "type": "tool"
+    },
+    {
+      "id": "trace-code-23",
+      "parts": [
+        {
+          "lang": "sh",
+          "part": "code",
+          "text": "cargo test -p blocks"
+        },
+        {
+          "highlight": [
+            2,
+            3
+          ],
+          "lang": "rust",
+          "part": "code",
+          "text": "fn retry_delay(attempt: u32) -> Duration {\n    let capped_backoff_ms = 250_u64.saturating_mul(1_u64 << attempt.min(6));\n    Duration::from_millis(capped_backoff_ms.min(16_000))\n}"
+        }
+      ],
+      "type": "text"
+    },
+    {
+      "id": "trace-read-24",
+      "name": "Read-24",
+      "state": "done",
+      "summary": "src/retry.rs",
+      "type": "tool"
+    },
+    {
+      "id": "trace-edit-25",
+      "name": "Edit-25",
+      "state": "done",
+      "summary": "src/retry.rs",
+      "type": "tool"
+    },
+    {
+      "id": "trace-test-26",
+      "name": "Test-26",
+      "state": "done",
+      "summary": "cargo test",
+      "type": "tool"
+    },
+    {
+      "body": "14:32:01 GET /readyz timeout=2000ms\n14:32:03 upstream=checkout-worker-04 status=503 reason=connection_refused_after_retry_budget_exhausted\n14:32:03 probe=readiness result=failed",
+      "highlight": [
+        2,
+        3
+      ],
+      "id": "trace-fail-27",
+      "name": "Healthcheck-27",
+      "state": "failed",
+      "summary": "GET /readyz 503",
+      "type": "tool"
+    },
+    {
+      "id": "trace-verify-28",
+      "name": "Verify-28",
+      "state": "done",
+      "summary": "status check",
+      "type": "tool"
+    },
+    {
+      "id": "trace-code-29",
+      "parts": [
+        {
+          "lang": "sh",
+          "part": "code",
+          "text": "cargo test -p blocks"
+        },
+        {
+          "highlight": [
+            2,
+            3
+          ],
+          "lang": "rust",
+          "part": "code",
+          "text": "fn retry_delay(attempt: u32) -> Duration {\n    let capped_backoff_ms = 250_u64.saturating_mul(1_u64 << attempt.min(6));\n    Duration::from_millis(capped_backoff_ms.min(16_000))\n}"
+        }
+      ],
+      "type": "text"
+    },
+    {
+      "id": "trace-read-30",
+      "name": "Read-30",
+      "state": "done",
+      "summary": "src/retry.rs",
+      "type": "tool"
+    },
+    {
+      "id": "trace-edit-31",
+      "name": "Edit-31",
+      "state": "done",
+      "summary": "src/retry.rs",
+      "type": "tool"
+    },
+    {
+      "id": "trace-test-32",
+      "name": "Test-32",
+      "state": "done",
+      "summary": "cargo test",
+      "type": "tool"
+    },
+    {
+      "body": "14:32:01 GET /readyz timeout=2000ms\n14:32:03 upstream=checkout-worker-04 status=503 reason=connection_refused_after_retry_budget_exhausted\n14:32:03 probe=readiness result=failed",
+      "highlight": [
+        2,
+        3
+      ],
+      "id": "trace-fail-33",
+      "name": "Healthcheck-33",
+      "state": "failed",
+      "summary": "GET /readyz 503",
+      "type": "tool"
+    },
+    {
+      "id": "trace-verify-34",
+      "name": "Verify-34",
+      "state": "done",
+      "summary": "status check",
+      "type": "tool"
+    },
+    {
+      "id": "trace-code-35",
+      "parts": [
+        {
+          "lang": "sh",
+          "part": "code",
+          "text": "cargo test -p blocks"
+        },
+        {
+          "highlight": [
+            2,
+            3
+          ],
+          "lang": "rust",
+          "part": "code",
+          "text": "fn retry_delay(attempt: u32) -> Duration {\n    let capped_backoff_ms = 250_u64.saturating_mul(1_u64 << attempt.min(6));\n    Duration::from_millis(capped_backoff_ms.min(16_000))\n}"
+        }
+      ],
+      "type": "text"
+    },
+    {
+      "id": "trace-read-36",
+      "name": "Read-36",
+      "state": "done",
+      "summary": "src/retry.rs",
+      "type": "tool"
+    },
+    {
+      "id": "trace-edit-37",
+      "name": "Edit-37",
+      "state": "done",
+      "summary": "src/retry.rs",
+      "type": "tool"
+    },
+    {
+      "id": "trace-test-38",
+      "name": "Test-38",
+      "state": "done",
+      "summary": "cargo test",
+      "type": "tool"
+    },
+    {
+      "body": "14:32:01 GET /readyz timeout=2000ms\n14:32:03 upstream=checkout-worker-04 status=503 reason=connection_refused_after_retry_budget_exhausted\n14:32:03 probe=readiness result=failed",
+      "highlight": [
+        2,
+        3
+      ],
+      "id": "trace-fail-39",
+      "name": "Healthcheck-39",
+      "state": "failed",
+      "summary": "GET /readyz 503",
+      "type": "tool"
+    },
+    {
+      "id": "trace-verify-40",
+      "name": "Verify-40",
+      "state": "done",
+      "summary": "status check",
+      "type": "tool"
+    },
+    {
+      "id": "trace-code-41",
+      "parts": [
+        {
+          "lang": "sh",
+          "part": "code",
+          "text": "cargo test -p blocks"
+        },
+        {
+          "highlight": [
+            2,
+            3
+          ],
+          "lang": "rust",
+          "part": "code",
+          "text": "fn retry_delay(attempt: u32) -> Duration {\n    let capped_backoff_ms = 250_u64.saturating_mul(1_u64 << attempt.min(6));\n    Duration::from_millis(capped_backoff_ms.min(16_000))\n}"
+        }
+      ],
+      "type": "text"
+    },
+    {
+      "id": "trace-read-42",
+      "name": "Read-42",
+      "state": "done",
+      "summary": "src/retry.rs",
+      "type": "tool"
+    },
+    {
+      "id": "trace-edit-43",
+      "name": "Edit-43",
+      "state": "done",
+      "summary": "src/retry.rs",
+      "type": "tool"
+    },
+    {
+      "id": "trace-test-44",
+      "name": "Test-44",
+      "state": "done",
+      "summary": "cargo test",
+      "type": "tool"
+    },
+    {
+      "body": "14:32:01 GET /readyz timeout=2000ms\n14:32:03 upstream=checkout-worker-04 status=503 reason=connection_refused_after_retry_budget_exhausted\n14:32:03 probe=readiness result=failed",
+      "highlight": [
+        2,
+        3
+      ],
+      "id": "trace-fail-45",
+      "name": "Healthcheck-45",
+      "state": "failed",
+      "summary": "GET /readyz 503",
+      "type": "tool"
+    },
+    {
+      "id": "trace-verify-46",
+      "name": "Verify-46",
+      "state": "done",
+      "summary": "status check",
+      "type": "tool"
+    },
+    {
+      "id": "trace-code-47",
+      "parts": [
+        {
+          "lang": "sh",
+          "part": "code",
+          "text": "cargo test -p blocks"
+        },
+        {
+          "highlight": [
+            2,
+            3
+          ],
+          "lang": "rust",
+          "part": "code",
+          "text": "fn retry_delay(attempt: u32) -> Duration {\n    let capped_backoff_ms = 250_u64.saturating_mul(1_u64 << attempt.min(6));\n    Duration::from_millis(capped_backoff_ms.min(16_000))\n}"
+        }
+      ],
+      "type": "text"
+    },
+    {
+      "id": "trace-read-48",
+      "name": "Read-48",
+      "state": "done",
+      "summary": "src/retry.rs",
+      "type": "tool"
+    },
+    {
+      "id": "trace-edit-49",
+      "name": "Edit-49",
+      "state": "done",
+      "summary": "src/retry.rs",
+      "type": "tool"
+    },
+    {
+      "id": "trace-test-50",
+      "name": "Test-50",
+      "state": "done",
+      "summary": "cargo test",
+      "type": "tool"
+    },
+    {
+      "body": "14:32:01 GET /readyz timeout=2000ms\n14:32:03 upstream=checkout-worker-04 status=503 reason=connection_refused_after_retry_budget_exhausted\n14:32:03 probe=readiness result=failed",
+      "highlight": [
+        2,
+        3
+      ],
+      "id": "trace-fail-51",
+      "name": "Healthcheck-51",
+      "state": "failed",
+      "summary": "GET /readyz 503",
+      "type": "tool"
+    },
+    {
+      "id": "trace-verify-52",
+      "name": "Verify-52",
+      "state": "done",
+      "summary": "status check",
+      "type": "tool"
+    },
+    {
+      "id": "trace-code-53",
+      "parts": [
+        {
+          "lang": "sh",
+          "part": "code",
+          "text": "cargo test -p blocks"
+        },
+        {
+          "highlight": [
+            2,
+            3
+          ],
+          "lang": "rust",
+          "part": "code",
+          "text": "fn retry_delay(attempt: u32) -> Duration {\n    let capped_backoff_ms = 250_u64.saturating_mul(1_u64 << attempt.min(6));\n    Duration::from_millis(capped_backoff_ms.min(16_000))\n}"
+        }
+      ],
+      "type": "text"
+    },
+    {
+      "id": "trace-read-54",
+      "name": "Read-54",
+      "state": "done",
+      "summary": "src/retry.rs",
+      "type": "tool"
+    },
+    {
+      "id": "trace-edit-55",
+      "name": "Edit-55",
+      "state": "done",
+      "summary": "src/retry.rs",
+      "type": "tool"
+    },
+    {
+      "id": "trace-test-56",
+      "name": "Test-56",
+      "state": "done",
+      "summary": "cargo test",
+      "type": "tool"
+    },
+    {
+      "body": "14:32:01 GET /readyz timeout=2000ms\n14:32:03 upstream=checkout-worker-04 status=503 reason=connection_refused_after_retry_budget_exhausted\n14:32:03 probe=readiness result=failed",
+      "highlight": [
+        2,
+        3
+      ],
+      "id": "trace-fail-57",
+      "name": "Healthcheck-57",
+      "state": "failed",
+      "summary": "GET /readyz 503",
+      "type": "tool"
+    },
+    {
+      "id": "trace-verify-58",
+      "name": "Verify-58",
+      "state": "done",
+      "summary": "status check",
+      "type": "tool"
+    },
+    {
+      "id": "trace-code-59",
+      "parts": [
+        {
+          "lang": "sh",
+          "part": "code",
+          "text": "cargo test -p blocks"
+        },
+        {
+          "highlight": [
+            2,
+            3
+          ],
+          "lang": "rust",
+          "part": "code",
+          "text": "fn retry_delay(attempt: u32) -> Duration {\n    let capped_backoff_ms = 250_u64.saturating_mul(1_u64 << attempt.min(6));\n    Duration::from_millis(capped_backoff_ms.min(16_000))\n}"
+        }
+      ],
+      "type": "text"
+    },
+    {
+      "id": "trace-read-60",
+      "name": "Read-60",
+      "state": "done",
+      "summary": "src/retry.rs",
+      "type": "tool"
+    },
+    {
+      "id": "trace-edit-61",
+      "name": "Edit-61",
+      "state": "done",
+      "summary": "src/retry.rs",
+      "type": "tool"
+    },
+    {
+      "id": "trace-test-62",
+      "name": "Test-62",
+      "state": "done",
+      "summary": "cargo test",
+      "type": "tool"
+    },
+    {
+      "body": "14:32:01 GET /readyz timeout=2000ms\n14:32:03 upstream=checkout-worker-04 status=503 reason=connection_refused_after_retry_budget_exhausted\n14:32:03 probe=readiness result=failed",
+      "highlight": [
+        2,
+        3
+      ],
+      "id": "trace-fail-63",
+      "name": "Healthcheck-63",
+      "state": "failed",
+      "summary": "GET /readyz 503",
+      "type": "tool"
+    },
+    {
+      "id": "trace-verify-64",
+      "name": "Verify-64",
+      "state": "done",
+      "summary": "status check",
+      "type": "tool"
+    },
+    {
+      "id": "trace-code-65",
+      "parts": [
+        {
+          "lang": "sh",
+          "part": "code",
+          "text": "cargo test -p blocks"
+        },
+        {
+          "highlight": [
+            2,
+            3
+          ],
+          "lang": "rust",
+          "part": "code",
+          "text": "fn retry_delay(attempt: u32) -> Duration {\n    let capped_backoff_ms = 250_u64.saturating_mul(1_u64 << attempt.min(6));\n    Duration::from_millis(capped_backoff_ms.min(16_000))\n}"
+        }
+      ],
+      "type": "text"
+    },
+    {
+      "id": "trace-read-66",
+      "name": "Read-66",
+      "state": "done",
+      "summary": "src/retry.rs",
+      "type": "tool"
+    },
+    {
+      "id": "trace-edit-67",
+      "name": "Edit-67",
+      "state": "done",
+      "summary": "src/retry.rs",
+      "type": "tool"
+    },
+    {
+      "id": "trace-test-68",
+      "name": "Test-68",
+      "state": "done",
+      "summary": "cargo test",
+      "type": "tool"
+    },
+    {
+      "body": "14:32:01 GET /readyz timeout=2000ms\n14:32:03 upstream=checkout-worker-04 status=503 reason=connection_refused_after_retry_budget_exhausted\n14:32:03 probe=readiness result=failed",
+      "highlight": [
+        2,
+        3
+      ],
+      "id": "trace-fail-69",
+      "name": "Healthcheck-69",
+      "state": "failed",
+      "summary": "GET /readyz 503",
+      "type": "tool"
+    },
+    {
+      "id": "trace-verify-70",
+      "name": "Verify-70",
+      "state": "done",
+      "summary": "status check",
+      "type": "tool"
+    },
+    {
+      "id": "trace-code-71",
+      "parts": [
+        {
+          "lang": "sh",
+          "part": "code",
+          "text": "cargo test -p blocks"
+        },
+        {
+          "highlight": [
+            2,
+            3
+          ],
+          "lang": "rust",
+          "part": "code",
+          "text": "fn retry_delay(attempt: u32) -> Duration {\n    let capped_backoff_ms = 250_u64.saturating_mul(1_u64 << attempt.min(6));\n    Duration::from_millis(capped_backoff_ms.min(16_000))\n}"
+        }
+      ],
+      "type": "text"
+    },
+    {
+      "id": "trace-read-72",
+      "name": "Read-72",
+      "state": "done",
+      "summary": "src/retry.rs",
+      "type": "tool"
+    },
+    {
+      "id": "trace-edit-73",
+      "name": "Edit-73",
+      "state": "done",
+      "summary": "src/retry.rs",
+      "type": "tool"
+    },
+    {
+      "id": "trace-test-74",
+      "name": "Test-74",
+      "state": "done",
+      "summary": "cargo test",
+      "type": "tool"
+    },
+    {
+      "body": "14:32:01 GET /readyz timeout=2000ms\n14:32:03 upstream=checkout-worker-04 status=503 reason=connection_refused_after_retry_budget_exhausted\n14:32:03 probe=readiness result=failed",
+      "highlight": [
+        2,
+        3
+      ],
+      "id": "trace-fail-75",
+      "name": "Healthcheck-75",
+      "state": "failed",
+      "summary": "GET /readyz 503",
+      "type": "tool"
+    },
+    {
+      "id": "trace-verify-76",
+      "name": "Verify-76",
+      "state": "done",
+      "summary": "status check",
+      "type": "tool"
+    },
+    {
+      "id": "trace-code-77",
+      "parts": [
+        {
+          "lang": "sh",
+          "part": "code",
+          "text": "cargo test -p blocks"
+        },
+        {
+          "highlight": [
+            2,
+            3
+          ],
+          "lang": "rust",
+          "part": "code",
+          "text": "fn retry_delay(attempt: u32) -> Duration {\n    let capped_backoff_ms = 250_u64.saturating_mul(1_u64 << attempt.min(6));\n    Duration::from_millis(capped_backoff_ms.min(16_000))\n}"
+        }
+      ],
+      "type": "text"
+    },
+    {
+      "id": "trace-read-78",
+      "name": "Read-78",
+      "state": "done",
+      "summary": "src/retry.rs",
+      "type": "tool"
+    },
+    {
+      "id": "trace-edit-79",
+      "name": "Edit-79",
+      "state": "done",
+      "summary": "src/retry.rs",
+      "type": "tool"
+    },
+    {
+      "id": "trace-test-80",
+      "name": "Test-80",
+      "state": "done",
+      "summary": "cargo test",
+      "type": "tool"
+    },
+    {
+      "body": "14:32:01 GET /readyz timeout=2000ms\n14:32:03 upstream=checkout-worker-04 status=503 reason=connection_refused_after_retry_budget_exhausted\n14:32:03 probe=readiness result=failed",
+      "highlight": [
+        2,
+        3
+      ],
+      "id": "trace-fail-81",
+      "name": "Healthcheck-81",
+      "state": "failed",
+      "summary": "GET /readyz 503",
+      "type": "tool"
+    },
+    {
+      "id": "trace-verify-82",
+      "name": "Verify-82",
+      "state": "done",
+      "summary": "status check",
+      "type": "tool"
+    },
+    {
+      "id": "trace-code-83",
+      "parts": [
+        {
+          "lang": "sh",
+          "part": "code",
+          "text": "cargo test -p blocks"
+        },
+        {
+          "highlight": [
+            2,
+            3
+          ],
+          "lang": "rust",
+          "part": "code",
+          "text": "fn retry_delay(attempt: u32) -> Duration {\n    let capped_backoff_ms = 250_u64.saturating_mul(1_u64 << attempt.min(6));\n    Duration::from_millis(capped_backoff_ms.min(16_000))\n}"
+        }
+      ],
+      "type": "text"
+    },
+    {
+      "id": "trace-read-84",
+      "name": "Read-84",
+      "state": "done",
+      "summary": "src/retry.rs",
+      "type": "tool"
+    },
+    {
+      "id": "trace-edit-85",
+      "name": "Edit-85",
+      "state": "done",
+      "summary": "src/retry.rs",
+      "type": "tool"
+    },
+    {
+      "id": "trace-test-86",
+      "name": "Test-86",
+      "state": "done",
+      "summary": "cargo test",
+      "type": "tool"
+    },
+    {
+      "body": "14:32:01 GET /readyz timeout=2000ms\n14:32:03 upstream=checkout-worker-04 status=503 reason=connection_refused_after_retry_budget_exhausted\n14:32:03 probe=readiness result=failed",
+      "highlight": [
+        2,
+        3
+      ],
+      "id": "trace-fail-87",
+      "name": "Healthcheck-87",
+      "state": "failed",
+      "summary": "GET /readyz 503",
+      "type": "tool"
+    },
+    {
+      "id": "trace-verify-88",
+      "name": "Verify-88",
+      "state": "done",
+      "summary": "status check",
+      "type": "tool"
+    },
+    {
+      "id": "trace-code-89",
+      "parts": [
+        {
+          "lang": "sh",
+          "part": "code",
+          "text": "cargo test -p blocks"
+        },
+        {
+          "highlight": [
+            2,
+            3
+          ],
+          "lang": "rust",
+          "part": "code",
+          "text": "fn retry_delay(attempt: u32) -> Duration {\n    let capped_backoff_ms = 250_u64.saturating_mul(1_u64 << attempt.min(6));\n    Duration::from_millis(capped_backoff_ms.min(16_000))\n}"
+        }
+      ],
+      "type": "text"
+    },
+    {
+      "id": "trace-read-90",
+      "name": "Read-90",
+      "state": "done",
+      "summary": "src/retry.rs",
+      "type": "tool"
+    },
+    {
+      "id": "trace-edit-91",
+      "name": "Edit-91",
+      "state": "done",
+      "summary": "src/retry.rs",
+      "type": "tool"
+    },
+    {
+      "id": "trace-test-92",
+      "name": "Test-92",
+      "state": "done",
+      "summary": "cargo test",
+      "type": "tool"
+    },
+    {
+      "body": "14:32:01 GET /readyz timeout=2000ms\n14:32:03 upstream=checkout-worker-04 status=503 reason=connection_refused_after_retry_budget_exhausted\n14:32:03 probe=readiness result=failed",
+      "highlight": [
+        2,
+        3
+      ],
+      "id": "trace-fail-93",
+      "name": "Healthcheck-93",
+      "state": "failed",
+      "summary": "GET /readyz 503",
+      "type": "tool"
+    },
+    {
+      "id": "trace-verify-94",
+      "name": "Verify-94",
+      "state": "done",
+      "summary": "status check",
+      "type": "tool"
+    },
+    {
+      "id": "trace-code-95",
+      "parts": [
+        {
+          "lang": "sh",
+          "part": "code",
+          "text": "cargo test -p blocks"
+        },
+        {
+          "highlight": [
+            2,
+            3
+          ],
+          "lang": "rust",
+          "part": "code",
+          "text": "fn retry_delay(attempt: u32) -> Duration {\n    let capped_backoff_ms = 250_u64.saturating_mul(1_u64 << attempt.min(6));\n    Duration::from_millis(capped_backoff_ms.min(16_000))\n}"
+        }
+      ],
+      "type": "text"
+    },
+    {
+      "id": "trace-read-96",
+      "name": "Read-96",
+      "state": "done",
+      "summary": "src/retry.rs",
+      "type": "tool"
+    },
+    {
+      "id": "trace-edit-97",
+      "name": "Edit-97",
+      "state": "done",
+      "summary": "src/retry.rs",
+      "type": "tool"
+    },
+    {
+      "id": "trace-test-98",
+      "name": "Test-98",
+      "state": "done",
+      "summary": "cargo test",
+      "type": "tool"
+    },
+    {
+      "body": "14:32:01 GET /readyz timeout=2000ms\n14:32:03 upstream=checkout-worker-04 status=503 reason=connection_refused_after_retry_budget_exhausted\n14:32:03 probe=readiness result=failed",
+      "highlight": [
+        2,
+        3
+      ],
+      "id": "trace-fail-99",
+      "name": "Healthcheck-99",
+      "state": "failed",
+      "summary": "GET /readyz 503",
+      "type": "tool"
+    },
+    {
+      "id": "trace-verify-100",
+      "name": "Verify-100",
+      "state": "done",
+      "summary": "status check",
+      "type": "tool"
+    },
+    {
+      "id": "trace-code-101",
+      "parts": [
+        {
+          "lang": "sh",
+          "part": "code",
+          "text": "cargo test -p blocks"
+        },
+        {
+          "highlight": [
+            2,
+            3
+          ],
+          "lang": "rust",
+          "part": "code",
+          "text": "fn retry_delay(attempt: u32) -> Duration {\n    let capped_backoff_ms = 250_u64.saturating_mul(1_u64 << attempt.min(6));\n    Duration::from_millis(capped_backoff_ms.min(16_000))\n}"
+        }
+      ],
+      "type": "text"
+    },
+    {
+      "id": "trace-read-102",
+      "name": "Read-102",
+      "state": "done",
+      "summary": "src/retry.rs",
+      "type": "tool"
+    },
+    {
+      "id": "trace-edit-103",
+      "name": "Edit-103",
+      "state": "done",
+      "summary": "src/retry.rs",
+      "type": "tool"
+    },
+    {
+      "id": "trace-test-104",
+      "name": "Test-104",
+      "state": "done",
+      "summary": "cargo test",
+      "type": "tool"
+    },
+    {
+      "body": "14:32:01 GET /readyz timeout=2000ms\n14:32:03 upstream=checkout-worker-04 status=503 reason=connection_refused_after_retry_budget_exhausted\n14:32:03 probe=readiness result=failed",
+      "highlight": [
+        2,
+        3
+      ],
+      "id": "trace-fail-105",
+      "name": "Healthcheck-105",
+      "state": "failed",
+      "summary": "GET /readyz 503",
+      "type": "tool"
+    },
+    {
+      "id": "trace-verify-106",
+      "name": "Verify-106",
+      "state": "done",
+      "summary": "status check",
+      "type": "tool"
+    },
+    {
+      "id": "trace-code-107",
+      "parts": [
+        {
+          "lang": "sh",
+          "part": "code",
+          "text": "cargo test -p blocks"
+        },
+        {
+          "highlight": [
+            2,
+            3
+          ],
+          "lang": "rust",
+          "part": "code",
+          "text": "fn retry_delay(attempt: u32) -> Duration {\n    let capped_backoff_ms = 250_u64.saturating_mul(1_u64 << attempt.min(6));\n    Duration::from_millis(capped_backoff_ms.min(16_000))\n}"
+        }
+      ],
+      "type": "text"
+    },
+    {
+      "id": "trace-read-108",
+      "name": "Read-108",
+      "state": "done",
+      "summary": "src/retry.rs",
+      "type": "tool"
+    },
+    {
+      "id": "trace-edit-109",
+      "name": "Edit-109",
+      "state": "done",
+      "summary": "src/retry.rs",
+      "type": "tool"
+    },
+    {
+      "id": "trace-test-110",
+      "name": "Test-110",
+      "state": "done",
+      "summary": "cargo test",
+      "type": "tool"
+    },
+    {
+      "body": "14:32:01 GET /readyz timeout=2000ms\n14:32:03 upstream=checkout-worker-04 status=503 reason=connection_refused_after_retry_budget_exhausted\n14:32:03 probe=readiness result=failed",
+      "highlight": [
+        2,
+        3
+      ],
+      "id": "trace-fail-111",
+      "name": "Healthcheck-111",
+      "state": "failed",
+      "summary": "GET /readyz 503",
+      "type": "tool"
+    },
+    {
+      "id": "trace-verify-112",
+      "name": "Verify-112",
+      "state": "done",
+      "summary": "status check",
+      "type": "tool"
+    },
+    {
+      "id": "trace-code-113",
+      "parts": [
+        {
+          "lang": "sh",
+          "part": "code",
+          "text": "cargo test -p blocks"
+        },
+        {
+          "highlight": [
+            2,
+            3
+          ],
+          "lang": "rust",
+          "part": "code",
+          "text": "fn retry_delay(attempt: u32) -> Duration {\n    let capped_backoff_ms = 250_u64.saturating_mul(1_u64 << attempt.min(6));\n    Duration::from_millis(capped_backoff_ms.min(16_000))\n}"
+        }
+      ],
+      "type": "text"
+    },
+    {
+      "id": "trace-read-114",
+      "name": "Read-114",
+      "state": "done",
+      "summary": "src/retry.rs",
+      "type": "tool"
+    },
+    {
+      "id": "trace-edit-115",
+      "name": "Edit-115",
+      "state": "done",
+      "summary": "src/retry.rs",
+      "type": "tool"
+    },
+    {
+      "id": "trace-test-116",
+      "name": "Test-116",
+      "state": "done",
+      "summary": "cargo test",
+      "type": "tool"
+    },
+    {
+      "body": "14:32:01 GET /readyz timeout=2000ms\n14:32:03 upstream=checkout-worker-04 status=503 reason=connection_refused_after_retry_budget_exhausted\n14:32:03 probe=readiness result=failed",
+      "highlight": [
+        2,
+        3
+      ],
+      "id": "trace-fail-117",
+      "name": "Healthcheck-117",
+      "state": "failed",
+      "summary": "GET /readyz 503",
+      "type": "tool"
+    },
+    {
+      "id": "trace-verify-118",
+      "name": "Verify-118",
+      "state": "done",
+      "summary": "status check",
+      "type": "tool"
+    },
+    {
+      "id": "trace-code-119",
+      "parts": [
+        {
+          "lang": "sh",
+          "part": "code",
+          "text": "cargo test -p blocks"
+        },
+        {
+          "highlight": [
+            2,
+            3
+          ],
+          "lang": "rust",
+          "part": "code",
+          "text": "fn retry_delay(attempt: u32) -> Duration {\n    let capped_backoff_ms = 250_u64.saturating_mul(1_u64 << attempt.min(6));\n    Duration::from_millis(capped_backoff_ms.min(16_000))\n}"
+        }
+      ],
+      "type": "text"
+    },
+    {
+      "id": "trace-read-120",
+      "name": "Read-120",
+      "state": "done",
+      "summary": "src/retry.rs",
+      "type": "tool"
+    },
+    {
+      "id": "trace-edit-121",
+      "name": "Edit-121",
+      "state": "done",
+      "summary": "src/retry.rs",
+      "type": "tool"
+    },
+    {
+      "id": "trace-test-122",
+      "name": "Test-122",
+      "state": "done",
+      "summary": "cargo test",
+      "type": "tool"
+    },
+    {
+      "body": "14:32:01 GET /readyz timeout=2000ms\n14:32:03 upstream=checkout-worker-04 status=503 reason=connection_refused_after_retry_budget_exhausted\n14:32:03 probe=readiness result=failed",
+      "highlight": [
+        2,
+        3
+      ],
+      "id": "trace-fail-123",
+      "name": "Healthcheck-123",
+      "state": "failed",
+      "summary": "GET /readyz 503",
+      "type": "tool"
+    },
+    {
+      "id": "trace-verify-124",
+      "name": "Verify-124",
+      "state": "done",
+      "summary": "status check",
+      "type": "tool"
+    },
+    {
+      "id": "trace-code-125",
+      "parts": [
+        {
+          "lang": "sh",
+          "part": "code",
+          "text": "cargo test -p blocks"
+        },
+        {
+          "highlight": [
+            2,
+            3
+          ],
+          "lang": "rust",
+          "part": "code",
+          "text": "fn retry_delay(attempt: u32) -> Duration {\n    let capped_backoff_ms = 250_u64.saturating_mul(1_u64 << attempt.min(6));\n    Duration::from_millis(capped_backoff_ms.min(16_000))\n}"
+        }
+      ],
+      "type": "text"
+    },
+    {
+      "id": "trace-read-126",
+      "name": "Read-126",
+      "state": "done",
+      "summary": "src/retry.rs",
+      "type": "tool"
+    },
+    {
+      "id": "trace-edit-127",
+      "name": "Edit-127",
+      "state": "done",
+      "summary": "src/retry.rs",
+      "type": "tool"
+    },
+    {
+      "id": "trace-test-128",
+      "name": "Test-128",
+      "state": "done",
+      "summary": "cargo test",
+      "type": "tool"
+    },
+    {
+      "body": "14:32:01 GET /readyz timeout=2000ms\n14:32:03 upstream=checkout-worker-04 status=503 reason=connection_refused_after_retry_budget_exhausted\n14:32:03 probe=readiness result=failed",
+      "highlight": [
+        2,
+        3
+      ],
+      "id": "trace-fail-129",
+      "name": "Healthcheck-129",
+      "state": "failed",
+      "summary": "GET /readyz 503",
+      "type": "tool"
+    },
+    {
+      "id": "trace-verify-130",
+      "name": "Verify-130",
+      "state": "done",
+      "summary": "status check",
+      "type": "tool"
+    },
+    {
+      "id": "trace-code-131",
+      "parts": [
+        {
+          "lang": "sh",
+          "part": "code",
+          "text": "cargo test -p blocks"
+        },
+        {
+          "highlight": [
+            2,
+            3
+          ],
+          "lang": "rust",
+          "part": "code",
+          "text": "fn retry_delay(attempt: u32) -> Duration {\n    let capped_backoff_ms = 250_u64.saturating_mul(1_u64 << attempt.min(6));\n    Duration::from_millis(capped_backoff_ms.min(16_000))\n}"
+        }
+      ],
+      "type": "text"
+    },
+    {
+      "id": "trace-read-132",
+      "name": "Read-132",
+      "state": "done",
+      "summary": "src/retry.rs",
+      "type": "tool"
+    },
+    {
+      "id": "trace-edit-133",
+      "name": "Edit-133",
+      "state": "done",
+      "summary": "src/retry.rs",
+      "type": "tool"
+    },
+    {
+      "id": "trace-test-134",
+      "name": "Test-134",
+      "state": "done",
+      "summary": "cargo test",
+      "type": "tool"
+    },
+    {
+      "body": "14:32:01 GET /readyz timeout=2000ms\n14:32:03 upstream=checkout-worker-04 status=503 reason=connection_refused_after_retry_budget_exhausted\n14:32:03 probe=readiness result=failed",
+      "highlight": [
+        2,
+        3
+      ],
+      "id": "trace-fail-135",
+      "name": "Healthcheck-135",
+      "state": "failed",
+      "summary": "GET /readyz 503",
+      "type": "tool"
+    },
+    {
+      "id": "trace-verify-136",
+      "name": "Verify-136",
+      "state": "done",
+      "summary": "status check",
+      "type": "tool"
+    },
+    {
+      "id": "trace-code-137",
+      "parts": [
+        {
+          "lang": "sh",
+          "part": "code",
+          "text": "cargo test -p blocks"
+        },
+        {
+          "highlight": [
+            2,
+            3
+          ],
+          "lang": "rust",
+          "part": "code",
+          "text": "fn retry_delay(attempt: u32) -> Duration {\n    let capped_backoff_ms = 250_u64.saturating_mul(1_u64 << attempt.min(6));\n    Duration::from_millis(capped_backoff_ms.min(16_000))\n}"
+        }
+      ],
+      "type": "text"
+    },
+    {
+      "id": "trace-read-138",
+      "name": "Read-138",
+      "state": "done",
+      "summary": "src/retry.rs",
+      "type": "tool"
+    },
+    {
+      "id": "trace-edit-139",
+      "name": "Edit-139",
+      "state": "done",
+      "summary": "src/retry.rs",
+      "type": "tool"
+    },
+    {
+      "id": "trace-test-140",
+      "name": "Test-140",
+      "state": "done",
+      "summary": "cargo test",
+      "type": "tool"
+    },
+    {
+      "body": "14:32:01 GET /readyz timeout=2000ms\n14:32:03 upstream=checkout-worker-04 status=503 reason=connection_refused_after_retry_budget_exhausted\n14:32:03 probe=readiness result=failed",
+      "highlight": [
+        2,
+        3
+      ],
+      "id": "trace-fail-141",
+      "name": "Healthcheck-141",
+      "state": "failed",
+      "summary": "GET /readyz 503",
+      "type": "tool"
+    },
+    {
+      "id": "trace-verify-142",
+      "name": "Verify-142",
+      "state": "done",
+      "summary": "status check",
+      "type": "tool"
+    },
+    {
+      "id": "trace-code-143",
+      "parts": [
+        {
+          "lang": "sh",
+          "part": "code",
+          "text": "cargo test -p blocks"
+        },
+        {
+          "highlight": [
+            2,
+            3
+          ],
+          "lang": "rust",
+          "part": "code",
+          "text": "fn retry_delay(attempt: u32) -> Duration {\n    let capped_backoff_ms = 250_u64.saturating_mul(1_u64 << attempt.min(6));\n    Duration::from_millis(capped_backoff_ms.min(16_000))\n}"
+        }
+      ],
+      "type": "text"
+    },
+    {
+      "id": "trace-read-144",
+      "name": "Read-144",
+      "state": "done",
+      "summary": "src/retry.rs",
+      "type": "tool"
+    },
+    {
+      "id": "trace-edit-145",
+      "name": "Edit-145",
+      "state": "done",
+      "summary": "src/retry.rs",
+      "type": "tool"
+    },
+    {
+      "id": "trace-test-146",
+      "name": "Test-146",
+      "state": "done",
+      "summary": "cargo test",
+      "type": "tool"
+    },
+    {
+      "body": "14:32:01 GET /readyz timeout=2000ms\n14:32:03 upstream=checkout-worker-04 status=503 reason=connection_refused_after_retry_budget_exhausted\n14:32:03 probe=readiness result=failed",
+      "highlight": [
+        2,
+        3
+      ],
+      "id": "trace-fail-147",
+      "name": "Healthcheck-147",
+      "state": "failed",
+      "summary": "GET /readyz 503",
+      "type": "tool"
+    },
+    {
+      "id": "trace-verify-148",
+      "name": "Verify-148",
+      "state": "done",
+      "summary": "status check",
+      "type": "tool"
+    },
+    {
+      "id": "trace-code-149",
+      "parts": [
+        {
+          "lang": "sh",
+          "part": "code",
+          "text": "cargo test -p blocks"
+        },
+        {
+          "highlight": [
+            2,
+            3
+          ],
+          "lang": "rust",
+          "part": "code",
+          "text": "fn retry_delay(attempt: u32) -> Duration {\n    let capped_backoff_ms = 250_u64.saturating_mul(1_u64 << attempt.min(6));\n    Duration::from_millis(capped_backoff_ms.min(16_000))\n}"
+        }
+      ],
+      "type": "text"
+    },
+    {
+      "id": "trace-read-150",
+      "name": "Read-150",
+      "state": "done",
+      "summary": "src/retry.rs",
+      "type": "tool"
+    },
+    {
+      "id": "trace-edit-151",
+      "name": "Edit-151",
+      "state": "done",
+      "summary": "src/retry.rs",
+      "type": "tool"
+    },
+    {
+      "id": "trace-test-152",
+      "name": "Test-152",
+      "state": "done",
+      "summary": "cargo test",
+      "type": "tool"
+    },
+    {
+      "body": "14:32:01 GET /readyz timeout=2000ms\n14:32:03 upstream=checkout-worker-04 status=503 reason=connection_refused_after_retry_budget_exhausted\n14:32:03 probe=readiness result=failed",
+      "highlight": [
+        2,
+        3
+      ],
+      "id": "trace-fail-153",
+      "name": "Healthcheck-153",
+      "state": "failed",
+      "summary": "GET /readyz 503",
+      "type": "tool"
+    },
+    {
+      "id": "trace-verify-154",
+      "name": "Verify-154",
+      "state": "done",
+      "summary": "status check",
+      "type": "tool"
+    },
+    {
+      "id": "trace-code-155",
+      "parts": [
+        {
+          "lang": "sh",
+          "part": "code",
+          "text": "cargo test -p blocks"
+        },
+        {
+          "highlight": [
+            2,
+            3
+          ],
+          "lang": "rust",
+          "part": "code",
+          "text": "fn retry_delay(attempt: u32) -> Duration {\n    let capped_backoff_ms = 250_u64.saturating_mul(1_u64 << attempt.min(6));\n    Duration::from_millis(capped_backoff_ms.min(16_000))\n}"
+        }
+      ],
+      "type": "text"
+    },
+    {
+      "id": "trace-read-156",
+      "name": "Read-156",
+      "state": "done",
+      "summary": "src/retry.rs",
+      "type": "tool"
+    },
+    {
+      "id": "trace-edit-157",
+      "name": "Edit-157",
+      "state": "done",
+      "summary": "src/retry.rs",
+      "type": "tool"
+    },
+    {
+      "id": "trace-test-158",
+      "name": "Test-158",
+      "state": "done",
+      "summary": "cargo test",
+      "type": "tool"
+    },
+    {
+      "body": "14:32:01 GET /readyz timeout=2000ms\n14:32:03 upstream=checkout-worker-04 status=503 reason=connection_refused_after_retry_budget_exhausted\n14:32:03 probe=readiness result=failed",
+      "highlight": [
+        2,
+        3
+      ],
+      "id": "trace-fail-159",
+      "name": "Healthcheck-159",
+      "state": "failed",
+      "summary": "GET /readyz 503",
+      "type": "tool"
+    },
+    {
+      "id": "trace-verify-160",
+      "name": "Verify-160",
+      "state": "done",
+      "summary": "status check",
+      "type": "tool"
+    },
+    {
+      "id": "trace-code-161",
+      "parts": [
+        {
+          "lang": "sh",
+          "part": "code",
+          "text": "cargo test -p blocks"
+        },
+        {
+          "highlight": [
+            2,
+            3
+          ],
+          "lang": "rust",
+          "part": "code",
+          "text": "fn retry_delay(attempt: u32) -> Duration {\n    let capped_backoff_ms = 250_u64.saturating_mul(1_u64 << attempt.min(6));\n    Duration::from_millis(capped_backoff_ms.min(16_000))\n}"
+        }
+      ],
+      "type": "text"
+    },
+    {
+      "id": "trace-read-162",
+      "name": "Read-162",
+      "state": "done",
+      "summary": "src/retry.rs",
+      "type": "tool"
+    },
+    {
+      "id": "trace-edit-163",
+      "name": "Edit-163",
+      "state": "done",
+      "summary": "src/retry.rs",
+      "type": "tool"
+    },
+    {
+      "id": "trace-test-164",
+      "name": "Test-164",
+      "state": "done",
+      "summary": "cargo test",
+      "type": "tool"
+    },
+    {
+      "body": "14:32:01 GET /readyz timeout=2000ms\n14:32:03 upstream=checkout-worker-04 status=503 reason=connection_refused_after_retry_budget_exhausted\n14:32:03 probe=readiness result=failed",
+      "highlight": [
+        2,
+        3
+      ],
+      "id": "trace-fail-165",
+      "name": "Healthcheck-165",
+      "state": "failed",
+      "summary": "GET /readyz 503",
+      "type": "tool"
+    },
+    {
+      "id": "trace-verify-166",
+      "name": "Verify-166",
+      "state": "done",
+      "summary": "status check",
+      "type": "tool"
+    },
+    {
+      "id": "trace-code-167",
+      "parts": [
+        {
+          "lang": "sh",
+          "part": "code",
+          "text": "cargo test -p blocks"
+        },
+        {
+          "highlight": [
+            2,
+            3
+          ],
+          "lang": "rust",
+          "part": "code",
+          "text": "fn retry_delay(attempt: u32) -> Duration {\n    let capped_backoff_ms = 250_u64.saturating_mul(1_u64 << attempt.min(6));\n    Duration::from_millis(capped_backoff_ms.min(16_000))\n}"
+        }
+      ],
+      "type": "text"
+    },
+    {
+      "id": "trace-read-168",
+      "name": "Read-168",
+      "state": "done",
+      "summary": "src/retry.rs",
+      "type": "tool"
+    },
+    {
+      "id": "trace-edit-169",
+      "name": "Edit-169",
+      "state": "done",
+      "summary": "src/retry.rs",
+      "type": "tool"
+    },
+    {
+      "id": "trace-test-170",
+      "name": "Test-170",
+      "state": "done",
+      "summary": "cargo test",
+      "type": "tool"
+    },
+    {
+      "body": "14:32:01 GET /readyz timeout=2000ms\n14:32:03 upstream=checkout-worker-04 status=503 reason=connection_refused_after_retry_budget_exhausted\n14:32:03 probe=readiness result=failed",
+      "highlight": [
+        2,
+        3
+      ],
+      "id": "trace-fail-171",
+      "name": "Healthcheck-171",
+      "state": "failed",
+      "summary": "GET /readyz 503",
+      "type": "tool"
+    },
+    {
+      "id": "trace-verify-172",
+      "name": "Verify-172",
+      "state": "done",
+      "summary": "status check",
+      "type": "tool"
+    },
+    {
+      "id": "trace-code-173",
+      "parts": [
+        {
+          "lang": "sh",
+          "part": "code",
+          "text": "cargo test -p blocks"
+        },
+        {
+          "highlight": [
+            2,
+            3
+          ],
+          "lang": "rust",
+          "part": "code",
+          "text": "fn retry_delay(attempt: u32) -> Duration {\n    let capped_backoff_ms = 250_u64.saturating_mul(1_u64 << attempt.min(6));\n    Duration::from_millis(capped_backoff_ms.min(16_000))\n}"
+        }
+      ],
+      "type": "text"
+    },
+    {
+      "id": "trace-read-174",
+      "name": "Read-174",
+      "state": "done",
+      "summary": "src/retry.rs",
+      "type": "tool"
+    },
+    {
+      "id": "trace-edit-175",
+      "name": "Edit-175",
+      "state": "done",
+      "summary": "src/retry.rs",
+      "type": "tool"
+    },
+    {
+      "id": "trace-test-176",
+      "name": "Test-176",
+      "state": "done",
+      "summary": "cargo test",
+      "type": "tool"
+    },
+    {
+      "body": "14:32:01 GET /readyz timeout=2000ms\n14:32:03 upstream=checkout-worker-04 status=503 reason=connection_refused_after_retry_budget_exhausted\n14:32:03 probe=readiness result=failed",
+      "highlight": [
+        2,
+        3
+      ],
+      "id": "trace-fail-177",
+      "name": "Healthcheck-177",
+      "state": "failed",
+      "summary": "GET /readyz 503",
+      "type": "tool"
+    },
+    {
+      "id": "trace-verify-178",
+      "name": "Verify-178",
+      "state": "done",
+      "summary": "status check",
+      "type": "tool"
+    },
+    {
+      "id": "trace-code-179",
+      "parts": [
+        {
+          "lang": "sh",
+          "part": "code",
+          "text": "cargo test -p blocks"
+        },
+        {
+          "highlight": [
+            2,
+            3
+          ],
+          "lang": "rust",
+          "part": "code",
+          "text": "fn retry_delay(attempt: u32) -> Duration {\n    let capped_backoff_ms = 250_u64.saturating_mul(1_u64 << attempt.min(6));\n    Duration::from_millis(capped_backoff_ms.min(16_000))\n}"
+        }
+      ],
+      "type": "text"
+    },
+    {
+      "id": "trace-read-180",
+      "name": "Read-180",
+      "state": "done",
+      "summary": "src/retry.rs",
+      "type": "tool"
+    },
+    {
+      "id": "trace-edit-181",
+      "name": "Edit-181",
+      "state": "done",
+      "summary": "src/retry.rs",
+      "type": "tool"
+    },
+    {
+      "id": "trace-test-182",
+      "name": "Test-182",
+      "state": "done",
+      "summary": "cargo test",
+      "type": "tool"
+    },
+    {
+      "body": "14:32:01 GET /readyz timeout=2000ms\n14:32:03 upstream=checkout-worker-04 status=503 reason=connection_refused_after_retry_budget_exhausted\n14:32:03 probe=readiness result=failed",
+      "highlight": [
+        2,
+        3
+      ],
+      "id": "trace-fail-183",
+      "name": "Healthcheck-183",
+      "state": "failed",
+      "summary": "GET /readyz 503",
+      "type": "tool"
+    },
+    {
+      "id": "trace-verify-184",
+      "name": "Verify-184",
+      "state": "done",
+      "summary": "status check",
+      "type": "tool"
+    },
+    {
+      "id": "trace-code-185",
+      "parts": [
+        {
+          "lang": "sh",
+          "part": "code",
+          "text": "cargo test -p blocks"
+        },
+        {
+          "highlight": [
+            2,
+            3
+          ],
+          "lang": "rust",
+          "part": "code",
+          "text": "fn retry_delay(attempt: u32) -> Duration {\n    let capped_backoff_ms = 250_u64.saturating_mul(1_u64 << attempt.min(6));\n    Duration::from_millis(capped_backoff_ms.min(16_000))\n}"
+        }
+      ],
+      "type": "text"
+    },
+    {
+      "id": "trace-read-186",
+      "name": "Read-186",
+      "state": "done",
+      "summary": "src/retry.rs",
+      "type": "tool"
+    },
+    {
+      "id": "trace-edit-187",
+      "name": "Edit-187",
+      "state": "done",
+      "summary": "src/retry.rs",
+      "type": "tool"
+    },
+    {
+      "id": "trace-test-188",
+      "name": "Test-188",
+      "state": "done",
+      "summary": "cargo test",
+      "type": "tool"
+    },
+    {
+      "body": "14:32:01 GET /readyz timeout=2000ms\n14:32:03 upstream=checkout-worker-04 status=503 reason=connection_refused_after_retry_budget_exhausted\n14:32:03 probe=readiness result=failed",
+      "highlight": [
+        2,
+        3
+      ],
+      "id": "trace-fail-189",
+      "name": "Healthcheck-189",
+      "state": "failed",
+      "summary": "GET /readyz 503",
+      "type": "tool"
+    },
+    {
+      "id": "trace-verify-190",
+      "name": "Verify-190",
+      "state": "done",
+      "summary": "status check",
+      "type": "tool"
+    },
+    {
+      "id": "trace-code-191",
+      "parts": [
+        {
+          "lang": "sh",
+          "part": "code",
+          "text": "cargo test -p blocks"
+        },
+        {
+          "highlight": [
+            2,
+            3
+          ],
+          "lang": "rust",
+          "part": "code",
+          "text": "fn retry_delay(attempt: u32) -> Duration {\n    let capped_backoff_ms = 250_u64.saturating_mul(1_u64 << attempt.min(6));\n    Duration::from_millis(capped_backoff_ms.min(16_000))\n}"
+        }
+      ],
+      "type": "text"
+    },
+    {
+      "id": "trace-read-192",
+      "name": "Read-192",
+      "state": "done",
+      "summary": "src/retry.rs",
+      "type": "tool"
+    },
+    {
+      "id": "trace-edit-193",
+      "name": "Edit-193",
+      "state": "done",
+      "summary": "src/retry.rs",
+      "type": "tool"
+    },
+    {
+      "id": "trace-test-194",
+      "name": "Test-194",
+      "state": "done",
+      "summary": "cargo test",
+      "type": "tool"
+    },
+    {
+      "body": "14:32:01 GET /readyz timeout=2000ms\n14:32:03 upstream=checkout-worker-04 status=503 reason=connection_refused_after_retry_budget_exhausted\n14:32:03 probe=readiness result=failed",
+      "highlight": [
+        2,
+        3
+      ],
+      "id": "trace-fail-195",
+      "name": "Healthcheck-195",
+      "state": "failed",
+      "summary": "GET /readyz 503",
+      "type": "tool"
+    },
+    {
+      "id": "trace-verify-196",
+      "name": "Verify-196",
+      "state": "done",
+      "summary": "status check",
+      "type": "tool"
+    },
+    {
+      "id": "trace-code-197",
+      "parts": [
+        {
+          "lang": "sh",
+          "part": "code",
+          "text": "cargo test -p blocks"
+        },
+        {
+          "highlight": [
+            2,
+            3
+          ],
+          "lang": "rust",
+          "part": "code",
+          "text": "fn retry_delay(attempt: u32) -> Duration {\n    let capped_backoff_ms = 250_u64.saturating_mul(1_u64 << attempt.min(6));\n    Duration::from_millis(capped_backoff_ms.min(16_000))\n}"
+        }
+      ],
+      "type": "text"
+    },
+    {
+      "id": "trace-read-198",
+      "name": "Read-198",
+      "state": "done",
+      "summary": "src/retry.rs",
+      "type": "tool"
+    },
+    {
+      "id": "trace-edit-199",
+      "name": "Edit-199",
+      "state": "done",
+      "summary": "src/retry.rs",
+      "type": "tool"
+    }
+  ],
+  "id": "trace",
+  "name": "Scout",
+  "role": "agent",
+  "time": "14:36",
+  "type": "message"
+}

@@ -8390,6 +8390,17 @@
                 "null"
               ]
             },
+            "highlight": {
+              "items": {
+                "format": "uint32",
+                "minimum": 0,
+                "type": "integer"
+              },
+              "type": [
+                "array",
+                "null"
+              ]
+            },
             "lang": {
               "type": [
                 "string",
@@ -11206,7 +11217,7 @@
     },
     "Section": {
       "additionalProperties": true,
-      "description": "A titled group of blocks; `frame` (`\"inset\"`) wraps its blocks in a subtle nested surface container; with `fold`, its header folds it and the app keeps whether it is open; with `columns`, its blocks sit side by side; with `side` (`true` or \"end\", or \"start\") a screen's own section sits in a column beside the main one (web, React and HTML), which folds to a rail with its header drawn upright when every section there is shut, and with `drawer` leaves the page at phone widths for a drawer its labelled button opens; a side section's `bar` is a top row of round glass icon actions with no title and its `foot` a footer pinned to the column's bottom, and its current row is a soft pill; with `move` it is a board: its sections are lanes side by side, each with its header, its count and its cards (its lists' card rows), and a card drags to another lane or steps there by keys or named actions, sending a `CardMove`.",
+      "description": "A titled group of blocks; `frame` (`\"inset\"`) wraps its blocks in a subtle nested surface container; with `fold`, its header folds it and the app keeps whether it is open; with `look: \"trace\"`, it draws a compact collapsible vertical trace rail whose summary is derived from its steps when `header` is omitted; with `columns`, its blocks sit side by side; with `side` (`true` or \"end\", or \"start\") a screen's own section sits in a column beside the main one (web, React and HTML), which folds to a rail with its header drawn upright when every section there is shut, and with `drawer` leaves the page at phone widths for a drawer its labelled button opens; a side section's `bar` is a top row of round glass icon actions with no title and its `foot` a footer pinned to the column's bottom, and its current row is a soft pill; with `move` it is a board: its sections are lanes side by side, each with its header, its count and its cards (its lists' card rows), and a card drags to another lane or steps there by keys or named actions, sending a `CardMove`.",
       "properties": {
         "bar": {
           "items": {
@@ -11291,6 +11302,16 @@
           "type": [
             "string",
             "null"
+          ]
+        },
+        "look": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SectionLook"
+            },
+            {
+              "type": "null"
+            }
           ]
         },
         "move": {
@@ -11424,6 +11445,20 @@
         {
           "enum": [
             "inset"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "string"
+        }
+      ]
+    },
+    "SectionLook": {
+      "anyOf": [
+        {
+          "enum": [
+            "default",
+            "trace"
           ],
           "type": "string"
         },
@@ -14967,7 +15002,7 @@
     },
     "Tool": {
       "additionalProperties": true,
-      "description": "One tool call: its name, a one-line summary, its state, and a body and blocks shown when it is opened.",
+      "description": "One tool call or trace step (`thought`, `tool`, `source`, `plan`): its name, a one-line summary, its state, optional timing/tap/plan items/highlighted lines, and a body and blocks shown when it is opened.",
       "properties": {
         "blocks": {
           "items": {
@@ -14984,10 +15019,48 @@
             "null"
           ]
         },
+        "duration_ms": {
+          "format": "uint64",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "highlight": {
+          "items": {
+            "format": "uint32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
         "id": {
           "type": [
             "string",
             "null"
+          ]
+        },
+        "items": {
+          "items": {
+            "$ref": "#/$defs/TraceItem"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "kind": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ToolKind"
+            },
+            {
+              "type": "null"
+            }
           ]
         },
         "name": {
@@ -15013,6 +15086,12 @@
             }
           ]
         },
+        "since": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
         "state": {
           "$ref": "#/$defs/ToolState"
         },
@@ -15021,6 +15100,16 @@
             "string",
             "null"
           ]
+        },
+        "tap": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Tap"
+            },
+            {
+              "type": "null"
+            }
+          ]
         }
       },
       "required": [
@@ -15028,6 +15117,22 @@
         "state"
       ],
       "type": "object"
+    },
+    "ToolKind": {
+      "anyOf": [
+        {
+          "enum": [
+            "tool",
+            "thought",
+            "source",
+            "plan"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "string"
+        }
+      ]
     },
     "ToolState": {
       "anyOf": [
@@ -15094,6 +15199,38 @@
         "y"
       ],
       "type": "object"
+    },
+    "TraceItem": {
+      "description": "One checklist entry of a plan trace step.",
+      "properties": {
+        "label": {
+          "type": "string"
+        },
+        "state": {
+          "$ref": "#/$defs/TraceItemState"
+        }
+      },
+      "required": [
+        "label",
+        "state"
+      ],
+      "type": "object"
+    },
+    "TraceItemState": {
+      "anyOf": [
+        {
+          "enum": [
+            "todo",
+            "running",
+            "done",
+            "failed"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "string"
+        }
+      ]
     },
     "Tree": {
       "additionalProperties": true,

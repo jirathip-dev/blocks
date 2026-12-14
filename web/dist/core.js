@@ -506,6 +506,199 @@ function skeletonBones(s) {
   }
 }
 
+// src/core/kind/emoji.ts
+var quickEmoji = ["\u{1F44D}", "\u2764\uFE0F", "\u{1F602}", "\u{1F389}", "\u{1F62E}", "\u{1F64F}"];
+var groups = [
+  ["Smileys & people", "\u{1F600} grinning face|\u{1F603} grinning face with big eyes|\u{1F604} grinning face with smiling eyes|\u{1F601} beaming face with smiling eyes|\u{1F606} grinning squinting face|\u{1F979} face holding back tears|\u{1F605} grinning face with sweat|\u{1F923} rolling on the floor laughing|\u{1F602} face with tears of joy|\u{1F642} slightly smiling face|\u{1F609} winking face|\u{1F60A} smiling face with smiling eyes|\u{1F607} smiling face with halo|\u{1F970} smiling face with hearts|\u{1F60D} smiling face with heart-eyes|\u{1F929} star-struck|\u{1F618} face blowing a kiss|\u{1F60B} face savoring food|\u{1F61B} face with tongue|\u{1F914} thinking face|\u{1FAE1} saluting face|\u{1F917} smiling face with open hands|\u{1F610} neutral face|\u{1F636} face without mouth|\u{1F644} face with rolling eyes|\u{1F60F} smirking face|\u{1F634} sleeping face|\u{1F913} nerd face|\u{1F60E} smiling face with sunglasses|\u{1F973} partying face|\u{1F60C} relieved face|\u{1F92F} exploding head|\u{1F62D} loudly crying face|\u{1F62E} face with open mouth|\u{1F622} crying face|\u{1F621} enraged face|\u{1F44D} thumbs up|\u{1F44E} thumbs down|\u{1F44F} clapping hands|\u{1F64C} raising hands|\u{1F64F} folded hands|\u{1F44B} waving hand|\u{1F4AA} flexed biceps|\u{1F440} eyes"],
+  ["Animals & nature", "\u{1F436} dog face|\u{1F431} cat face|\u{1F98A} fox|\u{1F43B} bear|\u{1F43C} panda|\u{1F438} frog|\u{1F435} monkey face|\u{1F984} unicorn|\u{1F41D} honeybee|\u{1F98B} butterfly|\u{1F331} seedling|\u{1F338} cherry blossom|\u{1F33B} sunflower|\u{1F308} rainbow|\u2600\uFE0F sun|\u{1F319} crescent moon"],
+  ["Food & drink", "\u2615 hot beverage|\u{1F355} pizza|\u{1F354} hamburger|\u{1F32E} taco|\u{1F363} sushi|\u{1F369} doughnut|\u{1F36A} cookie|\u{1F382} birthday cake|\u{1F34E} red apple|\u{1F34C} banana|\u{1F353} strawberry|\u{1F951} avocado|\u{1F37F} popcorn|\u{1F37A} beer mug|\u{1F377} wine glass|\u{1F942} clinking glasses"],
+  ["Activities", "\u{1F389} party popper|\u{1F38A} confetti ball|\u{1F388} balloon|\u{1F381} wrapped gift|\u{1F3C6} trophy|\u{1F947} 1st place medal|\u26BD soccer ball|\u{1F3AE} video game"],
+  ["Objects", "\u{1F4A1} light bulb|\u{1F4CC} pushpin|\u{1F4CE} paperclip|\u{1F512} locked|\u{1F511} key|\u{1F6E0}\uFE0F hammer and wrench|\u{1F4BB} laptop|\u{1F680} rocket"],
+  ["Symbols", "\u2764\uFE0F red heart|\u{1F4AF} hundred points|\u{1F525} fire|\u2728 sparkles|\u2B50 star|\u2705 check mark button|\u274C cross mark|\u26A0\uFE0F warning|\u2753 red question mark|\u2795 plus"]
+];
+var pair = (s) => {
+  const at2 = s.indexOf(" ");
+  return [s.slice(0, at2), s.slice(at2 + 1)];
+};
+var emojiGroups = groups.map(([name, all]) => ({ name, emoji: all.split("|").map(pair) }));
+var names2 = new Map(emojiGroups.flatMap((g) => g.emoji));
+var emojiName = (e) => names2.get(e) ?? "";
+var emojiFound = (q) => {
+  const k = q.trim().toLowerCase();
+  if (!k) return emojiGroups;
+  return emojiGroups.map((g) => ({ name: g.name, emoji: g.emoji.filter(([e, n]) => n.includes(k) || e === k) })).filter((g) => g.emoji.length > 0);
+};
+
+// src/core/kind/timeline.ts
+var slot = (c) => {
+  if (typeof c === "number") return Number.isFinite(c) ? (Math.trunc(c) % seriesNames.length + seriesNames.length) % seriesNames.length : null;
+  const i = seriesNames.indexOf(c);
+  return i < 0 ? null : i;
+};
+var barSeries = (s) => s == null ? [] : (Array.isArray(s) ? s : [s]).flatMap((c) => slot(c) ?? []);
+
+// src/core/kind/message.ts
+var glyph = (state) => ({ running: "\u21BB", done: "\u2713", failed: "\u2715" })[state] ?? "\u2022";
+var roleWord = (role2) => ["agent", "owner", "system"].includes(role2) ? role2 : "agent";
+var ext = (name) => {
+  const dot = name.lastIndexOf(".");
+  return dot > 0 ? [name.slice(dot + 1), name.slice(0, dot)] : ["", name];
+};
+var initial = (name) => [...name.trim()][0] ?? "";
+var hue = (name, color) => barSeries(color)[0] ?? [...name].reduce((a, ch) => (a + (ch.codePointAt(0) ?? 0) % 12) % 12, 0);
+function counted(n) {
+  if (n < 1e3) return String(n);
+  return n < 1e4 ? `${Math.floor(n / 100) / 10}k` : `${Math.floor(n / 1e3)}k`;
+}
+var reactionName = (r) => [`${r.emoji} ${emojiName(r.emoji)}`.trim(), String(r.count), ...r.mine ? ["you reacted"] : []].join(", ");
+var shownReactions = (rs) => (rs ?? []).filter((r) => r.count > 0);
+function reacted(rs, emoji, on) {
+  const was = rs.find((r) => r.emoji === emoji);
+  if (!was) return on ? [...rs, { emoji, count: 1, mine: true }] : rs;
+  if (!!was.mine === on) return rs;
+  return rs.map((r) => r === was ? { ...r, count: r.count + (on ? 1 : -1), mine: on } : r).filter((r) => r.count > 0);
+}
+var isRec = (v) => typeof v === "object" && v !== null;
+function formatDurationMs(ms) {
+  const n = Math.max(0, Math.floor(ms));
+  if (n < 1e3) return `${n}ms`;
+  const secs = Math.floor(n / 1e3);
+  if (secs < 60) return `${secs}s`;
+  return `${Math.floor(secs / 60)}m ${secs % 60}s`;
+}
+function traceStateGlyph(state) {
+  if (state === "running") return "\u21BB";
+  if (state === "failed") return "\u2715";
+  return "\u2713";
+}
+function traceItemGlyph(state) {
+  if (state === "running") return "\u21BB";
+  if (state === "done") return "\u2713";
+  if (state === "failed") return "\u2715";
+  return "\u25CB";
+}
+function isSettledTool(b) {
+  if (!isRec(b)) return false;
+  if (b["type"] !== "tool" || b["state"] !== "done") return false;
+  return b["kind"] == null || b["kind"] === "tool";
+}
+function messageRuns(items, settled) {
+  const out = [];
+  let i = 0;
+  while (i < items.length) {
+    const start2 = i;
+    while (i < items.length) {
+      const cur = items[i];
+      if (cur === void 0 || !settled(cur)) break;
+      i += 1;
+    }
+    const len = i - start2;
+    if (len >= 2) out.push([start2, i, true]);
+    else if (len === 1) out.push([start2, i, false]);
+    else {
+      out.push([i, i + 1, false]);
+      i += 1;
+    }
+  }
+  return out;
+}
+function autoGroupSummary(names3, count) {
+  const uniq = [];
+  let overflow = false;
+  for (const raw of names3) {
+    const name = (raw ?? "").trim();
+    if (!name || uniq.includes(name)) continue;
+    if (uniq.length < 3) uniq.push(name);
+    else {
+      overflow = true;
+      break;
+    }
+  }
+  const countText = `${count} tools`;
+  if (!uniq.length) return [countText, ""];
+  const lead = uniq.join(", ") + (overflow ? "\u2026" : "");
+  return [lead, ` \xB7 ${countText}`];
+}
+function splitTraceSummary(text5) {
+  const at2 = text5.indexOf(" \xB7 ");
+  if (at2 === -1) return [text5, null];
+  return [text5.slice(0, at2), text5.slice(at2)];
+}
+function highlightSet(lines3) {
+  const out = /* @__PURE__ */ new Set();
+  if (!lines3) return out;
+  for (const n of lines3) if (Number.isInteger(n) && n >= 1) out.add(n);
+  return out;
+}
+function sourceIndexMap(blocks) {
+  const map = /* @__PURE__ */ new Map();
+  let idx = 0;
+  for (const b of blocks) {
+    if (b["type"] === "tool" && b["kind"] === "source") {
+      idx += 1;
+      map.set(b, idx);
+    }
+  }
+  return map;
+}
+function traceSummary(blocks, header, elapsedMs) {
+  const steps2 = blocks.filter((b) => b["type"] === "tool");
+  let state = "done";
+  if (steps2.some((s) => s["state"] === "failed")) state = "failed";
+  else if (steps2.some((s) => s["state"] === "running")) state = "running";
+  const live = steps2.some((s) => s["state"] === "running" && typeof s["since"] === "string" && s["since"] !== "");
+  const glyph2 = traceStateGlyph(state);
+  if (header && header.length > 0) {
+    const [lead2, meta2] = splitTraceSummary(header);
+    return { state, glyph: glyph2, lead: lead2, meta: meta2, full: header, live };
+  }
+  const full = deriveTraceParts(steps2, elapsedMs);
+  const [lead, meta] = splitTraceSummary(full);
+  return { state, glyph: glyph2, lead, meta, full, live };
+}
+function thoughtDurationMs(s, elapsedMs) {
+  if (typeof s["duration_ms"] === "number") return s["duration_ms"];
+  if (s["state"] === "running" && typeof s["since"] === "string" && elapsedMs) return elapsedMs(s["since"]) ?? 0;
+  return 0;
+}
+function planProgress(s) {
+  const items = Array.isArray(s["items"]) ? s["items"] : [];
+  let done = 0;
+  for (const item of items) if (isRec(item) && item["state"] === "done") done += 1;
+  return [done, items.length];
+}
+function formatTraceParts(c) {
+  const parts = [];
+  if (c.hasThought) {
+    const word2 = c.thoughtRunning ? "Thinking" : "Thought";
+    parts.push(c.thoughtMs > 0 ? `${word2} ${formatDurationMs(c.thoughtMs)}` : word2);
+  }
+  if (c.tools > 0) parts.push(c.tools === 1 ? "1 tool" : `${c.tools} tools`);
+  if (c.sources > 0) parts.push(c.sources === 1 ? "1 source" : `${c.sources} sources`);
+  if (c.planTotal > 0) parts.push(`Plan ${c.planDone}/${c.planTotal}`);
+  return parts.length ? parts.join(" \xB7 ") : "Trace";
+}
+function deriveTraceParts(steps2, elapsedMs) {
+  const c = { hasThought: false, thoughtRunning: false, thoughtMs: 0, tools: 0, sources: 0, planDone: 0, planTotal: 0 };
+  for (const s of steps2) {
+    const kind = typeof s["kind"] === "string" ? s["kind"] : "tool";
+    if (kind === "thought") {
+      c.hasThought = true;
+      if (s["state"] === "running") c.thoughtRunning = true;
+      c.thoughtMs += thoughtDurationMs(s, elapsedMs);
+    } else if (kind === "source") {
+      c.sources += 1;
+    } else if (kind === "plan") {
+      const [done, total2] = planProgress(s);
+      c.planDone += done;
+      c.planTotal += total2;
+    } else {
+      c.tools += 1;
+    }
+  }
+  return formatTraceParts(c);
+}
+
 // src/core/tree.ts
 var isBlk = (v) => typeof v === "object" && v !== null;
 var blks = (v) => Array.isArray(v) ? v.filter(isBlk) : [];
@@ -547,28 +740,38 @@ function timelineDetails(tracks, one, open) {
   }
   return out;
 }
-function lists(b) {
+function isFoldedShut(b) {
+  if (b["type"] !== "section") return false;
+  const open = isBlk(b["fold"]) ? b["fold"]["open"] : void 0;
+  return b["look"] === "trace" ? open !== true : open === false;
+}
+function messageChildren(b) {
+  const blocks = Array.isArray(b["blocks"]) ? b["blocks"] : [];
+  return messageRuns(blocks, isSettledTool).filter(([, , grouped3]) => !grouped3).map(([i]) => blocks[i]);
+}
+function timelineChildren(b) {
+  if (!isBlk(b["aside"])) return [];
+  const ts = blks(b["tracks"]);
+  const one = b["fold"] === "one";
+  return timelineDetails(ts, one, one ? openParentId(ts) : null);
+}
+function genericChildren(b) {
   const t = b["type"];
   const keys = ["blocks", t === "table" || t === "terminal" ? "" : "rows", t === "row" ? "" : "buttons", "cells", t === "row" && b["open"] === true ? "detail" : ""];
-  return keys.flatMap((k) => Array.isArray(b[k]) ? b[k] : []);
+  const lists = keys.flatMap((k) => Array.isArray(b[k]) ? b[k] : []);
+  return lists.concat([...blks(b["rounds"]), ...blks(b["items"])].flatMap((r) => Array.isArray(r["blocks"]) ? r["blocks"] : []));
 }
 function under(b, drawn2) {
   if (drawn2 === "fallback") return Array.isArray(b["blocks"]) ? b["blocks"] : [];
-  if (drawn2 === "hidden") return [];
-  const fold = b["type"] === "section" && isBlk(b["fold"]) ? b["fold"] : null;
-  if (b["type"] === "tool" || fold?.["open"] === false) return [];
-  if (b["type"] === "timeline") {
-    if (!isBlk(b["aside"])) return [];
-    const ts = blks(b["tracks"]);
-    const one = b["fold"] === "one";
-    return timelineDetails(ts, one, one ? openParentId(ts) : null);
-  }
+  if (drawn2 === "hidden" || b["type"] === "tool" || isFoldedShut(b)) return [];
+  if (b["type"] === "message") return messageChildren(b);
+  if (b["type"] === "timeline") return timelineChildren(b);
   if (b["type"] === "card" && b["buttons_at"] === "header") return ["buttons", "blocks"].flatMap((k) => Array.isArray(b[k]) ? b[k] : []);
   const hits2 = found(b);
   if (hits2) return hits2;
   const split = columns(b);
   if (split) return split.flat();
-  return lists(b).concat([...blks(b["rounds"]), ...blks(b["items"])].flatMap((r) => Array.isArray(r["blocks"]) ? r["blocks"] : []));
+  return genericChildren(b);
 }
 var hasList = (b, k) => Array.isArray(b[k]) && b[k].length > 0;
 function buttonRole(b, tap, wrapped) {
@@ -1240,7 +1443,7 @@ function grow2(parts, op) {
 }
 
 // src/core/apply.ts
-var isRec = (v) => typeof v === "object" && v !== null && !Array.isArray(v);
+var isRec2 = (v) => typeof v === "object" && v !== null && !Array.isArray(v);
 function locate(node2, id) {
   if (node2["id"] === id) return "root";
   for (const key of walked) {
@@ -1248,7 +1451,7 @@ function locate(node2, id) {
     if (!Array.isArray(list3)) continue;
     for (let at2 = 0; at2 < list3.length; at2++) {
       const x = list3[at2];
-      if (!isRec(x)) continue;
+      if (!isRec2(x)) continue;
       if (x["id"] === id) return { list: list3, at: at2 };
       const deeper = locate(x, id);
       if (deeper && deeper !== "root") return deeper;
@@ -1259,7 +1462,7 @@ function locate(node2, id) {
 function get(root, id) {
   const s = locate(root, id);
   const v = s === "root" ? root : s?.list[s.at];
-  return isRec(v) ? v : void 0;
+  return isRec2(v) ? v : void 0;
 }
 function place(root, into, child, before2, after) {
   const host = get(root, into);
@@ -1267,7 +1470,7 @@ function place(root, into, child, before2, after) {
   if (!host || !key) return false;
   const list3 = host[key] ?? (host[key] = []);
   if (!Array.isArray(list3)) return false;
-  const find2 = (id) => id ? list3.findIndex((x) => isRec(x) && x["id"] === id) : -1;
+  const find2 = (id) => id ? list3.findIndex((x) => isRec2(x) && x["id"] === id) : -1;
   const b = find2(before2);
   const a = find2(after);
   list3.splice(b >= 0 ? b : a >= 0 ? a + 1 : list3.length, 0, child);
@@ -1333,59 +1536,6 @@ function apply(screen2, ops) {
     }
   }
   return out;
-}
-
-// src/core/kind/emoji.ts
-var quickEmoji = ["\u{1F44D}", "\u2764\uFE0F", "\u{1F602}", "\u{1F389}", "\u{1F62E}", "\u{1F64F}"];
-var groups = [
-  ["Smileys & people", "\u{1F600} grinning face|\u{1F603} grinning face with big eyes|\u{1F604} grinning face with smiling eyes|\u{1F601} beaming face with smiling eyes|\u{1F606} grinning squinting face|\u{1F979} face holding back tears|\u{1F605} grinning face with sweat|\u{1F923} rolling on the floor laughing|\u{1F602} face with tears of joy|\u{1F642} slightly smiling face|\u{1F609} winking face|\u{1F60A} smiling face with smiling eyes|\u{1F607} smiling face with halo|\u{1F970} smiling face with hearts|\u{1F60D} smiling face with heart-eyes|\u{1F929} star-struck|\u{1F618} face blowing a kiss|\u{1F60B} face savoring food|\u{1F61B} face with tongue|\u{1F914} thinking face|\u{1FAE1} saluting face|\u{1F917} smiling face with open hands|\u{1F610} neutral face|\u{1F636} face without mouth|\u{1F644} face with rolling eyes|\u{1F60F} smirking face|\u{1F634} sleeping face|\u{1F913} nerd face|\u{1F60E} smiling face with sunglasses|\u{1F973} partying face|\u{1F60C} relieved face|\u{1F92F} exploding head|\u{1F62D} loudly crying face|\u{1F62E} face with open mouth|\u{1F622} crying face|\u{1F621} enraged face|\u{1F44D} thumbs up|\u{1F44E} thumbs down|\u{1F44F} clapping hands|\u{1F64C} raising hands|\u{1F64F} folded hands|\u{1F44B} waving hand|\u{1F4AA} flexed biceps|\u{1F440} eyes"],
-  ["Animals & nature", "\u{1F436} dog face|\u{1F431} cat face|\u{1F98A} fox|\u{1F43B} bear|\u{1F43C} panda|\u{1F438} frog|\u{1F435} monkey face|\u{1F984} unicorn|\u{1F41D} honeybee|\u{1F98B} butterfly|\u{1F331} seedling|\u{1F338} cherry blossom|\u{1F33B} sunflower|\u{1F308} rainbow|\u2600\uFE0F sun|\u{1F319} crescent moon"],
-  ["Food & drink", "\u2615 hot beverage|\u{1F355} pizza|\u{1F354} hamburger|\u{1F32E} taco|\u{1F363} sushi|\u{1F369} doughnut|\u{1F36A} cookie|\u{1F382} birthday cake|\u{1F34E} red apple|\u{1F34C} banana|\u{1F353} strawberry|\u{1F951} avocado|\u{1F37F} popcorn|\u{1F37A} beer mug|\u{1F377} wine glass|\u{1F942} clinking glasses"],
-  ["Activities", "\u{1F389} party popper|\u{1F38A} confetti ball|\u{1F388} balloon|\u{1F381} wrapped gift|\u{1F3C6} trophy|\u{1F947} 1st place medal|\u26BD soccer ball|\u{1F3AE} video game"],
-  ["Objects", "\u{1F4A1} light bulb|\u{1F4CC} pushpin|\u{1F4CE} paperclip|\u{1F512} locked|\u{1F511} key|\u{1F6E0}\uFE0F hammer and wrench|\u{1F4BB} laptop|\u{1F680} rocket"],
-  ["Symbols", "\u2764\uFE0F red heart|\u{1F4AF} hundred points|\u{1F525} fire|\u2728 sparkles|\u2B50 star|\u2705 check mark button|\u274C cross mark|\u26A0\uFE0F warning|\u2753 red question mark|\u2795 plus"]
-];
-var pair = (s) => {
-  const at2 = s.indexOf(" ");
-  return [s.slice(0, at2), s.slice(at2 + 1)];
-};
-var emojiGroups = groups.map(([name, all]) => ({ name, emoji: all.split("|").map(pair) }));
-var names2 = new Map(emojiGroups.flatMap((g) => g.emoji));
-var emojiName = (e) => names2.get(e) ?? "";
-var emojiFound = (q) => {
-  const k = q.trim().toLowerCase();
-  if (!k) return emojiGroups;
-  return emojiGroups.map((g) => ({ name: g.name, emoji: g.emoji.filter(([e, n]) => n.includes(k) || e === k) })).filter((g) => g.emoji.length > 0);
-};
-
-// src/core/kind/timeline.ts
-var slot = (c) => {
-  if (typeof c === "number") return Number.isFinite(c) ? (Math.trunc(c) % seriesNames.length + seriesNames.length) % seriesNames.length : null;
-  const i = seriesNames.indexOf(c);
-  return i < 0 ? null : i;
-};
-var barSeries = (s) => s == null ? [] : (Array.isArray(s) ? s : [s]).flatMap((c) => slot(c) ?? []);
-
-// src/core/kind/message.ts
-var glyph = (state) => ({ running: "\u21BB", done: "\u2713", failed: "\u2715" })[state] ?? "\u2022";
-var roleWord = (role2) => ["agent", "owner", "system"].includes(role2) ? role2 : "agent";
-var ext = (name) => {
-  const dot = name.lastIndexOf(".");
-  return dot > 0 ? [name.slice(dot + 1), name.slice(0, dot)] : ["", name];
-};
-var initial = (name) => [...name.trim()][0] ?? "";
-var hue = (name, color) => barSeries(color)[0] ?? [...name].reduce((a, ch) => (a + (ch.codePointAt(0) ?? 0) % 12) % 12, 0);
-function counted(n) {
-  if (n < 1e3) return String(n);
-  return n < 1e4 ? `${Math.floor(n / 100) / 10}k` : `${Math.floor(n / 1e3)}k`;
-}
-var reactionName = (r) => [`${r.emoji} ${emojiName(r.emoji)}`.trim(), String(r.count), ...r.mine ? ["you reacted"] : []].join(", ");
-var shownReactions = (rs) => (rs ?? []).filter((r) => r.count > 0);
-function reacted(rs, emoji, on) {
-  const was = rs.find((r) => r.emoji === emoji);
-  if (!was) return on ? [...rs, { emoji, count: 1, mine: true }] : rs;
-  if (!!was.mine === on) return rs;
-  return rs.map((r) => r === was ? { ...r, count: r.count + (on ? 1 : -1), mine: on } : r).filter((r) => r.count > 0);
 }
 
 // src/core/keys.ts
@@ -9092,6 +9242,16 @@ var defs = {
               "null"
             ]
           },
+          "highlight": {
+            "items": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
           "lang": {
             "type": [
               "string",
@@ -11733,6 +11893,16 @@ var defs = {
           "null"
         ]
       },
+      "look": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/SectionLook"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "move": {
         "anyOf": [
           {
@@ -11857,6 +12027,20 @@ var defs = {
       {
         "enum": [
           "inset"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
+      }
+    ]
+  },
+  "SectionLook": {
+    "anyOf": [
+      {
+        "enum": [
+          "default",
+          "trace"
         ],
         "type": "string"
       },
@@ -14694,10 +14878,46 @@ var defs = {
           "null"
         ]
       },
+      "duration_ms": {
+        "minimum": 0,
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "highlight": {
+        "items": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
       "id": {
         "type": [
           "string",
           "null"
+        ]
+      },
+      "items": {
+        "items": {
+          "$ref": "#/$defs/TraceItem"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "kind": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/ToolKind"
+          },
+          {
+            "type": "null"
+          }
         ]
       },
       "name": {
@@ -14723,6 +14943,12 @@ var defs = {
           }
         ]
       },
+      "since": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
       "state": {
         "$ref": "#/$defs/ToolState"
       },
@@ -14731,6 +14957,16 @@ var defs = {
           "string",
           "null"
         ]
+      },
+      "tap": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Tap"
+          },
+          {
+            "type": "null"
+          }
+        ]
       }
     },
     "required": [
@@ -14738,6 +14974,22 @@ var defs = {
       "state"
     ],
     "type": "object"
+  },
+  "ToolKind": {
+    "anyOf": [
+      {
+        "enum": [
+          "tool",
+          "thought",
+          "source",
+          "plan"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
+      }
+    ]
   },
   "ToolState": {
     "anyOf": [
@@ -14803,6 +15055,37 @@ var defs = {
       "y"
     ],
     "type": "object"
+  },
+  "TraceItem": {
+    "properties": {
+      "label": {
+        "type": "string"
+      },
+      "state": {
+        "$ref": "#/$defs/TraceItemState"
+      }
+    },
+    "required": [
+      "label",
+      "state"
+    ],
+    "type": "object"
+  },
+  "TraceItemState": {
+    "anyOf": [
+      {
+        "enum": [
+          "todo",
+          "running",
+          "done",
+          "failed"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
+      }
+    ]
   },
   "Tree": {
     "additionalProperties": true,
@@ -15359,20 +15642,20 @@ function sentOnce(top) {
   if (Array.isArray(v["tracks"])) v["tracks"] = dedupTracks(v["tracks"]);
   return v;
 }
-function trackDetails2(xs, prefix, lists2) {
+function trackDetails2(xs, prefix, lists) {
   xs.forEach((r, i) => {
     if (!isObj(r)) return;
-    if ("detail" in r) lists2.push([`${prefix}/${i}/detail`, r["detail"]]);
-    if (Array.isArray(r["children"])) trackDetails2(r["children"], `${prefix}/${i}/children`, lists2);
+    if ("detail" in r) lists.push([`${prefix}/${i}/detail`, r["detail"]]);
+    if (Array.isArray(r["children"])) trackDetails2(r["children"], `${prefix}/${i}/children`, lists);
   });
 }
 function placed(o) {
-  const lists2 = LISTS.filter((k) => (o["type"] !== "table" && o["type"] !== "terminal" || k !== "rows") && (o["type"] !== "row" || k !== "buttons") && (k !== "detail" || o["type"] === "row") && k in o).map((k) => [k, o[k]]);
+  const lists = LISTS.filter((k) => (o["type"] !== "table" && o["type"] !== "terminal" || k !== "rows") && (o["type"] !== "row" || k !== "buttons") && (k !== "detail" || o["type"] === "row") && k in o).map((k) => [k, o[k]]);
   const rounds = Array.isArray(o["rounds"]) ? o["rounds"] : [];
-  rounds.forEach((r, i) => isObj(r) && "blocks" in r && lists2.push([`rounds/${i}/blocks`, r["blocks"]]));
+  rounds.forEach((r, i) => isObj(r) && "blocks" in r && lists.push([`rounds/${i}/blocks`, r["blocks"]]));
   const tracks = Array.isArray(o["tracks"]) ? o["tracks"] : [];
-  trackDetails2(tracks, "tracks", lists2);
-  return lists2.flatMap(([at2, l]) => Array.isArray(l) ? l.map((v, i) => [`${at2}/${i}`, v]) : []);
+  trackDetails2(tracks, "tracks", lists);
+  return lists.flatMap(([at2, l]) => Array.isArray(l) ? l.map((v, i) => [`${at2}/${i}`, v]) : []);
 }
 var tracksHaveGesture = (xs) => xs.some((r) => isObj(r) && (WORDS.some((w) => isObj(r[w])) || Array.isArray(r["children"]) && tracksHaveGesture(r["children"])));
 var hit = (v) => Array.isArray(v) ? v.some(hit) : isObj(v) && !("type" in v) && ("hits" in v && "text" in v || Object.values(v).some(hit));
@@ -16112,6 +16395,7 @@ export {
   along,
   apple,
   apply,
+  autoGroupSummary,
   bottomGap,
   boxplot,
   built,
@@ -16169,6 +16453,7 @@ export {
   form,
   formColumns,
   formFields,
+  formatDurationMs,
   gate,
   gated,
   gauge,
@@ -16182,6 +16467,7 @@ export {
   heat,
   held,
   hero,
+  highlightSet,
   hint,
   hitRuns,
   hits,
@@ -16197,6 +16483,7 @@ export {
   initial,
   isChanged,
   isCustomTone,
+  isSettledTool,
   island,
   kbdAriaLabel,
   kbdAriaShortcuts,
@@ -16212,6 +16499,7 @@ export {
   code_exports as lookCode,
   media,
   message,
+  messageRuns,
   modal,
   named2 as named,
   names,
@@ -16273,7 +16561,9 @@ export {
   skeletonClass,
   skeletonColumns,
   skeletonName,
+  sourceIndexMap,
   splitFence,
+  splitTraceSummary,
   start,
   stat,
   status,
@@ -16297,6 +16587,9 @@ export {
   toneGlyph,
   toneVar,
   tool,
+  traceItemGlyph,
+  traceStateGlyph,
+  traceSummary,
   tree,
   tree_,
   typing,

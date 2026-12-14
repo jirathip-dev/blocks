@@ -3327,11 +3327,13 @@ public struct PartQuote: Codable, Equatable, Sendable {
 
 public struct PartCode: Codable, Equatable, Sendable {
     public var fold: UInt32?
+    public var highlight: [UInt32]?
     public var lang: String?
     public var text: String
 
-    public init(fold: UInt32? = nil, lang: String? = nil, text: String) {
+    public init(fold: UInt32? = nil, highlight: [UInt32]? = nil, lang: String? = nil, text: String) {
         self.fold = fold
+        self.highlight = highlight
         self.lang = lang
         self.text = text
     }
@@ -4414,12 +4416,13 @@ public struct Section: Codable, Equatable, Sendable {
     public var frame: SectionFrame?
     public var header: String?
     public var id: String?
+    public var look: SectionLook?
     public var move: Gesture?
     public var show: Expr?
     public var side: SectionSide?
     public var stretch: Gesture?
 
-    public init(bar: [Act]? = nil, blocks: [Block], column: SectionColumn? = nil, columns: Bool? = nil, drawer: String? = nil, fold: SectionFold? = nil, foot: SectionFoot? = nil, footer: String? = nil, frame: SectionFrame? = nil, header: String? = nil, id: String? = nil, move: Gesture? = nil, show: Expr? = nil, side: SectionSide? = nil, stretch: Gesture? = nil) {
+    public init(bar: [Act]? = nil, blocks: [Block], column: SectionColumn? = nil, columns: Bool? = nil, drawer: String? = nil, fold: SectionFold? = nil, foot: SectionFoot? = nil, footer: String? = nil, frame: SectionFrame? = nil, header: String? = nil, id: String? = nil, look: SectionLook? = nil, move: Gesture? = nil, show: Expr? = nil, side: SectionSide? = nil, stretch: Gesture? = nil) {
         self.bar = bar
         self.blocks = blocks
         self.column = column
@@ -4431,6 +4434,7 @@ public struct Section: Codable, Equatable, Sendable {
         self.frame = frame
         self.header = header
         self.id = id
+        self.look = look
         self.move = move
         self.show = show
         self.side = side
@@ -4483,6 +4487,14 @@ public struct SectionFrame: RawRepresentable, Hashable, Codable, Equatable, Send
     public init(rawValue: String) { self.rawValue = rawValue }
     public static let inset = Self(rawValue: "inset")
     public static let all: [Self] = [.inset]
+}
+
+public struct SectionLook: RawRepresentable, Hashable, Codable, Equatable, Sendable {
+    public let rawValue: String
+    public init(rawValue: String) { self.rawValue = rawValue }
+    public static let `default` = Self(rawValue: "default")
+    public static let trace = Self(rawValue: "trace")
+    public static let all: [Self] = [.`default`, .trace]
 }
 
 public enum SectionSide: Codable, Equatable, Sendable {
@@ -5897,23 +5909,45 @@ public enum Toned: Codable, Equatable, Sendable {
 public struct Tool: Codable, Equatable, Sendable {
     public var blocks: [Block]?
     public var body: String?
+    public var duration_ms: UInt64?
+    public var highlight: [UInt32]?
     public var id: String?
+    public var items: [TraceItem]?
+    public var kind: ToolKind?
     public var name: String
     public var settled: Settled?
     public var show: Expr?
+    public var since: String?
     public var state: ToolState
     public var summary: String?
+    public var tap: Tap?
 
-    public init(blocks: [Block]? = nil, body: String? = nil, id: String? = nil, name: String, settled: Settled? = nil, show: Expr? = nil, state: ToolState, summary: String? = nil) {
+    public init(blocks: [Block]? = nil, body: String? = nil, duration_ms: UInt64? = nil, highlight: [UInt32]? = nil, id: String? = nil, items: [TraceItem]? = nil, kind: ToolKind? = nil, name: String, settled: Settled? = nil, show: Expr? = nil, since: String? = nil, state: ToolState, summary: String? = nil, tap: Tap? = nil) {
         self.blocks = blocks
         self.body = body
+        self.duration_ms = duration_ms
+        self.highlight = highlight
         self.id = id
+        self.items = items
+        self.kind = kind
         self.name = name
         self.settled = settled
         self.show = show
+        self.since = since
         self.state = state
         self.summary = summary
+        self.tap = tap
     }
+}
+
+public struct ToolKind: RawRepresentable, Hashable, Codable, Equatable, Sendable {
+    public let rawValue: String
+    public init(rawValue: String) { self.rawValue = rawValue }
+    public static let tool = Self(rawValue: "tool")
+    public static let thought = Self(rawValue: "thought")
+    public static let source = Self(rawValue: "source")
+    public static let plan = Self(rawValue: "plan")
+    public static let all: [Self] = [.tool, .thought, .source, .plan]
 }
 
 public struct ToolState: RawRepresentable, Hashable, Codable, Equatable, Sendable {
@@ -5946,6 +5980,26 @@ public struct Trace: Codable, Equatable, Sendable {
         self.x = x
         self.y = y
     }
+}
+
+public struct TraceItem: Codable, Equatable, Sendable {
+    public var label: String
+    public var state: TraceItemState
+
+    public init(label: String, state: TraceItemState) {
+        self.label = label
+        self.state = state
+    }
+}
+
+public struct TraceItemState: RawRepresentable, Hashable, Codable, Equatable, Sendable {
+    public let rawValue: String
+    public init(rawValue: String) { self.rawValue = rawValue }
+    public static let todo = Self(rawValue: "todo")
+    public static let running = Self(rawValue: "running")
+    public static let done = Self(rawValue: "done")
+    public static let failed = Self(rawValue: "failed")
+    public static let all: [Self] = [.todo, .running, .done, .failed]
 }
 
 public struct Tree: Codable, Equatable, Sendable {

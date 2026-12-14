@@ -12,7 +12,7 @@ test("a tool with a body and blocks opens to its body, then its blocks, inside i
   deepStrictEqual([head(e).getAttribute("aria-expanded"), part(e, "tov"), part(e, "toc").textContent], ["false", undefined, "›"]);
   head(e).onclick();
   strictEqual(head(e).getAttribute("aria-expanded"), "true");
-  deepStrictEqual(inside(e).slice(0, 3), ["tov", "tob b-tool__body", "diff"]);
+  deepStrictEqual(inside(e).filter((c) => c === "tov" || c === "tob-box" || c === "tob b-tool__body" || c === "diff"), ["tov", "tob-box", "tob b-tool__body", "diff"]);
   head(e).onclick();
   deepStrictEqual([head(e).getAttribute("aria-expanded"), part(e, "tov")], ["false", undefined]);
 });

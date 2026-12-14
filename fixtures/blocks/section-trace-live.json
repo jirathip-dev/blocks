@@ -1,0 +1,25 @@
+{
+  "type": "section",
+  "id": "trace-live",
+  "blocks": [
+    {
+      "type": "tool",
+      "id": "trace-live-thought",
+      "name": "Thinking",
+      "state": "running",
+      "kind": "thought",
+      "since": "2026-01-01T09:00:00Z"
+    },
+    {
+      "type": "tool",
+      "id": "trace-live-read",
+      "name": "Read",
+      "state": "done",
+      "summary": "src/retry.rs"
+    }
+  ],
+  "fold": {
+    "open": false
+  },
+  "look": "trace"
+}

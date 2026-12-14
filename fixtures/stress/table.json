@@ -60,6 +60,8 @@
   "secret": { "long": ["label"], "why": "one secret field: no rows to empty or repeat" },
   "section": { "long": ["header", "markdown"], "empty": "blocks", "many": "blocks" },
   "section-columns": { "long": ["header", "markdown"], "empty": "blocks", "why": "columns past the window scroll sideways by design, so many of them leave the screen's width: the many-row is a plain section's" },
+  "section-trace": { "long": ["name", "summary", "body", "label"], "empty": "blocks", "many": "blocks" },
+  "section-trace-live": { "long": ["name", "summary", "body"], "empty": "blocks", "why": "a live trace section's many-row is section-trace-many" },
   "sheet": { "long": ["title", "markdown"], "empty": "blocks", "many": "blocks" },
   "sidebar": { "long": ["label", "title"], "empty": "groups", "many": "groups" },
   "steps": { "long": ["title", "label", "sub"], "empty": "steps", "many": "steps" },

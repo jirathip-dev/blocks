@@ -121,7 +121,7 @@ fn said(b: &Message, ui: &mut Ui, cx: &mut Cx<'_>) {
             if !cx.follows && !b.name.is_empty() {
                 head(b, ui, cx);
             }
-            cx.blocks(ui, b.blocks.as_deref().unwrap_or_default());
+            message_blocks(b, ui, cx);
             files(b.files.as_deref().unwrap_or_default(), ui, cx, false);
             if let Some(a) = &b.activity {
                 doing(&b.name, a, ui, cx);
@@ -152,11 +152,47 @@ fn said(b: &Message, ui: &mut Ui, cx: &mut Cx<'_>) {
     ui.add_space(if mine { 6.0 } else { 4.0 });
 }
 
+fn message_blocks(b: &Message, ui: &mut Ui, cx: &mut Cx<'_>) {
+    let list = b.blocks.as_deref().unwrap_or_default();
+    for (start, end, grouped) in blocks::message_runs(list, blocks::is_settled_tool_block) {
+        let slice = list.get(start..end).unwrap_or_default();
+        if !grouped {
+            cx.blocks(ui, slice);
+            continue;
+        }
+        let tag = slice
+            .first()
+            .and_then(blocks::Block::id)
+            .map_or_else(|| start.to_string(), str::to_owned);
+        let key = egui::Id::unique(("trace-msg", b.id.as_deref().unwrap_or_default(), tag));
+        let open = ui.data(|d| d.get_temp::<bool>(key)).unwrap_or_default();
+        let names: Vec<&str> = slice
+            .iter()
+            .filter_map(|item| match item {
+                blocks::Block::Tool(tool) => Some(tool.name.as_str()),
+                _ => None,
+            })
+            .collect();
+        let (lead, meta) = blocks::auto_group_summary(&names, slice.len());
+        let head = format!("{lead}{meta}");
+        let flipped = super::trace::rail(ui, cx, key, &head, (false, false, open), |ui, cx| {
+            slice
+                .iter()
+                .map(|step| ui.scope(|ui| cx.loose_trace(ui, step, None)).response.rect)
+                .collect()
+        });
+        if flipped {
+            ui.data_mut(|d| d.insert_temp(key, !open));
+            ui.ctx().request_repaint();
+        }
+    }
+}
+
 fn draw_agent(b: &Message, ui: &mut Ui, cx: &mut Cx<'_>) {
     if b.name.is_empty() {
         ui.vertical(|ui| {
             ui.set_width(ui.available_width());
-            cx.blocks(ui, b.blocks.as_deref().unwrap_or_default());
+            message_blocks(b, ui, cx);
             files(b.files.as_deref().unwrap_or_default(), ui, cx, false);
             if let Some(a) = &b.activity {
                 doing(&b.name, a, ui, cx);
@@ -170,7 +206,7 @@ fn draw_agent(b: &Message, ui: &mut Ui, cx: &mut Cx<'_>) {
             if !cx.follows {
                 head(b, ui, cx);
             }
-            cx.blocks(ui, b.blocks.as_deref().unwrap_or_default());
+            message_blocks(b, ui, cx);
             files(b.files.as_deref().unwrap_or_default(), ui, cx, false);
             if let Some(a) = &b.activity {
                 doing(&b.name, a, ui, cx);
@@ -304,7 +340,7 @@ fn bubble(b: &Message, ui: &mut Ui, cx: &mut Cx<'_>, (fill, r): (Color32, Corner
         .show(ui, |ui| {
             ui.set_width(width);
             let inner = ui.with_layout(Layout::top_down(Align::Min), |ui| {
-                cx.blocks(ui, b.blocks.as_deref().unwrap_or_default());
+                message_blocks(b, ui, cx);
                 if attach {
                     files(b.files.as_deref().unwrap_or_default(), ui, cx, false);
                 }

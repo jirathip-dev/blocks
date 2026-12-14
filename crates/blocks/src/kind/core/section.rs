@@ -2,11 +2,15 @@ use serde::{Deserialize, Serialize};
 
 use crate::gesture::{Dir, Nudge, Rules, Word};
 use crate::kind::sample::text;
-use crate::kind::{Act, Block, Card, CardMove, Fit, Gesture, List, SectionColumn, SectionFold};
+use crate::kind::{
+    Act, Block, Card, CardMove, Fit, Gesture, List, SectionColumn, SectionFold, Tap, Tool, ToolKind, ToolState,
+    TraceItem, TraceItemState,
+};
 
 listed! { 2: Section(Section) = "section" }
 
 words!(SectionEdge { End, Start });
+words!(SectionLook { Default, Trace });
 words!(SectionFrame { Inset });
 
 /// Which side a side section sits on: `true` or "end" the end (right) side, "start" the start (left) side.
@@ -39,7 +43,7 @@ wire! {
 }
 
 kind! {
-    /// A titled group of blocks; `frame` (`"inset"`) wraps its blocks in a subtle nested surface container; with `fold`, its header folds it and the app keeps whether it is open; with `columns`, its blocks sit side by side; with `side` (`true` or "end", or "start") a screen's own section sits in a column beside the main one (web, React and HTML), which folds to a rail with its header drawn upright when every section there is shut, and with `drawer` leaves the page at phone widths for a drawer its labelled button opens; a side section's `bar` is a top row of round glass icon actions with no title and its `foot` a footer pinned to the column's bottom, and its current row is a soft pill; with `move` it is a board: its sections are lanes side by side, each with its header, its count and its cards (its lists' card rows), and a card drags to another lane or steps there by keys or named actions, sending a `CardMove`.
+    /// A titled group of blocks; `frame` (`"inset"`) wraps its blocks in a subtle nested surface container; with `fold`, its header folds it and the app keeps whether it is open; with `look: "trace"`, it draws a compact collapsible vertical trace rail whose summary is derived from its steps when `header` is omitted; with `columns`, its blocks sit side by side; with `side` (`true` or "end", or "start") a screen's own section sits in a column beside the main one (web, React and HTML), which folds to a rail with its header drawn upright when every section there is shut, and with `drawer` leaves the page at phone widths for a drawer its labelled button opens; a side section's `bar` is a top row of round glass icon actions with no title and its `foot` a footer pinned to the column's bottom, and its current row is a soft pill; with `move` it is a board: its sections are lanes side by side, each with its header, its count and its cards (its lists' card rows), and a card drags to another lane or steps there by keys or named actions, sending a `CardMove`.
     pub struct Section {
         id: Option<String>,
         header: Option<String>,
@@ -51,6 +55,7 @@ kind! {
         bar: Option<Vec<Act>>,
         foot: Option<SectionFoot>,
         fold: Option<SectionFold>,
+        look: Option<SectionLook>,
         columns: Option<bool>,
         column: Option<SectionColumn>,
         stretch: Option<Gesture>,
@@ -84,7 +89,71 @@ pub(super) fn sample() -> Vec<Block> {
             Section::new(panes()).id("columns").header("Panes").columns(true),
         )),
         board(),
+        trace(),
+        trace_live(),
     ]
+}
+
+fn trace() -> Block {
+    let thought = Tool::new("Thought", ToolState::Done)
+        .id("trace-thought")
+        .kind(ToolKind::Thought)
+        .duration_ms(4200_u64)
+        .body("Checked the retry budget and verified the handler timeout before editing.");
+    let edit = Tool::new("Edit", ToolState::Done)
+        .id("trace-edit")
+        .summary("src/retry.rs")
+        .duration_ms(810_u64)
+        .body("fn backoff(attempt: u32) -> Duration {\n    Duration::from_millis(250_u64.saturating_mul(1_u64 << attempt.min(6)))\n}\n")
+        .highlight(vec![2]);
+    let src = Tool::new("Retry policy RFC", ToolState::Done)
+        .id("trace-src")
+        .kind(ToolKind::Source)
+        .summary("docs/retry.md")
+        .tap(Tap {
+            url: Some("https://blocks.dev/docs/retry".into()),
+            ..Tap::default()
+        });
+    let plan = Tool::new("Plan", ToolState::Done)
+        .id("trace-plan")
+        .kind(ToolKind::Plan)
+        .items(vec![
+            TraceItem {
+                label: "Update retry backoff".into(),
+                state: TraceItemState::Done,
+            },
+            TraceItem {
+                label: "Run unit tests".into(),
+                state: TraceItemState::Done,
+            },
+        ]);
+    Block::Section(Box::new(
+        Section::new(vec![
+            Block::Tool(Box::new(thought)),
+            Block::Tool(Box::new(edit)),
+            Block::Tool(Box::new(src)),
+            Block::Tool(Box::new(plan)),
+        ])
+        .id("trace")
+        .look(SectionLook::Trace)
+        .fold(SectionFold { open: true }),
+    ))
+}
+
+fn trace_live() -> Block {
+    let thought = Tool::new("Thinking", ToolState::Running)
+        .id("trace-live-thought")
+        .kind(ToolKind::Thought)
+        .since("2026-01-01T09:00:00Z");
+    let read = Tool::new("Read", ToolState::Done)
+        .id("trace-live-read")
+        .summary("src/retry.rs");
+    Block::Section(Box::new(
+        Section::new(vec![Block::Tool(Box::new(thought)), Block::Tool(Box::new(read))])
+            .id("trace-live")
+            .look(SectionLook::Trace)
+            .fold(SectionFold { open: false }),
+    ))
 }
 
 fn board() -> Block {
@@ -146,11 +215,12 @@ fn panes() -> Vec<Block> {
 impl Section {
     fn unfit(&self) -> Option<String> {
         let bare = self.header.as_deref().is_none_or(str::is_empty);
+        let trace = self.look == Some(SectionLook::Trace);
         let sided = matches!(self.side, Some(SectionSide::Flag(true) | SectionSide::Edge(SectionEdge::Start | SectionEdge::End)));
         if self.drawer.is_some() && !sided {
             return Some("drawer is set on a section that is not a side section".into());
         }
-        if self.fold.is_some() && bare {
+        if self.fold.is_some() && bare && !trace {
             return Some("fold is set on a section with no header to tap".into());
         }
         let width = self.column.as_ref().and_then(|c| c.width);

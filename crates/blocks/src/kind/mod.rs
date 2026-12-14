@@ -13,6 +13,7 @@ mod read;
 mod sample;
 #[cfg(feature = "input")]
 mod sent;
+pub mod trace;
 pub(crate) mod tracks;
 
 pub use affix::*;
@@ -27,6 +28,11 @@ pub(crate) use read::{image_url, linkable};
 pub use sample::{fixtures, samples};
 #[cfg(feature = "input")]
 pub use sent::{FromField, Misfit, Sends, Sometimes};
+pub use trace::{
+    auto_group_summary, format_duration_ms, highlight_set, is_settled_tool, is_settled_tool_block, item_glyph,
+    max_line_chars, message_runs, split_summary, state_glyph, trace_summary_blocks, trace_summary_values, TraceSummary,
+    WRAP_CHAR_THRESHOLD,
+};
 
 wire! {
     /// A block of a `type` that is no core kind: an app's own, kept whole.

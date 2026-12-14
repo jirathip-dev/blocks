@@ -1,5 +1,7 @@
-use crate::support::{centre, step, tap};
+use crate::support::{centre, click, frame, json, labels, pass, step, tap};
+use blocks::Block;
 use blocks_desktop::Stage;
+use egui::accesskit::{Rect, Role, TreeUpdate};
 
 #[test]
 fn a_folding_sections_header_sends_fold_with_its_id_and_the_other_state_and_a_shut_one_draws_no_blocks() {
@@ -89,6 +91,120 @@ fn columns_sit_side_by_side_a_shut_one_a_strip_and_a_drag_on_the_handle_sends_it
         values: [("width".to_string(), serde_json::json!(600))].into_iter().collect(),
     });
     assert_eq!(sent, [resize]);
+}
+
+fn button_matching(update: &TreeUpdate, pred: impl Fn(&str) -> bool) -> Option<Rect> {
+    update
+        .nodes
+        .iter()
+        .find(|(_, n)| n.role() == Role::Button && n.label().is_some_and(&pred))
+        .and_then(|(_, n)| n.bounds())
+}
+
+#[test]
+fn message_auto_groups_consecutive_done_tools_and_keeps_failed_and_single_visible() {
+    let ctx = egui::Context::default();
+    ctx.enable_accesskit();
+    let mut stage = Stage::default();
+    let block: Block = serde_json::from_value(json("blocks/message-trace.json")).unwrap();
+    stage.set(Some(&block));
+    let (update, _) = frame(&ctx, &mut stage, vec![]);
+    let shown = labels(&update);
+    assert!(shown.iter().any(|l| l.contains("3 tools")), "{shown:?}");
+    assert!(shown.iter().any(|l| l.contains("Healthcheck")), "{shown:?}");
+    assert!(shown.iter().any(|l| l.contains("Verify")), "{shown:?}");
+    assert!(!shown.iter().any(|l| l.contains("src/retry.rs")), "{shown:?}");
+    let header = button_matching(&update, |name| name.contains("3 tools")).expect("trace header button");
+    let _ = click(&ctx, &mut stage, header);
+    let (after, _) = frame(&ctx, &mut stage, vec![]);
+    let after_labels = labels(&after);
+    assert!(
+        after_labels.iter().any(|l| l.contains("src/retry.rs")),
+        "{after_labels:?}"
+    );
+}
+
+#[test]
+fn explicit_trace_sections_render_steps() {
+    let mut stage = Stage::default();
+    let open_sec: Block = serde_json::from_value(json("blocks/section-trace.json")).unwrap();
+    stage.set(Some(&open_sec));
+    let update = pass(&mut stage);
+    let shown = labels(&update);
+    assert!(shown.iter().any(|l| l.contains("Thought")), "{shown:?}");
+    assert!(
+        shown.iter().any(|l| l.contains("Checked the retry budget")),
+        "{shown:?}"
+    );
+    assert!(shown.iter().any(|l| l.contains("Plan")), "{shown:?}");
+    assert!(shown.iter().any(|l| l.contains("Update retry backoff")), "{shown:?}");
+    assert!(shown.iter().any(|l| l.contains("Run unit tests")), "{shown:?}");
+}
+
+#[test]
+fn explicit_trace_with_running_thought_and_failed_tool_summarises_both() {
+    let mixed_sec: Block = serde_json::from_value(serde_json::json!({
+        "type": "section",
+        "id": "trace-mixed",
+        "look": "trace",
+        "fold": { "open": true },
+        "blocks": [
+            { "type": "tool", "id": "m-th", "kind": "thought", "name": "Reasoning", "state": "running", "body": "Checking logs" },
+            { "type": "tool", "id": "m-fail", "name": "Test", "state": "failed" }
+        ]
+    }))
+    .unwrap();
+    let mut mixed_stage = Stage::default();
+    mixed_stage.set(Some(&mixed_sec));
+    let mixed_labels = labels(&pass(&mut mixed_stage));
+    assert!(
+        mixed_labels.iter().any(|l| l.contains("Thinking · 1 tool")),
+        "{mixed_labels:?}"
+    );
+    assert!(
+        mixed_labels.iter().any(|l| l.contains("Checking logs")),
+        "{mixed_labels:?}"
+    );
+}
+
+#[test]
+fn overflowing_code_shows_one_wrap_toggle_at_390() {
+    let long_line = "let very_long_identifier_name_that_definitely_overflows_390px_viewport_width = compute_trace_summary_and_wrap_controls(input);";
+    let screen = serde_json::json!({
+        "type": "screen",
+        "id": "code-wrap",
+        "blocks": [
+            {
+                "type": "prose",
+                "id": "p-short",
+                "parts": [{"part": "code", "lang": "sh", "text": "echo ok"}]
+            },
+            {
+                "type": "prose",
+                "id": "p-long",
+                "parts": [{"part": "code", "lang": "rust", "text": format!("{long_line}\nfn ok() {{}}"), "highlight": [1]}]
+            }
+        ]
+    });
+    let mut code_stage = Stage::default();
+    code_stage.set(Some(&serde_json::from_value(screen).unwrap()));
+    let ctx = egui::Context::default();
+    ctx.enable_accesskit();
+    let raw = egui::RawInput {
+        screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(390.0, 844.0))),
+        ..Default::default()
+    };
+    let mut out = ctx.run_ui(raw, |ui| {
+        let _ = code_stage.show(ui, &blocks_desktop::Kit::default(), 0.0);
+    });
+    out.textures_delta.clear();
+    let tree = out.platform_output.accesskit_update.unwrap();
+    let wraps = tree
+        .nodes
+        .iter()
+        .filter(|(_, n)| n.role() == Role::Button && n.label() == Some("Wrap lines"))
+        .count();
+    assert_eq!(wraps, 1, "{:?}", labels(&tree));
 }
 
 fn craft_screen() -> serde_json::Value {

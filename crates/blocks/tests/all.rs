@@ -60,6 +60,7 @@ mod theme_prose;
 mod theme_scheme;
 mod theme_style;
 mod timeline;
+mod trace;
 mod tree;
 mod web;
 pub(crate) use guard::repo;

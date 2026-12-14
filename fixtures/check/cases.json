@@ -5724,6 +5724,80 @@
   {
     "app": [],
     "faults": [],
+    "name": "fixtures/blocks/message-trace.json",
+    "screen": {
+      "blocks": [
+        {
+          "id": "trace-read",
+          "name": "Read",
+          "state": "done",
+          "summary": "src/retry.rs",
+          "type": "tool"
+        },
+        {
+          "id": "trace-edit",
+          "name": "Edit",
+          "state": "done",
+          "summary": "src/retry.rs",
+          "type": "tool"
+        },
+        {
+          "id": "trace-test",
+          "name": "Test",
+          "state": "done",
+          "summary": "cargo test",
+          "type": "tool"
+        },
+        {
+          "body": "14:32:01 GET /readyz timeout=2000ms\n14:32:03 upstream=checkout-worker-04 status=503 reason=connection_refused_after_retry_budget_exhausted\n14:32:03 probe=readiness result=failed",
+          "highlight": [
+            2,
+            3
+          ],
+          "id": "trace-fail",
+          "name": "Healthcheck",
+          "state": "failed",
+          "summary": "GET /readyz 503",
+          "type": "tool"
+        },
+        {
+          "id": "trace-verify",
+          "name": "Verify",
+          "state": "done",
+          "summary": "status check",
+          "type": "tool"
+        },
+        {
+          "id": "trace-code",
+          "parts": [
+            {
+              "lang": "sh",
+              "part": "code",
+              "text": "cargo test -p blocks"
+            },
+            {
+              "highlight": [
+                2,
+                3
+              ],
+              "lang": "rust",
+              "part": "code",
+              "text": "fn retry_delay(attempt: u32) -> Duration {\n    let capped_backoff_ms = 250_u64.saturating_mul(1_u64 << attempt.min(6));\n    Duration::from_millis(capped_backoff_ms.min(16_000))\n}"
+            }
+          ],
+          "type": "text"
+        }
+      ],
+      "id": "trace",
+      "name": "Scout",
+      "role": "agent",
+      "time": "14:36",
+      "type": "message"
+    }
+  },
+  {
+    "app": [],
+    "faults": [],
     "name": "fixtures/blocks/message-working.json",
     "screen": {
       "activity": {
@@ -11134,6 +11208,100 @@
   {
     "app": [],
     "faults": [],
+    "name": "fixtures/blocks/section-trace-live.json",
+    "screen": {
+      "blocks": [
+        {
+          "id": "trace-live-thought",
+          "kind": "thought",
+          "name": "Thinking",
+          "since": "2026-01-01T09:00:00Z",
+          "state": "running",
+          "type": "tool"
+        },
+        {
+          "id": "trace-live-read",
+          "name": "Read",
+          "state": "done",
+          "summary": "src/retry.rs",
+          "type": "tool"
+        }
+      ],
+      "fold": {
+        "open": false
+      },
+      "id": "trace-live",
+      "look": "trace",
+      "type": "section"
+    }
+  },
+  {
+    "app": [],
+    "faults": [],
+    "name": "fixtures/blocks/section-trace.json",
+    "screen": {
+      "blocks": [
+        {
+          "body": "Checked the retry budget and verified the handler timeout before editing.",
+          "duration_ms": 4200,
+          "id": "trace-thought",
+          "kind": "thought",
+          "name": "Thought",
+          "state": "done",
+          "type": "tool"
+        },
+        {
+          "body": "fn backoff(attempt: u32) -> Duration {\n    Duration::from_millis(250_u64.saturating_mul(1_u64 << attempt.min(6)))\n}\n",
+          "duration_ms": 810,
+          "highlight": [
+            2
+          ],
+          "id": "trace-edit",
+          "name": "Edit",
+          "state": "done",
+          "summary": "src/retry.rs",
+          "type": "tool"
+        },
+        {
+          "id": "trace-src",
+          "kind": "source",
+          "name": "Retry policy RFC",
+          "state": "done",
+          "summary": "docs/retry.md",
+          "tap": {
+            "url": "https://blocks.dev/docs/retry"
+          },
+          "type": "tool"
+        },
+        {
+          "id": "trace-plan",
+          "items": [
+            {
+              "label": "Update retry backoff",
+              "state": "done"
+            },
+            {
+              "label": "Run unit tests",
+              "state": "done"
+            }
+          ],
+          "kind": "plan",
+          "name": "Plan",
+          "state": "done",
+          "type": "tool"
+        }
+      ],
+      "fold": {
+        "open": true
+      },
+      "id": "trace",
+      "look": "trace",
+      "type": "section"
+    }
+  },
+  {
+    "app": [],
+    "faults": [],
     "name": "fixtures/blocks/section.json",
     "screen": {
       "blocks": [
@@ -15332,8 +15500,8 @@
       },
       {
         "at": [
-          "/blocks/56",
-          "/blocks/59"
+          "/blocks/58",
+          "/blocks/61"
         ],
         "fault": "twice",
         "id": "joined"
@@ -15341,15 +15509,15 @@
       {
         "at": [
           "/blocks/7/blocks/1",
-          "/blocks/59/blocks/0"
+          "/blocks/61/blocks/0"
         ],
         "fault": "twice",
         "id": "hint"
       },
       {
         "at": [
-          "/blocks/52",
-          "/blocks/64"
+          "/blocks/54",
+          "/blocks/66"
         ],
         "fault": "twice",
         "id": "chips"
@@ -15357,39 +15525,39 @@
       {
         "at": [
           "/blocks/11",
-          "/blocks/69"
+          "/blocks/71"
         ],
         "fault": "twice",
         "id": "crew"
       },
       {
         "at": [
-          "/blocks/53",
-          "/blocks/72"
+          "/blocks/55",
+          "/blocks/74"
         ],
         "fault": "twice",
         "id": "changed"
       },
       {
         "at": [
-          "/blocks/69",
-          "/blocks/78"
+          "/blocks/71",
+          "/blocks/80"
         ],
         "fault": "twice",
         "id": "crew"
       },
       {
         "at": [
-          "/blocks/59/blocks/0",
-          "/blocks/84"
+          "/blocks/61/blocks/0",
+          "/blocks/86"
         ],
         "fault": "twice",
         "id": "hint"
       },
       {
         "at": [
-          "/blocks/73",
-          "/blocks/94"
+          "/blocks/75",
+          "/blocks/96"
         ],
         "fault": "twice",
         "id": "code"
@@ -15397,7 +15565,7 @@
       {
         "at": [
           "/blocks/7/blocks/2",
-          "/blocks/105"
+          "/blocks/107"
         ],
         "fault": "twice",
         "id": "say"
@@ -15406,7 +15574,7 @@
         "action": "say",
         "at": [
           "/blocks/7/blocks/2",
-          "/blocks/105"
+          "/blocks/107"
         ],
         "block": "say",
         "fault": "act-twice"
@@ -15414,7 +15582,7 @@
       {
         "at": [
           "/blocks/8",
-          "/blocks/117"
+          "/blocks/119"
         ],
         "fault": "twice",
         "id": "bar"
@@ -15422,7 +15590,7 @@
       {
         "at": [
           "/blocks/2",
-          "/blocks/119"
+          "/blocks/121"
         ],
         "fault": "twice",
         "id": "side"
@@ -15430,7 +15598,7 @@
       {
         "at": [
           "/blocks/2/blocks/0",
-          "/blocks/126"
+          "/blocks/128"
         ],
         "fault": "twice",
         "id": "lines"
@@ -15438,23 +15606,39 @@
       {
         "at": [
           "/blocks/10",
-          "/blocks/148"
+          "/blocks/150"
         ],
         "fault": "twice",
         "id": "chat"
       },
       {
         "at": [
+          "/blocks/42",
+          "/blocks/160"
+        ],
+        "fault": "twice",
+        "id": "trace"
+      },
+      {
+        "at": [
+          "/blocks/42/blocks/1",
+          "/blocks/160/blocks/1"
+        ],
+        "fault": "twice",
+        "id": "trace-edit"
+      },
+      {
+        "at": [
           "/blocks/16",
-          "/blocks/171"
+          "/blocks/174"
         ],
         "fault": "twice",
         "id": "bare"
       },
       {
         "at": [
-          "/blocks/57",
-          "/blocks/183"
+          "/blocks/59",
+          "/blocks/186"
         ],
         "fault": "twice",
         "id": "card"
@@ -15462,7 +15646,7 @@
       {
         "at": [
           "/blocks/9/blocks/0",
-          "/blocks/185"
+          "/blocks/188"
         ],
         "fault": "twice",
         "id": "runs"
@@ -18919,6 +19103,117 @@
             "action": "move-card",
             "name": "to"
           },
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "body": "Checked the retry budget and verified the handler timeout before editing.",
+              "duration_ms": 4200,
+              "fallback": {
+                "title": "Thought"
+              },
+              "id": "trace-thought",
+              "kind": "thought",
+              "name": "Thought",
+              "state": "done",
+              "type": "tool"
+            },
+            {
+              "body": "fn backoff(attempt: u32) -> Duration {\n    Duration::from_millis(250_u64.saturating_mul(1_u64 << attempt.min(6)))\n}\n",
+              "duration_ms": 810,
+              "fallback": {
+                "title": "Edit"
+              },
+              "highlight": [
+                2
+              ],
+              "id": "trace-edit",
+              "name": "Edit",
+              "state": "done",
+              "summary": "src/retry.rs",
+              "type": "tool"
+            },
+            {
+              "fallback": {
+                "tap": {
+                  "url": "https://blocks.dev/docs/retry"
+                },
+                "title": "Retry policy RFC"
+              },
+              "id": "trace-src",
+              "kind": "source",
+              "name": "Retry policy RFC",
+              "state": "done",
+              "summary": "docs/retry.md",
+              "tap": {
+                "url": "https://blocks.dev/docs/retry"
+              },
+              "type": "tool"
+            },
+            {
+              "fallback": {
+                "title": "Plan"
+              },
+              "id": "trace-plan",
+              "items": [
+                {
+                  "label": "Update retry backoff",
+                  "state": "done"
+                },
+                {
+                  "label": "Run unit tests",
+                  "state": "done"
+                }
+              ],
+              "kind": "plan",
+              "name": "Plan",
+              "state": "done",
+              "type": "tool"
+            }
+          ],
+          "fallback": {
+            "title": "section"
+          },
+          "fold": {
+            "open": true
+          },
+          "id": "trace",
+          "look": "trace",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "fallback": {
+                "title": "Thinking"
+              },
+              "id": "trace-live-thought",
+              "kind": "thought",
+              "name": "Thinking",
+              "since": "2026-01-01T09:00:00Z",
+              "state": "running",
+              "type": "tool"
+            },
+            {
+              "fallback": {
+                "title": "Read"
+              },
+              "id": "trace-live-read",
+              "name": "Read",
+              "state": "done",
+              "summary": "src/retry.rs",
+              "type": "tool"
+            }
+          ],
+          "fallback": {
+            "title": "section"
+          },
+          "fold": {
+            "open": false
+          },
+          "id": "trace-live",
+          "look": "trace",
           "type": "section"
         },
         {
@@ -25795,6 +26090,93 @@
           "look": "group",
           "name": "Mira and Scout",
           "role": "system",
+          "type": "message"
+        },
+        {
+          "blocks": [
+            {
+              "fallback": {
+                "title": "Read"
+              },
+              "id": "trace-read",
+              "name": "Read",
+              "state": "done",
+              "summary": "src/retry.rs",
+              "type": "tool"
+            },
+            {
+              "fallback": {
+                "title": "Edit"
+              },
+              "id": "trace-edit",
+              "name": "Edit",
+              "state": "done",
+              "summary": "src/retry.rs",
+              "type": "tool"
+            },
+            {
+              "fallback": {
+                "title": "Test"
+              },
+              "id": "trace-test",
+              "name": "Test",
+              "state": "done",
+              "summary": "cargo test",
+              "type": "tool"
+            },
+            {
+              "body": "14:32:01 GET /readyz timeout=2000ms\n14:32:03 upstream=checkout-worker-04 status=503 reason=connection_refused_after_retry_budget_exhausted\n14:32:03 probe=readiness result=failed",
+              "fallback": {
+                "title": "Healthcheck"
+              },
+              "highlight": [
+                2,
+                3
+              ],
+              "id": "trace-fail",
+              "name": "Healthcheck",
+              "state": "failed",
+              "summary": "GET /readyz 503",
+              "type": "tool"
+            },
+            {
+              "fallback": {
+                "title": "Verify"
+              },
+              "id": "trace-verify",
+              "name": "Verify",
+              "state": "done",
+              "summary": "status check",
+              "type": "tool"
+            },
+            {
+              "id": "trace-code",
+              "parts": [
+                {
+                  "lang": "sh",
+                  "part": "code",
+                  "text": "cargo test -p blocks"
+                },
+                {
+                  "highlight": [
+                    2,
+                    3
+                  ],
+                  "lang": "rust",
+                  "part": "code",
+                  "text": "fn retry_delay(attempt: u32) -> Duration {\n    let capped_backoff_ms = 250_u64.saturating_mul(1_u64 << attempt.min(6));\n    Duration::from_millis(capped_backoff_ms.min(16_000))\n}"
+                }
+              ],
+              "type": "text"
+            }
+          ],
+          "fallback": {
+            "title": "Scout"
+          },
+          "id": "trace",
+          "name": "Scout",
+          "role": "agent",
+          "time": "14:36",
           "type": "message"
         },
         {

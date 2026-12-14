@@ -176,6 +176,8 @@ pub(crate) struct Cx<'a> {
     pub(crate) lane: bool,
     pub(crate) slot: f32,
     pub(crate) tile: bool,
+    pub(crate) in_trace: bool,
+    pub(crate) source_idx: Option<usize>,
     pub(crate) rail: Option<Rail>,
     pub(crate) joined: Option<(bool, bool)>,
     pub(crate) joined_focus: Option<(egui::Rect, egui::CornerRadius)>,
@@ -242,6 +244,8 @@ impl<'a> Cx<'a> {
             lane: false,
             slot: 0.0,
             tile: false,
+            in_trace: false,
+            source_idx: None,
             rail: None,
             joined: None,
             joined_focus: None,
@@ -369,6 +373,16 @@ impl<'a> Cx<'a> {
         }
     }
 
+    pub(crate) fn loose_trace(&mut self, ui: &mut Ui, b: &Block, source_idx: Option<usize>) {
+        let built = blocks::Built::new(serde_json::to_value(b).unwrap_or_default());
+        let plan = blocks::tree::expect(&built, &draw::kinds(), &BTreeMap::new());
+        let mut inner = Cx::new(self.ground(), self.rec, std::slice::from_ref(&plan));
+        inner.on = self.on;
+        inner.in_trace = true;
+        inner.source_idx = source_idx;
+        inner.block(ui, b);
+    }
+
     pub(crate) fn act_on(&self, action: Option<&str>) -> bool {
         self.on && !action.is_some_and(|a| self.local.acts.contains(a))
     }
@@ -493,6 +507,8 @@ impl<'a> Cx<'a> {
         inner.prose = self.prose;
         inner.column = self.column.take();
         inner.lane = std::mem::take(&mut self.lane);
+        inner.in_trace = self.in_trace;
+        inner.source_idx = self.source_idx;
         if matches!(b, Block::Button(_)) {
             inner.joined = self.joined;
         }
@@ -518,18 +534,22 @@ impl<'a> Cx<'a> {
         if let Some(id) = b.id() {
             self.rec.hit(id, rect, on);
         }
-        Node {
-            kind: b.kind().into(),
-            id: b.id().map(Into::into),
-            variant: plan.variant.clone(),
-            drawn: r.inner,
-            role: plan.role.clone(),
-            name: plan.name.clone(),
-            rect: Some(rect),
-            text: None,
-            fields: None,
-            children,
-        }
+        drawn_node(b, plan, r.inner, rect, children)
+    }
+}
+
+fn drawn_node(b: &Block, plan: &Node, drawn: Way, rect: [f64; 4], children: Vec<Node>) -> Node {
+    Node {
+        kind: b.kind().into(),
+        id: b.id().map(Into::into),
+        variant: plan.variant.clone(),
+        drawn,
+        role: plan.role.clone(),
+        name: plan.name.clone(),
+        rect: Some(rect),
+        text: None,
+        fields: None,
+        children,
     }
 }
 

@@ -358,7 +358,7 @@ export type Paint = { cursor?: TermCursor | null; drop?: number | null; id: stri
 
 export type PaintRow = { at: number; runs: TermRun[] };
 
-export type Part = { part: "heading"; level: number; spans: Span[] } | { part: "para"; spans: Span[] } | { part: "list"; depth?: number | null; items: Span[][]; ordered: boolean; start?: number | null } | { part: "quote"; spans: Span[] } | { part: "code"; fold?: number | null; lang?: string | null; text: string } | { part: "rule" } | { part: "table"; align?: CellAlign[] | null; head: Span[][]; rows: Span[][][] };
+export type Part = { part: "heading"; level: number; spans: Span[] } | { part: "para"; spans: Span[] } | { part: "list"; depth?: number | null; items: Span[][]; ordered: boolean; start?: number | null } | { part: "quote"; spans: Span[] } | { part: "code"; fold?: number | null; highlight?: number[] | null; lang?: string | null; text: string } | { part: "rule" } | { part: "table"; align?: CellAlign[] | null; head: Span[][]; rows: Span[][][] };
 
 export type Pattern = "filled" | "email" | "url" | "number";
 
@@ -468,7 +468,7 @@ export type Secret = { action: string; id?: string | null; label?: string | null
 
 export type SecretField = { badge?: Label | null; changed?: boolean | null; checks?: Check[] | null; default?: FieldDefault | null; divider?: boolean | null; doc?: string | null; enabled?: Expr | null; error?: string | null; label?: string | null; name: string; open?: boolean | null; placeholder?: string | null; prefix?: Affix | null; reveal?: boolean | null; set?: boolean | null; show?: Expr | null; suffix?: Affix | null; value?: string | null; was?: string | null };
 
-export type Section = { bar?: Act[] | null; blocks: Block[]; column?: SectionColumn | null; columns?: boolean | null; drawer?: string | null; fold?: SectionFold | null; foot?: SectionFoot | null; footer?: string | null; frame?: SectionFrame | null; header?: string | null; id?: string | null; move?: Gesture | null; show?: Expr | null; side?: SectionSide | null; stretch?: Gesture | null };
+export type Section = { bar?: Act[] | null; blocks: Block[]; column?: SectionColumn | null; columns?: boolean | null; drawer?: string | null; fold?: SectionFold | null; foot?: SectionFoot | null; footer?: string | null; frame?: SectionFrame | null; header?: string | null; id?: string | null; look?: SectionLook | null; move?: Gesture | null; show?: Expr | null; side?: SectionSide | null; stretch?: Gesture | null };
 
 export type SectionColumn = { fill?: number | null; max?: number | null; min?: number | null; width?: number | null };
 
@@ -479,6 +479,8 @@ export type SectionFold = { open: boolean };
 export type SectionFoot = { profile: Act; quick: Act };
 
 export type SectionFrame = "inset";
+
+export type SectionLook = "default" | "trace";
 
 export type SectionSide = boolean | SectionEdge;
 
@@ -628,13 +630,19 @@ export type Tone = "ok" | "warn" | "bad" | "info" | "mute" | "accent" | "working
 
 export type Toned = string | Label;
 
-export type Tool = { blocks?: Block[] | null; body?: string | null; id?: string | null; name: string; settled?: Settled | null; show?: Expr | null; state: ToolState; summary?: string | null };
+export type Tool = { blocks?: Block[] | null; body?: string | null; duration_ms?: number | null; highlight?: number[] | null; id?: string | null; items?: TraceItem[] | null; kind?: ToolKind | null; name: string; settled?: Settled | null; show?: Expr | null; since?: string | null; state: ToolState; summary?: string | null; tap?: Tap | null };
+
+export type ToolKind = "tool" | "thought" | "source" | "plan";
 
 export type ToolState = "running" | "done" | "failed";
 
 export type Total = "sum" | "avg" | "count";
 
 export type Trace = { name: string; tone?: Tone | null; x: number[]; y: number[] };
+
+export type TraceItem = { label: string; state: TraceItemState };
+
+export type TraceItemState = "todo" | "running" | "done" | "failed";
 
 export type Tree = { density?: Density | null; empty?: string | null; id?: string | null; nodes: TreeItem[]; search?: TreeSearch | null; show?: Expr | null; title?: string | null; toggle?: string | null };
 

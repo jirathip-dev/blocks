@@ -1,9 +1,10 @@
 import { type Append, codeFold, proseRhythm } from "../../core/kind/prose.ts";
+import { highlightSet } from "../../core/kind/message.ts";
 import type { CellAlign, Part, ProseRhythm, Span, Text as TextBlock } from "../../gen/types.ts";
 import { linkable } from "../act.ts";
 import type { Ctx } from "../ctx.ts";
-import { btn, el, h, kbds } from "../dom.ts";
-import { copyWord, wireCopy } from "../text.ts";
+import { el, h, kbds } from "../dom.ts";
+import { codeLines, copyWord, wireCodeWrap, wireCopy } from "../text.ts";
 
 export function applyRhythm(e: HTMLElement, rhythm: ProseRhythm | null | undefined): void {
   const { preset, vars } = proseRhythm(rhythm);
@@ -50,25 +51,34 @@ function table(p: Table): HTMLElement {
   return h("div", "ptable", h("table", "", h("thead", "", row("th", p.head)), h("tbody", "", ...p.rows.map((r) => row("td", r)))));
 }
 
-const pre = (p: Code, text: string) => h("pre", "", h("code", p.lang ? `lang-${p.lang}` : "", text));
+const pre = (p: Code, text: string, hl: ReadonlySet<number>, startLine: number) =>
+  h("pre", "", codeLines(text, p.lang ? `lang-${p.lang}` : "", hl, startLine));
 
 const thai = new WeakSet<HTMLElement>();
 
+function copyButton(th: boolean): HTMLElement {
+  const b = h("button", "cpy", h("span", "ctl-pill as-button-label", copyWord("copy", th)));
+  b.type = "button";
+  return b;
+}
+
 function code(p: Code, key: string, c?: Ctx, th = c?.locale?.lang === "th", streaming = false): HTMLElement {
-  const head = h("div", "pcode-h", ...(p.lang ? [h("span", "pcode-l", p.lang)] : []), btn(copyWord("copy", th), "cpy"));
+  const hl = highlightSet(p.highlight);
+  const head = h("div", "pcode-h", ...(p.lang ? [h("span", "pcode-l", p.lang)] : []), copyButton(th));
   const lines = p.text.split("\n");
   const n = codeFold(p.fold, lines.length, streaming);
   const e =
     n != null
-      ? h("div", "pcode pfolded", head, pre(p, lines.slice(0, n).join("\n")), rest(p, lines.slice(n), lines.length, key, c))
-      : h("div", "pcode", head, pre(p, p.text));
+      ? h("div", "pcode pfolded", head, pre(p, lines.slice(0, n).join("\n"), hl, 1), rest(p, lines.slice(n), lines.length, hl, n + 1, key, c))
+      : h("div", "pcode", head, pre(p, p.text, hl, 1));
   if (p.fold != null && p.fold > 0) e.dataset["fold"] = "";
   wireCopy(e, th);
+  wireCodeWrap(e, head);
   return e;
 }
 
-function rest(p: Code, tail: string[], all: number, key: string, c?: Ctx): HTMLElement {
-  const more = h("details", "", h("summary", "pfold", `Show all ${all} lines`), pre(p, tail.join("\n")));
+function rest(p: Code, tail: string[], all: number, hl: ReadonlySet<number>, startLine: number, key: string, c?: Ctx): HTMLElement {
+  const more = h("details", "", h("summary", "pfold", `Show all ${all} lines`), pre(p, tail.join("\n"), hl, startLine));
   more.open = c?.open.has(key) ?? false;
   more.ontoggle = () => (more.open ? c?.open.add(key) : c?.open.delete(key));
   return more;
@@ -105,10 +115,13 @@ export function prose(b: TextBlock, c: Ctx): HTMLElement {
 const last = (n: Node | null): Text | null => (n instanceof Text ? n : n?.lastChild ? last(n.lastChild) : null);
 
 const codeBlocksGrow = (p: Part, streaming: boolean): boolean =>
-  p.part === "code" && ((p.fold != null && p.fold > 0) || (!streaming && codeFold(p.fold, p.text.split("\n").length, false) != null));
+  p.part === "code" &&
+  ((p.fold != null && p.fold > 0) ||
+    (p.highlight?.length ?? 0) > 0 ||
+    (!streaming && codeFold(p.fold, p.text.split("\n").length, false) != null));
 
 const canGrow = (el: HTMLElement, op: Append, streaming: boolean): boolean =>
-  !el.querySelector("[data-fold]") &&
+  !el.querySelector("[data-fold], .clns") &&
   !(op.parts?.some((p) => codeBlocksGrow(p, streaming)) ?? false) &&
   (streaming || !op.text || !el.lastElementChild?.classList.contains("pcode"));
 

@@ -175,5 +175,6 @@ pub fn listing(lang: &str, text: &str) -> Part {
         lang: Some(lang.into()),
         text: text.into(),
         fold: None,
+        highlight: None,
     }
 }

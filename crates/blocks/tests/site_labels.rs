@@ -65,7 +65,7 @@ fn prose_and_markdown_text_code_blocks_write_language_and_copy_button() {
         ("text", &text, "sh"),
     ] {
         let want = format!(
-            "<div class=\"pcode-h\"><span class=\"pcode-l\">{lang}</span><button class=\"cpy\" type=\"button\"><span class=\"as-button-label\">Copy</span></button></div>"
+            "<div class=\"pcode-h\"><span class=\"pcode-l\">{lang}</span><button class=\"cpy\" type=\"button\"><span class=\"ctl-pill as-button-label\">Copy</span></button></div>"
         );
         assert!(html.contains(&want), "{name}: missing {want} in {html}");
     }

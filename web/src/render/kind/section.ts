@@ -1,3 +1,5 @@
+import { secs } from "../../core/clock.ts";
+import { traceSummary } from "../../core/kind/message.ts";
 import type { Section } from "../../gen/types.ts";
 import { secClass } from "../../core/kind/section.ts";
 import { colStyle, grip } from "../../columns.ts";
@@ -7,11 +9,13 @@ import type { Ctx } from "../ctx.ts";
 import { el, h } from "../dom.ts";
 import { board } from "../board.ts";
 import { pressed } from "../chrome.ts";
+import { flipDefaultOpen, isDefaultOpen, withSourceCounter } from "./tool.ts";
 
 const GROUP: Record<string, string> = { waiting: "needs", blocked: "needs", asleep: "idle", in: "working" };
 const SH: Record<string, string> = { needs: "r", working: "g" };
 
 export function section(b: Section, c: Ctx): HTMLElement {
+  if (b.look === "trace") return traceSection(b, c);
   const s = el("section", secClass(b));
   if (b.id) s.id = b.id;
   const col = b.column;
@@ -27,6 +31,63 @@ export function section(b: Section, c: Ctx): HTMLElement {
   if (b.stretch) grip(s, b, c);
   if (b.footer) s.append(h("p", "m foot", b.footer));
   if (b.foot) s.append(h("div", "sfoot", pressed(b.foot.profile, "sfp", c), pressed(b.foot.quick, "scr-rnd", c, true)));
+  return s;
+}
+
+function traceSection(b: Section, c: Ctx): HTMLElement {
+  const s = el("section", `${secClass(b)} tr-sec`);
+  if (b.id) s.id = b.id;
+  const col = b.column;
+  if (col) for (const [k, v] of Object.entries(colStyle(col))) s.style.setProperty(k, v);
+  const summary = traceSummary(b.blocks, b.header);
+  const g = h("i", "tr-g", summary.glyph);
+  g.dataset["state"] = summary.state;
+  g.setAttribute("aria-hidden", "true");
+  const leadSpan = h("span", "", summary.lead);
+  const liveSpan = summary.live && !b.header ? h("span", "tr-live") : null;
+  const sum = h(
+    "span",
+    "tr-sum",
+    leadSpan,
+    ...(liveSpan ? [liveSpan] : []),
+    ...(summary.meta ? [h("span", "tr-meta", summary.meta)] : []),
+  );
+  const chev = h("span", "tr-chev", "›");
+  chev.setAttribute("aria-hidden", "true");
+  const btn = h("button", "tr-head", g, sum, chev);
+  btn.type = "button";
+  btn.setAttribute("aria-label", summary.full);
+  if (liveSpan) {
+    const tick = () => {
+      const live = traceSummary(b.blocks, b.header, (iso) => secs(iso) * 1000);
+      const prefix = live.lead.startsWith(summary.lead);
+      const nextLead = prefix ? summary.lead : live.lead;
+      const extra = prefix ? live.lead.slice(summary.lead.length) : "";
+      if (leadSpan.textContent !== nextLead) leadSpan.textContent = nextLead;
+      if (liveSpan.textContent !== extra) liveSpan.textContent = extra;
+      btn.setAttribute("aria-label", live.full);
+    };
+    tick();
+    const timer = setInterval(() => (s.isConnected ? tick() : clearInterval(timer)), 1000);
+  }
+  const key = `trace:${b.id ?? ""}`;
+  const shutKey = `trace-shut:${b.id ?? ""}`;
+  const defaultOpen = b.fold?.open === true;
+  let list: HTMLElement | null = null;
+  const show = () => {
+    const open = isDefaultOpen(c.open, key, shutKey, defaultOpen);
+    btn.setAttribute("aria-expanded", String(open));
+    list?.remove();
+    list = open ? h("div", "tr-list", ...withSourceCounter(() => kids(b.blocks, c))) : null;
+    if (list) btn.after(list);
+  };
+  btn.onclick = () => {
+    flipDefaultOpen(c.open, key, shutKey, defaultOpen);
+    show();
+  };
+  s.append(btn);
+  show();
+  if (b.footer) s.append(h("p", "m foot", b.footer));
   return s;
 }
 

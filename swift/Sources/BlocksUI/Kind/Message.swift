@@ -52,7 +52,7 @@ internal struct MessageBlock: View {
 
     private var bubble: some View {
         VStack(alignment: .leading, spacing: Scale.gap) {
-            BlockStack(blocks: block.blocks ?? [])
+            MessageBlocks(messageID: block.id, blocks: block.blocks ?? [])
             files()
             if let activity = block.activity { Doing(name: block.name, activity: activity) }
         }
@@ -88,7 +88,7 @@ internal struct MessageBlock: View {
                 Capped(share: share, end: true) {
                     Bubble(mine: true, tinted: true) {
                         VStack(alignment: .leading, spacing: Scale.gap) {
-                            BlockStack(blocks: blocks)
+                            MessageBlocks(messageID: block.id, blocks: blocks)
                             if let activity = block.activity {
                                 Doing(name: block.name, activity: activity).transition(.opacity)
                             }
@@ -119,7 +119,7 @@ internal struct MessageBlock: View {
             if continues { Color.clear.frame(width: Scale.avatar, height: 1) } else { avatar }
             VStack(alignment: .leading, spacing: Scale.gap) {
                 if !continues { head }
-                BlockStack(blocks: block.blocks ?? [])
+                MessageBlocks(messageID: block.id, blocks: block.blocks ?? [])
                 files()
                 if let activity = block.activity {
                     Doing(name: block.name, activity: activity).transition(.opacity)
@@ -365,4 +365,32 @@ internal struct OpensAt: ViewModifier {
 extension EnvironmentValues {
     @Entry internal var arrived: Set<String> = []
     @Entry internal var litMessage: String?
+}
+
+private struct MessageBlocks: View {
+    @Environment(\.folds) private var folds
+    let messageID: String?
+    let blocks: [Block]
+
+    var body: some View {
+        let runs = messageRuns(blocks)
+        VStack(alignment: .leading, spacing: Scale.gap) {
+            ForEach(Array(runs.enumerated()), id: \.offset) { _, run in
+                let slice = Array(blocks[run.start..<run.end])
+                if run.grouped {
+                    let tag = slice.first?.id ?? "\(run.start)"
+                    let key = "trace:\(messageID ?? ""):\(tag)"
+                    TraceRail(
+                        head: autoGroupSummary(slice),
+                        running: false,
+                        failed: false,
+                        open: folds.open.contains(key),
+                        toggle: { folds.flip(key) },
+                        blocks: slice)
+                } else {
+                    BlockStack(blocks: slice)
+                }
+            }
+        }
+    }
 }

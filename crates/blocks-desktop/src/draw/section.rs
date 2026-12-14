@@ -1,6 +1,8 @@
-use blocks::theme::LabelRole;
+use std::time::Duration;
+
 use blocks::gesture::{Dir, Nudge, Rules};
-use blocks::{Block, Gesture, Section, SectionColumn, SectionFrame};
+use blocks::theme::LabelRole;
+use blocks::{trace_summary_blocks, Block, Gesture, Section, SectionColumn, SectionFrame, SectionLook, ToolState};
 use egui::accesskit::Role;
 use egui::{vec2, Align, Button, Id, Key, Layout, Rect, RichText, ScrollArea, Sense, Ui, UiBuilder, WidgetInfo};
 use serde_json::Value;
@@ -20,6 +22,9 @@ const GRIP: f32 = 8.0;
 fn draw(b: &Section, ui: &mut Ui, cx: &mut Cx<'_>) {
     if cx.prose != blocks::theme::ProseRole::Compact {
         cx.prose = blocks::theme::ProseRole::Body;
+    }
+    if b.look == Some(SectionLook::Trace) {
+        return trace_section(b, ui, cx);
     }
     if let (Some(edge), Some(_)) = (cx.column, &b.column) {
         return column(b, edge, ui, cx);
@@ -104,6 +109,59 @@ fn draw_foot(b: &Section, ui: &mut Ui, cx: &mut Cx<'_>) {
         });
         ui.with_layout(Layout::right_to_left(Align::Center), |ui| act::short(ui, cx, &f.quick));
     });
+}
+
+fn trace_section(b: &Section, ui: &mut Ui, cx: &mut Cx<'_>) {
+    let summary = trace_summary_blocks(&b.blocks, b.header.as_deref(), |iso| {
+        super::trace::elapsed_ms(cx.now, iso)
+    });
+    let running = summary.state == ToolState::Running;
+    let failed = summary.state == ToolState::Failed;
+    if running && !cx.look.still {
+        ui.ctx().request_repaint_after(Duration::from_secs(1));
+    }
+    let key = b
+        .id
+        .as_deref()
+        .map_or_else(|| ui.scope_id().with("trace-sec"), |id| Id::unique(("trace-sec", id)));
+    let default_open = b.fold.as_ref().is_some_and(|f| f.open);
+    let open = ui.data(|d| d.get_temp::<bool>(key)).unwrap_or(default_open);
+    if default_open && !open {
+        for step in &b.blocks {
+            cx.skip(step);
+        }
+    }
+    let flipped = super::trace::rail(ui, cx, key, &summary.full, (running, failed, open), |ui, cx| {
+        let prev_trace = cx.in_trace;
+        let prev_src = cx.source_idx;
+        let mut rects = Vec::with_capacity(b.blocks.len());
+        for (i, step) in b.blocks.iter().enumerate() {
+            let src = super::trace::source_index(&b.blocks, i);
+            let r = ui
+                .scope(|ui| {
+                    if default_open {
+                        cx.in_trace = true;
+                        cx.source_idx = src;
+                        cx.block(ui, step);
+                    } else {
+                        cx.loose_trace(ui, step, src);
+                    }
+                })
+                .response
+                .rect;
+            rects.push(r);
+        }
+        cx.in_trace = prev_trace;
+        cx.source_idx = prev_src;
+        rects
+    });
+    if flipped {
+        ui.data_mut(|d| d.insert_temp(key, !open));
+        ui.ctx().request_repaint();
+    }
+    if let Some(f) = &b.footer {
+        bidi::para(ui, RichText::new(f).small().color(cx.look.mute(ui)));
+    }
 }
 
 fn fold(ui: &mut Ui, cx: &mut Cx<'_>, text: RichText, open: bool) {

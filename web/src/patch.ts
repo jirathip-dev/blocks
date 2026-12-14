@@ -1,5 +1,6 @@
 import { get, type Rec } from "./core/apply.ts";
 import type { Append } from "./core/kind/prose.ts";
+import { isBlk } from "./core/tree.ts";
 import type { Block, Op } from "./gen/types.ts";
 import { enter } from "./motion.ts";
 
@@ -50,11 +51,39 @@ function late(v: View, id: string, model: Block): void {
   if (!(b && isBlock(b) && v.sync?.[b.type]?.(el, b))) redrawn(v, id, model);
 }
 
+function traceHost(model: unknown, id: string): string | undefined {
+  if (!isBlk(model)) return undefined;
+  const blocks = Array.isArray(model["blocks"]) ? model["blocks"] : null;
+  if (blocks) {
+    const isTrace = model["type"] === "message" || (model["type"] === "section" && model["look"] === "trace");
+    for (const c of blocks) {
+      if (isBlk(c) && c["id"] === id && isTrace && typeof model["id"] === "string") return model["id"];
+      const deep = traceHost(c, id);
+      if (deep) return deep;
+    }
+  }
+  for (const k of ["rows", "buttons", "cells"]) {
+    const arr = Array.isArray(model[k]) ? model[k] : null;
+    if (!arr) continue;
+    for (const c of arr) {
+      const deep = traceHost(c, id);
+      if (deep) return deep;
+    }
+  }
+  return undefined;
+}
+
 function one(v: View, op: Op, model: Block): void {
   const redraw = (id: string) => redrawn(v, id, model);
   const at = "id" in op ? node(v.root, op.id) : undefined;
   const host = at && !at.hasAttribute("data-block") ? at.parentElement?.closest<HTMLElement>("[data-block][data-id]")?.dataset["id"] : undefined;
   if (host && op.op !== "move") return redraw(host);
+  if (op.op === "merge" || op.op === "replace" || op.op === "remove") {
+    const parent = at?.parentElement;
+    const domOwner = parent && typeof parent.closest === "function" ? parent.closest<HTMLElement>('[data-block="message"][data-id], .tr-sec[data-id]')?.dataset["id"] : undefined;
+    const owner = traceHost(model, op.id) ?? domOwner;
+    if (owner) return redraw(owner);
+  }
   switch (op.op) {
     case "points":
     case "paint":
@@ -82,6 +111,7 @@ function one(v: View, op: Op, model: Block): void {
     case "move": {
       const host = node(v.root, op.into);
       if (!host) return;
+      if (host.getAttribute("data-block") === "message" || (typeof host.classList?.contains === "function" && host.classList.contains("tr-sec"))) return redraw(op.into);
       const el = op.op === "move" ? node(v.root, op.id) : "type" in op.block ? v.draw(op.block) : undefined;
       if (op.op === "insert" && !("type" in op.block)) return redraw(op.into);
       if (!el) return;

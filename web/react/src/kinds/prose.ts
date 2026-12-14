@@ -1,7 +1,7 @@
 import { createElement, memo, type ReactNode, useContext } from "react";
-import { type CellAlign, codeFold, linkable, type Part, proseRhythm, type ProseRhythm, type Span, type Text } from "../../../src/core/index.ts";
+import { type CellAlign, linkable, type Part, proseRhythm, type ProseRhythm, type Span, type Text } from "../../../src/core/index.ts";
 import { Cx } from "../act.ts";
-import { CodeCopy, kbds, type V } from "../draw.ts";
+import { CodeBox, kbds, type V } from "../draw.ts";
 import { type Attrs, h } from "../h.ts";
 
 export function rhythmAttrs(rhythm: ProseRhythm | null | undefined): Attrs | null {
@@ -42,16 +42,18 @@ function table(p: Table): ReactNode {
   return h("div", "ptable", null, h("table", "", null, h("thead", "", null, row("th", p.head)), h("tbody", "", null, ...p.rows.map((r) => row("td", r)))));
 }
 
-const pre = (p: Code, text: string) => h("pre", "", null, h("code", p.lang ? `lang-${p.lang}` : "", null, text));
-
 function code(p: Code, th: boolean, streaming: boolean): ReactNode {
-  const head = h("div", "pcode-h", null, p.lang ? h("span", "pcode-l", null, p.lang) : null, createElement(CodeCopy, { text: p.text, th }));
-  const lines = p.text.split("\n");
-  const n = codeFold(p.fold, lines.length, streaming);
-  const mark: Attrs | null = p.fold != null && p.fold > 0 ? { "data-fold": "" } : null;
-  if (n == null) return h("div", "pcode", mark, head, pre(p, p.text));
-  const more = h("details", "", null, h("summary", "pfold", null, `Show all ${lines.length} lines`), pre(p, lines.slice(n).join("\n")));
-  return h("div", "pcode pfolded", mark, head, pre(p, lines.slice(0, n).join("\n")), more);
+  return createElement(CodeBox, {
+    text: p.text,
+    lang: p.lang,
+    boxClass: "pcode",
+    headClass: "pcode-h",
+    labelClass: "pcode-l",
+    fold: p.fold,
+    highlight: p.highlight,
+    streaming,
+    th,
+  });
 }
 
 function part(p: Part, th: boolean, streaming: boolean): ReactNode {

@@ -10,7 +10,9 @@ internal struct SectionBlock: View {
 
     internal var body: some View {
         Group {
-            if let edge, block.column != nil {
+            if block.look == .trace {
+                TraceSectionView(block: block)
+            } else if let edge, block.column != nil {
                 ColumnBlock(block: block, edge: edge)
             } else if block.frame == .inset {
                 plain.insetFrame(look)
@@ -196,6 +198,51 @@ private struct SideFoot: View {
             }
             Spacer(minLength: Scale.gap)
             ToolbarItemView(item: foot.quick)
+        }
+    }
+}
+
+private struct TraceSectionView: View {
+    @Environment(\.folds) private var folds
+    @Environment(\.fixedNow) private var fixed
+    let block: Blocks.Section
+
+    private var defaultOpen: Bool { block.fold?.open == true }
+    private var openKey: String { "trace:\(block.id ?? "")" }
+    private var shutKey: String { "trace-shut:\(block.id ?? "")" }
+    private var isOpen: Bool { folds.open.contains(openKey) || (defaultOpen && !folds.open.contains(shutKey)) }
+
+    var body: some View {
+        let initial = traceSummary(block.blocks, now: fixed.orNow, header: block.header)
+        VStack(alignment: .leading, spacing: Scale.gap) {
+            if initial.hasRunningSince && block.header == nil {
+                Clocked(every: 1) { now in
+                    rail(traceSummary(block.blocks, now: now, header: block.header))
+                }
+            } else {
+                rail(initial)
+            }
+            if let footer = block.footer { SectionFoot(text: footer) }
+        }
+    }
+
+    private func rail(_ summary: TraceSummary) -> some View {
+        TraceRail(
+            head: summary.head,
+            running: summary.running,
+            failed: summary.failed,
+            open: isOpen,
+            toggle: flip,
+            blocks: block.blocks)
+    }
+
+    private func flip() {
+        if isOpen {
+            if folds.open.contains(openKey) { folds.flip(openKey) }
+            if defaultOpen && !folds.open.contains(shutKey) { folds.flip(shutKey) }
+        } else {
+            if !folds.open.contains(openKey) { folds.flip(openKey) }
+            if folds.open.contains(shutKey) { folds.flip(shutKey) }
         }
     }
 }

@@ -91,6 +91,7 @@ pub(crate) struct W<'a> {
     pub(crate) kbd: Vec<String>,
     pub(crate) viewed: Vec<Value>,
     pub(crate) at: Option<String>,
+    pub(crate) source_idx: usize,
     n: u32,
     screen: String,
     action: &'a str,
@@ -116,10 +117,16 @@ impl<'a> W<'a> {
             kbd: Vec::new(),
             viewed: Vec::new(),
             at: get(root, "at").map(str::to_owned),
+            source_idx: 0,
             n: 0,
             screen,
             action,
         }
+    }
+
+    pub(crate) fn seq(&mut self) -> u32 {
+        self.n += 1;
+        self.n
     }
 
     pub(crate) fn raw(&mut self, s: &str) {
@@ -651,6 +658,14 @@ pub(crate) fn tone_glyph(tone: &str) -> Option<&'static str> {
         "warn" => Some("!"),
         "bad" => Some("×"),
         _ => None,
+    }
+}
+
+pub(crate) fn go_tag<'g>(go: &'g Go, all: &mut Vec<(&str, &'g str)>) -> &'static str {
+    if go_attrs(go, all) {
+        "a"
+    } else {
+        "button"
     }
 }
 

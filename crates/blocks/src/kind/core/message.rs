@@ -190,6 +190,49 @@ fn wave() -> Vec<Block> {
             .id("working")
             .look(MessageLook::Group)
             .activity(working),
+        trace_sample(),
     ];
     messages.into_iter().map(|m| Block::Message(Box::new(m))).collect()
+}
+
+fn trace_sample() -> Message {
+    let tool = |id: &str, name: &str, state: ToolState, summary: &str| {
+        Block::Tool(Box::new(Tool::new(name, state).id(id).summary(summary)))
+    };
+    let failed = Block::Tool(Box::new(
+        Tool::new("Healthcheck", ToolState::Failed)
+            .id("trace-fail")
+            .summary("GET /readyz 503")
+            .body("14:32:01 GET /readyz timeout=2000ms\n14:32:03 upstream=checkout-worker-04 status=503 reason=connection_refused_after_retry_budget_exhausted\n14:32:03 probe=readiness result=failed")
+            .highlight(vec![2, 3]),
+    ));
+    let code = Block::Text(Box::new(
+        Text::new()
+            .id("trace-code")
+            .parts(vec![
+                Part::Code {
+                    lang: Some("sh".into()),
+                    text: "cargo test -p blocks".into(),
+                    fold: None,
+                    highlight: None,
+                },
+                Part::Code {
+                    lang: Some("rust".into()),
+                    text: "fn retry_delay(attempt: u32) -> Duration {\n    let capped_backoff_ms = 250_u64.saturating_mul(1_u64 << attempt.min(6));\n    Duration::from_millis(capped_backoff_ms.min(16_000))\n}".into(),
+                    fold: None,
+                    highlight: Some(vec![2, 3]),
+                },
+            ]),
+    ));
+    Message::new(Role::Agent, "Scout")
+        .id("trace")
+        .time("14:36")
+        .blocks(vec![
+            tool("trace-read", "Read", ToolState::Done, "src/retry.rs"),
+            tool("trace-edit", "Edit", ToolState::Done, "src/retry.rs"),
+            tool("trace-test", "Test", ToolState::Done, "cargo test"),
+            failed,
+            tool("trace-verify", "Verify", ToolState::Done, "status check"),
+            code,
+        ])
 }

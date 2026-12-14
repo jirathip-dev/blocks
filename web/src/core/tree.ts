@@ -2,6 +2,7 @@ import { hooks, names, roles } from "../gen/hooks.ts";
 import { LOADING } from "./kind/skeleton.ts";
 import type { Block, Lit, Screen, TreeDrawn, TreeNode } from "../gen/types.ts";
 import { evaluate, openParentId, type State } from "./eval.ts";
+import { isSettledTool, messageRuns } from "./kind/message.ts";
 
 export type Blk = { [k: string]: unknown };
 export const isBlk = (v: unknown): v is Blk => typeof v === "object" && v !== null;
@@ -57,29 +58,44 @@ function timelineDetails(tracks: Blk[], one: boolean, open: string | null): unkn
   return out;
 }
 
-function lists(b: Blk): unknown[] {
+function isFoldedShut(b: Blk): boolean {
+  if (b["type"] !== "section") return false;
+  const open = isBlk(b["fold"]) ? b["fold"]["open"] : undefined;
+  return b["look"] === "trace" ? open !== true : open === false;
+}
+
+function messageChildren(b: Blk): unknown[] {
+  const blocks = Array.isArray(b["blocks"]) ? b["blocks"] : [];
+  return messageRuns(blocks, isSettledTool)
+    .filter(([, , grouped]) => !grouped)
+    .map(([i]) => blocks[i]);
+}
+
+function timelineChildren(b: Blk): unknown[] {
+  if (!isBlk(b["aside"])) return [];
+  const ts = blks(b["tracks"]);
+  const one = b["fold"] === "one";
+  return timelineDetails(ts, one, one ? openParentId(ts) : null);
+}
+
+function genericChildren(b: Blk): unknown[] {
   const t = b["type"];
   const keys = ["blocks", t === "table" || t === "terminal" ? "" : "rows", t === "row" ? "" : "buttons", "cells", t === "row" && b["open"] === true ? "detail" : ""];
-  return keys.flatMap((k) => (Array.isArray(b[k]) ? b[k] : []));
+  const lists = keys.flatMap((k) => (Array.isArray(b[k]) ? b[k] : []));
+  return lists.concat([...blks(b["rounds"]), ...blks(b["items"])].flatMap((r) => (Array.isArray(r["blocks"]) ? r["blocks"] : [])));
 }
 
 function under(b: Blk, drawn: TreeDrawn): unknown[] {
   if (drawn === "fallback") return Array.isArray(b["blocks"]) ? b["blocks"] : [];
-  if (drawn === "hidden") return [];
-  const fold = b["type"] === "section" && isBlk(b["fold"]) ? b["fold"] : null;
-  if (b["type"] === "tool" || fold?.["open"] === false) return [];
-  if (b["type"] === "timeline") {
-    if (!isBlk(b["aside"])) return [];
-    const ts = blks(b["tracks"]);
-    const one = b["fold"] === "one";
-    return timelineDetails(ts, one, one ? openParentId(ts) : null);
-  }
+  if (drawn === "hidden" || b["type"] === "tool" || isFoldedShut(b)) return [];
+  if (b["type"] === "message") return messageChildren(b);
+  if (b["type"] === "timeline") return timelineChildren(b);
   if (b["type"] === "card" && b["buttons_at"] === "header") return ["buttons", "blocks"].flatMap((k) => (Array.isArray(b[k]) ? b[k] : []));
   const hits = found(b);
   if (hits) return hits;
   const split = columns(b);
   if (split) return split.flat();
-  return lists(b).concat([...blks(b["rounds"]), ...blks(b["items"])].flatMap((r) => (Array.isArray(r["blocks"]) ? r["blocks"] : [])));
+  return genericChildren(b);
 }
 
 const hasList = (b: Blk, k: string) => Array.isArray(b[k]) && b[k].length > 0;

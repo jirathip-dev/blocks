@@ -1,0 +1,46 @@
+{
+  "kind": "section",
+  "id": "trace",
+  "variant": null,
+  "drawn": "native",
+  "role": "region",
+  "name": "trace",
+  "children": [
+    {
+      "kind": "tool",
+      "id": "trace-thought",
+      "variant": "done",
+      "drawn": "native",
+      "role": "group",
+      "name": "Thought",
+      "children": []
+    },
+    {
+      "kind": "tool",
+      "id": "trace-edit",
+      "variant": "done",
+      "drawn": "native",
+      "role": "group",
+      "name": "Edit",
+      "children": []
+    },
+    {
+      "kind": "tool",
+      "id": "trace-src",
+      "variant": "done",
+      "drawn": "native",
+      "role": "group",
+      "name": "Retry policy RFC",
+      "children": []
+    },
+    {
+      "kind": "tool",
+      "id": "trace-plan",
+      "variant": "done",
+      "drawn": "native",
+      "role": "group",
+      "name": "Plan",
+      "children": []
+    }
+  ]
+}

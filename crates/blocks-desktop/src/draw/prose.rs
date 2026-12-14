@@ -3,8 +3,12 @@ use std::time::Duration;
 use blocks::theme::{ProseMetrics, ProsePartKind, PROSE_CARET_GAP, PROSE_CARET_HEIGHT, PROSE_CARET_WIDTH};
 use blocks::{CellAlign, Part, Span, Text};
 use egui::emath::Numeric;
-use egui::{vec2, Align, Button, Checkbox, Color32, Frame, Grid, Id, Layout, Margin, RichText, ScrollArea, Sense, Stroke, Ui, WidgetInfo};
+use egui::{
+    vec2, Align, Button, Checkbox, Color32, Frame, Grid, Id, Layout, Margin, RichText, ScrollArea, Sense, Stroke, Ui,
+    WidgetInfo,
+};
 
+use super::trace::pad_i8;
 use crate::cx::{Cx, Draw};
 use crate::look::{Look, MARK, TAP};
 use crate::picture::{Crop, Fit, Frame as Fitted, Size};
@@ -12,7 +16,6 @@ use crate::{act, bidi};
 
 pub(super) const DRAW: Option<Draw<Text>> = super::text::DRAW;
 
-const COPIED: f64 = 1.5;
 const FOOT_SIZE: f32 = 11.0;
 
 #[derive(Clone, Copy)]
@@ -33,10 +36,6 @@ fn part_kind(p: &Part) -> ProsePartKind {
         Part::Table { .. } => ProsePartKind::Table,
         Part::Rule => ProsePartKind::Rule,
     }
-}
-
-fn pad_i8(v: f64) -> i8 {
-    format!("{:.0}", v.round().clamp(0.0, 127.0)).parse().unwrap_or(8)
 }
 
 pub(super) fn parts(
@@ -123,23 +122,49 @@ fn part(
         } => list(ui, cx, (*ordered, *depth, *start), items, metrics, body, end),
         Part::Table { align, head, rows } => table(ui, cx, at.0, (align, head, rows), metrics, end),
         Part::Quote { spans: s } => quote(ui, cx, s, metrics, body, end),
-        Part::Code { lang, text, fold } => {
-            let lines = text.split('\n').count();
-            let shut = Part::code_fold(*fold, lines, streaming)
-                .filter(|_| !ui.data(|d| d.get_temp::<bool>(at.1)).unwrap_or_default());
-            let Some(n) = shut else {
-                return code((lang.as_deref(), text, text), at, metrics, ui, cx, end);
-            };
-            let head: Vec<&str> = text.split('\n').take(n).collect();
-            code((lang.as_deref(), &head.join("\n"), text), at, metrics, ui, cx, false);
-            let more = Button::new(bidi::text(ui, format!("Show all {lines} lines")));
-            if act::press(ui, cx, None, more) {
-                ui.data_mut(|d| d.insert_temp(at.1, true));
-                ui.ctx().request_repaint();
-            }
-        }
+        Part::Code {
+            lang,
+            text,
+            fold,
+            highlight,
+        } => code_part((lang.as_deref(), text, *fold, highlight.as_deref()), at, metrics, ui, cx, (streaming, end)),
         Part::Rule => {
             ui.separator();
+        }
+    }
+}
+
+fn code_part(
+    (lang, text, fold, highlight): (Option<&str>, &str, Option<u32>, Option<&[u32]>),
+    at: (usize, Id),
+    metrics: &ProseMetrics,
+    ui: &mut Ui,
+    cx: &mut Cx<'_>,
+    (streaming, end): (bool, bool),
+) {
+    let lines = text.split('\n').count();
+    let shut = Part::code_fold(fold, lines, streaming)
+        .filter(|_| !ui.data(|d| d.get_temp::<bool>(at.1)).unwrap_or_default());
+    let joined = shut.map(|n| text.split('\n').take(n).collect::<Vec<_>>().join("\n"));
+    let args = super::trace::CodeBoxArgs {
+        label: lang,
+        shown: joined.as_deref().unwrap_or(text),
+        full: text,
+        key: at.1,
+        salt: at.0,
+        highlight,
+        metrics: Some(metrics),
+        failed: false,
+        max_height: None,
+        framed: true,
+        caret: end && shut.is_none(),
+    };
+    super::trace::code_box(&args, ui, cx);
+    if shut.is_some() {
+        let more = Button::new(bidi::text(ui, format!("Show all {lines} lines")));
+        if act::press(ui, cx, None, more) {
+            ui.data_mut(|d| d.insert_temp(at.1, true));
+            ui.ctx().request_repaint();
         }
     }
 }
@@ -341,74 +366,6 @@ fn spans(ui: &mut Ui, cx: &Cx<'_>, all: &[Span], spec: FontSpec, end: bool) {
     }
 }
 
-fn code(
-    (lang, shown, full): (Option<&str>, &str, &str),
-    (at, key): (usize, Id),
-    metrics: &ProseMetrics,
-    ui: &mut Ui,
-    cx: &Cx<'_>,
-    end: bool,
-) {
-    let look = cx.look;
-    let code_size = f32::from_f64(metrics.code_size);
-    let code_lh = f32::from_f64(metrics.code_line_height);
-    let frame = Frame::group(ui.style())
-        .fill(look.card(ui))
-        .stroke((1.0, look.line(ui)))
-        .corner_radius(look.radius())
-        .inner_margin(Margin::symmetric(pad_i8(metrics.code_pad_inline), pad_i8(metrics.code_pad_block)));
-    frame.show(ui, |ui| {
-        ui.set_width(ui.available_width());
-        code_header(ui, cx, lang, full, key);
-        ui.separator();
-        ScrollArea::horizontal().id_salt(("code", at)).show(ui, |ui| {
-            ui.set_min_height(code_lh);
-            ui.horizontal(|ui| {
-                ui.spacing_mut().item_spacing.x = 0.0;
-                if !shown.is_empty() {
-                    bidi::label(
-                        ui,
-                        RichText::new(shown)
-                            .monospace()
-                            .size(code_size)
-                            .line_height(Some(code_lh))
-                            .color(ink(ui, look)),
-                    );
-                }
-                if end {
-                    caret(ui, look, code_size);
-                }
-            });
-        });
-    });
-}
-
-fn code_header(ui: &mut Ui, cx: &Cx<'_>, lang: Option<&str>, full: &str, key: Id) {
-    let look = cx.look;
-    let id = key.with("copied");
-    let now = ui.input(|i| i.time);
-    let since = ui.data(|d| d.get_temp::<f64>(id)).map(|t| now - t).filter(|s| (0.0..COPIED).contains(s));
-    if let Some(s) = since {
-        ui.ctx().request_repaint_after(Duration::from_secs_f64(COPIED - s));
-    }
-    ui.horizontal(|ui| {
-        if let Some(l) = lang.filter(|s| !s.is_empty()) {
-            bidi::label(ui, RichText::new(l).small().monospace().color(look.mute(ui)));
-        }
-        ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
-            let label = cx.locale().word(if since.is_some() { "copied" } else { "copy" });
-            if ui
-                .add(Button::new(bidi::text(ui, RichText::new(label).small().color(look.mute(ui)))).frame(false))
-                .clicked()
-            {
-                ui.ctx().copy_text(full.to_owned());
-                ui.data_mut(|d| d.insert_temp(id, now));
-                ui.ctx().request_repaint_after(Duration::from_secs_f64(COPIED));
-            }
-        });
-    });
-}
-
 fn caret_slot(ui: &mut Ui, look: &Look, font_size: f32, line_height: f32) {
     let size = vec2(ui.available_width().max(font_size), line_height);
     ui.allocate_ui_with_layout(size, Layout::left_to_right(Align::Center), |ui| {
@@ -417,7 +374,7 @@ fn caret_slot(ui: &mut Ui, look: &Look, font_size: f32, line_height: f32) {
     });
 }
 
-fn caret(ui: &mut Ui, look: &Look, font_size: f32) {
+pub(super) fn caret(ui: &mut Ui, look: &Look, font_size: f32) {
     let gap = font_size * f32::from_f64(PROSE_CARET_GAP);
     let w = font_size * f32::from_f64(PROSE_CARET_WIDTH);
     let h = font_size * f32::from_f64(PROSE_CARET_HEIGHT);

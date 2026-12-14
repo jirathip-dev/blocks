@@ -4,6 +4,9 @@ use super::kids;
 use crate::site::write::{get, list, W};
 
 pub(super) fn draw(w: &mut W<'_>, b: &Value) {
+    if get(b, "look") == Some("trace") {
+        return draw_trace(w, b);
+    }
     let mut attrs: Vec<_> = get(b, "id").map(|i| ("id", i)).into_iter().collect();
     let style = b.get("column").map(column_style);
     attrs.extend(style.as_deref().map(|s| ("style", s)));
@@ -99,4 +102,74 @@ fn column_style(c: &Value) -> String {
         out += &format!("--cx:{m}px;");
     }
     out
+}
+
+pub(super) struct RailHead<'a> {
+    pub(super) open: bool,
+    pub(super) full: &'a str,
+    pub(super) state: &'a str,
+    pub(super) glyph: &'a str,
+    pub(super) lead: &'a str,
+    pub(super) meta: &'a str,
+}
+
+pub(super) fn trace_rail_details(w: &mut W<'_>, h: &RailHead<'_>, blocks: &[Value], reset_sources: bool) {
+    let det_attrs: &[(&str, &str)] = if h.open { &[("open", "")] } else { &[] };
+    w.open("details", "", det_attrs);
+    w.open("summary", "tr-head", &[("aria-label", h.full)]);
+    w.open("i", "tr-g", &[("data-state", h.state), ("aria-hidden", "true")]);
+    w.text(h.glyph);
+    w.close("i");
+    w.open("span", "tr-sum", &[]);
+    w.text(h.lead);
+    if !h.meta.is_empty() {
+        w.el("span", "tr-meta", h.meta);
+    }
+    w.close("span");
+    w.open("span", "tr-chev", &[("aria-hidden", "true")]);
+    w.text("›");
+    w.close("span");
+    w.close("summary");
+    w.open("div", "tr-list", &[]);
+    if reset_sources {
+        let saved = std::mem::replace(&mut w.source_idx, 0);
+        kids(w, blocks);
+        w.source_idx = saved;
+    } else {
+        kids(w, blocks);
+    }
+    w.close("div");
+    w.close("details");
+}
+
+fn draw_trace(w: &mut W<'_>, b: &Value) {
+    let mut attrs: Vec<_> = get(b, "id").map(|i| ("id", i)).into_iter().collect();
+    let style = b.get("column").map(column_style);
+    attrs.extend(style.as_deref().map(|s| ("style", s)));
+    let blocks = list(b, "blocks");
+    let summary = crate::kind::trace_summary_values(blocks, get(b, "header"), |_| None);
+    let state_str = match summary.state {
+        crate::kind::ToolState::Running => "running",
+        crate::kind::ToolState::Failed => "failed",
+        crate::kind::ToolState::Done | crate::kind::ToolState::Other(_) => "done",
+    };
+    let open = b.get("fold").and_then(|f| f.get("open")) == Some(&Value::Bool(true));
+    w.open_block("section", "sec tr-sec", b, &attrs);
+    trace_rail_details(
+        w,
+        &RailHead {
+            open,
+            full: &summary.full,
+            state: state_str,
+            glyph: summary.glyph,
+            lead: &summary.lead,
+            meta: summary.meta.as_deref().unwrap_or_default(),
+        },
+        blocks,
+        true,
+    );
+    if let Some(f) = get(b, "footer").filter(|f| !f.is_empty()) {
+        w.el("p", "m foot", f);
+    }
+    w.close("section");
 }

@@ -32,7 +32,7 @@ pub(super) fn md(s: &str, copy: &str) -> String {
                     format!(" class=\"lang-{}\"", esc(lang))
                 };
                 return format!(
-                    "<div class=\"pcode\"><div class=\"pcode-h\">{tag}<button class=\"cpy\" type=\"button\"><span class=\"as-button-label\">{}</span></button></div><pre><code{cls}>{}</code></pre></div>",
+                    "<div class=\"pcode\"><div class=\"pcode-h\">{tag}<button class=\"cpy\" type=\"button\"><span class=\"ctl-pill as-button-label\">{}</span></button></div><pre><code{cls}>{}</code></pre></div>",
                     esc(copy),
                     esc(body)
                 );

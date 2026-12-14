@@ -1,18 +1,50 @@
-import { useContext, useLayoutEffect, useRef } from "react";
-import type { Section } from "../../../src/core/index.ts";
+import { createElement, useContext, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { secs } from "../../../src/core/clock.ts";
+import { type Section, sourceIndexMap, traceSummary } from "../../../src/core/index.ts";
 import { secClass } from "../../../src/core/kind/section.ts";
 import { colStyle, grip } from "../../../src/columns.ts";
 import { counted, handles, laid } from "../../../src/board.ts";
 import { Cx } from "../act.ts";
 import { kids } from "../block.ts";
-import { btn, type V } from "../draw.ts";
+import { btn, SourceIndexContext, type V } from "../draw.ts";
 import { h } from "../h.ts";
 import { pressed } from "../chrome.ts";
 
 const GROUP: Record<string, string> = { waiting: "needs", blocked: "needs", asleep: "idle", in: "working" };
 const SH: Record<string, string> = { needs: "r", working: "g" };
 
+function TraceSection({ b, hooks }: V<Section>) {
+  const [open, setOpen] = useState(() => b.fold?.open === true);
+  const [, tick] = useState(0);
+  const summary = traceSummary(b.blocks, b.header);
+  useEffect(() => {
+    if (!summary.live || b.header) return;
+    const t = setInterval(() => tick((n) => n + 1), 1000);
+    return () => clearInterval(t);
+  }, [summary.live, b.header]);
+  const live = summary.live && !b.header ? traceSummary(b.blocks, b.header, (iso) => secs(iso) * 1000) : summary;
+  const prefix = summary.live && !b.header && live.lead.startsWith(summary.lead);
+  const leadText = prefix ? summary.lead : live.lead;
+  const extra = prefix ? live.lead.slice(summary.lead.length) : "";
+  const col = b.column;
+  const at = col ? { ...hooks, style: colStyle(col) } : hooks;
+  const cls = `${secClass(b)} tr-sec`;
+  const head = h(
+    "button",
+    "tr-head",
+    { type: "button", "aria-label": live.full, "aria-expanded": String(open), onClick: () => setOpen((o) => !o) },
+    h("i", "tr-g", { "data-state": summary.state, "aria-hidden": "true" }, summary.glyph),
+    h("span", "tr-sum", null, leadText, extra ? h("span", "tr-live", null, extra) : null, summary.meta ? h("span", "tr-meta", null, summary.meta) : null),
+    h("span", "tr-chev", { "aria-hidden": "true" }, "›"),
+  );
+  const list = open
+    ? createElement(SourceIndexContext.Provider, { value: sourceIndexMap(b.blocks) }, h("div", "tr-list", null, ...kids(b.blocks)))
+    : null;
+  return h("section", cls, at, head, list, b.footer ? h("p", "m foot", null, b.footer) : null);
+}
+
 export function section({ b, hooks }: V<Section>) {
+  if (b.look === "trace") return createElement(TraceSection, { b, hooks });
   const cx = useContext(Cx);
   const w = (b.header ?? "").split(" ")[0] ?? "";
   const k = GROUP[w] ?? w;

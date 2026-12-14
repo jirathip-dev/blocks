@@ -473,21 +473,33 @@ fn timeline_details<'a>(tracks: &'a [Value], one: bool, open: Option<&str>, out:
     }
 }
 
+fn timeline_under(o: &serde_json::Map<String, Value>) -> Vec<&Value> {
+    let mut out = vec![];
+    if o.get("aside").is_some_and(Value::is_object) {
+        if let Some(ts) = o.get("tracks").and_then(Value::as_array) {
+            let one = o.get("fold").and_then(Value::as_str) == Some("one");
+            let open = one.then(|| crate::kind::tracks::open_parent(ts)).flatten();
+            timeline_details(ts, one, open, &mut out);
+        }
+    }
+    out
+}
+
+fn message_under(o: &serde_json::Map<String, Value>) -> Vec<&Value> {
+    let blocks = o.get("blocks").and_then(Value::as_array).map_or(&[][..], Vec::as_slice);
+    crate::kind::trace::message_runs(blocks, crate::kind::trace::is_settled_tool)
+        .into_iter()
+        .filter(|(_, _, grouped)| !*grouped)
+        .filter_map(|(i, _, _)| blocks.get(i))
+        .collect()
+}
+
 fn beneath(v: &Value, drawn: Drawn) -> (Vec<&Value>, Vec<&Value>) {
     let mut veiled: Vec<&Value> = vec![];
     let under: Vec<&Value> = match (drawn, v.as_object()) {
         (Drawn::Native, Some(_)) if shut(v) => vec![],
-        (Drawn::Native, Some(o)) if text_of(v, "type") == Some("timeline") => {
-            let mut out = vec![];
-            if o.get("aside").is_some_and(Value::is_object) {
-                if let Some(ts) = o.get("tracks").and_then(Value::as_array) {
-                    let one = o.get("fold").and_then(Value::as_str) == Some("one");
-                    let open = one.then(|| crate::kind::tracks::open_parent(ts)).flatten();
-                    timeline_details(ts, one, open, &mut out);
-                }
-            }
-            out
-        }
+        (Drawn::Native, Some(o)) if text_of(v, "type") == Some("timeline") => timeline_under(o),
+        (Drawn::Native, Some(o)) if text_of(v, "type") == Some("message") => message_under(o),
         (Drawn::Native, Some(o))
             if text_of(v, "type") == Some("card") && text_of(v, "buttons_at") == Some("header") =>
         {
@@ -555,6 +567,9 @@ pub(crate) fn found(v: &Value) -> Option<Vec<&Value>> {
 fn shut(v: &Value) -> bool {
     match text_of(v, "type") {
         Some("tool") => true,
+        Some("section") if text_of(v, "look") == Some("trace") => {
+            v.get("fold").and_then(|f| f.get("open")) != Some(&Value::Bool(true))
+        }
         Some("section") => v.get("fold").and_then(|f| f.get("open")) == Some(&Value::Bool(false)),
         _ => false,
     }

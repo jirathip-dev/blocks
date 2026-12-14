@@ -1228,6 +1228,7 @@ export type Part = {
 } | {
     part: "code";
     fold?: number | null;
+    highlight?: number[] | null;
     lang?: string | null;
     text: string;
 } | {
@@ -1663,6 +1664,7 @@ export type Section = {
     frame?: SectionFrame | null;
     header?: string | null;
     id?: string | null;
+    look?: SectionLook | null;
     move?: Gesture | null;
     show?: Expr | null;
     side?: SectionSide | null;
@@ -1683,6 +1685,7 @@ export type SectionFoot = {
     quick: Act;
 };
 export type SectionFrame = "inset";
+export type SectionLook = "default" | "trace";
 export type SectionSide = boolean | SectionEdge;
 export type Seen = {
     at: string;
@@ -2211,13 +2214,20 @@ export type Toned = string | Label;
 export type Tool = {
     blocks?: Block[] | null;
     body?: string | null;
+    duration_ms?: number | null;
+    highlight?: number[] | null;
     id?: string | null;
+    items?: TraceItem[] | null;
+    kind?: ToolKind | null;
     name: string;
     settled?: Settled | null;
     show?: Expr | null;
+    since?: string | null;
     state: ToolState;
     summary?: string | null;
+    tap?: Tap | null;
 };
+export type ToolKind = "tool" | "thought" | "source" | "plan";
 export type ToolState = "running" | "done" | "failed";
 export type Total = "sum" | "avg" | "count";
 export type Trace = {
@@ -2226,6 +2236,11 @@ export type Trace = {
     x: number[];
     y: number[];
 };
+export type TraceItem = {
+    label: string;
+    state: TraceItemState;
+};
+export type TraceItemState = "todo" | "running" | "done" | "failed";
 export type Tree = {
     density?: Density | null;
     empty?: string | null;

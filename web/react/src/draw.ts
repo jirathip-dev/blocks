@@ -1,5 +1,5 @@
-import { createElement, type MouseEvent, type ReactNode, useEffect, useRef, useState } from "react";
-import { type Act, actionOf, type Affix, affixParts, type EmptyState, type Figure, figured, figureTile, haptic, iconFallback, imageUrl, kbdAriaLabel, kbdAriaShortcuts, kbdKey, type Label, linkable, splitFence, type Tap, tileTone, toneGlyph, toneVar, value } from "../../src/core/index.ts";
+import { createContext, createElement, type MouseEvent, type ReactNode, useEffect, useRef, useState } from "react";
+import { type Act, actionOf, type Affix, affixParts, codeFold, type EmptyState, type Figure, figured, figureTile, haptic, highlightSet, iconFallback, imageUrl, kbdAriaLabel, kbdAriaShortcuts, kbdKey, type Label, linkable, splitFence, type Tap, tileTone, toneGlyph, toneVar, value } from "../../src/core/index.ts";
 import { fill, hueClass } from "../../src/core/chip.ts";
 import type { Ctx } from "./act.ts";
 import { type Attrs, h, styled } from "./h.ts";
@@ -206,8 +206,7 @@ function inline(s: string, stages: Stage[]): ReactNode[] {
   return [...got, ...next(s.slice(at))];
 }
 
-/// A code block's Copy button that writes `text` to the clipboard and shows Copied for a moment.
-export function CodeCopy({ text, th }: { text: string; th: boolean }) {
+function CodeCopy({ text, th }: { text: string; th: boolean }) {
   const [said, say] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   useEffect(() => () => clearTimeout(timer.current), []);
@@ -219,7 +218,7 @@ export function CodeCopy({ text, th }: { text: string; th: boolean }) {
       timer.current = setTimeout(() => say(false), 1500);
     });
   };
-  return h("button", "cpy", { type: "button", onClick: copy }, h("span", "as-button-label", null, words[said ? "copied" : "copy"]?.[th ? 1 : 0] ?? ""));
+  return h("button", "cpy", { type: "button", onClick: copy }, h("span", "ctl-pill as-button-label", null, words[said ? "copied" : "copy"]?.[th ? 1 : 0] ?? ""));
 }
 
 /// Markdown as the HTML renderer's `md` writes it, drawn as elements: code blocks, `code`, **bold**, links and, with `refs`, thread refs.
@@ -240,6 +239,119 @@ export function md(s: unknown, refs: boolean, th = false): ReactNode[] {
   return String(s ?? "")
     .split("```")
     .flatMap((part, i) => (i % 2 ? [cb(part)] : inline(i > 0 && part.startsWith("\n") ? part.slice(1) : part, stages)));
+}
+
+/// 1-based source citation indices keyed by source tool block object inside a trace section.
+export const SourceIndexContext = createContext<ReadonlyMap<unknown, number>>(new Map());
+
+type CodeBoxProps = {
+  text: string;
+  lang?: string | null | undefined;
+  label?: string | undefined;
+  boxClass: "pcode" | "tob-box";
+  headClass: "pcode-h" | "tob-h";
+  labelClass: "pcode-l" | "tob-l";
+  preClass?: string | undefined;
+  fold?: number | null | undefined;
+  highlight?: readonly number[] | null | undefined;
+  streaming?: boolean | undefined;
+  th: boolean;
+};
+
+function renderCode(text: string, lang: string, hl: ReadonlySet<number>, startLine: number, wrapCode: boolean): ReactNode {
+  if (!hl.size) return wrapCode ? h("code", lang, null, text) : text;
+  const cls = lang ? `${lang} clns` : "clns";
+  const rows = text.split("\n").map((line, i) => h("span", hl.has(startLine + i) ? "cln hl" : "cln", { key: startLine + i }, line));
+  return h("code", cls, null, ...rows);
+}
+
+function measurePreWidths(box: HTMLDivElement, wrapped: boolean): [number, number] {
+  let avail = 0;
+  let need = 0;
+  for (const p of box.querySelectorAll<HTMLElement>("pre")) {
+    if (p.clientWidth > avail) avail = p.clientWidth;
+    if (!wrapped && p.scrollWidth > need) need = p.scrollWidth;
+  }
+  return [avail, need];
+}
+
+function useCodeOverflow(text: string, fold: number | null | undefined, streaming: boolean | undefined) {
+  const boxRef = useRef<HTMLDivElement>(null);
+  const unwrappedWidth = useRef(0);
+  const [wrapped, setWrapped] = useState(false);
+  const [over, setOver] = useState(false);
+  const wrappedRef = useRef(wrapped);
+  wrappedRef.current = wrapped;
+
+  useEffect(() => {
+    const box = boxRef.current;
+    if (!box) return;
+    const measure = () => {
+      const [avail, need] = measurePreWidths(box, wrappedRef.current);
+      if (avail <= 0) return;
+      if (!wrappedRef.current) unwrappedWidth.current = need;
+      const next = unwrappedWidth.current > avail + 1;
+      setOver(next);
+      if (!next && wrappedRef.current) setWrapped(false);
+    };
+    const onToggle = () => queueMicrotask(measure);
+    box.addEventListener("toggle", onToggle, true);
+    const obs = typeof ResizeObserver === "function" ? new ResizeObserver(measure) : null;
+    obs?.observe(box);
+    const raf = typeof requestAnimationFrame === "function" ? requestAnimationFrame(measure) : 0;
+    queueMicrotask(measure);
+    return () => {
+      box.removeEventListener("toggle", onToggle, true);
+      obs?.disconnect();
+      if (raf && typeof cancelAnimationFrame === "function") cancelAnimationFrame(raf);
+    };
+  }, [text, fold, streaming]);
+
+  return { boxRef, wrapped, over, toggleWrap: () => setWrapped((w) => !w) };
+}
+
+function wrapButton(wrapped: boolean, toggle: () => void): ReactNode {
+  return h(
+    "button",
+    "wrp",
+    {
+      key: "wrp",
+      type: "button",
+      "aria-label": "Wrap lines",
+      "aria-pressed": String(wrapped),
+      onClick: (e: { stopPropagation: () => void }) => {
+        e.stopPropagation();
+        toggle();
+      },
+    },
+    h("span", "ctl-pill", null, wrapped ? "✓ Wrap" : "Wrap"),
+  );
+}
+
+/// Shared inline code/log box with Copy, ResizeObserver auto-Wrap toggle, and opt-in line highlighting.
+export function CodeBox({ text, lang, label, boxClass, headClass, labelClass, preClass, fold, highlight, streaming, th }: CodeBoxProps) {
+  const { boxRef, wrapped, over, toggleWrap } = useCodeOverflow(text, fold, streaming);
+  const hl = highlightSet(highlight);
+  const lines = text.split("\n");
+  const n = boxClass === "pcode" ? codeFold(fold, lines.length, !!streaming) : null;
+  const langCls = lang ? `lang-${lang}` : "";
+  const wrapCode = boxClass === "pcode";
+  const pre = (chunk: string, startLine: number, key: string) =>
+    h("pre", preClass ?? "", { key }, renderCode(chunk, langCls, hl, startLine, wrapCode));
+  const shownLabel = label ?? lang ?? null;
+  const head = h(
+    "div",
+    headClass,
+    { key: "h" },
+    shownLabel ? h("span", labelClass, { key: "l" }, shownLabel) : null,
+    over ? wrapButton(wrapped, toggleWrap) : null,
+    createElement(CodeCopy, { key: "c", text, th }),
+  );
+  const cls = [boxClass, n != null ? "pfolded" : "", wrapped ? "is-wrapped" : ""].filter(Boolean).join(" ");
+  const mark: Attrs = { ref: boxRef, ...(fold != null && fold > 0 ? { "data-fold": "" } : null) };
+  if (n == null) return h("div", cls, mark, head, pre(text, 1, "p"));
+  const more = h("details", "", { key: "m" }, h("summary", "pfold", null, `Show all ${lines.length} lines`), pre(lines.slice(n).join("\n"), n + 1, "t"));
+  return h("div", cls, mark, head, pre(lines.slice(0, n).join("\n"), 1, "p"), more);
 }
 
 const emptyGo = (x: Act, blockId: string | null | undefined, cx: Ctx) => () =>

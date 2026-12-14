@@ -8,3 +8,25 @@ export declare function counted(n: number): string;
 export declare const reactionName: (r: Reaction) => string;
 export declare const shownReactions: (rs: Reaction[] | null | undefined) => Reaction[];
 export declare function reacted(rs: Reaction[], emoji: string, on: boolean): Reaction[];
+type Rec = {
+    [k: string]: unknown;
+};
+export type TraceSummary = {
+    state: "running" | "done" | "failed";
+    glyph: string;
+    lead: string;
+    meta: string | null;
+    full: string;
+    live: boolean;
+};
+export declare function formatDurationMs(ms: number): string;
+export declare function traceStateGlyph(state: string): string;
+export declare function traceItemGlyph(state: string): string;
+export declare function isSettledTool(b: unknown): boolean;
+export declare function messageRuns<T>(items: readonly T[], settled: (item: T) => boolean): Array<[number, number, boolean]>;
+export declare function autoGroupSummary(names: readonly (string | null | undefined)[], count: number): [string, string];
+export declare function splitTraceSummary(text: string): [string, string | null];
+export declare function highlightSet(lines?: readonly number[] | null): Set<number>;
+export declare function sourceIndexMap(blocks: readonly Rec[]): Map<Rec, number>;
+export declare function traceSummary(blocks: readonly Rec[], header?: string | null, elapsedMs?: (since: string) => number | null): TraceSummary;
+export {};
