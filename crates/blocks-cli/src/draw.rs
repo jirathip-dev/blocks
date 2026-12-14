@@ -7,7 +7,7 @@ use crate::files::{self, Fixture};
 use crate::theme::Worn;
 
 pub(crate) const PHONE: &str = "390x844";
-const DESK: &str = "1440x900";
+pub(crate) const DESK: &str = "1440x900";
 
 fn runs<'a>(
     config: &Config,

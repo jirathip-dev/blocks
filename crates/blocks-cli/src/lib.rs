@@ -19,6 +19,7 @@ mod skill_eval;
 mod stress;
 mod sum;
 mod theme;
+mod visual;
 
 mod gen {
     pub(crate) mod skill;
@@ -30,7 +31,7 @@ use std::process::ExitCode;
 
 use blocks::guard::{self, Baseline, Finding, Held, Outcome, Scope, Seen, Severity};
 
-const USAGE: &str = "usage: blocks inventory <source>… [--out <file>] | blocks check [--base <ref>] [--all] [--render] [--stress [--shot [<fixture>…] | --shots <dir>]] [--states] [--css <path>] [--explore [--seed <n>] [--minutes <n>]] [--tighten] [--json] [--format text|json|sarif] [--out <file>] | blocks check --hook [<file>…] | blocks check --contract <before.inventory.json> [<screen.json|dir>…] [--waivers <file>] [--json] [--format text|json|sarif] [--out <file>] | blocks check --app <url> [--max-routes <n>] [--skip <pattern>]… [--shots <dir>] [--json] [--format text|json] [--no-schema] [--out <file>] | blocks check --replay <steps.json> [--render] | blocks check --shot <fixture>… | blocks theme bump <commit> | blocks theme write | blocks theme gate [<dir>] | blocks skill --to <dir> | blocks scaffold --list | blocks scaffold <archetype> [--title <title>] [--out <path>] | blocks mcp | blocks new kind <name> | blocks read <catalog.json> < reply.txt | blocks prompt <catalog.json> | blocks eval <dir> --replies <dir> [--model <command> [--system <file>]] | blocks eval --skill <evals dir> --replies <dir>";
+const USAGE: &str = "usage: blocks inventory <source>… [--out <file>] | blocks check [--base <ref>] [--all] [--render] [--stress [--shot [<fixture>…] | --shots <dir>]] [--states] [--css <path>] [--explore [--seed <n>] [--minutes <n>]] [--tighten] [--json] [--format text|json|sarif] [--out <file>] | blocks check --hook [<file>…] | blocks check --contract <before.inventory.json> [<screen.json|dir>…] [--waivers <file>] [--json] [--format text|json|sarif] [--out <file>] | blocks check --app <url> [--max-routes <n>] [--skip <pattern>]… [--shots <dir>] [--json] [--format text|json] [--no-schema] [--out <file>] | blocks check --visual <baseline-dir> [--app <url> [--max-routes <n>] [--skip <pattern>]… | --shot <fixture>…] [--visual-update] [--visual-threshold <pct>] [--json] [--out <file>] | blocks check --replay <steps.json> [--render] | blocks check --shot <fixture>… | blocks theme bump <commit> | blocks theme write | blocks theme gate [<dir>] | blocks skill --to <dir> | blocks scaffold --list | blocks scaffold <archetype> [--title <title>] [--out <path>] | blocks mcp | blocks new kind <name> | blocks read <catalog.json> < reply.txt | blocks prompt <catalog.json> | blocks eval <dir> --replies <dir> [--model <command> [--system <file>]] | blocks eval --skill <evals dir> --replies <dir>";
 
 #[derive(Default, PartialEq, Eq)]
 pub(crate) enum Format {
@@ -62,6 +63,9 @@ struct Flags {
     skip: Vec<String>,
     shots: Option<String>,
     no_schema: bool,
+    visual: Option<String>,
+    visual_update: bool,
+    visual_threshold: Option<String>,
     hook: bool,
     contract: Option<String>,
     waivers: Option<String>,
@@ -69,7 +73,7 @@ struct Flags {
     help: bool,
 }
 
-/// `blocks check` lints, draws with `--render`, checks edited files fast with `--hook`, runs Thai/mobile/dark-mode/cardinality stress with `--stress`, verifies a live mounted shell in `WebKit` with `--app <url>`, and judges the screens `.blocks/guard.json` names; `blocks skill` writes the usage skill; `blocks scaffold` lists or emits guard-verified starter screens; `blocks mcp` serves the live catalog, schemas, theme tokens, guard rules, scaffolds and checker over stdio MCP JSON-RPC; `blocks new kind` writes a kind's five files; `blocks read` reads a model's reply on stdin under a catalog; `blocks prompt` prints a catalog's system prompt; `blocks eval` scores recorded model replies, or with `--skill` recorded screens against the skill's evals; exit 0 ok, 1 a finding, 2 a broken setup.
+/// `blocks check` lints, draws with `--render`, checks edited files fast with `--hook`, runs Thai/mobile/dark-mode/cardinality stress with `--stress`, verifies a live mounted shell in `WebKit` with `--app <url>`, diffs 1440 and 390 light and dark PNGs against approved baselines with `--visual <dir>`, and judges the screens `.blocks/guard.json` names; `blocks skill` writes the usage skill; `blocks scaffold` lists or emits guard-verified starter screens; `blocks mcp` serves the live catalog, schemas, theme tokens, guard rules, scaffolds and checker over stdio MCP JSON-RPC; `blocks new kind` writes a kind's five files; `blocks read` reads a model's reply on stdin under a catalog; `blocks prompt` prints a catalog's system prompt; `blocks eval` scores recorded model replies, or with `--skill` recorded screens against the skill's evals; exit 0 ok, 1 a finding, 2 a broken setup.
 pub fn main() -> ExitCode {
     let args: Vec<String> = std::env::args().skip(1).collect();
     match run(&args) {
@@ -123,6 +127,9 @@ fn flags(args: &[String]) -> Result<Flags, String> {
             "--skip" => f.skip.push(value(&mut it, a)?),
             "--shots" => f.shots = Some(value(&mut it, a)?),
             "--no-schema" => f.no_schema = true,
+            "--visual" => f.visual = Some(value(&mut it, a)?),
+            "--visual-update" => f.visual_update = true,
+            "--visual-threshold" => f.visual_threshold = Some(value(&mut it, a)?),
             "--contract" => f.contract = Some(value(&mut it, a)?),
             "--waivers" => f.waivers = Some(value(&mut it, a)?),
             "--json" => f.format = Format::Json,
@@ -225,6 +232,58 @@ fn check_app(f: &Flags, url: String) -> Result<bool, String> {
     app::run(&opts, f.format == Format::Json, f.out.as_ref())
 }
 
+fn visual_options(f: &Flags) -> Result<Option<visual::Options>, String> {
+    let Some(baseline) = f.visual.clone() else {
+        if f.visual_update || f.visual_threshold.is_some() {
+            return Err("--visual-update and --visual-threshold require --visual <baseline-dir>".into());
+        }
+        return Ok(None);
+    };
+    if f.format == Format::Sarif {
+        return Err("--visual supports --format text or json, not sarif".into());
+    }
+    if f.stress
+        || f.explore
+        || f.replay.is_some()
+        || f.tighten
+        || f.contract.is_some()
+        || f.shots.is_some()
+        || f.no_schema
+    {
+        return Err(
+            "--visual cannot be combined with stress, explore, replay, tighten, contract, shots or no-schema".into(),
+        );
+    }
+    let threshold = f
+        .visual_threshold
+        .as_deref()
+        .map_or(Ok(visual::DEFAULT_THRESHOLD), visual::threshold)?;
+    Ok(Some(visual::Options {
+        baseline,
+        update: f.visual_update,
+        threshold,
+        json: f.format == Format::Json,
+    }))
+}
+
+fn visual_dispatch(f: &Flags) -> Option<Result<bool, String>> {
+    let opts = match visual_options(f) {
+        Ok(Some(o)) => o,
+        Ok(None) => return None,
+        Err(e) => return Some(Err(e)),
+    };
+    let url = f.app.clone()?;
+    if !f.targets.is_empty() || !f.shot.is_empty() {
+        return Some(Err("--visual with --app takes no fixtures".into()));
+    }
+    let live = visual::Live {
+        url,
+        max_routes: f.max_routes.unwrap_or(app::DEFAULT_MAX_ROUTES),
+        skip: f.skip.clone(),
+    };
+    Some(visual::app(&live, &opts, f.out.as_ref()))
+}
+
 fn check_dispatch(f: &Flags) -> Option<Result<bool, String>> {
     if f.help {
         return Some(write(None, &format!("{USAGE}\n")).map(|()| true));
@@ -243,13 +302,17 @@ fn check_dispatch(f: &Flags) -> Option<Result<bool, String>> {
             || f.max_routes.is_some()
             || !f.skip.is_empty()
             || f.no_schema
+            || f.visual.is_some()
         {
-            return Some(Err("--hook runs static checks only and cannot be combined with render, stress, explore, app, contract, replay, shot or tighten".into()));
+            return Some(Err("--hook runs static checks only and cannot be combined with render, stress, explore, app, contract, replay, shot, visual or tighten".into()));
         }
         return Some(hook::run(&f.targets));
     }
     if f.app.is_some() && f.contract.is_some() {
         return Some(Err("--app and --contract cannot be combined".into()));
+    }
+    if let Some(res) = visual_dispatch(f) {
+        return Some(res);
     }
     if let Some(url) = f.app.clone() {
         if !f.targets.is_empty() || f.waivers.is_some() {
@@ -283,6 +346,9 @@ fn check_dispatch(f: &Flags) -> Option<Result<bool, String>> {
 }
 
 fn retain_named(screens: &mut BTreeMap<String, files::Fixture>, names: &[String]) -> Result<(), String> {
+    if names.is_empty() {
+        return Ok(());
+    }
     for n in names {
         if !screens.contains_key(n) {
             return Err(format!("--shot {n}: no such fixture"));
@@ -307,11 +373,14 @@ fn check(args: &[String]) -> Result<bool, String> {
         ..Scope::default()
     };
     let mut screens = files::screens(&config, &mut scope.skipped)?;
+    if f.stress || f.visual.is_some() {
+        retain_named(&mut screens, &f.shot)?;
+    }
+    if let Some(opts) = visual_options(&f)? {
+        return visual::fixtures(&config, &worn, &screens, &opts, f.out.as_ref());
+    }
     if !f.shot.is_empty() && !f.stress {
         return write(f.out.as_ref(), &draw::shots(&config, &worn, &screens, &f.shot)?).map(|()| true);
-    }
-    if f.stress && !f.shot.is_empty() {
-        retain_named(&mut screens, &f.shot)?;
     }
     if let Some(file) = &f.replay {
         let (name, found) = explore::replay(&config, &worn, &screens, file, f.render)?;

@@ -13,3 +13,4 @@ mod skill;
 mod skill_eval;
 mod stress;
 mod theme;
+mod visual;

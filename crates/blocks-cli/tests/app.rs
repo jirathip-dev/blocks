@@ -61,8 +61,8 @@ fn app_flag_validation_exits_2() {
     assert!(stderr.contains("--app"), "{stderr}");
 }
 
-struct TestServer {
-    base_url: String,
+pub(crate) struct TestServer {
+    pub(crate) base_url: String,
     stop: Arc<AtomicBool>,
     handle: Option<thread::JoinHandle<()>>,
 }
@@ -209,6 +209,12 @@ fn route_page(path: &str) -> Option<(&'static str, &'static str, Vec<u8>)> {
             true,
             "",
         )),
+        "/restyled" => Some(html_page(
+            "/healthy/screens/nav",
+            &[("inbox", "/healthy/screens/inbox"), ("chat", "/healthy/screens/chat")],
+            true,
+            "html { filter: invert(1); }",
+        )),
         "/array" => Some(html_page(
             "/array/screens/nav",
             &[("bad", "/array/screens/bad")],
@@ -338,7 +344,7 @@ fn handle_conn(conn: &mut TcpStream, blocks_js: &[u8], import_js: &[u8], blocks_
     drop(conn.write_all(&body));
 }
 
-fn start_server() -> TestServer {
+pub(crate) fn start_server() -> TestServer {
     let root = repo_root();
     let blocks_js = Arc::new(std::fs::read(root.join("web/dist/blocks.js")).unwrap());
     let import_js = Arc::new(std::fs::read(root.join("web/dist/import.js")).unwrap());
