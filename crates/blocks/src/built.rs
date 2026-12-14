@@ -1,10 +1,9 @@
 use std::collections::{BTreeMap, BTreeSet};
 
-use serde::Serialize;
-use serde_json::{Map, Value};
-
 use crate::gesture::Word;
 use crate::kind::{astray, linkable, stray, tracks, Block, Fallback, Fields, Row, Screen, Tap};
+use serde::Serialize;
+use serde_json::{Map, Value};
 
 /// What makes a screen unfit to send: a server checks its own before it serves it.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize)]
@@ -329,6 +328,7 @@ impl Walk<'_> {
         }
         match k {
             "chips" | "choice" => self.keys.extend(o.get("name").and_then(Value::as_str).map(Into::into)),
+            "filter" => self.keys.extend(crate::kind::Filter::state_keys(o)),
             "stat" => self
                 .keys
                 .extend(o.get("pick").and_then(name).filter(|n| !n.is_empty()).map(Into::into)),

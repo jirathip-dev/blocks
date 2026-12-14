@@ -317,11 +317,74 @@ fn body(w: &mut W<'_>, t: &Table, b: &Value, rows: &[TableRow], cols: &[&Column]
     }
 }
 
+fn filter_rows(t: &Table, rows: Vec<TableRow>, active: &[crate::kind::FilterClause], query: &str, thai: bool) -> Vec<TableRow> {
+    if active.is_empty() && query.trim().is_empty() {
+        return rows;
+    }
+    let mut out = vec![];
+    let mut pending: Option<TableRow> = None;
+    for r in rows {
+        if r.is_group() {
+            pending = Some(r);
+            continue;
+        }
+        if t.matches(&r, active, query, thai) {
+            if let Some(g) = pending.take() {
+                out.push(g);
+            }
+            out.push(r);
+        }
+    }
+    out
+}
+
+fn title_bar(w: &mut W<'_>, t: &Table, filtered: bool, shown_n: usize, total_n: usize) {
+    w.open("div", "tbh", &[]);
+    if let Some(title) = &t.title {
+        w.el("b", "tbt", title);
+    }
+    if t.shows(&TablePart::Count) {
+        let count = if filtered {
+            w.locale
+                .word("rowsOf")
+                .replace("{n}", &shown_n.to_string())
+                .replace("{m}", &total_n.to_string())
+        } else {
+            w.locale
+                .word(if total_n == 1 { "row1" } else { "rowsN" })
+                .replace("{n}", &total_n.to_string())
+        };
+        w.el("span", "tbn", &count);
+    }
+    w.close("div");
+}
+
+fn empty_row(w: &mut W<'_>, b: &Value, span: usize, filtered: bool) {
+    let span = span.to_string();
+    w.raw("<tr>");
+    w.open("td", "", &[("colspan", &span)]);
+    if filtered {
+        w.el("p", "empty", "No rows match the active filters.");
+    } else if let Some(e) = b.get("empty").filter(|e| e.is_string() || e.is_object()) {
+        super::list::empty_val(w, e, b.get("id"));
+    } else {
+        w.el("p", "empty", "No rows yet.");
+    }
+    w.raw("</td></tr>");
+}
+
 pub(super) fn draw(w: &mut W<'_>, b: &Value) {
     let Ok(t) = serde_json::from_value::<Table>(b.clone()) else {
         return fallback(w, b);
     };
-    let n = t.rows.iter().filter(|r| !r.is_group()).count();
+    let active = t.filters.as_ref().and_then(|f| f.active.as_deref()).unwrap_or(&[]);
+    let query = t.filters.as_ref().and_then(|f| f.query.as_deref()).unwrap_or_default();
+    let action = t.filters.as_ref().and_then(|f| f.action.as_deref()).filter(|a| !a.is_empty());
+    let total_n = t.rows.iter().filter(|r| !r.is_group()).count();
+    let sorted = filter_rows(&t, t.sorted(), active, query, w.thai);
+    let shown_rows: Vec<&TableRow> = sorted.iter().filter(|r| !r.is_group()).collect();
+    let shown_n = shown_rows.len();
+    let filtered = !active.is_empty() || !query.trim().is_empty();
     let ed = t.edit.is_some() || t.reorder.is_some();
     let mut at: Vec<(&str, &str)> = vec![];
     if t.phone == Some(TablePhone::Grid) {
@@ -333,43 +396,33 @@ pub(super) fn draw(w: &mut W<'_>, b: &Value) {
         _ => {}
     }
     w.open_block("div", if ed { "tbl as-surface ed" } else { "tbl as-surface" }, b, &at);
-    if t.title.is_some() || (n > 0 && t.shows(&TablePart::Count)) {
-        w.open("div", "tbh", &[]);
-        if let Some(title) = &t.title {
-            w.el("b", "tbt", title);
-        }
-        if t.shows(&TablePart::Count) {
-            let count = w
-                .locale
-                .word(if n == 1 { "row1" } else { "rowsN" })
-                .replace("{n}", &n.to_string());
-            w.el("span", "tbn", &count);
-        }
-        w.close("div");
+    if t.title.is_some() || ((total_n > 0 || filtered) && t.shows(&TablePart::Count)) {
+        title_bar(w, &t, filtered, shown_n, total_n);
     }
+    let fields = t.filter_fields();
+    super::filter::draw_table_strip(
+        w,
+        &super::filter::Strip {
+            block_id: b.get("id"),
+            action,
+            fields: &fields,
+            active,
+            query,
+        },
+    );
     w.raw("<div class=\"tb-frame\"><div class=\"tbw\"><table>");
     w.el("caption", "", t.title.as_deref().unwrap_or("Table"));
     let cols: Vec<&Column> = t.laid(&sent(&t));
     let roles = Table::roles(&cols);
     let edges = Table::pin_edges(&cols);
     head(w, &t, &cols, edges);
-    let rows = t.sorted();
-    body(w, &t, b, &rows, &cols, &roles, edges);
-    let rows: Vec<&TableRow> = rows.iter().filter(|r| !r.is_group()).collect();
-    if rows.is_empty() {
-        let span = cols.len().to_string();
-        w.raw("<tr>");
-        w.open("td", "", &[("colspan", &span)]);
-        if let Some(e) = b.get("empty").filter(|e| e.is_string() || e.is_object()) {
-            super::list::empty_val(w, e, b.get("id"));
-        } else {
-            w.el("p", "empty", "No rows yet.");
-        }
-        w.raw("</td></tr>");
+    body(w, &t, b, &sorted, &cols, &roles, edges);
+    if shown_rows.is_empty() {
+        empty_row(w, b, cols.len(), filtered);
     }
     w.raw("</tbody>");
-    if !rows.is_empty() {
-        foot(w, &cols, &roles, &rows, edges);
+    if !shown_rows.is_empty() {
+        foot(w, &cols, &roles, &shown_rows, edges);
     }
     w.raw("</table></div><i class=\"tb-fade s\" aria-hidden=\"true\"></i><i class=\"tb-fade e\" aria-hidden=\"true\"></i><i class=\"tb-fade t\" aria-hidden=\"true\"></i><i class=\"tb-fade b\" aria-hidden=\"true\"></i></div></div>");
 }

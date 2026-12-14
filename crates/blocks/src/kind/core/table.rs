@@ -5,6 +5,9 @@ use serde::{Deserialize, Serialize};
 use serde_json::Number;
 
 use crate::expr::Expr;
+use crate::kind::core::filter::{
+    field_from_column, table_matches_clauses, validate_filter_clauses, FilterClause, FilterField, TableFilters,
+};
 use crate::kind::{
     Act, EmptyState, Era, Fallback, Fit, Gesture, Label, Page, SectionFold, Shown, Tap, Tone,
 };
@@ -251,6 +254,7 @@ kind! {
         rows: Vec<TableRow>,
         sort: Option<TableSort>,
         filter: Option<bool>,
+        filters: Option<TableFilters>,
         empty: Option<EmptyState>,
         select: Option<TableSelect>,
         export: Option<Vec<ExportFormat>>,
@@ -284,7 +288,7 @@ pub(crate) const THAI: [&str; 12] = [
     "ธ.ค.",
 ];
 
-fn grouped(v: f64, digits: usize, fixed: bool) -> String {
+pub(crate) fn grouped(v: f64, digits: usize, fixed: bool) -> String {
     let s = format!("{:.*}", digits, v.abs());
     let (int, frac) = s.split_once('.').unwrap_or((&s, ""));
     let frac = if fixed { frac } else { frac.trim_end_matches('0') };
@@ -659,15 +663,103 @@ impl Table {
             c.is_none() || v.is_some_and(|v| vs.contains(&v))
         })
     }
+
+    /// Structured filter fields derived from `Column.facet == Some(true)` plus optional `Table.filters.fields`.
+    #[must_use]
+    pub fn filter_fields(&self) -> Vec<FilterField> {
+        let extra = self
+            .filters
+            .as_ref()
+            .and_then(|f| f.fields.as_deref())
+            .unwrap_or(&[]);
+        let mut out: Vec<FilterField> = self
+            .columns
+            .iter()
+            .filter(|c| c.facet == Some(true))
+            .filter_map(|c| {
+                extra
+                    .iter()
+                    .find(|f| f.id == c.id)
+                    .cloned()
+                    .or_else(|| field_from_column(self, c))
+            })
+            .collect();
+        for f in extra {
+            if !out.iter().any(|existing| existing.id == f.id) {
+                out.push(f.clone());
+            }
+        }
+        out
+    }
+
+    /// Whether a row matches every active structured filter clause.
+    #[must_use]
+    pub fn matches_clauses(&self, r: &TableRow, active: &[FilterClause]) -> bool {
+        if active.is_empty() {
+            return true;
+        }
+        let fields = self.filter_fields();
+        table_matches_clauses(self, r, &fields, active)
+    }
+
+    /// Whether a row matches both the free-text search `query` and all `active` structured filter clauses.
+    #[must_use]
+    pub fn matches(&self, r: &TableRow, active: &[FilterClause], query: &str, thai: bool) -> bool {
+        if !self.matches_clauses(r, active) {
+            return false;
+        }
+        let words: Vec<String> = query.split_whitespace().map(str::to_lowercase).collect();
+        if words.is_empty() {
+            return true;
+        }
+        let line: String = self
+            .columns
+            .iter()
+            .filter_map(|c| r.cells.get(&c.id).map(|v| c.shown(v, thai).to_lowercase()))
+            .collect::<Vec<_>>()
+            .join(" ");
+        words.iter().all(|w| line.contains(w.as_str()))
+    }
+
+    /// Live matching row counts for each option of `field`, applying all other active clauses and `query`.
+    #[must_use]
+    pub fn facet_counts(
+        &self,
+        field: &FilterField,
+        active: &[FilterClause],
+        query: &str,
+        thai: bool,
+    ) -> BTreeMap<String, usize> {
+        let mut counts = BTreeMap::new();
+        let Some(col) = self.column(&field.id) else {
+            return counts;
+        };
+        let others: Vec<FilterClause> = active.iter().filter(|c| c.field != field.id).cloned().collect();
+        for r in self.rows.iter().filter(|r| !r.is_group()) {
+            let worked = self.worked(r);
+            if !self.matches(&worked, &others, query, thai) {
+                continue;
+            }
+            let Some(cell) = worked.cells.get(&col.id) else {
+                continue;
+            };
+            let key = match (&col.kind, cell.plain()) {
+                (ColumnKind::Pick, CellValue::Text(s)) => s,
+                _ => col.shown(cell, false),
+            };
+            *counts.entry(key).or_insert(0) += 1;
+        }
+        counts
+    }
 }
 
-fn whole(f: f64) -> Option<Number> {
+pub(crate) fn whole(f: f64) -> Option<Number> {
     format!("{f}")
         .parse::<i64>()
         .map_or_else(|_| Number::from_f64(f), |i| Some(i.into()))
 }
 
-fn iso(s: &str) -> bool {
+pub(crate) fn iso(s: &str) -> bool {
     let p: Vec<&str> = s.split('-').collect();
     let digits = |x: &&str, n: usize| x.len() == n && x.chars().all(|c| c.is_ascii_digit());
     matches!(p.as_slice(), [y, m, d] if digits(y, 4) && digits(m, 2) && digits(d, 2))
@@ -695,8 +787,22 @@ impl Table {
     pub fn shows(&self, part: &TablePart) -> bool {
         !self.hide.iter().flatten().any(|p| p == part)
     }
+
+    fn unfit(&self) -> Option<String> {
+        let f = self.filters.as_ref()?;
+        if let Some(extra) = &f.fields {
+            let mut ids = BTreeSet::new();
+            for field in extra {
+                if !ids.insert(field.id.as_str()) {
+                    return Some(format!("two filter fields with the id {}", field.id));
+                }
+            }
+        }
+        validate_filter_clauses(&self.filter_fields(), f.active.as_deref().unwrap_or(&[]))
+    }
 }
 
 impl Fit for Table {
+    const UNFIT: Option<fn(&Self) -> Option<String>> = Some(Self::unfit);
     const FALLBACK: Option<fn(&Self) -> Fallback> = Some(Self::fallback);
 }

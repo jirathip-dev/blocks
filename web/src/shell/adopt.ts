@@ -65,7 +65,7 @@ const unnamedFoldTimelines = (b: Blk): Blk[] => [
 ];
 
 const live = (root: HTMLElement, model: Block, c: Ctx) => {
-  root.querySelectorAll<HTMLElement>(":is([data-block=keyrow], [data-block=tokens], [data-block=tree], [data-block=list].fdw, [data-block=timeline]:has(.tmcbt), [data-block=message]:is(.grp, .dv, :has(> .rxr, > .mma, > .mmo)))[data-id]").forEach((e) => {
+  root.querySelectorAll<HTMLElement>(":is([data-block=keyrow], [data-block=tokens], [data-block=filter], [data-block=tree], [data-block=list].fdw, [data-block=timeline]:has(.tmcbt), [data-block=message]:is(.grp, .dv, :has(> .rxr, > .mma, > .mmo)))[data-id]").forEach((e) => {
     const b = find(obj(model), e.dataset["id"] ?? "");
     const d = b && render(b, c);
     if (d) e.replaceWith(d);

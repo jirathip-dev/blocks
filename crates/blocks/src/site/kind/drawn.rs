@@ -13,6 +13,7 @@ kinds! {
     "diff" => diff,
     "editor" => editor,
     "face" => face,
+    "filter" => filter,
     "form" => form,
     "gauge" => gauge,
     "heat" => heat,

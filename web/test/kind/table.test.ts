@@ -103,7 +103,7 @@ test("ticked rows turn the bar into the bulk bar, whose action sends their ids; 
   deepStrictEqual((await page.evaluate(() => window.sent))[1], {
     action: "export",
     block: "invoices",
-    values: { format: "csv", columns: ["inv", "client", "status", "due", "late", "amount"], sort: { by: "due", dir: "asc" }, q: "bluepeak", facets: {}, rows: ["INV-0136"] },
+    values: { format: "csv", columns: ["inv", "client", "status", "due", "late", "amount"], sort: { by: "due", dir: "asc" }, q: "bluepeak", facets: {}, filters: [], rows: ["INV-0136"] },
   });
   await page.close();
 });

@@ -13,6 +13,7 @@ export { autoGroupSummary, counted, ext, formatDurationMs, glyph, highlightSet, 
 export { proseRhythm, type RhythmStyle } from "./kind/prose.ts";
 export { emojiFound, emojiGroups, emojiName, quickEmoji } from "./kind/emoji.ts";
 export { type TokenKey, tokenKey, tokenListId, tokenMatch, tokenRows, tokenShortcut } from "./kind/tokens.ts";
+export { allowedOps, allowsOp, cellMatchesClause, defaultOp, facetCounts, filterStateEntries, filterStateKeys, formatClauseValues, formatFilterValue, legacyFacets, matchesClauses, matchesTable, opLabel, opsFor, optionTones, parseFilterBool, parseFilterNumber, readStoredFilters, tableFilterFields, upsertClause, validateFilterClauses } from "./kind/filter.ts";
 export { faceFrames, faceName, faceState, faceStates, type FaceState } from "./kind/face.ts";
 export { keyrowKeys } from "./kind/keyrow.ts";
 export { alertDismiss, alertDismissible, alertMark } from "./kind/alert.ts";

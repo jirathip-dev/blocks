@@ -1,5 +1,4 @@
-import { arranged, banded, DENSITIES, facets, type Layout, layoutOf, moved, pinEdges, readLayout } from "../core/kind/table.ts";
-import { word } from "../core/text.ts";
+import { arranged, banded, DENSITIES, type Layout, layoutOf, moved, pinEdges, readLayout } from "../core/kind/table.ts";
 import type { Ctx } from "./ctx.ts";
 import type { Column, Table, TableDensity } from "../gen/types.ts";
 import { autoFitResize, bandPin, colWidthValue, keyResize, RESIZE_BOUNDS, startResize } from "../pin.ts";
@@ -112,16 +111,6 @@ export function densityPanel(now: TableDensity, pick: (d: TableDensity) => void,
     b.onclick = () => pick(value);
     m.append(b);
   }
-  return m;
-}
-
-/// A facet column's panel: a tick per value changing `on`, and clear once one is ticked; `done` redraws.
-export function facetPanel(b: Table, x: Column, on: Set<string>, done: () => void, lang?: string | null): HTMLElement {
-  const m = el("div", "tbm");
-  m.setAttribute("role", "group");
-  m.setAttribute("aria-label", `Filter ${x.label}`);
-  for (const value of facets(b, x)) m.append(h("label", "", tick(on.has(value), `${x.label} ${value}`, (want) => (want ? on.add(value) : on.delete(value), done())), value));
-  if (on.size) m.append(Object.assign(h("button", "", h("span", "", word(lang, "clear"))), { type: "button", onclick: () => (on.clear(), done()) }));
   return m;
 }
 

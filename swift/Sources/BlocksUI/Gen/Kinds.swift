@@ -41,6 +41,7 @@ extension Block {
         case .glance(let b): Source(tap: b.tap)
         case .keyrow(let b): Source(action: b.action)
         case .tokens(let b): Source(action: b.action)
+        case .filter(let b): Source(action: b.action)
         case .pagination(let b): Source(action: b.action, tap: b.tap, values: b.values)
         default: Source()
         }
@@ -89,6 +90,7 @@ extension Block {
         case .face(let b): [b.name]
         case .tokens(let b): [b.label, b.placeholder]
         case .alert(let b): [b.title]
+        case .filter(let b): [b.placeholder, b.name]
         case .skeleton(let b): [b.label]
         case .pagination(let b): [b.label, b.name]
         case .tree(let b): [b.title]
@@ -97,7 +99,7 @@ extension Block {
         }
     }
 
-    internal static let roles = ["modal": "dialog", "sheet": "dialog", "section": "region", "form": "form", "config": "form", "nav": "navigation", "chart": "figure", "plot": "figure", "toast": "status", "message": "article", "sidebar": "navigation", "heat": "figure", "boxplot": "figure", "glance": "status", "terminal": "log", "face": "img", "keyrow": "toolbar", "alert": "status", "skeleton": "status", "pagination": "navigation"]
+    internal static let roles = ["modal": "dialog", "sheet": "dialog", "section": "region", "form": "form", "config": "form", "nav": "navigation", "chart": "figure", "plot": "figure", "toast": "status", "message": "article", "sidebar": "navigation", "heat": "figure", "boxplot": "figure", "glance": "status", "terminal": "log", "face": "img", "keyrow": "toolbar", "filter": "region", "alert": "status", "skeleton": "status", "pagination": "navigation"]
     internal static let names = ["label", "title", "header", "question", "alt", "file", "command", "placeholder", "name"]
 }
 
@@ -119,6 +121,7 @@ internal struct KindView: View {
         case .diagram(let block): DiagramBlock(block: block)
         case .diff(let block): DiffBlock(block: block)
         case .face(let block): FaceBlock(block: block)
+        case .filter(let block): FilterBlock(block: block)
         case .form(let block): FormBlock(block: block)
         case .gauge(let block): GaugeBlock(block: block)
         case .glance(let block): GlanceBlock(block: block)

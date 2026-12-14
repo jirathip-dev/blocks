@@ -32,6 +32,11 @@ const pickTile = (target: EventTarget | null, state: () => State, edits: State):
   return true;
 };
 
+const filterState = (e: Event, edits: State): boolean => {
+  if (!(e instanceof CustomEvent) || !rec(e.detail)) return false;
+  for (const [k, v] of Object.entries(e.detail)) edits[k] = lit(null, v);
+  return true;
+};
 const tapClick = (target: EventTarget | null, model: () => unknown, state: () => State, edits: State): boolean => {
   if (pickTile(target, state, edits)) return true;
   const id = target instanceof Element ? target.closest<HTMLElement>("[data-block]")?.dataset["id"] : undefined;
@@ -99,6 +104,7 @@ export function behave(root: HTMLElement, model: () => unknown): () => void {
     touched.add(e.detail["name"]);
     sync();
   });
+  root.addEventListener("filterstate", (e) => filterState(e, edits) && sync());
   root.addEventListener("behave-sync", sync);
   root.addEventListener("click", (e) => {
     if (tapClick(e.target, model, state, edits)) sync();

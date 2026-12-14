@@ -286,26 +286,17 @@ swift/Sources/BlocksUI/Kind/Steps.swift width: 3
 swift/Sources/BlocksUI/Kind/Table.swift .padding(.horizontal, 4
 swift/Sources/BlocksUI/Kind/Table.swift .padding(12
 swift/Sources/BlocksUI/Kind/Table.swift .padding(12
-swift/Sources/BlocksUI/Kind/Table.swift .padding(12
 swift/Sources/BlocksUI/Kind/Table.swift .ui(11
 swift/Sources/BlocksUI/Kind/Table.swift .ui(12
-swift/Sources/BlocksUI/Kind/Table.swift .ui(12
-swift/Sources/BlocksUI/Kind/Table.swift .ui(13
 swift/Sources/BlocksUI/Kind/Table.swift .ui(14
 swift/Sources/BlocksUI/Kind/Table.swift .ui(14
-swift/Sources/BlocksUI/Kind/Table.swift .ui(15
-swift/Sources/BlocksUI/Kind/Table.swift .ui(15
 swift/Sources/BlocksUI/Kind/Table.swift .ui(15
 swift/Sources/BlocksUI/Kind/Table.swift .ui(15
 swift/Sources/BlocksUI/Kind/Table.swift .ui(16
 swift/Sources/BlocksUI/Kind/Table.swift height: 6
 swift/Sources/BlocksUI/Kind/Table.swift horizontalSpacing: 16
-swift/Sources/BlocksUI/Kind/Table.swift maxWidth: 240
-swift/Sources/BlocksUI/Kind/Table.swift minLength: 4
-swift/Sources/BlocksUI/Kind/Table.swift minLength: 4
 swift/Sources/BlocksUI/Kind/Table.swift minLength: 4
 swift/Sources/BlocksUI/Kind/Table.swift minWidth: 600
-swift/Sources/BlocksUI/Kind/Table.swift spacing: 10
 swift/Sources/BlocksUI/Kind/Table.swift spacing: 4
 swift/Sources/BlocksUI/Kind/Table.swift spacing: 8
 swift/Sources/BlocksUI/Kind/Table.swift spacing: 8

@@ -128,10 +128,10 @@ pub fn forms(screen: &Built) -> BTreeMap<String, Fields> {
 fn gather(v: &Value, out: &mut BTreeMap<String, Fields>) {
     match v {
         Value::Object(o) => {
-            let has = o.get("fields").is_some_and(Value::is_array) || o.get("groups").is_some_and(Value::is_array);
-            if let (Some(Value::String(id)), true, true) =
-                (o.get("id"), o.get("type").is_some_and(Value::is_string), has)
-            {
+            let kind = o.get("type").and_then(Value::as_str);
+            let has = kind != Some("filter")
+                && (o.get("fields").is_some_and(Value::is_array) || o.get("groups").is_some_and(Value::is_array));
+            if let (Some(Value::String(id)), true, true) = (o.get("id"), kind.is_some(), has) {
                 let own = start_of(v)
                     .into_iter()
                     .map(|(k, l)| (k, serde_json::to_value(l).unwrap_or_default()));
@@ -193,6 +193,7 @@ fn seed(b: &Value, s: &mut State) {
     }
     match o.get("type").and_then(Value::as_str) {
         Some("pagination") => seed_named(o, "page", s),
+        Some("filter") => crate::kind::Filter::seed_state(o, s),
         Some("stat") => {
             if let Some(pick) = o.get("pick").and_then(Value::as_object) {
                 seed_named(pick, "default", s);

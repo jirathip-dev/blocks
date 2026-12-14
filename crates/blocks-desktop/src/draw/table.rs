@@ -5,7 +5,7 @@ use std::collections::{BTreeMap, BTreeSet};
 
 use blocks::gesture::{Dir, Nudge, Rules};
 use blocks::{
-    Act, ButtonStyle, Cell, CellBadge, CellValue, Column, ColumnKind, ColumnLayout, Facets, Fields, GridChange,
+    Act, ButtonStyle, Cell, CellBadge, CellValue, Column, ColumnKind, ColumnLayout, Fields, FilterClause, FilterField, GridChange,
     GridGrab, GridReach, SortDir, Table, TableDensity, TablePart, TableRow, TableSort, Tap, Tone, Total,
 };
 use egui::emath::Numeric;
@@ -23,6 +23,7 @@ use crate::menu;
 
 use fill::{fill_grip, finish_fill, key_fill, paint_fill, FillDrag};
 use layout::{col_width, paint_seam, resize_handle, split_pins, Resizing};
+use super::filter::{self, BarCtx};
 
 pub(super) const DRAW: Option<Draw<Table>> = Some(draw);
 
@@ -32,7 +33,9 @@ struct St {
     sort: Option<TableSort>,
     q: String,
     layout: ColumnLayout,
-    facets: Facets,
+    filters: Vec<FilterClause>,
+    f_seed: String,
+    q_dirty_at: Option<f64>,
     sel: BTreeSet<String>,
     menu: String,
     typing: Option<Typing>,
@@ -65,41 +68,49 @@ fn draw(b: &Table, ui: &mut Ui, cx: &mut Cx<'_>) {
     let id = ui.scope_id().with("table");
     let kept = egui::Id::unique(("blocks-table-layout", b.id.as_deref()));
     let mut st: St = ui.data_mut(|m| m.get_temp(id)).unwrap_or_default();
-    if !st.started {
-        st = St {
-            started: true,
-            sort: b.sort.clone(),
-            layout: ui.data_mut(|m| m.get_temp(kept)).unwrap_or_else(|| sent(b)),
-            ..St::default()
-        };
+    let fresh = !st.started;
+    if fresh {
+        st.started = true;
+        st.sort.clone_from(&b.sort);
+        st.layout = ui.data_mut(|m| m.get_temp(kept)).unwrap_or_else(|| sent(b));
     }
+    filter::sync_table(b, &mut st.q, &mut st.filters, &mut st.f_seed, &mut st.q_dirty_at, fresh);
+    let fields = b.filter_fields();
+    let thai = cx.locale().lang == Some(blocks::Lang::Th);
     let d = shows(b, &mut st);
     if ui.input(|i| i.key_pressed(Key::Escape)) && st.fill.is_some() {
         st.fill = None;
         st.fill_cancelled = true;
     }
     key_fill(b, &d, &mut st, ui, cx);
-    if d.n > 0 || b.title.is_some() {
-        bar(b, &d, &mut st, ui, cx);
+    let (mut f_changed, q_changed, q_commit) = if d.n > 0 || b.title.is_some() || !st.filters.is_empty() || b.filters.is_some() {
+        bar(b, &d, &fields, thai, &mut st, ui, cx)
+    } else {
+        (false, false, false)
+    };
+    if st.sel.is_empty() && !st.filters.is_empty() && !fields.is_empty() && (d.n > 0 || b.filters.is_some()) {
+        let bctx = BarCtx { fields: &fields, table: Some(b), count: None, thai };
+        f_changed |= filter::strip(&bctx, &mut st.filters, &mut st.q, ui, cx);
     }
     if !st.menu.is_empty() && st.sel.is_empty() && d.n > 0 {
         menu(b, &mut st, ui, cx);
     }
-    parts(b, &d, id, &mut st, ui, cx);
+    draw_grid(b, &d, id, &mut st, ui, cx);
     finish_fill(b, &mut st, ui, cx);
     ui.data_mut(|m| m.insert_temp(kept, st.layout.clone()));
     if d.items.is_empty() {
-        empty(b, &mut st, ui, cx);
+        f_changed |= empty(b, &mut st, ui, cx);
     }
     if let Some(p) = &b.next {
         if act::press_as(ui, cx, Some(&p.action), cx.act_on(Some(&p.action)), Some(&p.action), Button::new(bidi::text(ui, "load more"))) {
             act::send(cx, &p.action, Fields::from_iter([("cursor".into(), Value::from(p.cursor.as_str()))]));
         }
     }
+    filter::notify_table(b, &st.q, &st.filters, &mut st.q_dirty_at, (f_changed, q_changed, q_commit), ui, cx);
     ui.data_mut(|m| m.insert_temp(id, st));
 }
 
-fn parts(b: &Table, d: &Shown<'_>, id: egui::Id, st: &mut St, ui: &mut Ui, cx: &mut Cx<'_>) {
+fn draw_grid(b: &Table, d: &Shown<'_>, id: egui::Id, st: &mut St, ui: &mut Ui, cx: &mut Cx<'_>) {
     st.ys.clear();
     let (start, mid, end) = split_pins(b, d, st, ui);
     let mut end_w: f32 = ui.data_mut(|m| m.get_temp(id.with("end-w"))).unwrap_or_default();
@@ -164,14 +175,18 @@ fn part(b: &Table, d: &Shown<'_>, cols: &[&Column], lead: bool, id: egui::Id, st
 }
 
 fn narrowed(st: &St) -> bool {
-    !st.q.is_empty() || st.facets.values().any(|s| !s.is_empty())
+    !st.q.is_empty() || !st.filters.is_empty()
 }
 
 fn shows<'a>(b: &'a Table, st: &mut St) -> Shown<'a> {
     let cols: Vec<&Column> = b.laid(&st.layout);
+    let server = b.filters.as_ref().and_then(|f| f.action.as_deref()).is_some_and(|a| !a.is_empty());
     let words: Vec<String> = st.q.to_lowercase().split_whitespace().map(String::from).collect();
     let hit = |r: &TableRow| {
-        if !b.faceted(r, &st.facets) {
+        if server {
+            return true;
+        }
+        if !b.matches_clauses(r, &st.filters) {
             return false;
         }
         let said = |c: &&Column| r.cells.get(&c.id).map(|v| c.shown(v, false).to_lowercase());
@@ -241,8 +256,17 @@ fn local(ui: &mut Ui, cx: &Cx<'_>, label: &str) -> bool {
     ui.add_enabled(cx.on, Button::new(bidi::text(ui, label))).clicked()
 }
 
-fn bar(b: &Table, d: &Shown<'_>, st: &mut St, ui: &mut Ui, cx: &mut Cx<'_>) {
+fn bar(
+    b: &Table,
+    d: &Shown<'_>,
+    fields: &[FilterField],
+    thai: bool,
+    st: &mut St,
+    ui: &mut Ui,
+    cx: &mut Cx<'_>,
+) -> (bool, bool, bool) {
     let look = cx.look;
+    let (mut f_changed, mut q_changed, mut q_commit) = (false, false, false);
     ui.horizontal_wrapped(|ui| {
         let quiet = st.sel.is_empty();
         if quiet {
@@ -261,33 +285,49 @@ fn bar(b: &Table, d: &Shown<'_>, st: &mut St, ui: &mut Ui, cx: &mut Cx<'_>) {
             if local(ui, cx, cx.locale().word("asSent")) {
                 st.sort = None;
                 st.q.clear();
-                st.facets.clear();
+                st.filters.clear();
+                f_changed = true;
             }
         }
-        if d.n > 0 && quiet {
-            filters(b, st, ui, cx);
+        if (d.n > 0 || b.filters.is_some()) && quiet {
+            let (fc, qc, qm) = filters(b, fields, thai, st, ui, cx);
+            f_changed |= fc;
+            q_changed |= qc;
+            q_commit |= qm;
         }
         exports(b, d, st, ui, cx);
         if !quiet && local(ui, cx, cx.locale().word("clear")) {
             st.sel.clear();
         }
     });
+    (f_changed, q_changed, q_commit)
 }
 
-fn filters(b: &Table, st: &mut St, ui: &mut Ui, cx: &Cx<'_>) {
+fn filters(
+    b: &Table,
+    fields: &[FilterField],
+    thai: bool,
+    st: &mut St,
+    ui: &mut Ui,
+    cx: &mut Cx<'_>,
+) -> (bool, bool, bool) {
+    let (mut f_changed, mut q_changed, mut q_commit) = (false, false, false);
     if b.filter != Some(false) {
         let hint = bidi::text(ui, cx.locale().word("filter"));
+        let before = st.q.clone();
         let r = bidi::edit(ui, &mut st.q, cx.on, |e| e.hint_text(hint).desired_width(160.0));
         let said = format!("Filter {}", b.title.as_deref().unwrap_or("rows"));
         ui.ctx().accesskit_node_builder(r.id, |n| n.set_label(said.as_str()));
-    }
-    for c in b.columns.iter().filter(|c| c.facet == Some(true)) {
-        let n = st.facets.get(&c.id).map_or(0, BTreeSet::len);
-        let name = c.label.to_lowercase();
-        let label = if n > 0 { format!("{name} · {n}") } else { name };
-        if local(ui, cx, &label) {
-            toggle(st, &format!("facet:{}", c.id));
+        if st.q != before {
+            q_changed = true;
         }
+        if r.lost_focus() && ui.input(|i| i.key_pressed(Key::Enter)) {
+            q_commit = true;
+        }
+    }
+    if st.filters.is_empty() && !fields.is_empty() {
+        let bctx = BarCtx { fields, table: Some(b), count: None, thai };
+        f_changed |= filter::inline_add(&bctx, &mut st.filters, &st.q, ui, cx);
     }
     if b.shows(&TablePart::Density) {
         let label = match density_of(b, st) {
@@ -310,6 +350,7 @@ fn filters(b: &Table, st: &mut St, ui: &mut Ui, cx: &Cx<'_>) {
             toggle(st, "columns");
         }
     }
+    (f_changed, q_changed, q_commit)
 }
 
 fn exports(b: &Table, d: &Shown<'_>, st: &St, ui: &mut Ui, cx: &mut Cx<'_>) {
@@ -323,7 +364,8 @@ fn exports(b: &Table, d: &Shown<'_>, st: &St, ui: &mut Ui, cx: &mut Cx<'_>) {
                 ("columns", d.cols.iter().map(|c| c.id.as_str()).collect()),
                 ("sort", serde_json::to_value(&st.sort).unwrap_or_default()),
                 ("q", Value::from(st.q.as_str())),
-                ("facets", serde_json::to_value(st.facets.iter().filter(|(_, v)| !v.is_empty()).collect::<BTreeMap<_, _>>()).unwrap_or_default()),
+                ("facets", serde_json::to_value(FilterClause::legacy_facets(&st.filters)).unwrap_or_default()),
+                ("filters", serde_json::to_value(&st.filters).unwrap_or_default()),
                 ("rows", st.sel.iter().map(String::as_str).collect()),
             ];
             act::send(cx, "export", values.into_iter().map(|(k, v)| (k.into(), v)).collect());
@@ -355,9 +397,6 @@ fn toggle(st: &mut St, name: &str) {
 fn menu(b: &Table, st: &mut St, ui: &mut Ui, cx: &Cx<'_>) {
     if st.menu == "density" {
         return density_menu(b, st, ui, cx);
-    }
-    if let Some(c) = b.columns.iter().find(|c| st.menu == format!("facet:{}", c.id)) {
-        return facet(b, c, st, ui, cx);
     }
     let all: Vec<String> = b.arranged(&st.layout).iter().map(|c| c.id.clone()).collect();
     ui.vertical(|ui| {
@@ -404,26 +443,6 @@ fn density_menu(b: &Table, st: &mut St, ui: &mut Ui, cx: &Cx<'_>) {
                 st.layout.density = Some(choice);
                 st.menu.clear();
             }
-        }
-    });
-}
-
-fn facet(b: &Table, c: &Column, st: &mut St, ui: &mut Ui, cx: &Cx<'_>) {
-    ui.horizontal_wrapped(|ui| {
-        let on = st.facets.entry(c.id.clone()).or_default();
-        for v in b.facets(c) {
-            let mut ticked = on.contains(&v);
-            let r = ui.add_enabled(cx.on, Checkbox::new(&mut ticked, bidi::text(ui, v.as_str())));
-            let said = format!("{} {v}", c.label);
-            ui.ctx().accesskit_node_builder(r.id, |n| n.set_label(said.as_str()));
-            if r.changed() && ticked {
-                on.insert(v);
-            } else if r.changed() {
-                on.remove(&v);
-            }
-        }
-        if !on.is_empty() && local(ui, cx, "clear") {
-            on.clear();
         }
     });
 }
@@ -898,19 +917,22 @@ fn foot(b: &Table, d: &Shown<'_>, cols: &[&Column], on: bool, narrow: bool, st: 
     ui.end_row();
 }
 
-fn empty(b: &Table, st: &mut St, ui: &mut Ui, cx: &mut Cx<'_>) {
+fn empty(b: &Table, st: &mut St, ui: &mut Ui, cx: &mut Cx<'_>) -> bool {
     let look = cx.look;
     if b.rows.is_empty() {
         let fallback = blocks::EmptyState::Text("No rows yet.".into());
         super::craft::draw_empty(b.empty.as_ref().unwrap_or(&fallback), ui, cx);
-        return;
+        return false;
     }
+    let mut cleared = false;
     ui.horizontal_wrapped(|ui| {
         let why = if st.q.is_empty() { "No rows match the filters.".into() } else { format!("No rows match “{}”.", st.q) };
         bidi::label(ui, RichText::new(why).color(look.mute(ui)));
         if local(ui, cx, "clear") {
             st.q.clear();
-            st.facets.clear();
+            st.filters.clear();
+            cleared = true;
         }
     });
+    cleared
 }

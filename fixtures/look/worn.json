@@ -53,6 +53,11 @@
     "diff": [],
     "editor": [],
     "face": [],
+    "filter": [
+      "button",
+      "button-label",
+      "surface"
+    ],
     "form": [
       "button",
       "button-label",

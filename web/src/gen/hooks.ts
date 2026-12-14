@@ -52,13 +52,14 @@ export const hooks: Record<Kind, Hook> = {
     keyrow: { variant: null, parts: [] },
     tokens: { variant: null, parts: [] },
     alert: { variant: null, parts: ["title", "actions"] },
+    filter: { variant: null, parts: [] },
     skeleton: { variant: null, parts: [] },
     pagination: { variant: null, parts: [] },
     tree: { variant: null, parts: ["title"] },
     command: { variant: null, parts: [] },
 };
 
-export const roles: Record<string, string> = { modal: "dialog", sheet: "dialog", section: "region", form: "form", config: "form", nav: "navigation", chart: "figure", plot: "figure", toast: "status", message: "article", sidebar: "navigation", heat: "figure", boxplot: "figure", glance: "status", terminal: "log", face: "img", keyrow: "toolbar", alert: "status", skeleton: "status", pagination: "navigation" };
+export const roles: Record<string, string> = { modal: "dialog", sheet: "dialog", section: "region", form: "form", config: "form", nav: "navigation", chart: "figure", plot: "figure", toast: "status", message: "article", sidebar: "navigation", heat: "figure", boxplot: "figure", glance: "status", terminal: "log", face: "img", keyrow: "toolbar", filter: "region", alert: "status", skeleton: "status", pagination: "navigation" };
 
 export const names = ["label", "title", "header", "question", "alt", "file", "command", "placeholder", "name"] as const;
 

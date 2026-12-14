@@ -22,7 +22,7 @@ const THAI = "ม.ค. ก.พ. มี.ค. เม.ย. พ.ค. มิ.ย. ก
 
 const option = (c: Column, value: string) => c.options?.find((o) => o.value === value);
 
-function shown(c: Column, v: Cell | undefined, thai = false): string {
+export function shown(c: Column, v: Cell | undefined, thai = false): string {
   const u = cellValue(v);
   if (u === undefined) return "";
   if (typeof u === "boolean") return u ? "yes" : "no";
@@ -358,8 +358,6 @@ export function pinEdges(cols: Column[]): { start: string | null; end: string | 
 
 /// A table's column layout a view keeps in its store: hidden columns, column order, row density and custom column widths.
 export type Layout = { hidden: string[]; order: string[]; density?: TableDensity; widths?: Record<string, number> };
-/// The values a facet filter keeps, by column id; a column with none set keeps every row.
-export type Facets = Map<string, Set<string>>;
 
 const edge = (c: Column) => (c.pin === "start" ? 0 : c.pin === "end" ? 2 : 1);
 
@@ -431,13 +429,4 @@ export function banded(b: Table, cols: Column[]): [string | null, number][] {
 export function facets(b: Table, c: Column): string[] {
   const cells = b.rows.flatMap((r) => (r.group || r.cells[c.id] === undefined ? [] : [r.cells[c.id]])).filter((v): v is Cell => v !== undefined);
   return [...new Set(cells.sort((x, y) => cmp(c, x, y)).map((v) => cellText(c, v, false)))];
-}
-
-/// Whether a row holds, in each column `chosen` sets values for, one of them as drawn, as the crate's `Table::faceted`.
-export function faceted(b: Table, r: TableRow, chosen: Facets): boolean {
-  return [...chosen].every(([id, vs]) => {
-    const c = column(b, id);
-    const v = r.cells[id];
-    return !vs.size || !c || (v !== undefined && vs.has(cellText(c, v, false)));
-  });
 }

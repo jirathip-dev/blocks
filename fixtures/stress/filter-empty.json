@@ -1,0 +1,65 @@
+{
+  "action": "filter-incidents",
+  "active": [],
+  "count": "4 of 27",
+  "fields": [
+    {
+      "id": "severity",
+      "kind": "pick",
+      "label": "Severity",
+      "options": [
+        {
+          "label": "P1",
+          "value": "P1"
+        },
+        {
+          "label": "P2",
+          "value": "P2"
+        },
+        {
+          "label": "P3",
+          "value": "P3"
+        }
+      ]
+    },
+    {
+      "id": "service",
+      "kind": "pick",
+      "label": "Service",
+      "options": [
+        {
+          "label": "api",
+          "value": "api"
+        },
+        {
+          "label": "billing",
+          "value": "billing"
+        },
+        {
+          "label": "sandbox",
+          "value": "sandbox"
+        }
+      ]
+    },
+    {
+      "id": "owner",
+      "kind": "text",
+      "label": "Owner",
+      "placeholder": "Owner handle"
+    },
+    {
+      "id": "opened",
+      "kind": "date",
+      "label": "Opened"
+    },
+    {
+      "id": "paged",
+      "kind": "bool",
+      "label": "Paged"
+    }
+  ],
+  "id": "incidents-filter",
+  "placeholder": "Search incidents…",
+  "search": true,
+  "type": "filter"
+}

@@ -47,7 +47,8 @@ const GROUPS: [(&str, &[&str]); 5] = [
     (
         "Input",
         &[
-            "button", "choice", "form", "lines", "composer", "tokens", "command", "keyrow", "run", "toast", "import",
+            "button", "choice", "form", "lines", "composer", "tokens", "command", "filter", "keyrow", "run", "toast",
+            "import",
         ],
     ),
     ("States", &["alert", "skeleton"]),
@@ -137,6 +138,7 @@ pub fn about(kind: &str) -> &'static str {
         "form" => "Fields and a submit.",
         "composer" => "A message box, its pickers and its send action.",
         "tokens" => "A To: bar: picked recipients as tokens with a remove, and a filtered pick list of rows under it.",
+        "filter" => "A structured facet filter bar with active chips, a two-step picker, and Clear all.",
         "run" => "A command someone approves to run.",
         "config" => "Settings as fields.",
         "secret" => "A secret's input; its value is never sent back.",
@@ -639,6 +641,7 @@ pub fn samples() -> Vec<(String, Vec<Block>)> {
         picked("import"),
         picked("message"),
         picked("tokens"),
+        picked("filter"),
         picked("tool"),
         picked("modal"),
         picked("sidebar"),

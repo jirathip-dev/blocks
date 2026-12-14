@@ -1,0 +1,88 @@
+{
+  "type": "filter",
+  "id": "incidents-filter",
+  "fields": [
+    {
+      "id": "severity",
+      "label": "Severity",
+      "kind": "pick",
+      "options": [
+        {
+          "value": "P1",
+          "label": "P1"
+        },
+        {
+          "value": "P2",
+          "label": "P2"
+        },
+        {
+          "value": "P3",
+          "label": "P3"
+        }
+      ]
+    },
+    {
+      "id": "service",
+      "label": "Service",
+      "kind": "pick",
+      "options": [
+        {
+          "value": "api",
+          "label": "api"
+        },
+        {
+          "value": "billing",
+          "label": "billing"
+        },
+        {
+          "value": "sandbox",
+          "label": "sandbox"
+        }
+      ]
+    },
+    {
+      "id": "owner",
+      "label": "Owner",
+      "kind": "text",
+      "placeholder": "Owner handle"
+    },
+    {
+      "id": "opened",
+      "label": "Opened",
+      "kind": "date"
+    },
+    {
+      "id": "paged",
+      "label": "Paged",
+      "kind": "bool"
+    }
+  ],
+  "active": [
+    {
+      "field": "severity",
+      "op": "is",
+      "values": [
+        "P1",
+        "P2"
+      ]
+    },
+    {
+      "field": "service",
+      "op": "is_not",
+      "values": [
+        "sandbox"
+      ]
+    },
+    {
+      "field": "owner",
+      "op": "contains",
+      "values": [
+        "mira"
+      ]
+    }
+  ],
+  "search": true,
+  "placeholder": "Search incidents…",
+  "count": "4 of 27",
+  "action": "filter-incidents"
+}

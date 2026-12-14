@@ -9,6 +9,7 @@ mod diff;
 #[path = "diff_kind/main.rs"]
 mod diff_kind;
 mod evals;
+mod filter;
 mod fixtures;
 mod gesture;
 #[path = "guard/main.rs"]
@@ -32,6 +33,7 @@ mod site_command;
 mod site_config;
 mod site_drawer;
 mod site_editor;
+mod site_filter;
 mod site_haptic;
 mod site_island;
 mod site_labels;

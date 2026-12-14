@@ -197,6 +197,107 @@ function unscreen(s: Obj): string | undefined {
   return undefined;
 }
 
+function unfilter(o: Obj): string | undefined {
+  const action = str(o["action"]);
+  const name = str(o["name"]);
+  if (!action && !name) return "a filter needs `action` or `name`";
+  const fields = Array.isArray(o["fields"]) ? o["fields"].filter(isObj) : [];
+  const active = Array.isArray(o["active"]) ? o["active"].filter(isObj) : [];
+  return unfilterClauses(fields, active);
+}
+
+function untable(o: Obj): string | undefined {
+  const f = o["filters"];
+  if (!isObj(f)) return undefined;
+  const cols = Array.isArray(o["columns"]) ? o["columns"].filter(isObj) : [];
+  const extra = Array.isArray(f["fields"]) ? f["fields"].filter(isObj) : [];
+  const extraIds = new Set<string>();
+  for (const x of extra) {
+    const id = str(x["id"]) ?? "";
+    if (extraIds.has(id)) return `two filter fields with the id ${id}`;
+    extraIds.add(id);
+  }
+  const fields = facetFields(cols, extra);
+  for (const x of extra) if (!fields.some((y) => y["id"] === x["id"])) fields.push(x);
+  const active = Array.isArray(f["active"]) ? f["active"].filter(isObj) : [];
+  return unfilterClauses(fields, active);
+}
+
+function facetFields(cols: Obj[], extra: Obj[]): Obj[] {
+  const fields: Obj[] = [];
+  for (const c of cols) {
+    if (c["facet"] !== true) continue;
+    const id = str(c["id"]) ?? "";
+    const override = extra.find((x) => x["id"] === id);
+    if (override) {
+      fields.push(override);
+      continue;
+    }
+    const kind = COLUMN_FILTER[str(c["kind"]) ?? ""];
+    if (kind) fields.push({ id, kind });
+  }
+  return fields;
+}
+
+const COLUMN_FILTER: Record<string, string> = { tone: "pick", pick: "pick", text: "text", number: "number", money: "number", bar: "number", date: "date", check: "bool" };
+
+const FILTER_OPS: Record<string, readonly string[]> = {
+  pick: ["is", "is_not"],
+  text: ["is", "is_not", "contains"],
+  number: ["gt", "lt", "between", "is", "is_not"],
+  date: ["between", "gt", "lt", "is"],
+  bool: ["is"],
+};
+
+function unfilterClauses(fields: Obj[], active: Obj[]): string | undefined {
+  const ids = new Set<string>();
+  for (const f of fields) {
+    const id = str(f["id"]) ?? "";
+    if (!id.trim()) return "a filter field needs an `id`";
+    if (ids.has(id)) return `two filter fields with the id ${id}`;
+    ids.add(id);
+  }
+  for (const c of active) {
+    const why = unclause(fields, c);
+    if (why) return why;
+  }
+  return undefined;
+}
+
+const ARITY: Record<string, (n: number) => boolean> = { is: (n) => n > 0, is_not: (n) => n > 0, contains: (n) => n === 1, gt: (n) => n === 1, lt: (n) => n === 1, between: (n) => n === 2 };
+const VALUE_OK: Record<string, [(v: string) => boolean, string]> = {
+  number: [(v) => /^[+-]?([0-9]+\.?[0-9]*|\.[0-9]+)$/.test(v.replace(/[,\s]/g, "")) && Number.isFinite(Number(v.replace(/[,\s]/g, ""))), "has a non-numeric value"],
+  date: [(v) => /^\d{4}-\d{2}-\d{2}$/.test(v.trim()), "requires ISO YYYY-MM-DD values"],
+  bool: [(v) => ["true", "false", "yes", "no", "1", "0"].includes(v.trim().toLowerCase()), "requires boolean values"],
+};
+
+function unclause(fields: Obj[], c: Obj): string | undefined {
+  const fid = str(c["field"]) ?? "";
+  const f = fields.find((x) => x["id"] === fid);
+  if (!f) return `filter clause names unknown field \`${fid}\``;
+  const kind = str(f["kind"]) ?? "";
+  const op = str(c["op"]) ?? "";
+  const custom = Array.isArray(f["ops"]) ? f["ops"].filter((x): x is string => typeof x === "string") : undefined;
+  if (!(FILTER_OPS[kind] ?? []).includes(op) || (custom && !custom.includes(op))) return `operator \`${op}\` is not allowed for field \`${fid}\``;
+  const vals = Array.isArray(c["values"]) ? c["values"].filter((x): x is string => typeof x === "string") : [];
+  if (!vals.every((v) => v.trim() !== "") || !(ARITY[op]?.(vals.length) ?? false)) return `operator \`${op}\` on \`${fid}\` has invalid values`;
+  const check = VALUE_OK[kind];
+  return check && !vals.every(check[0]) ? `${kind} filter \`${fid}\` ${check[1]}` : undefined;
+}
+
+function filterKeys(o: Obj): string[] {
+  const name = str(o["name"]);
+  if (!name) return [];
+  const out = [name, `${name}.query`];
+  if (Array.isArray(o["fields"])) {
+    for (const f of o["fields"]) {
+      const id = isObj(f) ? str(f["id"]) : undefined;
+      if (id) out.push(`${name}.${id}`, `${name}.${id}.op`);
+    }
+  }
+  return out;
+}
+
 function untimelineTracks(xs: unknown[]): string | undefined {
   for (const r of xs) {
     if (!isObj(r)) continue;
@@ -305,7 +406,22 @@ class Walk {
     } else {
       const known = props(def, top);
       for (const field of sorted(top)) if (!(field in known) && field !== "type" && field !== "fallback") this.out.push({ fault: "extra", kind, field });
-      const why = kind === "steps" ? unplaced(top) : kind === "row" ? unrow(top, o) : kind === "stat" ? unstat(top) : kind === "screen" ? unscreen(top) : kind === "timeline" ? untimeline(top) : undefined;
+      const why =
+        kind === "steps"
+          ? unplaced(top)
+          : kind === "row"
+            ? unrow(top, o)
+            : kind === "stat"
+              ? unstat(top)
+              : kind === "screen"
+                ? unscreen(top)
+                : kind === "timeline"
+                  ? untimeline(top)
+                  : kind === "filter"
+                    ? unfilter(o)
+                    : kind === "table"
+                      ? untable(o)
+                      : undefined;
       if (why !== undefined) this.out.push({ fault: "shape", kind, why });
       if (Object.entries(o).some(([f, v]) => (kind !== "row" || f !== "subtitle") && hit(v))) this.out.push({ fault: "shape", kind, why: "hits on a label that is not a row's subtitle" });
     }
@@ -314,7 +430,20 @@ class Walk {
     const fields = kind === "form" || kind === "config" ? [...topFields, ...groupedFields] : [];
     const pick = kind === "stat" && isObj(o["pick"]) ? str(o["pick"]["name"]) : undefined;
     const tlKey = kind === "timeline" && o["fold"] === "one" ? str(o["id"]) : undefined;
-    const names = kind === "chips" || kind === "choice" ? [o["name"]] : kind === "stat" ? (pick ? [pick] : []) : kind === "timeline" ? (tlKey ? [tlKey] : []) : fields.map((f) => (isObj(f) ? f["name"] : undefined));
+    const names =
+      kind === "chips" || kind === "choice"
+        ? [o["name"]]
+        : kind === "filter"
+          ? filterKeys(o)
+          : kind === "stat"
+            ? pick
+              ? [pick]
+              : []
+            : kind === "timeline"
+              ? tlKey
+                ? [tlKey]
+                : []
+              : fields.map((f) => (isObj(f) ? f["name"] : undefined));
     for (const n of names) if (typeof n === "string") this.keys.push(n);
     const id = str(o["id"]);
     if ((kind === "list" || kind === "table") && id !== undefined) this.rows.add(id);

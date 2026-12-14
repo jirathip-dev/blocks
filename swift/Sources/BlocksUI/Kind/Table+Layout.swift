@@ -310,59 +310,6 @@ internal struct PinSeam: View {
     }
 }
 
-extension TableBar {
-    internal var narrowed: Bool { !q.isEmpty || facets.values.contains { !$0.isEmpty } }
-    internal func w(_ key: String, _ values: [String: String] = [:]) -> String { fieldWord(key, values, thai: thai) }
-
-    internal func facet(_ c: Column) -> some View {
-        let on = facets[c.id] ?? []
-        return Menu(on.isEmpty ? c.label.lowercased() : "\(c.label.lowercased()) · \(on.count)") {
-            ForEach(block.facets(c, at: fixed.orNow), id: \.self) { v in
-                Toggle(v, isOn: Binding { on.contains(v) } set: { want in
-                    facets[c.id] = want ? on.union([v]) : on.subtracting([v])
-                })
-            }
-            if !on.isEmpty { Button(w("clear")) { facets[c.id] = nil } }
-        }
-        .fixedSize()
-    }
-
-    internal var densityMenu: some View {
-        let cur = block.rowDensity(layout)
-        let title = cur == .`default` ? "density" : "density · \(cur.rawValue)"
-        let choices: [TableDensity] = [.compact, .`default`, .comfortable]
-        return Menu(title) {
-            ForEach(choices, id: \.rawValue) { choice in
-                Button(cur == choice ? "✓ \(choice.rawValue)" : choice.rawValue) {
-                    layout.density = choice
-                }
-            }
-        }
-        .fixedSize()
-    }
-
-    internal var columnsMenu: some View {
-        let all = block.arranged(layout)
-        let hasWidths = !(layout.widths ?? [:]).isEmpty
-        return Menu(layout.hidden.isEmpty ? w("columns") : w("colsHidden", ["n": "\(layout.hidden.count)"])) {
-            ForEach(Array(all.enumerated()).dropFirst(), id: \.element.id) { i, c in
-                Toggle(c.label, isOn: Binding { !layout.hidden.contains(c.id) } set: { on in
-                    layout.hidden = layout.hidden.filter { $0 != c.id } + (on ? [] : [c.id])
-                })
-                Menu("move \(c.label)") {
-                    Button("earlier") { layout = block.moved(layout, c.id, by: -1) }.disabled(i < 2)
-                    Button("later") { layout = block.moved(layout, c.id, by: 1) }.disabled(i + 1 >= all.count)
-                }
-            }
-            if hasWidths {
-                Divider()
-                Button("reset widths") { layout.widths = nil }
-            }
-        }
-        .fixedSize()
-    }
-}
-
 /// A horizontal scroll that hands its content the offsets and container width pinned columns hold against.
 internal struct PinScroll<Content: View>: View {
     @Environment(\.look) private var look

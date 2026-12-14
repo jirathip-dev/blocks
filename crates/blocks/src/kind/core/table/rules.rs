@@ -108,7 +108,7 @@ impl Table {
         seen.into_iter().flat_map(|id| [vec![id.clone()], more(&id)].concat()).collect()
     }
 
-    pub(super) fn column(&self, id: &str) -> Option<&Column> {
+    pub(crate) fn column(&self, id: &str) -> Option<&Column> {
         self.columns.iter().find(|c| c.id == id)
     }
 

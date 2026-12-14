@@ -17,6 +17,7 @@ export const kinds: Record<string, string> = {
   "diff": "Diff",
   "editor": "Editor",
   "face": "Face",
+  "filter": "Filter",
   "form": "Form",
   "gauge": "Gauge",
   "glance": "Glance",
@@ -445,6 +446,7 @@ export const defs: Record<string, Shape> = {
             "keyrow",
             "tokens",
             "alert",
+            "filter",
             "skeleton",
             "pagination",
             "tree",
@@ -1290,6 +1292,19 @@ export const defs: Record<string, Shape> = {
         "properties": {
           "type": {
             "const": "alert",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type"
+        ],
+        "type": "object"
+      },
+      {
+        "$ref": "#/$defs/Filter",
+        "properties": {
+          "type": {
+            "const": "filter",
             "type": "string"
           }
         },
@@ -4158,6 +4173,204 @@ export const defs: Record<string, Shape> = {
         "enum": [
           "group",
           "all"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
+      }
+    ]
+  },
+  "Filter": {
+    "additionalProperties": true,
+    "properties": {
+      "action": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "active": {
+        "items": {
+          "$ref": "#/$defs/FilterClause"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "count": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "fields": {
+        "items": {
+          "$ref": "#/$defs/FilterField"
+        },
+        "type": "array"
+      },
+      "id": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "name": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "placeholder": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "query": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "search": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "show": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Expr"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "required": [
+      "fields"
+    ],
+    "type": "object"
+  },
+  "FilterClause": {
+    "properties": {
+      "field": {
+        "type": "string"
+      },
+      "op": {
+        "$ref": "#/$defs/FilterOp"
+      },
+      "values": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      }
+    },
+    "required": [
+      "field",
+      "op",
+      "values"
+    ],
+    "type": "object"
+  },
+  "FilterField": {
+    "properties": {
+      "currency": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "era": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Era"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "id": {
+        "type": "string"
+      },
+      "kind": {
+        "$ref": "#/$defs/FilterKind"
+      },
+      "label": {
+        "type": "string"
+      },
+      "ops": {
+        "items": {
+          "$ref": "#/$defs/FilterOp"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "options": {
+        "items": {
+          "$ref": "#/$defs/PickOption"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "placeholder": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "unit": {
+        "type": [
+          "string",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "id",
+      "label",
+      "kind"
+    ],
+    "type": "object"
+  },
+  "FilterKind": {
+    "anyOf": [
+      {
+        "enum": [
+          "pick",
+          "text",
+          "number",
+          "date",
+          "bool"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
+      }
+    ]
+  },
+  "FilterOp": {
+    "anyOf": [
+      {
+        "enum": [
+          "is",
+          "is_not",
+          "contains",
+          "gt",
+          "lt",
+          "between"
         ],
         "type": "string"
       },
@@ -11739,6 +11952,16 @@ export const defs: Record<string, Shape> = {
           "null"
         ]
       },
+      "filters": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/TableFilters"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "hide": {
         "items": {
           "$ref": "#/$defs/TablePart"
@@ -11847,6 +12070,41 @@ export const defs: Record<string, Shape> = {
         "type": "string"
       }
     ]
+  },
+  "TableFilters": {
+    "properties": {
+      "action": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "active": {
+        "items": {
+          "$ref": "#/$defs/FilterClause"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "fields": {
+        "items": {
+          "$ref": "#/$defs/FilterField"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "query": {
+        "type": [
+          "string",
+          "null"
+        ]
+      }
+    },
+    "type": "object"
   },
   "TablePart": {
     "anyOf": [

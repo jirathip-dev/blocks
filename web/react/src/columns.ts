@@ -1,6 +1,6 @@
 import type { KeyboardEvent, MouseEvent, PointerEvent, ReactNode } from "react";
 import type { Column, Table, TableDensity } from "../../src/core/index.ts";
-import { arranged, banded, DENSITIES, facets, type Layout, moved, pinEdges } from "../../src/core/kind/table.ts";
+import { arranged, banded, DENSITIES, type Layout, moved, pinEdges } from "../../src/core/kind/table.ts";
 import { autoFitResize, bandPin, colWidthCss, colWidthValue, keyResize, RESIZE_BOUNDS, startResize } from "../../src/pin.ts";
 import { btn } from "./draw.ts";
 import { h } from "./h.ts";
@@ -90,10 +90,4 @@ export function densityPanel(now: TableDensity, pick: (d: TableDensity) => void,
     h("button", "tbmd", { key: value, type: "button", role: "radio", "aria-checked": String(value === now), onClick: () => pick(value) }, label),
   );
   return h("div", "tbm", { role: "radiogroup", "aria-label": "Row density", onKeyDown }, ...items);
-}
-
-/// A facet column's panel: a tick per value changing `on`, then `clear`.
-export function facetPanel(b: Table, x: Column, on: Set<string>, tick: Tick, clear: ReactNode): ReactNode {
-  const ticks = facets(b, x).map((value) => h("label", "", { key: value }, tick(on.has(value), `${x.label} ${value}`, (want) => void (want ? on.add(value) : on.delete(value))), value));
-  return h("div", "tbm", { role: "group", "aria-label": `Filter ${x.label}` }, ...ticks, clear);
 }

@@ -95,6 +95,7 @@ switch! {
     Media => media,
     Nav => nav,
     Table => table,
+    Filter => filter,
     Steps => steps,
     Toast => toast,
     Chart => chart,

@@ -200,6 +200,8 @@ export type Block = ({
 } & Tokens) | ({
     type: "alert";
 } & Alert) | ({
+    type: "filter";
+} & Filter) | ({
     type: "skeleton";
 } & Skeleton) | ({
     type: "pagination";
@@ -627,6 +629,36 @@ export type FileRef = {
     src?: string | null;
 };
 export type FillScope = "group" | "all";
+export type Filter = {
+    action?: string | null;
+    active?: FilterClause[] | null;
+    count?: string | null;
+    fields: FilterField[];
+    id?: string | null;
+    name?: string | null;
+    placeholder?: string | null;
+    query?: string | null;
+    search?: boolean | null;
+    show?: Expr | null;
+};
+export type FilterClause = {
+    field: string;
+    op: FilterOp;
+    values: string[];
+};
+export type FilterField = {
+    currency?: string | null;
+    era?: Era | null;
+    id: string;
+    kind: FilterKind;
+    label: string;
+    ops?: FilterOp[] | null;
+    options?: PickOption[] | null;
+    placeholder?: string | null;
+    unit?: string | null;
+};
+export type FilterKind = "pick" | "text" | "number" | "date" | "bool";
+export type FilterOp = "is" | "is_not" | "contains" | "gt" | "lt" | "between";
 export type Finding = {
     at: string;
     doc?: string | null;
@@ -1981,6 +2013,7 @@ export type Table = {
     empty?: EmptyState | null;
     export?: ExportFormat[] | null;
     filter?: boolean | null;
+    filters?: TableFilters | null;
     hide?: TablePart[] | null;
     id?: string | null;
     more?: Page | null;
@@ -1993,6 +2026,12 @@ export type Table = {
     title?: string | null;
 };
 export type TableDensity = "default" | "compact" | "comfortable";
+export type TableFilters = {
+    action?: string | null;
+    active?: FilterClause[] | null;
+    fields?: FilterField[] | null;
+    query?: string | null;
+};
 export type TablePart = "count" | "columns" | "density";
 export type TablePhone = "cards" | "grid";
 export type TableRow = {
@@ -2396,4 +2435,4 @@ export type Why = "evicted" | "unpaired" | "handover";
 export type Working = {
     since: string;
 };
-export type Kind = "screen" | "modal" | "sheet" | "section" | "list" | "row" | "card" | "choice" | "form" | "config" | "secret" | "run" | "button" | "chips" | "stat" | "text" | "images" | "web" | "diff" | "editor" | "scene" | "diagram" | "composer" | "lines" | "prose" | "hero" | "media" | "nav" | "sidebar" | "island" | "table" | "steps" | "chart" | "toast" | "pages" | "timeline" | "import" | "message" | "tool" | "boxplot" | "heat" | "plot" | "glance" | "gauge" | "terminal" | "face" | "keyrow" | "tokens" | "alert" | "skeleton" | "pagination" | "tree" | "command";
+export type Kind = "screen" | "modal" | "sheet" | "section" | "list" | "row" | "card" | "choice" | "form" | "config" | "secret" | "run" | "button" | "chips" | "stat" | "text" | "images" | "web" | "diff" | "editor" | "scene" | "diagram" | "composer" | "lines" | "prose" | "hero" | "media" | "nav" | "sidebar" | "island" | "table" | "steps" | "chart" | "toast" | "pages" | "timeline" | "import" | "message" | "tool" | "boxplot" | "heat" | "plot" | "glance" | "gauge" | "terminal" | "face" | "keyrow" | "tokens" | "alert" | "filter" | "skeleton" | "pagination" | "tree" | "command";

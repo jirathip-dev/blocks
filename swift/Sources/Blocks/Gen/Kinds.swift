@@ -53,6 +53,7 @@ extension Block {
         case .keyrow(let b): ("keyrow", b.id)
         case .tokens(let b): ("tokens", b.id)
         case .alert(let b): ("alert", b.id)
+        case .filter(let b): ("filter", b.id)
         case .skeleton(let b): ("skeleton", b.id)
         case .pagination(let b): ("pagination", b.id)
         case .tree(let b): ("tree", b.id)

@@ -189,7 +189,7 @@
 .tbl:not([data-phone=grid]) tfoot .tbc{visibility:hidden}
 .tbl:not([data-phone=grid]) tr.sel{background:var(--bg)}
 .tbl:not([data-phone=grid]) tbody tr.sel>td{background:none}
-.tbl:not([data-phone=grid]) .tbs{order:1;display:block}
+.tbl:not([data-phone=grid]) .tbs{order:1;display:block;height:var(--hit)}
 .tbl:not([data-phone=grid]) thead{display:none}
 .tbl:not([data-phone=grid]) :is(table,tbody,tfoot){display:block}
 .tbl:not([data-phone=grid]) tr{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 var(--s2);min-height:var(--hit);box-sizing:border-box;padding:var(--s2) var(--s3);border-bottom:1px solid var(--line)}

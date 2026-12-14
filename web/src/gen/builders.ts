@@ -1,4 +1,4 @@
-import type { Alert, Block, Boxplot, Button, Card, Chart, Choice, Command, Composer, Diagram, Diff, Editor, Expr, Face, Form, Gauge, Glance, Heat, Hero, Images, Import, Island, Keyrow, Kind, Lines, List, Match, Media, Message, Modal, Nav, Pages, Pagination, Plot, Row, Run, Scene, Screen, Secret, Section, Skeleton, Stat, Steps, Table, Terminal, Text, Timeline, Toast, Tokens, Tool, Tree, Web } from "./types.ts";
+import type { Alert, Block, Boxplot, Button, Card, Chart, Choice, Command, Composer, Diagram, Diff, Editor, Expr, Face, Filter, Form, Gauge, Glance, Heat, Hero, Images, Import, Island, Keyrow, Kind, Lines, List, Match, Media, Message, Modal, Nav, Pages, Pagination, Plot, Row, Run, Scene, Screen, Secret, Section, Skeleton, Stat, Steps, Table, Terminal, Text, Timeline, Toast, Tokens, Tool, Tree, Web } from "./types.ts";
 
 export type Of<K extends Kind> = Extract<Block, { type: K }>;
 
@@ -51,6 +51,7 @@ export const face = (fields: Face): Of<"face"> => ({ type: "face", ...fields });
 export const keyrow = (fields: Keyrow): Of<"keyrow"> => ({ type: "keyrow", ...fields });
 export const tokens = (fields: Tokens): Of<"tokens"> => ({ type: "tokens", ...fields });
 export const alert = (fields: Alert): Of<"alert"> => ({ type: "alert", ...fields });
+export const filter = (fields: Filter): Of<"filter"> => ({ type: "filter", ...fields });
 export const skeleton = (fields: Skeleton): Of<"skeleton"> => ({ type: "skeleton", ...fields });
 export const pagination = (fields: Pagination): Of<"pagination"> => ({ type: "pagination", ...fields });
 export const tree_ = (fields: Tree): Of<"tree"> => ({ type: "tree", ...fields });

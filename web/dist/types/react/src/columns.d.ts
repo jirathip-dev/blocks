@@ -8,5 +8,4 @@ type Tick = (on: boolean, label: string, set: (on: boolean) => void, off?: boole
 type Press = (t: string, label: string, go: () => void, off: boolean) => ReactNode;
 export declare function columnsPanel(b: Table, l: Layout, tick: Tick, press: Press, set: (l: Layout) => void): ReactNode;
 export declare function densityPanel(now: TableDensity, pick: (d: TableDensity) => void, close: () => void): ReactNode;
-export declare function facetPanel(b: Table, x: Column, on: Set<string>, tick: Tick, clear: ReactNode): ReactNode;
 export {};

@@ -222,7 +222,8 @@ public struct Behaviour: Equatable, Sendable {
     }
 
     private static func fields(_ b: JSONValue) -> [JSONValue] {
-        b.list("fields") + b.list("groups").flatMap { $0.list("fields") }
+        if b.type == "filter" { return [] }
+        return b.list("fields") + b.list("groups").flatMap { $0.list("fields") }
     }
 
     private static func seed(_ b: JSONValue, _ s: inout BlockState) {
@@ -233,6 +234,11 @@ public struct Behaviour: Equatable, Sendable {
         }
         if b.type == "stat", let pick = b["pick"], let name = pick.string("name"), !name.isEmpty {
             s[name] = Lit(pick["default"])
+        }
+        if b.type == "filter", let f = try? b.decode(Filter.self), let name = f.name, !name.isEmpty {
+            for (k, v) in Filter.stateEntries(name: name, fields: f.fields, active: f.active ?? [], query: f.query ?? "") {
+                s[k] = v
+            }
         }
         if b.type == "pagination", let name = b.string("name"), !name.isEmpty {
             s[name] = Lit(b["page"])

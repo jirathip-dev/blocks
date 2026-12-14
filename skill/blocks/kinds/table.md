@@ -16,6 +16,7 @@ The Rust type `Table`; in TS, `table(fields: Table)` from `web/src/gen/builders.
 | `empty` | `EmptyState` | optional |
 | `export` | `ExportFormat[]` | optional |
 | `filter` | `boolean` | optional |
+| `filters` | `TableFilters` | optional |
 | `hide` | `TablePart[]` | optional |
 | `id` | `string` | optional |
 | `more` | `Page` | optional |

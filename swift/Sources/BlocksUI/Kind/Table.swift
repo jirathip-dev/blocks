@@ -11,29 +11,41 @@ internal struct TableBlock: View {
     @Environment(\.behaved) private var behaved
     internal let block: Blocks.Table
     @State private var sort: TableOrder?
-    @State private var q = ""
-    @State private var facets: [String: Set<String>] = [:]
+    @State private var q: String
+    @State private var filters: [FilterClause]
+    @State private var typed = false
     @State private var ticked: Set<String> = []
     @State private var grid = GridState()
     @AppStorage private var stored: String
+    @AppStorage private var storedFilters: String
 
     internal init(block: Blocks.Table) {
         self.block = block
         _sort = State(initialValue: block.sort.map { TableOrder(by: $0.by, desc: $0.dir == .desc) })
+        _q = State(initialValue: block.filters?.query ?? "")
+        let key = "table-filters:\(block.id ?? "table")"
         _stored = AppStorage(wrappedValue: "", "table:\(block.id ?? "table")")
+        _storedFilters = AppStorage(wrappedValue: "", key)
+        let saved = block.filters?.action == nil ? (try? JSONDecoder().decode([FilterClause].self, from: Data((UserDefaults.standard.string(forKey: key) ?? "").utf8))) : nil
+        _filters = State(initialValue: block.filters?.active ?? saved ?? [])
     }
 
     private var thai: Bool { screenThai || locale.language.languageCode == .thai }
+    private var labelOf: (Shown) -> String { { $0.text(at: fixed.orNow, [:]) } }
+    private var fields: [FilterField] { block.filterFields(label: labelOf) }
     private var layout: Binding<ColumnLayout> { Binding { ColumnLayout.read(stored) ?? block.layout } set: { stored = $0.text } }
     private var cols: [Column] { block.laid(layout.wrappedValue) }
     private var sought: String { block.id.flatMap { behaved.seek[$0]?.q } ?? q }
-    private var narrowed: Bool { !sought.isEmpty || facets.values.contains { !$0.isEmpty } }
+    private var narrowed: Bool { !sought.isEmpty || !filters.isEmpty }
     private var kept: [Blocks.TableRow] {
-        let words = sought.lowercased().split(whereSeparator: \.isWhitespace).map(String.init)
-        let hit = { (r: Blocks.TableRow) in
-            block.faceted(r, facets, at: fixed.orNow) && words.allSatisfy { w in cols.contains { $0.shown(r.cells[$0.id], thai: thai, at: fixed.orNow).lowercased().contains(w) } }
-        }
         let all = grid.rows(block)
+        if block.filters?.action != nil { return all }
+        let words = sought.lowercased().split(whereSeparator: \.isWhitespace).map(String.init)
+        let flds = fields
+        let hit = { (r: Blocks.TableRow) in
+            block.matchesClauses(r, fields: flds, active: filters, label: labelOf)
+                && words.allSatisfy { w in cols.contains { $0.shown(r.cells[$0.id], thai: thai, at: fixed.orNow).lowercased().contains(w) } }
+        }
         return all.enumerated().filter { i, r in r.group == true ? GridState.items(all, i).contains(where: hit) : hit(r) }.map(\.element)
     }
     private var ticks: [String] { kept.map(\.id).filter(ticked.contains) }
@@ -41,9 +53,21 @@ internal struct TableBlock: View {
     internal var body: some View {
         let rows = block.sorted(kept, by: sort, at: fixed.orNow)
         let items = rows.filter { $0.group != true }
+        let flds = fields
         VStack(alignment: .leading, spacing: 0) {
-            if !block.rows.isEmpty || block.title != nil {
-                TableBar(block: block, cols: cols, shown: items.count, thai: thai, sort: $sort, q: $q, facets: $facets, layout: layout, ticked: $ticked, ticks: ticks, send: send)
+            if !block.rows.isEmpty || block.title != nil || !filters.isEmpty || block.filters != nil {
+                TableBar(block: block, cols: cols, fields: flds, shown: items.count, thai: thai, sort: $sort, q: $q, filters: $filters, layout: layout, ticked: $ticked, ticks: ticks, applyFilters: applyFilters, clearFilters: clearFilters, submitSearch: submitSearch, send: send)
+                if ticks.isEmpty, !flds.isEmpty, !filters.isEmpty {
+                    FilterBarView(
+                        fields: flds,
+                        active: filters,
+                        thai: thai,
+                        counts: { block.facetCounts(field: $0, fields: flds, active: filters, query: sought, thai: thai, label: labelOf) },
+                        tones: { block.optionTones(field: $0, label: labelOf) },
+                        onChange: applyFilters,
+                        onClear: clearFilters
+                    )
+                }
                 Rectangle().fill(look.palette.line).frame(height: 1)
             }
             if items.isEmpty {
@@ -65,100 +89,49 @@ internal struct TableBlock: View {
             GridFillStatus(block: block, fill: grid.fill, thai: thai)
         }
         .surface(look, radius: 0).modifier(FillEscape(grid: $grid))
-        .onChange(of: q) { ticked.formIntersection(kept.map(\.id)) }
-        .onChange(of: facets) { ticked.formIntersection(kept.map(\.id)) }
+        .onChange(of: q) {
+            ticked.formIntersection(kept.map(\.id))
+            typed = true
+            if q.isEmpty, block.filters?.action != nil { submitSearch() }
+        }
+        .onChange(of: filters) { ticked.formIntersection(kept.map(\.id)) }
+        .onChange(of: block.filters?.active) { if let a = block.filters?.active { filters = a } }
+        .onChange(of: block.filters?.query) { if let bq = block.filters?.query { q = bq; typed = false } }
         .onChange(of: block.rows) { grid.refused = nil }
+        .task(id: q) {
+            guard typed, !q.isEmpty, block.filters?.action != nil else { return }
+            guard (try? await Task.sleep(for: .seconds(Scale.rest))) != nil else { return }
+            submitSearch()
+        }
         .modifier(PageSaid(count: block.rows.count, paging: block.more != nil))
         .sheet(isPresented: Binding { grid.sheet != nil } set: { if !$0 { grid.sheet = nil } }) {
             if let r = rows.first(where: { $0.id == grid.sheet }) { TableSheet(block: block, row: r, rows: rows, thai: thai, grid: $grid) }
         }
     }
 
-    private func send(_ action: String, _ values: [String: JSONValue]) { act(BlockAction(action: action, values: values)) }
-}
-
-internal struct TableBar: View {
-    @Environment(\.look) private var look
-    @Environment(\.fixedNow) internal var fixed
-    internal let block: Blocks.Table
-    internal let cols: [Column]
-    internal let shown: Int
-    internal let thai: Bool
-    @Binding internal var sort: TableOrder?
-    @Binding internal var q: String
-    @Binding internal var facets: [String: Set<String>]
-    @Binding internal var layout: ColumnLayout
-    @Binding internal var ticked: Set<String>
-    internal let ticks: [String]
-    internal let send: (String, [String: JSONValue]) -> Void
-
-    internal var body: some View {
-        let n = block.rows.filter { $0.group != true }.count
-        HStack(spacing: 10) {
-            if ticks.isEmpty {
-                Text(block.title ?? "").ui(15, .bold, look)
-                if block.hide?.contains(.count) != true { Text(count(n)).ui(12, .regular, look).foregroundStyle(look.palette.mute) }
-                if block.reorder != nil, sort != nil || narrowed {
-                    Text("\(sort != nil ? "sorted" : "filtered"), so rows stay put").ui(Scale.meta, .regular, look).foregroundStyle(look.palette.mute)
-                    Button(w("asSent")) { (sort, q, facets) = (nil, "", [:]) }
-                }
-                Spacer(minLength: 4)
-                if n > 0 { controls }
-            } else {
-                Text(w("selected", ["n": "\(ticks.count)"])).ui(15, .bold, look)
-                if block.more != nil { Text("of \(n) loaded").foregroundStyle(look.palette.mute) }
-                ForEach(block.select?.actions ?? [], id: \.action) { a in
-                    Button(a.label) { send(a.action, ["rows": .array(ticks.map(JSONValue.string))]) }
-                        .foregroundStyle(a.bad == true ? look.palette.red : look.palette.foreground)
-                }
-                Spacer(minLength: 4)
-            }
-            exporter
-            if !ticks.isEmpty { Button(w("clear")) { ticked = [] } }
-        }
-        .buttonStyle(.plain).ui(13, .regular, look).padding(12)
-    }
-
-    private func count(_ n: Int) -> String {
-        guard block.more != nil else { return !narrowed ? w(n == 1 ? "row1" : "rowsN", ["n": "\(n)"]) : w("rowsOf", ["n": "\(shown)", "m": "\(n)"]) }
-        return !narrowed ? "\(n) loaded, more below\(sort != nil ? " · sorted among these" : "")" : "\(shown) of \(n) loaded"
-    }
-
-    @ViewBuilder private var controls: some View {
-        if block.filter != false {
-            SwiftUI.TextField(w("filter"), text: $q)
-                #if !os(watchOS)
-                    .textFieldStyle(.roundedBorder)
-                #endif
-                .frame(maxWidth: 240)
-        }
-        ForEach(block.columns.filter { $0.facet == true }, id: \.id) { c in facet(c) }
-        Menu(w("sort")) {
-            Button(w("asSent")) { sort = nil }
-            ForEach(cols.filter { $0.sort != false }, id: \.id) { c in
-                Button("\(c.label) ↑") { sort = TableOrder(by: c.id, desc: false) }
-                Button("\(c.label) ↓") { sort = TableOrder(by: c.id, desc: true) }
-            }
-        }
-        .fixedSize()
-        if block.hide?.contains(.density) != true { densityMenu }
-        if block.columns.count > 2, block.hide?.contains(.columns) != true { columnsMenu }
-    }
-
-    @ViewBuilder private var exporter: some View {
-        let formats = block.rows.isEmpty ? [] : block.export ?? []
-        let names = ["csv": "CSV", "xlsx": "Excel"]
-        let go = { (f: ExportFormat) in
-            let sorted: JSONValue = sort.map { .object(["by": .string($0.by), "dir": .string($0.desc ? "desc" : "asc")]) } ?? .null
-            let chosen = facets.filter { !$0.value.isEmpty }.mapValues { JSONValue.array($0.sorted().map(JSONValue.string)) }
-            send("export", ["format": .string(f.rawValue), "columns": .array(cols.map { .string($0.id) }), "sort": sorted, "q": .string(q), "facets": .object(chosen), "rows": .array(ticks.map(JSONValue.string))])
-        }
-        if formats.count == 1, let f = formats.first {
-            Button("\(w("export")) \((names[f.rawValue] ?? f.rawValue).lowercased())") { go(f) }
-        } else if !formats.isEmpty {
-            Menu(w("export")) { ForEach(formats, id: \.rawValue) { f in Button(names[f.rawValue] ?? f.rawValue) { go(f) } } }.fixedSize()
+    private func applyFilters(_ next: [FilterClause]) {
+        filters = next
+        if block.filters?.action == nil {
+            storedFilters = next.isEmpty ? "" : ((try? String(data: JSONEncoder().encode(next), encoding: .utf8)) ?? "")
+        } else if let action = block.filters?.action {
+            send(action, ["query": .string(q), "filters": .array(next.map(\.json))])
         }
     }
+
+    private func clearFilters() {
+        q = ""
+        typed = false
+        applyFilters([])
+    }
+
+    private func submitSearch() {
+        typed = false
+        if let action = block.filters?.action {
+            send(action, ["query": .string(q), "filters": .array(filters.map(\.json))])
+        }
+    }
+
+    private func send(_ action: String, _ values: [String: JSONValue]) { act(BlockAction(action: action, block: block.id, values: values)) }
 }
 
 internal struct TableCell: View {

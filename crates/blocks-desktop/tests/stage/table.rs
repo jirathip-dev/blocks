@@ -1,3 +1,6 @@
+#[path = "filter.rs"]
+mod filter;
+
 use crate::support::run::{fixture, key, run, sent};
 use blocks_desktop::Event;
 use serde_json::{json, Value};
@@ -30,6 +33,7 @@ fn export_sends_the_format_shown_columns_sort_filter_and_ticked_rows() {
         "sort": {"by": "due", "dir": "asc"},
         "q": "",
         "facets": {},
+        "filters": [],
         "rows": ["INV-0133"]
     });
     assert_eq!(sent(&events), [("invoices".into(), "export".into(), want)]);
@@ -112,8 +116,10 @@ fn header_bands_name_their_quarters() {
 #[test]
 fn a_facet_keeps_the_rows_with_a_ticked_value_and_the_filter_narrows_them_further() {
     let mut r = budget();
-    r.press("department");
-    r.press("Department Engineering");
+    r.press("+ Add filter");
+    r.press("Filter by Department");
+    r.press("Engineering (2)");
+    r.press("Apply");
     assert!(r.has("Cloud hosting") && r.has("Laptops") && !r.has("Office rent"));
     assert!(r.has("2 of 6 rows"));
     r.press("Filter Budget 2027");

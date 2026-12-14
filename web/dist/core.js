@@ -55,12 +55,13 @@ var hooks = {
   keyrow: { variant: null, parts: [] },
   tokens: { variant: null, parts: [] },
   alert: { variant: null, parts: ["title", "actions"] },
+  filter: { variant: null, parts: [] },
   skeleton: { variant: null, parts: [] },
   pagination: { variant: null, parts: [] },
   tree: { variant: null, parts: ["title"] },
   command: { variant: null, parts: [] }
 };
-var roles = { modal: "dialog", sheet: "dialog", section: "region", form: "form", config: "form", nav: "navigation", chart: "figure", plot: "figure", toast: "status", message: "article", sidebar: "navigation", heat: "figure", boxplot: "figure", glance: "status", terminal: "log", face: "img", keyrow: "toolbar", alert: "status", skeleton: "status", pagination: "navigation" };
+var roles = { modal: "dialog", sheet: "dialog", section: "region", form: "form", config: "form", nav: "navigation", chart: "figure", plot: "figure", toast: "status", message: "article", sidebar: "navigation", heat: "figure", boxplot: "figure", glance: "status", terminal: "log", face: "img", keyrow: "toolbar", filter: "region", alert: "status", skeleton: "status", pagination: "navigation" };
 var names = ["label", "title", "header", "question", "alt", "file", "command", "placeholder", "name"];
 var hosts = { screen: "blocks", modal: "blocks", sheet: "blocks", section: "blocks", card: "blocks", message: "blocks", tool: "blocks", list: "rows", scene: "lanes", row: "rounds", table: "rows", tokens: "rows" };
 var walked = ["blocks", "rows", "buttons", "rounds", "lanes"];
@@ -304,9 +305,7 @@ function start(screen2) {
     const held2 = (f) => f["type"] === "tick" ? f["on"] === true ? f["value"] ?? "" : false : f["value"] ?? f["values"] ?? f["files"] ?? (rec(f["file"]) ? [f["file"]] : f["type"] === "slider" ? f["min"] : null);
     for (const f of named(b)) s[String(f["name"])] = lit(f, held2(f));
     if ((b["type"] === "chips" || b["type"] === "choice") && typeof b["name"] === "string") s[b["name"]] = plain(Array.isArray(b["selected"]) ? b["selected"][0] : b["selected"] ?? null);
-    if (b["type"] === "pagination" && typeof b["name"] === "string" && b["name"] !== "") s[b["name"]] = plain(b["page"] ?? null);
-    if (b["type"] === "stat" && rec(b["pick"]) && typeof b["pick"]["name"] === "string" && b["pick"]["name"] !== "") s[b["pick"]["name"]] = plain(b["pick"]["default"] ?? null);
-    if (b["type"] === "timeline" && b["fold"] === "one" && typeof b["id"] === "string" && b["id"] !== "") s[b["id"]] = openParentId(list(b["tracks"]));
+    seedKind(b, s);
     kids(b).forEach(seed);
   };
   if (rec(screen2)) {
@@ -314,6 +313,41 @@ function start(screen2) {
     seed(screen2);
   }
   return s;
+}
+function seedKind(b, s) {
+  if (b["type"] === "filter") seedFilter(b, s);
+  if (b["type"] === "pagination" && typeof b["name"] === "string" && b["name"] !== "") s[b["name"]] = plain(b["page"] ?? null);
+  if (b["type"] === "stat" && rec(b["pick"]) && typeof b["pick"]["name"] === "string" && b["pick"]["name"] !== "") s[b["pick"]["name"]] = plain(b["pick"]["default"] ?? null);
+  if (b["type"] === "timeline" && b["fold"] === "one" && typeof b["id"] === "string" && b["id"] !== "") s[b["id"]] = openParentId(list(b["tracks"]));
+}
+function seedFilter(b, s) {
+  const name = typeof b["name"] === "string" ? b["name"] : "";
+  if (!name) return;
+  const active = list(b["active"]);
+  const query = typeof b["query"] === "string" ? b["query"] : "";
+  s[name] = active.length > 0 ? active.length : null;
+  s[`${name}.query`] = query ? query : null;
+  for (const f of list(b["fields"])) {
+    const id = typeof f["id"] === "string" ? f["id"] : "";
+    if (!id) continue;
+    const kind = typeof f["kind"] === "string" ? f["kind"] : "";
+    const clause = active.find((c) => c["field"] === id);
+    const vals = clause && Array.isArray(clause["values"]) ? clause["values"].filter((v) => typeof v === "string") : [];
+    s[`${name}.${id}.op`] = clause && typeof clause["op"] === "string" ? clause["op"] : null;
+    s[`${name}.${id}`] = clause ? seedValue(kind, vals) : null;
+  }
+}
+function seedValue(kind, vals) {
+  const first = vals[0] ?? "";
+  if (kind === "bool") {
+    const lo = first.trim().toLowerCase();
+    if (["true", "yes", "1"].includes(lo)) return true;
+    return ["false", "no", "0"].includes(lo) ? false : null;
+  }
+  if (kind !== "number" || vals.length !== 1) return vals.join(",");
+  const cleaned = first.replace(/[,\s]/g, "");
+  const n = /^[+-]?([0-9]+\.?[0-9]*|\.[0-9]+)$/.test(cleaned) ? Number(cleaned) : NaN;
+  return Number.isFinite(n) ? n : vals.join(",");
 }
 function view(screen2, s) {
   const v = { hidden: /* @__PURE__ */ new Set(), disabled: /* @__PURE__ */ new Set(), says: {}, acts: /* @__PURE__ */ new Set(), values: {} };
@@ -796,8 +830,8 @@ function node(v, kinds3, state) {
   const kind = str(b, "type") ?? "";
   const field = Object.entries(hooks).find(([k]) => k === kind)?.[1].variant;
   const variant = field ? str(b, field) : null;
-  const shown2 = "show" in b && isExpr(b["show"]) ? evaluate(b["show"], state) : true;
-  const off2 = shown2 === null || shown2 === false;
+  const shown3 = "show" in b && isExpr(b["show"]) ? evaluate(b["show"], state) : true;
+  const off2 = shown3 === null || shown3 === false;
   const drawn2 = off2 ? "hidden" : kinds3.includes(kind) ? "native" : "fallback";
   const split = drawn2 === "native" ? columns(b) : null;
   const veiled = split && isBlk(b["pill"]) && b["pill"]["open"] !== true ? split[3] : [];
@@ -1268,6 +1302,7 @@ var face = (fields) => ({ type: "face", ...fields });
 var keyrow = (fields) => ({ type: "keyrow", ...fields });
 var tokens = (fields) => ({ type: "tokens", ...fields });
 var alert = (fields) => ({ type: "alert", ...fields });
+var filter = (fields) => ({ type: "filter", ...fields });
 var skeleton = (fields) => ({ type: "skeleton", ...fields });
 var pagination = (fields) => ({ type: "pagination", ...fields });
 var tree_ = (fields) => ({ type: "tree", ...fields });
@@ -1650,6 +1685,405 @@ function tokenKey(k, o) {
   return k.key === "Backspace" && o.typed === "" && o.tokens > 0 ? { drop: true } : null;
 }
 
+// src/core/kind/table.ts
+var MON = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ");
+var THAI = "\u0E21.\u0E04. \u0E01.\u0E1E. \u0E21\u0E35.\u0E04. \u0E40\u0E21.\u0E22. \u0E1E.\u0E04. \u0E21\u0E34.\u0E22. \u0E01.\u0E04. \u0E2A.\u0E04. \u0E01.\u0E22. \u0E15.\u0E04. \u0E1E.\u0E22. \u0E18.\u0E04.".split(" ");
+var option = (c, value2) => c.options?.find((o) => o.value === value2);
+function shown2(c, v, thai = false) {
+  const u = cellValue(v);
+  if (u === void 0) return "";
+  if (typeof u === "boolean") return u ? "yes" : "no";
+  if (Array.isArray(u)) return u.map((n) => number(c, n)).join(", ");
+  if (isAct(u)) return u.label;
+  if (typeof u === "object") return typeof u.text === "string" ? u.text : typeof u.text === "number" ? String(u.text) : "";
+  if (typeof u === "number") return number(c, u);
+  if (c.kind === "pick") return option(c, u)?.label ?? u;
+  return c.kind === "date" ? dated(u, c.era === "be", thai) : u;
+}
+function dated(v, be, thai) {
+  const d = /^(\d+)-(\d+)-(\d+)$/.exec(v);
+  const month = d && (be && thai ? THAI : MON)[Number(d[2]) - 1];
+  return d && month ? `${Number(d[3])} ${month} ${Number(d[1]) + (be ? 543 : 0)}` : v;
+}
+function worked(b, r) {
+  if (!b.calc || r.group) return r;
+  const cells = { ...r.cells };
+  for (const c of b.columns) {
+    const e = b.calc[c.id];
+    if (e == null) continue;
+    const s = Object.fromEntries(
+      Object.entries(cells).map(([k, v2]) => {
+        const u = cellValue(v2);
+        return [k, u === void 0 || Array.isArray(u) || isAct(u) ? null : typeof u !== "object" ? u : typeof u.text === "string" || typeof u.text === "number" ? u.text : null];
+      })
+    );
+    const v = evaluate(e, s);
+    if (typeof v === "number" || typeof v === "string") cells[c.id] = keepBadge(cells[c.id], v);
+    else delete cells[c.id];
+  }
+  return { ...r, cells };
+}
+var numeric = (c) => c.kind === "number" || c.kind === "money" || c.kind === "bar";
+var cellText = (c, v, thai) => {
+  const u = cellValue(v);
+  if (isAct(u)) return u.label;
+  return typeof u === "object" && !Array.isArray(u) ? value(u.text) : shown2(c, v, thai);
+};
+var sortKey = (c, v) => {
+  const u = cellValue(v);
+  return c.kind === "date" && typeof u === "string" ? u : cellText(c, v, false).toLowerCase();
+};
+var cmp = (c, a, b) => {
+  const ua = cellValue(a), ub = cellValue(b);
+  return numeric(c) && typeof ua === "number" && typeof ub === "number" ? ua - ub : sortKey(c, a) < sortKey(c, b) ? -1 : sortKey(c, a) > sortKey(c, b) ? 1 : 0;
+};
+function facets(b, c) {
+  const cells = b.rows.flatMap((r) => r.group || r.cells[c.id] === void 0 ? [] : [r.cells[c.id]]).filter((v) => v !== void 0);
+  return [...new Set(cells.sort((x, y) => cmp(c, x, y)).map((v) => cellText(c, v, false)))];
+}
+
+// src/core/kind/filter.ts
+var OPS = {
+  pick: ["is", "is_not"],
+  text: ["is", "is_not", "contains"],
+  number: ["gt", "lt", "between", "is", "is_not"],
+  date: ["between", "gt", "lt", "is"],
+  bool: ["is"]
+};
+var ARITY = { is: (n) => n > 0, is_not: (n) => n > 0, contains: (n) => n === 1, gt: (n) => n === 1, lt: (n) => n === 1, between: (n) => n === 2 };
+var SIGNS = { THB: "\u0E3F", USD: "$", EUR: "\u20AC" };
+var ISO = /^\d{4}-\d{2}-\d{2}$/;
+var isRec3 = (v) => typeof v === "object" && v !== null && !Array.isArray(v);
+var isClause = (v) => isRec3(v) && typeof v["field"] === "string" && typeof v["op"] === "string" && Array.isArray(v["values"]) && v["values"].every((x) => typeof x === "string");
+var allowedOps = (kind) => OPS[kind];
+function opLabel(op) {
+  if (op === "is_not") return "is not";
+  if (op === "gt") return ">";
+  if (op === "lt") return "<";
+  return op;
+}
+function opsFor(field) {
+  const base = allowedOps(field.kind);
+  if (!field.ops?.length) return base;
+  const kept2 = field.ops.filter((o) => base.includes(o));
+  return kept2.length ? kept2 : base;
+}
+function allowsOp(field, op) {
+  if (!allowedOps(field.kind).includes(op)) return false;
+  return !field.ops || field.ops.includes(op);
+}
+function defaultOp(field) {
+  const first = field.ops?.[0];
+  if (first && allowsOp(field, first)) return first;
+  if (field.kind === "pick" || field.kind === "bool") return "is";
+  if (field.kind === "text") return field.options?.length ? "is" : "contains";
+  if (field.kind === "number") return "gt";
+  if (field.kind === "date") return "between";
+  return "is";
+}
+function parseFilterNumber(raw) {
+  const cleaned = raw.replace(/[,\s]/g, "");
+  if (!/^[+-]?([0-9]+\.?[0-9]*|\.[0-9]+)$/.test(cleaned)) return null;
+  const n = Number(cleaned);
+  return Number.isFinite(n) ? n : null;
+}
+function parseFilterBool(raw) {
+  const s = raw.trim().toLowerCase();
+  if (s === "true" || s === "yes" || s === "1") return true;
+  if (s === "false" || s === "no" || s === "0") return false;
+  return null;
+}
+function groupedNum(v, digits, fixed2) {
+  const s = Math.abs(v).toFixed(digits);
+  const [intPart = "0", fracRaw = ""] = s.split(".");
+  const frac = fixed2 ? fracRaw : fracRaw.replace(/0+$/, "");
+  const intGrouped = intPart.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  const out = frac ? `${intGrouped}.${frac}` : intGrouped;
+  return v < 0 && /[1-9]/.test(out) ? `-${out}` : out;
+}
+function formatFilterValue(field, value2, thai = false) {
+  if (field.kind === "pick" || field.kind === "text") {
+    return field.options?.find((o) => o.value === value2)?.label ?? value2;
+  }
+  if (field.kind === "bool") {
+    const b = parseFilterBool(value2);
+    if (b === null) return value2;
+    return b ? "yes" : "no";
+  }
+  if (field.kind === "date") return dated(value2, field.era === "be", thai);
+  if (field.kind === "number") {
+    const n = parseFilterNumber(value2);
+    if (n === null) return value2;
+    if (field.currency) {
+      const fixed2 = Math.abs(n - Math.trunc(n)) > 1e-9;
+      return `${SIGNS[field.currency] ?? field.currency}${groupedNum(n, 2, fixed2)}`;
+    }
+    const fmt = groupedNum(n, 2, false);
+    return field.unit ? `${fmt} ${field.unit}` : fmt;
+  }
+  return value2;
+}
+function formatClauseValues(field, clause, thai = false) {
+  if (clause.op === "between" && clause.values.length >= 2) {
+    const a = formatFilterValue(field, clause.values[0] ?? "", thai);
+    const b = formatFilterValue(field, clause.values[1] ?? "", thai);
+    const both = `${a} \u2013 ${b}`;
+    return [both, both];
+  }
+  const parts = clause.values.map((v) => formatFilterValue(field, v, thai));
+  const full = parts.join(", ");
+  const short = parts.length > 2 ? `${parts[0] ?? ""}, ${parts[1] ?? ""} +${parts.length - 2}` : full;
+  return [short, full];
+}
+function upsertClause(active, next) {
+  const idx = active.findIndex((c) => c.field === next.field && c.op === next.op);
+  if (idx < 0) return [...active, next];
+  return active.map((c, i) => {
+    if (i !== idx) return c;
+    if (next.op === "is" || next.op === "is_not") {
+      const merged = [...c.values];
+      for (const v of next.values) if (!merged.includes(v)) merged.push(v);
+      return { ...c, values: merged };
+    }
+    return { ...c, values: [...next.values] };
+  });
+}
+function legacyFacets(active) {
+  const out = {};
+  for (const c of active) {
+    if (c.op !== "is") continue;
+    const list3 = out[c.field] ?? (out[c.field] = []);
+    for (const v of c.values) if (!list3.includes(v)) list3.push(v);
+  }
+  return out;
+}
+function fieldFromColumn(b, col) {
+  let kind;
+  if (col.kind === "tone" || col.kind === "pick") kind = "pick";
+  else if (col.kind === "text") kind = "text";
+  else if (col.kind === "number" || col.kind === "money" || col.kind === "bar") kind = "number";
+  else if (col.kind === "date") kind = "date";
+  else if (col.kind === "check") kind = "bool";
+  else return null;
+  let options;
+  if (col.kind === "pick") options = col.options ?? void 0;
+  else if (col.kind === "tone" || col.kind === "text") {
+    const vals = facets(b, col);
+    if (vals.length) options = vals.map((v) => ({ value: v, label: v }));
+  }
+  return {
+    id: col.id,
+    label: col.label,
+    kind,
+    ...options ? { options } : {},
+    ...col.unit ? { unit: col.unit } : {},
+    ...col.currency ? { currency: col.currency } : {},
+    ...col.era ? { era: col.era } : {}
+  };
+}
+function tableFilterFields(b) {
+  const extra = b.filters?.fields ?? [];
+  const out = [];
+  for (const c of b.columns) {
+    if (c.facet !== true) continue;
+    const override = extra.find((f) => f.id === c.id);
+    const derived = override ?? fieldFromColumn(b, c);
+    if (derived) out.push(derived);
+  }
+  for (const f of extra) {
+    if (!out.some((x) => x.id === f.id)) out.push(f);
+  }
+  return out;
+}
+function matchPick(col, cell, clause) {
+  const plain3 = cellValue(cell);
+  const raw = typeof plain3 === "string" ? plain3 : "";
+  const disp = shown2(col, cell, false);
+  const hit2 = (v) => {
+    const lo = v.toLowerCase();
+    return lo === raw.toLowerCase() || lo === disp.toLowerCase();
+  };
+  if (clause.op === "is") return clause.values.some(hit2);
+  if (clause.op === "is_not") return !clause.values.some(hit2);
+  return false;
+}
+function matchText(col, cell, clause) {
+  const disp = shown2(col, cell, false).toLowerCase();
+  if (clause.op === "is") return clause.values.some((v) => v.toLowerCase() === disp);
+  if (clause.op === "is_not") return !clause.values.some((v) => v.toLowerCase() === disp);
+  if (clause.op === "contains") return disp.includes((clause.values[0] ?? "").toLowerCase());
+  return false;
+}
+function matchNumber(cell, clause) {
+  const plain3 = cellValue(cell);
+  if (typeof plain3 !== "number" || !Number.isFinite(plain3)) return false;
+  if (clause.op === "gt") {
+    const b = parseFilterNumber(clause.values[0] ?? "");
+    return b !== null && plain3 > b;
+  }
+  if (clause.op === "lt") {
+    const b = parseFilterNumber(clause.values[0] ?? "");
+    return b !== null && plain3 < b;
+  }
+  if (clause.op === "between") {
+    const lo = parseFilterNumber(clause.values[0] ?? "");
+    const hi = parseFilterNumber(clause.values[1] ?? "");
+    return lo !== null && hi !== null && plain3 >= lo && plain3 <= hi;
+  }
+  const targets = clause.values.map(parseFilterNumber).filter((n) => n !== null);
+  if (clause.op === "is") return targets.some((t) => Math.abs(plain3 - t) <= Number.EPSILON);
+  if (clause.op === "is_not") return !targets.some((t) => Math.abs(plain3 - t) <= Number.EPSILON);
+  return false;
+}
+function matchDate(cell, clause) {
+  const plain3 = cellValue(cell);
+  if (typeof plain3 !== "string") return false;
+  const d = plain3.trim();
+  if (!d) return false;
+  if (clause.op === "between") {
+    const lo = (clause.values[0] ?? "").trim();
+    const hi = (clause.values[1] ?? "").trim();
+    return lo !== "" && hi !== "" && d >= lo && d <= hi;
+  }
+  if (clause.op === "gt") return d > (clause.values[0] ?? "").trim();
+  if (clause.op === "lt") return d < (clause.values[0] ?? "").trim();
+  if (clause.op === "is") return clause.values.some((v) => d === v.trim());
+  return false;
+}
+function matchBool(cell, clause) {
+  const plain3 = cellValue(cell);
+  if (typeof plain3 !== "boolean" || clause.op !== "is") return false;
+  return clause.values.map(parseFilterBool).some((t) => t === plain3);
+}
+function cellMatchesClause(col, cell, field, clause) {
+  if (cell === void 0) return false;
+  if (field.kind === "pick") return matchPick(col, cell, clause);
+  if (field.kind === "text") return matchText(col, cell, clause);
+  if (field.kind === "number") return matchNumber(cell, clause);
+  if (field.kind === "date") return matchDate(cell, clause);
+  if (field.kind === "bool") return matchBool(cell, clause);
+  return true;
+}
+function matchesClauses(b, r, fields, active) {
+  return active.every((clause) => {
+    const col = b.columns.find((c) => c.id === clause.field);
+    const field = fields.find((f) => f.id === clause.field);
+    if (!col || !field) return true;
+    return cellMatchesClause(col, r.cells[col.id], field, clause);
+  });
+}
+function matchesTable(b, r, fields, active, query, thai = false) {
+  if (!matchesClauses(b, r, fields, active)) return false;
+  const words2 = query.toLowerCase().trim().split(/\s+/).filter(Boolean);
+  if (!words2.length) return true;
+  const line2 = b.columns.map((c) => shown2(c, r.cells[c.id], thai).toLowerCase()).join(" ");
+  return words2.every((w) => line2.includes(w));
+}
+function facetCounts(b, field, fields, active, query, thai = false) {
+  const out = /* @__PURE__ */ new Map();
+  const col = b.columns.find((c) => c.id === field.id);
+  if (!col) return out;
+  const others = active.filter((c) => c.field !== field.id);
+  for (const row2 of b.rows) {
+    if (row2.group) continue;
+    const r = worked(b, row2);
+    if (!matchesTable(b, r, fields, others, query, thai)) continue;
+    const cell = r.cells[col.id];
+    if (cell === void 0) continue;
+    const plain3 = cellValue(cell);
+    const key = col.kind === "pick" && typeof plain3 === "string" ? plain3 : shown2(col, cell, false);
+    out.set(key, (out.get(key) ?? 0) + 1);
+  }
+  return out;
+}
+function optionTones(b, field) {
+  const out = /* @__PURE__ */ new Map();
+  const col = b.columns.find((c) => c.id === field.id);
+  if (!col || col.kind !== "tone") return out;
+  for (const row2 of b.rows) {
+    const cell = row2.cells[col.id];
+    const plain3 = cellValue(cell);
+    if (plain3 && typeof plain3 === "object" && !Array.isArray(plain3) && typeof plain3.tone === "string") {
+      out.set(shown2(col, cell, false), plain3.tone);
+    }
+  }
+  return out;
+}
+function validateFilterClauses(fields, active) {
+  const ids2 = /* @__PURE__ */ new Set();
+  for (const f of fields) {
+    if (!f.id.trim()) return "a filter field needs an `id`";
+    if (ids2.has(f.id)) return `two filter fields with the id ${f.id}`;
+    ids2.add(f.id);
+  }
+  for (const c of active) {
+    const f = fields.find((x) => x.id === c.field);
+    if (!f) return `filter clause names unknown field \`${c.field}\``;
+    if (!allowsOp(f, c.op)) return `operator \`${c.op}\` is not allowed for field \`${c.field}\``;
+    const nonEmpty = c.values.every((v) => v.trim() !== "");
+    const countOk = nonEmpty && ARITY[c.op](c.values.length);
+    if (!countOk) return `operator \`${c.op}\` on \`${c.field}\` has invalid values`;
+    if (f.kind === "number" && !c.values.every((v) => parseFilterNumber(v) !== null)) return `number filter \`${c.field}\` has a non-numeric value`;
+    if (f.kind === "date" && !c.values.every((v) => ISO.test(v.trim()))) return `date filter \`${c.field}\` requires ISO YYYY-MM-DD values`;
+    if (f.kind === "bool" && !c.values.every((v) => parseFilterBool(v) !== null)) return `bool filter \`${c.field}\` requires boolean values`;
+  }
+  return void 0;
+}
+function filterStateKeys(o) {
+  const name = typeof o["name"] === "string" ? o["name"] : "";
+  if (!name) return [];
+  const keys = [name, `${name}.query`];
+  if (Array.isArray(o["fields"])) {
+    for (const f of o["fields"]) {
+      if (isRec3(f) && typeof f["id"] === "string" && f["id"]) {
+        keys.push(`${name}.${f["id"]}`, `${name}.${f["id"]}.op`);
+      }
+    }
+  }
+  return keys;
+}
+function filterStateEntries(name, fields, active, query) {
+  const out = {
+    [name]: active.length > 0 ? active.length : null,
+    [`${name}.query`]: query ? query : null
+  };
+  for (const f of fields) {
+    const clause = active.find((c) => c.field === f.id);
+    out[`${name}.${f.id}.op`] = clause ? clause.op : null;
+    if (!clause) {
+      out[`${name}.${f.id}`] = null;
+    } else if (f.kind === "bool") {
+      out[`${name}.${f.id}`] = parseFilterBool(clause.values[0] ?? "");
+    } else if (f.kind === "number" && clause.values.length === 1) {
+      const n = parseFilterNumber(clause.values[0] ?? "");
+      out[`${name}.${f.id}`] = n !== null ? n : clause.values.join(",");
+    } else {
+      out[`${name}.${f.id}`] = clause.values.join(",");
+    }
+  }
+  return out;
+}
+function readStoredFilters(raw) {
+  if (!raw) return null;
+  try {
+    const v = JSON.parse(raw);
+    return Array.isArray(v) && v.every(isClause) ? v : null;
+  } catch {
+    return null;
+  }
+}
+function filterFallback(f) {
+  const parts = [];
+  for (const c of f.active ?? []) {
+    const field = f.fields.find((x) => x.id === c.field);
+    if (!field) continue;
+    const [short] = formatClauseValues(field, c, false);
+    parts.push(`${field.label} ${opLabel(c.op)} ${short}`);
+  }
+  const subtitle = parts.length ? parts.join(" \xB7 ") : f.count ?? void 0;
+  return subtitle !== void 0 ? { title: "Filters", subtitle } : { title: "Filters" };
+}
+
 // src/core/kind/face.ts
 var kook = { name: "kook", left: "(", right: ")", eye: "\xB0", mouth: "v" };
 var masks = [
@@ -1829,6 +2263,7 @@ var kinds = {
   "diff": "Diff",
   "editor": "Editor",
   "face": "Face",
+  "filter": "Filter",
   "form": "Form",
   "gauge": "Gauge",
   "glance": "Glance",
@@ -2256,6 +2691,7 @@ var defs = {
             "keyrow",
             "tokens",
             "alert",
+            "filter",
             "skeleton",
             "pagination",
             "tree",
@@ -3101,6 +3537,19 @@ var defs = {
         "properties": {
           "type": {
             "const": "alert",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type"
+        ],
+        "type": "object"
+      },
+      {
+        "$ref": "#/$defs/Filter",
+        "properties": {
+          "type": {
+            "const": "filter",
             "type": "string"
           }
         },
@@ -5969,6 +6418,204 @@ var defs = {
         "enum": [
           "group",
           "all"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
+      }
+    ]
+  },
+  "Filter": {
+    "additionalProperties": true,
+    "properties": {
+      "action": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "active": {
+        "items": {
+          "$ref": "#/$defs/FilterClause"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "count": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "fields": {
+        "items": {
+          "$ref": "#/$defs/FilterField"
+        },
+        "type": "array"
+      },
+      "id": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "name": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "placeholder": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "query": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "search": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "show": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Expr"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "required": [
+      "fields"
+    ],
+    "type": "object"
+  },
+  "FilterClause": {
+    "properties": {
+      "field": {
+        "type": "string"
+      },
+      "op": {
+        "$ref": "#/$defs/FilterOp"
+      },
+      "values": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      }
+    },
+    "required": [
+      "field",
+      "op",
+      "values"
+    ],
+    "type": "object"
+  },
+  "FilterField": {
+    "properties": {
+      "currency": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "era": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Era"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "id": {
+        "type": "string"
+      },
+      "kind": {
+        "$ref": "#/$defs/FilterKind"
+      },
+      "label": {
+        "type": "string"
+      },
+      "ops": {
+        "items": {
+          "$ref": "#/$defs/FilterOp"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "options": {
+        "items": {
+          "$ref": "#/$defs/PickOption"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "placeholder": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "unit": {
+        "type": [
+          "string",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "id",
+      "label",
+      "kind"
+    ],
+    "type": "object"
+  },
+  "FilterKind": {
+    "anyOf": [
+      {
+        "enum": [
+          "pick",
+          "text",
+          "number",
+          "date",
+          "bool"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
+      }
+    ]
+  },
+  "FilterOp": {
+    "anyOf": [
+      {
+        "enum": [
+          "is",
+          "is_not",
+          "contains",
+          "gt",
+          "lt",
+          "between"
         ],
         "type": "string"
       },
@@ -13550,6 +14197,16 @@ var defs = {
           "null"
         ]
       },
+      "filters": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/TableFilters"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "hide": {
         "items": {
           "$ref": "#/$defs/TablePart"
@@ -13658,6 +14315,41 @@ var defs = {
         "type": "string"
       }
     ]
+  },
+  "TableFilters": {
+    "properties": {
+      "action": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "active": {
+        "items": {
+          "$ref": "#/$defs/FilterClause"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "fields": {
+        "items": {
+          "$ref": "#/$defs/FilterField"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "query": {
+        "type": [
+          "string",
+          "null"
+        ]
+      }
+    },
+    "type": "object"
   },
   "TablePart": {
     "anyOf": [
@@ -16081,7 +16773,7 @@ var LINKS = ["url", "href", "link", "open", "src"];
 var KINDS2 = Object.keys(kinds);
 var isObj = (v) => typeof v === "object" && v !== null && !Array.isArray(v);
 var str2 = (v) => typeof v === "string" ? v : void 0;
-var sorted = (o) => Object.keys(o).sort();
+var sorted2 = (o) => Object.keys(o).sort();
 var linkable = (url2) => {
   const head = url2.replace(/[\u0000-\u0020\u007f-\u009f]/g, "").split(/[/?#]/, 1)[0] ?? "";
   const at2 = head.indexOf(":");
@@ -16242,6 +16934,98 @@ function unscreen(s) {
   if (n > 3) return "a footer with more than three buttons";
   return void 0;
 }
+function unfilter(o) {
+  const action = str2(o["action"]);
+  const name = str2(o["name"]);
+  if (!action && !name) return "a filter needs `action` or `name`";
+  const fields = Array.isArray(o["fields"]) ? o["fields"].filter(isObj) : [];
+  const active = Array.isArray(o["active"]) ? o["active"].filter(isObj) : [];
+  return unfilterClauses(fields, active);
+}
+function untable(o) {
+  const f = o["filters"];
+  if (!isObj(f)) return void 0;
+  const cols = Array.isArray(o["columns"]) ? o["columns"].filter(isObj) : [];
+  const extra = Array.isArray(f["fields"]) ? f["fields"].filter(isObj) : [];
+  const extraIds = /* @__PURE__ */ new Set();
+  for (const x of extra) {
+    const id = str2(x["id"]) ?? "";
+    if (extraIds.has(id)) return `two filter fields with the id ${id}`;
+    extraIds.add(id);
+  }
+  const fields = facetFields(cols, extra);
+  for (const x of extra) if (!fields.some((y) => y["id"] === x["id"])) fields.push(x);
+  const active = Array.isArray(f["active"]) ? f["active"].filter(isObj) : [];
+  return unfilterClauses(fields, active);
+}
+function facetFields(cols, extra) {
+  const fields = [];
+  for (const c of cols) {
+    if (c["facet"] !== true) continue;
+    const id = str2(c["id"]) ?? "";
+    const override = extra.find((x) => x["id"] === id);
+    if (override) {
+      fields.push(override);
+      continue;
+    }
+    const kind = COLUMN_FILTER[str2(c["kind"]) ?? ""];
+    if (kind) fields.push({ id, kind });
+  }
+  return fields;
+}
+var COLUMN_FILTER = { tone: "pick", pick: "pick", text: "text", number: "number", money: "number", bar: "number", date: "date", check: "bool" };
+var FILTER_OPS = {
+  pick: ["is", "is_not"],
+  text: ["is", "is_not", "contains"],
+  number: ["gt", "lt", "between", "is", "is_not"],
+  date: ["between", "gt", "lt", "is"],
+  bool: ["is"]
+};
+function unfilterClauses(fields, active) {
+  const ids2 = /* @__PURE__ */ new Set();
+  for (const f of fields) {
+    const id = str2(f["id"]) ?? "";
+    if (!id.trim()) return "a filter field needs an `id`";
+    if (ids2.has(id)) return `two filter fields with the id ${id}`;
+    ids2.add(id);
+  }
+  for (const c of active) {
+    const why = unclause(fields, c);
+    if (why) return why;
+  }
+  return void 0;
+}
+var ARITY2 = { is: (n) => n > 0, is_not: (n) => n > 0, contains: (n) => n === 1, gt: (n) => n === 1, lt: (n) => n === 1, between: (n) => n === 2 };
+var VALUE_OK = {
+  number: [(v) => /^[+-]?([0-9]+\.?[0-9]*|\.[0-9]+)$/.test(v.replace(/[,\s]/g, "")) && Number.isFinite(Number(v.replace(/[,\s]/g, ""))), "has a non-numeric value"],
+  date: [(v) => /^\d{4}-\d{2}-\d{2}$/.test(v.trim()), "requires ISO YYYY-MM-DD values"],
+  bool: [(v) => ["true", "false", "yes", "no", "1", "0"].includes(v.trim().toLowerCase()), "requires boolean values"]
+};
+function unclause(fields, c) {
+  const fid = str2(c["field"]) ?? "";
+  const f = fields.find((x) => x["id"] === fid);
+  if (!f) return `filter clause names unknown field \`${fid}\``;
+  const kind = str2(f["kind"]) ?? "";
+  const op = str2(c["op"]) ?? "";
+  const custom = Array.isArray(f["ops"]) ? f["ops"].filter((x) => typeof x === "string") : void 0;
+  if (!(FILTER_OPS[kind] ?? []).includes(op) || custom && !custom.includes(op)) return `operator \`${op}\` is not allowed for field \`${fid}\``;
+  const vals = Array.isArray(c["values"]) ? c["values"].filter((x) => typeof x === "string") : [];
+  if (!vals.every((v) => v.trim() !== "") || !(ARITY2[op]?.(vals.length) ?? false)) return `operator \`${op}\` on \`${fid}\` has invalid values`;
+  const check2 = VALUE_OK[kind];
+  return check2 && !vals.every(check2[0]) ? `${kind} filter \`${fid}\` ${check2[1]}` : void 0;
+}
+function filterKeys(o) {
+  const name = str2(o["name"]);
+  if (!name) return [];
+  const out = [name, `${name}.query`];
+  if (Array.isArray(o["fields"])) {
+    for (const f of o["fields"]) {
+      const id = isObj(f) ? str2(f["id"]) : void 0;
+      if (id) out.push(`${name}.${id}`, `${name}.${id}.op`);
+    }
+  }
+  return out;
+}
 function untimelineTracks(xs) {
   for (const r of xs) {
     if (!isObj(r)) continue;
@@ -16333,7 +17117,7 @@ var Walk = class {
       if (first !== void 0) this.out.push({ fault: "act-twice", block: scope, action, at: [first, at2] });
     }
     const value2 = str2(v["value"]);
-    for (const k of sorted(v)) if (k !== "fallback" && (isObj(v[k]) || Array.isArray(v[k]))) this.sends(v[k], `${at2}/${k}`, k === "acts" && value2 !== void 0 ? `${scope}/${value2}` : scope);
+    for (const k of sorted2(v)) if (k !== "fallback" && (isObj(v[k]) || Array.isArray(v[k]))) this.sends(v[k], `${at2}/${k}`, k === "acts" && value2 !== void 0 ? `${scope}/${value2}` : scope);
   }
   core(kind, o, top) {
     const def = defs[kinds[kind] ?? ""];
@@ -16341,8 +17125,8 @@ var Walk = class {
       this.out.push({ fault: "shape", kind, why: "a block that does not fit its kind" });
     } else {
       const known = props(def, top);
-      for (const field of sorted(top)) if (!(field in known) && field !== "type" && field !== "fallback") this.out.push({ fault: "extra", kind, field });
-      const why = kind === "steps" ? unplaced(top) : kind === "row" ? unrow(top, o) : kind === "stat" ? unstat(top) : kind === "screen" ? unscreen(top) : kind === "timeline" ? untimeline(top) : void 0;
+      for (const field of sorted2(top)) if (!(field in known) && field !== "type" && field !== "fallback") this.out.push({ fault: "extra", kind, field });
+      const why = kind === "steps" ? unplaced(top) : kind === "row" ? unrow(top, o) : kind === "stat" ? unstat(top) : kind === "screen" ? unscreen(top) : kind === "timeline" ? untimeline(top) : kind === "filter" ? unfilter(o) : kind === "table" ? untable(o) : void 0;
       if (why !== void 0) this.out.push({ fault: "shape", kind, why });
       if (Object.entries(o).some(([f, v]) => (kind !== "row" || f !== "subtitle") && hit(v))) this.out.push({ fault: "shape", kind, why: "hits on a label that is not a row's subtitle" });
     }
@@ -16351,7 +17135,7 @@ var Walk = class {
     const fields = kind === "form" || kind === "config" ? [...topFields, ...groupedFields] : [];
     const pick2 = kind === "stat" && isObj(o["pick"]) ? str2(o["pick"]["name"]) : void 0;
     const tlKey = kind === "timeline" && o["fold"] === "one" ? str2(o["id"]) : void 0;
-    const names3 = kind === "chips" || kind === "choice" ? [o["name"]] : kind === "stat" ? pick2 ? [pick2] : [] : kind === "timeline" ? tlKey ? [tlKey] : [] : fields.map((f) => isObj(f) ? f["name"] : void 0);
+    const names3 = kind === "chips" || kind === "choice" ? [o["name"]] : kind === "filter" ? filterKeys(o) : kind === "stat" ? pick2 ? [pick2] : [] : kind === "timeline" ? tlKey ? [tlKey] : [] : fields.map((f) => isObj(f) ? f["name"] : void 0);
     for (const n of names3) if (typeof n === "string") this.keys.push(n);
     const id = str2(o["id"]);
     if ((kind === "list" || kind === "table") && id !== void 0) this.rows.add(id);
@@ -16369,7 +17153,7 @@ function gets(v, out) {
 function check(screen2, app = []) {
   const w = new Walk(app);
   for (const kind of app) if (KINDS2.includes(kind)) w.out.push({ fault: "clash", kind });
-  if (isObj(screen2) && isObj(screen2["state"])) w.keys.push(...sorted(screen2["state"]));
+  if (isObj(screen2) && isObj(screen2["state"])) w.keys.push(...sorted2(screen2["state"]));
   w.block(screen2, "", "");
   for (const [field, id] of w.aims) if (!w.rows.has(id)) w.out.push({ fault: "aim", field, id });
   const declared = /* @__PURE__ */ new Set();
@@ -16510,33 +17294,6 @@ function gaugeFallback(g) {
   return { title: g.title, subtitle: [gaugeReading(g) ?? gaugeEmpty(g), ...sides].join(" \xB7 ") };
 }
 
-// src/core/kind/table.ts
-var MON = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ");
-var THAI = "\u0E21.\u0E04. \u0E01.\u0E1E. \u0E21\u0E35.\u0E04. \u0E40\u0E21.\u0E22. \u0E1E.\u0E04. \u0E21\u0E34.\u0E22. \u0E01.\u0E04. \u0E2A.\u0E04. \u0E01.\u0E22. \u0E15.\u0E04. \u0E1E.\u0E22. \u0E18.\u0E04.".split(" ");
-function dated(v, be, thai) {
-  const d = /^(\d+)-(\d+)-(\d+)$/.exec(v);
-  const month = d && (be && thai ? THAI : MON)[Number(d[2]) - 1];
-  return d && month ? `${Number(d[3])} ${month} ${Number(d[1]) + (be ? 543 : 0)}` : v;
-}
-function worked(b, r) {
-  if (!b.calc || r.group) return r;
-  const cells = { ...r.cells };
-  for (const c of b.columns) {
-    const e = b.calc[c.id];
-    if (e == null) continue;
-    const s = Object.fromEntries(
-      Object.entries(cells).map(([k, v2]) => {
-        const u = cellValue(v2);
-        return [k, u === void 0 || Array.isArray(u) || isAct(u) ? null : typeof u !== "object" ? u : typeof u.text === "string" || typeof u.text === "number" ? u.text : null];
-      })
-    );
-    const v = evaluate(e, s);
-    if (typeof v === "number" || typeof v === "string") cells[c.id] = keepBadge(cells[c.id], v);
-    else delete cells[c.id];
-  }
-  return { ...r, cells };
-}
-
 // src/core/field/match.ts
 function hits(text5, q) {
   const t = text5.toLowerCase();
@@ -16631,6 +17388,7 @@ var DRAWN = ["row", "text", "island"];
 var NAMED = ["title", "label", "header", "question", "name", "file", "command", "source", "src"];
 var isObj2 = (v) => typeof v === "object" && v !== null && !Array.isArray(v);
 var isTable = (o) => o["type"] === "table" && Array.isArray(o["columns"]) && Array.isArray(o["rows"]);
+var isFilter = (o) => o["type"] === "filter" && Array.isArray(o["fields"]);
 var isPlot = (o) => isPlotted(o) && typeof o["title"] === "string" && Array.isArray(o["series"]);
 var isBoxplot = (o) => (o["type"] === "boxplot" || o["type"] === "chart" && o["chart"] === "box") && typeof o["title"] === "string" && Array.isArray(o["boxes"]);
 var isGauge = (o) => o["type"] === "gauge" && typeof o["title"] === "string";
@@ -16648,6 +17406,7 @@ function tabled(t) {
 }
 function plain2(o, kind) {
   if (isTable(o)) return tabled(o);
+  if (isFilter(o)) return filterFallback(o);
   if (isPlot(o)) return fallback(o);
   if (isBoxplot(o)) return boxFallback(o);
   if (isGauge(o)) return gaugeFallback(o);
@@ -16744,19 +17503,19 @@ function grouped2(text5) {
   const part = at2 < 0 ? "" : `.${kept2.slice(at2 + 1).replace(/\./g, "")}`;
   return minus + whole.replace(/\B(?=(\d{3})+(?!\d))/g, ",") + part;
 }
-function ungrouped(shown2) {
-  const raw = shown2.replace(/,/g, "").trim();
+function ungrouped(shown3) {
+  const raw = shown3.replace(/,/g, "").trim();
   const n = Number(raw);
   return raw && raw !== "-" && raw !== "." && Number.isFinite(n) ? n : null;
 }
 var kept = (typed2, at2) => typed2.slice(0, at2).replace(/[^\d.]/g, "").length;
-function caret(shown2, count) {
+function caret(shown3, count) {
   let seen = 0;
-  for (let i = 0; i < shown2.length; i++) {
+  for (let i = 0; i < shown3.length; i++) {
     if (seen === count) return i;
-    if (/[\d.]/.test(shown2.charAt(i))) seen++;
+    if (/[\d.]/.test(shown3.charAt(i))) seen++;
   }
-  return shown2.length;
+  return shown3.length;
 }
 
 // src/core/field/code.ts
@@ -16909,12 +17668,12 @@ function defaultNote(x, current, word2) {
   if (label != null) return label;
   const v = defaultValue(x.default);
   const code = currencyOf(x);
-  let shown2;
-  if (isSlider(x) && typeof v === "number") shown2 = reads(x, v);
-  else if (code != null && typeof v === "number") shown2 = `${code} ${grouped2(String(v))}`;
-  else if (typeof v === "boolean") shown2 = v ? "on" : "off";
-  else shown2 = String(v);
-  return `${word2("default")} ${shown2}`;
+  let shown3;
+  if (isSlider(x) && typeof v === "number") shown3 = reads(x, v);
+  else if (code != null && typeof v === "number") shown3 = `${code} ${grouped2(String(v))}`;
+  else if (typeof v === "boolean") shown3 = v ? "on" : "off";
+  else shown3 = String(v);
+  return `${word2("default")} ${shown3}`;
 }
 export {
   FADE_EPS,
@@ -16927,6 +17686,8 @@ export {
   alertDismiss,
   alertDismissible,
   alertMark,
+  allowedOps,
+  allowsOp,
   along,
   apple,
   apply,
@@ -16939,6 +17700,7 @@ export {
   card,
   caret,
   cases,
+  cellMatchesClause,
   chart,
   check,
   chips,
@@ -16960,6 +17722,7 @@ export {
   dayShown,
   dayStart,
   defaultNote,
+  defaultOp,
   defaultPair,
   defaultStyle,
   diagram,
@@ -16982,17 +17745,23 @@ export {
   faceName,
   faceState,
   faceStates,
+  facetCounts,
   fadeEdge,
   figureTile,
   figured,
   fill2 as fill,
+  filter,
+  filterStateEntries,
+  filterStateKeys,
   find,
   finishes,
   followStep,
   form,
   formColumns,
   formFields,
+  formatClauseValues,
   formatDurationMs,
+  formatFilterValue,
   gate,
   gated,
   gauge,
@@ -17030,12 +17799,15 @@ export {
   kept,
   keyrow,
   keyrowKeys,
+  legacyFacets,
   lineIcon,
   lines2 as lines,
   linkable,
   list2 as list,
   lit,
   code_exports as lookCode,
+  matchesClauses,
+  matchesTable,
   media,
   message,
   messageRuns,
@@ -17045,6 +17817,9 @@ export {
   nav,
   navDrawer,
   nonce,
+  opLabel,
+  opsFor,
+  optionTones,
   pageAt,
   pageCount,
   pageFilled,
@@ -17054,6 +17829,8 @@ export {
   pageWindow,
   pages,
   pagination,
+  parseFilterBool,
+  parseFilterNumber,
   pick,
   picked,
   plot,
@@ -17065,6 +17842,7 @@ export {
   quickEmoji,
   reacted,
   reactionName,
+  readStoredFilters,
   reads,
   refused,
   role,
@@ -17117,6 +17895,7 @@ export {
   steps,
   swatches,
   table,
+  tableFilterFields,
   termColours,
   terminal,
   text2 as text,
@@ -17147,6 +17926,8 @@ export {
   tree_,
   typing,
   ungrouped,
+  upsertClause,
+  validateFilterClauses,
   value,
   view,
   waits,

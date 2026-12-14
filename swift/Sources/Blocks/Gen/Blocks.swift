@@ -357,13 +357,14 @@ public enum Block: Codable, Equatable, Sendable {
     case keyrow(Keyrow)
     case tokens(Tokens)
     case alert(Alert)
+    case filter(Filter)
     case skeleton(Skeleton)
     case pagination(Pagination)
     case tree(Tree)
     case command(Command)
     case appBlock(JSONValue)
 
-    public static let tags: Set<String> = ["screen", "modal", "sheet", "section", "list", "row", "card", "choice", "form", "config", "secret", "run", "button", "chips", "stat", "text", "images", "web", "diff", "editor", "scene", "diagram", "composer", "lines", "prose", "hero", "media", "nav", "sidebar", "island", "table", "steps", "chart", "toast", "pages", "timeline", "import", "message", "tool", "boxplot", "heat", "plot", "glance", "gauge", "terminal", "face", "keyrow", "tokens", "alert", "skeleton", "pagination", "tree", "command"]
+    public static let tags: Set<String> = ["screen", "modal", "sheet", "section", "list", "row", "card", "choice", "form", "config", "secret", "run", "button", "chips", "stat", "text", "images", "web", "diff", "editor", "scene", "diagram", "composer", "lines", "prose", "hero", "media", "nav", "sidebar", "island", "table", "steps", "chart", "toast", "pages", "timeline", "import", "message", "tool", "boxplot", "heat", "plot", "glance", "gauge", "terminal", "face", "keyrow", "tokens", "alert", "filter", "skeleton", "pagination", "tree", "command"]
 
     private enum Tag: String, CodingKey { case tag = "type" }
 
@@ -418,6 +419,7 @@ public enum Block: Codable, Equatable, Sendable {
         case "keyrow": self = try (try? Keyrow(from: decoder)).map(Self.keyrow) ?? .appBlock(JSONValue(from: decoder))
         case "tokens": self = try (try? Tokens(from: decoder)).map(Self.tokens) ?? .appBlock(JSONValue(from: decoder))
         case "alert": self = try (try? Alert(from: decoder)).map(Self.alert) ?? .appBlock(JSONValue(from: decoder))
+        case "filter": self = try (try? Filter(from: decoder)).map(Self.filter) ?? .appBlock(JSONValue(from: decoder))
         case "skeleton": self = try (try? Skeleton(from: decoder)).map(Self.skeleton) ?? .appBlock(JSONValue(from: decoder))
         case "pagination": self = try (try? Pagination(from: decoder)).map(Self.pagination) ?? .appBlock(JSONValue(from: decoder))
         case "tree": self = try (try? Tree(from: decoder)).map(Self.tree) ?? .appBlock(JSONValue(from: decoder))
@@ -477,6 +479,7 @@ public enum Block: Codable, Equatable, Sendable {
         case .keyrow(let v): try v.encode(to: encoder); var c = encoder.container(keyedBy: Tag.self); try c.encode("keyrow", forKey: .tag)
         case .tokens(let v): try v.encode(to: encoder); var c = encoder.container(keyedBy: Tag.self); try c.encode("tokens", forKey: .tag)
         case .alert(let v): try v.encode(to: encoder); var c = encoder.container(keyedBy: Tag.self); try c.encode("alert", forKey: .tag)
+        case .filter(let v): try v.encode(to: encoder); var c = encoder.container(keyedBy: Tag.self); try c.encode("filter", forKey: .tag)
         case .skeleton(let v): try v.encode(to: encoder); var c = encoder.container(keyedBy: Tag.self); try c.encode("skeleton", forKey: .tag)
         case .pagination(let v): try v.encode(to: encoder); var c = encoder.container(keyedBy: Tag.self); try c.encode("pagination", forKey: .tag)
         case .tree(let v): try v.encode(to: encoder); var c = encoder.container(keyedBy: Tag.self); try c.encode("tree", forKey: .tag)
@@ -1689,6 +1692,91 @@ public struct FillScope: RawRepresentable, Hashable, Codable, Equatable, Sendabl
     public static let group = Self(rawValue: "group")
     public static let all = Self(rawValue: "all")
     public static let allCases: [Self] = [.group, .all]
+}
+
+public struct Filter: Codable, Equatable, Sendable {
+    public var action: String?
+    public var active: [FilterClause]?
+    public var count: String?
+    public var fields: [FilterField]
+    public var id: String?
+    public var name: String?
+    public var placeholder: String?
+    public var query: String?
+    public var search: Bool?
+    public var show: Expr?
+
+    public init(action: String? = nil, active: [FilterClause]? = nil, count: String? = nil, fields: [FilterField], id: String? = nil, name: String? = nil, placeholder: String? = nil, query: String? = nil, search: Bool? = nil, show: Expr? = nil) {
+        self.action = action
+        self.active = active
+        self.count = count
+        self.fields = fields
+        self.id = id
+        self.name = name
+        self.placeholder = placeholder
+        self.query = query
+        self.search = search
+        self.show = show
+    }
+}
+
+public struct FilterClause: Codable, Equatable, Sendable {
+    public var field: String
+    public var op: FilterOp
+    public var values: [String]
+
+    public init(field: String, op: FilterOp, values: [String]) {
+        self.field = field
+        self.op = op
+        self.values = values
+    }
+}
+
+public struct FilterField: Codable, Equatable, Sendable {
+    public var currency: String?
+    public var era: Era?
+    public var id: String
+    public var kind: FilterKind
+    public var label: String
+    public var ops: [FilterOp]?
+    public var options: [PickOption]?
+    public var placeholder: String?
+    public var unit: String?
+
+    public init(currency: String? = nil, era: Era? = nil, id: String, kind: FilterKind, label: String, ops: [FilterOp]? = nil, options: [PickOption]? = nil, placeholder: String? = nil, unit: String? = nil) {
+        self.currency = currency
+        self.era = era
+        self.id = id
+        self.kind = kind
+        self.label = label
+        self.ops = ops
+        self.options = options
+        self.placeholder = placeholder
+        self.unit = unit
+    }
+}
+
+public struct FilterKind: RawRepresentable, Hashable, Codable, Equatable, Sendable {
+    public let rawValue: String
+    public init(rawValue: String) { self.rawValue = rawValue }
+    public static let pick = Self(rawValue: "pick")
+    public static let text = Self(rawValue: "text")
+    public static let number = Self(rawValue: "number")
+    public static let date = Self(rawValue: "date")
+    public static let bool = Self(rawValue: "bool")
+    public static let all: [Self] = [.pick, .text, .number, .date, .bool]
+}
+
+public struct FilterOp: RawRepresentable, Hashable, Codable, Equatable, Sendable {
+    public let rawValue: String
+    public init(rawValue: String) { self.rawValue = rawValue }
+    public static let `is` = Self(rawValue: "is")
+    public static let isNot = Self(rawValue: "is_not")
+    public static let contains = Self(rawValue: "contains")
+    public static let gt = Self(rawValue: "gt")
+    public static let lt = Self(rawValue: "lt")
+    public static let between = Self(rawValue: "between")
+    public static let all: [Self] = [.`is`, .isNot, .contains, .gt, .lt, .between]
 }
 
 public struct Finding: Codable, Equatable, Sendable {
@@ -5278,6 +5366,7 @@ public struct Table: Codable, Equatable, Sendable {
     public var empty: EmptyState?
     public var export: [ExportFormat]?
     public var filter: Bool?
+    public var filters: TableFilters?
     public var hide: [TablePart]?
     public var id: String?
     public var more: Page?
@@ -5289,7 +5378,7 @@ public struct Table: Codable, Equatable, Sendable {
     public var sort: TableSort?
     public var title: String?
 
-    public init(bands: [ColumnBand]? = nil, calc: [String: Expr]? = nil, columns: [Column], density: TableDensity? = nil, edit: Gesture? = nil, empty: EmptyState? = nil, export: [ExportFormat]? = nil, filter: Bool? = nil, hide: [TablePart]? = nil, id: String? = nil, more: Page? = nil, phone: TablePhone? = nil, reorder: Gesture? = nil, rows: [TableRow], select: TableSelect? = nil, show: Expr? = nil, sort: TableSort? = nil, title: String? = nil) {
+    public init(bands: [ColumnBand]? = nil, calc: [String: Expr]? = nil, columns: [Column], density: TableDensity? = nil, edit: Gesture? = nil, empty: EmptyState? = nil, export: [ExportFormat]? = nil, filter: Bool? = nil, filters: TableFilters? = nil, hide: [TablePart]? = nil, id: String? = nil, more: Page? = nil, phone: TablePhone? = nil, reorder: Gesture? = nil, rows: [TableRow], select: TableSelect? = nil, show: Expr? = nil, sort: TableSort? = nil, title: String? = nil) {
         self.bands = bands
         self.calc = calc
         self.columns = columns
@@ -5298,6 +5387,7 @@ public struct Table: Codable, Equatable, Sendable {
         self.empty = empty
         self.export = export
         self.filter = filter
+        self.filters = filters
         self.hide = hide
         self.id = id
         self.more = more
@@ -5318,6 +5408,20 @@ public struct TableDensity: RawRepresentable, Hashable, Codable, Equatable, Send
     public static let compact = Self(rawValue: "compact")
     public static let comfortable = Self(rawValue: "comfortable")
     public static let all: [Self] = [.`default`, .compact, .comfortable]
+}
+
+public struct TableFilters: Codable, Equatable, Sendable {
+    public var action: String?
+    public var active: [FilterClause]?
+    public var fields: [FilterField]?
+    public var query: String?
+
+    public init(action: String? = nil, active: [FilterClause]? = nil, fields: [FilterField]? = nil, query: String? = nil) {
+        self.action = action
+        self.active = active
+        self.fields = fields
+        self.query = query
+    }
 }
 
 public struct TablePart: RawRepresentable, Hashable, Codable, Equatable, Sendable {

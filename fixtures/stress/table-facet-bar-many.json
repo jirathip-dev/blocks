@@ -1,0 +1,2877 @@
+{
+  "columns": [
+    {
+      "id": "inv",
+      "kind": "text",
+      "label": "Invoice",
+      "phone": "meta"
+    },
+    {
+      "id": "client",
+      "kind": "text",
+      "label": "Client",
+      "phone": "title",
+      "width": 18
+    },
+    {
+      "facet": true,
+      "id": "dept",
+      "kind": "text",
+      "label": "Department"
+    },
+    {
+      "facet": true,
+      "id": "status",
+      "kind": "tone",
+      "label": "Status"
+    },
+    {
+      "era": "be",
+      "facet": true,
+      "id": "due",
+      "kind": "date",
+      "label": "Due"
+    },
+    {
+      "currency": "THB",
+      "facet": true,
+      "id": "amount",
+      "kind": "money",
+      "label": "Amount",
+      "total": "sum"
+    }
+  ],
+  "filter": true,
+  "filters": {
+    "active": [
+      {
+        "field": "status",
+        "op": "is",
+        "values": [
+          "overdue",
+          "disputed"
+        ]
+      },
+      {
+        "field": "amount",
+        "op": "gt",
+        "values": [
+          "20000"
+        ]
+      },
+      {
+        "field": "due",
+        "op": "between",
+        "values": [
+          "2026-10-01",
+          "2026-11-30"
+        ]
+      }
+    ]
+  },
+  "id": "facet-bar",
+  "rows": [
+    {
+      "cells": {
+        "amount": 48750,
+        "client": "Orchard Supply",
+        "dept": "Ops",
+        "due": "2026-10-18",
+        "inv": "INV-201",
+        "status": {
+          "text": "overdue",
+          "tone": "warn"
+        }
+      },
+      "id": "INV-201-0"
+    },
+    {
+      "cells": {
+        "amount": 36400,
+        "client": "Bluepeak Freight",
+        "dept": "Ops",
+        "due": "2026-11-04",
+        "inv": "INV-202",
+        "status": {
+          "text": "disputed",
+          "tone": "bad"
+        }
+      },
+      "id": "INV-202-1"
+    },
+    {
+      "cells": {
+        "amount": 36250,
+        "client": "Siam Coldchain",
+        "dept": "Sales",
+        "due": "2026-11-22",
+        "inv": "INV-203",
+        "status": {
+          "text": "overdue",
+          "tone": "warn"
+        }
+      },
+      "id": "INV-203-2"
+    },
+    {
+      "cells": {
+        "amount": 29500,
+        "client": "Tidewater Bakery",
+        "dept": "Sales",
+        "due": "2026-10-10",
+        "inv": "INV-204",
+        "status": {
+          "text": "paid",
+          "tone": "ok"
+        }
+      },
+      "id": "INV-204-3"
+    },
+    {
+      "cells": {
+        "amount": 12800,
+        "client": "Northline Tools",
+        "dept": "Ops",
+        "due": "2026-10-15",
+        "inv": "INV-205",
+        "status": {
+          "text": "overdue",
+          "tone": "warn"
+        }
+      },
+      "id": "INV-205-4"
+    },
+    {
+      "cells": {
+        "amount": 54000,
+        "client": "Klong Freight",
+        "dept": "Admin",
+        "due": "2026-12-12",
+        "inv": "INV-206",
+        "status": {
+          "text": "overdue",
+          "tone": "warn"
+        }
+      },
+      "id": "INV-206-5"
+    },
+    {
+      "cells": {
+        "amount": 48750,
+        "client": "Orchard Supply",
+        "dept": "Ops",
+        "due": "2026-10-18",
+        "inv": "INV-201",
+        "status": {
+          "text": "overdue",
+          "tone": "warn"
+        }
+      },
+      "id": "INV-201-6"
+    },
+    {
+      "cells": {
+        "amount": 36400,
+        "client": "Bluepeak Freight",
+        "dept": "Ops",
+        "due": "2026-11-04",
+        "inv": "INV-202",
+        "status": {
+          "text": "disputed",
+          "tone": "bad"
+        }
+      },
+      "id": "INV-202-7"
+    },
+    {
+      "cells": {
+        "amount": 36250,
+        "client": "Siam Coldchain",
+        "dept": "Sales",
+        "due": "2026-11-22",
+        "inv": "INV-203",
+        "status": {
+          "text": "overdue",
+          "tone": "warn"
+        }
+      },
+      "id": "INV-203-8"
+    },
+    {
+      "cells": {
+        "amount": 29500,
+        "client": "Tidewater Bakery",
+        "dept": "Sales",
+        "due": "2026-10-10",
+        "inv": "INV-204",
+        "status": {
+          "text": "paid",
+          "tone": "ok"
+        }
+      },
+      "id": "INV-204-9"
+    },
+    {
+      "cells": {
+        "amount": 12800,
+        "client": "Northline Tools",
+        "dept": "Ops",
+        "due": "2026-10-15",
+        "inv": "INV-205",
+        "status": {
+          "text": "overdue",
+          "tone": "warn"
+        }
+      },
+      "id": "INV-205-10"
+    },
+    {
+      "cells": {
+        "amount": 54000,
+        "client": "Klong Freight",
+        "dept": "Admin",
+        "due": "2026-12-12",
+        "inv": "INV-206",
+        "status": {
+          "text": "overdue",
+          "tone": "warn"
+        }
+      },
+      "id": "INV-206-11"
+    },
+    {
+      "cells": {
+        "amount": 48750,
+        "client": "Orchard Supply",
+        "dept": "Ops",
+        "due": "2026-10-18",
+        "inv": "INV-201",
+        "status": {
+          "text": "overdue",
+          "tone": "warn"
+        }
+      },
+      "id": "INV-201-12"
+    },
+    {
+      "cells": {
+        "amount": 36400,
+        "client": "Bluepeak Freight",
+        "dept": "Ops",
+        "due": "2026-11-04",
+        "inv": "INV-202",
+        "status": {
+          "text": "disputed",
+          "tone": "bad"
+        }
+      },
+      "id": "INV-202-13"
+    },
+    {
+      "cells": {
+        "amount": 36250,
+        "client": "Siam Coldchain",
+        "dept": "Sales",
+        "due": "2026-11-22",
+        "inv": "INV-203",
+        "status": {
+          "text": "overdue",
+          "tone": "warn"
+        }
+      },
+      "id": "INV-203-14"
+    },
+    {
+      "cells": {
+        "amount": 29500,
+        "client": "Tidewater Bakery",
+        "dept": "Sales",
+        "due": "2026-10-10",
+        "inv": "INV-204",
+        "status": {
+          "text": "paid",
+          "tone": "ok"
+        }
+      },
+      "id": "INV-204-15"
+    },
+    {
+      "cells": {
+        "amount": 12800,
+        "client": "Northline Tools",
+        "dept": "Ops",
+        "due": "2026-10-15",
+        "inv": "INV-205",
+        "status": {
+          "text": "overdue",
+          "tone": "warn"
+        }
+      },
+      "id": "INV-205-16"
+    },
+    {
+      "cells": {
+        "amount": 54000,
+        "client": "Klong Freight",
+        "dept": "Admin",
+        "due": "2026-12-12",
+        "inv": "INV-206",
+        "status": {
+          "text": "overdue",
+          "tone": "warn"
+        }
+      },
+      "id": "INV-206-17"
+    },
+    {
+      "cells": {
+        "amount": 48750,
+        "client": "Orchard Supply",
+        "dept": "Ops",
+        "due": "2026-10-18",
+        "inv": "INV-201",
+        "status": {
+          "text": "overdue",
+          "tone": "warn"
+        }
+      },
+      "id": "INV-201-18"
+    },
+    {
+      "cells": {
+        "amount": 36400,
+        "client": "Bluepeak Freight",
+        "dept": "Ops",
+        "due": "2026-11-04",
+        "inv": "INV-202",
+        "status": {
+          "text": "disputed",
+          "tone": "bad"
+        }
+      },
+      "id": "INV-202-19"
+    },
+    {
+      "cells": {
+        "amount": 36250,
+        "client": "Siam Coldchain",
+        "dept": "Sales",
+        "due": "2026-11-22",
+        "inv": "INV-203",
+        "status": {
+          "text": "overdue",
+          "tone": "warn"
+        }
+      },
+      "id": "INV-203-20"
+    },
+    {
+      "cells": {
+        "amount": 29500,
+        "client": "Tidewater Bakery",
+        "dept": "Sales",
+        "due": "2026-10-10",
+        "inv": "INV-204",
+        "status": {
+          "text": "paid",
+          "tone": "ok"
+        }
+      },
+      "id": "INV-204-21"
+    },
+    {
+      "cells": {
+        "amount": 12800,
+        "client": "Northline Tools",
+        "dept": "Ops",
+        "due": "2026-10-15",
+        "inv": "INV-205",
+        "status": {
+          "text": "overdue",
+          "tone": "warn"
+        }
+      },
+      "id": "INV-205-22"
+    },
+    {
+      "cells": {
+        "amount": 54000,
+        "client": "Klong Freight",
+        "dept": "Admin",
+        "due": "2026-12-12",
+        "inv": "INV-206",
+        "status": {
+          "text": "overdue",
+          "tone": "warn"
+        }
+      },
+      "id": "INV-206-23"
+    },
+    {
+      "cells": {
+        "amount": 48750,
+        "client": "Orchard Supply",
+        "dept": "Ops",
+        "due": "2026-10-18",
+        "inv": "INV-201",
+        "status": {
+          "text": "overdue",
+          "tone": "warn"
+        }
+      },
+      "id": "INV-201-24"
+    },
+    {
+      "cells": {
+        "amount": 36400,
+        "client": "Bluepeak Freight",
+        "dept": "Ops",
+        "due": "2026-11-04",
+        "inv": "INV-202",
+        "status": {
+          "text": "disputed",
+          "tone": "bad"
+        }
+      },
+      "id": "INV-202-25"
+    },
+    {
+      "cells": {
+        "amount": 36250,
+        "client": "Siam Coldchain",
+        "dept": "Sales",
+        "due": "2026-11-22",
+        "inv": "INV-203",
+        "status": {
+          "text": "overdue",
+          "tone": "warn"
+        }
+      },
+      "id": "INV-203-26"
+    },
+    {
+      "cells": {
+        "amount": 29500,
+        "client": "Tidewater Bakery",
+        "dept": "Sales",
+        "due": "2026-10-10",
+        "inv": "INV-204",
+        "status": {
+          "text": "paid",
+          "tone": "ok"
+        }
+      },
+      "id": "INV-204-27"
+    },
+    {
+      "cells": {
+        "amount": 12800,
+        "client": "Northline Tools",
+        "dept": "Ops",
+        "due": "2026-10-15",
+        "inv": "INV-205",
+        "status": {
+          "text": "overdue",
+          "tone": "warn"
+        }
+      },
+      "id": "INV-205-28"
+    },
+    {
+      "cells": {
+        "amount": 54000,
+        "client": "Klong Freight",
+        "dept": "Admin",
+        "due": "2026-12-12",
+        "inv": "INV-206",
+        "status": {
+          "text": "overdue",
+          "tone": "warn"
+        }
+      },
+      "id": "INV-206-29"
+    },
+    {
+      "cells": {
+        "amount": 48750,
+        "client": "Orchard Supply",
+        "dept": "Ops",
+        "due": "2026-10-18",
+        "inv": "INV-201",
+        "status": {
+          "text": "overdue",
+          "tone": "warn"
+        }
+      },
+      "id": "INV-201-30"
+    },
+    {
+      "cells": {
+        "amount": 36400,
+        "client": "Bluepeak Freight",
+        "dept": "Ops",
+        "due": "2026-11-04",
+        "inv": "INV-202",
+        "status": {
+          "text": "disputed",
+          "tone": "bad"
+        }
+      },
+      "id": "INV-202-31"
+    },
+    {
+      "cells": {
+        "amount": 36250,
+        "client": "Siam Coldchain",
+        "dept": "Sales",
+        "due": "2026-11-22",
+        "inv": "INV-203",
+        "status": {
+          "text": "overdue",
+          "tone": "warn"
+        }
+      },
+      "id": "INV-203-32"
+    },
+    {
+      "cells": {
+        "amount": 29500,
+        "client": "Tidewater Bakery",
+        "dept": "Sales",
+        "due": "2026-10-10",
+        "inv": "INV-204",
+        "status": {
+          "text": "paid",
+          "tone": "ok"
+        }
+      },
+      "id": "INV-204-33"
+    },
+    {
+      "cells": {
+        "amount": 12800,
+        "client": "Northline Tools",
+        "dept": "Ops",
+        "due": "2026-10-15",
+        "inv": "INV-205",
+        "status": {
+          "text": "overdue",
+          "tone": "warn"
+        }
+      },
+      "id": "INV-205-34"
+    },
+    {
+      "cells": {
+        "amount": 54000,
+        "client": "Klong Freight",
+        "dept": "Admin",
+        "due": "2026-12-12",
+        "inv": "INV-206",
+        "status": {
+          "text": "overdue",
+          "tone": "warn"
+        }
+      },
+      "id": "INV-206-35"
+    },
+    {
+      "cells": {
+        "amount": 48750,
+        "client": "Orchard Supply",
+        "dept": "Ops",
+        "due": "2026-10-18",
+        "inv": "INV-201",
+        "status": {
+          "text": "overdue",
+          "tone": "warn"
+        }
+      },
+      "id": "INV-201-36"
+    },
+    {
+      "cells": {
+        "amount": 36400,
+        "client": "Bluepeak Freight",
+        "dept": "Ops",
+        "due": "2026-11-04",
+        "inv": "INV-202",
+        "status": {
+          "text": "disputed",
+          "tone": "bad"
+        }
+      },
+      "id": "INV-202-37"
+    },
+    {
+      "cells": {
+        "amount": 36250,
+        "client": "Siam Coldchain",
+        "dept": "Sales",
+        "due": "2026-11-22",
+        "inv": "INV-203",
+        "status": {
+          "text": "overdue",
+          "tone": "warn"
+        }
+      },
+      "id": "INV-203-38"
+    },
+    {
+      "cells": {
+        "amount": 29500,
+        "client": "Tidewater Bakery",
+        "dept": "Sales",
+        "due": "2026-10-10",
+        "inv": "INV-204",
+        "status": {
+          "text": "paid",
+          "tone": "ok"
+        }
+      },
+      "id": "INV-204-39"
+    },
+    {
+      "cells": {
+        "amount": 12800,
+        "client": "Northline Tools",
+        "dept": "Ops",
+        "due": "2026-10-15",
+        "inv": "INV-205",
+        "status": {
+          "text": "overdue",
+          "tone": "warn"
+        }
+      },
+      "id": "INV-205-40"
+    },
+    {
+      "cells": {
+        "amount": 54000,
+        "client": "Klong Freight",
+        "dept": "Admin",
+        "due": "2026-12-12",
+        "inv": "INV-206",
+        "status": {
+          "text": "overdue",
+          "tone": "warn"
+        }
+      },
+      "id": "INV-206-41"
+    },
+    {
+      "cells": {
+        "amount": 48750,
+        "client": "Orchard Supply",
+        "dept": "Ops",
+        "due": "2026-10-18",
+        "inv": "INV-201",
+        "status": {
+          "text": "overdue",
+          "tone": "warn"
+        }
+      },
+      "id": "INV-201-42"
+    },
+    {
+      "cells": {
+        "amount": 36400,
+        "client": "Bluepeak Freight",
+        "dept": "Ops",
+        "due": "2026-11-04",
+        "inv": "INV-202",
+        "status": {
+          "text": "disputed",
+          "tone": "bad"
+        }
+      },
+      "id": "INV-202-43"
+    },
+    {
+      "cells": {
+        "amount": 36250,
+        "client": "Siam Coldchain",
+        "dept": "Sales",
+        "due": "2026-11-22",
+        "inv": "INV-203",
+        "status": {
+          "text": "overdue",
+          "tone": "warn"
+        }
+      },
+      "id": "INV-203-44"
+    },
+    {
+      "cells": {
+        "amount": 29500,
+        "client": "Tidewater Bakery",
+        "dept": "Sales",
+        "due": "2026-10-10",
+        "inv": "INV-204",
+        "status": {
+          "text": "paid",
+          "tone": "ok"
+        }
+      },
+      "id": "INV-204-45"
+    },
+    {
+      "cells": {
+        "amount": 12800,
+        "client": "Northline Tools",
+        "dept": "Ops",
+        "due": "2026-10-15",
+        "inv": "INV-205",
+        "status": {
+          "text": "overdue",
+          "tone": "warn"
+        }
+      },
+      "id": "INV-205-46"
+    },
+    {
+      "cells": {
+        "amount": 54000,
+        "client": "Klong Freight",
+        "dept": "Admin",
+        "due": "2026-12-12",
+        "inv": "INV-206",
+        "status": {
+          "text": "overdue",
+          "tone": "warn"
+        }
+      },
+      "id": "INV-206-47"
+    },
+    {
+      "cells": {
+        "amount": 48750,
+        "client": "Orchard Supply",
+        "dept": "Ops",
+        "due": "2026-10-18",
+        "inv": "INV-201",
+        "status": {
+          "text": "overdue",
+          "tone": "warn"
+        }
+      },
+      "id": "INV-201-48"
+    },
+    {
+      "cells": {
+        "amount": 36400,
+        "client": "Bluepeak Freight",
+        "dept": "Ops",
+        "due": "2026-11-04",
+        "inv": "INV-202",
+        "status": {
+          "text": "disputed",
+          "tone": "bad"
+        }
+      },
+      "id": "INV-202-49"
+    },
+    {
+      "cells": {
+        "amount": 36250,
+        "client": "Siam Coldchain",
+        "dept": "Sales",
+        "due": "2026-11-22",
+        "inv": "INV-203",
+        "status": {
+          "text": "overdue",
+          "tone": "warn"
+        }
+      },
+      "id": "INV-203-50"
+    },
+    {
+      "cells": {
+        "amount": 29500,
+        "client": "Tidewater Bakery",
+        "dept": "Sales",
+        "due": "2026-10-10",
+        "inv": "INV-204",
+        "status": {
+          "text": "paid",
+          "tone": "ok"
+        }
+      },
+      "id": "INV-204-51"
+    },
+    {
+      "cells": {
+        "amount": 12800,
+        "client": "Northline Tools",
+        "dept": "Ops",
+        "due": "2026-10-15",
+        "inv": "INV-205",
+        "status": {
+          "text": "overdue",
+          "tone": "warn"
+        }
+      },
+      "id": "INV-205-52"
+    },
+    {
+      "cells": {
+        "amount": 54000,
+        "client": "Klong Freight",
+        "dept": "Admin",
+        "due": "2026-12-12",
+        "inv": "INV-206",
+        "status": {
+          "text": "overdue",
+          "tone": "warn"
+        }
+      },
+      "id": "INV-206-53"
+    },
+    {
+      "cells": {
+        "amount": 48750,
+        "client": "Orchard Supply",
+        "dept": "Ops",
+        "due": "2026-10-18",
+        "inv": "INV-201",
+        "status": {
+          "text": "overdue",
+          "tone": "warn"
+        }
+      },
+      "id": "INV-201-54"
+    },
+    {
+      "cells": {
+        "amount": 36400,
+        "client": "Bluepeak Freight",
+        "dept": "Ops",
+        "due": "2026-11-04",
+        "inv": "INV-202",
+        "status": {
+          "text": "disputed",
+          "tone": "bad"
+        }
+      },
+      "id": "INV-202-55"
+    },
+    {
+      "cells": {
+        "amount": 36250,
+        "client": "Siam Coldchain",
+        "dept": "Sales",
+        "due": "2026-11-22",
+        "inv": "INV-203",
+        "status": {
+          "text": "overdue",
+          "tone": "warn"
+        }
+      },
+      "id": "INV-203-56"
+    },
+    {
+      "cells": {
+        "amount": 29500,
+        "client": "Tidewater Bakery",
+        "dept": "Sales",
+        "due": "2026-10-10",
+        "inv": "INV-204",
+        "status": {
+          "text": "paid",
+          "tone": "ok"
+        }
+      },
+      "id": "INV-204-57"
+    },
+    {
+      "cells": {
+        "amount": 12800,
+        "client": "Northline Tools",
+        "dept": "Ops",
+        "due": "2026-10-15",
+        "inv": "INV-205",
+        "status": {
+          "text": "overdue",
+          "tone": "warn"
+        }
+      },
+      "id": "INV-205-58"
+    },
+    {
+      "cells": {
+        "amount": 54000,
+        "client": "Klong Freight",
+        "dept": "Admin",
+        "due": "2026-12-12",
+        "inv": "INV-206",
+        "status": {
+          "text": "overdue",
+          "tone": "warn"
+        }
+      },
+      "id": "INV-206-59"
+    },
+    {
+      "cells": {
+        "amount": 48750,
+        "client": "Orchard Supply",
+        "dept": "Ops",
+        "due": "2026-10-18",
+        "inv": "INV-201",
+        "status": {
+          "text": "overdue",
+          "tone": "warn"
+        }
+      },
+      "id": "INV-201-60"
+    },
+    {
+      "cells": {
+        "amount": 36400,
+        "client": "Bluepeak Freight",
+        "dept": "Ops",
+        "due": "2026-11-04",
+        "inv": "INV-202",
+        "status": {
+          "text": "disputed",
+          "tone": "bad"
+        }
+      },
+      "id": "INV-202-61"
+    },
+    {
+      "cells": {
+        "amount": 36250,
+        "client": "Siam Coldchain",
+        "dept": "Sales",
+        "due": "2026-11-22",
+        "inv": "INV-203",
+        "status": {
+          "text": "overdue",
+          "tone": "warn"
+        }
+      },
+      "id": "INV-203-62"
+    },
+    {
+      "cells": {
+        "amount": 29500,
+        "client": "Tidewater Bakery",
+        "dept": "Sales",
+        "due": "2026-10-10",
+        "inv": "INV-204",
+        "status": {
+          "text": "paid",
+          "tone": "ok"
+        }
+      },
+      "id": "INV-204-63"
+    },
+    {
+      "cells": {
+        "amount": 12800,
+        "client": "Northline Tools",
+        "dept": "Ops",
+        "due": "2026-10-15",
+        "inv": "INV-205",
+        "status": {
+          "text": "overdue",
+          "tone": "warn"
+        }
+      },
+      "id": "INV-205-64"
+    },
+    {
+      "cells": {
+        "amount": 54000,
+        "client": "Klong Freight",
+        "dept": "Admin",
+        "due": "2026-12-12",
+        "inv": "INV-206",
+        "status": {
+          "text": "overdue",
+          "tone": "warn"
+        }
+      },
+      "id": "INV-206-65"
+    },
+    {
+      "cells": {
+        "amount": 48750,
+        "client": "Orchard Supply",
+        "dept": "Ops",
+        "due": "2026-10-18",
+        "inv": "INV-201",
+        "status": {
+          "text": "overdue",
+          "tone": "warn"
+        }
+      },
+      "id": "INV-201-66"
+    },
+    {
+      "cells": {
+        "amount": 36400,
+        "client": "Bluepeak Freight",
+        "dept": "Ops",
+        "due": "2026-11-04",
+        "inv": "INV-202",
+        "status": {
+          "text": "disputed",
+          "tone": "bad"
+        }
+      },
+      "id": "INV-202-67"
+    },
+    {
+      "cells": {
+        "amount": 36250,
+        "client": "Siam Coldchain",
+        "dept": "Sales",
+        "due": "2026-11-22",
+        "inv": "INV-203",
+        "status": {
+          "text": "overdue",
+          "tone": "warn"
+        }
+      },
+      "id": "INV-203-68"
+    },
+    {
+      "cells": {
+        "amount": 29500,
+        "client": "Tidewater Bakery",
+        "dept": "Sales",
+        "due": "2026-10-10",
+        "inv": "INV-204",
+        "status": {
+          "text": "paid",
+          "tone": "ok"
+        }
+      },
+      "id": "INV-204-69"
+    },
+    {
+      "cells": {
+        "amount": 12800,
+        "client": "Northline Tools",
+        "dept": "Ops",
+        "due": "2026-10-15",
+        "inv": "INV-205",
+        "status": {
+          "text": "overdue",
+          "tone": "warn"
+        }
+      },
+      "id": "INV-205-70"
+    },
+    {
+      "cells": {
+        "amount": 54000,
+        "client": "Klong Freight",
+        "dept": "Admin",
+        "due": "2026-12-12",
+        "inv": "INV-206",
+        "status": {
+          "text": "overdue",
+          "tone": "warn"
+        }
+      },
+      "id": "INV-206-71"
+    },
+    {
+      "cells": {
+        "amount": 48750,
+        "client": "Orchard Supply",
+        "dept": "Ops",
+        "due": "2026-10-18",
+        "inv": "INV-201",
+        "status": {
+          "text": "overdue",
+          "tone": "warn"
+        }
+      },
+      "id": "INV-201-72"
+    },
+    {
+      "cells": {
+        "amount": 36400,
+        "client": "Bluepeak Freight",
+        "dept": "Ops",
+        "due": "2026-11-04",
+        "inv": "INV-202",
+        "status": {
+          "text": "disputed",
+          "tone": "bad"
+        }
+      },
+      "id": "INV-202-73"
+    },
+    {
+      "cells": {
+        "amount": 36250,
+        "client": "Siam Coldchain",
+        "dept": "Sales",
+        "due": "2026-11-22",
+        "inv": "INV-203",
+        "status": {
+          "text": "overdue",
+          "tone": "warn"
+        }
+      },
+      "id": "INV-203-74"
+    },
+    {
+      "cells": {
+        "amount": 29500,
+        "client": "Tidewater Bakery",
+        "dept": "Sales",
+        "due": "2026-10-10",
+        "inv": "INV-204",
+        "status": {
+          "text": "paid",
+          "tone": "ok"
+        }
+      },
+      "id": "INV-204-75"
+    },
+    {
+      "cells": {
+        "amount": 12800,
+        "client": "Northline Tools",
+        "dept": "Ops",
+        "due": "2026-10-15",
+        "inv": "INV-205",
+        "status": {
+          "text": "overdue",
+          "tone": "warn"
+        }
+      },
+      "id": "INV-205-76"
+    },
+    {
+      "cells": {
+        "amount": 54000,
+        "client": "Klong Freight",
+        "dept": "Admin",
+        "due": "2026-12-12",
+        "inv": "INV-206",
+        "status": {
+          "text": "overdue",
+          "tone": "warn"
+        }
+      },
+      "id": "INV-206-77"
+    },
+    {
+      "cells": {
+        "amount": 48750,
+        "client": "Orchard Supply",
+        "dept": "Ops",
+        "due": "2026-10-18",
+        "inv": "INV-201",
+        "status": {
+          "text": "overdue",
+          "tone": "warn"
+        }
+      },
+      "id": "INV-201-78"
+    },
+    {
+      "cells": {
+        "amount": 36400,
+        "client": "Bluepeak Freight",
+        "dept": "Ops",
+        "due": "2026-11-04",
+        "inv": "INV-202",
+        "status": {
+          "text": "disputed",
+          "tone": "bad"
+        }
+      },
+      "id": "INV-202-79"
+    },
+    {
+      "cells": {
+        "amount": 36250,
+        "client": "Siam Coldchain",
+        "dept": "Sales",
+        "due": "2026-11-22",
+        "inv": "INV-203",
+        "status": {
+          "text": "overdue",
+          "tone": "warn"
+        }
+      },
+      "id": "INV-203-80"
+    },
+    {
+      "cells": {
+        "amount": 29500,
+        "client": "Tidewater Bakery",
+        "dept": "Sales",
+        "due": "2026-10-10",
+        "inv": "INV-204",
+        "status": {
+          "text": "paid",
+          "tone": "ok"
+        }
+      },
+      "id": "INV-204-81"
+    },
+    {
+      "cells": {
+        "amount": 12800,
+        "client": "Northline Tools",
+        "dept": "Ops",
+        "due": "2026-10-15",
+        "inv": "INV-205",
+        "status": {
+          "text": "overdue",
+          "tone": "warn"
+        }
+      },
+      "id": "INV-205-82"
+    },
+    {
+      "cells": {
+        "amount": 54000,
+        "client": "Klong Freight",
+        "dept": "Admin",
+        "due": "2026-12-12",
+        "inv": "INV-206",
+        "status": {
+          "text": "overdue",
+          "tone": "warn"
+        }
+      },
+      "id": "INV-206-83"
+    },
+    {
+      "cells": {
+        "amount": 48750,
+        "client": "Orchard Supply",
+        "dept": "Ops",
+        "due": "2026-10-18",
+        "inv": "INV-201",
+        "status": {
+          "text": "overdue",
+          "tone": "warn"
+        }
+      },
+      "id": "INV-201-84"
+    },
+    {
+      "cells": {
+        "amount": 36400,
+        "client": "Bluepeak Freight",
+        "dept": "Ops",
+        "due": "2026-11-04",
+        "inv": "INV-202",
+        "status": {
+          "text": "disputed",
+          "tone": "bad"
+        }
+      },
+      "id": "INV-202-85"
+    },
+    {
+      "cells": {
+        "amount": 36250,
+        "client": "Siam Coldchain",
+        "dept": "Sales",
+        "due": "2026-11-22",
+        "inv": "INV-203",
+        "status": {
+          "text": "overdue",
+          "tone": "warn"
+        }
+      },
+      "id": "INV-203-86"
+    },
+    {
+      "cells": {
+        "amount": 29500,
+        "client": "Tidewater Bakery",
+        "dept": "Sales",
+        "due": "2026-10-10",
+        "inv": "INV-204",
+        "status": {
+          "text": "paid",
+          "tone": "ok"
+        }
+      },
+      "id": "INV-204-87"
+    },
+    {
+      "cells": {
+        "amount": 12800,
+        "client": "Northline Tools",
+        "dept": "Ops",
+        "due": "2026-10-15",
+        "inv": "INV-205",
+        "status": {
+          "text": "overdue",
+          "tone": "warn"
+        }
+      },
+      "id": "INV-205-88"
+    },
+    {
+      "cells": {
+        "amount": 54000,
+        "client": "Klong Freight",
+        "dept": "Admin",
+        "due": "2026-12-12",
+        "inv": "INV-206",
+        "status": {
+          "text": "overdue",
+          "tone": "warn"
+        }
+      },
+      "id": "INV-206-89"
+    },
+    {
+      "cells": {
+        "amount": 48750,
+        "client": "Orchard Supply",
+        "dept": "Ops",
+        "due": "2026-10-18",
+        "inv": "INV-201",
+        "status": {
+          "text": "overdue",
+          "tone": "warn"
+        }
+      },
+      "id": "INV-201-90"
+    },
+    {
+      "cells": {
+        "amount": 36400,
+        "client": "Bluepeak Freight",
+        "dept": "Ops",
+        "due": "2026-11-04",
+        "inv": "INV-202",
+        "status": {
+          "text": "disputed",
+          "tone": "bad"
+        }
+      },
+      "id": "INV-202-91"
+    },
+    {
+      "cells": {
+        "amount": 36250,
+        "client": "Siam Coldchain",
+        "dept": "Sales",
+        "due": "2026-11-22",
+        "inv": "INV-203",
+        "status": {
+          "text": "overdue",
+          "tone": "warn"
+        }
+      },
+      "id": "INV-203-92"
+    },
+    {
+      "cells": {
+        "amount": 29500,
+        "client": "Tidewater Bakery",
+        "dept": "Sales",
+        "due": "2026-10-10",
+        "inv": "INV-204",
+        "status": {
+          "text": "paid",
+          "tone": "ok"
+        }
+      },
+      "id": "INV-204-93"
+    },
+    {
+      "cells": {
+        "amount": 12800,
+        "client": "Northline Tools",
+        "dept": "Ops",
+        "due": "2026-10-15",
+        "inv": "INV-205",
+        "status": {
+          "text": "overdue",
+          "tone": "warn"
+        }
+      },
+      "id": "INV-205-94"
+    },
+    {
+      "cells": {
+        "amount": 54000,
+        "client": "Klong Freight",
+        "dept": "Admin",
+        "due": "2026-12-12",
+        "inv": "INV-206",
+        "status": {
+          "text": "overdue",
+          "tone": "warn"
+        }
+      },
+      "id": "INV-206-95"
+    },
+    {
+      "cells": {
+        "amount": 48750,
+        "client": "Orchard Supply",
+        "dept": "Ops",
+        "due": "2026-10-18",
+        "inv": "INV-201",
+        "status": {
+          "text": "overdue",
+          "tone": "warn"
+        }
+      },
+      "id": "INV-201-96"
+    },
+    {
+      "cells": {
+        "amount": 36400,
+        "client": "Bluepeak Freight",
+        "dept": "Ops",
+        "due": "2026-11-04",
+        "inv": "INV-202",
+        "status": {
+          "text": "disputed",
+          "tone": "bad"
+        }
+      },
+      "id": "INV-202-97"
+    },
+    {
+      "cells": {
+        "amount": 36250,
+        "client": "Siam Coldchain",
+        "dept": "Sales",
+        "due": "2026-11-22",
+        "inv": "INV-203",
+        "status": {
+          "text": "overdue",
+          "tone": "warn"
+        }
+      },
+      "id": "INV-203-98"
+    },
+    {
+      "cells": {
+        "amount": 29500,
+        "client": "Tidewater Bakery",
+        "dept": "Sales",
+        "due": "2026-10-10",
+        "inv": "INV-204",
+        "status": {
+          "text": "paid",
+          "tone": "ok"
+        }
+      },
+      "id": "INV-204-99"
+    },
+    {
+      "cells": {
+        "amount": 12800,
+        "client": "Northline Tools",
+        "dept": "Ops",
+        "due": "2026-10-15",
+        "inv": "INV-205",
+        "status": {
+          "text": "overdue",
+          "tone": "warn"
+        }
+      },
+      "id": "INV-205-100"
+    },
+    {
+      "cells": {
+        "amount": 54000,
+        "client": "Klong Freight",
+        "dept": "Admin",
+        "due": "2026-12-12",
+        "inv": "INV-206",
+        "status": {
+          "text": "overdue",
+          "tone": "warn"
+        }
+      },
+      "id": "INV-206-101"
+    },
+    {
+      "cells": {
+        "amount": 48750,
+        "client": "Orchard Supply",
+        "dept": "Ops",
+        "due": "2026-10-18",
+        "inv": "INV-201",
+        "status": {
+          "text": "overdue",
+          "tone": "warn"
+        }
+      },
+      "id": "INV-201-102"
+    },
+    {
+      "cells": {
+        "amount": 36400,
+        "client": "Bluepeak Freight",
+        "dept": "Ops",
+        "due": "2026-11-04",
+        "inv": "INV-202",
+        "status": {
+          "text": "disputed",
+          "tone": "bad"
+        }
+      },
+      "id": "INV-202-103"
+    },
+    {
+      "cells": {
+        "amount": 36250,
+        "client": "Siam Coldchain",
+        "dept": "Sales",
+        "due": "2026-11-22",
+        "inv": "INV-203",
+        "status": {
+          "text": "overdue",
+          "tone": "warn"
+        }
+      },
+      "id": "INV-203-104"
+    },
+    {
+      "cells": {
+        "amount": 29500,
+        "client": "Tidewater Bakery",
+        "dept": "Sales",
+        "due": "2026-10-10",
+        "inv": "INV-204",
+        "status": {
+          "text": "paid",
+          "tone": "ok"
+        }
+      },
+      "id": "INV-204-105"
+    },
+    {
+      "cells": {
+        "amount": 12800,
+        "client": "Northline Tools",
+        "dept": "Ops",
+        "due": "2026-10-15",
+        "inv": "INV-205",
+        "status": {
+          "text": "overdue",
+          "tone": "warn"
+        }
+      },
+      "id": "INV-205-106"
+    },
+    {
+      "cells": {
+        "amount": 54000,
+        "client": "Klong Freight",
+        "dept": "Admin",
+        "due": "2026-12-12",
+        "inv": "INV-206",
+        "status": {
+          "text": "overdue",
+          "tone": "warn"
+        }
+      },
+      "id": "INV-206-107"
+    },
+    {
+      "cells": {
+        "amount": 48750,
+        "client": "Orchard Supply",
+        "dept": "Ops",
+        "due": "2026-10-18",
+        "inv": "INV-201",
+        "status": {
+          "text": "overdue",
+          "tone": "warn"
+        }
+      },
+      "id": "INV-201-108"
+    },
+    {
+      "cells": {
+        "amount": 36400,
+        "client": "Bluepeak Freight",
+        "dept": "Ops",
+        "due": "2026-11-04",
+        "inv": "INV-202",
+        "status": {
+          "text": "disputed",
+          "tone": "bad"
+        }
+      },
+      "id": "INV-202-109"
+    },
+    {
+      "cells": {
+        "amount": 36250,
+        "client": "Siam Coldchain",
+        "dept": "Sales",
+        "due": "2026-11-22",
+        "inv": "INV-203",
+        "status": {
+          "text": "overdue",
+          "tone": "warn"
+        }
+      },
+      "id": "INV-203-110"
+    },
+    {
+      "cells": {
+        "amount": 29500,
+        "client": "Tidewater Bakery",
+        "dept": "Sales",
+        "due": "2026-10-10",
+        "inv": "INV-204",
+        "status": {
+          "text": "paid",
+          "tone": "ok"
+        }
+      },
+      "id": "INV-204-111"
+    },
+    {
+      "cells": {
+        "amount": 12800,
+        "client": "Northline Tools",
+        "dept": "Ops",
+        "due": "2026-10-15",
+        "inv": "INV-205",
+        "status": {
+          "text": "overdue",
+          "tone": "warn"
+        }
+      },
+      "id": "INV-205-112"
+    },
+    {
+      "cells": {
+        "amount": 54000,
+        "client": "Klong Freight",
+        "dept": "Admin",
+        "due": "2026-12-12",
+        "inv": "INV-206",
+        "status": {
+          "text": "overdue",
+          "tone": "warn"
+        }
+      },
+      "id": "INV-206-113"
+    },
+    {
+      "cells": {
+        "amount": 48750,
+        "client": "Orchard Supply",
+        "dept": "Ops",
+        "due": "2026-10-18",
+        "inv": "INV-201",
+        "status": {
+          "text": "overdue",
+          "tone": "warn"
+        }
+      },
+      "id": "INV-201-114"
+    },
+    {
+      "cells": {
+        "amount": 36400,
+        "client": "Bluepeak Freight",
+        "dept": "Ops",
+        "due": "2026-11-04",
+        "inv": "INV-202",
+        "status": {
+          "text": "disputed",
+          "tone": "bad"
+        }
+      },
+      "id": "INV-202-115"
+    },
+    {
+      "cells": {
+        "amount": 36250,
+        "client": "Siam Coldchain",
+        "dept": "Sales",
+        "due": "2026-11-22",
+        "inv": "INV-203",
+        "status": {
+          "text": "overdue",
+          "tone": "warn"
+        }
+      },
+      "id": "INV-203-116"
+    },
+    {
+      "cells": {
+        "amount": 29500,
+        "client": "Tidewater Bakery",
+        "dept": "Sales",
+        "due": "2026-10-10",
+        "inv": "INV-204",
+        "status": {
+          "text": "paid",
+          "tone": "ok"
+        }
+      },
+      "id": "INV-204-117"
+    },
+    {
+      "cells": {
+        "amount": 12800,
+        "client": "Northline Tools",
+        "dept": "Ops",
+        "due": "2026-10-15",
+        "inv": "INV-205",
+        "status": {
+          "text": "overdue",
+          "tone": "warn"
+        }
+      },
+      "id": "INV-205-118"
+    },
+    {
+      "cells": {
+        "amount": 54000,
+        "client": "Klong Freight",
+        "dept": "Admin",
+        "due": "2026-12-12",
+        "inv": "INV-206",
+        "status": {
+          "text": "overdue",
+          "tone": "warn"
+        }
+      },
+      "id": "INV-206-119"
+    },
+    {
+      "cells": {
+        "amount": 48750,
+        "client": "Orchard Supply",
+        "dept": "Ops",
+        "due": "2026-10-18",
+        "inv": "INV-201",
+        "status": {
+          "text": "overdue",
+          "tone": "warn"
+        }
+      },
+      "id": "INV-201-120"
+    },
+    {
+      "cells": {
+        "amount": 36400,
+        "client": "Bluepeak Freight",
+        "dept": "Ops",
+        "due": "2026-11-04",
+        "inv": "INV-202",
+        "status": {
+          "text": "disputed",
+          "tone": "bad"
+        }
+      },
+      "id": "INV-202-121"
+    },
+    {
+      "cells": {
+        "amount": 36250,
+        "client": "Siam Coldchain",
+        "dept": "Sales",
+        "due": "2026-11-22",
+        "inv": "INV-203",
+        "status": {
+          "text": "overdue",
+          "tone": "warn"
+        }
+      },
+      "id": "INV-203-122"
+    },
+    {
+      "cells": {
+        "amount": 29500,
+        "client": "Tidewater Bakery",
+        "dept": "Sales",
+        "due": "2026-10-10",
+        "inv": "INV-204",
+        "status": {
+          "text": "paid",
+          "tone": "ok"
+        }
+      },
+      "id": "INV-204-123"
+    },
+    {
+      "cells": {
+        "amount": 12800,
+        "client": "Northline Tools",
+        "dept": "Ops",
+        "due": "2026-10-15",
+        "inv": "INV-205",
+        "status": {
+          "text": "overdue",
+          "tone": "warn"
+        }
+      },
+      "id": "INV-205-124"
+    },
+    {
+      "cells": {
+        "amount": 54000,
+        "client": "Klong Freight",
+        "dept": "Admin",
+        "due": "2026-12-12",
+        "inv": "INV-206",
+        "status": {
+          "text": "overdue",
+          "tone": "warn"
+        }
+      },
+      "id": "INV-206-125"
+    },
+    {
+      "cells": {
+        "amount": 48750,
+        "client": "Orchard Supply",
+        "dept": "Ops",
+        "due": "2026-10-18",
+        "inv": "INV-201",
+        "status": {
+          "text": "overdue",
+          "tone": "warn"
+        }
+      },
+      "id": "INV-201-126"
+    },
+    {
+      "cells": {
+        "amount": 36400,
+        "client": "Bluepeak Freight",
+        "dept": "Ops",
+        "due": "2026-11-04",
+        "inv": "INV-202",
+        "status": {
+          "text": "disputed",
+          "tone": "bad"
+        }
+      },
+      "id": "INV-202-127"
+    },
+    {
+      "cells": {
+        "amount": 36250,
+        "client": "Siam Coldchain",
+        "dept": "Sales",
+        "due": "2026-11-22",
+        "inv": "INV-203",
+        "status": {
+          "text": "overdue",
+          "tone": "warn"
+        }
+      },
+      "id": "INV-203-128"
+    },
+    {
+      "cells": {
+        "amount": 29500,
+        "client": "Tidewater Bakery",
+        "dept": "Sales",
+        "due": "2026-10-10",
+        "inv": "INV-204",
+        "status": {
+          "text": "paid",
+          "tone": "ok"
+        }
+      },
+      "id": "INV-204-129"
+    },
+    {
+      "cells": {
+        "amount": 12800,
+        "client": "Northline Tools",
+        "dept": "Ops",
+        "due": "2026-10-15",
+        "inv": "INV-205",
+        "status": {
+          "text": "overdue",
+          "tone": "warn"
+        }
+      },
+      "id": "INV-205-130"
+    },
+    {
+      "cells": {
+        "amount": 54000,
+        "client": "Klong Freight",
+        "dept": "Admin",
+        "due": "2026-12-12",
+        "inv": "INV-206",
+        "status": {
+          "text": "overdue",
+          "tone": "warn"
+        }
+      },
+      "id": "INV-206-131"
+    },
+    {
+      "cells": {
+        "amount": 48750,
+        "client": "Orchard Supply",
+        "dept": "Ops",
+        "due": "2026-10-18",
+        "inv": "INV-201",
+        "status": {
+          "text": "overdue",
+          "tone": "warn"
+        }
+      },
+      "id": "INV-201-132"
+    },
+    {
+      "cells": {
+        "amount": 36400,
+        "client": "Bluepeak Freight",
+        "dept": "Ops",
+        "due": "2026-11-04",
+        "inv": "INV-202",
+        "status": {
+          "text": "disputed",
+          "tone": "bad"
+        }
+      },
+      "id": "INV-202-133"
+    },
+    {
+      "cells": {
+        "amount": 36250,
+        "client": "Siam Coldchain",
+        "dept": "Sales",
+        "due": "2026-11-22",
+        "inv": "INV-203",
+        "status": {
+          "text": "overdue",
+          "tone": "warn"
+        }
+      },
+      "id": "INV-203-134"
+    },
+    {
+      "cells": {
+        "amount": 29500,
+        "client": "Tidewater Bakery",
+        "dept": "Sales",
+        "due": "2026-10-10",
+        "inv": "INV-204",
+        "status": {
+          "text": "paid",
+          "tone": "ok"
+        }
+      },
+      "id": "INV-204-135"
+    },
+    {
+      "cells": {
+        "amount": 12800,
+        "client": "Northline Tools",
+        "dept": "Ops",
+        "due": "2026-10-15",
+        "inv": "INV-205",
+        "status": {
+          "text": "overdue",
+          "tone": "warn"
+        }
+      },
+      "id": "INV-205-136"
+    },
+    {
+      "cells": {
+        "amount": 54000,
+        "client": "Klong Freight",
+        "dept": "Admin",
+        "due": "2026-12-12",
+        "inv": "INV-206",
+        "status": {
+          "text": "overdue",
+          "tone": "warn"
+        }
+      },
+      "id": "INV-206-137"
+    },
+    {
+      "cells": {
+        "amount": 48750,
+        "client": "Orchard Supply",
+        "dept": "Ops",
+        "due": "2026-10-18",
+        "inv": "INV-201",
+        "status": {
+          "text": "overdue",
+          "tone": "warn"
+        }
+      },
+      "id": "INV-201-138"
+    },
+    {
+      "cells": {
+        "amount": 36400,
+        "client": "Bluepeak Freight",
+        "dept": "Ops",
+        "due": "2026-11-04",
+        "inv": "INV-202",
+        "status": {
+          "text": "disputed",
+          "tone": "bad"
+        }
+      },
+      "id": "INV-202-139"
+    },
+    {
+      "cells": {
+        "amount": 36250,
+        "client": "Siam Coldchain",
+        "dept": "Sales",
+        "due": "2026-11-22",
+        "inv": "INV-203",
+        "status": {
+          "text": "overdue",
+          "tone": "warn"
+        }
+      },
+      "id": "INV-203-140"
+    },
+    {
+      "cells": {
+        "amount": 29500,
+        "client": "Tidewater Bakery",
+        "dept": "Sales",
+        "due": "2026-10-10",
+        "inv": "INV-204",
+        "status": {
+          "text": "paid",
+          "tone": "ok"
+        }
+      },
+      "id": "INV-204-141"
+    },
+    {
+      "cells": {
+        "amount": 12800,
+        "client": "Northline Tools",
+        "dept": "Ops",
+        "due": "2026-10-15",
+        "inv": "INV-205",
+        "status": {
+          "text": "overdue",
+          "tone": "warn"
+        }
+      },
+      "id": "INV-205-142"
+    },
+    {
+      "cells": {
+        "amount": 54000,
+        "client": "Klong Freight",
+        "dept": "Admin",
+        "due": "2026-12-12",
+        "inv": "INV-206",
+        "status": {
+          "text": "overdue",
+          "tone": "warn"
+        }
+      },
+      "id": "INV-206-143"
+    },
+    {
+      "cells": {
+        "amount": 48750,
+        "client": "Orchard Supply",
+        "dept": "Ops",
+        "due": "2026-10-18",
+        "inv": "INV-201",
+        "status": {
+          "text": "overdue",
+          "tone": "warn"
+        }
+      },
+      "id": "INV-201-144"
+    },
+    {
+      "cells": {
+        "amount": 36400,
+        "client": "Bluepeak Freight",
+        "dept": "Ops",
+        "due": "2026-11-04",
+        "inv": "INV-202",
+        "status": {
+          "text": "disputed",
+          "tone": "bad"
+        }
+      },
+      "id": "INV-202-145"
+    },
+    {
+      "cells": {
+        "amount": 36250,
+        "client": "Siam Coldchain",
+        "dept": "Sales",
+        "due": "2026-11-22",
+        "inv": "INV-203",
+        "status": {
+          "text": "overdue",
+          "tone": "warn"
+        }
+      },
+      "id": "INV-203-146"
+    },
+    {
+      "cells": {
+        "amount": 29500,
+        "client": "Tidewater Bakery",
+        "dept": "Sales",
+        "due": "2026-10-10",
+        "inv": "INV-204",
+        "status": {
+          "text": "paid",
+          "tone": "ok"
+        }
+      },
+      "id": "INV-204-147"
+    },
+    {
+      "cells": {
+        "amount": 12800,
+        "client": "Northline Tools",
+        "dept": "Ops",
+        "due": "2026-10-15",
+        "inv": "INV-205",
+        "status": {
+          "text": "overdue",
+          "tone": "warn"
+        }
+      },
+      "id": "INV-205-148"
+    },
+    {
+      "cells": {
+        "amount": 54000,
+        "client": "Klong Freight",
+        "dept": "Admin",
+        "due": "2026-12-12",
+        "inv": "INV-206",
+        "status": {
+          "text": "overdue",
+          "tone": "warn"
+        }
+      },
+      "id": "INV-206-149"
+    },
+    {
+      "cells": {
+        "amount": 48750,
+        "client": "Orchard Supply",
+        "dept": "Ops",
+        "due": "2026-10-18",
+        "inv": "INV-201",
+        "status": {
+          "text": "overdue",
+          "tone": "warn"
+        }
+      },
+      "id": "INV-201-150"
+    },
+    {
+      "cells": {
+        "amount": 36400,
+        "client": "Bluepeak Freight",
+        "dept": "Ops",
+        "due": "2026-11-04",
+        "inv": "INV-202",
+        "status": {
+          "text": "disputed",
+          "tone": "bad"
+        }
+      },
+      "id": "INV-202-151"
+    },
+    {
+      "cells": {
+        "amount": 36250,
+        "client": "Siam Coldchain",
+        "dept": "Sales",
+        "due": "2026-11-22",
+        "inv": "INV-203",
+        "status": {
+          "text": "overdue",
+          "tone": "warn"
+        }
+      },
+      "id": "INV-203-152"
+    },
+    {
+      "cells": {
+        "amount": 29500,
+        "client": "Tidewater Bakery",
+        "dept": "Sales",
+        "due": "2026-10-10",
+        "inv": "INV-204",
+        "status": {
+          "text": "paid",
+          "tone": "ok"
+        }
+      },
+      "id": "INV-204-153"
+    },
+    {
+      "cells": {
+        "amount": 12800,
+        "client": "Northline Tools",
+        "dept": "Ops",
+        "due": "2026-10-15",
+        "inv": "INV-205",
+        "status": {
+          "text": "overdue",
+          "tone": "warn"
+        }
+      },
+      "id": "INV-205-154"
+    },
+    {
+      "cells": {
+        "amount": 54000,
+        "client": "Klong Freight",
+        "dept": "Admin",
+        "due": "2026-12-12",
+        "inv": "INV-206",
+        "status": {
+          "text": "overdue",
+          "tone": "warn"
+        }
+      },
+      "id": "INV-206-155"
+    },
+    {
+      "cells": {
+        "amount": 48750,
+        "client": "Orchard Supply",
+        "dept": "Ops",
+        "due": "2026-10-18",
+        "inv": "INV-201",
+        "status": {
+          "text": "overdue",
+          "tone": "warn"
+        }
+      },
+      "id": "INV-201-156"
+    },
+    {
+      "cells": {
+        "amount": 36400,
+        "client": "Bluepeak Freight",
+        "dept": "Ops",
+        "due": "2026-11-04",
+        "inv": "INV-202",
+        "status": {
+          "text": "disputed",
+          "tone": "bad"
+        }
+      },
+      "id": "INV-202-157"
+    },
+    {
+      "cells": {
+        "amount": 36250,
+        "client": "Siam Coldchain",
+        "dept": "Sales",
+        "due": "2026-11-22",
+        "inv": "INV-203",
+        "status": {
+          "text": "overdue",
+          "tone": "warn"
+        }
+      },
+      "id": "INV-203-158"
+    },
+    {
+      "cells": {
+        "amount": 29500,
+        "client": "Tidewater Bakery",
+        "dept": "Sales",
+        "due": "2026-10-10",
+        "inv": "INV-204",
+        "status": {
+          "text": "paid",
+          "tone": "ok"
+        }
+      },
+      "id": "INV-204-159"
+    },
+    {
+      "cells": {
+        "amount": 12800,
+        "client": "Northline Tools",
+        "dept": "Ops",
+        "due": "2026-10-15",
+        "inv": "INV-205",
+        "status": {
+          "text": "overdue",
+          "tone": "warn"
+        }
+      },
+      "id": "INV-205-160"
+    },
+    {
+      "cells": {
+        "amount": 54000,
+        "client": "Klong Freight",
+        "dept": "Admin",
+        "due": "2026-12-12",
+        "inv": "INV-206",
+        "status": {
+          "text": "overdue",
+          "tone": "warn"
+        }
+      },
+      "id": "INV-206-161"
+    },
+    {
+      "cells": {
+        "amount": 48750,
+        "client": "Orchard Supply",
+        "dept": "Ops",
+        "due": "2026-10-18",
+        "inv": "INV-201",
+        "status": {
+          "text": "overdue",
+          "tone": "warn"
+        }
+      },
+      "id": "INV-201-162"
+    },
+    {
+      "cells": {
+        "amount": 36400,
+        "client": "Bluepeak Freight",
+        "dept": "Ops",
+        "due": "2026-11-04",
+        "inv": "INV-202",
+        "status": {
+          "text": "disputed",
+          "tone": "bad"
+        }
+      },
+      "id": "INV-202-163"
+    },
+    {
+      "cells": {
+        "amount": 36250,
+        "client": "Siam Coldchain",
+        "dept": "Sales",
+        "due": "2026-11-22",
+        "inv": "INV-203",
+        "status": {
+          "text": "overdue",
+          "tone": "warn"
+        }
+      },
+      "id": "INV-203-164"
+    },
+    {
+      "cells": {
+        "amount": 29500,
+        "client": "Tidewater Bakery",
+        "dept": "Sales",
+        "due": "2026-10-10",
+        "inv": "INV-204",
+        "status": {
+          "text": "paid",
+          "tone": "ok"
+        }
+      },
+      "id": "INV-204-165"
+    },
+    {
+      "cells": {
+        "amount": 12800,
+        "client": "Northline Tools",
+        "dept": "Ops",
+        "due": "2026-10-15",
+        "inv": "INV-205",
+        "status": {
+          "text": "overdue",
+          "tone": "warn"
+        }
+      },
+      "id": "INV-205-166"
+    },
+    {
+      "cells": {
+        "amount": 54000,
+        "client": "Klong Freight",
+        "dept": "Admin",
+        "due": "2026-12-12",
+        "inv": "INV-206",
+        "status": {
+          "text": "overdue",
+          "tone": "warn"
+        }
+      },
+      "id": "INV-206-167"
+    },
+    {
+      "cells": {
+        "amount": 48750,
+        "client": "Orchard Supply",
+        "dept": "Ops",
+        "due": "2026-10-18",
+        "inv": "INV-201",
+        "status": {
+          "text": "overdue",
+          "tone": "warn"
+        }
+      },
+      "id": "INV-201-168"
+    },
+    {
+      "cells": {
+        "amount": 36400,
+        "client": "Bluepeak Freight",
+        "dept": "Ops",
+        "due": "2026-11-04",
+        "inv": "INV-202",
+        "status": {
+          "text": "disputed",
+          "tone": "bad"
+        }
+      },
+      "id": "INV-202-169"
+    },
+    {
+      "cells": {
+        "amount": 36250,
+        "client": "Siam Coldchain",
+        "dept": "Sales",
+        "due": "2026-11-22",
+        "inv": "INV-203",
+        "status": {
+          "text": "overdue",
+          "tone": "warn"
+        }
+      },
+      "id": "INV-203-170"
+    },
+    {
+      "cells": {
+        "amount": 29500,
+        "client": "Tidewater Bakery",
+        "dept": "Sales",
+        "due": "2026-10-10",
+        "inv": "INV-204",
+        "status": {
+          "text": "paid",
+          "tone": "ok"
+        }
+      },
+      "id": "INV-204-171"
+    },
+    {
+      "cells": {
+        "amount": 12800,
+        "client": "Northline Tools",
+        "dept": "Ops",
+        "due": "2026-10-15",
+        "inv": "INV-205",
+        "status": {
+          "text": "overdue",
+          "tone": "warn"
+        }
+      },
+      "id": "INV-205-172"
+    },
+    {
+      "cells": {
+        "amount": 54000,
+        "client": "Klong Freight",
+        "dept": "Admin",
+        "due": "2026-12-12",
+        "inv": "INV-206",
+        "status": {
+          "text": "overdue",
+          "tone": "warn"
+        }
+      },
+      "id": "INV-206-173"
+    },
+    {
+      "cells": {
+        "amount": 48750,
+        "client": "Orchard Supply",
+        "dept": "Ops",
+        "due": "2026-10-18",
+        "inv": "INV-201",
+        "status": {
+          "text": "overdue",
+          "tone": "warn"
+        }
+      },
+      "id": "INV-201-174"
+    },
+    {
+      "cells": {
+        "amount": 36400,
+        "client": "Bluepeak Freight",
+        "dept": "Ops",
+        "due": "2026-11-04",
+        "inv": "INV-202",
+        "status": {
+          "text": "disputed",
+          "tone": "bad"
+        }
+      },
+      "id": "INV-202-175"
+    },
+    {
+      "cells": {
+        "amount": 36250,
+        "client": "Siam Coldchain",
+        "dept": "Sales",
+        "due": "2026-11-22",
+        "inv": "INV-203",
+        "status": {
+          "text": "overdue",
+          "tone": "warn"
+        }
+      },
+      "id": "INV-203-176"
+    },
+    {
+      "cells": {
+        "amount": 29500,
+        "client": "Tidewater Bakery",
+        "dept": "Sales",
+        "due": "2026-10-10",
+        "inv": "INV-204",
+        "status": {
+          "text": "paid",
+          "tone": "ok"
+        }
+      },
+      "id": "INV-204-177"
+    },
+    {
+      "cells": {
+        "amount": 12800,
+        "client": "Northline Tools",
+        "dept": "Ops",
+        "due": "2026-10-15",
+        "inv": "INV-205",
+        "status": {
+          "text": "overdue",
+          "tone": "warn"
+        }
+      },
+      "id": "INV-205-178"
+    },
+    {
+      "cells": {
+        "amount": 54000,
+        "client": "Klong Freight",
+        "dept": "Admin",
+        "due": "2026-12-12",
+        "inv": "INV-206",
+        "status": {
+          "text": "overdue",
+          "tone": "warn"
+        }
+      },
+      "id": "INV-206-179"
+    },
+    {
+      "cells": {
+        "amount": 48750,
+        "client": "Orchard Supply",
+        "dept": "Ops",
+        "due": "2026-10-18",
+        "inv": "INV-201",
+        "status": {
+          "text": "overdue",
+          "tone": "warn"
+        }
+      },
+      "id": "INV-201-180"
+    },
+    {
+      "cells": {
+        "amount": 36400,
+        "client": "Bluepeak Freight",
+        "dept": "Ops",
+        "due": "2026-11-04",
+        "inv": "INV-202",
+        "status": {
+          "text": "disputed",
+          "tone": "bad"
+        }
+      },
+      "id": "INV-202-181"
+    },
+    {
+      "cells": {
+        "amount": 36250,
+        "client": "Siam Coldchain",
+        "dept": "Sales",
+        "due": "2026-11-22",
+        "inv": "INV-203",
+        "status": {
+          "text": "overdue",
+          "tone": "warn"
+        }
+      },
+      "id": "INV-203-182"
+    },
+    {
+      "cells": {
+        "amount": 29500,
+        "client": "Tidewater Bakery",
+        "dept": "Sales",
+        "due": "2026-10-10",
+        "inv": "INV-204",
+        "status": {
+          "text": "paid",
+          "tone": "ok"
+        }
+      },
+      "id": "INV-204-183"
+    },
+    {
+      "cells": {
+        "amount": 12800,
+        "client": "Northline Tools",
+        "dept": "Ops",
+        "due": "2026-10-15",
+        "inv": "INV-205",
+        "status": {
+          "text": "overdue",
+          "tone": "warn"
+        }
+      },
+      "id": "INV-205-184"
+    },
+    {
+      "cells": {
+        "amount": 54000,
+        "client": "Klong Freight",
+        "dept": "Admin",
+        "due": "2026-12-12",
+        "inv": "INV-206",
+        "status": {
+          "text": "overdue",
+          "tone": "warn"
+        }
+      },
+      "id": "INV-206-185"
+    },
+    {
+      "cells": {
+        "amount": 48750,
+        "client": "Orchard Supply",
+        "dept": "Ops",
+        "due": "2026-10-18",
+        "inv": "INV-201",
+        "status": {
+          "text": "overdue",
+          "tone": "warn"
+        }
+      },
+      "id": "INV-201-186"
+    },
+    {
+      "cells": {
+        "amount": 36400,
+        "client": "Bluepeak Freight",
+        "dept": "Ops",
+        "due": "2026-11-04",
+        "inv": "INV-202",
+        "status": {
+          "text": "disputed",
+          "tone": "bad"
+        }
+      },
+      "id": "INV-202-187"
+    },
+    {
+      "cells": {
+        "amount": 36250,
+        "client": "Siam Coldchain",
+        "dept": "Sales",
+        "due": "2026-11-22",
+        "inv": "INV-203",
+        "status": {
+          "text": "overdue",
+          "tone": "warn"
+        }
+      },
+      "id": "INV-203-188"
+    },
+    {
+      "cells": {
+        "amount": 29500,
+        "client": "Tidewater Bakery",
+        "dept": "Sales",
+        "due": "2026-10-10",
+        "inv": "INV-204",
+        "status": {
+          "text": "paid",
+          "tone": "ok"
+        }
+      },
+      "id": "INV-204-189"
+    },
+    {
+      "cells": {
+        "amount": 12800,
+        "client": "Northline Tools",
+        "dept": "Ops",
+        "due": "2026-10-15",
+        "inv": "INV-205",
+        "status": {
+          "text": "overdue",
+          "tone": "warn"
+        }
+      },
+      "id": "INV-205-190"
+    },
+    {
+      "cells": {
+        "amount": 54000,
+        "client": "Klong Freight",
+        "dept": "Admin",
+        "due": "2026-12-12",
+        "inv": "INV-206",
+        "status": {
+          "text": "overdue",
+          "tone": "warn"
+        }
+      },
+      "id": "INV-206-191"
+    },
+    {
+      "cells": {
+        "amount": 48750,
+        "client": "Orchard Supply",
+        "dept": "Ops",
+        "due": "2026-10-18",
+        "inv": "INV-201",
+        "status": {
+          "text": "overdue",
+          "tone": "warn"
+        }
+      },
+      "id": "INV-201-192"
+    },
+    {
+      "cells": {
+        "amount": 36400,
+        "client": "Bluepeak Freight",
+        "dept": "Ops",
+        "due": "2026-11-04",
+        "inv": "INV-202",
+        "status": {
+          "text": "disputed",
+          "tone": "bad"
+        }
+      },
+      "id": "INV-202-193"
+    },
+    {
+      "cells": {
+        "amount": 36250,
+        "client": "Siam Coldchain",
+        "dept": "Sales",
+        "due": "2026-11-22",
+        "inv": "INV-203",
+        "status": {
+          "text": "overdue",
+          "tone": "warn"
+        }
+      },
+      "id": "INV-203-194"
+    },
+    {
+      "cells": {
+        "amount": 29500,
+        "client": "Tidewater Bakery",
+        "dept": "Sales",
+        "due": "2026-10-10",
+        "inv": "INV-204",
+        "status": {
+          "text": "paid",
+          "tone": "ok"
+        }
+      },
+      "id": "INV-204-195"
+    },
+    {
+      "cells": {
+        "amount": 12800,
+        "client": "Northline Tools",
+        "dept": "Ops",
+        "due": "2026-10-15",
+        "inv": "INV-205",
+        "status": {
+          "text": "overdue",
+          "tone": "warn"
+        }
+      },
+      "id": "INV-205-196"
+    },
+    {
+      "cells": {
+        "amount": 54000,
+        "client": "Klong Freight",
+        "dept": "Admin",
+        "due": "2026-12-12",
+        "inv": "INV-206",
+        "status": {
+          "text": "overdue",
+          "tone": "warn"
+        }
+      },
+      "id": "INV-206-197"
+    },
+    {
+      "cells": {
+        "amount": 48750,
+        "client": "Orchard Supply",
+        "dept": "Ops",
+        "due": "2026-10-18",
+        "inv": "INV-201",
+        "status": {
+          "text": "overdue",
+          "tone": "warn"
+        }
+      },
+      "id": "INV-201-198"
+    },
+    {
+      "cells": {
+        "amount": 36400,
+        "client": "Bluepeak Freight",
+        "dept": "Ops",
+        "due": "2026-11-04",
+        "inv": "INV-202",
+        "status": {
+          "text": "disputed",
+          "tone": "bad"
+        }
+      },
+      "id": "INV-202-199"
+    }
+  ],
+  "title": "Invoices",
+  "type": "table"
+}

@@ -1,11 +1,13 @@
-import type { Cell, Column, Table, TableDensity, TableRow, TableSort } from "../../gen/types.ts";
+import type { Cell, Column, FilterClause, Table, TableDensity, TableRow, TableSort } from "../../gen/types.ts";
 import type { Ctx } from "../ctx.ts";
 import { btn, el, h } from "../dom.ts";
 import { emptyNode } from "../chrome.ts";
-import { at, cellBadge, cellValue, isAct, keepBadge, total, unit } from "../../core/table.ts";
+import { at, cellBadge, cellValue, isAct, total, unit } from "../../core/table.ts";
 import { word } from "../../core/text.ts";
-import { along, atEnd as end, cellRole as role, densityOf, drawn, type Facets, faceted, fillScope, grid as rules, itemsOf, laid, type Layout, named, pinEdges, roles, sorted, tone, worked } from "../../core/kind/table.ts";
-import { bands, colgroup, columnsPanel, densityPanel, facetPanel, keep, kept, resizeHandle } from "../columns.ts";
+import { along, atEnd as end, cellRole as role, densityOf, drawn, fillScope, grid as rules, itemsOf, laid, type Layout, named, pinEdges, roles, tone } from "../../core/kind/table.ts";
+import { legacyFacets, liveTableRow, projectTableRows, saveTableFilters, syncTableFilters } from "../../core/kind/filter.ts";
+import { bands, colgroup, columnsPanel, densityPanel, keep, kept, resizeHandle } from "../columns.ts";
+import { tableFilterUi, wireTableSearch } from "../filter-bar.ts";
 import { tableFrame } from "../../fade.ts";
 import { densityLabel, observePins, pin, type PinEdges } from "../../pin.ts";
 import { applyFill, edited, type Fill, gestured, held, ticked, tryFillKey } from "../../gesture.ts";
@@ -13,7 +15,7 @@ import { options } from "../menu.ts";
 import { paged } from "../more.ts";
 import { actBtn, activeResize, attachFill, box, cell, fillBar, fillButton, isEdit, isIds, kids, pk, type Pos, press, restoreTableFocus, sheetVal, shown, slide, sync, syncTableBox, withTone, wrapCell } from "../table-cell.ts";
 
-type St = { sort: TableSort | null; q: string; hidden: Set<string>; order: string[]; density?: TableDensity | undefined; widths: Record<string, number>; facets: Facets; sel: Set<string>; menu: string; seen: Map<string, string>; changed: Set<string>; fresh: Set<string>; cur: Pos | null; typed: (Pos & { value: Cell }) | null; fill: Fill | null; no: string; sheet: string };
+type St = { sort: TableSort | null; q: string; hidden: Set<string>; order: string[]; density?: TableDensity | undefined; widths: Record<string, number>; filters: FilterClause[]; fSeen: string; qTimer?: ReturnType<typeof setTimeout>; sel: Set<string>; menu: string; seen: Map<string, string>; changed: Set<string>; fresh: Set<string>; cur: Pos | null; typed: (Pos & { value: Cell }) | null; fill: Fill | null; no: string; sheet: string };
 const FORMAT: Record<string, string> = { csv: "CSV", xlsx: "Excel" };
 const states = new Map<string, St>();
 type View = { b: Table; c: Ctx; st: St; q: HTMLInputElement; box: HTMLElement; stopPins?: (() => void) | undefined; draw: () => void };
@@ -36,8 +38,9 @@ const setWidth = (v: View, id: string, px: number | null) => {
   const { widths: _, ...base } = layout(v.st);
   saveLayout(v, Object.keys(next).length ? { ...base, widths: next } : base);
 };
-const narrowed = (st: St) => !!st.q || [...st.facets.values()].some((s) => s.size > 0);
-const unfilter = (v: View) => ((v.st.q = v.q.value = ""), v.st.facets.clear());
+const narrowed = (st: St) => !!st.q || st.filters.length > 0;
+const applyFilters = (v: View, next: FilterClause[]) => ((v.st.filters = next), saveTableFilters(v.b, v.c.store, v.c.screen, next), v.draw(), v.b.filters?.action && send(v, v.b.filters.action, { query: v.st.q, filters: next }));
+const unfilter = (v: View) => (clearTimeout(v.st.qTimer), (v.st.q = v.q.value = ""), (v.st.filters = []), saveTableFilters(v.b, v.c.store, v.c.screen, []), v.b.filters?.action && send(v, v.b.filters.action, { query: "", filters: [] }));
 
 function flip(v: View, p: Pos) {
   const { b, c, st } = v;
@@ -71,13 +74,12 @@ const every = (v: View, d: Shown, cls = "") => tick(v, d.all, "Select all shown 
 
 function menu(v: View, name: string, label: string) {
   const m = go(v, btn(label), () => (v.st.menu = v.st.menu === name ? "" : name));
-  m.setAttribute("aria-expanded", String(v.st.menu === name));
-  return m;
+  return (m.setAttribute("aria-expanded", String(v.st.menu === name)), m);
 }
 
 function exporter(v: View, d: Shown, f: string) {
   const label = v.b.export?.length === 1 ? `${w(v, "export")} ${(FORMAT[f] ?? f).toLowerCase()}` : (FORMAT[f] ?? f);
-  const values = () => ({ format: f, columns: d.cols.map((x) => x.id), sort: v.st.sort, q: v.st.q, facets: Object.fromEntries([...v.st.facets].filter(([, s]) => s.size).map(([k, s]) => [k, [...s]])), rows: [...v.st.sel] });
+  const values = () => ({ format: f, columns: d.cols.map((x) => x.id), sort: v.st.sort, q: v.st.q, facets: legacyFacets(v.st.filters), filters: v.st.filters, rows: [...v.st.sel] });
   return press(btn(label, "", undefined, "export"), () => send(v, "export", values()));
 }
 
@@ -103,7 +105,8 @@ function count(v: View, d: Shown, n: number): string {
 
 function bar(v: View, d: Shown): HTMLElement[] {
   const { b, st } = v, n = b.rows.filter((r) => !r.group).length, dens = densityOf(b, st);
-  if (!n && !b.title && !d.sel) return [];
+  if (!n && !b.title && !d.sel && !st.filters.length && !b.filters) return [];
+  const ui = tableFilterUi(b, v.c, v.box, st.filters, st.q, d.sel, n, (next) => applyFilters(v, next), () => (unfilter(v), v.draw()));
   const out = el("div", "tbh");
   if (d.pick) out.append(every(v, d, "tbk"));
   if (d.sel) {
@@ -114,7 +117,7 @@ function bar(v: View, d: Shown): HTMLElement[] {
   if (b.reorder && !d.sel && (st.sort || narrowed(st))) out.append(h("span", "tbn", `${st.sort ? "sorted" : "filtered"}, so rows stay put`), go(v, btn(w(v, "asSent")), () => ((st.sort = null), unfilter(v))));
   if (n && !d.sel) {
     if (b.filter !== false) out.append(v.q);
-    out.append(...b.columns.filter((x) => x.facet).map((x) => menu(v, `facet:${x.id}`, `${x.label.toLowerCase()}${st.facets.get(x.id)?.size ? ` · ${st.facets.get(x.id)?.size}` : ""}`)));
+    if (ui.inline) out.append(ui.inline);
     out.append(sorter(v, d));
     if (b.columns.length > 2 && !b.hide?.includes("columns")) out.append(menu(v, "columns", st.hidden.size ? w(v, "colsHidden", { n: st.hidden.size }) : w(v, "columns")));
     if (!b.hide?.includes("density")) out.append(menu(v, "density", densityLabel(dens)));
@@ -131,11 +134,9 @@ function bar(v: View, d: Shown): HTMLElement[] {
     const close = () => ((st.menu = ""), v.draw(), Array.from(v.box.querySelectorAll<HTMLButtonElement>(".tbh button")).find((e) => e.textContent?.startsWith("density"))?.focus());
     menus.push(densityPanel(dens, pick, close));
   }
-  const f = b.columns.find((x) => x.facet && st.menu === `facet:${x.id}`);
-  if (f && !d.sel && n) menus.push(facetPanel(b, f, st.facets.get(f.id) ?? st.facets.set(f.id, new Set()).get(f.id) ?? new Set(), v.draw, v.c.locale?.lang));
   const note = d.sel ? w(v, "exportSel", { n: d.sel }) : w(v, "exportAll", { n: d.items.length });
   if (st.menu === "export" && formats.length > 1) menus.push(h("div", "tbm", ...formats.map((f) => exporter(v, d, f)), h("p", "note", note)));
-  return [out, ...menus];
+  return [out, ...(ui.strip ? [ui.strip] : []), ...menus];
 }
 
 function head(v: View, d: Shown): HTMLElement {
@@ -278,30 +279,14 @@ function foot(v: View, d: Shown): HTMLElement[] {
   return [h("tfoot", "", out)];
 }
 
-function live(v: View, r: TableRow): TableRow {
-  const cells = { ...r.cells };
-  for (const x of v.b.columns) {
-    const s = sent(v, r.id, x.id);
-    if (s !== undefined) cells[x.id] = keepBadge(r.cells[x.id], s);
-  }
-  const t = v.st.typed, f = v.st.fill;
-  if (t?.row === r.id) cells[t.col] = keepBadge(r.cells[t.col], t.value);
-  if (f && f.rows.includes(r.id)) cells[f.col] = keepBadge(r.cells[f.col], f.value);
-  return r.group ? { ...r, cells } : worked(v.b, { ...r, cells });
-}
+const live = (v: View, r: TableRow): TableRow => liveTableRow(v.b, r, (row, col) => sent(v, row, col), v.st.typed, v.st.fill);
 
 function shows(v: View): Shown {
   const { b, st } = v;
   const cols = laid(b, layout(st));
-  const words = st.q.toLowerCase().split(/\s+/).filter(Boolean);
   const out = b.rows.map((r) => held(v.c, { block: b, rules, grab: r.id, item: r.id })).find(isIds);
   const all = (out ? out.flatMap((id) => b.rows.find((r) => r.id === id) ?? []) : b.rows).map((r) => live(v, r));
-  const hit = (r: TableRow) => faceted(b, r, st.facets) && words.every((w) => cols.some((x) => shown(x, at(r, x.id)).toLowerCase().includes(w)));
-  const kept = all.filter((r, i) => (r.group ? itemsOf(all, i).some(hit) : hit(r)));
-  const rows = sorted(kept, sort(v), st.sort?.dir);
-  const items = rows.filter((r) => !r.group);
-  for (const s of st.sel) if (!items.some((r) => r.id === s)) st.sel.delete(s);
-  const sel = st.sel.size;
+  const { rows, items, sel } = projectTableRows(b, cols, all, st.filters, st.q, sort(v), st.sort?.dir, st.sel, shown);
   const handles = !!b.reorder && !st.sort && !narrowed(st);
   return { cols, edges: pinEdges(cols), role: roles(cols), rows, items, pick: !!b.select && b.rows.length > 0, sel, all: sel > 0 && sel === items.length, handles, ed: !!b.edit };
 }
@@ -309,8 +294,10 @@ function shows(v: View): Shown {
 function state(b: Table, c: Ctx): St {
   const id = String(b.id ?? "");
   const l = kept(b, c);
-  const st: St = states.get(id) ?? { sort: b.sort ?? null, q: "", hidden: new Set(l.hidden), order: l.order, ...(l.density ? { density: l.density } : {}), widths: { ...l.widths }, facets: new Map(), sel: new Set(), menu: "", seen: new Map(), changed: new Set(), fresh: new Set(), cur: null, typed: null, fill: null, no: "", sheet: "" };
+  const f = syncTableFilters(b, c.store, c.screen);
+  const st: St = states.get(id) ?? { sort: b.sort ?? null, q: f.q, hidden: new Set(l.hidden), order: l.order, ...(l.density ? { density: l.density } : {}), widths: { ...l.widths }, filters: f.filters, fSeen: f.fSeen, sel: new Set(), menu: "", seen: new Map(), changed: new Set(), fresh: new Set(), cur: null, typed: null, fill: null, no: "", sheet: "" };
   states.set(id, st);
+  syncTableFilters(b, c.store, c.screen, st);
   const now = new Map(b.rows.map((r) => [r.id, JSON.stringify(r)]));
   if (st.seen.size && JSON.stringify([...now]) !== JSON.stringify([...st.seen])) {
     st.changed = new Set(b.rows.filter((r) => st.seen.get(r.id) !== now.get(r.id)).map((r) => r.id));
@@ -493,7 +480,7 @@ export function table(b: Table, c: Ctx): HTMLElement {
     v.stopPins = d.cols.some((x) => x.pin) ? observePins(tbw, t) : undefined;
     restoreTableFocus(box, q, focused, rs, () => { if (inside && st.cur) cursor(v, st.cur); });
   };
-  q.oninput = () => ((st.q = q.value), v.draw());
+  wireTableSearch(q, b, st, v.draw, (a, vals) => send(v, a, vals));
   box.addEventListener("seek", () => ((st.q = q.value = box.dataset["seek"] ?? ""), v.draw()));
   return (v.draw(), box);
 }

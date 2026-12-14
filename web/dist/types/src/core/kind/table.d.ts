@@ -10,6 +10,7 @@ export type CellEdit = {
     value: Cell;
 };
 export type GridChange = CellEdit | string[];
+export declare function shown(c: Column, v: Cell | undefined, thai?: boolean): string;
 export declare function dated(v: string, be: boolean, thai: boolean): string;
 export declare function parse(c: Column, text: string): Cell | null;
 export declare const fillScope: (b: Table, c: Column) => "group" | "all" | null;
@@ -46,7 +47,6 @@ export type Layout = {
     density?: TableDensity;
     widths?: Record<string, number>;
 };
-export type Facets = Map<string, Set<string>>;
 export declare const layoutOf: (b: Table) => Layout;
 export declare function readLayout(s: string | null): Layout | null;
 export declare function arranged(b: Table, l: Layout): Column[];
@@ -54,4 +54,3 @@ export declare function laid(b: Table, l: Layout): Column[];
 export declare function moved(b: Table, l: Layout, id: string, by: number): Layout;
 export declare function banded(b: Table, cols: Column[]): [string | null, number][];
 export declare function facets(b: Table, c: Column): string[];
-export declare function faceted(b: Table, r: TableRow, chosen: Facets): boolean;

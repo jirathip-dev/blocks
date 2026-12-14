@@ -49,6 +49,7 @@ kinds! {
     keyrow { Keyrow(Keyrow) = "keyrow" }
     tokens { Tokens(Tokens) = "tokens" }
     alert { Alert(Alert) = "alert" }
+    filter { Filter(Filter) = "filter" }
     skeleton { Skeleton(Skeleton) = "skeleton" }
     pagination { Pagination(Pagination) = "pagination" }
     tree { Tree(Tree) = "tree" }

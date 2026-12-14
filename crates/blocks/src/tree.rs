@@ -26,7 +26,7 @@ const WORDS_DRAWN_AS: [(&str, &str); 3] = [("plot", "plot"), ("box", "boxplot"),
 /// A kind's style a renderer may draw on its own, listed among its kinds as `<kind>-<word>`.
 pub const FORMS: [(&str, &str, &str); 1] = [("steps", "style", "ticks")];
 
-pub(crate) const ROLES: [(&str, &str); 20] = [
+pub(crate) const ROLES: [(&str, &str); 21] = [
     ("modal", "dialog"),
     ("sheet", "dialog"),
     ("section", "region"),
@@ -44,6 +44,7 @@ pub(crate) const ROLES: [(&str, &str); 20] = [
     ("terminal", "log"),
     ("face", "img"),
     ("keyrow", "toolbar"),
+    ("filter", "region"),
     ("alert", "status"),
     ("skeleton", "status"),
     ("pagination", "navigation"),

@@ -381,7 +381,7 @@ fn every_golden_parses_with_no_fault() {
     assert!(bad.is_empty(), "{}", bad.join("\n"));
 }
 
-const KINDS: [&str; 53] = [
+const KINDS: [&str; 54] = [
     "screen",
     "modal",
     "sheet",
@@ -430,6 +430,7 @@ const KINDS: [&str; 53] = [
     "face",
     "keyrow",
     "tokens",
+    "filter",
     "alert",
     "skeleton",
     "tree",

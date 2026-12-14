@@ -1,0 +1,129 @@
+{
+  "type": "screen",
+  "id": "filter-bar",
+  "title": "Ops filters",
+  "blocks": [
+    {
+      "type": "section",
+      "id": "incidents-sec",
+      "header": "Incidents",
+      "blocks": [
+        {
+          "type": "filter",
+          "id": "incidents-filter",
+          "fields": [
+            {
+              "id": "severity",
+              "label": "Severity",
+              "kind": "pick",
+              "options": [
+                { "value": "P1", "label": "P1" },
+                { "value": "P2", "label": "P2" },
+                { "value": "P3", "label": "P3" }
+              ]
+            },
+            {
+              "id": "service",
+              "label": "Service",
+              "kind": "pick",
+              "options": [
+                { "value": "api", "label": "api" },
+                { "value": "billing", "label": "billing" },
+                { "value": "sandbox", "label": "sandbox" }
+              ]
+            },
+            {
+              "id": "owner",
+              "label": "Owner",
+              "kind": "text",
+              "placeholder": "Owner handle"
+            }
+          ],
+          "active": [
+            { "field": "severity", "op": "is", "values": ["P1", "P2"] },
+            { "field": "service", "op": "is_not", "values": ["sandbox"] }
+          ],
+          "search": true,
+          "placeholder": "Search incidents…",
+          "count": "2 of 14",
+          "action": "filter"
+        },
+        {
+          "type": "list",
+          "id": "incidents-list",
+          "rows": [
+            {
+              "type": "row",
+              "id": "inc-1",
+              "title": "API gateway latency spike",
+              "subtitle": "P1 · api · mira",
+              "value": "4m ago"
+            },
+            {
+              "type": "row",
+              "id": "inc-2",
+              "title": "Billing webhook retries elevated",
+              "subtitle": "P2 · billing · kai",
+              "value": "19m ago"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "facet-bar",
+      "title": "Invoices",
+      "columns": [
+        { "id": "inv", "label": "Invoice", "kind": "text", "phone": "meta" },
+        { "id": "client", "label": "Client", "kind": "text", "width": 18, "phone": "title" },
+        { "id": "dept", "label": "Department", "kind": "text", "facet": true },
+        { "id": "status", "label": "Status", "kind": "tone", "facet": true },
+        { "id": "due", "label": "Due", "kind": "date", "era": "be", "facet": true },
+        { "id": "amount", "label": "Amount", "kind": "money", "currency": "THB", "total": "sum", "facet": true }
+      ],
+      "rows": [
+        {
+          "id": "INV-201",
+          "cells": {
+            "inv": "INV-201",
+            "client": "Orchard Supply",
+            "dept": "Ops",
+            "status": { "text": "overdue", "tone": "warn" },
+            "due": "2026-10-18",
+            "amount": 48750
+          }
+        },
+        {
+          "id": "INV-202",
+          "cells": {
+            "inv": "INV-202",
+            "client": "Bluepeak Freight",
+            "dept": "Ops",
+            "status": { "text": "disputed", "tone": "bad" },
+            "due": "2026-11-04",
+            "amount": 36400
+          }
+        },
+        {
+          "id": "INV-203",
+          "cells": {
+            "inv": "INV-203",
+            "client": "Siam Coldchain",
+            "dept": "Sales",
+            "status": { "text": "overdue", "tone": "warn" },
+            "due": "2026-11-22",
+            "amount": 36250
+          }
+        }
+      ],
+      "filter": true,
+      "filters": {
+        "active": [
+          { "field": "status", "op": "is", "values": ["overdue", "disputed"] },
+          { "field": "amount", "op": "gt", "values": ["20000"] }
+        ]
+      }
+    }
+  ]
+}

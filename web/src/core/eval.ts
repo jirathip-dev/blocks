@@ -168,9 +168,7 @@ export function start(screen: unknown): State {
     const held = (f: Rec) => (f["type"] === "tick" ? (f["on"] === true ? (f["value"] ?? "") : false) : (f["value"] ?? f["values"] ?? f["files"] ?? (rec(f["file"]) ? [f["file"]] : f["type"] === "slider" ? f["min"] : null)));
     for (const f of named(b)) s[String(f["name"])] = lit(f, held(f));
     if ((b["type"] === "chips" || b["type"] === "choice") && typeof b["name"] === "string") s[b["name"]] = plain(Array.isArray(b["selected"]) ? b["selected"][0] : (b["selected"] ?? null));
-    if (b["type"] === "pagination" && typeof b["name"] === "string" && b["name"] !== "") s[b["name"]] = plain(b["page"] ?? null);
-    if (b["type"] === "stat" && rec(b["pick"]) && typeof b["pick"]["name"] === "string" && b["pick"]["name"] !== "") s[b["pick"]["name"]] = plain(b["pick"]["default"] ?? null);
-    if (b["type"] === "timeline" && b["fold"] === "one" && typeof b["id"] === "string" && b["id"] !== "") s[b["id"]] = openParentId(list(b["tracks"]));
+    seedKind(b, s);
     kids(b).forEach(seed);
   };
   if (rec(screen)) {
@@ -178,6 +176,44 @@ export function start(screen: unknown): State {
     seed(screen);
   }
   return s;
+}
+
+function seedKind(b: Rec, s: State): void {
+  if (b["type"] === "filter") seedFilter(b, s);
+  if (b["type"] === "pagination" && typeof b["name"] === "string" && b["name"] !== "") s[b["name"]] = plain(b["page"] ?? null);
+  if (b["type"] === "stat" && rec(b["pick"]) && typeof b["pick"]["name"] === "string" && b["pick"]["name"] !== "") s[b["pick"]["name"]] = plain(b["pick"]["default"] ?? null);
+  if (b["type"] === "timeline" && b["fold"] === "one" && typeof b["id"] === "string" && b["id"] !== "") s[b["id"]] = openParentId(list(b["tracks"]));
+}
+
+function seedFilter(b: Rec, s: State): void {
+  const name = typeof b["name"] === "string" ? b["name"] : "";
+  if (!name) return;
+  const active = list(b["active"]);
+  const query = typeof b["query"] === "string" ? b["query"] : "";
+  s[name] = active.length > 0 ? active.length : null;
+  s[`${name}.query`] = query ? query : null;
+  for (const f of list(b["fields"])) {
+    const id = typeof f["id"] === "string" ? f["id"] : "";
+    if (!id) continue;
+    const kind = typeof f["kind"] === "string" ? f["kind"] : "";
+    const clause = active.find((c) => c["field"] === id);
+    const vals = clause && Array.isArray(clause["values"]) ? clause["values"].filter((v): v is string => typeof v === "string") : [];
+    s[`${name}.${id}.op`] = clause && typeof clause["op"] === "string" ? clause["op"] : null;
+    s[`${name}.${id}`] = clause ? seedValue(kind, vals) : null;
+  }
+}
+
+function seedValue(kind: string, vals: string[]): string | number | boolean | null {
+  const first = vals[0] ?? "";
+  if (kind === "bool") {
+    const lo = first.trim().toLowerCase();
+    if (["true", "yes", "1"].includes(lo)) return true;
+    return ["false", "no", "0"].includes(lo) ? false : null;
+  }
+  if (kind !== "number" || vals.length !== 1) return vals.join(",");
+  const cleaned = first.replace(/[,\s]/g, "");
+  const n = /^[+-]?([0-9]+\.?[0-9]*|\.[0-9]+)$/.test(cleaned) ? Number(cleaned) : NaN;
+  return Number.isFinite(n) ? n : vals.join(",");
 }
 
 /// What `s` makes of `screen`, as the crate's `behave::view`.

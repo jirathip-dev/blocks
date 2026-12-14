@@ -1,10 +1,13 @@
 import { type ChangeEvent, type MouseEvent, type KeyboardEvent, type ReactNode, type RefObject, useContext, useLayoutEffect, useReducer, useRef } from "react";
-import { type Act, actionOf, type Cell, type Column, haptic, type Tap, type Table, type TableDensity, type TableRow, type TableSort, toneVar, word } from "../../../src/core/index.ts";
-import { along, atEnd, cellRole as role, densityOf, drawn, type Facets, faceted, fillScope, fillTargets, grid as rules, itemsOf, laid, type Layout, layoutOf, named, pinEdges, readLayout, roles, sorted, sparkPoints, tone, worked } from "../../../src/core/kind/table.ts";
-import { at, cellBadge, cellValue, isAct, keepBadge, total, unit } from "../../../src/core/table.ts";
+import { type Act, actionOf, type Cell, type Column, type FilterClause, haptic, type Tap, type Table, type TableDensity, type TableRow, type TableSort, toneVar, word } from "../../../src/core/index.ts";
+import { along, atEnd, cellRole as role, densityOf, drawn, fillScope, fillTargets, grid as rules, itemsOf, laid, type Layout, layoutOf, named, pinEdges, readLayout, roles, sparkPoints, tone } from "../../../src/core/kind/table.ts";
+import { legacyFacets, liveTableRow, projectTableRows, saveTableFilters, syncTableFilters } from "../../../src/core/kind/filter.ts";
+import { at, cellBadge, cellValue, isAct, total, unit } from "../../../src/core/table.ts";
+import { applyTableSearch, submitTableSearchOnEnter } from "../../../src/filter-picker.ts";
 import { applyFill, type Driven, edited, type Fill, gestured, type Held, held, ticked, tryFillKey } from "../../../src/gesture.ts";
 import { type Ctx, Cx } from "../act.ts";
-import { bands, colgroup, columnsPanel, densityPanel, facetPanel, resizeHandle } from "../columns.ts";
+import { bands, colgroup, columnsPanel, densityPanel, resizeHandle } from "../columns.ts";
+import { tableFilterUi } from "../filter-bar.ts";
 import { cell, fillBar, fillButton, fillHandle, isEdit, isIds, pk, type Pos, sheetNode, shown, slide, wrapCell } from "../table-cell.ts";
 import { frameFades } from "../../../src/fade.ts";
 import { densityLabel, pin, type PinEdges } from "../../../src/pin.ts";
@@ -12,7 +15,7 @@ import { options } from "../menu.ts";
 import { btn, emptyView, sends, urlOf, type V } from "../draw.ts";
 import { type Attrs, h } from "../h.ts";
 
-type St = { b: Table | null; gen: number; sort: TableSort | null; q: string; hidden: Set<string>; order: string[]; density?: TableDensity | undefined; widths: Record<string, number>; facets: Facets; sel: Set<string>; menu: string; seen: Map<string, string>; changed: Set<string>; fresh: Set<string>; cur: Pos | null; focus: boolean; typed: (Pos & { value: Cell }) | null; fill: Fill | null; no: string; sheet: string; open: (Pos & { typed: string | null }) | null; pick: string; bad: Set<string>; fields: Map<string, number> };
+type St = { b: Table | null; gen: number; sort: TableSort | null; q: string; hidden: Set<string>; order: string[]; density?: TableDensity | undefined; widths: Record<string, number>; filters: FilterClause[]; fSeen: string; qTimer?: ReturnType<typeof setTimeout>; sel: Set<string>; menu: string; seen: Map<string, string>; changed: Set<string>; fresh: Set<string>; cur: Pos | null; focus: boolean; typed: (Pos & { value: Cell }) | null; fill: Fill | null; no: string; sheet: string; open: (Pos & { typed: string | null }) | null; pick: string; bad: Set<string>; fields: Map<string, number> };
 type View = { b: Table; lang: string | null | undefined; cx: Ctx; c: Driven; tap: (t: Tap) => void; unseek: () => void; keep: () => void; st: St; box: RefObject<HTMLDivElement | null>; wired: WeakSet<Element>; draw: () => void };
 type Shown = { cols: Column[]; edges: PinEdges; role: string[]; rows: TableRow[]; items: TableRow[]; pick: boolean; sel: number; all: boolean; handles: boolean; ed: boolean; tab: string };
 
@@ -36,8 +39,9 @@ const setWidth = (v: View, id: string, px: number | null) => {
   const { widths: _, ...base } = layout(v.st);
   saveLayout(v, Object.keys(next).length ? { ...base, widths: next } : base);
 };
-const narrowed = (st: St) => !!st.q || [...st.facets.values()].some((s) => s.size > 0);
-const unfilter = (v: View) => ((v.st.q = ""), v.st.facets.clear());
+const narrowed = (st: St) => !!st.q || st.filters.length > 0;
+const applyFilters = (v: View, next: FilterClause[]) => ((v.st.filters = next), saveTableFilters(v.b, v.cx.store, v.cx.screen, next), v.draw(), v.b.filters?.action && send(v, v.b.filters.action, { query: v.st.q, filters: next }));
+const unfilter = (v: View) => (clearTimeout(v.st.qTimer), (v.st.q = ""), (v.st.filters = []), saveTableFilters(v.b, v.cx.store, v.cx.screen, []), v.b.filters?.action && send(v, v.b.filters.action, { query: "", filters: [] }));
 const cellAt = (v: View, p: Pos) => Array.from(v.box.current?.querySelectorAll<HTMLElement>("tbody td[data-c]") ?? []).find((td) => td.dataset["c"] === p.col && td.parentElement?.dataset["id"] === p.row);
 const fit = (ids: string[], i: string, by: number) => ids[Math.max(0, Math.min(ids.length - 1, ids.indexOf(i) + by))] ?? i;
 
@@ -84,7 +88,7 @@ const menu = (v: View, name: string, label: string) => btn(label, "", undefined,
 
 function exporter(v: View, d: Shown, f: string) {
   const label = v.b.export?.length === 1 ? `${w(v, "export")} ${(FORMAT[f] ?? f).toLowerCase()}` : (FORMAT[f] ?? f);
-  const values = () => ({ format: f, columns: d.cols.map((x) => x.id), sort: v.st.sort, q: v.st.q, facets: Object.fromEntries([...v.st.facets].filter(([, s]) => s.size).map(([k, s]) => [k, [...s]])), rows: [...v.st.sel] });
+  const values = () => ({ format: f, columns: d.cols.map((x) => x.id), sort: v.st.sort, q: v.st.q, facets: legacyFacets(v.st.filters), filters: v.st.filters, rows: [...v.st.sel] });
   return btn(label, "", undefined, "export", { onClick: () => send(v, "export", values()) });
 }
 
@@ -101,8 +105,12 @@ function sorter(v: View, d: Shown) {
 
 function bar(v: View, d: Shown): ReactNode[] {
   const { b, st } = v, n = b.rows.filter((r) => !r.group).length, dens = densityOf(b, st);
-  if (!n && !b.title && !d.sel) return [];
-  const q = h("input", "tbq", { key: "q", type: "search", placeholder: w(v, "filter"), value: st.q, "aria-label": `Filter ${b.title ?? "rows"}`, onChange: (e: ChangeEvent<HTMLInputElement>) => ((st.q = e.target.value), v.draw()) });
+  if (!n && !b.title && !d.sel && !st.filters.length && !b.filters) return [];
+  const ui = tableFilterUi(b, v.cx, v.box, st.filters, st.q, d.sel, n, (next) => applyFilters(v, next), () => (unfilter(v), v.draw()));
+  const emit = (act: string, vals: Record<string, unknown>) => send(v, act, vals);
+  const onQ = (e: ChangeEvent<HTMLInputElement>) => applyTableSearch(b, st, e.target.value, v.draw, emit);
+  const onQKey = (e: KeyboardEvent<HTMLInputElement>) => submitTableSearchOnEnter(e.key, b, st, emit);
+  const q = h("input", "tbq", { key: "q", type: "search", placeholder: w(v, "filter"), value: st.q, "aria-label": `Filter ${b.title ?? "rows"}`, onChange: onQ, onKeyDown: onQKey });
   const out: ReactNode[] = [];
   if (d.pick) out.push(every(v, d, "tbk"));
   if (d.sel) {
@@ -113,10 +121,7 @@ function bar(v: View, d: Shown): ReactNode[] {
   if (b.reorder && !d.sel && (st.sort || narrowed(st))) out.push(h("span", "tbn", null, `${st.sort ? "sorted" : "filtered"}, so rows stay put`), btn(w(v, "asSent"), "", undefined, undefined, go(v, () => ((st.sort = null), unfilter(v)))));
   if (n && !d.sel) {
     if (b.filter !== false) out.push(q);
-    for (const x of b.columns.filter((x) => x.facet)) {
-      const k = st.facets.get(x.id)?.size ?? 0;
-      out.push(menu(v, `facet:${x.id}`, k ? `${x.label.toLowerCase()} · ${k}` : x.label.toLowerCase()));
-    }
+    if (ui.inline) out.push(ui.inline);
     out.push(sorter(v, d));
     if (b.columns.length > 2 && !b.hide?.includes("columns")) out.push(menu(v, "columns", st.hidden.size ? w(v, "colsHidden", { n: st.hidden.size }) : w(v, "columns")));
     if (!b.hide?.includes("density")) out.push(menu(v, "density", densityLabel(dens)));
@@ -137,12 +142,9 @@ function bar(v: View, d: Shown): ReactNode[] {
         () => ((st.menu = ""), v.draw(), Array.from(v.box.current?.querySelectorAll<HTMLButtonElement>(".tbh button") ?? []).find((e) => e.textContent?.startsWith("density"))?.focus()),
       ),
     );
-  const f = b.columns.find((x) => x.facet && st.menu === `facet:${x.id}`);
-  const on = f && (st.facets.get(f.id) ?? st.facets.set(f.id, new Set()).get(f.id));
-  if (f && on && !d.sel && n) menus.push(facetPanel(b, f, on, tk, on.size ? btn(w(v, "clear"), "", undefined, undefined, go(v, () => on.clear())) : null));
   const note = d.sel ? w(v, "exportSel", { n: d.sel }) : w(v, "exportAll", { n: d.items.length });
   if (st.menu === "export" && formats.length > 1) menus.push(h("div", "tbm", null, ...formats.map((f) => exporter(v, d, f)), h("p", "note", null, note)));
-  return [h("div", "tbh", null, ...out), ...menus];
+  return [h("div", "tbh", { key: "tbh" }, ...out), ...(ui.strip ? [ui.strip] : []), ...menus];
 }
 
 function head(v: View, d: Shown): ReactNode {
@@ -354,30 +356,14 @@ function foot(v: View, d: Shown): ReactNode {
   return h("tfoot", "", null, h("tr", "", null, d.handles ? h("td", "tbg", null) : null, d.pick ? h("td", "tbc", null) : null, h("th", `p-title${firstPin}`, { scope: "row" }, w(v, "total")), ...tds));
 }
 
-function live(v: View, r: TableRow): TableRow {
-  const cells = { ...r.cells };
-  for (const x of v.b.columns) {
-    const s = sent(v, r.id, x.id);
-    if (s !== undefined) cells[x.id] = keepBadge(r.cells[x.id], s);
-  }
-  const t = v.st.typed, f = v.st.fill;
-  if (t?.row === r.id) cells[t.col] = keepBadge(r.cells[t.col], t.value);
-  if (f && f.rows.includes(r.id)) cells[f.col] = keepBadge(r.cells[f.col], f.value);
-  return r.group ? { ...r, cells } : worked(v.b, { ...r, cells });
-}
+const live = (v: View, r: TableRow): TableRow => liveTableRow(v.b, r, (row, col) => sent(v, row, col), v.st.typed, v.st.fill);
 
 function shows(v: View): Shown {
   const { b, st } = v;
   const cols = laid(b, layout(st));
-  const words = st.q.toLowerCase().split(/\s+/).filter(Boolean);
   const out = b.rows.map((r) => held(v.c, { block: b, rules, grab: r.id, item: r.id })).find(isIds);
   const all = (out ? out.flatMap((id) => b.rows.find((r) => r.id === id) ?? []) : b.rows).map((r) => live(v, r));
-  const hit = (r: TableRow) => faceted(b, r, st.facets) && words.every((w) => cols.some((x) => shown(x, at(r, x.id)).toLowerCase().includes(w)));
-  const kept = all.filter((r, i) => (r.group ? itemsOf(all, i).some(hit) : hit(r)));
-  const rows = sorted(kept, sort(v), st.sort?.dir);
-  const items = rows.filter((r) => !r.group);
-  for (const s of st.sel) if (!items.some((r) => r.id === s)) st.sel.delete(s);
-  const sel = st.sel.size;
+  const { rows, items, sel } = projectTableRows(b, cols, all, st.filters, st.q, sort(v), st.sort?.dir, st.sel, shown);
   const handles = !!b.reorder && !st.sort && !narrowed(st);
   const cur = st.cur && drawn(rows).some((r) => r.id === st.cur?.row) && cols.some((x) => x.id === st.cur?.col) ? pk(st.cur) : null;
   const first = items[0] && cols[0] ? pk({ row: items[0].id, col: cols[0].id }) : "";
@@ -452,7 +438,8 @@ function sheet(v: View, d: Shown): ReactNode {
   return h("div", "tbsh", { key: `sheet${st.gen}` }, h("div", "b-sheet__card", { role: "dialog", "aria-label": `Edit ${named(b, r)}` }, top, ...fields));
 }
 
-function state(b: Table, st: St): St {
+function state(b: Table, cx: Ctx, st: St): St {
+  syncTableFilters(b, cx.store, cx.screen, st);
   if (st.b === b) return st;
   const now = new Map(b.rows.map((r) => [r.id, JSON.stringify(r)]));
   if (st.seen.size && JSON.stringify([...now]) !== JSON.stringify([...st.seen])) {
@@ -463,7 +450,10 @@ function state(b: Table, st: St): St {
   return Object.assign(st, { b, seen: now, gen: st.gen + 1, open: null });
 }
 
-const init = (b: Table, l: Layout): St => ({ b: null, gen: 0, sort: b.sort ?? null, q: "", hidden: new Set(l.hidden), order: l.order, ...(l.density ? { density: l.density } : {}), widths: { ...l.widths }, facets: new Map(), sel: new Set(), menu: "", seen: new Map(), changed: new Set(), fresh: new Set(), cur: null, focus: false, typed: null, fill: null, no: "", sheet: "", open: null, pick: "", bad: new Set(), fields: new Map() });
+const init = (b: Table, cx: Ctx, l: Layout): St => {
+  const f = syncTableFilters(b, cx.store, cx.screen);
+  return { b: null, gen: 0, sort: b.sort ?? null, q: f.q, hidden: new Set(l.hidden), order: l.order, ...(l.density ? { density: l.density } : {}), widths: { ...l.widths }, filters: f.filters, fSeen: f.fSeen, sel: new Set(), menu: "", seen: new Map(), changed: new Set(), fresh: new Set(), cur: null, focus: false, typed: null, fill: null, no: "", sheet: "", open: null, pick: "", bad: new Set(), fields: new Map() };
+};
 
 /// A table as the HTML renderer draws one; its reorder and cell edit run on the same gesture driver, wired from refs.
 export function table({ b, hooks }: V<Table>) {
@@ -476,7 +466,7 @@ export function table({ b, hooks }: V<Table>) {
   const kept = useRef<St | null>(null);
   const [, draw] = useReducer((n: number) => n + 1, 0);
   const k = b.id ? `b:table:${cx.screen}:${b.id}` : null;
-  const st = state(b, (kept.current ??= init(b, (k ? readLayout(cx.store.get(k)) : null) ?? layoutOf(b))));
+  const st = state(b, cx, (kept.current ??= init(b, cx, (k ? readLayout(cx.store.get(k)) : null) ?? layoutOf(b))));
   const save = () => k && cx.store.put(k, JSON.stringify(layout(st)));
   const sought = cx.seek[b.id ?? ""];
   if (sought) st.q = sought.q;

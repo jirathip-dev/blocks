@@ -582,6 +582,58 @@ fn matrix() -> Block {
     Block::Table(Box::new(table))
 }
 
+fn facet_bar() -> Block {
+    let facet = |c: Column| Column { facet: Some(true), ..c };
+    let columns = vec![
+        Column { phone: Some(PhonePart::Meta), ..col("inv", "Invoice", ColumnKind::Text) },
+        Column { width: Some(18), phone: Some(PhonePart::Title), ..col("client", "Client", ColumnKind::Text) },
+        facet(col("dept", "Department", ColumnKind::Text)),
+        facet(col("status", "Status", ColumnKind::Tone)),
+        facet(Column { era: Some(Era::Be), ..col("due", "Due", ColumnKind::Date) }),
+        facet(Column { currency: Some("THB".into()), total: Some(Total::Sum), ..col("amount", "Amount", ColumnKind::Money) }),
+    ];
+    let tag = |text: &str, tone: Tone| Cell::Label(Label { text: text.into(), tone: Some(tone), ..Label::default() });
+    let row = |id: &str, client: &str, dept: &str, status: Cell, due: &str, amount: u32| TableRow {
+        id: id.into(),
+        cells: BTreeMap::from([
+            ("inv".to_string(), Cell::Text(id.into())),
+            ("client".into(), Cell::Text(client.into())),
+            ("dept".into(), Cell::Text(dept.into())),
+            ("status".into(), status),
+            ("due".into(), Cell::Text(due.into())),
+            ("amount".into(), Cell::Number(amount.into())),
+        ]),
+        ..TableRow::default()
+    };
+    let rows = vec![
+        row("INV-201", "Orchard Supply", "Ops", tag("overdue", Tone::Warn), "2026-10-18", 48_750),
+        row("INV-202", "Bluepeak Freight", "Ops", tag("disputed", Tone::Bad), "2026-11-04", 36_400),
+        row("INV-203", "Siam Coldchain", "Sales", tag("overdue", Tone::Warn), "2026-11-22", 36_250),
+        row("INV-204", "Tidewater Bakery", "Sales", tag("paid", Tone::Ok), "2026-10-10", 29_500),
+        row("INV-205", "Northline Tools", "Ops", tag("overdue", Tone::Warn), "2026-10-15", 12_800),
+        row("INV-206", "Klong Freight", "Admin", tag("overdue", Tone::Warn), "2026-12-12", 54_000),
+    ];
+    let clause = |field: &str, op: crate::kind::FilterOp, values: &[&str]| crate::kind::FilterClause {
+        field: field.into(),
+        op,
+        values: values.iter().map(|s| (*s).into()).collect(),
+    };
+    let filters = crate::kind::TableFilters {
+        active: Some(vec![
+            clause("status", crate::kind::FilterOp::Is, &["overdue", "disputed"]),
+            clause("amount", crate::kind::FilterOp::Gt, &["20000"]),
+            clause("due", crate::kind::FilterOp::Between, &["2026-10-01", "2026-11-30"]),
+        ]),
+        ..crate::kind::TableFilters::default()
+    };
+    let table = Table::new(columns, rows)
+        .id("facet-bar")
+        .title("Invoices")
+        .filter(true)
+        .filters(filters);
+    Block::Table(Box::new(table))
+}
+
 fn dense() -> Block {
     let columns = vec![
         Column {
@@ -929,6 +981,7 @@ pub(in crate::kind::core) fn sample() -> Vec<Block> {
         costs(),
         budget(),
         matrix(),
+        facet_bar(),
         dense(),
         badges(),
         rates(),

@@ -56,8 +56,10 @@ for (const r of ["html", "react"] as const) {
 
   test(`${r}: a column's facet filter keeps the rows holding a ticked value, and the search narrows them further`, async () => {
     const p = await drawn(browser, r, budget, WIDE);
-    await p.locator(".tbh button", { hasText: "department" }).click();
-    await p.getByLabel("Department Engineering").check();
+    await p.locator(".tbh .fb-add").click();
+    await p.locator(".fbp-fld", { hasText: "Department" }).click();
+    await p.locator(".fbp-opt", { hasText: "Engineering" }).click();
+    await p.locator(".fbp-primary").click();
     deepStrictEqual(await rows(p), ["cloud", "laptops"]);
     ok((await p.locator(".tbh").innerText()).includes("2 of 6 rows"));
     await p.locator(".tbq").fill("cloud");

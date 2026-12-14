@@ -1,0 +1,9 @@
+{
+  "kind": "filter",
+  "id": "incidents-filter",
+  "variant": null,
+  "drawn": "native",
+  "role": "region",
+  "name": "Search incidents…",
+  "children": []
+}

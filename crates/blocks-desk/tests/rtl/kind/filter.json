@@ -1,0 +1,27 @@
+{
+  "type": "filter",
+  "id": "incidents-filter",
+  "action": "filter-incidents",
+  "search": true,
+  "placeholder": "חיפוש אירועים…",
+  "count": "4 מתוך 27",
+  "fields": [
+    {
+      "id": "severity",
+      "label": "חומרה",
+      "kind": "pick",
+      "options": [
+        { "value": "P1", "label": "P1" },
+        { "value": "P2", "label": "P2" }
+      ]
+    },
+    {
+      "id": "owner",
+      "label": "אחראי",
+      "kind": "text"
+    }
+  ],
+  "active": [
+    { "field": "severity", "op": "is", "values": ["P1"] }
+  ]
+}
