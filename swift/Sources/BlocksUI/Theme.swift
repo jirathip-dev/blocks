@@ -6,13 +6,13 @@ public struct Palette: Sendable, Equatable {
         background: .hex(0x161616), card: .hex(0x1f1f1f), edge: .hex(0x3a3a3a), line: .hex(0x2a2a2a),
         foreground: .hex(0xececec), mute: .hex(0xa3a3a3), lead: .hex(0xd6d6d6), link: .hex(0xd6d6d6),
         green: .hex(0x769672), amber: .hex(0xc5a370), red: .hex(0xbb776e), purple: .hex(0xa295bb),
-        cyan: .hex(0x6da1a5), dark: true
+        cyan: .hex(0x6da1a5), dark: true, syntax: [.keyword: .hex(0xb8abce), .string: .hex(0x9bb996), .number: .hex(0xd1b184), .type: .hex(0x8ab9bc)]
     )
     public static let defaultLight = Palette(
         background: .hex(0xf6f6f6), card: .hex(0xffffff), edge: .hex(0xd0d0d0), line: .hex(0xe4e4e4),
         foreground: .hex(0x1c1c1c), mute: .hex(0x5e5e5e), lead: .hex(0x3d3d3d), link: .hex(0x3d3d3d),
         green: .hex(0x547850), amber: .hex(0x927236), red: .hex(0xa75953), purple: .hex(0x74678e),
-        cyan: .hex(0x3c797d), dark: false
+        cyan: .hex(0x3c797d), dark: false, syntax: [.keyword: .hex(0x64597c), .string: .hex(0x456642), .number: .hex(0x775d2c), .type: .hex(0x31666a)]
     )
 
     public var background: Color
@@ -31,19 +31,20 @@ public struct Palette: Sendable, Equatable {
     public var scrim: Color
     public var dark: Bool
     public var tones: [String: Color]
+    public var syntax: [SyntaxRole: Color]
 
-    /// An app's own colours, handed to BlocksUI.
+    /// An app's own colours, handed to BlocksUI; `syntax` is each code role's text colour, the role's hue when unset.
     public init(
         background: Color, card: Color, edge: Color, line: Color, foreground: Color, mute: Color, lead: Color,
         link: Color, green: Color, amber: Color, red: Color, purple: Color, cyan: Color, dark: Bool,
-        scrim: Color? = nil, tones: [String: Color] = [:]
+        scrim: Color? = nil, tones: [String: Color] = [:], syntax: [SyntaxRole: Color] = [:]
     ) {
         (self.background, self.card, self.edge, self.line, self.foreground, self.mute, self.lead) =
             (background, card, edge, line, foreground, mute, lead)
         (self.link, self.green, self.amber, self.red, self.purple, self.cyan, self.dark) =
             (link, green, amber, red, purple, cyan, dark)
         self.scrim = scrim ?? Color.hex(0x000000, alpha: dark ? 0.6 : 0.3)
-        self.tones = tones
+        (self.tones, self.syntax) = (tones, syntax)
     }
 }
 
@@ -58,7 +59,8 @@ extension Palette {
             background: colors[0], card: colors[1], edge: colors[2], line: colors[3], foreground: colors[4],
             mute: colors[5], lead: colors[6], link: colors[7], green: colors[8], amber: colors[9], red: colors[10],
             purple: colors[11], cyan: colors[12], dark: dark,
-            scrim: tokens["--scrim"].flatMap(Color.hex), tones: extra
+            scrim: tokens["--scrim"].flatMap(Color.hex), tones: extra,
+            syntax: [.keyword: "--fk-p", .string: "--fk-g", .number: "--fk-a", .type: "--fk-c"].compactMapValues { tokens[$0].flatMap(Color.hex) }
         )
     }
 }

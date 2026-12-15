@@ -13,6 +13,7 @@ pub mod rust;
 mod shapes;
 mod skill;
 mod swift;
+mod syntax;
 mod theme;
 mod ts;
 
@@ -67,12 +68,11 @@ pub fn write(root: &Path) -> std::io::Result<()> {
         fixtures::files,
         rust::files,
         theme::mood::files,
+        syntax::files,
     ] {
         for (path, text) in area(root, &schema)? {
             let path = root.join(path);
-            if let Some(dir) = path.parent() {
-                std::fs::create_dir_all(dir)?;
-            }
+            std::fs::create_dir_all(path.parent().unwrap_or(root))?;
             std::fs::write(path, text)?;
         }
     }

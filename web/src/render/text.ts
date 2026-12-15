@@ -1,6 +1,7 @@
 import type { Label, Toned } from "../gen/types.ts";
 import { words } from "../gen/words.ts";
 import { splitFence, value } from "../core/text.ts";
+import { codeLang, codeLines as readCode, roleClass, type Run } from "../core/syntax.ts";
 import { isBlk } from "../core/tree.ts";
 import { el, esc, h } from "./dom.ts";
 
@@ -11,16 +12,55 @@ export const copyWord = (k: "copy" | "copied", th: boolean): string => words[k]?
 function copyTextOf(box: Element): string {
   return Array.from(box.querySelectorAll("pre"), (pre) => {
     const clns = pre.querySelector(":scope > .clns");
-    return clns ? Array.from(clns.children, (c) => c.textContent ?? "").join("\n") : (pre.textContent ?? "");
+    return clns ? Array.from(clns.children, (c) => (c.querySelector(":scope > .ctx") ?? c).textContent ?? "").join("\n") : (pre.textContent ?? "");
   }).join("\n");
 }
 
-/// Build a `<code>` element, emitting `.clns` / `.cln` line spans only when `highlight` is non-empty.
-export function codeLines(text: string, lang: string, highlight: ReadonlySet<number>, startLine = 1): HTMLElement {
-  if (!highlight.size) return h("code", lang, text);
-  const cls = lang ? `${lang} clns` : "clns";
-  const rows = text.split("\n").map((line, i) => h("span", highlight.has(startLine + i) ? "cln hl" : "cln", line));
-  return h("code", cls, ...rows);
+/// A line-number gutter: the first drawn line's number, the tap a number sends, and the marked line.
+export type Gutter = { first: number; digits: number; tap?: ((line: number) => void) | undefined; mark?: number | null | undefined };
+
+const drawRuns = (runs: readonly Run[]): Node[] => runs.map(([r, t]) => (r ? h("span", roleClass(r), t) : document.createTextNode(t)));
+
+/// The coloured runs of each line of a fence's `text`, or undefined when its `lang` is not one blocks colours.
+export const coloured = (lang: string | null | undefined, text: string): Run[][] | undefined => (codeLang(lang) ? readCode(lang, text) : undefined);
+
+function number(n: number, g: Gutter): HTMLElement {
+  if (!g.tap) {
+    const s = h("span", "cno", String(n));
+    s.setAttribute("aria-hidden", "true");
+    return s;
+  }
+  const b = h("button", "cno", String(n));
+  b.type = "button";
+  b.setAttribute("aria-label", `Line ${n}`);
+  const tap = g.tap;
+  b.onclick = (e) => {
+    e.stopPropagation();
+    tap(n);
+  };
+  return b;
+}
+
+/// Build a `<code>` element: `.clns` / `.cln` line spans when `highlight` is non-empty or a `gutter` numbers them, each line's `runs` coloured.
+export function codeLines(text: string, lang: string, highlight: ReadonlySet<number>, startLine = 1, runs?: Run[][], gutter?: Gutter): HTMLElement {
+  const sx = runs ? [lang, "sx"].filter(Boolean).join(" ") : lang;
+  if (!highlight.size && !gutter) {
+    if (!runs) return h("code", lang, text);
+    const shown = runs.slice(0, text.split("\n").length);
+    return h("code", sx, ...shown.flatMap((r, i) => (i ? [document.createTextNode("\n"), ...drawRuns(r)] : drawRuns(r))));
+  }
+  const cls = sx ? `${sx} clns` : "clns";
+  const rows = text.split("\n").map((line, i) => {
+    const at = startLine + i;
+    const lit = highlight.has(at) || (gutter?.mark != null && gutter.mark === gutter.first + at - 1);
+    const r = runs?.[i];
+    const body = r ? drawRuns(r) : [line];
+    if (!gutter) return h("span", lit ? "cln hl" : "cln", ...body);
+    return h("span", lit ? "cln hl" : "cln", number(gutter.first + at - 1, gutter), h("span", "ctx", ...body));
+  });
+  const code = h("code", cls, ...rows);
+  if (gutter) code.style.setProperty("--gw", String(gutter.digits));
+  return code;
 }
 
 /// Wire a Copy button on every `.pcode` and `.tob-box` under `root`.
@@ -107,8 +147,10 @@ export function md(s: unknown, refs = false, th = false): string {
       if (i % 2) {
         const [lang, body] = splitFence(part);
         const tag = lang ? `<span class="pcode-l">${esc(lang)}</span>` : "";
-        const cls = lang ? ` class="lang-${esc(lang)}"` : "";
-        return `<div class="pcode"><div class="pcode-h">${tag}<button type="button" class="cpy"><span class="ctl-pill as-button-label">${esc(copyWord("copy", th))}</span></button></div><pre><code${cls}>${esc(body)}</code></pre></div>`;
+        const runs = coloured(lang, body);
+        const drawn = runs ? runs.map((l) => l.map(([r, t]) => (r ? `<span class="${roleClass(r)}">${esc(t)}</span>` : esc(t))).join("")).join("\n") : esc(body);
+        const cls = lang ? ` class="lang-${esc(lang)}${runs ? " sx" : ""}"` : "";
+        return `<div class="pcode"><div class="pcode-h">${tag}<button type="button" class="cpy"><span class="ctl-pill as-button-label">${esc(copyWord("copy", th))}</span></button></div><pre><code${cls}>${drawn}</code></pre></div>`;
       }
       const plain = i > 0 && part.startsWith("\n") ? part.slice(1) : part;
       return esc(plain).replace(/`([^`]+)`/g, "<code>$1</code>").replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>").replace(/~~([^~]+)~~/g, "<s>$1</s>").replace(link, a).replace(/\n/g, "<br>");

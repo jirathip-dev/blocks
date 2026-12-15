@@ -1458,9 +1458,12 @@ export type Part = {
     spans: Span[];
 } | {
     part: "code";
+    first?: number | null;
     fold?: number | null;
     highlight?: number[] | null;
     lang?: string | null;
+    line?: string | null;
+    mark?: number | null;
     text: string;
 } | {
     part: "rule";

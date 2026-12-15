@@ -177,5 +177,8 @@ pub fn listing(lang: &str, text: &str) -> Part {
         text: text.into(),
         fold: None,
         highlight: None,
+        first: None,
+        line: None,
+        mark: None,
     }
 }

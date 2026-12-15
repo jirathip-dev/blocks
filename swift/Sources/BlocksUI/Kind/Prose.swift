@@ -126,13 +126,17 @@ internal struct ProseBlock: View {
                 VStack(alignment: .leading, spacing: Scale.pad) {
                     ProseCode(
                         shown: lines.prefix(fold).joined(separator: "\n"), copy: code.text,
-                        lang: code.lang, metrics: metrics, caret: nil, highlight: code.highlight
+                        lang: code.lang, metrics: metrics, caret: nil, highlight: code.highlight,
+                        numbers: code, block: block.id
                     )
                     Button("Show all \(lines.count) lines") { folds.flip(key) }.ui(Token.fs, .regular, look)
                         .foregroundStyle(palette.foreground).frame(minHeight: 44)
                 }
             } else {
-                ProseCode(shown: code.text, copy: code.text, lang: code.lang, metrics: metrics, caret: caret, highlight: code.highlight)
+                ProseCode(
+                    shown: code.text, copy: code.text, lang: code.lang, metrics: metrics, caret: caret,
+                    highlight: code.highlight, numbers: code, block: block.id
+                )
             }
         case .rule:
             Rectangle().fill(palette.edge).frame(height: 1)
@@ -218,15 +222,34 @@ extension ProseBlock {
 }
 
 internal struct ProseCode: View {
+    @Environment(\.act) private var act
     internal let shown: String
     internal let copy: String
     internal let lang: String?
     internal let metrics: ProseMetrics
     internal let caret: Color?
     internal var highlight: [UInt32]? = nil
+    internal var numbers: PartCode? = nil
+    internal var block: String? = nil
 
     internal var body: some View {
-        CodeBox(shown: shown, copy: copy, label: lang, caret: caret, highlight: highlight, metrics: metrics)
+        CodeBox(
+            shown: shown, copy: copy, label: lang, caret: caret, highlight: highlight, metrics: metrics,
+            runs: codeLang(lang) == nil ? nil : codeLines(lang, copy), gutter: gutter
+        )
+    }
+
+    private var gutter: CodeGutter? { Self.gutter(numbers, block: block, act: act) }
+
+    internal static func gutter(_ n: PartCode?, block: String?, act: @escaping @MainActor (BlockAction) -> Void) -> CodeGutter? {
+        guard let n, n.first != nil || n.line != nil || n.mark != nil else { return nil }
+        let first = Int(n.first ?? 1)
+        let mark = n.mark.map { Int($0) }
+        guard let action = n.line else { return CodeGutter(first: first, mark: mark, tap: nil) }
+        let tap: @MainActor (Int) -> Void = { line in
+            act(BlockAction(action: action, block: block, values: ["line": JSONValue.number(Double(line))]))
+        }
+        return CodeGutter(first: first, mark: mark, tap: tap)
     }
 }
 

@@ -1,0 +1,1002 @@
+[
+  {
+    "lang": "rust",
+    "lines": [
+      [
+        [
+          "comment",
+          "/// A row."
+        ]
+      ],
+      [
+        [
+          "keyword",
+          "pub"
+        ],
+        [
+          null,
+          " "
+        ],
+        [
+          "keyword",
+          "fn"
+        ],
+        [
+          null,
+          " "
+        ],
+        [
+          "type",
+          "row"
+        ],
+        [
+          null,
+          "(n: u32) -> "
+        ],
+        [
+          "type",
+          "Row"
+        ],
+        [
+          null,
+          " {"
+        ]
+      ],
+      [
+        [
+          null,
+          "    "
+        ],
+        [
+          "keyword",
+          "let"
+        ],
+        [
+          null,
+          " s = "
+        ],
+        [
+          "string",
+          "\"a \\\"b\\\"\""
+        ],
+        [
+          null,
+          "; "
+        ],
+        [
+          "comment",
+          "// note"
+        ]
+      ],
+      [
+        [
+          null,
+          "    "
+        ],
+        [
+          "type",
+          "println"
+        ],
+        [
+          null,
+          "!("
+        ],
+        [
+          "string",
+          "\"{n}\""
+        ],
+        [
+          null,
+          ");"
+        ]
+      ],
+      [
+        [
+          null,
+          "    "
+        ],
+        [
+          "type",
+          "Row"
+        ],
+        [
+          null,
+          "::"
+        ],
+        [
+          "type",
+          "new"
+        ],
+        [
+          null,
+          "("
+        ],
+        [
+          "number",
+          "0x1F"
+        ],
+        [
+          null,
+          ", "
+        ],
+        [
+          "number",
+          "1_000"
+        ],
+        [
+          null,
+          ") "
+        ],
+        [
+          "comment",
+          "/* x"
+        ]
+      ],
+      [
+        [
+          "comment",
+          " y */"
+        ]
+      ],
+      [
+        [
+          null,
+          "}"
+        ]
+      ]
+    ],
+    "text": "/// A row.\npub fn row(n: u32) -> Row {\n    let s = \"a \\\"b\\\"\"; // note\n    println!(\"{n}\");\n    Row::new(0x1F, 1_000) /* x\n y */\n}"
+  },
+  {
+    "lang": "ts",
+    "lines": [
+      [
+        [
+          "keyword",
+          "import"
+        ],
+        [
+          null,
+          " { h } "
+        ],
+        [
+          "keyword",
+          "from"
+        ],
+        [
+          null,
+          " "
+        ],
+        [
+          "string",
+          "\"./dom.ts\""
+        ],
+        [
+          null,
+          ";"
+        ]
+      ],
+      [
+        [
+          "keyword",
+          "export"
+        ],
+        [
+          null,
+          " "
+        ],
+        [
+          "keyword",
+          "const"
+        ],
+        [
+          null,
+          " n = "
+        ],
+        [
+          "number",
+          "42"
+        ],
+        [
+          null,
+          "; "
+        ],
+        [
+          "comment",
+          "// answer"
+        ]
+      ],
+      [
+        [
+          "keyword",
+          "const"
+        ],
+        [
+          null,
+          " t = "
+        ],
+        [
+          "string",
+          "`a"
+        ]
+      ],
+      [
+        [
+          "string",
+          "b`"
+        ],
+        [
+          null,
+          ";"
+        ]
+      ],
+      [
+        [
+          "keyword",
+          "class"
+        ],
+        [
+          null,
+          " "
+        ],
+        [
+          "type",
+          "A"
+        ],
+        [
+          null,
+          " "
+        ],
+        [
+          "keyword",
+          "extends"
+        ],
+        [
+          null,
+          " "
+        ],
+        [
+          "type",
+          "B"
+        ],
+        [
+          null,
+          " { "
+        ],
+        [
+          "type",
+          "f"
+        ],
+        [
+          null,
+          "() { "
+        ],
+        [
+          "keyword",
+          "return"
+        ],
+        [
+          null,
+          " "
+        ],
+        [
+          "string",
+          "'x'"
+        ],
+        [
+          null,
+          "; } }"
+        ]
+      ]
+    ],
+    "text": "import { h } from \"./dom.ts\";\nexport const n = 42; // answer\nconst t = `a\nb`;\nclass A extends B { f() { return 'x'; } }"
+  },
+  {
+    "lang": "TypeScript",
+    "lines": [
+      [
+        [
+          "keyword",
+          "let"
+        ],
+        [
+          null,
+          " x: "
+        ],
+        [
+          "type",
+          "Map"
+        ],
+        [
+          null,
+          "<string, number> = "
+        ],
+        [
+          "keyword",
+          "new"
+        ],
+        [
+          null,
+          " "
+        ],
+        [
+          "type",
+          "Map"
+        ],
+        [
+          null,
+          "();"
+        ]
+      ]
+    ],
+    "text": "let x: Map<string, number> = new Map();"
+  },
+  {
+    "lang": "json",
+    "lines": [
+      [
+        [
+          null,
+          "{"
+        ],
+        [
+          "string",
+          "\"a\""
+        ],
+        [
+          null,
+          ": ["
+        ],
+        [
+          "number",
+          "1"
+        ],
+        [
+          null,
+          ", "
+        ],
+        [
+          "number",
+          "2.5"
+        ],
+        [
+          null,
+          ", -"
+        ],
+        [
+          "number",
+          "3"
+        ],
+        [
+          null,
+          "], "
+        ],
+        [
+          "string",
+          "\"b\""
+        ],
+        [
+          null,
+          ": "
+        ],
+        [
+          "keyword",
+          "true"
+        ],
+        [
+          null,
+          ", "
+        ],
+        [
+          "string",
+          "\"c\""
+        ],
+        [
+          null,
+          ": "
+        ],
+        [
+          "keyword",
+          "null"
+        ],
+        [
+          null,
+          "}"
+        ]
+      ]
+    ],
+    "text": "{\"a\": [1, 2.5, -3], \"b\": true, \"c\": null}"
+  },
+  {
+    "lang": "markdown",
+    "lines": [
+      [
+        [
+          "keyword",
+          "# Title"
+        ]
+      ],
+      [],
+      [
+        [
+          null,
+          "Some "
+        ],
+        [
+          "string",
+          "`code`"
+        ],
+        [
+          null,
+          " and 1 number."
+        ]
+      ],
+      [
+        [
+          "comment",
+          "> quoted"
+        ]
+      ],
+      [
+        [
+          null,
+          "  "
+        ],
+        [
+          "keyword",
+          "## Indented"
+        ]
+      ]
+    ],
+    "text": "# Title\n\nSome `code` and 1 number.\n> quoted\n  ## Indented"
+  },
+  {
+    "lang": "toml",
+    "lines": [
+      [
+        [
+          "type",
+          "[package]"
+        ]
+      ],
+      [
+        [
+          null,
+          "name = "
+        ],
+        [
+          "string",
+          "\"blocks\""
+        ],
+        [
+          null,
+          " "
+        ],
+        [
+          "comment",
+          "# the name"
+        ]
+      ],
+      [
+        [
+          null,
+          "version = "
+        ],
+        [
+          "number",
+          "3"
+        ]
+      ],
+      [
+        [
+          null,
+          "edition = "
+        ],
+        [
+          "string",
+          "'2021'"
+        ]
+      ],
+      [
+        [
+          null,
+          "ok = "
+        ],
+        [
+          "keyword",
+          "true"
+        ]
+      ]
+    ],
+    "text": "[package]\nname = \"blocks\" # the name\nversion = 3\nedition = '2021'\nok = true"
+  },
+  {
+    "lang": "sh",
+    "lines": [
+      [
+        [
+          "comment",
+          "#!/bin/sh"
+        ]
+      ],
+      [
+        [
+          "keyword",
+          "set"
+        ],
+        [
+          null,
+          " -eu"
+        ]
+      ],
+      [
+        [
+          "keyword",
+          "if"
+        ],
+        [
+          null,
+          " [ -n "
+        ],
+        [
+          "string",
+          "\"$HOME\""
+        ],
+        [
+          null,
+          " ]; "
+        ],
+        [
+          "keyword",
+          "then"
+        ],
+        [
+          null,
+          " echo "
+        ],
+        [
+          "type",
+          "${USER}"
+        ],
+        [
+          null,
+          " "
+        ],
+        [
+          "type",
+          "$1"
+        ],
+        [
+          null,
+          "; "
+        ],
+        [
+          "keyword",
+          "fi"
+        ],
+        [
+          null,
+          " "
+        ],
+        [
+          "comment",
+          "# done"
+        ]
+      ],
+      [
+        [
+          null,
+          "echo a#b"
+        ]
+      ]
+    ],
+    "text": "#!/bin/sh\nset -eu\nif [ -n \"$HOME\" ]; then echo ${USER} $1; fi # done\necho a#b"
+  },
+  {
+    "lang": "swift",
+    "lines": [
+      [
+        [
+          "keyword",
+          "import"
+        ],
+        [
+          null,
+          " "
+        ],
+        [
+          "type",
+          "SwiftUI"
+        ]
+      ],
+      [
+        [
+          "keyword",
+          "struct"
+        ],
+        [
+          null,
+          " "
+        ],
+        [
+          "type",
+          "V"
+        ],
+        [
+          null,
+          ": "
+        ],
+        [
+          "type",
+          "View"
+        ],
+        [
+          null,
+          " { "
+        ],
+        [
+          "keyword",
+          "var"
+        ],
+        [
+          null,
+          " body: "
+        ],
+        [
+          "keyword",
+          "some"
+        ],
+        [
+          null,
+          " "
+        ],
+        [
+          "type",
+          "View"
+        ],
+        [
+          null,
+          " { "
+        ],
+        [
+          "type",
+          "Text"
+        ],
+        [
+          null,
+          "("
+        ],
+        [
+          "string",
+          "\"hi\""
+        ],
+        [
+          null,
+          ") } } "
+        ],
+        [
+          "comment",
+          "// v"
+        ]
+      ]
+    ],
+    "text": "import SwiftUI\nstruct V: View { var body: some View { Text(\"hi\") } } // v"
+  },
+  {
+    "lang": "python",
+    "lines": [
+      [
+        [
+          "keyword",
+          "def"
+        ],
+        [
+          null,
+          " "
+        ],
+        [
+          "type",
+          "f"
+        ],
+        [
+          null,
+          "(x):"
+        ]
+      ],
+      [
+        [
+          null,
+          "    "
+        ],
+        [
+          "keyword",
+          "return"
+        ],
+        [
+          null,
+          " "
+        ],
+        [
+          "keyword",
+          "None"
+        ],
+        [
+          null,
+          " "
+        ],
+        [
+          "keyword",
+          "if"
+        ],
+        [
+          null,
+          " x "
+        ],
+        [
+          "keyword",
+          "else"
+        ],
+        [
+          null,
+          " "
+        ],
+        [
+          "string",
+          "'y'"
+        ],
+        [
+          null,
+          "  "
+        ],
+        [
+          "comment",
+          "# c"
+        ]
+      ]
+    ],
+    "text": "def f(x):\n    return None if x else 'y'  # c"
+  },
+  {
+    "lang": "SQL",
+    "lines": [
+      [
+        [
+          "keyword",
+          "SELECT"
+        ],
+        [
+          null,
+          " id "
+        ],
+        [
+          "keyword",
+          "FROM"
+        ],
+        [
+          null,
+          " t "
+        ],
+        [
+          "keyword",
+          "WHERE"
+        ],
+        [
+          null,
+          " n > "
+        ],
+        [
+          "number",
+          "3"
+        ],
+        [
+          null,
+          " "
+        ],
+        [
+          "comment",
+          "-- why"
+        ]
+      ],
+      [
+        [
+          "comment",
+          "/* all */"
+        ]
+      ]
+    ],
+    "text": "SELECT id FROM t WHERE n > 3 -- why\n/* all */"
+  },
+  {
+    "lang": "css",
+    "lines": [
+      [
+        [
+          null,
+          ".a { color: "
+        ],
+        [
+          "type",
+          "var"
+        ],
+        [
+          null,
+          "(--p); margin: "
+        ],
+        [
+          "number",
+          "4px"
+        ],
+        [
+          null,
+          "; } "
+        ],
+        [
+          "comment",
+          "/* c */"
+        ]
+      ]
+    ],
+    "text": ".a { color: var(--p); margin: 4px; } /* c */"
+  },
+  {
+    "lang": "html",
+    "lines": [
+      [
+        [
+          "comment",
+          "<!-- c -->"
+        ],
+        [
+          null,
+          "<"
+        ],
+        [
+          "keyword",
+          "div"
+        ],
+        [
+          null,
+          " class="
+        ],
+        [
+          "string",
+          "\"a\""
+        ],
+        [
+          null,
+          ">It's</"
+        ],
+        [
+          "keyword",
+          "div"
+        ],
+        [
+          null,
+          ">"
+        ]
+      ]
+    ],
+    "text": "<!-- c --><div class=\"a\">It's</div>"
+  },
+  {
+    "lang": "yaml",
+    "lines": [
+      [
+        [
+          null,
+          "on: push "
+        ],
+        [
+          "comment",
+          "# when"
+        ]
+      ],
+      [
+        [
+          null,
+          "n: "
+        ],
+        [
+          "number",
+          "2"
+        ]
+      ],
+      [
+        [
+          null,
+          "ok: "
+        ],
+        [
+          "keyword",
+          "true"
+        ]
+      ]
+    ],
+    "text": "on: push # when\nn: 2\nok: true"
+  },
+  {
+    "lang": "brainfuck",
+    "lines": [
+      [
+        [
+          null,
+          "+[>.<] \"x\" 1"
+        ]
+      ]
+    ],
+    "text": "+[>.<] \"x\" 1"
+  },
+  {
+    "lang": null,
+    "lines": [
+      [
+        [
+          null,
+          "plain 1 \"x\""
+        ]
+      ]
+    ],
+    "text": "plain 1 \"x\""
+  },
+  {
+    "lang": "rust",
+    "lines": [
+      [
+        [
+          "keyword",
+          "let"
+        ],
+        [
+          null,
+          " s = "
+        ],
+        [
+          "string",
+          "\"unclosed"
+        ]
+      ],
+      [
+        [
+          "string",
+          "fn"
+        ]
+      ]
+    ],
+    "text": "let s = \"unclosed\nfn"
+  },
+  {
+    "lang": "rust",
+    "lines": [
+      []
+    ],
+    "text": ""
+  },
+  {
+    "lang": "ts",
+    "lines": [
+      [
+        [
+          "keyword",
+          "const"
+        ],
+        [
+          null,
+          " é = "
+        ],
+        [
+          "string",
+          "\"ไทย\""
+        ],
+        [
+          null,
+          "; "
+        ],
+        [
+          "comment",
+          "// 🎉"
+        ]
+      ]
+    ],
+    "text": "const é = \"ไทย\"; // 🎉"
+  }
+]

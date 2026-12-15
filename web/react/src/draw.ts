@@ -1,7 +1,8 @@
-import { createContext, createElement, type MouseEvent, type ReactNode, useEffect, useRef, useState } from "react";
+import { createContext, createElement, type MouseEvent, type ReactNode, useContext, useEffect, useRef, useState } from "react";
 import { type Act, actionOf, type Affix, affixParts, codeFold, type EmptyState, type Figure, figured, figureTile, haptic, highlightSet, iconFallback, imageUrl, kbdAriaLabel, kbdAriaShortcuts, kbdKey, type Label, linkable, splitFence, type Tap, tileTone, toneGlyph, toneVar, value } from "../../src/core/index.ts";
 import { fill, hueClass } from "../../src/core/chip.ts";
-import type { Ctx } from "./act.ts";
+import { Cx, type Ctx } from "./act.ts";
+import { codeLang, codeLines as readCode, roleClass, type Run } from "../../src/core/syntax.ts";
 import { type Attrs, h, styled } from "./h.ts";
 import { svgIcon } from "./icon.ts";
 import { peeked } from "./menu.ts";
@@ -249,7 +250,9 @@ export function md(s: unknown, refs: boolean, th = false): ReactNode[] {
   const cb = (part: string) => {
     const [lang, body] = splitFence(part);
     const head = h("div", "pcode-h", null, lang ? h("span", "pcode-l", null, lang) : null, createElement(CodeCopy, { text: body, th }));
-    return h("div", "pcode", null, head, h("pre", "", null, h("code", lang ? `lang-${lang}` : "", null, body)));
+    const runs = coloured(lang, body);
+    const drawn = runs ? runs.flatMap((r, i) => (i ? ["\n", ...drawRuns(r)] : drawRuns(r))) : [body];
+    return h("div", "pcode", null, head, h("pre", "", null, h("code", [lang ? `lang-${lang}` : "", runs ? "sx" : ""].filter(Boolean).join(" "), null, ...drawn)));
   };
   return String(s ?? "")
     .split("```")
@@ -258,6 +261,9 @@ export function md(s: unknown, refs: boolean, th = false): ReactNode[] {
 
 /// 1-based source citation indices keyed by source tool block object inside a trace section.
 export const SourceIndexContext = createContext<ReadonlyMap<unknown, number>>(new Map());
+
+/// A code box's line-number gutter: the first line's number, the action a number's tap sends with `{line}`, the marked line and the block it is in.
+type CodeGutter = { first?: number | null | undefined; line?: string | null | undefined; mark?: number | null | undefined; block?: string | null | undefined };
 
 type CodeBoxProps = {
   text: string;
@@ -270,14 +276,40 @@ type CodeBoxProps = {
   fold?: number | null | undefined;
   highlight?: readonly number[] | null | undefined;
   streaming?: boolean | undefined;
+  gutter?: CodeGutter | undefined;
   th: boolean;
 };
 
-function renderCode(text: string, lang: string, hl: ReadonlySet<number>, startLine: number, wrapCode: boolean): ReactNode {
-  if (!hl.size) return wrapCode ? h("code", lang, null, text) : text;
-  const cls = lang ? `${lang} clns` : "clns";
-  const rows = text.split("\n").map((line, i) => h("span", hl.has(startLine + i) ? "cln hl" : "cln", { key: startLine + i }, line));
-  return h("code", cls, null, ...rows);
+const drawRuns = (runs: readonly Run[]): ReactNode[] => runs.map(([r, t]) => (r ? h("span", roleClass(r), null, t) : t));
+
+const coloured = (lang: string | null | undefined, text: string): Run[][] | undefined => (codeLang(lang) ? readCode(lang, text) : undefined);
+
+type Numbers = { first: number; tap: ((line: number) => void) | undefined; mark: number | null | undefined };
+
+function lineNo(n: number, g: Numbers): ReactNode {
+  const tap = g.tap;
+  if (!tap) return h("span", "cno", { "aria-hidden": "true" }, String(n));
+  const go = (e: { stopPropagation: () => void }) => (e.stopPropagation(), tap(n));
+  return h("button", "cno", { type: "button", "aria-label": `Line ${n}`, onClick: go }, String(n));
+}
+
+function renderCode(text: string, lang: string, hl: ReadonlySet<number>, startLine: number, wrapCode: boolean, runs?: Run[][], g?: Numbers, digits = 0): ReactNode {
+  const sx = runs ? [lang, "sx"].filter(Boolean).join(" ") : lang;
+  if (!hl.size && !g) {
+    if (!runs) return wrapCode ? h("code", lang, null, text) : text;
+    const shown = runs.slice(0, text.split("\n").length);
+    return h("code", sx, null, ...shown.flatMap((r, i) => (i ? ["\n", ...drawRuns(r)] : drawRuns(r))));
+  }
+  const cls = sx ? `${sx} clns` : "clns";
+  const rows = text.split("\n").map((line, i) => {
+    const at = startLine + i;
+    const lit = hl.has(at) || (g?.mark != null && g.mark === g.first + at - 1);
+    const r = runs?.[i];
+    const body = r ? drawRuns(r) : [line];
+    const c = lit ? "cln hl" : "cln";
+    return g ? h("span", c, { key: at }, lineNo(g.first + at - 1, g), h("span", "ctx", null, ...body)) : h("span", c, { key: at }, ...body);
+  });
+  return h("code", cls, g ? { style: { "--gw": String(digits) } } : null, ...rows);
 }
 
 function measurePreWidths(box: HTMLDivElement, wrapped: boolean): [number, number] {
@@ -343,16 +375,26 @@ function wrapButton(wrapped: boolean, toggle: () => void): ReactNode {
   );
 }
 
-/// Shared inline code/log box with Copy, ResizeObserver auto-Wrap toggle, and opt-in line highlighting.
-export function CodeBox({ text, lang, label, boxClass, headClass, labelClass, preClass, fold, highlight, streaming, th }: CodeBoxProps) {
+/// Shared inline code/log box with Copy, ResizeObserver auto-Wrap toggle, opt-in line highlighting, syntax colours for a known `lang` and an opt-in line-number gutter.
+export function CodeBox({ text, lang, label, boxClass, headClass, labelClass, preClass, fold, highlight, streaming, gutter, th }: CodeBoxProps) {
+  const cx = useContext(Cx);
   const { boxRef, wrapped, over, toggleWrap } = useCodeOverflow(text, fold, streaming);
   const hl = highlightSet(highlight);
   const lines = text.split("\n");
   const n = boxClass === "pcode" ? codeFold(fold, lines.length, !!streaming) : null;
   const langCls = lang ? `lang-${lang}` : "";
   const wrapCode = boxClass === "pcode";
+  const runs = coloured(lang, text);
+  const first = gutter?.first ?? 1;
+  const action = gutter?.line;
+  const g: Numbers | undefined = gutter && { first, mark: gutter.mark, tap: action ? (line) => void cx.act({ action, block: gutter.block ?? undefined, values: { line } }) : undefined };
+  const digits = String(first + lines.length - 1).length;
+  const mark = gutter?.mark;
+  useEffect(() => {
+    if (mark != null) boxRef.current?.querySelector(".cln.hl")?.scrollIntoView?.({ block: "nearest", inline: "start" });
+  }, [mark, boxRef]);
   const pre = (chunk: string, startLine: number, key: string) =>
-    h("pre", preClass ?? "", { key }, renderCode(chunk, langCls, hl, startLine, wrapCode));
+    h("pre", preClass ?? "", { key }, renderCode(chunk, langCls, hl, startLine, wrapCode, runs?.slice(startLine - 1), g, digits));
   const shownLabel = label ?? lang ?? null;
   const head = h(
     "div",
@@ -362,11 +404,11 @@ export function CodeBox({ text, lang, label, boxClass, headClass, labelClass, pr
     over ? wrapButton(wrapped, toggleWrap) : null,
     createElement(CodeCopy, { key: "c", text, th }),
   );
-  const cls = [boxClass, n != null ? "pfolded" : "", wrapped ? "is-wrapped" : ""].filter(Boolean).join(" ");
-  const mark: Attrs = { ref: boxRef, ...(fold != null && fold > 0 ? { "data-fold": "" } : null) };
-  if (n == null) return h("div", cls, mark, head, pre(text, 1, "p"));
+  const cls = [boxClass, n != null ? "pfolded" : "", wrapped ? "is-wrapped" : "", g ? "lined" : ""].filter(Boolean).join(" ");
+  const box: Attrs = { ref: boxRef, ...(fold != null && fold > 0 ? { "data-fold": "" } : null) };
+  if (n == null) return h("div", cls, box, head, pre(text, 1, "p"));
   const more = h("details", "", { key: "m" }, h("summary", "pfold", null, `Show all ${lines.length} lines`), pre(lines.slice(n).join("\n"), n + 1, "t"));
-  return h("div", cls, mark, head, pre(lines.slice(0, n).join("\n"), 1, "p"), more);
+  return h("div", cls, box, head, pre(lines.slice(0, n).join("\n"), 1, "p"), more);
 }
 
 const emptyGo = (x: Act, blockId: string | null | undefined, cx: Ctx) => () =>

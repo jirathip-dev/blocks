@@ -1,11 +1,13 @@
 use std::time::Duration;
 
+use blocks::syntax::Run;
 use blocks::theme::ProseMetrics;
 use blocks::{highlight_set, Block, Tone, ToolKind};
 use egui::emath::Numeric;
 use egui::{
-    pos2, vec2, Align, Button, Color32, CursorIcon, Frame, Id, Label, Layout, Margin, Rect, RichText, Role, ScrollArea,
-    Sense, Shape, Stroke, TextStyle, TextWrapMode, Ui, UiBuilder, WidgetInfo,
+    pos2, text::LayoutJob, vec2, Align, Button, Color32, CursorIcon, FontSelection, Frame, Id, Label, Layout, Margin,
+    Rect, RichText, Role, ScrollArea, Sense, Shape, Stroke, TextStyle, TextWrapMode, Ui, UiBuilder, WidgetInfo,
+    WidgetText,
 };
 
 use crate::bidi;
@@ -29,7 +31,19 @@ pub(super) struct CodeBoxArgs<'a> {
     pub(super) max_height: Option<f32>,
     pub(super) framed: bool,
     pub(super) caret: bool,
+    pub(super) runs: Option<&'a [Vec<Run>]>,
+    pub(super) gutter: Option<CodeGutter>,
 }
+
+#[derive(Clone, Copy)]
+pub(super) struct CodeGutter {
+    pub(super) first: u64,
+    pub(super) digits: usize,
+    pub(super) tap: bool,
+    pub(super) mark: Option<u64>,
+}
+
+const PHONE: f32 = 600.0;
 
 pub(super) fn pad_i8(v: f64) -> i8 {
     format!("{:.0}", v.round().clamp(0.0, 127.0)).parse().unwrap_or(8)
@@ -75,7 +89,7 @@ fn unwrapped_width(ui: &Ui, text: &str, color: Color32, metrics: Option<&ProseMe
         .fold(0.0_f32, f32::max)
 }
 
-pub(super) fn code_box(args: &CodeBoxArgs<'_>, ui: &mut Ui, cx: &Cx<'_>) {
+pub(super) fn code_box(args: &CodeBoxArgs<'_>, ui: &mut Ui, cx: &Cx<'_>) -> Option<u64> {
     let look = cx.look;
     let copy_id = args.key.with("copied");
     let wrap_id = args.key.with("wrap");
@@ -109,17 +123,19 @@ pub(super) fn code_box(args: &CodeBoxArgs<'_>, ui: &mut Ui, cx: &Cx<'_>) {
             .stroke(Stroke::NONE)
             .inner_margin(Margin::ZERO)
     };
-    frame.show(ui, |ui| {
-        ui.set_width(ui.available_width());
-        code_header(args, ui, cx, (copy_id, wrap_id), (since.is_some(), over, wrapped, now));
-        ui.painter().hline(
-            ui.available_rect_before_wrap().x_range(),
-            ui.cursor().top(),
-            Stroke::new(1.0, look.edge(ui)),
-        );
-        ui.add_space(1.0);
-        code_body(args, ui, look, fg, wrapped, need);
-    });
+    frame
+        .show(ui, |ui| {
+            ui.set_width(ui.available_width());
+            code_header(args, ui, cx, (copy_id, wrap_id), (since.is_some(), over, wrapped, now));
+            ui.painter().hline(
+                ui.available_rect_before_wrap().x_range(),
+                ui.cursor().top(),
+                Stroke::new(1.0, look.edge(ui)),
+            );
+            ui.add_space(1.0);
+            code_body(args, ui, look, fg, wrapped, need)
+        })
+        .inner
 }
 
 fn code_header(
@@ -188,20 +204,86 @@ fn draw_code_caret(args: &CodeBoxArgs<'_>, ui: &mut Ui, look: &Look) {
     }
 }
 
+fn row_text(
+    args: &CodeBoxArgs<'_>,
+    ui: &Ui,
+    look: &Look,
+    fg: Color32,
+    (idx, raw, lit): (usize, &str, bool),
+) -> WidgetText {
+    let Some(runs) = args.runs.and_then(|r| r.get(idx)).filter(|r| !r.is_empty() && !lit) else {
+        return mono_rich(raw, fg, args.metrics).into();
+    };
+    let mut job = LayoutJob::default();
+    for (role, t) in runs {
+        let ink = role.map_or(fg, |r| look.shade(ui, r.shade()));
+        mono_rich(t, ink, args.metrics).append_to(&mut job, ui.style(), FontSelection::Default, Align::Center);
+    }
+    job.into()
+}
+
+fn row_height(args: &CodeBoxArgs<'_>, ui: &Ui) -> f32 {
+    let line = args.metrics.map_or_else(
+        || ui.text_style_height(&TextStyle::Monospace),
+        |m| f32::from_f64(m.code_line_height),
+    );
+    let phone = ui.ctx().content_rect().width() < PHONE;
+    if args.gutter.is_some_and(|g| g.tap) && phone {
+        line.max(TAP)
+    } else {
+        line
+    }
+}
+
+fn line_no(ui: &mut Ui, look: &Look, g: CodeGutter, n: u64, rh: f32) -> bool {
+    let w = f32::from(u16::try_from(g.digits).unwrap_or(4))
+        * ui.fonts_mut(|f| f.glyph_width(&TextStyle::Monospace.resolve(ui.style()), '0'))
+        + 16.0;
+    let ink = if g.mark == Some(n) { look.fg(ui) } else { look.mute(ui) };
+    let text = bidi::text(ui, RichText::new(n.to_string()).monospace().color(ink));
+    if !g.tap {
+        ui.add_sized(vec2(w, rh), Label::new(text).selectable(false));
+        return false;
+    }
+    let r = ui.add(Button::new(text).frame(false).min_size(vec2(w, rh)));
+    r.widget_info(|| WidgetInfo::labeled(Role::Button, true, format!("Line {n}")));
+    r.clicked()
+}
+
+fn gutter_column(args: &CodeBoxArgs<'_>, ui: &mut Ui, look: &Look, g: CodeGutter, rh: f32) -> Option<u64> {
+    let mut tapped = None;
+    let r = ui.vertical(|ui| {
+        ui.spacing_mut().item_spacing.y = 0.0;
+        for i in 0..args.shown.split('\n').count() {
+            let n = g.first + u64::try_from(i).unwrap_or(0);
+            if line_no(ui, look, g, n, rh) {
+                tapped = Some(n);
+            }
+        }
+    });
+    let x = r.response.rect.right();
+    ui.painter()
+        .vline(x, r.response.rect.y_range(), Stroke::new(1.0, look.edge(ui)));
+    tapped
+}
+
 fn code_lines(
     args: &CodeBoxArgs<'_>,
     ui: &mut Ui,
     look: &Look,
     (fg, accent, tint): (Color32, Color32, Color32),
     (pad_inline, wrapped, need): (i8, bool, f32),
-) {
+) -> Option<u64> {
     let hl = highlight_set(args.highlight);
     let lines: Vec<&str> = args.shown.split('\n').collect();
     let last = lines.len().checked_sub(1);
+    let rh = row_height(args, ui);
+    let mut tapped = None;
     ui.vertical(|ui| {
         ui.spacing_mut().item_spacing.y = 0.0;
         for (idx, line) in lines.iter().enumerate() {
-            let lit = hl.contains(&(idx + 1));
+            let n = args.gutter.map(|g| g.first + u64::try_from(idx).unwrap_or(0));
+            let lit = hl.contains(&(idx + 1)) || n.is_some_and(|n| args.gutter.and_then(|g| g.mark) == Some(n));
             let raw = if line.is_empty() { " " } else { *line };
             let r = Frame::new()
                 .fill(if lit { tint } else { Color32::TRANSPARENT })
@@ -214,12 +296,18 @@ fn code_lines(
                     };
                     ui.set_width(row_w);
                     ui.horizontal(|ui| {
+                        ui.set_min_height(rh);
                         ui.style_mut().wrap_mode = Some(if wrapped {
                             TextWrapMode::Wrap
                         } else {
                             TextWrapMode::Extend
                         });
-                        bidi::label(ui, mono_rich(raw, fg, args.metrics));
+                        if let (Some(g), Some(n), true) = (args.gutter, n, wrapped) {
+                            if line_no(ui, look, g, n, rh) {
+                                tapped = Some(n);
+                            }
+                        }
+                        bidi::label(ui, row_text(args, ui, look, fg, (idx, raw, lit)));
                         if args.caret && Some(idx) == last {
                             draw_code_caret(args, ui, look);
                         }
@@ -233,9 +321,10 @@ fn code_lines(
             }
         }
     });
+    tapped
 }
 
-fn code_body(args: &CodeBoxArgs<'_>, ui: &mut Ui, look: &Look, fg: Color32, wrapped: bool, need: f32) {
+fn code_body(args: &CodeBoxArgs<'_>, ui: &mut Ui, look: &Look, fg: Color32, wrapped: bool, need: f32) -> Option<u64> {
     let hl = highlight_set(args.highlight);
     let accent = if args.failed {
         look.tone(ui, Some(&Tone::Bad))
@@ -245,11 +334,12 @@ fn code_body(args: &CodeBoxArgs<'_>, ui: &mut Ui, look: &Look, fg: Color32, wrap
     let tint = look.tint(ui, accent, WASH);
     let pad_inline = args.metrics.map_or(10_i8, |m| pad_i8(m.code_pad_inline));
     let pad_block = args.metrics.map_or(8_i8, |m| pad_i8(m.code_pad_block));
+    let lined = !hl.is_empty() || wrapped || args.runs.is_some() || args.gutter.is_some();
     let body = |ui: &mut Ui| {
         if let Some(m) = args.metrics {
             ui.set_min_height(f32::from_f64(m.code_line_height));
         }
-        if hl.is_empty() && !wrapped {
+        if !lined {
             ui.horizontal(|ui| {
                 ui.add_space(f32::from(pad_inline));
                 if !args.shown.is_empty() {
@@ -260,14 +350,25 @@ fn code_body(args: &CodeBoxArgs<'_>, ui: &mut Ui, look: &Look, fg: Color32, wrap
                 }
                 ui.add_space(f32::from(pad_inline));
             });
-            return;
+            return None;
         }
-        code_lines(args, ui, look, (fg, accent, tint), (pad_inline, wrapped, need));
+        code_lines(args, ui, look, (fg, accent, tint), (pad_inline, wrapped, need))
     };
     Frame::new()
         .inner_margin(Margin::symmetric(0, pad_block))
         .show(ui, |ui| {
             ui.set_width(ui.available_width());
+            if let Some(g) = args.gutter.filter(|_| !wrapped) {
+                let rh = row_height(args, ui);
+                return ui
+                    .horizontal_top(|ui| {
+                        ui.spacing_mut().item_spacing.x = 0.0;
+                        let tapped = gutter_column(args, ui, look, g, rh);
+                        let area = ScrollArea::horizontal().id_salt(("code", args.salt, args.key));
+                        area.show(ui, body).inner.or(tapped)
+                    })
+                    .inner;
+            }
             let mut area = match (wrapped, args.max_height) {
                 (true, Some(_)) => ScrollArea::vertical(),
                 (true, None) => return body(ui),
@@ -277,8 +378,9 @@ fn code_body(args: &CodeBoxArgs<'_>, ui: &mut Ui, look: &Look, fg: Color32, wrap
             if let Some(h) = args.max_height {
                 area = area.max_height(h);
             }
-            area.id_salt(("code", args.salt, args.key)).show(ui, body);
-        });
+            area.id_salt(("code", args.salt, args.key)).show(ui, body).inner
+        })
+        .inner
 }
 
 pub(super) fn source_index(blocks: &[Block], at: usize) -> Option<usize> {

@@ -1,6 +1,6 @@
 import { type ReactNode } from "react";
 import { type Act, type Affix, type EmptyState, type Figure, type Label, type Tap } from "../../src/core/index.ts";
-import type { Ctx } from "./act.ts";
+import { type Ctx } from "./act.ts";
 import { type Attrs } from "./h.ts";
 import type { Chip, Mood } from "../../src/gen/types.ts";
 export type V<T> = {
@@ -56,6 +56,12 @@ export declare function figureTileView(f: Figure | null | undefined, extra?: str
 export declare const figure: (f: Figure, cls: string) => string | number | bigint | true | Iterable<ReactNode> | Promise<string | number | bigint | boolean | Iterable<ReactNode> | import("react").ReactElement<unknown, string | import("react").JSXElementConstructor<any>> | import("react").ReactPortal | null | undefined> | import("react").ReactElement<unknown, string | import("react").JSXElementConstructor<any>>;
 export declare function md(s: unknown, refs: boolean, th?: boolean): ReactNode[];
 export declare const SourceIndexContext: import("react").Context<ReadonlyMap<unknown, number>>;
+type CodeGutter = {
+    first?: number | null | undefined;
+    line?: string | null | undefined;
+    mark?: number | null | undefined;
+    block?: string | null | undefined;
+};
 type CodeBoxProps = {
     text: string;
     lang?: string | null | undefined;
@@ -67,9 +73,10 @@ type CodeBoxProps = {
     fold?: number | null | undefined;
     highlight?: readonly number[] | null | undefined;
     streaming?: boolean | undefined;
+    gutter?: CodeGutter | undefined;
     th: boolean;
 };
-export declare function CodeBox({ text, lang, label, boxClass, headClass, labelClass, preClass, fold, highlight, streaming, th }: CodeBoxProps): import("react").ReactElement<{
+export declare function CodeBox({ text, lang, label, boxClass, headClass, labelClass, preClass, fold, highlight, streaming, gutter, th }: CodeBoxProps): import("react").ReactElement<{
     className: string | undefined;
 }, string | import("react").JSXElementConstructor<any>>;
 export declare function emptyView(e: EmptyState, cx: Ctx, blockId?: string | null): ReactNode;

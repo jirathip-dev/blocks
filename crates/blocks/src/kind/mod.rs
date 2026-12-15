@@ -15,6 +15,7 @@ mod read;
 mod sample;
 #[cfg(feature = "input")]
 mod sent;
+pub mod syntax;
 pub mod trace;
 pub(crate) mod tracks;
 

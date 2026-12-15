@@ -257,6 +257,8 @@ fn tool_body(b: &Tool, body: &str, key: Id, ui: &mut Ui, cx: &Cx<'_>, in_trace: 
         max_height: tall,
         framed: in_trace,
         caret: false,
+        runs: None,
+        gutter: None,
     };
     if in_trace {
         Frame::new()

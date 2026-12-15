@@ -277,12 +277,18 @@ fn trace_sample() -> Message {
                     text: "cargo test -p blocks".into(),
                     fold: None,
                     highlight: None,
+                    first: None,
+                    line: None,
+                    mark: None,
                 },
                 Part::Code {
                     lang: Some("rust".into()),
                     text: "fn retry_delay(attempt: u32) -> Duration {\n    let capped_backoff_ms = 250_u64.saturating_mul(1_u64 << attempt.min(6));\n    Duration::from_millis(capped_backoff_ms.min(16_000))\n}".into(),
                     fold: None,
                     highlight: Some(vec![2, 3]),
+                    first: None,
+                    line: None,
+                    mark: None,
                 },
             ]),
     ));

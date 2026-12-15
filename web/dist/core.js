@@ -11286,6 +11286,13 @@ var defs = {
       },
       {
         "properties": {
+          "first": {
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
           "fold": {
             "minimum": 0,
             "type": [
@@ -11306,6 +11313,19 @@ var defs = {
           "lang": {
             "type": [
               "string",
+              "null"
+            ]
+          },
+          "line": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "mark": {
+            "minimum": 0,
+            "type": [
+              "integer",
               "null"
             ]
           },

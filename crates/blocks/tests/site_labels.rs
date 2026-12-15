@@ -71,7 +71,7 @@ fn prose_and_markdown_text_code_blocks_write_language_and_copy_button() {
     }
     assert!(prose.contains("<div class=\"pcode pfolded\">"), "{prose}");
     assert!(
-        text.contains("<pre><code class=\"lang-sh\">just gen</code></pre>"),
+        text.contains("<pre><code class=\"lang-sh sx\">just gen</code></pre>"),
         "{text}"
     );
 }

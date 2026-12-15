@@ -9092,6 +9092,13 @@ export const defs: Record<string, Shape> = {
       },
       {
         "properties": {
+          "first": {
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
           "fold": {
             "minimum": 0,
             "type": [
@@ -9112,6 +9119,19 @@ export const defs: Record<string, Shape> = {
           "lang": {
             "type": [
               "string",
+              "null"
+            ]
+          },
+          "line": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "mark": {
+            "minimum": 0,
+            "type": [
+              "integer",
               "null"
             ]
           },

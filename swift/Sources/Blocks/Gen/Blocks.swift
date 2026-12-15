@@ -3930,15 +3930,21 @@ public struct PartQuote: Codable, Equatable, Sendable {
 }
 
 public struct PartCode: Codable, Equatable, Sendable {
+    public var first: UInt32?
     public var fold: UInt32?
     public var highlight: [UInt32]?
     public var lang: String?
+    public var line: String?
+    public var mark: UInt32?
     public var text: String
 
-    public init(fold: UInt32? = nil, highlight: [UInt32]? = nil, lang: String? = nil, text: String) {
+    public init(first: UInt32? = nil, fold: UInt32? = nil, highlight: [UInt32]? = nil, lang: String? = nil, line: String? = nil, mark: UInt32? = nil, text: String) {
+        self.first = first
         self.fold = fold
         self.highlight = highlight
         self.lang = lang
+        self.line = line
+        self.mark = mark
         self.text = text
     }
 }

@@ -263,3 +263,62 @@ fn settled_prose_code_over_thirty_lines_auto_folds_to_twenty_unless_streaming_or
         assert!(labels(&u).iter().any(|l| l.contains("line-35")), "{name}");
     }
 }
+
+fn code_file(n: usize) -> serde_json::Value {
+    let text: Vec<String> = (1..=n).map(|i| format!("let x{i} = {i}; // the line")).collect();
+    serde_json::json!({"type": "text", "id": "f", "parts": [
+        {"part": "code", "lang": "rust", "text": text.join("\n"), "first": 1, "line": "why", "fold": 0}
+    ]})
+}
+
+#[test]
+fn a_2000_line_file_draws_a_line_button_per_row_and_a_tap_sends_its_line() {
+    use crate::support::run::{sent, sized};
+    let phone = egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(390.0, 844.0));
+    let mut r = sized(code_file(2000), Some(phone));
+    let lines = r
+        .tree_nodes()
+        .into_iter()
+        .filter(|n| n.label().is_some_and(|l| l.starts_with("Line ")))
+        .count();
+    assert_eq!(lines, 2000);
+    let tall = r.node("Line 3").bounds().expect("Line 3 is drawn");
+    assert!(tall.y1 - tall.y0 >= 44.0, "{tall:?}");
+    assert_eq!(
+        sent(&r.press("Line 3")),
+        [("f".into(), "why".into(), serde_json::json!({"line": 3}))]
+    );
+}
+
+#[test]
+fn a_known_langs_code_draws_its_keywords_in_the_themes_keyword_ink_and_an_unknown_one_in_none() {
+    let inks = |lang: &str| {
+        let ctx = egui::Context::default();
+        let mut stage = blocks_desktop::Stage::default();
+        let b = serde_json::json!({"type": "text", "id": "c", "parts": [{"part": "code", "lang": lang, "text": "fn main() { 42 }"}]});
+        stage.set(Some(&serde_json::from_value(b).unwrap()));
+        let mut out = ctx.run_ui(egui::RawInput::default(), |ui| {
+            stage.show(ui, &blocks_desktop::Kit::default(), 0.0);
+        });
+        out.textures_delta.clear();
+        let mut all = vec![];
+        let mut flat = vec![out.shapes.into_iter().map(|c| c.shape).collect::<Vec<_>>()];
+        while let Some(v) = flat.pop() {
+            for s in v {
+                match s {
+                    egui::Shape::Vec(v) => flat.push(v),
+                    egui::Shape::Text(t) => all.extend(t.galley.job.sections.iter().map(|s| s.format.color)),
+                    _ => {}
+                }
+            }
+        }
+        all
+    };
+    let theme = blocks::theme::default();
+    let keyword: Vec<egui::Color32> = [&theme.dark, &theme.light]
+        .iter()
+        .map(|s| egui::Color32::from_hex(s.tokens.fk_p.as_str()).unwrap())
+        .collect();
+    assert!(inks("rust").iter().any(|c| keyword.contains(c)), "{:?}", inks("rust"));
+    assert!(!inks("brainfuck").iter().any(|c| keyword.contains(c)));
+}

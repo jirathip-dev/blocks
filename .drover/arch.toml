@@ -11,7 +11,7 @@ generated = [
     "schema/blocks.schema.json", "schema/sample.json",
     "web/src/gen/types.ts", "web/src/gen/hooks.ts", "web/src/gen/sample.ts",
     "swift/Sources/Blocks/Gen/*.swift",
-    "web/src/gen/schemes.ts", "web/src/gen/layout.ts", "web/src/gen/kinds.ts", "web/src/gen/builders.ts", "web/src/gen/shapes.ts",
+    "web/src/gen/schemes.ts", "web/src/gen/syntax.ts", "web/src/gen/layout.ts", "web/src/gen/kinds.ts", "web/src/gen/builders.ts", "web/src/gen/shapes.ts",
     "fixtures/check/*.json", "fixtures/built/*.json",
     "web/dist/*.js", "web/dist/*.css", "web/src/gen/scoped.css", "web/dist/types/**", "web/react/src/gen/views.ts",
     "fixtures/trees/react/*.json", "fixtures/blocks/*.json",

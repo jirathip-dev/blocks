@@ -56,7 +56,8 @@ function table(p: Table, src?: string | null): ReactNode {
   return h("div", "ptable", null, h("table", "", null, h("thead", "", null, row("th", p.head)), h("tbody", "", null, ...p.rows.map((r) => row("td", r)))));
 }
 
-function code(p: Code, th: boolean, streaming: boolean): ReactNode {
+function code(p: Code, th: boolean, streaming: boolean, block: string | null | undefined): ReactNode {
+  const numbered = p.first != null || p.line != null || p.mark != null;
   return createElement(CodeBox, {
     text: p.text,
     lang: p.lang,
@@ -66,11 +67,12 @@ function code(p: Code, th: boolean, streaming: boolean): ReactNode {
     fold: p.fold,
     highlight: p.highlight,
     streaming,
+    gutter: numbered ? { first: p.first, line: p.line, mark: p.mark, block } : undefined,
     th,
   });
 }
 
-function part(p: Part, th: boolean, streaming: boolean, src: string | null | undefined): ReactNode {
+function part(p: Part, th: boolean, streaming: boolean, src: string | null | undefined, block?: string | null): ReactNode {
   switch (p.part) {
     case "heading":
       return h(`h${Math.min(6, Math.max(1, p.level))}`, "", null, ...spans(p.spans, src));
@@ -83,19 +85,19 @@ function part(p: Part, th: boolean, streaming: boolean, src: string | null | und
     case "table":
       return table(p, src);
     case "code":
-      return code(p, th, streaming);
+      return code(p, th, streaming, block);
     case "rule":
       return h("hr", "", null);
   }
 }
 
-const PartView = memo(function PartView({ p, th, streaming, src }: { p: Part; th: boolean; streaming: boolean; src: string | null | undefined }) {
-  return part(p, th, streaming, src);
+const PartView = memo(function PartView({ p, th, streaming, src, block }: { p: Part; th: boolean; streaming: boolean; src: string | null | undefined; block: string | null | undefined }) {
+  return part(p, th, streaming, src, block);
 });
 
 export function prose({ b, hooks }: V<Text>) {
   const th = useContext(Cx).locale.lang === "th";
   const streaming = !!b.streaming;
   const attrs: Attrs = { ...hooks, ...rhythmAttrs(b.rhythm), ...(streaming ? { "aria-busy": "true" } : null) };
-  return h("div", "prose", attrs, ...(b.parts ?? []).map((p, i) => createElement(PartView, { key: i, p, th, streaming, src: b.sources })));
+  return h("div", "prose", attrs, ...(b.parts ?? []).map((p, i) => createElement(PartView, { key: i, p, th, streaming, src: b.sources, block: b.id })));
 }

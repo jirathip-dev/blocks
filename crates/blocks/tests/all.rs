@@ -59,6 +59,7 @@ mod site_web;
 mod site_words;
 mod stack;
 mod swift_inits;
+mod syntax;
 mod table;
 mod theme_brand;
 #[path = "theme_css/main.rs"]

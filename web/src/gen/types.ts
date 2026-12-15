@@ -426,7 +426,7 @@ export type Paint = { cursor?: TermCursor | null; drop?: number | null; id: stri
 
 export type PaintRow = { at: number; runs: TermRun[] };
 
-export type Part = { part: "heading"; level: number; spans: Span[] } | { part: "para"; spans: Span[] } | { part: "list"; depth?: number | null; items: Span[][]; ordered: boolean; start?: number | null } | { part: "quote"; spans: Span[] } | { part: "code"; fold?: number | null; highlight?: number[] | null; lang?: string | null; text: string } | { part: "rule" } | { part: "table"; align?: CellAlign[] | null; head: Span[][]; rows: Span[][][] };
+export type Part = { part: "heading"; level: number; spans: Span[] } | { part: "para"; spans: Span[] } | { part: "list"; depth?: number | null; items: Span[][]; ordered: boolean; start?: number | null } | { part: "quote"; spans: Span[] } | { part: "code"; first?: number | null; fold?: number | null; highlight?: number[] | null; lang?: string | null; line?: string | null; mark?: number | null; text: string } | { part: "rule" } | { part: "table"; align?: CellAlign[] | null; head: Span[][]; rows: Span[][][] };
 
 export type Pattern = "filled" | "email" | "url" | "number";
 

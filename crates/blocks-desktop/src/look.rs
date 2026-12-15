@@ -375,6 +375,10 @@ impl Look {
             "--a" => &t.a,
             "--p" => &t.p,
             "--c" => &t.c,
+            "--fk-p" => &t.fk_p,
+            "--fk-g" => &t.fk_g,
+            "--fk-a" => &t.fk_a,
+            "--fk-c" => &t.fk_c,
             _ => return color(shade),
         };
         color(hex.as_str())

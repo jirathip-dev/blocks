@@ -76,6 +76,15 @@ test("the patcher grows a drawn prose in place: the result is a fresh draw, and 
   ok(r.html.includes("<p>two</p>") && r.html.includes("fn a() {\n}"), r.html);
 });
 
+test("text streamed into a coloured code part is coloured in place: the box stays and draws as a fresh one", async () => {
+  await page.evaluate(`window.boot = ${boot}`);
+  const start = thread([{ type: "prose", id: "p", streaming: true, parts: [{ part: "code", lang: "rust", text: 'fn a() { "op' }] }]);
+  const r = await grown(start, [[{ op: "append", id: "p", text: 'en" }' }]]);
+  ok(r.same, r.html);
+  ok(r.kept, "the code box was drawn again");
+  ok(r.html.includes('<span class="sx-s">"open"</span>'), r.html);
+});
+
 test("a streamed table and nested list grow in place: cell text appends to the drawn cell, a new row redraws only the table", async () => {
   const cell = (text) => [{ text }];
   const table = (rows) => ({ part: "table", align: ["start", "end"], head: [cell("Kind"), cell("Web")], rows });
@@ -142,7 +151,7 @@ test("a code part with fold 3 shows 3 of its 5 lines and one control that opens 
   deepStrictEqual(got.opened, { text: `sh\nCopy\n${five}`, controls: [] });
   deepStrictEqual(got.repainted, got.opened);
   const short = await grown(thread([{ type: "prose", id: "p", parts: [code("1\n2\n3")] }]), []);
-  ok(!short.html.includes("summary") && short.html.includes("1\n2\n3"), short.html);
+  ok(!short.html.includes("summary") && short.html.replace(/<[^>]+>/g, "").includes("1\n2\n3"), short.html);
   const streamed = await grown(thread([{ type: "prose", id: "p", parts: [code("1\n2\n3")], streaming: true }]), [[{ op: "append", id: "p", text: "\n4" }]]);
   ok(streamed.same && streamed.html.includes("Show all 4 lines"), streamed.html);
 });

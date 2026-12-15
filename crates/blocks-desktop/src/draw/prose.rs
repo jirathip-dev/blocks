@@ -128,15 +128,37 @@ fn part(
             text,
             fold,
             highlight,
-        } => code_part((lang.as_deref(), text, *fold, highlight.as_deref()), at, metrics, ui, cx, (streaming, end)),
+            first,
+            line,
+            mark,
+        } => {
+            let numbers = (*first, line.as_deref(), *mark);
+            let code = (lang.as_deref(), text.as_str(), *fold, highlight.as_deref());
+            code_part(code, numbers, at, metrics, ui, cx, (streaming, end));
+        }
         Part::Rule => {
             ui.separator();
         }
     }
 }
 
+fn gutter((first, line, mark): (Option<u32>, Option<&str>, Option<u32>), lines: usize) -> Option<super::trace::CodeGutter> {
+    if first.is_none() && line.is_none() && mark.is_none() {
+        return None;
+    }
+    let first = u64::from(first.unwrap_or(1));
+    let last = first + u64::try_from(lines).unwrap_or(1) - 1;
+    Some(super::trace::CodeGutter {
+        first,
+        digits: last.to_string().len(),
+        tap: line.is_some(),
+        mark: mark.map(u64::from),
+    })
+}
+
 fn code_part(
     (lang, text, fold, highlight): (Option<&str>, &str, Option<u32>, Option<&[u32]>),
+    numbers: (Option<u32>, Option<&str>, Option<u32>),
     at: (usize, Id),
     metrics: &ProseMetrics,
     ui: &mut Ui,
@@ -147,6 +169,7 @@ fn code_part(
     let shut = Part::code_fold(fold, lines, streaming)
         .filter(|_| !ui.data(|d| d.get_temp::<bool>(at.1)).unwrap_or_default());
     let joined = shut.map(|n| text.split('\n').take(n).collect::<Vec<_>>().join("\n"));
+    let runs = lang.and_then(blocks::syntax::code_lang).map(|_| blocks::syntax::code_lines(lang, text));
     let args = super::trace::CodeBoxArgs {
         label: lang,
         shown: joined.as_deref().unwrap_or(text),
@@ -159,8 +182,15 @@ fn code_part(
         max_height: None,
         framed: true,
         caret: end && shut.is_none(),
+        runs: runs.as_deref(),
+        gutter: gutter(numbers, lines),
     };
-    super::trace::code_box(&args, ui, cx);
+    let tapped = super::trace::code_box(&args, ui, cx);
+    if let (Some(n), Some(action)) = (tapped, numbers.1) {
+        let mut values = blocks::Fields::new();
+        values.insert("line".into(), n.into());
+        crate::act::send(cx, action, values);
+    }
     if shut.is_some() {
         let more = Button::new(bidi::text(ui, format!("Show all {lines} lines")));
         if act::press(ui, cx, None, more) {

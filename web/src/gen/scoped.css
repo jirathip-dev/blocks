@@ -3055,6 +3055,15 @@ a.tr-src-btn,button.tr-src-btn{cursor:pointer}
 .pcode .cln.hl{background:var(--edge);color:var(--fg);box-shadow:inset var(--mark) 0 0 var(--l)}
 .tob .cln.hl{background:var(--line);color:var(--fg);box-shadow:inset var(--mark) 0 0 var(--l)}
 .tol[data-variant=failed] .tob .cln.hl{background:var(--line);color:var(--fg);box-shadow:inset var(--mark) 0 0 var(--r)}
+.sx-k{color:var(--fk-p)}.sx-s{color:var(--fk-g)}.sx-c{color:var(--mute)}.sx-n{color:var(--fk-a)}.sx-t{color:var(--fk-c)}
+.lined .cln{display:flex;align-items:stretch;padding-inline-start:0}
+.cno{position:sticky;inset-inline-start:0;z-index:1;flex:none;display:flex;align-items:center;justify-content:flex-end;box-sizing:border-box;min-width:calc(var(--gw,2) * var(--cell) + 2 * var(--s2) + 1px);margin:0 var(--s2) 0 0;padding:0 var(--s2);border:0;border-inline-end:1px solid var(--edge);border-radius:0;background:var(--card);color:var(--mute);font:inherit;user-select:none}
+button.cno{cursor:pointer}
+button.cno:focus-visible{outline:var(--ring) solid var(--l);outline-offset:calc(-1 * var(--ring))}
+.cln.hl>.cno{background:var(--edge);color:var(--fg)}
+.cln.hl :is(.sx-k,.sx-s,.sx-c,.sx-n,.sx-t){color:inherit}
+.ctx{flex:1;min-width:0}
+@media (max-width:599px){.lined .cln:has(>button.cno){min-height:var(--ctl)}.lined .cln>.ctx{align-self:center}}
 @media (prefers-reduced-motion:reduce){.tr-chev{transition:none}.tr-g[data-state=running],.tr-plan-item[data-state=running] .tr-plan-mark{animation:none}}
 .crb{container-type:inline-size;min-width:0;min-height:44px;margin:var(--seam) 0;color:var(--mute);font-size:var(--fs)}
 .crl{display:flex;align-items:center;min-width:0;margin:0;padding:0;list-style:none}

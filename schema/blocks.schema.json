@@ -10002,6 +10002,14 @@
         },
         {
           "properties": {
+            "first": {
+              "format": "uint32",
+              "minimum": 0,
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
             "fold": {
               "format": "uint32",
               "minimum": 0,
@@ -10024,6 +10032,20 @@
             "lang": {
               "type": [
                 "string",
+                "null"
+              ]
+            },
+            "line": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "mark": {
+              "format": "uint32",
+              "minimum": 0,
+              "type": [
+                "integer",
                 "null"
               ]
             },

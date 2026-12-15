@@ -26,15 +26,16 @@ pub(super) fn md(s: &str, copy: &str) -> String {
                 } else {
                     format!("<span class=\"pcode-l\">{}</span>", esc(lang))
                 };
-                let cls = if lang.is_empty() {
-                    String::new()
-                } else {
-                    format!(" class=\"lang-{}\"", esc(lang))
+                let lit = crate::syntax::code_lang(lang).map(|_| crate::syntax::code_lines(Some(lang), body));
+                let cls = match (lang.is_empty(), lit.is_some()) {
+                    (true, _) => String::new(),
+                    (false, false) => format!(" class=\"lang-{}\"", esc(lang)),
+                    (false, true) => format!(" class=\"lang-{} sx\"", esc(lang)),
                 };
+                let drawn = lit.map_or_else(|| esc(body), |l| l.iter().map(|r| runs(r)).collect::<Vec<_>>().join("\n"));
                 return format!(
-                    "<div class=\"pcode\"><div class=\"pcode-h\">{tag}<button class=\"cpy\" type=\"button\"><span class=\"ctl-pill as-button-label\">{}</span></button></div><pre><code{cls}>{}</code></pre></div>",
+                    "<div class=\"pcode\"><div class=\"pcode-h\">{tag}<button class=\"cpy\" type=\"button\"><span class=\"ctl-pill as-button-label\">{}</span></button></div><pre><code{cls}>{drawn}</code></pre></div>",
                     esc(copy),
-                    esc(body)
                 );
             }
             let plain = if i > 0 { part.strip_prefix('\n').unwrap_or(part) } else { part };
@@ -49,6 +50,15 @@ pub(super) fn md(s: &str, copy: &str) -> String {
             } else {
                 t
             }
+        })
+        .collect()
+}
+
+pub(super) fn runs(line: &[crate::syntax::Run]) -> String {
+    line.iter()
+        .map(|(role, t)| match role {
+            Some(r) => format!("<span class=\"{}\">{}</span>", r.class(), esc(t)),
+            None => esc(t),
         })
         .collect()
 }

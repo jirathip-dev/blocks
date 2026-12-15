@@ -236,8 +236,8 @@ fn settled_prose_code_auto_folds_over_thirty_lines_and_respects_streaming_and_fo
     let auto = prose(false, None);
     assert!(
         auto.contains(r#"<summary class="pfold">Show all 35 lines</summary>"#)
-            && auto.contains("line-20</code></pre><details>")
-            && auto.contains(r#"<pre><code class="lang-rs">line-21"#),
+            && auto.contains(r#"line-<span class="sx-n">20</span></code></pre><details>"#)
+            && auto.contains(r#"<pre><code class="lang-rs sx">line-<span class="sx-n">21</span>"#),
         "{auto}"
     );
     let live = prose(true, None);
@@ -247,7 +247,7 @@ fn settled_prose_code_auto_folds_over_thirty_lines_and_respects_streaming_and_fo
     let five = prose(false, Some(5));
     assert!(
         five.contains(r#"<summary class="pfold">Show all 35 lines</summary>"#)
-            && five.contains("line-5</code></pre><details>"),
+            && five.contains(r#"line-<span class="sx-n">5</span></code></pre><details>"#),
         "{five}"
     );
 }

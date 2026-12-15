@@ -97,7 +97,7 @@ fn tool_body_box(w: &mut W<'_>, b: &Value, body: &str) {
     if hl.is_empty() {
         w.text(body);
     } else {
-        code_lines(w, "", body, &hl, 1);
+        code_lines(w, "", body, &hl, 1, (None, None));
     }
     w.close("pre");
     w.close("div");

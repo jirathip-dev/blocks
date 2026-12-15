@@ -98,33 +98,81 @@ pub(super) fn wrap_and_copy(w: &mut W<'_>, wrap_id: Option<&str>) {
     w.close("button");
 }
 
+pub(super) struct Gutter {
+    first: u64,
+    digits: usize,
+    form: Option<String>,
+    mark: Option<u64>,
+}
+
+fn line_no(w: &mut W<'_>, n: u64, g: &Gutter) {
+    let num = n.to_string();
+    let label = format!("Line {n}");
+    if let Some(f) = &g.form {
+        let at = [("type", "submit"), ("form", f.as_str()), ("name", "line"), ("value", num.as_str()), ("aria-label", label.as_str())];
+        w.open("button", "cno", &at);
+        w.text(&num);
+        w.close("button");
+    } else {
+        w.open("span", "cno", &[("aria-hidden", "true")]);
+        w.text(&num);
+        w.close("span");
+    }
+}
+
 pub(super) fn code_lines(
     w: &mut W<'_>,
     cls: &str,
     text: &str,
     hl: &std::collections::BTreeSet<usize>,
     start_line: usize,
+    (runs, gutter): (Option<&[Vec<crate::syntax::Run>]>, Option<&Gutter>),
 ) {
-    if hl.is_empty() {
-        w.el("code", cls, text);
+    let cls = match (runs.is_some(), cls.is_empty()) {
+        (false, _) => cls.to_string(),
+        (true, true) => "sx".to_string(),
+        (true, false) => format!("{cls} sx"),
+    };
+    if hl.is_empty() && gutter.is_none() {
+        match runs {
+            None => w.el("code", &cls, text),
+            Some(rows) => {
+                w.open("code", &cls, &[]);
+                let n = text.split('\n').count();
+                let drawn: Vec<String> = rows.iter().take(n).map(|r| crate::site::md::runs(r)).collect();
+                w.raw(&drawn.join("\n"));
+                w.close("code");
+            }
+        }
         return;
     }
-    let code_cls = if cls.is_empty() {
-        "clns".to_string()
-    } else {
-        format!("{cls} clns")
-    };
-    w.open("code", &code_cls, &[]);
+    let code_cls = if cls.is_empty() { "clns".to_string() } else { format!("{cls} clns") };
+    let style = gutter.map(|g| format!("--gw:{}", g.digits));
+    let at: Vec<(&str, &str)> = style.as_deref().map(|s| ("style", s)).into_iter().collect();
+    w.open("code", &code_cls, &at);
     for (i, line) in text.split('\n').enumerate() {
-        let on = hl.contains(&(start_line + i));
-        w.el("span", if on { "cln hl" } else { "cln" }, line);
+        let n = gutter.map(|g| g.first + u64::try_from(start_line + i).unwrap_or(0) - 1);
+        let on = hl.contains(&(start_line + i)) || n.is_some_and(|n| gutter.and_then(|g| g.mark) == Some(n));
+        w.open("span", if on { "cln hl" } else { "cln" }, &[]);
+        if let (Some(g), Some(n)) = (gutter, n) {
+            line_no(w, n, g);
+            w.open("span", "ctx", &[]);
+        }
+        match runs.and_then(|r| r.get(i)) {
+            Some(r) => w.raw(&crate::site::md::runs(r)),
+            None => w.text(line),
+        }
+        if gutter.is_some() {
+            w.close("span");
+        }
+        w.close("span");
     }
     w.close("code");
 }
 
-fn pre(w: &mut W<'_>, lang: &str, text: &str, hl: &std::collections::BTreeSet<usize>, start_line: usize) {
+fn pre(w: &mut W<'_>, lang: &str, text: &str, hl: &std::collections::BTreeSet<usize>, start_line: usize, rows: (Option<&[Vec<crate::syntax::Run>]>, Option<&Gutter>)) {
     w.open("pre", "", &[]);
-    code_lines(w, lang, text, hl, start_line);
+    code_lines(w, lang, text, hl, start_line, rows);
     w.close("pre");
 }
 
@@ -137,33 +185,54 @@ fn code_head(w: &mut W<'_>, lang: Option<&str>, wrap_id: Option<&str>) {
     w.close("div");
 }
 
-fn code(w: &mut W<'_>, p: &Value, streaming: bool) {
+fn gutter(w: &mut W<'_>, p: &Value, b: &Value, lines: usize) -> Option<Gutter> {
+    let num = |k: &str| p.get(k).and_then(Value::as_u64);
+    let line = get(p, "line").filter(|s| !s.is_empty());
+    if num("first").is_none() && line.is_none() && num("mark").is_none() {
+        return None;
+    }
+    let first = num("first").unwrap_or(1);
+    let last = first + u64::try_from(lines).unwrap_or(1) - 1;
+    let form = line.map(|a| w.post(b.get("id"), a, &serde_json::Map::new()));
+    Some(Gutter {
+        first,
+        digits: last.to_string().len(),
+        form,
+        mark: num("mark"),
+    })
+}
+
+fn code(w: &mut W<'_>, p: &Value, b: &Value, streaming: bool) {
     let raw_lang = get(p, "lang").filter(|s| !s.is_empty());
     let lang = raw_lang.map(|l| format!("lang-{l}")).unwrap_or_default();
     let text = shown(p.get("text"));
     let hl = highlights(p);
     let lines: Vec<&str> = text.split('\n').collect();
+    let runs = raw_lang.and_then(crate::syntax::code_lang).map(|_| crate::syntax::code_lines(raw_lang, &text));
+    let g = gutter(w, p, b, lines.len());
+    let rows = |from: usize| (runs.as_ref().and_then(|r| r.get(from..)), g.as_ref());
     let fold = p.get("fold").and_then(Value::as_u64).and_then(|n| u32::try_from(n).ok());
+    let numbered = if g.is_some() { " lined" } else { "" };
     let Some((head, rest)) = crate::Part::code_fold(fold, lines.len(), streaming)
         .and_then(|n| lines.split_at_checked(n))
         .filter(|(_, rest)| !rest.is_empty())
     else {
-        w.open("div", "pcode", &[]);
+        w.open("div", &format!("pcode{numbered}"), &[]);
         let wrap_id = wrap_input(w, &text);
         code_head(w, raw_lang, wrap_id.as_deref());
-        pre(w, &lang, &text, &hl, 1);
+        pre(w, &lang, &text, &hl, 1, rows(0));
         w.close("div");
         return;
     };
-    w.open("div", "pcode pfolded", &[]);
+    w.open("div", &format!("pcode pfolded{numbered}"), &[]);
     let wrap_id = wrap_input(w, &text);
     code_head(w, raw_lang, wrap_id.as_deref());
     if !head.is_empty() {
-        pre(w, &lang, &head.join("\n"), &hl, 1);
+        pre(w, &lang, &head.join("\n"), &hl, 1, rows(0));
     }
     w.open("details", "", &[]);
     w.el("summary", "pfold", &format!("Show all {} lines", lines.len()));
-    pre(w, &lang, &rest.join("\n"), &hl, head.len() + 1);
+    pre(w, &lang, &rest.join("\n"), &hl, head.len() + 1, rows(head.len()));
     w.close("details");
     w.close("div");
 }
@@ -288,7 +357,7 @@ pub(super) fn draw(w: &mut W<'_>, b: &Value) {
             "para" => wrap(w, "p", list(p, "spans"), src),
             "quote" => wrap(w, "blockquote", list(p, "spans"), src),
             "list" => items(w, p, src),
-            "code" => code(w, p, streaming),
+            "code" => code(w, p, b, streaming),
             "rule" => w.raw("<hr>"),
             "table" => table(w, p, src),
             _ => {}
