@@ -4,7 +4,7 @@ use blocks::{Activity, Attachment, Message, MessageLook, Role};
 use egui::accesskit;
 use egui::emath::{Numeric, TSTransform};
 use egui::{
-    pos2, vec2, Align, Align2, Button, Color32, CornerRadius, Frame, Label, Layout, Margin, Rect, RichText, Sense,
+    pos2, vec2, Align, Button, Color32, CornerRadius, Frame, Label, Layout, Margin, Rect, RichText, Sense,
     Stroke, TextStyle, TextWrapMode, Ui, UiBuilder,
 };
 
@@ -260,9 +260,11 @@ fn draw_group(b: &Message, ui: &mut Ui, cx: &mut Cx<'_>) {
         let at = Rect::from_min_size(pos2(left, rect.bottom() - SMALL_FACE), vec2(SMALL_FACE, SMALL_FACE));
         let initial: String = b.name.chars().take(1).flat_map(char::to_uppercase).collect();
         let font = TextStyle::Small.resolve(ui.style());
-        ui.painter().circle_filled(at.center(), SMALL_FACE / 2.0, hue);
-        ui.painter()
-            .text(at.center(), Align2::CENTER_CENTER, initial, font, look.bg(ui));
+        let key = format!("{}:{}", b.id.as_deref().unwrap_or_default(), b.name);
+        let t = super::mood::pose(ui, cx, &key, b.mood.as_ref(), at, false);
+        super::mood::ring(ui, cx, b.mood.as_ref(), at, t, true);
+        ui.painter().circle_filled(t.at(at.center()), SMALL_FACE / 2.0, hue);
+        t.letter(ui, at.center(), initial, font, look.bg(ui));
     }
 }
 
@@ -363,21 +365,24 @@ fn face(b: &Message, ui: &mut Ui, cx: &Cx<'_>) {
         return;
     }
     let look = cx.look;
-    let k = if b.arriving == Some(true) {
-        cx.arrival(ui, &format!("{}:{}", b.id.as_deref().unwrap_or_default(), b.name))
-    } else {
-        1.0
-    };
+    let key = format!("{}:{}", b.id.as_deref().unwrap_or_default(), b.name);
+    let k = if b.arriving == Some(true) { cx.arrival(ui, &key) } else { 1.0 };
+    let t = super::mood::pose(ui, cx, &key, b.mood.as_ref(), rect, false);
+    super::mood::ring(ui, cx, b.mood.as_ref(), rect, t, false);
     if k < 1.0 {
         ui.painter().rect_stroke(rect, look.radius(), Stroke::new(1.0, look.edge(ui)), egui::StrokeKind::Inside);
     }
     let (fill, ink) = (look.card(ui).gamma_multiply(k), look.fg(ui).gamma_multiply(k));
     let initial: String = b.name.chars().take(1).flat_map(char::to_uppercase).collect();
     let font = TextStyle::Body.resolve(ui.style());
-    ui.painter().rect_filled(rect, look.radius(), fill);
-    ui.painter().rect_stroke(rect, look.radius(), Stroke::new(1.0, look.line(ui).gamma_multiply(k)), egui::StrokeKind::Inside);
-    ui.painter()
-        .text(rect.center(), Align2::CENTER_CENTER, initial, font, ink);
+    let edge = Stroke::new(1.0, look.line(ui).gamma_multiply(k));
+    if t.still() {
+        ui.painter().rect_filled(rect, look.radius(), fill);
+        ui.painter().rect_stroke(rect, look.radius(), edge, egui::StrokeKind::Inside);
+    } else {
+        t.rounded(ui, rect.shrink(0.5), look.radius_px(), fill, edge);
+    }
+    t.letter(ui, rect.center(), initial, font, ink);
 }
 
 fn head(b: &Message, ui: &mut Ui, cx: &Cx<'_>) {

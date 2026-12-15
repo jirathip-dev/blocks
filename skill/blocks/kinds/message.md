@@ -1,6 +1,6 @@
 # `message`
 
-One message of a conversation: who said it, what was said as blocks, its attachments, what its speaker is doing now and its reactions; a tap or a chip sends `react` with `values.emoji` and `values.on`, and `menu` holds its long-press acts. A `system` message is a centred labelled divider that `tap` opens. `look: "group"` draws a group chat: the sender's name in `color` (else a colour from the name) above the bubble and a small face once per run; `arriving` fades its avatar in once.
+One message of a conversation: who said it, what was said as blocks, its attachments, what its speaker is doing now and its reactions; a tap or a chip sends `react` with `values.emoji` and `values.on`, and `menu` holds its long-press acts. A `system` message is a centred labelled divider that `tap` opens. `look: "group"` draws a group chat: the sender's name in `color` (else a colour from the name) above the bubble and a small face once per run; `arriving` fades its avatar in once, and `mood` moves it to show how the speaker feels.
 
 The Rust type `Message`; in TS, `message(fields: Message)` from `web/src/gen/builders.ts`.
 
@@ -17,6 +17,7 @@ The Rust type `Message`; in TS, `message(fields: Message)` from `web/src/gen/bui
 | `id` | `string` | optional |
 | `look` | `MessageLook` | optional |
 | `menu` | `Act[]` | optional |
+| `mood` | `Mood` | optional |
 | `name` | `string` | required |
 | `react` | `string` | optional |
 | `reactions` | `Reaction[]` | optional |

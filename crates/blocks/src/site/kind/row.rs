@@ -21,6 +21,10 @@ pub(super) fn avatars(w: &mut W<'_>, f: &Value, cls: &str) {
         if p.arriving == Some(true) {
             at.push(("data-arriving", "true"));
         }
+        let mood = p.mood.as_ref().map(crate::Mood::word);
+        if let Some(m) = &mood {
+            at.push(("data-mood", m));
+        }
         w.open("span", "b-avatar", &at);
         match p.image.as_deref().filter(|u| crate::kind::linkable(u)) {
             Some(src) => w.open("img", "", &[("src", src), ("alt", "")]),

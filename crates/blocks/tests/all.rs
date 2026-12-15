@@ -20,6 +20,7 @@ mod inline_craft;
 mod layout;
 mod look_code;
 mod model;
+mod mood;
 mod parts;
 mod plot;
 mod prompt;

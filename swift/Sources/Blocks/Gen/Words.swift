@@ -7,6 +7,7 @@ public let fieldWords: [String: (en: String, th: String)] = [
     "more": (en: " and {n} more", th: " และอีก {n} คน"),
     "unread": (en: "{n} unread", th: "ยังไม่อ่าน {n}"),
     "dot": (en: "Unread", th: "ยังไม่อ่าน"),
+    "asks": (en: ", needs you", th: " ต้องการคุณ"),
     "copy": (en: "Copy", th: "คัดลอก"),
     "copied": (en: "Copied", th: "คัดลอกแล้ว"),
     "reveal": (en: "Show", th: "แสดง"),

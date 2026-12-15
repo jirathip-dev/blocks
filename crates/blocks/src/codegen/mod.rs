@@ -66,6 +66,7 @@ pub fn write(root: &Path) -> std::io::Result<()> {
         theme::files,
         fixtures::files,
         rust::files,
+        theme::mood::files,
     ] {
         for (path, text) in area(root, &schema)? {
             let path = root.join(path);

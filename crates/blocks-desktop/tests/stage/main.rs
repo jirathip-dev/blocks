@@ -15,6 +15,7 @@ mod lines;
 mod media;
 mod message;
 mod modal;
+mod mood;
 mod nav;
 mod outline;
 mod palette;

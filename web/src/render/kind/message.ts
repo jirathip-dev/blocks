@@ -9,6 +9,8 @@ import { btn, el, h, href } from "../dom.ts";
 import { menu } from "../menu.ts";
 import { held, type Picks, picker, smileyPlus } from "../../picker.ts";
 import { arrive } from "../stack.ts";
+import { moved } from "../mood.ts";
+import { words } from "../../gen/words.ts";
 
 function initials(name: string): HTMLElement {
   const i = h("span", "mav ini", initial(name));
@@ -164,9 +166,10 @@ function divider(b: Message, c: Ctx): HTMLElement {
   return m;
 }
 
-function head(b: Message, group: boolean): HTMLElement | null {
+function head(b: Message, group: boolean, th: boolean): HTMLElement | null {
   if (b.activity?.shimmer || b.role === "owner") return null;
-  return h("div", "mh", h("span", "mn b-message__name", b.name), ...(group ? [] : [h("span", "mr", roleWord(b.role))]), ...(b.time ? [h("time", "mt", b.time)] : []));
+  const asks = b.mood === "needs-you" ? [h("span", "b-sr", words["asks"]?.[th ? 1 : 0] ?? "")] : [];
+  return h("div", "mh", h("span", "mn b-message__name", b.name, ...asks), ...(group ? [] : [h("span", "mr", roleWord(b.role))]), ...(b.time ? [h("time", "mt", b.time)] : []));
 }
 
 function files(list: Attachment[], c: Ctx): HTMLElement[] {
@@ -254,7 +257,8 @@ export function message(b: Message, c: Ctx): HTMLElement {
   if (b.activity?.shimmer) m.classList.add("shimmer");
   const face = avatar(b);
   if (face) arrive(face, key, !!b.arriving);
-  m.append(...[face, head(b, group)].filter((e) => e != null));
+  if (face) moved(face, key, b.mood);
+  m.append(...[face, head(b, group, c.locale?.lang === "th")].filter((e) => e != null));
   const attached = files(b.files ?? [], c);
   const body = h("div", "mb", ...messageBlocks(b, c), ...(owner ? [] : attached));
   doings(b, body, key);

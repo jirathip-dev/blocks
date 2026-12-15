@@ -126,9 +126,11 @@ internal struct Faces: View {
         let ring = look.palette.background
         HStack(spacing: -size / 4) {
             ForEach(Array(faces.enumerated()), id: \.offset) { index, person in
-                ArrivingSlot(key: "\(screen ?? ""):\(key):\(person.name)", name: person.name, arriving: person.arriving == true, size: size) {
+                let at = "\(screen ?? ""):\(key):\(person.name)"
+                ArrivingSlot(key: at, name: person.name, arriving: person.arriving == true, size: size) {
                     FaceCircle(name: person.name, image: person.image, size: size)
                 }
+                .moved(at, person.mood, rise: (look.tiles ?? .default).rise / 2, round: true)
                 .background(Circle().fill(ring).padding(-Token.ring)).zIndex(Double(index))
             }
             if let more {

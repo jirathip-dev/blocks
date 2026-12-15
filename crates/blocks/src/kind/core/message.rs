@@ -21,13 +21,14 @@ wire! {
 }
 
 kind! {
-    /// One message of a conversation: who said it, what was said as blocks, its attachments, what its speaker is doing now and its reactions; a tap or a chip sends `react` with `values.emoji` and `values.on`, and `menu` holds its long-press acts. A `system` message is a centred labelled divider that `tap` opens. `look: "group"` draws a group chat: the sender's name in `color` (else a colour from the name) above the bubble and a small face once per run; `arriving` fades its avatar in once.
+    /// One message of a conversation: who said it, what was said as blocks, its attachments, what its speaker is doing now and its reactions; a tap or a chip sends `react` with `values.emoji` and `values.on`, and `menu` holds its long-press acts. A `system` message is a centred labelled divider that `tap` opens. `look: "group"` draws a group chat: the sender's name in `color` (else a colour from the name) above the bubble and a small face once per run; `arriving` fades its avatar in once, and `mood` moves it to show how the speaker feels.
     pub struct Message {
         id: Option<String>,
         role: Role,
         name: String,
         avatar: Option<String>,
         arriving: Option<bool>,
+        mood: Option<crate::kind::Mood>,
         time: Option<String>,
         blocks: Option<Vec<Block>>,
         files: Option<Vec<Attachment>>,

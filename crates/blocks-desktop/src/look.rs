@@ -14,6 +14,7 @@ pub(crate) const FACE_TOP: f32 = 56.0;
 pub(crate) const TILE: f32 = 72.0;
 pub(crate) const TILE_TALL: f32 = 88.0;
 pub(crate) const RING: f32 = 2.0;
+pub(crate) const RISE: f32 = 8.0;
 pub(crate) const MARK: f32 = 3.0;
 const FS: f32 = 14.0;
 const FS_META: f32 = 12.0;

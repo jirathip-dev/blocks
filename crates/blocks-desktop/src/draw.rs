@@ -8,6 +8,7 @@ use crate::{fallback, island};
 mod board;
 mod craft;
 mod fade;
+mod mood;
 mod peek;
 mod save;
 mod settle;

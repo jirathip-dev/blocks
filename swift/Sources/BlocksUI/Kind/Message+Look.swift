@@ -223,6 +223,7 @@ internal struct Grouped<Body: View, Chips: View>: View {
         Text(block.name.first.map { String($0).uppercased() } ?? "").ui(Scale.count, .semibold, look)
             .foregroundStyle(look.palette.background)
             .frame(width: Hue.face, height: Hue.face).background(tint, in: Circle())
+            .moved("\(block.id ?? ""):\(block.name)", block.mood, rise: (look.tiles ?? .default).rise, round: true)
             .accessibilityHidden(true)
     }
 }

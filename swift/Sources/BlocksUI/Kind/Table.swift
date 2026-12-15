@@ -214,14 +214,14 @@ internal struct TableGrid: View {
     }
 
     internal var body: some View {
-        if block.windowed { lazy } else { grid }
+        if block.windowed { lazy } else { full }
     }
 
     private var lead: Int { (handles ? 1 : 0) + (block.select != nil ? 1 : 0) }
     private var totaled: Bool { cols.contains { $0.total != nil } }
     private var edges: PinEdges { block.pinEdges(cols, pinning: pinning, widths: layout.widths, firstPinned: block.phone == .grid) }
 
-    private var grid: some View {
+    private var full: some View {
         Grid(alignment: .leading, horizontalSpacing: 16, verticalSpacing: rowV) {
             let bands = block.banded(cols)
             if !bands.isEmpty {

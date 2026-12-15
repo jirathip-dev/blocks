@@ -6,6 +6,7 @@ export const words: Record<string, [en: string, th: string]> = {
   more: [" and {n} more", " และอีก {n} คน"],
   unread: ["{n} unread", "ยังไม่อ่าน {n}"],
   dot: ["Unread", "ยังไม่อ่าน"],
+  asks: [", needs you", " ต้องการคุณ"],
   copy: ["Copy", "คัดลอก"],
   copied: ["Copied", "คัดลอกแล้ว"],
   reveal: ["Show", "แสดง"],

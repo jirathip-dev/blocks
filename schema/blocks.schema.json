@@ -7729,7 +7729,7 @@
     },
     "Message": {
       "additionalProperties": true,
-      "description": "One message of a conversation: who said it, what was said as blocks, its attachments, what its speaker is doing now and its reactions; a tap or a chip sends `react` with `values.emoji` and `values.on`, and `menu` holds its long-press acts. A `system` message is a centred labelled divider that `tap` opens. `look: \"group\"` draws a group chat: the sender's name in `color` (else a colour from the name) above the bubble and a small face once per run; `arriving` fades its avatar in once.",
+      "description": "One message of a conversation: who said it, what was said as blocks, its attachments, what its speaker is doing now and its reactions; a tap or a chip sends `react` with `values.emoji` and `values.on`, and `menu` holds its long-press acts. A `system` message is a centred labelled divider that `tap` opens. `look: \"group\"` draws a group chat: the sender's name in `color` (else a colour from the name) above the bubble and a small face once per run; `arriving` fades its avatar in once, and `mood` moves it to show how the speaker feels.",
       "properties": {
         "activity": {
           "anyOf": [
@@ -7804,6 +7804,16 @@
           "type": [
             "array",
             "null"
+          ]
+        },
+        "mood": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Mood"
+            },
+            {
+              "type": "null"
+            }
           ]
         },
         "name": {
@@ -8176,6 +8186,23 @@
             "tool",
             "side",
             "full"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "string"
+        }
+      ]
+    },
+    "Mood": {
+      "anyOf": [
+        {
+          "enum": [
+            "idle",
+            "curious",
+            "busy",
+            "happy",
+            "needs-you"
           ],
           "type": "string"
         },
@@ -9947,7 +9974,7 @@
       "type": "object"
     },
     "Person": {
-      "description": "One face in an avatar stack: the person's name (read aloud, its first letter drawn with no `image`), and `arriving` to fade it in once.",
+      "description": "One face in an avatar stack: the person's name (read aloud, its first letter drawn with no `image`), `arriving` to fade it in once, and `mood` to move it.",
       "properties": {
         "arriving": {
           "type": [
@@ -9959,6 +9986,16 @@
           "type": [
             "string",
             "null"
+          ]
+        },
+        "mood": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Mood"
+            },
+            {
+              "type": "null"
+            }
           ]
         },
         "name": {

@@ -3,6 +3,7 @@ import { arrival, said, stack } from "../core/stack.ts";
 import type { Figure, Person } from "../gen/types.ts";
 import { linkable } from "./act.ts";
 import { el } from "./dom.ts";
+import { moved } from "./mood.ts";
 
 /// Marks the avatar `e` as arriving under `key`: its fade plays the first time, `data-arriving` is `done` on every redraw after, and clearing it lets a later arrival play again.
 export function arrive(e: HTMLElement, key: string, on: boolean): void {
@@ -23,6 +24,7 @@ function face(p: Person, key: string): HTMLElement {
     f.append(i);
   } else f.textContent = letter;
   arrive(f, `${key}:${p.name}`, !!p.arriving);
+  moved(f, `${key}:${p.name}`, p.mood);
   return f;
 }
 

@@ -213,6 +213,7 @@ var words = {
   more: [" and {n} more", " \u0E41\u0E25\u0E30\u0E2D\u0E35\u0E01 {n} \u0E04\u0E19"],
   unread: ["{n} unread", "\u0E22\u0E31\u0E07\u0E44\u0E21\u0E48\u0E2D\u0E48\u0E32\u0E19 {n}"],
   dot: ["Unread", "\u0E22\u0E31\u0E07\u0E44\u0E21\u0E48\u0E2D\u0E48\u0E32\u0E19"],
+  asks: [", needs you", " \u0E15\u0E49\u0E2D\u0E07\u0E01\u0E32\u0E23\u0E04\u0E38\u0E13"],
   copy: ["Copy", "\u0E04\u0E31\u0E14\u0E25\u0E2D\u0E01"],
   copied: ["Copied", "\u0E04\u0E31\u0E14\u0E25\u0E2D\u0E01\u0E41\u0E25\u0E49\u0E27"],
   reveal: ["Show", "\u0E41\u0E2A\u0E14\u0E07"],
@@ -1940,8 +1941,21 @@ function useArrival(at3, on) {
   }, [at3, on]);
   return arriving(at3, on) ?? void 0;
 }
+function useMood(mood, attrs) {
+  const node3 = useRef4(null);
+  const last = useRef4({ mood, was: null });
+  if (last.current.mood !== mood) {
+    const f = node3.current;
+    const pose = f?.isConnected ? getComputedStyle(f).transform || "none" : "none";
+    last.current = { mood, was: last.current.mood == null ? null : pose };
+  }
+  const was = last.current.was;
+  if (mood == null) return attrs;
+  const moved6 = { ...attrs, ref: node3, key: mood, "data-mood": mood, "data-chg": was == null ? void 0 : "" };
+  return styled(moved6, was == null ? void 0 : { "--was": was });
+}
 function Face({ p, at: at3 }) {
-  return h("span", "b-avatar", { "aria-hidden": "true", style: { "--who": `var(--cat-${hue(p.name)})` }, "data-arriving": useArrival(at3, !!p.arriving) }, p.image != null && linkable2(p.image) ? h("img", "", { src: p.image, alt: "" }) : initial(p.name));
+  return h("span", "b-avatar", useMood(p.mood, { "aria-hidden": "true", style: { "--who": `var(--cat-${hue(p.name)})` }, "data-arriving": useArrival(at3, !!p.arriving) }), p.image != null && linkable2(p.image) ? h("img", "", { src: p.image, alt: "" }) : initial(p.name));
 }
 var avatars = (f, key4, th3, cls = "") => {
   const { faces: faces2, more } = stack(f);
@@ -8373,17 +8387,18 @@ function box2(files, tap) {
   const one = (f, n) => file(f, n, tap);
   return h("div", "mf b-message__files", null, images2.length ? h("div", "mfi", null, ...images2.map(one)) : null, ...files.filter((f) => !image(f)).map(one));
 }
-function face2(b, arriving2) {
+function face2(b, attrs) {
   const group3 = b.look === "group";
   if (b.role === "system" || b.role === "owner") return null;
-  if (group3) return h("span", "gav", { "aria-hidden": "true", "data-arriving": arriving2 }, initial3(b.name));
-  if (b.avatar != null && linkable6(b.avatar)) return h("img", "mav b-message__avatar", { src: b.avatar, alt: "", "aria-hidden": "true", "data-arriving": arriving2 });
-  return h("span", "mav ini", { "aria-hidden": "true", "data-face": faceName2(null, b.name), "data-arriving": arriving2 }, initial3(b.name));
+  if (group3) return h("span", "gav", attrs, initial3(b.name));
+  if (b.avatar != null && linkable6(b.avatar)) return h("img", "mav b-message__avatar", { ...attrs, src: b.avatar, alt: "" });
+  return h("span", "mav ini", { ...attrs, "data-face": faceName2(null, b.name) }, initial3(b.name));
 }
-function head4(b) {
+function head4(b, th3) {
   const group3 = b.look === "group";
   if (b.activity?.shimmer || b.role === "owner") return null;
-  return h("div", "mh", null, h("span", "mn b-message__name", null, b.name), group3 ? null : h("span", "mr", null, roleWord(b.role)), b.time ? h("time", "mt", null, b.time) : null);
+  const asks = b.mood === "needs-you" ? h("span", "b-sr", null, words["asks"]?.[th3 ? 1 : 0] ?? "") : null;
+  return h("div", "mh", null, h("span", "mn b-message__name", null, b.name, asks), group3 ? null : h("span", "mr", null, roleWord(b.role)), b.time ? h("time", "mt", null, b.time) : null);
 }
 function chip2(r, was, live3, send5) {
   const before2 = was?.get(r.emoji);
@@ -8412,6 +8427,7 @@ function Said({ b, hooks: hooks4 }) {
   const cx = useContext29(Cx);
   const key4 = `${cx.screen}:${String(b.id)}`;
   const arriving2 = useArrival(key4, b.role !== "system" && !!b.arriving);
+  const moved6 = useMood(b.mood, { "aria-hidden": "true", "data-arriving": arriving2 });
   const ref3 = useRef28(null);
   const add = useRef28(null);
   const [list5, setList] = useState32(() => shownReactions(b.reactions));
@@ -8454,7 +8470,7 @@ function Said({ b, hooks: hooks4 }) {
   const more = b.role === "system" ? null : menu("menu", "\u22EF", b.menu ?? [], "mmo", { block: b.id, said: `More: ${b.name}`, bare: true, first: b.react ? { label: "Add reaction\u2026", go: () => open2(opener3()) } : void 0 });
   const merged2 = { ...hooks4, ref: ref3, style, className: [hooks4.className, cls].filter(Boolean).join(" ") };
   const attached = box2(b.files ?? [], (f) => cx.tap(f.tap));
-  return h("article", "", merged2, face2(b, arriving2), head4(b), ...body(b, attached, b.role === "owner" && !group3), rx, more);
+  return h("article", "", merged2, face2(b, moved6), head4(b, cx.locale.lang === "th"), ...body(b, attached, b.role === "owner" && !group3), rx, more);
 }
 function message({ b, hooks: hooks4 }) {
   return b.role === "system" && !b.activity ? createElement30(Divider, { b, hooks: hooks4 }) : createElement30(Said, { b, hooks: hooks4 });

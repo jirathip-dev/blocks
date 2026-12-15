@@ -4,8 +4,9 @@ import { type Activity, type Attachment, autoGroupSummary, type Block, counted, 
 import { held, picker } from "../../../src/picker.ts";
 import { Cx } from "../act.ts";
 import { kids } from "../block.ts";
-import { btn, out, sends, urlOf, useArrival, type V } from "../draw.ts";
-import { h } from "../h.ts";
+import { btn, out, sends, urlOf, useArrival, useMood, type V } from "../draw.ts";
+import { type Attrs, h } from "../h.ts";
+import { words } from "../../../src/gen/words.ts";
 import { menu } from "../menu.ts";
 
 function AutoTraceRail({ tools }: { tools: readonly Block[] }) {
@@ -100,18 +101,19 @@ function box(files: Attachment[], tap: (f: Attachment) => void) {
   return h("div", "mf b-message__files", null, images.length ? h("div", "mfi", null, ...images.map(one)) : null, ...files.filter((f) => !image(f)).map(one));
 }
 
-function face(b: Message, arriving: string | undefined) {
+function face(b: Message, attrs: Attrs) {
   const group = b.look === "group";
   if (b.role === "system" || b.role === "owner") return null;
-  if (group) return h("span", "gav", { "aria-hidden": "true", "data-arriving": arriving }, initial(b.name));
-  if (b.avatar != null && linkable(b.avatar)) return h("img", "mav b-message__avatar", { src: b.avatar, alt: "", "aria-hidden": "true", "data-arriving": arriving });
-  return h("span", "mav ini", { "aria-hidden": "true", "data-face": faceName(null, b.name), "data-arriving": arriving }, initial(b.name));
+  if (group) return h("span", "gav", attrs, initial(b.name));
+  if (b.avatar != null && linkable(b.avatar)) return h("img", "mav b-message__avatar", { ...attrs, src: b.avatar, alt: "" });
+  return h("span", "mav ini", { ...attrs, "data-face": faceName(null, b.name) }, initial(b.name));
 }
 
-function head(b: Message) {
+function head(b: Message, th: boolean) {
   const group = b.look === "group";
   if (b.activity?.shimmer || b.role === "owner") return null;
-  return h("div", "mh", null, h("span", "mn b-message__name", null, b.name), group ? null : h("span", "mr", null, roleWord(b.role)), b.time ? h("time", "mt", null, b.time) : null);
+  const asks = b.mood === "needs-you" ? h("span", "b-sr", null, words["asks"]?.[th ? 1 : 0] ?? "") : null;
+  return h("div", "mh", null, h("span", "mn b-message__name", null, b.name, asks), group ? null : h("span", "mr", null, roleWord(b.role)), b.time ? h("time", "mt", null, b.time) : null);
 }
 
 function chip(r: Reaction, was: Map<string, number> | undefined, live: boolean, send: (emoji: string, on: boolean) => void) {
@@ -145,6 +147,7 @@ function Said({ b, hooks }: V<Message>) {
   const cx = useContext(Cx);
   const key = `${cx.screen}:${String(b.id)}`;
   const arriving = useArrival(key, b.role !== "system" && !!b.arriving);
+  const moved = useMood(b.mood, { "aria-hidden": "true", "data-arriving": arriving });
   const ref = useRef<HTMLElement>(null);
   const add = useRef<HTMLButtonElement>(null);
   const [list, setList] = useState<Reaction[]>(() => shownReactions(b.reactions));
@@ -187,7 +190,7 @@ function Said({ b, hooks }: V<Message>) {
   const more = b.role === "system" ? null : menu("menu", "⋯", b.menu ?? [], "mmo", { block: b.id, said: `More: ${b.name}`, bare: true, first: b.react ? { label: "Add reaction…", go: () => open(opener()) } : undefined });
   const merged = { ...hooks, ref, style, className: [hooks.className, cls].filter(Boolean).join(" ") };
   const attached = box(b.files ?? [], (f) => cx.tap(f.tap));
-  return h("article", "", merged, face(b, arriving), head(b), ...body(b, attached, b.role === "owner" && !group), rx, more);
+  return h("article", "", merged, face(b, moved), head(b, cx.locale.lang === "th"), ...body(b, attached, b.role === "owner" && !group), rx, more);
 }
 
 export function message({ b, hooks }: V<Message>) {

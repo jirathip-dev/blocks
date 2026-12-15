@@ -307,7 +307,7 @@ public struct BarToken: Codable, Equatable, Sendable {
     }
 }
 
-public enum Block: Codable, Equatable, Sendable {
+public indirect enum Block: Codable, Equatable, Sendable {
     case screen(Screen)
     case modal(Modal)
     case sheet(Modal)
@@ -839,7 +839,7 @@ public enum CellValue: Codable, Equatable, Sendable {
     }
 }
 
-public enum Chart: Codable, Equatable, Sendable {
+public indirect enum Chart: Codable, Equatable, Sendable {
     case plot(Plot)
     case box(Boxplot)
     case heat(Heat)
@@ -1669,7 +1669,7 @@ public struct Fallback: Codable, Equatable, Sendable {
     }
 }
 
-public enum Field: Codable, Equatable, Sendable {
+public indirect enum Field: Codable, Equatable, Sendable {
     case text(TextField)
     case toggle(ToggleField)
     case picker(PickerField)
@@ -3005,6 +3005,7 @@ public struct Message: Codable, Equatable, Sendable {
     public var id: String?
     public var look: MessageLook?
     public var menu: [Act]?
+    public var mood: Mood?
     public var name: String
     public var react: String?
     public var reactions: [Reaction]?
@@ -3013,7 +3014,7 @@ public struct Message: Codable, Equatable, Sendable {
     public var tap: Tap?
     public var time: String?
 
-    public init(activity: Activity? = nil, arriving: Bool? = nil, avatar: String? = nil, blocks: [Block]? = nil, color: SeriesColour? = nil, files: [Attachment]? = nil, id: String? = nil, look: MessageLook? = nil, menu: [Act]? = nil, name: String, react: String? = nil, reactions: [Reaction]? = nil, role: Role, show: Expr? = nil, tap: Tap? = nil, time: String? = nil) {
+    public init(activity: Activity? = nil, arriving: Bool? = nil, avatar: String? = nil, blocks: [Block]? = nil, color: SeriesColour? = nil, files: [Attachment]? = nil, id: String? = nil, look: MessageLook? = nil, menu: [Act]? = nil, mood: Mood? = nil, name: String, react: String? = nil, reactions: [Reaction]? = nil, role: Role, show: Expr? = nil, tap: Tap? = nil, time: String? = nil) {
         self.activity = activity
         self.arriving = arriving
         self.avatar = avatar
@@ -3023,6 +3024,7 @@ public struct Message: Codable, Equatable, Sendable {
         self.id = id
         self.look = look
         self.menu = menu
+        self.mood = mood
         self.name = name
         self.react = react
         self.reactions = reactions
@@ -3165,6 +3167,17 @@ public struct ModalVariant: RawRepresentable, Hashable, Codable, Equatable, Send
     public static let side = Self(rawValue: "side")
     public static let full = Self(rawValue: "full")
     public static let all: [Self] = [.dialog, .alert, .tool, .side, .full]
+}
+
+public struct Mood: RawRepresentable, Hashable, Codable, Equatable, Sendable {
+    public let rawValue: String
+    public init(rawValue: String) { self.rawValue = rawValue }
+    public static let idle = Self(rawValue: "idle")
+    public static let curious = Self(rawValue: "curious")
+    public static let busy = Self(rawValue: "busy")
+    public static let happy = Self(rawValue: "happy")
+    public static let needsYou = Self(rawValue: "needs-you")
+    public static let all: [Self] = [.idle, .curious, .busy, .happy, .needsYou]
 }
 
 public enum More: Codable, Equatable, Sendable {
@@ -3599,7 +3612,7 @@ public struct OpScreen: Codable, Equatable, Sendable {
     }
 }
 
-public enum Op: Codable, Equatable, Sendable {
+public indirect enum Op: Codable, Equatable, Sendable {
     case merge(OpMerge)
     case insert(OpInsert)
     case move(OpMove)
@@ -3868,7 +3881,7 @@ public struct PartTable: Codable, Equatable, Sendable {
     }
 }
 
-public enum Part: Codable, Equatable, Sendable {
+public indirect enum Part: Codable, Equatable, Sendable {
     case heading(PartHeading)
     case para(PartPara)
     case list(PartList)
@@ -3944,11 +3957,13 @@ public struct Pending: Codable, Equatable, Sendable {
 public struct Person: Codable, Equatable, Sendable {
     public var arriving: Bool?
     public var image: String?
+    public var mood: Mood?
     public var name: String
 
-    public init(arriving: Bool? = nil, image: String? = nil, name: String) {
+    public init(arriving: Bool? = nil, image: String? = nil, mood: Mood? = nil, name: String) {
         self.arriving = arriving
         self.image = image
+        self.mood = mood
         self.name = name
     }
 }
@@ -5909,7 +5924,7 @@ public struct TermEventBlur: Codable, Equatable, Sendable {
     }
 }
 
-public enum TermEvent: Codable, Equatable, Sendable {
+public indirect enum TermEvent: Codable, Equatable, Sendable {
     case text(TermEventText)
     case key(TermKey)
     case paste(TermEventPaste)

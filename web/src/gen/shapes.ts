@@ -7303,6 +7303,16 @@ export const defs: Record<string, Shape> = {
           "null"
         ]
       },
+      "mood": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Mood"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "name": {
         "type": "string"
       },
@@ -7667,6 +7677,23 @@ export const defs: Record<string, Shape> = {
           "tool",
           "side",
           "full"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
+      }
+    ]
+  },
+  "Mood": {
+    "anyOf": [
+      {
+        "enum": [
+          "idle",
+          "curious",
+          "busy",
+          "happy",
+          "needs-you"
         ],
         "type": "string"
       },
@@ -9053,6 +9080,16 @@ export const defs: Record<string, Shape> = {
         "type": [
           "string",
           "null"
+        ]
+      },
+      "mood": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Mood"
+          },
+          {
+            "type": "null"
+          }
         ]
       },
       "name": {

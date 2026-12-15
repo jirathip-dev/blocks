@@ -7,7 +7,7 @@ import { svgIcon } from "./icon.ts";
 import { peeked } from "./menu.ts";
 import { hue, initial } from "../../src/core/kind/message.ts";
 import { arrival, arriving, said, stack } from "../../src/core/stack.ts";
-import type { Chip, Person } from "../../src/gen/types.ts";
+import type { Chip, Mood, Person } from "../../src/gen/types.ts";
 import { words } from "../../src/gen/words.ts";
 
 /// A kind's view props: its block and the hooks for its root.
@@ -153,8 +153,23 @@ export function useArrival(at: string, on: boolean): "playing" | "done" | undefi
   return arriving(at, on) ?? undefined;
 }
 
+/// What moves an avatar by its `mood`: keyed by the mood so a change draws a new face, which eases back from the pose the last one drew, then plays.
+export function useMood(mood: Mood | null | undefined, attrs: Attrs): Attrs {
+  const node = useRef<HTMLElement>(null);
+  const last = useRef<{ mood: Mood | null | undefined; was: string | null }>({ mood, was: null });
+  if (last.current.mood !== mood) {
+    const f = node.current;
+    const pose = f?.isConnected ? getComputedStyle(f).transform || "none" : "none";
+    last.current = { mood, was: last.current.mood == null ? null : pose };
+  }
+  const was = last.current.was;
+  if (mood == null) return attrs;
+  const moved = { ...attrs, ref: node, key: mood, "data-mood": mood, "data-chg": was == null ? undefined : "" };
+  return styled(moved, was == null ? undefined : { "--was": was });
+}
+
 function Face({ p, at }: { p: Person; at: string }) {
-  return h("span", "b-avatar", { "aria-hidden": "true", style: { "--who": `var(--cat-${hue(p.name)})` }, "data-arriving": useArrival(at, !!p.arriving) }, p.image != null && linkable(p.image) ? h("img", "", { src: p.image, alt: "" }) : initial(p.name));
+  return h("span", "b-avatar", useMood(p.mood, { "aria-hidden": "true", style: { "--who": `var(--cat-${hue(p.name)})` }, "data-arriving": useArrival(at, !!p.arriving) }), p.image != null && linkable(p.image) ? h("img", "", { src: p.image, alt: "" }) : initial(p.name));
 }
 
 /// A figure's avatars as one stack named for all of them, as the HTML renderer draws it; each face keyed under `key` for its arrival.

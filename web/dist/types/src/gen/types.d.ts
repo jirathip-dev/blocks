@@ -1122,6 +1122,7 @@ export type Message = {
     id?: string | null;
     look?: MessageLook | null;
     menu?: Act[] | null;
+    mood?: Mood | null;
     name: string;
     react?: string | null;
     reactions?: Reaction[] | null;
@@ -1170,6 +1171,7 @@ export type ModalTab = {
     tone?: Tone | null;
 };
 export type ModalVariant = "dialog" | "alert" | "tool" | "side" | "full";
+export type Mood = "idle" | "curious" | "busy" | "happy" | "needs-you";
 export type More = string | Page;
 export type Named = {
     chart: ChartKind;
@@ -1451,6 +1453,7 @@ export type Pending = {
 export type Person = {
     arriving?: boolean | null;
     image?: string | null;
+    mood?: Mood | null;
     name: string;
 };
 export type PhonePart = "title" | "tag" | "value" | "meta" | "hide";

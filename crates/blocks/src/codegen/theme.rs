@@ -5,6 +5,8 @@ use serde_json::Value;
 use super::Files;
 use crate::{theme, TermColour};
 
+pub(super) mod mood;
+
 fn term_colours() -> serde_json::Result<String> {
     serde_json::to_string(&(0..=255).map(|i| TermColour::Index(i).shade()).collect::<Vec<_>>())
 }

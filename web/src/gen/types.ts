@@ -336,7 +336,7 @@ export type Match = { pattern: Pattern; value: Expr };
 
 export type Media = { alt: string; caption?: string | null; draw?: Gesture | null; height: number; hint?: boolean | null; id?: string | null; marks?: Mark[] | null; move?: Gesture | null; poster?: string | null; remove?: Removal | null; show?: Expr | null; src: string; stretch?: Gesture | null; tools?: MarkTool[] | null; video?: boolean | null; width: number };
 
-export type Message = { activity?: Activity | null; arriving?: boolean | null; avatar?: string | null; blocks?: Block[] | null; color?: SeriesColour | null; files?: Attachment[] | null; id?: string | null; look?: MessageLook | null; menu?: Act[] | null; name: string; react?: string | null; reactions?: Reaction[] | null; role: Role; show?: Expr | null; tap?: Tap | null; time?: string | null };
+export type Message = { activity?: Activity | null; arriving?: boolean | null; avatar?: string | null; blocks?: Block[] | null; color?: SeriesColour | null; files?: Attachment[] | null; id?: string | null; look?: MessageLook | null; menu?: Act[] | null; mood?: Mood | null; name: string; react?: string | null; reactions?: Reaction[] | null; role: Role; show?: Expr | null; tap?: Tap | null; time?: string | null };
 
 export type MessageLook = "default" | "group";
 
@@ -355,6 +355,8 @@ export type ModalSize = ModalScale | ModalBox;
 export type ModalTab = { flag?: string | null; label: string; tone?: Tone | null };
 
 export type ModalVariant = "dialog" | "alert" | "tool" | "side" | "full";
+
+export type Mood = "idle" | "curious" | "busy" | "happy" | "needs-you";
 
 export type More = string | Page;
 
@@ -418,7 +420,7 @@ export type Peak = { label: string; y: number };
 
 export type Pending = { count: string; discard: Tap; review: Tap; text: string };
 
-export type Person = { arriving?: boolean | null; image?: string | null; name: string };
+export type Person = { arriving?: boolean | null; image?: string | null; mood?: Mood | null; name: string };
 
 export type PhonePart = "title" | "tag" | "value" | "meta" | "hide";
 

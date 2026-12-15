@@ -124,7 +124,11 @@ fn divider(w: &mut W<'_>, b: &Value, name: &str) {
 fn face(w: &mut W<'_>, b: &Value, role: &str, who: bool, group: bool) {
     let name = get(b, "name").unwrap_or_default();
     let initial = name.trim().chars().next().map(String::from).unwrap_or_default();
-    let arriving: &[(&str, &str)] = if on(b, "arriving") { &[("data-arriving", "true")] } else { &[] };
+    let mut moved: Vec<(&str, &str)> = get(b, "mood").map(|m| ("data-mood", m)).into_iter().collect();
+    if on(b, "arriving") {
+        moved.push(("data-arriving", "true"));
+    }
+    let arriving = moved.as_slice();
     if who {
         w.open("span", "gav", &[[("aria-hidden", "true")].as_slice(), arriving].concat());
         w.text(&initial);
@@ -148,7 +152,15 @@ fn face(w: &mut W<'_>, b: &Value, role: &str, who: bool, group: bool) {
 
 fn head(w: &mut W<'_>, b: &Value, role: &str, name: &str, group: bool) {
     w.open("div", "mh", &[]);
-    w.el("span", "mn b-message__name", name);
+    if get(b, "mood") == Some("needs-you") {
+        w.open("span", "mn b-message__name", &[]);
+        w.text(name);
+        let asks = w.locale.word("asks");
+        w.el("span", "b-sr", asks);
+        w.close("span");
+    } else {
+        w.el("span", "mn b-message__name", name);
+    }
     if !group {
         w.el("span", "mr", role);
     }

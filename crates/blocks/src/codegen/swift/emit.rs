@@ -196,7 +196,7 @@ fn swift_tagged(name: &str, tag: &str, cases: &[(&str, Case<'_>)], rest: Option<
     }
     let (rest_decl, rest_dec, rest_enc) = swift_tagged_rest(cases, rest, typed, &other);
     out.push_str(&format!(
-        "\npublic enum {name}: {CODABLE} {{\n{decl}{rest_decl}\n    private enum Tag: String, CodingKey {{ case tag = \"{tag}\" }}\n\n    \
+        "\npublic indirect enum {name}: {CODABLE} {{\n{decl}{rest_decl}\n    private enum Tag: String, CodingKey {{ case tag = \"{tag}\" }}\n\n    \
          public init(from decoder: any Decoder) throws {{\n        \
          switch try decoder.container(keyedBy: Tag.self).decode(String.self, forKey: .tag) {{\n{dec}        \
          default: {rest_dec}\n        }}\n    }}\n\n    public func encode(to encoder: any Encoder) throws {{\n        \

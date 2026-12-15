@@ -1666,6 +1666,23 @@ dialog.md.side.sheet{top:auto;max-height:var(--md-sheet);transform:translateY(va
 .mdtab{top:auto;bottom:var(--s4);left:var(--md-half);right:auto;transform:translateX(var(--md-mid));writing-mode:horizontal-tb;min-height:var(--hit);padding:0 var(--s3);border:1px solid var(--l);border-radius:var(--hit)}
 }
 @media (prefers-reduced-motion:no-preference){dialog.md{transition:transform calc(var(--enter) * var(--motion,1)) var(--ease)}dialog.md[data-phase=pressed],dialog.md[data-phase=previewing]{transition:none}}
+:is(.mav,.gav,.b-avatar)[data-mood]{--beat:calc(var(--settle) * var(--motion,1));--lift:var(--rise);transform-origin:bottom;animation:var(--m) calc(var(--beat) * var(--beats)) var(--ease) var(--at,0s) var(--times) forwards}
+:is(.mav,.gav,.b-avatar)[data-mood][data-chg]{animation:mood-back calc(var(--beat) * 2) var(--ease) var(--at,0s) both,var(--m) calc(var(--beat) * var(--beats)) var(--ease) calc(var(--beat) * 2 + var(--at,0s)) var(--times) forwards}
+.b-avatar[data-mood]{--lift:calc(var(--rise) / 2)}
+:is(.mav,.gav,.b-avatar)[data-mood=idle]{--m:mood-rest;--beats:2;--times:1}
+:is(.mav,.gav,.b-avatar)[data-mood=needs-you]{box-shadow:0 0 0 calc(var(--ring) / 2) var(--bg),0 0 0 calc(var(--ring) * 1.5) var(--a)}
+.msgs:has([data-mood]){padding:var(--s2);margin:calc(-1 * var(--s2))}
+@keyframes mood-rest{to{transform:none}}
+@keyframes mood-back{from{transform:var(--was,none)}to{transform:none}}
+:is(.mav,.gav,.b-avatar)[data-mood=curious]{--m:mood-curious;--beats:20;--times:infinite}
+@keyframes mood-curious{0%{transform:none}8%{transform:rotate(-10deg) translateY(calc(var(--lift) * -0.25))}44%{transform:rotate(-10deg) translateY(calc(var(--lift) * -0.25))}52%{transform:rotate(7deg) translateY(calc(var(--lift) * -0.25))}88%{transform:rotate(7deg) translateY(calc(var(--lift) * -0.25))}96%{transform:none}100%{transform:none}}
+:is(.mav,.gav,.b-avatar)[data-mood=busy]{--m:mood-busy;--beats:8;--times:infinite}
+@keyframes mood-busy{0%{transform:none}12.5%{transform:rotate(16deg) translateY(calc(var(--lift) * 0.5))}25%{transform:none}37.5%{transform:rotate(16deg) translateY(calc(var(--lift) * 0.5))}50%{transform:none}100%{transform:none}}
+:is(.mav,.gav,.b-avatar)[data-mood=happy]{--m:mood-happy;--beats:6;--times:1}
+@keyframes mood-happy{0%{transform:none}16.6%{transform:translateY(calc(var(--lift) * -1.5))}33.3%{transform:none}50%{transform:translateY(calc(var(--lift) * -1))}66.6%{transform:none}83.3%{transform:translateY(calc(var(--lift) * -0.5))}100%{transform:none}}
+:is(.mav,.gav,.b-avatar)[data-mood=needs-you]{--m:mood-needs-you;--beats:20;--times:infinite}
+@keyframes mood-needs-you{0%{transform:none}4%{transform:rotate(-6deg)}8%{transform:rotate(6deg)}12%{transform:rotate(-4deg)}16%{transform:rotate(3deg)}20%{transform:none}100%{transform:none}}
+@media (prefers-reduced-motion:reduce){:is(.mav,.gav,.b-avatar)[data-mood]{animation:none}}
 .nav{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s4);padding:var(--s2)}
 .nav>a,.nav>span{display:inline-flex;align-items:center;gap:var(--s1)}
 .nav .brand{margin-right:auto;font-weight:700}

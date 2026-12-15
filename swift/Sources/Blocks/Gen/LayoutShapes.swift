@@ -35,7 +35,7 @@ public struct LayoutEditShow: Codable, Equatable, Sendable {
     }
 }
 
-public enum LayoutEdit: Codable, Equatable, Sendable {
+public indirect enum LayoutEdit: Codable, Equatable, Sendable {
     case move(LayoutEditMove)
     case swap(LayoutEditSwap)
     case show(LayoutEditShow)

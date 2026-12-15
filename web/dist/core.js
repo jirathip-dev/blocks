@@ -400,6 +400,7 @@ var words = {
   more: [" and {n} more", " \u0E41\u0E25\u0E30\u0E2D\u0E35\u0E01 {n} \u0E04\u0E19"],
   unread: ["{n} unread", "\u0E22\u0E31\u0E07\u0E44\u0E21\u0E48\u0E2D\u0E48\u0E32\u0E19 {n}"],
   dot: ["Unread", "\u0E22\u0E31\u0E07\u0E44\u0E21\u0E48\u0E2D\u0E48\u0E32\u0E19"],
+  asks: [", needs you", " \u0E15\u0E49\u0E2D\u0E07\u0E01\u0E32\u0E23\u0E04\u0E38\u0E13"],
   copy: ["Copy", "\u0E04\u0E31\u0E14\u0E25\u0E2D\u0E01"],
   copied: ["Copied", "\u0E04\u0E31\u0E14\u0E25\u0E2D\u0E01\u0E41\u0E25\u0E49\u0E27"],
   reveal: ["Show", "\u0E41\u0E2A\u0E14\u0E07"],
@@ -9481,6 +9482,16 @@ var defs = {
           "null"
         ]
       },
+      "mood": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Mood"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "name": {
         "type": "string"
       },
@@ -9845,6 +9856,23 @@ var defs = {
           "tool",
           "side",
           "full"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
+      }
+    ]
+  },
+  "Mood": {
+    "anyOf": [
+      {
+        "enum": [
+          "idle",
+          "curious",
+          "busy",
+          "happy",
+          "needs-you"
         ],
         "type": "string"
       },
@@ -11231,6 +11259,16 @@ var defs = {
         "type": [
           "string",
           "null"
+        ]
+      },
+      "mood": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Mood"
+          },
+          {
+            "type": "null"
+          }
         ]
       },
       "name": {

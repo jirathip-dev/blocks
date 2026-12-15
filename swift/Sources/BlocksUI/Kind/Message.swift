@@ -12,6 +12,7 @@ internal struct MessageBlock: View {
 
     @Environment(\.arrived) private var arrived
     @Environment(\.screenID) private var screen
+    @Environment(\.thai) private var thai
     @Environment(\.litMessage) private var lit
 
     @State private var picking = false
@@ -138,6 +139,7 @@ internal struct MessageBlock: View {
         return HStack(alignment: .firstTextBaseline, spacing: Scale.gap) {
             Text(block.name).ui(Scale.title, .bold, look).foregroundStyle(look.palette.foreground)
                 .lineLimit(1).truncationMode(.tail)
+                .accessibilityLabel(block.mood == .needsYou ? block.name + (fieldWords["asks"].map { thai ? $0.th : $0.en } ?? "") : block.name)
             Text(word).ui(Scale.meta, .regular, look).foregroundStyle(look.palette.mute).fixedSize()
             if let time = block.time, !time.isEmpty {
                 Text(time).ui(Scale.meta, .regular, look).foregroundStyle(look.palette.mute).fixedSize()
@@ -159,6 +161,7 @@ internal struct MessageBlock: View {
         return ArrivingSlot(key: key, name: block.name, arriving: block.arriving == true, size: Scale.avatar) {
             face(palette)
         }
+        .moved(key, block.mood, rise: (look.tiles ?? .default).rise, round: false)
         .accessibilityHidden(true)
     }
 

@@ -523,11 +523,12 @@ wire! {
 }
 
 wire! {
-    /// One face in an avatar stack: the person's name (read aloud, its first letter drawn with no `image`), and `arriving` to fade it in once.
+    /// One face in an avatar stack: the person's name (read aloud, its first letter drawn with no `image`), `arriving` to fade it in once, and `mood` to move it.
     pub struct Person {
         name: String,
         image: Option<String>,
         arriving: Option<bool>,
+        mood: Option<super::Mood>,
     }
 }
 

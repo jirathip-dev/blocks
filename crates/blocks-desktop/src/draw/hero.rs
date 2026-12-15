@@ -91,7 +91,7 @@ fn linear(ys: &[f64], k: f64) -> f64 {
     k
 }
 
-fn eased(e: Easing, k: f64) -> f64 {
+pub(super) fn eased(e: Easing, k: f64) -> f64 {
     let curve = e.curve();
     let inner = |name: &str| curve.strip_prefix(name).and_then(|c| c.strip_suffix(')'));
     if let Some(Ok(points)) = inner("cubic-bezier(").map(|c| <[f64; 4]>::try_from(numbers(c))) {
