@@ -2718,7 +2718,7 @@ button.st[aria-pressed=true]{box-shadow:inset var(--mark) 0 0 var(--l);border-co
 .tmr{display:flex;border-bottom:1px solid var(--line)}
 .tmr:last-child{border-bottom:0}
 .tml{display:flex;flex-direction:column;justify-content:center;min-width:0;padding:var(--s1) var(--s3)}
-.tml>b,.tml>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:400}
+.tml>b,.tml>span{overflow-wrap:anywhere;font-weight:400}
 .tml>span{color:var(--mute);font-size:var(--fs-meta)}
 .tmn{position:relative;flex:none;width:calc(var(--n) * var(--day));min-height:calc(var(--s3) + var(--rows,1) * var(--pitch));overflow-x:clip}
 .tmn:focus-visible{outline:2px solid var(--l);outline-offset:-3px}
@@ -2735,9 +2735,8 @@ button.st[aria-pressed=true]{box-shadow:inset var(--mark) 0 0 var(--l);border-co
 .tmb.cats:before{display:none}
 .tmbg{position:absolute;inset:0;display:flex;flex-direction:column;pointer-events:none}
 .tmbg>i{flex:1;background:color-mix(in oklab,var(--k) var(--tm-wash),var(--card));border-left:var(--mark) solid var(--k)}
-.tmbx{position:relative;min-width:0;overflow:hidden;text-overflow:ellipsis}
-.tmb.out{padding:0}
-.tmb.out>.tmbx{position:absolute;left:calc(100% + var(--s1));max-width:calc(var(--gap) * var(--day) - var(--s2));color:var(--mute)}
+.tmbx{position:absolute}
+.tmb.out>.tmbx{left:calc(100% + var(--s1));color:var(--fg)}
 .tmbb{position:absolute;inset:0;outline:0}
 .tmp{position:absolute;left:3px;bottom:0;height:2px;width:calc((100% - 3px) * var(--p));background:var(--l)}
 .tmb.cat .tmp{background:var(--k)}
@@ -2766,7 +2765,7 @@ button.st[aria-pressed=true]{box-shadow:inset var(--mark) 0 0 var(--l);border-co
 @container (max-width:600px){.tmw.tmacts{--lab:calc(var(--hit) * 3 + var(--s4) * 2)}}
 .tmtop{display:flex;align-items:flex-start;gap:var(--s1);min-width:0}
 .tmtxt{display:flex;flex-direction:column;min-width:0;flex:1;padding-top:var(--s1)}
-.tmtxt>b,.tmtxt>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:400}
+.tmtxt>b,.tmtxt>span{overflow-wrap:anywhere;font-weight:400}
 .tmtxt>span{color:var(--mute);font-size:var(--fs-meta)}
 .tmcbt{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:var(--hit);min-height:var(--hit);margin:calc(var(--s1) * -1) 0 calc(var(--s1) * -1) calc(var(--s2) * -1);padding:0;border:0;border-radius:var(--radius);background:transparent;color:var(--mute);cursor:pointer}
 .tmcbt:before,.tmcbt:after{content:none}
@@ -2785,8 +2784,8 @@ button.st[aria-pressed=true]{box-shadow:inset var(--mark) 0 0 var(--l);border-co
 .tmact>.ia,.tmact>.tmam{padding:0}
 .tmact .b-ic{width:var(--s4);height:var(--s4)}
 .tmact>.ia::before,.tmact>.ia::after,.tmact>.tmam::before,.tmact>.tmam::after{content:none}
-@container (max-width:600px){.tmmt{display:flex;gap:var(--s1);overflow-x:auto;scrollbar-width:none}.tmfl,.tmact{flex:none;flex-wrap:nowrap}.tmfl,.tmact{opacity:1;pointer-events:auto}.tmr:has(.tmact):is(:hover,:focus-within,:has(.mnu:popover-open)) .tmfl{opacity:1;pointer-events:auto}}
-@media (hover:none),(pointer:coarse){.tmmt{display:flex;gap:var(--s1);overflow-x:auto;scrollbar-width:none}.tmfl,.tmact{flex:none;flex-wrap:nowrap}.tmfl,.tmact{opacity:1;pointer-events:auto}.tmr:has(.tmact):is(:hover,:focus-within,:has(.mnu:popover-open)) .tmfl{opacity:1;pointer-events:auto}}
+@container (max-width:600px){.tmmt{display:flex;flex-direction:column;align-items:flex-start;gap:var(--s1)}.tmfl,.tmact{flex-wrap:wrap;opacity:1;pointer-events:auto}.tmr:has(.tmact):is(:hover,:focus-within,:has(.mnu:popover-open)) .tmfl{opacity:1;pointer-events:auto}}
+@media (hover:none),(pointer:coarse){.tmmt{display:flex;flex-direction:column;align-items:flex-start;gap:var(--s1)}.tmfl,.tmact{flex-wrap:wrap;opacity:1;pointer-events:auto}.tmr:has(.tmact):is(:hover,:focus-within,:has(.mnu:popover-open)) .tmfl{opacity:1;pointer-events:auto}}
 .tme{padding:var(--s4) var(--s3);color:var(--mute)}
 @media (prefers-reduced-motion:reduce){.tmb,.tmcar,.tmfl,.tmact{transition:none}}
 .tsts{position:fixed;z-index:8;left:var(--s2);right:var(--s2);bottom:calc(var(--hit) * 2);display:flex;flex-direction:column;align-items:stretch;pointer-events:none}

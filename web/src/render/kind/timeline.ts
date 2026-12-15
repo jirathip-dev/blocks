@@ -1,3 +1,4 @@
+import { fitLabels, watchLabels } from "../../bar-labels.ts";
 import { anyActions, type BarGrab, barName, barSeries, collectOpen, day, firstFree, hasGestures, iso, lanes, MONTH_NAMES, openParent, parts, timeline as rules, todayDay, WEEKDAYS, words, ZOOM_STEPS } from "../../core/kind/timeline.ts";
 import { toneVar, value } from "../../core/text.ts";
 import type { DaySpan, Gesture, Locale, Shown, TimeBar, Timeline, TimeRow } from "../../gen/types.ts";
@@ -384,8 +385,10 @@ export function timeline(b: Timeline, c: Ctx): HTMLElement {
     );
     const first = root.querySelector<HTMLElement>("[data-grab]");
     if (first) first.tabIndex = 0;
+    fitLabels(root);
   };
   rove(root);
   paint();
+  watchLabels(root);
   return root;
 }

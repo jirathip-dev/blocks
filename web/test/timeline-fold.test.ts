@@ -258,12 +258,24 @@ test("six track actions and the menu stay on one line and hidden actions add no 
   await page.close();
 });
 
-test("five track actions sit on one line under the subtitle at 390 in HTML and React", async () => {
+test("five track actions sit below the flags at 390, shown and wrapping inside the title column with nothing scrolling sideways, in HTML and React", async () => {
   const page = await openFoldPage(390, fixture("blocks/timeline-fold.json"));
   for (const sel of ["#html", "#react"]) {
-    const got = await trackHeights(page, sel);
-    deepStrictEqual(got.tops, 1, `${sel} 390 flags and actions on one line: ${JSON.stringify(got)}`);
-    ok(got.row <= got.room, `${sel} 390 row is title, subtitle and one line: ${JSON.stringify(got)}`);
+    const got = await page.evaluate((s) => {
+      const row = document.querySelector(`${s} [data-track="j2"]`);
+      const lab = row.querySelector(".tml").getBoundingClientRect();
+      const meta = row.querySelector(".tmmt");
+      const flags = row.querySelector(".tmfl").getBoundingClientRect();
+      const acts = [...row.querySelectorAll(".tmact > *")].filter((b) => b.checkVisibility()).map((b) => ({ box: b.getBoundingClientRect(), shown: getComputedStyle(b.parentElement).opacity === "1" }));
+      return {
+        count: acts.length,
+        below: acts.every((a) => a.box.top >= flags.bottom),
+        inside: acts.every((a) => a.box.left >= lab.left && a.box.right <= lab.right),
+        shown: acts.every((a) => a.shown),
+        scrolls: meta.scrollWidth > meta.clientWidth + 1,
+      };
+    }, sel);
+    deepStrictEqual(got, { count: 5, below: true, inside: true, shown: true, scrolls: false }, `${sel} 390`);
   }
   await page.close();
 });

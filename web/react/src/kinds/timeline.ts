@@ -1,5 +1,6 @@
 import { createElement, Fragment, type KeyboardEvent, type ReactNode, type RefObject, useContext, useId, useLayoutEffect, useRef, useState } from "react";
 import { type DaySpan, type Gesture, type Locale, type Shown, type Tap, type TimeBar, type Timeline, type TimeRow, toneVar, value } from "../../../src/core/index.ts";
+import { fitLabels, watchLabels } from "../../../src/bar-labels.ts";
 import { anyActions, type BarGrab, barName, barSeries, collectOpen, day, firstFree, hasGestures, iso, lanes, MONTH_NAMES, openParent, parts, timeline as rules, todayDay, WEEKDAYS, words, ZOOM_STEPS } from "../../../src/core/kind/timeline.ts";
 import { type Driven, gestured, type Held, held } from "../../../src/gesture.ts";
 import { type Ctx, Cx } from "../act.ts";
@@ -314,6 +315,7 @@ export function timeline({ b, hooks }: V<Timeline>) {
   const k = JSON.stringify([b, px, cx.locale.today ?? null]);
   const wires: Wire[] = [];
   useLayoutEffect(() => (root.current ? rove(root.current) : undefined), []);
+  useLayoutEffect(() => (root.current ? watchLabels(root.current) : undefined), []);
   useLayoutEffect(() => {
     if (done.current.has(wires)) return;
     done.current.add(wires);
@@ -321,6 +323,7 @@ export function timeline({ b, hooks }: V<Timeline>) {
     for (const w of wires) w(c);
     const first = root.current?.querySelector<HTMLElement>("[data-grab]");
     if (first && !root.current?.querySelector<HTMLElement>('[data-grab][tabindex="0"]')) first.tabIndex = 0;
+    if (root.current) fitLabels(root.current);
   }, [k, foldSig]);
   const head = h("div", "tmh", null, h("span", "tmt", null, b.title ?? ""), on && z > 1 ? h("span", "tmq", null, "zoom in to drag") : null, ax ? zooms(ax, px, setPx, wrap, grid) : null);
   const inner = ax ? gridWrap(b, ax, px, k, wrap, grid, fold, cx, wires) : h("div", "tme", null, b.empty ?? "Nothing scheduled");

@@ -520,3 +520,132 @@ test("SSR adopt() forwards screen locale.today when hydrating a foldable timelin
   ok(got.tracks > 0);
   await page.close();
 });
+
+const planner = {
+  type: "timeline",
+  id: "planner",
+  title: "Planner",
+  from: "2026-12-01",
+  to: "2026-12-21",
+  off: ["2026-12-05", "2026-12-06", "2026-12-12", "2026-12-13"],
+  tracks: [
+    {
+      id: "t1",
+      title: "041 Tower overhaul · SCG",
+      subtitle: "1 – 18 Dec · 14d · Co Kanya S.",
+      flags: [
+        { text: "Report due", tone: "warn", glyph: "!" },
+        { text: "2 double-booked", tone: "bad", glyph: "×" },
+      ],
+      actions: [
+        { id: "open", label: "Open", action: "open" },
+        { id: "more", label: "More", menu: [{ id: "drop", label: "Delete", action: "drop" }] },
+      ],
+      bars: [
+        { id: "a", start: "2026-12-01", end: "2026-12-01", label: "0" },
+        { id: "b", start: "2026-12-03", end: "2026-12-04", label: "Fill pack · arrived" },
+        { id: "c", start: "2026-12-05", end: "2026-12-05", label: "Fill pack · arrived" },
+        { id: "d", start: "2026-12-08", end: "2026-12-10", label: "044 General inspection" },
+      ],
+    },
+    {
+      id: "t2",
+      title: "สำนักงานใหญ่กรุงเทพมหานคร",
+      subtitle: "18 ต.ค. – 30 พ.ย. 2569",
+      flags: [{ text: "รอดำเนินการอนุมัติ", tone: "warn" }],
+      actions: [{ id: "open", label: "Open", action: "open" }],
+      bars: [
+        { id: "e", start: "2026-12-11", end: "2026-12-11", label: "Fill pack · arrived" },
+        { id: "g", start: "2026-12-14", end: "2026-12-17", label: "Pour" },
+        { id: "f", start: "2026-12-20", end: "2026-12-21", label: "Fill pack · arrived" },
+      ],
+    },
+  ],
+};
+
+test("the timeline fixtures and a planner with long titles, two flags, actions and one-day bars draw no truncated, clipped or low-contrast text at 390 and 1440 in light and dark, HTML and React", async () => {
+  const blocks = [...["timeline", "timeline-aside", "timeline-fold", "timeline-series"].map((n) => fixture(`blocks/${n}.json`)), planner];
+  const rules = new Set(["render/truncated", "render/clipped-text", "render/contrast"]);
+  for (const b of blocks)
+    for (const size of ["390x844", "1440x900"])
+      for (const scheme of ["light", "dark"])
+        for (const adapter of ["html", "react"]) {
+          const r = await shot({ screen: { type: "screen", id: "s", title: "S", blocks: [b] }, size, scheme, adapter, probes: true, browser });
+          deepStrictEqual(
+            r.seen.filter((s) => rules.has(s.rule)).map((s) => `${s.rule} ${s.at}: ${s.detail}`),
+            [],
+            `${b.id} ${size} ${scheme} ${adapter}`,
+          );
+        }
+});
+
+async function plannerBoxes(width, adapter) {
+  const page = await browser.newPage({ viewport: { width, height: 900 } });
+  await page.route("**/*", (r) => {
+    const p = r.request().url().slice(BASE.length);
+    if (p === "") return r.fulfill({ body: "<!doctype html><meta charset=utf-8><link rel=stylesheet href=blocks.css><body><main id=root></main>", contentType: "text/html" });
+    if (p === "blocks.js" || p === "blocks.css") return r.fulfill({ body: readFileSync(at(`../dist/${p}`)), contentType: p.endsWith(".css") ? "text/css" : "text/javascript" });
+    return r.fulfill({ status: 404 });
+  });
+  await page.goto(BASE);
+  await page.addScriptTag({ content: reactJs() });
+  const out = await page.evaluate(
+    async ([block, adapter]) => {
+      const B = await import(new URL("blocks.js", location.href).href);
+      const root = document.getElementById("root");
+      if (adapter === "react") window.R.boot(root, block, { sent: () => true, dropped: () => {} });
+      else root.append(B.render(block, { screen: "s", act: async () => true, tap: () => {}, open: new Set(), theme: B.plain, store: { get: () => null, put: () => {} }, held: new Map() }));
+      await document.fonts.ready;
+      await new Promise((t) => requestAnimationFrame(() => requestAnimationFrame(t)));
+      const box = (e) => e.getBoundingClientRect();
+      const texts = [...document.querySelectorAll(".tml>b,.tml>span")].map((e) => ({ text: e.textContent, lines: (() => {
+        const r = document.createRange();
+        r.selectNodeContents(e);
+        return new Set([...r.getClientRects()].map((q) => Math.round(q.top))).size;
+      })(), cut: e.scrollWidth > e.clientWidth + 1 }));
+      const metas = [...document.querySelectorAll(".tmmt")].map((m) => {
+        const lab = box(m.closest(".tml"));
+        const badges = [...m.querySelectorAll(".tmfl>*")].map(box);
+        return {
+          stacked: box(m.querySelector(".tmfl")).bottom <= box(m.querySelector(".tmact")).top,
+          scrolls: m.scrollWidth > m.clientWidth + 1,
+          badgesInside: badges.every((r) => r.left >= lab.left && r.right <= lab.right),
+          actionsShown: getComputedStyle(m.querySelector(".tmact")).opacity === "1",
+        };
+      });
+      const bars = [...document.querySelectorAll(".tmb")].map((w) => {
+        const t = w.querySelector(".tmbx"), body = w.querySelector(".tmbb"), b = box(w), lane = w.closest(".tmn");
+        const next = Math.min(box(lane).right, ...[...lane.querySelectorAll(".tmb")].map(box).filter((o) => o.top === b.top && o.left >= b.right).map((o) => o.left));
+        const l = box(t);
+        const where = [
+          ["off", t.hidden],
+          ["in", l.right <= b.right],
+          ["after", l.left >= b.right && l.right <= next],
+        ].find(([, hit]) => hit)?.[0] ?? "over";
+        return { label: t.textContent, where, title: body.getAttribute("title"), name: body.getAttribute("aria-label") };
+      });
+      return { texts, metas, bars };
+    },
+    [planner, adapter],
+  );
+  await page.close();
+  return out;
+}
+
+test("at 390 a planner's titles wrap to two lines, flags sit above a line of actions, and a bar label is in its bar, after it or left off with a tooltip, in HTML and React", async () => {
+  for (const adapter of ["html", "react"]) {
+    const phone = await plannerBoxes(390, adapter);
+    for (const t of phone.texts) ok(t.lines >= 1 && t.lines <= 2 && !t.cut, `${adapter} ${JSON.stringify(t)}`);
+    ok(phone.texts.some((t) => t.lines === 2), `${adapter} a long title wraps: ${JSON.stringify(phone.texts)}`);
+    for (const m of phone.metas) deepStrictEqual(m, { stacked: true, scrolls: false, badgesInside: true, actionsShown: true }, adapter);
+    for (const width of [390, 1440]) {
+      const { bars } = width === 390 ? phone : await plannerBoxes(width, adapter);
+      for (const b of bars) {
+        ok(b.where !== "over", `${adapter} ${width} ${JSON.stringify(b)}`);
+        deepStrictEqual(b.title, b.where === "off" ? b.label : null, `${adapter} ${width} ${JSON.stringify(b)}`);
+        ok(b.name.startsWith(b.label), `${adapter} ${width} ${JSON.stringify(b)}`);
+      }
+      for (const where of ["in", "after", "off"]) ok(bars.some((b) => b.where === where), `${adapter} ${width} has a label ${where}: ${JSON.stringify(bars)}`);
+    }
+  }
+});

@@ -11468,6 +11468,35 @@ function text4({ b, hooks: hooks4 }) {
 // react/src/kinds/timeline.ts
 import { createElement as createElement41, Fragment as Fragment8, useContext as useContext46, useId as useId2, useLayoutEffect as useLayoutEffect19, useRef as useRef41, useState as useState42 } from "react";
 import { toneVar as toneVar21, value as value5 } from "./core.js";
+
+// src/bar-labels.ts
+var AFTER = "left:calc(100% + var(--s1));color:var(--fg)";
+function fitLabels(root) {
+  if (!root.isConnected) return;
+  for (const t of root.querySelectorAll(".tmb>.tmbx")) {
+    const w2 = t.parentElement;
+    const body5 = w2?.querySelector(":scope>.tmbb");
+    if (!w2 || !body5) continue;
+    t.hidden = false;
+    t.style.cssText = "";
+    body5.removeAttribute("title");
+    const pad3 = getComputedStyle(w2);
+    if (!w2.classList.contains("out") && t.offsetWidth <= w2.clientWidth - parseFloat(pad3.paddingLeft) - parseFloat(pad3.paddingRight)) continue;
+    t.style.cssText = AFTER;
+    const room = Number(w2.style.getPropertyValue("--gap")) * w2.offsetWidth / Number(w2.style.getPropertyValue("--d"));
+    t.hidden = t.offsetWidth + 2 * (t.offsetLeft - w2.clientWidth) > room;
+    if (t.hidden) body5.title = t.textContent ?? "";
+  }
+}
+function watchLabels(root) {
+  const ro2 = typeof ResizeObserver === "function" ? new ResizeObserver(() => fitLabels(root)) : null;
+  ro2?.observe(root);
+  fitLabels(root);
+  void document.fonts?.ready.then(() => fitLabels(root));
+  return () => ro2?.disconnect();
+}
+
+// react/src/kinds/timeline.ts
 var ref2 = () => ({ current: null });
 var vars = (v) => ({ style: Object.fromEntries(Object.entries(v).map(([k, n]) => [`--${k}`, n])) });
 var clip = (a, b, x) => ({ o: Math.max(a, x.f) - x.f, d: Math.min(b, x.t) - Math.max(a, x.f) + 1 });
@@ -11747,6 +11776,7 @@ function timeline2({ b, hooks: hooks4 }) {
   const k = JSON.stringify([b, px3, cx.locale.today ?? null]);
   const wires = [];
   useLayoutEffect19(() => root.current ? rove2(root.current) : void 0, []);
+  useLayoutEffect19(() => root.current ? watchLabels(root.current) : void 0, []);
   useLayoutEffect19(() => {
     if (done.current.has(wires)) return;
     done.current.add(wires);
@@ -11754,6 +11784,7 @@ function timeline2({ b, hooks: hooks4 }) {
     for (const w2 of wires) w2(c);
     const first3 = root.current?.querySelector("[data-grab]");
     if (first3 && !root.current?.querySelector('[data-grab][tabindex="0"]')) first3.tabIndex = 0;
+    if (root.current) fitLabels(root.current);
   }, [k, foldSig]);
   const head6 = h("div", "tmh", null, h("span", "tmt", null, b.title ?? ""), on && z > 1 ? h("span", "tmq", null, "zoom in to drag") : null, ax ? zooms(ax, px3, setPx, wrap, grid5) : null);
   const inner = ax ? gridWrap(b, ax, px3, k, wrap, grid5, fold5, cx, wires) : h("div", "tme", null, b.empty ?? "Nothing scheduled");
