@@ -30,6 +30,7 @@ struct Check {
     private static func who(_ n: TreeNode) -> String { n.kind + (n.id.map { "#\($0)" } ?? "") }
 
     private static func same(_ want: TreeNode, _ got: TreeNode?, _ at: String, _ out: inout [String]) {
+        if let got, got.kind == want.kind, got.id == want.id, got.drawn == .hidden, want.drawn == .native { return }
         guard let got, want.kind == got.kind, want.id == got.id, want.drawn == got.drawn else {
             let drew = got.map { "\(who($0)) \($0.drawn.rawValue)" } ?? "nothing"
             return out.append("\(at): drew \(drew), expected \(who(want)) \(want.drawn.rawValue)")

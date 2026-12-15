@@ -1,5 +1,5 @@
 import { cloneElement, type ReactNode, type RefObject, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
-import { type Act, apple, type Block, columns, faceName, type Figure, haptic, initial, linkable, type Nav, navDrawer, pressed, type Screen, screenFollows, type ScreenSearch, sideColumn, toneVar, typing } from "../../../src/core/index.ts";
+import { type Act, apple, type Block, columns, faceName, type Figure, haptic, initial, linkable, type Nav, navDrawer, phoneTabs, pressed, type Screen, screenFollows, type ScreenSearch, sideColumn, toneVar, typing } from "../../../src/core/index.ts";
 import { Cx, type Ctx } from "../act.ts";
 import { kids } from "../block.ts";
 import { act, avatars, ticked, urlOf, type V } from "../draw.ts";
@@ -154,13 +154,23 @@ function useSearch(b: Screen, cx: Ctx, find: Find) {
   return { box, hits, none };
 }
 
-function split(b: Screen, split: NonNullable<ReturnType<typeof columns>>, cls: string, attrs: Record<string, unknown>, lead: ReactNode[], barFoot: ReactNode, foot: ReactNode) {
+function tabRow(b: Screen, labels: string[], cx: Ctx) {
+  const name = `scr-${String(b.id ?? "screen")}-tab`;
+  const key = `tab:${cx.screen}:${name}`;
+  const kept = Number(cx.store.get(key));
+  const at = kept > 0 && kept < labels.length ? kept : 0;
+  const tab = (label: string, i: number) => h("label", "scr-tab", { key: i }, h("input", "", { type: "radio", name, value: String(i), defaultChecked: i === at, onChange: () => cx.store.put(key, i ? String(i) : null) }), label);
+  return h("div", "scr-tabs", { role: "radiogroup", "aria-label": b.title || "Sections" }, ...labels.map(tab));
+}
+
+function split(b: Screen, split: NonNullable<ReturnType<typeof columns>>, cls: string, attrs: Record<string, unknown>, lead: ReactNode[], barFoot: ReactNode, foot: ReactNode, cx: Ctx) {
   const at = String(b.id ?? "screen");
   const cols = ([[split[1], true], [split[3], false]] as const).map(([bs, start]) => (bs.length ? { bs, k: sideColumn(bs, start, at, start ? undefined : b.pill) } : null));
   const open = cols.map((c) => (c?.k.drawer ? drawerOpener("scr-open", c.k.id, null, c.k.drawer) : null));
   const side = cols.map((c) => (c ? h("aside", c.k.cls, { "aria-label": c.k.label, tabIndex: b.pill && !c.k.cls.includes("start") ? -1 : undefined, ...asDrawer(c.k.drawer !== null, c.k.id) }, ...kids(c.bs)) : null));
   const lid = b.pill ? pill(b.pill, cols[1]?.k.id ?? null) : null;
-  return h("div", `${cls} split`, attrs, ...lead, ...kids(split[0]), h("div", "scr-cols", null, ...open, side[0], h("div", "scr-main", { "data-kids": "" }, lid, ...kids(split[2]), barFoot), side[1]), foot);
+  const tabs = phoneTabs(b, split[2], split[3]);
+  return h("div", `${cls} split`, attrs, ...lead, ...kids(split[0]), h("div", "scr-cols", null, tabs ? tabRow(b, tabs, cx) : null, ...open, side[0], h("div", "scr-main", { "data-kids": "" }, lid, ...kids(split[2]), barFoot), side[1]), foot);
 }
 
 function useScroll(root: RefObject<HTMLDivElement | null>, follow: boolean, at: string | null | undefined, hasMsgs: boolean) {
@@ -205,15 +215,15 @@ export function screen({ b, hooks }: V<Screen>) {
   const { jump, onJump } = useScroll(root, follow, b.at, hasMsgs);
   const attrs = { ...hooks, ref: root, "data-id": String(b.id), "data-width": b.width && widths.has(b.width) ? b.width : undefined };
   const cls = ["scr", b.narrow && "narrow", float && "float", follow && "follow", moving && "moving"].filter(Boolean).join(" ");
-  return body(b, search, { cls, attrs, head, barFoot, foot, float, follow, jump, onJump });
+  return body(b, search, { cls, attrs, head, barFoot, foot, float, follow, jump, onJump, cx });
 }
 
-type Frame = { cls: string; attrs: Record<string, unknown>; head: ReactNode[]; barFoot: ReactNode; foot: ReactNode; float: boolean; follow: boolean; jump: { show: boolean; unread: boolean }; onJump: () => void };
+type Frame = { cls: string; attrs: Record<string, unknown>; head: ReactNode[]; barFoot: ReactNode; foot: ReactNode; float: boolean; follow: boolean; jump: { show: boolean; unread: boolean }; onJump: () => void; cx: Ctx };
 
-function body(b: Screen, { box, hits, none }: ReturnType<typeof useSearch>, { cls, attrs, head, barFoot, foot, float, follow, jump, onJump }: Frame) {
+function body(b: Screen, { box, hits, none }: ReturnType<typeof useSearch>, { cls, attrs, head, barFoot, foot, float, follow, jump, onJump, cx }: Frame) {
   const bs = hits ?? b.blocks ?? [];
   const cols = hits ? null : columns(b);
-  if (cols) return split(b, cols, cls, attrs, [box, ...head], barFoot, foot);
+  if (cols) return split(b, cols, cls, attrs, [box, ...head], barFoot, foot, cx);
   const lead = b.pill ? pill(b.pill, null) : null;
   if (!b.focus && !float && !follow) return h("div", cls, attrs, box, ...head, lead, none, ...kids(bs), barFoot, foot);
   const kept = bs.filter(stays);

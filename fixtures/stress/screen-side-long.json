@@ -73,6 +73,7 @@
       "header": "Trip summary",
       "id": "trip",
       "side": true,
+      "tab": "Trip",
       "type": "section"
     },
     {

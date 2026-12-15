@@ -3,7 +3,7 @@ import { faceName } from "../../core/kind/face.ts";
 import { initial } from "../../core/kind/message.ts";
 import { apple, pressed } from "../../core/keys.ts";
 import { toneVar } from "../../core/text.ts";
-import { type Blk, columns, navDrawer, screenFollows, sideColumn } from "../../core/tree.ts";
+import { type Blk, columns, navDrawer, phoneTabs, screenFollows, sideColumn } from "../../core/tree.ts";
 import type { Act, Block, Figure, Nav, Screen, ScreenSearch } from "../../gen/types.ts";
 import { fire, linkable, offable, sends, urlOf } from "../act.ts";
 import { kids } from "../block.ts";
@@ -200,8 +200,26 @@ function cols(b: Screen, [start, mains, end]: [Blk[], Blk[], Blk[]], c: Ctx, foo
   const box = el("div", "scr-cols");
   const [left, right] = [side(start, true), side(end, false)];
   if (b.pill) main.prepend(pill(b.pill, right[0] ?? null));
-  box.append(...opens, ...left, main, ...right);
+  const tabs = phoneTabs(b, mains, end);
+  box.append(...(tabs ? [tabRow(b, tabs, c)] : []), ...opens, ...left, main, ...right);
   return box;
+}
+
+function tabRow(b: Screen, labels: string[], c: Ctx): HTMLElement {
+  const name = `scr-${String(b.id ?? "screen")}-tab`;
+  const key = `tab:${c.screen}:${name}`;
+  const kept = Number(c.store.get(key));
+  const row = el("div", "scr-tabs");
+  row.setAttribute("role", "radiogroup");
+  row.setAttribute("aria-label", b.title || "Sections");
+  row.append(
+    ...labels.map((label, i) => {
+      const r = Object.assign(el("input"), { type: "radio", name, value: String(i), checked: i === (kept > 0 && kept < labels.length ? kept : 0) });
+      r.onchange = () => c.store.put(key, i ? String(i) : null);
+      return h("label", "scr-tab", r, label);
+    }),
+  );
+  return row;
 }
 
 function drawn(b: Screen, s: HTMLElement, c: Ctx, follow: boolean): HTMLElement | null {

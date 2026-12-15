@@ -76,7 +76,8 @@
           ]
         }
       ],
-      "side": true
+      "side": true,
+      "tab": "Trip"
     },
     {
       "type": "button",

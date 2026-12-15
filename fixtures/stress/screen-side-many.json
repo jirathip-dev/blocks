@@ -73,6 +73,7 @@
       "header": "Trip summary",
       "id": "trip-1",
       "side": true,
+      "tab": "Trip",
       "type": "section"
     },
     {
@@ -180,6 +181,7 @@
       "header": "Trip summary",
       "id": "trip-6",
       "side": true,
+      "tab": "Trip",
       "type": "section"
     },
     {
@@ -287,6 +289,7 @@
       "header": "Trip summary",
       "id": "trip-11",
       "side": true,
+      "tab": "Trip",
       "type": "section"
     },
     {
@@ -394,6 +397,7 @@
       "header": "Trip summary",
       "id": "trip-16",
       "side": true,
+      "tab": "Trip",
       "type": "section"
     },
     {
@@ -501,6 +505,7 @@
       "header": "Trip summary",
       "id": "trip-21",
       "side": true,
+      "tab": "Trip",
       "type": "section"
     },
     {
@@ -608,6 +613,7 @@
       "header": "Trip summary",
       "id": "trip-26",
       "side": true,
+      "tab": "Trip",
       "type": "section"
     },
     {
@@ -715,6 +721,7 @@
       "header": "Trip summary",
       "id": "trip-31",
       "side": true,
+      "tab": "Trip",
       "type": "section"
     },
     {
@@ -822,6 +829,7 @@
       "header": "Trip summary",
       "id": "trip-36",
       "side": true,
+      "tab": "Trip",
       "type": "section"
     },
     {
@@ -929,6 +937,7 @@
       "header": "Trip summary",
       "id": "trip-41",
       "side": true,
+      "tab": "Trip",
       "type": "section"
     },
     {
@@ -1036,6 +1045,7 @@
       "header": "Trip summary",
       "id": "trip-46",
       "side": true,
+      "tab": "Trip",
       "type": "section"
     },
     {
@@ -1143,6 +1153,7 @@
       "header": "Trip summary",
       "id": "trip-51",
       "side": true,
+      "tab": "Trip",
       "type": "section"
     },
     {
@@ -1250,6 +1261,7 @@
       "header": "Trip summary",
       "id": "trip-56",
       "side": true,
+      "tab": "Trip",
       "type": "section"
     },
     {
@@ -1357,6 +1369,7 @@
       "header": "Trip summary",
       "id": "trip-61",
       "side": true,
+      "tab": "Trip",
       "type": "section"
     },
     {
@@ -1464,6 +1477,7 @@
       "header": "Trip summary",
       "id": "trip-66",
       "side": true,
+      "tab": "Trip",
       "type": "section"
     },
     {
@@ -1571,6 +1585,7 @@
       "header": "Trip summary",
       "id": "trip-71",
       "side": true,
+      "tab": "Trip",
       "type": "section"
     },
     {
@@ -1678,6 +1693,7 @@
       "header": "Trip summary",
       "id": "trip-76",
       "side": true,
+      "tab": "Trip",
       "type": "section"
     },
     {
@@ -1785,6 +1801,7 @@
       "header": "Trip summary",
       "id": "trip-81",
       "side": true,
+      "tab": "Trip",
       "type": "section"
     },
     {
@@ -1892,6 +1909,7 @@
       "header": "Trip summary",
       "id": "trip-86",
       "side": true,
+      "tab": "Trip",
       "type": "section"
     },
     {
@@ -1999,6 +2017,7 @@
       "header": "Trip summary",
       "id": "trip-91",
       "side": true,
+      "tab": "Trip",
       "type": "section"
     },
     {
@@ -2106,6 +2125,7 @@
       "header": "Trip summary",
       "id": "trip-96",
       "side": true,
+      "tab": "Trip",
       "type": "section"
     },
     {
@@ -2213,6 +2233,7 @@
       "header": "Trip summary",
       "id": "trip-101",
       "side": true,
+      "tab": "Trip",
       "type": "section"
     },
     {
@@ -2320,6 +2341,7 @@
       "header": "Trip summary",
       "id": "trip-106",
       "side": true,
+      "tab": "Trip",
       "type": "section"
     },
     {
@@ -2427,6 +2449,7 @@
       "header": "Trip summary",
       "id": "trip-111",
       "side": true,
+      "tab": "Trip",
       "type": "section"
     },
     {
@@ -2534,6 +2557,7 @@
       "header": "Trip summary",
       "id": "trip-116",
       "side": true,
+      "tab": "Trip",
       "type": "section"
     },
     {
@@ -2641,6 +2665,7 @@
       "header": "Trip summary",
       "id": "trip-121",
       "side": true,
+      "tab": "Trip",
       "type": "section"
     },
     {
@@ -2748,6 +2773,7 @@
       "header": "Trip summary",
       "id": "trip-126",
       "side": true,
+      "tab": "Trip",
       "type": "section"
     },
     {
@@ -2855,6 +2881,7 @@
       "header": "Trip summary",
       "id": "trip-131",
       "side": true,
+      "tab": "Trip",
       "type": "section"
     },
     {
@@ -2962,6 +2989,7 @@
       "header": "Trip summary",
       "id": "trip-136",
       "side": true,
+      "tab": "Trip",
       "type": "section"
     },
     {
@@ -3069,6 +3097,7 @@
       "header": "Trip summary",
       "id": "trip-141",
       "side": true,
+      "tab": "Trip",
       "type": "section"
     },
     {
@@ -3176,6 +3205,7 @@
       "header": "Trip summary",
       "id": "trip-146",
       "side": true,
+      "tab": "Trip",
       "type": "section"
     },
     {
@@ -3283,6 +3313,7 @@
       "header": "Trip summary",
       "id": "trip-151",
       "side": true,
+      "tab": "Trip",
       "type": "section"
     },
     {
@@ -3390,6 +3421,7 @@
       "header": "Trip summary",
       "id": "trip-156",
       "side": true,
+      "tab": "Trip",
       "type": "section"
     },
     {
@@ -3497,6 +3529,7 @@
       "header": "Trip summary",
       "id": "trip-161",
       "side": true,
+      "tab": "Trip",
       "type": "section"
     },
     {
@@ -3604,6 +3637,7 @@
       "header": "Trip summary",
       "id": "trip-166",
       "side": true,
+      "tab": "Trip",
       "type": "section"
     },
     {
@@ -3711,6 +3745,7 @@
       "header": "Trip summary",
       "id": "trip-171",
       "side": true,
+      "tab": "Trip",
       "type": "section"
     },
     {
@@ -3818,6 +3853,7 @@
       "header": "Trip summary",
       "id": "trip-176",
       "side": true,
+      "tab": "Trip",
       "type": "section"
     },
     {
@@ -3925,6 +3961,7 @@
       "header": "Trip summary",
       "id": "trip-181",
       "side": true,
+      "tab": "Trip",
       "type": "section"
     },
     {
@@ -4032,6 +4069,7 @@
       "header": "Trip summary",
       "id": "trip-186",
       "side": true,
+      "tab": "Trip",
       "type": "section"
     },
     {
@@ -4139,6 +4177,7 @@
       "header": "Trip summary",
       "id": "trip-191",
       "side": true,
+      "tab": "Trip",
       "type": "section"
     },
     {
@@ -4246,6 +4285,7 @@
       "header": "Trip summary",
       "id": "trip-196",
       "side": true,
+      "tab": "Trip",
       "type": "section"
     },
     {

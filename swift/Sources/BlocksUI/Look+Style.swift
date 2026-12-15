@@ -65,6 +65,7 @@ internal enum Scale {
     static let icon: CGFloat = 24
     static let rail: CGFloat = 64
     static let side: CGFloat = 224
+    static let hit: CGFloat = 44
     static let wide: CGFloat = 600
     static let modalWide: CGFloat = 860
     static let strip: CGFloat = 88

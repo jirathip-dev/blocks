@@ -6,7 +6,7 @@ use crate::expr::{Expr, Lit, State};
 use crate::kind::sample::field;
 use crate::kind::{
     Act, Block, Button, ButtonStyle, Card, Choice, ChoiceOption, Composer, ComposerChip, ComposerLook, Confirm, Fields, Figure, Fit, Form, Hero,
-    Label, List, Locale, Message, Modal, ModalPhone, ModalVariant, NavPhone, Part, Pending, Role, Row, SearchField, Section, SectionEdge,
+    Label, List, Locale, Message, Modal, ModalPhone, ModalVariant, NavPhone, Part, Pending, Role, Row, SearchField, Section, SectionEdge, SectionSide,
     SectionFold, SectionFoot, Shown, Span, Stat, Submit, Tap, Text, Tone, Toned,
 };
 
@@ -72,7 +72,7 @@ wire! {
 words!(ScreenWidth { Narrow, Medium, Wide });
 
 kind! {
-    /// A whole screen; on the web (HTML and React) its `title`, a Back control for `back` (it sends the action `back`) and its `actions` draw as one top bar that stays at the top while the blocks scroll, and no bar when all three are unset; `at` names a message to open at: on first draw it sits a quarter of the view below the bar and its row is lit for 2 s, and no `at` or an id that is no message opens as before; `narrow` keeps the bar and blocks in one centred column of a capped width on wide screens (web); `width` (narrow, medium or wide) centres the blocks in a column of that width on wide screens, full width below it, and leaves the bar and a side nav at full width; `bar: false` draws no top bar, the title still naming the screen for screen readers; the Swift views and the desktop draw the title and actions and leave Back to the host app. Around the title: `figure` is an avatar stack before it, `mark` is a short badge before it (a project's initials), `trail` the muted crumbs that lead to it, each followed by a `/`, `aside` muted words after it, and `status` a light at the bar's end (a dot in its tone, then its text). Floating glass over the blocks: `chrome` (a corner button and a bottom search pill), `pill` (a centred header pill toggling the end column) and `call` (a voice call pill under the header). `header` swaps the bar for a floating chat header, `search` adds a search field hidden at the top of the scroll, `footer` pins a sticky action bar (summary and up to three buttons, one primary) at the bottom of the main column, above the phone bottom nav, and `follow` toggles bottom-anchored streaming follow (auto-enabled on focus/floating screens or screens carrying messages or streaming text).
+    /// A whole screen; on the web (HTML and React) its `title`, a Back control for `back` (it sends the action `back`) and its `actions` draw as one top bar that stays at the top while the blocks scroll, and no bar when all three are unset; `at` names a message to open at: on first draw it sits a quarter of the view below the bar and its row is lit for 2 s, and no `at` or an id that is no message opens as before; `narrow` keeps the bar and blocks in one centred column of a capped width on wide screens (web); `width` (narrow, medium or wide) centres the blocks in a column of that width on wide screens, full width below it, and leaves the bar and a side nav at full width; `bar: false` draws no top bar, the title still naming the screen for screen readers; the Swift views and the desktop draw the title and actions and leave Back to the host app. Around the title: `figure` is an avatar stack before it, `mark` is a short badge before it (a project's initials), `trail` the muted crumbs that lead to it, each followed by a `/`, `aside` muted words after it, and `status` a light at the bar's end (a dot in its tone, then its text). Floating glass over the blocks: `chrome` (a corner button and a bottom search pill), `pill` (a centred header pill toggling the end column) and `call` (a voice call pill under the header). `header` swaps the bar for a floating chat header, `search` adds a search field hidden at the top of the scroll, `footer` pins a sticky action bar (summary and up to three buttons, one primary) at the bottom of the main column, above the phone bottom nav, and `follow` toggles bottom-anchored streaming follow (auto-enabled on focus/floating screens or screens carrying messages or streaming text). Under the side-column width its end side sections (not a `drawer` one, nor under a `pill`) draw as a row of tabs over the screen, the main blocks first (named by `main_tab`, else the first main section's header, else the title) then each side section (its `tab`, else its header), showing one at a time; `side_stack: true` stacks them under the main blocks instead.
     pub struct Screen {
         id: Option<String>,
         title: Option<String>,
@@ -109,8 +109,12 @@ kind! {
         pill: Option<ScreenPill>,
         call: Option<ScreenCall>,
         footer: Option<ScreenFooter>,
+        side_stack: Option<bool>,
+        main_tab: Option<String>,
     }
 }
+
+const PHONE_TABS: usize = 6;
 
 impl Screen {
     /// Whether the screen's main scroll viewport follows new content at the bottom.
@@ -128,6 +132,44 @@ impl Screen {
             return true;
         }
         self.blocks.as_deref().is_some_and(has_stream)
+    }
+
+    /// The labels of the tab row a phone draws over the screen, the main tab's first, or `None` when its end side sections stack or sit in a drawer or a pill's sheet.
+    #[must_use]
+    pub fn phone_tabs(&self) -> Option<Vec<String>> {
+        let all = self.blocks.as_deref().unwrap_or_default();
+        let ends: Vec<&Section> = all.iter().filter_map(end_side).collect();
+        let main = |b: &&Block| {
+            !matches!(b, Block::Section(s) if s.side.as_ref().is_some_and(|x| !matches!(x, SectionSide::Flag(false))))
+                && !matches!(b, Block::Sidebar(_))
+                && !matches!(b, Block::Nav(n) if n.side())
+        };
+        let mains: Vec<&Block> = all.iter().filter(main).collect();
+        if self.focus == Some(true)
+            || self.pill.is_some()
+            || self.side_stack == Some(true)
+            || ends.is_empty()
+            || ends.len() > PHONE_TABS
+            || mains.is_empty()
+            || ends.iter().any(|s| s.drawer.as_deref().is_some_and(|d| !d.is_empty()))
+        {
+            return None;
+        }
+        let named = |x: Option<&String>| x.filter(|t| !t.is_empty()).cloned();
+        let first = mains.first().and_then(|b| match b {
+            Block::Section(s) => named(s.header.as_ref()),
+            _ => None,
+        });
+        let lead = named(self.main_tab.as_ref()).or(first).or_else(|| named(self.title.as_ref())).unwrap_or_else(|| "Main".into());
+        let sides = ends.iter().map(|s| named(s.tab.as_ref()).or_else(|| named(s.header.as_ref())).unwrap_or_else(|| "Details".into()));
+        Some(std::iter::once(lead).chain(sides).collect())
+    }
+}
+
+fn end_side(b: &Block) -> Option<&Section> {
+    match b {
+        Block::Section(s) if matches!(s.side, Some(SectionSide::Flag(true) | SectionSide::Edge(SectionEdge::End))) => Some(s),
+        _ => None,
     }
 }
 
@@ -330,7 +372,7 @@ fn side() -> Block {
     let blocks = vec![
         Block::Section(Box::new(section("lines", "Lines · 4 of 6", vec![rows("line-rows", &lines)]))),
         Block::Section(Box::new(
-            section("trip", "Trip summary", vec![Block::Stat(Box::new(stops)), rows("trip-rows", &trip)]).side(true),
+            section("trip", "Trip summary", vec![Block::Stat(Box::new(stops)), rows("trip-rows", &trip)]).side(true).tab("Trip"),
         )),
         button("report", "Report a problem"),
         button("next", "Next: proof"),
@@ -349,7 +391,7 @@ fn rail() -> Block {
         Block::Section(Box::new(Section::new(vec![list]).id("rail-lines").header("Lines"))),
         Block::Section(Box::new(Section::new(vec![Block::Stat(Box::new(stops))]).id("rail-trip").header("Trip summary").side(true))),
     ];
-    Block::Screen(Box::new(Screen::new().id("rail").title("Run 15 · Dock St").blocks(blocks)))
+    Block::Screen(Box::new(Screen::new().id("rail").title("Run 15 · Dock St").side_stack(true).blocks(blocks)))
 }
 
 fn projects(open: bool) -> Block {

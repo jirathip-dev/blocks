@@ -2,7 +2,7 @@ use serde_json::{Map, Value};
 
 use super::kids;
 use crate::site::menu::{menu_act, On};
-use crate::site::write::{get, link, list, shown, ticked, Pic, W};
+use crate::site::write::{get, link, list, on, shown, ticked, Pic, W};
 use crate::theme::icon;
 use crate::tree::{columns, found, Columns};
 
@@ -145,6 +145,8 @@ fn draw_scroll(w: &mut W<'_>, b: &Value, search: Option<&Value>, pill: Option<&V
     kids(w, kept.get(cut..).unwrap_or_default());
 }
 
+const PHONE_TABS: usize = 6;
+
 fn stays(b: &Value) -> bool {
     match get(b, "type") {
         Some("composer") => true,
@@ -157,12 +159,16 @@ fn split_cols(w: &mut W<'_>, b: &Value, cols: Columns<'_>, pill: Option<&Value>,
     let Columns { rails, start, main, side } = cols;
     let [rails, start, main, side] = [rails, start, main, side].map(|bs| bs.into_iter().cloned().collect::<Vec<Value>>());
     let at = get(b, "id").unwrap_or("screen");
+    let tabs = phone_tabs(b, &main, &side);
     let [start, mut side] = [(start, true), (side, false)].map(|(bs, start)| Column::new(bs, start, at));
     if let Some(p) = pill {
         side.inspect(p);
     }
     kids(w, &rails);
     w.open("div", "scr-cols", &[]);
+    if let Some(tabs) = tabs {
+        tab_row(w, b, at, &tabs);
+    }
     for c in [&start, &side] {
         c.opener(w);
     }
@@ -177,6 +183,36 @@ fn split_cols(w: &mut W<'_>, b: &Value, cols: Columns<'_>, pill: Option<&Value>,
     }
     w.close("div");
     side.draw(w);
+    w.close("div");
+}
+
+fn phone_tabs(b: &Value, main: &[Value], end: &[Value]) -> Option<Vec<String>> {
+    let named = |v: &Value, k: &str| get(v, k).filter(|t| !t.is_empty()).map(str::to_owned);
+    let drawer = |x: &Value| get(x, "drawer").is_some_and(|d| !d.is_empty());
+    if b.get("pill").is_some_and(Value::is_object) || on(b, "side_stack") || end.is_empty() || end.len() > PHONE_TABS || end.iter().any(drawer) {
+        return None;
+    }
+    let first = main.first().filter(|x| get(x, "type") == Some("section")).and_then(|x| named(x, "header"));
+    let lead = named(b, "main_tab").or(first).or_else(|| named(b, "title")).unwrap_or_else(|| "Main".into());
+    let sides = end.iter().map(|x| named(x, "tab").or_else(|| named(x, "header")).unwrap_or_else(|| "Details".into()));
+    Some(std::iter::once(lead).chain(sides).collect())
+}
+
+fn tab_row(w: &mut W<'_>, b: &Value, at: &str, tabs: &[String]) {
+    let name = format!("scr-{at}-tab");
+    let label = get(b, "title").filter(|t| !t.is_empty()).unwrap_or("Sections");
+    w.open("div", "scr-tabs", &[("role", "radiogroup"), ("aria-label", label)]);
+    for (i, tab) in tabs.iter().enumerate() {
+        let value = i.to_string();
+        let mut attrs = vec![("type", "radio"), ("name", name.as_str()), ("value", value.as_str())];
+        if i == 0 {
+            attrs.push(("checked", ""));
+        }
+        w.open("label", "scr-tab", &[]);
+        w.open("input", "", &attrs);
+        w.text(tab);
+        w.close("label");
+    }
     w.close("div");
 }
 

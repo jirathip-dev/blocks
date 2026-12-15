@@ -4,6 +4,8 @@ import SwiftUI
 extension EnvironmentValues {
     /// Whether a current row draws as a soft pill: in a side column with a top bar or footer.
     @Entry internal var pillRows = false
+    /// Whether a screen draws in a split's detail beside its list, where its side column is narrower.
+    @Entry internal var splitDetail = false
 }
 
 /// A titleless screen's search pill pinned to its bottom: a glass capsule whose text filters the list it names.

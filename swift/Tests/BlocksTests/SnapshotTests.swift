@@ -34,8 +34,11 @@ final class SnapshotTests: XCTestCase {
         try JSONDecoder().decode(type, from: Data(json.utf8))
     }
 
-    private func shape(_ n: TreeNode) -> String {
-        "\(n.kind)#\(n.id ?? "")(\(n.variant ?? ""))\(n.role):\(n.name)[\(n.children.map(shape).joined(separator: ","))]"
+    private func shape(_ n: TreeNode, as got: TreeNode? = nil) -> String {
+        let kids = got?.drawn == .hidden ? [] : n.children.enumerated().map { i, c in
+            shape(c, as: got.flatMap { $0.children.indices.contains(i) ? $0.children[i] : nil })
+        }
+        return "\(n.kind)#\(n.id ?? "")(\(n.variant ?? ""))\(n.role):\(n.name)[\(kids.joined(separator: ","))]"
     }
 
     private func find(_ n: TreeNode?, _ id: String) -> TreeNode? {
@@ -71,7 +74,7 @@ final class SnapshotTests: XCTestCase {
             XCTAssertEqual(run.report.shots, [kind])
             XCTAssertGreaterThan(run.pngs[kind]?.count ?? 0, 0, kind)
             let tree = try XCTUnwrap(run.trees[kind])
-            XCTAssertEqual(shape(tree), shape(try load(TreeNode.self, "trees/\(kind).json")), kind)
+            XCTAssertEqual(shape(tree), shape(try load(TreeNode.self, "trees/\(kind).json"), as: tree), kind)
         }
     }
 

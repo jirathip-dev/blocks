@@ -10522,7 +10522,7 @@ function scene({ b, hooks: hooks4 }) {
 
 // react/src/kinds/screen.ts
 import { cloneElement, useContext as useContext41, useEffect as useEffect20, useLayoutEffect as useLayoutEffect16, useMemo as useMemo4, useRef as useRef38, useState as useState39 } from "react";
-import { apple as apple2, columns, faceName as faceName3, haptic as haptic11, initial as initial4, linkable as linkable12, navDrawer, pressed as pressed2, screenFollows, sideColumn, toneVar as toneVar16, typing as typing5 } from "./core.js";
+import { apple as apple2, columns, faceName as faceName3, haptic as haptic11, initial as initial4, linkable as linkable12, navDrawer, phoneTabs, pressed as pressed2, screenFollows, sideColumn, toneVar as toneVar16, typing as typing5 } from "./core.js";
 
 // react/src/chrome.ts
 import { createElement as createElement38, Fragment as Fragment7, useEffect as useEffect19, useState as useState38 } from "react";
@@ -10770,13 +10770,22 @@ function useSearch(b, cx, find4) {
   const none2 = hits3 && !hits3.length ? h("p", "sfn", null, `No chats or messages match \u201C${b.search?.value ?? ""}\u201D.`) : null;
   return { box: box4, hits: hits3, none: none2 };
 }
-function split2(b, split3, cls, attrs, lead2, barFoot, foot3) {
+function tabRow(b, labels, cx) {
+  const name = `scr-${String(b.id ?? "screen")}-tab`;
+  const key4 = `tab:${cx.screen}:${name}`;
+  const kept4 = Number(cx.store.get(key4));
+  const at3 = kept4 > 0 && kept4 < labels.length ? kept4 : 0;
+  const tab = (label6, i) => h("label", "scr-tab", { key: i }, h("input", "", { type: "radio", name, value: String(i), defaultChecked: i === at3, onChange: () => cx.store.put(key4, i ? String(i) : null) }), label6);
+  return h("div", "scr-tabs", { role: "radiogroup", "aria-label": b.title || "Sections" }, ...labels.map(tab));
+}
+function split2(b, split3, cls, attrs, lead2, barFoot, foot3, cx) {
   const at3 = String(b.id ?? "screen");
   const cols2 = [[split3[1], true], [split3[3], false]].map(([bs, start2]) => bs.length ? { bs, k: sideColumn(bs, start2, at3, start2 ? void 0 : b.pill) } : null);
   const open2 = cols2.map((c) => c?.k.drawer ? drawerOpener("scr-open", c.k.id, null, c.k.drawer) : null);
   const side2 = cols2.map((c) => c ? h("aside", c.k.cls, { "aria-label": c.k.label, tabIndex: b.pill && !c.k.cls.includes("start") ? -1 : void 0, ...asDrawer(c.k.drawer !== null, c.k.id) }, ...kids3(c.bs)) : null);
   const lid = b.pill ? pill2(b.pill, cols2[1]?.k.id ?? null) : null;
-  return h("div", `${cls} split`, attrs, ...lead2, ...kids3(split3[0]), h("div", "scr-cols", null, ...open2, side2[0], h("div", "scr-main", { "data-kids": "" }, lid, ...kids3(split3[2]), barFoot), side2[1]), foot3);
+  const tabs = phoneTabs(b, split3[2], split3[3]);
+  return h("div", `${cls} split`, attrs, ...lead2, ...kids3(split3[0]), h("div", "scr-cols", null, tabs ? tabRow(b, tabs, cx) : null, ...open2, side2[0], h("div", "scr-main", { "data-kids": "" }, lid, ...kids3(split3[2]), barFoot), side2[1]), foot3);
 }
 function useScroll(root, follow, at3, hasMsgs) {
   const [jump, setJump] = useState39({ show: false, unread: false });
@@ -10820,12 +10829,12 @@ function screen({ b, hooks: hooks4 }) {
   const { jump, onJump } = useScroll(root, follow, b.at, hasMsgs);
   const attrs = { ...hooks4, ref: root, "data-id": String(b.id), "data-width": b.width && widths.has(b.width) ? b.width : void 0 };
   const cls = ["scr", b.narrow && "narrow", float2 && "float", follow && "follow", moving && "moving"].filter(Boolean).join(" ");
-  return body3(b, search2, { cls, attrs, head: head6, barFoot, foot: foot3, float: float2, follow, jump, onJump });
+  return body3(b, search2, { cls, attrs, head: head6, barFoot, foot: foot3, float: float2, follow, jump, onJump, cx });
 }
-function body3(b, { box: box4, hits: hits3, none: none2 }, { cls, attrs, head: head6, barFoot, foot: foot3, float: float2, follow, jump, onJump }) {
+function body3(b, { box: box4, hits: hits3, none: none2 }, { cls, attrs, head: head6, barFoot, foot: foot3, float: float2, follow, jump, onJump, cx }) {
   const bs = hits3 ?? b.blocks ?? [];
   const cols2 = hits3 ? null : columns(b);
-  if (cols2) return split2(b, cols2, cls, attrs, [box4, ...head6], barFoot, foot3);
+  if (cols2) return split2(b, cols2, cls, attrs, [box4, ...head6], barFoot, foot3, cx);
   const lead2 = b.pill ? pill2(b.pill, null) : null;
   if (!b.focus && !float2 && !follow) return h("div", cls, attrs, box4, ...head6, lead2, none2, ...kids3(bs), barFoot, foot3);
   const kept4 = bs.filter(stays);

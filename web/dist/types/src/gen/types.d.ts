@@ -1785,6 +1785,7 @@ export type Screen = {
     id?: string | null;
     large?: boolean | null;
     locale?: Locale | null;
+    main_tab?: string | null;
     mark?: string | null;
     narrow?: boolean | null;
     pending?: Pending | null;
@@ -1793,6 +1794,7 @@ export type Screen = {
     refresh?: boolean | null;
     search?: ScreenSearch | null;
     show?: Expr | null;
+    side_stack?: boolean | null;
     sites?: number | null;
     source?: string | null;
     state?: Record<string, Lit> | null;
@@ -1907,6 +1909,7 @@ export type Section = {
     show?: Expr | null;
     side?: SectionSide | null;
     stretch?: Gesture | null;
+    tab?: string | null;
 };
 export type SectionColumn = {
     fill?: number | null;

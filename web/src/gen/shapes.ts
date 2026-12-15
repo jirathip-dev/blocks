@@ -11005,6 +11005,12 @@ export const defs: Record<string, Shape> = {
           }
         ]
       },
+      "main_tab": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
       "mark": {
         "type": [
           "string",
@@ -11071,6 +11077,12 @@ export const defs: Record<string, Shape> = {
           {
             "type": "null"
           }
+        ]
+      },
+      "side_stack": {
+        "type": [
+          "boolean",
+          "null"
         ]
       },
       "sites": {
@@ -11844,6 +11856,12 @@ export const defs: Record<string, Shape> = {
           {
             "type": "null"
           }
+        ]
+      },
+      "tab": {
+        "type": [
+          "string",
+          "null"
         ]
       }
     },

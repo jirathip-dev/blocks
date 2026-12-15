@@ -19,6 +19,7 @@ pub(crate) static KINDS: &[Card] = &[
         Slot { name: "header", ty: "ScreenHeader", need: false, names: &["ScreenHeader"], sends: false },
         Slot { name: "large", ty: "bool", need: false, names: &[], sends: false },
         Slot { name: "locale", ty: "Locale", need: false, names: &["Locale"], sends: false },
+        Slot { name: "main_tab", ty: "string", need: false, names: &[], sends: false },
         Slot { name: "mark", ty: "string", need: false, names: &[], sends: false },
         Slot { name: "narrow", ty: "bool", need: false, names: &[], sends: false },
         Slot { name: "pending", ty: "Pending", need: false, names: &["Pending"], sends: false },
@@ -26,6 +27,7 @@ pub(crate) static KINDS: &[Card] = &[
         Slot { name: "pill", ty: "ScreenPill", need: false, names: &["ScreenPill"], sends: false },
         Slot { name: "refresh", ty: "bool", need: false, names: &[], sends: false },
         Slot { name: "search", ty: "ScreenSearch", need: false, names: &["ScreenSearch"], sends: true },
+        Slot { name: "side_stack", ty: "bool", need: false, names: &[], sends: false },
         Slot { name: "sites", ty: "number", need: false, names: &[], sends: false },
         Slot { name: "source", ty: "string", need: false, names: &[], sends: false },
         Slot { name: "state", ty: "{}", need: false, names: &[], sends: false },
@@ -95,6 +97,7 @@ pub(crate) static KINDS: &[Card] = &[
         Slot { name: "move", ty: "Gesture", need: false, names: &["Gesture"], sends: true },
         Slot { name: "side", ty: "SectionSide", need: false, names: &["SectionSide"], sends: false },
         Slot { name: "stretch", ty: "Gesture", need: false, names: &["Gesture"], sends: true },
+        Slot { name: "tab", ty: "string", need: false, names: &[], sends: false },
     ] },
     Card { kind: "list", about: "A list of rows", fields: &[
         Slot { name: "rows", ty: "Block[]", need: true, names: &[], sends: false },

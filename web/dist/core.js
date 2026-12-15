@@ -782,6 +782,12 @@ function columns(b) {
   const [start2, end] = ["start", "end"].map((e) => all.filter((x) => edge(x) === e));
   return (start2?.length || end?.length) && main.length ? [rest.filter(rail), start2 ?? [], main, end ?? []] : null;
 }
+var PHONE_TABS = 6;
+function phoneTabs(b, main, end) {
+  if (isBlk(b["pill"]) || b["side_stack"] === true || !end.length || end.length > PHONE_TABS || end.some((x) => str(x, "drawer") !== null)) return null;
+  const first2 = main[0]?.["type"] === "section" ? str(main[0], "header") : null;
+  return [str(b, "main_tab") ?? first2 ?? str(b, "title") ?? "Main", ...end.map((x) => str(x, "tab") ?? str(x, "header") ?? "Details")];
+}
 function sideColumn(bs, start2, screen2, pill) {
   const shut = (x) => isBlk(x["fold"]) && x["fold"]["open"] === false;
   const rail = bs.length > 0 && bs.every(shut);
@@ -13184,6 +13190,12 @@ var defs = {
           }
         ]
       },
+      "main_tab": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
       "mark": {
         "type": [
           "string",
@@ -13250,6 +13262,12 @@ var defs = {
           {
             "type": "null"
           }
+        ]
+      },
+      "side_stack": {
+        "type": [
+          "boolean",
+          "null"
         ]
       },
       "sites": {
@@ -14023,6 +14041,12 @@ var defs = {
           {
             "type": "null"
           }
+        ]
+      },
+      "tab": {
+        "type": [
+          "string",
+          "null"
         ]
       }
     },
@@ -19434,6 +19458,7 @@ export {
   parseFilterBool,
   parseFilterNumber,
   pathOf,
+  phoneTabs,
   pick,
   picked,
   plot,

@@ -18,7 +18,7 @@ internal struct SplitNav<Content: View>: View {
         } content: {
             if let main = slot("main").first(where: { $0.id == route.node }) { SlotView(main, content: content) }
         } detail: {
-            if route.detail != nil, let detail = slot("detail").first { SlotView(detail, content: content) }
+            if route.detail != nil, let detail = slot("detail").first { SlotView(detail, content: content).environment(\.splitDetail, true) }
         }
         .environment(\.route, route)
         .environment(\.open) { hash = Route(node: route.node, rest: route.rest, query: route.query, detail: $0).hash }

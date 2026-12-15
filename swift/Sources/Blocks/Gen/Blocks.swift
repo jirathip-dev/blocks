@@ -4768,6 +4768,7 @@ public struct Screen: Codable, Equatable, Sendable {
     public var id: String?
     public var large: Bool?
     public var locale: Locale?
+    public var main_tab: String?
     public var mark: String?
     public var narrow: Bool?
     public var pending: Pending?
@@ -4776,6 +4777,7 @@ public struct Screen: Codable, Equatable, Sendable {
     public var refresh: Bool?
     public var search: ScreenSearch?
     public var show: Expr?
+    public var side_stack: Bool?
     public var sites: UInt64?
     public var source: String?
     public var state: [String: Lit]?
@@ -4787,7 +4789,7 @@ public struct Screen: Codable, Equatable, Sendable {
     public var url: String?
     public var width: ScreenWidth?
 
-    public init(actions: [Act]? = nil, aside: String? = nil, at: String? = nil, back: String? = nil, badge: UInt64? = nil, bar: Bool? = nil, blocks: [Block]? = nil, call: ScreenCall? = nil, chrome: ScreenChrome? = nil, done: Submit? = nil, figure: Figure? = nil, focus: Bool? = nil, follow: Bool? = nil, footer: ScreenFooter? = nil, header: ScreenHeader? = nil, id: String? = nil, large: Bool? = nil, locale: Locale? = nil, mark: String? = nil, narrow: Bool? = nil, pending: Pending? = nil, personas: [[String: JSONValue]]? = nil, pill: ScreenPill? = nil, refresh: Bool? = nil, search: ScreenSearch? = nil, show: Expr? = nil, sites: UInt64? = nil, source: String? = nil, state: [String: Lit]? = nil, status: Label? = nil, stream: String? = nil, threads: [[String: JSONValue]]? = nil, title: String? = nil, trail: [String]? = nil, url: String? = nil, width: ScreenWidth? = nil) {
+    public init(actions: [Act]? = nil, aside: String? = nil, at: String? = nil, back: String? = nil, badge: UInt64? = nil, bar: Bool? = nil, blocks: [Block]? = nil, call: ScreenCall? = nil, chrome: ScreenChrome? = nil, done: Submit? = nil, figure: Figure? = nil, focus: Bool? = nil, follow: Bool? = nil, footer: ScreenFooter? = nil, header: ScreenHeader? = nil, id: String? = nil, large: Bool? = nil, locale: Locale? = nil, main_tab: String? = nil, mark: String? = nil, narrow: Bool? = nil, pending: Pending? = nil, personas: [[String: JSONValue]]? = nil, pill: ScreenPill? = nil, refresh: Bool? = nil, search: ScreenSearch? = nil, show: Expr? = nil, side_stack: Bool? = nil, sites: UInt64? = nil, source: String? = nil, state: [String: Lit]? = nil, status: Label? = nil, stream: String? = nil, threads: [[String: JSONValue]]? = nil, title: String? = nil, trail: [String]? = nil, url: String? = nil, width: ScreenWidth? = nil) {
         self.actions = actions
         self.aside = aside
         self.at = at
@@ -4806,6 +4808,7 @@ public struct Screen: Codable, Equatable, Sendable {
         self.id = id
         self.large = large
         self.locale = locale
+        self.main_tab = main_tab
         self.mark = mark
         self.narrow = narrow
         self.pending = pending
@@ -4814,6 +4817,7 @@ public struct Screen: Codable, Equatable, Sendable {
         self.refresh = refresh
         self.search = search
         self.show = show
+        self.side_stack = side_stack
         self.sites = sites
         self.source = source
         self.state = state
@@ -5040,8 +5044,9 @@ public struct Section: Codable, Equatable, Sendable {
     public var show: Expr?
     public var side: SectionSide?
     public var stretch: Gesture?
+    public var tab: String?
 
-    public init(backdrop: BackdropLayer? = nil, bar: [Act]? = nil, blocks: [Block], column: SectionColumn? = nil, columns: Bool? = nil, drawer: String? = nil, fold: SectionFold? = nil, foot: SectionFoot? = nil, footer: String? = nil, frame: SectionFrame? = nil, header: String? = nil, id: String? = nil, look: SectionLook? = nil, move: Gesture? = nil, show: Expr? = nil, side: SectionSide? = nil, stretch: Gesture? = nil) {
+    public init(backdrop: BackdropLayer? = nil, bar: [Act]? = nil, blocks: [Block], column: SectionColumn? = nil, columns: Bool? = nil, drawer: String? = nil, fold: SectionFold? = nil, foot: SectionFoot? = nil, footer: String? = nil, frame: SectionFrame? = nil, header: String? = nil, id: String? = nil, look: SectionLook? = nil, move: Gesture? = nil, show: Expr? = nil, side: SectionSide? = nil, stretch: Gesture? = nil, tab: String? = nil) {
         self.backdrop = backdrop
         self.bar = bar
         self.blocks = blocks
@@ -5059,6 +5064,7 @@ public struct Section: Codable, Equatable, Sendable {
         self.show = show
         self.side = side
         self.stretch = stretch
+        self.tab = tab
     }
 }
 

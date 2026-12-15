@@ -29,6 +29,15 @@ export function columns(b: Blk): [Blk[], Blk[], Blk[], Blk[]] | null {
   return (start?.length || end?.length) && main.length ? [rest.filter(rail), start ?? [], main, end ?? []] : null;
 }
 
+const PHONE_TABS = 6;
+
+/// The labels of the tab row a phone draws over split screen `b` with main blocks `main` and end side sections `end`, the main tab's first, or null when they stack or sit in a drawer or a pill's sheet, as the crate's `Screen::phone_tabs`.
+export function phoneTabs(b: Blk, main: Blk[], end: Blk[]): string[] | null {
+  if (isBlk(b["pill"]) || b["side_stack"] === true || !end.length || end.length > PHONE_TABS || end.some((x) => str(x, "drawer") !== null)) return null;
+  const first = main[0]?.["type"] === "section" ? str(main[0], "header") : null;
+  return [str(b, "main_tab") ?? first ?? str(b, "title") ?? "Main", ...end.map((x) => str(x, "tab") ?? str(x, "header") ?? "Details")];
+}
+
 /// A side column as drawn: its classes (`start`, `rail` when every section in it is folded shut, `insp` and `shut` for a header pill's inspector), the id its drawer opens by and the drawer button's label from its first section with `drawer` (empty under a pill, which opens it).
 export function sideColumn(bs: Blk[], start: boolean, screen: string, pill?: { open?: boolean | null } | null): { cls: string; id: string; drawer: string | null; label: string } {
   const shut = (x: Blk) => isBlk(x["fold"]) && x["fold"]["open"] === false;

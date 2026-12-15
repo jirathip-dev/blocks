@@ -191,6 +191,7 @@
           "header": "Trip summary",
           "id": "trip",
           "side": true,
+          "tab": "Trip",
           "type": "section"
         },
         {
@@ -371,6 +372,7 @@
         "title": "Run 15 · Dock St"
       },
       "id": "rail",
+      "side_stack": true,
       "title": "Run 15 · Dock St",
       "type": "screen"
     },

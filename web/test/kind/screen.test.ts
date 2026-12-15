@@ -9,8 +9,8 @@ test("a screen with a side section splits into a main column and a named side co
   strictEqual(e.className, "scr split b b-screen");
   const cols = part(e, "scr-cols");
   deepStrictEqual(e.children.map((x) => x.className), ["tabh", "scr-cols"]);
-  const [main, side] = cols.children;
-  deepStrictEqual([main.className, side.tagName, side.className], ["scr-main", "ASIDE", "scr-side"]);
+  const [tabs, main, side] = cols.children;
+  deepStrictEqual([tabs.className, main.className, side.tagName, side.className], ["scr-tabs", "scr-main", "ASIDE", "scr-side"]);
   deepStrictEqual(ids(main), ["lines", "report", "next"]);
   deepStrictEqual(ids(side), ["trip", "customer"]);
   strictEqual(side.getAttribute("aria-label"), "Trip summary, Customer");
@@ -56,4 +56,28 @@ test("a screen's bar draws its mark, trail and aside around the title, its actio
   strictEqual(part(bar, "sbl").children[0].className, "sbd");
   const plain = part(render({ type: "screen", id: "s", title: "S", status: { text: "idle" } }, ctx()), "tabh");
   deepStrictEqual(plain.children.map((x) => x.className), ["tw b-screen__title as-screen-label", "sbl"]);
+});
+
+test("a phone's tab row names the main tab by main_tab, else the first main section's header, else the title, and each side section by its tab, else its header", () => {
+  const sec = (id, more) => ({ type: "section", id, blocks: [], ...more });
+  const labels = (s) => {
+    const row = render({ type: "screen", id: "s", title: "Run", ...s }, ctx()).querySelector(".scr-tabs");
+    return row && row.children.map((x) => x.textContent);
+  };
+  deepStrictEqual(labels({ blocks: [sec("a", { header: "Lines" }), sec("b", { side: true, header: "Trip", tab: "T" }), sec("c", { side: "end" })] }), ["Lines", "T", "Details"]);
+  deepStrictEqual(labels({ main_tab: "Chat", blocks: [sec("a", { header: "Lines" }), sec("b", { side: true, header: "Trip" })] }), ["Chat", "Trip"]);
+  deepStrictEqual(labels({ blocks: [{ type: "text", id: "t", text: "x" }, sec("b", { side: true, header: "Trip" })] }), ["Run", "Trip"]);
+});
+
+test("a screen's side sections stack with no tab row when it opts out, sits them in a drawer or a pill's sheet, has only start ones or more than six", () => {
+  const sec = (id, more) => ({ type: "section", id, header: id, blocks: [], ...more });
+  const main = sec("m", {});
+  const ends = (n) => Array.from({ length: n }, (_, i) => sec(`e${i}`, { side: true }));
+  const tabbed = (s) => !!render({ type: "screen", id: "s", title: "S", ...s }, ctx()).querySelector(".scr-tabs");
+  strictEqual(tabbed({ blocks: [main, ...ends(6)] }), true);
+  strictEqual(tabbed({ blocks: [main, ...ends(7)] }), false);
+  strictEqual(tabbed({ side_stack: true, blocks: [main, ...ends(1)] }), false);
+  strictEqual(tabbed({ blocks: [main, sec("d", { side: true, drawer: "Details" })] }), false);
+  strictEqual(tabbed({ pill: { title: "P" }, blocks: [main, ...ends(1)] }), false);
+  strictEqual(tabbed({ blocks: [main, sec("st", { side: "start" })] }), false);
 });

@@ -17,6 +17,8 @@ internal struct ScreenBlock: View {
     @FocusState private var typing: Bool
     @Environment(\.horizontalSizeClass) private var size
     @State private var inspecting: Bool?
+    @State private var tab = 0
+    @Environment(\.splitDetail) private var detail
     internal let block: Screen
 
     internal init(block: Screen) {
@@ -312,36 +314,63 @@ internal struct ScreenBlock: View {
             let sheet = block.pill != nil && size == .compact
             let end = block.pill == nil || (open.wrappedValue && !sheet) ? ends : []
             let endContext: ProsePreset = block.pill != nil ? .compact : .body
+            let column = Token.s4 * (detail ? 16 : 20)
+            let tabs = Self.phoneTabs(block, mains: mains, ends: end)
+            let at = tab < (tabs?.count ?? 0) ? tab : 0
             BlockStack(blocks: rest.filter(Self.rail), spacing: gap)
             ViewThatFits(in: .horizontal) {
                 HStack(alignment: .top, spacing: gap) {
                     if !start.isEmpty {
                         BlockStack(blocks: start, spacing: gap).environment(\.pillRows, true)
                             .environment(\.proseContext, .body)
-                            .frame(width: Token.s4 * 20, alignment: .leading)
+                            .frame(width: column, alignment: .leading)
                     }
                     main.frame(minWidth: Token.s4 * 23, idealWidth: Token.s4 * 23, maxWidth: .infinity, alignment: .leading)
                     if !end.isEmpty {
                         BlockStack(blocks: end, spacing: gap).environment(\.proseContext, endContext)
-                            .frame(width: Token.s4 * 20, alignment: .leading)
+                            .frame(width: column, alignment: .leading)
                     }
                 }
                 VStack(alignment: .leading, spacing: gap) {
+                    if let tabs { ScreenTabs(labels: tabs, at: $tab) }
                     if !start.isEmpty {
                         BlockStack(blocks: start, spacing: gap).environment(\.pillRows, true)
                             .environment(\.proseContext, .body)
                     }
-                    main
-                    if !end.isEmpty { BlockStack(blocks: end, spacing: gap).environment(\.proseContext, endContext) }
+                    if tabs == nil {
+                        main
+                        if !end.isEmpty { BlockStack(blocks: end, spacing: gap).environment(\.proseContext, endContext) }
+                    } else {
+                        if at == 0 { main } else { Self.hidden(mains) }
+                        ForEach(Array(end.enumerated()), id: \.offset) { i, b in
+                            if i + 1 == at {
+                                BlockStack(blocks: [b], spacing: gap).environment(\.proseContext, endContext)
+                            } else {
+                                Self.hidden([b])
+                            }
+                        }
+                    }
                 }
             }
             .sheet(isPresented: Binding { sheet && open.wrappedValue } set: { open.wrappedValue = $0 }) {
                 BlockStack(blocks: ends, spacing: gap).environment(\.proseContext, endContext).padding(Token.s4)
             }
-            if end.isEmpty {
-                ForEach(Array(ends.enumerated()), id: \.offset) { _, b in Color.clear.frame(width: 0, height: 0).modifier(Reported(block: b, hidden: true)) }
-            }
+            if end.isEmpty { Self.hidden(ends) }
         }
+    }
+
+    private static func hidden(_ blocks: [Block]) -> some View {
+        ForEach(Array(blocks.enumerated()), id: \.offset) { _, b in Color.clear.frame(width: 0, height: 0).modifier(Reported(block: b, hidden: true)) }
+    }
+
+    private static func phoneTabs(_ block: Screen, mains: [Block], ends: [Block]) -> [String]? {
+        let sections = ends.compactMap { b -> Blocks.Section? in if case .section(let s) = b { s } else { nil } }
+        let drawer = sections.contains { $0.drawer?.isEmpty == false }
+        guard block.pill == nil, block.side_stack != true, !sections.isEmpty, sections.count <= 6, !drawer else { return nil }
+        let named = { (s: String?) in s.flatMap { $0.isEmpty ? nil : $0 } }
+        var first: String?
+        if case .some(.section(let s)) = mains.first { first = named(s.header) }
+        return [named(block.main_tab) ?? first ?? named(block.title) ?? "Main"] + sections.map { named($0.tab) ?? named($0.header) ?? "Details" }
     }
 
     private static func runs(_ all: [Block]) -> [[Block]] {
@@ -366,6 +395,32 @@ internal struct ScreenBlock: View {
         case .sectionEdge(let e) where e == .end: return false
         default: return nil
         }
+    }
+}
+
+/// A phone's row of tabs over a screen: its main blocks, then each end side section, one shown at a time.
+internal struct ScreenTabs: View {
+    @Environment(\.look) private var look
+    internal let labels: [String]
+    @Binding internal var at: Int
+
+    internal var body: some View {
+        ScrollView(.horizontal) {
+            HStack(spacing: Token.s2) {
+                ForEach(Array(labels.enumerated()), id: \.offset) { i, label in
+                    Button { at = i } label: {
+                        Text(label).ui(Token.fs, .semibold, look)
+                            .foregroundStyle(i == at ? look.palette.background : look.palette.foreground)
+                            .padding(.horizontal, Token.s3).frame(minHeight: Scale.hit)
+                            .background(i == at ? look.palette.link : look.palette.edge.opacity(Token.wash), in: look.pill)
+                            .contentShape(look.pill)
+                    }
+                    .buttonStyle(.plain).pointer()
+                    .accessibilityAddTraits(i == at ? .isSelected : [])
+                }
+            }
+        }
+        .scrollIndicators(.hidden)
     }
 }
 

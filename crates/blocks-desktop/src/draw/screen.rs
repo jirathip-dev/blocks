@@ -1,6 +1,6 @@
 use blocks::theme::ProseRole;
 use blocks::{Act, Block, Built, Screen, ScreenCall, ScreenFooter, ScreenPill, ScreenWidth, SectionEdge, SectionSide, Tone};
-use egui::{Align, Button, Color32, Frame, Layout, RichText, Role, Stroke, Ui, WidgetInfo};
+use egui::{Align, Button, Color32, Frame, Id, Layout, RichText, Role, Stroke, Ui, WidgetInfo};
 
 use crate::act;
 use crate::bidi;
@@ -15,6 +15,7 @@ pub(super) const DRAW: Option<Draw<Screen>> = Some(draw);
 
 const WIDE: f32 = 760.0;
 const FOOT_WIDE: f32 = 480.0;
+const TAP: f32 = 44.0;
 
 fn draw(b: &Screen, ui: &mut Ui, cx: &mut Cx<'_>) {
     cx.prose = ProseRole::Doc;
@@ -235,15 +236,15 @@ fn columns(b: &Screen, all: &[Block], foot: Option<&ScreenFooter>, ui: &mut Ui, 
         return;
     }
     cx.blocks(ui, &rails);
-    sides(&start, &main, &end, b.pill.is_some(), foot, ui, cx);
+    sides(b, &start, &main, &end, foot, ui, cx);
     cx.blocks(ui, &hid);
 }
 
 fn sides(
+    b: &Screen,
     start: &[Block],
     main: &[Block],
     end: &[Block],
-    inspector: bool,
     foot: Option<&ScreenFooter>,
     ui: &mut Ui,
     cx: &mut Cx<'_>,
@@ -255,7 +256,7 @@ fn sides(
         cx.blocks(ui, col);
         cx.prose = was;
     };
-    let end_role = if inspector { ProseRole::Compact } else { ProseRole::Body };
+    let end_role = if b.pill.is_some() { ProseRole::Compact } else { ProseRole::Body };
     if avail >= WIDE {
         let gap = ui.spacing().item_spacing.x * 2.0;
         let two = !start.is_empty() && !end.is_empty();
@@ -285,12 +286,57 @@ fn sides(
         });
         return;
     }
+    let at = b.phone_tabs().map(|tabs| tab_row(b, &tabs, ui, cx));
     draw_col(start, ProseRole::Body, ui, cx);
-    cx.blocks(ui, main);
-    draw_col(end, end_role, ui, cx);
-    if let Some(f) = foot {
-        footer(f, ui, cx);
+    narrow(at, main, end, end_role, foot, ui, cx);
+}
+
+fn narrow(at: Option<usize>, main: &[Block], end: &[Block], role: ProseRole, foot: Option<&ScreenFooter>, ui: &mut Ui, cx: &mut Cx<'_>) {
+    let shown = |i: usize| at.is_none_or(|a| a == i);
+    if shown(0) {
+        cx.blocks(ui, main);
+    } else {
+        for x in main {
+            cx.skip(x);
+        }
     }
+    if at == Some(0) {
+        if let Some(f) = foot {
+            footer(f, ui, cx);
+        }
+    }
+    let was = cx.prose;
+    cx.prose = role;
+    for (i, x) in end.iter().enumerate() {
+        if shown(i + 1) {
+            cx.blocks(ui, std::slice::from_ref(x));
+        } else {
+            cx.skip(x);
+        }
+    }
+    cx.prose = was;
+    if at.is_none() {
+        if let Some(f) = foot {
+            footer(f, ui, cx);
+        }
+    }
+}
+
+fn tab_row(b: &Screen, tabs: &[String], ui: &mut Ui, cx: &Cx<'_>) -> usize {
+    let key = Id::unique(("screen-tab", b.id.as_deref().unwrap_or("screen")));
+    let mut at = ui.data(|d| d.get_temp::<usize>(key)).filter(|i| *i < tabs.len()).unwrap_or_default();
+    ui.horizontal_wrapped(|ui| {
+        for (i, tab) in tabs.iter().enumerate() {
+            let chip = Button::selectable(i == at, bidi::text(ui, tab.as_str()))
+                .corner_radius(cx.look.pill_radius())
+                .min_size(egui::vec2(0.0, TAP));
+            if ui.add(chip).clicked() {
+                at = i;
+                ui.data_mut(|d| d.insert_temp(key, i));
+            }
+        }
+    });
+    at
 }
 
 pub(super) fn footer(f: &ScreenFooter, ui: &mut Ui, cx: &mut Cx<'_>) {

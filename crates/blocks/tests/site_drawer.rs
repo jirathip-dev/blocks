@@ -136,3 +136,90 @@ fn a_drawer_on_a_section_that_is_no_side_section_and_a_phone_on_a_bar_are_shape_
         }]
     );
 }
+
+#[test]
+fn a_phone_draws_end_side_sections_as_tabs_labelled_as_the_typed_screen_names_them() {
+    let ends = |n: usize| {
+        (0..n)
+            .map(|i| side(&format!("e{i}"), &json!(true), &json!({})))
+            .collect::<Vec<_>>()
+    };
+    let cases = [
+        (
+            json!([
+                main_block(),
+                side("trip", &json!(true), &json!({"tab": "Trip"})),
+                side("who", &json!("end"), &json!({"header": ""}))
+            ]),
+            json!({}),
+            Some(vec!["Costing", "Trip", "Details"]),
+        ),
+        (
+            json!([
+                side("lines", &json!(false), &json!({})),
+                side("trip", &json!(true), &json!({}))
+            ]),
+            json!({}),
+            Some(vec!["lines", "trip"]),
+        ),
+        (
+            json!([main_block(), side("trip", &json!(true), &json!({}))]),
+            json!({"main_tab": "Chat"}),
+            Some(vec!["Chat", "trip"]),
+        ),
+        (
+            json!([main_block(), side("trip", &json!(true), &json!({}))]),
+            json!({"side_stack": true}),
+            None,
+        ),
+        (
+            json!([main_block(), side("trip", &json!(true), &json!({"drawer": "Trip"}))]),
+            json!({}),
+            None,
+        ),
+        (
+            json!([main_block(), side("trip", &json!(true), &json!({}))]),
+            json!({"pill": {"title": "P"}}),
+            None,
+        ),
+        (
+            json!([main_block(), side("list", &json!("start"), &json!({}))]),
+            json!({}),
+            None,
+        ),
+        (
+            Value::Array([vec![main_block()], ends(6)].concat()),
+            json!({}),
+            Some(vec!["Costing", "e0", "e1", "e2", "e3", "e4", "e5"]),
+        ),
+        (Value::Array([vec![main_block()], ends(7)].concat()), json!({}), None),
+    ];
+    for (blocks, more, want) in cases {
+        tabbed_as(&blocks, &more, want.as_deref());
+    }
+}
+
+fn tabbed_as(blocks: &Value, more: &Value, want: Option<&[&str]>) {
+    let mut s = screen(blocks);
+    s.as_object_mut().unwrap().extend(more.as_object().unwrap().clone());
+    let typed: blocks::Screen = serde_json::from_value(s.clone()).unwrap();
+    assert_eq!(
+        typed.phone_tabs(),
+        want.map(|w| w.iter().map(|x| (*x).to_owned()).collect()),
+        "{s}"
+    );
+    let page = site::fragment(&Built::new(s.clone()), "/act");
+    let labels: Vec<&str> = page
+        .split("<label class=\"scr-tab\">")
+        .skip(1)
+        .filter_map(|x| x.split_once('>')?.1.split_once("</label>").map(|y| y.0))
+        .collect();
+    assert_eq!(labels, want.unwrap_or_default(), "{page}");
+    if want.is_some() {
+        assert!(page.contains("<div class=\"scr-tabs\" role=\"radiogroup\" aria-label=\"Costing\"><label class=\"scr-tab\"><input type=\"radio\" name=\"scr-s-tab\" value=\"0\" checked=\"\">"), "{page}");
+        assert!(
+            page.find("class=\"scr-tabs\"") < page.find("class=\"scr-main\""),
+            "{page}"
+        );
+    }
+}

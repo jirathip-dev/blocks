@@ -1,6 +1,7 @@
 {
   "blocks": [],
   "id": "rail",
+  "side_stack": true,
   "title": "Run 15 · Dock St",
   "type": "screen"
 }

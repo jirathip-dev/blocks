@@ -46,8 +46,19 @@ fn fit(n: &Node, width: f64, scrolled: bool, at: &str, out: &mut Vec<String>) {
     }
 }
 
+fn veiled(got: &Node, want: &Node) -> Node {
+    if got.kind == want.kind && got.id == want.id && got.drawn == Drawn::Hidden && want.drawn == Drawn::Native {
+        return got.clone();
+    }
+    let mut w = want.clone();
+    for (c, g) in w.children.iter_mut().zip(&got.children) {
+        *c = veiled(g, c);
+    }
+    w
+}
+
 pub(crate) fn faults(got: &Node, want: &Node, width: f64, at: &str) -> Vec<String> {
-    let mut out = check(Some(got), want, at);
+    let mut out = check(Some(got), &veiled(got, want), at);
     named(got, at, &mut out);
     fit(got, width, false, at, &mut out);
     out

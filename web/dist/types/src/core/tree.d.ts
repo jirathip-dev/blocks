@@ -7,6 +7,7 @@ export declare const isBlk: (v: unknown) => v is Blk;
 export declare const blks: (v: unknown) => Blk[];
 export declare const named: (b: Blk, t: string) => string;
 export declare function columns(b: Blk): [Blk[], Blk[], Blk[], Blk[]] | null;
+export declare function phoneTabs(b: Blk, main: Blk[], end: Blk[]): string[] | null;
 export declare function sideColumn(bs: Blk[], start: boolean, screen: string, pill?: {
     open?: boolean | null;
 } | null): {

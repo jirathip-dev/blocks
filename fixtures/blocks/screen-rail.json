@@ -107,5 +107,6 @@
       ],
       "side": true
     }
-  ]
+  ],
+  "side_stack": true
 }

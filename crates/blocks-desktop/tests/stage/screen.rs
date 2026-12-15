@@ -366,3 +366,23 @@ fn a_pinned_table_seam_draws_its_shadow_instead_of_an_edge_fade() {
         "a pinned end seam has its shadow, so no fade stacks on it: {pinned} vs {plain}"
     );
 }
+
+#[test]
+fn a_phone_draws_side_sections_as_tabs_over_the_screen_and_a_wide_window_draws_the_column() {
+    let mut r = sized(fixture("screen-side.json"), Some(PHONE));
+    assert!(r.has("Lines · 4 of 6") && r.has("Trip") && r.has("Customer"));
+    assert!(r.has("Sourdough loaf × 24") && !r.has("Vehicle") && !r.has("Ana Marlow"));
+    r.press("Customer");
+    r.pass(vec![]);
+    assert!(r.has("Ana Marlow") && !r.has("Sourdough loaf × 24") && !r.has("Vehicle"));
+    r.press("Trip");
+    r.pass(vec![]);
+    assert!(r.has("Vehicle") && !r.has("Ana Marlow"));
+    let wide = sized(
+        fixture("screen-side.json"),
+        Some(Rect::from_min_max(pos2(0.0, 0.0), pos2(1440.0, 900.0))),
+    );
+    assert!(!wide.has("Trip") && wide.has("Sourdough loaf × 24") && wide.has("Vehicle") && wide.has("Ana Marlow"));
+    let stacked = sized(fixture("screen-rail.json"), Some(PHONE));
+    assert!(stacked.has("Sourdough loaf × 24") && stacked.has("stops left"));
+}
