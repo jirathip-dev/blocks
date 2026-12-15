@@ -53,6 +53,7 @@ export const words: Record<string, [en: string, th: string]> = {
   retry: ["retry", "ลองอีกครั้ง"],
   dismiss: ["dismiss", "ปิด"],
   image: ["images", "รูปภาพ"],
+  photo: ["photo", "รูปถ่าย"],
   pdf: ["PDF", "PDF"],
   sheet: ["sheets", "ไฟล์ตาราง"],
   or: [" or ", " หรือ "],

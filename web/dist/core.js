@@ -446,6 +446,7 @@ var words = {
   retry: ["retry", "\u0E25\u0E2D\u0E07\u0E2D\u0E35\u0E01\u0E04\u0E23\u0E31\u0E49\u0E07"],
   dismiss: ["dismiss", "\u0E1B\u0E34\u0E14"],
   image: ["images", "\u0E23\u0E39\u0E1B\u0E20\u0E32\u0E1E"],
+  photo: ["photo", "\u0E23\u0E39\u0E1B\u0E16\u0E48\u0E32\u0E22"],
   pdf: ["PDF", "PDF"],
   sheet: ["sheets", "\u0E44\u0E1F\u0E25\u0E4C\u0E15\u0E32\u0E23\u0E32\u0E07"],
   or: [" or ", " \u0E2B\u0E23\u0E37\u0E2D "],
@@ -18750,7 +18751,18 @@ function refused(x, name, mime, size) {
   return x.mb != null && size > x.mb * 1048576 ? "size" : void 0;
 }
 var sized2 = (n) => n >= 1048576 ? `${(n / 1048576).toFixed(1)} MB` : `${Math.max(1, Math.round(n / 1024))} KB`;
-var kinds2 = (x, w) => (x.accept ?? []).map((a) => w(a) || a).join(w("or"));
+var EXT = [["text/plain", ".txt"], ["wordprocessingml.document", ".docx"], ["presentationml.presentation", ".pptx"], ["application/msword", ".doc"], ["application/vnd.ms-excel", ".xls"]];
+function kindOf(accept) {
+  const a = accept.trim().toLowerCase();
+  if (a === "image" || a.startsWith("image/")) return "image";
+  if (a === "pdf" || a === ".pdf" || a === "application/pdf") return "pdf";
+  if (a === "sheet" || a === ".csv" || a === ".xlsx" || a === "text/csv" || a.endsWith("spreadsheetml.sheet")) return "sheet";
+  const known = EXT.find(([m]) => a.endsWith(m));
+  if (known) return known[1];
+  const [main, sub] = a.split("/");
+  return sub === void 0 ? a : sub === "*" ? main ?? a : `.${sub.split(/[.+-]/).pop() ?? sub}`;
+}
+var kinds2 = (x, w) => [...new Set((x.accept ?? []).map((a) => x.style === "photo" && kindOf(a) === "image" ? "photo" : kindOf(a)))].map((k) => w(k) || k).join(w("or"));
 function hint(x, w, on) {
   if (!on) return w("off");
   const mb = x.mb != null ? fill2(w(x.many ? "each" : "upTo"), { mb: x.mb }) : "";

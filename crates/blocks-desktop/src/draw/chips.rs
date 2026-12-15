@@ -1,6 +1,6 @@
 use blocks::theme::LabelRole;
 use blocks::{Choice, ChoiceMode, ChoiceOption};
-use egui::{vec2, Button, Id, ScrollArea, Ui};
+use egui::{vec2, Button, Id, RichText, ScrollArea, Ui};
 use serde_json::Value;
 
 use crate::act;
@@ -12,6 +12,17 @@ pub(super) const DRAW: Option<Draw<Choice>> = super::choice::DRAW;
 pub(super) const FILL: &str = "blocks-fill";
 
 pub(super) fn draw(b: &Choice, name: &str, ui: &mut Ui, cx: &mut Cx<'_>) {
+    if let Some(q) = &b.question {
+        let label = RichText::new(q).strong().color(cx.look.fg(ui));
+        if ui.available_width() >= 600.0 {
+            ui.horizontal_top(|ui| {
+                bidi::label(ui, label);
+                ui.vertical(|ui| strip(b, name, ui, cx, options));
+            });
+            return;
+        }
+        bidi::label(ui, label);
+    }
     strip(b, name, ui, cx, options);
 }
 

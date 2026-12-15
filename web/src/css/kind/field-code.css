@@ -1,5 +1,4 @@
 .fd:has(>.otp){flex-wrap:wrap;padding-block:var(--s1)}
-.form.say:has(.otp){flex-wrap:wrap}
 .form.say .fd:has(>.otp){flex:1 0 100%}
 .otp{position:relative;flex:1 1 100%;display:flex;min-width:0}
 .otb{display:flex;flex:1;gap:var(--s2);min-width:0}

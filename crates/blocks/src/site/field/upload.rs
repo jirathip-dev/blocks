@@ -8,6 +8,35 @@ const MIMES: &[(&str, &str)] = &[
     ("sheet", ".csv,.xlsx,text/csv"),
 ];
 
+const EXT: &[(&str, &str)] = &[
+    ("text/plain", ".txt"),
+    ("wordprocessingml.document", ".docx"),
+    ("presentationml.presentation", ".pptx"),
+    ("application/msword", ".doc"),
+    ("application/vnd.ms-excel", ".xls"),
+];
+
+fn kind_of(accept: &str) -> String {
+    let a = accept.trim().to_lowercase();
+    if a == "image" || a.starts_with("image/") {
+        return "image".to_owned();
+    }
+    if ["pdf", ".pdf", "application/pdf"].contains(&a.as_str()) {
+        return "pdf".to_owned();
+    }
+    if ["sheet", ".csv", ".xlsx", "text/csv"].contains(&a.as_str()) || a.ends_with("spreadsheetml.sheet") {
+        return "sheet".to_owned();
+    }
+    if let Some((_, ext)) = EXT.iter().find(|(m, _)| a.ends_with(m)) {
+        return (*ext).to_owned();
+    }
+    match a.split_once('/') {
+        None => a,
+        Some((main, "*")) => main.to_owned(),
+        Some((_, sub)) => format!(".{}", sub.rsplit(['.', '+', '-']).next().unwrap_or(sub)),
+    }
+}
+
 pub(super) fn view(w: &mut W<'_>, x: &Value, attrs: &[(&str, &str)]) {
     let photo = get(x, "style") == Some("photo");
     let mut kinds: Vec<&str> = list(x, "accept").iter().filter_map(Value::as_str).collect();
@@ -30,7 +59,17 @@ pub(super) fn view(w: &mut W<'_>, x: &Value, attrs: &[(&str, &str)]) {
     if on(x, "many") && !photo {
         attrs.push(("multiple", ""));
     }
-    let names: Vec<&str> = kinds
+    let mut keys: Vec<String> = Vec::new();
+    for k in &kinds {
+        let key = match kind_of(k) {
+            key if photo && key == "image" => "photo".to_owned(),
+            key => key,
+        };
+        if !keys.contains(&key) {
+            keys.push(key);
+        }
+    }
+    let names: Vec<&str> = keys
         .iter()
         .map(|k| Some(w.locale.word(k)).filter(|t| !t.is_empty()).unwrap_or(k))
         .collect();

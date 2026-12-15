@@ -45,8 +45,29 @@ private func takes(_ kind: Accept, _ name: String, _ mime: String) -> Bool {
     }
 }
 
+private let extensions = [
+    ("text/plain", ".txt"), ("wordprocessingml.document", ".docx"), ("presentationml.presentation", ".pptx"),
+    ("application/msword", ".doc"), ("application/vnd.ms-excel", ".xls"),
+]
+
+private func uploadKind(_ accept: String) -> String {
+    let a = accept.trimmingCharacters(in: .whitespaces).lowercased()
+    if a == "image" || a.hasPrefix("image/") { return "image" }
+    if ["pdf", ".pdf", "application/pdf"].contains(a) { return "pdf" }
+    if ["sheet", ".csv", ".xlsx", "text/csv"].contains(a) || a.hasSuffix("spreadsheetml.sheet") { return "sheet" }
+    if let known = extensions.first(where: { a.hasSuffix($0.0) }) { return known.1 }
+    let parts = a.split(separator: "/", maxSplits: 1).map(String.init)
+    guard parts.count == 2 else { return a }
+    if parts[1] == "*" { return parts[0] }
+    return "." + (parts[1].split(whereSeparator: { ".+-".contains($0) }).last.map(String.init) ?? parts[1])
+}
+
 extension UploadField {
-    private var kinds: String { (accept ?? []).map { fieldWord($0.rawValue) }.joined(separator: fieldWord("or")) }
+    private var kinds: String {
+        (accept ?? []).map { uploadKind($0.rawValue) }
+            .reduce(into: [String]()) { keys, key in if !keys.contains(key) { keys.append(key) } }
+            .map { fieldWord($0) }.joined(separator: fieldWord("or"))
+    }
 
     /// The rows the field starts with: each of its `files`, done.
     public var held: [FileRow] {

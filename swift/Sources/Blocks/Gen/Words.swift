@@ -54,6 +54,7 @@ public let fieldWords: [String: (en: String, th: String)] = [
     "retry": (en: "retry", th: "ลองอีกครั้ง"),
     "dismiss": (en: "dismiss", th: "ปิด"),
     "image": (en: "images", th: "รูปภาพ"),
+    "photo": (en: "photo", th: "รูปถ่าย"),
     "pdf": (en: "PDF", th: "PDF"),
     "sheet": (en: "sheets", th: "ไฟล์ตาราง"),
     "or": (en: " or ", th: " หรือ "),

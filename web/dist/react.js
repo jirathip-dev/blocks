@@ -256,6 +256,7 @@ var words = {
   retry: ["retry", "\u0E25\u0E2D\u0E07\u0E2D\u0E35\u0E01\u0E04\u0E23\u0E31\u0E49\u0E07"],
   dismiss: ["dismiss", "\u0E1B\u0E34\u0E14"],
   image: ["images", "\u0E23\u0E39\u0E1B\u0E20\u0E32\u0E1E"],
+  photo: ["photo", "\u0E23\u0E39\u0E1B\u0E16\u0E48\u0E32\u0E22"],
   pdf: ["PDF", "PDF"],
   sheet: ["sheets", "\u0E44\u0E1F\u0E25\u0E4C\u0E15\u0E32\u0E23\u0E32\u0E07"],
   or: [" or ", " \u0E2B\u0E23\u0E37\u0E2D "],

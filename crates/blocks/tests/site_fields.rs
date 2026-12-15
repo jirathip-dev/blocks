@@ -46,3 +46,27 @@ fn a_range_with_presets_draws_a_chip_each_resolved_against_the_screens_today_and
         assert!(out.contains(want), "{want}\n{out}");
     }
 }
+
+#[test]
+fn an_upload_names_what_it_takes_in_words_and_keeps_the_raw_types_in_its_accept() {
+    let hint = |field: serde_json::Value, locale: serde_json::Value| {
+        let out = html(&json!([field]), &locale);
+        let at = out.find(r#"<span class="fuh">"#).map_or(0, |i| i + 18);
+        out[at..at + out[at..].find('<').unwrap_or(0)].to_owned()
+    };
+    let doc = json!({"type": "upload", "name": "doc", "accept": ["application/pdf", "image/*"]});
+    assert_eq!(hint(doc.clone(), json!({})), "PDF or images");
+    assert_eq!(hint(doc.clone(), json!({"lang": "th"})), "PDF หรือ รูปภาพ");
+    assert!(html(&json!([doc]), &json!({})).contains(r#"accept="application/pdf,image/*""#));
+    let sheet = json!({"type": "upload", "name": "s", "accept": ["application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", ".csv"]});
+    assert_eq!(hint(sheet, json!({})), "sheets");
+    let other = json!({"type": "upload", "name": "o", "accept": ["application/vnd.openxmlformats-officedocument.wordprocessingml.document", ".key"]});
+    assert_eq!(hint(other, json!({})), ".docx or .key");
+    assert_eq!(
+        hint(
+            json!({"type": "upload", "name": "p", "style": "photo", "accept": ["image/*"]}),
+            json!({})
+        ),
+        "photo"
+    );
+}

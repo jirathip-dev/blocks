@@ -1,10 +1,9 @@
-.form.say{position:sticky;bottom:calc(var(--hit) + var(--s2) + env(safe-area-inset-bottom));display:flex;align-items:center;gap:var(--s3);padding:var(--s2) 0;background:var(--bg);border-top:1px solid var(--line)}
-.form.say .fd{flex:1;min-width:0;border:0;min-height:0}
+.form.say{position:sticky;bottom:calc(var(--hit) + var(--s2) + env(safe-area-inset-bottom));display:flex;align-items:center;gap:var(--s3);padding:var(--s2) 0;background:var(--bg);border-top:1px solid var(--line);flex-wrap:wrap}
+.form.say .fd{flex:1 1 0;max-width:100%;border:0;min-height:0}
 .form.say .fd:has(>input[type=checkbox]:not([role])){min-height:var(--hit)}
 .form.say .fk:empty{display:none}
 .card .form.say{position:static;border:0;padding:0;background:none}
-.form.say:has(>.foot){flex-wrap:wrap}
-@media (max-width:599px){.form.say:has(>.fd~.fd){flex-wrap:wrap}.form.say:has(>.fd~.fd)>.fd{flex:1 0 100%}}
+@media (max-width:599px){.form.say:has(>.fd~.fd)>.fd{flex:1 0 100%}}
 .foot{display:flex;flex:1 0 100%;gap:var(--s3)}
 .foot>button,.foot>a.btn{flex:1 1 0;min-width:0}
 .form.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(max(calc(var(--hit) * 3),calc((100% - (var(--cols) - 1) * var(--s4)) / var(--cols))),1fr));gap:var(--s2) var(--s4);align-items:end}

@@ -29,7 +29,18 @@ export function refused(x: UploadField, name: string, mime: string, size: number
 }
 /// A size as the status line draws it: "320 KB", "14.2 MB".
 export const sized = (n: number): string => (n >= 1048576 ? `${(n / 1048576).toFixed(1)} MB` : `${Math.max(1, Math.round(n / 1024))} KB`);
-const kinds = (x: UploadField, w: Word) => (x.accept ?? []).map((a) => w(a) || a).join(w("or"));
+const EXT: [string, string][] = [["text/plain", ".txt"], ["wordprocessingml.document", ".docx"], ["presentationml.presentation", ".pptx"], ["application/msword", ".doc"], ["application/vnd.ms-excel", ".xls"]];
+function kindOf(accept: string): string {
+  const a = accept.trim().toLowerCase();
+  if (a === "image" || a.startsWith("image/")) return "image";
+  if (a === "pdf" || a === ".pdf" || a === "application/pdf") return "pdf";
+  if (a === "sheet" || a === ".csv" || a === ".xlsx" || a === "text/csv" || a.endsWith("spreadsheetml.sheet")) return "sheet";
+  const known = EXT.find(([m]) => a.endsWith(m));
+  if (known) return known[1];
+  const [main, sub] = a.split("/");
+  return sub === undefined ? a : sub === "*" ? (main ?? a) : `.${sub.split(/[.+-]/).pop() ?? sub}`;
+}
+const kinds = (x: UploadField, w: Word) => [...new Set((x.accept ?? []).map((a) => (x.style === "photo" && kindOf(a) === "image" ? "photo" : kindOf(a))))].map((k) => w(k) || k).join(w("or"));
 /// The hint under the list: the kinds it takes and the size limit, or that uploads are off.
 export function hint(x: UploadField, w: Word, on: boolean): string {
   if (!on) return w("off");

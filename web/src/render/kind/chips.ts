@@ -23,7 +23,7 @@ export function chips(b: Choice, c: Ctx): HTMLElement {
     s.append(o.acts?.length ? h("span", "tab", x, ...o.acts.map((a) => act(a, b, c))) : x);
   }
   if (b.across) scrollFade(s, "x");
-  return s;
+  return b.question ? h("div", "chq", h("span", "chq-q", b.question), s) : s;
 }
 
 const word = /^[\w-]+$/;
