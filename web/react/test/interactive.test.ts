@@ -35,6 +35,10 @@ for (const r of ["html", "react"] as const) {
       strictEqual(await shown(), null);
       await p.locator(".mfo").nth(1).click();
       await p.locator("dialog.mfv").dispatchEvent("pointerdown", { pointerType: "touch", clientY: 100 });
+      await p.locator("dialog.mfv").dispatchEvent("pointercancel", { pointerType: "touch", clientY: 100 });
+      await p.locator("dialog.mfv").dispatchEvent("pointerup", { pointerType: "touch", clientY: 300 });
+      strictEqual((await shown())?.open, true, "a cancelled press is no swipe");
+      await p.locator("dialog.mfv").dispatchEvent("pointerdown", { pointerType: "touch", clientY: 100 });
       await p.locator("dialog.mfv").dispatchEvent("pointerup", { pointerType: "touch", clientY: 300 });
       strictEqual(await shown(), null);
       await p.close();

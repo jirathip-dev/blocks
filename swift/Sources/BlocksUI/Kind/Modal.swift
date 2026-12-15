@@ -10,6 +10,12 @@ extension Modal {
     fileprivate var isWideDialog: Bool {
         effectiveVariant == .dialog && self.size == .modalScale(.wide)
     }
+
+    internal func doneOff(_ state: BlockState, _ values: [String: JSONValue]) -> Bool {
+        guard done?.off != true else { return true }
+        let json = (try? JSONValue(self)) ?? .null
+        return !Behaviour(json, state: Behaviour.state(json, edits: state.merging(values.mapValues(Lit.init)) { $1 })).says.isEmpty
+    }
 }
 
 internal struct ModalBlock: View {
@@ -30,6 +36,7 @@ internal struct ModalBlock: View {
 
 internal struct DrawerBlock: View {
     @Environment(\.look) private var look
+    @Environment(\.behaved) private var behaved
     @State private var values: [String: JSONValue] = [:]
     internal let block: Modal
 
@@ -83,7 +90,7 @@ internal struct DrawerBlock: View {
                 DismissButton(block: block, changed: !values.isEmpty)
             }
             if let done = block.done {
-                DoneButton(done: done, values: block.blocks.fieldValues.merging(values) { $1 })
+                DoneButton(done: done, values: block.blocks.fieldValues.merging(values) { $1 }, off: block.doneOff(behaved.state, values))
             }
         }
     }

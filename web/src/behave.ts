@@ -1,4 +1,5 @@
 import { ev, find, list, lit, own, read, rec, sound, start, type State, view } from "./core/eval.ts";
+import { doneOff } from "./core/kind/modal.ts";
 
 const typed = (i: HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement): string | number | boolean => {
   if (!(i instanceof HTMLInputElement)) return i.value;
@@ -21,6 +22,12 @@ const syncFolded = (root: HTMLElement, s: State): void => {
     const cur = w.querySelector<HTMLButtonElement>(".tmr:not(.tmch) .tmcbt[aria-expanded=true]")?.dataset["fold"] ?? "";
     if (cur !== want) w.dispatchEvent(new CustomEvent("tm-fold", { detail: { open: want || null } }));
   });
+};
+
+const sender = (e: HTMLElement, m: unknown, s: State): [Element | null, boolean] => {
+  const t = e.dataset["block"];
+  if (t === "modal") return [e.querySelector(":scope > .mdf > .mdo"), doneOff(rec(m) ? find(m, e.dataset["id"] ?? "") : undefined, s)];
+  return [t === "form" ? e.querySelector("[data-submit]") : e, false];
 };
 
 const pickTile = (target: EventTarget | null, state: () => State, edits: State): boolean => {
@@ -73,8 +80,8 @@ export function behave(root: HTMLElement, model: () => unknown): () => void {
         });
         return;
       }
-      const go = e.dataset["block"] === "form" ? e.querySelector("[data-submit]") : e;
-      if (go instanceof HTMLButtonElement) go.disabled = off;
+      const [go, held] = sender(e, model(), s);
+      if (go instanceof HTMLButtonElement) go.disabled = off || held;
     });
     root.querySelectorAll<HTMLButtonElement>("button[data-act]").forEach((b) => (b.disabled = v.acts.has(b.dataset["act"] ?? "")));
     root.querySelectorAll<HTMLElement>("td[data-act]").forEach((t) => t.toggleAttribute("aria-disabled", v.acts.has(t.dataset["act"] ?? "")));

@@ -1,6 +1,6 @@
 import { useContext, useLayoutEffect, useRef } from "react";
 import { type Block, type Modal, toneVar } from "../../../src/core/index.ts";
-import { boxed, moves, split, swipes, variant } from "../../../src/core/kind/modal.ts";
+import { boxed, doneOff, moves, split, swipes, variant } from "../../../src/core/kind/modal.ts";
 import { framed } from "../../../src/modal.ts";
 import { Cx } from "../act.ts";
 import { kids } from "../block.ts";
@@ -55,7 +55,7 @@ export function modal({ b, hooks }: V<Modal>) {
   const status = b.status ? h("span", `sbl ${b.status.tone ?? ""}`.trim(), null, h("i", "sbd", stv ? { style: { "--tc": stv } } : null), ticked(b.status.text, cx)) : null;
   const foot =
     cancel != null || ok != null || status
-      ? h("footer", "mdf", null, status, cancel != null ? btn(cancel, "mdc", undefined, undefined, {}) : null, ok != null ? btn(ok, `mdo${b.destructive ? " bad" : ""}`, undefined, b.done?.action, {}) : null)
+      ? h("footer", "mdf", null, status, cancel != null ? btn(cancel, "mdc", undefined, undefined, {}) : null, ok != null ? btn(ok, `mdo${b.destructive ? " bad" : ""}`, undefined, b.done?.action, {}, doneOff(b, cx.state)) : null)
       : null;
   return h(
     "dialog",

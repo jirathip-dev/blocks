@@ -1,4 +1,5 @@
-import { boxed, moves, split, swipes, variant } from "../../core/kind/modal.ts";
+import { start } from "../../core/eval.ts";
+import { boxed, doneOff, moves, split, swipes, variant } from "../../core/kind/modal.ts";
 import { toneVar } from "../../core/text.ts";
 import type { Act, Block, Label, Modal } from "../../gen/types.ts";
 import { type Done, framed, type Kept } from "../../modal.ts";
@@ -46,7 +47,7 @@ export function box(b: Modal, inner: HTMLElement[], o: { done: Done; store?: Kep
     const foot = h("footer", "mdf");
     if (b.status) foot.append(status(b.status));
     if (cancel != null) foot.append(btn(cancel, "mdc"));
-    if (ok != null) foot.append(btn(ok, `mdo${b.destructive ? " bad" : ""}`, undefined, b.done?.action));
+    if (ok != null) foot.append(Object.assign(btn(ok, `mdo${b.destructive ? " bad" : ""}`, undefined, b.done?.action), { disabled: doneOff(b, start(b)) }));
     d.append(foot);
   }
   if (v === "tool") d.append(at(el("span", "mdz"), { role: "slider", tabindex: "0", "aria-label": "resize", "aria-valuemin": "280", "aria-valuenow": "360", "aria-valuetext": "360 by 440" }), at(el("span", "mde"), { "aria-hidden": "true" }));

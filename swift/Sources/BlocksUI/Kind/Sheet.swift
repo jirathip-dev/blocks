@@ -3,6 +3,7 @@ import SwiftUI
 
 internal struct SheetBlock: View {
     @Environment(\.look) private var look
+    @Environment(\.behaved) private var behaved
     @State private var values: [String: JSONValue] = [:]
     internal let block: Modal
 
@@ -14,7 +15,7 @@ internal struct SheetBlock: View {
                 Text(block.title).ui(16, .semibold, look)
                 Spacer()
                 if let done = block.done {
-                    DoneButton(done: done, values: block.blocks.fieldValues.merging(values) { $1 })
+                    DoneButton(done: done, values: block.blocks.fieldValues.merging(values) { $1 }, off: block.doneOff(behaved.state, values))
                 }
             }
             ModalColumns(blocks: block.blocks, spacing: 14).environment(\.form, $values)

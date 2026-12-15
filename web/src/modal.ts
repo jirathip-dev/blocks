@@ -283,8 +283,9 @@ function wire(s: Live) {
   for (const x of s.d.querySelectorAll<HTMLElement>(".mdx, .mdc")) x.addEventListener("click", () => void dismiss(s));
   for (const t of ["input", "change"]) s.d.addEventListener(t, () => (s.dirty = true));
   away(s);
-  part(s, "mdo")?.addEventListener("click", () => {
+  part(s, "mdo")?.addEventListener("click", (e) => {
     const a = s.b.done;
+    if (e.currentTarget instanceof HTMLButtonElement && e.currentTarget.disabled) return;
     if (!a) return void dismiss(s);
     if (busy(s)) return;
     s.sending = true;

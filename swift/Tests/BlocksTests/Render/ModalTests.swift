@@ -53,4 +53,17 @@ extension RenderTests {
         XCTAssertEqual(try drawn(.modal(unknownWithWide), 1440, 0.85...1), 0, "unknown variant falls back to wide dialog trailing margin at 1440")
         XCTAssertGreaterThan(try drawn(.modal(unknownWithWide), 1440, 0.25...0.75), 0, "unknown variant wide dialog draws centred at 1440")
     }
+
+    func testAModalsDoneIsMutedWhileOffOrWhileAFieldCheckInsideFails() throws {
+        let link = try near(Look(still: true).palette.link)
+        let modal = { (off: Bool, value: String) in
+            try self.block(
+                #"{"type": "modal", "id": "new", "title": "New routine", "done": {"label": "save", "action": "save", "off": \#(off)}, "blocks": [{"type": "form", "id": "f", "fields": [{"type": "text", "name": "title", "label": "Title", "value": "\#(value)", "checks": [{"ok": {"is": {"value": {"get": "title"}, "pattern": "filled"}}, "say": "Enter a title"}]}]}]}"#
+            )
+        }
+        let done = { (b: Block) in try self.pixels(BlocksView(b, source: .core), columns: 0.75...1, link) }
+        XCTAssertGreaterThan(try done(modal(false, "Nightly")), try done(modal(true, "Nightly")), "done.off: the done muted")
+        XCTAssertLessThan(try done(modal(false, "")), try done(modal(false, "Nightly")), "a failing check inside: the done muted")
+        XCTAssertEqual(try done(modal(false, "")), try done(modal(true, "")), "a failing check inside draws as done.off")
+    }
 }

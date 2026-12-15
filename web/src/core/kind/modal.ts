@@ -1,4 +1,5 @@
 import type { Block, Modal } from "../../gen/types.ts";
+import { rec, type State, view } from "../eval.ts";
 import type { Nudge, Rules } from "../gesture.ts";
 
 /// Where a modal is: its offset from the viewport's centre and its size.
@@ -42,6 +43,9 @@ export const moves = (b: Modal) => variant(b) === "tool" || (variant(b) === "dia
 const sheeted = (b: Modal) => variant(b) === "side" && b.phone === "sheet";
 /// Whether a phone handle swipes it away: a floating modal, or a side drawer drawn as a phone sheet.
 export const swipes = (b: Modal) => floats(b) || sheeted(b);
+
+/// Whether its done is off: `done.off`, or a field check failing under `s` in a form inside it.
+export const doneOff = (b: unknown, s: State): boolean => rec(b) && ((rec(b["done"]) && b["done"]["off"] === true) || Object.keys(view(b, s).says).length > 0);
 
 /// Its edge tab's classes, label and flag chip; null when it has no tab.
 export const tabOf = (b: Modal) => (b.tab ? { cls: `mdtab ${b.tab.tone ?? ""}`.trim(), label: b.tab.label, flag: b.tab.flag ?? null, tone: b.tab.tone ?? null } : null);

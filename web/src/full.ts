@@ -69,6 +69,7 @@ export function full(from: HTMLElement): HTMLDialogElement {
     if (y !== null && e.clientY - y > SWIPE) d.close();
     y = null;
   });
+  d.addEventListener("pointercancel", () => (y = null));
   d.addEventListener("close", () => {
     d.remove();
     const back = set[at];

@@ -191,6 +191,37 @@ const calc = fixture("modal-calc");
 const rect = (page, sel) => page.evaluate((s) => JSON.parse(JSON.stringify(document.querySelector(s).getBoundingClientRect())), sel);
 const isOpen = (page) => page.evaluate(() => document.querySelector("dialog.md").open);
 
+const titled = { ...dialog, blocks: [{ type: "form", id: "f", fields: [{ type: "text", name: "title", label: "Title", value: "", checks: [{ ok: { is: { value: { get: "title" }, pattern: "filled" } }, say: "Enter a title" }] }] }] };
+const offDone = (page) => page.evaluate(() => document.querySelector("dialog.md .mdo").disabled);
+
+for (const adapter of ["react", "html", "shell"]) {
+  test(`${adapter}: done.off draws the done disabled and a press sends nothing`, async () => {
+    const { page, close } = await open(adapter, { ...dialog, done: { ...dialog.done, off: true } });
+    strictEqual(await offDone(page), true);
+    await page.click("dialog.md .mdo", { force: true });
+    strictEqual(await isOpen(page), true);
+    deepStrictEqual(await page.evaluate(() => window.sent), []);
+    await close();
+    const on = await open(adapter, dialog);
+    strictEqual(await offDone(on.page), false, "no off, no failing check: on");
+    await on.close();
+  });
+
+  test(`${adapter}: while a field check inside fails the done is off; filled, it is on and sends`, async () => {
+    const { page, close } = await open(adapter, titled);
+    strictEqual(await offDone(page), true);
+    await page.click("dialog.md .mdo", { force: true });
+    deepStrictEqual(await page.evaluate(() => window.sent), []);
+    if (adapter !== "html") {
+      await page.fill("dialog.md input[name=title]", "Nightly");
+      await page.waitForFunction(() => !document.querySelector("dialog.md .mdo").disabled);
+      await page.click("dialog.md .mdo");
+      await page.waitForFunction(() => window.sent.some((a) => a.action === "save-item"));
+    }
+    await close();
+  });
+}
+
 const opened = (adapter, b, width = 1440, height = 900, ctx) => open(adapter, b, width, height, ctx, "dialog.md[data-live]");
 
 for (const adapter of ["react", "html"]) {

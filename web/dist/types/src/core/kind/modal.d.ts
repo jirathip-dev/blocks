@@ -1,4 +1,5 @@
 import type { Block, Modal } from "../../gen/types.ts";
+import { type State } from "../eval.ts";
 import type { Rules } from "../gesture.ts";
 export type Place = {
     x: number;
@@ -28,6 +29,7 @@ export declare const boxed: (b: Modal) => string;
 export declare const floats: (b: Modal) => boolean;
 export declare const moves: (b: Modal) => boolean;
 export declare const swipes: (b: Modal) => boolean;
+export declare const doneOff: (b: unknown, s: State) => boolean;
 export declare const tabOf: (b: Modal) => {
     cls: string;
     label: string;
