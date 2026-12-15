@@ -11,11 +11,14 @@ fn loose(f: &Fields) -> Vec<Block> {
 }
 
 fn under(b: &Block) -> Vec<Block> {
-    let more = match b {
-        Block::App(a) => Some(&a.more),
-        _ => b.more(),
-    };
-    more.map(loose).unwrap_or_default()
+    match b {
+        Block::App(a) => loose(&a.more),
+        _ => serde_json::to_value(b)
+            .ok()
+            .and_then(|v| v.get("blocks").cloned())
+            .and_then(|v| serde_json::from_value(v).ok())
+            .unwrap_or_default(),
+    }
 }
 
 pub(crate) fn draw(b: &Block, name: &str, ui: &mut Ui, cx: &mut Cx<'_>) {

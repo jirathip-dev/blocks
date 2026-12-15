@@ -6,14 +6,13 @@ import { join } from "node:path";
 import { after, before, test } from "node:test";
 import { fileURLToPath } from "node:url";
 import { webkit } from "playwright";
-import { reactJs } from "../shot/shot.ts";
+import { served } from "./served.ts";
 
 const at = (p) => fileURLToPath(new URL(p, import.meta.url));
 const read = (p) => readFileSync(at(p), "utf8");
 const out = mkdtempSync(join(process.env.DROVER_SCRATCH_TARGET ?? tmpdir(), "popover-"));
 const SIZES = ["390x844", "1440x900"];
 const CARD = JSON.parse(read("../../fixtures/blocks/card-docs.json"));
-const BASE = "http://blocks.test/";
 
 let browser;
 before(async () => (browser = await webkit.launch()));
@@ -21,15 +20,8 @@ after(() => browser.close());
 
 async function page(size, how) {
   const [width, height] = size.split("x").map(Number);
-  const p = await browser.newPage({ viewport: { width, height } });
   const body = how === "site" ? read("../../fixtures/html/card-docs.html") : "";
-  await p.route("**/*", (r) => {
-    const f = r.request().url().slice(BASE.length);
-    if (f === "") return r.fulfill({ body: `<!doctype html><meta charset=utf-8><link rel=stylesheet href=/blocks.css><body><div id=root>${body}</div>`, contentType: "text/html" });
-    if (f === "react.js") return r.fulfill({ body: reactJs(), contentType: "text/javascript" });
-    return r.fulfill({ body: read(`../dist/${f}`), contentType: f.endsWith(".css") ? "text/css" : "text/javascript" });
-  });
-  await p.goto(BASE);
+  const p = await served(browser, { viewport: { width, height }, root: `<div id=root>${body}</div>` });
   if (how === "html")
     await p.evaluate(async (b) => {
       const url = "/blocks.js";

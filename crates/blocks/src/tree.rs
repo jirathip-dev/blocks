@@ -511,6 +511,7 @@ fn beneath(v: &Value, drawn: Drawn) -> (Vec<&Value>, Vec<&Value>) {
     let mut veiled: Vec<&Value> = vec![];
     let under: Vec<&Value> = match (drawn, v.as_object()) {
         (Drawn::Native, Some(_)) if shut(v) => vec![],
+        (Drawn::Native, Some(o)) if text_of(v, "type") == Some("list") && windowed_list(o) => vec![],
         (Drawn::Native, Some(o)) if text_of(v, "type") == Some("timeline") => timeline_under(o),
         (Drawn::Native, Some(o)) if text_of(v, "type") == Some("message") => message_under(o),
         (Drawn::Native, Some(o))
@@ -554,6 +555,12 @@ fn beneath(v: &Value, drawn: Drawn) -> (Vec<&Value>, Vec<&Value>) {
         .filter(|c| !shut.iter().any(|s| std::ptr::eq(*s, *c)))
         .collect();
     (under, veiled)
+}
+
+fn windowed_list(o: &serde_json::Map<String, Value>) -> bool {
+    let rows = o.get("rows").and_then(Value::as_array).map_or(0, Vec::len);
+    o.get("across").and_then(Value::as_bool) != Some(true)
+        && crate::kind::windowed(o.get("virtualize").and_then(Value::as_bool), rows)
 }
 
 fn veil(n: Node) -> Node {

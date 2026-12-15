@@ -1,6 +1,6 @@
 # `table`
 
-A data table: typed columns, rows by id, sort, filter, totals, row select and export, header bands, pinned columns and row density; a cell may carry `{ value, badge: { text, tone?, hint? } }` (any column kind, editable or not); `hide` drops the rows count, columns or density menu; `phone` `"grid"` keeps the sideways-scrolling grid with its first column fixed on a phone.
+A data table: typed columns, rows by id, sort, filter, totals, row select and export, header bands, pinned columns and row density; a cell may carry `{ value, badge: { text, tone?, hint? } }` (any column kind, editable or not); `hide` drops the rows count, columns or density menu; `phone` `"grid"` keeps the sideways-scrolling grid with its first column fixed on a phone; `virtualize` draws only the rows in view (on by itself past 200 rows), sort, filter, totals and select still over every row.
 
 The Rust type `Table`; in TS, `table(fields: Table)` from `web/src/gen/builders.ts`.
 
@@ -27,6 +27,7 @@ The Rust type `Table`; in TS, `table(fields: Table)` from `web/src/gen/builders.
 | `show` | `Expr` | optional |
 | `sort` | `TableSort` | optional |
 | `title` | `string` | optional |
+| `virtualize` | `boolean` | optional |
 
 ## A sample
 

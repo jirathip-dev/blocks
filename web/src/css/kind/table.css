@@ -262,3 +262,6 @@
 .tbl:not([data-phone=grid]) tr.tbmo.no{box-shadow:inset var(--mark) 0 0 var(--r)}
 .tbl:not([data-phone=grid]) tr.tbmo.no>td{box-shadow:none}
 }
+.tbl[data-virtual=true]:not(:has(.tbv-pad)) tbody>tr{content-visibility:auto;contain-intrinsic-size:auto 44px}
+.tbl[data-virtual=true] .tbw{max-height:var(--vt-max);overflow:auto;overflow-anchor:none}
+.tbl .tbv-pad>td{padding:0;border:0;box-shadow:none}

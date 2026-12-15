@@ -1,5 +1,6 @@
 import { hooks, names, roles } from "../gen/hooks.ts";
 import { LOADING } from "./kind/skeleton.ts";
+import { windowed } from "./windowed.ts";
 import type { Block, Lit, Screen, TreeDrawn, TreeNode } from "../gen/types.ts";
 import { evaluate, openParentId, type State } from "./eval.ts";
 import { isSettledTool, messageRuns } from "./kind/message.ts";
@@ -81,7 +82,7 @@ function timelineChildren(b: Blk): unknown[] {
 function genericChildren(b: Blk): unknown[] {
   const t = b["type"];
   const keys = ["blocks", t === "table" || t === "terminal" ? "" : "rows", t === "row" ? "" : "buttons", "cells", t === "row" && b["open"] === true ? "detail" : ""];
-  const lists = keys.flatMap((k) => (Array.isArray(b[k]) ? b[k] : []));
+  const lists = [t === "hover_card" ? blks([b["trigger"]]) : [], ...keys.map((k) => (Array.isArray(b[k]) ? b[k] : []))].flat();
   const open = t === "table" ? blks(b["rows"]).flatMap((r) => blks(r["detail"]).filter((d) => d["open"] === true)) : [];
   return lists.concat([...blks(b["rounds"]), ...blks(b["items"]), ...open].flatMap((r) => (Array.isArray(r["blocks"]) ? r["blocks"] : [])));
 }
@@ -89,6 +90,7 @@ function genericChildren(b: Blk): unknown[] {
 function under(b: Blk, drawn: TreeDrawn): unknown[] {
   if (drawn === "fallback") return Array.isArray(b["blocks"]) ? b["blocks"] : [];
   if (drawn === "hidden" || b["type"] === "tool" || isFoldedShut(b)) return [];
+  if (b["type"] === "list" && b["across"] !== true && windowed(typeof b["virtualize"] === "boolean" ? b["virtualize"] : null, Array.isArray(b["rows"]) ? b["rows"].length : 0)) return [];
   if (b["type"] === "message") return messageChildren(b);
   if (b["type"] === "timeline") return timelineChildren(b);
   if (b["type"] === "card" && b["buttons_at"] === "header") return ["buttons", "blocks"].flatMap((k) => (Array.isArray(b[k]) ? b[k] : []));

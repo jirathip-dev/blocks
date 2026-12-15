@@ -44,7 +44,7 @@ export type BarSeries = SeriesColour | SeriesColour[];
 
 export type BarToken = { avatar?: string | null; color?: SeriesColour | null; id: string; name: string };
 
-export type Block = ({ type: "screen" } & Screen) | ({ type: "modal" } & Modal) | ({ type: "sheet" } & Modal) | ({ type: "section" } & Section) | ({ type: "list" } & List) | ({ type: "row" } & Row) | ({ type: "card" } & Card) | ({ type: "choice" } & Choice) | ({ type: "form" } & Form) | ({ type: "config" } & Form) | ({ type: "secret" } & Secret) | ({ type: "run" } & Run) | ({ type: "button" } & Button) | ({ type: "chips" } & Choice) | ({ type: "stat" } & Stat) | ({ type: "text" } & Text) | ({ type: "images" } & Images) | ({ type: "web" } & Web) | ({ type: "diff" } & Diff) | ({ type: "editor" } & Editor) | ({ type: "scene" } & Scene) | ({ type: "diagram" } & Diagram) | ({ type: "composer" } & Composer) | ({ type: "lines" } & Lines) | ({ type: "prose" } & Text) | ({ type: "hero" } & Hero) | ({ type: "media" } & Media) | ({ type: "nav" } & Nav) | ({ type: "sidebar" } & Nav) | ({ type: "island" } & Island) | ({ type: "table" } & Table) | ({ type: "steps" } & Steps) | ({ type: "chart" } & Chart) | ({ type: "toast" } & Toast) | ({ type: "pages" } & Pages) | ({ type: "timeline" } & Timeline) | ({ type: "import" } & Import) | ({ type: "message" } & Message) | ({ type: "tool" } & Tool) | ({ type: "boxplot" } & Boxplot) | ({ type: "heat" } & Heat) | ({ type: "plot" } & Plot) | ({ type: "glance" } & Glance) | ({ type: "gauge" } & Gauge) | ({ type: "terminal" } & Terminal) | ({ type: "face" } & Face) | ({ type: "keyrow" } & Keyrow) | ({ type: "tokens" } & Tokens) | ({ type: "alert" } & Alert) | ({ type: "filter" } & Filter) | ({ type: "skeleton" } & Skeleton) | ({ type: "pagination" } & Pagination) | ({ type: "tree" } & Tree) | ({ type: "command" } & Command) | ({ type: "toolbar" } & Toolbar) | (AppBlock & { [key: string]: unknown });
+export type Block = ({ type: "screen" } & Screen) | ({ type: "modal" } & Modal) | ({ type: "sheet" } & Modal) | ({ type: "section" } & Section) | ({ type: "list" } & List) | ({ type: "row" } & Row) | ({ type: "card" } & Card) | ({ type: "choice" } & Choice) | ({ type: "form" } & Form) | ({ type: "config" } & Form) | ({ type: "secret" } & Secret) | ({ type: "run" } & Run) | ({ type: "button" } & Button) | ({ type: "chips" } & Choice) | ({ type: "stat" } & Stat) | ({ type: "text" } & Text) | ({ type: "images" } & Images) | ({ type: "web" } & Web) | ({ type: "diff" } & Diff) | ({ type: "editor" } & Editor) | ({ type: "scene" } & Scene) | ({ type: "diagram" } & Diagram) | ({ type: "composer" } & Composer) | ({ type: "lines" } & Lines) | ({ type: "prose" } & Text) | ({ type: "hero" } & Hero) | ({ type: "media" } & Media) | ({ type: "nav" } & Nav) | ({ type: "sidebar" } & Nav) | ({ type: "island" } & Island) | ({ type: "table" } & Table) | ({ type: "steps" } & Steps) | ({ type: "chart" } & Chart) | ({ type: "toast" } & Toast) | ({ type: "pages" } & Pages) | ({ type: "timeline" } & Timeline) | ({ type: "import" } & Import) | ({ type: "message" } & Message) | ({ type: "tool" } & Tool) | ({ type: "boxplot" } & Boxplot) | ({ type: "heat" } & Heat) | ({ type: "plot" } & Plot) | ({ type: "glance" } & Glance) | ({ type: "gauge" } & Gauge) | ({ type: "terminal" } & Terminal) | ({ type: "face" } & Face) | ({ type: "keyrow" } & Keyrow) | ({ type: "tokens" } & Tokens) | ({ type: "alert" } & Alert) | ({ type: "filter" } & Filter) | ({ type: "skeleton" } & Skeleton) | ({ type: "pagination" } & Pagination) | ({ type: "tree" } & Tree) | ({ type: "command" } & Command) | ({ type: "toolbar" } & Toolbar) | ({ type: "hover_card" } & HoverCard) | (AppBlock & { [key: string]: unknown });
 
 export type Bound = { get: string };
 
@@ -254,6 +254,10 @@ export type Hero = { actions?: Act[] | null; id?: string | null; layout?: HeroLa
 
 export type HeroLayout = "start" | "center";
 
+export type HoverCard = { actions?: Act[] | null; badge?: Label | null; blocks: Block[]; figure?: Figure | null; id?: string | null; show?: Expr | null; side?: HoverSide | null; subtitle?: Toned | null; title?: string | null; trigger: Block };
+
+export type HoverSide = "auto" | "top" | "bottom" | "start" | "end";
+
 export type Hunk = { at: string; lines: string[]; new?: number | null; old?: number | null };
 
 export type Image = { alt?: string | null; badge?: Label | null; caption?: string | null; src: string };
@@ -306,7 +310,7 @@ export type Lines = { action?: string | null; add?: string | null; autosave?: Au
 
 export type Link = { label: string; tap: Tap };
 
-export type List = { across?: boolean | null; columns?: number | null; density?: Density | null; empty?: EmptyState | null; id?: string | null; more?: More | null; reorder?: Gesture | null; rows: Block[]; show?: Expr | null; style?: ListStyle | null };
+export type List = { across?: boolean | null; columns?: number | null; density?: Density | null; empty?: EmptyState | null; id?: string | null; more?: More | null; reorder?: Gesture | null; rows: Block[]; show?: Expr | null; style?: ListStyle | null; virtualize?: boolean | null };
 
 export type ListStyle = "feed" | "pairs";
 
@@ -604,7 +608,7 @@ export type Sync = { close?: string[] | null; open: Have[] };
 
 export type Synced = { keys: KeyState[] };
 
-export type Table = { bands?: ColumnBand[] | null; calc?: Record<string, Expr> | null; columns: Column[]; density?: TableDensity | null; edit?: Gesture | null; empty?: EmptyState | null; export?: ExportFormat[] | null; filter?: boolean | null; filters?: TableFilters | null; hide?: TablePart[] | null; id?: string | null; more?: Page | null; phone?: TablePhone | null; reorder?: Gesture | null; rows: TableRow[]; select?: TableSelect | null; show?: Expr | null; sort?: TableSort | null; title?: string | null };
+export type Table = { bands?: ColumnBand[] | null; calc?: Record<string, Expr> | null; columns: Column[]; density?: TableDensity | null; edit?: Gesture | null; empty?: EmptyState | null; export?: ExportFormat[] | null; filter?: boolean | null; filters?: TableFilters | null; hide?: TablePart[] | null; id?: string | null; more?: Page | null; phone?: TablePhone | null; reorder?: Gesture | null; rows: TableRow[]; select?: TableSelect | null; show?: Expr | null; sort?: TableSort | null; title?: string | null; virtualize?: boolean | null };
 
 export type TableDensity = "default" | "compact" | "comfortable";
 
@@ -726,4 +730,4 @@ export type Why = "evicted" | "unpaired" | "handover";
 
 export type Working = { since: string };
 
-export type Kind = "screen" | "modal" | "sheet" | "section" | "list" | "row" | "card" | "choice" | "form" | "config" | "secret" | "run" | "button" | "chips" | "stat" | "text" | "images" | "web" | "diff" | "editor" | "scene" | "diagram" | "composer" | "lines" | "prose" | "hero" | "media" | "nav" | "sidebar" | "island" | "table" | "steps" | "chart" | "toast" | "pages" | "timeline" | "import" | "message" | "tool" | "boxplot" | "heat" | "plot" | "glance" | "gauge" | "terminal" | "face" | "keyrow" | "tokens" | "alert" | "filter" | "skeleton" | "pagination" | "tree" | "command" | "toolbar";
+export type Kind = "screen" | "modal" | "sheet" | "section" | "list" | "row" | "card" | "choice" | "form" | "config" | "secret" | "run" | "button" | "chips" | "stat" | "text" | "images" | "web" | "diff" | "editor" | "scene" | "diagram" | "composer" | "lines" | "prose" | "hero" | "media" | "nav" | "sidebar" | "island" | "table" | "steps" | "chart" | "toast" | "pages" | "timeline" | "import" | "message" | "tool" | "boxplot" | "heat" | "plot" | "glance" | "gauge" | "terminal" | "face" | "keyrow" | "tokens" | "alert" | "filter" | "skeleton" | "pagination" | "tree" | "command" | "toolbar" | "hover_card";

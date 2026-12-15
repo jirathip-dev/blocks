@@ -1,0 +1,33 @@
+{
+  "actions": [
+    {
+      "action": "review",
+      "label": "Review"
+    }
+  ],
+  "badge": {
+    "text": "Open",
+    "tone": "ok"
+  },
+  "blocks": [],
+  "figure": {
+    "avatars": [
+      {
+        "name": "Mira"
+      },
+      {
+        "name": "Kit"
+      }
+    ]
+  },
+  "id": "pr-1148-card",
+  "subtitle": "Mira · 2 hours ago",
+  "title": "PR #1148",
+  "trigger": {
+    "id": "pr-1148",
+    "subtitle": "HoverCard and virtual rows",
+    "title": "PR #1148",
+    "type": "row"
+  },
+  "type": "hover_card"
+}

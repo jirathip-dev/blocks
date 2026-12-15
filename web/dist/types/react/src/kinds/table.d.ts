@@ -1,5 +1,76 @@
-import { type Table } from "../../../src/core/index.ts";
+import { type RefObject } from "react";
+import { type Cell, type Column, type FilterClause, type Tap, type Table, type TableDensity, type TableRow, type TableSort } from "../../../src/core/index.ts";
+import { type Driven, type Fill } from "../../../src/gesture.ts";
+import { type Ctx } from "../act.ts";
+import { type Pos } from "../table-cell.ts";
+import { type PinEdges } from "../../../src/pin.ts";
+import { Heights, type Span } from "../../../src/virtual.ts";
 import { type V } from "../draw.ts";
+type St = {
+    b: Table | null;
+    gen: number;
+    sort: TableSort | null;
+    q: string;
+    hidden: Set<string>;
+    order: string[];
+    density?: TableDensity | undefined;
+    widths: Record<string, number>;
+    filters: FilterClause[];
+    fSeen: string;
+    qTimer?: ReturnType<typeof setTimeout>;
+    sel: Set<string>;
+    menu: string;
+    seen: Map<string, string>;
+    changed: Set<string>;
+    fresh: Set<string>;
+    cur: Pos | null;
+    focus: boolean;
+    typed: (Pos & {
+        value: Cell;
+    }) | null;
+    fill: Fill | null;
+    no: string;
+    sheet: string;
+    open: (Pos & {
+        typed: string | null;
+    }) | null;
+    pick: string;
+    bad: Set<string>;
+    fields: Map<string, number>;
+    top: number;
+    view: number;
+    hs: Heights;
+    jump: boolean;
+};
+export type View = {
+    b: Table;
+    lang: string | null | undefined;
+    cx: Ctx;
+    c: Driven;
+    tap: (t: Tap) => void;
+    unseek: () => void;
+    keep: () => void;
+    st: St;
+    box: RefObject<HTMLDivElement | null>;
+    wired: WeakSet<Element>;
+    draw: () => void;
+    win: Span | null;
+    lines: number[];
+};
+export type Shown = {
+    cols: Column[];
+    edges: PinEdges;
+    role: string[];
+    rows: TableRow[];
+    items: TableRow[];
+    pick: boolean;
+    sel: number;
+    all: boolean;
+    handles: boolean;
+    ed: boolean;
+    tab: string;
+};
 export declare function table({ b, hooks }: V<Table>): import("react").ReactElement<{
     className: string | undefined;
 }, string | import("react").JSXElementConstructor<any>>;
+export {};

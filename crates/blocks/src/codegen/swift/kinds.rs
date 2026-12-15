@@ -2,7 +2,7 @@ use std::path::Path;
 
 use serde_json::Value;
 
-use super::super::model::{defs, kinds, Prop, Ty};
+use super::super::model::{camel, defs, kinds, Prop, Ty};
 use super::super::Files;
 use crate::{patch, tree, Block};
 
@@ -17,15 +17,17 @@ pub(super) fn files(root: &Path, s: &Value) -> std::io::Result<Files> {
         let Some(view) = name.strip_suffix(".swift") else {
             continue;
         };
-        let kind = view.to_lowercase();
-        if Block::KINDS.contains(&kind.as_str()) {
-            let line = format!("        case .{kind}(let block): {view}Block(block: block)\n");
+        if let Some(kind) = Block::KINDS.iter().find(|k| camel(k, true).eq_ignore_ascii_case(view)) {
+            let line = format!(
+                "        case .{}(let block): {view}Block(block: block)\n",
+                camel(kind, false)
+            );
             if std::fs::read_to_string(e.path())?.starts_with(WATCH_OFF) {
                 off.push(format!("    {line}"));
             } else {
                 drawn.push(line);
             }
-            seen.push(kind);
+            seen.push(*kind);
         }
     }
     if let Some(kind) = Block::KINDS.iter().find(|k| !seen.iter().any(|s| s == *k)) {
@@ -43,7 +45,7 @@ pub(super) fn files(root: &Path, s: &Value) -> std::io::Result<Files> {
     };
     let named: String = Block::KINDS
         .iter()
-        .map(|k| format!("        case .{k}(let b): (\"{k}\", b.id)\n"))
+        .map(|k| format!("        case .{}(let b): (\"{k}\", b.id)\n", camel(k, false)))
         .collect();
     let facts = facts(s).map_err(std::io::Error::other)?;
     let facts = facts.strip_prefix('\n').unwrap_or(&facts);
@@ -68,6 +70,7 @@ fn facts(s: &Value) -> Result<String, String> {
     let all = defs(s)?;
     let (mut variant, mut source, mut labels) = (String::new(), String::new(), String::new());
     for (kind, props) in kinds(&all)? {
+        let case = camel(kind, false);
         let prop = |n: &str| props.iter().find(|p| p.name == n);
         let field = tree::VARIANTS
             .iter()
@@ -79,7 +82,7 @@ fn facts(s: &Value) -> Result<String, String> {
                 (Ty::Named(_), false) => ".rawValue",
                 _ => "",
             };
-            variant.push_str(&format!("        case .{kind}(let b): b.{}{raw}\n", p.name));
+            variant.push_str(&format!("        case .{case}(let b): b.{}{raw}\n", p.name));
         }
         let has = |n: &str, ok: fn(&Prop) -> bool| prop(n).is_some_and(ok);
         let sent: Vec<String> = [
@@ -92,7 +95,7 @@ fn facts(s: &Value) -> Result<String, String> {
         .map(|(n, _)| format!("{n}: b.{n}"))
         .collect();
         if !sent.is_empty() {
-            source.push_str(&format!("        case .{kind}(let b): Source({})\n", sent.join(", ")));
+            source.push_str(&format!("        case .{case}(let b): Source({})\n", sent.join(", ")));
         }
         let names: Vec<String> = tree::NAMES
             .iter()
@@ -100,7 +103,7 @@ fn facts(s: &Value) -> Result<String, String> {
             .map(|n| format!("b.{n}"))
             .collect();
         if !names.is_empty() {
-            labels.push_str(&format!("        case .{kind}(let b): [{}]\n", names.join(", ")));
+            labels.push_str(&format!("        case .{case}(let b): [{}]\n", names.join(", ")));
         }
     }
     let roles = tree::ROLES.map(|(k, r)| format!("\"{k}\": \"{r}\""));

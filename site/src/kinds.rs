@@ -22,7 +22,19 @@ const GROUPS: [(&str, &[&str]); 5] = [
     (
         "Words and pictures",
         &[
-            "text", "prose", "message", "face", "tool", "hero", "nav", "sidebar", "media", "images", "pages", "diagram",
+            "text",
+            "prose",
+            "message",
+            "face",
+            "tool",
+            "hero",
+            "nav",
+            "sidebar",
+            "media",
+            "images",
+            "pages",
+            "diagram",
+            "hover_card",
         ],
     ),
     (
@@ -120,6 +132,7 @@ pub fn about(kind: &str) -> &'static str {
         "images" => "A strip of images.",
         "pages" => "A document as the app's pictures of its pages: paged and zoomed, with its PDF.",
         "message" => "One message of a chat: who said it, its text as it streams in, its tool calls and files.",
+        "hover_card" => "A trigger that opens a small preview card on a hover, a keyboard focus or a tap.",
         "tool" => "One tool call of an agent: its name, a summary, its state and a body that opens.",
         "diagram" => "A diagram from its source, with counts on its nodes.",
         "list" => "A list of rows, with the feed style entries in time order down one rail, or with the pairs style one entity's label/value details in one to three hairlined columns.",
@@ -133,6 +146,12 @@ pub fn about(kind: &str) -> &'static str {
         "pagination" => "A pager: prev and next, seven page slots with gaps, a range readout and an optional page-size picker.",
         "gauge" => "One value from 0 to 100 on a face, with its number, named marks and small gauges beside it.",
         "glance" => "What an island and a widget show of one thing: a head and five forms, drawn by SwiftUI.",
+        _ => about_more(kind),
+    }
+}
+
+fn about_more(kind: &str) -> &'static str {
+    match kind {
         "chips" => "The choice kind's chips under their older name: write `choice` with its `name`.",
         "button" => "A button that posts its action.",
         "choice" => "Options to pick: a question's buttons with a free answer, a grid of pictures, cards with an icon, subtitle and badge, chips kept under a name, or suggested follow-up prompts.",
@@ -687,6 +706,7 @@ pub fn samples() -> Vec<(String, Vec<Block>)> {
             })
             .collect(),
         picked("pagination"),
+        picked("hover_card"),
         vec![paperwork()],
     ]
     .concat();

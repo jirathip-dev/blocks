@@ -97,6 +97,10 @@ internal enum Scale {
     static let defaultCardV: CGFloat = 12
     static let comfyCardV: CGFloat = 16
     static let cardH: CGFloat = 12
+    static let intent = 0.3
+    static let bridge = 0.15
+    static let hover: (min: CGFloat, max: CGFloat) = (180, 360)
+    static let virtual = 200
 }
 
 extension View {

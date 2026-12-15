@@ -211,7 +211,9 @@ export type Block = ({
     type: "command";
 } & Command) | ({
     type: "toolbar";
-} & Toolbar) | (AppBlock & {
+} & Toolbar) | ({
+    type: "hover_card";
+} & HoverCard) | (AppBlock & {
     [key: string]: unknown;
 });
 export type Bound = {
@@ -873,6 +875,19 @@ export type Hero = {
     wordmark?: string | null;
 };
 export type HeroLayout = "start" | "center";
+export type HoverCard = {
+    actions?: Act[] | null;
+    badge?: Label | null;
+    blocks: Block[];
+    figure?: Figure | null;
+    id?: string | null;
+    show?: Expr | null;
+    side?: HoverSide | null;
+    subtitle?: Toned | null;
+    title?: string | null;
+    trigger: Block;
+};
+export type HoverSide = "auto" | "top" | "bottom" | "start" | "end";
 export type Hunk = {
     at: string;
     lines: string[];
@@ -1038,6 +1053,7 @@ export type List = {
     rows: Block[];
     show?: Expr | null;
     style?: ListStyle | null;
+    virtualize?: boolean | null;
 };
 export type ListStyle = "feed" | "pairs";
 export type Lit = null | boolean | number | string;
@@ -2112,6 +2128,7 @@ export type Table = {
     show?: Expr | null;
     sort?: TableSort | null;
     title?: string | null;
+    virtualize?: boolean | null;
 };
 export type TableDensity = "default" | "compact" | "comfortable";
 export type TableFilters = {
@@ -2550,4 +2567,4 @@ export type Why = "evicted" | "unpaired" | "handover";
 export type Working = {
     since: string;
 };
-export type Kind = "screen" | "modal" | "sheet" | "section" | "list" | "row" | "card" | "choice" | "form" | "config" | "secret" | "run" | "button" | "chips" | "stat" | "text" | "images" | "web" | "diff" | "editor" | "scene" | "diagram" | "composer" | "lines" | "prose" | "hero" | "media" | "nav" | "sidebar" | "island" | "table" | "steps" | "chart" | "toast" | "pages" | "timeline" | "import" | "message" | "tool" | "boxplot" | "heat" | "plot" | "glance" | "gauge" | "terminal" | "face" | "keyrow" | "tokens" | "alert" | "filter" | "skeleton" | "pagination" | "tree" | "command" | "toolbar";
+export type Kind = "screen" | "modal" | "sheet" | "section" | "list" | "row" | "card" | "choice" | "form" | "config" | "secret" | "run" | "button" | "chips" | "stat" | "text" | "images" | "web" | "diff" | "editor" | "scene" | "diagram" | "composer" | "lines" | "prose" | "hero" | "media" | "nav" | "sidebar" | "island" | "table" | "steps" | "chart" | "toast" | "pages" | "timeline" | "import" | "message" | "tool" | "boxplot" | "heat" | "plot" | "glance" | "gauge" | "terminal" | "face" | "keyrow" | "tokens" | "alert" | "filter" | "skeleton" | "pagination" | "tree" | "command" | "toolbar" | "hover_card";

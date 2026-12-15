@@ -4977,6 +4977,50 @@
   {
     "app": [],
     "faults": [],
+    "name": "fixtures/blocks/hover_card.json",
+    "screen": {
+      "actions": [
+        {
+          "action": "review",
+          "label": "Review"
+        }
+      ],
+      "badge": {
+        "text": "Open",
+        "tone": "ok"
+      },
+      "blocks": [
+        {
+          "id": "pr-1148-summary",
+          "markdown": "Adds `hover_card` and windowed `list` and `table` rows.",
+          "type": "text"
+        }
+      ],
+      "figure": {
+        "avatars": [
+          {
+            "name": "Mira"
+          },
+          {
+            "name": "Kit"
+          }
+        ]
+      },
+      "id": "pr-1148-card",
+      "subtitle": "Mira · 2 hours ago",
+      "title": "PR #1148",
+      "trigger": {
+        "id": "pr-1148",
+        "subtitle": "HoverCard and virtual rows",
+        "title": "PR #1148",
+        "type": "row"
+      },
+      "type": "hover_card"
+    }
+  },
+  {
+    "app": [],
+    "faults": [],
     "name": "fixtures/blocks/images.json",
     "screen": {
       "id": "shots",
@@ -32479,6 +32523,49 @@
           ],
           "style": "status",
           "type": "toolbar"
+        },
+        {
+          "actions": [
+            {
+              "action": "review",
+              "label": "Review"
+            }
+          ],
+          "badge": {
+            "text": "Open",
+            "tone": "ok"
+          },
+          "blocks": [
+            {
+              "id": "pr-1148-summary",
+              "markdown": "Adds `hover_card` and windowed `list` and `table` rows.",
+              "type": "text"
+            }
+          ],
+          "fallback": {
+            "subtitle": "Mira · 2 hours ago",
+            "title": "PR #1148"
+          },
+          "figure": {
+            "avatars": [
+              {
+                "name": "Mira"
+              },
+              {
+                "name": "Kit"
+              }
+            ]
+          },
+          "id": "pr-1148-card",
+          "subtitle": "Mira · 2 hours ago",
+          "title": "PR #1148",
+          "trigger": {
+            "id": "pr-1148",
+            "subtitle": "HoverCard and virtual rows",
+            "title": "PR #1148",
+            "type": "row"
+          },
+          "type": "hover_card"
         }
       ],
       "fallback": {

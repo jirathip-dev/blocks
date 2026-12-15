@@ -128,7 +128,7 @@ pub(crate) enum Spot<'a> {
 }
 
 #[cfg(any(test, feature = "schema"))]
-pub(crate) const HOSTS: [(&str, &str); 12] = [
+pub(crate) const HOSTS: [(&str, &str); 13] = [
     ("screen", "blocks"),
     ("modal", "blocks"),
     ("sheet", "blocks"),
@@ -141,6 +141,7 @@ pub(crate) const HOSTS: [(&str, &str); 12] = [
     ("row", "rounds"),
     ("table", "rows"),
     ("tokens", "rows"),
+    ("hover_card", "blocks"),
 ];
 
 #[cfg(any(test, feature = "schema"))]
@@ -164,6 +165,7 @@ impl Block {
             Self::Card(b) => b.blocks.as_ref(),
             Self::Message(b) => b.blocks.as_ref(),
             Self::Tool(b) => b.blocks.as_ref(),
+            Self::HoverCard(b) => Some(&b.blocks),
             _ => None,
         }
     }
@@ -179,6 +181,7 @@ impl Block {
             (Self::Card(a), Self::Card(o)) => a.blocks.clone_from(&o.blocks),
             (Self::Message(a), Self::Message(o)) => a.blocks.clone_from(&o.blocks),
             (Self::Tool(a), Self::Tool(o)) => a.blocks.clone_from(&o.blocks),
+            (Self::HoverCard(a), Self::HoverCard(o)) => a.blocks.clone_from(&o.blocks),
             (Self::Text(a), Self::Text(o)) | (Self::Prose(a), Self::Prose(o)) => a.parts.clone_from(&o.parts),
             _ => {}
         }
@@ -203,6 +206,7 @@ impl Block {
             Self::Card(b) => Kids::Blocks(b.blocks.get_or_insert_with(Vec::new)),
             Self::Message(b) => Kids::Blocks(b.blocks.get_or_insert_with(Vec::new)),
             Self::Tool(b) => Kids::Blocks(b.blocks.get_or_insert_with(Vec::new)),
+            Self::HoverCard(b) => Kids::Blocks(&mut b.blocks),
             Self::Scene(b) => Kids::Lanes(b.lanes.get_or_insert_with(Vec::new)),
             Self::Row(b) => Kids::Rounds(b.rounds.get_or_insert_with(Vec::new)),
             Self::Table(b) => Kids::Rows(&mut b.rows),
@@ -220,6 +224,7 @@ impl Block {
             Self::Card(b) => b.blocks.iter_mut().chain(b.buttons.iter_mut()).collect(),
             Self::Message(b) => b.blocks.iter_mut().collect(),
             Self::Tool(b) => b.blocks.iter_mut().collect(),
+            Self::HoverCard(b) => vec![&mut b.blocks],
             Self::Row(b) => b
                 .rounds
                 .iter_mut()

@@ -60,11 +60,12 @@ var hooks = {
   pagination: { variant: null, parts: [] },
   tree: { variant: null, parts: ["title"] },
   command: { variant: null, parts: [] },
-  toolbar: { variant: null, parts: [] }
+  toolbar: { variant: null, parts: [] },
+  hover_card: { variant: null, parts: ["title", "subtitle", "badge", "figure", "actions"] }
 };
 var roles = { modal: "dialog", sheet: "dialog", section: "region", form: "form", config: "form", nav: "navigation", chart: "figure", plot: "figure", toast: "status", message: "article", sidebar: "navigation", heat: "figure", boxplot: "figure", glance: "status", terminal: "log", face: "img", keyrow: "toolbar", filter: "region", alert: "status", skeleton: "status", pagination: "navigation", toolbar: "toolbar" };
 var names = ["label", "title", "header", "question", "alt", "file", "command", "placeholder", "name"];
-var hosts = { screen: "blocks", modal: "blocks", sheet: "blocks", section: "blocks", card: "blocks", message: "blocks", tool: "blocks", list: "rows", scene: "lanes", row: "rounds", table: "rows", tokens: "rows" };
+var hosts = { screen: "blocks", modal: "blocks", sheet: "blocks", section: "blocks", card: "blocks", message: "blocks", tool: "blocks", list: "rows", scene: "lanes", row: "rounds", table: "rows", tokens: "rows", hover_card: "blocks" };
 var walked = ["blocks", "rows", "buttons", "rounds", "lanes"];
 var finishes = ["surface", "tint", "button", "mark", "gauge", "kind-label", "header-label", "group-label", "section-label", "title-label", "button-label", "chip-label", "back-label", "said-label", "picked-label", "screen-label"];
 
@@ -564,6 +565,10 @@ function skeletonBones(s) {
   }
 }
 
+// src/core/windowed.ts
+var VIRTUAL_THRESHOLD = 200;
+var windowed = (virtualize, n) => virtualize ?? n > VIRTUAL_THRESHOLD;
+
 // src/core/kind/emoji.ts
 var quickEmoji = ["\u{1F44D}", "\u2764\uFE0F", "\u{1F602}", "\u{1F389}", "\u{1F62E}", "\u{1F64F}"];
 var groups = [
@@ -816,13 +821,14 @@ function timelineChildren(b) {
 function genericChildren(b) {
   const t = b["type"];
   const keys = ["blocks", t === "table" || t === "terminal" ? "" : "rows", t === "row" ? "" : "buttons", "cells", t === "row" && b["open"] === true ? "detail" : ""];
-  const lists = keys.flatMap((k) => Array.isArray(b[k]) ? b[k] : []);
+  const lists = [t === "hover_card" ? blks([b["trigger"]]) : [], ...keys.map((k) => Array.isArray(b[k]) ? b[k] : [])].flat();
   const open = t === "table" ? blks(b["rows"]).flatMap((r) => blks(r["detail"]).filter((d) => d["open"] === true)) : [];
   return lists.concat([...blks(b["rounds"]), ...blks(b["items"]), ...open].flatMap((r) => Array.isArray(r["blocks"]) ? r["blocks"] : []));
 }
 function under(b, drawn2) {
   if (drawn2 === "fallback") return Array.isArray(b["blocks"]) ? b["blocks"] : [];
   if (drawn2 === "hidden" || b["type"] === "tool" || isFoldedShut(b)) return [];
+  if (b["type"] === "list" && b["across"] !== true && windowed(typeof b["virtualize"] === "boolean" ? b["virtualize"] : null, Array.isArray(b["rows"]) ? b["rows"].length : 0)) return [];
   if (b["type"] === "message") return messageChildren(b);
   if (b["type"] === "timeline") return timelineChildren(b);
   if (b["type"] === "card" && b["buttons_at"] === "header") return ["buttons", "blocks"].flatMap((k) => Array.isArray(b[k]) ? b[k] : []);
@@ -1331,6 +1337,7 @@ var pagination = (fields) => ({ type: "pagination", ...fields });
 var tree_ = (fields) => ({ type: "tree", ...fields });
 var command = (fields) => ({ type: "command", ...fields });
 var toolbar = (fields) => ({ type: "toolbar", ...fields });
+var hoverCard = (fields) => ({ type: "hover_card", ...fields });
 var expr = {
   get: (v) => ({ get: v }),
   not: (v) => ({ not: v }),
@@ -2191,6 +2198,7 @@ var kinds = {
   "glance": "Glance",
   "heat": "Heat",
   "hero": "Hero",
+  "hover_card": "HoverCard",
   "images": "Images",
   "import": "Import",
   "island": "Island",
@@ -2619,7 +2627,8 @@ var defs = {
             "pagination",
             "tree",
             "command",
-            "toolbar"
+            "toolbar",
+            "hover_card"
           ]
         },
         "type": "string"
@@ -3539,6 +3548,19 @@ var defs = {
         "properties": {
           "type": {
             "const": "toolbar",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type"
+        ],
+        "type": "object"
+      },
+      {
+        "$ref": "#/$defs/HoverCard",
+        "properties": {
+          "type": {
+            "const": "hover_card",
             "type": "string"
           }
         },
@@ -7789,6 +7811,113 @@ var defs = {
       }
     ]
   },
+  "HoverCard": {
+    "additionalProperties": true,
+    "properties": {
+      "actions": {
+        "items": {
+          "$ref": "#/$defs/Act"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "badge": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Label"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "blocks": {
+        "items": {
+          "$ref": "#/$defs/Block"
+        },
+        "type": "array"
+      },
+      "figure": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Figure"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "id": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "show": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Expr"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "side": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/HoverSide"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "subtitle": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Toned"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "title": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "trigger": {
+        "$ref": "#/$defs/Block"
+      }
+    },
+    "required": [
+      "trigger",
+      "blocks"
+    ],
+    "type": "object"
+  },
+  "HoverSide": {
+    "anyOf": [
+      {
+        "enum": [
+          "auto",
+          "top",
+          "bottom",
+          "start",
+          "end"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
+      }
+    ]
+  },
   "Hunk": {
     "properties": {
       "at": {
@@ -8825,6 +8954,12 @@ var defs = {
           {
             "type": "null"
           }
+        ]
+      },
+      "virtualize": {
+        "type": [
+          "boolean",
+          "null"
         ]
       }
     },
@@ -14834,6 +14969,12 @@ var defs = {
           "string",
           "null"
         ]
+      },
+      "virtualize": {
+        "type": [
+          "boolean",
+          "null"
+        ]
       }
     },
     "required": [
@@ -18320,6 +18461,7 @@ function fill(o) {
   const kind = typeof o["type"] === "string" ? o["type"] : "";
   if (KINDS3.includes(kind) && !DRAWN.includes(kind) && o["fallback"] === void 0) o["fallback"] = plain2(o, kind);
   for (const k of LISTS2) if (k in o && !(k === "buttons" && kind === "row") && (k !== "detail" || kind === "row")) o[k] = each2(o[k]);
+  if (kind === "hover_card" && isObj2(o["trigger"])) o["trigger"] = copy(o["trigger"]);
   if (Array.isArray(o["rounds"])) o["rounds"] = o["rounds"].map((r) => isObj2(r) && "blocks" in r ? { ...r, blocks: each2(r["blocks"]) } : r);
   if (Array.isArray(o["tracks"])) o["tracks"] = fillTracks(o["tracks"]);
   return o;
@@ -18843,6 +18985,7 @@ export {
   hits,
   hooks,
   hosts,
+  hoverCard,
   hue,
   iconFallback,
   icons,

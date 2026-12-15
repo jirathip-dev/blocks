@@ -214,7 +214,14 @@ internal struct TableGrid: View {
     }
 
     internal var body: some View {
-        let edges = block.pinEdges(cols, pinning: pinning, widths: layout.widths, firstPinned: block.phone == .grid)
+        if block.windowed { lazy } else { grid }
+    }
+
+    private var lead: Int { (handles ? 1 : 0) + (block.select != nil ? 1 : 0) }
+    private var totaled: Bool { cols.contains { $0.total != nil } }
+    private var edges: PinEdges { block.pinEdges(cols, pinning: pinning, widths: layout.widths, firstPinned: block.phone == .grid) }
+
+    private var grid: some View {
         Grid(alignment: .leading, horizontalSpacing: 16, verticalSpacing: rowV) {
             let bands = block.banded(cols)
             if !bands.isEmpty {
@@ -228,72 +235,99 @@ internal struct TableGrid: View {
                     }
                 }
             }
-            GridRow {
-                if handles { Color.clear.gridCellUnsizedAxes([.horizontal, .vertical]) }
-                if block.select != nil {
-                    TableTick(on: items.allSatisfy { ticked.contains($0.id) }, label: "Select all shown rows") {
-                        ticked = items.allSatisfy({ ticked.contains($0.id) }) ? [] : Set(items.map(\.id))
-                    }
-                }
-                ForEach(Array(cols.enumerated()), id: \.element.id) { j, c in
-                    header(c).gridColumnAlignment(c.end ? .trailing : .leading).modifier(Highlight(on: c.highlight == true))
-                        .modifier(SizedColumn(width: block.columnWidth(c, widths: layout.widths), end: c.end))
-                        .modifier(Pinned(col: c, pinning: pinning, first: j == 0 && block.phone == .grid, edges: edges))
-                }
-            }
+            GridRow { headCells }
             ForEach(Blocks.Table.open(rows), id: \.element.id) { i, r in
-                GridRow {
-                    if handles { GridHandle(block: block, row: r, grid: $grid) }
-                    if block.select != nil {
-                        if r.group == true { Color.clear.gridCellUnsizedAxes([.horizontal, .vertical]) } else {
-                            TableTick(on: ticked.contains(r.id), label: "Select \(r.id)") { flip(r.id) }
-                        }
-                    }
-                    ForEach(Array(cols.enumerated()), id: \.element.id) { j, c in
-                        Group {
-                            if r.group == true, j == 0 || r.cells[c.id] == nil {
-                                GroupCell(block: block, col: c, first: j == 0, rows: rows, at: i, thai: thai, grid: grid)
-                            } else if let d = r.detail(of: c.id) {
-                                DetailToggle(block: block, row: r, detail: d, col: c) { TableCell(block: block, col: c, cell: r.cells[c.id], thai: thai) }
-                            } else if j == 0, let d = r.detail(of: nil) {
-                                DetailToggle(block: block, row: r, detail: d) { TableCell(block: block, col: c, cell: r.cells[c.id], thai: thai) }
-                            } else if j == 0, r.tap != nil, block.edit == nil, c.kind != .act {
-                                ActButton(source: Source(tap: r.tap)) { TableCell(block: block, col: c, cell: r.cells[c.id], thai: thai) }
-                            } else {
-                                GridCell(block: block, row: r, col: c, rows: rows, thai: thai, cursor: $cursor, grid: $grid, next: next(r))
-                            }
-                        }
-                        .modifier(Highlight(on: c.highlight == true))
-                        .modifier(SizedColumn(width: block.columnWidth(c, widths: layout.widths), end: c.end))
-                        .modifier(Pinned(col: c, pinning: pinning, first: j == 0 && block.phone == .grid, edges: edges))
-                        .modifier(RowTone(tone: r.tone, bar: j == 0))
-                        .modifier(RowTop(id: r.id, on: j == 0 && r.group != true))
-                    }
-                }
-                .fontWeight(r.group == true ? .semibold : nil)
+                GridRow { cells(i, r) }.fontWeight(r.group == true ? .semibold : nil)
                 if !r.opened.isEmpty {
-                    GridRow { DetailBlocks(row: r).gridCellColumns(cols.count + (handles ? 1 : 0) + (block.select != nil ? 1 : 0)) }
+                    GridRow { DetailBlocks(row: r).gridCellColumns(cols.count + lead) }
                 }
             }
             if let page = block.more {
-                GridRow { MoreRow(page: page, held: grid.busy).gridCellColumns(cols.count + (handles ? 1 : 0) + (block.select != nil ? 1 : 0)) }
+                GridRow { MoreRow(page: page, held: grid.busy).gridCellColumns(cols.count + lead) }
             }
-            if cols.contains(where: { $0.total != nil }) {
-                GridRow {
-                    if handles { Color.clear.gridCellUnsizedAxes([.horizontal, .vertical]) }
-                    if block.select != nil { Color.clear.gridCellUnsizedAxes([.horizontal, .vertical]) }
-                    ForEach(Array(cols.enumerated()), id: \.element.id) { i, c in
-                        let t = c.total(items)
-                        Text(i == 0 ? block.totalWord(items.count, thai: thai) : [t?.word, t?.value].compactMap { $0 }.filter { !$0.isEmpty }.joined(separator: " "))
-                            .ui(14, .semibold, look).opacity(grid.waits(block, c, items) ? 0.5 : 1).modifier(Highlight(on: i > 0 && c.highlight == true))
-                            .modifier(SizedColumn(width: block.columnWidth(c, widths: layout.widths), end: c.end))
-                            .modifier(Pinned(col: c, pinning: pinning, first: i == 0 && block.phone == .grid, edges: edges))
-                    }
-                }
-            }
+            if totaled { GridRow { totalCells } }
         }
         .padding(12).onPreferenceChange(GridRowTops.self) { grid.rowYs = $0 }
     }
+
+    private var lazy: some View {
+        Stacked(lazy: true, alignment: .leading, spacing: Token.s2, pinned: [.sectionHeaders, .sectionFooters]) {
+            Section {
+                ForEach(Blocks.Table.open(rows), id: \.element.id) { i, r in
+                    HStack(spacing: Token.s4) { cells(i, r) }.fontWeight(r.group == true ? .semibold : nil)
+                    if !r.opened.isEmpty { DetailBlocks(row: r) }
+                }
+                if let page = block.more { MoreRow(page: page, held: grid.busy) }
+            } header: {
+                HStack(spacing: Token.s4) { headCells }.padding(.vertical, Scale.gap).background(look.palette.card)
+            } footer: {
+                if totaled { HStack(spacing: Token.s4) { totalCells }.padding(.vertical, Scale.gap).background(look.palette.card) }
+            }
+        }
+        .padding(Token.s3).onPreferenceChange(GridRowTops.self) { grid.rowYs = $0 }
+    }
+
+    @ViewBuilder private var headCells: some View {
+        if handles { Color.clear.gridCellUnsizedAxes([.horizontal, .vertical]).modifier(SizedColumn(width: leadWidth, end: false)) }
+        if block.select != nil {
+            TableTick(on: items.allSatisfy { ticked.contains($0.id) }, label: "Select all shown rows") {
+                ticked = items.allSatisfy({ ticked.contains($0.id) }) ? [] : Set(items.map(\.id))
+            }
+            .modifier(SizedColumn(width: leadWidth, end: false))
+        }
+        ForEach(Array(cols.enumerated()), id: \.element.id) { j, c in
+            header(c).gridColumnAlignment(c.end ? .trailing : .leading).modifier(Highlight(on: c.highlight == true))
+                .modifier(SizedColumn(width: width(c), end: c.end))
+                .modifier(Pinned(col: c, pinning: pinning, first: j == 0 && block.phone == .grid, edges: edges))
+        }
+    }
+
+    @ViewBuilder private func cells(_ i: Int, _ r: Blocks.TableRow) -> some View {
+        if handles { GridHandle(block: block, row: r, grid: $grid).modifier(SizedColumn(width: leadWidth, end: false)) }
+        if block.select != nil {
+            Group {
+                if r.group == true { Color.clear.gridCellUnsizedAxes([.horizontal, .vertical]) } else {
+                    TableTick(on: ticked.contains(r.id), label: "Select \(r.id)") { flip(r.id) }
+                }
+            }
+            .modifier(SizedColumn(width: leadWidth, end: false))
+        }
+        ForEach(Array(cols.enumerated()), id: \.element.id) { j, c in
+            Group {
+                if r.group == true, j == 0 || r.cells[c.id] == nil {
+                    GroupCell(block: block, col: c, first: j == 0, rows: rows, at: i, thai: thai, grid: grid)
+                } else if let d = r.detail(of: c.id) {
+                    DetailToggle(block: block, row: r, detail: d, col: c) { TableCell(block: block, col: c, cell: r.cells[c.id], thai: thai) }
+                } else if j == 0, let d = r.detail(of: nil) {
+                    DetailToggle(block: block, row: r, detail: d) { TableCell(block: block, col: c, cell: r.cells[c.id], thai: thai) }
+                } else if j == 0, r.tap != nil, block.edit == nil, c.kind != .act {
+                    ActButton(source: Source(tap: r.tap)) { TableCell(block: block, col: c, cell: r.cells[c.id], thai: thai) }
+                } else {
+                    GridCell(block: block, row: r, col: c, rows: rows, thai: thai, cursor: $cursor, grid: $grid, next: next(r))
+                }
+            }
+            .modifier(Highlight(on: c.highlight == true))
+            .modifier(SizedColumn(width: width(c), end: c.end))
+            .modifier(Pinned(col: c, pinning: pinning, first: j == 0 && block.phone == .grid, edges: edges))
+            .modifier(RowTone(tone: r.tone, bar: j == 0))
+            .modifier(RowTop(id: r.id, on: j == 0 && r.group != true))
+        }
+    }
+
+    @ViewBuilder private var totalCells: some View {
+        if handles { Color.clear.gridCellUnsizedAxes([.horizontal, .vertical]).modifier(SizedColumn(width: leadWidth, end: false)) }
+        if block.select != nil { Color.clear.gridCellUnsizedAxes([.horizontal, .vertical]).modifier(SizedColumn(width: leadWidth, end: false)) }
+        ForEach(Array(cols.enumerated()), id: \.element.id) { i, c in
+            let t = c.total(items)
+            Text(i == 0 ? block.totalWord(items.count, thai: thai) : [t?.word, t?.value].compactMap { $0 }.filter { !$0.isEmpty }.joined(separator: " "))
+                .ui(14, .semibold, look).opacity(grid.waits(block, c, items) ? 0.5 : 1).modifier(Highlight(on: i > 0 && c.highlight == true))
+                .modifier(SizedColumn(width: width(c), end: c.end))
+                .modifier(Pinned(col: c, pinning: pinning, first: i == 0 && block.phone == .grid, edges: edges))
+        }
+    }
+
+    private var leadWidth: CGFloat? { block.windowed ? 44 : nil }
+    private func width(_ c: Column) -> CGFloat? { block.columnWidth(c, widths: layout.widths) ?? (block.windowed ? block.estimatedWidth(c, widths: layout.widths) : nil) }
 
     private func next(_ r: Blocks.TableRow) -> String? { items.firstIndex { $0.id == r.id }.flatMap { items.indices.contains($0 + 1) ? items[$0 + 1].id : nil } }
     private func flip(_ id: String) { if ticked.contains(id) { ticked.remove(id) } else { ticked.insert(id) } }
@@ -345,7 +379,7 @@ internal struct TableCards: View {
         let roles = Blocks.Table.roles(cols)
         let part = { (p: PhonePart) in cols.indices.filter { roles[$0] == p }.map { cols[$0] } }
         let items = rows.filter { $0.group != true }
-        VStack(alignment: .leading, spacing: 0) {
+        Stacked(lazy: block.windowed, alignment: .leading) {
             ForEach(Blocks.Table.open(rows), id: \.element.id) { i, r in
                 HStack(alignment: .firstTextBaseline, spacing: 8) {
                     if handles { GridHandle(block: block, row: r, grid: $grid) }
@@ -441,4 +475,8 @@ internal struct TableCards: View {
         .foregroundStyle(look.palette.foreground)
         .contentShape(.rect)
     }
+}
+
+extension Blocks.Table {
+    internal var windowed: Bool { self.virtualize ?? (self.rows.count > Scale.virtual) }
 }

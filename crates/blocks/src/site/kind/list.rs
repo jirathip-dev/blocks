@@ -59,14 +59,20 @@ pub(super) fn draw(w: &mut W<'_>, b: &Value) {
     } else {
         format!("--faces:{wide}")
     };
-    let at: &[(&str, &str)] = if wide > 1 || pairs { &[("style", &faces)] } else { &[] };
     let across = on(b, "across");
     let cls = match (pairs, across) {
         (true, _) => "list prs",
         (_, true) => "list across",
         _ => "list",
     };
-    w.open_block("div", cls, b, at);
+    let mut at: Vec<(&str, &str)> = vec![];
+    if wide > 1 || pairs {
+        at.push(("style", &faces));
+    }
+    if !across && crate::kind::windowed(b.get("virtualize").and_then(Value::as_bool), rows.len()) {
+        at.push(("data-virtual", "true"));
+    }
+    w.open_block("div", cls, b, &at);
     if rows.is_empty() {
         if let Some(e) = b.get("empty").filter(|e| e.is_string() || e.is_object()) {
             empty_val(w, e, b.get("id"));

@@ -1,0 +1,28 @@
+{
+  "kind": "hover_card",
+  "id": "pr-1148-card",
+  "variant": null,
+  "drawn": "native",
+  "role": "group",
+  "name": "PR #1148",
+  "children": [
+    {
+      "kind": "row",
+      "id": "pr-1148",
+      "variant": null,
+      "drawn": "native",
+      "role": "group",
+      "name": "PR #1148",
+      "children": []
+    },
+    {
+      "kind": "text",
+      "id": "pr-1148-summary",
+      "variant": null,
+      "drawn": "native",
+      "role": "group",
+      "name": "pr-1148-summary",
+      "children": []
+    }
+  ]
+}

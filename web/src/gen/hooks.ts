@@ -58,13 +58,14 @@ export const hooks: Record<Kind, Hook> = {
     tree: { variant: null, parts: ["title"] },
     command: { variant: null, parts: [] },
     toolbar: { variant: null, parts: [] },
+    hover_card: { variant: null, parts: ["title", "subtitle", "badge", "figure", "actions"] },
 };
 
 export const roles: Record<string, string> = { modal: "dialog", sheet: "dialog", section: "region", form: "form", config: "form", nav: "navigation", chart: "figure", plot: "figure", toast: "status", message: "article", sidebar: "navigation", heat: "figure", boxplot: "figure", glance: "status", terminal: "log", face: "img", keyrow: "toolbar", filter: "region", alert: "status", skeleton: "status", pagination: "navigation", toolbar: "toolbar" };
 
 export const names = ["label", "title", "header", "question", "alt", "file", "command", "placeholder", "name"] as const;
 
-export const hosts: Record<string, string> = { screen: "blocks", modal: "blocks", sheet: "blocks", section: "blocks", card: "blocks", message: "blocks", tool: "blocks", list: "rows", scene: "lanes", row: "rounds", table: "rows", tokens: "rows" };
+export const hosts: Record<string, string> = { screen: "blocks", modal: "blocks", sheet: "blocks", section: "blocks", card: "blocks", message: "blocks", tool: "blocks", list: "rows", scene: "lanes", row: "rounds", table: "rows", tokens: "rows", hover_card: "blocks" };
 
 export const walked = ["blocks", "rows", "buttons", "rounds", "lanes"] as const;
 

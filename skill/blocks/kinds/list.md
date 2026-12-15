@@ -1,6 +1,6 @@
 # `list`
 
-A list of rows; `across` lays them side by side as a scrolling top row of avatar tiles, each its figure over its title; `style: "feed"` draws its rows in time order down one vertical rail as activity entries, `density: "compact"` tightening them for busy streams, and `more` ends the rail with a control that loads earlier entries; `style: "pairs"` draws its rows as one entity's label/value details (each row's title the label; its value, badge, button and tap the value) in `columns` (1 to 3, default 2) hairlined columns on a wide screen and compact label/value rows on a phone.
+A list of rows; `across` lays them side by side as a scrolling top row of avatar tiles, each its figure over its title; `style: "feed"` draws its rows in time order down one vertical rail as activity entries, `density: "compact"` tightening them for busy streams, and `more` ends the rail with a control that loads earlier entries; `style: "pairs"` draws its rows as one entity's label/value details (each row's title the label; its value, badge, button and tap the value) in `columns` (1 to 3, default 2) hairlined columns on a wide screen and compact label/value rows on a phone; `virtualize` draws only the rows in view (on by itself past 200 rows, never for `across`).
 
 The Rust type `List`; in TS, `list(fields: List)` from `web/src/gen/builders.ts`.
 
@@ -18,6 +18,7 @@ The Rust type `List`; in TS, `list(fields: List)` from `web/src/gen/builders.ts`
 | `rows` | `Block[]` | required |
 | `show` | `Expr` | optional |
 | `style` | `ListStyle` | optional |
+| `virtualize` | `boolean` | optional |
 
 ## A sample
 

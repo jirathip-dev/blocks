@@ -1,0 +1,353 @@
+{
+  "type": "screen",
+  "id": "s",
+  "title": "Reviews",
+  "blocks": [
+    {
+      "type": "section",
+      "id": "prs",
+      "header": "Pull requests",
+      "blocks": [
+        {
+          "type": "hover_card",
+          "id": "pr-1148-card",
+          "title": "PR #1148",
+          "subtitle": "Mira · 2 hours ago",
+          "figure": {
+            "stack": [
+              "Mira"
+            ]
+          },
+          "badge": {
+            "text": "Open",
+            "tone": "ok"
+          },
+          "trigger": {
+            "type": "row",
+            "id": "pr-1148",
+            "title": "PR #1148",
+            "subtitle": "HoverCard and virtual rows"
+          },
+          "blocks": [
+            {
+              "type": "text",
+              "id": "pr-1148-sum",
+              "markdown": "Adds a preview card and windowed list and table rows."
+            }
+          ],
+          "actions": [
+            {
+              "label": "Review",
+              "action": "review"
+            }
+          ]
+        },
+        {
+          "type": "hover_card",
+          "id": "pr-1150-card",
+          "title": "PR #1150",
+          "subtitle": "Kit · yesterday",
+          "figure": {
+            "stack": [
+              "Kit"
+            ]
+          },
+          "badge": {
+            "text": "Open",
+            "tone": "ok"
+          },
+          "trigger": {
+            "type": "row",
+            "id": "pr-1150",
+            "title": "PR #1150",
+            "subtitle": "HoverCard and virtual rows",
+            "tap": {
+              "action": "open",
+              "values": {
+                "id": "1150"
+              }
+            }
+          },
+          "blocks": [
+            {
+              "type": "text",
+              "id": "pr-1150-sum",
+              "markdown": "Adds a preview card and windowed list and table rows."
+            }
+          ],
+          "actions": [
+            {
+              "label": "Review",
+              "action": "review"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "section",
+      "id": "events",
+      "header": "Events",
+      "blocks": [
+        {
+          "type": "list",
+          "id": "log",
+          "rows": [
+            {
+              "type": "row",
+              "id": "e0",
+              "title": "Event 0",
+              "subtitle": "deploy held for review",
+              "tap": {
+                "action": "open",
+                "values": {
+                  "id": "e0"
+                }
+              }
+            },
+            {
+              "type": "row",
+              "id": "e1",
+              "title": "Event 1",
+              "subtitle": "deploy ok",
+              "tap": {
+                "action": "open",
+                "values": {
+                  "id": "e1"
+                }
+              }
+            },
+            {
+              "type": "row",
+              "id": "e2",
+              "title": "Event 2",
+              "subtitle": "deploy ok",
+              "tap": {
+                "action": "open",
+                "values": {
+                  "id": "e2"
+                }
+              }
+            },
+            {
+              "type": "row",
+              "id": "e3",
+              "title": "Event 3",
+              "subtitle": "deploy ok",
+              "tap": {
+                "action": "open",
+                "values": {
+                  "id": "e3"
+                }
+              }
+            },
+            {
+              "type": "row",
+              "id": "e4",
+              "title": "Event 4",
+              "subtitle": "deploy ok",
+              "tap": {
+                "action": "open",
+                "values": {
+                  "id": "e4"
+                }
+              }
+            },
+            {
+              "type": "row",
+              "id": "e5",
+              "title": "Event 5",
+              "subtitle": "deploy held for review",
+              "tap": {
+                "action": "open",
+                "values": {
+                  "id": "e5"
+                }
+              }
+            },
+            {
+              "type": "row",
+              "id": "e6",
+              "title": "Event 6",
+              "subtitle": "deploy ok",
+              "tap": {
+                "action": "open",
+                "values": {
+                  "id": "e6"
+                }
+              }
+            },
+            {
+              "type": "row",
+              "id": "e7",
+              "title": "Event 7",
+              "subtitle": "deploy ok",
+              "tap": {
+                "action": "open",
+                "values": {
+                  "id": "e7"
+                }
+              }
+            },
+            {
+              "type": "row",
+              "id": "e8",
+              "title": "Event 8",
+              "subtitle": "deploy ok",
+              "tap": {
+                "action": "open",
+                "values": {
+                  "id": "e8"
+                }
+              }
+            },
+            {
+              "type": "row",
+              "id": "e9",
+              "title": "Event 9",
+              "subtitle": "deploy ok",
+              "tap": {
+                "action": "open",
+                "values": {
+                  "id": "e9"
+                }
+              }
+            }
+          ],
+          "virtualize": true
+        }
+      ]
+    },
+    {
+      "type": "section",
+      "id": "ledger-s",
+      "header": "Ledger",
+      "blocks": [
+        {
+          "type": "table",
+          "id": "ledger",
+          "title": "Ledger",
+          "columns": [
+            {
+              "id": "ref",
+              "label": "Ref",
+              "kind": "text",
+              "pin": "start"
+            },
+            {
+              "id": "who",
+              "label": "Account",
+              "kind": "text"
+            },
+            {
+              "id": "amt",
+              "label": "Amount",
+              "kind": "number",
+              "digits": 0,
+              "total": "sum"
+            },
+            {
+              "id": "state",
+              "label": "State",
+              "kind": "text",
+              "pin": "end"
+            }
+          ],
+          "rows": [
+            {
+              "id": "t0",
+              "cells": {
+                "ref": "T-0",
+                "who": "Account 0",
+                "amt": 1,
+                "state": "held"
+              }
+            },
+            {
+              "id": "t1",
+              "cells": {
+                "ref": "T-1",
+                "who": "Account 1",
+                "amt": 2,
+                "state": "open"
+              }
+            },
+            {
+              "id": "t2",
+              "cells": {
+                "ref": "T-2",
+                "who": "Account 2",
+                "amt": 3,
+                "state": "held"
+              }
+            },
+            {
+              "id": "t3",
+              "cells": {
+                "ref": "T-3",
+                "who": "Account 3",
+                "amt": 4,
+                "state": "open"
+              }
+            },
+            {
+              "id": "t4",
+              "cells": {
+                "ref": "T-4",
+                "who": "Account 4",
+                "amt": 5,
+                "state": "held"
+              }
+            },
+            {
+              "id": "t5",
+              "cells": {
+                "ref": "T-5",
+                "who": "Account 5",
+                "amt": 6,
+                "state": "open"
+              }
+            },
+            {
+              "id": "t6",
+              "cells": {
+                "ref": "T-6",
+                "who": "Account 6",
+                "amt": 7,
+                "state": "held"
+              }
+            },
+            {
+              "id": "t7",
+              "cells": {
+                "ref": "T-7",
+                "who": "Account 7",
+                "amt": 8,
+                "state": "open"
+              }
+            },
+            {
+              "id": "t8",
+              "cells": {
+                "ref": "T-8",
+                "who": "Account 8",
+                "amt": 9,
+                "state": "held"
+              }
+            },
+            {
+              "id": "t9",
+              "cells": {
+                "ref": "T-9",
+                "who": "Account 9",
+                "amt": 10,
+                "state": "open"
+              }
+            }
+          ],
+          "virtualize": true
+        }
+      ]
+    }
+  ]
+}

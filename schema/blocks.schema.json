@@ -455,7 +455,8 @@
               "pagination",
               "tree",
               "command",
-              "toolbar"
+              "toolbar",
+              "hover_card"
             ]
           },
           "type": "string"
@@ -1392,6 +1393,19 @@
           "properties": {
             "type": {
               "const": "toolbar",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "$ref": "#/$defs/HoverCard",
+          "properties": {
+            "type": {
+              "const": "hover_card",
               "type": "string"
             }
           },
@@ -6025,6 +6039,114 @@
         }
       ]
     },
+    "HoverCard": {
+      "additionalProperties": true,
+      "description": "A preview anchored to its `trigger`: a pointer resting 300 ms on it or keyboard focus opens a floating card (`title`, `subtitle`, `figure`, `badge`, the `blocks` and at most 2 `actions`) beside it on its `side`, flipped at the viewport's edges; it stays open while the pointer crosses onto it, closes 150 ms after the pointer leaves both, on Escape or on a scroll; on a touch screen a tap on a trigger that does nothing else opens it as a bottom sheet, and a trigger that taps through gets a trailing preview button instead.",
+      "properties": {
+        "actions": {
+          "items": {
+            "$ref": "#/$defs/Act"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "badge": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Label"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "blocks": {
+          "items": {
+            "$ref": "#/$defs/Block"
+          },
+          "type": "array"
+        },
+        "figure": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Figure"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "show": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Expr"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "side": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/HoverSide"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "subtitle": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Toned"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "title": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "trigger": {
+          "$ref": "#/$defs/Block"
+        }
+      },
+      "required": [
+        "trigger",
+        "blocks"
+      ],
+      "type": "object"
+    },
+    "HoverSide": {
+      "anyOf": [
+        {
+          "enum": [
+            "auto",
+            "top",
+            "bottom",
+            "start",
+            "end"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "string"
+        }
+      ]
+    },
     "Hunk": {
       "description": "One hunk of a diff: its `@@` line, its lines, and the old and new line numbers it starts at.",
       "properties": {
@@ -7065,7 +7187,7 @@
     },
     "List": {
       "additionalProperties": true,
-      "description": "A list of rows; `across` lays them side by side as a scrolling top row of avatar tiles, each its figure over its title; `style: \"feed\"` draws its rows in time order down one vertical rail as activity entries, `density: \"compact\"` tightening them for busy streams, and `more` ends the rail with a control that loads earlier entries; `style: \"pairs\"` draws its rows as one entity's label/value details (each row's title the label; its value, badge, button and tap the value) in `columns` (1 to 3, default 2) hairlined columns on a wide screen and compact label/value rows on a phone.",
+      "description": "A list of rows; `across` lays them side by side as a scrolling top row of avatar tiles, each its figure over its title; `style: \"feed\"` draws its rows in time order down one vertical rail as activity entries, `density: \"compact\"` tightening them for busy streams, and `more` ends the rail with a control that loads earlier entries; `style: \"pairs\"` draws its rows as one entity's label/value details (each row's title the label; its value, badge, button and tap the value) in `columns` (1 to 3, default 2) hairlined columns on a wide screen and compact label/value rows on a phone; `virtualize` draws only the rows in view (on by itself past 200 rows, never for `across`).",
       "properties": {
         "across": {
           "type": [
@@ -7152,6 +7274,12 @@
             {
               "type": "null"
             }
+          ]
+        },
+        "virtualize": {
+          "type": [
+            "boolean",
+            "null"
           ]
         }
       },
@@ -14158,7 +14286,7 @@
     },
     "Table": {
       "additionalProperties": true,
-      "description": "A data table: typed columns, rows by id, sort, filter, totals, row select and export, header bands, pinned columns and row density; a cell may carry `{ value, badge: { text, tone?, hint? } }` (any column kind, editable or not); `hide` drops the rows count, columns or density menu; `phone` `\"grid\"` keeps the sideways-scrolling grid with its first column fixed on a phone.",
+      "description": "A data table: typed columns, rows by id, sort, filter, totals, row select and export, header bands, pinned columns and row density; a cell may carry `{ value, badge: { text, tone?, hint? } }` (any column kind, editable or not); `hide` drops the rows count, columns or density menu; `phone` `\"grid\"` keeps the sideways-scrolling grid with its first column fixed on a phone; `virtualize` draws only the rows in view (on by itself past 200 rows), sort, filter, totals and select still over every row.",
       "properties": {
         "bands": {
           "items": {
@@ -14323,6 +14451,12 @@
         "title": {
           "type": [
             "string",
+            "null"
+          ]
+        },
+        "virtualize": {
+          "type": [
+            "boolean",
             "null"
           ]
         }

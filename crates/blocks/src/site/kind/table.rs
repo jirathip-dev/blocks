@@ -426,6 +426,9 @@ pub(super) fn draw(w: &mut W<'_>, b: &Value) {
     if t.phone == Some(TablePhone::Grid) {
         at.push(("data-phone", "grid"));
     }
+    if crate::kind::windowed(t.virtualize, t.rows.len()) {
+        at.push(("data-virtual", "true"));
+    }
     match t.density {
         Some(TableDensity::Compact) => at.push(("data-density", "compact")),
         Some(TableDensity::Comfortable) => at.push(("data-density", "comfortable")),

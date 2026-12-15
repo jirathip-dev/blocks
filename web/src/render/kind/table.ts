@@ -4,23 +4,25 @@ import { btn, el, h } from "../dom.ts";
 import { emptyNode } from "../chrome.ts";
 import { at, cellBadge, cellValue, isAct, total, unit } from "../../core/table.ts";
 import { word } from "../../core/text.ts";
-import { along, atEnd as end, cellRole as role, densityOf, drawn, fillScope, grid as rules, itemsOf, laid, type Layout, named, pinEdges, roles, tone } from "../../core/kind/table.ts";
+import { along, atEnd as end, cellRole as role, densityOf, fillScope, grid as rules, itemsOf, laid, type Layout, named, pinEdges, roles, tone } from "../../core/kind/table.ts";
 import { legacyFacets, liveTableRow, projectTableRows, saveTableFilters, syncTableFilters } from "../../core/kind/filter.ts";
 import { bands, colgroup, columnsPanel, densityPanel, keep, kept, resizeHandle } from "../columns.ts";
 import { tableFilterUi, wireTableSearch } from "../filter-bar.ts";
 import { tableFrame } from "../../fade.ts";
 import { details, opener } from "../table-detail.ts";
 import { densityLabel, observePins, pin, type PinEdges } from "../../pin.ts";
+import { Heights, type Span, viewHeight } from "../../virtual.ts";
+import { frame, reveal, spanOf, windowPort, windowRows } from "../table+window.ts";
 import { applyFill, edited, type Fill, gestured, held, ticked, tryFillKey } from "../../gesture.ts";
 import { options } from "../menu.ts";
 import { paged } from "../more.ts";
 import { actBtn, activeResize, attachFill, box, cell, fillBar, fillButton, isEdit, isIds, kids, pk, type Pos, press, restoreTableFocus, sheetVal, shown, slide, sync, syncTableBox, withTone, wrapCell } from "../table-cell.ts";
 
-type St = { sort: TableSort | null; q: string; hidden: Set<string>; order: string[]; density?: TableDensity | undefined; widths: Record<string, number>; filters: FilterClause[]; fSeen: string; qTimer?: ReturnType<typeof setTimeout>; sel: Set<string>; menu: string; seen: Map<string, string>; changed: Set<string>; fresh: Set<string>; cur: Pos | null; typed: (Pos & { value: Cell }) | null; fill: Fill | null; no: string; sheet: string };
+type St = { sort: TableSort | null; q: string; hidden: Set<string>; order: string[]; density?: TableDensity | undefined; widths: Record<string, number>; filters: FilterClause[]; fSeen: string; qTimer?: ReturnType<typeof setTimeout>; sel: Set<string>; menu: string; seen: Map<string, string>; changed: Set<string>; fresh: Set<string>; cur: Pos | null; typed: (Pos & { value: Cell }) | null; fill: Fill | null; no: string; sheet: string; top: number; view: number; hs: Heights };
 const FORMAT: Record<string, string> = { csv: "CSV", xlsx: "Excel" };
 const states = new Map<string, St>();
-type View = { b: Table; c: Ctx; st: St; q: HTMLInputElement; box: HTMLElement; stopPins?: (() => void) | undefined; draw: () => void };
-type Shown = { cols: Column[]; edges: PinEdges; role: string[]; rows: TableRow[]; items: TableRow[]; pick: boolean; sel: number; all: boolean; handles: boolean; ed: boolean };
+export type View = { b: Table; c: Ctx; st: St; q: HTMLInputElement; box: HTMLElement; stopPins?: (() => void) | undefined; draw: () => void; win: Span | null; d: Shown | null };
+export type Shown = { cols: Column[]; edges: PinEdges; role: string[]; rows: TableRow[]; items: TableRow[]; pick: boolean; sel: number; all: boolean; handles: boolean; ed: boolean };
 const w = (v: View, k: string, vars?: Record<string, string | number>) => word(v.c.locale?.lang, k, vars);
 const send = (v: View, action: string, values: unknown) => void v.c.act({ action, block: v.b.id, values });
 const go = <E extends HTMLElement>(v: View, e: E, f: () => void): E => press(e, () => (f(), v.draw()));
@@ -247,12 +249,10 @@ function item(v: View, d: Shown, r: TableRow): HTMLElement {
   return tr;
 }
 
-function body(v: View, d: Shown): HTMLElement {
+export function body(v: View, d: Shown): HTMLElement {
   const { b, st } = v;
   const out = el("tbody");
-  const seen = drawn(d.rows);
-  const span = d.cols.length + (d.pick ? 1 : 0) + (d.handles ? 1 : 0) + (d.ed ? 1 : 0);
-  d.rows.forEach((r, i) => seen.includes(r) && out.append(...(r.group ? [group(v, d, i)] : [item(v, d, r), ...details(r, span, v.c)])));
+  windowRows(v, d, out, (i, r) => (r.group ? [group(v, d, i)] : [item(v, d, r), ...details(r, spanOf(d), v.c)]));
   if (!d.items.length) {
     const p = b.rows.length
       ? h("p", "empty", st.q ? `${w(v, "nomatch", { q: st.q })} ` : "No rows match the filters. ", go(v, btn(w(v, "clear")), () => (unfilter(v), v.box.dispatchEvent(new Event("unseek")))))
@@ -298,7 +298,7 @@ function state(b: Table, c: Ctx): St {
   const id = String(b.id ?? "");
   const l = kept(b, c);
   const f = syncTableFilters(b, c.store, c.screen);
-  const st: St = states.get(id) ?? { sort: b.sort ?? null, q: f.q, hidden: new Set(l.hidden), order: l.order, ...(l.density ? { density: l.density } : {}), widths: { ...l.widths }, filters: f.filters, fSeen: f.fSeen, sel: new Set(), menu: "", seen: new Map(), changed: new Set(), fresh: new Set(), cur: null, typed: null, fill: null, no: "", sheet: "" };
+  const st: St = states.get(id) ?? { sort: b.sort ?? null, q: f.q, hidden: new Set(l.hidden), order: l.order, ...(l.density ? { density: l.density } : {}), widths: { ...l.widths }, filters: f.filters, fSeen: f.fSeen, sel: new Set(), menu: "", seen: new Map(), changed: new Set(), fresh: new Set(), cur: null, typed: null, fill: null, no: "", sheet: "", top: 0, view: 0, hs: new Heights(44) };
   states.set(id, st);
   syncTableFilters(b, c.store, c.screen, st);
   const now = new Map(b.rows.map((r) => [r.id, JSON.stringify(r)]));
@@ -313,6 +313,7 @@ function state(b: Table, c: Ctx): St {
 
 function refresh(v: View) {
   const t = v.box.querySelector("table"), d = shows(v);
+  v.d = d;
   const now = Array.from(h("table", "", body(v, d), ...foot(v, d)).querySelectorAll("tbody>tr, tfoot>tr"));
   const old = Array.from(t?.querySelectorAll("tbody>tr:not(.tbmo), tfoot>tr") ?? []);
   if (!t || old.length !== now.length || old.some((r, i) => r.getAttribute("data-id") !== now[i]?.getAttribute("data-id"))) return v.draw();
@@ -334,10 +335,11 @@ const cellOf = (v: View, e: Event) => {
   const td = e.target instanceof Element ? e.target.closest<HTMLElement>("td[data-c]") : null;
   return td?.closest(".tbl") === v.box ? td : null;
 };
-const cellAt = (v: View, p: Pos) => Array.from(v.box.querySelectorAll<HTMLElement>("tbody td[data-c]")).find((td) => td.dataset["c"] === p.col && td.parentElement?.dataset["id"] === p.row);
+export const cellAt = (v: View, p: Pos) => Array.from(v.box.querySelectorAll<HTMLElement>("tbody td[data-c]")).find((td) => td.dataset["c"] === p.col && td.parentElement?.dataset["id"] === p.row);
 
 function cursor(v: View, p: Pos, focus = true) {
   v.st.cur = p;
+  if (focus) reveal(v, p.row);
   v.box.querySelectorAll<HTMLElement>("tbody td[data-c]").forEach((td) => (td.tabIndex = -1));
   const td = cellAt(v, p);
   if (td) ((td.tabIndex = 0), focus && td.focus());
@@ -393,7 +395,8 @@ function open(v: View, p: Pos, o: Open = {}) {
 }
 
 function keys(v: View, tb: HTMLElement) {
-  const moves: Record<string, [number, number]> = { ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1] };
+  const page = () => Math.max(1, Math.floor(viewHeight(v.st.view) / 44));
+  const moves: Record<string, [number, number]> = { ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1], PageUp: [-page(), 0], PageDown: [page(), 0], Home: [-Infinity, 0], End: [Infinity, 0] };
   tb.addEventListener("keydown", (e) => {
     const td = cellOf(v, e);
     const row = td?.parentElement?.dataset["id"], col = td?.dataset["c"];
@@ -460,12 +463,14 @@ export function table(b: Table, c: Ctx): HTMLElement {
   const q = Object.assign(el("input", "tbq"), { type: "search", placeholder: word(c.locale?.lang, "filter"), value: st.q });
   q.setAttribute("aria-label", `Filter ${b.title ?? "rows"}`);
   let stopFade: (() => void) | null = null;
-  const v: View = { b, c, st, q, box, draw: () => {} };
+  const v: View = { b, c, st, q, box, draw: () => {}, win: null, d: null };
   v.draw = () => {
     stopFade?.();
     const focused = document.activeElement === q, inside = document.activeElement?.tagName === "TD" && box.contains(document.activeElement);
     const rs = activeResize(box);
     const d = shows(v);
+    v.d = d;
+    frame(v, d);
     syncTableBox(box, b, d.items.length, d.sel, densityOf(b, st));
     const tb = body(v, d);
     const lead = (d.handles ? 1 : 0) + (d.pick ? 1 : 0);
@@ -476,15 +481,17 @@ export function table(b: Table, c: Ctx): HTMLElement {
     const mo = paged(c, { id: String(b.id ?? ""), page: b.more, n: b.rows.filter((r) => !r.group).length, root: t, held: lifted, wrap });
     if (mo) tb.append(mo);
     if (d.ed) {
-      t.setAttribute("role", "grid"); keys(v, tb);
+      t.setAttribute("role", "grid");
+      keys(v, t);
       const first = tb.querySelector<HTMLElement>("td[data-c]");
       if (!tb.querySelector("td[tabindex='0']") && first) first.tabIndex = 0;
     }
     v.stopPins?.();
-    const tbw = h("div", "tbw", t), { frame, stop } = tableFrame(tbw, t);
+    const port = h("div", "tbw", t), { frame: framed, stop } = tableFrame(port, t);
     stopFade = stop;
-    box.replaceChildren(...bar(v, d), frame, ...fillBar(b, st.fill), ...sheet(v, d));
-    v.stopPins = d.cols.some((x) => x.pin) ? observePins(tbw, t) : undefined;
+    box.replaceChildren(...bar(v, d), framed, ...fillBar(b, st.fill), ...sheet(v, d));
+    v.stopPins = d.cols.some((x) => x.pin) ? observePins(port, t) : undefined;
+    windowPort(v, d, port, t);
     restoreTableFocus(box, q, focused, rs, () => { if (inside && st.cur) cursor(v, st.cur); });
   };
   wireTableSearch(q, b, st, v.draw, (a, vals) => send(v, a, vals));

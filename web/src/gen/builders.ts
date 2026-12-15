@@ -1,4 +1,4 @@
-import type { Alert, Block, Boxplot, Button, Card, Chart, Choice, Command, Composer, Diagram, Diff, Editor, Expr, Face, Filter, Form, Gauge, Glance, Heat, Hero, Images, Import, Island, Keyrow, Kind, Lines, List, Match, Media, Message, Modal, Nav, Pages, Pagination, Plot, Row, Run, Scene, Screen, Secret, Section, Skeleton, Stat, Steps, Table, Terminal, Text, Timeline, Toast, Tokens, Tool, Toolbar, Tree, Web } from "./types.ts";
+import type { Alert, Block, Boxplot, Button, Card, Chart, Choice, Command, Composer, Diagram, Diff, Editor, Expr, Face, Filter, Form, Gauge, Glance, Heat, Hero, HoverCard, Images, Import, Island, Keyrow, Kind, Lines, List, Match, Media, Message, Modal, Nav, Pages, Pagination, Plot, Row, Run, Scene, Screen, Secret, Section, Skeleton, Stat, Steps, Table, Terminal, Text, Timeline, Toast, Tokens, Tool, Toolbar, Tree, Web } from "./types.ts";
 
 export type Of<K extends Kind> = Extract<Block, { type: K }>;
 
@@ -57,6 +57,7 @@ export const pagination = (fields: Pagination): Of<"pagination"> => ({ type: "pa
 export const tree_ = (fields: Tree): Of<"tree"> => ({ type: "tree", ...fields });
 export const command = (fields: Command): Of<"command"> => ({ type: "command", ...fields });
 export const toolbar = (fields: Toolbar): Of<"toolbar"> => ({ type: "toolbar", ...fields });
+export const hoverCard = (fields: HoverCard): Of<"hover_card"> => ({ type: "hover_card", ...fields });
 
 export const expr = {
   get: (v: string): Expr => ({ get: v }),

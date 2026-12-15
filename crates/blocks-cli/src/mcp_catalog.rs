@@ -721,7 +721,7 @@ fn block_category(kind: &str) -> &'static str {
         | "keyrow" | "tokens" => "input",
         "nav" | "sidebar" | "pagination" | "toolbar" => "navigation",
         "text" | "prose" | "images" | "media" | "pages" | "web" | "face" => "media",
-        "toast" | "glance" => "feedback",
+        "toast" | "glance" | "hover_card" => "feedback",
         "message" | "tool" | "terminal" | "scene" => "agent",
         _ => "extension",
     }

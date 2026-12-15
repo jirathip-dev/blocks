@@ -97,6 +97,7 @@ extension Block {
         case .tree(let b): [b.title]
         case .command(let b): [b.placeholder]
         case .toolbar(let b): [b.label]
+        case .hoverCard(let b): [b.title]
         default: []
         }
     }
@@ -129,6 +130,7 @@ internal struct KindView: View {
         case .glance(let block): GlanceBlock(block: block)
         case .heat(let block): HeatBlock(block: block)
         case .hero(let block): HeroBlock(block: block)
+        case .hoverCard(let block): HoverCardBlock(block: block)
         case .images(let block): ImagesBlock(block: block)
         case .island(let block): IslandBlock(block: block)
         case .keyrow(let block): KeyrowBlock(block: block)

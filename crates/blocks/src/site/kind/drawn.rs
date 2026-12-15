@@ -18,6 +18,7 @@ kinds! {
     "gauge" => gauge,
     "heat" => heat,
     "hero" => hero,
+    "hover_card" => hover_card,
     "images" => images,
     "import" => import,
     "island" => island,

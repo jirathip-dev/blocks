@@ -24,6 +24,7 @@ internal struct ListBlock: View {
     }
 
     private var page: Page? { if case .page(let p) = block.more { p } else { nil } }
+    private var virtual: Bool { block.across != true && (block.virtualize ?? (block.rows.count > Scale.virtual)) }
 
     private var entries: [Row] {
         block.style == .feed ? block.rows.compactMap { if case .row(let line) = $0 { line } else { nil } } : []
@@ -40,7 +41,7 @@ internal struct ListBlock: View {
             } else if block.across == true {
                 AcrossRow(rows: rows)
             } else if let tiles = look.tiles {
-                VStack(spacing: tiles.seam) {
+                Stacked(lazy: virtual, spacing: tiles.seam) {
                     ForEach(rows, id: \.key) { item in
                         if case .row(let line) = item.row {
                             reorderable(RowBlock(block: line).surface(look), line).modifier(Reported(block: item.row))
@@ -74,7 +75,7 @@ internal struct ListBlock: View {
     }
 
     private func lines(_ rows: [(key: String, row: Block)]) -> some View {
-        VStack(spacing: 0) {
+        Stacked(lazy: virtual) {
             ForEach(Array(rows.enumerated()), id: \.element.key) { index, item in
                 if case .row(let line) = item.row {
                     reorderable(RowBlock(block: line), line).modifier(Reported(block: item.row))
@@ -89,5 +90,21 @@ internal struct ListBlock: View {
             if let page { MoreRow(page: page, held: held != nil) }
         }
         .surface(look, radius: 16)
+    }
+}
+
+internal struct Stacked<Content: View>: View {
+    internal let lazy: Bool
+    internal var alignment: HorizontalAlignment = .center
+    internal var spacing: CGFloat = 0
+    internal var pinned: PinnedScrollableViews = []
+    @ViewBuilder internal let content: () -> Content
+
+    internal var body: some View {
+        if lazy {
+            LazyVStack(alignment: alignment, spacing: spacing, pinnedViews: pinned, content: content)
+        } else {
+            VStack(alignment: alignment, spacing: spacing, content: content)
+        }
     }
 }

@@ -363,9 +363,10 @@ public enum Block: Codable, Equatable, Sendable {
     case tree(Tree)
     case command(Command)
     case toolbar(Toolbar)
+    case hoverCard(HoverCard)
     case appBlock(JSONValue)
 
-    public static let tags: Set<String> = ["screen", "modal", "sheet", "section", "list", "row", "card", "choice", "form", "config", "secret", "run", "button", "chips", "stat", "text", "images", "web", "diff", "editor", "scene", "diagram", "composer", "lines", "prose", "hero", "media", "nav", "sidebar", "island", "table", "steps", "chart", "toast", "pages", "timeline", "import", "message", "tool", "boxplot", "heat", "plot", "glance", "gauge", "terminal", "face", "keyrow", "tokens", "alert", "filter", "skeleton", "pagination", "tree", "command", "toolbar"]
+    public static let tags: Set<String> = ["screen", "modal", "sheet", "section", "list", "row", "card", "choice", "form", "config", "secret", "run", "button", "chips", "stat", "text", "images", "web", "diff", "editor", "scene", "diagram", "composer", "lines", "prose", "hero", "media", "nav", "sidebar", "island", "table", "steps", "chart", "toast", "pages", "timeline", "import", "message", "tool", "boxplot", "heat", "plot", "glance", "gauge", "terminal", "face", "keyrow", "tokens", "alert", "filter", "skeleton", "pagination", "tree", "command", "toolbar", "hover_card"]
 
     private enum Tag: String, CodingKey { case tag = "type" }
 
@@ -426,6 +427,7 @@ public enum Block: Codable, Equatable, Sendable {
         case "tree": self = try (try? Tree(from: decoder)).map(Self.tree) ?? .appBlock(JSONValue(from: decoder))
         case "command": self = try (try? Command(from: decoder)).map(Self.command) ?? .appBlock(JSONValue(from: decoder))
         case "toolbar": self = try (try? Toolbar(from: decoder)).map(Self.toolbar) ?? .appBlock(JSONValue(from: decoder))
+        case "hover_card": self = try (try? HoverCard(from: decoder)).map(Self.hoverCard) ?? .appBlock(JSONValue(from: decoder))
         default: self = .appBlock(try JSONValue(from: decoder))
         }
     }
@@ -487,6 +489,7 @@ public enum Block: Codable, Equatable, Sendable {
         case .tree(let v): try v.encode(to: encoder); var c = encoder.container(keyedBy: Tag.self); try c.encode("tree", forKey: .tag)
         case .command(let v): try v.encode(to: encoder); var c = encoder.container(keyedBy: Tag.self); try c.encode("command", forKey: .tag)
         case .toolbar(let v): try v.encode(to: encoder); var c = encoder.container(keyedBy: Tag.self); try c.encode("toolbar", forKey: .tag)
+        case .hoverCard(let v): try v.encode(to: encoder); var c = encoder.container(keyedBy: Tag.self); try c.encode("hover_card", forKey: .tag)
         case .appBlock(let v): try v.encode(to: encoder)
         }
     }
@@ -2336,6 +2339,43 @@ public struct HeroLayout: RawRepresentable, Hashable, Codable, Equatable, Sendab
     public static let all: [Self] = [.start, .center]
 }
 
+public struct HoverCard: Codable, Equatable, Sendable {
+    public var actions: [Act]?
+    public var badge: Label?
+    public var blocks: [Block]
+    public var figure: Figure?
+    public var id: String?
+    public var show: Expr?
+    public var side: HoverSide?
+    public var subtitle: Toned?
+    public var title: String?
+    public var trigger: Block
+
+    public init(actions: [Act]? = nil, badge: Label? = nil, blocks: [Block], figure: Figure? = nil, id: String? = nil, show: Expr? = nil, side: HoverSide? = nil, subtitle: Toned? = nil, title: String? = nil, trigger: Block) {
+        self.actions = actions
+        self.badge = badge
+        self.blocks = blocks
+        self.figure = figure
+        self.id = id
+        self.show = show
+        self.side = side
+        self.subtitle = subtitle
+        self.title = title
+        self.trigger = trigger
+    }
+}
+
+public struct HoverSide: RawRepresentable, Hashable, Codable, Equatable, Sendable {
+    public let rawValue: String
+    public init(rawValue: String) { self.rawValue = rawValue }
+    public static let auto = Self(rawValue: "auto")
+    public static let top = Self(rawValue: "top")
+    public static let bottom = Self(rawValue: "bottom")
+    public static let start = Self(rawValue: "start")
+    public static let end = Self(rawValue: "end")
+    public static let all: [Self] = [.auto, .top, .bottom, .start, .end]
+}
+
 public struct Hunk: Codable, Equatable, Sendable {
     public var at: String
     public var lines: [String]
@@ -2743,8 +2783,9 @@ public struct List: Codable, Equatable, Sendable {
     public var rows: [Block]
     public var show: Expr?
     public var style: ListStyle?
+    public var virtualize: Bool?
 
-    public init(across: Bool? = nil, columns: UInt8? = nil, density: Density? = nil, empty: EmptyState? = nil, id: String? = nil, more: More? = nil, reorder: Gesture? = nil, rows: [Block], show: Expr? = nil, style: ListStyle? = nil) {
+    public init(across: Bool? = nil, columns: UInt8? = nil, density: Density? = nil, empty: EmptyState? = nil, id: String? = nil, more: More? = nil, reorder: Gesture? = nil, rows: [Block], show: Expr? = nil, style: ListStyle? = nil, virtualize: Bool? = nil) {
         self.across = across
         self.columns = columns
         self.density = density
@@ -2755,6 +2796,7 @@ public struct List: Codable, Equatable, Sendable {
         self.rows = rows
         self.show = show
         self.style = style
+        self.virtualize = virtualize
     }
 }
 
@@ -5608,8 +5650,9 @@ public struct Table: Codable, Equatable, Sendable {
     public var show: Expr?
     public var sort: TableSort?
     public var title: String?
+    public var virtualize: Bool?
 
-    public init(bands: [ColumnBand]? = nil, calc: [String: Expr]? = nil, columns: [Column], density: TableDensity? = nil, edit: Gesture? = nil, empty: EmptyState? = nil, export: [ExportFormat]? = nil, filter: Bool? = nil, filters: TableFilters? = nil, hide: [TablePart]? = nil, id: String? = nil, more: Page? = nil, phone: TablePhone? = nil, reorder: Gesture? = nil, rows: [TableRow], select: TableSelect? = nil, show: Expr? = nil, sort: TableSort? = nil, title: String? = nil) {
+    public init(bands: [ColumnBand]? = nil, calc: [String: Expr]? = nil, columns: [Column], density: TableDensity? = nil, edit: Gesture? = nil, empty: EmptyState? = nil, export: [ExportFormat]? = nil, filter: Bool? = nil, filters: TableFilters? = nil, hide: [TablePart]? = nil, id: String? = nil, more: Page? = nil, phone: TablePhone? = nil, reorder: Gesture? = nil, rows: [TableRow], select: TableSelect? = nil, show: Expr? = nil, sort: TableSort? = nil, title: String? = nil, virtualize: Bool? = nil) {
         self.bands = bands
         self.calc = calc
         self.columns = columns
@@ -5629,6 +5672,7 @@ public struct Table: Codable, Equatable, Sendable {
         self.show = show
         self.sort = sort
         self.title = title
+        self.virtualize = virtualize
     }
 }
 

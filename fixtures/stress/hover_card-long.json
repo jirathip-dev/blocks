@@ -1,0 +1,39 @@
+{
+  "actions": [
+    {
+      "action": "review",
+      "label": "Review"
+    }
+  ],
+  "badge": {
+    "text": "Open",
+    "tone": "ok"
+  },
+  "blocks": [
+    {
+      "id": "pr-1148-summary",
+      "markdown": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+      "type": "text"
+    }
+  ],
+  "figure": {
+    "avatars": [
+      {
+        "name": "Mira"
+      },
+      {
+        "name": "Kit"
+      }
+    ]
+  },
+  "id": "pr-1148-card",
+  "subtitle": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+  "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+  "trigger": {
+    "id": "pr-1148",
+    "subtitle": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+    "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+    "type": "row"
+  },
+  "type": "hover_card"
+}

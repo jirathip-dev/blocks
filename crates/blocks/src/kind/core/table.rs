@@ -258,7 +258,7 @@ wire! {
 }
 
 kind! {
-    /// A data table: typed columns, rows by id, sort, filter, totals, row select and export, header bands, pinned columns and row density; a cell may carry `{ value, badge: { text, tone?, hint? } }` (any column kind, editable or not); `hide` drops the rows count, columns or density menu; `phone` `"grid"` keeps the sideways-scrolling grid with its first column fixed on a phone.
+    /// A data table: typed columns, rows by id, sort, filter, totals, row select and export, header bands, pinned columns and row density; a cell may carry `{ value, badge: { text, tone?, hint? } }` (any column kind, editable or not); `hide` drops the rows count, columns or density menu; `phone` `"grid"` keeps the sideways-scrolling grid with its first column fixed on a phone; `virtualize` draws only the rows in view (on by itself past 200 rows), sort, filter, totals and select still over every row.
     pub struct Table {
         id: Option<String>,
         title: Option<String>,
@@ -279,6 +279,7 @@ kind! {
         density: Option<TableDensity>,
         #[serde(rename = "more")]
         next: Option<Page>,
+        virtualize: Option<bool>,
     }
 }
 

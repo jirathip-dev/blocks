@@ -19,3 +19,7 @@
 .list.prs>a.row>.rv{color:var(--link,var(--l));text-decoration:underline;text-underline-offset:var(--s1)}
 .list.prs>.row.link::after,.list.prs>a.row::after{content:none}
 @media (max-width:599px){.list.prs{grid-template-columns:minmax(0,1fr)}.list.prs>.row{grid-template-columns:minmax(0,2fr) minmax(0,3fr) auto;grid-template-areas:"k v t";min-height:44px;padding:var(--s1) 0}.list.prs>.row>.rb>:is(button,a){min-height:44px}}
+.list[data-virtual=true]:not(:has(>.vpad))>:not(.lsm){content-visibility:auto;contain-intrinsic-size:auto 44px}
+:root{--vt-max:70dvh}
+.list[data-virtual=true]{max-block-size:var(--vt-max);overflow-y:auto;overflow-anchor:none}
+.list>.vpad{flex:none;padding:0;border:0}

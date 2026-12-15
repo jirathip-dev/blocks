@@ -104,6 +104,7 @@ pub(crate) static KINDS: &[Card] = &[
         Slot { name: "more", ty: "More", need: false, names: &["More"], sends: false },
         Slot { name: "reorder", ty: "Gesture", need: false, names: &["Gesture"], sends: true },
         Slot { name: "style", ty: "\"feed\"|\"pairs\"", need: false, names: &[], sends: false },
+        Slot { name: "virtualize", ty: "bool", need: false, names: &[], sends: false },
     ] },
     Card { kind: "row", about: "One row of a list", fields: &[
         Slot { name: "accessory", ty: "\"chevron\"|\"none\"", need: false, names: &[], sends: false },
@@ -427,6 +428,7 @@ pub(crate) static KINDS: &[Card] = &[
         Slot { name: "select", ty: "TableSelect", need: false, names: &["TableSelect"], sends: false },
         Slot { name: "sort", ty: "TableSort", need: false, names: &["TableSort"], sends: false },
         Slot { name: "title", ty: "string", need: false, names: &[], sends: false },
+        Slot { name: "virtualize", ty: "bool", need: false, names: &[], sends: false },
     ] },
     Card { kind: "steps", about: "A stepper of named steps with its current one", fields: &[
         Slot { name: "bars", ty: "Bar[]", need: false, names: &["Bar"], sends: false },
@@ -678,6 +680,16 @@ pub(crate) static KINDS: &[Card] = &[
         Slot { name: "start", ty: "ToolbarItem[]", need: false, names: &["ToolbarItem"], sends: false },
         Slot { name: "style", ty: "\"actions\"|\"status\"", need: false, names: &[], sends: false },
     ] },
+    Card { kind: "hover_card", about: "A preview anchored to its `trigger`", fields: &[
+        Slot { name: "blocks", ty: "Block[]", need: true, names: &[], sends: false },
+        Slot { name: "trigger", ty: "Block", need: true, names: &[], sends: false },
+        Slot { name: "actions", ty: "Act[]", need: false, names: &["Act"], sends: true },
+        Slot { name: "badge", ty: "Label", need: false, names: &["Label"], sends: false },
+        Slot { name: "figure", ty: "Figure", need: false, names: &["Figure"], sends: false },
+        Slot { name: "side", ty: "HoverSide", need: false, names: &["HoverSide"], sends: false },
+        Slot { name: "subtitle", ty: "Toned", need: false, names: &["Toned"], sends: false },
+        Slot { name: "title", ty: "string", need: false, names: &[], sends: false },
+    ] },
 ];
 
 #[rustfmt::skip]
@@ -743,6 +755,7 @@ pub(crate) static PARTS: &[Part] = &[
     Part { name: "HeatRow", input: "", line: "{cells: HeatCell[], name: string}", names: &["HeatCell"] },
     Part { name: "HeatScale", input: "", line: "{max?: number, min?: number, unit?: string}", names: &[] },
     Part { name: "HeatTone", input: "", line: "\"info\"|\"ok\"|\"warn\"|\"bad\"|\"accent\"|\"mute\"", names: &[] },
+    Part { name: "HoverSide", input: "", line: "\"auto\"|\"top\"|\"bottom\"|\"start\"|\"end\"", names: &[] },
     Part { name: "Hunk", input: "", line: "{at: string, lines: string[], new?: number, old?: number}", names: &[] },
     Part { name: "Image", input: "", line: "{src: string, alt?: string, badge?: Label, caption?: string}", names: &["Label"] },
     Part { name: "ImportColumn", input: "", line: "{key: string, label: string, required?: bool, type?: ImportType, values?: string[]}", names: &["ImportType"] },

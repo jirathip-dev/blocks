@@ -79,6 +79,11 @@
       "button",
       "button-label"
     ],
+    "hover_card": [
+      "button",
+      "button-label",
+      "surface"
+    ],
     "images": [],
     "import": [
       "button",

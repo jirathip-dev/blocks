@@ -11,14 +11,16 @@ import { tableFilterUi } from "../filter-bar.ts";
 import { cell, fillBar, fillButton, fillHandle, isEdit, isIds, pk, type Pos, sheetNode, shown, slide, wrapCell } from "../table-cell.ts";
 import { frameFades } from "../../../src/fade.ts";
 import { densityLabel, pin, type PinEdges } from "../../../src/pin.ts";
+import { Heights, type Span, viewHeight } from "../../../src/virtual.ts";
+import { reveal, useWindow, windowRows } from "../table+window.ts";
 import { options } from "../menu.ts";
 import { btn, emptyView, sends, urlOf, type V } from "../draw.ts";
 import { type Attrs, h } from "../h.ts";
 import { details, opener } from "../table-detail.ts";
 
-type St = { b: Table | null; gen: number; sort: TableSort | null; q: string; hidden: Set<string>; order: string[]; density?: TableDensity | undefined; widths: Record<string, number>; filters: FilterClause[]; fSeen: string; qTimer?: ReturnType<typeof setTimeout>; sel: Set<string>; menu: string; seen: Map<string, string>; changed: Set<string>; fresh: Set<string>; cur: Pos | null; focus: boolean; typed: (Pos & { value: Cell }) | null; fill: Fill | null; no: string; sheet: string; open: (Pos & { typed: string | null }) | null; pick: string; bad: Set<string>; fields: Map<string, number> };
-type View = { b: Table; lang: string | null | undefined; cx: Ctx; c: Driven; tap: (t: Tap) => void; unseek: () => void; keep: () => void; st: St; box: RefObject<HTMLDivElement | null>; wired: WeakSet<Element>; draw: () => void };
-type Shown = { cols: Column[]; edges: PinEdges; role: string[]; rows: TableRow[]; items: TableRow[]; pick: boolean; sel: number; all: boolean; handles: boolean; ed: boolean; tab: string };
+type St = { b: Table | null; gen: number; sort: TableSort | null; q: string; hidden: Set<string>; order: string[]; density?: TableDensity | undefined; widths: Record<string, number>; filters: FilterClause[]; fSeen: string; qTimer?: ReturnType<typeof setTimeout>; sel: Set<string>; menu: string; seen: Map<string, string>; changed: Set<string>; fresh: Set<string>; cur: Pos | null; focus: boolean; typed: (Pos & { value: Cell }) | null; fill: Fill | null; no: string; sheet: string; open: (Pos & { typed: string | null }) | null; pick: string; bad: Set<string>; fields: Map<string, number>; top: number; view: number; hs: Heights; jump: boolean };
+export type View = { b: Table; lang: string | null | undefined; cx: Ctx; c: Driven; tap: (t: Tap) => void; unseek: () => void; keep: () => void; st: St; box: RefObject<HTMLDivElement | null>; wired: WeakSet<Element>; draw: () => void; win: Span | null; lines: number[] };
+export type Shown = { cols: Column[]; edges: PinEdges; role: string[]; rows: TableRow[]; items: TableRow[]; pick: boolean; sel: number; all: boolean; handles: boolean; ed: boolean; tab: string };
 
 const FORMAT: Record<string, string> = { csv: "CSV", xlsx: "Excel" };
 const w = (v: View, k: string, vars?: Record<string, string | number>) => word(v.lang, k, vars);
@@ -332,9 +334,8 @@ function item(v: View, d: Shown, r: TableRow): ReactNode {
 
 function body(v: View, d: Shown, cx: Ctx): ReactNode {
   const { b, st } = v;
-  const seen = drawn(d.rows);
   const span = d.cols.length + (d.pick ? 1 : 0) + (d.handles ? 1 : 0) + (d.ed ? 1 : 0);
-  const rows = d.rows.flatMap((r, i) => (!seen.includes(r) ? [] : r.group ? [group(v, d, i)] : [item(v, d, r), ...details(r, span)]));
+  const rows = windowRows(v, d, (i, r) => (r.group ? [group(v, d, i)] : [item(v, d, r), ...details(r, span)]));
   if (!d.items.length) {
     const clear = b.rows.length ? btn(w(v, "clear"), "", undefined, undefined, go(v, () => (unfilter(v), v.unseek()))) : null;
     const p = b.rows.length
@@ -382,8 +383,9 @@ function open(v: View, p: Pos, typed: string | null = null) {
 }
 
 function keys(v: View): Attrs {
-  const moves: Record<string, [number, number]> = { ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1] };
   const onKeyDown = (e: KeyboardEvent) => {
+    const page = Math.max(1, Math.floor(viewHeight(v.st.view) / 44));
+    const moves: Record<string, [number, number]> = { ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1], PageUp: [-page, 0], PageDown: [page, 0], Home: [-Infinity, 0], End: [Infinity, 0] };
     const td = e.target instanceof Element ? e.target.closest<HTMLElement>("td[data-c]") : null;
     const row = td?.parentElement?.dataset["id"], col = td?.dataset["c"];
     if (!td || !row || !col || td.closest(".tbl") !== v.box.current) return;
@@ -391,7 +393,7 @@ function keys(v: View): Attrs {
     if (tryFillKey(e, v.b, d.rows, p, (val, ids) => ((v.st.open = null), (v.st.cur = p), (v.st.focus = true), sendFill(v, col, val, ids)))) return;
     if (e.target !== td) return;
     const m = moves[e.key], ids = along(d.rows, col), cols = d.cols.map((i) => i.id);
-    if (m) (v.st.cur = { row: fit(ids, row, m[0]), col: fit(cols, col, m[1]) }), (v.st.focus = true);
+    if (m) (v.st.cur = { row: fit(ids, row, m[0]), col: fit(cols, col, m[1]) }), (v.st.focus = true), reveal(v, d, v.st.cur.row);
     else if (e.key === "Enter" || (e.key === " " && v.b.columns.some((x) => x.id === col && x.kind === "check"))) open(v, p);
     else if (e.key.length === 1 && !e.ctrlKey && !e.metaKey && e.key !== " ") open(v, p, e.key);
     else return;
@@ -449,12 +451,12 @@ function state(b: Table, cx: Ctx, st: St): St {
     st.fresh = new Set([...st.changed].filter((r) => !st.seen.has(r)));
     st.no = "";
   }
-  return Object.assign(st, { b, seen: now, gen: st.gen + 1, open: null });
+  return Object.assign(st, { b, seen: now, gen: st.gen + 1, open: null, jump: true });
 }
 
 const init = (b: Table, cx: Ctx, l: Layout): St => {
   const f = syncTableFilters(b, cx.store, cx.screen);
-  return { b: null, gen: 0, sort: b.sort ?? null, q: f.q, hidden: new Set(l.hidden), order: l.order, ...(l.density ? { density: l.density } : {}), widths: { ...l.widths }, filters: f.filters, fSeen: f.fSeen, sel: new Set(), menu: "", seen: new Map(), changed: new Set(), fresh: new Set(), cur: null, focus: false, typed: null, fill: null, no: "", sheet: "", open: null, pick: "", bad: new Set(), fields: new Map() };
+  return { b: null, gen: 0, sort: b.sort ?? null, q: f.q, hidden: new Set(l.hidden), order: l.order, ...(l.density ? { density: l.density } : {}), widths: { ...l.widths }, filters: f.filters, fSeen: f.fSeen, sel: new Set(), menu: "", seen: new Map(), changed: new Set(), fresh: new Set(), cur: null, focus: false, typed: null, fill: null, no: "", sheet: "", open: null, pick: "", bad: new Set(), fields: new Map(), top: 0, view: 0, hs: new Heights(44), jump: false };
 };
 
 /// A table as the HTML renderer draws one; its reorder and cell edit run on the same gesture driver, wired from refs.
@@ -472,18 +474,19 @@ export function table({ b, hooks }: V<Table>) {
   const save = () => k && cx.store.put(k, JSON.stringify(layout(st)));
   const sought = cx.seek[b.id ?? ""];
   if (sought) st.q = sought.q;
-  const v: View = { b, lang: cx.locale.lang, cx, c: { act: (a) => live.current.act(a), held: keep.current }, tap: (t) => live.current.tap(t), unseek: () => sought && cx.put(sought.name, ""), keep: () => void save(), st, box, wired: wired.current, draw };
+  const v: View = { b, lang: cx.locale.lang, cx, c: { act: (a) => live.current.act(a), held: keep.current }, tap: (t) => live.current.tap(t), unseek: () => sought && cx.put(sought.name, ""), keep: () => void save(), st, box, wired: wired.current, draw, win: null, lines: [] };
   useLayoutEffect(() => frameFades(box.current?.querySelector<HTMLElement>(".tb-frame"), b.columns.some((x) => x.pin)));
+  const d = shows(v);
+  const { port, count } = useWindow(v, d);
   useLayoutEffect(() => {
     if (!st.focus || !st.cur) return;
     st.focus = false;
     cellAt(v, st.cur)?.focus();
   });
-  const d = shows(v);
   const lead = (d.handles ? 1 : 0) + (d.pick ? 1 : 0);
   const dens = densityOf(b, st);
-  const t = h("table", "", d.ed ? { role: "grid" } : null, h("caption", "", null, b.title ?? "Table"), colgroup(d.cols, lead, st.widths), head(v, d), body(v, d, cx), foot(v, d));
+  const t = h("table", "", { role: d.ed ? "grid" : undefined, "aria-rowcount": count }, h("caption", "", null, b.title ?? "Table"), colgroup(d.cols, lead, st.widths), head(v, d), body(v, d, cx), foot(v, d));
   const fades = ["s", "e", "t", "b"].map((e) => h("i", `tb-fade ${e}`, { key: e, "aria-hidden": "true" }));
   const cls = ["tbl as-surface", d.sel > 0 ? "bulk" : "", b.edit || b.reorder ? "ed" : ""].filter(Boolean).join(" ");
-  return h("div", cls, { ...hooks, ref: box, "data-phone": b.phone === "grid" ? "grid" : undefined, "data-density": dens !== "default" ? dens : undefined }, ...bar(v, d), h("div", "tb-frame", { key: `w${st.gen}` }, h("div", "tbw", null, t), ...fades), fillBar(b, st.fill), sheet(v, d));
+  return h("div", cls, { ...hooks, ref: box, "data-phone": b.phone === "grid" ? "grid" : undefined, "data-density": dens !== "default" ? dens : undefined, "data-virtual": port ? "true" : undefined }, ...bar(v, d), h("div", "tb-frame", { key: `w${st.gen}` }, h("div", "tbw", port, t), ...fades), fillBar(b, st.fill), sheet(v, d));
 }

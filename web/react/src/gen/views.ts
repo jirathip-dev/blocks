@@ -18,6 +18,7 @@ import { form } from "../kinds/form.ts";
 import { gauge } from "../kinds/gauge.ts";
 import { heat } from "../kinds/heat.ts";
 import { hero } from "../kinds/hero.ts";
+import { hoverCard } from "../kinds/hover_card.ts";
 import { images } from "../kinds/images.ts";
 import { import_ } from "../kinds/import.ts";
 import { keyrow } from "../kinds/keyrow.ts";
@@ -53,4 +54,4 @@ import { toolbar } from "../kinds/toolbar.ts";
 import { tree_ } from "../kinds/tree.ts";
 import { web } from "../kinds/web.ts";
 
-export const views: Views = { alert, boxplot, button, card, chart, chips, choice, command, composer, config, diagram, diff, editor, face, filter, form, gauge, heat, hero, images, import: import_, keyrow, lines, list, media, message, modal, nav, pages, pagination, plot, prose, row, run, scene, screen, secret, section, sheet, sidebar, skeleton, stat, steps, table, terminal, text, timeline, toast, tokens, tool, toolbar, tree: tree_, web };
+export const views: Views = { alert, boxplot, button, card, chart, chips, choice, command, composer, config, diagram, diff, editor, face, filter, form, gauge, heat, hero, hover_card: hoverCard, images, import: import_, keyrow, lines, list, media, message, modal, nav, pages, pagination, plot, prose, row, run, scene, screen, secret, section, sheet, sidebar, skeleton, stat, steps, table, terminal, text, timeline, toast, tokens, tool, toolbar, tree: tree_, web };

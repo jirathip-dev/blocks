@@ -132,7 +132,7 @@ function scrollEdges(wrap: HTMLElement) {
   else delete wrap.dataset["scrollEnd"];
 }
 
-function stick(t: HTMLTableElement) {
+export function stick(t: HTMLTableElement) {
   if (!("rows" in t)) return;
   const wrap = t.closest(".tbw");
   const holder = wrap instanceof HTMLElement ? wrap : null;

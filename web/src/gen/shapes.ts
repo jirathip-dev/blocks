@@ -23,6 +23,7 @@ export const kinds: Record<string, string> = {
   "glance": "Glance",
   "heat": "Heat",
   "hero": "Hero",
+  "hover_card": "HoverCard",
   "images": "Images",
   "import": "Import",
   "island": "Island",
@@ -452,7 +453,8 @@ export const defs: Record<string, Shape> = {
             "pagination",
             "tree",
             "command",
-            "toolbar"
+            "toolbar",
+            "hover_card"
           ]
         },
         "type": "string"
@@ -1372,6 +1374,19 @@ export const defs: Record<string, Shape> = {
         "properties": {
           "type": {
             "const": "toolbar",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type"
+        ],
+        "type": "object"
+      },
+      {
+        "$ref": "#/$defs/HoverCard",
+        "properties": {
+          "type": {
+            "const": "hover_card",
             "type": "string"
           }
         },
@@ -5622,6 +5637,113 @@ export const defs: Record<string, Shape> = {
       }
     ]
   },
+  "HoverCard": {
+    "additionalProperties": true,
+    "properties": {
+      "actions": {
+        "items": {
+          "$ref": "#/$defs/Act"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "badge": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Label"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "blocks": {
+        "items": {
+          "$ref": "#/$defs/Block"
+        },
+        "type": "array"
+      },
+      "figure": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Figure"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "id": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "show": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Expr"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "side": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/HoverSide"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "subtitle": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Toned"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "title": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "trigger": {
+        "$ref": "#/$defs/Block"
+      }
+    },
+    "required": [
+      "trigger",
+      "blocks"
+    ],
+    "type": "object"
+  },
+  "HoverSide": {
+    "anyOf": [
+      {
+        "enum": [
+          "auto",
+          "top",
+          "bottom",
+          "start",
+          "end"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
+      }
+    ]
+  },
   "Hunk": {
     "properties": {
       "at": {
@@ -6658,6 +6780,12 @@ export const defs: Record<string, Shape> = {
           {
             "type": "null"
           }
+        ]
+      },
+      "virtualize": {
+        "type": [
+          "boolean",
+          "null"
         ]
       }
     },
@@ -12665,6 +12793,12 @@ export const defs: Record<string, Shape> = {
       "title": {
         "type": [
           "string",
+          "null"
+        ]
+      },
+      "virtualize": {
+        "type": [
+          "boolean",
           "null"
         ]
       }

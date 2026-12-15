@@ -55,6 +55,7 @@ kinds! {
     tree { Tree(Tree) = "tree" }
     command { Command(Command) = "command" }
     toolbar { Toolbar(Toolbar) = "toolbar" }
+    hover_card { HoverCard(HoverCard) = "hover_card" }
 }
 
 olds! {
