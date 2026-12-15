@@ -157,12 +157,12 @@ function makeSync(
   };
 }
 
-function rowShell(v: FieldView, x: Field, grp: boolean, out: HTMLElement, noteEl: HTMLElement): [HTMLElement, HTMLElement | null] {
+function rowShell(v: FieldView, x: Field, grp: boolean, out: HTMLElement, noteEl: HTMLElement, head?: HTMLElement): [HTMLElement, HTMLElement | null] {
   if (v.whole) return [out, null];
   const label = x.label ?? x.name;
   const [tag, pop] = fieldBadge(x);
   const fk = h("span", "fk", label);
-  const row = h(grp || pop ? "div" : "label", rowClass(x, v.row), h("span", "fl", fk, ...tag, noteEl));
+  const row = h(grp || pop || out.classList.contains("rt") ? "div" : "label", rowClass(x, v.row), h("span", "fl", fk, ...tag, ...(head ? [head] : []), noteEl));
   wireControl(x, out, label, !grp && pop);
   row.append(out);
   return [row, fk];
@@ -196,7 +196,7 @@ export function field(x: Field, key: string, c: Ctx, set?: (v: unknown) => unkno
   const grp = v.group?.(x) === true;
   const noteEl = h("span", "fn", "");
   const out = v.whole ? v.draw(x, { ...fc, note: noteEl }) : v.draw(x, fc);
-  const [row, fk] = rowShell(v, x, grp, out.el, noteEl);
+  const [row, fk] = rowShell(v, x, grp, out.el, noteEl, out.head);
   sync = makeSync(x, grp ? { ...x, error: null } : x, row, fk, noteEl, ariaTarget(out.el), out.sent, w);
   sync();
   if (x.default != null && x.changed == null) {

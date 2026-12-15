@@ -1,12 +1,78 @@
 import { codeDigits } from "../../core/field/code.ts";
 import { caret, grouped, kept, ungrouped } from "../../core/field/currency.ts";
+import { listed, marked, plain, type Typed } from "../../core/field/rich.ts";
 import type { Field, TextField } from "../../gen/types.ts";
 import { draft } from "../ctx.ts";
-import { affixEl, el, h } from "../dom.ts";
+import { affixEl, el, h, nodes } from "../dom.ts";
+import { rich } from "../text.ts";
 import { affixId, copier, edged, input } from "./_input.ts";
-import type { FieldCtx, FieldOut, FieldView } from "./_view.ts";
+import { word, type FieldCtx, type FieldOut, type FieldView } from "./_view.ts";
+
+const TOOLS: [string, string, (t: Typed) => Typed][] = [
+  ["bold", "B", (t) => marked(t, "**")],
+  ["italic", "I", (t) => marked(t, "*")],
+  ["underline", "U", (t) => marked(t, "<ins>", "</ins>")],
+  ["bullets", "•", (t) => listed(t, false)],
+  ["numbers", "1.", (t) => listed(t, true)],
+  ["plain", "⌫", plain],
+];
+
+const formatted = (value: string, c: FieldCtx) => el("div", "rtv", rich(value, c.locale.lang === "th"));
+
+/// The rich text toolbar over `t`: each button rewrites the selected text's Markdown, then hands the caret back.
+export function toolbar(t: HTMLTextAreaElement, say: (key: string) => string): HTMLElement {
+  const bar = h(
+    "span",
+    "rtb",
+    ...TOOLS.map(([key, face, edit]) => {
+      const b = Object.assign(el("button", `rtk rt-${key}`), { type: "button", textContent: face });
+      b.setAttribute("aria-label", say(key));
+      b.addEventListener("mousedown", (e) => e.preventDefault());
+      b.onclick = () => {
+        const out = edit({ value: t.value, start: t.selectionStart, end: t.selectionEnd });
+        t.value = out.value;
+        t.focus();
+        t.setSelectionRange(out.start, out.end);
+        t.dispatchEvent(new Event("input", { bubbles: true }));
+        t.dispatchEvent(new Event("change", { bubbles: true }));
+      };
+      return b;
+    }),
+  );
+  bar.setAttribute("role", "toolbar");
+  bar.setAttribute("aria-label", say("format"));
+  return bar;
+}
+
+function switcher(t: HTMLTextAreaElement, bar: HTMLElement | null, c: FieldCtx, at: string): [HTMLElement, HTMLElement] {
+  const view = el("div", "rtv");
+  view.hidden = true;
+  let caret: [number, number] = [0, 0];
+  const track = h("span", "sgt rtp");
+  track.setAttribute("role", "radiogroup");
+  const show = (preview: boolean) => {
+    if (preview) {
+      caret = [t.selectionStart, t.selectionEnd];
+      view.replaceChildren(...nodes(rich(t.value, c.locale.lang === "th")));
+    }
+    view.hidden = !preview;
+    t.hidden = preview;
+    if (bar) bar.hidden = preview;
+    if (preview) return;
+    t.focus();
+    t.setSelectionRange(...caret);
+  };
+  for (const key of ["write", "preview"]) {
+    const r = Object.assign(el("input"), { type: "radio", name: at, value: key, checked: key === "write" });
+    r.onchange = () => show(r.value === "preview");
+    track.append(h("label", "", r, h("span", "", word(c, key))));
+  }
+  return [track, view];
+}
 
 function box(x: TextField, c: FieldCtx, lines: number): FieldOut {
+  const kept = String(x.value ?? "");
+  if (x.rich && x.enabled === false) return { el: h("span", "ml rt", formatted(kept, c)), sent: () => kept };
   const t = Object.assign(el("textarea"), { name: x.name, rows: Math.max(1, lines), placeholder: x.placeholder ?? "", autocomplete: "off" });
   t.defaultValue = t.value = String(x.value ?? "");
   t.dataset["was"] = t.value;
@@ -27,7 +93,11 @@ function box(x: TextField, c: FieldCtx, lines: number): FieldOut {
     t.scrollIntoView({ block: "nearest" });
   });
   if (c.set) t.onchange = () => c.set?.(t.value);
-  return { el: h("span", "ml", t, ...(n ? [n] : [])), sent: () => t.value };
+  const bar = x.rich ? toolbar(t, (key) => word(c, key)) : null;
+  const [head, view] = x.preview ? switcher(t, bar, c, `${c.key}${x.name}~view`) : [undefined, null];
+  if (bar || head) for (const e of [t, head]) e?.setAttribute("aria-label", x.label ?? x.name);
+  const own = [bar, t, view, n].filter((e): e is HTMLElement => e !== null);
+  return { el: h("span", bar || view ? "ml rt" : "ml", ...own), sent: () => t.value, head };
 }
 
 function money(x: TextField, c: FieldCtx, code: string): FieldOut {

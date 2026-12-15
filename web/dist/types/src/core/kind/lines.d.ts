@@ -21,6 +21,7 @@ export declare const tools: (k: Sheet) => boolean;
 export declare const mark: (es: RowError[], name?: string) => "" | "err" | "warn";
 export declare function drop(rows: LineItem[], id: string): LineItem[];
 export declare function shown(k: Sheet, r: LineItem, x: Field): string;
+export declare const under: (x: Field) => string | null;
 export declare const rows: (k: Sheet) => ({
     id: string;
     parent?: string;
@@ -31,9 +32,7 @@ export declare const rows: (k: Sheet) => ({
 } | {
     id: string;
     parent?: string;
-    values: {
-        [k: string]: {};
-    };
+    values: any;
 })[];
 export declare const total: (k: Sheet, n: string) => number;
 export declare function balance(k: Sheet, [dr, cr]: string[]): {

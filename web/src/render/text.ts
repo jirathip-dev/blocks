@@ -116,6 +116,41 @@ export function md(s: unknown, refs = false, th = false): string {
     .join("");
 }
 
+/// The rich text field's Markdown as `md` draws it, plus what its toolbar writes: italic, underline (`<ins>`), bulleted and numbered lists, a blank line between paragraphs.
+export function rich(s: unknown, th = false): string {
+  return String(s ?? "")
+    .split(/(```[\s\S]*?```)/)
+    .map((part, i) => (i % 2 ? md(part, false, th) : blocks(part, th)))
+    .join("");
+}
+
+const listTag = (bullet: string | undefined) => (bullet ? "ul" : "ol");
+
+function blocks(s: string, th: boolean): string {
+  const out: string[] = [];
+  let list = "";
+  let para: string[] = [];
+  const shut = () => {
+    if (para.length) out.push(`<p>${para.join("<br>")}</p>`);
+    if (list) out.push(`</${list}>`);
+    para = [];
+    list = "";
+  };
+  for (const line of s.split("\n")) {
+    const m = /^\s*(?:([-*+])|\d+[.)])\s+(.*)$/.exec(line);
+    const tag = m ? listTag(m[1]) : "";
+    const body = marks(md(m ? m[2] : line, false, th));
+    if (tag !== list || !line.trim()) shut();
+    if (tag && !list) out.push(`<${(list = tag)}>`);
+    if (tag) out.push(`<li>${body}</li>`);
+    else if (line.trim()) para.push(body);
+  }
+  shut();
+  return out.join("");
+}
+
+const marks = (html: string) => html.replace(/&#60;ins&#62;(.+?)&#60;\/ins&#62;/g, "<ins>$1</ins>").replace(/(^|[^*\w])\*(?=\S)([^*]+?)\*(?![*\w])/g, "$1<i>$2</i>");
+
 export const ticked = (v: unknown): Node | string => {
   if (isBlk(v) && typeof v["get"] === "string") {
     const s = el("span", "");

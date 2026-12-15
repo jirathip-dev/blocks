@@ -1,8 +1,11 @@
 import type { Field, LineItem, Lines } from "../../gen/types.ts";
-import { balance, drop, errors, fixed, folds, hint, holds, label, mark, minor, money, note, num, ro, rows, shown, tools, total } from "../../core/kind/lines.ts";
+import { balance, drop, errors, fixed, folds, hint, holds, label, mark, minor, money, note, num, ro, rows, shown, tools, total, under as underOf } from "../../core/kind/lines.ts";
 import { kids } from "../block.ts";
 import type { Ctx } from "../ctx.ts";
-import { btn, el, h } from "../dom.ts";
+import { btn, el, h, nodes } from "../dom.ts";
+import { toolbar } from "../field/text.ts";
+import { rich } from "../text.ts";
+import { words } from "../../gen/words.ts";
 import { menu } from "../menu.ts";
 import { autosave } from "../autosave.ts";
 
@@ -57,7 +60,8 @@ function paint(k: K) {
   k.root.querySelectorAll<HTMLElement>(".lqv").forEach((v) => {
     const r = d.rows.find((x) => x.id === v.dataset["row"]);
     const x = b.columns.find((y) => y.name === v.dataset["cell"]);
-    if (r && x) v.textContent = shown(k, r, x);
+    if (r && x?.type === "text" && x.rich) v.replaceChildren(...nodes(rich(shown(k, r, x), k.c.locale?.lang === "th")));
+    else if (r && x) v.textContent = shown(k, r, x);
   });
   foot.replaceChildren(...(k.sums.size ? [totals(k)] : []), ...(b.balance ? [balanced(k, b.balance)] : []));
   const out = foot.querySelector(".lqb.off") !== null;
@@ -73,8 +77,12 @@ function paint(k: K) {
   foot.append(h("div", "ra", ...(note ? [h("p", "m lqw", `${note} to ${s.label}`)] : []), go));
 }
 
+const area = (x: Field) => Object.assign(el("textarea"), { rows: "lines" in x && typeof x.lines === "number" ? Math.max(1, x.lines) : 2, placeholder: hint(x) ?? "" });
+
 function input(k: K, r: LineItem, i: number, x: Field, bad: string): HTMLElement {
-  const f = x.type === "picker" ? picker(x) : Object.assign(el("input"), { type: "text", autocomplete: "off", placeholder: hint(x) ?? "", inputMode: num(k, x) ? "decimal" : "text" });
+  const rt = x.type === "text" && x.rich === true;
+  const line = () => Object.assign(el("input"), { type: "text", autocomplete: "off", placeholder: hint(x) ?? "", inputMode: num(k, x) ? "decimal" : "text" });
+  const f = x.type === "picker" ? picker(x) : (rt && area(x)) || line();
   const v = r.values[x.name];
   const m = k.sums.has(x.name) ? minor(v, k.scale) : null;
   f.name = `${k.b.name}.${i}.${x.name}`;
@@ -86,14 +94,30 @@ function input(k: K, r: LineItem, i: number, x: Field, bad: string): HTMLElement
     paint(k);
     check(k);
   };
+  if (!rt || !(f instanceof HTMLTextAreaElement)) return f;
+  const lang = k.c.locale?.lang === "th" ? 1 : 0;
+  return h("span", "ml rt", toolbar(f, (key) => words[key]?.[lang] ?? ""), f);
+}
+
+function under(k: K, r: LineItem, i: number, name: string, on: boolean): HTMLElement {
+  const v = r.values[name];
+  const f = Object.assign(el("input"), { type: "text", autocomplete: "off", name: `${k.b.name}.${i}.${name}`, value: typeof v === "string" ? v : "", readOnly: !on });
+  f.setAttribute("aria-label", `${name}, line ${i + 1}`);
+  f.oninput = () => {
+    r.values[name] = f.value;
+    check(k);
+  };
   return f;
 }
 
 function box(k: K, r: LineItem, i: number, x: Field, bad: string): HTMLElement {
-  const b = h("label", `lqc${num(k, x) ? " num" : ""}${ro(k, x) ? " ro" : ""}${bad ? ` ${bad}` : ""}`, h("span", "lqk", label(x)));
+  const second = underOf(x);
+  const two = (x.type === "text" && x.rich === true) || second !== null;
+  const b = h(two ? "div" : "label", `lqc${num(k, x) ? " num" : ""}${ro(k, x) ? " ro" : ""}${bad ? ` ${bad}` : ""}`, h("span", "lqk", label(x)));
   const v = h("span", "lqv");
   Object.assign(v.dataset, { row: r.id, cell: x.name });
   b.append(ro(k, x) ? v : input(k, r, i, x, bad));
+  if (second !== null) b.append(under(k, r, i, second, !ro(k, x)));
   return b;
 }
 

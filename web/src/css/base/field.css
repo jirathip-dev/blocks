@@ -15,3 +15,12 @@
 .fd .fn.def:not(:empty){display:block;font-size:var(--fs-meta);color:var(--fk-a)}
 .fd.chg:not(.err) input:not([type=checkbox]):not([type=radio]):not([type=range]),.fd.chg:not(.err) select,.fd.chg:not(.err) textarea{border-color:var(--a);color:var(--fk-a)}
 .fd.chg:not(.err) input[type=checkbox]{accent-color:var(--a)}
+.rt textarea{resize:vertical}
+.rt textarea:focus{border-color:var(--a)}
+.rt [hidden]{display:none}
+.rtb{display:flex;flex-wrap:wrap;gap:var(--ring)}
+.rtk{min-width:var(--hit);min-height:var(--hit);font:inherit;color:var(--fg);background:var(--card);border:1px solid var(--edge);border-radius:var(--radius);cursor:pointer}
+.rt-bold{font-weight:700}.rt-italic{font-style:italic}.rt-underline{text-decoration:underline}
+.rtv{padding:var(--s1) var(--s2);border:1px solid var(--edge);border-radius:var(--radius);background:var(--card);overflow-wrap:anywhere}
+.rtv p,.rtv ul,.rtv ol{margin:0 0 var(--s1)}
+.fd .rtp{flex:none}

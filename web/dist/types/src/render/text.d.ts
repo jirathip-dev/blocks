@@ -5,5 +5,6 @@ export declare function codeLines(text: string, lang: string, highlight: Readonl
 export declare function wireCopy(root: Element, th: boolean): void;
 export declare function wireCodeWrap(box: HTMLElement, head: HTMLElement): void;
 export declare function md(s: unknown, refs?: boolean, th?: boolean): string;
+export declare function rich(s: unknown, th?: boolean): string;
 export declare const ticked: (v: unknown) => Node | string;
 export declare const tick: (root: ParentNode) => void;

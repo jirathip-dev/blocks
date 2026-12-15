@@ -13901,6 +13901,22 @@ export const defs: Record<string, Shape> = {
           }
         ]
       },
+      "preview": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/TextPreview"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "rich": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
       "show": {
         "anyOf": [
           {
@@ -13919,6 +13935,12 @@ export const defs: Record<string, Shape> = {
           {
             "type": "null"
           }
+        ]
+      },
+      "under": {
+        "type": [
+          "string",
+          "null"
         ]
       },
       "value": {
@@ -13942,6 +13964,19 @@ export const defs: Record<string, Shape> = {
       "name"
     ],
     "type": "object"
+  },
+  "TextPreview": {
+    "anyOf": [
+      {
+        "enum": [
+          "markdown"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
+      }
+    ]
   },
   "TextStyle": {
     "anyOf": [

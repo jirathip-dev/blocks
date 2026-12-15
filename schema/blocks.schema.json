@@ -15606,7 +15606,7 @@
     },
     "TextField": {
       "additionalProperties": true,
-      "description": "A text input: one line, with `lines` a box of several where Return adds a line, with `code` that many digit boxes (digits only, paste/autofill, submits when full), or with `currency` a grouped number that sends raw; locked (`enabled` false) draws a copy button; `prefix` and `suffix` draw inline adornments inside the input frame.",
+      "description": "A text input: one line, with `lines` a box of several where Return adds a line, with `code` that many digit boxes (digits only, paste/autofill, submits when full), or with `currency` a grouped number that sends raw; locked (`enabled` false) draws a copy button; `prefix` and `suffix` draw inline adornments inside the input frame. On a `lines` box, `rich` adds a toolbar (bold, italic, underline, bulleted and numbered lists, clear) writing Markdown and draws it formatted when locked, `preview: \"markdown\"` adds a Write | Preview switch drawing the typed Markdown, and in a `lines` column `under` names a second text stacked in the same cell; a renderer without them draws the plain box.",
       "properties": {
         "badge": {
           "anyOf": [
@@ -15744,6 +15744,22 @@
             }
           ]
         },
+        "preview": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TextPreview"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "rich": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
         "show": {
           "anyOf": [
             {
@@ -15762,6 +15778,12 @@
             {
               "type": "null"
             }
+          ]
+        },
+        "under": {
+          "type": [
+            "string",
+            "null"
           ]
         },
         "value": {
@@ -15785,6 +15807,19 @@
         "name"
       ],
       "type": "object"
+    },
+    "TextPreview": {
+      "anyOf": [
+        {
+          "enum": [
+            "markdown"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "string"
+        }
+      ]
     },
     "TextStyle": {
       "anyOf": [

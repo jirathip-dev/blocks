@@ -32,7 +32,7 @@ pub use search::SearchField;
 pub use secret::SecretField;
 pub use signature::SignatureField;
 pub use slider::{Num, SliderField};
-pub use text::TextField;
+pub use text::{TextField, TextPreview};
 pub use tick::TickField;
 pub use time::TimeField;
 pub use toggle::{ToggleField, ToggleLook};

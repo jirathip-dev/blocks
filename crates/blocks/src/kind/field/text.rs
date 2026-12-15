@@ -1,9 +1,13 @@
+use serde::{Deserialize, Serialize};
+
 use super::{Field, Word};
 use crate::expr::Expr;
 use crate::kind::{Affix, Check, FieldValue, Keyboard};
 
+words!(TextPreview { Markdown });
+
 field! {
-    /// A text input: one line, with `lines` a box of several where Return adds a line, with `code` that many digit boxes (digits only, paste/autofill, submits when full), or with `currency` a grouped number that sends raw; locked (`enabled` false) draws a copy button; `prefix` and `suffix` draw inline adornments inside the input frame.
+    /// A text input: one line, with `lines` a box of several where Return adds a line, with `code` that many digit boxes (digits only, paste/autofill, submits when full), or with `currency` a grouped number that sends raw; locked (`enabled` false) draws a copy button; `prefix` and `suffix` draw inline adornments inside the input frame. On a `lines` box, `rich` adds a toolbar (bold, italic, underline, bulleted and numbered lists, clear) writing Markdown and draws it formatted when locked, `preview: "markdown"` adds a Write | Preview switch drawing the typed Markdown, and in a `lines` column `under` names a second text stacked in the same cell; a renderer without them draws the plain box.
     pub struct TextField {
         value: Option<FieldValue>,
         placeholder: Option<String>,
@@ -14,6 +18,9 @@ field! {
         code: Option<u8>,
         prefix: Option<Affix>,
         suffix: Option<Affix>,
+        rich: Option<bool>,
+        preview: Option<TextPreview>,
+        under: Option<String>,
     }
 }
 
@@ -39,6 +46,9 @@ impl TextField {
         if (self.prefix.is_some() || self.suffix.is_some()) && (self.code.is_some() || self.lines.is_some()) {
             return Some("`prefix` or `suffix` set alongside `code` or `lines`".into());
         }
+        if (self.rich.is_some() || self.preview.is_some()) && self.lines.is_none() {
+            return Some("`rich` or `preview` set with no `lines`".into());
+        }
         if self.prefix.is_some() && self.currency.is_some() {
             return Some("`prefix` set alongside `currency`".into());
         }
@@ -49,7 +59,17 @@ impl TextField {
     pub const ROLE: &str = "textbox";
 
     /// The words it draws itself.
-    pub const WORDS: &[Word] = &[];
+    pub const WORDS: &[Word] = &[
+        ("bold", "Bold", "ตัวหนา"),
+        ("italic", "Italic", "ตัวเอียง"),
+        ("underline", "Underline", "ขีดเส้นใต้"),
+        ("bullets", "Bulleted list", "รายการสัญลักษณ์"),
+        ("numbers", "Numbered list", "รายการตัวเลข"),
+        ("plain", "Clear formatting", "ล้างรูปแบบ"),
+        ("format", "Formatting", "รูปแบบ"),
+        ("write", "Write", "เขียน"),
+        ("preview", "Preview", "ดูตัวอย่าง"),
+    ];
 
     /// The ASCII digits kept from `text` for a `code` field of `len` boxes, at most `len` (at least one).
     #[must_use]

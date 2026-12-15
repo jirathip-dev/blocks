@@ -241,6 +241,15 @@ var words = {
   filter: ["filter", "\u0E01\u0E23\u0E2D\u0E07"],
   total: ["Total", "\u0E23\u0E27\u0E21"],
   dismissNamed: ["Dismiss {title}", "\u0E1B\u0E34\u0E14 {title}"],
+  bold: ["Bold", "\u0E15\u0E31\u0E27\u0E2B\u0E19\u0E32"],
+  italic: ["Italic", "\u0E15\u0E31\u0E27\u0E40\u0E2D\u0E35\u0E22\u0E07"],
+  underline: ["Underline", "\u0E02\u0E35\u0E14\u0E40\u0E2A\u0E49\u0E19\u0E43\u0E15\u0E49"],
+  bullets: ["Bulleted list", "\u0E23\u0E32\u0E22\u0E01\u0E32\u0E23\u0E2A\u0E31\u0E0D\u0E25\u0E31\u0E01\u0E29\u0E13\u0E4C"],
+  numbers: ["Numbered list", "\u0E23\u0E32\u0E22\u0E01\u0E32\u0E23\u0E15\u0E31\u0E27\u0E40\u0E25\u0E02"],
+  plain: ["Clear formatting", "\u0E25\u0E49\u0E32\u0E07\u0E23\u0E39\u0E1B\u0E41\u0E1A\u0E1A"],
+  format: ["Formatting", "\u0E23\u0E39\u0E1B\u0E41\u0E1A\u0E1A"],
+  write: ["Write", "\u0E40\u0E02\u0E35\u0E22\u0E19"],
+  preview: ["Preview", "\u0E14\u0E39\u0E15\u0E31\u0E27\u0E2D\u0E22\u0E48\u0E32\u0E07"],
   pickFind: ["Type to search", "\u0E1E\u0E34\u0E21\u0E1E\u0E4C\u0E40\u0E1E\u0E37\u0E48\u0E2D\u0E04\u0E49\u0E19\u0E2B\u0E32"],
   pickAdd: ["Add \u201C{q}\u201D", "\u0E40\u0E1E\u0E34\u0E48\u0E21 \u201C{q}\u201D"],
   pickDrop: ["Remove {x}", "\u0E40\u0E2D\u0E32 {x} \u0E2D\u0E2D\u0E01"],
@@ -716,11 +725,11 @@ var shut = (r) => r.group === true && r.fold?.open === false;
 function folded(b, from, g) {
   const seen3 = [];
   const hid = /* @__PURE__ */ new Map();
-  let under = null;
+  let under2 = null;
   for (const id of from) {
     const r = b.rows.find((x) => x.id === id);
-    if (head(b, id)) under = r && shut(r) ? id : null, seen3.push(id);
-    else if (under !== null && id !== g) hid.set(under, [...hid.get(under) ?? [], id]);
+    if (head(b, id)) under2 = r && shut(r) ? id : null, seen3.push(id);
+    else if (under2 !== null && id !== g) hid.set(under2, [...hid.get(under2) ?? [], id]);
     else seen3.push(id);
   }
   return [seen3, hid];
@@ -3238,11 +3247,11 @@ function readout3(b, at3, how) {
 }
 function legend(b) {
   const [min, max] = range2(b), vs = values2(b), u = b.scale?.unit;
-  const under = b.scale?.min != null && vs.some((v) => v < min), over2 = b.scale?.max != null && vs.some((v) => v > max);
+  const under2 = b.scale?.min != null && vs.some((v) => v < min), over2 = b.scale?.max != null && vs.some((v) => v > max);
   const marks4 = [0, 1, 2, 3, 4, 5].filter((i) => b.edges !== "ends" || i === 0 || i === 5);
   const edge2 = (i) => {
     if (i === 5 && over2) return "\u2265";
-    return i === 0 && under ? "\u2264" : "";
+    return i === 0 && under2 ? "\u2264" : "";
   };
   const mark5 = (i) => h("span", "", null, edge2(i) + num4(min + (max - min) * i / 5));
   const ramp = h("div", "ramp", null, ...[1, 2, 3, 4, 5].map((s) => h("i", `s${s}`, null)), h("div", "rx", null, ...marks4.map(mark5)));
@@ -7177,9 +7186,9 @@ function marked(o, c, z) {
   art.push(...late);
   const zooms2 = b.draw && b.tools?.length === 1 && tool2 === "pin";
   const tools2 = b.draw && b.tools?.length ? bar2(o, { tool: tool2, groups: groups2, into, sel, pen: pen2, zoom: zooms2 ? { w: w2, z } : null }) : null;
-  const under = b.draw && tool2 ? surface(o, { tool: tool2, pen: pen2(tool2), w: w2, z }) : null;
+  const under2 = b.draw && tool2 ? surface(o, { tool: tool2, pen: pen2(tool2), w: w2, z }) : null;
   if (b.draw && tool2 === "text" && Array.isArray(v["typing"])) top4.push(typing4(o, { at: v["typing"], pen: pen2("text") }));
-  const parts2 = [tools2, frame2(b, h("img", "", { src: b.src, alt: b.alt, width: b.width, height: b.height }), art, top4, { w: w2, z, cls: zooms2 ? " zoom" : "", under })];
+  const parts2 = [tools2, frame2(b, h("img", "", { src: b.src, alt: b.alt, width: b.width, height: b.height }), art, top4, { w: w2, z, cls: zooms2 ? " zoom" : "", under: under2 })];
   if (!marks4.length && b.draw && b.hint !== false) parts2.push(h("p", "mkhint", null, HINT));
   if (b.caption) parts2.push(h("figcaption", "", null, b.caption));
   return parts2;
@@ -8064,10 +8073,13 @@ function shown5(k, r, x) {
   if (k.sums.has(x.name) && m !== null) return money2(m, k.scale);
   return v == null || v === "" ? "\u2014" : String(v);
 }
+var under = (x) => x.type === "text" && "under" in x && typeof x.under === "string" ? x.under : null;
 function sent(k, r) {
   const own5 = { id: r.id, ...r.parent == null ? {} : { parent: r.parent } };
   if (note2(r)) return { ...own5, kind: "note", values: { note: r.values["note"] ?? "" } };
-  return { ...own5, values: Object.fromEntries([...k.b.columns, ...k.b.detail ?? []].map((x) => [x.name, cell(k, r, x) ?? ""])) };
+  const all = [...k.b.columns, ...k.b.detail ?? []];
+  const stacked = all.flatMap((x) => under(x) ?? []).map((n) => [n, r.values[n] ?? ""]);
+  return { ...own5, values: Object.fromEntries([...all.map((x) => [x.name, cell(k, r, x) ?? ""]), ...stacked]) };
 }
 var rows2 = (k) => k.d.rows.map((r) => sent(k, r));
 var total2 = (k, n) => k.d.rows.filter((r) => !note2(r)).reduce((t, r) => t + (minor(cell(k, r, k.b.columns.find((x) => x.name === n) ?? { type: "text", name: n }), k.scale) ?? 0), 0);

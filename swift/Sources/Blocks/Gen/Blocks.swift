@@ -6185,12 +6185,15 @@ public struct TextField: Codable, Equatable, Sendable {
     public var open: Bool?
     public var placeholder: String?
     public var prefix: Affix?
+    public var preview: TextPreview?
+    public var rich: Bool?
     public var show: Expr?
     public var suffix: Affix?
+    public var under: String?
     public var value: FieldValue?
     public var was: String?
 
-    public init(badge: Label? = nil, changed: Bool? = nil, checks: [Check]? = nil, code: UInt8? = nil, currency: String? = nil, `default`: FieldDefault? = nil, divider: Bool? = nil, doc: String? = nil, enabled: Expr? = nil, error: String? = nil, keyboard: Keyboard? = nil, label: String? = nil, lines: UInt8? = nil, max: UInt32? = nil, name: String, open: Bool? = nil, placeholder: String? = nil, prefix: Affix? = nil, show: Expr? = nil, suffix: Affix? = nil, value: FieldValue? = nil, was: String? = nil) {
+    public init(badge: Label? = nil, changed: Bool? = nil, checks: [Check]? = nil, code: UInt8? = nil, currency: String? = nil, `default`: FieldDefault? = nil, divider: Bool? = nil, doc: String? = nil, enabled: Expr? = nil, error: String? = nil, keyboard: Keyboard? = nil, label: String? = nil, lines: UInt8? = nil, max: UInt32? = nil, name: String, open: Bool? = nil, placeholder: String? = nil, prefix: Affix? = nil, preview: TextPreview? = nil, rich: Bool? = nil, show: Expr? = nil, suffix: Affix? = nil, under: String? = nil, value: FieldValue? = nil, was: String? = nil) {
         self.badge = badge
         self.changed = changed
         self.checks = checks
@@ -6209,11 +6212,21 @@ public struct TextField: Codable, Equatable, Sendable {
         self.open = open
         self.placeholder = placeholder
         self.prefix = prefix
+        self.preview = preview
+        self.rich = rich
         self.show = show
         self.suffix = suffix
+        self.under = under
         self.value = value
         self.was = was
     }
+}
+
+public struct TextPreview: RawRepresentable, Hashable, Codable, Equatable, Sendable {
+    public let rawValue: String
+    public init(rawValue: String) { self.rawValue = rawValue }
+    public static let markdown = Self(rawValue: "markdown")
+    public static let all: [Self] = [.markdown]
 }
 
 public struct TextStyle: RawRepresentable, Hashable, Codable, Equatable, Sendable {

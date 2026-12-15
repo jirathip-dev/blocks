@@ -22,6 +22,7 @@ export type FieldOut = {
         failed: number;
     };
     held?(): boolean;
+    head?: HTMLElement | undefined;
 };
 export type FieldView<F = Field> = {
     row?: string;

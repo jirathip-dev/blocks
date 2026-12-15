@@ -2322,11 +2322,15 @@ export type TextField = {
     open?: boolean | null;
     placeholder?: string | null;
     prefix?: Affix | null;
+    preview?: TextPreview | null;
+    rich?: boolean | null;
     show?: Expr | null;
     suffix?: Affix | null;
+    under?: string | null;
     value?: FieldValue | null;
     was?: string | null;
 };
+export type TextPreview = "markdown";
 export type TextStyle = "body" | "footnote";
 export type TickField = {
     badge?: Label | null;

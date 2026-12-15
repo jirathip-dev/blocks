@@ -65,10 +65,15 @@ export function shown(k: Sheet, r: LineItem, x: Field): string {
   return v == null || v === "" ? "—" : String(v);
 }
 
+/// The name of the second text a text column stacks under its own in each cell, if it has one.
+export const under = (x: Field): string | null => (x.type === "text" && "under" in x && typeof x.under === "string" ? x.under : null);
+
 function sent(k: Sheet, r: LineItem) {
   const own = { id: r.id, ...(r.parent == null ? {} : { parent: r.parent }) };
   if (note(r)) return { ...own, kind: "note", values: { note: r.values["note"] ?? "" } };
-  return { ...own, values: Object.fromEntries([...k.b.columns, ...(k.b.detail ?? [])].map((x) => [x.name, cell(k, r, x) ?? ""])) };
+  const all = [...k.b.columns, ...(k.b.detail ?? [])];
+  const stacked = all.flatMap((x) => under(x) ?? []).map((n) => [n, r.values[n] ?? ""]);
+  return { ...own, values: Object.fromEntries([...all.map((x) => [x.name, cell(k, r, x) ?? ""]), ...stacked]) };
 }
 
 export const rows = (k: Sheet) => k.d.rows.map((r) => sent(k, r));

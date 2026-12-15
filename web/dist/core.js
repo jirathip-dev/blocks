@@ -428,6 +428,15 @@ var words = {
   filter: ["filter", "\u0E01\u0E23\u0E2D\u0E07"],
   total: ["Total", "\u0E23\u0E27\u0E21"],
   dismissNamed: ["Dismiss {title}", "\u0E1B\u0E34\u0E14 {title}"],
+  bold: ["Bold", "\u0E15\u0E31\u0E27\u0E2B\u0E19\u0E32"],
+  italic: ["Italic", "\u0E15\u0E31\u0E27\u0E40\u0E2D\u0E35\u0E22\u0E07"],
+  underline: ["Underline", "\u0E02\u0E35\u0E14\u0E40\u0E2A\u0E49\u0E19\u0E43\u0E15\u0E49"],
+  bullets: ["Bulleted list", "\u0E23\u0E32\u0E22\u0E01\u0E32\u0E23\u0E2A\u0E31\u0E0D\u0E25\u0E31\u0E01\u0E29\u0E13\u0E4C"],
+  numbers: ["Numbered list", "\u0E23\u0E32\u0E22\u0E01\u0E32\u0E23\u0E15\u0E31\u0E27\u0E40\u0E25\u0E02"],
+  plain: ["Clear formatting", "\u0E25\u0E49\u0E32\u0E07\u0E23\u0E39\u0E1B\u0E41\u0E1A\u0E1A"],
+  format: ["Formatting", "\u0E23\u0E39\u0E1B\u0E41\u0E1A\u0E1A"],
+  write: ["Write", "\u0E40\u0E02\u0E35\u0E22\u0E19"],
+  preview: ["Preview", "\u0E14\u0E39\u0E15\u0E31\u0E27\u0E2D\u0E22\u0E48\u0E32\u0E07"],
   pickFind: ["Type to search", "\u0E1E\u0E34\u0E21\u0E1E\u0E4C\u0E40\u0E1E\u0E37\u0E48\u0E2D\u0E04\u0E49\u0E19\u0E2B\u0E32"],
   pickAdd: ["Add \u201C{q}\u201D", "\u0E40\u0E1E\u0E34\u0E48\u0E21 \u201C{q}\u201D"],
   pickDrop: ["Remove {x}", "\u0E40\u0E2D\u0E32 {x} \u0E2D\u0E2D\u0E01"],
@@ -16086,6 +16095,22 @@ var defs = {
           }
         ]
       },
+      "preview": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/TextPreview"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "rich": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
       "show": {
         "anyOf": [
           {
@@ -16104,6 +16129,12 @@ var defs = {
           {
             "type": "null"
           }
+        ]
+      },
+      "under": {
+        "type": [
+          "string",
+          "null"
         ]
       },
       "value": {
@@ -16127,6 +16158,19 @@ var defs = {
       "name"
     ],
     "type": "object"
+  },
+  "TextPreview": {
+    "anyOf": [
+      {
+        "enum": [
+          "markdown"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
+      }
+    ]
   },
   "TextStyle": {
     "anyOf": [
