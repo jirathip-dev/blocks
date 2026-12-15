@@ -38,3 +38,7 @@ Each one is marked "⚠ STAND-IN" in its image.
 ## Files
 
 `screens/*.json` are the three screens, drawn by Blocks' own renderer (`web/dist`) through `blocks check --shot <fixture>` at 1440 and 390. `.blocks/guard.json` points the check at them. There is no hand-written CSS. Nothing moves beyond the existing sidebar motion, so there is no clip.
+
+## Renders
+
+None kept: no render of this folder was ever committed (`git log --all -- docs/design/sidebar-open` holds only this README), so there is no folder on the `design` branch.

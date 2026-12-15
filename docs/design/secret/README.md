@@ -19,3 +19,7 @@ Open questions: (1) The web does not know who posted the card, so the line says 
 - Send: `c.act({ action, block: id, values: { ...values, [name]: input.value } }, button)`, from the button or Enter. An empty field focuses instead. While it runs the button says "sending…". `ok` clears the input.
 - The CSS is `secret.css` here (6 rules, tokens only), going into `web/src/blocks.css`. It reuses `.fd`, `.fk`, `.ra`, `.m` and the button. Budget: about 30 TS lines.
 - `page.css` stands in for #53's page and tile rules, for these previews only, as in `docs/design/diagram`. The images come from `./render.sh` (Playwright's cached headless Chromium, light and dark, reduced motion).
+
+## Renders
+
+`39-secret/` at 8260a4d on the `design` branch.

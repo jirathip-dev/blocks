@@ -21,3 +21,7 @@ Open questions: (1) For now, write our own small PDF writer (it only places JPEG
 - **Fixtures**: skewed-page photos whose expected corners are asserted within 1 % of the image width, and the corrected page's size. The three `cam-*.svg` and `page-*.svg` here are the drawn stand-ins. There is also a `blocks check --shot` example of the field row, and the stress set: a long label, empty, and the page limit.
 - **JS off**: the static page writes a plain `<input type=file accept=image/* capture multiple>`, as upload does, and the app gets the photos instead of a PDF. It isn't drawn here, because it is the same as upload's static row.
 - `scan.css` (tokens only) goes into the stylesheet folder. It reuses upload's `.fu`, `.fui`, `.pgt` and the button. `page.css` and `scan.js` are only for these previews. To make the images, run `./render.sh` (Playwright's cached headless Chromium, light and dark, reduced motion).
+
+## Renders
+
+`277-scan/` at 8260a4d on the `design` branch.

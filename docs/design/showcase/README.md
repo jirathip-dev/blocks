@@ -31,3 +31,7 @@ Open questions: none. The owner settled the last round's three: one page per kin
 ## Files
 
 `build.mjs` writes the pages from its own samples, `fixtures/html` (for the kind page and to find the fallback-only kinds), `fixtures/blocks` and `docs/bench-blocks.json`; `render.sh` runs it and renders the PNGs with Playwright's cached headless Chromium (settled, reduced motion). `site.css` is the site's own stylesheet over the hooks; impl ports it. `media/` holds the hero picture and the sample picture. These files are mockups only: the real site is a Rust generator writing each page with `site::page`.
+
+## Renders
+
+`49-showcase/` at 8260a4d on the `design` branch.

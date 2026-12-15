@@ -26,3 +26,7 @@ Open questions: none.
 ## Files
 
 `layout.json` is the file the page shows (impl moves it into the site). `build.mjs` writes `layout.html` from it. `layout.css` sits on top of the showcase's `site.css`. `layout.js` is the mockup's switch and its motion. `render.sh` builds the page and renders the PNGs with Playwright's cached headless Chromium (reduced motion; `?size=` and `?look=paper` choose the state). These are mockups only: the real page is written by the site's Rust generator.
+
+## Renders
+
+`129-layout/` at 8260a4d on the `design` branch.

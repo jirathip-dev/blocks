@@ -24,3 +24,7 @@ Open questions: (1) Should the side column stick to the top while the main colum
 ## Files
 
 `delivery.json` is the fixture. `delivery.html` and `rules.html` hold the screens as JSON and draw them with the real built renderer (`web/dist/blocks.js`). `side.js` is a preview-only port of the split, not product code. `side.css` is the proposed CSS, and `page.css` is the preview host only. Tokens come from `../neutral-default/tokens.css`. `./render.sh` makes the PNGs (Playwright's cached headless Chromium, light and dark, reduced motion). Nothing moves, so there is no clip.
+
+## Renders
+
+`380-side/` at 8260a4d on the `design` branch.

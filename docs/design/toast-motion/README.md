@@ -37,3 +37,7 @@ Each one is marked "⚠ STAND-IN" in the images.
 ## Files
 
 `screens/*.json` are the three screens (`toast-pending`, `toast-update` and `toast-swipe`), drawn by Blocks' own renderer (`web/dist`) through `blocks check --shot` at 390 and 1440. `.blocks/guard.json` points the check at them. There is no hand-written CSS. Nothing in the images moves, so there is no clip: the motion rules are in the text above.
+
+## Renders
+
+`444-toast-motion/` at 8260a4d on the `design` branch.

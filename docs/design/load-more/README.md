@@ -33,3 +33,7 @@ Open questions: (1) With a filter on, the loading row keeps loading while in vie
 `more` on the crate's `Table` and `List`, then `just gen`; the web renderer's loading row, retry and wording; SwiftUI; cross-language fixtures (`more` waiting, answered, done) and a showcase sample. `more.css` here is everything the kind adds, about 12 rules on tokens only, to go into `table.css` and `list.css`.
 
 `more.js`, `data.js` and `page.css` are preview-only. `more.js` draws over `../table/table.js`, the table design's port. Its `wait`, `fresh`, `focus`, `said` and `grip` fields fake runtime state for the images; they are not wire fields. `page.css` also holds a preview-only fix for open question 2, so the images show the intended look. The pages load the product's `web/dist/blocks.css` with `../neutral-default/tokens.css`. Images: `./render.sh` (Playwright's cached headless Chromium, light and dark, reduced motion).
+
+## Renders
+
+`229-load-more/` at 8260a4d on the `design` branch.

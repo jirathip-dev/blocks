@@ -39,4 +39,4 @@ On `screens/` (a scratch folder whose `.blocks/guard.json` points at them, harne
 
 ## Renders
 
-The PNGs and `screens/*.json` named above are not kept in this folder: only this README lands under `docs/design/`. They stay in this branch's history at commit c154f6fe (`git show c154f6fe:docs/design/tool-blocks/<file>`).
+`612-tool-blocks/` at 8260a4d on the `design` branch.

@@ -27,3 +27,7 @@ Open questions: (1) The bar's fill stays ink, and the tone shows only in the num
 ## Files
 
 `steps.css` is everything the kind adds, about 50 rules in the `blocks` layer, and goes into `web/src/blocks.css`. `steps.js` is a port used only to draw these previews (its `focus` field fakes keyboard focus for the image); it is not product code. `page.css` is the host page for the previews only. The tokens come from `../neutral-default/tokens.css`, which matches the generated default pair. Images are made by `./render.sh` (Playwright's cached headless Chromium, light and dark, reduced motion).
+
+## Renders
+
+`134-steps/` at 8260a4d on the `design` branch.

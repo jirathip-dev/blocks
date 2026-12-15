@@ -36,3 +36,7 @@ Open questions: none. Space, radius and motion go in quarter steps. A style off 
 - `code.js`: the reference encoder and decoder that produced every code shown here (preview only). Round-trip of all four site looks was checked with Node.
 - `build.mjs` and `render.sh`: build the real site from HEAD, inject the preview sections, write the worn look's CSS with the real `web/src/core/look.ts`, and render with headless Chromium.
 - `blocks.css`, `blocks.js`, `site.css` and `media/` come from that build, so the pages open on their own.
+
+## Renders
+
+`390-look-code/` at 8260a4d on the `design` branch.

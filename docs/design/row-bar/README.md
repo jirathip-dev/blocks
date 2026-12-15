@@ -33,4 +33,4 @@ Each one is marked `⚠ STAND-IN` in the images.
 
 ## Renders
 
-The six images and the three `screens/*.json` mockups (with their `.blocks/guard.json`) are kept out of the tree: only this README lands under `docs/design/`. They are at commit `300b4f49d913ce3719ad98e2333b004ba1cba61d` on branch `issue-611`, under `docs/design/row-bar/` (`git show 300b4f49:docs/design/row-bar/projects-1440.png > projects-1440.png`). `blocks check --all --render` over those screens passed: `3 screens checked: 0 new errors, 0 known, 0 ignored, 0 warnings. PASS`.
+`611-row-bar/` at 8260a4d on the `design` branch.

@@ -93,4 +93,4 @@ Seven findings are ignored, each with its reason in `.blocks/ignore/`, because t
 
 ## Renders
 
-`980-chat-wave/` at 4f43ae8
+`980-chat-wave/` at 8260a4d on the `design` branch.

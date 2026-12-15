@@ -19,3 +19,7 @@ Open questions: none. Markers stay square; the fold's state lasts for the visit 
 - The last round's `.rdb` body, only if it has a lane, blocks or links: `.rdh` lane head, `.rdo` lines (the last one `.live` with "▍ " while `working`), its `blocks` through `kids`, its `links` as `btn`s calling `c.tap`.
 - CSS: `rounds.css` here (about 26 rules, tokens only, square corners; the same state table as `scene`'s `.lnm`) goes into `web/src/blocks.css`. `page.css` only stands in for the host page and for #53/#57's shared controls (box buttons, square tags with a grey edge); impl takes those from #57, not from here.
 - `rounds.js` here is a preview-only drawing used for these images, not product code. Images: `./render.sh` (Playwright's cached headless Chromium, light and dark, reduced motion).
+
+## Renders
+
+`44-rounds/` at 8260a4d on the `design` branch.

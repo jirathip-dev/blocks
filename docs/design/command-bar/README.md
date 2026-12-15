@@ -42,3 +42,7 @@ Each one is marked "⚠ STAND-IN" in the screens. All three are what #610 itself
 ## Files
 
 The three screens (`screens/*.json`) and `.blocks/guard.json` were drawn by Blocks' own renderer with `blocks check --shot <screen>`; like the PNGs, they are not landed with the implementation. There is no hand-written CSS.
+
+## Renders
+
+None kept: no render of this folder was ever committed (`git log --all -- docs/design/command-bar` holds only this README), so there is no folder on the `design` branch.

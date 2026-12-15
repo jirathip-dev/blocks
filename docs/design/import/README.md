@@ -22,3 +22,7 @@ Open questions: none. This kind needs about 650 lines, which fits the cap's 1,74
 - `import.css` here (tokens only) is all the kind adds. One container query puts the columns beside the rows at 880 px and wider, and one folds them below 600 px. `import.js` and `data.js` are a preview-only port with the English and Thai words. `page.css` is only for these previews. Run `./render.sh` (Playwright's cached headless Chromium) to make the images.
 - Fixtures: the parser fixtures in the AC become server-answer fixtures (a good read, bad rows, wrong columns, a refused file), shared by the web, HTML and Swift tests.
 - Line estimate: Rust kind and words about 110, the static HTML about 60, the web view about 220, Swift (picker, upload, preview and confirm) about 200, codegen about 50. That is about 650 against 1,740 lines of projected headroom (the build orchestrator's line cap: 39,760 of 41,500 with the open PRs).
+
+## Renders
+
+`276-import/` at 8260a4d on the `design` branch.

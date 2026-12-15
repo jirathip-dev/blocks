@@ -27,3 +27,7 @@ Open questions: (1) Nothing reads a field's `open` yet. I drew it as "this field
 - `web/src/render/config.ts` replaces `gap(40)`, reading `Form` (the generated type `config` shares with `form`). The root is the `b b-config` element `index.ts` already sets; `gen/hooks.ts` gives config no parts, so it adds no part names. Classes are `form cfg`, so `form.ts`'s `values()` reads it unchanged. Its field drawing comes from `form.ts`'s `field()`, extended there (not copied) with the note, `keyboard`, `set`, `open` and `aria-invalid`. Keeping one field function follows the "never two ways" rule.
 - CSS: `config.css` here (18 rules, tokens only) goes into `web/src/blocks.css`. `page.css` is #53's page and tile, for these previews only.
 - `config.js` here is a preview-only port used to draw these images; it is not product code. Images: `./render.sh` (Playwright's cached headless Chromium, light and dark, reduced motion).
+
+## Renders
+
+`40-config/` at 8260a4d on the `design` branch.

@@ -29,3 +29,7 @@ Open questions: (1) The ADR gives the block no `today` and allows no clock, so n
 ## Files
 
 `timeline.css` is everything the kind adds, about 60 rules in the `blocks` layer. `timeline.js` is a port used only to draw these previews. Its `pv`, `view`, `hz`, `tall`, `meta`, `corner`, `static` and `toast` fields fake runtime state for the images and are not wire fields. It is not product code. `data.js` is the sample, and `page.css` is the host page for the previews only. Tokens come from `../neutral-default/tokens.css`, and the refusal uses `../toast/toast.css`. Images are made by `./render.sh` (Playwright's cached headless Chromium, light and dark, reduced motion).
+
+## Renders
+
+`137-timeline/` at 8260a4d on the `design` branch.

@@ -18,3 +18,7 @@ Open questions: (1) Is dropping Swift's tinted line background right for the web
 - No JS measuring: the box is a one-column grid (`minmax(100%, max-content)`), so changed-line markers span the scrolled width on a static page too. `site/diff.rs` (B8), when it exists, writes the same element.
 - The CSS is `diff.css` here: 13 rules, tokens only, square corners. It goes into `web/src/blocks.css`. Its one new value is a monospace font stack (`ui-monospace, SFMono-Regular, Menlo, monospace`), which Swift also uses as `.monospaced`. Budget: about 25 TS lines.
 - `diff.js` is a preview-only port that draws these images; it is not product code. `page.css` stands in for #53's tile host on these previews only, and colours come from `../neutral-default/tokens.css`. Images: `./render.sh` (Playwright's cached headless Chromium, light and dark).
+
+## Renders
+
+`42-diff/` at 8260a4d on the `design` branch.

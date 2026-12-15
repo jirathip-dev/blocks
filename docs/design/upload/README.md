@@ -21,3 +21,7 @@ Open questions: none. This round follows the owner's revise q2472.
 - `upload.css` here (tokens only) goes into the stylesheet folder. It reuses `.fd`, `.fn`, `.pgt` and the button. `div.fu` is a size container. Below 440 px of its own width a row puts its buttons under the name (a container query, not a screen width). The camera button shows on `(pointer:coarse)`. The static page reuses `.fd.up > .fu > .fub` with `input.sf` and `.fuh`. In these previews it shows at 390 wide instead, since headless Chromium has no touch.
 - `page.css` and `upload.js` are only for these previews, like in `docs/design/steps`. Run `./render.sh` to make the images (Playwright's cached headless Chromium, light and dark, reduced motion). The photos are three small SVGs in this folder.
 - A multi-field form with a submit is drawn here as a card with the submit at the bottom right. How such a form is laid out is not part of this issue.
+
+## Renders
+
+`188-upload/` at 8260a4d on the `design` branch.

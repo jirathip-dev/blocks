@@ -28,3 +28,7 @@ Open questions: (1) `toast` in the answer changes from a string to an object, a 
 ## Files
 
 `toast.css` is everything the kind adds, about 20 rules in the `blocks` layer. It replaces `web/src/css/shell/notice.css`'s `.b-toast` rules. `toast.js` is a port used only to draw these previews; its `left`, `waiting`, `focus`, `busy`, `held` and `inline` fields fake runtime state for the images and are not wire fields. It is not product code. `page.css` is the host page for the previews only. The tokens come from `../neutral-default/tokens.css`. Images are made by `./render.sh` (Playwright's cached headless Chromium, light and dark, reduced motion).
+
+## Renders
+
+`135-toast/` at 8260a4d on the `design` branch.

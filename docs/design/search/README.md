@@ -19,3 +19,7 @@ Open questions: (1) a table filtered by a search still shows its own "3 of 12 ro
 - `search.css` here (tokens only) becomes `web/src/css/kind/field-search.css`. It reuses `.fd`, `.fk`, `.fe`, the button and the `s` spin keyframes, which stand still under reduced motion.
 - The match rule is `hits()` in `search.js`: split the text on spaces and keep a row when every word is in its drawn text, case-folded. Hidden rows get `hidden`. A list with none left gets one `.lsm.sm` line, and a table its existing `tr.tbe`.
 - `page.css` and `search.js` are only for these previews; `.ring` in `page.css` stands in for keyboard focus. Run `./render.sh` to make the images (Playwright's cached headless Chromium, light and dark, reduced motion).
+
+## Renders
+
+`370-search/` at 8260a4d on the `design` branch.

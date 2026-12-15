@@ -1,1 +1,0 @@
-{"screens":["screens"],"css":["proposal.css"],"scripts":["preview.js"],"harness":[["node","--no-warnings","../../../web/shot/cli.ts"]],"theme":"default","handlers":["back","call","send","dictate","add","attach-photo","attach-file","pick","to"]}

@@ -25,3 +25,7 @@ Open questions: (1) qty × price can't be computed in the client, because `expr`
 - CSS: `lines.css` here (tokens only, no new colour, square), going into `web/src/blocks.css`. The prefix is `lq`, because `.ln` is already the scene lane's. The wide/narrow switch is a container query on the block (`max-width: 560px`), so a block in a narrow pane at 1440 stacks too. The column widths come from one `--lq-cols` value that the renderer sets: 3ch for the number, 14ch for a summed column, 10ch for any other number, 1.4fr for a picker, 2fr for text, and 32px for [×]. The total row uses the same grid, so each sum lines up under its column.
 - SwiftUI draws the narrow layout (a `Grid` when wide), with the same markers and texts. The static writer writes the rows as a read-only `<table>`, with totals in `<tfoot>`. The fallback is that table.
 - `lines.js` is a preview-only port that draws these images, not product code. `page.css` stands in for #53's tiles. The colours come from `../neutral-default/tokens.css`. Images: `./render.sh` (Playwright's cached headless Chromium, light and dark, reduced motion).
+
+## Renders
+
+`133-lines/` at 8260a4d on the `design` branch.

@@ -25,3 +25,7 @@ Open questions: (1) Five fixed steps, as drawn, or a smooth ramp? Steps read bet
 ## Files
 
 `heat.html` and `states.html` are the pages; `heat.js` and `heat.css` are a preview-only port of the proposed renderer; `page.css` is the host page; `render.sh` draws every PNG with the cached headless Chromium.
+
+## Renders
+
+`352-heat/` at 8260a4d on the `design` branch.

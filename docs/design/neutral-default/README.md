@@ -91,3 +91,7 @@ The gate still measures the needs-you card and the red and amber header tints; t
 ## Files
 
 `tokens.css` sets the pair the way `theme::css` writes it (light on `:root`, dark under `prefers-color-scheme: dark`), then the style values. `page.css` and `build.js` are used only by these mockups; the HTML and SwiftUI renderers draw the tiles in their own issue. `build.js` runs the build-up; `?t=<ms>` holds the page at that moment, and `?late=<ms>` shows a late row at that moment of its fade. The storyboard frames are `frame-*.png` and `late-*.png`, rendered from `kinds.html` at 390 by 844. The dark images were rendered with Chrome headless shell and `--blink-settings=preferredColorScheme=0`. There is no clip: the host's ffmpeg cannot write a GIF, and the storyboard shows each moment.
+
+## Renders
+
+`53-neutral-default/` at 8260a4d on the `design` branch.

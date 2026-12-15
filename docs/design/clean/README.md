@@ -77,4 +77,4 @@ These are new Style axis values. Each one's default is today's look, so Default,
 
 ## Renders
 
-The approved round 2 renders, mockups and `render.sh` live in this issue's history at commit `96b6734d2bff2c03a89483d521b41c2bd6cd9d3b`, folder `docs/design/clean/` (`git show 96b6734:docs/design/clean/<file>`). Only this README lands.
+`686-clean/` at 8260a4d on the `design` branch.

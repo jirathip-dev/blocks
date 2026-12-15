@@ -31,3 +31,7 @@ Open questions: (1) The ADR's `note` has no tone, so "out of date" and "failed" 
 ## Files
 
 `pages.css` is everything the kind adds, about 24 rules in the `blocks` layer. The previews use the class prefix `dc`, because `pg` is the progress kind's. `pages.js` is a preview-only port. Its `at`, `zoom`, `scrollX`, `focus`, `pinch`, `state`, `static` and `crop` fields fake view state for the images and are not wire fields. It also draws the sample page pictures as SVG, standing in for the server's. It is not product code. `page.css` is the host page for the previews only. Tokens come from `../neutral-default/tokens.css`. `./render.sh` makes the images (Playwright's cached headless Chromium, light and dark, reduced motion).
+
+## Renders
+
+`141-pages/` at 8260a4d on the `design` branch.

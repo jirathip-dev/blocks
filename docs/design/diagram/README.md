@@ -28,3 +28,7 @@ Open questions: (1) As you asked, I kept everything except colour. These pages s
 - A source with no state draws the block's fallback, as the gap does now.
 - The CSS is `diagram.css` here, about 30 rules (tokens only, square corners), and goes into `web/src/blocks.css`. Budget: about 140 TS lines against +150.
 - `diagram.js` in this folder is a preview-only port used to draw these images; it is not product code. Images: `./render.sh` (Playwright's cached headless Chromium, light and dark, reduced motion).
+
+## Renders
+
+`23-diagram/` at 8260a4d on the `design` branch.

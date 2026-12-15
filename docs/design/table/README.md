@@ -37,3 +37,7 @@ Open questions: (1) While rows are ticked the bulk bar replaces the filter, sort
 - `web/src/render/table.ts` draws the DOM above; there is no `gap(` for `table`. `table.css` here, about 70 rules using only tokens, goes into `web/src/blocks.css`, and `.tbl` joins the tile rule.
 - The site writer's element, the fallback, and keyed row ops in diff/patch. `blocks-shot --check` at 1440 and 390, and a SwiftUI render test.
 - `table.js` and `data.js` in this folder are a preview-only port that draws these images; they are not product code. Images: `./render.sh` (Playwright's cached headless Chromium, light and dark, reduced motion).
+
+## Renders
+
+`80-table/` at 8260a4d on the `design` branch.

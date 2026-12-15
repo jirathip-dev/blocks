@@ -20,3 +20,7 @@ Open questions: (1) Should a second message in a row by the same speaker drop it
 - **Streaming**: `aria-busy="true"` on the prose and nothing more; the caret is CSS only (`::after` on the last text-bearing child, `::before` on an empty block), so growing the text in place does not touch it. `blocks.css` hides an empty `.prose`; a busy one shows.
 - `message.css` (tokens only, in the stylesheet folder) is the kind's CSS. Its class names were checked against `blocks.css`: `.tl`, `.th`, `.tg`, `.tb` and `.fn` are taken, so the tool uses `to*` and the files use `mf*`. SwiftUI and egui draw the same parts with their own tokens: the avatar or initial column, the name and role line, the 44px tool head with the state glyph and the folded body, the caret after the last text, and the image strip then the file rows.
 - `page.css` (#53's page and tiles), the `.svg` stand-in avatars and images, and the `.op` captions are only for these previews. Run `./render.sh` to make the images (Playwright's cached headless Chromium, light and dark, reduced motion, so the caret and ↻ are still).
+
+## Renders
+
+`296-message/` at 8260a4d on the `design` branch.

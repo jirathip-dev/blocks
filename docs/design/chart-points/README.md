@@ -27,3 +27,7 @@ Open questions: (1) Bars are draggable too, like line points (headcount plan). K
 ## Files
 
 `plan.html` and `states.html` are the pages. `points.js` is a preview-only overlay on #132's `../chart/chart.js`, not product code. `points.css` holds what impl adds to `web/src/css/kind/chart.css` (tokens only). The pages load `web/dist/blocks.css` and `../neutral-default/tokens.css`. Images: `./render.sh` (Playwright's cached headless Chromium, reduced motion).
+
+## Renders
+
+`139-chart-points/` at 8260a4d on the `design` branch.

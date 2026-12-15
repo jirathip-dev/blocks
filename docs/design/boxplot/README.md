@@ -26,3 +26,7 @@ Open questions: (1) Should the axis start at zero (a `zero` switch, or always)? 
 ## Files
 
 `force.html` and `states.html` are the pages. `boxplot.js` is a preview-only renderer used to draw the images, not product code. `boxplot.css` is what impl adds as `web/src/css/kind/boxplot.css`, on top of the chart's classes (`.chart`, `.chl`, `.chg`, `.chy`, `.chp`, `.chx2`, `.chc`, `.chb`). The pages load `web/dist/blocks.css` and `../neutral-default/tokens.css`. Images: `./render.sh` (Playwright's cached headless Chromium, light and dark, reduced motion).
+
+## Renders
+
+`353-boxplot/` at 8260a4d on the `design` branch.

@@ -29,3 +29,7 @@ Open questions: (1) Replacing `sheet` with `modal` breaks the wire. I recommend 
 ## Files
 
 `modal.css` holds the rules the kind adds, in the `blocks` layer. It replaces `web/src/css/shell/sheet.css`. `page.css` and `bg.js` exist only for these previews: they draw the screen behind each modal, the purple ◆ notes and the dashed outline of the default place. `--mx`, `--my`, `--tx`, `--ty`, `--tw` and `--th` in the pages stand in for the kept places and are not wire fields. The tokens come from `../neutral-default/tokens.css`. `./render.sh` makes the images with Playwright's cached headless Chromium, light and dark, with reduced motion.
+
+## Renders
+
+`331-modal/` at 8260a4d on the `design` branch.

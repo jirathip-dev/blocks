@@ -20,3 +20,7 @@ Open questions: none.
 - `slider.css` here (tokens only) goes into the stylesheet folder. It reuses `.fd`, `.fl`, `.fe` and `--mark`. Pressed and focus are `:active` and `:focus-visible` through `:has()`; the `.drag` and `.kb` classes in `page.css` only stand in for them in a still image. Under 600 px wide the row stacks, as upload's does.
 - `slider.js` and `page.css` are only for these previews. The pages work in a browser: drag the thumb and the label follows; let go and the line under hub's slider shows what would be sent. Run `./render.sh` to make the images (Playwright's cached headless Chromium, light and dark, reduced motion).
 - SwiftUI and the desktop draw the same parts with their own slider: the value above the thumb, min and max under the ends, the same value text.
+
+## Renders
+
+`371-slider/` at 8260a4d on the `design` branch.

@@ -41,3 +41,7 @@ Open questions: none.
 - `site.css` changes. The space fix: `--sp` gets a 10 px floor, and a new `--in` (12 px × space, 8 px floor) replaces the five hard-coded `12px × space` insets. Both resolve to today's values at space 1, so Default is unchanged. Then come the per-look showcase rules (hero art, rules, ornaments, stickers), each scoped to `html[data-look=…]`.
 - `render.sh` copies HEAD to a temp folder and swaps in the proposal files. It builds the real site there; that build runs the real `theme::gate` on all eight schemes and stops on a miss. It then writes `home-`, `gallery-` and `styles-<look>.html`, each pre-set to its look, and renders the PNGs with Playwright's headless Chromium (reduced motion, light or dark by the device setting).
 - `blocks.css`, `blocks.js`, `site.css` and `media/` come from that build, so the pages open on their own.
+
+## Renders
+
+`142-looks/` at 8260a4d on the `design` branch.

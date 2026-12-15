@@ -82,7 +82,7 @@ fn gate_gives_the_committed_misses_for_every_fixture_scheme() {
 #[test]
 fn the_default_pair_and_style_are_the_approved_design() {
     let pair = default();
-    let design = "docs/design/neutral-default";
+    let design = "fixtures/neutral-default";
     assert_eq!(pair.light, read::<Scheme>(&format!("{design}/default-light.json")));
     assert_eq!(pair.dark, read::<Scheme>(&format!("{design}/default-dark.json")));
     let mut style: serde_json::Value = read(&format!("{design}/default-style.json"));

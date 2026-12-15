@@ -25,3 +25,7 @@ Open questions: (1) Swift never leaves editing once opened. Should Escape or blu
 - The draft is kept per screen and block id, like the composer's, so a redraw with new `errors` keeps the text box and the cursor. Editing stays open as on Swift.
 - CSS: `editor.css` here, 13 rules, tokens only. It goes into `web/src/blocks.css`. Budget: about 45 TS lines.
 - `editor.js` is a preview-only port that draws these images, not product code. `page.css` stands in for #53's tiles (1px edge, 2px seam, dot grid), and the colours come from `../neutral-default/tokens.css`. Images: `./render.sh` (Playwright's cached headless Chromium, light and dark).
+
+## Renders
+
+`43-editor/` at 8260a4d on the `design` branch.

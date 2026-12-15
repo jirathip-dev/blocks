@@ -31,3 +31,7 @@ Open questions: (1) The peak's label sits in the legend, not on its line. A labe
 - The CSS is `plot.css` here, about 25 rules, tokens only. Its sizes are chart's: a 32px y gutter, 200 and 150px heights, the meta text size.
 - SwiftUI draws the same marks on a `Canvas` from `drawn`, with the legend and axis labels as `Text`.
 - `plot.js` here is a preview-only port of the renderer and of `drawn`, used to draw these images; it is not product code. `page.css` stands in for #53's page and tiles. Images: `./render.sh` (Playwright's cached headless Chromium, light and dark, reduced motion).
+
+## Renders
+
+`351-plot/` at 8260a4d on the `design` branch.

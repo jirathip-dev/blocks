@@ -24,3 +24,7 @@ Open questions: (1) when zoomed, should arrow keys move a pin 1 % of the visible
 ## Files
 
 `marks.js` is a port used only to draw these previews, not product code. Its `sel`, `focus`, `tool`, `phase`, `ghost`, `typing`, `zoom`, `pan`, `into` and `plain` fields fake view and gesture state and are not wire fields. `marks.css` is the look the kind adds; `page.css` is the host page. `photo.svg` and `scan.svg` are drawn stand-ins for a site photo and a maker's scanned chart. Images are made by `./render.sh` (Playwright's cached headless Chromium, light and dark, reduced motion).
+
+## Renders
+
+`140-marks/` at 8260a4d on the `design` branch.

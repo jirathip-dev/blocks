@@ -18,3 +18,7 @@ Open questions: (1) Swift scrolls the chips sideways, and the web wraps them so 
 - A lane is a `.ln.<state>` (`data-id` = its id, `aria-label` "title, state"). It holds an `i.lnm` marker and a `.lnb` with `.lnh` (`.lnt` title, `.lns` state) and an optional `.lnx` line made of stage, tool and `ticked({since})` joined by " · ", so the age updates with the shell's tick. When `tap.url` is set it is an `a` (as a row's url); any other `tap` makes it `role=button`, `tabindex=0`, calling `c.tap(lane.tap)` on click and Enter.
 - The CSS is `scene.css` here (about 20 rules, tokens only, square corners) and goes into `web/src/blocks.css`. The `@media` rule becomes the renderer's usual phone breakpoint.
 - `scene.js` in this folder is a preview-only port used to draw these images; it is not product code. Images: `./render.sh` (Playwright's cached headless Chromium, light and dark, reduced motion). `page.css` is copied from `../diagram/` and stands in for #53's page and tile rules.
+
+## Renders
+
+`38-scene/` at 8260a4d on the `design` branch.

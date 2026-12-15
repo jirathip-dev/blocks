@@ -21,3 +21,7 @@ Open questions: (1) Should we keep the caption? Swift has none, but the caption 
 - CSS: `web.css` here, five rules on the tokens only (square, `--edge`, `--bg`, `--mute`, `--fs-meta`, `--ctl`), added to `web/src/blocks.css`. Budget: about 30 TS lines.
 - The static writer `site/web.rs` (B8) writes the same element where it exists.
 - Preview-only files: `web.js` (what the renderer draws), `doc.html` (a stand-in page to embed), `refused.html` (a stand-in for the browser's error page) and `page.css` (the host page, as in `docs/design/diagram`, plus a 640 px cap standing in for 80svh in an 800 px window). Images: `./render.sh` (Playwright's cached headless Chromium, light and dark, reduced motion).
+
+## Renders
+
+`41-web/` at 8260a4d on the `design` branch.

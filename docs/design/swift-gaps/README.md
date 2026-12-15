@@ -26,3 +26,7 @@ Rendered by `./render.sh` (Playwright's cached headless Chromium, run until the 
 - Reuse before adding: `surface`, `CardButton`, `RoundButton`, `Mark` and the images block's `Picture` and zoom sheet. The budget is +260 Swift for all five kinds.
 - If the budget runs short, these wait first, in order: the content kinds, then the composer (migration.md); attach is the first part of the composer to cut.
 - Afterwards no `Gap(` is left, and every kind has a render test.
+
+## Renders
+
+`24-swift-gaps/` at 8260a4d on the `design` branch.

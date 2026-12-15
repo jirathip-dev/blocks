@@ -32,3 +32,7 @@ Open questions: (1) Should pin be remembered per browser (local storage, keyed b
 ## Files
 
 `sidebar.css` is everything the kind adds, in the `blocks` layer, on tokens only. `sidebar.js` is a port used only to draw these previews. Its `state`, `focus`, `hover` and `pull` fields fake runtime state and are not wire fields; it is not product code. `page.css`, `shell.html` (the state comes from the URL hash: `#rail`, `#open`, `#pinned`, `#closed`, `#swipe`, `#drawer`) and `states.html` are the preview pages. The tokens come from `../neutral-default/tokens.css`. The images are made by `./render.sh` (Playwright's cached headless Chromium, light and dark, reduced motion).
+
+## Renders
+
+`330-sidebar/` at 8260a4d on the `design` branch.

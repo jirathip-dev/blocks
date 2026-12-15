@@ -11,7 +11,7 @@ answers. Apps with their own style are unaffected.
 as the only accent (links are ink, underlined). The five state and tone colours are muted together (brick red, moss
 green, ochre, dusty purple, slate teal) and are used small, as markers and text only: no tinted headers or cards,
 no coloured fill or edge on a control. Both schemes pass `gate`, and none of their 38 values is taken from a named
-scheme. The values are the approved design's, in `docs/design/neutral-default/` (`default-light.json`,
+scheme. The values are the approved design's, in `fixtures/neutral-default/` (`default-light.json`,
 `default-dark.json`); a test holds the built pair to those files.
 
 | Token | Light | Dark |

@@ -34,3 +34,7 @@ Open questions: (1) The ADR says a typed value the column can't take (like "8x" 
 - `fixtures/gesture/table.json`, run in Rust, TS and Swift, once per way in: a cell edit, an invalid one, an item moved, an item into another group, a group moved, no drop above the first group, a fixed row. `fixtures/blocks/table-grid.json` holds this mark-up trimmed, with long-text, empty and many-row stress cases.
 - `web/src/render/table.ts` on `gestured`, and the rules in `grid.css` here, added to `web/src/css/kind/table.css`. A SwiftUI view and its render test. A sample on the showcase gallery.
 - `grid.js` and `data.js` here are a preview-only port (they use `../table/table.js`). Images: `./render.sh` (Playwright's cached headless Chromium, light and dark, reduced motion).
+
+## Renders
+
+`138-grid/` at 8260a4d on the `design` branch.

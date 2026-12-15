@@ -28,3 +28,7 @@ Open questions: (1) Most gallery samples are built in `site/src/kinds.rs`, not `
 - `play.js`, `page.js`, `states.js`, `kind.js`: a preview-only port. It draws the preview with the real `web/dist/blocks.js` `render()`, so the mockup works when opened. It is not product code: impl writes the editor, the check (against the real schema) and the packing in `web/src`.
 - `build.mjs`: builds the real site into a temp folder, then writes `site.css`, `tokens.css`, `samples.js` (every sample's JSON, and its Rust cut from the source) and `kind-stat.html`. Its Rust cutter is a rough stand-in; impl needs an exact cut and the test that fails when a cut no longer matches the source.
 - `render.sh`: runs `build.mjs`, then shoots each page at 1440 and 390 with Playwright's cached headless Chromium.
+
+## Renders
+
+`258-playground/` at 8260a4d on the `design` branch.

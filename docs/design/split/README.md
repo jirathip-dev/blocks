@@ -6,7 +6,7 @@ Open questions: no pack from the theme repo is pinned in Cargo.toml, package.jso
 
 ## Renders
 
-The images, `screens/*.json` and `.blocks/guard.json` named below are not in the tree: they are in commit `f147ab06` (`git show f147ab06 --stat`).
+`609-split/` at 8260a4d on the `design` branch.
 
 ## Images
 

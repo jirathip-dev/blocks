@@ -32,3 +32,7 @@ Open questions: (1) The muted tones are close: series colours pass the colour-bl
 - HTML: a `div.card.chart` (role `figure`, named by its title). Bars and lines are one stretched `svg` with non-scaling strokes; labels, points and tap columns are positioned by percent. Each column is a `button` named like "Mar 2567: Revenue ฿1.3M, Target ฿1.2M". The CSS is `chart.css` here (about 45 rules, tokens only) and goes into `web/src/blocks.css`.
 - SwiftUI and the React adapter draw the same marks, legend and table.
 - `chart.js` in this folder is a preview-only port used to draw these images; it is not product code. Images: `./render.sh` (Playwright's cached headless Chromium, light and dark, reduced motion). `page.css` stands in for the default page.
+
+## Renders
+
+`132-chart/` at 8260a4d on the `design` branch.

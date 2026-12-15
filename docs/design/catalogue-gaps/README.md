@@ -42,3 +42,7 @@ The ladder (`docs/extending.md`): 1 token, 2 named variant, 3 new core kind (two
 ## Files
 
 `gaps.css` is everything the two additions add (about 12 rules). `page.css` is the host page for these previews only. The tokens come from `../neutral-default/tokens.css`, and the existing kinds' look comes from `web/dist/blocks.css`. The images are made by `./render.sh` (Playwright's cached headless Chromium, light and dark, reduced motion). Nothing moves, so there is no clip.
+
+## Renders
+
+`391-catalogue-gaps/` at 8260a4d on the `design` branch.
