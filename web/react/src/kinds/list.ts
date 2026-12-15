@@ -12,6 +12,7 @@ import { drawn } from "../../../src/core/stack.ts";
 import { focusRow, Heights, MOVES, offset, OVERSCAN, span, type Span, viewHeight } from "../../../src/virtual.ts";
 import { windowed } from "../../../src/core/windowed.ts";
 import { feed } from "./row/feed.ts";
+import { sources } from "./row/sources.ts";
 
 const rec = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null;
 /// The rows a list draws as its own tiles: a row among them wears the surface finish.
@@ -22,6 +23,7 @@ export const Across = createContext(false);
 /// A list: its rows, windowed past 200 of them, or with `style: "feed"` its rows down one rail.
 export function list(p: V<List>) {
   if (p.b.style === "feed" && p.b.rows.some((r) => r.type === "row")) return createElement(feed, { ...p, compact: p.b.density === "compact" });
+  if (p.b.style === "sources" && p.b.rows.some((r) => r.type === "row")) return createElement(sources, p);
   return createElement(!p.b.across && windowed(p.b.virtualize, p.b.rows.length) ? windowedRows : rows, p);
 }
 

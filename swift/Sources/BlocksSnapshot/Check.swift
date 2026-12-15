@@ -48,7 +48,7 @@ struct Check {
 
     private static func probe(_ tree: TreeNode, _ texts: [[(box: CGRect, full: CGRect)]], _ fixed: [Bool], _ width: CGFloat) -> [(String, String, String)] {
         func across(_ n: TreeNode) -> Bool {
-            n.kind == "list" && n.children.count > 1 && Set(n.children.map { rect($0).minY.rounded() }).count == 1
+            n.kind == "carousel" || n.kind == "list" && n.children.count > 1 && Set(n.children.map { rect($0).minY.rounded() }).count == 1
         }
         func walk(_ n: TreeNode, _ at: String, _ scrolled: Bool) -> [(TreeNode, String, Bool)] {
             [(n, at, scrolled)] + n.children.indices.flatMap { walk(n.children[$0], "\(at)/\(step(n.children, $0))", scrolled || across(n)) }

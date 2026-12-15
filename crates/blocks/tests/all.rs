@@ -27,6 +27,7 @@ mod scroll;
 mod shelf;
 mod site;
 mod site_avatars;
+mod site_carousel;
 mod site_chart;
 mod site_chrome;
 mod site_command;

@@ -22,6 +22,7 @@ kind! {
         tone: Option<Tone>,
         center: Option<bool>,
         top: Option<Number>,
+        sources: Option<String>,
     }
 }
 
@@ -52,6 +53,12 @@ impl Text {
         let held = [self.markdown.is_some(), self.parts.is_some(), self.text.is_some()];
         if held.into_iter().filter(|h| *h).count() > 1 {
             return Some("a text holds one of `markdown`, `parts` and `text`".into());
+        }
+        if self.sources.is_some() && self.parts.is_none() {
+            return Some("`sources` with no `parts`".into());
+        }
+        if self.parts.iter().flatten().any(Part::cites_zero) {
+            return Some("a citation `cite: 0`: sources count from 1".into());
         }
         if self.streaming.is_some() && self.parts.is_none() {
             return Some("`streaming` with no `parts`".into());

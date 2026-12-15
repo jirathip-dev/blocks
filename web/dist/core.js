@@ -60,12 +60,13 @@ var hooks = {
   pagination: { variant: null, parts: [] },
   tree: { variant: null, parts: ["title"] },
   command: { variant: null, parts: [] },
+  carousel: { variant: null, parts: [] },
   toolbar: { variant: null, parts: [] },
   hover_card: { variant: null, parts: ["title", "subtitle", "badge", "figure", "actions"] }
 };
-var roles = { modal: "dialog", sheet: "dialog", section: "region", form: "form", config: "form", nav: "navigation", chart: "figure", plot: "figure", toast: "status", message: "article", sidebar: "navigation", heat: "figure", boxplot: "figure", glance: "status", terminal: "log", face: "img", keyrow: "toolbar", filter: "region", alert: "status", skeleton: "status", pagination: "navigation", toolbar: "toolbar" };
+var roles = { modal: "dialog", sheet: "dialog", section: "region", form: "form", config: "form", nav: "navigation", chart: "figure", plot: "figure", toast: "status", message: "article", sidebar: "navigation", heat: "figure", boxplot: "figure", glance: "status", terminal: "log", face: "img", keyrow: "toolbar", filter: "region", alert: "status", skeleton: "status", pagination: "navigation", carousel: "region", toolbar: "toolbar" };
 var names = ["label", "title", "header", "question", "alt", "file", "command", "placeholder", "name"];
-var hosts = { screen: "blocks", modal: "blocks", sheet: "blocks", section: "blocks", card: "blocks", message: "blocks", tool: "blocks", list: "rows", scene: "lanes", row: "rounds", table: "rows", tokens: "rows", hover_card: "blocks" };
+var hosts = { screen: "blocks", carousel: "blocks", modal: "blocks", sheet: "blocks", section: "blocks", card: "blocks", message: "blocks", tool: "blocks", list: "rows", scene: "lanes", row: "rounds", table: "rows", tokens: "rows", hover_card: "blocks" };
 var walked = ["blocks", "rows", "buttons", "rounds", "lanes"];
 var finishes = ["surface", "tint", "button", "mark", "gauge", "kind-label", "header-label", "group-label", "section-label", "title-label", "button-label", "chip-label", "back-label", "said-label", "picked-label", "screen-label"];
 
@@ -1337,6 +1338,7 @@ var skeleton = (fields) => ({ type: "skeleton", ...fields });
 var pagination = (fields) => ({ type: "pagination", ...fields });
 var tree_ = (fields) => ({ type: "tree", ...fields });
 var command = (fields) => ({ type: "command", ...fields });
+var carousel = (fields) => ({ type: "carousel", ...fields });
 var toolbar = (fields) => ({ type: "toolbar", ...fields });
 var hoverCard = (fields) => ({ type: "hover_card", ...fields });
 var expr = {
@@ -1488,7 +1490,8 @@ function codeFold(fold, lines3, streaming) {
 var tail = (spans) => spans?.[spans.length - 1];
 var added = (spans, text5) => {
   const end = tail(spans);
-  return spans && end ? [...spans.slice(0, -1), { ...end, text: end.text + text5 }] : void 0;
+  if (!spans || !end) return void 0;
+  return end.cite != null ? [...spans, { text: text5 }] : [...spans.slice(0, -1), { ...end, text: end.text + text5 }];
 };
 function grow2(parts, op) {
   if (op.keep != null && op.keep > parts.length) return void 0;
@@ -2183,6 +2186,7 @@ var kinds = {
   "boxplot": "Boxplot",
   "button": "Button",
   "card": "Card",
+  "carousel": "Carousel",
   "chart": "Chart",
   "chips": "Choice",
   "choice": "Choice",
@@ -2628,6 +2632,7 @@ var defs = {
             "pagination",
             "tree",
             "command",
+            "carousel",
             "toolbar",
             "hover_card"
           ]
@@ -3545,6 +3550,19 @@ var defs = {
         "type": "object"
       },
       {
+        "$ref": "#/$defs/Carousel",
+        "properties": {
+          "type": {
+            "const": "carousel",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type"
+        ],
+        "type": "object"
+      },
+      {
         "$ref": "#/$defs/Toolbar",
         "properties": {
           "type": {
@@ -4028,6 +4046,106 @@ var defs = {
           "secret",
           "config",
           "proposal"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
+      }
+    ]
+  },
+  "Carousel": {
+    "additionalProperties": true,
+    "properties": {
+      "blocks": {
+        "items": {
+          "$ref": "#/$defs/Block"
+        },
+        "type": "array"
+      },
+      "empty": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "id": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "indicators": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/CarouselIndicator"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "item_width": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/CarouselWidth"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "label": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "peek": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "show": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Expr"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "required": [
+      "blocks"
+    ],
+    "type": "object"
+  },
+  "CarouselIndicator": {
+    "anyOf": [
+      {
+        "enum": [
+          "none",
+          "dots",
+          "counter"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
+      }
+    ]
+  },
+  "CarouselWidth": {
+    "anyOf": [
+      {
+        "enum": [
+          "compact",
+          "medium",
+          "wide",
+          "full"
         ],
         "type": "string"
       },
@@ -8974,7 +9092,8 @@ var defs = {
       {
         "enum": [
           "feed",
-          "pairs"
+          "pairs",
+          "sources"
         ],
         "type": "string"
       },
@@ -14395,6 +14514,13 @@ var defs = {
           "null"
         ]
       },
+      "cite": {
+        "minimum": 0,
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
       "code": {
         "type": [
           "boolean",
@@ -15520,6 +15646,12 @@ var defs = {
       "size": {
         "type": [
           "number",
+          "null"
+        ]
+      },
+      "sources": {
+        "type": [
+          "string",
           "null"
         ]
       },
@@ -18900,6 +19032,7 @@ export {
   buttonGroup,
   card,
   caret,
+  carousel,
   casColumns,
   casEnds,
   casFound,

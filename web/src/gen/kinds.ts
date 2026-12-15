@@ -5,6 +5,7 @@ import { alert } from "../render/kind/alert.ts";
 import { boxplot } from "../render/kind/boxplot.ts";
 import { button } from "../render/kind/button.ts";
 import { card } from "../render/kind/card.ts";
+import { carousel } from "../render/kind/carousel.ts";
 import { chart } from "../render/kind/chart.ts";
 import { chips } from "../render/kind/chips.ts";
 import { choice } from "../render/kind/choice.ts";
@@ -114,8 +115,9 @@ export const R: { [K in Kind]: (b: Of<K>, c: Ctx) => HTMLElement | null } = {
   pagination,
   tree: tree_,
   command,
+  carousel,
   toolbar,
   hover_card: hoverCard,
 };
 
-export const native: readonly Kind[] = ["screen", "modal", "sheet", "section", "list", "row", "card", "choice", "form", "config", "secret", "run", "button", "chips", "stat", "text", "images", "web", "diff", "editor", "scene", "diagram", "composer", "lines", "prose", "hero", "media", "nav", "sidebar", "table", "steps", "chart", "toast", "pages", "timeline", "import", "message", "tool", "boxplot", "heat", "plot", "gauge", "terminal", "face", "keyrow", "tokens", "alert", "filter", "skeleton", "pagination", "tree", "command", "toolbar", "hover_card"];
+export const native: readonly Kind[] = ["screen", "modal", "sheet", "section", "list", "row", "card", "choice", "form", "config", "secret", "run", "button", "chips", "stat", "text", "images", "web", "diff", "editor", "scene", "diagram", "composer", "lines", "prose", "hero", "media", "nav", "sidebar", "table", "steps", "chart", "toast", "pages", "timeline", "import", "message", "tool", "boxplot", "heat", "plot", "gauge", "terminal", "face", "keyrow", "tokens", "alert", "filter", "skeleton", "pagination", "tree", "command", "carousel", "toolbar", "hover_card"];

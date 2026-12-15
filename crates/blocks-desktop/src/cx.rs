@@ -185,6 +185,8 @@ pub(crate) struct Cx<'a> {
     pub(crate) sent: bool,
     pub(crate) lit: Option<Lit>,
     pub(crate) prose: ProseRole,
+    pub(crate) cites: Option<String>,
+    pub(crate) source: Option<(usize, Option<String>)>,
     local: &'a Local,
     plan: &'a [Node],
     next: usize,
@@ -255,6 +257,8 @@ impl<'a> Cx<'a> {
             sent: false,
             lit: None,
             prose: ProseRole::Body,
+            cites: None,
+            source: None,
             local: g.local,
             plan,
             next: 0,
@@ -518,6 +522,7 @@ impl<'a> Cx<'a> {
         if matches!(b, Block::Row(_)) {
             (inner.slot, inner.tile) = (self.slot, self.tile);
             inner.rail = self.rail.take();
+            inner.source = self.source.take();
             inner.pair = self.pair;
         }
         let same = |p: &Node| {

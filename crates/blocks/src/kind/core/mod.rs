@@ -54,6 +54,7 @@ kinds! {
     pagination { Pagination(Pagination) = "pagination" }
     tree { Tree(Tree) = "tree" }
     command { Command(Command) = "command" }
+    carousel { Carousel(Carousel) = "carousel" }
     toolbar { Toolbar(Toolbar) = "toolbar" }
     hover_card { HoverCard(HoverCard) = "hover_card" }
 }

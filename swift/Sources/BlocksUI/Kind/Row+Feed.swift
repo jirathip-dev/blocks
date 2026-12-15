@@ -96,7 +96,7 @@ internal struct FeedEntry: View {
         .frame(maxWidth: .infinity, alignment: .leading)
     }
 
-    private static func said(_ line: Toned) -> Shown {
+    internal static func said(_ line: Toned) -> Shown {
         switch line {
         case .string(let text): .string(text)
         case .label(let label): label.text

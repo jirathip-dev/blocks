@@ -35,6 +35,7 @@ internal struct ProseBlock: View {
             }
         }
         .accessibilityAddTraits(streaming ? .updatesFrequently : [])
+        .environment(\.citeSources, block.sources)
     }
 
     @ViewBuilder
@@ -240,6 +241,7 @@ extension Part {
 
 private struct Spans: View {
     @Environment(\.look) private var look
+    @Environment(\.citeSources) private var sources
     fileprivate let spans: [Span]
     fileprivate let fontSize: Double
     fileprivate let lineHeight: Double
@@ -273,8 +275,34 @@ private struct Spans: View {
         }
     }
 
+    @ViewBuilder
     private func text(_ spans: [Span], _ caret: Color?) -> some View {
-        let attr = spans.reduce(into: AttributedString()) { text, span in
+        if spans.contains(where: { $0.cite != nil }) {
+            Self.withCaret(cited(spans), fontSize: fontSize, caret: caret)
+                .textRenderer(CitePills(fill: look.palette.card, edge: look.palette.edge))
+                .tint(look.palette.foreground).modifier(Follows())
+        } else {
+            Self.withCaret(Text(attributed(spans)), fontSize: fontSize, caret: caret)
+                .tint(look.palette.foreground).modifier(Follows())
+        }
+    }
+
+    private func cited(_ spans: [Span]) -> SwiftUI.Text {
+        var out = Text("")
+        var run: [Span] = []
+        for span in spans {
+            guard let n = span.cite else {
+                run.append(span)
+                continue
+            }
+            out = Text("\(out)\(Text(attributed(run)))\(CitePills.pill(n, fontSize: fontSize, sources: sources, palette: look.palette))")
+            run = []
+        }
+        return Text("\(out)\(Text(attributed(run)))")
+    }
+
+    private func attributed(_ spans: [Span]) -> AttributedString {
+        spans.reduce(into: AttributedString()) { text, span in
             if let keys = span.kbd, !keys.isEmpty {
                 for (index, key) in keys.enumerated() {
                     if index > 0 { text += AttributedString(" ") }
@@ -298,8 +326,6 @@ private struct Spans: View {
             }
             text += run
         }
-        return Self.withCaret(Text(attr), fontSize: fontSize, caret: caret)
-            .tint(look.palette.foreground).modifier(Follows())
     }
 
     fileprivate static func codeText(_ shown: String, fontSize: Double, caret: Color?) -> SwiftUI.Text {

@@ -18,7 +18,7 @@ use crate::ui::{
 };
 
 const GROUPS: [(&str, &[&str]); 5] = [
-    ("Layout", &["screen", "section", "modal", "sheet", "card"]),
+    ("Layout", &["screen", "section", "modal", "sheet", "card", "carousel"]),
     (
         "Words and pictures",
         &[
@@ -123,6 +123,7 @@ pub fn about(kind: &str) -> &'static str {
         "modal" => "A box over a screen: a dialog dragged by its header, a fixed confirm, or a tool window that resizes and folds to a pill.",
         "sheet" => "The modal kind under its older name: it reads as a dialog.",
         "card" => "A card with a title, a line and its actions.",
+        "carousel" => "A strip of cards, stats or charts that scrolls sideways and snaps to each, with dots or a counter under it.",
         "text" => "Markdown, a tree of headings, paragraphs, lists, quotes and code, or one plain styled line.",
         "prose" => "The text kind's parts under their older name: write `text` with `parts`.",
         "hero" => "A page's opening: a title, a line, a picture, its actions.",
@@ -175,6 +176,12 @@ fn about_more(kind: &str) -> &'static str {
         "table" => "Typed columns: sort, filter, totals, row select and export; rows on a phone.",
         "toast" => "A short line after an action, in a tone, with an optional undo.",
         "alert" => "A persistent inline banner in a tone, with a title, a markdown body, a dismiss and up to three actions: stale data, a degraded service, a load error with Retry.",
+        _ => more(kind),
+    }
+}
+
+fn more(kind: &str) -> &'static str {
+    match kind {
         "skeleton" => "A loading placeholder shaped like what is coming: a line, text, a rect, a circle, a card, a list or a table, its shimmer still under Reduce Motion.",
         "command" => "A ⌘K palette: a search field over grouped commands with icons and shortcut keys, filtered as you type and run from the keyboard.",
         "tree" => "Nested nodes with guide lines that open and close in place, by pointer or arrow keys.",
@@ -674,24 +681,13 @@ pub fn samples() -> Vec<(String, Vec<Block>)> {
         picked("table"),
         picked("toast"),
         vec![document()],
-        picked("timeline"),
-        picked("import"),
-        picked("message"),
-        picked("tokens"),
-        picked("filter"),
-        picked("toolbar"),
-        picked("tool"),
-        picked("modal"),
-        picked("sidebar"),
-        picked("heat"),
-        picked("plot"),
-        picked("chips"),
-        picked("boxplot"),
-        picked("glance"),
-        picked("gauge"),
-        picked("terminal"),
-        picked("tree"),
-        picked("command"),
+        [
+            "timeline", "import", "message", "tokens", "filter", "toolbar", "tool", "modal", "sidebar", "heat", "plot",
+            "chips", "boxplot", "glance", "gauge", "terminal", "tree", "command", "carousel",
+        ]
+        .into_iter()
+        .flat_map(picked)
+        .collect(),
         faces(),
         picked("keyrow"),
         picked("alert"),

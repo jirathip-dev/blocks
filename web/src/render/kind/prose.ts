@@ -5,6 +5,7 @@ import { linkable } from "../act.ts";
 import type { Ctx } from "../ctx.ts";
 import { el, h, kbds } from "../dom.ts";
 import { codeLines, copyWord, wireCodeWrap, wireCopy } from "../text.ts";
+import { wireCite } from "../../cite.ts";
 
 export function applyRhythm(e: HTMLElement, rhythm: ProseRhythm | null | undefined): void {
   const { preset, vars } = proseRhythm(rhythm);
@@ -18,8 +19,19 @@ const HEADS = ["h1", "h2", "h3", "h4", "h5", "h6"] as const;
 const leaf = (s: Span): Node =>
   s.image != null && linkable(s.image) ? Object.assign(el("img", "pimg"), { src: s.image, alt: s.text, loading: "lazy" }) : document.createTextNode(s.text);
 
-const spans = (ss: Span[]): Node[] =>
+function pill(n: number, src: string | null | undefined): HTMLElement {
+  const p = el(src ? "a" : "span", "pcite");
+  if (src) p.setAttribute("href", `#${src}-${n}`);
+  p.setAttribute("role", "doc-noteref");
+  p.setAttribute("aria-label", `Source ${n}`);
+  p.textContent = String(n);
+  if (src) wireCite(p);
+  return p;
+}
+
+const spans = (ss: Span[], src?: string | null): Node[] =>
   ss.map((s) => {
+    if (s.cite != null) return pill(s.cite, src);
     if (s.check != null) return Object.assign(el("input"), { type: "checkbox", checked: s.check, disabled: true });
     if (s.kbd?.length) return kbds(s.kbd, undefined, s.text || undefined);
     let n = leaf(s);
@@ -31,23 +43,23 @@ type Code = Extract<Part, { part: "code" }>;
 type List = Extract<Part, { part: "list" }>;
 type Table = Extract<Part, { part: "table" }>;
 
-const li = (i: Span[]) => (i[0]?.check != null ? h("li", "task", h("label", "", ...spans(i))) : h("li", "", ...spans(i)));
+const li = (i: Span[], src?: string | null) => (i[0]?.check != null ? h("li", "task", h("label", "", ...spans(i, src))) : h("li", "", ...spans(i, src)));
 
-function list(p: List): HTMLElement {
-  const items = p.items.map(li);
+function list(p: List, src?: string | null): HTMLElement {
+  const items = p.items.map((i) => li(i, src));
   const e = p.ordered ? Object.assign(h("ol", "", ...items), p.start != null ? { start: p.start } : {}) : h("ul", "", ...items);
   if (p.depth) e.dataset["depth"] = String(p.depth);
   return e;
 }
 
-function cell(tag: "th" | "td", align: CellAlign | undefined, ss: Span[]): HTMLElement {
-  const c = h(tag, "", ...spans(ss));
+function cell(tag: "th" | "td", align: CellAlign | undefined, ss: Span[], src?: string | null): HTMLElement {
+  const c = h(tag, "", ...spans(ss, src));
   if (align != null && align !== "auto") c.dataset["align"] = align;
   return c;
 }
 
-function table(p: Table): HTMLElement {
-  const row = (tag: "th" | "td", cells: Span[][]) => h("tr", "", ...cells.map((c, i) => cell(tag, p.align?.[i], c)));
+function table(p: Table, src?: string | null): HTMLElement {
+  const row = (tag: "th" | "td", cells: Span[][]) => h("tr", "", ...cells.map((c, i) => cell(tag, p.align?.[i], c, src)));
   return h("div", "ptable", h("table", "", h("thead", "", row("th", p.head)), h("tbody", "", ...p.rows.map((r) => row("td", r)))));
 }
 
@@ -55,6 +67,7 @@ const pre = (p: Code, text: string, hl: ReadonlySet<number>, startLine: number) 
   h("pre", "", codeLines(text, p.lang ? `lang-${p.lang}` : "", hl, startLine));
 
 const thai = new WeakSet<HTMLElement>();
+const cited = new WeakMap<HTMLElement, string>();
 
 function copyButton(th: boolean): HTMLElement {
   const b = h("button", "cpy", h("span", "ctl-pill as-button-label", copyWord("copy", th)));
@@ -84,29 +97,30 @@ function rest(p: Code, tail: string[], all: number, hl: ReadonlySet<number>, sta
   return more;
 }
 
-function part(p: Part, key = "", c?: Ctx, th = c?.locale?.lang === "th", streaming = false): HTMLElement {
+function part(p: Part, key = "", c?: Ctx, th = c?.locale?.lang === "th", streaming = false, src?: string | null): HTMLElement {
   switch (p.part) {
     case "heading":
-      return h(HEADS[Math.min(6, Math.max(1, p.level)) - 1] ?? "h2", "", ...spans(p.spans));
+      return h(HEADS[Math.min(6, Math.max(1, p.level)) - 1] ?? "h2", "", ...spans(p.spans, src));
     case "para":
-      return h("p", "", ...spans(p.spans));
+      return h("p", "", ...spans(p.spans, src));
     case "quote":
-      return h("blockquote", "", ...spans(p.spans));
+      return h("blockquote", "", ...spans(p.spans, src));
     case "list":
-      return list(p);
+      return list(p, src);
     case "code":
       return code(p, key, c, th, streaming);
     case "rule":
       return el("hr");
     case "table":
-      return table(p);
+      return table(p, src);
   }
 }
 
 export function prose(b: TextBlock, c: Ctx): HTMLElement {
   const streaming = !!b.streaming;
-  const e = h("div", "prose", ...(b.parts ?? []).map((p, i) => part(p, `fold:${b.id ?? ""}:${i}`, c, c.locale?.lang === "th", streaming)));
+  const e = h("div", "prose", ...(b.parts ?? []).map((p, i) => part(p, `fold:${b.id ?? ""}:${i}`, c, c.locale?.lang === "th", streaming, b.sources)));
   if (c.locale?.lang === "th") thai.add(e);
+  if (b.sources) cited.set(e, b.sources);
   if (streaming) e.setAttribute("aria-busy", "true");
   applyRhythm(e, b.rhythm);
   return e;
@@ -137,8 +151,10 @@ export function grow(el: HTMLElement, op: Append, c?: Ctx): boolean {
     while (el.children.length > op.keep) el.lastElementChild?.remove();
   }
   const th = isThai(el, c);
-  el.append(...(op.parts ?? []).map((p) => part(p, "", c, th, streaming)));
+  el.append(...(op.parts ?? []).map((p) => part(p, "", c, th, streaming, cited.get(el))));
   const t = op.text ? last(el.lastElementChild) : null;
-  if (t) t.data += op.text;
+  const pill = t?.parentElement?.closest(".pcite");
+  if (pill && op.text) pill.after(op.text);
+  else if (t) t.data += op.text;
   return !op.text || t !== null;
 }

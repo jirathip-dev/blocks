@@ -17,6 +17,7 @@ wire! {
         image: Option<String>,
         check: Option<bool>,
         kbd: Option<Vec<String>>,
+        cite: Option<u32>,
     }
 }
 
@@ -88,18 +89,35 @@ impl Part {
 
     pub(super) fn tail(&mut self) -> Option<&mut String> {
         match self {
-            Self::Heading { spans, .. } | Self::Para { spans } | Self::Quote { spans } => {
-                spans.last_mut().map(|s| &mut s.text)
-            }
-            Self::List { items, .. } => items.last_mut()?.last_mut().map(|s| &mut s.text),
+            Self::Heading { spans, .. } | Self::Para { spans } | Self::Quote { spans } => Span::open(spans),
+            Self::List { items, .. } => Span::open(items.last_mut()?),
             Self::Code { text, .. } => Some(text),
-            Self::Table { head, rows, .. } => rows.last_mut().unwrap_or(head).last_mut()?.last_mut().map(|s| &mut s.text),
+            Self::Table { head, rows, .. } => Span::open(rows.last_mut().unwrap_or(head).last_mut()?),
             Self::Rule => None,
+        }
+    }
+
+    pub(super) fn cites_zero(&self) -> bool {
+        let zero = |spans: &[Span]| spans.iter().any(|s| s.cite == Some(0));
+        match self {
+            Self::Heading { spans, .. } | Self::Para { spans } | Self::Quote { spans } => zero(spans),
+            Self::List { items, .. } => items.iter().any(|i| zero(i)),
+            Self::Table { head, rows, .. } => head.iter().chain(rows.iter().flatten()).any(|c| zero(c)),
+            Self::Code { .. } | Self::Rule => false,
         }
     }
 
     pub(crate) fn last_text(&self) -> Option<String> {
         self.clone().tail().map(std::mem::take)
+    }
+}
+
+impl Span {
+    fn open(spans: &mut Vec<Span>) -> Option<&mut String> {
+        if spans.last()?.cite.is_some() {
+            spans.push(Span::default());
+        }
+        spans.last_mut().map(|s| &mut s.text)
     }
 }
 

@@ -8,7 +8,7 @@ pub(super) const RULE: Rule = Rule {
     id: "lint/nesting",
     severity: Severity::Error,
     since: 8,
-    what: "a section inside a card or section, or a card inside a non-inset section (except a lane of a `columns` or `move` section, a card row of such a lane's list, or a direct card inside a `frame: \"inset\"` section), or a wrapper with no effect: a card or section below the root with one child and no field but its `type`, `id` and `blocks`",
+    what: "a section inside a card or section, or a card inside a non-inset section (except a lane of a `columns` or `move` section, a card row of such a lane's list, or a direct card inside a `frame: \"inset\"` section or a `carousel`), or a wrapper with no effect: a card or section below the root with one child and no field but its `type`, `id` and `blocks`",
     fix: "Keep the screen to screen, section, row: lift the inner card or section to the screen's level, opt into `section.frame = \"inset\"`, or put the wrapper's one child in its place.",
 };
 
@@ -42,7 +42,7 @@ fn laid_out(cx: &Cx, b: &Node) -> bool {
     if b.kind != "card" {
         return lane(cx, b);
     }
-    if inset(cx, b) {
+    if inset(cx, b) || cx.parent(b).is_some_and(|p| p.kind == "carousel") {
         return true;
     }
     let list = cx.parent(b).filter(|l| l.kind == "list");

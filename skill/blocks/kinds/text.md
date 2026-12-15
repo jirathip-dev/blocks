@@ -16,6 +16,7 @@ The Rust type `Text`; in TS, `text(fields: Text)` from `web/src/gen/builders.ts`
 | `rhythm` | `ProseRhythm` | optional |
 | `show` | `Expr` | optional |
 | `size` | `number` | optional |
+| `sources` | `string` | optional |
 | `streaming` | `boolean` | optional |
 | `style` | `TextStyle` | optional |
 | `text` | `string` | optional |

@@ -1,6 +1,9 @@
 use serde::{Deserialize, Serialize};
 
-use crate::kind::{Act, Activity, Block, Fit, Part, Reaction, SeriesColour, Span, Tap, Text, Tone, Tool, ToolState};
+use crate::kind::{
+    Act, Activity, Block, Fit, List, ListStyle, Part, Reaction, Row, Section, SectionFold, SeriesColour, Span, Tap, Text,
+    Tone, Toned, Tool, ToolState,
+};
 
 listed! { 35: Message(Message) = "message" }
 
@@ -135,7 +138,65 @@ pub(super) fn sample() -> Vec<Block> {
     ]
     .into_iter()
     .chain(wave())
+    .chain([cited()])
     .collect()
+}
+
+fn cited() -> Block {
+    let plain = |t: &str| Span {
+        text: t.into(),
+        ..Span::default()
+    };
+    let cite = |n: u32| Span {
+        text: format!("[{n}]"),
+        cite: Some(n),
+        ..Span::default()
+    };
+    let source = |title: &str, at: &str, snippet: &str, url: &str| {
+        Block::Row(Box::new(Row {
+            subtitle: Some(Toned::Text(at.into())),
+            body: Some(snippet.into()),
+            tap: Some(Tap {
+                url: Some(url.into()),
+                ..Tap::default()
+            }),
+            ..Row::new(title)
+        }))
+    };
+    let answer = Text::new().id("cited-answer").sources("cited-sources").parts(vec![
+        Part::Para {
+            spans: vec![
+                plain("Streaming prose stays still because each block keeps top-only margins"),
+                cite(1),
+                plain(" and the caret never grows the line"),
+                cite(2),
+                plain("."),
+            ],
+        },
+        Part::List {
+            ordered: false,
+            items: vec![vec![plain("Trace sources share the same index badge"), cite(3)]],
+            depth: None,
+            start: None,
+        },
+    ]);
+    let sources = List::new(vec![
+        source("Prose rhythm", "prose.rs:42–68", "Three knobs set size, leading and flow.", "https://blocks.dev/docs/prose"),
+        source("Line-box-neutral caret", "prose.css:31–36", "The caret sits inside one line height.", "https://blocks.dev/docs/caret"),
+        source("Trace source steps", "blocks.dev/trace", "Retrieval steps draw a numbered source badge.", "https://blocks.dev/trace"),
+    ])
+    .id("cited-sources")
+    .style(ListStyle::Sources);
+    let strip = Section::new(vec![Block::List(Box::new(sources))])
+        .id("cited-strip")
+        .header("3 sources")
+        .fold(SectionFold { open: false });
+    Block::Message(Box::new(
+        Message::new(Role::Agent, "Pip")
+            .id("cited")
+            .time("14:20")
+            .blocks(vec![Block::Text(Box::new(answer)), Block::Section(Box::new(strip))]),
+    ))
 }
 
 fn wave() -> Vec<Block> {

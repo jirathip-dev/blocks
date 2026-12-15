@@ -9,6 +9,7 @@ import { kids } from "../block.ts";
 import { btn, SourceIndexContext, type V } from "../draw.ts";
 import { h } from "../h.ts";
 import { pressed } from "../chrome.ts";
+import { shutOver } from "../../../src/cite.ts";
 
 const GROUP: Record<string, string> = { waiting: "needs", blocked: "needs", asleep: "idle", in: "working" };
 const SH: Record<string, string> = { needs: "r", working: "g" };
@@ -59,6 +60,9 @@ export function section({ b, hooks }: V<Section>) {
     grip(s, b, { act: (a) => act.current({ action: a.action, block: a.block ?? undefined, values: a.values }) });
     return () => Array.from(s.children).forEach((n) => before.has(n) || n.remove());
   }, [b, open]);
+  useLayoutEffect(() => {
+    if (ref.current) shutOver(ref.current, open === false ? b.blocks : null);
+  }, [b.blocks, open]);
   const lanes = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => {
     const row = lanes.current;

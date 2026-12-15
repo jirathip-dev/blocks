@@ -112,5 +112,6 @@ switch! {
     Pagination => pagination,
     Tree => tree,
     Command => command,
+    Carousel => carousel,
     Toolbar => toolbar,
 }

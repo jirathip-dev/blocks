@@ -3,6 +3,7 @@ kinds! {
     "boxplot" => boxplot,
     "button" => button,
     "card" => card,
+    "carousel" => carousel,
     "chart" => chart,
     "chips" => chips,
     "choice" => choice,

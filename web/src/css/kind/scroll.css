@@ -3,10 +3,10 @@
 .chips.across{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
 .chips.across>*{flex:none}
 .cmp .th{scrollbar-width:none}
-:is(.list.across,.chips.across,.fup.across,.cmp .th)[data-fade-x=none]{mask-image:none;-webkit-mask-image:none}
-:is(.list.across,.chips.across,.fup.across,.cmp .th)[data-fade-x=start]{mask-image:linear-gradient(var(--fade-dir),transparent 0,var(--fg) var(--fade-d));-webkit-mask-image:linear-gradient(var(--fade-dir),transparent 0,var(--fg) var(--fade-d))}
-:is(.list.across,.chips.across,.fup.across,.cmp .th)[data-fade-x=end]{mask-image:linear-gradient(var(--fade-dir),var(--fg) calc(100% - var(--fade-d)),transparent 100%);-webkit-mask-image:linear-gradient(var(--fade-dir),var(--fg) calc(100% - var(--fade-d)),transparent 100%)}
-:is(.list.across,.chips.across,.fup.across,.cmp .th)[data-fade-x=both]{mask-image:linear-gradient(var(--fade-dir),transparent 0,var(--fg) var(--fade-d),var(--fg) calc(100% - var(--fade-d)),transparent 100%);-webkit-mask-image:linear-gradient(var(--fade-dir),transparent 0,var(--fg) var(--fade-d),var(--fg) calc(100% - var(--fade-d)),transparent 100%)}
+:is(.list.across,.chips.across,.fup.across,.cmp .th,.car-track)[data-fade-x=none]{mask-image:none;-webkit-mask-image:none}
+:is(.list.across,.chips.across,.fup.across,.cmp .th,.car-track)[data-fade-x=start]{mask-image:linear-gradient(var(--fade-dir),transparent 0,var(--fg) var(--fade-d));-webkit-mask-image:linear-gradient(var(--fade-dir),transparent 0,var(--fg) var(--fade-d))}
+:is(.list.across,.chips.across,.fup.across,.cmp .th,.car-track)[data-fade-x=end]{mask-image:linear-gradient(var(--fade-dir),var(--fg) calc(100% - var(--fade-d)),transparent 100%);-webkit-mask-image:linear-gradient(var(--fade-dir),var(--fg) calc(100% - var(--fade-d)),transparent 100%)}
+:is(.list.across,.chips.across,.fup.across,.cmp .th,.car-track)[data-fade-x=both]{mask-image:linear-gradient(var(--fade-dir),transparent 0,var(--fg) var(--fade-d),var(--fg) calc(100% - var(--fade-d)),transparent 100%);-webkit-mask-image:linear-gradient(var(--fade-dir),transparent 0,var(--fg) var(--fade-d),var(--fg) calc(100% - var(--fade-d)),transparent 100%)}
 .scr.follow:has(>.msgs){display:flex;flex-direction:column;height:var(--view);max-height:100%}
 .scr>.msgs{--fade-top:var(--fade-d)}
 .scr.float>.msgs{--fade-top:calc(var(--hit) + 2 * var(--s3))}
@@ -38,9 +38,9 @@
 @keyframes fade-in{from{opacity:0}to{opacity:1}}
 @keyframes fade-out{from{opacity:1}to{opacity:0}}
 @supports (animation-timeline:scroll()){
-:is(.list.across,.chips.across):not([data-fade-x])::before,:is(.list.across,.chips.across):not([data-fade-x])::after{content:"";position:sticky;flex:none;align-self:stretch;width:var(--fade-d);opacity:0;pointer-events:none;z-index:2;animation-timeline:scroll(self inline);animation-fill-mode:both;animation-timing-function:linear}
-:is(.list.across,.chips.across):not([data-fade-x])::before{inset-inline-start:0;margin-inline-end:calc(-1 * var(--fade-d));background:linear-gradient(var(--fade-dir),var(--bg),transparent);animation-name:fade-in;animation-range:0 var(--fade-d)}
-:is(.list.across,.chips.across):not([data-fade-x])::after{inset-inline-end:0;margin-inline-start:calc(-1 * var(--fade-d));background:linear-gradient(var(--fade-dir),transparent,var(--bg));animation-name:fade-out;animation-range:calc(100% - var(--fade-d)) 100%}
+:is(.list.across,.chips.across,.car-track):not([data-fade-x])::before,:is(.list.across,.chips.across,.car-track):not([data-fade-x])::after{content:"";position:sticky;flex:none;align-self:stretch;width:var(--fade-d);opacity:0;pointer-events:none;z-index:2;animation-timeline:scroll(self inline);animation-fill-mode:both;animation-timing-function:linear}
+:is(.list.across,.chips.across,.car-track):not([data-fade-x])::before{inset-inline-start:0;margin-inline-end:calc(-1 * var(--fade-d));background:linear-gradient(var(--fade-dir),var(--bg),transparent);animation-name:fade-in;animation-range:0 var(--fade-d)}
+:is(.list.across,.chips.across,.car-track):not([data-fade-x])::after{inset-inline-end:0;margin-inline-start:calc(-1 * var(--fade-d));background:linear-gradient(var(--fade-dir),transparent,var(--bg));animation-name:fade-out;animation-range:calc(100% - var(--fade-d)) 100%}
 .scr:not(.float)>.msgs:not([data-fade-y])::before,.scr>.msgs:not([data-fade-y])::after{content:"";display:block;position:sticky;width:100%;opacity:0;pointer-events:none;z-index:2;animation-timeline:scroll(self block);animation-fill-mode:both;animation-timing-function:linear}
 .scr:not(.float)>.msgs:not([data-fade-y])::before{top:0;height:var(--fade-top);margin-bottom:calc(-1 * var(--fade-top));background:linear-gradient(to bottom,var(--bg),transparent);animation-name:fade-in;animation-range:0 var(--fade-top)}
 .scr>.msgs:not([data-fade-y])::after{bottom:0;height:var(--fade-d);margin-top:calc(-1 * var(--fade-d));background:linear-gradient(to top,var(--bg),transparent);animation-name:fade-out;animation-range:calc(100% - var(--fade-d)) 100%}

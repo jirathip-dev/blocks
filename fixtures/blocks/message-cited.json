@@ -1,0 +1,97 @@
+{
+  "type": "message",
+  "id": "cited",
+  "role": "agent",
+  "name": "Pip",
+  "time": "14:20",
+  "blocks": [
+    {
+      "type": "text",
+      "id": "cited-answer",
+      "parts": [
+        {
+          "part": "para",
+          "spans": [
+            {
+              "text": "Streaming prose stays still because each block keeps top-only margins"
+            },
+            {
+              "text": "[1]",
+              "cite": 1
+            },
+            {
+              "text": " and the caret never grows the line"
+            },
+            {
+              "text": "[2]",
+              "cite": 2
+            },
+            {
+              "text": "."
+            }
+          ]
+        },
+        {
+          "part": "list",
+          "ordered": false,
+          "items": [
+            [
+              {
+                "text": "Trace sources share the same index badge"
+              },
+              {
+                "text": "[3]",
+                "cite": 3
+              }
+            ]
+          ]
+        }
+      ],
+      "sources": "cited-sources"
+    },
+    {
+      "type": "section",
+      "id": "cited-strip",
+      "header": "3 sources",
+      "blocks": [
+        {
+          "type": "list",
+          "id": "cited-sources",
+          "rows": [
+            {
+              "type": "row",
+              "title": "Prose rhythm",
+              "subtitle": "prose.rs:42–68",
+              "tap": {
+                "url": "https://blocks.dev/docs/prose"
+              },
+              "body": "Three knobs set size, leading and flow."
+            },
+            {
+              "type": "row",
+              "title": "Line-box-neutral caret",
+              "subtitle": "prose.css:31–36",
+              "tap": {
+                "url": "https://blocks.dev/docs/caret"
+              },
+              "body": "The caret sits inside one line height."
+            },
+            {
+              "type": "row",
+              "title": "Trace source steps",
+              "subtitle": "blocks.dev/trace",
+              "tap": {
+                "url": "https://blocks.dev/trace"
+              },
+              "body": "Retrieval steps draw a numbered source badge."
+            }
+          ],
+          "style": "sources"
+        }
+      ],
+      "fold": {
+        "open": false
+      }
+    }
+  ]
+}

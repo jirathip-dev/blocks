@@ -2,8 +2,23 @@ use serde_json::Value;
 
 use crate::site::write::{get, kbd_list, kbds_html, link, list, on, shown, W};
 
-fn spans(w: &mut W<'_>, all: &[Value]) {
+fn cite(w: &mut W<'_>, n: u64, src: Option<&str>) {
+    let (num, name) = (n.to_string(), format!("Source {n}"));
+    let at = [("role", "doc-noteref"), ("aria-label", name.as_str())];
+    let href = src.map(|id| format!("#{id}-{n}"));
+    let tag = if href.is_some() { "a" } else { "span" };
+    let link: Vec<(&str, &str)> = href.as_deref().map(|h| ("href", h)).into_iter().collect();
+    w.open(tag, "pcite", &[link.as_slice(), &at].concat());
+    w.text(&num);
+    w.close(tag);
+}
+
+fn spans(w: &mut W<'_>, all: &[Value], src: Option<&str>) {
     for s in all.iter().filter(|s| s.is_object()) {
+        if let Some(n) = s.get("cite").and_then(Value::as_u64) {
+            cite(w, n, src);
+            continue;
+        }
         if let Some(on) = s.get("check").and_then(Value::as_bool) {
             let checked: &[(&str, &str)] = if on { &[("checked", "")] } else { &[] };
             w.open("input", "", &[[("type", "checkbox")].as_slice(), checked, &[("disabled", "")]].concat());
@@ -40,9 +55,9 @@ fn spans(w: &mut W<'_>, all: &[Value]) {
     }
 }
 
-fn wrap(w: &mut W<'_>, tag: &str, all: &[Value]) {
+fn wrap(w: &mut W<'_>, tag: &str, all: &[Value], src: Option<&str>) {
     w.open(tag, "", &[]);
-    spans(w, all);
+    spans(w, all, src);
     w.close(tag);
 }
 
@@ -153,7 +168,7 @@ fn code(w: &mut W<'_>, p: &Value, streaming: bool) {
     w.close("div");
 }
 
-fn items(w: &mut W<'_>, p: &Value) {
+fn items(w: &mut W<'_>, p: &Value, src: Option<&str>) {
     let tag = if on(p, "ordered") { "ol" } else { "ul" };
     let num = |k: &str| p.get(k).and_then(Value::as_u64).map(|n| n.to_string());
     let (start, depth) = (num("start").filter(|_| tag == "ol"), num("depth").filter(|d| d != "0"));
@@ -166,16 +181,16 @@ fn items(w: &mut W<'_>, p: &Value) {
         let spans_of = item.as_array().map_or(&[][..], Vec::as_slice);
         if spans_of.first().is_some_and(|s| s.get("check").is_some_and(Value::is_boolean)) {
             w.open("li", "task", &[]);
-            wrap(w, "label", spans_of);
+            wrap(w, "label", spans_of, src);
             w.close("li");
         } else {
-            wrap(w, "li", spans_of);
+            wrap(w, "li", spans_of, src);
         }
     }
     w.close(tag);
 }
 
-fn table(w: &mut W<'_>, p: &Value) {
+fn table(w: &mut W<'_>, p: &Value, src: Option<&str>) {
     let align = list(p, "align");
     let row = |w: &mut W<'_>, tag: &str, cells: &[Value]| {
         w.open("tr", "", &[]);
@@ -183,7 +198,7 @@ fn table(w: &mut W<'_>, p: &Value) {
             let at = align.get(i).and_then(Value::as_str).filter(|a| *a != "auto");
             let attrs: Vec<(&str, &str)> = at.map(|a| ("data-align", a)).into_iter().collect();
             w.open(tag, "", &attrs);
-            spans(w, c.as_array().map_or(&[][..], Vec::as_slice));
+            spans(w, c.as_array().map_or(&[][..], Vec::as_slice), src);
             w.close(tag);
         }
         w.close("tr");
@@ -263,18 +278,19 @@ pub(super) fn draw(w: &mut W<'_>, b: &Value) {
         attrs.push(("style", s));
     }
     w.open_block("div", "prose", b, &attrs);
+    let src = get(b, "sources").filter(|s| !s.is_empty());
     for p in list(b, "parts") {
         match get(p, "part").unwrap_or_default() {
             "heading" => {
                 let level = p.get("level").and_then(Value::as_u64).unwrap_or(2).clamp(1, 6);
-                wrap(w, &format!("h{level}"), list(p, "spans"));
+                wrap(w, &format!("h{level}"), list(p, "spans"), src);
             }
-            "para" => wrap(w, "p", list(p, "spans")),
-            "quote" => wrap(w, "blockquote", list(p, "spans")),
-            "list" => items(w, p),
+            "para" => wrap(w, "p", list(p, "spans"), src),
+            "quote" => wrap(w, "blockquote", list(p, "spans"), src),
+            "list" => items(w, p, src),
             "code" => code(w, p, streaming),
             "rule" => w.raw("<hr>"),
-            "table" => table(w, p),
+            "table" => table(w, p, src),
             _ => {}
         }
     }

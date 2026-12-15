@@ -1,0 +1,97 @@
+{
+  "blocks": [
+    {
+      "id": "cited-answer",
+      "parts": [
+        {
+          "part": "para",
+          "spans": [
+            {
+              "text": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it"
+            },
+            {
+              "cite": 1,
+              "text": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it"
+            },
+            {
+              "text": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it"
+            },
+            {
+              "cite": 2,
+              "text": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it"
+            },
+            {
+              "text": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it"
+            }
+          ]
+        },
+        {
+          "items": [
+            [
+              {
+                "text": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it"
+              },
+              {
+                "cite": 3,
+                "text": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it"
+              }
+            ]
+          ],
+          "ordered": false,
+          "part": "list"
+        }
+      ],
+      "sources": "cited-sources",
+      "type": "text"
+    },
+    {
+      "blocks": [
+        {
+          "id": "cited-sources",
+          "rows": [
+            {
+              "body": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+              "subtitle": "prose.rs:42–68",
+              "tap": {
+                "url": "https://blocks.dev/docs/prose"
+              },
+              "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+              "type": "row"
+            },
+            {
+              "body": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+              "subtitle": "prose.css:31–36",
+              "tap": {
+                "url": "https://blocks.dev/docs/caret"
+              },
+              "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+              "type": "row"
+            },
+            {
+              "body": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+              "subtitle": "blocks.dev/trace",
+              "tap": {
+                "url": "https://blocks.dev/trace"
+              },
+              "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+              "type": "row"
+            }
+          ],
+          "style": "sources",
+          "type": "list"
+        }
+      ],
+      "fold": {
+        "open": false
+      },
+      "header": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+      "id": "cited-strip",
+      "type": "section"
+    }
+  ],
+  "id": "cited",
+  "name": "Pip",
+  "role": "agent",
+  "time": "14:20",
+  "type": "message"
+}

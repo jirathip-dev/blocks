@@ -210,6 +210,8 @@ export type Block = ({
 } & Tree) | ({
     type: "command";
 } & Command) | ({
+    type: "carousel";
+} & Carousel) | ({
     type: "toolbar";
 } & Toolbar) | ({
     type: "hover_card";
@@ -282,6 +284,18 @@ export type Card = {
     tone?: Tone | null;
 };
 export type CardKind = "ask" | "run" | "secret" | "config" | "proposal";
+export type Carousel = {
+    blocks: Block[];
+    empty?: string | null;
+    id?: string | null;
+    indicators?: CarouselIndicator | null;
+    item_width?: CarouselWidth | null;
+    label?: string | null;
+    peek?: boolean | null;
+    show?: Expr | null;
+};
+export type CarouselIndicator = "none" | "dots" | "counter";
+export type CarouselWidth = "compact" | "medium" | "wide" | "full";
 export type CascaderField = {
     badge?: Label | null;
     change_on_select?: boolean | null;
@@ -1055,7 +1069,7 @@ export type List = {
     style?: ListStyle | null;
     virtualize?: boolean | null;
 };
-export type ListStyle = "feed" | "pairs";
+export type ListStyle = "feed" | "pairs" | "sources";
 export type Lit = null | boolean | number | string;
 export type Load = "calm" | "busy" | "held";
 export type Locale = {
@@ -1964,6 +1978,7 @@ export type SortDir = "asc" | "desc";
 export type Span = {
     bold?: boolean | null;
     check?: boolean | null;
+    cite?: number | null;
     code?: boolean | null;
     image?: string | null;
     italic?: boolean | null;
@@ -2241,6 +2256,7 @@ export type Text = {
     rhythm?: ProseRhythm | null;
     show?: Expr | null;
     size?: number | null;
+    sources?: string | null;
     streaming?: boolean | null;
     style?: TextStyle | null;
     text?: string | null;
@@ -2567,4 +2583,4 @@ export type Why = "evicted" | "unpaired" | "handover";
 export type Working = {
     since: string;
 };
-export type Kind = "screen" | "modal" | "sheet" | "section" | "list" | "row" | "card" | "choice" | "form" | "config" | "secret" | "run" | "button" | "chips" | "stat" | "text" | "images" | "web" | "diff" | "editor" | "scene" | "diagram" | "composer" | "lines" | "prose" | "hero" | "media" | "nav" | "sidebar" | "island" | "table" | "steps" | "chart" | "toast" | "pages" | "timeline" | "import" | "message" | "tool" | "boxplot" | "heat" | "plot" | "glance" | "gauge" | "terminal" | "face" | "keyrow" | "tokens" | "alert" | "filter" | "skeleton" | "pagination" | "tree" | "command" | "toolbar" | "hover_card";
+export type Kind = "screen" | "modal" | "sheet" | "section" | "list" | "row" | "card" | "choice" | "form" | "config" | "secret" | "run" | "button" | "chips" | "stat" | "text" | "images" | "web" | "diff" | "editor" | "scene" | "diagram" | "composer" | "lines" | "prose" | "hero" | "media" | "nav" | "sidebar" | "island" | "table" | "steps" | "chart" | "toast" | "pages" | "timeline" | "import" | "message" | "tool" | "boxplot" | "heat" | "plot" | "glance" | "gauge" | "terminal" | "face" | "keyrow" | "tokens" | "alert" | "filter" | "skeleton" | "pagination" | "tree" | "command" | "carousel" | "toolbar" | "hover_card";

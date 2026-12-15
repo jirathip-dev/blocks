@@ -2093,6 +2093,93 @@
   {
     "app": [],
     "faults": [],
+    "name": "fixtures/blocks/carousel.json",
+    "screen": {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "eu-west-figures",
+              "items": [
+                {
+                  "label": "p99",
+                  "tone": "ok",
+                  "value": "84 ms"
+                },
+                {
+                  "label": "errors",
+                  "value": "0.02%"
+                }
+              ],
+              "type": "stat"
+            }
+          ],
+          "id": "eu-west",
+          "meta": "Canary healthy",
+          "title": "eu-west-1",
+          "type": "card"
+        },
+        {
+          "blocks": [
+            {
+              "id": "us-east-figures",
+              "items": [
+                {
+                  "label": "p99",
+                  "tone": "warn",
+                  "value": "142 ms"
+                },
+                {
+                  "label": "errors",
+                  "value": "0.02%"
+                }
+              ],
+              "type": "stat"
+            }
+          ],
+          "id": "us-east",
+          "meta": "Draining pool",
+          "title": "us-east-1",
+          "type": "card"
+        },
+        {
+          "blocks": [
+            {
+              "id": "ap-south-figures",
+              "items": [
+                {
+                  "label": "p99",
+                  "tone": "ok",
+                  "value": "96 ms"
+                },
+                {
+                  "label": "errors",
+                  "value": "0.02%"
+                }
+              ],
+              "type": "stat"
+            }
+          ],
+          "id": "ap-south",
+          "meta": "Queued",
+          "title": "ap-southeast-1",
+          "type": "card"
+        },
+        {
+          "id": "carousel-note",
+          "markdown": "Each region rolls out after the one before it.",
+          "type": "text"
+        }
+      ],
+      "id": "regions",
+      "label": "Regional deployments",
+      "peek": true,
+      "type": "carousel"
+    }
+  },
+  {
+    "app": [],
+    "faults": [],
     "name": "fixtures/blocks/chart-box.json",
     "screen": {
       "axis": "Peak force",
@@ -5941,6 +6028,108 @@
       "id": "arriving",
       "name": "Nori",
       "role": "agent",
+      "type": "message"
+    }
+  },
+  {
+    "app": [],
+    "faults": [],
+    "name": "fixtures/blocks/message-cited.json",
+    "screen": {
+      "blocks": [
+        {
+          "id": "cited-answer",
+          "parts": [
+            {
+              "part": "para",
+              "spans": [
+                {
+                  "text": "Streaming prose stays still because each block keeps top-only margins"
+                },
+                {
+                  "cite": 1,
+                  "text": "[1]"
+                },
+                {
+                  "text": " and the caret never grows the line"
+                },
+                {
+                  "cite": 2,
+                  "text": "[2]"
+                },
+                {
+                  "text": "."
+                }
+              ]
+            },
+            {
+              "items": [
+                [
+                  {
+                    "text": "Trace sources share the same index badge"
+                  },
+                  {
+                    "cite": 3,
+                    "text": "[3]"
+                  }
+                ]
+              ],
+              "ordered": false,
+              "part": "list"
+            }
+          ],
+          "sources": "cited-sources",
+          "type": "text"
+        },
+        {
+          "blocks": [
+            {
+              "id": "cited-sources",
+              "rows": [
+                {
+                  "body": "Three knobs set size, leading and flow.",
+                  "subtitle": "prose.rs:42–68",
+                  "tap": {
+                    "url": "https://blocks.dev/docs/prose"
+                  },
+                  "title": "Prose rhythm",
+                  "type": "row"
+                },
+                {
+                  "body": "The caret sits inside one line height.",
+                  "subtitle": "prose.css:31–36",
+                  "tap": {
+                    "url": "https://blocks.dev/docs/caret"
+                  },
+                  "title": "Line-box-neutral caret",
+                  "type": "row"
+                },
+                {
+                  "body": "Retrieval steps draw a numbered source badge.",
+                  "subtitle": "blocks.dev/trace",
+                  "tap": {
+                    "url": "https://blocks.dev/trace"
+                  },
+                  "title": "Trace source steps",
+                  "type": "row"
+                }
+              ],
+              "style": "sources",
+              "type": "list"
+            }
+          ],
+          "fold": {
+            "open": false
+          },
+          "header": "3 sources",
+          "id": "cited-strip",
+          "type": "section"
+        }
+      ],
+      "id": "cited",
+      "name": "Pip",
+      "role": "agent",
+      "time": "14:20",
       "type": "message"
     }
   },
@@ -17154,7 +17343,7 @@
       {
         "at": [
           "/blocks/16",
-          "/blocks/185"
+          "/blocks/186"
         ],
         "fault": "twice",
         "id": "bare"
@@ -17162,7 +17351,7 @@
       {
         "at": [
           "/blocks/60",
-          "/blocks/198"
+          "/blocks/199"
         ],
         "fault": "twice",
         "id": "card"
@@ -17170,7 +17359,7 @@
       {
         "at": [
           "/blocks/9/blocks/0",
-          "/blocks/200"
+          "/blocks/201"
         ],
         "fault": "twice",
         "id": "runs"
@@ -17178,7 +17367,7 @@
       {
         "at": [
           "/blocks/49/rows/2",
-          "/blocks/208"
+          "/blocks/210"
         ],
         "fault": "twice",
         "id": "status"
@@ -28768,6 +28957,112 @@
           "type": "message"
         },
         {
+          "blocks": [
+            {
+              "id": "cited-answer",
+              "parts": [
+                {
+                  "part": "para",
+                  "spans": [
+                    {
+                      "text": "Streaming prose stays still because each block keeps top-only margins"
+                    },
+                    {
+                      "cite": 1,
+                      "text": "[1]"
+                    },
+                    {
+                      "text": " and the caret never grows the line"
+                    },
+                    {
+                      "cite": 2,
+                      "text": "[2]"
+                    },
+                    {
+                      "text": "."
+                    }
+                  ]
+                },
+                {
+                  "items": [
+                    [
+                      {
+                        "text": "Trace sources share the same index badge"
+                      },
+                      {
+                        "cite": 3,
+                        "text": "[3]"
+                      }
+                    ]
+                  ],
+                  "ordered": false,
+                  "part": "list"
+                }
+              ],
+              "sources": "cited-sources",
+              "type": "text"
+            },
+            {
+              "blocks": [
+                {
+                  "fallback": {
+                    "title": "list"
+                  },
+                  "id": "cited-sources",
+                  "rows": [
+                    {
+                      "body": "Three knobs set size, leading and flow.",
+                      "subtitle": "prose.rs:42–68",
+                      "tap": {
+                        "url": "https://blocks.dev/docs/prose"
+                      },
+                      "title": "Prose rhythm",
+                      "type": "row"
+                    },
+                    {
+                      "body": "The caret sits inside one line height.",
+                      "subtitle": "prose.css:31–36",
+                      "tap": {
+                        "url": "https://blocks.dev/docs/caret"
+                      },
+                      "title": "Line-box-neutral caret",
+                      "type": "row"
+                    },
+                    {
+                      "body": "Retrieval steps draw a numbered source badge.",
+                      "subtitle": "blocks.dev/trace",
+                      "tap": {
+                        "url": "https://blocks.dev/trace"
+                      },
+                      "title": "Trace source steps",
+                      "type": "row"
+                    }
+                  ],
+                  "style": "sources",
+                  "type": "list"
+                }
+              ],
+              "fallback": {
+                "title": "3 sources"
+              },
+              "fold": {
+                "open": false
+              },
+              "header": "3 sources",
+              "id": "cited-strip",
+              "type": "section"
+            }
+          ],
+          "fallback": {
+            "title": "Pip"
+          },
+          "id": "cited",
+          "name": "Pip",
+          "role": "agent",
+          "time": "14:20",
+          "type": "message"
+        },
+        {
           "fallback": {
             "title": "Test"
           },
@@ -32396,6 +32691,109 @@
           "placeholder": "Type a command or search…",
           "query": "find",
           "type": "command"
+        },
+        {
+          "blocks": [
+            {
+              "blocks": [
+                {
+                  "fallback": {
+                    "title": "stat"
+                  },
+                  "id": "eu-west-figures",
+                  "items": [
+                    {
+                      "label": "p99",
+                      "tone": "ok",
+                      "value": "84 ms"
+                    },
+                    {
+                      "label": "errors",
+                      "value": "0.02%"
+                    }
+                  ],
+                  "type": "stat"
+                }
+              ],
+              "fallback": {
+                "title": "eu-west-1"
+              },
+              "id": "eu-west",
+              "meta": "Canary healthy",
+              "title": "eu-west-1",
+              "type": "card"
+            },
+            {
+              "blocks": [
+                {
+                  "fallback": {
+                    "title": "stat"
+                  },
+                  "id": "us-east-figures",
+                  "items": [
+                    {
+                      "label": "p99",
+                      "tone": "warn",
+                      "value": "142 ms"
+                    },
+                    {
+                      "label": "errors",
+                      "value": "0.02%"
+                    }
+                  ],
+                  "type": "stat"
+                }
+              ],
+              "fallback": {
+                "title": "us-east-1"
+              },
+              "id": "us-east",
+              "meta": "Draining pool",
+              "title": "us-east-1",
+              "type": "card"
+            },
+            {
+              "blocks": [
+                {
+                  "fallback": {
+                    "title": "stat"
+                  },
+                  "id": "ap-south-figures",
+                  "items": [
+                    {
+                      "label": "p99",
+                      "tone": "ok",
+                      "value": "96 ms"
+                    },
+                    {
+                      "label": "errors",
+                      "value": "0.02%"
+                    }
+                  ],
+                  "type": "stat"
+                }
+              ],
+              "fallback": {
+                "title": "ap-southeast-1"
+              },
+              "id": "ap-south",
+              "meta": "Queued",
+              "title": "ap-southeast-1",
+              "type": "card"
+            },
+            {
+              "id": "carousel-note",
+              "markdown": "Each region rolls out after the one before it.",
+              "type": "text"
+            }
+          ],
+          "fallback": {
+            "title": "Regional deployments"
+          },
+          "id": "regions",
+          "label": "Regional deployments",
+          "peek": true,
+          "type": "carousel"
         },
         {
           "center": [

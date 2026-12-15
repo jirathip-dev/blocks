@@ -24,6 +24,9 @@ fn draw(b: &List, ui: &mut Ui, cx: &mut Cx<'_>) {
         let tight = b.density == Some(Density::Compact);
         return super::row::feed(&b.rows, tight, b.next.as_ref(), ui, cx);
     }
+    if b.style == Some(ListStyle::Sources) && b.rows.iter().any(|r| matches!(r, Block::Row(_))) {
+        return super::row::sources(&b.rows, b.id.as_deref(), ui, cx);
+    }
     if b.across == Some(true) {
         cx.tile = true;
         let shown = ScrollArea::horizontal().show(ui, |ui| ui.horizontal(|ui| cx.blocks(ui, &b.rows)));

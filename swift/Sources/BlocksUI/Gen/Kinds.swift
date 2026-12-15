@@ -96,13 +96,14 @@ extension Block {
         case .pagination(let b): [b.label, b.name]
         case .tree(let b): [b.title]
         case .command(let b): [b.placeholder]
+        case .carousel(let b): [b.label]
         case .toolbar(let b): [b.label]
         case .hoverCard(let b): [b.title]
         default: []
         }
     }
 
-    internal static let roles = ["modal": "dialog", "sheet": "dialog", "section": "region", "form": "form", "config": "form", "nav": "navigation", "chart": "figure", "plot": "figure", "toast": "status", "message": "article", "sidebar": "navigation", "heat": "figure", "boxplot": "figure", "glance": "status", "terminal": "log", "face": "img", "keyrow": "toolbar", "filter": "region", "alert": "status", "skeleton": "status", "pagination": "navigation", "toolbar": "toolbar"]
+    internal static let roles = ["modal": "dialog", "sheet": "dialog", "section": "region", "form": "form", "config": "form", "nav": "navigation", "chart": "figure", "plot": "figure", "toast": "status", "message": "article", "sidebar": "navigation", "heat": "figure", "boxplot": "figure", "glance": "status", "terminal": "log", "face": "img", "keyrow": "toolbar", "filter": "region", "alert": "status", "skeleton": "status", "pagination": "navigation", "carousel": "region", "toolbar": "toolbar"]
     internal static let names = ["label", "title", "header", "question", "alt", "file", "command", "placeholder", "name"]
 }
 
@@ -115,6 +116,7 @@ internal struct KindView: View {
         case .boxplot(let block): BoxplotBlock(block: block)
         case .button(let block): ButtonBlock(block: block)
         case .card(let block): CardBlock(block: block)
+        case .carousel(let block): CarouselBlock(block: block)
         case .chart(let block): ChartBlock(block: block)
         case .chips(let block): ChipsBlock(block: block)
         case .choice(let block): ChoiceBlock(block: block)

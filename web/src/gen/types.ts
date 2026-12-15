@@ -44,7 +44,7 @@ export type BarSeries = SeriesColour | SeriesColour[];
 
 export type BarToken = { avatar?: string | null; color?: SeriesColour | null; id: string; name: string };
 
-export type Block = ({ type: "screen" } & Screen) | ({ type: "modal" } & Modal) | ({ type: "sheet" } & Modal) | ({ type: "section" } & Section) | ({ type: "list" } & List) | ({ type: "row" } & Row) | ({ type: "card" } & Card) | ({ type: "choice" } & Choice) | ({ type: "form" } & Form) | ({ type: "config" } & Form) | ({ type: "secret" } & Secret) | ({ type: "run" } & Run) | ({ type: "button" } & Button) | ({ type: "chips" } & Choice) | ({ type: "stat" } & Stat) | ({ type: "text" } & Text) | ({ type: "images" } & Images) | ({ type: "web" } & Web) | ({ type: "diff" } & Diff) | ({ type: "editor" } & Editor) | ({ type: "scene" } & Scene) | ({ type: "diagram" } & Diagram) | ({ type: "composer" } & Composer) | ({ type: "lines" } & Lines) | ({ type: "prose" } & Text) | ({ type: "hero" } & Hero) | ({ type: "media" } & Media) | ({ type: "nav" } & Nav) | ({ type: "sidebar" } & Nav) | ({ type: "island" } & Island) | ({ type: "table" } & Table) | ({ type: "steps" } & Steps) | ({ type: "chart" } & Chart) | ({ type: "toast" } & Toast) | ({ type: "pages" } & Pages) | ({ type: "timeline" } & Timeline) | ({ type: "import" } & Import) | ({ type: "message" } & Message) | ({ type: "tool" } & Tool) | ({ type: "boxplot" } & Boxplot) | ({ type: "heat" } & Heat) | ({ type: "plot" } & Plot) | ({ type: "glance" } & Glance) | ({ type: "gauge" } & Gauge) | ({ type: "terminal" } & Terminal) | ({ type: "face" } & Face) | ({ type: "keyrow" } & Keyrow) | ({ type: "tokens" } & Tokens) | ({ type: "alert" } & Alert) | ({ type: "filter" } & Filter) | ({ type: "skeleton" } & Skeleton) | ({ type: "pagination" } & Pagination) | ({ type: "tree" } & Tree) | ({ type: "command" } & Command) | ({ type: "toolbar" } & Toolbar) | ({ type: "hover_card" } & HoverCard) | (AppBlock & { [key: string]: unknown });
+export type Block = ({ type: "screen" } & Screen) | ({ type: "modal" } & Modal) | ({ type: "sheet" } & Modal) | ({ type: "section" } & Section) | ({ type: "list" } & List) | ({ type: "row" } & Row) | ({ type: "card" } & Card) | ({ type: "choice" } & Choice) | ({ type: "form" } & Form) | ({ type: "config" } & Form) | ({ type: "secret" } & Secret) | ({ type: "run" } & Run) | ({ type: "button" } & Button) | ({ type: "chips" } & Choice) | ({ type: "stat" } & Stat) | ({ type: "text" } & Text) | ({ type: "images" } & Images) | ({ type: "web" } & Web) | ({ type: "diff" } & Diff) | ({ type: "editor" } & Editor) | ({ type: "scene" } & Scene) | ({ type: "diagram" } & Diagram) | ({ type: "composer" } & Composer) | ({ type: "lines" } & Lines) | ({ type: "prose" } & Text) | ({ type: "hero" } & Hero) | ({ type: "media" } & Media) | ({ type: "nav" } & Nav) | ({ type: "sidebar" } & Nav) | ({ type: "island" } & Island) | ({ type: "table" } & Table) | ({ type: "steps" } & Steps) | ({ type: "chart" } & Chart) | ({ type: "toast" } & Toast) | ({ type: "pages" } & Pages) | ({ type: "timeline" } & Timeline) | ({ type: "import" } & Import) | ({ type: "message" } & Message) | ({ type: "tool" } & Tool) | ({ type: "boxplot" } & Boxplot) | ({ type: "heat" } & Heat) | ({ type: "plot" } & Plot) | ({ type: "glance" } & Glance) | ({ type: "gauge" } & Gauge) | ({ type: "terminal" } & Terminal) | ({ type: "face" } & Face) | ({ type: "keyrow" } & Keyrow) | ({ type: "tokens" } & Tokens) | ({ type: "alert" } & Alert) | ({ type: "filter" } & Filter) | ({ type: "skeleton" } & Skeleton) | ({ type: "pagination" } & Pagination) | ({ type: "tree" } & Tree) | ({ type: "command" } & Command) | ({ type: "carousel" } & Carousel) | ({ type: "toolbar" } & Toolbar) | ({ type: "hover_card" } & HoverCard) | (AppBlock & { [key: string]: unknown });
 
 export type Bound = { get: string };
 
@@ -63,6 +63,12 @@ export type Bye = { why: Why };
 export type Card = { avatars?: string[] | null; badge?: Label | null; badges?: Chip[] | null; blocks?: Block[] | null; buttons?: Block[] | null; buttons_at?: ButtonsAt | null; buttons_joined?: boolean | null; color?: string | null; divider?: boolean | null; dot?: Tone | null; fold?: Fold | null; id?: string | null; kind?: CardKind | null; menu?: Act[] | null; meta?: Shown | null; push?: boolean | null; show?: Expr | null; subtitle?: Toned | null; tap?: Tap | null; title?: string | null; tone?: Tone | null };
 
 export type CardKind = "ask" | "run" | "secret" | "config" | "proposal";
+
+export type Carousel = { blocks: Block[]; empty?: string | null; id?: string | null; indicators?: CarouselIndicator | null; item_width?: CarouselWidth | null; label?: string | null; peek?: boolean | null; show?: Expr | null };
+
+export type CarouselIndicator = "none" | "dots" | "counter";
+
+export type CarouselWidth = "compact" | "medium" | "wide" | "full";
 
 export type CascaderField = { badge?: Label | null; change_on_select?: boolean | null; changed?: boolean | null; checks?: Check[] | null; clear?: boolean | null; default?: FieldDefault | null; divider?: boolean | null; doc?: string | null; enabled?: Expr | null; error?: string | null; label?: string | null; name: string; open?: boolean | null; options: CascaderOption[]; path_separator?: string | null; placeholder?: string | null; search?: boolean | null; show?: Expr | null; value?: string[] | null; was?: string | null };
 
@@ -312,7 +318,7 @@ export type Link = { label: string; tap: Tap };
 
 export type List = { across?: boolean | null; columns?: number | null; density?: Density | null; empty?: EmptyState | null; id?: string | null; more?: More | null; reorder?: Gesture | null; rows: Block[]; show?: Expr | null; style?: ListStyle | null; virtualize?: boolean | null };
 
-export type ListStyle = "feed" | "pairs";
+export type ListStyle = "feed" | "pairs" | "sources";
 
 export type Lit = null | boolean | number | string;
 
@@ -566,7 +572,7 @@ export type SliderField = { badge?: Label | null; changed?: boolean | null; chec
 
 export type SortDir = "asc" | "desc";
 
-export type Span = { bold?: boolean | null; check?: boolean | null; code?: boolean | null; image?: string | null; italic?: boolean | null; kbd?: string[] | null; link?: string | null; strike?: boolean | null; text: string };
+export type Span = { bold?: boolean | null; check?: boolean | null; cite?: number | null; code?: boolean | null; image?: string | null; italic?: boolean | null; kbd?: string[] | null; link?: string | null; strike?: boolean | null; text: string };
 
 export type Stage = { id: string; label: string; sub?: string | null; tap?: Tap | null };
 
@@ -644,7 +650,7 @@ export type TermSize = { cols: number; rows: number };
 
 export type Terminal = { cols: number; cursor: TermCursor; earlier?: Page | null; history?: TermRow[] | null; id?: string | null; input?: string | null; rows: TermRow[]; show?: Expr | null; title: string };
 
-export type Text = { center?: boolean | null; font?: string | null; id?: string | null; markdown?: string | null; parts?: Part[] | null; rhythm?: ProseRhythm | null; show?: Expr | null; size?: number | null; streaming?: boolean | null; style?: TextStyle | null; text?: string | null; tone?: Tone | null; top?: number | null; until?: string | null; weight?: string | null };
+export type Text = { center?: boolean | null; font?: string | null; id?: string | null; markdown?: string | null; parts?: Part[] | null; rhythm?: ProseRhythm | null; show?: Expr | null; size?: number | null; sources?: string | null; streaming?: boolean | null; style?: TextStyle | null; text?: string | null; tone?: Tone | null; top?: number | null; until?: string | null; weight?: string | null };
 
 export type TextField = { badge?: Label | null; changed?: boolean | null; checks?: Check[] | null; code?: number | null; currency?: string | null; default?: FieldDefault | null; divider?: boolean | null; doc?: string | null; enabled?: Expr | null; error?: string | null; keyboard?: Keyboard | null; label?: string | null; lines?: number | null; max?: number | null; name: string; open?: boolean | null; placeholder?: string | null; prefix?: Affix | null; show?: Expr | null; suffix?: Affix | null; value?: FieldValue | null; was?: string | null };
 
@@ -730,4 +736,4 @@ export type Why = "evicted" | "unpaired" | "handover";
 
 export type Working = { since: string };
 
-export type Kind = "screen" | "modal" | "sheet" | "section" | "list" | "row" | "card" | "choice" | "form" | "config" | "secret" | "run" | "button" | "chips" | "stat" | "text" | "images" | "web" | "diff" | "editor" | "scene" | "diagram" | "composer" | "lines" | "prose" | "hero" | "media" | "nav" | "sidebar" | "island" | "table" | "steps" | "chart" | "toast" | "pages" | "timeline" | "import" | "message" | "tool" | "boxplot" | "heat" | "plot" | "glance" | "gauge" | "terminal" | "face" | "keyrow" | "tokens" | "alert" | "filter" | "skeleton" | "pagination" | "tree" | "command" | "toolbar" | "hover_card";
+export type Kind = "screen" | "modal" | "sheet" | "section" | "list" | "row" | "card" | "choice" | "form" | "config" | "secret" | "run" | "button" | "chips" | "stat" | "text" | "images" | "web" | "diff" | "editor" | "scene" | "diagram" | "composer" | "lines" | "prose" | "hero" | "media" | "nav" | "sidebar" | "island" | "table" | "steps" | "chart" | "toast" | "pages" | "timeline" | "import" | "message" | "tool" | "boxplot" | "heat" | "plot" | "glance" | "gauge" | "terminal" | "face" | "keyrow" | "tokens" | "alert" | "filter" | "skeleton" | "pagination" | "tree" | "command" | "carousel" | "toolbar" | "hover_card";

@@ -13,6 +13,7 @@ import { value } from "../../core/text.ts";
 import { windowing } from "../../virtual.ts";
 import { windowed } from "../../core/windowed.ts";
 import { feed } from "./row/feed.ts";
+import { sources } from "./row/sources.ts";
 
 const ids = (v: unknown): v is string[] => Array.isArray(v) && v.every((x) => typeof x === "string");
 const tile = (e: Node) => e instanceof HTMLElement && (e.classList.contains("row") || e.classList.contains("rw")) && e.classList.add("as-surface");
@@ -31,6 +32,12 @@ function faces(b: List, l: HTMLElement, at: (id: string) => HTMLElement | undefi
       e.setAttribute("aria-description", unread(r, th));
       if ([...value(r.badge?.text ?? "")].length < 2) e.dataset["dot"] = "";
     }
+}
+
+function styled(b: List, c: Ctx): HTMLElement | null {
+  if (!b.rows.some((r) => r.type === "row")) return null;
+  if (b.style === "feed") return feed(b, b.density === "compact", c);
+  return b.style === "sources" ? sources(b, c) : null;
 }
 
 function handle(b: List, r: Block, e: HTMLElement, l: HTMLElement, c: Ctx): void {
@@ -78,10 +85,16 @@ function windowedList(b: List, l: HTMLElement, rows: Block[], c: Ctx): HTMLEleme
   return l;
 }
 
-export function list(b: List, c: Ctx): HTMLElement {
-  if (b.style === "feed" && b.rows.some((r) => r.type === "row")) return feed(b, b.density === "compact", c);
+function shell(b: List): HTMLElement {
   const l = el("div", b.style === "pairs" ? "list prs" : "list");
   if (b.style === "pairs") l.style.setProperty("--cols", String(Math.min(3, Math.max(1, b.columns ?? 2))));
+  return l;
+}
+
+export function list(b: List, c: Ctx): HTMLElement {
+  const own = styled(b, c);
+  if (own) return own;
+  const l = shell(b);
   const out = b.rows.map((r) => r.id && held(c, { block: b, rules, grab: r.id, item: r.id })).find(ids);
   if (!b.across && windowed(b.virtualize, b.rows.length)) {
     return windowedList(b, l, out ? out.flatMap((id) => b.rows.find((r) => r.id === id) ?? []) : b.rows, c);

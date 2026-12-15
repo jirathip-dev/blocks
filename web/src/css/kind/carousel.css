@@ -1,0 +1,29 @@
+.car{display:flex;flex-direction:column;gap:var(--s2);min-width:0}
+.car-h{display:flex;align-items:center;gap:var(--s2);min-height:var(--hit)}
+.car-l{flex:1;min-width:0;font-weight:600}
+.car-b{flex:none;width:var(--hit);height:var(--hit);padding:0;display:inline-flex;align-items:center;justify-content:center;border-radius:var(--r-pill);background:var(--card);border:1px solid var(--edge);color:var(--fg);font-size:var(--fs-title);line-height:1;cursor:pointer}
+.car-b[data-dir=prev]{margin-inline-start:auto}
+.car-b:disabled{color:var(--mute);cursor:default}
+.car-b:focus-visible,.car-track:focus-visible{outline:var(--ring) solid var(--l);outline-offset:var(--ring)}
+.car-b[hidden]{display:none}
+.car-track{--car-w:min(calc(var(--hit) * 8.5),100%);display:flex;gap:var(--s3);align-items:stretch;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none}
+.car-track::-webkit-scrollbar{display:none}
+.car[data-width=compact]>.car-track{--car-w:min(calc(var(--hit) * 6),100%)}
+.car[data-width=wide]>.car-track{--car-w:min(calc(var(--hit) * 12),100%)}
+.car[data-width=full]>.car-track{--car-w:100%}
+.car[data-width=full][data-peek]>.car-track{--car-w:calc(100% - var(--s4) * 2)}
+.car-item{flex:none;width:var(--car-w);scroll-snap-align:start;display:flex;min-width:0}
+.car-item>*{flex:1;min-width:0}
+.car-item .st{box-sizing:border-box;flex:1 1 var(--st-basis);min-width:0;overflow-wrap:anywhere}
+.car-ind{display:flex;justify-content:center;gap:var(--s1)}
+.car-ind>i{width:var(--s2);height:var(--s2);border-radius:var(--r-pill);background:var(--edge)}
+.car-ind>i.on{background:var(--l)}
+.car-ind.ct{align-self:center;padding:0 var(--s2);border-radius:var(--r-pill);background:var(--card);border:1px solid var(--edge);color:var(--mute);font-size:var(--fs-meta);font-variant-numeric:tabular-nums}
+@media (max-width:599px){
+.car-b{display:none}
+.car-track{--car-w:calc(100% * .82)}
+.car[data-width=compact]>.car-track{--car-w:calc(100% * .68)}
+.car[data-width=wide]>.car-track{--car-w:calc(100% * .88)}
+.car[data-width=full]>.car-track{--car-w:100%}
+.car[data-width=full][data-peek]>.car-track{--car-w:calc(100% * .92)}
+}

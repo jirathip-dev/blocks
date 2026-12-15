@@ -111,6 +111,20 @@ impl Run {
         self.tree.as_ref().unwrap().nodes.iter().map(|(_, n)| n).collect()
     }
 
+    pub(crate) fn focus(&mut self, role: egui::accesskit::Role, name: &str) {
+        let mut nodes = self.tree.as_ref().unwrap().nodes.iter();
+        let (id, _) = nodes
+            .find(|(_, n)| n.role() == role && n.label() == Some(name))
+            .unwrap_or_else(|| panic!("no node {name}"));
+        let request = egui::accesskit::ActionRequest {
+            action: egui::accesskit::Action::Focus,
+            target_tree: egui::accesskit::TreeId::ROOT,
+            target_node: *id,
+            data: None,
+        };
+        self.pass(vec![egui::Event::AccessKitActionRequest(request)]);
+    }
+
     pub(crate) fn dialog(&self) -> Option<&str> {
         let nodes = self.tree.as_ref().unwrap().nodes.iter().map(|(_, n)| n);
         nodes

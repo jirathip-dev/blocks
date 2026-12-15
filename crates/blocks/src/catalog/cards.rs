@@ -103,7 +103,7 @@ pub(crate) static KINDS: &[Card] = &[
         Slot { name: "empty", ty: "EmptyState", need: false, names: &["EmptyState"], sends: false },
         Slot { name: "more", ty: "More", need: false, names: &["More"], sends: false },
         Slot { name: "reorder", ty: "Gesture", need: false, names: &["Gesture"], sends: true },
-        Slot { name: "style", ty: "\"feed\"|\"pairs\"", need: false, names: &[], sends: false },
+        Slot { name: "style", ty: "\"feed\"|\"pairs\"|\"sources\"", need: false, names: &[], sends: false },
         Slot { name: "virtualize", ty: "bool", need: false, names: &[], sends: false },
     ] },
     Card { kind: "row", about: "One row of a list", fields: &[
@@ -271,6 +271,7 @@ pub(crate) static KINDS: &[Card] = &[
         Slot { name: "markdown", ty: "string", need: false, names: &[], sends: false },
         Slot { name: "rhythm", ty: "ProseRhythm", need: false, names: &["ProseRhythm"], sends: false },
         Slot { name: "size", ty: "number", need: false, names: &[], sends: false },
+        Slot { name: "sources", ty: "string", need: false, names: &[], sends: false },
         Slot { name: "style", ty: "\"body\"|\"footnote\"", need: false, names: &[], sends: false },
         Slot { name: "text", ty: "string", need: false, names: &[], sends: false },
         Slot { name: "tone", ty: "Tone", need: false, names: &["Tone"], sends: false },
@@ -671,6 +672,14 @@ pub(crate) static KINDS: &[Card] = &[
         Slot { name: "footer", ty: "CommandHint[]", need: false, names: &["CommandHint"], sends: false },
         Slot { name: "placeholder", ty: "string", need: false, names: &[], sends: false },
         Slot { name: "query", ty: "string", need: false, names: &[], sends: false },
+    ] },
+    Card { kind: "carousel", about: "A horizontal snap-scrolling strip of child blocks (cards, stats, charts, media)", fields: &[
+        Slot { name: "blocks", ty: "Block[]", need: true, names: &[], sends: false },
+        Slot { name: "empty", ty: "string", need: false, names: &[], sends: false },
+        Slot { name: "indicators", ty: "\"none\"|\"dots\"|\"counter\"", need: false, names: &[], sends: false },
+        Slot { name: "item_width", ty: "\"compact\"|\"medium\"|\"wide\"|\"full\"", need: false, names: &[], sends: false },
+        Slot { name: "label", ty: "string", need: false, names: &[], sends: false },
+        Slot { name: "peek", ty: "bool", need: false, names: &[], sends: false },
     ] },
     Card { kind: "toolbar", about: "A slim bar named `label`", fields: &[
         Slot { name: "label", ty: "string", need: true, names: &[], sends: false },

@@ -3,6 +3,7 @@ use serde_json::Value;
 use super::kids_of;
 
 mod feed;
+mod sources;
 use crate::site::write::{get, list, on, shown, W};
 
 fn unread(w: &W<'_>, r: &Value) -> Option<String> {
@@ -45,6 +46,9 @@ pub(super) fn draw(w: &mut W<'_>, b: &Value) {
     let rows = list(b, "rows");
     if get(b, "style") == Some("feed") && rows.iter().any(|r| get(r, "type") == Some("row")) {
         return feed::draw(w, b);
+    }
+    if get(b, "style") == Some("sources") && rows.iter().any(|r| get(r, "type") == Some("row")) {
+        return sources::draw(w, b);
     }
     let wide = rows
         .iter()

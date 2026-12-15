@@ -39,7 +39,8 @@ const tail = (spans: Span[] | undefined): Span | undefined => spans?.[spans.leng
 
 const added = (spans: Span[] | undefined, text: string): Span[] | undefined => {
   const end = tail(spans);
-  return spans && end ? [...spans.slice(0, -1), { ...end, text: end.text + text }] : undefined;
+  if (!spans || !end) return undefined;
+  return end.cite != null ? [...spans, { text }] : [...spans.slice(0, -1), { ...end, text: end.text + text }];
 };
 
 /// Grows `parts` by an `append` as the crate's `Text::grow` does: keep, then parts, then text on the last part; undefined when it does not fit.

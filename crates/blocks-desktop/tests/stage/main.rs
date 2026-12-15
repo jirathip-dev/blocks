@@ -1,6 +1,7 @@
 mod avatar;
 mod board;
 mod card;
+mod carousel;
 mod chart;
 mod choice;
 mod chrome;
@@ -117,9 +118,7 @@ fn behave_view_cases_end_in_the_crates_view_through_the_stage() {
     let drawn = stage.drawn().unwrap();
     let mut hidden = vec![];
     every(&drawn.tree, &mut |n| {
-        if n.drawn == Way::Hidden {
-            hidden.push(n.id.clone().unwrap());
-        }
+        hidden.extend((n.drawn == Way::Hidden).then(|| n.id.clone().unwrap()));
     });
     hidden.sort();
     let blocks: Vec<_> = want.hidden.iter().filter(|h| *h != "seats").cloned().collect();

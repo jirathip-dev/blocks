@@ -7,7 +7,7 @@ pub(super) const RULE: Rule = Rule {
     id: "card/nested",
     severity: Severity::Error,
     since: 18,
-    what: "a card nested inside another card, or 3 or more stacked single-row cards inside a container where a hairlined list belongs",
+    what: "a card nested inside another card, or 3 or more stacked single-row cards inside a container (other than a `carousel`) where a hairlined list belongs",
     fix: "Flatten nested cards into rows or sections, replace stacked single-row cards with a hairlined `list`, or place cards directly inside an inset-framed `section` (`frame: \"inset\"`).",
 };
 
@@ -19,7 +19,7 @@ pub(super) fn check(cx: &Cx, out: &mut Vec<Seen>) {
             out.push(RULE.saw(&b.at, "card inside card"));
             continue;
         }
-        if b.kind != "card" && !in_board_lane(cx, b) && !is_inset_section(b) {
+        if !matches!(b.kind, "card" | "carousel") && !in_board_lane(cx, b) && !is_inset_section(b) {
             let stacked = cx.kids(b).filter(|k| is_single_row_card(cx, k)).count();
             if stacked >= STACKED_MIN {
                 out.push(RULE.saw(

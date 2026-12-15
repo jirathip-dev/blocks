@@ -7,6 +7,7 @@ export const kinds: Record<string, string> = {
   "boxplot": "Boxplot",
   "button": "Button",
   "card": "Card",
+  "carousel": "Carousel",
   "chart": "Chart",
   "chips": "Choice",
   "choice": "Choice",
@@ -453,6 +454,7 @@ export const defs: Record<string, Shape> = {
             "pagination",
             "tree",
             "command",
+            "carousel",
             "toolbar",
             "hover_card"
           ]
@@ -1370,6 +1372,19 @@ export const defs: Record<string, Shape> = {
         "type": "object"
       },
       {
+        "$ref": "#/$defs/Carousel",
+        "properties": {
+          "type": {
+            "const": "carousel",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type"
+        ],
+        "type": "object"
+      },
+      {
         "$ref": "#/$defs/Toolbar",
         "properties": {
           "type": {
@@ -1853,6 +1868,106 @@ export const defs: Record<string, Shape> = {
           "secret",
           "config",
           "proposal"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
+      }
+    ]
+  },
+  "Carousel": {
+    "additionalProperties": true,
+    "properties": {
+      "blocks": {
+        "items": {
+          "$ref": "#/$defs/Block"
+        },
+        "type": "array"
+      },
+      "empty": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "id": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "indicators": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/CarouselIndicator"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "item_width": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/CarouselWidth"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "label": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "peek": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "show": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Expr"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "required": [
+      "blocks"
+    ],
+    "type": "object"
+  },
+  "CarouselIndicator": {
+    "anyOf": [
+      {
+        "enum": [
+          "none",
+          "dots",
+          "counter"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
+      }
+    ]
+  },
+  "CarouselWidth": {
+    "anyOf": [
+      {
+        "enum": [
+          "compact",
+          "medium",
+          "wide",
+          "full"
         ],
         "type": "string"
       },
@@ -6799,7 +6914,8 @@ export const defs: Record<string, Shape> = {
       {
         "enum": [
           "feed",
-          "pairs"
+          "pairs",
+          "sources"
         ],
         "type": "string"
       },
@@ -12220,6 +12336,13 @@ export const defs: Record<string, Shape> = {
           "null"
         ]
       },
+      "cite": {
+        "minimum": 0,
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
       "code": {
         "type": [
           "boolean",
@@ -13345,6 +13468,12 @@ export const defs: Record<string, Shape> = {
       "size": {
         "type": [
           "number",
+          "null"
+        ]
+      },
+      "sources": {
+        "type": [
+          "string",
           "null"
         ]
       },

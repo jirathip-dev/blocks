@@ -79,6 +79,22 @@ an open entry's details are in the drawn tree. `density: "compact"` tightens it 
 the rail with a control that loads earlier entries, and an empty feed draws the list's `empty`. `Built::check` refuses
 a feed entry with no id or title, or a block other than a `row`.
 
+A `list` with `style: "sources"` lists what a grounded answer cites; it is a style of `list`, not a kind. Row `n`
+(counting from 1) is source `n`: its place in a round index pill, its `title`, its `subtitle` as the domain, path or
+line range, its `body` as a two-line snippet and its `tap` as the link; it usually sits in a folding `section` headed
+like `3 sources`. A `text` span with `cite: n` is a citation: renderers draw `n` in a small pill that never grows the
+line (its `text`, such as `[1]`, is what an older client draws), and with the text's `sources` naming that list the
+pill links to row `n` (`#<list id>-<n>`); a tap on a pill whose list sits in a shut folding section sends that
+section's `fold` action. Text appended after a citation starts a new plain span. `Built::check` refuses `cite: 0`,
+`sources` on a text with no `parts`, and a sources row with no title or a block other than a `row`.
+
+A `carousel` lays its `blocks` side by side in one snap-scrolling strip: `item_width` (`compact`, `medium` by
+default, `wide`, `full`) sizes each slide, `peek` shows the edge of the next one, edges fade while more lies past
+them, and on a wide screen ‹ › buttons and the arrow, Home and End keys step through it (a swipe on a phone).
+`indicators` draws `dots` (by default; a `k / n` counter past eight slides), a `counter` or `none`, and none for a
+single slide; with no blocks it shows `empty` (else "No items"). Its slides are its own children for `insert`,
+`remove`, `merge` and `replace`. `Built::check` refuses a `carousel`, `screen`, `modal` or `nav` inside one.
+
 A `choice` sends its `action` with `values.choice` the tapped option's `value`. An option with a `src` (a link as
 `Built::check` allows one) makes it a grid of tiles, each the picture over its label; with none it is a column of
 buttons. `selected` names the current answer's `value`: that option is marked and says pressed, the rest say not

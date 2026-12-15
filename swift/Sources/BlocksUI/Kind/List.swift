@@ -26,14 +26,16 @@ internal struct ListBlock: View {
     private var page: Page? { if case .page(let p) = block.more { p } else { nil } }
     private var virtual: Bool { block.across != true && (block.virtualize ?? (block.rows.count > Scale.virtual)) }
 
-    private var entries: [Row] {
-        block.style == .feed ? block.rows.compactMap { if case .row(let line) = $0 { line } else { nil } } : []
-    }
+    private var rowLines: [Row] { block.rows.compactMap { if case .row(let line) = $0 { line } else { nil } } }
+
+    private var entries: [Row] { block.style == .feed ? rowLines : [] }
 
     internal var body: some View {
         Group {
             if !entries.isEmpty {
                 RowFeed(rows: entries, compact: block.density == .compact, more: block.more)
+            } else if block.style == .sources, !rowLines.isEmpty {
+                SourcesList(rows: rowLines)
             } else if block.rows.isEmpty, let empty = block.empty {
                 EmptyText(state: empty)
             } else if block.style == .pairs {

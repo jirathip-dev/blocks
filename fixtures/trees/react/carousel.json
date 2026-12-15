@@ -1,0 +1,76 @@
+{
+  "kind": "carousel",
+  "id": "regions",
+  "variant": null,
+  "drawn": "native",
+  "role": "region",
+  "name": "Regional deployments",
+  "children": [
+    {
+      "kind": "card",
+      "id": "eu-west",
+      "variant": null,
+      "drawn": "native",
+      "role": "group",
+      "name": "eu-west-1",
+      "children": [
+        {
+          "kind": "stat",
+          "id": "eu-west-figures",
+          "variant": null,
+          "drawn": "native",
+          "role": "group",
+          "name": "eu-west-figures",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "card",
+      "id": "us-east",
+      "variant": null,
+      "drawn": "native",
+      "role": "group",
+      "name": "us-east-1",
+      "children": [
+        {
+          "kind": "stat",
+          "id": "us-east-figures",
+          "variant": null,
+          "drawn": "native",
+          "role": "group",
+          "name": "us-east-figures",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "card",
+      "id": "ap-south",
+      "variant": null,
+      "drawn": "native",
+      "role": "group",
+      "name": "ap-southeast-1",
+      "children": [
+        {
+          "kind": "stat",
+          "id": "ap-south-figures",
+          "variant": null,
+          "drawn": "native",
+          "role": "group",
+          "name": "ap-south-figures",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "text",
+      "id": "carousel-note",
+      "variant": null,
+      "drawn": "native",
+      "role": "group",
+      "name": "carousel-note",
+      "children": []
+    }
+  ]
+}

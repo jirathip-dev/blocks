@@ -1,0 +1,28 @@
+{
+  "kind": "message",
+  "id": "cited",
+  "variant": "agent",
+  "drawn": "native",
+  "role": "article",
+  "name": "Pip",
+  "children": [
+    {
+      "kind": "text",
+      "id": "cited-answer",
+      "variant": null,
+      "drawn": "native",
+      "role": "group",
+      "name": "cited-answer",
+      "children": []
+    },
+    {
+      "kind": "section",
+      "id": "cited-strip",
+      "variant": null,
+      "drawn": "native",
+      "role": "region",
+      "name": "3 sources",
+      "children": []
+    }
+  ]
+}

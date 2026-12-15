@@ -9,10 +9,10 @@ use crate::kind::{
 
 listed! { 3: List(List) = "list" }
 
-words!(ListStyle { Feed, Pairs });
+words!(ListStyle { Feed, Pairs, Sources });
 
 kind! {
-    /// A list of rows; `across` lays them side by side as a scrolling top row of avatar tiles, each its figure over its title; `style: "feed"` draws its rows in time order down one vertical rail as activity entries, `density: "compact"` tightening them for busy streams, and `more` ends the rail with a control that loads earlier entries; `style: "pairs"` draws its rows as one entity's label/value details (each row's title the label; its value, badge, button and tap the value) in `columns` (1 to 3, default 2) hairlined columns on a wide screen and compact label/value rows on a phone; `virtualize` draws only the rows in view (on by itself past 200 rows, never for `across`).
+    /// A list of rows; `across` lays them side by side as a scrolling top row of avatar tiles, each its figure over its title; `style: "feed"` draws its rows in time order down one vertical rail as activity entries, `density: "compact"` tightening them for busy streams, and `more` ends the rail with a control that loads earlier entries; `style: "pairs"` draws its rows as one entity's label/value details (each row's title the label; its value, badge, button and tap the value) in `columns` (1 to 3, default 2) hairlined columns on a wide screen and compact label/value rows on a phone; `style: "sources"` draws its rows as a hairlined numbered list of cited sources (the row's place from 1 in a round pill, its `title`, its `subtitle` as the domain, path or line range, its `body` as a two-line snippet and its `tap` as the link) whose entry `n` a text's citation `cite: n` points at; `virtualize` draws only the rows in view (on by itself past 200 rows, never for `across`).
     pub struct List {
         id: Option<String>,
         rows: Vec<Block>,
@@ -33,6 +33,13 @@ mod pairs;
 
 impl Fit for List {
     const UNFIT: Option<fn(&Self) -> Option<String>> = Some(|l| {
+        if l.style == Some(ListStyle::Sources) {
+            return l.rows.iter().find_map(|b| match b {
+                Block::Row(r) if r.title.trim().is_empty() => Some("a source with no title".into()),
+                Block::Row(_) => None,
+                _ => Some("a block other than a `row` in a sources list".into()),
+            });
+        }
         if l.style == Some(ListStyle::Pairs) || l.columns.is_some() {
             return pairs::unfit(l);
         }

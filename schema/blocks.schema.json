@@ -455,6 +455,7 @@
               "pagination",
               "tree",
               "command",
+              "carousel",
               "toolbar",
               "hover_card"
             ]
@@ -1389,6 +1390,19 @@
           "type": "object"
         },
         {
+          "$ref": "#/$defs/Carousel",
+          "properties": {
+            "type": {
+              "const": "carousel",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "type": "object"
+        },
+        {
           "$ref": "#/$defs/Toolbar",
           "properties": {
             "type": {
@@ -1890,6 +1904,107 @@
             "secret",
             "config",
             "proposal"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "string"
+        }
+      ]
+    },
+    "Carousel": {
+      "additionalProperties": true,
+      "description": "A horizontal snap-scrolling strip of child blocks (cards, stats, charts, media): `item_width` sizes each slide (default `\"medium\"`), `peek` shows the edge of the next one, edges fade while more lies past them, ‹ › buttons and the arrow, Home and End keys step through it on a wide screen and a swipe on a phone, and `indicators` draws dots (a counter past eight slides) or a `k / n` counter under it; with no blocks it shows `empty`.",
+      "properties": {
+        "blocks": {
+          "items": {
+            "$ref": "#/$defs/Block"
+          },
+          "type": "array"
+        },
+        "empty": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "indicators": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CarouselIndicator"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "item_width": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CarouselWidth"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "label": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "peek": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "show": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Expr"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "blocks"
+      ],
+      "type": "object"
+    },
+    "CarouselIndicator": {
+      "anyOf": [
+        {
+          "enum": [
+            "none",
+            "dots",
+            "counter"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "string"
+        }
+      ]
+    },
+    "CarouselWidth": {
+      "anyOf": [
+        {
+          "enum": [
+            "compact",
+            "medium",
+            "wide",
+            "full"
           ],
           "type": "string"
         },
@@ -7187,7 +7302,7 @@
     },
     "List": {
       "additionalProperties": true,
-      "description": "A list of rows; `across` lays them side by side as a scrolling top row of avatar tiles, each its figure over its title; `style: \"feed\"` draws its rows in time order down one vertical rail as activity entries, `density: \"compact\"` tightening them for busy streams, and `more` ends the rail with a control that loads earlier entries; `style: \"pairs\"` draws its rows as one entity's label/value details (each row's title the label; its value, badge, button and tap the value) in `columns` (1 to 3, default 2) hairlined columns on a wide screen and compact label/value rows on a phone; `virtualize` draws only the rows in view (on by itself past 200 rows, never for `across`).",
+      "description": "A list of rows; `across` lays them side by side as a scrolling top row of avatar tiles, each its figure over its title; `style: \"feed\"` draws its rows in time order down one vertical rail as activity entries, `density: \"compact\"` tightening them for busy streams, and `more` ends the rail with a control that loads earlier entries; `style: \"pairs\"` draws its rows as one entity's label/value details (each row's title the label; its value, badge, button and tap the value) in `columns` (1 to 3, default 2) hairlined columns on a wide screen and compact label/value rows on a phone; `style: \"sources\"` draws its rows as a hairlined numbered list of cited sources (the row's place from 1 in a round pill, its `title`, its `subtitle` as the domain, path or line range, its `body` as a two-line snippet and its `tap` as the link) whose entry `n` a text's citation `cite: n` points at; `virtualize` draws only the rows in view (on by itself past 200 rows, never for `across`).",
       "properties": {
         "across": {
           "type": [
@@ -7293,7 +7408,8 @@
         {
           "enum": [
             "feed",
-            "pairs"
+            "pairs",
+            "sources"
           ],
           "type": "string"
         },
@@ -13464,6 +13580,14 @@
             "null"
           ]
         },
+        "cite": {
+          "format": "uint32",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
         "code": {
           "type": [
             "boolean",
@@ -15173,6 +15297,12 @@
         "size": {
           "type": [
             "number",
+            "null"
+          ]
+        },
+        "sources": {
+          "type": [
+            "string",
             "null"
           ]
         },

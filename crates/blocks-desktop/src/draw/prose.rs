@@ -3,9 +3,10 @@ use std::time::Duration;
 use blocks::theme::{ProseMetrics, ProsePartKind, PROSE_CARET_GAP, PROSE_CARET_HEIGHT, PROSE_CARET_WIDTH};
 use blocks::{CellAlign, Part, Span, Text};
 use egui::emath::Numeric;
+use egui::accesskit::Role;
 use egui::{
-    vec2, Align, Button, Checkbox, Color32, Frame, Grid, Id, Layout, Margin, RichText, ScrollArea, Sense, Stroke, Ui,
-    WidgetInfo,
+    pos2, vec2, Align, Button, Checkbox, Color32, CursorIcon, Frame, Grid, Id, Layout, Margin, Rect, RichText,
+    ScrollArea, Sense, Stroke, StrokeKind, TextStyle, TextWrapMode, Ui, WidgetInfo,
 };
 
 use super::trace::pad_i8;
@@ -348,6 +349,10 @@ fn spans(ui: &mut Ui, cx: &Cx<'_>, all: &[Span], spec: FontSpec, end: bool) {
                     continue;
                 }
             }
+            if let Some(n) = s.cite {
+                cite(ui, cx, n, spec);
+                continue;
+            }
             if let Some(keys) = s.kbd.as_deref().filter(|k| !k.is_empty()) {
                 crate::kbd::paint_caps(ui, cx, keys, crate::kbd::KbdTone::Plain);
                 continue;
@@ -363,6 +368,40 @@ fn spans(ui: &mut Ui, cx: &Cx<'_>, all: &[Span], spec: FontSpec, end: bool) {
         ui.allocate_ui_with_layout(size, Layout::right_to_left(Align::Center).with_main_wrap(true), row);
     } else {
         ui.horizontal_wrapped(row);
+    }
+}
+
+fn cite(ui: &mut Ui, cx: &Cx<'_>, n: u32, spec: FontSpec) {
+    let look = cx.look;
+    let to = cx.cites.as_deref().map(|l| format!("{l}-{n}"));
+    let size = spec.size * 0.75;
+    let tall = (size * 1.35).min(spec.line_height);
+    let text = bidi::text(ui, RichText::new(n.to_string()).size(size).strong());
+    let laid = text.into_galley(ui, Some(TextWrapMode::Extend), f32::INFINITY, TextStyle::Body);
+    let wide = (laid.size().x + size * 0.7).max(tall);
+    let gap = spec.size * 0.15;
+    let linked = to.is_some() && cx.on;
+    let sense = if linked { Sense::click() } else { Sense::hover() };
+    let (slot, r) = ui.allocate_exact_size(vec2(gap + wide, spec.line_height), sense);
+    let top = (slot.center().y - tall / 2.0 - spec.size * 0.12).max(slot.top());
+    let pill = Rect::from_min_size(pos2(slot.left() + gap, top), vec2(wide, tall));
+    let lit = linked && (r.hovered() || r.is_pointer_button_down_on());
+    let (fill, edge, ink) = match (lit, to.is_some()) {
+        (true, _) => (look.link(ui), look.link(ui), look.bg(ui)),
+        (false, true) => (look.card(ui), look.edge(ui), look.link(ui)),
+        (false, false) => (look.card(ui), look.edge(ui), look.mute(ui)),
+    };
+    let p = ui.painter();
+    p.rect(pill, look.pill_radius(), fill, Stroke::new(1.0, edge), StrokeKind::Inside);
+    p.galley(pill.center() - laid.size() / 2.0, laid, ink);
+    let role = if to.is_some() { Role::Link } else { Role::DocNoteRef };
+    r.widget_info(|| WidgetInfo::labeled(role, cx.on, format!("Source {n}")));
+    if r.has_focus() {
+        crate::kbd::focus_ring(ui, cx, pill, look.pill_radius());
+    }
+    let clicked = linked && r.on_hover_cursor(CursorIcon::PointingHand).clicked();
+    if let Some(to) = to.filter(|_| clicked) {
+        super::row::jump(ui, to);
     }
 }
 

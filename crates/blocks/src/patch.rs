@@ -128,8 +128,9 @@ pub(crate) enum Spot<'a> {
 }
 
 #[cfg(any(test, feature = "schema"))]
-pub(crate) const HOSTS: [(&str, &str); 13] = [
+pub(crate) const HOSTS: [(&str, &str); 14] = [
     ("screen", "blocks"),
+    ("carousel", "blocks"),
     ("modal", "blocks"),
     ("sheet", "blocks"),
     ("section", "blocks"),
@@ -160,6 +161,7 @@ impl Block {
             Self::Screen(b) => b.blocks.as_ref(),
             Self::Modal(b) | Self::Sheet(b) => Some(&b.blocks),
             Self::Section(b) => Some(&b.blocks),
+            Self::Carousel(b) => Some(&b.blocks),
             Self::List(b) => Some(&b.rows),
             Self::Tokens(b) => Some(&b.rows),
             Self::Card(b) => b.blocks.as_ref(),
@@ -176,6 +178,7 @@ impl Block {
             (Self::Screen(a), Self::Screen(o)) => a.blocks.clone_from(&o.blocks),
             (Self::Modal(a), Self::Modal(o)) | (Self::Sheet(a), Self::Sheet(o)) => a.blocks.clone_from(&o.blocks),
             (Self::Section(a), Self::Section(o)) => a.blocks.clone_from(&o.blocks),
+            (Self::Carousel(a), Self::Carousel(o)) => a.blocks.clone_from(&o.blocks),
             (Self::List(a), Self::List(o)) => a.rows.clone_from(&o.rows),
             (Self::Tokens(a), Self::Tokens(o)) => a.rows.clone_from(&o.rows),
             (Self::Card(a), Self::Card(o)) => a.blocks.clone_from(&o.blocks),
@@ -201,6 +204,7 @@ impl Block {
             Self::Screen(b) => Kids::Blocks(b.blocks.get_or_insert_with(Vec::new)),
             Self::Modal(b) | Self::Sheet(b) => Kids::Blocks(&mut b.blocks),
             Self::Section(b) => Kids::Blocks(&mut b.blocks),
+            Self::Carousel(b) => Kids::Blocks(&mut b.blocks),
             Self::List(b) => Kids::Blocks(&mut b.rows),
             Self::Tokens(b) => Kids::Blocks(&mut b.rows),
             Self::Card(b) => Kids::Blocks(b.blocks.get_or_insert_with(Vec::new)),
@@ -219,6 +223,7 @@ impl Block {
             Self::Screen(b) => b.blocks.iter_mut().collect(),
             Self::Modal(b) | Self::Sheet(b) => vec![&mut b.blocks],
             Self::Section(b) => vec![&mut b.blocks],
+            Self::Carousel(b) => vec![&mut b.blocks],
             Self::List(b) => vec![&mut b.rows],
             Self::Tokens(b) => vec![&mut b.rows],
             Self::Card(b) => b.blocks.iter_mut().chain(b.buttons.iter_mut()).collect(),

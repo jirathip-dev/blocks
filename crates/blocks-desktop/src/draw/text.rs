@@ -9,6 +9,11 @@ use crate::cx::{Cx, Draw};
 pub(super) const DRAW: Option<Draw<Text>> = Some(draw);
 
 fn draw(b: &Text, ui: &mut Ui, cx: &mut Cx<'_>) {
+    cx.cites.clone_from(&b.sources);
+    body(b, ui, cx);
+}
+
+fn body(b: &Text, ui: &mut Ui, cx: &mut Cx<'_>) {
     let tone = cx.look.tone(ui, b.tone.as_ref());
     let foot = b.style == Some(TextStyle::Footnote);
     if let Some(all) = &b.parts {

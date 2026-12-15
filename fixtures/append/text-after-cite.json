@@ -1,0 +1,39 @@
+{
+  "why": "text after a citation goes in a new plain span, so the citation keeps its number and its pill",
+  "parts": [
+    {
+      "part": "para",
+      "spans": [
+        {
+          "text": "Margins stay top-only"
+        },
+        {
+          "text": "[1]",
+          "cite": 1
+        }
+      ]
+    }
+  ],
+  "op": {
+    "op": "append",
+    "id": "p",
+    "text": " and the caret"
+  },
+  "want": [
+    {
+      "part": "para",
+      "spans": [
+        {
+          "text": "Margins stay top-only"
+        },
+        {
+          "text": "[1]",
+          "cite": 1
+        },
+        {
+          "text": " and the caret"
+        }
+      ]
+    }
+  ]
+}

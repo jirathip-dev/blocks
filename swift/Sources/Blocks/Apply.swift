@@ -217,7 +217,7 @@ extension JSONValue {
     }
 
     private static func spans(_ spans: [Self], _ text: String) -> [Self]? {
-        guard case .object(var span)? = spans.last else { return nil }
+        guard case .object(var span)? = spans.last, (span["cite"] ?? .null) == .null else { return spans.isEmpty ? nil : spans + [.object(["text": .string(text)])] }
         span["text"] = .string((span["text"]?.string ?? "") + text)
         return spans.dropLast() + [.object(span)]
     }

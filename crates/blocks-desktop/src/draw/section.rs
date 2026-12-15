@@ -2,7 +2,7 @@ use std::time::Duration;
 
 use blocks::gesture::{Dir, Nudge, Rules};
 use blocks::theme::LabelRole;
-use blocks::{trace_summary_blocks, Block, Gesture, Section, SectionColumn, SectionFrame, SectionLook, ToolState};
+use blocks::{trace_summary_blocks, Block, Gesture, ListStyle, Section, SectionColumn, SectionFrame, SectionLook, ToolState};
 use egui::accesskit::Role;
 use egui::{vec2, Align, Button, Id, Key, Layout, Rect, RichText, ScrollArea, Sense, Ui, UiBuilder, WidgetInfo};
 use serde_json::Value;
@@ -66,7 +66,7 @@ fn draw_inner(b: &Section, ui: &mut Ui, cx: &mut Cx<'_>) {
         }
     }
     if open == Some(false) {
-        return;
+        return unfold(b, ui, cx);
     }
     if let Some(g) = &b.moves {
         super::board::draw(b, g, ui, cx);
@@ -79,6 +79,24 @@ fn draw_inner(b: &Section, ui: &mut Ui, cx: &mut Cx<'_>) {
         bidi::para(ui, RichText::new(f).small().color(look.mute(ui)));
     }
     draw_foot(b, ui, cx);
+}
+
+fn unfold(b: &Section, ui: &Ui, cx: &mut Cx<'_>) {
+    let Some((to, false)) = super::row::pending(ui) else {
+        return;
+    };
+    let holds = |x: &Block| match x {
+        Block::List(l) if l.style == Some(ListStyle::Sources) => l
+            .id
+            .as_deref()
+            .and_then(|id| to.strip_prefix(id))
+            .is_some_and(|n| n.starts_with('-')),
+        _ => false,
+    };
+    if cx.on && b.blocks.iter().any(holds) {
+        ui.data_mut(|d| d.insert_temp(Id::unique(super::row::JUMP), (to, true)));
+        act::send(cx, "fold", [("open".to_string(), Value::Bool(true))].into_iter().collect());
+    }
 }
 
 fn draw_bar(b: &Section, ui: &mut Ui, cx: &mut Cx<'_>) {

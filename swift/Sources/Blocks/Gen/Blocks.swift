@@ -362,11 +362,12 @@ public enum Block: Codable, Equatable, Sendable {
     case pagination(Pagination)
     case tree(Tree)
     case command(Command)
+    case carousel(Carousel)
     case toolbar(Toolbar)
     case hoverCard(HoverCard)
     case appBlock(JSONValue)
 
-    public static let tags: Set<String> = ["screen", "modal", "sheet", "section", "list", "row", "card", "choice", "form", "config", "secret", "run", "button", "chips", "stat", "text", "images", "web", "diff", "editor", "scene", "diagram", "composer", "lines", "prose", "hero", "media", "nav", "sidebar", "island", "table", "steps", "chart", "toast", "pages", "timeline", "import", "message", "tool", "boxplot", "heat", "plot", "glance", "gauge", "terminal", "face", "keyrow", "tokens", "alert", "filter", "skeleton", "pagination", "tree", "command", "toolbar", "hover_card"]
+    public static let tags: Set<String> = ["screen", "modal", "sheet", "section", "list", "row", "card", "choice", "form", "config", "secret", "run", "button", "chips", "stat", "text", "images", "web", "diff", "editor", "scene", "diagram", "composer", "lines", "prose", "hero", "media", "nav", "sidebar", "island", "table", "steps", "chart", "toast", "pages", "timeline", "import", "message", "tool", "boxplot", "heat", "plot", "glance", "gauge", "terminal", "face", "keyrow", "tokens", "alert", "filter", "skeleton", "pagination", "tree", "command", "carousel", "toolbar", "hover_card"]
 
     private enum Tag: String, CodingKey { case tag = "type" }
 
@@ -426,6 +427,7 @@ public enum Block: Codable, Equatable, Sendable {
         case "pagination": self = try (try? Pagination(from: decoder)).map(Self.pagination) ?? .appBlock(JSONValue(from: decoder))
         case "tree": self = try (try? Tree(from: decoder)).map(Self.tree) ?? .appBlock(JSONValue(from: decoder))
         case "command": self = try (try? Command(from: decoder)).map(Self.command) ?? .appBlock(JSONValue(from: decoder))
+        case "carousel": self = try (try? Carousel(from: decoder)).map(Self.carousel) ?? .appBlock(JSONValue(from: decoder))
         case "toolbar": self = try (try? Toolbar(from: decoder)).map(Self.toolbar) ?? .appBlock(JSONValue(from: decoder))
         case "hover_card": self = try (try? HoverCard(from: decoder)).map(Self.hoverCard) ?? .appBlock(JSONValue(from: decoder))
         default: self = .appBlock(try JSONValue(from: decoder))
@@ -488,6 +490,7 @@ public enum Block: Codable, Equatable, Sendable {
         case .pagination(let v): try v.encode(to: encoder); var c = encoder.container(keyedBy: Tag.self); try c.encode("pagination", forKey: .tag)
         case .tree(let v): try v.encode(to: encoder); var c = encoder.container(keyedBy: Tag.self); try c.encode("tree", forKey: .tag)
         case .command(let v): try v.encode(to: encoder); var c = encoder.container(keyedBy: Tag.self); try c.encode("command", forKey: .tag)
+        case .carousel(let v): try v.encode(to: encoder); var c = encoder.container(keyedBy: Tag.self); try c.encode("carousel", forKey: .tag)
         case .toolbar(let v): try v.encode(to: encoder); var c = encoder.container(keyedBy: Tag.self); try c.encode("toolbar", forKey: .tag)
         case .hoverCard(let v): try v.encode(to: encoder); var c = encoder.container(keyedBy: Tag.self); try c.encode("hover_card", forKey: .tag)
         case .appBlock(let v): try v.encode(to: encoder)
@@ -659,6 +662,47 @@ public struct CardKind: RawRepresentable, Hashable, Codable, Equatable, Sendable
     public static let config = Self(rawValue: "config")
     public static let proposal = Self(rawValue: "proposal")
     public static let all: [Self] = [.ask, .run, .secret, .config, .proposal]
+}
+
+public struct Carousel: Codable, Equatable, Sendable {
+    public var blocks: [Block]
+    public var empty: String?
+    public var id: String?
+    public var indicators: CarouselIndicator?
+    public var item_width: CarouselWidth?
+    public var label: String?
+    public var peek: Bool?
+    public var show: Expr?
+
+    public init(blocks: [Block], empty: String? = nil, id: String? = nil, indicators: CarouselIndicator? = nil, item_width: CarouselWidth? = nil, label: String? = nil, peek: Bool? = nil, show: Expr? = nil) {
+        self.blocks = blocks
+        self.empty = empty
+        self.id = id
+        self.indicators = indicators
+        self.item_width = item_width
+        self.label = label
+        self.peek = peek
+        self.show = show
+    }
+}
+
+public struct CarouselIndicator: RawRepresentable, Hashable, Codable, Equatable, Sendable {
+    public let rawValue: String
+    public init(rawValue: String) { self.rawValue = rawValue }
+    public static let none = Self(rawValue: "none")
+    public static let dots = Self(rawValue: "dots")
+    public static let counter = Self(rawValue: "counter")
+    public static let all: [Self] = [.none, .dots, .counter]
+}
+
+public struct CarouselWidth: RawRepresentable, Hashable, Codable, Equatable, Sendable {
+    public let rawValue: String
+    public init(rawValue: String) { self.rawValue = rawValue }
+    public static let compact = Self(rawValue: "compact")
+    public static let medium = Self(rawValue: "medium")
+    public static let wide = Self(rawValue: "wide")
+    public static let full = Self(rawValue: "full")
+    public static let all: [Self] = [.compact, .medium, .wide, .full]
 }
 
 public struct CascaderField: Codable, Equatable, Sendable {
@@ -2805,7 +2849,8 @@ public struct ListStyle: RawRepresentable, Hashable, Codable, Equatable, Sendabl
     public init(rawValue: String) { self.rawValue = rawValue }
     public static let feed = Self(rawValue: "feed")
     public static let pairs = Self(rawValue: "pairs")
-    public static let all: [Self] = [.feed, .pairs]
+    public static let sources = Self(rawValue: "sources")
+    public static let all: [Self] = [.feed, .pairs, .sources]
 }
 
 public enum Lit: Codable, Equatable, Sendable {
@@ -5281,6 +5326,7 @@ public struct SortDir: RawRepresentable, Hashable, Codable, Equatable, Sendable 
 public struct Span: Codable, Equatable, Sendable {
     public var bold: Bool?
     public var check: Bool?
+    public var cite: UInt32?
     public var code: Bool?
     public var image: String?
     public var italic: Bool?
@@ -5289,9 +5335,10 @@ public struct Span: Codable, Equatable, Sendable {
     public var strike: Bool?
     public var text: String
 
-    public init(bold: Bool? = nil, check: Bool? = nil, code: Bool? = nil, image: String? = nil, italic: Bool? = nil, kbd: [String]? = nil, link: String? = nil, strike: Bool? = nil, text: String) {
+    public init(bold: Bool? = nil, check: Bool? = nil, cite: UInt32? = nil, code: Bool? = nil, image: String? = nil, italic: Bool? = nil, kbd: [String]? = nil, link: String? = nil, strike: Bool? = nil, text: String) {
         self.bold = bold
         self.check = check
+        self.cite = cite
         self.code = code
         self.image = image
         self.italic = italic
@@ -5987,6 +6034,7 @@ public struct Text: Codable, Equatable, Sendable {
     public var rhythm: ProseRhythm?
     public var show: Expr?
     public var size: Double?
+    public var sources: String?
     public var streaming: Bool?
     public var style: TextStyle?
     public var text: String?
@@ -5995,7 +6043,7 @@ public struct Text: Codable, Equatable, Sendable {
     public var until: String?
     public var weight: String?
 
-    public init(center: Bool? = nil, font: String? = nil, id: String? = nil, markdown: String? = nil, parts: [Part]? = nil, rhythm: ProseRhythm? = nil, show: Expr? = nil, size: Double? = nil, streaming: Bool? = nil, style: TextStyle? = nil, text: String? = nil, tone: Tone? = nil, top: Double? = nil, until: String? = nil, weight: String? = nil) {
+    public init(center: Bool? = nil, font: String? = nil, id: String? = nil, markdown: String? = nil, parts: [Part]? = nil, rhythm: ProseRhythm? = nil, show: Expr? = nil, size: Double? = nil, sources: String? = nil, streaming: Bool? = nil, style: TextStyle? = nil, text: String? = nil, tone: Tone? = nil, top: Double? = nil, until: String? = nil, weight: String? = nil) {
         self.center = center
         self.font = font
         self.id = id
@@ -6004,6 +6052,7 @@ public struct Text: Codable, Equatable, Sendable {
         self.rhythm = rhythm
         self.show = show
         self.size = size
+        self.sources = sources
         self.streaming = streaming
         self.style = style
         self.text = text

@@ -1,0 +1,25 @@
+{
+  "type": "carousel",
+  "id": "regions",
+  "label": "פריסות לפי אזור",
+  "peek": true,
+  "blocks": [
+    {
+      "type": "card",
+      "id": "eu",
+      "title": "מערב אירופה",
+      "meta": "תקין"
+    },
+    {
+      "type": "card",
+      "id": "us",
+      "title": "מזרח ארצות הברית",
+      "meta": "בניקוז"
+    },
+    {
+      "type": "text",
+      "id": "note",
+      "text": "כל אזור מתעדכן אחרי הקודם."
+    }
+  ]
+}

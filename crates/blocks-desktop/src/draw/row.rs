@@ -19,14 +19,19 @@ use crate::text::shown;
 pub(super) const DRAW: Option<Draw<Row>> = Some(draw);
 
 mod feed;
+mod sources;
 mod pair;
 
 pub(super) use feed::list as feed;
+pub(super) use sources::{jump, list as sources, pending, JUMP};
 
 const NARROW: f32 = 600.0;
 const RAIL_W: f32 = 52.0;
 
 fn draw(b: &Row, ui: &mut Ui, cx: &mut Cx<'_>) {
+    if let Some(at) = cx.source.take() {
+        return sources::entry(b, at, ui, cx);
+    }
     if let Some(mut rail) = cx.rail.take() {
         rail.dots.push(feed::entry(b, rail.tight, ui, cx));
         cx.rail = Some(rail);
