@@ -61,6 +61,7 @@ export function heat(b: Heat, ctx: Ctx): HTMLElement {
     b.columns.forEach((col, ci) => {
       const c = row.cells[ci] ?? NONE;
       const td = el("td", c.value == null ? "e" : `s${step(c.value, r)}`);
+      td.title = said(b, row.name, col, c);
       if (sel?.[0] === ri && sel[1] === ci) td.classList.add("sel");
       const lb = h("span", "lb", c.label ?? (c.value == null ? "–" : ""));
       lb.setAttribute("aria-hidden", "true");

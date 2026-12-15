@@ -1110,13 +1110,14 @@ summary.fdx::-webkit-details-marker{display:none}
 .heat .s4{--hm-bg:var(--k);--hm-ink:var(--card)}
 .heat .s5{--hm-bg:color-mix(in oklab,var(--fg) var(--hm5),var(--k));--hm-ink:var(--card)}
 .heat td.e{background:repeating-linear-gradient(135deg,var(--line) 0 1px,transparent 1px var(--s2));box-shadow:inset 0 0 0 1px var(--line);--hm-ink:var(--mute)}
-.heat td .v,.heat td>button{display:flex;align-items:center;justify-content:center;width:100%;height:100%;min-width:0;min-height:0;padding:0 var(--s1);border:0;border-radius:0;background:none;font:inherit;font-size:var(--fs-meta);color:inherit;text-transform:none;overflow:hidden;white-space:nowrap}
+.heat td .v,.heat td>button{display:flex;flex-wrap:wrap;align-content:flex-start;align-items:center;justify-content:center;width:100%;height:100%;min-width:0;min-height:0;padding:0 var(--s1);border:0;border-radius:0;background:none;font:inherit;font-size:var(--fs-meta);color:inherit;text-transform:none;overflow:hidden;white-space:nowrap}
 .heat td>button{cursor:pointer}
-.heat td>button::before,.heat td>button::after{content:none}
+.heat td>button::after{content:none}
+.heat td :is(.v,button)::before{content:"";width:0;height:var(--hit)}
+.heat td .lb{flex:none;overflow:visible;text-overflow:clip}
 .heat td>button:hover{box-shadow:inset 0 0 0 1px var(--fg)}
 .heat td>button:focus-visible{outline:var(--ring) solid var(--fg);outline-offset:calc(-1 * var(--ring))}
 .heat td.sel>button{box-shadow:inset 0 0 0 var(--ring) var(--fg),inset 0 0 0 calc(2 * var(--ring)) var(--card)}
-.heat td .lb{overflow:hidden;text-overflow:ellipsis}
 .heat .hml{display:flex;flex-wrap:wrap;align-items:flex-start;gap:var(--s2) var(--s4);margin-top:var(--s3);font-size:var(--fs-meta);color:var(--mute)}
 .heat .hml .u{color:var(--fg);font-weight:600;line-height:var(--s3)}
 .heat .ramp{display:grid;grid-template-columns:repeat(5,minmax(var(--ctl),calc(var(--hit) + var(--s1))));column-gap:var(--seam)}
@@ -1559,10 +1560,10 @@ dialog.md.wide{width:min(var(--md-wide),calc(100% - 2 * var(--s4)));max-height:m
 dialog.md::backdrop{background:var(--scrim)}
 dialog.md.tool{width:var(--tw,var(--md-tool-w));height:var(--th,var(--md-tool-h));min-width:var(--md-min-w);min-height:var(--md-min-h);max-height:none}
 dialog.md.alert{width:min(var(--md-alert),calc(100% - 2 * var(--s4)));transform:translate(var(--md-mid),var(--md-mid))}
-.mdh{flex-shrink:0;display:flex;align-items:center;gap:var(--s2);min-height:var(--hit);padding:0 var(--s1) 0 var(--s3);border-bottom:1px solid var(--line);user-select:none;-webkit-user-select:none}
+.mdh{flex-shrink:0;display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2);min-height:var(--hit);padding:0 var(--s1) 0 var(--s3);border-bottom:1px solid var(--line);user-select:none;-webkit-user-select:none}
 .md.dlg .mdh,.md.tool .mdh{cursor:grab}
 .md.alert .mdh{border-bottom:0;cursor:default}
-.mdt{flex:1;min-width:0;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mdt{flex:1 1 calc(10 * var(--s4));min-width:0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;font-weight:600;overflow:hidden;overflow-wrap:anywhere}
 .mdt:focus-visible,.mdz:focus-visible,.mdk:focus-visible{outline:var(--ring) solid var(--l);outline-offset:var(--ring)}
 .mdg{color:var(--mute);font-size:var(--fs-meta)}
 .mdh button{margin:0}
@@ -2119,6 +2120,7 @@ a.row.link[target=_blank]:not(.paired)::after{content:"↗"}
 img.sdi{height:var(--icon);object-fit:contain}
 svg.sdi{height:var(--icon)}
 .sdl{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.sdp .sdl{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow-wrap:anywhere;white-space:normal;text-overflow:clip}
 .sdk .tag{flex:none;background:var(--card);font-weight:400}
 .sdk .tag.bad{color:var(--r)}
 .sdc{flex:none;width:var(--s4);text-align:center;color:var(--mute);font-style:normal}
@@ -2543,7 +2545,8 @@ button.st[aria-pressed=true]{box-shadow:inset var(--mark) 0 0 var(--l);border-co
 .tbl:not([data-phone=grid]) :is(th,td):is(.pin-s,.pin-e){position:static;box-shadow:none}
 .tbl:not([data-phone=grid]) :is(th,td):is(.pin-s-edge,.pin-e-edge)::before{content:none}
 .tbl:not([data-phone=grid]) tbody tr.tap:hover>td{background:none}
-.tbl:not([data-phone=grid]) .p-title{display:block;order:1;flex:1;min-width:0;white-space:normal}
+.tbl:not([data-phone=grid]) .p-title{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;order:1;flex:1 1 calc(10 * var(--s4));min-width:0;max-width:none;overflow:hidden;overflow-wrap:anywhere;white-space:normal}
+.tbl:not([data-phone=grid]) .p-title :is(.tbtr,.tbf,.tbtx){display:inline;overflow:visible}
 .tbl:not([data-phone=grid]) .p-tag{display:block;order:2}
 .tbl:not([data-phone=grid]) .p-value{display:block;order:3;text-align:end}
 .tbl:not([data-phone=grid]) .p-value.k-act.nil{display:none}

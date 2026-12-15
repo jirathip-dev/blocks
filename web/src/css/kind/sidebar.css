@@ -23,6 +23,7 @@
 img.sdi{height:var(--icon);object-fit:contain}
 svg.sdi{height:var(--icon)}
 .sdl{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.sdp .sdl{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow-wrap:anywhere;white-space:normal;text-overflow:clip}
 .sdk .tag{flex:none;background:var(--card);font-weight:400}
 .sdk .tag.bad{color:var(--r)}
 .sdc{flex:none;width:var(--s4);text-align:center;color:var(--mute);font-style:normal}

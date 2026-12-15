@@ -2655,7 +2655,7 @@ function heat({ b, hooks: hooks4 }) {
       }
     });
     const inner = action === void 0 ? h("span", "v", null, lb, h("span", "b-sr", null, said2(b, row7.name, col, c))) : h("button", "", attrs(action), lb);
-    return h("td", `${c.value == null ? "e" : `s${step2(c.value, r)}`}${on ? " sel" : ""}`, { key: col }, inner);
+    return h("td", `${c.value == null ? "e" : `s${step2(c.value, r)}`}${on ? " sel" : ""}`, { key: col, title: said2(b, row7.name, col, c) }, inner);
   };
   const keys4 = (e) => {
     const [dr, dc] = { ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1] }[e.key] ?? [];

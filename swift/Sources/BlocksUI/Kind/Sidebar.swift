@@ -188,7 +188,7 @@ internal struct SidebarBlock: View {
         HStack(spacing: Token.s2) {
             if shows { icon(e) }
             if labels {
-                Text(e.label).ui(Token.fs, e.current ? .semibold : .regular, look).lineLimit(1)
+                Text(e.label).ui(Token.fs, e.current ? .semibold : .regular, look).lineLimit(2)
                 Spacer(minLength: 0)
                 if let badge = e.badge {
                     Text(badge.count > 99 ? "99+" : String(badge.count)).ui(Token.meta, .regular, look)

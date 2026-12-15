@@ -63,7 +63,7 @@ internal struct DrawerBlock: View {
 
     private var header: some View {
         HStack(alignment: .firstTextBaseline, spacing: Token.s2) {
-            Text(block.title).ui(Token.s4, .semibold, look).lineLimit(1)
+            Text(block.title).ui(Token.s4, .semibold, look).lineLimit(2)
             if let meta = block.meta {
                 Text(meta).ui(Token.meta, .regular, look).foregroundStyle(look.palette.mute).lineLimit(1)
             }

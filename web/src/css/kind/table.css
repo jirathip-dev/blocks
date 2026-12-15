@@ -207,7 +207,8 @@
 .tbl:not([data-phone=grid]) :is(th,td):is(.pin-s,.pin-e){position:static;box-shadow:none}
 .tbl:not([data-phone=grid]) :is(th,td):is(.pin-s-edge,.pin-e-edge)::before{content:none}
 .tbl:not([data-phone=grid]) tbody tr.tap:hover>td{background:none}
-.tbl:not([data-phone=grid]) .p-title{display:block;order:1;flex:1;min-width:0;white-space:normal}
+.tbl:not([data-phone=grid]) .p-title{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;order:1;flex:1 1 calc(10 * var(--s4));min-width:0;max-width:none;overflow:hidden;overflow-wrap:anywhere;white-space:normal}
+.tbl:not([data-phone=grid]) .p-title :is(.tbtr,.tbf,.tbtx){display:inline;overflow:visible}
 .tbl:not([data-phone=grid]) .p-tag{display:block;order:2}
 .tbl:not([data-phone=grid]) .p-value{display:block;order:3;text-align:end}
 .tbl:not([data-phone=grid]) .p-value.k-act.nil{display:none}

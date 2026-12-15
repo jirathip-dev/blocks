@@ -176,8 +176,11 @@ internal struct HeatBlock: View {
         let ink = (step ?? 0) >= 4 ? p.card : x.value == nil ? p.mute : p.foreground
         let face = ZStack {
             HeatFill(step: step, tone: m.tone(p))
-            Text(x.label ?? (x.value == nil ? "–" : "")).ui(Token.meta, .regular, look).foregroundStyle(ink)
-                .lineLimit(1).truncationMode(.tail).padding(.horizontal, Scale.pad)
+            ViewThatFits(in: .horizontal) {
+                Text(x.label ?? (x.value == nil ? "–" : "")).ui(Token.meta, .regular, look).foregroundStyle(ink)
+                    .lineLimit(1).padding(.horizontal, Scale.pad)
+                Color.clear
+            }
             if on {
                 Rectangle().strokeBorder(p.card, lineWidth: seam * 2)
                 Rectangle().strokeBorder(p.foreground, lineWidth: seam)

@@ -70,7 +70,7 @@ export function heat({ b, hooks }: V<Heat>) {
       },
     });
     const inner = action === undefined ? h("span", "v", null, lb, h("span", "b-sr", null, said(b, row.name, col, c))) : h("button", "", attrs(action), lb);
-    return h("td", `${c.value == null ? "e" : `s${step(c.value, r)}`}${on ? " sel" : ""}`, { key: col }, inner);
+    return h("td", `${c.value == null ? "e" : `s${step(c.value, r)}`}${on ? " sel" : ""}`, { key: col, title: said(b, row.name, col, c) }, inner);
   };
   const keys = (e: KeyboardEvent) => {
     const [dr, dc] = { ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1] }[e.key] ?? [];
