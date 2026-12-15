@@ -10,6 +10,7 @@ import { btn, SourceIndexContext, type V } from "../draw.ts";
 import { h } from "../h.ts";
 import { pressed } from "../chrome.ts";
 import { shutOver } from "../../../src/cite.ts";
+import { holder, layer, useBackdrop } from "../backdrop.ts";
 
 const GROUP: Record<string, string> = { waiting: "needs", blocked: "needs", asleep: "idle", in: "working" };
 const SH: Record<string, string> = { needs: "r", working: "g" };
@@ -63,6 +64,7 @@ export function section({ b, hooks }: V<Section>) {
   useLayoutEffect(() => {
     if (ref.current) shutOver(ref.current, open === false ? b.blocks : null);
   }, [b.blocks, open]);
+  useBackdrop(ref, b.backdrop);
   const lanes = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => {
     const row = lanes.current;
@@ -86,5 +88,5 @@ export function section({ b, hooks }: V<Section>) {
     return h("section", cls, { ...at, ref }, head, h("div", "lanes", { ref: lanes }, ...row));
   }
   const body = b.columns ? [h("div", "cols", null, ...kids(b.blocks))] : kids(b.blocks);
-  return h("section", cls, { ...at, ref }, bar, head, ...body, b.footer ? h("p", "m foot", null, b.footer) : null, foot);
+  return h("section", holder(cls, b.backdrop), { ...at, ref }, layer(b.backdrop), bar, head, ...body, b.footer ? h("p", "m foot", null, b.footer) : null, foot);
 }

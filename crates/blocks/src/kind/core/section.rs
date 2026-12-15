@@ -3,7 +3,8 @@ use serde::{Deserialize, Serialize};
 use crate::gesture::{Dir, Nudge, Rules, Word};
 use crate::kind::sample::text;
 use crate::kind::{
-    Act, Block, Card, CardMove, Fit, Gesture, List, SectionColumn, SectionFold, Tap, Tool, ToolKind, ToolState,
+    Act, BackdropLayer, BackdropFrames, BackdropItem, BackdropLand, BackdropLook, BackdropSpot, Block, Card, Facing, Hero,
+    HeroLayout, Toward, CardMove, Fit, Gesture, List, SectionColumn, SectionFold, Tap, Tool, ToolKind, ToolState,
     TraceItem, TraceItemState,
 };
 
@@ -43,7 +44,7 @@ wire! {
 }
 
 kind! {
-    /// A titled group of blocks; `frame` (`"inset"`) wraps its blocks in a subtle nested surface container; with `fold`, its header folds it and the app keeps whether it is open; with `look: "trace"`, it draws a compact collapsible vertical trace rail whose summary is derived from its steps when `header` is omitted; with `columns`, its blocks sit side by side; with `side` (`true` or "end", or "start") a screen's own section sits in a column beside the main one (web, React and HTML), which folds to a rail with its header drawn upright when every section there is shut, and with `drawer` leaves the page at phone widths for a drawer its labelled button opens; a side section's `bar` is a top row of round glass icon actions with no title and its `foot` a footer pinned to the column's bottom, and its current row is a soft pill; with `move` it is a board: its sections are lanes side by side, each with its header, its count and its cards (its lists' card rows), and a card drags to another lane or steps there by keys or named actions, sending a `CardMove`.
+    /// A titled group of blocks; `frame` (`"inset"`) wraps its blocks in a subtle nested surface container; with `fold`, its header folds it and the app keeps whether it is open; with `look: "trace"`, it draws a compact collapsible vertical trace rail whose summary is derived from its steps when `header` is omitted; with `columns`, its blocks sit side by side; with `side` (`true` or "end", or "start") a screen's own section sits in a column beside the main one (web, React and HTML), which folds to a rail with its header drawn upright when every section there is shut, and with `drawer` leaves the page at phone widths for a drawer its labelled button opens; a side section's `bar` is a top row of round glass icon actions with no title and its `foot` a footer pinned to the column's bottom, and its current row is a soft pill; with `move` it is a board: its sections are lanes side by side, each with its header, its count and its cards (its lists' card rows), and a card drags to another lane or steps there by keys or named actions, sending a `CardMove`; with `backdrop` (not on a side section or a board), images fill its box behind its blocks, face the pointer, drift on scroll and may land on another block.
     pub struct Section {
         id: Option<String>,
         header: Option<String>,
@@ -61,6 +62,7 @@ kind! {
         stretch: Option<Gesture>,
         #[serde(rename = "move")]
         moves: Option<Gesture>,
+        backdrop: Option<BackdropLayer>,
     }
 }
 
@@ -91,7 +93,71 @@ pub(super) fn sample() -> Vec<Block> {
         board(),
         trace(),
         trace_live(),
+        backdrop(),
     ]
+}
+
+type Bird = (u8, u8, u8, Option<(u8, u8)>, Option<(&'static str, u8)>);
+
+const FLOCK: [Bird; 22] = [
+    (8, 18, 30, Some((10, 12)), None),
+    (17, 57, 95, Some((13, 87)), Some(("mac", 16))),
+    (24, 30, 55, Some((30, 18)), None),
+    (12, 80, 70, None, None),
+    (5, 45, 20, None, None),
+    (27, 84, 40, Some((24, 76)), None),
+    (36, 14, 15, None, None),
+    (47, 9, 35, Some((52, 10)), None),
+    (58, 15, 10, None, None),
+    (66, 8, 45, Some((76, 14)), None),
+    (78, 22, 80, Some((86, 22)), Some(("phone", 50))),
+    (90, 12, 25, None, None),
+    (95, 40, 50, Some((92, 74)), None),
+    (84, 48, 90, Some((70, 84)), Some(("mac", 78))),
+    (75, 74, 35, None, None),
+    (88, 85, 60, Some((84, 92)), None),
+    (62, 88, 20, None, None),
+    (46, 82, 50, Some((50, 80)), None),
+    (35, 93, 15, None, None),
+    (3, 94, 25, None, None),
+    (97, 70, 15, None, None),
+    (20, 6, 20, None, None),
+];
+
+pub(crate) fn flock(n: usize) -> BackdropLayer {
+    let frames = BackdropFrames::new("/media/bird.svg")
+        .faces(Facing::Right)
+        .looks(vec![BackdropLook::new(Toward::Up, "/media/bird-up.svg")])
+        .blink("/media/bird-blink.svg");
+    let items = FLOCK.iter().take(n).map(|&(x, y, depth, compact, land)| {
+        let item = BackdropItem::new(frames.clone(), BackdropSpot::new(x, y), depth);
+        let item = match compact {
+            Some((cx, cy)) => item.compact(BackdropSpot::new(cx, cy)),
+            None => item,
+        };
+        match land {
+            Some((on, at)) => item.land(BackdropLand::new(on, at)),
+            None => item,
+        }
+    });
+    BackdropLayer::new("A flock of birds", items.collect())
+}
+
+fn backdrop() -> Block {
+    let device = |id: &str, title: &str| Block::Card(Box::new(Card::new().id(id).title(title)));
+    let copy = Hero::new("cooee")
+        .id("backdrop-copy")
+        .layout(HeroLayout::Center)
+        .subtitle("Talk to your crew, right where the work happens.");
+    let hero = Section::new(vec![Block::Hero(Box::new(copy))])
+        .id("backdrop-hero")
+        .backdrop(flock(FLOCK.len()));
+    let stage = Section::new(vec![device("mac", "Mac"), device("phone", "Phone")])
+        .id("backdrop-stage")
+        .columns(true);
+    Block::Section(Box::new(
+        Section::new(vec![Block::Section(Box::new(hero)), Block::Section(Box::new(stage))]).id("backdrop"),
+    ))
 }
 
 fn trace() -> Block {
@@ -217,6 +283,14 @@ impl Section {
         let bare = self.header.as_deref().is_none_or(str::is_empty);
         let trace = self.look == Some(SectionLook::Trace);
         let sided = matches!(self.side, Some(SectionSide::Flag(true) | SectionSide::Edge(SectionEdge::Start | SectionEdge::End)));
+        if let Some(b) = &self.backdrop {
+            if sided || self.moves.is_some() {
+                return Some("a backdrop on a side section or a board".into());
+            }
+            if let Some(why) = b.unfit() {
+                return Some(why);
+            }
+        }
         if self.drawer.is_some() && !sided {
             return Some("drawer is set on a section that is not a side section".into());
         }

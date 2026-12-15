@@ -2,56 +2,12 @@ use std::collections::{BTreeMap, BTreeSet};
 
 use crate::gesture::Word;
 use crate::kind::{astray, linkable, stray, tracks, Block, Fallback, Fields, HoverCard, Row, Screen, Tap};
-use serde::Serialize;
 use serde_json::{Map, Value};
 
-/// What makes a screen unfit to send: a server checks its own before it serves it.
-#[derive(Clone, Debug, PartialEq, Eq, Serialize)]
-#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
-#[serde(tag = "fault", rename_all = "kebab-case")]
-pub enum Fault {
-    Twice {
-        id: String,
-        at: [String; 2],
-    },
-    ActTwice {
-        block: String,
-        action: String,
-        at: [String; 2],
-    },
-    Unnamed {
-        kind: String,
-    },
-    Unknown {
-        kind: String,
-    },
-    Shape {
-        kind: String,
-        why: String,
-    },
-    Extra {
-        kind: String,
-        field: String,
-    },
-    Clash {
-        kind: String,
-    },
-    Bare {
-        kind: String,
-        id: String,
-    },
-    State {
-        key: String,
-    },
-    Link {
-        at: String,
-        url: String,
-    },
-    Aim {
-        field: String,
-        id: String,
-    },
-}
+mod fault;
+mod land;
+
+pub use fault::Fault;
 
 /// A screen as it goes on the wire: typed in with its fallbacks written, or read in as JSON.
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -186,6 +142,7 @@ struct Walk<'a> {
     keys: Vec<String>,
     rows: BTreeSet<String>,
     aims: Vec<(String, String)>,
+    lands: Vec<land::Land>,
     out: Vec<Fault>,
 }
 
@@ -236,6 +193,7 @@ impl Walk<'_> {
                 self.sends(&v, &p, &s);
             }
             self.core(&k, o, top);
+            self.lands.extend(land::of(o, at));
             for (p, c) in placed(o) {
                 self.placement(&k, o, &p, c);
                 self.block(c, &format!("{at}/{p}"), scope);
@@ -389,6 +347,7 @@ impl Built {
         w.block(&self.0, "", "");
         let aims = w.aims.into_iter().filter(|(_, id)| !w.rows.contains(id));
         w.out.extend(aims.map(|(field, id)| Fault::Aim { field, id }));
+        w.out.extend(land::faults(w.lands, &w.ids));
         let (mut declared, mut state) = (BTreeSet::new(), BTreeSet::new());
         state.extend(w.keys.iter().filter(|k| !declared.insert(k.as_str())).cloned());
         let mut used = vec![];

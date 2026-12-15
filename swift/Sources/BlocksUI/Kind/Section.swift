@@ -62,6 +62,9 @@ internal struct SectionBlock: View {
                 if let foot = block.foot { SideFoot(foot: foot) }
             }
         }
+        .background {
+            if let backdrop = block.backdrop, block.fold?.open != false { BackdropStill(backdrop: backdrop) }
+        }
     }
 }
 

@@ -1,0 +1,142 @@
+{
+  "actions": [
+    {
+      "action": "start",
+      "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it"
+    }
+  ],
+  "backdrop": {
+    "items": [
+      {
+        "at": {
+          "x": 8,
+          "y": 18
+        },
+        "compact": {
+          "x": 10,
+          "y": 12
+        },
+        "depth": 30,
+        "image": {
+          "blink": "/media/bird-blink.svg",
+          "faces": "right",
+          "looks": [
+            {
+              "src": "/media/bird-up.svg",
+              "toward": "up"
+            }
+          ],
+          "rest": "/media/bird.svg"
+        }
+      },
+      {
+        "at": {
+          "x": 17,
+          "y": 57
+        },
+        "compact": {
+          "x": 13,
+          "y": 87
+        },
+        "depth": 95,
+        "image": {
+          "blink": "/media/bird-blink.svg",
+          "faces": "right",
+          "looks": [
+            {
+              "src": "/media/bird-up.svg",
+              "toward": "up"
+            }
+          ],
+          "rest": "/media/bird.svg"
+        }
+      },
+      {
+        "at": {
+          "x": 24,
+          "y": 30
+        },
+        "compact": {
+          "x": 30,
+          "y": 18
+        },
+        "depth": 55,
+        "image": {
+          "blink": "/media/bird-blink.svg",
+          "faces": "right",
+          "looks": [
+            {
+              "src": "/media/bird-up.svg",
+              "toward": "up"
+            }
+          ],
+          "rest": "/media/bird.svg"
+        }
+      },
+      {
+        "at": {
+          "x": 12,
+          "y": 80
+        },
+        "depth": 70,
+        "image": {
+          "blink": "/media/bird-blink.svg",
+          "faces": "right",
+          "looks": [
+            {
+              "src": "/media/bird-up.svg",
+              "toward": "up"
+            }
+          ],
+          "rest": "/media/bird.svg"
+        }
+      },
+      {
+        "at": {
+          "x": 5,
+          "y": 45
+        },
+        "depth": 20,
+        "image": {
+          "blink": "/media/bird-blink.svg",
+          "faces": "right",
+          "looks": [
+            {
+              "src": "/media/bird-up.svg",
+              "toward": "up"
+            }
+          ],
+          "rest": "/media/bird.svg"
+        }
+      },
+      {
+        "at": {
+          "x": 27,
+          "y": 84
+        },
+        "compact": {
+          "x": 24,
+          "y": 76
+        },
+        "depth": 40,
+        "image": {
+          "blink": "/media/bird-blink.svg",
+          "faces": "right",
+          "looks": [
+            {
+              "src": "/media/bird-up.svg",
+              "toward": "up"
+            }
+          ],
+          "rest": "/media/bird.svg"
+        }
+      }
+    ],
+    "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it"
+  },
+  "id": "backdrop",
+  "layout": "center",
+  "subtitle": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+  "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+  "type": "hero"
+}

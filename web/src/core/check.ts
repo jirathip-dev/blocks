@@ -325,6 +325,7 @@ class Walk {
   keys: string[] = [];
   rows = new Set<string>();
   aims: [string, string][] = [];
+  lands: [string, string, string][] = [];
   out: Fault[] = [];
   app: readonly string[];
   constructor(app: readonly string[]) {
@@ -355,6 +356,8 @@ class Walk {
       else if (kind === "command") this.commands(top, at, inner);
       else this.sends(sentOnce(top), at, inner);
       this.core(kind, v, top);
+      const items = isObj(v["backdrop"]) && Array.isArray(v["backdrop"]["items"]) ? v["backdrop"]["items"] : [];
+      items.forEach((it, i) => isObj(it) && isObj(it["land"]) && typeof it["land"]["on"] === "string" && this.lands.push([at, `${at}/backdrop/items/${i}`, it["land"]["on"]]));
       const own = (kind === "screen" && v["focus"] !== true) || kind === "modal" || kind === "sheet";
       for (const [p, c] of placed(v)) {
         if (isObj(c) && c["type"] === "section" && c["side"] === true && !(own && p.startsWith("blocks/")))
@@ -467,6 +470,7 @@ export function check(screen: unknown, app: readonly string[] = []): Fault[] {
   if (isObj(screen) && isObj(screen["state"])) w.keys.push(...sorted(screen["state"]));
   w.block(screen, "", "");
   for (const [field, id] of w.aims) if (!w.rows.has(id)) w.out.push({ fault: "aim", field, id });
+  for (const [holder, item, on] of w.lands) if (`${w.ids.get(on) ?? holder}/`.startsWith(`${holder}/`)) w.out.push({ fault: "land", item, on });
   const declared = new Set<string>();
   const twice = w.keys.filter((k) => declared.has(k) || !declared.add(k));
   const used: string[] = [];

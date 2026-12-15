@@ -237,6 +237,76 @@ public struct AxisScale: RawRepresentable, Hashable, Codable, Equatable, Sendabl
     public static let all: [Self] = [.number, .time]
 }
 
+public struct BackdropFrames: Codable, Equatable, Sendable {
+    public var blink: String?
+    public var faces: Facing?
+    public var looks: [BackdropLook]?
+    public var rest: String
+
+    public init(blink: String? = nil, faces: Facing? = nil, looks: [BackdropLook]? = nil, rest: String) {
+        self.blink = blink
+        self.faces = faces
+        self.looks = looks
+        self.rest = rest
+    }
+}
+
+public struct BackdropItem: Codable, Equatable, Sendable {
+    public var at: BackdropSpot
+    public var compact: BackdropSpot?
+    public var depth: UInt8
+    public var image: BackdropFrames
+    public var land: BackdropLand?
+
+    public init(at: BackdropSpot, compact: BackdropSpot? = nil, depth: UInt8, image: BackdropFrames, land: BackdropLand? = nil) {
+        self.at = at
+        self.compact = compact
+        self.depth = depth
+        self.image = image
+        self.land = land
+    }
+}
+
+public struct BackdropLand: Codable, Equatable, Sendable {
+    public var on: String
+    public var x: UInt8
+
+    public init(on: String, x: UInt8) {
+        self.on = on
+        self.x = x
+    }
+}
+
+public struct BackdropLayer: Codable, Equatable, Sendable {
+    public var items: [BackdropItem]
+    public var label: String
+
+    public init(items: [BackdropItem], label: String) {
+        self.items = items
+        self.label = label
+    }
+}
+
+public struct BackdropLook: Codable, Equatable, Sendable {
+    public var src: String
+    public var toward: Toward
+
+    public init(src: String, toward: Toward) {
+        self.src = src
+        self.toward = toward
+    }
+}
+
+public struct BackdropSpot: Codable, Equatable, Sendable {
+    public var x: UInt8
+    public var y: UInt8
+
+    public init(x: UInt8, y: UInt8) {
+        self.x = x
+        self.y = y
+    }
+}
+
 public struct BadgedCell: Codable, Equatable, Sendable {
     public var badge: CellBadge
     public var value: CellValue
@@ -1657,6 +1727,14 @@ public struct FaceName: RawRepresentable, Hashable, Codable, Equatable, Sendable
     public static let all: [Self] = [.kook, .owo, .zap, .tin, .bit, .dj, .moss, .cat]
 }
 
+public struct Facing: RawRepresentable, Hashable, Codable, Equatable, Sendable {
+    public let rawValue: String
+    public init(rawValue: String) { self.rawValue = rawValue }
+    public static let left = Self(rawValue: "left")
+    public static let right = Self(rawValue: "right")
+    public static let all: [Self] = [.left, .right]
+}
+
 public struct Fallback: Codable, Equatable, Sendable {
     public var subtitle: String?
     public var tap: Tap?
@@ -2353,6 +2431,7 @@ public struct Hello: Codable, Equatable, Sendable {
 
 public struct Hero: Codable, Equatable, Sendable {
     public var actions: [Act]?
+    public var backdrop: BackdropLayer?
     public var id: String?
     public var layout: HeroLayout?
     public var logo: String?
@@ -2362,8 +2441,9 @@ public struct Hero: Codable, Equatable, Sendable {
     public var title: String
     public var wordmark: String?
 
-    public init(actions: [Act]? = nil, id: String? = nil, layout: HeroLayout? = nil, logo: String? = nil, media: Media? = nil, show: Expr? = nil, subtitle: String? = nil, title: String, wordmark: String? = nil) {
+    public init(actions: [Act]? = nil, backdrop: BackdropLayer? = nil, id: String? = nil, layout: HeroLayout? = nil, logo: String? = nil, media: Media? = nil, show: Expr? = nil, subtitle: String? = nil, title: String, wordmark: String? = nil) {
         self.actions = actions
+        self.backdrop = backdrop
         self.id = id
         self.layout = layout
         self.logo = logo
@@ -4943,6 +5023,7 @@ public struct SecretField: Codable, Equatable, Sendable {
 }
 
 public struct Section: Codable, Equatable, Sendable {
+    public var backdrop: BackdropLayer?
     public var bar: [Act]?
     public var blocks: [Block]
     public var column: SectionColumn?
@@ -4960,7 +5041,8 @@ public struct Section: Codable, Equatable, Sendable {
     public var side: SectionSide?
     public var stretch: Gesture?
 
-    public init(bar: [Act]? = nil, blocks: [Block], column: SectionColumn? = nil, columns: Bool? = nil, drawer: String? = nil, fold: SectionFold? = nil, foot: SectionFoot? = nil, footer: String? = nil, frame: SectionFrame? = nil, header: String? = nil, id: String? = nil, look: SectionLook? = nil, move: Gesture? = nil, show: Expr? = nil, side: SectionSide? = nil, stretch: Gesture? = nil) {
+    public init(backdrop: BackdropLayer? = nil, bar: [Act]? = nil, blocks: [Block], column: SectionColumn? = nil, columns: Bool? = nil, drawer: String? = nil, fold: SectionFold? = nil, foot: SectionFoot? = nil, footer: String? = nil, frame: SectionFrame? = nil, header: String? = nil, id: String? = nil, look: SectionLook? = nil, move: Gesture? = nil, show: Expr? = nil, side: SectionSide? = nil, stretch: Gesture? = nil) {
+        self.backdrop = backdrop
         self.bar = bar
         self.blocks = blocks
         self.column = column
@@ -6627,6 +6709,21 @@ public struct Total: RawRepresentable, Hashable, Codable, Equatable, Sendable {
     public static let avg = Self(rawValue: "avg")
     public static let count = Self(rawValue: "count")
     public static let all: [Self] = [.sum, .avg, .count]
+}
+
+public struct Toward: RawRepresentable, Hashable, Codable, Equatable, Sendable {
+    public let rawValue: String
+    public init(rawValue: String) { self.rawValue = rawValue }
+    public static let front = Self(rawValue: "front")
+    public static let left = Self(rawValue: "left")
+    public static let right = Self(rawValue: "right")
+    public static let up = Self(rawValue: "up")
+    public static let down = Self(rawValue: "down")
+    public static let upLeft = Self(rawValue: "up-left")
+    public static let upRight = Self(rawValue: "up-right")
+    public static let downLeft = Self(rawValue: "down-left")
+    public static let downRight = Self(rawValue: "down-right")
+    public static let all: [Self] = [.front, .left, .right, .up, .down, .upLeft, .upRight, .downLeft, .downRight]
 }
 
 public struct Trace: Codable, Equatable, Sendable {

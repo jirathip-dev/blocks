@@ -65,7 +65,7 @@ Guard version 19. A new error fails `blocks check`; a warning never fails.
 | `render/no-size` | error | 2 | a drawn block has no width or no height | Give the block content, or hide it with `show`. |
 | `lint/old-kind` | warn | 14 | a block under a kind's older name, read and drawn until the version that retires it | Write the kind that took it, as the finding names. |
 | `render/overflow` | error | 2 | a block leaves the 390 px width, or the page scrolls sideways | Let the block wrap: remove the fixed width or the unbroken text that holds it open. |
-| `render/overlap` | error | 2 | two sibling blocks cover each other | Remove the app rule that positions the block; let the layout place it. |
+| `render/overlap` | error | 2 | two sibling blocks cover each other, or a backdrop item and its holder's words or buttons | Remove the app rule that positions the block; let the layout place it. For a backdrop item, move its `at` or `compact` clear of the words. |
 | `lint/overlay-stack` | error | 11 | a control inside a modal or sheet whose `tap.sheet` opens another overlay; not a `tap.open` screen, an action that closes it or a destructive `confirm` | Keep one overlay deep: open the next part as a screen with `tap.open`, or send an action that closes this overlay first. |
 | `lint/placeholder` | error | 10 | placeholder content in a text, label, title or table cell, such as Lorem, TODO or John Doe | Write the real content; add an app's own stand-in words to `.blocks/guard.json`'s `placeholders`. |
 | `lint/primary-twice` | error | 1 | two primary buttons among one block's children, or one at the top of a screen that has done | Keep one primary action in a group; make the others `plain`. |

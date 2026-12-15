@@ -34,6 +34,18 @@ export type Autosave = { action: string; state?: SaveState | null; version?: str
 
 export type AxisScale = "number" | "time";
 
+export type BackdropFrames = { blink?: string | null; faces?: Facing | null; looks?: BackdropLook[] | null; rest: string };
+
+export type BackdropItem = { at: BackdropSpot; compact?: BackdropSpot | null; depth: number; image: BackdropFrames; land?: BackdropLand | null };
+
+export type BackdropLand = { on: string; x: number };
+
+export type BackdropLayer = { items: BackdropItem[]; label: string };
+
+export type BackdropLook = { src: string; toward: Toward };
+
+export type BackdropSpot = { x: number; y: number };
+
 export type BadgedCell = { badge: CellBadge; value: CellValue };
 
 export type Band = { blocks?: Block[] | null; header?: string | null; id: string; rows?: SceneRow[] | null; type: string };
@@ -172,6 +184,8 @@ export type Face = { face?: FaceName | null; id?: string | null; name: string; s
 
 export type FaceName = "kook" | "owo" | "zap" | "tin" | "bit" | "dj" | "moss" | "cat";
 
+export type Facing = "left" | "right";
+
 export type Fallback = { subtitle?: string | null; tap?: Tap | null; title: string };
 
 export type Field = ({ type: "text" } & TextField) | ({ type: "toggle" } & ToggleField) | ({ type: "picker" } & PickerField) | ({ type: "secret" } & SecretField) | ({ type: "search" } & SearchField) | ({ type: "upload" } & UploadField) | ({ type: "scan" } & ScanField) | ({ type: "slider" } & SliderField) | ({ type: "tick" } & TickField) | ({ type: "date" } & DateField) | ({ type: "time" } & TimeField) | ({ type: "colour" } & ColourField) | ({ type: "signature" } & SignatureField) | ({ type: "number" } & NumberField) | ({ type: "cascader" } & CascaderField) | (OtherField & { [key: string]: unknown });
@@ -256,7 +270,7 @@ export type HeatTone = "info" | "ok" | "warn" | "bad" | "accent" | "mute";
 
 export type Hello = { epoch: string; keys: number; sid: string; v: number };
 
-export type Hero = { actions?: Act[] | null; id?: string | null; layout?: HeroLayout | null; logo?: string | null; media?: Media | null; show?: Expr | null; subtitle?: string | null; title: string; wordmark?: string | null };
+export type Hero = { actions?: Act[] | null; backdrop?: BackdropLayer | null; id?: string | null; layout?: HeroLayout | null; logo?: string | null; media?: Media | null; show?: Expr | null; subtitle?: string | null; title: string; wordmark?: string | null };
 
 export type HeroLayout = "start" | "center";
 
@@ -524,7 +538,7 @@ export type Secret = { action: string; id?: string | null; label?: string | null
 
 export type SecretField = { badge?: Label | null; changed?: boolean | null; checks?: Check[] | null; default?: FieldDefault | null; divider?: boolean | null; doc?: string | null; enabled?: Expr | null; error?: string | null; label?: string | null; name: string; open?: boolean | null; placeholder?: string | null; prefix?: Affix | null; reveal?: boolean | null; set?: boolean | null; show?: Expr | null; suffix?: Affix | null; value?: string | null; was?: string | null };
 
-export type Section = { bar?: Act[] | null; blocks: Block[]; column?: SectionColumn | null; columns?: boolean | null; drawer?: string | null; fold?: SectionFold | null; foot?: SectionFoot | null; footer?: string | null; frame?: SectionFrame | null; header?: string | null; id?: string | null; look?: SectionLook | null; move?: Gesture | null; show?: Expr | null; side?: SectionSide | null; stretch?: Gesture | null };
+export type Section = { backdrop?: BackdropLayer | null; bar?: Act[] | null; blocks: Block[]; column?: SectionColumn | null; columns?: boolean | null; drawer?: string | null; fold?: SectionFold | null; foot?: SectionFoot | null; footer?: string | null; frame?: SectionFrame | null; header?: string | null; id?: string | null; look?: SectionLook | null; move?: Gesture | null; show?: Expr | null; side?: SectionSide | null; stretch?: Gesture | null };
 
 export type SectionColumn = { fill?: number | null; max?: number | null; min?: number | null; width?: number | null };
 
@@ -705,6 +719,8 @@ export type ToolbarPriority = "normal" | "low";
 export type ToolbarStyle = "actions" | "status";
 
 export type Total = "sum" | "avg" | "count";
+
+export type Toward = "front" | "left" | "right" | "up" | "down" | "up-left" | "up-right" | "down-left" | "down-right";
 
 export type Trace = { name: string; tone?: Tone | null; x: number[]; y: number[] };
 

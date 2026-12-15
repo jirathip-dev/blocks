@@ -4,6 +4,7 @@ import { fire, offable, sends, urlOf } from "../act.ts";
 import type { Ctx } from "../ctx.ts";
 import { btn, el, h } from "../dom.ts";
 import { figure } from "./media.ts";
+import { behind } from "../backdrop.ts";
 
 const art = (src: string, cls = "") => {
   const i = Object.assign(el("img", cls), { src, alt: "" });
@@ -34,5 +35,6 @@ export function hero(b: Hero, c: Ctx): HTMLElement {
     return offable(m, a);
   });
   if (acts.length) x.append(h("div", "bar b-hero__actions", ...acts));
+  if (b.backdrop) behind(x, b.backdrop);
   return x;
 }

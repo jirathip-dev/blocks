@@ -1,0 +1,142 @@
+{
+  "type": "hero",
+  "id": "backdrop",
+  "title": "Blocks",
+  "subtitle": "One shape, three renderers",
+  "actions": [
+    {
+      "label": "Start",
+      "action": "start"
+    }
+  ],
+  "layout": "center",
+  "backdrop": {
+    "label": "A flock of birds",
+    "items": [
+      {
+        "image": {
+          "rest": "/media/bird.svg",
+          "faces": "right",
+          "looks": [
+            {
+              "toward": "up",
+              "src": "/media/bird-up.svg"
+            }
+          ],
+          "blink": "/media/bird-blink.svg"
+        },
+        "at": {
+          "x": 8,
+          "y": 18
+        },
+        "compact": {
+          "x": 10,
+          "y": 12
+        },
+        "depth": 30
+      },
+      {
+        "image": {
+          "rest": "/media/bird.svg",
+          "faces": "right",
+          "looks": [
+            {
+              "toward": "up",
+              "src": "/media/bird-up.svg"
+            }
+          ],
+          "blink": "/media/bird-blink.svg"
+        },
+        "at": {
+          "x": 17,
+          "y": 57
+        },
+        "compact": {
+          "x": 13,
+          "y": 87
+        },
+        "depth": 95
+      },
+      {
+        "image": {
+          "rest": "/media/bird.svg",
+          "faces": "right",
+          "looks": [
+            {
+              "toward": "up",
+              "src": "/media/bird-up.svg"
+            }
+          ],
+          "blink": "/media/bird-blink.svg"
+        },
+        "at": {
+          "x": 24,
+          "y": 30
+        },
+        "compact": {
+          "x": 30,
+          "y": 18
+        },
+        "depth": 55
+      },
+      {
+        "image": {
+          "rest": "/media/bird.svg",
+          "faces": "right",
+          "looks": [
+            {
+              "toward": "up",
+              "src": "/media/bird-up.svg"
+            }
+          ],
+          "blink": "/media/bird-blink.svg"
+        },
+        "at": {
+          "x": 12,
+          "y": 80
+        },
+        "depth": 70
+      },
+      {
+        "image": {
+          "rest": "/media/bird.svg",
+          "faces": "right",
+          "looks": [
+            {
+              "toward": "up",
+              "src": "/media/bird-up.svg"
+            }
+          ],
+          "blink": "/media/bird-blink.svg"
+        },
+        "at": {
+          "x": 5,
+          "y": 45
+        },
+        "depth": 20
+      },
+      {
+        "image": {
+          "rest": "/media/bird.svg",
+          "faces": "right",
+          "looks": [
+            {
+              "toward": "up",
+              "src": "/media/bird-up.svg"
+            }
+          ],
+          "blink": "/media/bird-blink.svg"
+        },
+        "at": {
+          "x": 27,
+          "y": 84
+        },
+        "compact": {
+          "x": 24,
+          "y": 76
+        },
+        "depth": 40
+      }
+    ]
+  }
+}

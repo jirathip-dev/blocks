@@ -1,0 +1,9 @@
+{
+  "kind": "hero",
+  "id": "backdrop",
+  "variant": "center",
+  "drawn": "native",
+  "role": "group",
+  "name": "Blocks",
+  "children": []
+}

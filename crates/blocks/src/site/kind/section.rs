@@ -1,6 +1,6 @@
 use serde_json::{Map, Value};
 
-use super::kids;
+use super::{backdrop, kids};
 use crate::site::write::{get, list, W};
 
 pub(super) fn draw(w: &mut W<'_>, b: &Value) {
@@ -12,18 +12,18 @@ pub(super) fn draw(w: &mut W<'_>, b: &Value) {
     attrs.extend(style.as_deref().map(|s| ("style", s)));
     let cols = b.get("columns") == Some(&Value::Bool(true));
     let inset = get(b, "frame") == Some("inset");
-    w.open_block(
-        "section",
-        match (cols, inset) {
-            (true, true) => "sec cl inset",
-            (true, false) => "sec cl",
-            (false, true) => "sec inset",
-            (false, false) => "sec",
-        },
-        b,
-        &attrs,
-    );
+    let class = match (cols, inset) {
+        (true, true) => "sec cl inset",
+        (true, false) => "sec cl",
+        (false, true) => "sec inset",
+        (false, false) => "sec",
+    };
     let fold = b.get("fold").and_then(|f| f.get("open")).and_then(Value::as_bool);
+    let shut = fold == Some(false);
+    w.open_block("section", &if shut { class.into() } else { backdrop::class(b, class) }, b, &attrs);
+    if !shut {
+        backdrop::draw(w, b);
+    }
     let bar = list(b, "bar");
     if !bar.is_empty() {
         w.open("div", "sbar", &[]);

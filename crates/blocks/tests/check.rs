@@ -3,6 +3,7 @@ use std::path::{Path, PathBuf};
 use blocks::{Built, Fault};
 use serde_json::{json, Value};
 
+mod backdrop;
 mod choice;
 mod extensions;
 mod footer;
@@ -233,6 +234,7 @@ fn faulty() -> Vec<(&'static str, Value, Vec<&'static str>)> {
             vec![],
         ),
         ("no-object", json!("screen"), vec![]),
+        ("backdrop-land", backdrop::lands(), vec![]),
     ]
 }
 
@@ -296,6 +298,7 @@ fn the_cases_cover_every_fault() {
         "bare",
         "clash",
         "extra",
+        "land",
         "link",
         "shape",
         "state",

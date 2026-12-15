@@ -39,6 +39,10 @@ export type Fault = {
     fault: "aim";
     field: string;
     id: string;
+} | {
+    fault: "land";
+    item: string;
+    on: string;
 };
 export type Shape = boolean | {
     type?: string | string[];

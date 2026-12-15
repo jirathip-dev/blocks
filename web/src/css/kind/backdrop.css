@@ -1,0 +1,16 @@
+:root{--bd-far:26px;--bd-near:92px;--bd-cfar:16px;--bd-cnear:56px;--bd-blur:3px;--bd-lift:6px;--bd-shade:18%;--bd-pc:1%;--bd-mid:-50%}
+.has-bd{position:relative}
+.has-bd>:not(.bd){position:relative;z-index:1}
+.bd{position:absolute;inset:0;z-index:0;overflow:visible;pointer-events:none;container-type:inline-size}
+.bd-i{--bd-lo:var(--bd-far);--bd-hi:var(--bd-near);--bd-d:var(--depth);position:absolute;left:calc(var(--x) * var(--bd-pc));top:calc(var(--y) * var(--bd-pc));width:calc(var(--bd-lo) + (var(--bd-hi) - var(--bd-lo)) * var(--bd-d) / 100);translate:var(--bd-mid) var(--bd-mid);pointer-events:none}
+.bd-i,.bd-f{filter:blur(calc(max(0, 25 - var(--bd-d)) / 25 * var(--bd-blur))) drop-shadow(0 calc(var(--bd-d) / 100 * var(--bd-lift)) calc(var(--bd-d) / 100 * var(--bd-lift)) color-mix(in oklab,var(--fg) var(--bd-shade),transparent))}
+.bd-i>.bd-f{filter:none}
+.bd-i>img,.bd-f>img{display:block;width:100%;height:auto}
+.bd-i>img[hidden],.bd-f>img[hidden]{display:none}
+.bd-f{display:block;width:100%}
+.bd[data-live] .bd-i,.bd[data-live] .bd-f{will-change:transform}
+@container (width < 600px){.bd-i{--bd-lo:var(--bd-cfar);--bd-hi:var(--bd-cnear);left:calc(var(--cx) * var(--bd-pc));top:calc(var(--cy) * var(--bd-pc))}.bd-i[data-wide]{display:none}}
+.has-perch{position:relative}
+.cols:has(>*>.bd-perch),.cols>:has(>.bd-perch){overflow:visible}
+.bd-perch{position:absolute;inset:0 0 auto;z-index:2;height:0;pointer-events:none}
+.bd-perch>.bd-f{--bd-d:100;position:absolute;left:calc(var(--lx) * var(--bd-pc));bottom:0;width:var(--bd-near);translate:var(--bd-mid) 0}

@@ -34,6 +34,7 @@ public struct BlockNode: View {
     private var drawn: some View {
         KindView(block: block)
             .modifier(Styled(type: block.type)).modifier(Figured(type: block.type)).modifier(Reported(block: block)).modifier(Identified(id: block.id))
+            .modifier(Landing(id: block.id))
     }
 }
 

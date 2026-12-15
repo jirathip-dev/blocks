@@ -40,7 +40,7 @@ public struct BlocksView: View {
             }
         }
         .environment(\.act, act).environment(\.acted, acted).environment(\.open, open ?? openAbove).environment(\.refresh, refresh)
-        .environment(\.openBeside, openBeside).environment(\.pending, pending)
+        .environment(\.openBeside, openBeside).environment(\.pending, pending).modifier(Perches(screen: json))
         .environment(\.openThread, openThread ?? threadAbove).environment(\.focus, focus).environment(\.picked, picked)
         .environment(\.card, CardContext(poster: source)).environment(\.screenId, block.id).environment(\.pictures, Pictures.of(json)).environment(\.today, json["locale"]?.string("today"))
         .environment(\.behaved, Behaved(view: Behaviour(json, state: state), state: state, edited: Set(edited.keys), set: set.union(edits.keys), seek: seeks(json, state: state)))

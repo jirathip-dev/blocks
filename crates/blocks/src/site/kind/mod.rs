@@ -2,6 +2,7 @@ use serde_json::Value;
 
 use super::write::{get, W};
 
+mod backdrop;
 mod fallback;
 mod marks;
 mod settle;

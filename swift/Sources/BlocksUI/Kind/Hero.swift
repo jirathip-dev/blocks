@@ -6,6 +6,12 @@ internal struct HeroBlock: View {
     internal let block: Hero
 
     internal var body: some View {
+        drawn.background {
+            if let backdrop = block.backdrop { BackdropStill(backdrop: backdrop) }
+        }
+    }
+
+    @ViewBuilder private var drawn: some View {
         if block.layout == .center {
             centred
         } else {

@@ -22,7 +22,8 @@ fn masked(url: &str) -> String {
 }
 
 pub(super) fn draw(w: &mut W<'_>, b: &Value) {
-    w.open_block("header", "hero", b, &[]);
+    w.open_block("header", &super::backdrop::class(b, "hero"), b, &[]);
+    super::backdrop::draw(w, b);
     let hidden = [("alt", ""), ("aria-hidden", "true")];
     if let Some(logo) = art(b, "logo") {
         w.open("img", "b-hero__logo", &[[("src", logo)].as_slice(), &hidden].concat());

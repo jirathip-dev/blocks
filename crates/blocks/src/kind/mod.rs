@@ -3,6 +3,7 @@ use serde::{Deserialize, Serialize};
 #[macro_use]
 mod macros;
 mod affix;
+mod backdrop;
 mod core;
 mod craft;
 mod field;
@@ -18,6 +19,7 @@ pub mod trace;
 pub(crate) mod tracks;
 
 pub use affix::*;
+pub use backdrop::*;
 pub(crate) use core::words as timeline_words;
 pub use core::*;
 pub use craft::*;

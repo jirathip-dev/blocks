@@ -69,6 +69,7 @@
   "section": { "long": ["header", "markdown"], "empty": "blocks", "many": "blocks" },
   "section-columns": { "long": ["header", "markdown"], "empty": "blocks", "why": "columns past the window scroll sideways by design, so many of them leave the screen's width: the many-row is a plain section's" },
   "section-trace": { "long": ["name", "summary", "body", "label"], "empty": "blocks", "many": "blocks" },
+  "section-backdrop": { "long": ["label", "title", "subtitle"], "why": "a backdrop holds at most 32 items that land on named blocks, so copies of its blocks would land nowhere and emptying them leaves an untitled section with nothing to draw: its many-row is the 22-item sample itself" },
   "section-trace-live": { "long": ["name", "summary", "body"], "empty": "blocks", "why": "a live trace section's many-row is section-trace-many" },
   "sheet": { "long": ["title", "markdown"], "empty": "blocks", "many": "blocks" },
   "sidebar": { "long": ["label", "title"], "empty": "groups", "many": "groups" },

@@ -77,6 +77,35 @@ export type Autosave = {
     wait?: number | null;
 };
 export type AxisScale = "number" | "time";
+export type BackdropFrames = {
+    blink?: string | null;
+    faces?: Facing | null;
+    looks?: BackdropLook[] | null;
+    rest: string;
+};
+export type BackdropItem = {
+    at: BackdropSpot;
+    compact?: BackdropSpot | null;
+    depth: number;
+    image: BackdropFrames;
+    land?: BackdropLand | null;
+};
+export type BackdropLand = {
+    on: string;
+    x: number;
+};
+export type BackdropLayer = {
+    items: BackdropItem[];
+    label: string;
+};
+export type BackdropLook = {
+    src: string;
+    toward: Toward;
+};
+export type BackdropSpot = {
+    x: number;
+    y: number;
+};
 export type BadgedCell = {
     badge: CellBadge;
     value: CellValue;
@@ -615,6 +644,7 @@ export type Face = {
     state?: LaneState | null;
 };
 export type FaceName = "kook" | "owo" | "zap" | "tin" | "bit" | "dj" | "moss" | "cat";
+export type Facing = "left" | "right";
 export type Fallback = {
     subtitle?: string | null;
     tap?: Tap | null;
@@ -879,6 +909,7 @@ export type Hello = {
 };
 export type Hero = {
     actions?: Act[] | null;
+    backdrop?: BackdropLayer | null;
     id?: string | null;
     layout?: HeroLayout | null;
     logo?: string | null;
@@ -1859,6 +1890,7 @@ export type SecretField = {
     was?: string | null;
 };
 export type Section = {
+    backdrop?: BackdropLayer | null;
     bar?: Act[] | null;
     blocks: Block[];
     column?: SectionColumn | null;
@@ -2487,6 +2519,7 @@ export type ToolbarItem = {
 export type ToolbarPriority = "normal" | "low";
 export type ToolbarStyle = "actions" | "status";
 export type Total = "sum" | "avg" | "count";
+export type Toward = "front" | "left" | "right" | "up" | "down" | "up-left" | "up-right" | "down-left" | "down-right";
 export type Trace = {
     name: string;
     tone?: Tone | null;

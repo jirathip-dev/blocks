@@ -1,4 +1,4 @@
-export type Fault = { fault: "twice"; at: string[]; id: string } | { fault: "act-twice"; action: string; at: string[]; block: string } | { fault: "unnamed"; kind: string } | { fault: "unknown"; kind: string } | { fault: "shape"; kind: string; why: string } | { fault: "extra"; field: string; kind: string } | { fault: "clash"; kind: string } | { fault: "bare"; id: string; kind: string } | { fault: "state"; key: string } | { fault: "link"; at: string; url: string } | { fault: "aim"; field: string; id: string };
+export type Fault = { fault: "twice"; at: string[]; id: string } | { fault: "act-twice"; action: string; at: string[]; block: string } | { fault: "unnamed"; kind: string } | { fault: "unknown"; kind: string } | { fault: "shape"; kind: string; why: string } | { fault: "extra"; field: string; kind: string } | { fault: "clash"; kind: string } | { fault: "bare"; id: string; kind: string } | { fault: "state"; key: string } | { fault: "link"; at: string; url: string } | { fault: "aim"; field: string; id: string } | { fault: "land"; item: string; on: string };
 
 export type Shape = boolean | { type?: string | string[]; $ref?: string; properties?: Record<string, Shape>; required?: string[]; anyOf?: Shape[]; oneOf?: Shape[]; items?: Shape; additionalProperties?: Shape; const?: unknown; enum?: unknown[]; not?: Shape; minimum?: number; maximum?: number; minItems?: number; maxItems?: number };
 
@@ -535,6 +535,152 @@ export const defs: Record<string, Shape> = {
         "type": "string"
       }
     ]
+  },
+  "BackdropFrames": {
+    "properties": {
+      "blink": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "faces": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Facing"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "looks": {
+        "items": {
+          "$ref": "#/$defs/BackdropLook"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "rest": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "rest"
+    ],
+    "type": "object"
+  },
+  "BackdropItem": {
+    "properties": {
+      "at": {
+        "$ref": "#/$defs/BackdropSpot"
+      },
+      "compact": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/BackdropSpot"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "depth": {
+        "maximum": 255,
+        "minimum": 0,
+        "type": "integer"
+      },
+      "image": {
+        "$ref": "#/$defs/BackdropFrames"
+      },
+      "land": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/BackdropLand"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "required": [
+      "image",
+      "at",
+      "depth"
+    ],
+    "type": "object"
+  },
+  "BackdropLand": {
+    "properties": {
+      "on": {
+        "type": "string"
+      },
+      "x": {
+        "maximum": 255,
+        "minimum": 0,
+        "type": "integer"
+      }
+    },
+    "required": [
+      "on",
+      "x"
+    ],
+    "type": "object"
+  },
+  "BackdropLayer": {
+    "properties": {
+      "items": {
+        "items": {
+          "$ref": "#/$defs/BackdropItem"
+        },
+        "type": "array"
+      },
+      "label": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "label",
+      "items"
+    ],
+    "type": "object"
+  },
+  "BackdropLook": {
+    "properties": {
+      "src": {
+        "type": "string"
+      },
+      "toward": {
+        "$ref": "#/$defs/Toward"
+      }
+    },
+    "required": [
+      "toward",
+      "src"
+    ],
+    "type": "object"
+  },
+  "BackdropSpot": {
+    "properties": {
+      "x": {
+        "maximum": 255,
+        "minimum": 0,
+        "type": "integer"
+      },
+      "y": {
+        "maximum": 255,
+        "minimum": 0,
+        "type": "integer"
+      }
+    },
+    "required": [
+      "x",
+      "y"
+    ],
+    "type": "object"
   },
   "BadgedCell": {
     "properties": {
@@ -4230,6 +4376,20 @@ export const defs: Record<string, Shape> = {
       }
     ]
   },
+  "Facing": {
+    "anyOf": [
+      {
+        "enum": [
+          "left",
+          "right"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
+      }
+    ]
+  },
   "Fallback": {
     "properties": {
       "subtitle": {
@@ -5673,6 +5833,16 @@ export const defs: Record<string, Shape> = {
         "type": [
           "array",
           "null"
+        ]
+      },
+      "backdrop": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/BackdropLayer"
+          },
+          {
+            "type": "null"
+          }
         ]
       },
       "id": {
@@ -11531,6 +11701,16 @@ export const defs: Record<string, Shape> = {
   "Section": {
     "additionalProperties": true,
     "properties": {
+      "backdrop": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/BackdropLayer"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "bar": {
         "items": {
           "$ref": "#/$defs/Act"
@@ -15111,6 +15291,27 @@ export const defs: Record<string, Shape> = {
           "sum",
           "avg",
           "count"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
+      }
+    ]
+  },
+  "Toward": {
+    "anyOf": [
+      {
+        "enum": [
+          "front",
+          "left",
+          "right",
+          "up",
+          "down",
+          "up-left",
+          "up-right",
+          "down-left",
+          "down-right"
         ],
         "type": "string"
       },

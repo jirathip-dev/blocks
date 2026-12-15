@@ -540,6 +540,162 @@
         }
       ]
     },
+    "BackdropFrames": {
+      "description": "The images an item shows: at rest, toward each direction, and blinking. The app makes them.",
+      "properties": {
+        "blink": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "faces": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Facing"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "looks": {
+          "items": {
+            "$ref": "#/$defs/BackdropLook"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "rest": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "rest"
+      ],
+      "type": "object"
+    },
+    "BackdropItem": {
+      "description": "One image in a backdrop: its frames, where it rests wide and compact, how near it is (0 to 100), and where it lands.",
+      "properties": {
+        "at": {
+          "$ref": "#/$defs/BackdropSpot"
+        },
+        "compact": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/BackdropSpot"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "depth": {
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "image": {
+          "$ref": "#/$defs/BackdropFrames"
+        },
+        "land": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/BackdropLand"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "image",
+        "at",
+        "depth"
+      ],
+      "type": "object"
+    },
+    "BackdropLand": {
+      "description": "A block to land on, and how far along its top edge, in percent of its width.",
+      "properties": {
+        "on": {
+          "type": "string"
+        },
+        "x": {
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "on",
+        "x"
+      ],
+      "type": "object"
+    },
+    "BackdropLayer": {
+      "description": "Decorative images behind a section or hero: each at a depth, facing the pointer, drifting on scroll, some landing on a block.",
+      "properties": {
+        "items": {
+          "items": {
+            "$ref": "#/$defs/BackdropItem"
+          },
+          "type": "array"
+        },
+        "label": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "label",
+        "items"
+      ],
+      "type": "object"
+    },
+    "BackdropLook": {
+      "description": "The frame an item shows when the pointer is that way.",
+      "properties": {
+        "src": {
+          "type": "string"
+        },
+        "toward": {
+          "$ref": "#/$defs/Toward"
+        }
+      },
+      "required": [
+        "toward",
+        "src"
+      ],
+      "type": "object"
+    },
+    "BackdropSpot": {
+      "description": "A point in the holder's box, in percent of its width and height: the item's centre.",
+      "properties": {
+        "x": {
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "y": {
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "x",
+        "y"
+      ],
+      "type": "object"
+    },
     "BadgedCell": {
       "description": "A table cell carrying a value and a small badge drawn after it.",
       "properties": {
@@ -4349,6 +4505,20 @@
         }
       ]
     },
+    "Facing": {
+      "anyOf": [
+        {
+          "enum": [
+            "left",
+            "right"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "string"
+        }
+      ]
+    },
     "Fallback": {
       "description": "What a client with no view for a block's `type` draws: a plain row.",
       "properties": {
@@ -6066,7 +6236,7 @@
     },
     "Hero": {
       "additionalProperties": true,
-      "description": "A page's opening: a title, a line, a picture and its actions, the first of them primary; with `layout` \"center\" it fills the first screen with its content centred, `logo` an image URL drawn above the title and `wordmark` an image URL (a one-colour SVG) drawn as the title in the text colour, the title text kept for screen readers.",
+      "description": "A page's opening: a title, a line, a picture and its actions, the first of them primary; with `layout` \"center\" it fills the first screen with its content centred, `logo` an image URL drawn above the title and `wordmark` an image URL (a one-colour SVG) drawn as the title in the text colour, the title text kept for screen readers; `backdrop` puts images behind it that face the pointer, drift on scroll and may land on another block.",
       "properties": {
         "actions": {
           "items": {
@@ -6075,6 +6245,16 @@
           "type": [
             "array",
             "null"
+          ]
+        },
+        "backdrop": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/BackdropLayer"
+            },
+            {
+              "type": "null"
+            }
           ]
         },
         "id": {
@@ -12694,8 +12874,18 @@
     },
     "Section": {
       "additionalProperties": true,
-      "description": "A titled group of blocks; `frame` (`\"inset\"`) wraps its blocks in a subtle nested surface container; with `fold`, its header folds it and the app keeps whether it is open; with `look: \"trace\"`, it draws a compact collapsible vertical trace rail whose summary is derived from its steps when `header` is omitted; with `columns`, its blocks sit side by side; with `side` (`true` or \"end\", or \"start\") a screen's own section sits in a column beside the main one (web, React and HTML), which folds to a rail with its header drawn upright when every section there is shut, and with `drawer` leaves the page at phone widths for a drawer its labelled button opens; a side section's `bar` is a top row of round glass icon actions with no title and its `foot` a footer pinned to the column's bottom, and its current row is a soft pill; with `move` it is a board: its sections are lanes side by side, each with its header, its count and its cards (its lists' card rows), and a card drags to another lane or steps there by keys or named actions, sending a `CardMove`.",
+      "description": "A titled group of blocks; `frame` (`\"inset\"`) wraps its blocks in a subtle nested surface container; with `fold`, its header folds it and the app keeps whether it is open; with `look: \"trace\"`, it draws a compact collapsible vertical trace rail whose summary is derived from its steps when `header` is omitted; with `columns`, its blocks sit side by side; with `side` (`true` or \"end\", or \"start\") a screen's own section sits in a column beside the main one (web, React and HTML), which folds to a rail with its header drawn upright when every section there is shut, and with `drawer` leaves the page at phone widths for a drawer its labelled button opens; a side section's `bar` is a top row of round glass icon actions with no title and its `foot` a footer pinned to the column's bottom, and its current row is a soft pill; with `move` it is a board: its sections are lanes side by side, each with its header, its count and its cards (its lists' card rows), and a card drags to another lane or steps there by keys or named actions, sending a `CardMove`; with `backdrop` (not on a side section or a board), images fill its box behind its blocks, face the pointer, drift on scroll and may land on another block.",
       "properties": {
+        "backdrop": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/BackdropLayer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "bar": {
           "items": {
             "$ref": "#/$defs/Act"
@@ -17013,6 +17203,27 @@
             "sum",
             "avg",
             "count"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "string"
+        }
+      ]
+    },
+    "Toward": {
+      "anyOf": [
+        {
+          "enum": [
+            "front",
+            "left",
+            "right",
+            "up",
+            "down",
+            "up-left",
+            "up-right",
+            "down-left",
+            "down-right"
           ],
           "type": "string"
         },

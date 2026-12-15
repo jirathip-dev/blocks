@@ -11,6 +11,7 @@ import { board } from "../board.ts";
 import { pressed } from "../chrome.ts";
 import { flipDefaultOpen, isDefaultOpen, withSourceCounter } from "./tool.ts";
 import { shutOver } from "../../cite.ts";
+import { behind } from "../backdrop.ts";
 
 const GROUP: Record<string, string> = { waiting: "needs", blocked: "needs", asleep: "idle", in: "working" };
 const SH: Record<string, string> = { needs: "r", working: "g" };
@@ -28,6 +29,7 @@ export function section(b: Section, c: Ctx): HTMLElement {
   if (b.header) s.append(head(b, b.header, k, open, c));
   if (open === false) return (shutOver(s, b.blocks), s);
   if (b.move) return board(b, b.move, s, c);
+  if (b.backdrop) behind(s, b.backdrop);
   s.append(...(b.columns ? [h("div", "cols", ...kids(b.blocks, c))] : kids(b.blocks, c)));
   if (b.stretch) grip(s, b, c);
   if (b.footer) s.append(h("p", "m foot", b.footer));

@@ -2715,6 +2715,152 @@ var defs = {
       }
     ]
   },
+  "BackdropFrames": {
+    "properties": {
+      "blink": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "faces": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Facing"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "looks": {
+        "items": {
+          "$ref": "#/$defs/BackdropLook"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "rest": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "rest"
+    ],
+    "type": "object"
+  },
+  "BackdropItem": {
+    "properties": {
+      "at": {
+        "$ref": "#/$defs/BackdropSpot"
+      },
+      "compact": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/BackdropSpot"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "depth": {
+        "maximum": 255,
+        "minimum": 0,
+        "type": "integer"
+      },
+      "image": {
+        "$ref": "#/$defs/BackdropFrames"
+      },
+      "land": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/BackdropLand"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "required": [
+      "image",
+      "at",
+      "depth"
+    ],
+    "type": "object"
+  },
+  "BackdropLand": {
+    "properties": {
+      "on": {
+        "type": "string"
+      },
+      "x": {
+        "maximum": 255,
+        "minimum": 0,
+        "type": "integer"
+      }
+    },
+    "required": [
+      "on",
+      "x"
+    ],
+    "type": "object"
+  },
+  "BackdropLayer": {
+    "properties": {
+      "items": {
+        "items": {
+          "$ref": "#/$defs/BackdropItem"
+        },
+        "type": "array"
+      },
+      "label": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "label",
+      "items"
+    ],
+    "type": "object"
+  },
+  "BackdropLook": {
+    "properties": {
+      "src": {
+        "type": "string"
+      },
+      "toward": {
+        "$ref": "#/$defs/Toward"
+      }
+    },
+    "required": [
+      "toward",
+      "src"
+    ],
+    "type": "object"
+  },
+  "BackdropSpot": {
+    "properties": {
+      "x": {
+        "maximum": 255,
+        "minimum": 0,
+        "type": "integer"
+      },
+      "y": {
+        "maximum": 255,
+        "minimum": 0,
+        "type": "integer"
+      }
+    },
+    "required": [
+      "x",
+      "y"
+    ],
+    "type": "object"
+  },
   "BadgedCell": {
     "properties": {
       "badge": {
@@ -6409,6 +6555,20 @@ var defs = {
       }
     ]
   },
+  "Facing": {
+    "anyOf": [
+      {
+        "enum": [
+          "left",
+          "right"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
+      }
+    ]
+  },
   "Fallback": {
     "properties": {
       "subtitle": {
@@ -7852,6 +8012,16 @@ var defs = {
         "type": [
           "array",
           "null"
+        ]
+      },
+      "backdrop": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/BackdropLayer"
+          },
+          {
+            "type": "null"
+          }
         ]
       },
       "id": {
@@ -13710,6 +13880,16 @@ var defs = {
   "Section": {
     "additionalProperties": true,
     "properties": {
+      "backdrop": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/BackdropLayer"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "bar": {
         "items": {
           "$ref": "#/$defs/Act"
@@ -17298,6 +17478,27 @@ var defs = {
       }
     ]
   },
+  "Toward": {
+    "anyOf": [
+      {
+        "enum": [
+          "front",
+          "left",
+          "right",
+          "up",
+          "down",
+          "up-left",
+          "up-right",
+          "down-left",
+          "down-right"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
+      }
+    ]
+  },
   "Trace": {
     "properties": {
       "name": {
@@ -18123,6 +18324,7 @@ var Walk = class {
     this.keys = [];
     this.rows = /* @__PURE__ */ new Set();
     this.aims = [];
+    this.lands = [];
     this.out = [];
     this.app = app;
   }
@@ -18150,6 +18352,8 @@ var Walk = class {
       else if (kind === "command") this.commands(top, at2, inner);
       else this.sends(sentOnce(top), at2, inner);
       this.core(kind, v, top);
+      const items = isObj(v["backdrop"]) && Array.isArray(v["backdrop"]["items"]) ? v["backdrop"]["items"] : [];
+      items.forEach((it, i) => isObj(it) && isObj(it["land"]) && typeof it["land"]["on"] === "string" && this.lands.push([at2, `${at2}/backdrop/items/${i}`, it["land"]["on"]]));
       const own2 = kind === "screen" && v["focus"] !== true || kind === "modal" || kind === "sheet";
       for (const [p, c] of placed(v)) {
         if (isObj(c) && c["type"] === "section" && c["side"] === true && !(own2 && p.startsWith("blocks/")))
@@ -18227,6 +18431,7 @@ function check(screen2, app = []) {
   if (isObj(screen2) && isObj(screen2["state"])) w.keys.push(...sorted2(screen2["state"]));
   w.block(screen2, "", "");
   for (const [field, id] of w.aims) if (!w.rows.has(id)) w.out.push({ fault: "aim", field, id });
+  for (const [holder, item, on] of w.lands) if (`${w.ids.get(on) ?? holder}/`.startsWith(`${holder}/`)) w.out.push({ fault: "land", item, on });
   const declared = /* @__PURE__ */ new Set();
   const twice = w.keys.filter((k) => declared.has(k) || !declared.add(k));
   const used = [];

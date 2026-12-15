@@ -1,0 +1,57 @@
+{
+  "kind": "section",
+  "id": "backdrop",
+  "variant": null,
+  "drawn": "native",
+  "role": "region",
+  "name": "backdrop",
+  "children": [
+    {
+      "kind": "section",
+      "id": "backdrop-hero",
+      "variant": null,
+      "drawn": "native",
+      "role": "region",
+      "name": "backdrop-hero",
+      "children": [
+        {
+          "kind": "hero",
+          "id": "backdrop-copy",
+          "variant": "center",
+          "drawn": "native",
+          "role": "group",
+          "name": "cooee",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "section",
+      "id": "backdrop-stage",
+      "variant": null,
+      "drawn": "native",
+      "role": "region",
+      "name": "backdrop-stage",
+      "children": [
+        {
+          "kind": "card",
+          "id": "mac",
+          "variant": null,
+          "drawn": "native",
+          "role": "group",
+          "name": "Mac",
+          "children": []
+        },
+        {
+          "kind": "card",
+          "id": "phone",
+          "variant": null,
+          "drawn": "native",
+          "role": "group",
+          "name": "Phone",
+          "children": []
+        }
+      ]
+    }
+  ]
+}
