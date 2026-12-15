@@ -3,6 +3,7 @@ import SwiftUI
 
 internal struct ToastBlock<Parts: View>: View {
     @Environment(\.look) private var look
+    @Environment(\.acted) private var acted
     @State private var gone = false
     @State private var pending: Source?
     private let fire = Fire()
@@ -55,8 +56,12 @@ internal struct ToastBlock<Parts: View>: View {
     }
 
     private func undo(_ source: Source) {
-        fire(source)
-        gone = true
+        guard let acted, let sent = source.sent() else {
+            fire(source)
+            gone = true
+            return
+        }
+        Task { gone = await acted(sent) }
     }
 
     private var mark: (Color, String) {

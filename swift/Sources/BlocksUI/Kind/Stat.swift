@@ -89,6 +89,7 @@ private struct TileGrid: SwiftUI.Layout {
     }
 
     func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache _: inout Void) -> CGSize {
+        guard !subviews.isEmpty else { return .zero }
         let columns = columns(proposal.width, subviews)
         let heights = rows(subviews, columns).map(\.1)
         let wide = CGFloat(columns.count) * columns.width + CGFloat(columns.count - 1) * seam
@@ -96,6 +97,7 @@ private struct TileGrid: SwiftUI.Layout {
     }
 
     func placeSubviews(in bounds: CGRect, proposal _: ProposedViewSize, subviews: Subviews, cache _: inout Void) {
+        guard !subviews.isEmpty else { return }
         let columns = columns(bounds.width, subviews)
         var top = bounds.minY
         for (row, tall) in rows(subviews, columns) {

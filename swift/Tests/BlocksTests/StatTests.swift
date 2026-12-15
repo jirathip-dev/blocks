@@ -7,7 +7,7 @@ import SwiftUI
 import XCTest
 
 @MainActor
-private final class PickSeen {
+final class PickSeen {
     var frames: [String: CGRect] = [:]
     var hidden: [String: Bool] = [:]
 
@@ -26,7 +26,7 @@ private final class PickSeen {
     }
 }
 
-private final class PickWindow: NSWindow {
+final class PickWindow: NSWindow {
     override var canBecomeKey: Bool { true }
 }
 
@@ -58,6 +58,12 @@ final class StatTests: XCTestCase {
             XCTAssertEqual(grid.height, rows * tile + (rows - 1) * seam, accuracy: 1, "\(width) pt")
             XCTAssertEqual(grid.seen.filter { $0.rule == "render/truncated" }.map(\.at), [], "\(width) pt")
         }
+    }
+
+    func testAnEmptyStatSizesToZero() throws {
+        let run = try Snapshot(try stat([][...]), size: CGSize(width: 390, height: 844)).run([], name: "q", check: true)
+        let rect = try XCTUnwrap(run.trees["q"]?.rect)
+        XCTAssertEqual([rect[2], rect[3]], [0, 0])
     }
 
     func testFourTilesThatFitAWideRowStayOnOneRow() throws {

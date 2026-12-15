@@ -1,4 +1,6 @@
+import AppKit
 import Blocks
+import BlocksSnapshot
 @testable import BlocksUI
 import Foundation
 import SwiftUI
@@ -204,5 +206,41 @@ final class ToastsTests: XCTestCase {
         let spring = bezier(blocksCurves["spring"] ?? "")
         XCTAssertEqual(eased(spring, 0.16), .spring(duration: 0.16, bounce: 0.2))
         XCTAssertEqual(eased(bezier(blocksCurves["standard"] ?? ""), 0.16), .timingCurve(0.2, 0, 0, 1, duration: 0.16))
+    }
+
+    func testAnInlineToastStaysWhenItsUndoFailsAndGoesWhenItIsSent() async throws {
+        let block = try JSONDecoder().decode(
+            Block.self, from: Data(#"{"type": "toast", "id": "t", "title": "Archived", "undo": {"action": "unarchive"}}"#.utf8))
+        for answer in [false, true] {
+            var sent: [BlockAction] = []
+            let seen = PickSeen()
+            let view = BlocksView(block, source: .core, acted: { sent.append($0); return answer })
+                .frame(width: 390, height: 200, alignment: .topLeading).environment(\.look, Look(still: true)).reportsBlocks()
+                .overlayPreferenceValue(DrawnBlocks.self) { blocks in GeometryReader { seen.keep(blocks.blocks, $0) } }
+            let host = NSHostingView(rootView: AnyView(view))
+            let window = PickWindow(
+                contentRect: CGRect(x: 0, y: 0, width: 390, height: 200), styleMask: [], backing: .buffered, defer: false)
+            window.contentView = host
+            window.setFrameOrigin(CGPoint(x: -10_000, y: -10_000))
+            window.orderFrontRegardless()
+            window.makeKey()
+            defer { window.orderOut(nil) }
+            host.layout()
+            let shown = try XCTUnwrap(seen.frames["t"])
+            XCTAssertGreaterThan(shown.height, 0)
+            for type in [NSEvent.EventType.leftMouseDown, .leftMouseUp] {
+                let event = try XCTUnwrap(
+                    NSEvent.mouseEvent(
+                        with: type, location: CGPoint(x: shown.maxX - 30, y: window.frame.height - shown.midY), modifierFlags: [],
+                        timestamp: ProcessInfo.processInfo.systemUptime, windowNumber: window.windowNumber, context: nil,
+                        eventNumber: 0, clickCount: 1, pressure: 1))
+                window.sendEvent(event)
+                for _ in 0..<10 { await Task.yield() }
+            }
+            for _ in 0..<20 { await Task.yield() }
+            host.layout()
+            XCTAssertEqual(sent, [BlockAction(action: "unarchive", block: "t", values: [:])], "answer \(answer)")
+            XCTAssertEqual((seen.frames["t"]?.height ?? 0) > 0, !answer, "answer \(answer)")
+        }
     }
 }
