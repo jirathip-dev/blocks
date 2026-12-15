@@ -236,7 +236,7 @@ internal struct TableGrid: View {
                     }
                 }
                 ForEach(Array(cols.enumerated()), id: \.element.id) { j, c in
-                    header(c).gridColumnAlignment(c.end ? .trailing : .leading)
+                    header(c).gridColumnAlignment(c.end ? .trailing : .leading).modifier(Highlight(on: c.highlight == true))
                         .modifier(SizedColumn(width: block.columnWidth(c, widths: layout.widths), end: c.end))
                         .modifier(Pinned(col: c, pinning: pinning, first: j == 0 && block.phone == .grid, edges: edges))
                 }
@@ -253,12 +253,17 @@ internal struct TableGrid: View {
                         Group {
                             if r.group == true, j == 0 || r.cells[c.id] == nil {
                                 GroupCell(block: block, col: c, first: j == 0, rows: rows, at: i, thai: thai, grid: grid)
+                            } else if let d = r.detail(of: c.id) {
+                                DetailToggle(block: block, row: r, detail: d, col: c) { TableCell(block: block, col: c, cell: r.cells[c.id], thai: thai) }
+                            } else if j == 0, let d = r.detail(of: nil) {
+                                DetailToggle(block: block, row: r, detail: d) { TableCell(block: block, col: c, cell: r.cells[c.id], thai: thai) }
                             } else if j == 0, r.tap != nil, block.edit == nil, c.kind != .act {
                                 ActButton(source: Source(tap: r.tap)) { TableCell(block: block, col: c, cell: r.cells[c.id], thai: thai) }
                             } else {
                                 GridCell(block: block, row: r, col: c, rows: rows, thai: thai, cursor: $cursor, grid: $grid, next: next(r))
                             }
                         }
+                        .modifier(Highlight(on: c.highlight == true))
                         .modifier(SizedColumn(width: block.columnWidth(c, widths: layout.widths), end: c.end))
                         .modifier(Pinned(col: c, pinning: pinning, first: j == 0 && block.phone == .grid, edges: edges))
                         .modifier(RowTone(tone: r.tone, bar: j == 0))
@@ -266,6 +271,9 @@ internal struct TableGrid: View {
                     }
                 }
                 .fontWeight(r.group == true ? .semibold : nil)
+                if !r.opened.isEmpty {
+                    GridRow { DetailBlocks(row: r).gridCellColumns(cols.count + (handles ? 1 : 0) + (block.select != nil ? 1 : 0)) }
+                }
             }
             if let page = block.more {
                 GridRow { MoreRow(page: page, held: grid.busy).gridCellColumns(cols.count + (handles ? 1 : 0) + (block.select != nil ? 1 : 0)) }
@@ -277,7 +285,7 @@ internal struct TableGrid: View {
                     ForEach(Array(cols.enumerated()), id: \.element.id) { i, c in
                         let t = c.total(items)
                         Text(i == 0 ? block.totalWord(items.count, thai: thai) : [t?.word, t?.value].compactMap { $0 }.filter { !$0.isEmpty }.joined(separator: " "))
-                            .ui(14, .semibold, look).opacity(grid.waits(block, c, items) ? 0.5 : 1)
+                            .ui(14, .semibold, look).opacity(grid.waits(block, c, items) ? 0.5 : 1).modifier(Highlight(on: i > 0 && c.highlight == true))
                             .modifier(SizedColumn(width: block.columnWidth(c, widths: layout.widths), end: c.end))
                             .modifier(Pinned(col: c, pinning: pinning, first: i == 0 && block.phone == .grid, edges: edges))
                     }
@@ -361,6 +369,13 @@ internal struct TableCards: View {
                 }
                 .padding(.horizontal, Scale.cardH).padding(.vertical, cardV).frame(minHeight: 44, alignment: .leading)
                 .background(r.group == true ? look.palette.background : .clear).modifier(RowTone(tone: r.tone, bleed: false))
+                if r.group != true, r.detail?.isEmpty == false {
+                    VStack(alignment: .leading, spacing: Token.s2) {
+                        DetailCardBar(block: block, row: r, thai: thai)
+                        if !r.opened.isEmpty { DetailBlocks(row: r) }
+                    }
+                    .padding(.horizontal, Scale.cardH).padding(.bottom, cardV)
+                }
                 Rectangle().fill(look.palette.line).frame(height: 1)
             }
             if let page = block.more {
@@ -411,7 +426,7 @@ internal struct TableCards: View {
                 Spacer(minLength: 4)
                 ForEach(tail, id: \.id) { c in
                     TableCell(block: block, col: c, cell: r.cells[c.id], thai: thai, est: r.estimated?.contains(c.id) == true)
-                        .opacity(grid.waits(block, c, [r]) ? 0.5 : 1)
+                        .opacity(grid.waits(block, c, [r]) ? 0.5 : 1).modifier(Highlight(on: c.highlight == true))
                 }
                 if more { Text("›").ui(16, .bold, look).foregroundStyle(look.palette.mute) }
             }

@@ -547,6 +547,7 @@ fn beneath(v: &Value, drawn: Drawn) -> (Vec<&Value>, Vec<&Value>) {
         .and_then(Value::as_array)
         .into_iter()
         .flatten()
+        .chain(crate::kind::tracks::folded(v))
         .collect();
     let under = under
         .into_iter()

@@ -817,7 +817,8 @@ function genericChildren(b) {
   const t = b["type"];
   const keys = ["blocks", t === "table" || t === "terminal" ? "" : "rows", t === "row" ? "" : "buttons", "cells", t === "row" && b["open"] === true ? "detail" : ""];
   const lists = keys.flatMap((k) => Array.isArray(b[k]) ? b[k] : []);
-  return lists.concat([...blks(b["rounds"]), ...blks(b["items"])].flatMap((r) => Array.isArray(r["blocks"]) ? r["blocks"] : []));
+  const open = t === "table" ? blks(b["rows"]).flatMap((r) => blks(r["detail"]).filter((d) => d["open"] === true)) : [];
+  return lists.concat([...blks(b["rounds"]), ...blks(b["items"]), ...open].flatMap((r) => Array.isArray(r["blocks"]) ? r["blocks"] : []));
 }
 function under(b, drawn2) {
   if (drawn2 === "fallback") return Array.isArray(b["blocks"]) ? b["blocks"] : [];
@@ -1362,7 +1363,7 @@ var keepBadge = (was, next) => {
 };
 var unit = (c) => c.kind === "money" ? c.currency ? SIGN[c.currency] ?? c.currency : null : c.unit;
 var grouped = (v, d, fixed2) => v.toLocaleString("en-US", { minimumFractionDigits: fixed2 ? d : 0, maximumFractionDigits: d });
-var number = (c, v) => c.kind === "money" ? grouped(v, 2, true) : grouped(v, c.digits ?? 2, false);
+var number = (c, v) => grouped(v, c.digits ?? 2, c.kind === "money");
 function total(c, rows) {
   const cells = rows.map((r) => cellValue(at(r, c.id))).filter((v) => v !== void 0);
   const vs = cells.filter((v) => typeof v === "number");
@@ -4920,6 +4921,12 @@ var defs = {
         ]
       },
       "hide": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "highlight": {
         "type": [
           "boolean",
           "null"
@@ -12060,6 +12067,32 @@ var defs = {
     ],
     "type": "object"
   },
+  "RowDetail": {
+    "properties": {
+      "blocks": {
+        "items": {
+          "$ref": "#/$defs/Block"
+        },
+        "type": "array"
+      },
+      "column": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "open": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "blocks"
+    ],
+    "type": "object"
+  },
   "RowError": {
     "properties": {
       "message": {
@@ -14895,6 +14928,15 @@ var defs = {
           "$ref": "#/$defs/Cell"
         },
         "type": "object"
+      },
+      "detail": {
+        "items": {
+          "$ref": "#/$defs/RowDetail"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
       },
       "estimated": {
         "items": {

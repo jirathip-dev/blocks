@@ -19,11 +19,38 @@ fn push_details<'a>(tracks: &'a [Value], prefix: &str, out: &mut Vec<(String, &'
     }
 }
 
+fn each<'a>(v: &'a Value, k: &str) -> impl Iterator<Item = (usize, &'a Value)> {
+    v.get(k).and_then(Value::as_array).into_iter().flatten().enumerate()
+}
+
+fn row_details(o: &Fields) -> impl Iterator<Item = (String, &Value)> {
+    let table = o.get("type").and_then(Value::as_str) == Some("table");
+    let rows = o.get("rows").and_then(Value::as_array).filter(|_| table);
+    rows.into_iter().flatten().enumerate().flat_map(|(i, r)| {
+        each(r, "detail")
+            .flat_map(move |(j, d)| each(d, "blocks").map(move |(k, b)| (format!("rows/{i}/detail/{j}/blocks/{k}"), b)))
+    })
+}
+
+pub(crate) fn folded(v: &Value) -> impl Iterator<Item = &Value> {
+    let rows = v
+        .get("rows")
+        .filter(|_| v.get("type").and_then(Value::as_str) == Some("table"));
+    let details = rows
+        .and_then(Value::as_array)
+        .into_iter()
+        .flatten()
+        .flat_map(|r| each(r, "detail"));
+    let shut = details.filter(|(_, d)| d.get("open") != Some(&Value::Bool(true)));
+    shut.flat_map(|(_, d)| each(d, "blocks").map(|(_, b)| b))
+}
+
 pub(crate) fn details(o: &Fields) -> Vec<(String, &Value)> {
     let mut out = vec![];
     if let Some(ts) = o.get("tracks").and_then(Value::as_array) {
         push_details(ts, "tracks", &mut out);
     }
+    out.extend(row_details(o));
     out
 }
 

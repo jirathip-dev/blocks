@@ -121,5 +121,14 @@ final class TableLayoutTests: XCTestCase {
         let hidden = try await read(t, width: 1440)
         XCTAssertFalse(hidden.lowercased().contains("density"), hidden)
     }
+
+    func testAMoneyColumnDrawsItsDigitsInCellsAndTotals() {
+        let baht = { (digits: UInt8?) in Column(currency: "THB", digits: digits, id: "m", kind: .money, label: "Sold", total: .sum) }
+        XCTAssertEqual(baht(0).number(1_560_000), "1,560,000")
+        XCTAssertEqual(baht(1).number(1), "1.0")
+        XCTAssertEqual(baht(nil).number(1_560_000), "1,560,000.00")
+        let rows = [Blocks.TableRow(cells: ["m": .number(1_560_000)], id: "a"), Blocks.TableRow(cells: ["m": .number(40_000)], id: "b")]
+        XCTAssertEqual(baht(0).total(rows)?.value, "1,600,000")
+    }
 }
 

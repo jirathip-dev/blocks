@@ -254,6 +254,7 @@ fn col(id: &str, label: &str, kind: ColumnKind) -> Column {
         options: None,
         facet: None,
         pin: None,
+        highlight: None,
     }
 }
 
@@ -333,6 +334,7 @@ fn order_row(
         fold: None,
         tone: None,
         estimated: None,
+        detail: None,
     }
 }
 

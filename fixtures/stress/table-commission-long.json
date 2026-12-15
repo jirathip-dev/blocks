@@ -1,0 +1,392 @@
+{
+  "columns": [
+    {
+      "id": "person",
+      "kind": "text",
+      "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it"
+    },
+    {
+      "currency": "THB",
+      "digits": 0,
+      "id": "sold",
+      "kind": "money",
+      "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+      "total": "sum"
+    },
+    {
+      "currency": "THB",
+      "digits": 0,
+      "highlight": true,
+      "id": "invoiced",
+      "kind": "money",
+      "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+      "total": "sum"
+    },
+    {
+      "currency": "THB",
+      "digits": 0,
+      "id": "received",
+      "kind": "money",
+      "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+      "total": "sum"
+    }
+  ],
+  "id": "commission",
+  "rows": [
+    {
+      "cells": {
+        "invoiced": 1200000,
+        "person": "Somchai P.",
+        "received": 960000,
+        "sold": 1560000
+      },
+      "detail": [
+        {
+          "blocks": [
+            {
+              "columns": [
+                {
+                  "id": "job",
+                  "kind": "text",
+                  "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it"
+                },
+                {
+                  "id": "customer",
+                  "kind": "text",
+                  "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it"
+                },
+                {
+                  "currency": "THB",
+                  "digits": 0,
+                  "id": "amount",
+                  "kind": "money",
+                  "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+                  "total": "sum"
+                },
+                {
+                  "digits": 0,
+                  "id": "margin",
+                  "kind": "number",
+                  "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+                  "unit": "%"
+                },
+                {
+                  "digits": 1,
+                  "edit": true,
+                  "id": "rate",
+                  "kind": "number",
+                  "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+                  "unit": "%"
+                },
+                {
+                  "currency": "THB",
+                  "digits": 0,
+                  "id": "commission",
+                  "kind": "money",
+                  "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+                  "total": "sum"
+                }
+              ],
+              "edit": {
+                "action": "set-rate",
+                "name": "cell"
+              },
+              "id": "somchai-sold",
+              "rows": [
+                {
+                  "cells": {
+                    "amount": 960000,
+                    "commission": 24000,
+                    "customer": "Siam Paints",
+                    "job": "J-1042",
+                    "margin": 32,
+                    "rate": 2.5
+                  },
+                  "estimated": [
+                    "margin"
+                  ],
+                  "id": "J-1042"
+                },
+                {
+                  "cells": {
+                    "amount": 600000,
+                    "commission": 12000,
+                    "customer": "Chao Phraya Foods",
+                    "job": "J-1047",
+                    "margin": 28,
+                    "rate": 2
+                  },
+                  "estimated": [
+                    "margin"
+                  ],
+                  "id": "J-1047"
+                }
+              ],
+              "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+              "type": "table"
+            }
+          ],
+          "column": "sold"
+        },
+        {
+          "blocks": [
+            {
+              "columns": [
+                {
+                  "id": "job",
+                  "kind": "text",
+                  "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it"
+                },
+                {
+                  "id": "customer",
+                  "kind": "text",
+                  "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it"
+                },
+                {
+                  "currency": "THB",
+                  "digits": 0,
+                  "id": "amount",
+                  "kind": "money",
+                  "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+                  "total": "sum"
+                },
+                {
+                  "digits": 0,
+                  "id": "margin",
+                  "kind": "number",
+                  "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+                  "unit": "%"
+                },
+                {
+                  "digits": 1,
+                  "edit": true,
+                  "id": "rate",
+                  "kind": "number",
+                  "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+                  "unit": "%"
+                },
+                {
+                  "currency": "THB",
+                  "digits": 0,
+                  "id": "commission",
+                  "kind": "money",
+                  "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+                  "total": "sum"
+                }
+              ],
+              "edit": {
+                "action": "set-rate",
+                "name": "cell"
+              },
+              "id": "somchai-invoiced",
+              "rows": [
+                {
+                  "cells": {
+                    "amount": 960000,
+                    "commission": 24000,
+                    "customer": "Siam Paints",
+                    "job": "J-1042",
+                    "margin": 32,
+                    "rate": 2.5
+                  },
+                  "estimated": [
+                    "margin"
+                  ],
+                  "id": "J-1042"
+                },
+                {
+                  "cells": {
+                    "amount": 600000,
+                    "commission": 12000,
+                    "customer": "Chao Phraya Foods",
+                    "job": "J-1047",
+                    "margin": 28,
+                    "rate": 2
+                  },
+                  "estimated": [
+                    "margin"
+                  ],
+                  "id": "J-1047"
+                }
+              ],
+              "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+              "type": "table"
+            }
+          ],
+          "column": "invoiced",
+          "open": true
+        }
+      ],
+      "id": "somchai"
+    },
+    {
+      "cells": {
+        "invoiced": 720000,
+        "person": "Nattaya K.",
+        "received": 360000,
+        "sold": 720000
+      },
+      "detail": [
+        {
+          "blocks": [
+            {
+              "columns": [
+                {
+                  "id": "job",
+                  "kind": "text",
+                  "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it"
+                },
+                {
+                  "id": "customer",
+                  "kind": "text",
+                  "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it"
+                },
+                {
+                  "currency": "THB",
+                  "digits": 0,
+                  "id": "amount",
+                  "kind": "money",
+                  "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+                  "total": "sum"
+                },
+                {
+                  "digits": 0,
+                  "id": "margin",
+                  "kind": "number",
+                  "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+                  "unit": "%"
+                },
+                {
+                  "digits": 1,
+                  "edit": true,
+                  "id": "rate",
+                  "kind": "number",
+                  "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+                  "unit": "%"
+                },
+                {
+                  "currency": "THB",
+                  "digits": 0,
+                  "id": "commission",
+                  "kind": "money",
+                  "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+                  "total": "sum"
+                }
+              ],
+              "edit": {
+                "action": "set-rate",
+                "name": "cell"
+              },
+              "id": "nattaya-invoiced",
+              "rows": [
+                {
+                  "cells": {
+                    "amount": 720000,
+                    "commission": 18000,
+                    "customer": "Lanna Hotels",
+                    "job": "J-1051",
+                    "margin": 30,
+                    "rate": 2.5
+                  },
+                  "estimated": [
+                    "margin"
+                  ],
+                  "id": "J-1051"
+                }
+              ],
+              "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+              "type": "table"
+            }
+          ],
+          "column": "invoiced"
+        }
+      ],
+      "id": "nattaya"
+    },
+    {
+      "cells": {
+        "invoiced": 0,
+        "person": "Arthit W.",
+        "received": 0,
+        "sold": 480000
+      },
+      "detail": [
+        {
+          "blocks": [
+            {
+              "columns": [
+                {
+                  "id": "job",
+                  "kind": "text",
+                  "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it"
+                },
+                {
+                  "id": "customer",
+                  "kind": "text",
+                  "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it"
+                },
+                {
+                  "currency": "THB",
+                  "digits": 0,
+                  "id": "amount",
+                  "kind": "money",
+                  "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+                  "total": "sum"
+                },
+                {
+                  "digits": 0,
+                  "id": "margin",
+                  "kind": "number",
+                  "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+                  "unit": "%"
+                },
+                {
+                  "digits": 1,
+                  "edit": true,
+                  "id": "rate",
+                  "kind": "number",
+                  "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+                  "unit": "%"
+                },
+                {
+                  "currency": "THB",
+                  "digits": 0,
+                  "id": "commission",
+                  "kind": "money",
+                  "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+                  "total": "sum"
+                }
+              ],
+              "edit": {
+                "action": "set-rate",
+                "name": "cell"
+              },
+              "id": "arthit-jobs",
+              "rows": [
+                {
+                  "cells": {
+                    "amount": 480000,
+                    "commission": 9600,
+                    "customer": "Isan Solar",
+                    "job": "J-1060",
+                    "margin": 22,
+                    "rate": 2
+                  },
+                  "estimated": [
+                    "margin"
+                  ],
+                  "id": "J-1060"
+                }
+              ],
+              "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+              "type": "table"
+            }
+          ]
+        }
+      ],
+      "id": "arthit"
+    }
+  ],
+  "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+  "type": "table"
+}

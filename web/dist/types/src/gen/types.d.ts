@@ -406,6 +406,7 @@ export type Column = {
     facet?: boolean | null;
     fill?: ColumnFill | null;
     hide?: boolean | null;
+    highlight?: boolean | null;
     id: string;
     kind: ColumnKind;
     label: string;
@@ -1621,6 +1622,11 @@ export type RowActor = {
     icon?: string | null;
     name: string;
 };
+export type RowDetail = {
+    blocks: Block[];
+    column?: string | null;
+    open?: boolean | null;
+};
 export type RowError = {
     message?: string | null;
     name?: string | null;
@@ -2118,6 +2124,7 @@ export type TablePart = "count" | "columns" | "density";
 export type TablePhone = "cards" | "grid";
 export type TableRow = {
     cells: Record<string, Cell>;
+    detail?: RowDetail[] | null;
     estimated?: string[] | null;
     fixed?: boolean | null;
     fold?: SectionFold | null;

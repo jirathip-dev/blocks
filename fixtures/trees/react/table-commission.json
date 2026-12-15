@@ -1,0 +1,19 @@
+{
+  "kind": "table",
+  "id": "commission",
+  "variant": null,
+  "drawn": "native",
+  "role": "group",
+  "name": "Commission · November",
+  "children": [
+    {
+      "kind": "table",
+      "id": "somchai-invoiced",
+      "variant": null,
+      "drawn": "native",
+      "role": "group",
+      "name": "Jobs",
+      "children": []
+    }
+  ]
+}

@@ -986,5 +986,6 @@ pub(in crate::kind::core) fn sample() -> Vec<Block> {
         badges(),
         rates(),
         deliveries(),
+        super::detail::commission(),
     ]
 }

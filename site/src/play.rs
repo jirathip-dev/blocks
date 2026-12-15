@@ -13,7 +13,7 @@ macro_rules! core {
     };
 }
 
-const CRATE: [(&str, &str); 31] = [
+const CRATE: [(&str, &str); 32] = [
     core!("chart"),
     core!("choice"),
     core!("import"),
@@ -21,6 +21,7 @@ const CRATE: [(&str, &str); 31] = [
     core!("message"),
     core!("modal"),
     core!("table/sample"),
+    core!("table/detail"),
     core!("toast"),
     core!("timeline"),
     core!("tool"),

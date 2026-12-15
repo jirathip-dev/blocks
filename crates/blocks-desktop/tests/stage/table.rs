@@ -643,3 +643,54 @@ fn an_act_cell_button_fires_its_own_action_without_firing_the_rows_tap() {
     let events = r.press("Pacific Timber");
     assert_eq!(events, [Event::Open("/po/PO-4118".into())]);
 }
+
+#[test]
+fn a_highlighted_column_is_tinted_and_a_figure_opens_its_jobs_under_its_row_and_sends_fold() {
+    let shapes = painted(fixture("table-commission.json"));
+    let head = text(&shapes, "Invoiced ฿");
+    let (band, tint) = fills(&shapes, head.pos.y + 2.0)
+        .into_iter()
+        .min_by(|a, b| a.0.width().total_cmp(&b.0.width()))
+        .unwrap();
+    assert!(band.x_range().contains(head.pos.x));
+    assert!(!band.x_range().contains(text(&shapes, "Sold ฿").pos.x));
+    assert!(!band.x_range().contains(text(&shapes, "Received ฿").pos.x));
+    for said in ["Somchai P.", "Nattaya K.", "Arthit W.", "Total"] {
+        let lit = fills(&shapes, text(&shapes, said).pos.y + 2.0)
+            .into_iter()
+            .filter(|(_, c)| *c == tint)
+            .map(|(r, _)| r.left())
+            .collect::<Vec<_>>();
+        assert_eq!(
+            lit,
+            [band.left()],
+            "{said}'s row is tinted in the highlighted column only"
+        );
+    }
+    let jobs = text(&shapes, "J-1042").pos.y;
+    assert!(text(&shapes, "Somchai P.").pos.y < jobs && jobs < text(&shapes, "Nattaya K.").pos.y);
+    let said = |s: &egui::Shape, t: &str| matches!(s, egui::Shape::Text(x) if x.galley.text() == t);
+    assert!(
+        !shapes.iter().any(|s| said(s, "J-1060")),
+        "Arthit's folded jobs are not drawn"
+    );
+    let mut r = run(fixture("table-commission.json"));
+    assert_eq!(r.node("Close Invoiced of Somchai P.").is_expanded(), Some(true));
+    for (name, want) in [
+        (
+            "Open Sold of Somchai P.",
+            json!({"row": "somchai", "column": "sold", "open": true}),
+        ),
+        (
+            "Close Invoiced of Somchai P.",
+            json!({"row": "somchai", "column": "invoiced", "open": false}),
+        ),
+        ("Open Arthit W.", json!({"row": "arthit", "open": true})),
+    ] {
+        assert_eq!(
+            sent(&r.press(name)),
+            [("commission".into(), "fold".into(), want)],
+            "{name}"
+        );
+    }
+}

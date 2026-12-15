@@ -131,6 +131,35 @@ extension RenderTests {
         }
     }
 
+    func testAHighlightedColumnIsTintedAndAFigureOpensItsJobsInPlaceAndSendsFoldWideAndOnAPhone() async throws {
+        guard case .table(let t) = try fixture("table-commission") else { return XCTFail("table-commission is a table") }
+        var plain = t
+        plain.columns = t.columns.map { var c = $0; c.highlight = nil; return c }
+        var shut = t
+        shut.rows = t.rows.map { var r = $0; r.detail = r.detail?.map { var d = $0; d.open = nil; return d }; return r }
+        for width: CGFloat in [1440, 390] {
+            XCTAssertNotEqual(try image(t, width: width), try image(plain, width: width), "the invoiced column is tinted at \(width)")
+            let tall = { (b: Blocks.Table) in NSHostingView(rootView: BlocksView(.table(b), source: .core).frame(width: width).environment(\.look, Look(still: true))).fittingSize.height }
+            XCTAssertGreaterThan(tall(t), tall(shut) + 3 * 20, "Somchai's invoiced jobs draw under his row at \(width)")
+            let marks = hosted(.table(t), width: width).1.subviews.filter { "\(type(of: $0))".contains("KeyViewProxy") && $0.frame.height == Scale.icon }
+                .map(\.frame).sorted { ($0.minY, $0.minX) < ($1.minY, $1.minX) }
+            XCTAssertEqual(marks.count, 4, "Somchai's sold and invoiced, Nattaya's invoiced and Arthit's row at \(width)")
+            for (at, want) in [
+                (0, ["row": JSONValue.string("somchai"), "column": .string("sold"), "open": .bool(true)]),
+                (1, ["row": .string("somchai"), "column": .string("invoiced"), "open": .bool(false)]),
+                (3, ["row": .string("arthit"), "open": .bool(true)]),
+            ] {
+                var sent: [BlockAction] = []
+                let (window, host) = hosted(.table(t), width: width) { sent.append($0) }
+                defer { window.orderOut(nil) }
+                guard marks.indices.contains(at) else { continue }
+                try await press(window, host, marks[at])
+                for _ in 0..<20 where sent.isEmpty { await Task.yield() }
+                XCTAssertEqual(sent, [BlockAction(action: "fold", block: "commission", values: want)], "\(at) at \(width)")
+            }
+        }
+    }
+
     private func image(_ b: Blocks.Table, width: CGFloat = 1440) throws -> Data {
         let host = NSHostingView(rootView: BlocksView(.table(b), source: .core).frame(width: width).environment(\.look, Look(still: true)))
         host.frame.size = host.fittingSize

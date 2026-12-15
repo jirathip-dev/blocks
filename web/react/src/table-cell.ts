@@ -38,7 +38,7 @@ export function cell(tag: "td" | "th", c: Column, part: string, kids: ReactNode[
   const sized = px !== undefined || !!c.width;
   const edge = edges && (edges.start === c.id || edges.end === c.id);
   const body = wrap && tag === "td" && sized && edge && kids.length ? [h("span", "tbtr", null, ...kids)] : kids;
-  const cls = `${atEnd(c) ? "end" : "start"} k-${c.kind} p-${part}${sized ? " w" : ""}${px !== undefined ? " rw" : ""}${blank ? " nil" : ""}${pin(c, edges)}`;
+  const cls = `${atEnd(c) ? "end" : "start"} k-${c.kind} p-${part}${sized ? " w" : ""}${px !== undefined ? " rw" : ""}${c.highlight ? " hl" : ""}${blank ? " nil" : ""}${pin(c, edges)}`;
   const width = colWidthCss(px, c.width);
   const style = width ? { "--w": width } : undefined;
   return h(tag, cls, { "data-l": c.label, ...attrs, style }, ...body);

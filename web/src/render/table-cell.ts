@@ -91,7 +91,7 @@ export function cell(tag: "td" | "th", c: Column, role: string, kids: (Node | st
   const sized = px !== undefined || !!c.width;
   const edge = edges && (edges.start === c.id || edges.end === c.id);
   const body = wrap && tag === "td" && sized && edge && kids.length ? [h("span", "tbtr", ...kids)] : kids;
-  const e = h(tag, `${end(c) ? "end" : "start"} k-${c.kind} p-${role}${sized ? " w" : ""}${px !== undefined ? " rw" : ""}${blank ? " nil" : ""}${pin(c, edges)}`, ...body);
+  const e = h(tag, `${end(c) ? "end" : "start"} k-${c.kind} p-${role}${sized ? " w" : ""}${px !== undefined ? " rw" : ""}${c.highlight ? " hl" : ""}${blank ? " nil" : ""}${pin(c, edges)}`, ...body);
   e.dataset["l"] = c.label;
   if (px !== undefined) e.style.cssText = `--w:${px}px`;
   else if (c.width) e.style.cssText = `--w:${c.width}ch`;

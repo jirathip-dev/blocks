@@ -82,7 +82,8 @@ function genericChildren(b: Blk): unknown[] {
   const t = b["type"];
   const keys = ["blocks", t === "table" || t === "terminal" ? "" : "rows", t === "row" ? "" : "buttons", "cells", t === "row" && b["open"] === true ? "detail" : ""];
   const lists = keys.flatMap((k) => (Array.isArray(b[k]) ? b[k] : []));
-  return lists.concat([...blks(b["rounds"]), ...blks(b["items"])].flatMap((r) => (Array.isArray(r["blocks"]) ? r["blocks"] : [])));
+  const open = t === "table" ? blks(b["rows"]).flatMap((r) => blks(r["detail"]).filter((d) => d["open"] === true)) : [];
+  return lists.concat([...blks(b["rounds"]), ...blks(b["items"]), ...open].flatMap((r) => (Array.isArray(r["blocks"]) ? r["blocks"] : [])));
 }
 
 function under(b: Blk, drawn: TreeDrawn): unknown[] {

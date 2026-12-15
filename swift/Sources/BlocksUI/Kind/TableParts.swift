@@ -124,7 +124,7 @@ internal struct TableCardMeta: View {
     internal let thai: Bool
 
     internal var body: some View {
-        if cols.contains(where: { row.cells[$0.id]?.badge != nil }) {
+        if cols.contains(where: { row.cells[$0.id]?.badge != nil || $0.highlight == true }) {
             PillRow(gap: Scale.gap) {
                 ForEach(Array(cols.enumerated()), id: \.element.id) { i, c in
                     HStack(spacing: Scale.pad) {
@@ -132,6 +132,7 @@ internal struct TableCardMeta: View {
                             .ui(Scale.meta, .regular, look).foregroundStyle(look.palette.mute)
                         if let badge = row.cells[c.id]?.badge { CellBadgeView(badge: badge) }
                     }
+                    .modifier(Highlight(on: c.highlight == true))
                 }
             }
         } else {

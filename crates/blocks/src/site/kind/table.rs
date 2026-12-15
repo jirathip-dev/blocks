@@ -36,6 +36,7 @@ fn class(c: &Column, role: &PhonePart, blank: bool, edges: PinEdges<'_>) -> Stri
     let mut out = format!("{side} k-{} p-{}", word(&c.kind), word(role));
     out.push_str(if c.width.is_some() { " w" } else { "" });
     out.push_str(pin_cls(c, edges));
+    out.push_str(if c.highlight == Some(true) { " hl" } else { "" });
     out.push_str(if blank { " nil" } else { "" });
     out
 }
@@ -136,9 +137,35 @@ fn value(w: &mut W<'_>, t: &Table, b: &Value, r: &TableRow, c: &Column, v: Optio
     }
 }
 
+fn opener(w: &mut W<'_>, t: &Table, b: &Value, r: &TableRow, c: Option<&Column>, label: &str) {
+    let Some(d) = r.detail_of(c.map(|c| c.id.as_str())) else { return };
+    let what = c.map_or_else(|| t.name(r), |c| format!("{} of {}", c.label, t.name(r)));
+    let name = format!("{} {what}", if d.is_open() { "Close" } else { "Open" });
+    let at = [("aria-label", name.as_str()), ("aria-expanded", if d.is_open() { "true" } else { "false" })];
+    let cls = if c.is_some() { "tbxp" } else { "tbfd" };
+    w.submit(label, cls, b.get("id"), "fold", &d.flip(&r.id), &at);
+}
+
+fn details(w: &mut W<'_>, r: &TableRow, span: usize) {
+    for d in r.opened() {
+        let id = format!("{}/{}", r.id, d.column.as_deref().unwrap_or_default());
+        w.open("tr", "tbdt", &[("data-id", id.as_str())]);
+        w.open("td", "", &[("colspan", span.to_string().as_str())]);
+        if let Ok(Value::Array(bs)) = serde_json::to_value(&d.blocks) {
+            super::kids(w, &bs);
+        }
+        w.raw("</td></tr>");
+    }
+}
+
 fn cell(w: &mut W<'_>, t: &Table, b: &Value, r: &TableRow, c: &Column, role: &PhonePart, edges: PinEdges<'_>) {
     let v = r.cells.get(&c.id);
     let text = v.map(|v| c.shown(v, w.thai)).unwrap_or_default();
+    if r.detail_of(Some(&c.id)).is_some() {
+        w.open("td", &class(c, role, v.is_none(), edges), &[("data-l", c.label.as_str())]);
+        opener(w, t, b, r, Some(c), &text);
+        return w.close("td");
+    }
     let style = width(c);
     let mut attrs = vec![("data-l", c.label.as_str())];
     attrs.extend(style.as_deref().map(|s| ("style", s)));
@@ -310,10 +337,19 @@ fn body(w: &mut W<'_>, t: &Table, b: &Value, rows: &[TableRow], cols: &[&Column]
         let mut rat = vec![("data-id", r.id.as_str())];
         rat.extend(rstyle.as_deref().map(|s| ("style", s)));
         w.open("tr", &tr(r, if r.tap.is_some() { "tap" } else { "" }), &rat);
-        for (c, role) in cols.iter().zip(roles) {
+        for (i, (c, role)) in cols.iter().zip(roles).enumerate() {
+            if let Some(own) = r.detail_of(None).filter(|_| i == 0) {
+                let open = own.is_open();
+                w.open("td", &class(c, role, false, edges), &[("data-l", c.label.as_str())]);
+                opener(w, t, b, r, None, if open { "▾" } else { "▸" });
+                w.text(&r.cells.get(&c.id).map(|v| c.shown(v, w.thai)).unwrap_or_default());
+                w.close("td");
+                continue;
+            }
             cell(w, t, b, r, c, role, edges);
         }
         w.close("tr");
+        details(w, r, cols.len());
     }
 }
 

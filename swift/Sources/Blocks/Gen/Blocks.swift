@@ -1036,6 +1036,7 @@ public struct Column: Codable, Equatable, Sendable {
     public var facet: Bool?
     public var fill: ColumnFill?
     public var hide: Bool?
+    public var highlight: Bool?
     public var id: String
     public var kind: ColumnKind
     public var label: String
@@ -1049,7 +1050,7 @@ public struct Column: Codable, Equatable, Sendable {
     public var unit: String?
     public var width: Int?
 
-    public init(align: Align? = nil, currency: String? = nil, digits: UInt8? = nil, edit: Bool? = nil, era: Era? = nil, facet: Bool? = nil, fill: ColumnFill? = nil, hide: Bool? = nil, id: String, kind: ColumnKind, label: String, max: Double? = nil, options: [PickOption]? = nil, phone: PhonePart? = nil, pin: Align? = nil, sort: Bool? = nil, tone: Tone? = nil, total: Total? = nil, unit: String? = nil, width: Int? = nil) {
+    public init(align: Align? = nil, currency: String? = nil, digits: UInt8? = nil, edit: Bool? = nil, era: Era? = nil, facet: Bool? = nil, fill: ColumnFill? = nil, hide: Bool? = nil, highlight: Bool? = nil, id: String, kind: ColumnKind, label: String, max: Double? = nil, options: [PickOption]? = nil, phone: PhonePart? = nil, pin: Align? = nil, sort: Bool? = nil, tone: Tone? = nil, total: Total? = nil, unit: String? = nil, width: Int? = nil) {
         self.align = align
         self.currency = currency
         self.digits = digits
@@ -1058,6 +1059,7 @@ public struct Column: Codable, Equatable, Sendable {
         self.facet = facet
         self.fill = fill
         self.hide = hide
+        self.highlight = highlight
         self.id = id
         self.kind = kind
         self.label = label
@@ -4367,6 +4369,18 @@ public struct RowActor: Codable, Equatable, Sendable {
     }
 }
 
+public struct RowDetail: Codable, Equatable, Sendable {
+    public var blocks: [Block]
+    public var column: String?
+    public var open: Bool?
+
+    public init(blocks: [Block], column: String? = nil, open: Bool? = nil) {
+        self.blocks = blocks
+        self.column = column
+        self.open = open
+    }
+}
+
 public struct RowError: Codable, Equatable, Sendable {
     public var message: String?
     public var name: String?
@@ -5660,6 +5674,7 @@ public struct TablePhone: RawRepresentable, Hashable, Codable, Equatable, Sendab
 
 public struct TableRow: Codable, Equatable, Sendable {
     public var cells: [String: Cell]
+    public var detail: [RowDetail]?
     public var estimated: [String]?
     public var fixed: Bool?
     public var fold: SectionFold?
@@ -5668,8 +5683,9 @@ public struct TableRow: Codable, Equatable, Sendable {
     public var tap: Tap?
     public var tone: Tone?
 
-    public init(cells: [String: Cell], estimated: [String]? = nil, fixed: Bool? = nil, fold: SectionFold? = nil, group: Bool? = nil, id: String, tap: Tap? = nil, tone: Tone? = nil) {
+    public init(cells: [String: Cell], detail: [RowDetail]? = nil, estimated: [String]? = nil, fixed: Bool? = nil, fold: SectionFold? = nil, group: Bool? = nil, id: String, tap: Tap? = nil, tone: Tone? = nil) {
         self.cells = cells
+        self.detail = detail
         self.estimated = estimated
         self.fixed = fixed
         self.fold = fold

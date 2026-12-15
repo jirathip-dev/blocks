@@ -1,3 +1,4 @@
+mod detail;
 mod fill;
 mod layout;
 
@@ -158,7 +159,8 @@ fn part(b: &Table, d: &Shown<'_>, cols: &[&Column], lead: bool, id: egui::Id, st
         TableDensity::Default | TableDensity::Other(_) => (base, ui.spacing().item_spacing.y),
         TableDensity::Comfortable => ((base * 1.45).max(34.0), 10.0),
     };
-    Grid::new(id).striped(true).spacing(vec2(gap_x, gap_y)).min_row_height(tall).show(ui, |ui| {
+    let mut spots = vec![];
+    let grid = Grid::new(id).striped(true).spacing(vec2(gap_x, gap_y)).min_row_height(tall).show(ui, |ui| {
         bands(b, d, cols, lead, st, ui, cx);
         head(b, d, cols, lead, st, ui, cx);
         let mut shut = false;
@@ -168,10 +170,14 @@ fn part(b: &Table, d: &Shown<'_>, cols: &[&Column], lead: bool, id: egui::Id, st
                 toned(r, ui, cx, |ui, cx| group(b, d, cols, lead, i, r, st, ui, cx));
             } else if !shut {
                 toned(r, ui, cx, |ui, cx| item(b, d, cols, lead, r, st, ui, cx));
+                detail::reserve(b, r, ui, &mut spots);
             }
         }
         foot(b, d, cols, lead, narrowed(st), st, ui, cx);
     });
+    if lead {
+        detail::draw(&spots, grid.response.rect, ui, cx);
+    }
 }
 
 fn narrowed(st: &St) -> bool {
@@ -501,7 +507,7 @@ fn head(b: &Table, d: &Shown<'_>, cols: &[&Column], on: bool, st: &mut St, ui: &
         let text = RichText::new(format!("{}{unit}{arrow}", c.label)).strong().color(look.mute(ui));
         let worked = b.calc.as_ref().is_some_and(|m| m.contains_key(&c.id));
         let width = col_width(c, st);
-        let cell_w = aligned(ui, c, width, |ui| {
+        let cell_w = detail::lit(c, look, ui, |ui| aligned(ui, c, width, |ui| {
             if c.end() {
                 resize_handle(d, c, st, ui, cx);
                 head_label(c, at.as_ref(), text, worked, st, ui, cx);
@@ -510,7 +516,7 @@ fn head(b: &Table, d: &Shown<'_>, cols: &[&Column], on: bool, st: &mut St, ui: &
                 resize_handle(d, c, st, ui, cx);
             }
             ui.min_rect().width()
-        });
+        }));
         st.col_w.insert(c.id.clone(), cell_w);
     }
     ui.end_row();
@@ -647,8 +653,12 @@ fn field(b: &Table, d: &Shown<'_>, r: &TableRow, c: &Column, tap: Option<&Tap>, 
     let w = col_width(c, st);
     let targets = if edits && !r.is_group() { b.fill_targets(&d.rows, &r.id, &c.id) } else { vec![] };
     let slot = ui.painter().add(Shape::Noop);
-    let res = ui
+    let row = r.detail_of(None).filter(|_| d.cols.first().is_some_and(|f| f.id == c.id));
+    let look = cx.look;
+    let res = detail::lit(c, look, ui, |ui| ui
         .scope(|ui| match (&c.kind, r.cells.get(&c.id).map(Cell::plain)) {
+            _ if r.detail_of(Some(&c.id)).is_some() => detail::cell(b, r, c, ui, cx),
+            _ if row.is_some() => detail::row(b, r, ui, cx, |ui, cx| aligned(ui, c, w, |ui| cell(b, c, r, ui, cx))),
             (ColumnKind::Check, _) if edits => ticked(b, r, c, &grab, w, ui, cx),
             (ColumnKind::Pick, _) if edits => picked(b, r, c, &grab, w, ui, cx),
             _ if edits => typed(b, r, c, &grab, st, ui, cx),
@@ -657,7 +667,7 @@ fn field(b: &Table, d: &Shown<'_>, r: &TableRow, c: &Column, tap: Option<&Tap>, 
             }
             _ => tapped(ui, cx, tap, |ui, cx| aligned(ui, c, w, |ui| cell(b, c, r, ui, cx))),
         })
-        .response;
+        .response);
     if !targets.is_empty() {
         fill_grip(b, r, c, &targets, &res, st, ui, cx);
     }
@@ -912,7 +922,7 @@ fn foot(b: &Table, d: &Shown<'_>, cols: &[&Column], on: bool, narrow: bool, st: 
             let t = c.total(&items);
             t.map(|(w, v)| if w.is_empty() { v } else { format!("{w} {v}") }).unwrap_or_default()
         };
-        aligned(ui, c, col_width(c, st), |ui| bidi::label(ui, RichText::new(text).strong().color(look.fg(ui))));
+        detail::lit(c, look, ui, |ui| aligned(ui, c, col_width(c, st), |ui| bidi::label(ui, RichText::new(text).strong().color(look.fg(ui)))));
     }
     ui.end_row();
 }

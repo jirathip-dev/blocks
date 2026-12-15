@@ -8839,6 +8839,402 @@
       "type": "table"
     },
     {
+      "columns": [
+        {
+          "id": "person",
+          "kind": "text",
+          "label": "Person"
+        },
+        {
+          "currency": "THB",
+          "digits": 0,
+          "id": "sold",
+          "kind": "money",
+          "label": "Sold",
+          "total": "sum"
+        },
+        {
+          "currency": "THB",
+          "digits": 0,
+          "highlight": true,
+          "id": "invoiced",
+          "kind": "money",
+          "label": "Invoiced",
+          "total": "sum"
+        },
+        {
+          "currency": "THB",
+          "digits": 0,
+          "id": "received",
+          "kind": "money",
+          "label": "Received",
+          "total": "sum"
+        }
+      ],
+      "fallback": {
+        "subtitle": "3 rows · total sold ฿2,760,000",
+        "title": "Commission · November"
+      },
+      "id": "commission",
+      "rows": [
+        {
+          "cells": {
+            "invoiced": 1200000,
+            "person": "Somchai P.",
+            "received": 960000,
+            "sold": 1560000
+          },
+          "detail": [
+            {
+              "blocks": [
+                {
+                  "columns": [
+                    {
+                      "id": "job",
+                      "kind": "text",
+                      "label": "Job"
+                    },
+                    {
+                      "id": "customer",
+                      "kind": "text",
+                      "label": "Customer"
+                    },
+                    {
+                      "currency": "THB",
+                      "digits": 0,
+                      "id": "amount",
+                      "kind": "money",
+                      "label": "Amount",
+                      "total": "sum"
+                    },
+                    {
+                      "digits": 0,
+                      "id": "margin",
+                      "kind": "number",
+                      "label": "Est. margin",
+                      "unit": "%"
+                    },
+                    {
+                      "digits": 1,
+                      "edit": true,
+                      "id": "rate",
+                      "kind": "number",
+                      "label": "Rate",
+                      "unit": "%"
+                    },
+                    {
+                      "currency": "THB",
+                      "digits": 0,
+                      "id": "commission",
+                      "kind": "money",
+                      "label": "Commission",
+                      "total": "sum"
+                    }
+                  ],
+                  "edit": {
+                    "action": "set-rate",
+                    "name": "cell"
+                  },
+                  "id": "somchai-sold",
+                  "rows": [
+                    {
+                      "cells": {
+                        "amount": 960000,
+                        "commission": 24000,
+                        "customer": "Siam Paints",
+                        "job": "J-1042",
+                        "margin": 32,
+                        "rate": 2.5
+                      },
+                      "estimated": [
+                        "margin"
+                      ],
+                      "id": "J-1042"
+                    },
+                    {
+                      "cells": {
+                        "amount": 600000,
+                        "commission": 12000,
+                        "customer": "Chao Phraya Foods",
+                        "job": "J-1047",
+                        "margin": 28,
+                        "rate": 2
+                      },
+                      "estimated": [
+                        "margin"
+                      ],
+                      "id": "J-1047"
+                    }
+                  ],
+                  "title": "Jobs",
+                  "type": "table"
+                }
+              ],
+              "column": "sold"
+            },
+            {
+              "blocks": [
+                {
+                  "columns": [
+                    {
+                      "id": "job",
+                      "kind": "text",
+                      "label": "Job"
+                    },
+                    {
+                      "id": "customer",
+                      "kind": "text",
+                      "label": "Customer"
+                    },
+                    {
+                      "currency": "THB",
+                      "digits": 0,
+                      "id": "amount",
+                      "kind": "money",
+                      "label": "Amount",
+                      "total": "sum"
+                    },
+                    {
+                      "digits": 0,
+                      "id": "margin",
+                      "kind": "number",
+                      "label": "Est. margin",
+                      "unit": "%"
+                    },
+                    {
+                      "digits": 1,
+                      "edit": true,
+                      "id": "rate",
+                      "kind": "number",
+                      "label": "Rate",
+                      "unit": "%"
+                    },
+                    {
+                      "currency": "THB",
+                      "digits": 0,
+                      "id": "commission",
+                      "kind": "money",
+                      "label": "Commission",
+                      "total": "sum"
+                    }
+                  ],
+                  "edit": {
+                    "action": "set-rate",
+                    "name": "cell"
+                  },
+                  "id": "somchai-invoiced",
+                  "rows": [
+                    {
+                      "cells": {
+                        "amount": 960000,
+                        "commission": 24000,
+                        "customer": "Siam Paints",
+                        "job": "J-1042",
+                        "margin": 32,
+                        "rate": 2.5
+                      },
+                      "estimated": [
+                        "margin"
+                      ],
+                      "id": "J-1042"
+                    },
+                    {
+                      "cells": {
+                        "amount": 600000,
+                        "commission": 12000,
+                        "customer": "Chao Phraya Foods",
+                        "job": "J-1047",
+                        "margin": 28,
+                        "rate": 2
+                      },
+                      "estimated": [
+                        "margin"
+                      ],
+                      "id": "J-1047"
+                    }
+                  ],
+                  "title": "Jobs",
+                  "type": "table"
+                }
+              ],
+              "column": "invoiced",
+              "open": true
+            }
+          ],
+          "id": "somchai"
+        },
+        {
+          "cells": {
+            "invoiced": 720000,
+            "person": "Nattaya K.",
+            "received": 360000,
+            "sold": 720000
+          },
+          "detail": [
+            {
+              "blocks": [
+                {
+                  "columns": [
+                    {
+                      "id": "job",
+                      "kind": "text",
+                      "label": "Job"
+                    },
+                    {
+                      "id": "customer",
+                      "kind": "text",
+                      "label": "Customer"
+                    },
+                    {
+                      "currency": "THB",
+                      "digits": 0,
+                      "id": "amount",
+                      "kind": "money",
+                      "label": "Amount",
+                      "total": "sum"
+                    },
+                    {
+                      "digits": 0,
+                      "id": "margin",
+                      "kind": "number",
+                      "label": "Est. margin",
+                      "unit": "%"
+                    },
+                    {
+                      "digits": 1,
+                      "edit": true,
+                      "id": "rate",
+                      "kind": "number",
+                      "label": "Rate",
+                      "unit": "%"
+                    },
+                    {
+                      "currency": "THB",
+                      "digits": 0,
+                      "id": "commission",
+                      "kind": "money",
+                      "label": "Commission",
+                      "total": "sum"
+                    }
+                  ],
+                  "edit": {
+                    "action": "set-rate",
+                    "name": "cell"
+                  },
+                  "id": "nattaya-invoiced",
+                  "rows": [
+                    {
+                      "cells": {
+                        "amount": 720000,
+                        "commission": 18000,
+                        "customer": "Lanna Hotels",
+                        "job": "J-1051",
+                        "margin": 30,
+                        "rate": 2.5
+                      },
+                      "estimated": [
+                        "margin"
+                      ],
+                      "id": "J-1051"
+                    }
+                  ],
+                  "title": "Jobs",
+                  "type": "table"
+                }
+              ],
+              "column": "invoiced"
+            }
+          ],
+          "id": "nattaya"
+        },
+        {
+          "cells": {
+            "invoiced": 0,
+            "person": "Arthit W.",
+            "received": 0,
+            "sold": 480000
+          },
+          "detail": [
+            {
+              "blocks": [
+                {
+                  "columns": [
+                    {
+                      "id": "job",
+                      "kind": "text",
+                      "label": "Job"
+                    },
+                    {
+                      "id": "customer",
+                      "kind": "text",
+                      "label": "Customer"
+                    },
+                    {
+                      "currency": "THB",
+                      "digits": 0,
+                      "id": "amount",
+                      "kind": "money",
+                      "label": "Amount",
+                      "total": "sum"
+                    },
+                    {
+                      "digits": 0,
+                      "id": "margin",
+                      "kind": "number",
+                      "label": "Est. margin",
+                      "unit": "%"
+                    },
+                    {
+                      "digits": 1,
+                      "edit": true,
+                      "id": "rate",
+                      "kind": "number",
+                      "label": "Rate",
+                      "unit": "%"
+                    },
+                    {
+                      "currency": "THB",
+                      "digits": 0,
+                      "id": "commission",
+                      "kind": "money",
+                      "label": "Commission",
+                      "total": "sum"
+                    }
+                  ],
+                  "edit": {
+                    "action": "set-rate",
+                    "name": "cell"
+                  },
+                  "id": "arthit-jobs",
+                  "rows": [
+                    {
+                      "cells": {
+                        "amount": 480000,
+                        "commission": 9600,
+                        "customer": "Isan Solar",
+                        "job": "J-1060",
+                        "margin": 22,
+                        "rate": 2
+                      },
+                      "estimated": [
+                        "margin"
+                      ],
+                      "id": "J-1060"
+                    }
+                  ],
+                  "title": "Jobs",
+                  "type": "table"
+                }
+              ]
+            }
+          ],
+          "id": "arthit"
+        }
+      ],
+      "title": "Commission · November",
+      "type": "table"
+    },
+    {
       "done": true,
       "fallback": {
         "title": "Stop 3 of 8"

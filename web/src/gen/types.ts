@@ -102,7 +102,7 @@ export type ChoiceStyle = "follow_up";
 
 export type ColourField = { badge?: Label | null; changed?: boolean | null; checks?: Check[] | null; default?: FieldDefault | null; divider?: boolean | null; doc?: string | null; enabled?: Expr | null; error?: string | null; label?: string | null; name: string; open?: boolean | null; palette?: SeriesHue[] | null; show?: Expr | null; value?: SeriesHue | null; was?: string | null };
 
-export type Column = { align?: Align | null; currency?: string | null; digits?: number | null; edit?: boolean | null; era?: Era | null; facet?: boolean | null; fill?: ColumnFill | null; hide?: boolean | null; id: string; kind: ColumnKind; label: string; max?: number | null; options?: PickOption[] | null; phone?: PhonePart | null; pin?: Align | null; sort?: boolean | null; tone?: Tone | null; total?: Total | null; unit?: string | null; width?: number | null };
+export type Column = { align?: Align | null; currency?: string | null; digits?: number | null; edit?: boolean | null; era?: Era | null; facet?: boolean | null; fill?: ColumnFill | null; hide?: boolean | null; highlight?: boolean | null; id: string; kind: ColumnKind; label: string; max?: number | null; options?: PickOption[] | null; phone?: PhonePart | null; pin?: Align | null; sort?: boolean | null; tone?: Tone | null; total?: Total | null; unit?: string | null; width?: number | null };
 
 export type ColumnBand = { columns: string[]; label: string };
 
@@ -466,6 +466,8 @@ export type Row = { accessory?: Accessory | null; actor?: RowActor | null; badge
 
 export type RowActor = { avatar?: string | null; icon?: string | null; name: string };
 
+export type RowDetail = { blocks: Block[]; column?: string | null; open?: boolean | null };
+
 export type RowError = { message?: string | null; name?: string | null; row?: string | null; tone?: RowTone | null };
 
 export type RowRail = { label: string; sub?: string | null };
@@ -612,7 +614,7 @@ export type TablePart = "count" | "columns" | "density";
 
 export type TablePhone = "cards" | "grid";
 
-export type TableRow = { cells: Record<string, Cell>; estimated?: string[] | null; fixed?: boolean | null; fold?: SectionFold | null; group?: boolean | null; id: string; tap?: Tap | null; tone?: Tone | null };
+export type TableRow = { cells: Record<string, Cell>; detail?: RowDetail[] | null; estimated?: string[] | null; fixed?: boolean | null; fold?: SectionFold | null; group?: boolean | null; id: string; tap?: Tap | null; tone?: Tone | null };
 
 export type TableSelect = { actions: BulkAction[] };
 

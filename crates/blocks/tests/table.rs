@@ -776,3 +776,105 @@ fn an_act_column_draws_row_buttons() {
         "{html}"
     );
 }
+
+#[test]
+fn a_money_column_draws_its_digits_in_cells_and_totals() {
+    let baht = |digits: Option<u8>| Column {
+        id: "m".into(),
+        label: "Sold".into(),
+        kind: ColumnKind::Money,
+        currency: Some("THB".into()),
+        digits,
+        total: Some(Total::Sum),
+        ..Column::default()
+    };
+    let row = |id: &str, v: i64| TableRow {
+        id: id.into(),
+        cells: [("m".to_string(), Cell::Number(v.into()))].into(),
+        ..TableRow::default()
+    };
+    assert_eq!(baht(Some(0)).number(1_560_000.0), "1,560,000");
+    assert_eq!(baht(Some(1)).number(1.0), "1.0");
+    assert_eq!(baht(None).number(1_560_000.0), "1,560,000.00");
+    let name = Column {
+        id: "n".into(),
+        label: "Name".into(),
+        kind: ColumnKind::Text,
+        ..Column::default()
+    };
+    let t = Table::new(vec![name, baht(Some(0))], vec![row("a", 1_560_000), row("b", 40_000)]).id("t");
+    let html = page(t, "en");
+    assert!(html.contains(">1,560,000<"), "{html}");
+    assert!(html.contains(">1,600,000<"), "{html}");
+    assert!(!html.contains("1,560,000.00"), "{html}");
+}
+
+fn commission() -> Table {
+    let (_, b) = samples()
+        .into_iter()
+        .find(|(_, b)| matches!(b, Block::Table(t) if t.id.as_deref() == Some("commission")))
+        .unwrap();
+    let Block::Table(t) = b else { unreachable!() };
+    *t
+}
+
+#[test]
+fn a_highlighted_column_tints_its_header_cells_and_total_and_a_figure_opens_its_jobs_under_its_row() {
+    let html = page(commission(), "en");
+    assert_eq!(html.matches("k-money p-meta hl").count(), 1 + 3 + 1, "{html}");
+    assert!(
+        html.contains("<td class=\"end k-money p-meta hl\" data-l=\"Invoiced\">1,920,000</td>"),
+        "{html}"
+    );
+    let somchai = html_row(&html, "somchai");
+    assert!(
+        somchai.contains("class=\"end k-money p-meta hl\" data-l=\"Invoiced\"><button class=\"tbxp\""),
+        "{somchai}"
+    );
+    assert!(
+        somchai.contains("aria-label=\"Open Sold of Somchai P.\" aria-expanded=\"false\""),
+        "{somchai}"
+    );
+    assert!(
+        somchai.contains("aria-label=\"Close Invoiced of Somchai P.\" aria-expanded=\"true\""),
+        "{somchai}"
+    );
+    assert!(somchai.contains(">1,560,000<"), "{somchai}");
+    let open = html
+        .split("<tr class=\"tbdt\" data-id=\"somchai/invoiced\">")
+        .nth(1)
+        .unwrap();
+    let open = open.split("data-id=\"nattaya\"").next().unwrap();
+    assert!(open.contains("data-id=\"somchai-invoiced\""), "{open}");
+    assert!(open.contains(">J-1042<") && open.contains(">24,000<"), "{open}");
+    assert!(
+        !html.contains("data-id=\"somchai-sold\""),
+        "a folded figure draws no jobs"
+    );
+    assert!(!html.contains("data-id=\"arthit-jobs\""), "a folded row draws no jobs");
+    assert!(
+        html_row(&html, "arthit").contains("aria-label=\"Open Arthit W.\""),
+        "{html}"
+    );
+}
+
+#[test]
+fn a_detail_must_open_on_a_column_once_and_its_blocks_are_checked() {
+    let faults = |t: Table| Built::new(serde_json::to_value(screen(t)).unwrap()).check(&[]);
+    assert_eq!(faults(commission()), vec![]);
+    let mut t = commission();
+    t.rows[0].detail.as_mut().unwrap()[0].column = Some("nope".into());
+    let f = faults(t);
+    assert!(
+        format!("{f:?}").contains("row somchai opens a detail on no column nope"),
+        "{f:?}"
+    );
+    let mut t = commission();
+    let d = t.rows[0].detail.as_ref().unwrap()[1].clone();
+    t.rows[0].detail.as_mut().unwrap().push(d);
+    assert!(format!("{:?}", faults(t)).contains("row somchai opens two details on one place"));
+    let mut t = commission();
+    let jobs = t.rows[0].detail.as_ref().unwrap()[0].blocks.clone();
+    t.rows[1].detail.as_mut().unwrap()[0].blocks = jobs;
+    assert!(format!("{:?}", faults(t)).contains("Twice { id: \"somchai-sold\""));
+}

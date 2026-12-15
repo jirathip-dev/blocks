@@ -2763,7 +2763,7 @@
       "type": "object"
     },
     "Column": {
-      "description": "A table's column: its id, header, kind, a pick column's `options`, how it aligns, formats, totals, sizes, edits, fills down (`fill`) and shows on a phone, a `facet` value filter and a `pin` to an edge.",
+      "description": "A table's column: its id, header, kind, a pick column's `options`, how it aligns, formats, totals, sizes, edits, fills down (`fill`) and shows on a phone, a `facet` value filter, a `pin` to an edge and a `highlight` tint over its header, cells and total.",
       "properties": {
         "align": {
           "anyOf": [
@@ -2823,6 +2823,12 @@
           ]
         },
         "hide": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "highlight": {
           "type": [
             "boolean",
             "null"
@@ -11032,6 +11038,33 @@
       ],
       "type": "object"
     },
+    "RowDetail": {
+      "description": "What a table row opens in place right under itself: the `column` whose cell opens it (none: the row itself), whether it is `open` (folded when not), and its blocks; a tap sends `fold` with `{row, column, open}`.",
+      "properties": {
+        "blocks": {
+          "items": {
+            "$ref": "#/$defs/Block"
+          },
+          "type": "array"
+        },
+        "column": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "open": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "blocks"
+      ],
+      "type": "object"
+    },
     "RowError": {
       "description": "An app's check on a `lines` block: on a row and a column, or on the whole block; a `warn` mark draws the cell in the warn tone and never holds the submit, and an empty `message` adds no line.",
       "properties": {
@@ -14381,13 +14414,22 @@
       ]
     },
     "TableRow": {
-      "description": "One row of a table: its id, its cells by column id, what a tap on it does, whether it stays put, heads a group (that may fold), its tint and its estimated cells' column ids.",
+      "description": "One row of a table: its id, its cells by column id, what a tap on it does, whether it stays put, heads a group (that may fold), its tint, its estimated cells' column ids and the `detail` it opens in place.",
       "properties": {
         "cells": {
           "additionalProperties": {
             "$ref": "#/$defs/Cell"
           },
           "type": "object"
+        },
+        "detail": {
+          "items": {
+            "$ref": "#/$defs/RowDetail"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
         },
         "estimated": {
           "items": {

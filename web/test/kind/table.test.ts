@@ -8,6 +8,7 @@ import { css } from "../../src/theme.ts";
 const BASE = "http://blocks.test/";
 const read = (p) => readFileSync(new URL(p, import.meta.url), "utf8");
 const table = JSON.parse(read("../../../fixtures/blocks/table.json"));
+const commission = JSON.parse(read("../../../fixtures/blocks/table-commission.json"));
 const PAGE = (lang) =>
   `<!doctype html><html lang=${lang}><meta charset=utf-8><link rel=stylesheet href=blocks.css><style>${css(defaultPair.light)}</style>` +
   `<body><div id=root></div><script type=module>import * as B from "./blocks.js"; window.B = B;</script>`;
@@ -859,3 +860,54 @@ test("on a phone an act column sits as the card's trailing 44px button, hides wh
   await page.close();
 });
 
+
+test("a money column draws its digits in cells and totals, two when unset", async () => {
+  const { number, total } = await import("../../src/core/table.ts");
+  const baht = (digits) => ({ id: "m", label: "Sold", kind: "money", currency: "THB", digits, total: "sum" });
+  strictEqual(number(baht(0), 1560000), "1,560,000");
+  strictEqual(number(baht(1), 1), "1.0");
+  strictEqual(number(baht(), 1560000), "1,560,000.00");
+  deepStrictEqual(total(baht(0), [{ id: "a", cells: { m: 1560000 } }, { id: "b", cells: { m: 40000 } }]), ["", "1,600,000"]);
+});
+
+const outer = "[data-id=commission] > .tb-frame > .tbw > table";
+const bg = (page, sel) => page.$eval(sel, (e) => getComputedStyle(e).backgroundColor);
+
+test("a highlighted column tints its header, cells and total, and its cells on a phone", async () => {
+  const { page } = await open({ block: commission });
+  const hl = await page.$$eval(`${outer} > * > tr > .hl`, (es) => es.map((e) => e.closest("thead, tbody, tfoot").tagName));
+  deepStrictEqual(hl, ["THEAD", "TBODY", "TBODY", "TBODY", "TFOOT"]);
+  const row = `${outer} > tbody > tr[data-id=somchai]`;
+  ok((await bg(page, `${row} > .k-money.hl`)) !== (await bg(page, `${row} > .k-money:not(.hl)`)));
+  ok((await bg(page, `${outer} > tfoot .hl`)) !== (await bg(page, `${outer} > tfoot .k-money:not(.hl)`)));
+  await page.close();
+  const phone = (await open({ width: 390, block: commission })).page;
+  const cell = `${outer} > tbody > tr[data-id=somchai] > td.hl`;
+  ok(await phone.$eval(cell, (e) => getComputedStyle(e).display !== "none"));
+  ok((await bg(phone, cell)) !== (await bg(phone, `${outer} > tbody > tr[data-id=somchai] > td.k-money:not(.hl)`)));
+  await phone.close();
+});
+
+test("a figure opens its rows in place under its row: folded ones send fold with the other state, an open one draws its blocks", async () => {
+  for (const width of [1440, 390]) {
+    const { page } = await open({ width, block: commission });
+    deepStrictEqual(await page.$$eval(`${outer} > tbody > tr`, (rs) => rs.map((r) => r.dataset.id)), ["somchai", "somchai/invoiced", "nattaya", "arthit"]);
+    const detail = `${outer} > tbody > tr.tbdt`;
+    strictEqual(await page.$eval(detail, (e) => e.querySelector(".b-table")?.dataset.id), "somchai-invoiced");
+    ok(await page.$eval(detail, (e) => e.getBoundingClientRect().height > 0));
+    const sold = page.locator(`${outer} > tbody > tr[data-id=somchai] .tbxp`).first();
+    strictEqual(await sold.getAttribute("aria-label"), "Open Sold of Somchai P.");
+    strictEqual(await sold.getAttribute("aria-expanded"), "false");
+    await sold.click();
+    const row = page.locator(`${outer} > tbody > tr[data-id=arthit] .tbfd`);
+    strictEqual(await row.getAttribute("aria-label"), "Open Arthit W.");
+    await row.click();
+    await page.locator(`${outer} > tbody > tr[data-id=somchai] .tbxp[aria-expanded=true]`).click();
+    deepStrictEqual(await page.evaluate(() => window.sent), [
+      { action: "fold", block: "commission", values: { row: "somchai", column: "sold", open: true } },
+      { action: "fold", block: "commission", values: { row: "arthit", open: true } },
+      { action: "fold", block: "commission", values: { row: "somchai", column: "invoiced", open: false } },
+    ]);
+    await page.close();
+  }
+});

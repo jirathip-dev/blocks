@@ -1,0 +1,38 @@
+{
+  "columns": [
+    {
+      "id": "person",
+      "kind": "text",
+      "label": "Person"
+    },
+    {
+      "currency": "THB",
+      "digits": 0,
+      "id": "sold",
+      "kind": "money",
+      "label": "Sold",
+      "total": "sum"
+    },
+    {
+      "currency": "THB",
+      "digits": 0,
+      "highlight": true,
+      "id": "invoiced",
+      "kind": "money",
+      "label": "Invoiced",
+      "total": "sum"
+    },
+    {
+      "currency": "THB",
+      "digits": 0,
+      "id": "received",
+      "kind": "money",
+      "label": "Received",
+      "total": "sum"
+    }
+  ],
+  "id": "commission",
+  "rows": [],
+  "title": "Commission · November",
+  "type": "table"
+}

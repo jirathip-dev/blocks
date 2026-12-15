@@ -9,6 +9,7 @@ import { legacyFacets, liveTableRow, projectTableRows, saveTableFilters, syncTab
 import { bands, colgroup, columnsPanel, densityPanel, keep, kept, resizeHandle } from "../columns.ts";
 import { tableFilterUi, wireTableSearch } from "../filter-bar.ts";
 import { tableFrame } from "../../fade.ts";
+import { details, opener } from "../table-detail.ts";
 import { densityLabel, observePins, pin, type PinEdges } from "../../pin.ts";
 import { applyFill, edited, type Fill, gestured, held, ticked, tryFillKey } from "../../gesture.ts";
 import { options } from "../menu.ts";
@@ -215,6 +216,7 @@ function own(v: View, d: Shown, r: TableRow, x: Column, i: number, wait: boolean
   attachFill(td, d.ed && !r.group && typed, d.rows, { box: () => v.box, rows: () => shows(v).rows, b: () => v.b, row: r.id, col: x.id, show: (f) => ((st.fill = f), refresh(v)), send: (val, ids) => sendFill(v, x.id, val, ids) });
   if (k === "fx") td.setAttribute("aria-readonly", "true"), td.setAttribute("aria-description", "worked out");
   marks(v, td, r, x, k === "app" && wait);
+  opener(b, r, x, i === 0, td, v.c);
   return td;
 }
 
@@ -249,7 +251,8 @@ function body(v: View, d: Shown): HTMLElement {
   const { b, st } = v;
   const out = el("tbody");
   const seen = drawn(d.rows);
-  d.rows.forEach((r, i) => seen.includes(r) && out.append(r.group ? group(v, d, i) : item(v, d, r)));
+  const span = d.cols.length + (d.pick ? 1 : 0) + (d.handles ? 1 : 0) + (d.ed ? 1 : 0);
+  d.rows.forEach((r, i) => seen.includes(r) && out.append(...(r.group ? [group(v, d, i)] : [item(v, d, r), ...details(r, span, v.c)])));
   if (!d.items.length) {
     const p = b.rows.length
       ? h("p", "empty", st.q ? `${w(v, "nomatch", { q: st.q })} ` : "No rows match the filters. ", go(v, btn(w(v, "clear")), () => (unfilter(v), v.box.dispatchEvent(new Event("unseek")))))
@@ -327,6 +330,10 @@ function refresh(v: View) {
   v.box.querySelectorAll(".tbsh .shf").forEach((f, i) => !f.querySelector(".tbi") && fields[i] && sync(f, fields[i]));
 }
 
+const cellOf = (v: View, e: Event) => {
+  const td = e.target instanceof Element ? e.target.closest<HTMLElement>("td[data-c]") : null;
+  return td?.closest(".tbl") === v.box ? td : null;
+};
 const cellAt = (v: View, p: Pos) => Array.from(v.box.querySelectorAll<HTMLElement>("tbody td[data-c]")).find((td) => td.dataset["c"] === p.col && td.parentElement?.dataset["id"] === p.row);
 
 function cursor(v: View, p: Pos, focus = true) {
@@ -388,7 +395,7 @@ function open(v: View, p: Pos, o: Open = {}) {
 function keys(v: View, tb: HTMLElement) {
   const moves: Record<string, [number, number]> = { ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1] };
   tb.addEventListener("keydown", (e) => {
-    const td = e.target instanceof Element ? e.target.closest<HTMLElement>("td[data-c]") : null;
+    const td = cellOf(v, e);
     const row = td?.parentElement?.dataset["id"], col = td?.dataset["c"];
     if (!td || !row || !col) return;
     const p = { row, col }, d = shows(v);
@@ -402,7 +409,7 @@ function keys(v: View, tb: HTMLElement) {
     e.preventDefault();
   });
   tb.addEventListener("click", (e) => {
-    const td = e.target instanceof Element ? e.target.closest<HTMLElement>("td[data-c]") : null;
+    const td = cellOf(v, e);
     const row = td?.parentElement?.dataset["id"];
     if (!td || !row || !td.dataset["c"] || td.querySelector(".tbi, .mnu") || (e.target instanceof Element && e.target.closest(".mnu, .tbfh, .tba"))) return;
     cursor(v, { row, col: td.dataset["c"] }, false);

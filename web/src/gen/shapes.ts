@@ -2759,6 +2759,12 @@ export const defs: Record<string, Shape> = {
           "null"
         ]
       },
+      "highlight": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
       "id": {
         "type": "string"
       },
@@ -9894,6 +9900,32 @@ export const defs: Record<string, Shape> = {
     ],
     "type": "object"
   },
+  "RowDetail": {
+    "properties": {
+      "blocks": {
+        "items": {
+          "$ref": "#/$defs/Block"
+        },
+        "type": "array"
+      },
+      "column": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "open": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "blocks"
+    ],
+    "type": "object"
+  },
   "RowError": {
     "properties": {
       "message": {
@@ -12729,6 +12761,15 @@ export const defs: Record<string, Shape> = {
           "$ref": "#/$defs/Cell"
         },
         "type": "object"
+      },
+      "detail": {
+        "items": {
+          "$ref": "#/$defs/RowDetail"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
       },
       "estimated": {
         "items": {

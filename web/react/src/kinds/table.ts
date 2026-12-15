@@ -14,6 +14,7 @@ import { densityLabel, pin, type PinEdges } from "../../../src/pin.ts";
 import { options } from "../menu.ts";
 import { btn, emptyView, sends, urlOf, type V } from "../draw.ts";
 import { type Attrs, h } from "../h.ts";
+import { details, opener } from "../table-detail.ts";
 
 type St = { b: Table | null; gen: number; sort: TableSort | null; q: string; hidden: Set<string>; order: string[]; density?: TableDensity | undefined; widths: Record<string, number>; filters: FilterClause[]; fSeen: string; qTimer?: ReturnType<typeof setTimeout>; sel: Set<string>; menu: string; seen: Map<string, string>; changed: Set<string>; fresh: Set<string>; cur: Pos | null; focus: boolean; typed: (Pos & { value: Cell }) | null; fill: Fill | null; no: string; sheet: string; open: (Pos & { typed: string | null }) | null; pick: string; bad: Set<string>; fields: Map<string, number> };
 type View = { b: Table; lang: string | null | undefined; cx: Ctx; c: Driven; tap: (t: Tap) => void; unseek: () => void; keep: () => void; st: St; box: RefObject<HTMLDivElement | null>; wired: WeakSet<Element>; draw: () => void };
@@ -308,7 +309,7 @@ function ownWrap(wrap: boolean, field: boolean, badge: unknown, ing: boolean, fh
 function own(v: View, d: Shown, r: TableRow, x: Column, i: number, wait: boolean, lead: ReactNode[] = [], tail: ReactNode[] = [], wrap = true): ReactNode {
   const { b, st } = v;
   const c = at(r, x.id), k = role(b, x), p = { row: r.id, col: x.id };
-  const typed = k === "ed" && !r.fixed, field = typed && x.kind !== "check", badge = cellBadge(c), kids = content(v, r, x, typed);
+  const typed = k === "ed" && !r.fixed, field = typed && x.kind !== "check", badge = cellBadge(c), kids = r.group ? content(v, r, x, typed) : opener(b, r, x, i === 0, shown(x, c), content(v, r, x, typed), (a, vs) => send(v, a, vs));
   const out = sent(v, r.id, x.id) !== undefined, ing = st.open !== null && pk(st.open) === pk(p), bad = ing && st.bad.has(`c\n${pk(p)}`);
   const [fs, fh] = ownFill(v, d, r, x, typed);
   const attrs = { key: x.id, className: marks(v, r, x, k === "app" && wait, out, ing && !badge) || undefined, ...aria(v, d, r, x, typed, out, fs) };
@@ -332,7 +333,8 @@ function item(v: View, d: Shown, r: TableRow): ReactNode {
 function body(v: View, d: Shown, cx: Ctx): ReactNode {
   const { b, st } = v;
   const seen = drawn(d.rows);
-  const rows = d.rows.flatMap((r, i) => (!seen.includes(r) ? [] : r.group ? [group(v, d, i)] : [item(v, d, r)]));
+  const span = d.cols.length + (d.pick ? 1 : 0) + (d.handles ? 1 : 0) + (d.ed ? 1 : 0);
+  const rows = d.rows.flatMap((r, i) => (!seen.includes(r) ? [] : r.group ? [group(v, d, i)] : [item(v, d, r), ...details(r, span)]));
   if (!d.items.length) {
     const clear = b.rows.length ? btn(w(v, "clear"), "", undefined, undefined, go(v, () => (unfilter(v), v.unseek()))) : null;
     const p = b.rows.length
@@ -384,7 +386,7 @@ function keys(v: View): Attrs {
   const onKeyDown = (e: KeyboardEvent) => {
     const td = e.target instanceof Element ? e.target.closest<HTMLElement>("td[data-c]") : null;
     const row = td?.parentElement?.dataset["id"], col = td?.dataset["c"];
-    if (!td || !row || !col) return;
+    if (!td || !row || !col || td.closest(".tbl") !== v.box.current) return;
     const p = { row, col }, d = shows(v);
     if (tryFillKey(e, v.b, d.rows, p, (val, ids) => ((v.st.open = null), (v.st.cur = p), (v.st.focus = true), sendFill(v, col, val, ids)))) return;
     if (e.target !== td) return;
@@ -399,7 +401,7 @@ function keys(v: View): Attrs {
   const onClick = (e: MouseEvent) => {
     const td = e.target instanceof Element ? e.target.closest<HTMLElement>("td[data-c]") : null;
     const row = td?.parentElement?.dataset["id"];
-    if (!td || !row || !td.dataset["c"] || td.querySelector(".tbi, .mnu") || (e.target instanceof Element && e.target.closest(".mnu, .tbfh, .tba"))) return;
+    if (!td || !row || !td.dataset["c"] || td.closest(".tbl") !== v.box.current || td.querySelector(".tbi, .mnu") || (e.target instanceof Element && e.target.closest(".mnu, .tbfh, .tba"))) return;
     v.st.cur = { row, col: td.dataset["c"] };
     open(v, v.st.cur);
     v.draw();

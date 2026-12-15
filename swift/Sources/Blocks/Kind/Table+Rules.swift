@@ -115,9 +115,9 @@ extension Column {
         return f.string(from: NSNumber(value: v)) ?? ""
     }
 
-    /// A number as the column draws it: money to 2 decimals, else at most `digits` (2).
+    /// A number as the column draws it: to `digits` (2) decimals, every one of them for money, at most that many else.
     public func number(_ v: Double) -> String {
-        kind == .money ? Self.grouped(v, 2, fixed: true) : Self.grouped(v, Int(digits ?? 2), fixed: false)
+        Self.grouped(v, Int(digits ?? 2), fixed: kind == .money)
     }
 
     /// A label's text with no clock and no state: a string or a number, else nothing.

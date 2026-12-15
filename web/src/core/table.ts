@@ -19,7 +19,7 @@ export const keepBadge = (was: Cell | undefined, next: Cell): Cell => {
 };
 export const unit = (c: Column) => (c.kind === "money" ? (c.currency ? (SIGN[c.currency] ?? c.currency) : null) : c.unit);
 const grouped = (v: number, d: number, fixed: boolean) => v.toLocaleString("en-US", { minimumFractionDigits: fixed ? d : 0, maximumFractionDigits: d });
-export const number = (c: Column, v: number) => (c.kind === "money" ? grouped(v, 2, true) : grouped(v, c.digits ?? 2, false));
+export const number = (c: Column, v: number) => grouped(v, c.digits ?? 2, c.kind === "money");
 
 export function total(c: Column, rows: TableRow[]): [string, string] | null {
   const cells = rows.map((r) => cellValue(at(r, c.id))).filter((v) => v !== undefined);

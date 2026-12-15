@@ -146,6 +146,12 @@
 .tbl tr:is(.tn-ok,.tn-working){--t:var(--g)}.tbl tr:is(.tn-warn,.tn-needs){--t:var(--a)}.tbl tr:is(.tn-bad,.tn-fail){--t:var(--r)}.tbl tr.tn-done{--t:var(--l)}.tbl tr.tn-info{--t:var(--c)}.tbl tr.tn-accent{--t:var(--p)}.tbl tr:is(.tn-mute,.tn-idle){--t:var(--mute)}
 .tbl tbody tr.tn>td{background:color-mix(in oklab,var(--t) var(--tb-wash),var(--card))}
 .tbl tbody tr.tn>td:first-child{box-shadow:inset var(--mark) 0 0 var(--t)}
+.tbl :is(th,td).hl{background:color-mix(in oklab,var(--l) var(--tb-wash),var(--card))}
+.tbl .tbxp{min-height:var(--s4);padding:0;border:0;background:none;color:inherit;font:inherit;font-variant-numeric:tabular-nums;cursor:pointer}
+.tbl .tbxp::before{content:none}
+.tbl .tbxp::after{content:"▸";margin-inline-start:var(--s1);color:var(--mute)}
+.tbl .tbxp[aria-expanded=true]::after{content:"▾"}
+.tbl tr.tbdt>td{padding:var(--s2) var(--s3) var(--s3) calc(var(--s3) * 2);background:var(--bg);white-space:normal}
 .tbl.ed tbody tr{transition:transform calc(var(--enter) * var(--motion,1)) var(--ease),opacity calc(var(--enter) * var(--motion,1)) var(--ease)}
 .tbl tr:is(.lift,:has(>.tbg>.b-hd[data-phase=pressed])){position:relative;z-index:3}
 .tbl tr:is(.lift,:has(>.tbg>.b-hd[data-phase=pressed]))>td{background:var(--card);box-shadow:inset 0 var(--ring) var(--l),inset 0 calc(var(--ring) * -1) var(--l)}
@@ -238,6 +244,11 @@
 .tbl:not([data-phone=grid]) tr.grp>.p-value{font-weight:600}
 .tbl:not([data-phone=grid]) tbody tr.tn{background:color-mix(in oklab,var(--t) var(--tb-wash),var(--card));box-shadow:inset var(--mark) 0 0 var(--t)}
 .tbl:not([data-phone=grid]) tbody tr.tn>td,.tbl:not([data-phone=grid]) tbody tr.tn>td:first-child{background:none;box-shadow:none}
+.tbl:not([data-phone=grid]) :is(tbody,tfoot) td.hl:not(.nil){padding-inline:var(--s1);border-radius:var(--radius);background:color-mix(in oklab,var(--l) var(--tb-wash),var(--card))}
+.tbl:not([data-phone=grid]) tr.tbdt{padding:var(--s2)}
+.tbl:not([data-phone=grid]) tr.tbdt::before{content:none}
+.tbl:not([data-phone=grid]) tr.tbdt>td{display:block;flex:1;min-width:0}
+.tbl:not([data-phone=grid]) .tbxp{min-height:var(--hit)}
 .tbl:not([data-phone=grid]) .p-meta.k-spark:not(.nil),.tbl:not([data-phone=grid]) .p-meta.k-act:not(.nil){order:6;margin-inline-start:auto}
 .tbl:not([data-phone=grid]) .p-meta.k-spark::before,.tbl:not([data-phone=grid]) .p-meta:not(.nil)~.p-meta.k-spark::before,.tbl:not([data-phone=grid]) .p-meta.k-act::before,.tbl:not([data-phone=grid]) .p-meta:not(.nil)~.p-meta.k-act::before{content:none}
 }

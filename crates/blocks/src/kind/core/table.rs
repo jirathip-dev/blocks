@@ -9,11 +9,12 @@ use crate::kind::core::filter::{
     field_from_column, table_matches_clauses, validate_filter_clauses, FilterClause, FilterField, TableFilters,
 };
 use crate::kind::{
-    Act, EmptyState, Era, Fallback, Fit, Gesture, Label, Page, SectionFold, Shown, Tap, Tone,
+    Act, Block, EmptyState, Era, Fallback, Fit, Gesture, Label, Page, SectionFold, Shown, Tap, Tone,
 };
 
 listed! { 28: Table(Table) = "table" }
 
+mod detail;
 mod rules;
 mod sample;
 pub use rules::{CellEdit, GridChange, GridGrab, GridReach};
@@ -174,7 +175,7 @@ wire! {
 }
 
 wire! {
-    /// A table's column: its id, header, kind, a pick column's `options`, how it aligns, formats, totals, sizes, edits, fills down (`fill`) and shows on a phone, a `facet` value filter and a `pin` to an edge.
+    /// A table's column: its id, header, kind, a pick column's `options`, how it aligns, formats, totals, sizes, edits, fills down (`fill`) and shows on a phone, a `facet` value filter, a `pin` to an edge and a `highlight` tint over its header, cells and total.
     pub struct Column {
         id: String,
         label: String,
@@ -196,6 +197,7 @@ wire! {
         options: Option<Vec<PickOption>>,
         facet: Option<bool>,
         pin: Option<Align>,
+        highlight: Option<bool>,
     }
 }
 
@@ -208,7 +210,16 @@ wire! {
 }
 
 wire! {
-    /// One row of a table: its id, its cells by column id, what a tap on it does, whether it stays put, heads a group (that may fold), its tint and its estimated cells' column ids.
+    /// What a table row opens in place right under itself: the `column` whose cell opens it (none: the row itself), whether it is `open` (folded when not), and its blocks; a tap sends `fold` with `{row, column, open}`.
+    pub struct RowDetail {
+        column: Option<String>,
+        open: Option<bool>,
+        blocks: Vec<Block>,
+    }
+}
+
+wire! {
+    /// One row of a table: its id, its cells by column id, what a tap on it does, whether it stays put, heads a group (that may fold), its tint, its estimated cells' column ids and the `detail` it opens in place.
     pub struct TableRow {
         id: String,
         cells: BTreeMap<String, Cell>,
@@ -218,6 +229,7 @@ wire! {
         fold: Option<SectionFold>,
         tone: Option<Tone>,
         estimated: Option<Vec<String>>,
+        detail: Option<Vec<RowDetail>>,
     }
 }
 
@@ -352,12 +364,9 @@ impl Column {
         Some(sign(code).unwrap_or(code).into())
     }
 
-    /// A number as the column draws it: en-US grouping, money to 2 decimals, else at most `digits` (2).
+    /// A number as the column draws it: en-US grouping to `digits` (2) decimals, every one of them for money, at most that many else.
     pub fn number(&self, v: f64) -> String {
-        if self.kind == ColumnKind::Money {
-            return grouped(v, 2, true);
-        }
-        grouped(v, self.digits.map_or(2, usize::from), false)
+        grouped(v, self.digits.map_or(2, usize::from), self.kind == ColumnKind::Money)
     }
 
     /// A cell as drawn text; `thai` writes a Buddhist-Era date's month in Thai.
