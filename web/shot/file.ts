@@ -1,3 +1,16 @@
+import { realpathSync, statSync } from "node:fs";
+import { resolve, sep } from "node:path";
+
+/// The file `p` names inside folder `root`, or null when it leaves the folder or is no file.
+export const inside = (root, p) => {
+  try {
+    const d = realpathSync(root), f = realpathSync(resolve(d, decodeURIComponent(p.split(/[?#]/)[0])));
+    return f.startsWith(d + sep) && statSync(f).isFile() ? f : null;
+  } catch {
+    return null;
+  }
+};
+
 /// Picks a file in an upload field's input, with the harness's handler set to answer, fail or wait; a field with no file input is dropped.
 export async function pick(page, f, dropped) {
   const input = page.locator(`[data-field="${f.field}"] input[type=file]`).first();

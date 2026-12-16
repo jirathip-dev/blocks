@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { basename, join } from "node:path";
+import { basename, dirname, join } from "node:path";
 import { parseArgs } from "node:util";
 import { webkit } from "playwright";
 import { sheets, shot } from "./shot.ts";
@@ -43,7 +43,7 @@ if (a.plan) {
     const browser = await webkit.launch();
     try {
       for (const r of plan.runs) {
-        const run = await shot({ ...r, theme: plan.theme, banner: plan.banner, screen: json(r.screen), name: basename(r.screen, ".json"), browser });
+        const run = await shot({ ...r, theme: plan.theme, banner: plan.banner, screen: json(r.screen), root: dirname(r.screen), name: basename(r.screen, ".json"), browser });
         save(join(plan.out, r.name), run);
         seen.push(...run.seen.map((s) => ({ ...s, run: r.name })));
       }
@@ -61,6 +61,7 @@ if (a.plan) {
 }
 const run = await shot({
   screen: json(a.screen),
+  root: dirname(a.screen),
   steps: a.script ? json(a.script) : [],
   name: basename(a.screen, ".json"),
   size: a.size,

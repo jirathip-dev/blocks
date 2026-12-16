@@ -6,7 +6,7 @@ import { native as drawn } from "../react/src/view.ts";
 import { defaultPair } from "../src/gen/schemes.ts";
 import { tree } from "../src/core/tree.ts";
 import { at, blocks } from "./at.ts";
-import { leaks, pick, sign } from "./file.ts";
+import { inside, leaks, pick, sign } from "./file.ts";
 import { slide } from "./slide.ts"; import { keys } from "./keys.ts";
 import { gesture, menuTap } from "./gesture.ts";
 import { declared, measure, wore } from "./look.ts";
@@ -117,8 +117,8 @@ const patched = (patch) => {
   return { longest_patch_ms: sorted.at(-1), p99_patch_ms: sorted[Math.ceil(sorted.length * 0.99) - 1] };
 };
 
-/// Draws `screen` in WebKit in `scheme` at `clock` (its `now`, then `elapsed` ms run), wearing a plan's `theme` and `banner`, runs `steps`, and gives each shot's PNG and tree, the report, what the probes saw, the failed checks and, with `look`, each shot's whole page and its finishes' rects.
-export async function shot({ screen, steps = [], name = "shot", size = "390x844", css = [], scripts = [], kinds = [], expect, ids, check = false, probes = false, scheme = "light", look = false, adapter = "html", browser, theme, banner, clock = { now: NOW } }) {
+/// Draws `screen` in WebKit in `scheme` at `clock` (its `now`, then `elapsed` ms run), serving its relative pictures from `root`, wearing a plan's `theme` and `banner`, runs `steps`, and gives each shot's PNG and tree, the report, what the probes saw, the failed checks and, with `look`, each shot's whole page and its finishes' rects.
+export async function shot({ screen, steps = [], name = "shot", size = "390x844", css = [], scripts = [], kinds = [], expect, ids, check = false, probes = false, scheme = "light", look = false, adapter = "html", browser, theme, banner, clock = { now: NOW }, root }) {
   const [width, height] = size.split("x").map(Number);
   const own = browser ?? (await webkit.launch());
   const page = await own.newPage({ viewport: { width, height }, colorScheme: scheme });
@@ -132,7 +132,8 @@ export async function shot({ screen, steps = [], name = "shot", size = "390x844"
       if (p === "look.css") return r.fulfill({ body: worn(theme, banner), contentType: "text/css" });
       if (p.startsWith("css/")) return r.fulfill({ body: readFileSync(css[Number(p.slice(4))]), contentType: "text/css" });
       if (p === "blocks.js" || p === "import.js" || p === "scan.js" || p === "blocks.css") return r.fulfill({ body: dist(p), contentType: p.endsWith(".css") ? "text/css" : "text/javascript" });
-      return r.fulfill({ status: 404 });
+      const f = root && inside(root, p);
+      return f ? r.fulfill({ path: f }) : r.fulfill({ status: 404 });
     });
     const logged = [];
     if (probes || check) page.on("pageerror", (e) => logged.push(e.message)).on("console", (m) => m.type() === "error" && !m.text().startsWith("Failed to load resource") && logged.push(m.text()));

@@ -2417,8 +2417,8 @@ var require_react_development = __commonJS({
       function lazyInitializer(payload) {
         if (-1 === payload._status) {
           var resolveDebugValue = null, rejectDebugValue = null, ioInfo = payload._ioInfo;
-          null != ioInfo && (ioInfo.start = ioInfo.end = performance.now(), ioInfo.value = new Promise(function(resolve, reject) {
-            resolveDebugValue = resolve;
+          null != ioInfo && (ioInfo.start = ioInfo.end = performance.now(), ioInfo.value = new Promise(function(resolve2, reject) {
+            resolveDebugValue = resolve2;
             rejectDebugValue = reject;
           }));
           ioInfo = payload._result;
@@ -2534,21 +2534,21 @@ var require_react_development = __commonJS({
         );
         actScopeDepth = prevActScopeDepth;
       }
-      function recursivelyFlushAsyncActWork(returnValue, resolve, reject) {
+      function recursivelyFlushAsyncActWork(returnValue, resolve2, reject) {
         var queue = ReactSharedInternals.actQueue;
         if (null !== queue)
           if (0 !== queue.length)
             try {
               flushActQueue(queue);
               enqueueTask(function() {
-                return recursivelyFlushAsyncActWork(returnValue, resolve, reject);
+                return recursivelyFlushAsyncActWork(returnValue, resolve2, reject);
               });
               return;
             } catch (error) {
               ReactSharedInternals.thrownErrors.push(error);
             }
           else ReactSharedInternals.actQueue = null;
-        0 < ReactSharedInternals.thrownErrors.length ? (queue = aggregateErrors(ReactSharedInternals.thrownErrors), ReactSharedInternals.thrownErrors.length = 0, reject(queue)) : resolve(returnValue);
+        0 < ReactSharedInternals.thrownErrors.length ? (queue = aggregateErrors(ReactSharedInternals.thrownErrors), ReactSharedInternals.thrownErrors.length = 0, reject(queue)) : resolve2(returnValue);
       }
       function flushActQueue(queue) {
         if (!isFlushing) {
@@ -2736,7 +2736,7 @@ var require_react_development = __commonJS({
             ));
           });
           return {
-            then: function(resolve, reject) {
+            then: function(resolve2, reject) {
               didAwaitActCall = true;
               thenable.then(
                 function(returnValue) {
@@ -2746,7 +2746,7 @@ var require_react_development = __commonJS({
                       flushActQueue(queue), enqueueTask(function() {
                         return recursivelyFlushAsyncActWork(
                           returnValue,
-                          resolve,
+                          resolve2,
                           reject
                         );
                       });
@@ -2760,7 +2760,7 @@ var require_react_development = __commonJS({
                       ReactSharedInternals.thrownErrors.length = 0;
                       reject(_thrownError);
                     }
-                  } else resolve(returnValue);
+                  } else resolve2(returnValue);
                 },
                 function(error) {
                   popActScope(prevActQueue, prevActScopeDepth);
@@ -2782,15 +2782,15 @@ var require_react_development = __commonJS({
         if (0 < ReactSharedInternals.thrownErrors.length)
           throw callback = aggregateErrors(ReactSharedInternals.thrownErrors), ReactSharedInternals.thrownErrors.length = 0, callback;
         return {
-          then: function(resolve, reject) {
+          then: function(resolve2, reject) {
             didAwaitActCall = true;
             0 === prevActScopeDepth ? (ReactSharedInternals.actQueue = queue, enqueueTask(function() {
               return recursivelyFlushAsyncActWork(
                 returnValue$jscomp$0,
-                resolve,
+                resolve2,
                 reject
               );
-            })) : resolve(returnValue$jscomp$0);
+            })) : resolve2(returnValue$jscomp$0);
           }
         };
       };
@@ -3386,7 +3386,7 @@ ${b.id ?? b.title}`;
 
 // shot/cli.ts
 import { mkdirSync, readFileSync as readFileSync3, writeFileSync } from "node:fs";
-import { basename, join } from "node:path";
+import { basename, dirname, join } from "node:path";
 import { parseArgs } from "node:util";
 import { webkit as webkit2 } from "playwright";
 
@@ -9673,9 +9673,9 @@ var modal = {
 init_dom();
 
 // src/share.ts
-var pairs = (inside) => Array.from(inside.querySelectorAll("[data-share]")).flatMap((e) => {
+var pairs = (inside2) => Array.from(inside2.querySelectorAll("[data-share]")).flatMap((e) => {
   const id = e.dataset["share"];
-  const twin = Array.from(document.querySelectorAll("[data-share]")).find((x) => x.dataset["share"] === id && !inside.contains(x));
+  const twin = Array.from(document.querySelectorAll("[data-share]")).find((x) => x.dataset["share"] === id && !inside2.contains(x));
   return twin ? [{ e, twin }] : [];
 });
 var landed = (e) => e.dispatchEvent(new CustomEvent("blocks-landed"));
@@ -9688,8 +9688,8 @@ function fly(e, from, end) {
   const a2 = e.animate([{ transformOrigin: "0 0", transform: start2 }, { transformOrigin: "0 0", transform: "none" }], { duration: ms, easing: s.getPropertyValue("--ease").trim() || "ease" });
   a2.onfinish = a2.oncancel = end;
 }
-function grow(inside) {
-  for (const { e, twin } of pairs(inside)) {
+function grow(inside2) {
+  for (const { e, twin } of pairs(inside2)) {
     const from = twin.getBoundingClientRect();
     twin.style.visibility = "hidden";
     fly(e, from, () => {
@@ -9698,8 +9698,8 @@ function grow(inside) {
     });
   }
 }
-function back(inside, shut5) {
-  const at5 = pairs(inside).map(({ e, twin }) => ({ twin, from: e.getBoundingClientRect() }));
+function back(inside2, shut5) {
+  const at5 = pairs(inside2).map(({ e, twin }) => ({ twin, from: e.getBoundingClientRect() }));
   shut5();
   for (const { twin, from } of at5) fly(twin, from, () => {
   });
@@ -10231,8 +10231,8 @@ function behave(root, key4, store, asked2, sheet7, open2, lang) {
   const menuOpen = () => Boolean(panel2.querySelector(".sdf .mnu:popover-open"));
   const hover = (s, ms) => (e) => {
     const mouse = !(e instanceof PointerEvent) || e.pointerType === "mouse";
-    const inside = s === "rail" && e instanceof FocusEvent && e.relatedTarget instanceof Node && panel2.contains(e.relatedTarget);
-    if (!mouse || inside || pinned || fly2.open() || menuOpen() || shown10 !== (s === "open" ? "rail" : "open")) return;
+    const inside2 = s === "rail" && e instanceof FocusEvent && e.relatedTarget instanceof Node && panel2.contains(e.relatedTarget);
+    if (!mouse || inside2 || pinned || fly2.open() || menuOpen() || shown10 !== (s === "open" ? "rail" : "open")) return;
     clearTimeout(timer);
     timer = setTimeout(() => to2(s), ms);
   };
@@ -12463,15 +12463,15 @@ function row4(b, o, at5, on, text8) {
   return h4("div", cls, { key: path2.join("/"), role: "option", tabIndex: -1, "aria-selected": String(on), "aria-disabled": o.disabled ? "true" : void 0, onClick: click }, h4("span", "", null, text8), casOpens(o) ? h4("span", "csv", null, "\u203A") : null);
 }
 function lists(b) {
-  const { x, c, q, sep, trail: trail4 } = b;
+  const { x, c, q, sep: sep2, trail: trail4 } = b;
   if (q.trim()) {
     const hits2 = casFound(x, q);
     if (!hits2.length) return [h4("p", "csz", { key: "none" }, word4(c, "casNone"))];
-    return [h4("div", "csl wide", { key: "hits", role: "listbox" }, ...hits2.map((p) => row4(b, { value: p.values[p.values.length - 1] ?? "", label: "" }, p.values.slice(0, -1), false, p.labels.join(sep))))];
+    return [h4("div", "csl wide", { key: "hits", role: "listbox" }, ...hits2.map((p) => row4(b, { value: p.values[p.values.length - 1] ?? "", label: "" }, p.values.slice(0, -1), false, p.labels.join(sep2))))];
   }
   return casColumns(x, trail4).map((level2, n) => {
     const at5 = trail4.slice(0, n);
-    return h4("div", "csl", { key: `c${n}`, role: "listbox", "aria-label": [x.label ?? x.name, ...casLabels(x, at5)].join(sep) }, ...level2.map((o) => row4(b, o, at5, trail4[n] === o.value, o.label)));
+    return h4("div", "csl", { key: `c${n}`, role: "listbox", "aria-label": [x.label ?? x.name, ...casLabels(x, at5)].join(sep2) }, ...level2.map((o) => row4(b, o, at5, trail4[n] === o.value, o.label)));
   });
 }
 function keyed2(b, e) {
@@ -12487,10 +12487,10 @@ function keyed2(b, e) {
   return true;
 }
 function menu3(b, id, open2, find4) {
-  const { x, c, q, sep, trail: trail4 } = b;
+  const { x, c, q, sep: sep2, trail: trail4 } = b;
   const up = casLabels(x, trail4);
   const back2 = h4("button", "csb", { type: "button", hidden: !trail4.length || !!q.trim(), "aria-label": word4(c, "casBack"), onClick: () => b.setTrail(trail4.slice(0, -1)) }, `\u2039 ${up[up.length - 2] ?? word4(c, "casBack")}`);
-  const pick3 = h4("button", "csk", { type: "button", hidden: !x.change_on_select || !trail4.length, onClick: () => b.commit(trail4, true) }, fill2(word4(c, "casSelect"), { path: up.join(sep) }));
+  const pick3 = h4("button", "csk", { type: "button", hidden: !x.change_on_select || !trail4.length, onClick: () => b.commit(trail4, true) }, fill2(word4(c, "casSelect"), { path: up.join(sep2) }));
   return h4("div", "csm", { id, role: "group", "aria-label": x.label ?? x.name, hidden: !open2 }, h4("div", "csh", null, back2, h4("span", "csn", null, up[up.length - 1] ?? x.label ?? x.name)), find4, h4("div", "csc", null, ...lists(b)), h4("div", "csf", null, pick3));
 }
 function Cascade({ x, c, attrs }) {
@@ -12566,14 +12566,14 @@ function Range({ x, c, attrs }) {
   const cell5 = (d3, n) => {
     if (!d3) return h4("span", "", { key: `b${n}` });
     const cap = pending ? d3 === pending : !!e && (d3 === e[0] || d3 === e[1]);
-    const inside = !pending && !!e && e[0] < d3 && d3 < e[1];
-    const cls = ["dd", cap ? "cap" : "", inside ? "in" : "", d3 === c.locale.today ? "now" : ""].filter(Boolean).join(" ");
+    const inside2 = !pending && !!e && e[0] < d3 && d3 < e[1];
+    const cls = ["dd", cap ? "cap" : "", inside2 ? "in" : "", d3 === c.locale.today ? "now" : ""].filter(Boolean).join(" ");
     const click = () => {
       const got = dayClicked(pending, d3);
       if (got.range) commit(got.range);
       else setPending(got.pending);
     };
-    return h4("button", cls, { key: d3, type: "button", "aria-label": dayShown(d3, c.locale), "aria-pressed": String(cap || inside), disabled: !!x.min && d3 < x.min || !!x.max && d3 > x.max, onClick: click }, String(Number(d3.slice(8))));
+    return h4("button", cls, { key: d3, type: "button", "aria-label": dayShown(d3, c.locale), "aria-pressed": String(cap || inside2), disabled: !!x.min && d3 < x.min || !!x.max && d3 > x.max, onClick: click }, String(Number(d3.slice(8))));
   };
   const arrow = (on, glyph2, k, by) => h4("button", "dtn", { type: "button", hidden: !on, "aria-label": w2(k), onClick: () => setFirst(monthOf(first4, by) ?? first4) }, glyph2);
   const month = (start2, prev, next) => h4(
@@ -17648,6 +17648,16 @@ function at4(e) {
 }
 
 // shot/file.ts
+import { realpathSync, statSync } from "node:fs";
+import { resolve, sep } from "node:path";
+var inside = (root, p) => {
+  try {
+    const d3 = realpathSync(root), f = realpathSync(resolve(d3, decodeURIComponent(p.split(/[?#]/)[0])));
+    return f.startsWith(d3 + sep) && statSync(f).isFile() ? f : null;
+  } catch {
+    return null;
+  }
+};
 async function pick2(page, f, dropped) {
   const input5 = page.locator(`[data-field="${f.field}"] input[type=file]`).first();
   if (!await input5.count()) return dropped.push(`file ${f.field}`);
@@ -18597,7 +18607,7 @@ var patched = (patch) => {
   const sorted2 = [...patch].sort((a2, b) => a2 - b);
   return { longest_patch_ms: sorted2.at(-1), p99_patch_ms: sorted2[Math.ceil(sorted2.length * 0.99) - 1] };
 };
-async function shot16({ screen: screen3, steps: steps4 = [], name = "shot", size = "390x844", css: css2 = [], scripts = [], kinds: kinds4 = [], expect: expect2, ids: ids2, check: check2 = false, probes = false, scheme = "light", look = false, adapter = "html", browser, theme, banner, clock: clock4 = { now: NOW } }) {
+async function shot16({ screen: screen3, steps: steps4 = [], name = "shot", size = "390x844", css: css2 = [], scripts = [], kinds: kinds4 = [], expect: expect2, ids: ids2, check: check2 = false, probes = false, scheme = "light", look = false, adapter = "html", browser, theme, banner, clock: clock4 = { now: NOW }, root }) {
   const [width, height] = size.split("x").map(Number);
   const own4 = browser ?? await webkit.launch();
   const page = await own4.newPage({ viewport: { width, height }, colorScheme: scheme });
@@ -18611,7 +18621,8 @@ async function shot16({ screen: screen3, steps: steps4 = [], name = "shot", size
       if (p === "look.css") return r.fulfill({ body: worn(theme, banner), contentType: "text/css" });
       if (p.startsWith("css/")) return r.fulfill({ body: readFileSync2(css2[Number(p.slice(4))]), contentType: "text/css" });
       if (p === "blocks.js" || p === "import.js" || p === "scan.js" || p === "blocks.css") return r.fulfill({ body: dist(p), contentType: p.endsWith(".css") ? "text/css" : "text/javascript" });
-      return r.fulfill({ status: 404 });
+      const f = root && inside(root, p);
+      return f ? r.fulfill({ path: f }) : r.fulfill({ status: 404 });
     });
     const logged = [];
     if (probes || check2) page.on("pageerror", (e) => logged.push(e.message)).on("console", (m) => m.type() === "error" && !m.text().startsWith("Failed to load resource") && logged.push(m.text()));
@@ -18714,7 +18725,7 @@ if (a.plan) {
     const browser = await webkit2.launch();
     try {
       for (const r of plan3.runs) {
-        const run5 = await shot16({ ...r, theme: plan3.theme, banner: plan3.banner, screen: json(r.screen), name: basename(r.screen, ".json"), browser });
+        const run5 = await shot16({ ...r, theme: plan3.theme, banner: plan3.banner, screen: json(r.screen), root: dirname(r.screen), name: basename(r.screen, ".json"), browser });
         save2(join(plan3.out, r.name), run5);
         seen3.push(...run5.seen.map((s) => ({ ...s, run: r.name })));
       }
@@ -18733,6 +18744,7 @@ if (a.plan) {
 }
 var run4 = await shot16({
   screen: json(a.screen),
+  root: dirname(a.screen),
   steps: a.script ? json(a.script) : [],
   name: basename(a.screen, ".json"),
   size: a.size,
