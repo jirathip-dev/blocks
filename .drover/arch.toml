@@ -205,7 +205,7 @@ may_use = ["kind"]
 
 [[layer]]
 name = "patch"
-paths = ["crates/blocks/src/patch.rs"]
+paths = ["crates/blocks/src/patch.rs", "crates/blocks/src/patch/**"]
 mods = ["crate::patch"]
 may_use = ["kind", "wire"]
 
