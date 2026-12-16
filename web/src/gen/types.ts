@@ -392,7 +392,7 @@ export type NavCrumb = { icon?: string | null; label: string; tap?: Tap | null }
 
 export type NavFooter = { badge?: NavBadge | null; current?: boolean | null; href?: string | null; icon?: string | null; image?: string | null; label: string; menu?: Act[] | null };
 
-export type NavGroup = { links: NavItem[]; title?: string | null };
+export type NavGroup = { links: NavItem[]; title?: string | null; wide?: boolean | null };
 
 export type NavItem = { badge?: NavBadge | null; children?: NavLink[] | null; current?: boolean | null; href?: string | null; icon?: string | null; image?: string | null; label: string; open?: boolean | null };
 

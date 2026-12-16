@@ -219,6 +219,26 @@ for (const adapter of ["html", "react"]) {
     await page.close();
   });
 
+  test(`${adapter}: a wide-only group draws in the side nav at 1440 and stays out of the phone's tab bar and More, which lists only the footer`, async () => {
+    const link = (l) => ({ label: l, href: `#${l.toLowerCase()}`, icon: "•" });
+    const nav = {
+      type: "sidebar",
+      id: "side",
+      label: "main",
+      groups: [{ links: ["Inbox", "Queue", "Board", "Fleets"].map(link) }, { title: "Recent threads", wide: true, links: ["T1", "T2", "T3", "T4", "T5", "T6"].map(link) }],
+      footer: ["Code", "Load", "Settings"].map(link),
+    };
+    const screen = { ...SCREEN, blocks: [nav, SCREEN.blocks[1]] };
+    let page = await open(390, adapter, screen);
+    deepStrictEqual(await bar(page), ["Inbox", "Queue", "Board", "Fleets", "More"]);
+    await page.getByRole("button", { name: "More", exact: true }).click();
+    deepStrictEqual([await title(page), await sheet(page)], ["More", ["Code", "Load", "Settings"]]);
+    await page.close();
+    page = await open(1440, adapter, screen, "1");
+    deepStrictEqual(await page.$$eval(".sdp .sdgr", (es) => es.map((e) => [...e.querySelectorAll(".sdgt, .sdl")].map((x) => x.textContent))), [["Inbox", "Queue", "Board", "Fleets"], ["Recent threads", "T1", "T2", "T3", "T4", "T5", "T6"]]);
+    await page.close();
+  });
+
   test(`${adapter}: at 390 a parent tab opens the sheet titled with its label holding only its children, closed or open on the rail, and More never repeats a tab`, async () => {
     const extra = [{ label: "Reports", href: "#reports", icon: "R" }, { label: "Team", href: "#team", icon: "T" }];
     for (const fold of [true, false]) {

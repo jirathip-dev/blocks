@@ -61,7 +61,11 @@ fn nav(current: &str) -> Block {
 }
 
 pub(crate) fn link_bar(label: &str, links: Vec<NavItem>) -> Nav {
-    let groups = vec![NavGroup { title: None, links }];
+    let groups = vec![NavGroup {
+        title: None,
+        links,
+        wide: None,
+    }];
     Nav::new(label, groups).id(label).variant(NavVariant::Bar)
 }
 

@@ -10598,6 +10598,12 @@ var defs = {
           "string",
           "null"
         ]
+      },
+      "wide": {
+        "type": [
+          "boolean",
+          "null"
+        ]
       }
     },
     "required": [
@@ -19006,7 +19012,7 @@ function lineIcon(name) {
 
 // src/core/kind/sidebar.ts
 var sideTabs = (b, extra = false) => {
-  const all = [...b.groups.flatMap((g) => g.links), ...b.footer ?? []];
+  const all = [...b.groups.filter((g) => !g.wide).flatMap((g) => g.links), ...b.footer ?? []];
   const tabs = all.length <= 5 && !extra ? all : all.slice(0, 4);
   const rest = all.slice(tabs.length);
   return { tabs, more: rest.length > 0 || extra, here: rest.some((l) => l.current || "children" in l && l.children?.some((k) => k.current)) };
@@ -19032,6 +19038,7 @@ function sideSheet(b, only, extra = [], word2 = "More", off2) {
   if (only) return { sheet: { id: `${id}-sheet`, title: only.label, blocks: isMenu(only) ? actList("only", only.menu) : list3("only", ("children" in only ? only.children : null) ?? []) }, to, here };
   const { tabs } = sideTabs(b, extra.length > 0);
   const blocks = b.groups.flatMap((g, gi) => {
+    if (g.wide) return [];
     const left = g.links.filter((l) => !tabs.includes(l));
     const parents = left.filter(isParent).map((l, pi) => ({ type: "section", id: `${id}-g${gi}p${pi}`, header: l.label, blocks: list3(`g${gi}p${pi}l`, l.children) }));
     const inner = [...list3(`g${gi}`, left.filter((l) => !isParent(l))), ...parents];

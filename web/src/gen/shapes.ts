@@ -8303,6 +8303,12 @@ export const defs: Record<string, Shape> = {
           "string",
           "null"
         ]
+      },
+      "wide": {
+        "type": [
+          "boolean",
+          "null"
+        ]
       }
     },
     "required": [

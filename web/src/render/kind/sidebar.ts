@@ -48,6 +48,7 @@ function groupList(b: Nav, id: string, c: Ctx): HTMLElement[] {
   return b.groups.flatMap((g, gi) => {
     if (!g.links.length) return [];
     const sec = el("section", "sdgr");
+    if (g.wide) sec.setAttribute("data-wide", "");
     if (g.title) {
       const t = h("h3", "sdgt", g.title);
       t.id = `${id}-t${gi}`;

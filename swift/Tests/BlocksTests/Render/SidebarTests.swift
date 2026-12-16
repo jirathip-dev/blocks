@@ -131,6 +131,16 @@ extension RenderTests {
         XCTAssertEqual(try pixels(BlocksView(try side(5), source: .core).opened(["sidebar:side"]), ink), try pixels(BlocksView(try side(5), source: .core), ink), "five links leave nothing behind More")
     }
 
+    func testAWideOnlyGroupStaysOutOfThePhoneBarAndMore() throws {
+        let links = { (ls: [String]) in ls.map { ##"{"label": "\##($0)", "href": "#\##($0)", "icon": "•"}"## }.joined(separator: ",") }
+        guard case .sidebar(let s) = try block(
+            ##"{"type": "sidebar", "id": "side", "label": "main", "groups": [{"links": [\##(links(["Inbox", "Queue", "Board", "Fleets"]))]}, {"title": "Recent threads", "wide": true, "links": [\##(links(["T1", "T2", "T3", "T4", "T5", "T6"]))]}], "footer": [\##(links(["Code", "Load", "Settings"]))]}"##)
+        else { return XCTFail("not a sidebar") }
+        let cut = SidebarBlock.cut(s)
+        XCTAssertEqual(cut.tabs.map(\.label), ["Inbox", "Queue", "Board", "Fleets"])
+        XCTAssertEqual(cut.rest.map(\.label), ["Code", "Load", "Settings"])
+    }
+
     func testAFooterItemWithAMenuDrawsInTheRailThePhoneBarAndOverflowAndBehaveSeesItsActs() throws {
         let make = { (n: Int) -> Block in
             let links = (0..<n).map { ##"{"label": "P\##($0)", "href": "#p\##($0)", "icon": "•"}"## }

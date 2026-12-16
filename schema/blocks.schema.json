@@ -8822,7 +8822,7 @@
       "type": "object"
     },
     "NavGroup": {
-      "description": "A run of rows under an optional title.",
+      "description": "A run of rows under an optional title; `wide` draws it only in a wide screen's side nav, never in a phone's tab bar or More sheet.",
       "properties": {
         "links": {
           "items": {
@@ -8833,6 +8833,12 @@
         "title": {
           "type": [
             "string",
+            "null"
+          ]
+        },
+        "wide": {
+          "type": [
+            "boolean",
             "null"
           ]
         }

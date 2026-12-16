@@ -3,9 +3,9 @@ import { linkable } from "../check.ts";
 import { actionOf } from "../eval.ts";
 import { lineIcon } from "../icon.ts";
 
-/// A phone's tab bar: every top-level and footer link when there are 5 or fewer and nothing else goes behind More, else the first 4 and More, which `here` fills when the current page is behind it.
+/// A phone's tab bar: every top-level link outside a wide-only group and every footer link when there are 5 or fewer and nothing else goes behind More, else the first 4 and More, which `here` fills when the current page is behind it.
 export const sideTabs = (b: Nav, extra = false): { tabs: (NavItem | NavFooter)[]; more: boolean; here: boolean } => {
-  const all = [...b.groups.flatMap((g) => g.links), ...(b.footer ?? [])];
+  const all = [...b.groups.filter((g) => !g.wide).flatMap((g) => g.links), ...(b.footer ?? [])];
   const tabs = all.length <= 5 && !extra ? all : all.slice(0, 4);
   const rest = all.slice(tabs.length);
   return { tabs, more: rest.length > 0 || extra, here: rest.some((l) => l.current || ("children" in l && l.children?.some((k) => k.current))) };
@@ -41,6 +41,7 @@ export function sideSheet(b: Nav, only: NavItem | NavFooter | null, extra: strin
   if (only) return { sheet: { id: `${id}-sheet`, title: only.label, blocks: isMenu(only) ? actList("only", only.menu) : list("only", ("children" in only ? only.children : null) ?? []) }, to, here };
   const { tabs } = sideTabs(b, extra.length > 0);
   const blocks = b.groups.flatMap((g, gi): Block[] => {
+    if (g.wide) return [];
     const left = g.links.filter((l) => !tabs.includes(l));
     const parents = left.filter(isParent).map((l, pi): Block => ({ type: "section", id: `${id}-g${gi}p${pi}`, header: l.label, blocks: list(`g${gi}p${pi}l`, l.children) }));
     const inner = [...list(`g${gi}`, left.filter((l) => !isParent(l))), ...parents];

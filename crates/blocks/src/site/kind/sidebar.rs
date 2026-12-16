@@ -110,7 +110,7 @@ fn opener(w: &mut W<'_>, l: &Value, to: &str, id: &str, here: bool) {
 }
 
 fn tab_bar(w: &mut W<'_>, b: &Value, id: &str) {
-    let all: Vec<&Value> = list(b, "groups").iter().flat_map(|g| list(g, "links")).chain(list(b, "footer")).collect();
+    let all: Vec<&Value> = list(b, "groups").iter().filter(|g| !on(g, "wide")).flat_map(|g| list(g, "links")).chain(list(b, "footer")).collect();
     let tabs: Vec<&Value> = all.iter().copied().take(if all.len() <= 5 { 5 } else { 4 }).collect();
     let rest = all.get(tabs.len()..).unwrap_or_default();
     let current = |l: &Value| on(l, "current") || list(l, "children").iter().any(|k| on(k, "current"));
@@ -220,7 +220,9 @@ pub(super) fn draw(w: &mut W<'_>, b: &Value) {
     for (gi, g) in groups.iter().enumerate().filter(|(_, g)| !list(g, "links").is_empty()) {
         let t = format!("{id}-t{gi}");
         let title = get(g, "title").filter(|t| !t.is_empty());
-        w.open("section", "sdgr", &title.map(|_| ("aria-labelledby", t.as_str())).into_iter().collect::<Vec<_>>());
+        let mut at: Vec<_> = title.map(|_| ("aria-labelledby", t.as_str())).into_iter().collect();
+        at.extend(on(g, "wide").then_some(("data-wide", "")));
+        w.open("section", "sdgr", &at);
         if let Some(title) = title {
             w.open("h3", "sdgt", &[("id", &t)]);
             w.text(title);

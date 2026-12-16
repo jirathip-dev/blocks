@@ -1271,6 +1271,7 @@ export type NavFooter = {
 export type NavGroup = {
     links: NavItem[];
     title?: string | null;
+    wide?: boolean | null;
 };
 export type NavItem = {
     badge?: NavBadge | null;

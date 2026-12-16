@@ -57,10 +57,11 @@ wire! {
 }
 
 wire! {
-    /// A run of rows under an optional title.
+    /// A run of rows under an optional title; `wide` draws it only in a wide screen's side nav, never in a phone's tab bar or More sheet.
     pub struct NavGroup {
         title: Option<String>,
         links: Vec<NavItem>,
+        wide: Option<bool>,
     }
 }
 
@@ -318,10 +319,12 @@ pub(super) fn side() -> Nav {
         NavGroup {
             title: None,
             links: vec![item(home), item(inbox)],
+            wide: None,
         },
         NavGroup {
             title: Some("Work".into()),
             links: vec![projects, item(alerts)],
+            wide: None,
         },
     ];
     Nav::new("main", groups)
@@ -339,6 +342,7 @@ pub(super) fn sample() -> Vec<Block> {
     let groups = vec![NavGroup {
         title: None,
         links: vec![item(docs), item(page("Guides", "/guides"))],
+        wide: None,
     }];
     let bar = Nav::new("site", groups)
         .id("bar")

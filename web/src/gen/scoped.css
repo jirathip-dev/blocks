@@ -2297,6 +2297,7 @@ svg.sdi{height:var(--icon)}
 @media (max-width:599px){
 .sd{position:static;width:auto}
 .sd>.sdp{display:none}
+.sdgr[data-wide]{display:none}
 .sdtb{display:flex;position:fixed;z-index:4;left:var(--tb-gap);right:var(--tb-gap);bottom:max(var(--tb-gap),env(safe-area-inset-bottom));gap:var(--s1);padding:var(--s1);background:var(--card);border:1px solid var(--edge);border-radius:var(--r-pill,var(--radius));box-shadow:var(--tb-lift)}
 .sdtb>li{flex:1;min-width:0;display:flex}
 .sdtb .sdk{justify-content:center;gap:var(--s1);min-width:var(--hit);padding:0;border-radius:var(--r-pill,var(--radius))}

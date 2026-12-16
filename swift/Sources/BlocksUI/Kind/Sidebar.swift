@@ -60,7 +60,7 @@ internal struct SidebarBlock: View {
             VStack(alignment: .leading, spacing: 0) {
                 if folds.open.contains(key) {
                     let barred = Set(cut.tabs.filter { !$0.parent }.map(\.key))
-                    column(labels: true, brand: false, skip: barred).background(look.palette.card)
+                    column(labels: true, brand: false, skip: barred, phone: true).background(look.palette.card)
                 }
                 tabBar
             }
@@ -70,7 +70,7 @@ internal struct SidebarBlock: View {
     private var cut: (tabs: [Entry], rest: [Entry]) { Self.cut(block) }
 
     internal static func cut(_ block: Nav) -> (tabs: [Entry], rest: [Entry]) {
-        let all = block.groups.flatMap(\.links).map(Entry.init) + (block.footer ?? []).map(Entry.init)
+        let all = block.groups.filter { $0.wide != true }.flatMap(\.links).map(Entry.init) + (block.footer ?? []).map(Entry.init)
         let n = all.count <= 5 ? all.count : 4
         return (Array(all.prefix(n)), Array(all.dropFirst(n)))
     }
@@ -114,7 +114,7 @@ internal struct SidebarBlock: View {
         .help(name).accessibilityLabel(name).accessibilityAddTraits(filled ? [.isButton, .isSelected] : .isButton)
     }
 
-    private func column(labels: Bool, pin: Bool = false, brand shows: Bool = true, skip: Set<String> = []) -> some View {
+    private func column(labels: Bool, pin: Bool = false, brand shows: Bool = true, skip: Set<String> = [], phone: Bool = false) -> some View {
         VStack(alignment: .leading, spacing: 0) {
             (labels ? AnyLayout(HStackLayout(spacing: 0)) : AnyLayout(VStackLayout(alignment: .leading, spacing: 0))) {
                 if shows, let brand = block.brand { row(Entry(brand), labels: labels).bold() }
@@ -131,7 +131,7 @@ internal struct SidebarBlock: View {
                 Text(block.empty ?? "No pages yet").ui(Token.fs, .regular, look).foregroundStyle(look.palette.mute)
                     .padding(Token.s2)
             }
-            ForEach(Array(block.groups.enumerated()), id: \.offset) { _, group in
+            ForEach(Array(block.groups.filter { !phone || $0.wide != true }.enumerated()), id: \.offset) { _, group in
                 if labels, let t = group.title, !t.isEmpty, group.links.contains(where: { !skip.contains(Entry($0).key) }) {
                     Text(t).ui(Token.meta, .regular, look).foregroundStyle(look.palette.mute).padding(.horizontal, Token.s2)
                 }

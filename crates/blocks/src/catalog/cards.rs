@@ -813,7 +813,7 @@ pub(crate) static PARTS: &[Part] = &[
     Part { name: "NavBadge", input: "", line: "{count: number, tone?: Tone}", names: &["Tone"] },
     Part { name: "NavCrumb", input: "", line: "{label: string, icon?: string, tap?: Tap}", names: &["Tap"] },
     Part { name: "NavFooter", input: "", line: "{label: string, badge?: NavBadge, current?: bool, href?: string, icon?: string, image?: string, menu?: Act[]}", names: &["Act", "NavBadge"] },
-    Part { name: "NavGroup", input: "", line: "{links: NavItem[], title?: string}", names: &["NavItem"] },
+    Part { name: "NavGroup", input: "", line: "{links: NavItem[], title?: string, wide?: bool}", names: &["NavItem"] },
     Part { name: "NavItem", input: "", line: "{label: string, badge?: NavBadge, children?: NavLink[], current?: bool, href?: string, icon?: string, image?: string}", names: &["NavBadge", "NavLink"] },
     Part { name: "NavLink", input: "", line: "{href: string, label: string, badge?: NavBadge, current?: bool, icon?: string, image?: string}", names: &["NavBadge"] },
     Part { name: "Node", input: "", line: "{chips?: string[], coat?: string, id?: string, label?: string, limit?: string, look?: \"ghost\"|\"dim\", state?: Tone, tap?: Tap, value?: string}", names: &["Tap", "Tone"] },

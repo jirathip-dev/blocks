@@ -3429,10 +3429,12 @@ public struct NavFooter: Codable, Equatable, Sendable {
 public struct NavGroup: Codable, Equatable, Sendable {
     public var links: [NavItem]
     public var title: String?
+    public var wide: Bool?
 
-    public init(links: [NavItem], title: String? = nil) {
+    public init(links: [NavItem], title: String? = nil, wide: Bool? = nil) {
         self.links = links
         self.title = title
+        self.wide = wide
     }
 }
 

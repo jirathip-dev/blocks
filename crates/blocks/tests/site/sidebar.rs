@@ -195,3 +195,21 @@ fn gate_gauge_and_pulse_are_built_in_line_icons_not_their_words() {
         assert!(!h.contains(word), "{word} drawn as text: {h}");
     }
 }
+
+#[test]
+fn a_wide_only_group_stays_out_of_the_phone_bar_and_is_marked_for_wide_alone() {
+    let link = |l: String| serde_json::json!({"label": l, "href": format!("#{l}"), "icon": "•"});
+    let b = Built::new(
+        serde_json::json!({"type": "nav", "id": "side", "label": "main", "groups": [
+        {"links": (0..4).map(|i| link(format!("P{i}"))).collect::<Vec<_>>()},
+        {"title": "Recent", "wide": true, "links": (0..6).map(|i| link(format!("T{i}"))).collect::<Vec<_>>()}
+    ], "footer": (["Code", "Load", "Settings"].map(|l| link(l.into())))}),
+    );
+    let h = site::fragment(&b, "/act");
+    assert_eq!(bar(&h), ["P0", "P1", "P2", "P3", "More"], "{h}");
+    assert!(
+        h.contains("<section class=\"sdgr\" aria-labelledby=\"sd-side-t1\" data-wide=\"\">"),
+        "{h}"
+    );
+    assert!(h.contains("title=\"T5\""), "{h}");
+}
