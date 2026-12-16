@@ -88,7 +88,7 @@ internal struct HoverCardBlock: View {
                 .popover(isPresented: $shown, arrowEdge: .bottom) {
                     HoverCardBody(block: block)
                         .presentationCompactAdaptation(.popover)
-                        .interactiveDismissDisabled(block.dismiss?.tapOutside == false)
+                        .interactiveDismissDisabled(block.dismiss?.tap_outside == false)
                         .transition(still ? .opacity : .scale(scale: Scale.dip, anchor: .top).combined(with: .opacity))
                 }
                 .onChange(of: shown) { _, on in fold(on) }
@@ -98,7 +98,7 @@ internal struct HoverCardBlock: View {
 
     private func fold(_ on: Bool) {
         timer?.cancel()
-        guard on, let after = block.dismiss?.afterMs else { return }
+        guard on, let after = block.dismiss?.after_ms else { return }
         timer = Task { @MainActor in
             try? await Task.sleep(for: .milliseconds(Int(after)))
             guard !Task.isCancelled else { return }

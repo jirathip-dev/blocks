@@ -12,6 +12,7 @@ let package = Package(
         .library(name: "Blocks", targets: ["Blocks"]),
         .library(name: "BlocksUI", targets: ["BlocksUI"]),
         .library(name: "BlocksSnapshot", targets: ["BlocksSnapshot"]),
+        .library(name: "BlocksMonkey", targets: ["BlocksMonkey"]),
         .executable(name: "blocks-snap", targets: ["blocks-snap"]),
     ],
     targets: [
@@ -20,6 +21,7 @@ let package = Package(
         .target(
             name: "BlocksSnapshot", dependencies: ["Blocks", "BlocksUI"], path: "swift/Sources/BlocksSnapshot",
             swiftSettings: strict),
+        .target(name: "BlocksMonkey", path: "swift/Sources/BlocksMonkey", swiftSettings: strict),
         .executableTarget(
             name: "blocks-snap", dependencies: ["Blocks", "BlocksUI", "BlocksSnapshot"], path: "swift/Sources/blocks-snap",
             swiftSettings: strict),

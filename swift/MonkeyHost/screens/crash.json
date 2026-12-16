@@ -1,0 +1,6 @@
+{
+  "type": "screen",
+  "id": "crash",
+  "title": "Monkey crash",
+  "blocks": [{"type": "button", "id": "crash", "label": "Press to crash", "action": "crash"}]
+}

@@ -1,0 +1,6 @@
+{
+  "type": "screen",
+  "id": "hang",
+  "title": "Monkey hang",
+  "blocks": [{"type": "button", "id": "hang", "label": "Press to hang", "action": "hang"}]
+}

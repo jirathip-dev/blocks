@@ -1,0 +1,12 @@
+about = "the BlocksMonkey UI test: fixed seeds tap through a BlocksUI host app on an iOS simulator, audit each step, replay the same taps, and fail on a crash or hang"
+fix = "replay the seed and step the failure names in swift/MonkeyHost's UI test; fix the crash, hang or audit issue in the view it lands on"
+budget_secs = 1800
+when = "nightly"
+leg = "apple"
+paths = ["Package.swift", "swift/**", "fixtures/screens/ledger.json", ".gatekeeper/gates/swift-monkey.toml"]
+run = """
+if [ "${GATEKEEPER_HOST:-}" != ci ]; then echo "swift-monkey: CI's apple leg runs it"; exit 0; fi
+set -e
+udid="$(xcrun simctl list devices available | grep -m1 -E '^ +iPhone' | grep -oE '[0-9A-F]{8}(-[0-9A-F]{4}){3}-[0-9A-F]{12}')"
+xcodebuild test -project swift/MonkeyHost/MonkeyHost.xcodeproj -scheme MonkeyHost -destination "id=$udid" -derivedDataPath target/monkey
+"""
