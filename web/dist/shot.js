@@ -1457,6 +1457,15 @@ var init_words = __esm({
       waitN: ["waiting for {n} uploads", "\u0E23\u0E2D\u0E2D\u0E31\u0E1B\u0E42\u0E2B\u0E25\u0E14 {n} \u0E44\u0E1F\u0E25\u0E4C"],
       stuck: ["an upload failed: retry or remove it", "\u0E2D\u0E31\u0E1B\u0E42\u0E2B\u0E25\u0E14\u0E44\u0E21\u0E48\u0E2A\u0E33\u0E40\u0E23\u0E47\u0E08: \u0E25\u0E2D\u0E07\u0E2D\u0E35\u0E01\u0E04\u0E23\u0E31\u0E49\u0E07\u0E2B\u0E23\u0E37\u0E2D\u0E25\u0E1A"],
       files: ["{label}, {n} files", "{label}, {n} \u0E44\u0E1F\u0E25\u0E4C"],
+      ghost: ["before photo", "\u0E23\u0E39\u0E1B\u0E01\u0E48\u0E2D\u0E19"],
+      before: ["before", "\u0E01\u0E48\u0E2D\u0E19"],
+      after: ["after", "\u0E2B\u0E25\u0E31\u0E07"],
+      usePhoto: ["use photo", "\u0E43\u0E0A\u0E49\u0E23\u0E39\u0E1B\u0E19\u0E35\u0E49"],
+      close: ["close", "\u0E1B\u0E34\u0E14"],
+      camBlocked: ["the camera is blocked here", "\u0E01\u0E25\u0E49\u0E2D\u0E07\u0E16\u0E39\u0E01\u0E1B\u0E34\u0E14\u0E2D\u0E22\u0E39\u0E48"],
+      camNone: ["no camera here", "\u0E44\u0E21\u0E48\u0E21\u0E35\u0E01\u0E25\u0E49\u0E2D\u0E07\u0E17\u0E35\u0E48\u0E19\u0E35\u0E48"],
+      camPick: ["the device's own camera or photo picker opens instead, with no before photo over it", "\u0E08\u0E30\u0E40\u0E1B\u0E34\u0E14\u0E01\u0E25\u0E49\u0E2D\u0E07\u0E2B\u0E23\u0E37\u0E2D\u0E04\u0E25\u0E31\u0E07\u0E23\u0E39\u0E1B\u0E02\u0E2D\u0E07\u0E40\u0E04\u0E23\u0E37\u0E48\u0E2D\u0E07\u0E41\u0E17\u0E19 \u0E42\u0E14\u0E22\u0E44\u0E21\u0E48\u0E21\u0E35\u0E23\u0E39\u0E1B\u0E01\u0E48\u0E2D\u0E19\u0E0B\u0E49\u0E2D\u0E19"],
+      camOpen: ["open camera", "\u0E40\u0E1B\u0E34\u0E14\u0E01\u0E25\u0E49\u0E2D\u0E07"],
       scan: ["scan pages", "\u0E2A\u0E41\u0E01\u0E19\u0E40\u0E2D\u0E01\u0E2A\u0E32\u0E23"],
       rescan: ["scan again", "\u0E2A\u0E41\u0E01\u0E19\u0E43\u0E2B\u0E21\u0E48"],
       scanHint: ["makes one A4 PDF \xB7 up to {max} pages", "\u0E44\u0E14\u0E49 PDF \u0E02\u0E19\u0E32\u0E14 A4 \u0E2B\u0E19\u0E36\u0E48\u0E07\u0E44\u0E1F\u0E25\u0E4C \xB7 \u0E44\u0E21\u0E48\u0E40\u0E01\u0E34\u0E19 {max} \u0E2B\u0E19\u0E49\u0E32"],
@@ -1590,7 +1599,12 @@ function scanLine(r, w2) {
   const head7 = r.state === "uploading" ? fill2(w2("uploading"), { p: Math.round(r.part * 100) }) : r.state === "failed" ? w2("failed") : "";
   return [head7, r.pages ? fill2(w2(r.pages > 1 ? "scannedN" : "scanned1"), { n: r.pages, kb: Math.max(1, Math.round(r.size / 1024)) }) : ""].filter(Boolean).join(" \xB7 ");
 }
-var OWN, MIME, fill2, accepts, sized, EXT, kinds2, held3, ids, waits, scanner, slug, scanHeld, scanned, scanHint;
+async function ghostShot(x, w2, pick3) {
+  if (!x.ghost) return;
+  const label6 = x.label ?? x.name, blob = await (await scanner()).camera({ label: label6, ghost: { src: x.ghost.src, opacity: x.ghost.opacity ?? 40 }, w: w2, pick: pick3 });
+  return blob && [[blob], [`${slug(label6, "photo")}.jpg`]];
+}
+var OWN, MIME, fill2, accepts, sized, EXT, kinds2, held3, ids, waits, scanner, slug, scanHeld, scanned, scanHint, taken;
 var init_files = __esm({
   "src/core/field/files.ts"() {
     "use strict";
@@ -1616,6 +1630,11 @@ var init_files = __esm({
       return { name, size: pdf.size, mime: "application/pdf", state: "uploading", part: 0, blob: pdf, pages: pages3, src: first4 };
     };
     scanHint = (x, w2, on) => on ? fill2(w2("scanHint"), { max: x.max ?? 20 }) : w2("scanOff");
+    taken = (input5) => {
+      const files = Array.from(input5.files ?? []);
+      input5.value = "";
+      return [files, files.map((f) => f.name)];
+    };
   }
 });
 
@@ -12809,21 +12828,21 @@ function Upload({ x: field4, c, attrs }) {
     else i?.removeAttribute("capture");
     i?.click();
   };
-  const take = (e) => {
-    const files = Array.from(e.target.files ?? []);
-    const next = picked(x, live3.current, files, files.map((f) => f.name));
-    e.target.value = "";
+  const took = (files, names3) => {
+    const next = picked(x, live3.current, files, names3);
     if (photo) for (const r of next.send) r.src ??= r.blob && URL.createObjectURL(r.blob);
     changed(next.rows);
     next.send.forEach(go3);
   };
+  const take = (e) => took(...taken(e.target));
   const label6 = x.label ?? x.name;
+  const shoot = () => photo && x.ghost ? ghostShot(x, w2, () => open2(true)).then((t) => t && took(...t)) : open2(true);
   const choice3 = pick(x, rows5, w2);
   const tip = hint(x, w2, !!c.file);
   const off2 = !c.file;
   const shot17 = rows5.some((r) => r.state !== "refused");
-  const camera = photo ? !shot17 && btn4(w2("camera"), "fpb", void 0, void 0, { "aria-label": `${w2("camera")}: ${label6}`, onClick: () => open2(true) }, off2) : x.capture && btn4(w2("camera"), "fuc", void 0, void 0, { onClick: () => open2(true) }, off2);
-  const retake = (r) => photo && r.state !== "refused" ? [btn4(w2("retake"), "", void 0, void 0, { "aria-label": `${w2("retake")} ${r.name}`, onClick: () => open2(true) }, off2)] : [];
+  const camera = photo ? !shot17 && btn4(w2("camera"), "fpb", void 0, void 0, { "aria-label": `${w2("camera")}: ${label6}`, onClick: shoot }, off2) : x.capture && btn4(w2("camera"), "fuc", void 0, void 0, { onClick: () => open2(true) }, off2);
+  const retake = (r) => photo && r.state !== "refused" ? [btn4(w2("retake"), "", void 0, void 0, { "aria-label": `${w2("retake")} ${r.name}`, onClick: shoot }, off2)] : [];
   const fub = h4(
     "div",
     "fub",

@@ -5677,6 +5677,26 @@
       ],
       "type": "object"
     },
+    "Ghost": {
+      "description": "An earlier photo drawn faintly over the live camera, to line a new photo up with it; `opacity` is the starting percent, 0 to 100 (default 40).",
+      "properties": {
+        "opacity": {
+          "format": "uint32",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "src": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "src"
+      ],
+      "type": "object"
+    },
     "Glance": {
       "additionalProperties": true,
       "description": "What an island and a widget show of one thing: a head every form draws from, and each form's own part.",
@@ -17923,7 +17943,7 @@
     },
     "UploadField": {
       "additionalProperties": true,
-      "description": "Files or photos: each picked file goes to the app's file handler, and the field sends their ids; `style` \"photo\" draws one take-photo button that opens the camera and then shows the photo with retake and remove (the desktop and `SwiftUI` renderers draw the normal upload field).",
+      "description": "Files or photos: each picked file goes to the app's file handler, and the field sends their ids; `style` \"photo\" draws one take-photo button that opens the camera and then shows the photo with retake and remove ; with `ghost` it opens a full-screen camera with that photo over the live picture at an opacity the user slides, then shows the two side by side (the desktop and `SwiftUI` renderers draw the normal upload field).",
       "properties": {
         "accept": {
           "items": {
@@ -18010,6 +18030,16 @@
           "type": [
             "array",
             "null"
+          ]
+        },
+        "ghost": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Ghost"
+            },
+            {
+              "type": "null"
+            }
           ]
         },
         "label": {

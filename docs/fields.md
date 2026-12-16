@@ -12,7 +12,7 @@ A `form`'s `fields` (and a `lines` block's `columns`) are a union tagged by `typ
 | `picker` | `PickerField` | `value`, `options`, `as` (`dropdown`, `segmented`), `clear` | `combobox`; `radiogroup` when segmented |
 | `secret` | `SecretField` | `placeholder`, `set` | `textbox` |
 | `search` | `SearchField` | `value`, `placeholder`, `filters` (a list's or table's id) | `searchbox` |
-| `upload` | `UploadField` | `accept` (`image`, `pdf`, `sheet`), `capture`, `style` (`files`, `photo`), `many`, `mb`, `files` | `group` |
+| `upload` | `UploadField` | `accept` (`image`, `pdf`, `sheet`), `capture`, `style` (`files`, `photo`), `many`, `mb`, `files`, `ghost` | `group` |
 | `scan` | `ScanField` | `max` (pages, default 20), `file` (the PDF it holds) | `group` |
 | `slider` | `SliderField` | `min`, `max` (both required), `step` (default 1), `value` (default `min`), `unit` | `slider` |
 | `tick` | `TickField` | `on`, `sub` (`subtitle` in Rust), `value`, `placeholder`, `keyboard` | `group` |
@@ -73,6 +73,13 @@ draws an upload as a text input until its own view lands.
 button gives way to its thumbnail with retake and remove. It takes images only when `accept` is unset and ignores
 `many`; progress, `mb` and errors are as above. The HTML and React renderers draw it, the static page writes a camera
 input for one image, and the desktop and SwiftUI renderers draw the normal upload field.
+
+`ghost: { src, opacity }` on a photo field lines a new photo up with an earlier one ("after" with its "before"): the
+button opens a full-screen camera in the page with `src` over the live picture at `opacity` percent (default 40), a
+slider over its lower part to change it, one round shutter at the bottom and a close at the top left. After the shot
+the before and the new photo show side by side with retake and use; use sends it as `<label>.jpg`, `image/jpeg`. With
+the camera refused or none, the view says so and its button opens the device's own camera or picker instead. It loads
+`scan.js`, the scanner's file, so serve it as for a scan field.
 
 ## Scan
 

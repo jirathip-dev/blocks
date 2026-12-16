@@ -2210,6 +2210,16 @@ public struct Gesture: Codable, Equatable, Sendable {
     }
 }
 
+public struct Ghost: Codable, Equatable, Sendable {
+    public var opacity: UInt32?
+    public var src: String
+
+    public init(opacity: UInt32? = nil, src: String) {
+        self.opacity = opacity
+        self.src = src
+    }
+}
+
 public struct Glance: Codable, Equatable, Sendable {
     public var expanded: GlanceBody?
     public var figure: Figure?
@@ -7007,6 +7017,7 @@ public struct UploadField: Codable, Equatable, Sendable {
     public var enabled: Expr?
     public var error: String?
     public var files: [FileRef]?
+    public var ghost: Ghost?
     public var label: String?
     public var many: Bool?
     public var mb: UInt32?
@@ -7016,7 +7027,7 @@ public struct UploadField: Codable, Equatable, Sendable {
     public var style: UploadStyle?
     public var was: String?
 
-    public init(accept: [Accept]? = nil, badge: Label? = nil, capture: Bool? = nil, changed: Bool? = nil, checks: [Check]? = nil, `default`: FieldDefault? = nil, divider: Bool? = nil, doc: String? = nil, enabled: Expr? = nil, error: String? = nil, files: [FileRef]? = nil, label: String? = nil, many: Bool? = nil, mb: UInt32? = nil, name: String, open: Bool? = nil, show: Expr? = nil, style: UploadStyle? = nil, was: String? = nil) {
+    public init(accept: [Accept]? = nil, badge: Label? = nil, capture: Bool? = nil, changed: Bool? = nil, checks: [Check]? = nil, `default`: FieldDefault? = nil, divider: Bool? = nil, doc: String? = nil, enabled: Expr? = nil, error: String? = nil, files: [FileRef]? = nil, ghost: Ghost? = nil, label: String? = nil, many: Bool? = nil, mb: UInt32? = nil, name: String, open: Bool? = nil, show: Expr? = nil, style: UploadStyle? = nil, was: String? = nil) {
         self.accept = accept
         self.badge = badge
         self.capture = capture
@@ -7028,6 +7039,7 @@ public struct UploadField: Codable, Equatable, Sendable {
         self.enabled = enabled
         self.error = error
         self.files = files
+        self.ghost = ghost
         self.label = label
         self.many = many
         self.mb = mb

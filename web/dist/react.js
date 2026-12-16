@@ -373,6 +373,15 @@ var words = {
   waitN: ["waiting for {n} uploads", "\u0E23\u0E2D\u0E2D\u0E31\u0E1B\u0E42\u0E2B\u0E25\u0E14 {n} \u0E44\u0E1F\u0E25\u0E4C"],
   stuck: ["an upload failed: retry or remove it", "\u0E2D\u0E31\u0E1B\u0E42\u0E2B\u0E25\u0E14\u0E44\u0E21\u0E48\u0E2A\u0E33\u0E40\u0E23\u0E47\u0E08: \u0E25\u0E2D\u0E07\u0E2D\u0E35\u0E01\u0E04\u0E23\u0E31\u0E49\u0E07\u0E2B\u0E23\u0E37\u0E2D\u0E25\u0E1A"],
   files: ["{label}, {n} files", "{label}, {n} \u0E44\u0E1F\u0E25\u0E4C"],
+  ghost: ["before photo", "\u0E23\u0E39\u0E1B\u0E01\u0E48\u0E2D\u0E19"],
+  before: ["before", "\u0E01\u0E48\u0E2D\u0E19"],
+  after: ["after", "\u0E2B\u0E25\u0E31\u0E07"],
+  usePhoto: ["use photo", "\u0E43\u0E0A\u0E49\u0E23\u0E39\u0E1B\u0E19\u0E35\u0E49"],
+  close: ["close", "\u0E1B\u0E34\u0E14"],
+  camBlocked: ["the camera is blocked here", "\u0E01\u0E25\u0E49\u0E2D\u0E07\u0E16\u0E39\u0E01\u0E1B\u0E34\u0E14\u0E2D\u0E22\u0E39\u0E48"],
+  camNone: ["no camera here", "\u0E44\u0E21\u0E48\u0E21\u0E35\u0E01\u0E25\u0E49\u0E2D\u0E07\u0E17\u0E35\u0E48\u0E19\u0E35\u0E48"],
+  camPick: ["the device's own camera or photo picker opens instead, with no before photo over it", "\u0E08\u0E30\u0E40\u0E1B\u0E34\u0E14\u0E01\u0E25\u0E49\u0E2D\u0E07\u0E2B\u0E23\u0E37\u0E2D\u0E04\u0E25\u0E31\u0E07\u0E23\u0E39\u0E1B\u0E02\u0E2D\u0E07\u0E40\u0E04\u0E23\u0E37\u0E48\u0E2D\u0E07\u0E41\u0E17\u0E19 \u0E42\u0E14\u0E22\u0E44\u0E21\u0E48\u0E21\u0E35\u0E23\u0E39\u0E1B\u0E01\u0E48\u0E2D\u0E19\u0E0B\u0E49\u0E2D\u0E19"],
+  camOpen: ["open camera", "\u0E40\u0E1B\u0E34\u0E14\u0E01\u0E25\u0E49\u0E2D\u0E07"],
   scan: ["scan pages", "\u0E2A\u0E41\u0E01\u0E19\u0E40\u0E2D\u0E01\u0E2A\u0E32\u0E23"],
   rescan: ["scan again", "\u0E2A\u0E41\u0E01\u0E19\u0E43\u0E2B\u0E21\u0E48"],
   scanHint: ["makes one A4 PDF \xB7 up to {max} pages", "\u0E44\u0E14\u0E49 PDF \u0E02\u0E19\u0E32\u0E14 A4 \u0E2B\u0E19\u0E36\u0E48\u0E07\u0E44\u0E1F\u0E25\u0E4C \xB7 \u0E44\u0E21\u0E48\u0E40\u0E01\u0E34\u0E19 {max} \u0E2B\u0E19\u0E49\u0E32"],
@@ -5508,7 +5517,7 @@ import { ids as ids2, scanHeld, scanHint, scanLine, scanned, scanner, send as se
 
 // react/src/fields/upload.ts
 import { createElement as createElement13, useRef as useRef14, useState as useState20 } from "react";
-import { accepts, fill as fill7, held as held3, hint, ids, pick, picked as picked2, send, status, waits } from "./core.js";
+import { accepts, fill as fill7, ghostShot, held as held3, hint, ids, pick, picked as picked2, send, status, taken, waits } from "./core.js";
 function item(line5, r, w2, drop3, again, more = []) {
   const hide = { "aria-hidden": "true" };
   const head7 = r.src && r.state !== "refused" ? h("img", "fut", { ...hide, src: r.src, alt: "" }) : h("span", "fux", hide, r.state === "refused" ? "!" : (r.name.split(".").pop() ?? "").slice(0, 4));
@@ -5542,21 +5551,21 @@ function Upload({ x: field4, c, attrs }) {
     else i?.removeAttribute("capture");
     i?.click();
   };
-  const take = (e) => {
-    const files = Array.from(e.target.files ?? []);
-    const next = picked2(x, live3.current, files, files.map((f) => f.name));
-    e.target.value = "";
+  const took = (files, names3) => {
+    const next = picked2(x, live3.current, files, names3);
     if (photo) for (const r of next.send) r.src ??= r.blob && URL.createObjectURL(r.blob);
     changed(next.rows);
     next.send.forEach(go3);
   };
+  const take = (e) => took(...taken(e.target));
   const label6 = x.label ?? x.name;
+  const shoot = () => photo && x.ghost ? ghostShot(x, w2, () => open2(true)).then((t) => t && took(...t)) : open2(true);
   const choice2 = pick(x, rows5, w2);
   const tip = hint(x, w2, !!c.file);
   const off2 = !c.file;
   const shot = rows5.some((r) => r.state !== "refused");
-  const camera = photo ? !shot && btn(w2("camera"), "fpb", void 0, void 0, { "aria-label": `${w2("camera")}: ${label6}`, onClick: () => open2(true) }, off2) : x.capture && btn(w2("camera"), "fuc", void 0, void 0, { onClick: () => open2(true) }, off2);
-  const retake = (r) => photo && r.state !== "refused" ? [btn(w2("retake"), "", void 0, void 0, { "aria-label": `${w2("retake")} ${r.name}`, onClick: () => open2(true) }, off2)] : [];
+  const camera = photo ? !shot && btn(w2("camera"), "fpb", void 0, void 0, { "aria-label": `${w2("camera")}: ${label6}`, onClick: shoot }, off2) : x.capture && btn(w2("camera"), "fuc", void 0, void 0, { onClick: () => open2(true) }, off2);
+  const retake = (r) => photo && r.state !== "refused" ? [btn(w2("retake"), "", void 0, void 0, { "aria-label": `${w2("retake")} ${r.name}`, onClick: shoot }, off2)] : [];
   const fub = h(
     "div",
     "fub",

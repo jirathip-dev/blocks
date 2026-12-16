@@ -1,5 +1,5 @@
 import { createElement, type ReactNode, useRef, useState } from "react";
-import { accepts, type FileRow, fill, held, hint, ids, pick, picked, send, status, type UploadField, waits } from "../../../src/core/index.ts";
+import { accepts, type FileRow, fill, ghostShot, held, hint, ids, pick, picked, send, status, taken, type UploadField, waits } from "../../../src/core/index.ts";
 import { btn } from "../draw.ts";
 import { h } from "../h.ts";
 import { type FieldCx, type FieldView, word } from "./_view.ts";
@@ -39,21 +39,21 @@ function Upload({ x: field, c, attrs }: { x: UploadField; c: FieldCx; attrs: Rec
     else i?.removeAttribute("capture");
     i?.click();
   };
-  const take = (e: { target: HTMLInputElement }) => {
-    const files = Array.from(e.target.files ?? []);
-    const next = picked(x, live.current, files, files.map((f) => f.name));
-    e.target.value = "";
+  const took = (files: Blob[], names: string[]) => {
+    const next = picked(x, live.current, files, names);
     if (photo) for (const r of next.send) r.src ??= r.blob && URL.createObjectURL(r.blob);
     changed(next.rows);
     next.send.forEach(go);
   };
+  const take = (e: { target: HTMLInputElement }) => took(...taken(e.target));
   const label = x.label ?? x.name;
+  const shoot = () => (photo && x.ghost ? ghostShot(x, w, () => open(true)).then((t) => t && took(...t)) : open(true));
   const choice = pick(x, rows, w);
   const tip = hint(x, w, !!c.file);
   const off = !c.file;
   const shot = rows.some((r) => r.state !== "refused");
-  const camera = photo ? !shot && btn(w("camera"), "fpb", undefined, undefined, { "aria-label": `${w("camera")}: ${label}`, onClick: () => open(true) }, off) : x.capture && btn(w("camera"), "fuc", undefined, undefined, { onClick: () => open(true) }, off);
-  const retake = (r: FileRow) => (photo && r.state !== "refused" ? [btn(w("retake"), "", undefined, undefined, { "aria-label": `${w("retake")} ${r.name}`, onClick: () => open(true) }, off)] : []);
+  const camera = photo ? !shot && btn(w("camera"), "fpb", undefined, undefined, { "aria-label": `${w("camera")}: ${label}`, onClick: shoot }, off) : x.capture && btn(w("camera"), "fuc", undefined, undefined, { onClick: () => open(true) }, off);
+  const retake = (r: FileRow) => (photo && r.state !== "refused" ? [btn(w("retake"), "", undefined, undefined, { "aria-label": `${w("retake")} ${r.name}`, onClick: shoot }, off)] : []);
   const fub = h(
     "div",
     "fub",

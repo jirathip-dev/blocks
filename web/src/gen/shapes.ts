@@ -5333,6 +5333,24 @@ export const defs: Record<string, Shape> = {
     ],
     "type": "object"
   },
+  "Ghost": {
+    "properties": {
+      "opacity": {
+        "minimum": 0,
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "src": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "src"
+    ],
+    "type": "object"
+  },
   "Glance": {
     "additionalProperties": true,
     "properties": {
@@ -16002,6 +16020,16 @@ export const defs: Record<string, Shape> = {
         "type": [
           "array",
           "null"
+        ]
+      },
+      "ghost": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Ghost"
+          },
+          {
+            "type": "null"
+          }
         ]
       },
       "label": {

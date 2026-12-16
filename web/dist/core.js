@@ -570,6 +570,15 @@ var words = {
   waitN: ["waiting for {n} uploads", "\u0E23\u0E2D\u0E2D\u0E31\u0E1B\u0E42\u0E2B\u0E25\u0E14 {n} \u0E44\u0E1F\u0E25\u0E4C"],
   stuck: ["an upload failed: retry or remove it", "\u0E2D\u0E31\u0E1B\u0E42\u0E2B\u0E25\u0E14\u0E44\u0E21\u0E48\u0E2A\u0E33\u0E40\u0E23\u0E47\u0E08: \u0E25\u0E2D\u0E07\u0E2D\u0E35\u0E01\u0E04\u0E23\u0E31\u0E49\u0E07\u0E2B\u0E23\u0E37\u0E2D\u0E25\u0E1A"],
   files: ["{label}, {n} files", "{label}, {n} \u0E44\u0E1F\u0E25\u0E4C"],
+  ghost: ["before photo", "\u0E23\u0E39\u0E1B\u0E01\u0E48\u0E2D\u0E19"],
+  before: ["before", "\u0E01\u0E48\u0E2D\u0E19"],
+  after: ["after", "\u0E2B\u0E25\u0E31\u0E07"],
+  usePhoto: ["use photo", "\u0E43\u0E0A\u0E49\u0E23\u0E39\u0E1B\u0E19\u0E35\u0E49"],
+  close: ["close", "\u0E1B\u0E34\u0E14"],
+  camBlocked: ["the camera is blocked here", "\u0E01\u0E25\u0E49\u0E2D\u0E07\u0E16\u0E39\u0E01\u0E1B\u0E34\u0E14\u0E2D\u0E22\u0E39\u0E48"],
+  camNone: ["no camera here", "\u0E44\u0E21\u0E48\u0E21\u0E35\u0E01\u0E25\u0E49\u0E2D\u0E07\u0E17\u0E35\u0E48\u0E19\u0E35\u0E48"],
+  camPick: ["the device's own camera or photo picker opens instead, with no before photo over it", "\u0E08\u0E30\u0E40\u0E1B\u0E34\u0E14\u0E01\u0E25\u0E49\u0E2D\u0E07\u0E2B\u0E23\u0E37\u0E2D\u0E04\u0E25\u0E31\u0E07\u0E23\u0E39\u0E1B\u0E02\u0E2D\u0E07\u0E40\u0E04\u0E23\u0E37\u0E48\u0E2D\u0E07\u0E41\u0E17\u0E19 \u0E42\u0E14\u0E22\u0E44\u0E21\u0E48\u0E21\u0E35\u0E23\u0E39\u0E1B\u0E01\u0E48\u0E2D\u0E19\u0E0B\u0E49\u0E2D\u0E19"],
+  camOpen: ["open camera", "\u0E40\u0E1B\u0E34\u0E14\u0E01\u0E25\u0E49\u0E2D\u0E07"],
   scan: ["scan pages", "\u0E2A\u0E41\u0E01\u0E19\u0E40\u0E2D\u0E01\u0E2A\u0E32\u0E23"],
   rescan: ["scan again", "\u0E2A\u0E41\u0E01\u0E19\u0E43\u0E2B\u0E21\u0E48"],
   scanHint: ["makes one A4 PDF \xB7 up to {max} pages", "\u0E44\u0E14\u0E49 PDF \u0E02\u0E19\u0E32\u0E14 A4 \u0E2B\u0E19\u0E36\u0E48\u0E07\u0E44\u0E1F\u0E25\u0E4C \xB7 \u0E44\u0E21\u0E48\u0E40\u0E01\u0E34\u0E19 {max} \u0E2B\u0E19\u0E49\u0E32"],
@@ -7625,6 +7634,24 @@ var defs = {
     "required": [
       "action",
       "name"
+    ],
+    "type": "object"
+  },
+  "Ghost": {
+    "properties": {
+      "opacity": {
+        "minimum": 0,
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "src": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "src"
     ],
     "type": "object"
   },
@@ -18299,6 +18326,16 @@ var defs = {
           "null"
         ]
       },
+      "ghost": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Ghost"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "label": {
         "type": [
           "string",
@@ -19612,6 +19649,16 @@ function scanLine(r, w) {
   return [head, r.pages ? fill2(w(r.pages > 1 ? "scannedN" : "scanned1"), { n: r.pages, kb: Math.max(1, Math.round(r.size / 1024)) }) : ""].filter(Boolean).join(" \xB7 ");
 }
 var scanHint = (x, w, on) => on ? fill2(w("scanHint"), { max: x.max ?? 20 }) : w("scanOff");
+var taken = (input) => {
+  const files = Array.from(input.files ?? []);
+  input.value = "";
+  return [files, files.map((f) => f.name)];
+};
+async function ghostShot(x, w, pick2) {
+  if (!x.ghost) return;
+  const label = x.label ?? x.name, blob = await (await scanner()).camera({ label, ghost: { src: x.ghost.src, opacity: x.ghost.opacity ?? 40 }, w, pick: pick2 });
+  return blob && [[blob], [`${slug(label, "photo")}.jpg`]];
+}
 
 // src/core/field/changed.ts
 function defaultValue(d) {
@@ -19780,6 +19827,7 @@ export {
   gate,
   gated,
   gauge,
+  ghostShot,
   glance,
   glyph,
   groupCheck,
@@ -19934,6 +19982,7 @@ export {
   swatches,
   table,
   tableFilterFields,
+  taken,
   termColours,
   terminal,
   text2 as text,

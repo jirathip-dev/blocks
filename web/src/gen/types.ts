@@ -238,6 +238,8 @@ export type GaugeSide = { label: string; sub?: string | null; text?: string | nu
 
 export type Gesture = { action: string; enabled?: Expr | null; name: string };
 
+export type Ghost = { opacity?: number | null; src: string };
+
 export type Glance = { expanded?: GlanceBody | null; figure?: Figure | null; id?: string | null; leading?: GlanceSide | null; medium?: GlanceBody | null; show?: Expr | null; small?: GlanceBody | null; subtitle?: string | null; tap?: Tap | null; title: string; tone?: Tone | null; trailing?: GlanceSide | null; value?: Shown | null };
 
 export type GlanceBody = { acts?: Act[] | null; foot?: string | null; line?: string | null; rows?: GlanceRow[] | null };
@@ -756,7 +758,7 @@ export type TreeSearch = { action?: string | null; placeholder?: string | null; 
 
 export type Undo = { action: string; confirm?: Confirm | null; label?: string | null; values?: Record<string, unknown> | null };
 
-export type UploadField = { accept?: Accept[] | null; badge?: Label | null; capture?: boolean | null; changed?: boolean | null; checks?: Check[] | null; default?: FieldDefault | null; divider?: boolean | null; doc?: string | null; enabled?: Expr | null; error?: string | null; files?: FileRef[] | null; label?: string | null; many?: boolean | null; mb?: number | null; name: string; open?: boolean | null; show?: Expr | null; style?: UploadStyle | null; was?: string | null };
+export type UploadField = { accept?: Accept[] | null; badge?: Label | null; capture?: boolean | null; changed?: boolean | null; checks?: Check[] | null; default?: FieldDefault | null; divider?: boolean | null; doc?: string | null; enabled?: Expr | null; error?: string | null; files?: FileRef[] | null; ghost?: Ghost | null; label?: string | null; many?: boolean | null; mb?: number | null; name: string; open?: boolean | null; show?: Expr | null; style?: UploadStyle | null; was?: string | null };
 
 export type UploadStyle = "files" | "photo";
 

@@ -107,3 +107,15 @@ export function scanLine(r: ScanRow, w: Word): string {
 }
 /// The hint beside the scan button: one A4 PDF of up to `max` pages, or that scanning is off.
 export const scanHint = (x: ScanField, w: Word, on: boolean): string => (on ? fill(w("scanHint"), { max: x.max ?? 20 }) : w("scanOff"));
+/// The files a file input holds, with their names, and the input emptied for the next pick.
+export const taken = (input: HTMLInputElement): [Blob[], string[]] => {
+  const files = Array.from(input.files ?? []);
+  input.value = "";
+  return [files, files.map((f) => f.name)];
+};
+/// A photo field's camera with its `ghost` over the live picture: the shot, named for the label, or nothing when it is closed; `pick` opens the device's own picker instead.
+export async function ghostShot(x: UploadField, w: Word, pick: () => void): Promise<[Blob[], string[]] | undefined> {
+  if (!x.ghost) return;
+  const label = x.label ?? x.name, blob = await (await scanner()).camera({ label, ghost: { src: x.ghost.src, opacity: x.ghost.opacity ?? 40 }, w, pick });
+  return blob && [[blob], [`${slug(label, "photo")}.jpg`]];
+}

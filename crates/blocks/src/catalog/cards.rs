@@ -775,6 +775,7 @@ pub(crate) static PARTS: &[Part] = &[
     Part { name: "GaugeMark", input: "", line: "{at: number, label: string}", names: &[] },
     Part { name: "GaugeSide", input: "", line: "{label: string, sub?: string, text?: string, value?: number}", names: &[] },
     Part { name: "Gesture", input: "", line: "{action: string, name: string}", names: &[] },
+    Part { name: "Ghost", input: "", line: "{src: string, opacity?: number}", names: &[] },
     Part { name: "GlanceBody", input: "", line: "{acts?: Act[], foot?: string, line?: string, rows?: GlanceRow[]}", names: &["Act", "GlanceRow"] },
     Part { name: "GlanceRow", input: "", line: "{title: string, figure?: Figure, subtitle?: string, tap?: Tap, tone?: Tone, value?: Shown}", names: &["Figure", "Shown", "Tap", "Tone"] },
     Part { name: "GlanceSide", input: "", line: "{figure?: Figure, text?: Shown, tone?: Tone}", names: &["Figure", "Shown", "Tone"] },
@@ -905,7 +906,7 @@ pub(crate) static PARTS: &[Part] = &[
     Part { name: "TreeItem", input: "", line: "{id: string, label: string, actions?: Act[], badge?: Label, children?: TreeItem[], expanded?: bool, icon?: string, more?: More, selected?: bool, subtitle?: Toned, tap?: Tap, tone?: Tone}", names: &["Act", "Label", "More", "Tap", "Tone", "Toned", "TreeItem"] },
     Part { name: "TreeSearch", input: "", line: "{action?: string, placeholder?: string, value?: string}", names: &[] },
     Part { name: "Undo", input: "", line: "{action: string, confirm?: Confirm, label?: string, values?: {}}", names: &["Confirm"] },
-    Part { name: "UploadField", input: "upload", line: "{type: \"upload\", name: string, accept?: (\"image\"|\"pdf\"|\"sheet\")[], badge?: Label, capture?: bool, changed?: bool, default?: FieldDefault, divider?: bool, doc?: string, error?: string, files?: FileRef[], label?: string, many?: bool, mb?: number, style?: \"files\"|\"photo\", was?: string}", names: &["FieldDefault", "FileRef", "Label"] },
+    Part { name: "UploadField", input: "upload", line: "{type: \"upload\", name: string, accept?: (\"image\"|\"pdf\"|\"sheet\")[], badge?: Label, capture?: bool, changed?: bool, default?: FieldDefault, divider?: bool, doc?: string, error?: string, files?: FileRef[], ghost?: Ghost, label?: string, many?: bool, mb?: number, style?: \"files\"|\"photo\", was?: string}", names: &["FieldDefault", "FileRef", "Ghost", "Label"] },
     Part { name: "Weather", input: "", line: "{sky: \"clear\"|\"windy\"|\"fog\"|\"storm\", fog?: number, line?: string, storm?: bool, wind?: number}", names: &[] },
     Part { name: "Working", input: "", line: "{since: string}", names: &[] },
 ];

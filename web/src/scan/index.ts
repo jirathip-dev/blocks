@@ -413,3 +413,4 @@ export function scan(o: Opts): Promise<Scanned | undefined> {
       .then(started, (e: unknown) => go(s, { cam: e instanceof DOMException && e.name === "NotAllowedError" ? "denied" : "none" }));
   });
 }
+export { camera } from "./camera.ts";

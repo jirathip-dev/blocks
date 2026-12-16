@@ -51,4 +51,6 @@ export declare const scanHeld: (x: ScanField) => ScanRow[];
 export declare const scanned: (x: ScanField, pdf: Blob, pages: number, first?: string) => ScanRow;
 export declare function scanLine(r: ScanRow, w: Word): string;
 export declare const scanHint: (x: ScanField, w: Word, on: boolean) => string;
+export declare const taken: (input: HTMLInputElement) => [Blob[], string[]];
+export declare function ghostShot(x: UploadField, w: Word, pick: () => void): Promise<[Blob[], string[]] | undefined>;
 export {};

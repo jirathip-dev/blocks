@@ -17,8 +17,16 @@ wire! {
     }
 }
 
+wire! {
+    /// An earlier photo drawn faintly over the live camera, to line a new photo up with it; `opacity` is the starting percent, 0 to 100 (default 40).
+    pub struct Ghost {
+        src: String,
+        opacity: Option<u32>,
+    }
+}
+
 field! {
-    /// Files or photos: each picked file goes to the app's file handler, and the field sends their ids; `style` "photo" draws one take-photo button that opens the camera and then shows the photo with retake and remove (the desktop and `SwiftUI` renderers draw the normal upload field).
+    /// Files or photos: each picked file goes to the app's file handler, and the field sends their ids; `style` "photo" draws one take-photo button that opens the camera and then shows the photo with retake and remove ; with `ghost` it opens a full-screen camera with that photo over the live picture at an opacity the user slides, then shows the two side by side (the desktop and `SwiftUI` renderers draw the normal upload field).
     pub struct UploadField {
         accept: Option<Vec<Accept>>,
         capture: Option<bool>,
@@ -26,6 +34,7 @@ field! {
         many: Option<bool>,
         mb: Option<u32>,
         files: Option<Vec<FileRef>>,
+        ghost: Option<Ghost>,
     }
 }
 
@@ -64,6 +73,19 @@ impl UploadField {
             "อัปโหลดไม่สำเร็จ: ลองอีกครั้งหรือลบ",
         ),
         ("files", "{label}, {n} files", "{label}, {n} ไฟล์"),
+        ("ghost", "before photo", "รูปก่อน"),
+        ("before", "before", "ก่อน"),
+        ("after", "after", "หลัง"),
+        ("usePhoto", "use photo", "ใช้รูปนี้"),
+        ("close", "close", "ปิด"),
+        ("camBlocked", "the camera is blocked here", "กล้องถูกปิดอยู่"),
+        ("camNone", "no camera here", "ไม่มีกล้องที่นี่"),
+        (
+            "camPick",
+            "the device's own camera or photo picker opens instead, with no before photo over it",
+            "จะเปิดกล้องหรือคลังรูปของเครื่องแทน โดยไม่มีรูปก่อนซ้อน",
+        ),
+        ("camOpen", "open camera", "เปิดกล้อง"),
     ];
 
     #[cfg(feature = "schema")]

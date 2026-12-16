@@ -1,4 +1,4 @@
-import { accepts, type FileRow, fill, held, hint, ids, pick, picked, send, status, waits } from "../../core/field/files.ts";
+import { accepts, type FileRow, fill, ghostShot, held, hint, ids, pick, picked, send, status, taken, waits } from "../../core/field/files.ts";
 import type { UploadField } from "../../gen/types.ts";
 import { warnNoFile } from "../ctx.ts";
 import { btn, el, h } from "../dom.ts";
@@ -58,15 +58,15 @@ export const upload: FieldView<UploadField> = {
       else input.removeAttribute("capture");
       input.click();
     };
-    input.onchange = () => {
-      const files = Array.from(input.files ?? []);
-      const next = picked(x, rows, files, files.map((f) => f.name));
+    const took = (files: Blob[], names: string[]) => {
+      const next = picked(x, rows, files, names);
       rows = next.rows;
       if (photo) for (const r of next.send) r.src ??= r.blob && URL.createObjectURL(r.blob);
-      input.value = "";
       changed(!x.many);
       next.send.forEach(go);
     };
+    input.onchange = () => took(...taken(input));
+    const shoot = () => (photo && x.ghost ? ghostShot(x, w, () => open(true)).then((t) => t && took(...t)) : open(true));
     const paint = () => {
       const label = x.label ?? x.name;
       box.setAttribute("aria-label", fill(w("files"), { label, n: rows.filter((r) => r.state !== "refused").length }));
@@ -75,14 +75,14 @@ export const upload: FieldView<UploadField> = {
       const choose = named(btn(choice), `${choice}: ${label}`);
       choose.onclick = () => open(false);
       const shot = rows.some((r) => r.state !== "refused");
-      if (photo && !shot) bar.append(named(Object.assign(btn(w("camera"), "fpb"), { onclick: () => open(true) }), `${w("camera")}: ${label}`));
+      if (photo && !shot) bar.append(named(Object.assign(btn(w("camera"), "fpb"), { onclick: shoot }), `${w("camera")}: ${label}`));
       if (!photo && x.capture) bar.append(Object.assign(btn(w("camera"), "fuc"), { onclick: () => open(true) }));
       if (!photo) bar.append(choose);
       for (const b of bar.querySelectorAll("button")) b.disabled = !c.file;
       const tip = hint(x, w, !!c.file);
       if (tip) bar.append(h("span", "fuh", tip));
       bar.append(input);
-      const list = rows.length ? [h("ul", "fuf", ...rows.map((r) => item(status(x, r, w), r, w, drop, go, photo && r.state !== "refused" ? [named(Object.assign(btn(w("retake")), { onclick: () => open(true), disabled: !c.file }), `${w("retake")} ${r.name}`)] : [])))] : [];
+      const list = rows.length ? [h("ul", "fuf", ...rows.map((r) => item(status(x, r, w), r, w, drop, go, photo && r.state !== "refused" ? [named(Object.assign(btn(w("retake")), { onclick: shoot, disabled: !c.file }), `${w("retake")} ${r.name}`)] : [])))] : [];
       box.replaceChildren(...(x.error ? [h("span", "fe", x.error)] : []), ...list, bar);
     };
     paint();

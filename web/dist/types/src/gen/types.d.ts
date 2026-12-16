@@ -827,6 +827,10 @@ export type Gesture = {
     enabled?: Expr | null;
     name: string;
 };
+export type Ghost = {
+    opacity?: number | null;
+    src: string;
+};
 export type Glance = {
     expanded?: GlanceBody | null;
     figure?: Figure | null;
@@ -2637,6 +2641,7 @@ export type UploadField = {
     enabled?: Expr | null;
     error?: string | null;
     files?: FileRef[] | null;
+    ghost?: Ghost | null;
     label?: string | null;
     many?: boolean | null;
     mb?: number | null;

@@ -24,3 +24,4 @@ export declare const quadOf: (src: Blob) => Promise<Shot & {
 }>;
 export declare const pageOf: ({ src, photo }: Shot, quad: Quad, auto: Quad) => Promise<Page>;
 export declare function scan(o: Opts): Promise<Scanned | undefined>;
+export { camera } from "./camera.ts";

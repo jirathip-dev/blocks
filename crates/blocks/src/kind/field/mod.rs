@@ -36,7 +36,7 @@ pub use text::{TextField, TextPreview};
 pub use tick::TickField;
 pub use time::TimeField;
 pub use toggle::{ToggleField, ToggleLook};
-pub use upload::{Accept, FileRef, UploadField, UploadStyle};
+pub use upload::{Accept, FileRef, Ghost, UploadField, UploadStyle};
 
 /// One word a field draws itself: its key, then English and Thai.
 pub type Word = (&'static str, &'static str, &'static str);
