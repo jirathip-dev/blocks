@@ -7,10 +7,6 @@ ignore = ["docs/**", "**/*.md"]
 [budgets]
 "core/arch" = 600
 "rust/dead-code" = 180
-[pin]
-version = "1.12.0"
-x86_64-unknown-linux-gnu = "f34ec2a02ce7a9541914b611b88f5ce108983aa44bf92a0c10ae14c81dc07722"
-aarch64-apple-darwin = "2cc3ca108bf69892dbb4417e5574b353c1a69d26fb998183dfb0e1d9029711d9"
 [ts]
 projects = ["web"]
 install = "sh scripts/web-install.sh"
@@ -22,3 +18,8 @@ platform = "linux"
 platform = "macos"
 [docs]
 skip = [".drover/**"]
+
+[pin]
+version = "1.14.0"
+aarch64-apple-darwin = "f4a9419c9ca5dcf3481c6606ffebb89d0d5f28e8607c094ad61a6c3bf4f74848"
+x86_64-unknown-linux-gnu = "da09dda6f8d2c86908a6c37bb1b85684507238e4e8f7563f134157c23853bc87"
