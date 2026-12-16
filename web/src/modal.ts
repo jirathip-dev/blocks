@@ -3,6 +3,7 @@ import { toneVar } from "./core/text.ts";
 import type { Confirm, Modal } from "./gen/types.ts";
 import { btn, h } from "./render/dom.ts";
 import { steered } from "./gesture.ts";
+import { back, grow } from "./share.ts";
 
 /// Where a modal's kept place lives: the shell's store, else this browser's local storage.
 export type Kept = { get(key: string): string | null; put(key: string, value: string | null): void };
@@ -147,7 +148,7 @@ function fold(s: Live, to: boolean) {
 function close(s: Live) {
   s.pill.remove();
   if (pills && !pills.childElementCount) pills.remove();
-  if (s.d.open) s.d.close();
+  if (s.d.open) back(s.d, () => s.d.close());
   if (s.tab) return shut(s, s.tab);
   s.stop();
   if (s.opener?.isConnected) s.opener.focus();
@@ -189,7 +190,8 @@ function show(s: Live) {
   if (s.tab) s.tab.hidden = true;
   const k = opened(s);
   if (s.tab && k) s.store.put(k, "1");
-  if (!s.d.open) {
+  const rising = !s.d.open;
+  if (rising) {
     try {
       if (s.v === "tool") s.d.show();
       else s.d.showModal();
@@ -198,6 +200,7 @@ function show(s: Live) {
     }
   }
   fit(s);
+  if (rising) grow(s.d);
 }
 
 function tabbed(s: Live): HTMLButtonElement | null {

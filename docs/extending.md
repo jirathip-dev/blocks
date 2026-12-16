@@ -63,6 +63,9 @@ For one app only. It is a box: props in, events out, and a fallback that every o
 - An app kind: registered per language (`AppBlock` on its server, `mount({ blocks })` on its page,
   `.appBlocks` in its Swift app).
 - An island: a custom element the page defines; `props` in, a named `blocks-event` out, its fallback until it loads.
+  On the web, an element with `data-share="<id>"` inside an opening modal or sheet grows out of the element with the
+  same id on the page, gets a `blocks-landed` event when it lands and moves back on close; with Reduce Motion it is
+  in place and lands at once. Other renderers open the sheet plainly.
 
 Example: one app draws a seating map. It registers a `seats` kind with a plain row as its fallback.
 
