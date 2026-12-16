@@ -10,5 +10,9 @@
   "props": {
     "zoom": 3
   },
+  "size": {
+    "height": 252,
+    "width": 480
+  },
   "type": "island"
 }

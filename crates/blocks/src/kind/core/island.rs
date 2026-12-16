@@ -34,6 +34,11 @@ pub(super) fn sample() -> Vec<Block> {
     let island = Island::new("x-map", fallback)
         .id("map")
         .props(props)
-        .events(vec!["pick".to_string()]);
+        .events(vec!["pick".to_string()])
+        .size(IslandSize {
+            width: Some(480),
+            height: Some(252),
+            aspect: None,
+        });
     vec![Block::Island(Box::new(island))]
 }

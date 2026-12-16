@@ -10,5 +10,9 @@
   },
   "events": [
     "pick"
-  ]
+  ],
+  "size": {
+    "width": 480,
+    "height": 252
+  }
 }

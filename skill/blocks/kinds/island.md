@@ -31,7 +31,11 @@ The Rust type `Island`; in TS, `island(fields: Island)` from `web/src/gen/builde
   },
   "events": [
     "pick"
-  ]
+  ],
+  "size": {
+    "width": 480,
+    "height": 252
+  }
 }
 ```
 
