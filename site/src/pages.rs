@@ -1,9 +1,7 @@
-use blocks_core::{Act, Block, ButtonStyle, Choice, ChoiceOption, Hero, List, Media, Shown, Stat, Text, Tile, Tone};
+use blocks_core::{Act, Block, Hero, List, Media, Shown, Stat, Text, Tile};
 use serde_json::Value;
 
-use crate::ui::{
-    b, bold, code, heading, link_row, listing, marked, open, page, para, section, span, text, url, Page, REPO,
-};
+use crate::ui::{b, link_row, listing, open, page, row, section, text, Page};
 
 fn tile(value: &str, unit: &str, label: &str) -> Tile {
     Tile {
@@ -26,7 +24,17 @@ fn script_kb(bench: Option<&Value>) -> Option<String> {
     Some(format!("{:.1}", n / 1024.0))
 }
 
-pub fn home(kinds: usize, bench: Option<&Value>) -> Page {
+fn rows(id: &str, header: &str, items: &[(&str, &str, &str, &str)]) -> Block {
+    let rows: Vec<Block> = items
+        .iter()
+        .map(|(k, t, sub, v)| b!(Row(row(&format!("{id}-{k}"), t, sub, v))))
+        .collect();
+    section(id, header, vec![b!(List(List::new(rows).id(format!("{id}-list"))))])
+}
+
+pub(crate) const POSITIONING: &str = "An AI-native, cross-platform UI framework. Write one typed Rust Screen; the web (DOM and React), SwiftUI and a static page draw it the same, and blocks-server streams only what changed.";
+
+pub fn home(rules: usize) -> Page {
     let tiles = Media::new(
         "media/tiles.svg",
         "tiles of a screen settling into place",
@@ -41,102 +49,89 @@ pub fn home(kinds: usize, bench: Option<&Value>) -> Page {
     };
     let hero = Hero::new("blocks")
         .id("hero")
-        .subtitle("Typed screens, drawn the same on the web, in SwiftUI and as a static page.")
+        .subtitle(POSITIONING)
         .media(tiles)
         .actions(vec![
-            act("see the kinds", open("gallery.html")),
-            act("github", url(REPO)),
-            act("docs", url(&format!("{REPO}#readme"))),
+            act("Open the gallery", open("gallery.html")),
+            act("Try the playground", open("playground.html")),
+            act("Read the docs", open("docs.html")),
         ]);
-    let mut facts = vec![
-        tile(&kinds.to_string(), "", "core kinds"),
-        tile("3", "", "renderers: web, SwiftUI, static"),
-    ];
-    facts.extend(script_kb(bench).map(|kb| tile(&kb, "KB", "of script, gzipped")));
-    facts.push(tile("0", "", "lines of hand-written HTML here"));
-    let what = Text::new().parts(vec![
-        heading("One shape for a screen"),
-        para(vec![
-            span("An app builds a "),
-            bold("Screen"),
-            span(" from typed blocks: rows, stats, forms, prose. A server sends it once, then only what changed. Each renderer draws the same tree, and every block carries a fallback, so a renderer that lacks a kind still shows something true."),
-        ]),
-        para(vec![
-            span("With JS off, a page is plain HTML: every link works and every word reads. With "),
-            code("blocks.js"),
-            span(", the page is adopted where it stands, with no redraw."),
-        ]),
-    ])
-    .id("what");
-    let rust = Text::new().parts(vec![
-        heading("This page, in Rust"),
-        listing(
+    let guards = format!("{}+ render and anti-slop guards", rules / 10 * 10);
+    let targets = rows(
+        "targets",
+        "One screen, every target",
+        &[
+            ("web", "Web", "DOM and React, over the static HTML", "blocks.js"),
+            ("swift", "SwiftUI", "native views from the same tree", "Swift package"),
+            (
+                "static",
+                "Static page",
+                "plain HTML that works with JS off",
+                "no script",
+            ),
+            ("server", "blocks-server", "a screen once, then patches", "SSE"),
+        ],
+    );
+    let gates = rows(
+        "gates",
+        "Guards an agent cannot skip",
+        &[
+            ("check", "blocks check", &guards, "--render"),
+            (
+                "inventory",
+                "blocks inventory",
+                "nothing a screen showed goes missing",
+                "--contract",
+            ),
+            (
+                "mcp",
+                "blocks mcp, scaffold",
+                "an agent drafts screens through tools",
+                "MCP",
+            ),
+            ("skill", "skill/blocks", "Design Read and Delivery Gate", "skill"),
+        ],
+    );
+    let patterns = section(
+        "patterns",
+        "Patterns",
+        vec![b!(List(
+            List::new(vec![
+                link_row(
+                    "p-ops",
+                    "Ops dashboard",
+                    "KPIs, filters, table, inspector",
+                    "pattern",
+                    "pattern-ops.html"
+                ),
+                link_row(
+                    "p-agent",
+                    "Agent console",
+                    "chat, agent trace, diff, composer",
+                    "pattern",
+                    "pattern-agent.html"
+                ),
+            ])
+            .id("patterns-list")
+        ))],
+    );
+    let rust = Text::new()
+        .parts(vec![listing(
             "rust",
-            "Screen::new().id(\"home\").title(\"blocks\").blocks(vec![\n  Block::Nav(Box::new(nav)),\n  Block::Hero(Box::new(Hero::new(\"blocks\")\n    .subtitle(\"Typed screens, drawn the same…\")\n    .actions(acts))),\n  Block::Stat(Box::new(Stat::new().items(facts))),\n])",
-        ),
-    ])
-    .id("code");
-    let tour = vec![
-        link_row(
-            "to-gallery",
-            "Gallery",
-            "every core kind, drawn from its sample; the ones with no HTML view show their fallback",
-            &format!("{kinds} kinds"),
-            "gallery.html",
-        ),
-        link_row(
-            "to-styles",
-            "Styles",
-            "nine looks, and each part of a style drawn in the one you wear",
-            "9 looks",
-            "styles.html",
-        ),
-        link_row(
-            "to-ops",
-            "Ops dashboard",
-            "a full screen of kinds working together: KPI strip, facet filters, a dense table and a side inspector",
-            "pattern",
-            "pattern-ops.html",
-        ),
-        link_row(
-            "to-agent",
-            "Agent console",
-            "a chat with a collapsible agent trace, an inline diff, streaming prose and a composer",
-            "pattern",
-            "pattern-agent.html",
-        ),
-        link_row(
-            "to-numbers",
-            "Numbers",
-            "first paint, update cost and script size, against the budgets CI holds",
-            "",
-            "numbers.html",
-        ),
-        link_row(
-            "to-behaviours",
-            "Behaviours",
-            "a form whose fields show, hide, check and enable in the page, with no server",
-            "",
-            "behaviours.html",
-        ),
-        link_row(
-            "to-islands",
-            "Islands",
-            "an app's own component in a page, with its fallback beside it",
-            "",
-            "islands.html",
-        ),
-    ];
+            "Screen::new().id(\"home\").blocks(vec![\n  Block::Toolbar(Box::new(site_top)),\n  Block::Hero(Box::new(Hero::new(\"blocks\").subtitle(POSITIONING))),\n  Block::Section(Box::new(targets)),\n  Block::Section(Box::new(gates)),\n])",
+        )])
+        .id("code");
     let home = page(
         "home",
         "index.html",
         "blocks",
-        "Typed screens, drawn the same on the web, in SwiftUI and as a static page.",
+        POSITIONING,
         vec![
             b!(Hero(hero)),
-            stats("facts", facts),
-            section("pair-what", "", vec![b!(Text(what)), b!(Text(rust))]),
-            section("tour", "Look around", vec![b!(List(List::new(tour).id("pages")))]),
+            targets,
+            gates,
+            patterns,
+            section("this-page", "This page, in Rust", vec![b!(Text(rust))]),
         ],
     );
     Page { js: "hero.js", ..home }
@@ -145,52 +140,6 @@ pub fn home(kinds: usize, bench: Option<&Value>) -> Page {
 pub const SWATCHES: [&str; 10] = [
     "--bg", "--card", "--edge", "--fg", "--mute", "--l", "--g", "--a", "--r", "--c",
 ];
-
-pub fn panel(id: &str, label: &str) -> Block {
-    let chip = |v: &str| ChoiceOption {
-        value: v.into(),
-        label: v.into(),
-        ..ChoiceOption::default()
-    };
-    let swatches = Choice::new(SWATCHES.map(chip).to_vec())
-        .name(format!("sw-{id}"))
-        .id(format!("sw-{id}"));
-    let picks = Choice::new(vec![chip("low"), chip("high")])
-        .name(format!("pick-{id}"))
-        .id(format!("pick-{id}"))
-        .selected("low");
-    let rows = vec![
-        marked(
-            &format!("{id}-build"),
-            "Build",
-            "green, 2 minutes ago",
-            "2m",
-            Tone::Done,
-        ),
-        marked(&format!("{id}-deploy"), "Deploy", "waiting on review", "", Tone::Needs),
-        marked(&format!("{id}-lint"), "Lint", "3 warnings", "", Tone::Fail),
-    ];
-    let button = |name: &str, style: ButtonStyle| {
-        b!(Button(
-            blocks_core::Button::new(name).id(format!("{id}-{name}")).style(style)
-        ))
-    };
-    section(
-        &format!("s-{id}"),
-        label,
-        vec![
-            b!(Choice(swatches)),
-            b!(List(List::new(rows).id(format!("{id}-rows")))),
-            stats(
-                &format!("{id}-figures"),
-                vec![tile("3", "", "open"), tile("12", "ms", "p50")],
-            ),
-            b!(Choice(picks)),
-            button("save", ButtonStyle::Primary),
-            button("delete", ButtonStyle::Destructive),
-        ],
-    )
-}
 
 const BUDGETS: [(&str, &str, &str); 6] = [
     ("150", "µs", "diff a 200-row screen"),

@@ -1,10 +1,10 @@
 # blocks
 
-blocks is an opinionated UI framework whose screens are data: typed blocks, checked, then drawn by a renderer. One set
-of Rust types defines a screen; the JSON Schema, TS and Swift types are generated from them
-([docs/schema.md](docs/schema.md)). It ships the crate (blocks, their row diff and ops, the device stream protocol),
-the theme rules with one neutral default, an HTML renderer and shell, a React adapter, a SwiftUI package, a static
-site renderer and headless harnesses that check every renderer. The site: [blocks-ui.pages.dev](https://blocks-ui.pages.dev).
+An AI-native, cross-platform UI framework. Write one typed Rust Screen; the web (DOM and React), SwiftUI and a static
+page draw it the same, and blocks-server streams only what changed. Its JSON Schema, TS and Swift types are generated
+from the Rust ones ([docs/schema.md](docs/schema.md)). It ships the crates `blocks`, `blocks-server`, `blocks-cli`,
+`blocks-desktop`, `blocks-desk` and `blocks-macros`, guards an agent cannot skip (`blocks check --render`, `blocks inventory`,
+`blocks mcp`, [skill/blocks](skill/blocks/SKILL.md)) and nine looks. The site: [blocks-ui.pages.dev](https://blocks-ui.pages.dev).
 
 ## Two modes
 

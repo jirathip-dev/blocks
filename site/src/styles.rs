@@ -1,9 +1,10 @@
 use blocks_core::theme::{LookCode, SchemeName};
-use blocks_core::{Block, ButtonStyle, Card, Choice, ChoiceOption, List, Section, Tap, Text, Tone};
+use blocks_core::{
+    Block, ButtonStyle, Card, Choice, ChoiceOption, List, Section, SectionFrame, Tap, Text, Toast, Tone,
+};
 use blocks_html::site::Look;
 use serde_json::Value;
 
-use crate::pages::panel;
 use crate::ui::{b, code, heading, link_row, listing, marked, page, para, row, section, span, text, Page};
 
 type Named = (&'static str, &'static str, Look);
@@ -48,8 +49,26 @@ fn value(axis: &str, l: &Look) -> String {
     }
 }
 
+const SPECIMEN: &str = "specimen.html";
+
 fn button(id: &str, label: &str, style: ButtonStyle) -> Block {
-    b!(Button(blocks_core::Button::new(label).id(id).style(style)))
+    let tap = Tap {
+        sheet: Some(SPECIMEN.into()),
+        ..Tap::default()
+    };
+    b!(Button(blocks_core::Button::new(label).id(id).style(style).tap(tap)))
+}
+
+/// The toast a style specimen's button raises over /styles/: it shows the look and sends nothing.
+pub fn specimen() -> Page {
+    let note = Toast::new("A specimen: it wears the look and sends nothing");
+    page(
+        "specimen",
+        SPECIMEN,
+        "A specimen",
+        "What a tap on a style specimen does.",
+        vec![b!(Toast(note.id("specimen-note")))],
+    )
 }
 
 fn code_of(name: &str, l: &Look) -> String {
@@ -58,33 +77,62 @@ fn code_of(name: &str, l: &Look) -> String {
         .unwrap_or_default()
 }
 
-fn copy(id: &str, label: &str, what: &str, style: ButtonStyle) -> Block {
-    let tap = Tap {
-        sheet: Some(format!("look:{what}")),
-        ..Tap::default()
-    };
-    b!(Button(blocks_core::Button::new(label).id(id).style(style).tap(tap)))
-}
-
 fn codes(looks: &[Named]) -> Block {
-    let four: Vec<Block> = looks
+    let rows: Vec<Block> = looks
         .iter()
         .map(|(n, label, l)| {
             let c = code_of(n, l);
-            link_row(&format!("code-{n}"), label, "", &c, &format!("styles.html?look={c}"))
+            link_row(
+                &format!("code-{n}"),
+                label,
+                "worn now",
+                "",
+                &format!("styles.html?look={c}"),
+            )
         })
         .collect();
-    let worn = looks.first().map(|(n, _, l)| code_of(n, l)).unwrap_or_default();
-    section(
-        "code",
-        "Code",
-        vec![
-            text("look-code", &format!("`{worn}`")),
-            copy("copy-code", "copy code", "code", ButtonStyle::Primary),
-            copy("copy-link", "copy link", "link", ButtonStyle::Plain),
-            section("code-four", "The nine", vec![b!(List(List::new(four).id("four")))]),
-        ],
-    )
+    section("code", "The nine looks", vec![b!(List(List::new(rows).id("four")))])
+}
+
+const TOKENS: [(&str, &str); 10] = [
+    ("--bg", "page"),
+    ("--card", "surface"),
+    ("--edge", "outline"),
+    ("--fg", "text"),
+    ("--mute", "quiet text"),
+    ("--l", "accent"),
+    ("--g", "done"),
+    ("--a", "waiting"),
+    ("--r", "fail"),
+    ("--c", "info"),
+];
+
+fn swatches(looks: &[Named]) -> Vec<Block> {
+    let at = |s: &blocks_core::theme::Scheme, t: &str| {
+        s.tokens
+            .all()
+            .into_iter()
+            .find(|(k, _)| *k == t)
+            .map(|(_, v)| v.as_str().to_string())
+            .unwrap_or_default()
+    };
+    let lists = looks.iter().map(|(n, _, l)| {
+        let rows: Vec<Block> = TOKENS
+            .iter()
+            .map(|(t, role)| {
+                let v = format!("{} · {}", at(&l.schemes.light, t), at(&l.schemes.dark, t));
+                b!(Row(row(&format!("sw-{n}{t}"), t, role, &v)))
+            })
+            .collect();
+        b!(List(List::new(rows).id(format!("sw-{n}"))))
+    });
+    [text(
+        "sw-standin",
+        "**⚠ STAND-IN** · swatch: each row will lead with a chip filled with the token once blocks#1237 lands; until then, its light · dark value",
+    )]
+    .into_iter()
+    .chain(lists)
+    .collect()
 }
 
 fn chips(id: &str) -> Block {
@@ -116,11 +164,7 @@ fn rows(id: &str) -> Block {
 fn sample(axis: &str, looks: &[Named]) -> Vec<Block> {
     let id = |s: &str| format!("{axis}-{s}");
     match axis {
-        "colour" => vec![section(
-            "panels",
-            "",
-            looks.iter().map(|(n, label, _)| panel(n, label)).collect(),
-        )],
+        "colour" => swatches(looks),
         "type" => vec![b!(Text(
             Text::new().parts(vec![
                 heading("Build log, Tuesday"),
@@ -188,18 +232,32 @@ const AXES: [(&str, &str, &str); 15] = [
     ("labels", "Labels", "A case and up to 4 marks before or after a role's label."),
 ];
 
-fn axis(looks: &[Named], (key, title, what): (&str, &str, &str)) -> Block {
+fn axis(looks: &[Named], (key, title, what): (&str, &str, &str)) -> Vec<Block> {
     let values: Vec<Block> = looks
         .iter()
-        .map(|(n, label, l)| b!(Row(row(&format!("{key}-is-{n}"), label, "", &value(key, l)))))
+        .map(|(n, label, l)| {
+            let v = value(key, l);
+            let (sub, val) = if key == "labels" {
+                (v.as_str(), "")
+            } else {
+                ("", v.as_str())
+            };
+            b!(Row(row(&format!("{key}-is-{n}"), label, sub, val)))
+        })
         .collect();
+    let (lifted, inline): (Vec<Block>, Vec<Block>) = sample(key, looks)
+        .into_iter()
+        .partition(|b| matches!(b, Block::Section(_)));
+    let framed = inline.iter().any(|b| matches!(b, Block::Card(_)));
     let blocks = [
         vec![text(&format!("{key}-what"), what)],
-        sample(key, looks),
+        inline,
         vec![b!(List(List::new(values).id(format!("{key}-values"))))],
     ]
     .concat();
-    b!(Section(Section::new(blocks).id(format!("axis-{key}")).header(title)))
+    let own = Section::new(blocks).id(format!("axis-{key}")).header(title);
+    let own = b!(Section(if framed { own.frame(SectionFrame::Inset) } else { own }));
+    [vec![own], lifted].concat()
 }
 
 /// The Styles page: each axis of a look, a sample of it in the look worn, and its value in all nine.
@@ -221,10 +279,10 @@ pub fn styles(looks: &[Named]) -> Page {
     let body = [
         vec![text(
             "intro",
-            "A look is a light and a dark scheme plus a `Style`. Pick one in the nav: every page changes in place and keeps it. The device picks light or dark. Each sample below wears the look you picked; its list gives the value in all nine. [The look code](look-code.html) carries a whole look in one line.",
+            "A look is a light and a dark scheme plus a `Style`. Pick one with **Look** at the top: every page changes in place and keeps it. Each sample below wears the look you picked. The look code page (under Docs) carries a whole look in one line.",
         )],
         vec![codes(looks)],
-        AXES.iter().map(|a| axis(looks, *a)).collect(),
+        AXES.iter().flat_map(|a| axis(looks, *a)).collect(),
         vec![b!(Text(own))],
     ]
     .concat();
@@ -283,7 +341,7 @@ pub fn format(looks: &[Named]) -> Page {
     let axes: Vec<Block> = ORDER
         .iter()
         .enumerate()
-        .map(|(i, (t, v))| b!(Row(row(&format!("ax-{t}"), &format!("{}. {t}", i + 1), "", v))))
+        .map(|(i, (t, v))| b!(Row(row(&format!("ax-{t}"), &format!("{}. {t}", i + 1), v, ""))))
         .collect();
     let four: Vec<Block> = looks
         .iter()

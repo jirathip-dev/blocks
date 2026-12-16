@@ -18,15 +18,15 @@ use crate::ui::{
 };
 
 const GROUPS: [(&str, &[&str]); 5] = [
-    ("Layout", &["screen", "section", "modal", "sheet", "card", "carousel"]),
     (
-        "Words and pictures",
+        "Content",
         &[
+            "screen",
+            "section",
+            "card",
+            "carousel",
             "text",
             "prose",
-            "message",
-            "face",
-            "tool",
             "hero",
             "nav",
             "sidebar",
@@ -35,10 +35,12 @@ const GROUPS: [(&str, &[&str]); 5] = [
             "pages",
             "diagram",
             "hover_card",
+            "alert",
+            "skeleton",
         ],
     ),
     (
-        "Lists and figures",
+        "Data",
         &[
             "list",
             "row",
@@ -61,11 +63,14 @@ const GROUPS: [(&str, &[&str]); 5] = [
         "Input",
         &[
             "button", "choice", "form", "lines", "composer", "tokens", "command", "filter", "toolbar", "keyrow", "run",
-            "toast", "import",
+            "import",
         ],
     ),
-    ("States", &["alert", "skeleton"]),
+    ("Overlays", &["modal", "sheet", "toast"]),
+    ("Agent", &["message", "face", "tool"]),
 ];
+
+const OVERLAYS: [&str; 3] = ["modal", "sheet", "toast"];
 
 fn faces() -> Vec<Block> {
     let face = |id: &str, name: &str, face: FaceName, state: LaneState| {
@@ -759,53 +764,86 @@ fn marker(kind: &str) -> Block {
     ))
 }
 
-fn tile(kind: &str, sample: &[Block], fb: bool) -> Block {
-    let head = link_row(
-        &format!("go-{kind}"),
-        kind,
-        about(kind),
-        "its page",
-        &format!("kind-{kind}.html"),
-    );
-    let mut blocks = vec![head];
-    blocks.extend(fb.then(|| marker(kind)));
-    blocks.push(section(&format!("spec-{kind}"), "", sample.to_vec()));
-    section(&format!("kind-{kind}"), "", blocks)
+fn slug(group: &str) -> String {
+    format!(
+        "group-{}",
+        group.split_whitespace().next().unwrap_or(group).to_lowercase()
+    )
 }
 
-/// The gallery: every core kind's sample, grouped; the fallback-only group as the renderer has it.
+fn lane(kind: &str, sample: &[Block], fb: bool) -> Block {
+    let mut blocks = vec![text(&format!("about-{kind}"), about(kind))];
+    blocks.extend(fb.then(|| marker(kind)));
+    if OVERLAYS.contains(&kind) {
+        let open_it = blocks_core::Button::new(format!("Open the {kind}"))
+            .id(format!("open-{kind}"))
+            .style(ButtonStyle::Primary)
+            .tap(Tap {
+                sheet: Some(format!("kind-{kind}.html")),
+                ..Tap::default()
+            });
+        blocks.push(b!(Button(open_it)));
+    } else {
+        blocks.extend(sample.iter().cloned());
+    }
+    let page_link = blocks_core::Button::new(format!("The {kind} page"))
+        .id(format!("go-{kind}"))
+        .tap(open(&format!("kind-{kind}.html")));
+    blocks.push(b!(Button(page_link)));
+    section(&format!("kind-{kind}"), kind, blocks)
+}
+
+/// The gallery: every core kind's sample, grouped; the fallback-only group as the renderer has it; overlays open on a tap.
 pub fn gallery(all: &[(String, Vec<Block>)]) -> Page {
     let groups = groups(all);
-    let fb = all.iter().filter(|(_, s)| fallback_only(s)).count();
     let intro = text(
         "intro",
         &format!(
-            "All {} core kinds, each drawn by the real HTML renderer from a sample this site builds with the typed API. The {fb} kinds the renderer has no HTML view for yet draw the fallback every block carries, and say so; the build works that group out from the renderer. The same samples drawn by the egui renderer, on a canvas: [the egui demo]({}egui/).",
+            "All {} core kinds, each drawn by the real HTML renderer from a sample this site builds with the typed API. Overlays (modal, sheet, toast) stay closed here: tap **Open** to see one over this page, and close it to come back. The kinds the renderer has no HTML view for yet draw the fallback every block carries, and say so.",
             all.len(),
-            crate::BASE
         ),
     );
-    let jump = link_bar(
-        "jump",
-        groups
-            .iter()
-            .flat_map(|(_, ks)| ks.iter())
-            .map(|k| NavItem {
-                label: k.clone(),
-                href: Some(format!("#kind-{k}")),
-                ..NavItem::default()
-            })
-            .collect(),
+    let pick = |value: &str, label: String, href: String| ChoiceOption {
+        value: value.into(),
+        label,
+        tap: Some(open(&href)),
+        ..ChoiceOption::default()
+    };
+    let jump = Choice::new(
+        std::iter::once(pick("all", format!("All {}", all.len()), "gallery.html".into()))
+            .chain(
+                groups
+                    .iter()
+                    .map(|(g, _)| pick(&slug(g), g.clone(), format!("#{}", slug(g)))),
+            )
+            .collect::<Vec<_>>(),
+    )
+    .id("jump")
+    .action("jump")
+    .selected("all");
+    let egui = link_row(
+        "egui",
+        "The egui demo",
+        "the same samples, drawn by the egui renderer on a canvas",
+        "",
+        &format!("{}egui/", crate::BASE),
     );
-    let mut body = vec![intro, b!(Nav(jump))];
-    for (i, (g, ks)) in groups.iter().enumerate() {
-        let tiles = ks
+    let mut body = vec![intro, b!(Choice(jump))];
+    for (g, ks) in &groups {
+        let lanes: Vec<Block> = ks
             .iter()
             .filter_map(|k| all.iter().find(|(x, _)| x == k))
-            .map(|(k, s)| tile(k, s, fallback_only(s)))
+            .map(|(k, s)| lane(k, s, fallback_only(s)))
             .collect();
-        body.push(section(&format!("group-{i}"), &format!("{g} · {}", ks.len()), tiles));
+        body.push(b!(Section(
+            Section::new(lanes).id(slug(g)).header(format!("{g} · {}", ks.len()))
+        )));
     }
+    body.push(section(
+        "egui-demo",
+        "",
+        vec![b!(List(List::new(vec![egui]).id("egui-list")))],
+    ));
     page(
         "gallery",
         "gallery.html",

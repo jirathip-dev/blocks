@@ -9,7 +9,6 @@ export declare const row: (label: string, f: () => void, on?: boolean) => HTMLDi
 export declare function wearer(schemes: Record<string, Worn>, theme: Theme, own?: Element | null, ownLook?: string | null): {
     look: HTMLStyleElement;
     wear: (name: string | null, keep?: Store) => void;
-    code: () => string;
     named: (code: string) => string | null;
 };
 export declare function looks(schemes: Record<string, Worn>, store: Store, wear: (name: string | null, keep?: Store) => void, again: () => void): HTMLElement;

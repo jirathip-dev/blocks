@@ -165,3 +165,16 @@ test("arrow keys, Home and End move focus across the cards", () => {
   key("Home", c[2]);
   strictEqual(document.activeElement, c[0]);
 });
+
+test("a tap on a chip of a choice with no action moves its pick in the page, and toggles it in a multi choice", () => {
+  const chip = (e) => all(e).filter((x) => x.tagName === "BUTTON");
+  const on = (e) => chip(e).map((x) => [x.getAttribute("aria-pressed"), x.classList.contains("on")]);
+  const opts = [{ value: "a", label: "A" }, { value: "b", label: "B" }];
+  const one = render({ type: "choice", id: "c", name: "c", selected: "a", options: opts }, ctx());
+  chip(one)[1].onclick();
+  deepStrictEqual(on(one), [["false", false], ["true", true]]);
+  const many = render({ type: "choice", id: "m", name: "m", multi: true, selected: ["a"], options: opts }, ctx());
+  chip(many)[1].onclick();
+  chip(many)[0].onclick();
+  deepStrictEqual(on(many), [["false", false], ["true", true]]);
+});

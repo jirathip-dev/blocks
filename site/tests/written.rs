@@ -156,6 +156,26 @@ fn the_new_style_axes_draw_no_control_that_does_nothing() {
 }
 
 #[test]
+fn the_styles_sample_buttons_post_nothing_to_the_static_site() {
+    let out = build("styles-post");
+    let html = fs::read_to_string(out.join("styles.html")).unwrap();
+    for id in ["radius-save", "radius-cancel", "fills-approve", "labels-retry"] {
+        assert!(html.contains(&format!("\"id\":\"{id}\"")), "{id}: not drawn");
+    }
+    assert!(!html.contains("\"action\":"), "a sample button sends an action");
+    for id in ["radius-save", "radius-cancel", "fills-approve", "labels-retry"] {
+        let at = html.find(&format!("data-id=\"{id}\"")).unwrap();
+        let tag = &html[at..at + html[at..].find('>').unwrap()];
+        assert!(
+            tag.contains("data-sheet=\"specimen.html\""),
+            "{id}: a tap shows nothing"
+        );
+    }
+    let note = screen_of(&fs::read_to_string(out.join("specimen.html")).unwrap());
+    assert_eq!(block(&note, "specimen-note").unwrap()["type"], "toast");
+}
+
+#[test]
 fn every_page_names_the_tab_icon_the_site_ships() {
     let out = build("icon");
     assert!(out.join("media/icon.svg").is_file());

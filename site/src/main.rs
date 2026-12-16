@@ -40,13 +40,6 @@ type Named = (&'static str, &'static str, Look);
 fn css(looks: &[Named], samples: &[examples::Sample]) -> String {
     let style: String = theme::DEFAULT_STYLE.iter().map(|(k, v)| format!("{k}:{v};")).collect();
     let mut out = format!(":where(:root){{{style}}}\n");
-    for (id, _, l) in looks {
-        out.push_str(&format!(
-            "[data-id=s-{id}]{{{}}}\n@media (prefers-color-scheme: dark){{[data-id=s-{id}]{{{}}}}}\n",
-            vars(&l.schemes.light),
-            vars(&l.schemes.dark)
-        ));
-    }
     let worn: Vec<String> = looks
         .iter()
         .map(|(id, _, _)| format!("html[data-look={id}]:not([data-shared]) [data-sheet=\"look:{id}\"]"))
@@ -55,9 +48,10 @@ fn css(looks: &[Named], samples: &[examples::Sample]) -> String {
         "html:not([data-look]) [data-sheet=\"look:default\"],html[data-shared] [data-sheet=\"look:shared\"],{}{{background:var(--l);border-color:var(--l);color:var(--bg)}}\nhtml:not([data-shared]) [data-sheet=\"look:shared\"]{{display:none}}\n",
         worn.join(",")
     ));
+    out.push_str(&looks::css(looks));
     for (i, t) in pages::SWATCHES.iter().enumerate() {
         out.push_str(&format!(
-            "[data-id^=sw-] button:nth-child({n}),[data-id^=strip-] li:nth-child({n}){{background:var({t})}}\n",
+            "[data-id^=strip-] li:nth-child({n}){{background:var({t})}}\n",
             n = i + 1
         ));
     }
@@ -66,12 +60,14 @@ fn css(looks: &[Named], samples: &[examples::Sample]) -> String {
 
 fn pages(root: &Path, bench: Option<&Value>, looks: &[Named]) -> Result<Vec<ui::Page>, String> {
     let all = kinds::samples();
-    let home = pages::home(all.len(), bench);
+    let home = pages::home(llms::rules(root)?);
     let mut out = vec![
         play::playground(&home, &all),
         home,
         kinds::gallery(&all),
         styles::styles(looks),
+        styles::specimen(),
+        ui::docs(),
         styles::format(looks),
         pages::numbers(bench),
         live::behaviours(),

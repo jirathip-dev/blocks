@@ -1,4 +1,4 @@
-import { useContext, useEffect, useRef } from "react";
+import { useContext, useEffect, useRef, useState } from "react";
 import { type Act, actionOf, type Choice, haptic, toneVar } from "../../../src/core/index.ts";
 import { scrollFade } from "../../../src/fade.ts";
 import { fill, roam } from "../../../src/prompt.ts";
@@ -12,11 +12,13 @@ export function chips({ b, hooks }: V<Choice>) {
   const cx = useContext(Cx);
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => (b.across && ref.current ? scrollFade(ref.current, "x") : undefined), [b.across]);
-  const sel = b.selected == null ? [] : Array.isArray(b.selected) ? b.selected : [b.selected];
+  const [mine, setMine] = useState<string[] | null>(null);
+  const sel = mine ?? (b.selected == null ? [] : Array.isArray(b.selected) ? b.selected : [b.selected]);
   const pick = (o: Choice["options"][number]) => {
     const v = o.value;
     const next = v === "all" ? [v] : sel.includes(v) ? sel.filter((x) => x !== v) : [...sel.filter((x) => x !== "all"), v];
     if (b.action) void cx.act({ action: b.action, block: b.id, values: { ...b.values, ...o.values, [b.name ?? "choice"]: b.multi ? next : v } });
+    else setMine(b.multi ? (sel.includes(v) ? sel.filter((x) => x !== v) : [...sel, v]) : [v]);
   };
   const chip = (o: Choice["options"][number]) => {
     const tv = toneVar(o.tone, "var(--l)");

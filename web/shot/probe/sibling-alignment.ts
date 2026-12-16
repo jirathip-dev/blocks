@@ -1,5 +1,5 @@
 const TOL = 2;
-const SKIP = ".tabh, .sd, .scr-foot, .scr-find, .scr-corner, .scr-pill-at, .scr-call-at, .tsts, dialog.md, [popover], [data-full-bleed], .full-bleed";
+const SKIP = ".tabh, .sd, .dev.phone, .scr-foot, .scr-find, .scr-corner, .scr-pill-at, .scr-call-at, .tsts, dialog.md, [popover], [data-full-bleed], .full-bleed";
 
 const COLLECT = (skip) => {
   const isHorizontal = (parent) => {

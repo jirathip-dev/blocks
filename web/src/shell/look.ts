@@ -26,7 +26,6 @@ export function wearer(schemes: Record<string, Worn>, theme: Theme, own: Element
   look.id = "b-look";
   document.head.append(look);
   const base = own?.textContent ?? "";
-  let worn = "";
   const real = (name: string) => (has(schemes, name) || !has(older, name) ? name : (older[name] ?? name));
   const coded = (code: string) => {
     try {
@@ -56,7 +55,6 @@ export function wearer(schemes: Record<string, Worn>, theme: Theme, own: Element
     const w = named ?? c;
     if (own) own.textContent = w && !("tokens" in w) ? "" : base;
     look.textContent = tiles + (!w ? (pick ? theme.css(choose(pick, dark)) : "") : "tokens" in w ? theme.css(w) : theme.css(w, w.style));
-    worn = c && pick ? pick : named && pick ? codeOf(pick, named) : "";
     const at = document.documentElement;
     if (w && pick) at.dataset["look"] = c ? c.name : pick;
     else at.removeAttribute("data-look");
@@ -64,7 +62,7 @@ export function wearer(schemes: Record<string, Worn>, theme: Theme, own: Element
     else at.removeAttribute("data-shared");
   };
   const named = (code: string) => Object.entries(schemes).find(([n, w]) => codeOf(n, w) === code)?.[0] ?? null;
-  return { look, wear, code: () => worn, named };
+  return { look, wear, named };
 }
 
 /// The list of looks to pick from, the worn one ticked; a pick wears it and calls `again`.

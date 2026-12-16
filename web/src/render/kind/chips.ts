@@ -11,6 +11,7 @@ export function chips(b: Choice, c: Ctx): HTMLElement {
   const s = el("div", b.across ? "chips across" : "chips");
   const name = b.name ?? "choice";
   const sel = b.selected == null ? [] : Array.isArray(b.selected) ? b.selected : [b.selected];
+  const all: HTMLElement[] = [];
   for (const o of b.options) {
     const tv = toneVar(o.tone, "var(--l)");
     const x = btn(o.label, [sel.includes(o.value) ? "on as-tint" : "", o.tone ?? "", tv ? "toned" : ""].filter(Boolean).join(" "), undefined, b.action, "as-chip-label");
@@ -19,11 +20,24 @@ export function chips(b: Choice, c: Ctx): HTMLElement {
     x.onclick = () => {
       const next = o.value === "all" ? [o.value] : sel.includes(o.value) ? sel.filter((v) => v !== o.value) : [...sel.filter((v) => v !== "all"), o.value];
       if (b.action) c.act({ action: b.action, block: b.id, values: { ...b.values, ...o.values, [name]: b.multi ? next : o.value } }, x);
+      else press(x, all, b.multi === true);
     };
+    all.push(x);
     s.append(o.acts?.length ? h("span", "tab", x, ...o.acts.map((a) => act(a, b, c))) : x);
   }
   if (b.across) scrollFade(s, "x");
   return b.question ? h("div", "chq", h("span", "chq-q", b.question), s) : s;
+}
+
+/// Picks chip `x` of a choice with no action in the page: it alone, or toggled among `all` when `multi`.
+export function press(x: HTMLElement, all: readonly HTMLElement[], multi: boolean) {
+  const was = (o: HTMLElement) => o.getAttribute("aria-pressed") === "true";
+  for (const o of all) {
+    const on = o === x ? !multi || !was(o) : multi && was(o);
+    o.setAttribute("aria-pressed", String(on));
+    o.classList.toggle("on", on);
+    o.classList.toggle("as-tint", on);
+  }
 }
 
 const word = /^[\w-]+$/;

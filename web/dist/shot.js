@@ -11888,11 +11888,13 @@ function chips4({ b, hooks: hooks2 }) {
   const cx = (0, import_react12.useContext)(Cx);
   const ref3 = (0, import_react12.useRef)(null);
   (0, import_react12.useEffect)(() => b.across && ref3.current ? scrollFade(ref3.current, "x") : void 0, [b.across]);
-  const sel = b.selected == null ? [] : Array.isArray(b.selected) ? b.selected : [b.selected];
+  const [mine, setMine] = (0, import_react12.useState)(null);
+  const sel = mine ?? (b.selected == null ? [] : Array.isArray(b.selected) ? b.selected : [b.selected]);
   const pick3 = (o) => {
     const v = o.value;
     const next = v === "all" ? [v] : sel.includes(v) ? sel.filter((x) => x !== v) : [...sel.filter((x) => x !== "all"), v];
     if (b.action) void cx.act({ action: b.action, block: b.id, values: { ...b.values, ...o.values, [b.name ?? "choice"]: b.multi ? next : v } });
+    else setMine(b.multi ? sel.includes(v) ? sel.filter((x) => x !== v) : [...sel, v] : [v]);
   };
   const chip3 = (o) => {
     const tv = toneVar(o.tone, "var(--l)");
@@ -18366,7 +18368,7 @@ __export(sibling_alignment_exports, {
   shot: () => shot11
 });
 var TOL2 = 2;
-var SKIP = ".tabh, .sd, .scr-foot, .scr-find, .scr-corner, .scr-pill-at, .scr-call-at, .tsts, dialog.md, [popover], [data-full-bleed], .full-bleed";
+var SKIP = ".tabh, .sd, .dev.phone, .scr-foot, .scr-find, .scr-corner, .scr-pill-at, .scr-call-at, .tsts, dialog.md, [popover], [data-full-bleed], .full-bleed";
 var COLLECT3 = (skip) => {
   const isHorizontal = (parent2) => {
     const ps = getComputedStyle(parent2);

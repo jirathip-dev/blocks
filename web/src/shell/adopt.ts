@@ -3,6 +3,7 @@ import { behave } from "../behave.ts";
 import { find, start, view } from "../core/eval.ts";
 import type { GroupState } from "../core/kind/form.ts";
 import { render } from "../render/block.ts";
+import { press } from "../render/kind/chips.ts";
 import { apply } from "../core/apply.ts";
 import { type Blk, blks, isBlk } from "../core/tree.ts";
 import { linkable } from "../render/act.ts";
@@ -22,14 +23,22 @@ import { words } from "../gen/words.ts";
 import { toasts } from "../toasts.ts";
 import { land } from "../opened.ts";
 
-const trackDrawn = (ts: Blk[]): [string, string][] => ts.flatMap((r) => [...blks(r["detail"]).flatMap(drawn), ...trackDrawn(blks(r["children"]))]);
+const drawn = (v: unknown): [string, string][] => {
+  if (Array.isArray(v)) return v.flatMap(drawn);
+  if (!isBlk(v)) return [];
+  const own: [string, string][] = typeof v["id"] === "string" && typeof v["type"] === "string" ? [[v["id"], v["type"]]] : [];
+  return [...own, ...Object.values(v).flatMap(drawn)];
+};
 
-const drawn = (b: Blk): [string, string][] => [
-  ...(typeof b["id"] === "string" ? [[b["id"], String(b["type"])] satisfies [string, string]] : []),
-  ...["blocks", "rows", "cells", "buttons"].flatMap((k) => blks(b[k]).flatMap(drawn)),
-  ...(b["type"] === "row" ? blks(b["detail"]).flatMap(drawn) : []),
-  ...trackDrawn(blks(b["tracks"])),
-];
+type Overlay = Extract<Block, { type: "modal" | "sheet" | "toast" }>;
+
+const overlay = (v: unknown): v is Overlay => isBlk(v) && (v["type"] === "modal" || v["type"] === "sheet" || v["type"] === "toast");
+
+const overlays = (v: unknown): Overlay[] => {
+  if (Array.isArray(v)) return v.flatMap(overlays);
+  if (!isBlk(v)) return [];
+  return overlay(v) ? [v] : Object.values(v).flatMap(overlays);
+};
 
 function fits(model: Block, root: HTMLElement): boolean {
   const want = new Map(drawn(obj(model)));
@@ -266,12 +275,45 @@ function wireGroups(root: HTMLElement, model: Block, act: (a: Post) => Promise<b
   }
 }
 
+function wireChips(root: HTMLElement, model: Block) {
+  for (const s of root.querySelectorAll<HTMLElement>(".chips[data-id]")) {
+    const blk = find(obj(model), s.dataset["id"] ?? "");
+    if (!blk || typeof blk["action"] === "string") continue;
+    const all = Array.from(s.querySelectorAll<HTMLElement>(":scope > button, :scope > .tab > button:first-child"));
+    for (const x of all) x.addEventListener("click", () => press(x, all, blk["multi"] === true));
+  }
+}
+
 function wire(root: HTMLElement, model: Block) {
+  wireChips(root, model);
   for (const b of root.querySelectorAll<HTMLElement>(".pvo")) if (b.nextElementSibling instanceof HTMLElement) peek(b, b.nextElementSibling);
   rows(root);
   const th = obj(obj(model)["locale"])["lang"] === "th";
   fields(root, th ? 1 : 0);
   wireCopy(root, th);
+}
+
+async function overPage(href: string, draw: ReturnType<typeof host>["draw"], notes: ReturnType<typeof toasts>) {
+  const text = await fetch(href).then((r) => r.text(), () => "");
+  const found = new DOMParser().parseFromString(text, "text/html").getElementById("blocks-screen")?.textContent;
+  const [b] = overlays(JSON.parse(found || "null"));
+  if (b?.type === "toast") return notes.say(b);
+  const d = b && draw(b);
+  if (!d) return;
+  d.addEventListener("close", () => d.remove(), true);
+  document.body.append(d);
+}
+
+function submits(act: (a: Post) => Promise<boolean>) {
+  document.addEventListener("submit", (e) => {
+    const f = e.target;
+    if (!(f instanceof HTMLFormElement) || !f.elements.namedItem("_action")) return;
+    e.preventDefault();
+    const v: Blk = {};
+    new FormData(f).forEach((x, k) => (v[k] = x));
+    const { _block, _action, _screen, ...values } = v;
+    void act({ action: _action, block: _block || undefined, values });
+  });
 }
 
 /// Takes over a page `site` wrote without redrawing it: its forms post in place and the stream patches it; false: it stays static.
@@ -290,11 +332,7 @@ export function adopt(o: { theme?: Theme; store?: Store; blocks?: AppBlocks } = 
   const w = wearer(schemes, theme, document.head.querySelector("style"));
   const notes = toasts();
   document.body.append(notes.box);
-  const wear = (name: string | null, keep?: Store) => {
-    w.wear(name, keep);
-    const c = w.code();
-    if (c) document.querySelectorAll('[data-id="look-code"] code').forEach((e) => (e.textContent = c));
-  };
+  const wear = w.wear;
   wear(store.get("b:look"));
   const given = typeof location.search === "string" ? new URLSearchParams(location.search).get("look") : null;
   if (given !== null) shared(given, schemes, store, { ...w, show: wear }, notes);
@@ -305,7 +343,9 @@ export function adopt(o: { theme?: Theme; store?: Store; blocks?: AppBlocks } = 
   };
   document.addEventListener("click", (e) => {
     const s = e.target instanceof Element ? e.target.closest<HTMLElement>("[data-sheet],[data-copy]") : null;
-    if (s && !s.classList.contains("fet")) tap({ sheet: s.dataset["sheet"], copy: s.dataset["copy"] });
+    if (!s || s.classList.contains("fet")) return;
+    s.closest<HTMLElement>("[popover]")?.hidePopover();
+    tap({ sheet: s.dataset["sheet"], copy: s.dataset["copy"] });
   });
   const act = async (a: Post): Promise<boolean> => {
     if (isBlk(a.confirm) && !confirm(String(a.confirm["title"] ?? ""))) return false;
@@ -320,11 +360,10 @@ export function adopt(o: { theme?: Theme; store?: Store; blocks?: AppBlocks } = 
     else if (typeof x["open"] === "string") { if (linkable(x["open"])) location.assign(x["open"]); }
     else if (typeof x["action"] === "string") void act({ action: x["action"], values: x["values"] });
     else if (x["sheet"] === "look") lookSheet();
-    else if (x["sheet"] === "look:code" || x["sheet"] === "look:link") {
-      const link = `${location.origin}${location.pathname}?look=${encodeURIComponent(w.code())}`;
-      void navigator.clipboard?.writeText(x["sheet"] === "look:code" ? w.code() : link).then(() => notes.say({ title: "copied" }));
-    } else if (!worn(x["sheet"], store, wear) && typeof x["copy"] === "string") void navigator.clipboard?.writeText(x["copy"]);
+    else if (typeof x["sheet"] === "string" && x["sheet"].endsWith(".html") && linkable(x["sheet"])) void over(x["sheet"]);
+    else if (!worn(x["sheet"], store, wear) && typeof x["copy"] === "string") void navigator.clipboard?.writeText(x["copy"]);
   };
+  const over = (href: string) => overPage(href, page.draw, notes);
   const locale = () => (model.type === "screen" || model.type === "modal" || model.type === "sheet" ? (model.locale ?? undefined) : undefined);
   const page = host({ theme, store, apps: o.blocks }, { screen: () => screen, locale, act, tap });
   live(root, model, page.ctx());
@@ -334,15 +373,7 @@ export function adopt(o: { theme?: Theme; store?: Store; blocks?: AppBlocks } = 
     model = apply(model, ops) ?? model;
     p.queue(ops);
   };
-  document.addEventListener("submit", (e) => {
-    const f = e.target;
-    if (!(f instanceof HTMLFormElement) || !f.elements.namedItem("_action")) return;
-    e.preventDefault();
-    const v: Blk = {};
-    new FormData(f).forEach((x, k) => (v[k] = x));
-    const { _block, _action, _screen, ...values } = v;
-    void act({ action: _action, block: _block || undefined, values });
-  });
+  submits(act);
   if (data.dataset["stream"])
     stream({ url: data.dataset["stream"], state: (s) => (root.dataset["stream"] = s) }).open(location.pathname, (s, ops) => {
       const same = JSON.stringify(s) === JSON.stringify(model);

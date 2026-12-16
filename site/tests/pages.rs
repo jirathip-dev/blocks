@@ -3,6 +3,8 @@ use std::path::{Path, PathBuf};
 
 #[path = "pages/patterns.rs"]
 mod patterns;
+#[path = "pages/redesign.rs"]
+mod redesign;
 mod support;
 use support::{block, build, screen_of};
 
@@ -21,7 +23,7 @@ fn pages(out: &Path) -> Vec<(String, String)> {
 fn every_page_has_its_head_and_no_url_from_the_domain_root() {
     let out = build("pages");
     let all = pages(&out);
-    assert_eq!(all.len(), 13 + blocks_core::Block::KINDS.len());
+    assert_eq!(all.len(), 15 + blocks_core::Block::KINDS.len());
     for (f, html) in &all {
         for want in [
             "<title>",
@@ -59,7 +61,6 @@ fn every_page_has_its_head_and_no_url_from_the_domain_root() {
 fn the_gallery_counts_every_kind_once_and_finds_its_fallback_group_from_the_renderer() {
     let out = build("gallery");
     let gallery = fs::read_to_string(out.join("gallery.html")).unwrap();
-    let home = fs::read_to_string(out.join("index.html")).unwrap();
     let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("..");
     let mut fallback: Vec<String> = fs::read_dir(root.join("fixtures/html"))
         .unwrap()
@@ -77,12 +78,7 @@ fn the_gallery_counts_every_kind_once_and_finds_its_fallback_group_from_the_rend
     let n = blocks_core::Block::KINDS.len();
     assert!(gallery.contains(&format!("All {n} core kinds")));
     assert!(gallery.contains("href=\"https://blocks-ui.pages.dev/egui/\""));
-    assert!(
-        home.contains(&format!(
-            "<b class=\"b-stat__value\">{n}</b><span class=\"m\">core kinds"
-        )),
-        "home's kind count"
-    );
+    assert!(gallery.contains(&format!(">All {n}<")), "the group bar's count");
     let group = gallery
         .split(&format!("Fallback only, no HTML view yet · {}", fallback.len()))
         .nth(2)
@@ -126,8 +122,8 @@ fn the_layout_page_shows_its_layout_json_as_is_and_places_each_screen_on_both_si
     assert!(html.contains("layout.json:14:24 · root.slots.main[0]: unknown place"));
 }
 
-fn playground() -> (PathBuf, Vec<serde_json::Value>) {
-    let out = build("playground");
+fn playground(name: &str) -> (PathBuf, Vec<serde_json::Value>) {
+    let out = build(name);
     let html = fs::read_to_string(out.join("playground.html")).unwrap();
     let play = block(&screen_of(&html), "play").unwrap().clone();
     (out, play["props"]["samples"].as_array().unwrap().clone())
@@ -135,7 +131,7 @@ fn playground() -> (PathBuf, Vec<serde_json::Value>) {
 
 #[test]
 fn the_playground_picks_home_and_every_kind_and_each_kind_page_links_to_it() {
-    let (out, samples) = playground();
+    let (out, samples) = playground("play-kinds");
     let html = fs::read_to_string(out.join("playground.html")).unwrap();
     let names: Vec<&str> = samples.iter().map(|s| s["name"].as_str().unwrap()).collect();
     let want: Vec<&str> = std::iter::once("home")
@@ -160,7 +156,7 @@ fn the_playground_picks_home_and_every_kind_and_each_kind_page_links_to_it() {
 
 #[test]
 fn each_rust_tab_is_the_source_function_that_builds_the_sample_line_for_line() {
-    let (out, samples) = playground();
+    let (out, samples) = playground("play-rust");
     let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("..");
     for s in samples.iter().filter(|s| s["name"] != "home") {
         let name = s["name"].as_str().unwrap();
@@ -202,7 +198,7 @@ fn each_rust_tab_is_the_source_function_that_builds_the_sample_line_for_line() {
 
 #[test]
 fn each_json_tab_is_the_screen_blocks_site_writes() {
-    let (out, samples) = playground();
+    let (out, samples) = playground("play-json");
     for s in &samples {
         let name = s["name"].as_str().unwrap();
         let text = s["json"].as_str().unwrap();

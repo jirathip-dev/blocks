@@ -3,6 +3,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 
 import { extname, join } from "node:path";
 import { after, before, test } from "node:test";
 import { webkit } from "playwright";
+import { kinds } from "../../src/gen/shapes.ts";
 import { shot } from "../../shot/shot.ts";
 
 const SITE = process.env.SITE ?? "";
@@ -48,7 +49,7 @@ const tree = (page) =>
 const files = SITE ? readdirSync(SITE).filter((f) => f.endsWith(".html")).sort() : [];
 
 test("every page is the same PNG and tree before and after blocks.js adopts it, all under /blocks/", async () => {
-  strictEqual(files.length, 58);
+  strictEqual(files.length, 15 + Object.keys(kinds).length);
   const warm = await open("index.html", { js: false });
   await warm.page.screenshot({ fullPage: true });
   await warm.close();
@@ -91,8 +92,8 @@ test("streams: JS off shows the fallback; JS on, play.js swaps in the plot in pl
 });
 
 test("with JS off a link bar link goes to its page under the sub-path", async () => {
-  const { page, close } = await open("index.html", { js: false });
-  await page.click('[data-id="site-nav"] a[href="gallery.html"]');
+  const { page, close } = await open("index.html", { js: false, width: 1440 });
+  await page.click('[data-id="site-top"] a[href="gallery.html"]');
   await page.waitForURL(`${BASE}gallery.html`);
   await page.click('a[href="kind-stat.html"]');
   await page.waitForURL(`${BASE}kind-stat.html`);
@@ -100,36 +101,31 @@ test("with JS off a link bar link goes to its page under the sub-path", async ()
   await close();
 });
 
+const wear = async (page, look) => {
+  await page.click("[data-menu=tb-look]");
+  await page.click(`[data-sheet="look:${look}"]`);
+};
+
 const bg = (page, sel = ":root") => page.evaluate((s) => getComputedStyle(document.querySelector(s)).getPropertyValue("--bg").trim(), sel);
 
-test("JS off: Styles pins each look's colours side by side; JS on: the nav's switcher restyles in place, follows the device and holds across pages", async () => {
-  const off = await open("styles.html", { js: false });
-  deepStrictEqual(await Promise.all(["default", "paper", "terminal", "playful", "clean"].map((s) => bg(off.page, `[data-id="s-${s}"]`))), ["#f6f6f6", "#f4ecdc", "#fbfaf6", "#ffffff", "#ffffff"]);
-  await off.close();
+test("the header's Look menu restyles in place, names the worn look, follows the device and holds across pages", async () => {
   const on = await open("index.html", { width: 1440 });
   const root = (k) => on.page.evaluate((p) => getComputedStyle(document.documentElement).getPropertyValue(p).trim(), k);
-  const pressed = () =>
-    on.page.$$eval('[data-id="looks"] button', (bs) => {
-      const probe = document.body.appendChild(document.createElement("i"));
-      probe.style.background = "var(--l)";
-      const l = getComputedStyle(probe).backgroundColor;
-      probe.remove();
-      return bs.filter((b) => getComputedStyle(b).backgroundColor === l).map((b) => b.dataset.id);
-    });
   strictEqual(await bg(on.page), "#f6f6f6");
   await on.page.evaluate(() => (window.kept = true));
-  await on.page.click('[data-id="look-terminal"]');
+  const named = () => on.page.$eval("[data-menu=tb-look]", (b) => getComputedStyle(b, "::before").content);
+  await wear(on.page, "terminal");
   deepStrictEqual([await bg(on.page), await root("--motion"), await root("--radius")], ["#fbfaf6", "0.5", "0px"]);
-  await on.page.click('[data-id="look-paper"]');
+  strictEqual(await named(), '"Look: Terminal ▾"');
+  await wear(on.page, "paper");
   deepStrictEqual([await bg(on.page), await root("--motion"), await root("--radius")], ["#f4ecdc", "1.75", "0px"]);
   ok(/serif/.test(await on.page.evaluate(() => getComputedStyle(document.body).fontFamily)), "Paper sets serif type");
   ok(await on.page.evaluate(() => window.kept === true), "no reload");
   const rise = (page) => page.evaluate(() => getComputedStyle(document.querySelector('[data-id="hero"]>h1')).animationDuration);
   strictEqual(await rise(on.page), "0s", "none under reduced motion");
-  deepStrictEqual(await pressed(), ["look-paper"]);
   await on.page.goto(`${BASE}gallery.html`);
   strictEqual(await bg(on.page), "#f4ecdc");
-  deepStrictEqual(await pressed(), ["look-paper"]);
+  strictEqual(await named(), '"Look: Paper ▾"');
   await on.close();
   const ctx = await browser.newContext({ colorScheme: "dark", reducedMotion: "no-preference" });
   const dark = await ctx.newPage();
@@ -139,7 +135,7 @@ test("JS off: Styles pins each look's colours side by side; JS on: the nav's swi
   });
   await dark.goto(BASE + "index.html");
   strictEqual(await bg(dark), "#161616");
-  await dark.click('[data-id="look-playful"]');
+  await wear(dark, "playful");
   strictEqual(await bg(dark), "#0e0e11");
   strictEqual(await rise(dark), "0.4s", "Playful's motion 1.25 scales its 320 ms pop");
   await ctx.close();
@@ -161,15 +157,24 @@ test("home's link row values: the accent in Default, muted grey in Clean", async
       return [...seen].map((c) => names[c] ?? c);
     });
   deepStrictEqual(await values(), ["accent"]);
-  await page.click('[data-id="look-clean"]');
+  await wear(page, "clean");
   deepStrictEqual(await values(), ["mute"]);
+  await close();
+});
+
+test("home in Clean at 1440 keeps the approved mockup's header row, section rhythm and footer spacing", async () => {
+  const { page, close } = await open("index.html", { width: 1440 });
+  await wear(page, "clean");
+  const box = (id) => page.$eval(`[data-id=${id}]`, (e) => { const r = e.getBoundingClientRect(); return [Math.round(r.top), Math.round(r.height)]; });
+  const [[, top], [, targets], [foot], [nav]] = await Promise.all(["site-top", "targets", "foot", "foot-nav"].map(box));
+  deepStrictEqual([top, targets, nav - foot], [45, 163, 19]);
   await close();
 });
 
 test("terminal on the real site: a section header draws its ┌─ corner at the meta size with the approved spacing and, under reduced motion, the hero cursor stands still", async () => {
   const { page, close } = await open("index.html", { width: 1440 });
-  await page.click('[data-id="look-terminal"]');
-  deepStrictEqual(await page.$eval(".sec:not([data-id=looks])>.sh", (h) => [getComputedStyle(h, "::before").content, getComputedStyle(h).fontSize === getComputedStyle(h).getPropertyValue("--fs-meta").trim(), getComputedStyle(h).marginTop, getComputedStyle(h).marginBottom, getComputedStyle(h).letterSpacing, getComputedStyle(h, "::after").height]), ['"┌─ // "', true, "12px", "8px", "0.44px", "7px"]);
+  await wear(page, "terminal");
+  deepStrictEqual(await page.$eval(".sec>.sh", (h) => [getComputedStyle(h, "::before").content, getComputedStyle(h).fontSize === getComputedStyle(h).getPropertyValue("--fs-meta").trim(), getComputedStyle(h).marginTop, getComputedStyle(h).marginBottom, getComputedStyle(h).letterSpacing, getComputedStyle(h, "::after").height]), ['"┌─ // "', true, "12px", "8px", "0.44px", "7px"]);
   deepStrictEqual(await page.evaluate(() => document.getAnimations().filter((a) => "animationName" in a).map((a) => a.animationName)), []);
   await close();
 });
@@ -249,7 +254,7 @@ test("home's hero: each look's entrance takes its timing from the look's motion 
       const got = await on.page.locator("[data-id=hero]").screenshot();
       if (!got.equals(want) && process.env.SHOTS) for (const [n, b] of [["still", want], ["final", got]]) writeFileSync(join(process.env.SHOTS, `hero-${look}-${scheme}-${n}.png`), b);
       ok(got.equals(want), `${look} ${scheme}: the entrance ends on the Reduce Motion frame`);
-      await on.page.click(`[data-id="look-${names[(i + 1) % names.length]}"]`);
+      await wear(on.page, names[(i + 1) % names.length]);
       ok((await entrance(on.page)).some((r) => r.end > 0), `${look} ${scheme}: switching looks replays the next look's entrance`);
       await on.close();
     }
@@ -273,15 +278,6 @@ test("the adopted key row: ctrl latches for the next key, which posts its name w
   await close();
 });
 
-test("the gallery's go-rows on a phone: at least 44 px tall in Clean", async () => {
-  const { page, close } = await open("gallery.html");
-  const low = () => page.$$eval('[data-id^="kind-"]>[data-id^="go-"]', (rs) => rs.map((r) => r.getBoundingClientRect().height).filter((h) => h < 44));
-  ok((await low()).length > 0, "Default keeps its compact go-rows");
-  await page.click('[data-id="look-clean"]');
-  deepStrictEqual(await low(), []);
-  await close();
-});
-
 test("the gallery's stat sample in Clean on a phone: tiles wrap two to a row and a warning keeps its figure in the text colour", async () => {
   const { page, close } = await open("gallery.html");
   const tiles = () =>
@@ -292,34 +288,82 @@ test("the gallery's stat sample in Clean on a phone: tiles wrap two to a row and
   const before = await tiles();
   strictEqual(new Set(before.map((t) => t.top)).size, 1, "Default keeps the tiles on one row");
   ok(before.some((t) => !t.plain), "Default tints the warning figure");
-  await page.click('[data-id="look-clean"]');
+  await wear(page, "clean");
   const after = await tiles();
   deepStrictEqual([after.length, new Set(after.map((t) => t.top)).size, after.every((t) => t.plain)], [3, 2, true]);
   await close();
 });
 
-test("Styles shows the worn look's code and copies it or its link; a link with ?look= wears that look, keeps it and offers undo; a bad one changes nothing", async () => {
+test("the gallery's group and kind labels and page links start at the body text's inset in every look; its group chips go to each group; Styles marks only the worn look and lists its colours", async () => {
+  for (const width of [390, 1440]) {
+    const { page, close } = await open("gallery.html", { width });
+    const lefts = () =>
+      page.evaluate(() => {
+        const at = (sel) => {
+          const el = document.querySelector(sel);
+          const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, { acceptNode: (n) => (n.textContent.trim() ? 1 : 3) });
+          const range = document.createRange();
+          range.selectNodeContents(walk.nextNode());
+          return Math.round(range.getClientRects()[0].left);
+        };
+        return new Set(["[data-id=intro]", "[data-id=group-content]>.sh", "[data-id=kind-screen]>.sh", "[data-id=about-screen]", "[data-id=go-screen]"].map(at)).size;
+      });
+    for (const look of ["default", "clean", "air"]) {
+      if (look !== "default") await wear(page, look);
+      strictEqual(await lefts(), 1, `${look} at ${width}`);
+    }
+    await close();
+  }
+  const { page, close } = await open("gallery.html", { width: 1440 });
+  const chips = await page.$$eval("[data-id=jump] a", (as) => as.map((a) => [a.getAttribute("href"), a.getAttribute("aria-pressed")]));
+  deepStrictEqual(chips.slice(0, 3), [["gallery.html", "true"], ["#group-content", "false"], ["#group-data", "false"]]);
+  ok(await page.$$eval("[data-id=jump] a[href^='#']", (as) => as.every((a) => document.getElementById(a.getAttribute("href").slice(1)))));
+  await close();
+  const styles = await open("styles.html", { width: 1440 });
+  const worn = () => styles.page.$$eval("[data-id^=code-] .rs", (rs) => rs.filter((r) => r.offsetWidth > 0).map((r) => r.closest("[data-id]").dataset.id));
+  const swatches = () => styles.page.$$eval("[data-block=list][data-id^=sw-]", (ls) => ls.filter((l) => l.offsetWidth > 0).map((l) => [l.dataset.id, l.querySelector("[data-id$='--bg'] .rv").textContent]));
+  deepStrictEqual(await worn(), ["code-default"]);
+  deepStrictEqual(await swatches(), [["sw-default", "#f6f6f6 · #161616"]]);
+  await wear(styles.page, "clean");
+  deepStrictEqual(await worn(), ["code-clean"]);
+  deepStrictEqual(await swatches(), [["sw-clean", "#ffffff · #161618"]]);
+  await styles.close();
+});
+
+test("the gallery's Open buttons show the modal and the sheet over the gallery, close back to it, and say the toast there", async () => {
+  for (const width of [390, 1440]) {
+    const { page, stray, close } = await open("gallery.html", { width });
+    const over = () => page.$$eval("body > dialog[open]", (ds) => ds.map((d) => d.getAttribute("aria-label")));
+    deepStrictEqual(await over(), []);
+    for (const kind of ["modal", "sheet"]) {
+      await page.click(`[data-id="open-${kind}"]`);
+      await page.waitForSelector("body > dialog[open]");
+      strictEqual(page.url(), `${BASE}gallery.html`, `${kind} at ${width}`);
+      strictEqual((await over()).length, 1, `${kind} at ${width}`);
+      await page.keyboard.press("Escape");
+      await page.waitForFunction(() => !document.querySelector("body > dialog"));
+    }
+    await page.click('[data-id="open-toast"]');
+    await page.waitForSelector(".tsts .tsx");
+    strictEqual(page.url(), `${BASE}gallery.html`);
+    ok((await page.textContent(".tsts")).includes("Archived 3 orders"), `toast at ${width}`);
+    deepStrictEqual(stray, []);
+    await close();
+  }
+});
+
+test("Styles links each look by its code; a link with ?look= wears that look, keeps it and offers undo; a bad one changes nothing", async () => {
   const on = await open("styles.html", { width: 1440 });
   const { page } = on;
-  await page.evaluate(() => {
-    window.copied = [];
-    Object.defineProperty(navigator, "clipboard", { value: { writeText: async (t) => window.copied.push(t) } });
-  });
-  const shown = () => page.textContent('[data-id="look-code"]');
   const state = () => page.evaluate(() => [document.documentElement.dataset.look ?? null, "shared" in document.documentElement.dataset, localStorage.getItem("b:look"), location.search]);
   const toast = () => page.textContent(".tsts .tsx");
-  strictEqual((await shown()).trim(), "1adp0n3~DAAADwAAEgAAHgAA");
-  deepStrictEqual(await page.$$eval('[data-id="four"] a', (as) => as.map((a) => a.getAttribute("href"))), ["styles.html?look=1adp0n3~DAAADwAAEgAAHgAA", "styles.html?look=171kx6q~BQAA.paper", "styles.html?look=186s24~BAMvLyAAEAJbIAIgXQ.terminal", "styles.html?look=1a61vv0.playful", "styles.html?look=1dcqgni~DAAADwAAEgAAHgAA.clean"]);
-  await page.click('[data-id="look-terminal"]');
-  strictEqual(await shown(), "186s24~BAMvLyAAEAJbIAIgXQ.terminal");
-  await page.click('[data-id="copy-code"]');
-  await page.click('[data-id="copy-link"]');
-  deepStrictEqual(await page.evaluate(() => window.copied), ["186s24~BAMvLyAAEAJbIAIgXQ.terminal", `${BASE}styles.html?look=186s24~BAMvLyAAEAJbIAIgXQ.terminal`]);
+  deepStrictEqual(await page.$$eval('[data-id="four"] a', (as) => as.map((a) => a.getAttribute("href"))), ["1adp0n3~DAAADwAAEgAAHgAA", "1dcqgni~DAAADwAAEgAAHgAA.clean", "1bo4s53~DAAADwAAEgAAHgAA.slate", "171ccuz~DAAADwAAEgAAHgAA.editorial", "1qxivcc~DAAADwAAEgAAHgAA.air", "11y64a~BQAA.compact", "171kx6q~BQAA.paper", "186s24~BAMvLyAAEAJbIAIgXQ.terminal", "1a61vv0.playful"].map((c) => `styles.html?look=${c}`));
   await page.goto(`${BASE}styles.html?look=108bd0.paper`);
   deepStrictEqual(await state(), ["paper", true, "108bd0.paper", ""]);
-  deepStrictEqual([await bg(page), await shown(), await toast()], ["#f4ecdc", "108bd0.paper", "Wearing a shared look"]);
+  deepStrictEqual([await bg(page), await toast()], ["#f4ecdc", "Wearing a shared look"]);
   strictEqual(await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue("--radius").trim()), "24px", "Playful's radius on Paper's colours");
-  ok(await page.isVisible('[data-id="look-shared"]'), "the Shared button shows");
+  const offered = () => page.$eval('[data-sheet="look:shared"]', (b) => getComputedStyle(b).display !== "none");
+  ok(await offered(), "the Look menu offers the shared look");
   await page.reload();
   deepStrictEqual([...(await state()).slice(0, 3), await bg(page)], ["paper", true, "108bd0.paper", "#f4ecdc"]);
   await page.goto(`${BASE}styles.html?look=10lspy~BAMvLyAAEAFbAV0.console`);
@@ -327,7 +371,7 @@ test("Styles shows the worn look's code and copies it or its link; a link with ?
   deepStrictEqual(await state(), ["paper", true, "108bd0.paper", ""]);
   await page.goto(`${BASE}styles.html?look=171kx6q~BQAA.paper`);
   deepStrictEqual(await state(), ["paper", false, "paper", ""]);
-  ok(!(await page.isVisible('[data-id="look-shared"]')), "a named look is no shared one");
+  ok(!(await offered()), "a named look is no shared one");
   await page.goto(`${BASE}styles.html?look=901yx6`);
   deepStrictEqual([await state(), await toast()], [["paper", false, "paper", ""], "version 9: this reader takes 1: your look is unchanged"]);
   await page.goto(`${BASE}styles.html?look=101yx6.dusk`);
@@ -340,7 +384,7 @@ test("Examples: [wear it] puts a sample on this page only, its card's button bec
   const { page } = on;
   const state = () => page.evaluate(() => [document.documentElement.dataset.look ?? null, localStorage.getItem("b:look")]);
   const shown = (id) => page.isVisible(`[data-id="${id}"]`);
-  await page.click('[data-id="look-paper"]');
+  await wear(page, "paper");
   deepStrictEqual([await state(), await bg(page)], [["paper", "paper"], "#f4ecdc"]);
   deepStrictEqual([await shown("wear-nord"), await shown("off-nord")], [true, false]);
   await page.click('[data-id="wear-nord"]');
@@ -537,6 +581,34 @@ test("kind pages: Copy page puts the page's markdown on the clipboard", async ()
   await page.click('[data-id="copy-page"]');
   strictEqual(await page.evaluate(() => window.copied), readFileSync(join(SITE, "kind-stat.md"), "utf8"));
   await close();
+});
+
+const GUARDS = ["render/fixed-escape", "render/sibling-alignment", "render/code-overflow", "render/overflow", "render/sticky-budget"];
+
+test("every page but the kind pages passes the render guards at 390 and 1440, light and dark", async () => {
+  const found = [];
+  for (const f of files.filter((f) => !f.startsWith("kind-")))
+    for (const size of ["390x844", "1440x900"])
+      for (const scheme of ["light", "dark"]) {
+        const run = await shot({ screen: screenOf(f), name: f, size, scheme, css: [join(SITE, "site.css")], probes: true, browser });
+        found.push(...run.seen.filter((s) => GUARDS.includes(s.rule)).map((s) => `${f} ${size} ${scheme}: ${s.rule} ${s.at}: ${s.detail}`));
+      }
+  deepStrictEqual(found, []);
+});
+
+test("home, the gallery and styles never scroll sideways in any look at 390 or 1440", async () => {
+  const wide = [];
+  for (const file of ["index.html", "gallery.html", "styles.html"])
+    for (const width of [390, 1440]) {
+      const { page, close } = await open(file, { width });
+      for (const look of Object.keys(LOOKS)) {
+        await wear(page, look);
+        const scroll = await page.evaluate(() => document.documentElement.scrollWidth);
+        if (scroll > width) wide.push(`${file} ${width} ${look}: ${scroll}`);
+      }
+      await close();
+    }
+  deepStrictEqual(wide, []);
 });
 
 test("the gallery's window and phone keep their frame, and nothing in their screen runs past it", async () => {

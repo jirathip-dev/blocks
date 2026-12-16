@@ -5,6 +5,8 @@ use blocks_core::Block;
 use serde_json::Value;
 
 use crate::kinds::{about, samples};
+use crate::looks::NAMES;
+use crate::pages::POSITIONING;
 use crate::play;
 use crate::ui::REPO;
 use crate::BASE;
@@ -70,6 +72,13 @@ fn examples(root: &Path) -> Result<String, String> {
     Ok(out)
 }
 
+/// The guard's rule count, read from the rule table `just gen` writes to the skill.
+pub fn rules(root: &Path) -> Result<usize, String> {
+    let file = "skill/blocks/rules.md";
+    let page = fs::read_to_string(root.join(file)).map_err(|e| format!("{file}: {e}"))?;
+    Ok(page.lines().filter(|l| l.starts_with("| `")).count())
+}
+
 /// The site's `llms.txt`: what blocks is, then the skill, each kind's markdown, the theme and guard docs and the examples.
 pub fn index(root: &Path) -> Result<String, String> {
     let kinds: String = samples()
@@ -77,14 +86,22 @@ pub fn index(root: &Path) -> Result<String, String> {
         .map(|(k, _)| format!("- [{k}]({BASE}kind-{k}.md): {}\n", about(k)))
         .collect();
     Ok(format!(
-        "# blocks\n\n> Typed screens, drawn the same on the web, in SwiftUI and as a static page.\n\n\
-         An app builds a screen from typed blocks (rows, stats, forms, prose) in Rust; a server sends it once as JSON, then only what changed. \
-         Each renderer draws the same tree, and every block carries a fallback for a renderer that lacks its kind.\n\n\
+        "# blocks\n\n> {POSITIONING}\n\n\
+         An app builds a screen from typed blocks (rows, stats, forms, prose) in Rust; blocks-server sends it once over SSE, then only what changed. \
+         Each renderer draws the same tree, and every block carries a fallback for a renderer that lacks its kind. \
+         {n} core kinds, {looks} site looks and {rules} guard rules.\n\n\
+         ## Tools\n\n\
+         - `blocks check` (`--render`, `--hook`, `--visual`, `--fix`, `--stress`): the guard over an app's screens\n\
+         - `blocks inventory` and `blocks check --contract`: the zero-loss refactor gate\n\
+         - `blocks mcp` and `blocks scaffold`: the catalog, the checker and starter screens for an agent\n\n\
          ## Docs\n\n\
          - [Skill]({REPO}/blob/main/skill/blocks/SKILL.md): build a screen as data: the kinds and their fields, the guard's rules and examples\n\
          - [Theme]({REPO}/blob/main/docs/theme.md): the colour tokens, the gate and the built-in default look\n\
          - [Guard]({REPO}/blob/main/docs/guard.md): `blocks check`, the lint over an app's screens, its rules and baselines\n\n\
          ## Kinds\n\n{kinds}\n## Examples\n\n{}",
-        examples(root)?
+        examples(root)?,
+        n = Block::KINDS.len(),
+        looks = NAMES.len(),
+        rules = rules(root)?,
     ))
 }
