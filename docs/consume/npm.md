@@ -23,3 +23,30 @@ style.textContent = tiles + css(wear);
   `css({ light, dark }, { space, motion })` for the crate's `theme::css` text, `tiles` for the default style.
 - `@jirathip-dev/blocks/shell`: the HTML renderer and shell (`web/dist/blocks.js`): `mount`, `adopt`, `render`.
 - `web/test/consume.test.ts` packs the root, installs it into an empty project and type-checks these imports.
+
+## The screen harness: `blocks check --render` and `--app`
+
+The package ships `blocks-shot`, the Playwright WebKit harness this repo's own `.blocks/guard.json` draws with.
+Playwright is an optional peer: install it and its WebKit next to the package, then install the `blocks` CLI
+(`cargo install blocks-cli`):
+
+```sh
+npm install --save-dev @jirathip-dev/blocks@<version> playwright
+npx playwright install webkit     # add --with-deps on a bare Linux CI image
+```
+
+Point `.blocks/guard.json`'s `harness` at the shipped bin:
+
+```json
+"harness": [["node_modules/.bin/blocks-shot"]]
+```
+
+Then, from the folder that holds `.blocks/`:
+
+```sh
+blocks check --render                           # draws each screen at 390 in WebKit and runs the render rules
+blocks check --app http://localhost:3000        # walks the running app's routes at phone and desktop sizes
+```
+
+`--app` loads the same `playwright` from the app's `node_modules`. The nightly `guard-sweep` gate packs the package,
+installs it into a scratch app with this `harness` line and runs `blocks check --render` there.

@@ -1,13 +1,22 @@
-about = "nightly blocks check over every fixture, static and drawn at 390, then seeded exploration walks for ten minutes"
+about = "nightly: the packed npm tarball installed in a scratch adopter folder passes blocks check --render with its blocks-shot bin; then blocks check over every fixture, static and drawn at 390, then seeded exploration walks for ten minutes"
 fix = "fix the guard finding the nightly sweep names; never grow .blocks/ baselines"
 budget_secs = 1800
 when = "nightly"
 leg = "web"
 setup = ["rust", "node"]
-paths = ["crates/**", "web/**", "fixtures/**", ".blocks/**", "scripts/web-install.sh", ".gatekeeper/gates/guard-sweep.toml"]
+paths = ["crates/**", "web/**", "fixtures/**", ".blocks/**", "package.json", "scripts/web-install.sh", ".gatekeeper/gates/guard-sweep.toml"]
 run = """
 set -e
 sh scripts/web-install.sh
 if [ "${GATEKEEPER_HOST:-}" = ci ]; then npx --prefix web playwright install --with-deps webkit; fi
+root=$(pwd) app=target/adopter
+rm -rf "${app:?}"
+mkdir -p "$app/screens" "$app/.blocks"
+cp fixtures/guard/ok/ok-queue.json "$app/screens/"
+printf '{"name":"adopter","private":true}\n' > "$app/package.json"
+printf '{"screens":["screens"],"harness":[["node_modules/.bin/blocks-shot"]],"theme":"default","handlers":["*"]}\n' > "$app/.blocks/guard.json"
+tgz=$(npm pack --silent --ignore-scripts --pack-destination "$app")
+(cd "$app" && npm install --offline --no-audit --no-fund --ignore-scripts "./$tgz" "$root/web/node_modules/playwright")
+(cd "$app" && cargo run -q --locked --manifest-path "$root/Cargo.toml" -p blocks-cli --bin blocks -- check --render)
 cargo run -q --locked -p blocks-cli -- check --all --render --explore --seed "$(( $(date +%s) / 86400 ))" --minutes 10
 """

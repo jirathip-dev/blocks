@@ -1,0 +1,1 @@
+{ "entry": "shot/cli.ts", "minify": false, "platform": "node", "external": ["playwright"], "uses": [] }

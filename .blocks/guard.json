@@ -1,6 +1,6 @@
 {
   "screens": ["fixtures/screens/sample-chat", "fixtures/screens/sample-dashboard", "fixtures/guard/ok"],
-  "harness": [["node", "--no-warnings", "web/shot/cli.ts"]],
+  "harness": [["node", "web/dist/shot.js"]],
   "examples": ["lanes"],
   "theme": "default",
   "handlers": [

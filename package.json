@@ -32,11 +32,18 @@
     },
     "./blocks.css": "./web/dist/blocks.scoped.css"
   },
-  "files": ["web/dist/core.js", "web/dist/react.js", "web/dist/blocks.js", "web/dist/import.js", "web/dist/scan.js", "web/dist/blocks.css", "web/dist/blocks.scoped.css", "web/dist/InterVariable.woff2", "web/dist/Inter-OFL.txt", "web/dist/types"],
+  "files": ["web/dist/core.js", "web/dist/react.js", "web/dist/blocks.js", "web/dist/import.js", "web/dist/scan.js", "web/dist/shot.js", "web/dist/blocks.css", "web/dist/blocks.scoped.css", "web/dist/InterVariable.woff2", "web/dist/Inter-OFL.txt", "web/dist/types"],
+  "bin": {
+    "blocks-shot": "web/dist/shot.js"
+  },
   "peerDependencies": {
+    "playwright": ">=1.63",
     "react": ">=19"
   },
   "peerDependenciesMeta": {
+    "playwright": {
+      "optional": true
+    },
     "react": {
       "optional": true
     }

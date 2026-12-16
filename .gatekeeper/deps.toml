@@ -18,4 +18,5 @@ tokio = "async runtime for blocks-server behind the axum feature only; never in 
 unicode-bidi = "the Unicode bidirectional algorithm, for right-to-left text in blocks-desktop only; no dependencies of its own"
 
 [npm]
+playwright = "the blocks-shot bin's optional peer dependency (web/dist/shot.js), installed by the adopter, never bundled"
 react = "the React adapter's optional peer dependency (web/react), never bundled"

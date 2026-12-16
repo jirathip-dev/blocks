@@ -26,16 +26,31 @@ const linked = (uses) => {
   };
 };
 
+const probes = {
+  name: "probes",
+  setup(on) {
+    on.onLoad({ filter: /[\\/]shot[\\/]probes\.ts$/ }, () => {
+      const files = readdirSync(at("shot/probe")).sort();
+      return {
+        resolveDir: at("shot"),
+        loader: "js",
+        contents: `${files.map((f, i) => `import * as p${i} from "./probe/${f}";`).join("\n")}\nexport const PROBES = [${files.map((_, i) => `p${i}`).join(", ")}];\n`,
+      };
+    });
+  },
+};
+
 for (const [name, bundle] of bundles) {
   const { outputFiles } = await build({
     absWorkingDir: web,
     entryPoints: [bundle.entry],
     bundle: true,
     format: "esm",
+    platform: bundle.platform,
     minify: bundle.minify,
     legalComments: "none",
     external: bundle.external,
-    plugins: [linked(bundle.uses)],
+    plugins: [linked(bundle.uses), probes],
     write: false,
   });
   writeFileSync(at("dist", `${name}.js`), outputFiles[0].contents);

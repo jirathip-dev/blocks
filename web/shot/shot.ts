@@ -1,5 +1,5 @@
-import { readdirSync, readFileSync } from "node:fs";
-import { buildSync } from "esbuild";
+import { readFileSync } from "node:fs";
+import { createRequire } from "node:module";
 import { webkit } from "playwright";
 import { native } from "../src/gen/kinds.ts";
 import { native as drawn } from "../react/src/view.ts";
@@ -12,6 +12,7 @@ import { gesture, menuTap } from "./gesture.ts";
 import { declared, measure, wore } from "./look.ts";
 import { worn } from "./worn.ts";
 import { fix, NOW, still } from "./clock.ts";
+import { PROBES } from "./probes.ts";
 
 const BASE = "http://blocks.test/";
 const BUDGET_MS = 16.7;
@@ -20,13 +21,12 @@ const ECHO = `customElements.define("x-echo", class extends HTMLElement {
   set props(p) { this.textContent = JSON.stringify(p); this.dispatchEvent(new CustomEvent("blocks-event", { bubbles: true, detail: { name: "echo", values: p } })); }
 });`;
 const CHECKED = ["render/tree", "render/no-size", "render/overflow", "render/overlap", "render/no-name"];
-const PROBES = await Promise.all(readdirSync(new URL("./probe/", import.meta.url)).sort().map((f) => import(`./probe/${f}`)));
 let bundled;
 /// The React boot (`shot/react.ts`) as one script that sets `window.R`, built once.
-export const reactJs = () => (bundled ??= buildSync({ entryPoints: [new URL("./react.ts", import.meta.url).pathname], bundle: true, format: "iife", globalName: "R", write: false, define: { "process.env.NODE_ENV": '"production"' } }).outputFiles[0].text);
+export const reactJs = () => (bundled ??= createRequire(import.meta.url)("esbuild").buildSync({ entryPoints: [new URL("./react.ts", import.meta.url).pathname], bundle: true, format: "iife", globalName: "R", write: false, define: { "process.env.NODE_ENV": '"production"' } }).outputFiles[0].text);
 const PAGE = (css, scripts, adapter) =>
   `<!doctype html><meta charset=utf-8><link rel=stylesheet href=blocks.css><link rel=stylesheet href=look.css>${css.map((_, i) => `<link rel=stylesheet href=css/${i}>`).join("")}` +
-  `<body><div id=root></div><script type=module>import * as B from "./blocks.js"; window.B = B;</script><script>${ECHO}${at}</script>${scripts.map((_, i) => `<script src=js/${i}></script>`).join("")}${adapter === "react" ? "<script src=react.js></script>" : ""}`;
+  `<body><div id=root></div><script type=module>import * as B from "./blocks.js"; window.B = B;</script><script>${ECHO}var at = ${at};</script>${scripts.map((_, i) => `<script src=js/${i}></script>`).join("")}${adapter === "react" ? "<script src=react.js></script>" : ""}`;
 
 /// What the `css/` probes see in the stylesheet `file`, as `Seen`s.
 export const sheets = (file) => PROBES.filter((p) => p.sheet).flatMap((p) => p.sheet(readFileSync(file, "utf8")).map((s) => ({ rule: p.rule, at: "", file, ...s })));

@@ -10,4 +10,5 @@ web/dist/InterVariable.woff2
 web/dist/import.js
 web/dist/react.js
 web/dist/scan.js
+web/dist/shot.js
 web/dist/types/*.d.ts
