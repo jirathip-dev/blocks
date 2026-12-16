@@ -10,6 +10,7 @@ mod new;
 mod prompt;
 mod read;
 mod scaffold;
+mod setup;
 mod skill;
 mod skill_eval;
 mod stress;

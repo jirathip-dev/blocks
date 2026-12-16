@@ -21,6 +21,10 @@ pub(crate) fn warning() -> Option<String> {
     }
 }
 
+pub(crate) fn adopted() -> bool {
+    app_pin().is_some()
+}
+
 fn app_pin() -> Option<Pin> {
     let read = |path: &str| std::fs::read_to_string(path).ok();
     let json = |path: &str| read(path).and_then(|t| serde_json::from_str::<Value>(&t).ok());

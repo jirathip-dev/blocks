@@ -6,6 +6,7 @@ mod new;
 mod prompt;
 mod read;
 mod scaffold;
+mod setup;
 mod skill;
 mod theme;
 
@@ -51,6 +52,11 @@ pub(crate) static COMMANDS: &[Command] = &[
         name: "scaffold",
         usage: scaffold::usage,
         run: scaffold::run,
+    },
+    Command {
+        name: "setup",
+        usage: setup::usage,
+        run: setup::run,
     },
     Command {
         name: "skill",
