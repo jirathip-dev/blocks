@@ -9,7 +9,7 @@ cat > "$t/bin/npm" <<'NPM'
 echo npm >> "$FAKE/tools"
 case "$*" in
 "view @jirathip-dev/blocks@"*" version") cat "$FAKE/npm-has" 2>/dev/null || { echo "npm error code E404" >&2; exit 1; } ;;
-"publish --access public" | "publish --access public --provenance") echo "npm $*" >> "$FAKE/calls" ;;
+"publish --access public") echo "npm $*" >> "$FAKE/calls" ;;
 *) echo "fake npm: $*" >&2; exit 1 ;;
 esac
 NPM
@@ -38,13 +38,13 @@ run() {
   rm -f "$t/calls" "$t/tools"
   bv=${4-=$2}
   mv=${5-=$2}
+  rurl=${6-git+https://github.com/jirathip-dev/blocks.git}
   bline="blocks = { path = \"crates/blocks\", version = \"$bv\" }"
   [ "$bv" != NONE ] || bline='blocks = { path = "crates/blocks" }'
-  printf '[workspace]\nmembers = ["crates/*"]\n\n[workspace.package]\nversion = "%s"\nedition = "2021"\n\n[workspace.lints.rust]\nversion = "9.9.9"\n\n[workspace.dependencies]\n%s\nblocks-macros = { path = "crates/blocks-macros", version = "%s" }\nserde = "1"\n' "$2" "$bline" "$mv" > "$t/Cargo.toml"
-  printf '{\n  "name": "@jirathip-dev/blocks",\n  "version": "%s",\n  "type": "module"\n}\n' "$3" > "$t/package.json"
-  (cd "$t" && FAKE="$t" CARGO_REGISTRY_TOKEN="${CRT-}" CRATES_IO_ID_TOKEN="${ID-gitlab-jwt}" CI_PROJECT_VISIBILITY="$vis" PATH="$t/bin:$PATH" sh "$here/scripts/publish.sh" $1 > "$t/out.log" 2> "$t/err.log")
+  printf '[workspace]\nmembers = ["crates/*"]\n\n[workspace.package]\nversion = "%s"\nedition = "2021"\nrepository = "https://github.com/jirathip-dev/blocks"\n\n[workspace.lints.rust]\nversion = "9.9.9"\n\n[workspace.dependencies]\n%s\nblocks-macros = { path = "crates/blocks-macros", version = "%s" }\nserde = "1"\n' "$2" "$bline" "$mv" > "$t/Cargo.toml"
+  printf '{\n  "name": "@jirathip-dev/blocks",\n  "version": "%s",\n  "repository": {\n    "type": "git",\n    "url": "%s"\n  },\n  "type": "module"\n}\n' "$3" "$rurl" > "$t/package.json"
+  (cd "$t" && FAKE="$t" CARGO_REGISTRY_TOKEN="${CRT-}" CRATES_IO_ID_TOKEN="${ID-gitlab-jwt}" PATH="$t/bin:$PATH" sh "$here/scripts/publish.sh" $1 > "$t/out.log" 2> "$t/err.log")
 }
-vis=
 fail() { echo "$1" >&2; cat "$t/out.log" "$t/err.log" >&2; exit 1; }
 rm -f "$t/npm-has" "$t/crate-blocks-macros" "$t/crate-blocks" "$t/crate-blocks-desktop" "$t/crate-blocks-cli"
 run v3.2 3.2.0 3.2.0 || fail "a fresh v3.2 failed"
@@ -55,13 +55,6 @@ cargo publish -p blocks --locked --token cio-short
 cargo publish -p blocks-desktop --locked --token cio-short
 cargo publish -p blocks-cli --locked --token cio-short'
 test "$(cat "$t/calls")" = "$want" || fail "fresh v3.2 published: $(cat "$t/calls" 2>/dev/null)"
-vis=private
-run v3.2 3.2.0 3.2.0 || fail "a private project's v3.2 failed"
-test "$(cat "$t/calls")" = "$want" || fail "a private project published: $(cat "$t/calls" 2>/dev/null)"
-vis=public
-run v3.2 3.2.0 3.2.0 || fail "a public project's v3.2 failed"
-test "$(head -1 "$t/calls")" = "npm publish --access public --provenance" || fail "a public project published: $(cat "$t/calls" 2>/dev/null)"
-vis=
 run v2.10 2.10.0 2.10.0 || fail "v2.10 is 2.10.0"
 run "--check v3.0.1" 3.0.1 3.0.1 || fail "v3.0.1 is 3.0.1"
 if run "--check v3.0.1" 3.0.0 3.0.0; then fail "a 3.0.0 passed v3.0.1"; fi
@@ -106,14 +99,14 @@ if run --check 3.2.0 3.2.0 3.2.0; then fail "a non-exact workspace.dependencies.
 grep -qx 'publish: Cargo.toml workspace.dependencies.blocks has 3.2.0, expected =3.2.0' "$t/err.log" || fail "non-exact dep line"
 if run --check 3.2.0 3.2.0 NONE; then fail "a versionless workspace.dependencies.blocks passed --check"; fi
 grep -qx 'publish: Cargo.toml workspace.dependencies.blocks has no version, expected =3.2.0' "$t/err.log" || fail "versionless dep line"
+if run --check 3.2.0 3.2.0 =3.2.0 =3.2.0 git+https://gitlab.com/guyjrt/blocks.git; then fail "a GitLab repository.url passed --check"; fi
+grep -qx 'publish: package.json repository.url is git+https://gitlab.com/guyjrt/blocks.git, Cargo.toml repository is https://github.com/jirathip-dev/blocks: provenance needs git+<Cargo.toml repository>.git' "$t/err.log" || fail "repository mismatch line"
 rm -f "$t/npm-has" "$t/crate-blocks-macros" "$t/crate-blocks" "$t/crate-blocks-desktop" "$t/crate-blocks-cli"
+if ID= run "--npm v3.2" 3.2.0 3.2.0 =3.2.0 =3.2.0 ""; then fail "--npm published with no repository.url"; fi
+test ! -e "$t/tools" || fail "--npm with no repository.url called tools: $(cat "$t/tools")"
 ID= run "--npm v3.2" 3.2.0 3.2.0 || fail "--npm with empty CRATES_IO_ID_TOKEN failed"
 test "$(cat "$t/calls")" = "npm publish --access public" || fail "--npm published: $(cat "$t/calls" 2>/dev/null)"
 if grep -qx curl "$t/tools" || grep -qx cargo "$t/tools"; then fail "--npm called curl or cargo: $(cat "$t/tools")"; fi
-vis=public
-ID= run "--npm v3.2" 3.2.0 3.2.0 || fail "--npm public with empty CRATES_IO_ID_TOKEN failed"
-test "$(cat "$t/calls")" = "npm publish --access public --provenance" || fail "--npm public published: $(cat "$t/calls" 2>/dev/null)"
-vis=
 if ID= run "--npm v3.2" 3.1.0 3.2.0; then fail "--npm bypassed version check"; fi
 test ! -e "$t/tools" || fail "--npm mismatch called tools: $(cat "$t/tools")"
 unset ID

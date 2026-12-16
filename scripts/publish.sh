@@ -20,6 +20,14 @@ done
 tag=${1:-}
 cargo_v=$(sed -n '/^\[workspace\.package\]/,/^\[/s/^version = "\(.*\)"$/\1/p' Cargo.toml)
 npm_v=$(sed -n 's/^  "version": "\(.*\)",$/\1/p' package.json)
+cargo_repo=$(sed -n '/^\[workspace\.package\]/,/^\[/s/^repository = "\(.*\)"$/\1/p' Cargo.toml)
+npm_repo=$(sed -n '/^  "repository": {$/,/^  }/s/^    "url": "\(.*\)"$/\1/p' package.json)
+check_repo() {
+  [ -n "$cargo_repo" ] && [ "$npm_repo" = "git+$cargo_repo.git" ] || {
+    echo "publish: package.json repository.url is ${npm_repo:-missing}, Cargo.toml repository is ${cargo_repo:-missing}: provenance needs git+<Cargo.toml repository>.git" >&2
+    exit 1
+  }
+}
 check_deps() {
   bad_dep=$(awk -v want="=$1" '
     /^\[/ { in_deps = ($0 == "[workspace.dependencies]"); next }
@@ -46,6 +54,7 @@ if [ -z "$tag" ]; then
   [ -n "$check" ] || usage
   [ -n "$cargo_v" ] && [ "$cargo_v" = "$npm_v" ] || { echo "publish: Cargo.toml has ${cargo_v:-no version}, package.json has ${npm_v:-no version}: one version everywhere" >&2; exit 1; }
   check_deps "$cargo_v"
+  check_repo
   echo "publish: Cargo.toml and package.json carry $cargo_v"
   exit 0
 fi
@@ -59,15 +68,14 @@ if [ "$cargo_v" != "$want" ] || [ "$npm_v" != "$want" ]; then
   exit 1
 fi
 check_deps "$want"
+check_repo
 [ -z "$check" ] || exit 0
 if [ -z "$target" ] || [ "$target" = npm ]; then
   name=$(sed -n 's/^  "name": "\(.*\)",$/\1/p' package.json)
   if [ "$(npm view "$name@$want" version 2>/dev/null || true)" = "$want" ]; then
     echo "publish: $name@$want is on npm already"
   else
-    prov=
-    [ "${CI_PROJECT_VISIBILITY:-}" != public ] || prov=--provenance
-    npm publish --access public $prov
+    npm publish --access public
   fi
 fi
 if [ -z "$target" ] || [ "$target" = crates ]; then

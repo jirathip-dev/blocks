@@ -16,8 +16,8 @@ git init -q
 printf 'pub const SCHEMA_VERSION: u8 = 3;\n' > crates/blocks/src/lib.rs
 commit() {
   dv=${4:-=$1}
-  printf '[workspace.package]\nversion = "%s"\n\n[workspace.dependencies]\nblocks = { path = "crates/blocks", version = "%s" }\nblocks-macros = { path = "crates/blocks-macros", version = "=%s" }\n' "$1" "$dv" "$1" > Cargo.toml
-  printf '{\n  "name": "@jirathip-dev/blocks",\n  "version": "%s",\n}\n' "${2:-$1}" > package.json
+  printf '[workspace.package]\nversion = "%s"\nrepository = "https://github.com/jirathip-dev/blocks"\n\n[workspace.dependencies]\nblocks = { path = "crates/blocks", version = "%s" }\nblocks-macros = { path = "crates/blocks-macros", version = "=%s" }\n' "$1" "$dv" "$1" > Cargo.toml
+  printf '{\n  "name": "@jirathip-dev/blocks",\n  "version": "%s",\n  "repository": {\n    "type": "git",\n    "url": "git+https://github.com/jirathip-dev/blocks.git"\n  },\n}\n' "${2:-$1}" > package.json
   git add -A
   git commit -q --allow-empty -m "$3"
 }

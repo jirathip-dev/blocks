@@ -24,12 +24,17 @@
   with a log line. `blocks-desk` and `blocks-site` are not published.
 - crates.io Trusted Publishing needs, once, on each of `blocks`, `blocks-macros`, `blocks-desktop` and `blocks-cli`, a
   GitHub publisher: owner `jirathip-dev`, repository `blocks`, workflow `release.yml`, environment left empty. After the
-  first green trusted publish the owner may turn on "require trusted publishing" for those crates. npm's trusted
-  publisher names the same repository and workflow.
+  first green trusted publish the owner may turn on "require trusted publishing" for those crates.
+- npm Trusted Publishing needs, once, on npmjs.com, a GitHub Actions trusted publisher on `@jirathip-dev/blocks`
+  (package settings, "Trusted Publisher"): owner `jirathip-dev`, repository `blocks`, workflow `release.yml`,
+  environment left empty. npm checks provenance against `package.json`'s `repository.url`, which must be
+  `git+https://github.com/jirathip-dev/blocks.git`; `scripts/publish.sh --check` fails when it is not `git+` plus
+  `Cargo.toml`'s `repository` plus `.git`.
 - A failed or partial publish is run again with "Re-run failed jobs" on the `release` run in the GitHub mirror's
   Actions tab, or a new `workflow_dispatch` of `release.yml` with the same tag: what is published already is skipped.
-  Rerunning the local release run does not tag a tagged commit again. `.gitlab-ci.yml`'s `release-npm` and
-  `release-crates` stay only as an explicit API-dispatch backup (`RELEASE_TAG` set), never on a tag push.
+  Rerunning the local release run does not tag a tagged commit again. npm publishes only from `release.yml`;
+  `.gitlab-ci.yml`'s `release-crates` stays only as an explicit API-dispatch backup for crates.io (`RELEASE_TAG` set),
+  never on a tag push.
 - Each package holds only its files: the npm tarball `package.json`, `README.md`, `LICENSE` and `web/dist`'s listed
   files; each crate its `Cargo.toml`, `src/` and `LICENSE` (plus `README.md` on `blocks`, `blocks-desktop` and
   `blocks-cli`, and `templates/` on `blocks-cli`). The lists are `ci/package/*.txt`; the `package` gate checks every
@@ -45,6 +50,6 @@
 ## Its tests
 
 `sh scripts/release.test.sh` checks the tag rule, the version refusal and the notes in a scratch git repo;
-`sh scripts/publish.test.sh` checks the tag→version rule, the mismatch refusal, the auth action's token, the backup's
+`sh scripts/publish.test.sh` checks the tag→version rule, the mismatch and repository refusals, the auth action's token, the backup's
 crates.io token exchange and the already-published no-op with stand-in `npm`, `cargo` and `curl`; `sh scripts/for-apps.test.sh` checks
 the For apps rule.
