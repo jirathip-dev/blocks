@@ -1,4 +1,4 @@
-use blocks::{Num, NumberField};
+use blocks_core::{Num, NumberField};
 use egui::accesskit::Role;
 use egui::{vec2, Align2, Button, Key, Response, RichText, Ui, WidgetInfo};
 use serde_json::Value;

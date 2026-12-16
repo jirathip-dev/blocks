@@ -1,4 +1,4 @@
-use blocks::{Block, Section, SectionAnchor, SectionFrame, Tone};
+use blocks_core::{Block, Section, SectionAnchor, SectionFrame, Tone};
 use egui::{
     vec2, Align, CornerRadius, Frame, Label, Layout, Margin, RichText, ScrollArea, Sense, Shadow, Stroke, TextWrapMode,
     Ui,

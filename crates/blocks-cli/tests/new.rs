@@ -2,8 +2,8 @@ use std::path::{Path, PathBuf};
 use std::process::Command;
 
 const DIRS: [&str; 5] = [
-    "crates/blocks/src/kind/core",
-    "crates/blocks/src/site/kind",
+    "crates/blocks-core/src/kind/core",
+    "crates/blocks-html/src/site/kind",
     "web/src/render/kind",
     "web/src/css/kind",
     "swift/Sources/BlocksUI/Kind",
@@ -47,8 +47,8 @@ fn new_kind_writes_the_five_files_named_for_the_kind_and_its_stress_row_in_order
     assert_eq!(
         written,
         [
-            "crates/blocks/src/kind/core/dial.rs",
-            "crates/blocks/src/site/kind/dial.rs",
+            "crates/blocks-core/src/kind/core/dial.rs",
+            "crates/blocks-html/src/site/kind/dial.rs",
             "web/src/render/kind/dial.ts",
             "web/src/css/kind/dial.css",
             "swift/Sources/BlocksUI/Kind/Dial.swift",
@@ -60,7 +60,7 @@ fn new_kind_writes_the_five_files_named_for_the_kind_and_its_stress_row_in_order
         assert!(!text.contains("{{"), "{f}: {text}");
     }
     let kind = std::fs::read_to_string(dir.join(written[0])).unwrap();
-    let at = blocks::Block::KINDS.len();
+    let at = blocks_core::Block::KINDS.len();
     assert!(
         kind.contains(&format!("listed! {{ {at}: Dial(Dial) = \"dial\" }}")),
         "{kind}"
@@ -112,5 +112,5 @@ fn new_kind_refuses_a_second_run_a_core_kind_and_a_bad_name_and_writes_nothing()
     let (code, _, err) = new(&empty, "dial");
     assert_eq!(code, 2);
     assert!(err.contains("no such folder"), "{err}");
-    assert!(!empty.join("crates/blocks/src/kind/core/dial.rs").exists());
+    assert!(!empty.join("crates/blocks-core/src/kind/core/dial.rs").exists());
 }

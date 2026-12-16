@@ -1,4 +1,4 @@
-use blocks::{Act, Popover, Tone};
+use blocks_core::{Act, Popover, Tone};
 use egui::accesskit::{Role, Toggled};
 use egui::emath::TSTransform;
 use egui::{

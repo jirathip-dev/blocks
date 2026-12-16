@@ -1,5 +1,5 @@
-use blocks::theme::Current;
-use blocks::{Figure, Shown, Stat, Tone};
+use blocks_core::theme::Current;
+use blocks_core::{Figure, Shown, Stat, Tone};
 use egui::emath::Numeric;
 use egui::{pos2, vec2, CursorIcon, Rect, RichText, Sense, Stroke, Ui};
 use serde_json::{Number, Value};

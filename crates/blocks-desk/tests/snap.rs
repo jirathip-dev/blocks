@@ -1,8 +1,8 @@
 use std::path::{Path, PathBuf};
 
-use blocks::theme::Mode;
-use blocks::tree::Step;
-use blocks::Block;
+use blocks_core::theme::Mode;
+use blocks_core::tree::Step;
+use blocks_core::Block;
 use blocks_desk::{Desk, Want};
 use blocks_desktop::{Kit, Look};
 use serde_json::json;

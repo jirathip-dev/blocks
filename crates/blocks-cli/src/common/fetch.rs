@@ -1,7 +1,7 @@
 use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
 
-use blocks::guard::Pin;
+use blocks_guard::guard::Pin;
 
 pub(crate) struct Fetched {
     pub(crate) brand: Vec<u8>,

@@ -46,7 +46,7 @@ fn a_phrase_is_a_polite_status_read_with_its_speaker_once_it_has_stayed_one_seco
     assert!(gone.nodes.iter().all(|(_, n)| n.role() != Role::Status));
 }
 
-fn chat(ids: &[&str]) -> blocks::Block {
+fn chat(ids: &[&str]) -> blocks_core::Block {
     let said = |id: &str| serde_json::json!({"type": "message", "id": id, "role": "agent", "name": "Scout", "blocks": [{"type": "text", "id": format!("{id}-t"), "markdown": format!("said {id}")}]});
     serde_json::from_value(
         serde_json::json!({"type": "screen", "id": "s", "blocks": ids.iter().map(|i| said(i)).collect::<Vec<_>>()}),
@@ -280,11 +280,11 @@ fn a_group_run_names_its_sender_once_in_its_palette_colour_and_shows_one_face_at
     shapes(&ctx, &mut stage, &kit, 0.0);
     let all = shapes(&ctx, &mut stage, &kit, 0.0);
     let mode = if ctx.global_style().visuals.dark_mode {
-        blocks::theme::Mode::Dark
+        blocks_core::theme::Mode::Dark
     } else {
-        blocks::theme::Mode::Light
+        blocks_core::theme::Mode::Light
     };
-    let hue = hex(blocks::theme::series(mode)[7]);
+    let hue = hex(blocks_core::theme::series(mode)[7]);
     let names: Vec<_> = all
         .iter()
         .filter_map(|s| match s {
@@ -461,11 +461,11 @@ fn assert_chat_owner_at(ctx: &egui::Context, kit: &Kit, w: f32, h: f32) {
 
 #[test]
 fn an_owner_message_draws_right_aligned_in_an_accent_tinted_bubble_with_trailing_files_and_time() {
-    let mut schemes = blocks::theme::default().clone();
+    let mut schemes = blocks_core::theme::default().clone();
     schemes.light.tokens.l = serde_json::from_str(r##""#2563eb""##).unwrap();
     let look = blocks_desktop::Look {
         schemes,
-        mode: Some(blocks::theme::Mode::Light),
+        mode: Some(blocks_core::theme::Mode::Light),
         still: true,
         ..blocks_desktop::Look::default()
     };

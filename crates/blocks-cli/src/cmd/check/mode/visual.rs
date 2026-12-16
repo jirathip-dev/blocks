@@ -1,7 +1,7 @@
 use std::collections::BTreeMap;
 use std::path::Path;
 
-use blocks::guard::{Config, PlanClock, PlanScheme, Run};
+use blocks_guard::guard::{Config, PlanClock, PlanScheme, Run};
 use serde::{Deserialize, Serialize};
 
 use crate::common::args::{self, number, value};

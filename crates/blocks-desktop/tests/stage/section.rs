@@ -1,5 +1,5 @@
 use crate::support::{centre, click, frame, json, labels, pass, step, tap};
-use blocks::Block;
+use blocks_core::Block;
 use blocks_desktop::Stage;
 use egui::accesskit::{Rect, Role, TreeUpdate};
 
@@ -23,7 +23,7 @@ fn a_folding_sections_header_sends_fold_with_its_id_and_the_other_state_and_a_sh
         sent.extend(tap(&ctx, &mut stage, centre(drawn.hits[id].tap.unwrap())));
     }
     let fold = |block: &str, open: bool| {
-        blocks_desktop::Event::Act(blocks::Action {
+        blocks_desktop::Event::Act(blocks_core::Action {
             screen: "s".into(),
             block: Some(block.into()),
             action: "fold".into(),
@@ -84,7 +84,7 @@ fn columns_sit_side_by_side_a_shut_one_a_strip_and_a_drag_on_the_handle_sends_it
         );
     }
     sent.extend(step(&ctx, &mut stage, vec![press(to, false)]).0);
-    let resize = blocks_desktop::Event::Act(blocks::Action {
+    let resize = blocks_desktop::Event::Act(blocks_core::Action {
         screen: "s".into(),
         block: Some("editor".into()),
         action: "resize".into(),

@@ -4,7 +4,7 @@ budget_secs = 1800
 when = "nightly"
 leg = "web"
 setup = ["rust", "node"]
-paths = ["crates/blocks/**", "web/**", "swift/**", "fixtures/stress/**", "scripts/web-install.sh", ".gatekeeper/gates/sim.toml"]
+paths = ["crates/blocks/**", "crates/blocks-core/**", "crates/blocks-html/**", "crates/blocks-guard/**", "web/**", "swift/**", "fixtures/stress/**", "scripts/web-install.sh", ".gatekeeper/gates/sim.toml"]
 run = """
 set -e
 sh scripts/web-install.sh

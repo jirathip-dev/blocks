@@ -1,7 +1,7 @@
 use std::path::{Path, PathBuf};
 use std::process::Command;
 
-use blocks::catalog::Catalog;
+use blocks_guard::catalog::Catalog;
 use serde_json::Value;
 
 fn evals() -> PathBuf {
@@ -71,7 +71,7 @@ fn model_asks_the_command_records_both_replies_and_scores_them() {
         .collect();
     assert_eq!(asked.len(), 24);
     let ask = Catalog::read(&std::fs::read_to_string(evals().join("catalogs/ask.json")).unwrap()).unwrap();
-    assert_eq!(asked[0]["system"], blocks::model::prompt(&ask));
+    assert_eq!(asked[0]["system"], blocks_guard::model::prompt(&ask));
     assert_eq!(
         asked[0]["messages"],
         serde_json::json!([{"role": "user", "text": "Cancel my subscription."}])

@@ -1,7 +1,7 @@
 use std::collections::BTreeMap;
 use std::rc::Rc;
 
-use blocks::{Action, AppBlock, Block, Extensions as Names, Fields, Island as Hosted, Refused, Tone};
+use blocks_core::{Action, AppBlock, Block, Extensions as Names, Fields, Island as Hosted, Refused, Tone};
 use egui::{Ui, Vec2};
 
 use crate::act::{Did, Event};

@@ -5,7 +5,7 @@ use serde_json::Value;
 
 use super::super::Files;
 
-const DIR: &str = "crates/blocks/src/kind/core";
+const DIR: &str = "crates/blocks-core/src/kind/core";
 
 pub(super) fn files(root: &Path, _: &Value) -> std::io::Result<Files> {
     let (mut mods, mut olds, mut own) = (vec![], vec![], BTreeSet::new());

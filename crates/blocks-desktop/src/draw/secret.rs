@@ -1,4 +1,4 @@
-use blocks::Secret;
+use blocks_core::Secret;
 use egui::{Button, Key, RichText, Ui};
 
 use super::form::{forget, hush};

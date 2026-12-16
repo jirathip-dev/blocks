@@ -1,4 +1,4 @@
-use blocks::{Diff, DiffStatus, DiffTrim, Hunk, Tone};
+use blocks_core::{Diff, DiffStatus, DiffTrim, Hunk, Tone};
 use egui::{vec2, Button, Frame, Id, RichText, ScrollArea, Stroke, TextWrapMode, Ui};
 
 use crate::cx::{Cx, Draw};

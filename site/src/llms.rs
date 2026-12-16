@@ -1,7 +1,7 @@
 use std::fs;
 use std::path::Path;
 
-use blocks::Block;
+use blocks_core::Block;
 use serde_json::Value;
 
 use crate::kinds::{about, samples};

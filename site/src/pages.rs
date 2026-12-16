@@ -1,4 +1,4 @@
-use blocks::{Act, Block, ButtonStyle, Choice, ChoiceOption, Hero, List, Media, Shown, Stat, Text, Tile, Tone};
+use blocks_core::{Act, Block, ButtonStyle, Choice, ChoiceOption, Hero, List, Media, Shown, Stat, Text, Tile, Tone};
 use serde_json::Value;
 
 use crate::ui::{
@@ -172,7 +172,7 @@ pub fn panel(id: &str, label: &str) -> Block {
     ];
     let button = |name: &str, style: ButtonStyle| {
         b!(Button(
-            blocks::Button::new(name).id(format!("{id}-{name}")).style(style)
+            blocks_core::Button::new(name).id(format!("{id}-{name}")).style(style)
         ))
     };
     section(

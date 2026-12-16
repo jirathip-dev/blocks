@@ -1,6 +1,6 @@
-use blocks::site::Look;
-use blocks::theme::{LookCode, SchemeName};
-use blocks::{Block, ButtonStyle, Card, Choice, ChoiceOption, List, Section, Tap, Text, Tone};
+use blocks_core::theme::{LookCode, SchemeName};
+use blocks_core::{Block, ButtonStyle, Card, Choice, ChoiceOption, List, Section, Tap, Text, Tone};
+use blocks_html::site::Look;
 use serde_json::Value;
 
 use crate::pages::panel;
@@ -49,7 +49,7 @@ fn value(axis: &str, l: &Look) -> String {
 }
 
 fn button(id: &str, label: &str, style: ButtonStyle) -> Block {
-    b!(Button(blocks::Button::new(label).id(id).style(style)))
+    b!(Button(blocks_core::Button::new(label).id(id).style(style)))
 }
 
 fn code_of(name: &str, l: &Look) -> String {
@@ -63,7 +63,7 @@ fn copy(id: &str, label: &str, what: &str, style: ButtonStyle) -> Block {
         sheet: Some(format!("look:{what}")),
         ..Tap::default()
     };
-    b!(Button(blocks::Button::new(label).id(id).style(style).tap(tap)))
+    b!(Button(blocks_core::Button::new(label).id(id).style(style).tap(tap)))
 }
 
 fn codes(looks: &[Named]) -> Block {

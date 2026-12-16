@@ -1,4 +1,4 @@
-use blocks::{Block, Built, Fallback, Fields, Island, NavItem, Screen};
+use blocks_core::{Block, Built, Fallback, Fields, Island, NavItem, Screen};
 use serde_json::{json, Value};
 
 use crate::ui::{b, link_bar, open, page, section, Page, REPO};
@@ -7,8 +7,8 @@ const SITE: (&str, &str) = ("site/src/kinds.rs", include_str!("kinds.rs"));
 macro_rules! core {
     ($kind:literal) => {
         (
-            concat!("crates/blocks/src/kind/core/", $kind, ".rs"),
-            include_str!(concat!("../../crates/blocks/src/kind/core/", $kind, ".rs")),
+            concat!("crates/blocks-core/src/kind/core/", $kind, ".rs"),
+            include_str!(concat!("../../crates/blocks-core/src/kind/core/", $kind, ".rs")),
         )
     };
 }
@@ -49,8 +49,8 @@ const CRATE: [(&str, &str); 35] = [
     core!("hover_card"),
     core!("section/device"),
     (
-        "crates/blocks/src/kind/sample.rs",
-        include_str!("../../crates/blocks/src/kind/sample.rs"),
+        "crates/blocks-core/src/kind/sample.rs",
+        include_str!("../../crates/blocks-core/src/kind/sample.rs"),
     ),
 ];
 
@@ -85,7 +85,7 @@ fn cut_in(file: &'static str, src: &str, id: &str) -> Option<Cut> {
 
 /// The functions that build a sample's blocks, each once: the crate's `samples()` in its kind's file, the rest in kinds.rs.
 pub fn cuts(sample: &[Block]) -> Vec<Cut> {
-    let theirs: Vec<Block> = blocks::samples().into_iter().map(|(_, b)| b).collect();
+    let theirs: Vec<Block> = blocks_core::samples().into_iter().map(|(_, b)| b).collect();
     let mut out: Vec<Cut> = Vec::new();
     for b in sample {
         let files: &[(&'static str, &str)] = if theirs.contains(b) { &CRATE } else { &[SITE] };

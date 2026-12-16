@@ -6,6 +6,35 @@ version = 4
 name = "blocks"
 version = "3.4.0"
 dependencies = [
+ "blocks-core",
+ "blocks-guard",
+ "blocks-html",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "blocks-core"
+version = "3.4.0"
+dependencies = [
+ "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "blocks-guard"
+version = "3.4.0"
+dependencies = [
+ "blocks-core",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "blocks-html"
+version = "3.4.0"
+dependencies = [
+ "blocks-core",
  "serde",
  "serde_json",
 ]

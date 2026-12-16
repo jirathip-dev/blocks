@@ -1,4 +1,4 @@
-use blocks::Import;
+use blocks_core::Import;
 
 use crate::cx::Draw;
 

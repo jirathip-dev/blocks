@@ -4,7 +4,7 @@ use serde_json::Value;
 
 use super::super::Files;
 
-const DIR: &str = "crates/blocks/src/guard/rules";
+const DIR: &str = "crates/blocks-guard/src/guard/rules";
 
 pub(super) fn files(root: &Path, _: &Value) -> std::io::Result<Files> {
     let mut rules = vec![];

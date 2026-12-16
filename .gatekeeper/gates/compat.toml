@@ -3,5 +3,5 @@ fix = "keep wire compatibility across SCHEMA_VERSION and SCHEMA_VERSION - 1, or 
 budget_secs = 900
 when = "nightly"
 setup = ["rust", "node"]
-paths = ["crates/blocks/**", "fixtures/protocol/**", "scripts/compat.sh", ".gatekeeper/gates/compat.toml"]
+paths = ["crates/blocks/**", "crates/blocks-core/**", "fixtures/protocol/**", "scripts/compat.sh", ".gatekeeper/gates/compat.toml"]
 run = 'NEXTEST={tool:cargo-nextest} sh scripts/compat.sh "$PWD/target/compat"'

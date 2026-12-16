@@ -1,7 +1,7 @@
-use blocks::guard::{self, Config, Finding, Pin, PlanTheme, Seen, Theme};
+use blocks_guard::guard::{self, Config, Finding, Pin, PlanTheme, Seen, Theme};
 use serde_json::Value;
 
-use blocks::theme::{resolve, Brand, Pinned, ThemeError, ThemeVariant};
+use blocks_core::theme::{resolve, Brand, Pinned, ThemeError, ThemeVariant};
 
 use super::fetch::{self, Fetched};
 use super::files::{self, CONFIG};
@@ -36,10 +36,10 @@ impl Worn {
         }
     }
 
-    pub(crate) fn schemes(&self) -> &blocks::theme::PerMode<blocks::theme::Scheme> {
+    pub(crate) fn schemes(&self) -> &blocks_core::theme::PerMode<blocks_core::theme::Scheme> {
         match self {
             Self::Pinned(p) => p.1.schemes(),
-            Self::Unpinned | Self::Default => blocks::theme::default(),
+            Self::Unpinned | Self::Default => blocks_core::theme::default(),
         }
     }
 }

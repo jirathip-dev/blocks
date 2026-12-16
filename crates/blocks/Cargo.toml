@@ -39,12 +39,14 @@ path = "tests/soak.rs"
 
 [features]
 default = []
-schema = ["dep:schemars"]
-input = ["dep:blocks-macros"]
-testing = []
+schema = ["blocks-core/schema", "blocks-guard/schema", "dep:schemars"]
+input = ["blocks-core/input"]
+testing = ["blocks-guard/testing"]
 
 [dependencies]
-blocks-macros = { workspace = true, optional = true }
+blocks-core.workspace = true
+blocks-html.workspace = true
+blocks-guard.workspace = true
 schemars = { workspace = true, optional = true }
 serde.workspace = true
 serde_json.workspace = true

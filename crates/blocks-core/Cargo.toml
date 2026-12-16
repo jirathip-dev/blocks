@@ -1,0 +1,27 @@
+[package]
+name = "blocks-core"
+description = "The blocks contract: typed UI blocks, row diff and ops, the device stream protocol and the theme rules"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = true
+repository.workspace = true
+homepage.workspace = true
+keywords = ["ui", "server-driven-ui", "schema", "diff", "protocol"]
+categories = ["gui", "web-programming"]
+readme = "README.md"
+include = ["src/**", "README.md", "LICENSE"]
+
+[features]
+default = []
+schema = ["dep:schemars"]
+input = ["dep:blocks-macros"]
+
+[dependencies]
+blocks-macros = { workspace = true, optional = true }
+schemars = { workspace = true, optional = true }
+serde.workspace = true
+serde_json.workspace = true
+
+[lints]
+workspace = true

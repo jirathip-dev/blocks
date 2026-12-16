@@ -1,9 +1,9 @@
 about = "Mirror::hello rejects version drift beyond one version and empties have() whenever outdated"
-fix = "fix Mirror::hello or Mirror::have in crates/blocks/src/mirror.rs to satisfy the counterexample Kani printed"
-run = "{tool:kani} kani -p blocks --lib --exact --harness mirror::proofs::hello_version_window"
+fix = "fix Mirror::hello or Mirror::have in crates/blocks-core/src/mirror.rs to satisfy the counterexample Kani printed"
+run = "{tool:kani} kani -p blocks-core --lib --exact --harness mirror::proofs::hello_version_window"
 setup = ["rust"]
-paths = ["crates/blocks/src/mirror.rs", "Cargo.toml", "Cargo.lock"]
+paths = ["crates/blocks-core/src/mirror.rs", "Cargo.toml", "Cargo.lock"]
 budget_secs = 300
 
 [law]
-holds = ["crates/blocks/src/mirror.rs"]
+holds = ["crates/blocks-core/src/mirror.rs"]

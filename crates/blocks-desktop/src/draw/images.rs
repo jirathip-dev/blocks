@@ -1,4 +1,4 @@
-use blocks::{Image, Images, Label};
+use blocks_core::{Image, Images, Label};
 use egui::{vec2, Align, Layout, RichText, Ui, UiBuilder};
 
 use crate::bidi;

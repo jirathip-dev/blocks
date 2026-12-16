@@ -1,4 +1,4 @@
-use blocks::tree::{check, Drawn, Node};
+use blocks_core::tree::{check, Drawn, Node};
 
 fn who(n: &Node) -> String {
     n.id.as_ref()

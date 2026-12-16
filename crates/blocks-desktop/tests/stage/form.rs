@@ -41,7 +41,7 @@ fn a_typed_secret_stays_out_of_the_accessible_text_and_the_state_while_a_typed_t
         seen.push(run(vec![]));
     }
     let (_, last, update) = seen.pop().unwrap();
-    assert_eq!(last["who"], blocks::expr::Lit::Str("Ada".into()));
+    assert_eq!(last["who"], blocks_core::expr::Lit::Str("Ada".into()));
     assert!(!format!("{last:?}").contains("hunter2"), "{last:?}");
     let values = labels(&update);
     assert!(values.iter().any(|v| v == "Ada"), "{values:?}");
@@ -83,14 +83,14 @@ fn set_merges_new_field_defaults_without_clobbering_existing_edits() {
     drop(run(vec![egui::Event::Text("!".into())]));
     drop(run(vec![]));
     let edited = stage.state()["who"].clone();
-    assert_ne!(edited, blocks::expr::Lit::Str("init".into()));
+    assert_ne!(edited, blocks_core::expr::Lit::Str("init".into()));
     let second = serde_json::json!({"type": "form", "id": "f", "fields": [
         {"type": "text", "name": "who", "label": "Who", "value": "init"},
         {"type": "toggle", "name": "enabled", "label": "Enabled", "value": true}
     ]});
     stage.set(Some(&serde_json::from_value(second).unwrap()));
     assert_eq!(stage.state()["who"], edited);
-    assert_eq!(stage.state()["enabled"], blocks::expr::Lit::Bool(true));
+    assert_eq!(stage.state()["enabled"], blocks_core::expr::Lit::Bool(true));
 }
 
 #[test]
@@ -136,7 +136,7 @@ fn a_fields_optional_badge_draws_beside_its_label() {
 struct Drive {
     ctx: egui::Context,
     stage: Stage,
-    sent: Vec<blocks::Action>,
+    sent: Vec<blocks_core::Action>,
     tree: Option<egui::accesskit::TreeUpdate>,
 }
 
@@ -626,7 +626,7 @@ fn a_config_group_fold_button_sends_fold() {
 
 #[test]
 fn a_code_field_takes_digits_fills_from_paste_and_submits_once_full() {
-    let empty: [blocks::Action; 0] = [];
+    let empty: [blocks_core::Action; 0] = [];
     let prefilled = Drive::new(&serde_json::json!([
         {"type": "text", "name": "code", "label": "Pairing code", "code": 6, "value": "482913"}
     ]));
@@ -637,7 +637,7 @@ fn a_code_field_takes_digits_fills_from_paste_and_submits_once_full() {
     ]));
     typed.click("code", true);
     typed.typed("0a4b8");
-    assert_eq!(typed.stage.state()["code"], blocks::expr::Lit::Str("048".into()));
+    assert_eq!(typed.stage.state()["code"], blocks_core::expr::Lit::Str("048".into()));
     assert_eq!(typed.sent, empty);
     typed.typed("291");
     assert_eq!(typed.sent.len(), 1);

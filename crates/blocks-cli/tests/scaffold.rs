@@ -1,7 +1,8 @@
 use std::path::{Path, PathBuf};
 use std::process::Command;
 
-use blocks::{guard, Block, Built};
+use blocks_core::{Block, Built};
+use blocks_guard::guard;
 use serde_json::Value;
 
 const ALL_ARCHETYPES: [&str; 6] = [

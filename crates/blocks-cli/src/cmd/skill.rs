@@ -1,7 +1,7 @@
 use std::io::Write as _;
 use std::path::Path;
 
-use blocks::guard::{self, Config};
+use blocks_guard::guard::{self, Config};
 
 use crate::common::{files, pin};
 use crate::gen::skill as gen;

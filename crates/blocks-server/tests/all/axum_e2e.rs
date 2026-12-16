@@ -10,7 +10,7 @@ use std::time::Duration;
 use axum::extract::FromRequestParts;
 use axum::http::request::Parts;
 use axum::http::StatusCode;
-use blocks::{
+use blocks_core::{
     Action, Answer, Block, Frame, Have, Hello, Outdated, Screen, Shown, Stat, Sync as WireSync, Synced, Toast, Tone,
 };
 use blocks_server::axum::{router, AsyncScreenSource, Routes, SyncSource};

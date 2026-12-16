@@ -1,0 +1,27 @@
+[package]
+name = "blocks-guard"
+description = "The blocks guard: the lint, the catalog, the screen model and the test helpers over blocks screens"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = true
+repository.workspace = true
+homepage.workspace = true
+keywords = ["ui", "lint", "guard", "testing", "blocks"]
+categories = ["development-tools", "gui"]
+readme = "README.md"
+include = ["src/**", "README.md", "LICENSE"]
+
+[features]
+default = []
+schema = ["blocks-core/schema", "dep:schemars"]
+testing = []
+
+[dependencies]
+blocks-core.workspace = true
+schemars = { workspace = true, optional = true }
+serde.workspace = true
+serde_json.workspace = true
+
+[lints]
+workspace = true

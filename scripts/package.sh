@@ -22,11 +22,11 @@ bad=0
 npm pack --dry-run --json --ignore-scripts > "$out/npm.json"
 node -e 'for (const f of JSON.parse(require("node:fs").readFileSync(0, "utf8"))[0].files) console.log(f.path)' < "$out/npm.json" | sort > "$out/npm.txt"
 fit ci/package/npm.txt "$out/npm.txt" "the npm tarball" || bad=1
-for c in blocks-macros blocks blocks-desktop blocks-cli; do
+for c in blocks-macros blocks-core blocks-html blocks-guard blocks blocks-desktop blocks-cli; do
   cargo package --list --allow-dirty --locked -p "$c" | sort > "$out/$c.txt"
   fit "ci/package/$c.txt" "$out/$c.txt" "the $c crate" || bad=1
 done
-cargo publish --dry-run --no-verify --allow-dirty --locked -p blocks-macros -p blocks -p blocks-desktop -p blocks-cli || bad=1
+cargo publish --dry-run --no-verify --allow-dirty --locked -p blocks-macros -p blocks-core -p blocks-html -p blocks-guard -p blocks -p blocks-desktop -p blocks-cli || bad=1
 npm pack --silent --ignore-scripts --pack-destination "$out" > "$out/tgz"
 tgz=$out/$(cat "$out/tgz")
 npx --prefix web publint run "$tgz" --level error || bad=1

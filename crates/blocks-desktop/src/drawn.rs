@@ -1,7 +1,7 @@
 use std::collections::BTreeMap;
 
-use blocks::tree::Node;
-use blocks::Media;
+use blocks_core::tree::Node;
+use blocks_core::Media;
 use egui::Rect;
 
 use crate::act::Did;

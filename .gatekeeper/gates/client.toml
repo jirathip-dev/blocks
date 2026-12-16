@@ -4,7 +4,7 @@ budget_secs = 900
 when = "nightly"
 leg = "web"
 setup = ["rust", "node"]
-paths = ["demo/client/**", "crates/blocks/**", "web/**", "fixtures/client/**", "Cargo.*", "rust-toolchain.toml", "scripts/web-install.sh", ".gatekeeper/gates/client.toml"]
+paths = ["demo/client/**", "crates/blocks/**", "crates/blocks-core/**", "crates/blocks-html/**", "crates/blocks-guard/**", "web/**", "fixtures/client/**", "Cargo.*", "rust-toolchain.toml", "scripts/web-install.sh", ".gatekeeper/gates/client.toml"]
 run = """
 if [ "${GATEKEEPER_HOST:-}" != ci ]; then echo "client: CI's web leg runs it; a lane's host has no wasm32 target"; exit 0; fi
 set -e

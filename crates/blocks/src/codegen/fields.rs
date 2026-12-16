@@ -3,7 +3,7 @@ use std::path::Path;
 use serde_json::Value;
 
 use super::Files;
-use crate::kind::Word;
+use crate::Word;
 use crate::{
     site, tree, Block, Built, DateField, Field, Form, Import, Lang, Locale, PickerField, PickerLook, Screen, Submit,
     TextField, ToggleField, ToggleLook,

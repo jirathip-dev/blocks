@@ -1,7 +1,7 @@
 use std::collections::BTreeMap;
 use std::process::Command;
 
-use blocks::guard::{self, Config, Finding, Plan, PlanClock, Run, Seen};
+use blocks_guard::guard::{self, Config, Finding, Plan, PlanClock, Run, Seen};
 
 use super::files::{self, Fixture};
 use super::theme::Worn;

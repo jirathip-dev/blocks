@@ -1,14 +1,14 @@
 use std::collections::{BTreeMap, VecDeque};
 
-use blocks::catalog::{self, Card, Part, Slot};
-use blocks::theme::{
+use blocks_core::theme::{
     self, Easing, LabelCase, LabelRole, LookCode, PerMode, Scheme, SchemeName, Style, AXES, DEFAULT_STYLE,
 };
-use blocks::{
+use blocks_core::{
     Block, BuilderCtor, BuilderInfo, CascaderField, CascaderOption, ColourField, DateField, Field, NumberField,
     PickerField, ScanField, SearchField, SecretField, SignatureField, SliderField, TextField, TickField, TimeField,
     ToggleField, UploadField,
 };
+use blocks_guard::catalog::{self, Card, Part, Slot};
 use serde::Serialize;
 use serde_json::{Map, Value};
 
@@ -397,7 +397,7 @@ fn block_detail(name: &str, schema: &Value) -> Result<Value, String> {
     let ts_fn = ts_fn_name(name);
     let ts_builder = format!("{ts_fn}(fields: {rust_type})");
     let kind_schema = build_kind_schema(variant, &rust_type, defs);
-    let example = blocks::samples()
+    let example = blocks_core::samples()
         .into_iter()
         .find(|(k, _)| *k == name)
         .and_then(|(_, b)| serde_json::to_value(b).ok());

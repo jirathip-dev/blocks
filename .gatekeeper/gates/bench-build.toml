@@ -3,5 +3,5 @@ fix = "fix the build error in bench/ so the benchmark suite compiles cleanly"
 budget_secs = 900
 when = "nightly"
 setup = ["rust", "node"]
-paths = ["bench/**", "crates/blocks/**", "Cargo.*", "rust-toolchain.toml", ".gatekeeper/gates/bench-build.toml"]
+paths = ["bench/**", "crates/blocks/**", "crates/blocks-core/**", "crates/blocks-html/**", "crates/blocks-guard/**", "Cargo.*", "rust-toolchain.toml", ".gatekeeper/gates/bench-build.toml"]
 run = "cd bench && cargo build --locked && cd .. && npm --prefix bench ci --no-audit --no-fund && npm --prefix bench run build && node --check bench/run.js"

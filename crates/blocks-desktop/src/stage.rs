@@ -1,9 +1,9 @@
 use std::rc::Rc;
 
-use blocks::behave::{forms, lit, start, view};
-use blocks::expr::{eval, Lit, State};
-use blocks::tree::{expect, Node};
-use blocks::{AppBlock, Block, Built};
+use blocks_core::behave::{forms, lit, start, view};
+use blocks_core::expr::{eval, Lit, State};
+use blocks_core::tree::{expect, Node};
+use blocks_core::{AppBlock, Block, Built};
 use egui::{Frame, Ui};
 use serde_json::Value;
 
@@ -68,7 +68,7 @@ impl Kit {
 
     /// The kinds the kit has views for, as `check`, `lint` and `gate` take them.
     #[must_use]
-    pub fn names(&self) -> &blocks::Extensions {
+    pub fn names(&self) -> &blocks_core::Extensions {
         self.apps.names()
     }
 

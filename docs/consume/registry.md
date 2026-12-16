@@ -1,10 +1,12 @@
 # Consuming blocks: registry setup (the owner, once)
 
 The owner adds a GitLab trusted publisher on each registry, for the GitLab project `guyjrt/blocks` and the CI file
-`.gitlab-ci.yml`, no environment: on crates.io for `blocks-macros`, `blocks`, `blocks-desktop` and `blocks-cli` (each
-crate's Settings → Trusted Publishing), on npm for `@jirathip-dev/blocks` (the package's Settings → Trusted Publisher →
-GitLab CI/CD). A new crate's Settings page exists only once the crate does (`blocks-macros`, `blocks-desktop`), so its
-first version is published by hand, after which `scripts/publish.sh` skips a version that is already there.
+`.gitlab-ci.yml`, no environment: on crates.io for `blocks-macros`, `blocks-core`, `blocks-html`, `blocks-guard`,
+`blocks`, `blocks-desktop` and `blocks-cli` (each crate's Settings → Trusted Publishing), on npm for
+`@jirathip-dev/blocks` (the package's Settings → Trusted Publisher → GitLab CI/CD). A new crate's Settings page exists
+only once the crate does (`blocks-macros`, `blocks-desktop`, and, from #1088, `blocks-core`, `blocks-html` and
+`blocks-guard`), so its first version is published by hand, with no token step in CI, after which `scripts/publish.sh`
+skips a version that is already there.
 
 `v2.1` was tagged before this and is not published; the first published version is `v2.2`.
 

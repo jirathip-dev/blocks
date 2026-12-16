@@ -1,4 +1,4 @@
-use blocks::{Settled, Tone};
+use blocks_core::{Settled, Tone};
 use egui::emath::Numeric;
 use egui::{Align, Button, Id, Label, Layout, RichText, Role, TextWrapMode, Ui, WidgetInfo};
 

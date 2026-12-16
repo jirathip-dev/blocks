@@ -1,4 +1,4 @@
-use blocks::{Run, Time};
+use blocks_core::{Run, Time};
 use egui::{Button, RichText, Ui};
 use serde_json::{Map, Value};
 

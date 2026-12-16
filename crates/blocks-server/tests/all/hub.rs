@@ -5,7 +5,7 @@ use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
 
-use blocks::{
+use blocks_core::{
     Action, Answer, Block, Bye, Frame, Have, Hello, Mirror, Outdated, Screen, Shown, Stat, Sync, Toast, Tone, Why,
     SCHEMA_VERSION,
 };
@@ -204,7 +204,7 @@ pub(crate) fn sync_open(
     screen: &str,
     rev: Option<u64>,
     now: std::time::Instant,
-) -> blocks::Synced {
+) -> blocks_core::Synced {
     hub.sync(
         src,
         caller,
@@ -218,7 +218,7 @@ pub(crate) fn sync_open(
     .expect("sync")
 }
 
-pub(crate) fn mirror_with_screen(screen: &str, synced: blocks::Synced) -> Mirror {
+pub(crate) fn mirror_with_screen(screen: &str, synced: blocks_core::Synced) -> Mirror {
     let mut mirror = Mirror::default();
     mirror.open(screen);
     let sent = mirror.have();

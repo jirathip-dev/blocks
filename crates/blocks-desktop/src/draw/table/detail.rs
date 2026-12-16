@@ -1,4 +1,4 @@
-use blocks::{Column, RowDetail, Table, TableRow};
+use blocks_core::{Column, RowDetail, Table, TableRow};
 use egui::{pos2, vec2, Button, Id, Rect, RichText, Shape, Ui, UiBuilder};
 
 use crate::act;

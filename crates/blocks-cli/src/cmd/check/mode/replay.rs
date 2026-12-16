@@ -1,4 +1,4 @@
-use blocks::guard::{self, Held, Scope};
+use blocks_guard::guard::{self, Held, Scope};
 
 use crate::common::args::{self, value};
 use crate::common::out::{self, Format};

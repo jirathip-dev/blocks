@@ -12,7 +12,7 @@ use axum::http::{HeaderMap, HeaderName, HeaderValue, StatusCode};
 use axum::response::{IntoResponse, Response};
 use axum::routing::{get, post};
 use axum::Router;
-use blocks::{MediaType, Sync as WireSync};
+use blocks_core::{MediaType, Sync as WireSync};
 use futures_core::Stream as FuturesStream;
 use serde::Deserialize;
 use tokio::sync::futures::OwnedNotified;

@@ -1,6 +1,6 @@
 use std::collections::{BTreeMap, BTreeSet};
 
-use blocks::guard::{self, Baseline, Finding, Held, Outcome, Scope, Seen};
+use blocks_guard::guard::{self, Baseline, Finding, Held, Outcome, Scope, Seen};
 
 use super::args::{self, number, value, Args};
 use super::files::{self, Fixture};
@@ -176,7 +176,7 @@ fn lint_screens(
     config: &guard::Config,
     screens: &BTreeMap<String, Fixture>,
     kinds: &[&str],
-    caps: Option<&[blocks::layout::Capability]>,
+    caps: Option<&[blocks_core::layout::Capability]>,
     tones: &[String],
     scope: &mut Scope,
 ) -> Result<Vec<Finding>, String> {
@@ -292,7 +292,7 @@ fn on_base(
         if let Some(v) = files::at_base::<serde_json::Value>(mb, &fx.path)? {
             held.on_base.insert(name.clone());
             held.hatched
-                .insert(name.clone(), guard::hatches(&blocks::Built::new(v), kinds));
+                .insert(name.clone(), guard::hatches(&blocks_core::Built::new(v), kinds));
         }
     }
     held.base = Some(was);

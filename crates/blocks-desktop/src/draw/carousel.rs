@@ -1,4 +1,4 @@
-use blocks::{Carousel, CarouselIndicator, CarouselWidth};
+use blocks_core::{Carousel, CarouselIndicator, CarouselWidth};
 use egui::accesskit::Role;
 use egui::{
     vec2, Align, Button, EventFilter, Frame, Id, Key, Layout, Margin, Rect, RichText, ScrollArea, Sense, Stroke, Ui,

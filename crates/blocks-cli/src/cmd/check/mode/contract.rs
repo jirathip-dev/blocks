@@ -1,8 +1,8 @@
 use std::path::Path;
 
-use blocks::guard::contract::{self, ContractReport, ContractWaivers, Inventory};
-use blocks::guard::{self, Finding, Outcome, Severity};
-use blocks::Built;
+use blocks_core::Built;
+use blocks_guard::guard::contract::{self, ContractReport, ContractWaivers, Inventory};
+use blocks_guard::guard::{self, Finding, Outcome, Severity};
 
 use crate::common::args::{self, value};
 use crate::common::files;

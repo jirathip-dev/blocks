@@ -1,4 +1,4 @@
-use blocks::{Act, Fields, Message, Reaction};
+use blocks_core::{Act, Fields, Message, Reaction};
 use egui::accesskit::{Role, Toggled};
 use egui::emath::{Numeric, TSTransform};
 use egui::{vec2, Align, Button, CornerRadius, Key, Layout, Rect, Response, RichText, Sense, Stroke, TextWrapMode, Ui, Vec2};

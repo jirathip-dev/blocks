@@ -1,4 +1,4 @@
-use blocks::Editor;
+use blocks_core::Editor;
 
 use crate::cx::Draw;
 

@@ -1,4 +1,4 @@
-use blocks::Form;
+use blocks_core::Form;
 
 use crate::cx::Draw;
 

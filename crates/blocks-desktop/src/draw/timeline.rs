@@ -1,4 +1,4 @@
-use blocks::Timeline;
+use blocks_core::Timeline;
 
 use crate::cx::Draw;
 

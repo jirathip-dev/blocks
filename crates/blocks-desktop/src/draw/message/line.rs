@@ -1,4 +1,4 @@
-use blocks::{Activity, Message, MessageLook};
+use blocks_core::{Activity, Message, MessageLook};
 use egui::emath::Numeric;
 use egui::{pos2, vec2, Button, Label, Rect, RichText, Sense, Stroke, TextStyle, TextWrapMode, Ui, WidgetText};
 

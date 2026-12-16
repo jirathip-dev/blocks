@@ -1,8 +1,8 @@
 #!/bin/sh
 set -eu
 out=${1:?usage: compat.sh <dir>, the last release tag of this version and the one before on the fixtures of today (docs/consume.md)}
-v=$(sed -n 's/^pub const SCHEMA_VERSION: u8 = \([0-9]*\);$/\1/p' crates/blocks/src/lib.rs)
-[ -n "$v" ] || { echo "compat: no SCHEMA_VERSION in crates/blocks/src/lib.rs" >&2; exit 2; }
+v=$(sed -n 's/^pub const SCHEMA_VERSION: u8 = \([0-9]*\);$/\1/p' crates/blocks-core/src/lib.rs)
+[ -n "$v" ] || { echo "compat: no SCHEMA_VERSION in crates/blocks-core/src/lib.rs" >&2; exit 2; }
 for w in "$v" "$((v - 1))"; do
   t=$(git tag -l "v$w.*" --sort=-v:refname | head -n 1)
   if [ -z "$t" ]; then

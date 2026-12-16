@@ -1,5 +1,5 @@
-use blocks::theme::Theme;
-use blocks::{Figure, Tone};
+use blocks_core::theme::Theme;
+use blocks_core::{Figure, Tone};
 use egui::{vec2, Align2, Color32, FontId, Sense, Ui};
 
 use crate::bidi;

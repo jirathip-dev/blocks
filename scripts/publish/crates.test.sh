@@ -11,6 +11,9 @@ unset CRT ID
 if run "--crates v3.2" 3.2.0 3.1.0; then fail "--crates bypassed version check"; fi
 test ! -e "$t/tools" || fail "--crates mismatch called tools: $(cat "$t/tools")"
 printf '{"name":"blocks-macros","vers":"3.2.0"}\n' > "$t/crate-blocks-macros"
+printf '{"name":"blocks-core","vers":"3.2.0"}\n' > "$t/crate-blocks-core"
+printf '{"name":"blocks-html","vers":"3.2.0"}\n' > "$t/crate-blocks-html"
+printf '{"name":"blocks-guard","vers":"3.2.0"}\n' > "$t/crate-blocks-guard"
 printf '{"name":"blocks","vers":"3.1.0"}\n{"name":"blocks","vers":"3.2.0"}\n' > "$t/crate-blocks"
 printf '{"name":"blocks-desktop","vers":"3.2.0"}\n' > "$t/crate-blocks-desktop"
 printf '{"name":"blocks-cli","vers":"3.1.0"}\n' > "$t/crate-blocks-cli"

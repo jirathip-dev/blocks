@@ -1,4 +1,4 @@
-use blocks::{Skeleton, SkeletonHeight, SkeletonVariant, SkeletonWidth, COLUMNS, LOADING};
+use blocks_core::{Skeleton, SkeletonHeight, SkeletonVariant, SkeletonWidth, COLUMNS, LOADING};
 use egui::emath::Numeric;
 use egui::{pos2, vec2, CornerRadius, Rect, Sense, Stroke, StrokeKind, Ui};
 

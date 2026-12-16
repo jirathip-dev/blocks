@@ -1,7 +1,7 @@
 use std::borrow::Cow;
 use std::ops::Range;
 
-use blocks::{Act, Bar, Block, Row, RowRail, RowTick, Shown, Tone, Toned};
+use blocks_core::{Act, Bar, Block, Row, RowRail, RowTick, Shown, Tone, Toned};
 use egui::text::{LayoutJob, TextFormat};
 use egui::{
     pos2, vec2, Align, Button, Checkbox, Id, Layout, Rect, Response, RichText, Sense, TextStyle, TextWrapMode, Ui,
@@ -499,7 +499,7 @@ fn hit_runs(text: &str, hits: &[[u32; 2]]) -> Vec<(Range<usize>, bool)> {
             (a, b)
         })
         .collect();
-    blocks::hit_runs(spans, text.len())
+    blocks_core::hit_runs(spans, text.len())
 }
 
 fn tile(b: &Row, ui: &mut Ui, cx: &mut Cx<'_>) {
@@ -543,7 +543,7 @@ fn tile(b: &Row, ui: &mut Ui, cx: &mut Cx<'_>) {
     super::peek::draw(b, true, ui, cx);
 }
 
-fn draw_figure(f: &blocks::Figure, id: &str, ui: &mut Ui, cx: &Cx<'_>) {
+fn draw_figure(f: &blocks_core::Figure, id: &str, ui: &mut Ui, cx: &Cx<'_>) {
     if super::stack::has(f) {
         let own = super::stack::draw(f, FACE_ROW, cx.look.bg(ui), ui, cx, id).width();
         ui.add_space((cx.slot - own).max(0.0));

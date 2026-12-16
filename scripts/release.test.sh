@@ -4,7 +4,7 @@ here=$(cd "$(dirname "$0")/.." && pwd)
 t=$(mktemp -d)
 trap 'rm -rf "$t"' EXIT
 export HOME="$t" GIT_CONFIG_NOSYSTEM=1 GIT_AUTHOR_NAME=t GIT_AUTHOR_EMAIL=t@t.test GIT_COMMITTER_NAME=t GIT_COMMITTER_EMAIL=t@t.test
-mkdir -p "$t/bin" "$t/repo/crates/blocks/src"
+mkdir -p "$t/bin" "$t/repo/crates/blocks-core/src"
 for b in npm cargo; do
   printf '#!/bin/sh\ncase "$*" in\n"view "*) exit 1 ;;\n"run "*) cat "$FAKE/evals" ;;\n*) echo "%s $*" >> "$FAKE/calls" ;;\nesac\n' "$b" > "$t/bin/$b"
 done
@@ -13,7 +13,7 @@ printf '9 cases, 0 failed\n' > "$t/evals"
 chmod +x "$t/bin/npm" "$t/bin/cargo" "$t/bin/curl"
 cd "$t/repo"
 git init -q
-printf 'pub const SCHEMA_VERSION: u8 = 3;\n' > crates/blocks/src/lib.rs
+printf 'pub const SCHEMA_VERSION: u8 = 3;\n' > crates/blocks-core/src/lib.rs
 commit() {
   dv=${4:-=$1}
   printf '[workspace.package]\nversion = "%s"\nrepository = "https://github.com/jirathip-dev/blocks"\n\n[workspace.dependencies]\nblocks = { path = "crates/blocks", version = "%s" }\nblocks-macros = { path = "crates/blocks-macros", version = "=%s" }\n' "$1" "$dv" "$1" > Cargo.toml

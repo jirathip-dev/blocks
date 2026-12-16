@@ -1,4 +1,4 @@
-use blocks::{Figure, Person};
+use blocks_core::{Figure, Person};
 use egui::{pos2, vec2, Align2, Color32, FontId, Rect, Sense, Stroke, Ui, WidgetInfo};
 
 use super::mood::Turned;

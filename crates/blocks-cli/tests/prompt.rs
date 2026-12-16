@@ -14,8 +14,9 @@ fn blocks(args: &[&str]) -> (i32, String, String) {
 #[test]
 fn prompt_prints_the_catalogs_prompt_and_its_size() {
     let file = "fixtures/evals/catalogs/ask.json";
-    let catalog = blocks::catalog::Catalog::read(&std::fs::read_to_string(Path::new("../..").join(file)).unwrap());
-    let want = blocks::model::prompt(&catalog.unwrap());
+    let catalog =
+        blocks_guard::catalog::Catalog::read(&std::fs::read_to_string(Path::new("../..").join(file)).unwrap());
+    let want = blocks_guard::model::prompt(&catalog.unwrap());
     let (code, out, err) = blocks(&["prompt", file]);
     assert_eq!((code, out.as_str()), (0, want.as_str()), "{err}");
     assert_eq!(err, format!("{} characters\n", want.chars().count()));

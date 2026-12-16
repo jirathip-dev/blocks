@@ -1,8 +1,8 @@
-use blocks::theme::{
+use blocks_core::theme::{
     default, Buttons, Corners, LabelCase, LabelRole, Mode, PerMode, ProseMetrics, ProseRole, Scheme, Sizes, Style,
     Surface, Tokens,
 };
-use blocks::{ProsePreset, ProseRhythm, Tone};
+use blocks_core::{ProsePreset, ProseRhythm, Tone};
 use egui::emath::Numeric;
 use egui::epaint::text::{FontData, FontInsert, FontPriority, InsertFontFamily};
 use egui::{vec2, Color32, CornerRadius, CursorIcon, FontFamily, Frame, Margin, Shadow, Stroke, TextStyle, Ui};
@@ -189,7 +189,7 @@ impl Look {
         } else {
             Mode::Light
         });
-        let hues = blocks::theme::series(mode);
+        let hues = blocks_core::theme::series(mode);
         hues.get(i % hues.len()).map_or_else(|| self.lead(ui), |h| color(h))
     }
 

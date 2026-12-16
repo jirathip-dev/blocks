@@ -1,5 +1,5 @@
-use blocks::theme::LabelRole;
-use blocks::{Choice, ChoiceMode, ChoiceOption};
+use blocks_core::theme::LabelRole;
+use blocks_core::{Choice, ChoiceMode, ChoiceOption};
 use egui::{vec2, Button, Id, RichText, ScrollArea, Ui};
 use serde_json::Value;
 

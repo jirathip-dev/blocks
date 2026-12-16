@@ -1,4 +1,4 @@
-use blocks::{Command, CommandItem, EmptyState, Found};
+use blocks_core::{Command, CommandItem, EmptyState, Found};
 use egui::text::{LayoutJob, TextWrapping};
 use egui::accesskit::Role;
 use egui::{
@@ -211,6 +211,6 @@ fn item(f: &Found<'_>, active: bool, ui: &mut Ui, cx: &mut Cx<'_>) {
     }
 }
 
-fn blocks_text(l: &blocks::Label, cx: &Cx<'_>) -> String {
+fn blocks_text(l: &blocks_core::Label, cx: &Cx<'_>) -> String {
     crate::text::shown(&l.text, cx.values(), cx.now)
 }

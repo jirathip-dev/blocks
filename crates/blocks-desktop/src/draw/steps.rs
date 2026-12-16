@@ -1,6 +1,6 @@
 mod ticks;
 
-use blocks::Steps;
+use blocks_core::Steps;
 
 use crate::cx::Draw;
 

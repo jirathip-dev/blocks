@@ -1,4 +1,4 @@
-use blocks::Scene;
+use blocks_core::Scene;
 
 use crate::cx::Draw;
 

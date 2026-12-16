@@ -1,4 +1,4 @@
-use blocks::{Choice, ChoiceLayout, ChoiceOption, ChoiceStyle, Picked};
+use blocks_core::{Choice, ChoiceLayout, ChoiceOption, ChoiceStyle, Picked};
 use egui::{vec2, Button, RichText, Ui};
 use serde_json::Value;
 
@@ -39,7 +39,7 @@ fn full(b: &Choice, ui: &mut Ui, cx: &mut Cx<'_>) {
         answers(b, selected, ui, cx);
     }
     if let Some(d) = &b.default {
-        let t = blocks::Time {
+        let t = blocks_core::Time {
             until: Some(d.until.clone()),
             label: d.label.clone(),
             since: None,

@@ -774,7 +774,7 @@ fn a_dead_control_is_refused_and_an_undeclared_handler_only_when_handlers_are_li
 }
 
 fn guard_what(id: &str) -> &'static str {
-    blocks::guard::rule(id).unwrap().what
+    blocks_guard::guard::rule(id).unwrap().what
 }
 
 const CAPABILITY_SCREEN: &str = r#"{ "type": "screen", "id": "chat", "title": "Chat", "blocks": [

@@ -1,4 +1,4 @@
-use blocks::{Block, Density, List, ListStyle};
+use blocks_core::{Block, Density, List, ListStyle};
 use egui::{vec2, ScrollArea, Ui};
 
 use crate::cx::{Cx, Draw};

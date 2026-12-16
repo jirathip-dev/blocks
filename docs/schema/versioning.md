@@ -1,6 +1,6 @@
 # Versioning
 
-`SCHEMA_VERSION` (in `crates/blocks/src/lib.rs`, and in the schema's `$id`, `schemaVersion` in TS and
+`SCHEMA_VERSION` (in `crates/blocks-core/src/lib.rs`, and in the schema's `$id`, `schemaVersion` in TS and
 `blocksSchemaVersion` in Swift) is the wire's major version. It changes only with a breaking change.
 
 | A newer server sends | Version | What an older client does |

@@ -1,4 +1,4 @@
-use blocks::{Act, Nav, NavCrumb};
+use blocks_core::{Act, Nav, NavCrumb};
 use egui::accesskit::AriaCurrent;
 use egui::{vec2, Button, RichText, Ui};
 
@@ -45,7 +45,7 @@ pub(super) fn draw(b: &Nav, ui: &mut Ui, cx: &mut Cx<'_>) {
 }
 
 fn icon(ui: &mut Ui, item: &NavCrumb, ink: egui::Color32) {
-    if let Some(i) = item.icon.as_deref().and_then(blocks::theme::icon) {
+    if let Some(i) = item.icon.as_deref().and_then(blocks_core::theme::icon) {
         super::super::sidebar::line_icon(ui, i, ink);
     }
 }

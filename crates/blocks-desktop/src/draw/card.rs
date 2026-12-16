@@ -2,7 +2,7 @@ mod parts;
 
 pub(super) use parts::{chips, pill};
 
-use blocks::{ButtonsAt, Card};
+use blocks_core::{ButtonsAt, Card};
 use egui::Ui;
 
 use crate::act;
@@ -12,8 +12,8 @@ use crate::menu;
 pub(super) const DRAW: Option<Draw<Card>> = Some(draw);
 
 fn draw(b: &Card, ui: &mut Ui, cx: &mut Cx<'_>) {
-    if cx.prose != blocks::theme::ProseRole::Compact {
-        cx.prose = blocks::theme::ProseRole::Body;
+    if cx.prose != blocks_core::theme::ProseRole::Compact {
+        cx.prose = blocks_core::theme::ProseRole::Body;
     }
     cx.look.surface(ui, b.tone.as_ref()).show(ui, |ui| {
         ui.set_width(ui.available_width());

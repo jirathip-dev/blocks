@@ -106,6 +106,17 @@ dependencies = [
 name = "blocks"
 version = "3.4.0"
 dependencies = [
+ "blocks-core",
+ "blocks-guard",
+ "blocks-html",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "blocks-core"
+version = "3.4.0"
+dependencies = [
  "serde",
  "serde_json",
 ]
@@ -114,7 +125,7 @@ dependencies = [
 name = "blocks-desktop"
 version = "3.4.0"
 dependencies = [
- "blocks",
+ "blocks-core",
  "egui",
  "icu_segmenter",
  "image",
@@ -130,6 +141,24 @@ dependencies = [
  "blocks-desktop",
  "eframe",
  "wasm-bindgen-futures",
+]
+
+[[package]]
+name = "blocks-guard"
+version = "3.4.0"
+dependencies = [
+ "blocks-core",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "blocks-html"
+version = "3.4.0"
+dependencies = [
+ "blocks-core",
+ "serde",
+ "serde_json",
 ]
 
 [[package]]

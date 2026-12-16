@@ -3,7 +3,7 @@ use std::io::Write as _;
 use std::path::Path;
 use std::process::{Command, Stdio};
 
-use blocks::guard::Config;
+use blocks_guard::guard::Config;
 use serde::de::DeserializeOwned;
 use serde::Serialize;
 

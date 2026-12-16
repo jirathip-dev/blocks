@@ -1,5 +1,5 @@
-use blocks::gesture::{Dir, Nudge, Rules};
-use blocks::{Block, Board, CardMove, Fields, Gesture, Section};
+use blocks_core::gesture::{Dir, Nudge, Rules};
+use blocks_core::{Block, Board, CardMove, Fields, Gesture, Section};
 use egui::accesskit::{Action, ActionData, CustomAction, Role};
 use egui::emath::Numeric;
 use egui::{
@@ -33,7 +33,7 @@ pub(super) fn lane(b: &Section, ui: &mut Ui, cx: &mut Cx<'_>) {
     });
     if n == 0 {
         let empty = b.blocks.iter().find_map(|x| match x {
-            Block::List(l) => Some(l.empty.as_ref().map(blocks::EmptyState::title)),
+            Block::List(l) => Some(l.empty.as_ref().map(blocks_core::EmptyState::title)),
             _ => None,
         });
         let empty = empty.flatten().unwrap_or("No cards");

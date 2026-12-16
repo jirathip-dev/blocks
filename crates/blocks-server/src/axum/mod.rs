@@ -6,7 +6,7 @@ use std::sync::Arc;
 
 use axum::extract::FromRequestParts;
 use axum::Router;
-use blocks::{Action, Answer, Block};
+use blocks_core::{Action, Answer, Block};
 
 use crate::error::{ActionError, ScreenError};
 use crate::hub::Hub;

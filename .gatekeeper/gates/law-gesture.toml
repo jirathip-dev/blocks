@@ -1,9 +1,9 @@
 about = "gesture::step sends only on changed preview release, taps only on pressed release, cancels active phases to idle, and holds Sent until an Answer"
-fix = "fix the gesture::step transition in crates/blocks/src/gesture.rs to satisfy the counterexample Kani printed"
-run = "{tool:kani} kani -p blocks --lib --exact --harness gesture::proofs::step_invariants"
+fix = "fix the gesture::step transition in crates/blocks-core/src/gesture.rs to satisfy the counterexample Kani printed"
+run = "{tool:kani} kani -p blocks-core --lib --exact --harness gesture::proofs::step_invariants"
 setup = ["rust"]
-paths = ["crates/blocks/src/gesture.rs", "Cargo.toml", "Cargo.lock"]
+paths = ["crates/blocks-core/src/gesture.rs", "Cargo.toml", "Cargo.lock"]
 budget_secs = 300
 
 [law]
-holds = ["crates/blocks/src/gesture.rs"]
+holds = ["crates/blocks-core/src/gesture.rs"]

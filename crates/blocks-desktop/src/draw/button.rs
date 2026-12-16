@@ -1,5 +1,5 @@
-use blocks::theme::{Buttons, LabelRole};
-use blocks::{Button, ButtonStyle, Tone};
+use blocks_core::theme::{Buttons, LabelRole};
+use blocks_core::{Button, ButtonStyle, Tone};
 use egui::{pos2, vec2, AtomExt, Button as Press, Color32, CornerRadius, Response, RichText, Stroke, Ui};
 
 use crate::act;
@@ -53,7 +53,7 @@ fn draw(b: &Button, ui: &mut Ui, cx: &mut Cx<'_>) {
     }
 }
 
-fn draw_split(b: &Button, items: &[blocks::Act], ui: &mut Ui, cx: &mut Cx<'_>) {
+fn draw_split(b: &Button, items: &[blocks_core::Act], ui: &mut Ui, cx: &mut Cx<'_>) {
     let base = base_radius(cx);
     let (first_corner, last_corner) = split_corners(base, cx.joined);
     let tap = b.tap.as_ref();

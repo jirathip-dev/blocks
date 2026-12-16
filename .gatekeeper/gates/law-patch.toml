@@ -1,10 +1,10 @@
 # #1275 moved patch::place and patch::pull to patch/place.rs and narrowed this law to that file.
 about = "patch::place inserts at the exact before/after/tail position and patch::pull removes by id to restore the original list"
-fix = "fix patch::place or patch::pull in crates/blocks/src/patch/place.rs to satisfy the counterexample Kani printed"
-run = "{tool:kani} kani -p blocks --lib --exact --harness patch::place::proofs::place_and_pull_round_trip"
+fix = "fix patch::place or patch::pull in crates/blocks-core/src/patch/place.rs to satisfy the counterexample Kani printed"
+run = "{tool:kani} kani -p blocks-core --lib --exact --harness patch::place::proofs::place_and_pull_round_trip"
 setup = ["rust"]
-paths = ["crates/blocks/src/patch/place.rs", "Cargo.toml", "Cargo.lock"]
+paths = ["crates/blocks-core/src/patch/place.rs", "Cargo.toml", "Cargo.lock"]
 budget_secs = 300
 
 [law]
-holds = ["crates/blocks/src/patch/place.rs"]
+holds = ["crates/blocks-core/src/patch/place.rs"]

@@ -1,8 +1,8 @@
 use std::collections::BTreeMap;
 use std::path::Path;
 
-use blocks::theme::Mode;
-use blocks::tree::{Shot, Step};
+use blocks_core::theme::Mode;
+use blocks_core::tree::{Shot, Step};
 use blocks_desk::{echo, Desk, Want};
 use blocks_desktop::{Kit, Look};
 use serde::de::DeserializeOwned;

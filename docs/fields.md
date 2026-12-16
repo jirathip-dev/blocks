@@ -50,8 +50,8 @@ Form::new(vec![
 
 | Part | File |
 |---|---|
-| its shape, words, role and sample | `crates/blocks/src/kind/field/<type>.rs`, plus one line in `fields!` in its `mod.rs` |
-| the static page | `crates/blocks/src/site/field/<type>.rs`, plus one line in `VIEWS` in its `mod.rs` |
+| its shape, words, role and sample | `crates/blocks-core/src/kind/field/<type>.rs`, plus one line in `fields!` in its `mod.rs` |
+| the static page | `crates/blocks-html/src/site/field/<type>.rs`, plus one line in `VIEWS` in its `mod.rs` |
 | the HTML view | `web/src/render/field/<type>.ts`; `web/src/gen/fields.ts` lists it after `just gen` |
 | SwiftUI | `swift/Sources/BlocksUI/Field/<Type>Field.swift`, plus one line in `FieldRow.swift`'s switch |
 

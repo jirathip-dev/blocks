@@ -1,8 +1,8 @@
 use std::path::{Path, PathBuf};
 
-use blocks::theme::{default, Mode};
-use blocks::tree::{Node, Step};
-use blocks::Block;
+use blocks_core::theme::{default, Mode};
+use blocks_core::tree::{Node, Step};
+use blocks_core::Block;
 use blocks_desk::{Desk, Shot};
 use blocks_desktop::{Kit, Look};
 use egui::emath::Numeric;
@@ -194,7 +194,7 @@ fn sidebar(home: Option<&str>, inbox: &str) -> Block {
 
 fn side_px(screen: Block) -> Vec<[u8; 4]> {
     let s = shot(light(screen).size(1440, 900));
-    assert_eq!(find(&s.tree, "side").drawn, blocks::tree::Drawn::Native);
+    assert_eq!(find(&s.tree, "side").drawn, blocks_core::tree::Drawn::Native);
     let (w, _, px) = decode(&s.png);
     inside(&px, w, find(&s.tree, "side").rect.unwrap())
 }

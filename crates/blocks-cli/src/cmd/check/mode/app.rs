@@ -1,7 +1,7 @@
 use std::collections::BTreeSet;
 
-use blocks::guard::{self, Config, Severity};
-use blocks::Built;
+use blocks_core::Built;
+use blocks_guard::guard::{self, Config, Severity};
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 

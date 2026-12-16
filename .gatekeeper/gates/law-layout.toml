@@ -1,9 +1,9 @@
 about = "Route::current matches only the same node and longest whole-segment prefix without confusing partial segment names"
-fix = "fix Route::parse or Route::current in crates/blocks/src/layout.rs to satisfy the counterexample Kani printed"
-run = "{tool:kani} kani -p blocks --lib --exact --harness layout::proofs::route_current_whole_segment"
+fix = "fix Route::parse or Route::current in crates/blocks-core/src/layout.rs to satisfy the counterexample Kani printed"
+run = "{tool:kani} kani -p blocks-core --lib --exact --harness layout::proofs::route_current_whole_segment"
 setup = ["rust"]
-paths = ["crates/blocks/src/layout.rs", "Cargo.toml", "Cargo.lock"]
+paths = ["crates/blocks-core/src/layout.rs", "Cargo.toml", "Cargo.lock"]
 budget_secs = 300
 
 [law]
-holds = ["crates/blocks/src/layout.rs"]
+holds = ["crates/blocks-core/src/layout.rs"]

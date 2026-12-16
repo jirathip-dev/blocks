@@ -1,6 +1,6 @@
-use blocks::expr::{Expr, Lit, State};
-use blocks::layout::{self, Content, Contract, Node, Place};
-use blocks::{Block, Button, List, Set, Stat, Tap, Text, Tile, Tone};
+use blocks_core::expr::{Expr, Lit, State};
+use blocks_core::layout::{self, Content, Contract, Node, Place};
+use blocks_core::{Block, Button, List, Set, Stat, Tap, Text, Tile, Tone};
 
 use crate::ui::{b, heading, listing, marked, page, row, section, text, Page};
 
@@ -28,7 +28,7 @@ fn screens<'a>(n: &'a Node, out: &mut Vec<&'a Node>) {
 fn tile(value: &str, unit: &str, label: &str) -> Tile {
     Tile {
         label: label.into(),
-        value: blocks::Shown::Text(value.into()),
+        value: blocks_core::Shown::Text(value.into()),
         unit: (!unit.is_empty()).then(|| unit.into()),
         ..Tile::default()
     }

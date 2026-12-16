@@ -1,4 +1,4 @@
-use blocks::{Act, Button, Toolbar, ToolbarItem, ToolbarPriority, ToolbarStyle};
+use blocks_core::{Act, Button, Toolbar, ToolbarItem, ToolbarPriority, ToolbarStyle};
 use egui::{
     pos2, vec2, Align, Button as Press, Layout, Rect, RichText, Role, Sense, Stroke, TextWrapMode, Ui, UiBuilder,
     WidgetInfo,
@@ -169,7 +169,7 @@ fn joined(label: &str, group: &[ToolbarItem], ui: &mut Ui, cx: &mut Cx<'_>) {
     for x in seams {
         ui.painter().vline(x, rect.y_range(), edge);
     }
-    let radius = if cx.look.buttons() == blocks::theme::Buttons::Pill {
+    let radius = if cx.look.buttons() == blocks_core::theme::Buttons::Pill {
         egui::CornerRadius::same(255)
     } else {
         cx.look.radius()

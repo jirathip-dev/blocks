@@ -1,7 +1,7 @@
 use std::f32::consts::FRAC_PI_2;
 
-use blocks::theme::Easing;
-use blocks::{Mood, Pose, BACK};
+use blocks_core::theme::Easing;
+use blocks_core::{Mood, Pose, BACK};
 use egui::emath::{Numeric, Rot2};
 use egui::epaint::TextShape;
 use egui::{pos2, vec2, Align2, Color32, FontId, Id, Pos2, Rect, Shape, Stroke, Ui};
@@ -131,7 +131,7 @@ pub(super) fn ring(ui: &Ui, cx: &Cx<'_>, mood: Option<&Mood>, spot: Rect, t: Tur
         return;
     }
     let look = cx.look;
-    let tone = look.tone(ui, Some(&blocks::Tone::Warn));
+    let tone = look.tone(ui, Some(&blocks_core::Tone::Warn));
     let gap = RING / 2.0;
     let out = spot.expand(gap + RING / 2.0);
     if round {

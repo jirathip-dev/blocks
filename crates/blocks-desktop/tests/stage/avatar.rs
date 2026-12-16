@@ -67,7 +67,7 @@ fn a_top_row_tile_is_a_wide_enough_button_whose_click_sends_its_tap() {
     assert_eq!(sent(&did), [("crit".into(), "open-crit".into(), serde_json::json!({}))]);
 }
 
-fn nori(arriving: bool) -> blocks::Block {
+fn nori(arriving: bool) -> blocks_core::Block {
     let v = serde_json::json!({"type": "screen", "id": "s", "blocks": [
         {"type": "row", "id": "r", "title": "Nori", "figure": {"avatars": [{"name": "Nori", "arriving": arriving}]}}
     ]});
@@ -137,7 +137,7 @@ fn a_still_look_still_fades_an_arriving_face_in() {
 fn a_stack_face_is_filled_in_its_sender_colour() {
     let ctx = egui::Context::default();
     let kit = Kit::new(Look {
-        mode: Some(blocks::theme::Mode::Light),
+        mode: Some(blocks_core::theme::Mode::Light),
         ..Look::default()
     });
     let mut stage = Stage::default();
@@ -146,8 +146,8 @@ fn a_stack_face_is_filled_in_its_sender_colour() {
         stage.show(ui, &kit, 0.0);
     });
     out.textures_delta.clear();
-    let nori: blocks::Person = serde_json::from_value(serde_json::json!({"name": "Nori"})).unwrap();
-    let hex = blocks::theme::series(blocks::theme::Mode::Light)[nori.hue()].trim_start_matches('#');
+    let nori: blocks_core::Person = serde_json::from_value(serde_json::json!({"name": "Nori"})).unwrap();
+    let hex = blocks_core::theme::series(blocks_core::theme::Mode::Light)[nori.hue()].trim_start_matches('#');
     let byte = |i: usize| u8::from_str_radix(&hex[i..i + 2], 16).unwrap();
     let want = egui::Color32::from_rgb(byte(0), byte(2), byte(4));
     let mut fills = vec![];

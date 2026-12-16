@@ -1,10 +1,10 @@
 use std::collections::BTreeMap;
 
-use blocks::guard::contract::{self, ContractWaivers, Inventory, RelocatedItem, WaivedItem};
-use blocks::guard::{self, Finding, Rule, Severity};
-use blocks::layout::{self, Contract};
-use blocks::theme::{self, LookCode, PerMode, Scheme, Style};
-use blocks::Built;
+use blocks_core::layout::{self, Contract};
+use blocks_core::theme::{self, LookCode, PerMode, Scheme, Style};
+use blocks_core::Built;
+use blocks_guard::guard::contract::{self, ContractWaivers, Inventory, RelocatedItem, WaivedItem};
+use blocks_guard::guard::{self, Finding, Rule, Severity};
 use serde::Serialize;
 use serde_json::{Map, Value};
 

@@ -4,8 +4,8 @@ pub(crate) mod run;
 
 use std::path::Path;
 
-use blocks::tree::Node;
-use blocks::Fields;
+use blocks_core::tree::Node;
+use blocks_core::Fields;
 use blocks_desktop::{Kit, Stage};
 use egui::accesskit::TreeUpdate;
 

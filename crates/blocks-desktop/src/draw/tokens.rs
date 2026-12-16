@@ -1,4 +1,4 @@
-use blocks::{BarToken, Block, Fields, Row, Tokens, Toned};
+use blocks_core::{BarToken, Block, Fields, Row, Tokens, Toned};
 use egui::accesskit::{Live, Role};
 use egui::{
     vec2, Align2, Button, CornerRadius, EventFilter, Frame, Id, Key, Label, Margin, Modifiers, RichText, Sense, Shape,

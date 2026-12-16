@@ -1,5 +1,5 @@
-use blocks::site::Look;
-use blocks::theme;
+use blocks_core::theme;
+use blocks_html::site::Look;
 use serde_json::Value;
 
 /// The site's nine looks: the name a page stores and the label its switcher shows; the first is the one a page is written in.

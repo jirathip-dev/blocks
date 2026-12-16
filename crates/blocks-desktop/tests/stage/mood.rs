@@ -1,6 +1,6 @@
 use blocks_desktop::{Kit, Look, Stage};
 
-fn scout(mood: &str) -> blocks::Block {
+fn scout(mood: &str) -> blocks_core::Block {
     let v = serde_json::json!({"type": "screen", "id": "s", "blocks": [
         {"type": "message", "id": "m", "role": "agent", "name": "Scout", "mood": mood, "blocks": []},
         {"type": "row", "id": "r", "title": "Flock", "figure": {"avatars": [{"name": "Wren", "mood": mood}]}}

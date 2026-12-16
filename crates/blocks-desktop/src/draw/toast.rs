@@ -1,4 +1,4 @@
-use blocks::{Fallback, Tone, Toast};
+use blocks_core::{Fallback, Tone, Toast};
 use egui::{vec2, Button as Press, Color32, RichText, Sense, Shape, Stroke, TextStyle, Ui};
 
 use crate::act;

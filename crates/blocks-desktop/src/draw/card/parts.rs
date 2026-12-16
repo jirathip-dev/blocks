@@ -1,4 +1,4 @@
-use blocks::{Block, ButtonsAt, Card, Chip, Label};
+use blocks_core::{Block, ButtonsAt, Card, Chip, Label};
 use egui::{
     vec2, Align, Color32, CornerRadius, Frame, Layout, Margin, RichText, Sense, TextStyle, TextWrapMode, Ui, WidgetInfo,
 };

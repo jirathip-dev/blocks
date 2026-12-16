@@ -1,7 +1,7 @@
 use std::hash::{DefaultHasher, Hash, Hasher};
 
-use blocks::theme::{icon as named, Icon, IconMark, ICON_GRID, ICON_STROKE};
-use blocks::{Act, Nav, NavBadge, NavFooter, NavLink};
+use blocks_core::theme::{icon as named, Icon, IconMark, ICON_GRID, ICON_STROKE};
+use blocks_core::{Act, Nav, NavBadge, NavFooter, NavLink};
 use egui::epaint::PathShape;
 use egui::load::TexturePoll;
 use egui::{vec2, Button, Color32, Image, ImageSource, Rect, RichText, Sense, Stroke, StrokeKind, Ui};

@@ -1,4 +1,4 @@
-use blocks::{Text, TextStyle};
+use blocks_core::{Text, TextStyle};
 use egui::emath::Numeric;
 use egui::{FontFamily, FontId, RichText, Ui};
 

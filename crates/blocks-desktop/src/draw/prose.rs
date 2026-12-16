@@ -1,7 +1,7 @@
 use std::time::Duration;
 
-use blocks::theme::{ProseMetrics, ProsePartKind, PROSE_CARET_GAP, PROSE_CARET_HEIGHT, PROSE_CARET_WIDTH};
-use blocks::{CellAlign, Part, Span, Text};
+use blocks_core::theme::{ProseMetrics, ProsePartKind, PROSE_CARET_GAP, PROSE_CARET_HEIGHT, PROSE_CARET_WIDTH};
+use blocks_core::{CellAlign, Part, Span, Text};
 use egui::emath::Numeric;
 use egui::accesskit::Role;
 use egui::{
@@ -169,7 +169,7 @@ fn code_part(
     let shut = Part::code_fold(fold, lines, streaming)
         .filter(|_| !ui.data(|d| d.get_temp::<bool>(at.1)).unwrap_or_default());
     let joined = shut.map(|n| text.split('\n').take(n).collect::<Vec<_>>().join("\n"));
-    let runs = lang.and_then(blocks::syntax::code_lang).map(|_| blocks::syntax::code_lines(lang, text));
+    let runs = lang.and_then(blocks_core::syntax::code_lang).map(|_| blocks_core::syntax::code_lines(lang, text));
     let args = super::trace::CodeBoxArgs {
         label: lang,
         shown: joined.as_deref().unwrap_or(text),
@@ -187,7 +187,7 @@ fn code_part(
     };
     let tapped = super::trace::code_box(&args, ui, cx);
     if let (Some(n), Some(action)) = (tapped, numbers.1) {
-        let mut values = blocks::Fields::new();
+        let mut values = blocks_core::Fields::new();
         values.insert("line".into(), n.into());
         crate::act::send(cx, action, values);
     }

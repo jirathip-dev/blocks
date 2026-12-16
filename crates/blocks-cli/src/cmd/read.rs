@@ -1,7 +1,7 @@
 use std::io::{Read as _, Write as _};
 
-use blocks::catalog::Catalog;
-use blocks::model;
+use blocks_guard::catalog::Catalog;
+use blocks_guard::model;
 
 pub(super) fn usage() -> String {
     "blocks read <catalog.json> < reply.txt".into()

@@ -1,7 +1,7 @@
 use std::sync::Arc;
 use std::time::Duration;
 
-use blocks::{
+use blocks_core::{
     CursorShape, Fields, Press, TermColour, TermCursor, TermEvent, TermKey, TermRow, TermRun, TermSize, Terminal,
 };
 use egui::scroll_area::ScrollAreaOutput;

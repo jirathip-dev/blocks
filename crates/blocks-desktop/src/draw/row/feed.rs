@@ -1,4 +1,4 @@
-use blocks::{Block, Fields, More, Row, Tone, Toned};
+use blocks_core::{Block, Fields, More, Row, Tone, Toned};
 use egui::accesskit::Role;
 use egui::text::LayoutJob;
 use egui::{

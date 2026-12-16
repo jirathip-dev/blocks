@@ -314,7 +314,7 @@ fn a_known_langs_code_draws_its_keywords_in_the_themes_keyword_ink_and_an_unknow
         }
         all
     };
-    let theme = blocks::theme::default();
+    let theme = blocks_core::theme::default();
     let keyword: Vec<egui::Color32> = [&theme.dark, &theme.light]
         .iter()
         .map(|s| egui::Color32::from_hex(s.tokens.fk_p.as_str()).unwrap())

@@ -1,4 +1,4 @@
-use blocks::Web;
+use blocks_core::Web;
 
 use crate::cx::Draw;
 

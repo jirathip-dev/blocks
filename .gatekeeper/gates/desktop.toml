@@ -3,5 +3,5 @@ fix = "fix the desktop layout or perf regression scripts/desktop.sh names"
 budget_secs = 1800
 when = "nightly"
 setup = ["rust"]
-paths = ["crates/blocks/**", "crates/blocks-desktop/**", "crates/blocks-desk/**", "fixtures/blocks/**", "fixtures/stress/**", "scripts/desktop.sh", ".gatekeeper/gates/desktop.toml"]
+paths = ["crates/blocks/**", "crates/blocks-core/**", "crates/blocks-desktop/**", "crates/blocks-desk/**", "fixtures/blocks/**", "fixtures/stress/**", "scripts/desktop.sh", ".gatekeeper/gates/desktop.toml"]
 run = "NEXTEST={tool:cargo-nextest} sh scripts/desktop.sh"

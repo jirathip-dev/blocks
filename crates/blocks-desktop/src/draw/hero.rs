@@ -1,5 +1,5 @@
-use blocks::theme::Easing;
-use blocks::{Act, Hero, HeroLayout};
+use blocks_core::theme::Easing;
+use blocks_core::{Act, Hero, HeroLayout};
 use egui::emath::Numeric;
 use egui::{pos2, Button, Id, Rect, RichText, Role, Sense, Stroke, Ui, WidgetInfo};
 

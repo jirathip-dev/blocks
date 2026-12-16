@@ -1,5 +1,5 @@
-use blocks::theme::ProseRole;
-use blocks::{Act, Block, Built, Screen, ScreenCall, ScreenFooter, ScreenPill, ScreenWidth, SectionEdge, SectionSide, Tone};
+use blocks_core::theme::ProseRole;
+use blocks_core::{Act, Block, Built, Screen, ScreenCall, ScreenFooter, ScreenPill, ScreenWidth, SectionEdge, SectionSide, Tone};
 use egui::{Align, Button, Color32, Frame, Id, Layout, RichText, Role, Stroke, Ui, WidgetInfo};
 
 use crate::act;
@@ -199,7 +199,7 @@ fn call(c: &ScreenCall, ui: &mut Ui, cx: &mut Cx<'_>) {
 }
 
 fn wave(ui: &mut Ui, cx: &Cx<'_>) {
-    let tone = cx.look.tone(ui, Some(&blocks::Tone::Ok));
+    let tone = cx.look.tone(ui, Some(&blocks_core::Tone::Ok));
     let (rect, _) = ui.allocate_exact_size(egui::vec2(22.0, 16.0), egui::Sense::hover());
     if cx.look.still {
         ui.painter().circle_filled(rect.center(), 4.0, tone);
@@ -412,7 +412,7 @@ fn foot_act(ui: &mut Ui, cx: &mut Cx<'_>, a: &Act, primary: bool) {
     }
 }
 
-fn draw_bar(b: &Screen, acts: &[blocks::Act], ui: &mut Ui, cx: &mut Cx<'_>) {
+fn draw_bar(b: &Screen, acts: &[blocks_core::Act], ui: &mut Ui, cx: &mut Cx<'_>) {
     let named = b.title.is_some() || b.mark.is_some() || b.trail.is_some() || b.figure.is_some();
     ui.horizontal(|ui| {
         ui.set_min_width(ui.available_width());
@@ -486,7 +486,7 @@ fn words(b: &Screen, heading: bool, ui: &Ui, cx: &Cx<'_>) -> egui::text::LayoutJ
     job
 }
 
-fn status(l: &blocks::Label, ui: &mut Ui, cx: &Cx<'_>) {
+fn status(l: &blocks_core::Label, ui: &mut Ui, cx: &Cx<'_>) {
     let look = cx.look;
     let words = crate::text::shown(&l.text, cx.values(), cx.now);
     let tone = look.tone(ui, l.tone.as_ref());

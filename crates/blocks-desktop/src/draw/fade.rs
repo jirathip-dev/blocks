@@ -1,7 +1,7 @@
 use std::collections::hash_map::DefaultHasher;
 use std::hash::{Hash, Hasher};
 
-use blocks::{Block, Part, Span, Text};
+use blocks_core::{Block, Part, Span, Text};
 use egui::epaint::Mesh;
 use egui::{
     pos2, vec2, Align, Button, Color32, CornerRadius, Direction, Frame, Layout, Margin, Rect, RichText, Shape,
@@ -391,7 +391,7 @@ pub(crate) fn jump_pill(view: Rect, unread: bool, ui: &mut Ui, cx: &mut Cx<'_>) 
 
 #[cfg(test)]
 mod tests {
-    use blocks::{Block, Part, Span, Text};
+    use blocks_core::{Block, Part, Span, Text};
 
     use super::{stream_signature, FadeEdges, FollowAnchor};
 

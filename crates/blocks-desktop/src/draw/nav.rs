@@ -1,6 +1,6 @@
 mod trail;
 
-use blocks::{Nav, NavVariant};
+use blocks_core::{Nav, NavVariant};
 use egui::accesskit::AriaCurrent;
 use egui::{Color32, RichText, Ui};
 
@@ -43,7 +43,7 @@ fn draw(b: &Nav, ui: &mut Ui, cx: &mut Cx<'_>) {
 }
 
 fn mark(ui: &mut Ui, icon: Option<&str>, ink: Color32) {
-    if let Some(i) = icon.and_then(blocks::theme::icon) {
+    if let Some(i) = icon.and_then(blocks_core::theme::icon) {
         super::sidebar::line_icon(ui, i, ink);
     }
 }

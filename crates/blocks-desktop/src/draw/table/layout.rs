@@ -1,6 +1,6 @@
 use std::collections::BTreeSet;
 
-use blocks::{Align as Edge, Column, Table, TablePhone};
+use blocks_core::{Align as Edge, Column, Table, TablePhone};
 use egui::{pos2, vec2, Color32, CursorIcon, Key, Rect, Response, Sense, Stroke, TextStyle, Ui};
 
 use crate::cx::Cx;

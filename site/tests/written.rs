@@ -19,7 +19,7 @@ fn llms_txt_links_every_kind_to_its_markdown_twin_and_the_copy_button_carries_it
     ] {
         assert!(llms.contains(want), "llms.txt: no {want}");
     }
-    for k in blocks::Block::KINDS {
+    for k in blocks_core::Block::KINDS {
         let link = format!("- [{k}](https://blocks-ui.pages.dev/kind-{k}.md): ");
         assert!(llms.contains(&link), "llms.txt: no entry for {k}");
         let md = fs::read_to_string(out.join(format!("kind-{k}.md"))).unwrap();

@@ -220,7 +220,7 @@ fn streaming_screen(head_extra: &str, tail_text: &str) -> Value {
         .collect();
     blocks.push(json!({"type": "composer", "id": "sf-cmp", "action": "send", "look": "pill", "placeholder": "Reply"}));
     v["blocks"] = Value::Array(blocks);
-    let built = blocks::Built::new(v.clone());
+    let built = blocks_core::Built::new(v.clone());
     assert!(built.check(&[]).is_empty(), "{:?}", built.check(&[]));
     v
 }

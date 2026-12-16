@@ -1,4 +1,4 @@
-use blocks::{Confirm, Fields, Modal};
+use blocks_core::{Confirm, Fields, Modal};
 use egui::accesskit::Role;
 use egui::{Area, Button, Frame, Id, Key, Order, Rect, RichText, Sense, Ui, UiBuilder};
 
@@ -11,8 +11,8 @@ type Values = std::collections::BTreeMap<String, String>;
 pub(super) const DRAW: Option<Draw<Modal>> = Some(draw);
 
 fn draw(b: &Modal, ui: &mut Ui, cx: &mut Cx<'_>) {
-    if cx.prose != blocks::theme::ProseRole::Compact {
-        cx.prose = blocks::theme::ProseRole::Body;
+    if cx.prose != blocks_core::theme::ProseRole::Compact {
+        cx.prose = blocks_core::theme::ProseRole::Body;
     }
     let was = ui.scope_id().with("was");
     let shown = if let Some(frame) = cx.look.floating(ui) {

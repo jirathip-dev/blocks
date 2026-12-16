@@ -1,7 +1,7 @@
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
 
-use blocks::{Bye, Frame, Have, Sync, Why};
+use blocks_core::{Bye, Frame, Have, Sync, Why};
 use blocks_server::{Chunk, Config, Hub, StreamRequest};
 
 use crate::hub::{
@@ -14,7 +14,7 @@ struct OpenedScreen {
     caller: TestCaller,
     conn: blocks_server::Connected<TestCaller>,
     sid: String,
-    mirror: blocks::Mirror,
+    mirror: blocks_core::Mirror,
 }
 
 impl OpenedScreen {

@@ -132,7 +132,7 @@ pub(crate) struct ResumeSource {
 }
 
 pub(crate) fn queue_replay_if_needed(
-    shelf: &blocks::Shelf<Key>,
+    shelf: &blocks_core::Shelf<Key>,
     key: &Key,
     have_rev: Option<u64>,
     replay: &mut Vec<crate::stream::QueuedFrame>,
@@ -144,7 +144,7 @@ pub(crate) fn queue_replay_if_needed(
         return;
     }
     if ks.ops.is_some() || ks.screen.is_some() {
-        let frame = blocks::Frame {
+        let frame = blocks_core::Frame {
             k: key.screen.clone(),
             from: if ks.ops.is_some() { have_rev } else { None },
             rev: ks.rev.unwrap_or(1),

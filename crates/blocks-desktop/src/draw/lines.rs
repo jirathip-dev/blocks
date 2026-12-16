@@ -1,6 +1,6 @@
 use std::collections::{BTreeMap, BTreeSet};
 
-use blocks::{Act, Field, Fields, Keyboard, LineItem, LineKind, Lines, RowError, TextField, Tone};
+use blocks_core::{Act, Field, Fields, Keyboard, LineItem, LineKind, Lines, RowError, TextField, Tone};
 use egui::style::StyleModifier;
 use egui::{
     vec2, Align, Button, ComboBox, Id, Layout, Response, RichText, Sense, Stroke, StrokeKind, TextStyle, Ui, UiBuilder,

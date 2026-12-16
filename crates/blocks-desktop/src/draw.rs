@@ -1,5 +1,5 @@
-use blocks::tree::Drawn as Way;
-use blocks::{Block, Chart};
+use blocks_core::tree::Drawn as Way;
+use blocks_core::{Block, Chart};
 use egui::Ui;
 
 use crate::cx::{Cx, Draw};

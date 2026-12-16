@@ -2,8 +2,8 @@ use std::io::Write;
 use std::process::Command;
 use std::thread;
 
-use blocks::tree::Step;
-use blocks::Block;
+use blocks_core::tree::Step;
+use blocks_core::Block;
 use blocks_desk::{Desk, Run};
 use serde_json::json;
 

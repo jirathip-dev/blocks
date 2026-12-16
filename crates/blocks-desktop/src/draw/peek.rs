@@ -1,4 +1,4 @@
-use blocks::Row;
+use blocks_core::Row;
 use egui::accesskit::Role;
 use egui::emath::{Numeric, TSTransform};
 use egui::{

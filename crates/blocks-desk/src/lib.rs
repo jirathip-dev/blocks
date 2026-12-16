@@ -4,8 +4,8 @@ mod png;
 mod raster;
 mod stopwatch;
 
-use blocks::tree::{expect, KeyFrom, Node, On, Pressing, Report, Step, Timings};
-use blocks::{apply, Block, Built, Fields, Op};
+use blocks_core::tree::{expect, KeyFrom, Node, On, Pressing, Report, Step, Timings};
+use blocks_core::{apply, Block, Built, Fields, Op};
 use blocks_desktop::{bidi, kinds, Event, Extensions, Island, Kit, Out, Stage};
 use egui::emath::Numeric;
 use egui::epaint::text::{FontData, FontInsert, FontPriority, InsertFontFamily};

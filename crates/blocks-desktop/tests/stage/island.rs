@@ -2,8 +2,8 @@ use std::cell::Cell;
 use std::rc::Rc;
 
 use crate::support::{labels, pass_with};
-use blocks::Block;
-use blocks::Fields;
+use blocks_core::Block;
+use blocks_core::Fields;
 use blocks_desktop::{Extensions, Island, Kit, Out, Stage};
 
 struct Count;

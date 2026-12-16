@@ -15,7 +15,7 @@ cat > "$t/bin/cargo" <<'CARGO'
 #!/bin/sh
 echo cargo >> "$FAKE/tools"
 case "$*" in
-"publish -p blocks-macros --locked --token cio-short" | "publish -p blocks --locked --token cio-short" | "publish -p blocks-desktop --locked --token cio-short" | "publish -p blocks-cli --locked --token cio-short") echo "cargo $*" >> "$FAKE/calls" ;;
+"publish -p blocks-macros --locked --token cio-short" | "publish -p blocks-core --locked --token cio-short" | "publish -p blocks-html --locked --token cio-short" | "publish -p blocks-guard --locked --token cio-short" | "publish -p blocks --locked --token cio-short" | "publish -p blocks-desktop --locked --token cio-short" | "publish -p blocks-cli --locked --token cio-short") echo "cargo $*" >> "$FAKE/calls" ;;
 *) echo "fake cargo: $*" >&2; exit 1 ;;
 esac
 CARGO
@@ -24,6 +24,9 @@ cat > "$t/bin/curl" <<'CURL'
 echo curl >> "$FAKE/tools"
 case "$*" in
 "-sfL https://index.crates.io/bl/oc/blocks-macros") cat "$FAKE/crate-blocks-macros" 2>/dev/null || exit 22 ;;
+"-sfL https://index.crates.io/bl/oc/blocks-core") cat "$FAKE/crate-blocks-core" 2>/dev/null || exit 22 ;;
+"-sfL https://index.crates.io/bl/oc/blocks-html") cat "$FAKE/crate-blocks-html" 2>/dev/null || exit 22 ;;
+"-sfL https://index.crates.io/bl/oc/blocks-guard") cat "$FAKE/crate-blocks-guard" 2>/dev/null || exit 22 ;;
 "-sfL https://index.crates.io/bl/oc/blocks") cat "$FAKE/crate-blocks" 2>/dev/null || exit 22 ;;
 "-sfL https://index.crates.io/bl/oc/blocks-desktop") cat "$FAKE/crate-blocks-desktop" 2>/dev/null || exit 22 ;;
 "-sfL https://index.crates.io/bl/oc/blocks-cli") cat "$FAKE/crate-blocks-cli" 2>/dev/null || exit 22 ;;
@@ -46,10 +49,13 @@ run() {
 fail() { echo "$1" >&2; cat "$t/out.log" "$t/err.log" >&2; exit 1; }
 want_crates='exchange
 cargo publish -p blocks-macros --locked --token cio-short
+cargo publish -p blocks-core --locked --token cio-short
+cargo publish -p blocks-html --locked --token cio-short
+cargo publish -p blocks-guard --locked --token cio-short
 cargo publish -p blocks --locked --token cio-short
 cargo publish -p blocks-desktop --locked --token cio-short
 cargo publish -p blocks-cli --locked --token cio-short'
 published() {
   printf '3.2.0\n' > "$t/npm-has"
-  for c in blocks-macros blocks blocks-desktop blocks-cli; do printf '{"name":"%s","vers":"3.2.0"}\n' "$c" > "$t/crate-$c"; done
+  for c in blocks-macros blocks-core blocks-html blocks-guard blocks blocks-desktop blocks-cli; do printf '{"name":"%s","vers":"3.2.0"}\n' "$c" > "$t/crate-$c"; done
 }

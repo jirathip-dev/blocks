@@ -1,5 +1,5 @@
 use crate::support::{centre, click_at, step, tap, tapped, taps_stage};
-use blocks::Fields;
+use blocks_core::Fields;
 use blocks_desktop::Stage;
 
 #[test]
@@ -235,7 +235,7 @@ fn a_click_on_a_rows_chip_sends_the_chips_tap_not_the_rows_and_a_click_on_its_ti
 
 #[test]
 fn an_unread_dot_paints_in_the_lead_colour_and_takes_the_text_colour_in_a_monochrome_theme() {
-    use blocks::theme::{resolve, Brand, Mode, Name, ThemeVariant};
+    use blocks_core::theme::{resolve, Brand, Mode, Name, ThemeVariant};
     use blocks_desktop::{Kit, Look};
 
     fn circles(shapes: &[egui::epaint::ClippedShape]) -> Vec<egui::Color32> {
@@ -499,7 +499,7 @@ fn walk_shapes(shapes: &[egui::epaint::ClippedShape], f: &mut impl FnMut(&egui::
 struct AvatarHook(std::sync::Arc<std::sync::atomic::AtomicUsize>);
 
 impl blocks_desktop::Art for AvatarHook {
-    fn figure(&self, f: &blocks::Figure, ui: &mut egui::Ui) -> bool {
+    fn figure(&self, f: &blocks_core::Figure, ui: &mut egui::Ui) -> bool {
         if f.avatar.is_some() || f.icon.is_some() {
             self.0.fetch_add(1, std::sync::atomic::Ordering::SeqCst);
             ui.label("HOOK");

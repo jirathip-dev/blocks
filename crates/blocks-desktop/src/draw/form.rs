@@ -1,6 +1,6 @@
 use std::time::Duration;
 
-use blocks::{ColourField, Field, Fields, Form, Num, SecretField, SliderField, TickField};
+use blocks_core::{ColourField, Field, Fields, Form, Num, SecretField, SliderField, TickField};
 use egui::epaint::MarginF32;
 use egui::style::StyleModifier;
 use egui::{
@@ -127,10 +127,10 @@ fn bad_note<'a>(f: &'a Field, cx: &'a Cx<'_>) -> Option<&'a str> {
 fn note(f: &Field, ui: &Ui, cx: &Cx<'_>) -> Option<RichText> {
     let look = cx.look;
     if let Some(e) = bad_note(f, cx) {
-        return Some(RichText::new(e).color(look.tone(ui, Some(&blocks::Tone::Bad))));
+        return Some(RichText::new(e).color(look.tone(ui, Some(&blocks_core::Tone::Bad))));
     }
     if let Some(t) = f.default_note(cx.held(f.name()), cx.locale()) {
-        return Some(RichText::new(t).color(look.tone(ui, Some(&blocks::Tone::Warn))));
+        return Some(RichText::new(t).color(look.tone(ui, Some(&blocks_core::Tone::Warn))));
     }
     let (was, doc) = each!(f, x => (x.was.as_deref(), x.doc.as_deref()));
     was.map(|w| format!("was {w}"))
@@ -156,8 +156,8 @@ pub(super) fn warn_scope<R>(ui: &mut Ui, amber: Option<egui::Color32>, draw: imp
 
 pub(super) struct AffixBox<'a> {
     pub(super) name: &'a str,
-    pub(super) prefix: Option<&'a blocks::Affix>,
-    pub(super) suffix: Option<&'a blocks::Affix>,
+    pub(super) prefix: Option<&'a blocks_core::Affix>,
+    pub(super) suffix: Option<&'a blocks_core::Affix>,
     pub(super) hide_kbd: bool,
     pub(super) reserve: f32,
     pub(super) on: bool,
@@ -173,7 +173,7 @@ pub(super) fn affix_frame(
 ) -> (Response, Rect) {
     let wide = ui.available_width();
     let stroke_color = if spec.bad {
-        cx.look.tone(ui, Some(&blocks::Tone::Bad))
+        cx.look.tone(ui, Some(&blocks_core::Tone::Bad))
     } else if let Some(a) = spec.amber {
         a
     } else {
@@ -288,7 +288,7 @@ fn input(f: &Field, ui: &mut Ui, cx: &mut Cx<'_>, on: bool, inline: bool, filled
     let changed = f.is_changed(cx.held(name));
     let bad = bad_note(f, cx).is_some();
     let warn = changed && !bad;
-    let amber = warn.then(|| cx.look.tone(ui, Some(&blocks::Tone::Warn)));
+    let amber = warn.then(|| cx.look.tone(ui, Some(&blocks_core::Tone::Warn)));
     let text = held.as_str().map_or_else(|| if held.is_null() { String::new() } else { held.to_string() }, String::from);
     let (r, v) = match f {
         Field::Toggle(t) => toggle_row(t, held, ui, cx, on, inline, (changed, warn)),
@@ -328,7 +328,7 @@ fn input(f: &Field, ui: &mut Ui, cx: &mut Cx<'_>, on: bool, inline: bool, filled
     (r, v)
 }
 
-pub(super) fn search(s: &blocks::SearchField, ui: &mut Ui, cx: &mut Cx<'_>) {
+pub(super) fn search(s: &blocks_core::SearchField, ui: &mut Ui, cx: &mut Cx<'_>) {
     let mut filled = false;
     input(&Field::Search(s.clone()), ui, cx, true, false, &mut filled);
 }
@@ -340,7 +340,7 @@ fn toggle_control(ui: &mut Ui, cx: &Cx<'_>, as_check: bool, v: &mut bool, on: bo
     if !warn {
         return ui.add_enabled(on, Checkbox::without_text(v));
     }
-    let amber = cx.look.tone(ui, Some(&blocks::Tone::Warn));
+    let amber = cx.look.tone(ui, Some(&blocks_core::Tone::Warn));
     ui.scope(|ui| {
         let s = ui.style_mut();
         s.visuals.widgets.inactive.bg_stroke = egui::Stroke::new(1.0, amber);
@@ -355,7 +355,7 @@ fn toggle_control(ui: &mut Ui, cx: &Cx<'_>, as_check: bool, v: &mut bool, on: bo
 }
 
 fn toggle_row(
-    t: &blocks::ToggleField,
+    t: &blocks_core::ToggleField,
     held: &Value,
     ui: &mut Ui,
     cx: &Cx<'_>,
@@ -364,7 +364,7 @@ fn toggle_row(
     (changed, warn): (bool, bool),
 ) -> (Response, Value) {
     let mut v = held.as_bool().unwrap_or_default();
-    let as_check = t.look == Some(blocks::ToggleLook::Check);
+    let as_check = t.look == Some(blocks_core::ToggleLook::Check);
     let text = t.label.as_deref().unwrap_or(&t.name);
     if inline {
         bidi::label(ui, RichText::new(text).color(cx.look.fg(ui)));
@@ -395,7 +395,7 @@ fn toggle_row(
 }
 
 fn picker_input(
-    p: &blocks::PickerField,
+    p: &blocks_core::PickerField,
     name: &str,
     text: &str,
     ui: &mut Ui,
@@ -411,7 +411,7 @@ fn picker_input(
     let selected = bidi::text(ui, text);
     let r = ui.scope(|ui| {
         if warn {
-            let amber = cx.look.tone(ui, Some(&blocks::Tone::Warn));
+            let amber = cx.look.tone(ui, Some(&blocks_core::Tone::Warn));
             let s = ui.style_mut();
             s.visuals.widgets.inactive.bg_stroke = egui::Stroke::new(1.0, amber);
             s.visuals.widgets.hovered.bg_stroke = egui::Stroke::new(1.5, amber);
@@ -443,7 +443,7 @@ fn picker_input(
 }
 
 fn colour(c: &ColourField, text: &str, ui: &mut Ui, cx: &Cx<'_>, on: bool) -> (Response, Value) {
-    let now = if text.is_empty() { c.value.as_ref().map(blocks::SeriesHue::name).unwrap_or_default() } else { text.to_owned() };
+    let now = if text.is_empty() { c.value.as_ref().map(blocks_core::SeriesHue::name).unwrap_or_default() } else { text.to_owned() };
     let mut v = now.clone();
     let side = ui.spacing().interact_size.y;
     let r = ui.horizontal_wrapped(|ui| {
@@ -486,7 +486,7 @@ fn toggle_switch(ui: &mut Ui, cx: &Cx<'_>, on_val: &mut bool, enabled: bool, war
         r = r.on_hover_cursor(egui::CursorIcon::PointingHand);
     }
     r.widget_info(|| egui::WidgetInfo::selected(egui::Role::Switch, enabled, *on_val, ""));
-    let amber = cx.look.tone(ui, Some(&blocks::Tone::Warn));
+    let amber = cx.look.tone(ui, Some(&blocks_core::Tone::Warn));
     let fill = if *on_val {
         if warn { amber } else { cx.look.link(ui) }
     } else {
@@ -513,12 +513,12 @@ fn magnifier(ui: &Ui, r: &Response, cx: &Cx<'_>) {
 
 fn slider(s: &SliderField, held: &Value, ui: &mut Ui, cx: &Cx<'_>, on: bool, warn: bool) -> (Response, Value) {
     let mut v = held.as_f64().unwrap_or_else(|| s.start());
-    let ink = if warn { cx.look.tone(ui, Some(&blocks::Tone::Warn)) } else { cx.look.fg(ui) };
+    let ink = if warn { cx.look.tone(ui, Some(&blocks_core::Tone::Warn)) } else { cx.look.fg(ui) };
     bidi::para(ui, RichText::new(s.said(v)).color(ink));
     let step = s.step.as_ref().map_or(1.0, Num::get);
     let r = ui.scope(|ui| {
         if warn {
-            let amber = cx.look.tone(ui, Some(&blocks::Tone::Warn));
+            let amber = cx.look.tone(ui, Some(&blocks_core::Tone::Warn));
             let st = ui.style_mut();
             st.visuals.widgets.inactive.bg_stroke = egui::Stroke::new(1.0, amber);
             st.visuals.widgets.inactive.fg_stroke.color = amber;
@@ -550,7 +550,7 @@ fn tick(t: &TickField, held: &Value, ui: &mut Ui, cx: &mut Cx<'_>, on: bool, war
             }
         });
         let hint = bidi::text(ui, t.placeholder.as_deref().unwrap_or_default());
-        let amber = warn.then(|| look.tone(ui, Some(&blocks::Tone::Warn)));
+        let amber = warn.then(|| look.tone(ui, Some(&blocks_core::Tone::Warn)));
         let e = warn_scope(ui, amber, |ui| {
             bidi::edit(ui, &mut text, on && ticked, |e| e.hint_text(hint).desired_width(wide))
         });
@@ -612,7 +612,7 @@ fn secret(
     (r, if text.is_empty() { Value::Null } else { Value::from(text) })
 }
 
-fn label_with_badge(text: &str, badge: Option<&blocks::Label>, changed: bool, ui: &mut Ui, cx: &Cx<'_>) {
+fn label_with_badge(text: &str, badge: Option<&blocks_core::Label>, changed: bool, ui: &mut Ui, cx: &Cx<'_>) {
     let label = RichText::new(text).color(cx.look.fg(ui));
     let Some(l) = badge else {
         if changed {

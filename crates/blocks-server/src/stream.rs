@@ -2,7 +2,7 @@ use std::collections::BTreeMap;
 use std::sync::{Arc, Condvar, Mutex, PoisonError};
 use std::time::{Duration, Instant};
 
-use blocks::{Bye, Frame, Hello, MediaType, Outdated, Why, SCHEMA_VERSION};
+use blocks_core::{Bye, Frame, Hello, MediaType, Outdated, Why, SCHEMA_VERSION};
 
 use crate::codec::{Encoding, StreamEncoder};
 use crate::config::Config;

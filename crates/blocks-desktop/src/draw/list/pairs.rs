@@ -1,4 +1,4 @@
-use blocks::List;
+use blocks_core::List;
 use egui::{vec2, Align, Layout, Stroke, Ui};
 
 use crate::cx::Cx;

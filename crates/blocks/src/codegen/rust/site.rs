@@ -3,7 +3,7 @@ use std::path::Path;
 use super::super::Files;
 use crate::Block;
 
-const DIR: &str = "crates/blocks/src/site/kind";
+const DIR: &str = "crates/blocks-html/src/site/kind";
 
 pub(super) fn files(root: &Path) -> std::io::Result<Files> {
     let mut drawn = vec![];

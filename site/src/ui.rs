@@ -1,4 +1,4 @@
-use blocks::{
+use blocks_core::{
     Block, Button, Figure, Nav, NavGroup, NavItem, NavLink, NavVariant, Part, Row, Screen, Section, Shown, Span, Tap,
     Text, Tone, Toned,
 };
@@ -9,7 +9,7 @@ pub const REPO: &str = "https://github.com/jirathip-dev/blocks";
 
 macro_rules! b {
     ($k:ident($e:expr)) => {
-        blocks::Block::$k(Box::new($e))
+        blocks_core::Block::$k(Box::new($e))
     };
 }
 pub(crate) use b;

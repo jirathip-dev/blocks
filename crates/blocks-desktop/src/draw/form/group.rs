@@ -1,4 +1,4 @@
-use blocks::{Field, FieldGroup, Fields};
+use blocks_core::{Field, FieldGroup, Fields};
 use egui::accesskit::{Role, Toggled};
 use egui::{
     pos2, vec2, Align, CornerRadius, CursorIcon, Layout, Response, RichText, Sense, Stroke, StrokeKind, TextWrapMode,
@@ -100,7 +100,7 @@ fn header_fold(ui: &mut Ui, cx: &mut Cx<'_>, g: &FieldGroup, open: bool) -> bool
 }
 
 fn tri_state(g: &FieldGroup, cx: &Cx<'_>, open: bool) -> (bool, Tri, Vec<String>) {
-    let toggles: Vec<&blocks::ToggleField> = g
+    let toggles: Vec<&blocks_core::ToggleField> = g
         .fields
         .iter()
         .filter_map(|f| match f {

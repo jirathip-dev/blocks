@@ -1,6 +1,6 @@
 use std::time::Duration;
 
-use blocks::{Block, Fields, Figure, HeaderLook, Screen};
+use blocks_core::{Block, Fields, Figure, HeaderLook, Screen};
 use egui::{
     pos2, vec2, Align, Align2, Button, CornerRadius, FontId, Frame, Id, Layout, Margin, Pos2, Rect, RichText,
     ScrollArea, TextStyle, TextWrapMode, Ui, UiBuilder,

@@ -1,7 +1,7 @@
 use std::borrow::Cow;
 
-use blocks::gesture::Rules;
-use blocks::{Chart, ChartKind, Named, Fields, PointGrab, PointMove, PointReach, Series, Tap, Tone};
+use blocks_core::gesture::Rules;
+use blocks_core::{Chart, ChartKind, Named, Fields, PointGrab, PointMove, PointReach, Series, Tap, Tone};
 use egui::accesskit::Role;
 use egui::emath::Numeric;
 use egui::{

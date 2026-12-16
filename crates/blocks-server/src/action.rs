@@ -1,4 +1,4 @@
-use blocks::{Action, Answer, MediaType, Toast, Tone};
+use blocks_core::{Action, Answer, MediaType, Toast, Tone};
 
 use crate::error::ActionError;
 

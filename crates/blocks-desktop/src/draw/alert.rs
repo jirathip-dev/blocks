@@ -1,5 +1,5 @@
-use blocks::theme::LabelRole;
-use blocks::{Act, Alert, AlertDismiss, AlertTone, Text, Tone};
+use blocks_core::theme::LabelRole;
+use blocks_core::{Act, Alert, AlertDismiss, AlertTone, Text, Tone};
 use egui::accesskit::Live;
 use egui::{vec2, Align, Button as Press, Color32, CornerRadius, Frame, Layout, Margin, RichText, Stroke, Ui};
 use serde_json::Value;

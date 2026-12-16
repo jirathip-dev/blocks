@@ -1,8 +1,8 @@
 use std::collections::{BTreeMap, BTreeSet};
 use std::path::Path;
 
-use blocks::guard::stress::{self, Mutation, TARGETS};
-use blocks::guard::{self, Config, Finding, PlanClock, Run, Seen, Severity};
+use blocks_guard::guard::stress::{self, Mutation, TARGETS};
+use blocks_guard::guard::{self, Config, Finding, PlanClock, Run, Seen, Severity};
 
 use super::args::{self, value, Args};
 use super::draw;

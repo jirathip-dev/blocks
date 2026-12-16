@@ -2,9 +2,9 @@ use std::collections::BTreeSet;
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
 
-use blocks::theme::Mode;
-use blocks::tree::Step;
-use blocks::Block;
+use blocks_core::theme::Mode;
+use blocks_core::tree::Step;
+use blocks_core::Block;
 use blocks_desk::Desk;
 use blocks_desktop::{words, Kit, Look};
 use egui::epaint::text::{FontData, FontInsert, FontPriority, InsertFontFamily};

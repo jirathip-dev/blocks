@@ -1,4 +1,4 @@
-use blocks::Block;
+use blocks_core::Block;
 use egui::{vec2, FocusDirection, Id, Key, KeyboardShortcut, Modal, Modifiers, ScrollArea, Ui};
 
 use crate::act::Event;

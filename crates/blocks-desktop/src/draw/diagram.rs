@@ -1,4 +1,4 @@
-use blocks::Diagram;
+use blocks_core::Diagram;
 
 use crate::cx::Draw;
 

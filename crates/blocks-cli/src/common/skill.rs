@@ -1,6 +1,6 @@
 use std::path::Path;
 
-use blocks::guard::{self, Finding};
+use blocks_guard::guard::{self, Finding};
 
 const SKILL_INDEX: &str = "skill/blocks/SKILL.md";
 const SKILL_COMPONENTS: &str = "skill/blocks/rules/components.md";

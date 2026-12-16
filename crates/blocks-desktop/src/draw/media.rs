@@ -1,4 +1,4 @@
-use blocks::Media;
+use blocks_core::Media;
 use egui::emath::Numeric;
 use egui::{
     vec2, Align, Area, Button, CursorIcon, Key, Layout, Order, RichText, Role, Sense, Ui, UiBuilder, Vec2, WidgetInfo,

@@ -1,6 +1,6 @@
 use std::time::Duration;
 
-use blocks::{format_duration_ms, item_glyph, Tone, Tool, ToolKind, ToolState, TraceItem, TraceItemState};
+use blocks_core::{format_duration_ms, item_glyph, Tone, Tool, ToolKind, ToolState, TraceItem, TraceItemState};
 use egui::{
     pos2, vec2, Align, Align2, Color32, CursorIcon, Frame, Id, Label, Layout, Margin, Rect, RichText, Role, Sense,
     Shape, Stroke, TextStyle, TextWrapMode, Ui, UiBuilder, WidgetInfo,
@@ -20,7 +20,7 @@ const NAME_SHARE: f32 = 0.4;
 const GLYPH_W: f32 = 16.0;
 
 fn draw(b: &Tool, ui: &mut Ui, cx: &mut Cx<'_>) {
-    cx.prose = blocks::theme::ProseRole::Compact;
+    cx.prose = blocks_core::theme::ProseRole::Compact;
     super::settle::or(ui, cx, b.settled.as_ref(), b.id.as_deref(), |ui, cx| full(b, ui, cx));
 }
 
@@ -82,7 +82,7 @@ fn duration_text(b: &Tool, cx: &Cx<'_>) -> Option<String> {
     None
 }
 
-fn nested_blocks(blocks: &[blocks::Block], ui: &mut Ui, cx: &mut Cx<'_>, in_trace: bool) {
+fn nested_blocks(blocks: &[blocks_core::Block], ui: &mut Ui, cx: &mut Cx<'_>, in_trace: bool) {
     if blocks.is_empty() {
         return;
     }

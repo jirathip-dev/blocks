@@ -1,6 +1,6 @@
 use std::collections::BTreeMap;
 
-use blocks::{Act, Density, Fields, More, Toned, Tree, TreeItem};
+use blocks_core::{Act, Density, Fields, More, Toned, Tree, TreeItem};
 use egui::accesskit::Role;
 use egui::text::{LayoutJob, TextWrapping};
 use egui::{

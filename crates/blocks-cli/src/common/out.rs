@@ -1,6 +1,6 @@
 use std::io::Write as _;
 
-use blocks::guard::{self, Finding, Outcome, Severity};
+use blocks_guard::guard::{self, Finding, Outcome, Severity};
 
 use super::args::{value, Args};
 

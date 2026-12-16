@@ -1,7 +1,7 @@
 use std::path::Path;
 
-use blocks::guard::{Commit, Config, Pin, Theme};
-use blocks::theme::{resolve, Brand, Name, Pinned, ThemeError, ThemeVariant};
+use blocks_core::theme::{resolve, Brand, Name, Pinned, ThemeError, ThemeVariant};
+use blocks_guard::guard::{Commit, Config, Pin, Theme};
 
 use crate::common::files::{self, CONFIG};
 use crate::common::out;

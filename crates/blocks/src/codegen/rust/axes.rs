@@ -4,10 +4,10 @@ use serde_json::Value;
 
 use super::super::Files;
 
-const DIR: &str = "crates/blocks/src/theme/axis";
+const DIR: &str = "crates/blocks-core/src/theme/axis";
 
 pub(super) fn files(root: &Path, _: &Value) -> std::io::Result<Files> {
-    let style = std::fs::read_to_string(root.join("crates/blocks/src/theme/style.rs"))?;
+    let style = std::fs::read_to_string(root.join("crates/blocks-core/src/theme/style.rs"))?;
     let mut axes = vec![];
     for e in std::fs::read_dir(root.join(DIR))? {
         let path = e?.path();

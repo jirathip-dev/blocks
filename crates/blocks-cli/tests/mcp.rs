@@ -2,7 +2,8 @@ use std::io::{BufRead, BufReader, Write};
 use std::path::{Path, PathBuf};
 use std::process::{Child, ChildStdin, ChildStdout, Command, Stdio};
 
-use blocks::{guard, theme, Block, Field};
+use blocks_core::{theme, Block, Field};
+use blocks_guard::guard;
 use serde_json::{json, Value};
 
 fn root() -> PathBuf {

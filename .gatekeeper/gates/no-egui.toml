@@ -1,5 +1,5 @@
 about = "the blocks crate's dependency tree links no egui; egui stays in blocks-desktop and blocks-desk"
-fix = "keep egui out of crates/blocks/Cargo.toml and its features; the desktop renderer depends on blocks, never the other way"
+fix = "keep egui out of the blocks, blocks-core, blocks-html and blocks-guard manifests and their features; the desktop renderer depends on blocks-core, never the other way"
 budget_secs = 60
 setup = ["rust"]
 paths = ["Cargo.*", "crates/*/Cargo.toml", ".gatekeeper/gates/no-egui.toml"]

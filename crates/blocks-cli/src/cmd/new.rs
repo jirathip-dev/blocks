@@ -1,14 +1,14 @@
 use std::io::Write as _;
 
-use blocks::Block;
+use blocks_core::Block;
 
 const TEMPLATES: [(&str, &str); 5] = [
     (
-        "crates/blocks/src/kind/core/{{name}}.rs",
+        "crates/blocks-core/src/kind/core/{{name}}.rs",
         include_str!("../../templates/kind/kind.rs"),
     ),
     (
-        "crates/blocks/src/site/kind/{{name}}.rs",
+        "crates/blocks-html/src/site/kind/{{name}}.rs",
         include_str!("../../templates/kind/site.rs"),
     ),
     (

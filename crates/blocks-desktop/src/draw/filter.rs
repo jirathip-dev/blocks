@@ -1,7 +1,7 @@
 use std::collections::BTreeMap;
 use std::time::Duration;
 
-use blocks::{
+use blocks_core::{
     CellValue, ColumnKind, Fields, Filter, FilterClause, FilterField, FilterKind, FilterOp, Table, Tone,
 };
 use egui::{Button, Checkbox, Frame, Id, Key, Margin, Response, RichText, ScrollArea, Stroke, TextWrapMode, Ui};
@@ -57,7 +57,7 @@ fn draw(b: &Filter, ui: &mut Ui, cx: &mut Cx<'_>) {
         st.query = b.query.clone().unwrap_or_default();
         st.dirty_at = None;
     }
-    let thai = cx.locale().lang == Some(blocks::Lang::Th);
+    let thai = cx.locale().lang == Some(blocks_core::Lang::Th);
     let mut send_now = false;
     let mut query_changed = false;
     ui.vertical(|ui| {

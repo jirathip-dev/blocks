@@ -1,8 +1,8 @@
 use std::cell::RefCell;
 use std::rc::Rc;
 
-use blocks::tree::{Drawn, Node, Step};
-use blocks::{Action, Block, Built, Refused, Tone};
+use blocks_core::tree::{Drawn, Node, Step};
+use blocks_core::{Action, Block, Built, Refused, Tone};
 use blocks_desk::{echo, Desk, Want, ECHO};
 use blocks_desktop::{Extensions, Kit};
 use serde_json::json;

@@ -14,9 +14,9 @@ use std::error::Error;
 use std::fs;
 use std::path::{Path, PathBuf};
 
-use blocks::site::{self, Head, Live, Look, Site};
-use blocks::theme::{self, Scheme};
-use blocks::Built;
+use blocks_core::theme::{self, Scheme};
+use blocks_core::Built;
+use blocks_html::site::{self, Head, Live, Look, Site};
 use serde_json::Value;
 
 const BASE: &str = "https://blocks-ui.pages.dev/";

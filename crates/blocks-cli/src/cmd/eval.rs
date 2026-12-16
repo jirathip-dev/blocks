@@ -5,8 +5,8 @@ use std::io::Write as _;
 use std::path::Path;
 use std::process::{Command, Stdio};
 
-use blocks::catalog::Catalog;
-use blocks::model::{self, Case, Score};
+use blocks_guard::catalog::Catalog;
+use blocks_guard::model::{self, Case, Score};
 use serde::Serialize;
 
 use crate::common::{args, files, out};

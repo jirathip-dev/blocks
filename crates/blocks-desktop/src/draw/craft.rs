@@ -1,5 +1,5 @@
-use blocks::theme::{icon as line_icon, Fills, IconMark, ICON_GRID, ICON_STROKE};
-use blocks::{Act, ButtonStyle, EmptyState, Figure, FigureTile, RichEmpty, Tone};
+use blocks_core::theme::{icon as line_icon, Fills, IconMark, ICON_GRID, ICON_STROKE};
+use blocks_core::{Act, ButtonStyle, EmptyState, Figure, FigureTile, RichEmpty, Tone};
 use egui::{
     pos2, vec2, Align, Align2, Button as Press, Color32, CornerRadius, FontId, Frame, Layout, Margin, Rect, RichText,
     Sense, Shape, Stroke, StrokeKind, Ui,

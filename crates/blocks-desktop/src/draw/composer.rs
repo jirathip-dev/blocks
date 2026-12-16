@@ -2,7 +2,7 @@ use std::collections::BTreeMap;
 
 use std::f32::consts::{FRAC_PI_2, FRAC_PI_4};
 
-use blocks::{Composer, ComposerLook, Fields, Queued};
+use blocks_core::{Composer, ComposerLook, Fields, Queued};
 use egui::emath::Numeric;
 use egui::{
     vec2, Align, Button, Color32, CornerRadius, Frame, Key, Label, Layout, Margin, Response, RichText, Stroke,
@@ -136,9 +136,9 @@ fn working(b: &Composer, d: &mut Draft, ui: &mut Ui, cx: &mut Cx<'_>) {
     let look = cx.look;
     ui.horizontal(|ui| {
         let room = ui.available_width() - stop.map_or(0.0, |_| wide(ui, &["stop"]));
-        clipped(ui, room, RichText::new(said).small().color(look.tone(ui, Some(&blocks::Tone::Ok))));
+        clipped(ui, room, RichText::new(said).small().color(look.tone(ui, Some(&blocks_core::Tone::Ok))));
         let Some(s) = stop else { return };
-        let red = RichText::new("stop").color(look.tone(ui, Some(&blocks::Tone::Bad)));
+        let red = RichText::new("stop").color(look.tone(ui, Some(&blocks_core::Tone::Bad)));
         if press(ui, cx, "stop", Some(s), red, cx.on) {
             post(b, cx, s, Fields::new());
             d.stopping = true;
@@ -149,7 +149,7 @@ fn working(b: &Composer, d: &mut Draft, ui: &mut Ui, cx: &mut Cx<'_>) {
 fn queued(b: &Composer, q: &Queued, d: &mut Draft, ui: &mut Ui, cx: &mut Cx<'_>) {
     let n = q.q;
     let (now, rm) = (act(b, "steer"), act(b, "unqueue"));
-    let (fg, bad) = (cx.look.fg(ui), cx.look.tone(ui, Some(&blocks::Tone::Bad)));
+    let (fg, bad) = (cx.look.fg(ui), cx.look.tone(ui, Some(&blocks_core::Tone::Bad)));
     ui.horizontal(|ui| {
         let room = ui.available_width() - wide(ui, &["send now", "edit", "remove"]);
         clipped(ui, room, RichText::new(&q.text).small().color(fg));
@@ -168,7 +168,7 @@ fn queued(b: &Composer, q: &Queued, d: &mut Draft, ui: &mut Ui, cx: &mut Cx<'_>)
 }
 
 fn caret(b: &Composer, ui: &mut Ui, cx: &Cx<'_>) {
-    let ink = b.caret.as_ref().and_then(blocks::SeriesColour::index).map(|k| cx.look.cat(ui, k));
+    let ink = b.caret.as_ref().and_then(blocks_core::SeriesColour::index).map(|k| cx.look.cat(ui, k));
     let pen = &mut ui.visuals_mut().text_cursor;
     pen.blink = !cx.look.still;
     if let Some(ink) = ink {

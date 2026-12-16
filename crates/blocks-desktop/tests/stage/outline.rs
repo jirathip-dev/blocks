@@ -1,4 +1,4 @@
-use blocks::tree::Drawn as Way;
+use blocks_core::tree::Drawn as Way;
 use blocks_desktop::{Event, Kit, Stage};
 use egui::accesskit::{Action, ActionRequest, Node, NodeId, Role, TreeId, TreeUpdate};
 use serde_json::{json, Value};
@@ -174,7 +174,7 @@ fn a_feed_list_draws_each_row_as_a_group_with_an_open_detail_s_blocks_and_none_o
 ) {
     let mut p = Pane::new(activity());
     let drawn = p.stage.drawn().unwrap().clone();
-    let said = |n: &blocks::tree::Node| {
+    let said = |n: &blocks_core::tree::Node| {
         (
             n.kind.clone(),
             n.id.clone().unwrap(),

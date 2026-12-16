@@ -40,7 +40,9 @@ unsafe_code = "forbid"
 unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)'] }
 
 [workspace.dependencies]
-blocks = { path = "crates/blocks", version = "=3.4.0" }
+blocks-core = { path = "crates/blocks-core", version = "=3.4.0" }
+blocks-html = { path = "crates/blocks-html", version = "=3.4.0" }
+blocks-guard = { path = "crates/blocks-guard", version = "=3.4.0" }
 blocks-macros = { path = "crates/blocks-macros", version = "=3.4.0" }
 axum = { version = "0.8", default-features = false, features = ["http1", "json", "query", "tokio"] }
 brotli = { version = "8", default-features = false, features = ["std"] }

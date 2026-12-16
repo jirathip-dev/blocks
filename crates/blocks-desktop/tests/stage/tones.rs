@@ -1,8 +1,8 @@
 #[path = "hero.rs"]
 mod hero;
 
-use blocks::theme::{Hex, Mode, ToneName};
-use blocks::Block;
+use blocks_core::theme::{Hex, Mode, ToneName};
+use blocks_core::Block;
 use blocks_desktop::{Kit, Look, Stage};
 use egui::Color32;
 

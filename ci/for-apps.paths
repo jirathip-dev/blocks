@@ -1,11 +1,11 @@
 schema/*
-crates/blocks/src/kind/*
-crates/blocks/src/wire.rs
+crates/blocks-core/src/kind/*
+crates/blocks-core/src/wire.rs
 web/src/gen/*
 swift/Sources/Blocks/Gen/*
 web/src/blocks.css
 web/src/css/*
-crates/blocks/src/theme/*
+crates/blocks-core/src/theme/*
 web/src/theme.ts
 swift/Sources/BlocksUI/Theme.swift
 swift/Sources/BlocksUI/Style.swift

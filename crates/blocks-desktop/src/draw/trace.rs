@@ -1,8 +1,8 @@
 use std::time::Duration;
 
-use blocks::syntax::Run;
-use blocks::theme::ProseMetrics;
-use blocks::{highlight_set, Block, Tone, ToolKind};
+use blocks_core::syntax::Run;
+use blocks_core::theme::ProseMetrics;
+use blocks_core::{highlight_set, Block, Tone, ToolKind};
 use egui::emath::Numeric;
 use egui::{
     pos2, text::LayoutJob, vec2, Align, Button, Color32, CursorIcon, FontSelection, Frame, Id, Label, Layout, Margin,

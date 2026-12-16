@@ -1,4 +1,4 @@
-use blocks::{Block, Fields, Screen, ScreenSearch};
+use blocks_core::{Block, Fields, Screen, ScreenSearch};
 use egui::{vec2, Button, Id, Key, KeyboardShortcut, Modifiers, RichText, Stroke, Ui};
 use serde_json::Value;
 

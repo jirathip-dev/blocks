@@ -2,7 +2,7 @@ use std::collections::{BTreeMap, BTreeSet};
 use std::sync::{Arc, Mutex, PoisonError};
 use std::time::Instant;
 
-use blocks::{Block, Frame, Hello, KeyState, MediaType, Outdated, Put, Shelf, Sync as WireSync, Synced, Why};
+use blocks_core::{Block, Frame, Hello, KeyState, MediaType, Outdated, Put, Shelf, Sync as WireSync, Synced, Why};
 
 use crate::action::{decode_action, encode_answer, ActionResponse};
 use crate::codec::Encoding;
@@ -337,7 +337,7 @@ impl<C: Caller + 'static> Hub<C> {
         sid: &str,
         caller: &Arc<C>,
         slot: &Arc<StreamSlot>,
-        open: Vec<blocks::Have>,
+        open: Vec<blocks_core::Have>,
         effects: &mut Effects,
     ) -> (Vec<PlannedItem>, Vec<String>) {
         let mut existing: BTreeSet<Key> = slot.lock_state().open_keys.keys().cloned().collect();
@@ -800,7 +800,7 @@ impl<C: Caller + 'static> Hub<C> {
         &self,
         state: &mut HubState<C>,
         key: &Key,
-        delta: &blocks::Delta,
+        delta: &blocks_core::Delta,
         skip_sid: Option<&str>,
         now: Instant,
         effects: &mut Effects,

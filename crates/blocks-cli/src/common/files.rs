@@ -2,9 +2,9 @@ use std::collections::{BTreeMap, BTreeSet};
 use std::path::{Path, PathBuf};
 use std::process::Command;
 
-use blocks::guard::{Baseline, Config, Ignore};
-use blocks::layout::Capability;
-use blocks::Built;
+use blocks_core::layout::Capability;
+use blocks_core::Built;
+use blocks_guard::guard::{Baseline, Config, Ignore};
 use serde::de::DeserializeOwned;
 use serde_json::Value;
 
@@ -56,7 +56,8 @@ pub(crate) fn layout(config: &Config) -> Result<Option<(String, Vec<Capability>)
         Err(e) if !required && e.kind() == std::io::ErrorKind::NotFound => return Ok(None),
         Err(e) => return Err(format!("{path}: {e}")),
     };
-    let caps = blocks::layout::capabilities(&text).map_err(|e| format!("{path}:{}:{}: {}", e.line, e.col, e.why))?;
+    let caps =
+        blocks_core::layout::capabilities(&text).map_err(|e| format!("{path}:{}:{}: {}", e.line, e.col, e.why))?;
     Ok(Some((path.to_owned(), caps)))
 }
 
@@ -175,13 +176,13 @@ pub(crate) fn css_assets(config: &Config, extra_css: &[String]) -> Result<Vec<St
     Ok(files)
 }
 
-pub(crate) fn css_findings(css_files: &[String]) -> Result<Vec<blocks::guard::Finding>, String> {
+pub(crate) fn css_findings(css_files: &[String]) -> Result<Vec<blocks_guard::guard::Finding>, String> {
     let mut out = vec![];
     for file in css_files {
         let text = std::fs::read_to_string(file).map_err(|e| format!("{file}: {e}"))?;
-        for seen in blocks::guard::css::check_asset(file, &text) {
+        for seen in blocks_guard::guard::css::check_asset(file, &text) {
             let rule = seen.rule.clone();
-            out.push(blocks::guard::finding(seen, file).ok_or_else(|| format!("{file}: no rule {rule}"))?);
+            out.push(blocks_guard::guard::finding(seen, file).ok_or_else(|| format!("{file}: no rule {rule}"))?);
         }
     }
     Ok(out)

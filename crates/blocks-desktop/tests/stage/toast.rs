@@ -78,7 +78,10 @@ mod alert {
         assert!(busy, "a bad alert is announced at once");
         let retry = node_at(&update, "Retry dispatch");
         let sent = click_at(&ctx, &mut stage, retry);
-        assert_eq!(sent, [("failed".to_owned(), "retry".to_owned(), blocks::Fields::new())]);
+        assert_eq!(
+            sent,
+            [("failed".to_owned(), "retry".to_owned(), blocks_core::Fields::new())]
+        );
     }
 
     #[test]

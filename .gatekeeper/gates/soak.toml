@@ -4,5 +4,5 @@ budget_secs = 600
 when = "nightly"
 needs = ["quiet-host"]
 setup = ["rust"]
-paths = ["crates/blocks/**", "Cargo.*", "rust-toolchain.toml", ".gatekeeper/gates/soak.toml"]
+paths = ["crates/blocks/**", "crates/blocks-core/**", "Cargo.*", "rust-toolchain.toml", ".gatekeeper/gates/soak.toml"]
 run = "{tool:cargo-nextest} nextest run --release --locked -p blocks --test soak --run-ignored only --no-capture"

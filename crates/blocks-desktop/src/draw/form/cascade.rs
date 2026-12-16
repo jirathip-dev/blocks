@@ -1,4 +1,4 @@
-use blocks::{CascaderField, CascaderOption};
+use blocks_core::{CascaderField, CascaderOption};
 use egui::accesskit::Role;
 use egui::{Button, Response, RichText, Ui, WidgetInfo};
 use serde_json::Value;

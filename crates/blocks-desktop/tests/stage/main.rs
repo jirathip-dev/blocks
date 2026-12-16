@@ -35,7 +35,7 @@ mod tones;
 mod toolbar;
 mod trail;
 
-use blocks::{tree::check, tree::expect, tree::Drawn as Way, Block, Built, Have, Mirror, Synced};
+use blocks_core::{tree::check, tree::expect, tree::Drawn as Way, Block, Built, Have, Mirror, Synced};
 use blocks_desktop::{kinds, Kit, Pack, Stage};
 use support::{every, json, labels, pass, pass_with, root, staged};
 
@@ -114,8 +114,8 @@ fn behave_view_cases_end_in_the_crates_view_through_the_stage() {
     let mut stage = Stage::default();
     stage.set(Some(&serde_json::from_value(v).unwrap()));
     let update = pass(&mut stage);
-    assert_eq!(stage.state(), &blocks::behave::start(&built));
-    let want = blocks::behave::view(&built, stage.state());
+    assert_eq!(stage.state(), &blocks_core::behave::start(&built));
+    let want = blocks_core::behave::view(&built, stage.state());
     let drawn = stage.drawn().unwrap();
     let mut hidden = vec![];
     every(&drawn.tree, &mut |n| {
@@ -155,7 +155,7 @@ fn ages_read_the_clock_the_app_hands_the_pass() {
 
 #[test]
 fn a_pack_says_its_words_and_plain_says_the_plain_ones() {
-    let theme: blocks::theme::Theme = serde_json::from_value(json("packs/plain/theme.json")).unwrap();
+    let theme: blocks_core::theme::Theme = serde_json::from_value(json("packs/plain/theme.json")).unwrap();
     let section = serde_json::json!({"type": "section", "id": "s", "header": "working now", "blocks": []});
     let mut stage = Stage::default();
     stage.set(Some(&serde_json::from_value(section).unwrap()));

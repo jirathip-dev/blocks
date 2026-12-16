@@ -1,4 +1,4 @@
-use blocks::{Act, Action, Fields, Set, Tap};
+use blocks_core::{Act, Action, Fields, Set, Tap};
 use egui::{Button, CursorIcon, OpenUrl, Response, Role, Sense, StrokeKind, Ui, UiBuilder, WidgetInfo};
 use serde_json::Value;
 
@@ -94,8 +94,8 @@ fn act_button(ui: &mut Ui, cx: &mut Cx<'_>, a: &Act, truncate: bool) -> bool {
         return r.clicked();
     }
     let mut text = egui::RichText::new(&a.label);
-    if a.tone == Some(blocks::Tone::Bad) {
-        text = text.color(cx.look.tone(ui, Some(&blocks::Tone::Bad)));
+    if a.tone == Some(blocks_core::Tone::Bad) {
+        text = text.color(cx.look.tone(ui, Some(&blocks_core::Tone::Bad)));
     } else if active {
         text = text.strong().color(cx.look.fg(ui));
     }
@@ -114,7 +114,7 @@ fn act_button(ui: &mut Ui, cx: &mut Cx<'_>, a: &Act, truncate: bool) -> bool {
     }
     let r = pressed(ui, cx, Some(key), on, action, b);
     if !keys.is_empty() {
-        let tone = if a.tone == Some(blocks::Tone::Bad) {
+        let tone = if a.tone == Some(blocks_core::Tone::Bad) {
             crate::kbd::KbdTone::Destructive
         } else {
             crate::kbd::KbdTone::Plain

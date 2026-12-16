@@ -1,4 +1,4 @@
-use blocks::theme::Style;
+use blocks_core::theme::Style;
 use blocks_desktop::{Kit, Look, Stage};
 use egui::epaint::Shape;
 use serde_json::Value;

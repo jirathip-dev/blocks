@@ -1,8 +1,8 @@
 use std::collections::{BTreeMap, BTreeSet};
 use std::path::Path;
 
-use blocks::guard::{self, Severity};
-use blocks::{tree, Block, Built};
+use blocks_core::{tree, Block, Built};
+use blocks_guard::guard::{self, Severity};
 use serde::Deserialize;
 use serde_json::Value;
 

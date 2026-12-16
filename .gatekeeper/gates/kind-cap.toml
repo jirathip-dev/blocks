@@ -1,7 +1,7 @@
 about = "real core Block kind count (old alias names left out) stays capped at <= 50 to prevent component sprawl"
 fix = "compose existing Blocks or extend an existing kind instead of adding a 51st core kind; raising the cap requires explicit owner approval"
 budget_secs = 30
-paths = ["crates/blocks/src/kind/**", "web/src/gen/kinds.ts", ".gatekeeper/gates/kind-cap.toml"]
+paths = ["crates/blocks-core/src/kind/**", "web/src/gen/kinds.ts", ".gatekeeper/gates/kind-cap.toml"]
 run = '''
 python3 - << "EOF"
 import re, sys

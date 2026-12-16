@@ -1,6 +1,6 @@
 use std::path::Path;
 
-use blocks::guard::{Config, Theme};
+use blocks_guard::guard::{Config, Theme};
 use serde::Serialize;
 
 use crate::common::files::{self, CONFIG};

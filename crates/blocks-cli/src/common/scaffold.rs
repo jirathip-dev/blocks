@@ -1,4 +1,4 @@
-use blocks::Block;
+use blocks_core::Block;
 use serde::Serialize;
 use serde_json::{Map, Value};
 

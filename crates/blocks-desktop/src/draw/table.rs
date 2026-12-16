@@ -4,8 +4,8 @@ mod layout;
 
 use std::collections::{BTreeMap, BTreeSet};
 
-use blocks::gesture::{Dir, Nudge, Rules};
-use blocks::{
+use blocks_core::gesture::{Dir, Nudge, Rules};
+use blocks_core::{
     Act, ButtonStyle, Cell, CellBadge, CellValue, Column, ColumnKind, ColumnLayout, Fields, FilterClause, FilterField, GridChange,
     GridGrab, GridReach, SortDir, Table, TableDensity, TablePart, TableRow, TableSort, Tap, Tone, Total,
 };
@@ -77,7 +77,7 @@ fn draw(b: &Table, ui: &mut Ui, cx: &mut Cx<'_>) {
     }
     filter::sync_table(b, &mut st.q, &mut st.filters, &mut st.f_seed, &mut st.q_dirty_at, fresh);
     let fields = b.filter_fields();
-    let thai = cx.locale().lang == Some(blocks::Lang::Th);
+    let thai = cx.locale().lang == Some(blocks_core::Lang::Th);
     let d = shows(b, &mut st);
     if ui.input(|i| i.key_pressed(Key::Escape)) && st.fill.is_some() {
         st.fill = None;
@@ -240,7 +240,7 @@ fn shows<'a>(b: &'a Table, st: &mut St) -> Shown<'a> {
     }
 }
 
-fn count(b: &Table, d: &Shown<'_>, st: &St, locale: &blocks::Locale) -> String {
+fn count(b: &Table, d: &Shown<'_>, st: &St, locale: &blocks_core::Locale) -> String {
     let (n, q) = (d.n, narrowed(st));
     match (b.next.is_some(), q) {
         (false, true) => locale
@@ -384,7 +384,7 @@ fn bulk(b: &Table, d: &Shown<'_>, st: &St, ui: &mut Ui, cx: &mut Cx<'_>) {
     let selected = cx.locale().word("selected").replace("{n}", &st.sel.len().to_string());
     bidi::label(ui, RichText::new(selected).strong().color(look.fg(ui)));
     for a in b.select.iter().flat_map(|s| &s.actions) {
-        let tone = (a.bad == Some(true)).then_some(&blocks::Tone::Bad);
+        let tone = (a.bad == Some(true)).then_some(&blocks_core::Tone::Bad);
         let label = Button::new(bidi::text(ui, RichText::new(&a.label).color(look.tone(ui, tone))));
         if act::press_as(ui, cx, Some(&a.action), cx.act_on(Some(&a.action)), Some(&a.action), label) {
             let rows: Value = st.sel.iter().map(String::as_str).collect();
@@ -930,7 +930,7 @@ fn foot(b: &Table, d: &Shown<'_>, cols: &[&Column], on: bool, narrow: bool, st: 
 fn empty(b: &Table, st: &mut St, ui: &mut Ui, cx: &mut Cx<'_>) -> bool {
     let look = cx.look;
     if b.rows.is_empty() {
-        let fallback = blocks::EmptyState::Text("No rows yet.".into());
+        let fallback = blocks_core::EmptyState::Text("No rows yet.".into());
         super::craft::draw_empty(b.empty.as_ref().unwrap_or(&fallback), ui, cx);
         return false;
     }

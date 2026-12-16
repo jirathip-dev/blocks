@@ -1,9 +1,9 @@
 use std::fs;
 use std::path::Path;
 
-use blocks::site::Look;
-use blocks::theme::{Mode, PerMode, Scheme, Style};
-use blocks::{Block, Button, ButtonStyle, List, Media, Part, Tap, Text};
+use blocks_core::theme::{Mode, PerMode, Scheme, Style};
+use blocks_core::{Block, Button, ButtonStyle, List, Media, Part, Tap, Text};
+use blocks_html::site::Look;
 use serde_json::Value;
 
 use crate::pages::SWATCHES;

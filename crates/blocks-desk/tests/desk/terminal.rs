@@ -1,7 +1,7 @@
 use std::path::Path;
 
-use blocks::tree::{Drawn, Step};
-use blocks::Block;
+use blocks_core::tree::{Drawn, Step};
+use blocks_core::Block;
 use blocks_desk::{Desk, Run, Want};
 use serde_json::{json, Value};
 

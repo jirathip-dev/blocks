@@ -1,5 +1,5 @@
-use blocks::expr::{Expr, Lit, Match, Pattern, State};
-use blocks::{
+use blocks_core::expr::{Expr, Lit, Match, Pattern, State};
+use blocks_core::{
     Block, Bound, Button, Check, Fallback, Field, FieldValue, Fields, Form, Island, IslandSize, List, PickerField, Set,
     Shown, Stat, Tap, Text, TextField, Tile, ToggleField,
 };

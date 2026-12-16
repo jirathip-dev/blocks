@@ -2,7 +2,7 @@
 set -eu
 want=$1
 token=${CARGO_REGISTRY_TOKEN:-}
-for c in blocks-macros blocks blocks-desktop blocks-cli; do
+for c in blocks-macros blocks-core blocks-html blocks-guard blocks blocks-desktop blocks-cli; do
   if curl -sfL "https://index.crates.io/$(printf %s "$c" | cut -c1-2)/$(printf %s "$c" | cut -c3-4)/$c" | grep -q "\"vers\":\"$want\""; then
     echo "publish: $c $want is on crates.io already"
   else

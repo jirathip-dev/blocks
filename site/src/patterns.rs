@@ -1,4 +1,4 @@
-use blocks::Block;
+use blocks_core::Block;
 
 use crate::ui::{link_row, page, text, Page, REPO};
 

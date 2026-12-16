@@ -4,7 +4,7 @@ use std::sync::mpsc::Receiver;
 use std::sync::{mpsc, Arc, Mutex};
 use std::time::Duration;
 
-use blocks::tree::Drawn as Way;
+use blocks_core::tree::Drawn as Way;
 use blocks_desktop::{Kit, Pictures, Stage};
 use egui::accesskit::Role;
 use egui::epaint::{ImageData, ImageDelta};
@@ -120,7 +120,7 @@ fn rect(stage: &Stage, id: &str) -> [f64; 4] {
 }
 
 fn way(stage: &Stage, kind: &str) -> Way {
-    fn at(n: &blocks::tree::Node, kind: &str) -> Option<Way> {
+    fn at(n: &blocks_core::tree::Node, kind: &str) -> Option<Way> {
         if n.kind == kind {
             return Some(n.drawn);
         }

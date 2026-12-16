@@ -1,7 +1,6 @@
 use std::collections::BTreeMap;
 
-use blocks::site::fragment;
-use blocks::{
+use blocks_core::{
     Accept, Act, Bar, Block, Built, Button, ButtonStyle, Card, CardKind, CascaderField, CascaderOption, Choice,
     ChoiceOption, ColourField, Composer, ComposerChip, DateField, DatePresetToken, Diagram, Diff, Editor, Face,
     FaceName, Fallback, Field, FieldValue, Form, Hero, HeroLayout, Hunk, Image, Images, Island, IslandSize, Keyboard,
@@ -10,6 +9,7 @@ use blocks::{
     SectionFrame, Shown, SignatureField, SliderField, Span, Stage, Stat, Steps, Submit, Tap, Text, TextField,
     TickField, Tile, TimeField, ToggleField, Tone, Toned, UploadField, Web,
 };
+use blocks_html::site::fragment;
 use serde_json::{Number, Value};
 
 use crate::play;
@@ -386,7 +386,7 @@ fn release() -> Diagram {
         .id("release")
         .title("Release flow")
         .counts(counts)
-        .nodes(blocks::Nodes::Map(nodes))
+        .nodes(blocks_core::Nodes::Map(nodes))
 }
 
 fn stage(id: &str, label: &str, sub: Option<&str>, tap: bool) -> Stage {
@@ -461,7 +461,7 @@ fn figures() -> Vec<Block> {
     .into_iter()
     .chain(plans())
     .chain(
-        blocks::samples()
+        blocks_core::samples()
             .into_iter()
             .filter(|(k, _)| *k == "chart")
             .map(|(_, b)| b),
@@ -648,7 +648,7 @@ fn others() -> Vec<Block> {
 }
 
 fn document() -> Block {
-    let page = |n: u32, alt: &str| blocks::PageImage {
+    let page = |n: u32, alt: &str| blocks_core::PageImage {
         src: "media/page.svg".into(),
         alt: format!("{alt}, page {n}"),
         width: 620,
@@ -665,7 +665,7 @@ fn document() -> Block {
 /// Every core kind's sample, one or more blocks each, in `Block::KINDS` order.
 pub fn samples() -> Vec<(String, Vec<Block>)> {
     let picked = |kind: &str| {
-        blocks::samples()
+        blocks_core::samples()
             .into_iter()
             .filter(|(k, _)| *k == kind)
             .map(|(_, b)| b)
@@ -692,7 +692,7 @@ pub fn samples() -> Vec<(String, Vec<Block>)> {
         picked("keyrow"),
         picked("alert"),
         picked("skeleton"),
-        blocks::samples()
+        blocks_core::samples()
             .into_iter()
             .filter_map(|(_, b)| match &b {
                 Block::Steps(s) if s.ticks() => Some(b),
@@ -829,7 +829,7 @@ fn fallback_of(kind: &str, sample: &[Block]) -> Vec<Block> {
                 "",
                 vec![b!(Row(Row::new(f.title)
                     .id("fb-row")
-                    .subtitle(blocks::Toned::Text(f.subtitle.unwrap_or_default()))))],
+                    .subtitle(blocks_core::Toned::Text(f.subtitle.unwrap_or_default()))))],
             ),
         ],
         None => vec![text(
@@ -1018,7 +1018,7 @@ fn paperwork() -> Block {
 
 #[cfg(test)]
 mod tests {
-    use blocks::{Block, Field};
+    use blocks_core::{Block, Field};
     use serde_json::Value;
 
     use super::{about, samples};

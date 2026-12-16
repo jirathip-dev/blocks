@@ -1,4 +1,4 @@
-use blocks::{Block, Fields};
+use blocks_core::{Block, Fields};
 use egui::{RichText, Ui};
 
 use crate::bidi;

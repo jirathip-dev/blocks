@@ -1,4 +1,4 @@
-use blocks::{Cell, CellEdit, Column, Fields, GridChange, Table, TableRow};
+use blocks_core::{Cell, CellEdit, Column, Fields, GridChange, Table, TableRow};
 use egui::{pos2, vec2, Key, Rect, RichText, Sense, Shape, Stroke, Ui};
 
 use crate::act;

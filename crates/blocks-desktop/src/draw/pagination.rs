@@ -1,4 +1,4 @@
-use blocks::{PageSlot, Pagination, Tap};
+use blocks_core::{PageSlot, Pagination, Tap};
 use egui::accesskit::AriaCurrent;
 use egui::{vec2, Button, RichText, Ui};
 use serde_json::Value;

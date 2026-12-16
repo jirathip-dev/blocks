@@ -2,7 +2,7 @@ use std::collections::BTreeMap;
 
 use serde::Serialize;
 
-use crate::kind::{mood_css, Mood, Pose};
+use crate::{mood_css, Mood, Pose};
 
 const STEP: f64 = 0.25;
 

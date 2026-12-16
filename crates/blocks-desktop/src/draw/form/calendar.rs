@@ -1,4 +1,4 @@
-use blocks::{DateField, Locale};
+use blocks_core::{DateField, Locale};
 use egui::accesskit::Role;
 use egui::{Button, Grid, Response, RichText, Ui, WidgetInfo};
 

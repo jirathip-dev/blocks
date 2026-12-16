@@ -1,7 +1,7 @@
 #!/bin/sh
 set -eu
-v=$(sed -n 's/^pub const SCHEMA_VERSION: u8 = \([0-9]*\);$/\1/p' crates/blocks/src/lib.rs)
-[ -n "$v" ] || { echo "release: no SCHEMA_VERSION in crates/blocks/src/lib.rs" >&2; exit 2; }
+v=$(sed -n 's/^pub const SCHEMA_VERSION: u8 = \([0-9]*\);$/\1/p' crates/blocks-core/src/lib.rs)
+[ -n "$v" ] || { echo "release: no SCHEMA_VERSION in crates/blocks-core/src/lib.rs" >&2; exit 2; }
 make=
 if [ "${1:-}" = --tag ]; then make=1; fi
 sha=$(git rev-parse HEAD)

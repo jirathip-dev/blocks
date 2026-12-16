@@ -1,8 +1,8 @@
 use std::path::Path;
 
-use blocks::guard::contract::{self, Inventory};
-use blocks::guard::Config;
-use blocks::Built;
+use blocks_core::Built;
+use blocks_guard::guard::contract::{self, Inventory};
+use blocks_guard::guard::Config;
 use serde::Serialize;
 
 use crate::common::driver::{harness_dirs, run_node_driver};

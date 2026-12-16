@@ -13,7 +13,7 @@ readme = "README.md"
 include = ["src/**", "README.md", "LICENSE"]
 
 [dependencies]
-blocks.workspace = true
+blocks-core.workspace = true
 egui.workspace = true
 icu_segmenter.workspace = true
 image.workspace = true

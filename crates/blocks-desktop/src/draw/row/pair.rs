@@ -1,4 +1,4 @@
-use blocks::Row;
+use blocks_core::Row;
 use egui::{vec2, Align, Layout, RichText, Role, Sense, TextWrapMode, Ui, UiBuilder, WidgetInfo};
 
 use crate::act;

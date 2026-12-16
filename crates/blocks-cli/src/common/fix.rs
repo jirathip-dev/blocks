@@ -1,10 +1,10 @@
 use std::collections::{BTreeMap, BTreeSet};
 
-use blocks::guard::fix::{
+use blocks_guard::guard::fix::{
     fix_baseline_stale, fix_css, fix_screen, fix_theme_unpinned, fix_unused_ignore, suggest_baseline_stale,
     suggest_css_fixes, suggest_screen_fixes, suggest_theme_unpinned, suggest_unused_ignore, FileFix,
 };
-use blocks::guard::{self, Config, Finding, FixPatch, Held, Outcome};
+use blocks_guard::guard::{self, Config, Finding, FixPatch, Held, Outcome};
 
 use super::files::{self, Fixture};
 use super::theme::Worn;
@@ -307,7 +307,7 @@ pub(crate) fn format_summary(fixes: &[FileFix], dry_run: bool) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use blocks::guard::Seen;
+    use blocks_guard::guard::Seen;
 
     #[test]
     fn raw_colour_annotation_requires_exact_property_and_hex() -> Result<(), Box<dyn std::error::Error>> {

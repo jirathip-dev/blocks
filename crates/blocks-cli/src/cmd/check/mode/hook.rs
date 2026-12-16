@@ -1,9 +1,9 @@
 use std::io::{Read as _, Write as _};
 use std::path::{Path, PathBuf};
 
-use blocks::guard::{self, Baseline, Config, Finding, Ignore, Known, Severity};
-use blocks::layout::Capability;
-use blocks::Built;
+use blocks_core::layout::Capability;
+use blocks_core::Built;
+use blocks_guard::guard::{self, Baseline, Config, Finding, Ignore, Known, Severity};
 use serde_json::Value;
 
 use crate::common::{args, files};
@@ -142,7 +142,7 @@ fn load_ctx(path: &Path) -> Result<RepoCtx, String> {
     let layout_path = root.join(layout_rel);
     let caps = match std::fs::read_to_string(&layout_path) {
         Ok(text) => Some(
-            blocks::layout::capabilities(&text)
+            blocks_core::layout::capabilities(&text)
                 .map_err(|e| format!("{}:{}:{}: {}", layout_path.display(), e.line, e.col, e.why))?,
         ),
         Err(e) if e.kind() == std::io::ErrorKind::NotFound && config.layout.is_none() => None,

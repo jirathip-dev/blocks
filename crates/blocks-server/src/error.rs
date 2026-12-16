@@ -1,6 +1,6 @@
 use std::fmt;
 
-use blocks::{Toast, Tone};
+use blocks_core::{Toast, Tone};
 
 /// Failure when building a screen; maps to `KeyState.gone`.
 #[derive(Clone, Debug, PartialEq, Eq)]

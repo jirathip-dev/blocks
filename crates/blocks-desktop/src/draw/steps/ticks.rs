@@ -1,4 +1,4 @@
-use blocks::{Steps, StepsTick, Tone};
+use blocks_core::{Steps, StepsTick, Tone};
 use egui::accesskit::{AriaCurrent, Role};
 use egui::{pos2, vec2, Align, Color32, CursorIcon, EventFilter, Key, Layout, Modifiers, Rect, RichText, Sense, Stroke, StrokeKind, Ui};
 

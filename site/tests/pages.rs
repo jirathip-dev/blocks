@@ -21,7 +21,7 @@ fn pages(out: &Path) -> Vec<(String, String)> {
 fn every_page_has_its_head_and_no_url_from_the_domain_root() {
     let out = build("pages");
     let all = pages(&out);
-    assert_eq!(all.len(), 13 + blocks::Block::KINDS.len());
+    assert_eq!(all.len(), 13 + blocks_core::Block::KINDS.len());
     for (f, html) in &all {
         for want in [
             "<title>",
@@ -74,7 +74,7 @@ fn the_gallery_counts_every_kind_once_and_finds_its_fallback_group_from_the_rend
     fallback.sort();
     fallback.dedup();
     assert_ne!(fallback, Vec::<String>::new());
-    let n = blocks::Block::KINDS.len();
+    let n = blocks_core::Block::KINDS.len();
     assert!(gallery.contains(&format!("All {n} core kinds")));
     assert!(gallery.contains("href=\"https://blocks-ui.pages.dev/egui/\""));
     assert!(
@@ -139,7 +139,7 @@ fn the_playground_picks_home_and_every_kind_and_each_kind_page_links_to_it() {
     let html = fs::read_to_string(out.join("playground.html")).unwrap();
     let names: Vec<&str> = samples.iter().map(|s| s["name"].as_str().unwrap()).collect();
     let want: Vec<&str> = std::iter::once("home")
-        .chain(blocks::Block::KINDS.iter().copied())
+        .chain(blocks_core::Block::KINDS.iter().copied())
         .collect();
     assert_eq!(names.len(), want.len());
     for k in &want {
@@ -149,7 +149,7 @@ fn the_playground_picks_home_and_every_kind_and_each_kind_page_links_to_it() {
             "the picker has no {k}"
         );
     }
-    for k in blocks::Block::KINDS {
+    for k in blocks_core::Block::KINDS {
         let page = fs::read_to_string(out.join(format!("kind-{k}.html"))).unwrap();
         assert!(
             page.contains(&format!("href=\"playground.html#k={k}\"")),

@@ -1,6 +1,6 @@
 use std::collections::BTreeMap;
 
-use blocks::{Shown, Time};
+use blocks_core::{Shown, Time};
 
 pub(crate) fn shown(v: &Shown, values: &BTreeMap<String, String>, now: f64) -> String {
     match v {

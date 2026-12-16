@@ -3,7 +3,7 @@
 - Each merge into `main` runs the `release` pipeline (`pipelines/release.toml`) at that commit: the tag rule
   (`scripts/release.sh`), `compat`, the desktop checks, the egui demo and the scan perf budget. A failed step
   publishes nothing.
-- The tag is `v<SCHEMA_VERSION>.<n>`: `SCHEMA_VERSION` from `crates/blocks/src/lib.rs`, `<n>` counting that
+- The tag is `v<SCHEMA_VERSION>.<n>`: `SCHEMA_VERSION` from `crates/blocks-core/src/lib.rs`, `<n>` counting that
   version's earlier tags from 0. A commit is tagged once.
 - The tag is the version: `v<S>.<n>` needs the workspace `version` in `Cargo.toml`, the exact internal pins in
   `[workspace.dependencies]` (`blocks`, `blocks-macros`) and `package.json`'s `version` at `<S>.<n>.0`, bumped together
@@ -16,15 +16,16 @@
   tag and run `scripts/publish.sh --check` first:
   - `release-npm` calls `scripts/publish.sh --npm`: `npm publish --access public` (publishing the committed `web/dist`
     with no rebuild) through npm Trusted Publishing, which adds provenance.
-  - `release-crates` (`permissions: id-token: write`, no GitHub environment) gets a short-lived crates.io token from
-    the sha-pinned `rust-lang/crates-io-auth-action` and calls `scripts/publish.sh --crates` with it as
-    `CARGO_REGISTRY_TOKEN`: `cargo publish` of `blocks-macros`, `blocks`, `blocks-desktop` and `blocks-cli` (in
-    dependency order).
+  - `release-crates` (`permissions: id-token: write`, no GitHub environment) gets a short-lived crates.io token from the
+    sha-pinned `rust-lang/crates-io-auth-action` and calls `scripts/publish.sh --crates` with it as
+    `CARGO_REGISTRY_TOKEN`: `cargo publish` of `blocks-macros`, `blocks-core`, `blocks-html`, `blocks-guard`, `blocks`,
+    `blocks-desktop` and `blocks-cli` (in dependency order).
   No registry token is stored anywhere, as a GitHub secret or otherwise. A version already on a registry is skipped
   with a log line. `blocks-desk` and `blocks-site` are not published.
-- crates.io Trusted Publishing needs, once, on each of `blocks`, `blocks-macros`, `blocks-desktop` and `blocks-cli`, a
-  GitHub publisher: owner `jirathip-dev`, repository `blocks`, workflow `release.yml`, environment left empty. After the
-  first green trusted publish the owner may turn on "require trusted publishing" for those crates.
+- crates.io Trusted Publishing needs, once, on each of `blocks`, `blocks-macros`, `blocks-core`, `blocks-html`,
+  `blocks-guard`, `blocks-desktop` and `blocks-cli`, a GitHub publisher (a new crate only after the owner publishes its
+  first version by hand): owner `jirathip-dev`, repository `blocks`, workflow `release.yml`, environment left empty.
+  After the first green trusted publish the owner may turn on "require trusted publishing" for those crates.
 - npm Trusted Publishing needs, once, on npmjs.com, a GitHub Actions trusted publisher on `@jirathip-dev/blocks`
   (package settings, "Trusted Publisher"): owner `jirathip-dev`, repository `blocks`, workflow `release.yml`,
   environment left empty. npm checks provenance against `package.json`'s `repository.url`, which must be

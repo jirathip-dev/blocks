@@ -4,10 +4,10 @@ use std::path::Path;
 use std::process::{Child, ChildStdin, ChildStdout, Command, Stdio};
 use std::time::{Duration, Instant};
 
-use blocks::guard::explore::{self, Reply, Walk};
-use blocks::guard::{self, Config, Finding, PlanClock, Run, Seen};
-use blocks::tree::{Shot, Step, Ticking};
-use blocks::{Action, Answer};
+use blocks_core::tree::{Shot, Step, Ticking};
+use blocks_core::{Action, Answer};
+use blocks_guard::guard::explore::{self, Reply, Walk};
+use blocks_guard::guard::{self, Config, Finding, PlanClock, Run, Seen};
 use serde::Deserialize as _;
 use serde_json::Value;
 

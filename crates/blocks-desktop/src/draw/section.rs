@@ -1,8 +1,8 @@
 use std::time::Duration;
 
-use blocks::gesture::{Dir, Nudge, Rules};
-use blocks::theme::LabelRole;
-use blocks::{
+use blocks_core::gesture::{Dir, Nudge, Rules};
+use blocks_core::theme::LabelRole;
+use blocks_core::{
     trace_summary_blocks, Block, Gesture, ListStyle, Section, SectionColumn, SectionFrame, SectionLook, ToolState,
 };
 use egui::accesskit::Role;
@@ -25,8 +25,8 @@ const LEAST: f32 = 240.0;
 const GRIP: f32 = 8.0;
 
 fn draw(b: &Section, ui: &mut Ui, cx: &mut Cx<'_>) {
-    if cx.prose != blocks::theme::ProseRole::Compact {
-        cx.prose = blocks::theme::ProseRole::Body;
+    if cx.prose != blocks_core::theme::ProseRole::Compact {
+        cx.prose = blocks_core::theme::ProseRole::Body;
     }
     if b.look == Some(SectionLook::Trace) {
         return trace_section(b, ui, cx);

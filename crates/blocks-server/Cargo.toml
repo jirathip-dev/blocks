@@ -18,7 +18,7 @@ axum = ["dep:axum", "dep:futures-core", "dep:tokio"]
 
 [dependencies]
 axum = { workspace = true, optional = true }
-blocks.workspace = true
+blocks-core.workspace = true
 brotli.workspace = true
 flate2.workspace = true
 futures-core = { workspace = true, optional = true }

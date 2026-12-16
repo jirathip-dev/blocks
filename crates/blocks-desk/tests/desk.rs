@@ -1,9 +1,9 @@
 use std::path::{Path, PathBuf};
 use std::process::Command;
 
-use blocks::behave::start;
-use blocks::tree::{check, expect, Drawn, Node, Step};
-use blocks::{Block, Built};
+use blocks_core::behave::start;
+use blocks_core::tree::{check, expect, Drawn, Node, Step};
+use blocks_core::{Block, Built};
 use blocks_desk::{Desk, Ids, Want};
 use serde_json::json;
 
@@ -409,7 +409,7 @@ fn the_thread_script_lands_its_ops_and_the_opened_tool_stays_open() {
     let mut applied = screen.clone();
     for s in &script {
         if let Step::Frame(f) = s {
-            blocks::apply(&mut applied, f.ops.as_deref().unwrap_or_default()).unwrap();
+            blocks_core::apply(&mut applied, f.ops.as_deref().unwrap_or_default()).unwrap();
         }
     }
     let built = Built::new(serde_json::to_value(&applied).unwrap());
@@ -450,7 +450,7 @@ fn a_composer_sends_what_was_typed_with_its_values_and_queues_while_a_turn_works
     assert_eq!((idle.block.as_deref(), idle.action.as_str()), (Some("say"), "send"));
     assert_eq!(
         idle.values,
-        serde_json::from_value::<blocks::Fields>(json!({"to": "team", "text": "hello"})).unwrap()
+        serde_json::from_value::<blocks_core::Fields>(json!({"to": "team", "text": "hello"})).unwrap()
     );
     let [busy] = sent(true).try_into().unwrap();
     assert_eq!(busy.action, "enqueue");

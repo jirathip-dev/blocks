@@ -1,4 +1,4 @@
-use blocks::{kbd_resolve, Affix, Tone};
+use blocks_core::{kbd_resolve, Affix, Tone};
 use egui::{
     pos2, vec2, Color32, CornerRadius, Frame, Margin, Pos2, Rect, RichText, Stroke, StrokeKind, TextStyle,
     TextWrapMode, Ui,

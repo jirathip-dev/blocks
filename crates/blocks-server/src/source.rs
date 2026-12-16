@@ -1,6 +1,6 @@
 use std::borrow::Cow;
 
-use blocks::{Action, Answer, Block};
+use blocks_core::{Action, Answer, Block};
 
 use crate::error::{ActionError, ScreenError};
 

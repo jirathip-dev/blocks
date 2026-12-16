@@ -1,4 +1,4 @@
-use blocks::{DateField, Fields, PickerField, TextField};
+use blocks_core::{DateField, Fields, PickerField, TextField};
 use egui::accesskit::Role;
 use egui::text::{CCursor, CCursorRange};
 use egui::text_edit::TextEditState;
@@ -157,7 +157,7 @@ pub(super) fn money(
     let id = ui.scope_id().with(("hush", &t.name));
     let start = held.as_str().map_or_else(|| if held.is_null() { String::new() } else { held.to_string() }, String::from);
     let mut text: String = ui.data(|d| d.get_temp(id)).unwrap_or_else(|| TextField::grouped(&start));
-    let currency = blocks::Affix::Text(code.to_owned());
+    let currency = blocks_core::Affix::Text(code.to_owned());
     let spec = super::AffixBox {
         name: &t.name,
         prefix: Some(&currency),
@@ -228,11 +228,11 @@ fn paint_code(ui: &Ui, cx: &Cx<'_>, text: &str, p: &CodePaint) {
     let active = text.chars().count().min(n.saturating_sub(1));
     let look = cx.look;
     let bg = ui.visuals().extreme_bg_color;
-    let fg = if p.warn { look.tone(ui, Some(&blocks::Tone::Warn)) } else { look.fg(ui) };
+    let fg = if p.warn { look.tone(ui, Some(&blocks_core::Tone::Warn)) } else { look.fg(ui) };
     let base = if p.bad {
-        look.tone(ui, Some(&blocks::Tone::Bad))
+        look.tone(ui, Some(&blocks_core::Tone::Bad))
     } else if p.warn {
-        look.tone(ui, Some(&blocks::Tone::Warn))
+        look.tone(ui, Some(&blocks_core::Tone::Warn))
     } else {
         look.edge(ui)
     };

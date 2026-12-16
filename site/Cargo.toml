@@ -12,7 +12,8 @@ name = "blocks-site"
 path = "src/main.rs"
 
 [dependencies]
-blocks = { path = "../crates/blocks" }
+blocks-core.workspace = true
+blocks-html.workspace = true
 serde_json.workspace = true
 
 [lints]

@@ -4,7 +4,7 @@ budget_secs = 600
 when = "nightly"
 needs = ["quiet-host"]
 setup = ["rust"]
-paths = ["crates/blocks/**", "fixtures/**", "Cargo.*", "rust-toolchain.toml", ".gatekeeper/gates/perf.toml"]
+paths = ["crates/blocks/**", "crates/blocks-core/**", "crates/blocks-html/**", "crates/blocks-guard/**", "fixtures/**", "Cargo.*", "rust-toolchain.toml", ".gatekeeper/gates/perf.toml"]
 run = """
 if [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then printf '### perf (release)\\n\\n| case | took | budget |\\n|---|---|---|\\n' >> "$GITHUB_STEP_SUMMARY"; fi
 {tool:cargo-nextest} nextest run --release --locked -p blocks --test perf --run-ignored only -j 1 --no-capture

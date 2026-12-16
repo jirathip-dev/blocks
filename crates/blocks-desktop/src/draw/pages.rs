@@ -1,4 +1,4 @@
-use blocks::Pages;
+use blocks_core::Pages;
 
 use crate::cx::Draw;
 

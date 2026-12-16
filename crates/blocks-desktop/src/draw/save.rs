@@ -1,6 +1,6 @@
 use std::time::Duration;
 
-use blocks::{Autosave, Fields, SaveState, Tone};
+use blocks_core::{Autosave, Fields, SaveState, Tone};
 use egui::{RichText, Ui};
 use serde_json::Value;
 

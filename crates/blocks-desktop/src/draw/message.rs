@@ -1,6 +1,6 @@
 use std::time::Duration;
 
-use blocks::{Activity, Attachment, Message, MessageLook, Role};
+use blocks_core::{Activity, Attachment, Message, MessageLook, Role};
 use egui::accesskit;
 use egui::emath::{Numeric, TSTransform};
 use egui::{
@@ -60,7 +60,7 @@ pub(super) fn opened(at: &str, ui: &Ui, cx: &Cx<'_>) -> Lit {
 }
 
 fn draw(b: &Message, ui: &mut Ui, cx: &mut Cx<'_>) {
-    cx.prose = blocks::theme::ProseRole::Compact;
+    cx.prose = blocks_core::theme::ProseRole::Compact;
     let lit = cx.lit.as_ref().filter(|l| b.id.as_deref() == Some(l.at.as_str())).map(|l| (l.k, l.first));
     let Some((k, first)) = lit else {
         return came(b, ui, cx);
@@ -154,7 +154,7 @@ fn said(b: &Message, ui: &mut Ui, cx: &mut Cx<'_>) {
 
 fn message_blocks(b: &Message, ui: &mut Ui, cx: &mut Cx<'_>) {
     let list = b.blocks.as_deref().unwrap_or_default();
-    for (start, end, grouped) in blocks::message_runs(list, blocks::is_settled_tool_block) {
+    for (start, end, grouped) in blocks_core::message_runs(list, blocks_core::is_settled_tool_block) {
         let slice = list.get(start..end).unwrap_or_default();
         if !grouped {
             cx.blocks(ui, slice);
@@ -162,18 +162,18 @@ fn message_blocks(b: &Message, ui: &mut Ui, cx: &mut Cx<'_>) {
         }
         let tag = slice
             .first()
-            .and_then(blocks::Block::id)
+            .and_then(blocks_core::Block::id)
             .map_or_else(|| start.to_string(), str::to_owned);
         let key = egui::Id::unique(("trace-msg", b.id.as_deref().unwrap_or_default(), tag));
         let open = ui.data(|d| d.get_temp::<bool>(key)).unwrap_or_default();
         let names: Vec<&str> = slice
             .iter()
             .filter_map(|item| match item {
-                blocks::Block::Tool(tool) => Some(tool.name.as_str()),
+                blocks_core::Block::Tool(tool) => Some(tool.name.as_str()),
                 _ => None,
             })
             .collect();
-        let (lead, meta) = blocks::auto_group_summary(&names, slice.len());
+        let (lead, meta) = blocks_core::auto_group_summary(&names, slice.len());
         let head = format!("{lead}{meta}");
         let flipped = super::trace::rail(ui, cx, key, &head, (false, false, open), |ui, cx| {
             slice

@@ -6,7 +6,7 @@ use serde_json::Value;
 use super::super::model::{about, alts, named};
 use super::super::Files;
 
-const OUT: &str = "crates/blocks/src/catalog/cards.rs";
+const OUT: &str = "crates/blocks-guard/src/catalog/cards.rs";
 const HIDDEN: &[&str] = &[
     "fallback", "show", "enabled", "checks", "set", "focus", "keep", "open", "sheet", "thread",
 ];

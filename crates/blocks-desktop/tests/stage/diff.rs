@@ -1,5 +1,5 @@
 use crate::support::{click, frame, json, labels, pass};
-use blocks::tree::Drawn as Way;
+use blocks_core::tree::Drawn as Way;
 use blocks_desktop::Stage;
 use egui::accesskit::TreeUpdate;
 

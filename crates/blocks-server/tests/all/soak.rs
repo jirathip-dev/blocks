@@ -1,7 +1,7 @@
 use std::sync::atomic::{AtomicI64, AtomicUsize, Ordering};
 use std::time::Duration;
 
-use blocks::{Action, Answer, Block, Frame, Have, Mirror, Screen, Shown, Stat, Sync};
+use blocks_core::{Action, Answer, Block, Frame, Have, Mirror, Screen, Shown, Stat, Sync};
 use blocks_server::{ActionError, Caller, Chunk, Config, Hub, ScreenError, ScreenSource, StreamRequest};
 
 #[derive(Clone)]

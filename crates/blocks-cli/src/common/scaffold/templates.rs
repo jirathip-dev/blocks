@@ -1,6 +1,6 @@
 use std::collections::BTreeMap;
 
-use blocks::{
+use blocks_core::{
     Act, Align, Bar, Block, BulkAction, Cell, Choice, ChoiceOption, Column, ColumnKind, Composer, ComposerChip,
     Confirm, ExportFormat, Field, FieldGroup, FieldValue, Fields, Form, Label, List, Message, PhonePart, Picked,
     PickerField, PickerLook, Role, Row, Screen, ScreenFooter, ScreenWidth, SearchField, SecretField, Section,

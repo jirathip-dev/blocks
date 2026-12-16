@@ -7,6 +7,8 @@ of TS it replaces: the bundle would grow from 20.7 KB to about 285 KB, four time
 one crate: a split saves 0.1% of the wasm.
 Slices: none in code. One docs PR: this folder, and the L2 row of `migration.md` marked no-go; then #46 closes.
 Open questions: file a follow-up that turns the sim's fixed seeds into protocol fixtures for TS and Swift?
+#1088 later split the crate (see `../crate-split/`): this ADR measured wasm size only, where a split saves 0.1%; the split
+isolates compile boundaries, which this ADR did not weigh.
 
 ## Question
 

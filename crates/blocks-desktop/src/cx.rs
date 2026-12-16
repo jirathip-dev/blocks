@@ -1,8 +1,8 @@
 use std::collections::{BTreeMap, BTreeSet};
 
-use blocks::theme::ProseRole;
-use blocks::tree::{Drawn as Way, Node};
-use blocks::{Block, Fields};
+use blocks_core::theme::ProseRole;
+use blocks_core::tree::{Drawn as Way, Node};
+use blocks_core::{Block, Fields};
 use egui::accesskit::Role;
 use egui::{Align, Pos2, Ui, UiBuilder};
 use serde_json::Value;
@@ -64,7 +64,7 @@ pub(crate) struct Arrivals {
     said: BTreeSet<String>,
     pub(crate) fresh: BTreeSet<String>,
     pub(crate) coming: BTreeMap<String, u64>,
-    pub(crate) locale: blocks::Locale,
+    pub(crate) locale: blocks_core::Locale,
     turn: u64,
 }
 
@@ -97,7 +97,7 @@ impl Arrivals {
     }
 }
 
-fn locale(screen: &Value) -> blocks::Locale {
+fn locale(screen: &Value) -> blocks_core::Locale {
     let l = screen.get("locale").cloned().unwrap_or_default();
     serde_json::from_value(l).unwrap_or_default()
 }
@@ -348,7 +348,7 @@ impl<'a> Cx<'a> {
         self.local.says.get(key).map(String::as_str)
     }
 
-    pub(crate) fn locale(&self) -> &'a blocks::Locale {
+    pub(crate) fn locale(&self) -> &'a blocks_core::Locale {
         &self.arrivals.locale
     }
 
@@ -371,8 +371,8 @@ impl<'a> Cx<'a> {
 
     pub(crate) fn loose(&mut self, ui: &mut Ui, blocks: &[Block]) {
         for b in blocks {
-            let built = blocks::Built::new(serde_json::to_value(b).unwrap_or_default());
-            let plan = blocks::tree::expect(&built, &draw::kinds(), &BTreeMap::new());
+            let built = blocks_core::Built::new(serde_json::to_value(b).unwrap_or_default());
+            let plan = blocks_core::tree::expect(&built, &draw::kinds(), &BTreeMap::new());
             let mut inner = Cx::new(self.ground(), self.rec, std::slice::from_ref(&plan));
             inner.on = self.on;
             inner.prose = self.prose;
@@ -381,8 +381,8 @@ impl<'a> Cx<'a> {
     }
 
     pub(crate) fn loose_trace(&mut self, ui: &mut Ui, b: &Block, source_idx: Option<usize>) {
-        let built = blocks::Built::new(serde_json::to_value(b).unwrap_or_default());
-        let plan = blocks::tree::expect(&built, &draw::kinds(), &BTreeMap::new());
+        let built = blocks_core::Built::new(serde_json::to_value(b).unwrap_or_default());
+        let plan = blocks_core::tree::expect(&built, &draw::kinds(), &BTreeMap::new());
         let mut inner = Cx::new(self.ground(), self.rec, std::slice::from_ref(&plan));
         inner.on = self.on;
         inner.in_trace = true;
@@ -445,7 +445,7 @@ impl<'a> Cx<'a> {
                 }
             }
         });
-        let radius = if self.look.buttons() == blocks::theme::Buttons::Pill {
+        let radius = if self.look.buttons() == blocks_core::theme::Buttons::Pill {
             egui::CornerRadius::same(255)
         } else {
             self.look.radius()
