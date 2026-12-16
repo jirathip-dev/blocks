@@ -1869,7 +1869,7 @@ a.row.link[target=_blank]:not(.paired)::after{content:"↗"}
 .row.link:is(:hover,:focus-visible)::after{color:var(--fg)}
 .row.in1{padding-left:var(--s4)}.row.in2{padding-left:calc(2 * var(--s4))}.row.in3{padding-left:calc(3 * var(--s4))}
 .row.sticky{position:sticky;top:0;z-index:1;background:var(--bg)}
-.row[aria-current=page]{background:var(--edge)}
+.row[aria-current=page]{background:var(--line)}
 .rm{flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 var(--s2)}
 .rt{min-width:0;max-width:100%}
 .rk{flex:none;color:var(--mute);white-space:nowrap}.rk+.rt{flex:1 1 0}
@@ -2414,7 +2414,7 @@ button.st{flex:1 1 calc(var(--hit) * 2 + var(--s4));min-width:min(100%,calc(var(
 button.st::before,button.st::after{content:none}
 button.st>span{overflow:visible;text-overflow:clip}
 button.st:active{background:var(--card);color:var(--fg)}
-button.st[aria-pressed=true]{box-shadow:inset var(--mark) 0 0 var(--l);border-color:var(--l)}
+button.st[aria-pressed=true]{background:var(--card);box-shadow:inset var(--mark) 0 0 var(--l);border-color:var(--l)}
 .spark{width:100%;height:var(--s4);margin-top:var(--s2);overflow:visible;fill:none;stroke:var(--l)}
 .spark>polyline{fill:none;stroke-width:var(--spark-w);stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
 .sp,.pg{container-type:inline-size;margin:var(--seam) 0;padding:var(--s2) var(--s3) var(--s3);background:var(--card);border:1px solid var(--edge);border-radius:var(--radius)}
