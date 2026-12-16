@@ -1,0 +1,163 @@
+{
+  "blocks": [
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "blocks": [
+                {
+                  "id": "mac-ask-t",
+                  "markdown": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+                  "type": "text"
+                }
+              ],
+              "id": "mac-ask",
+              "name": "You",
+              "role": "owner",
+              "type": "message"
+            },
+            {
+              "blocks": [
+                {
+                  "id": "mac-w0",
+                  "name": "flights",
+                  "state": "done",
+                  "summary": "Hobart, 14–21 March",
+                  "type": "tool"
+                },
+                {
+                  "id": "mac-w1",
+                  "name": "stays",
+                  "state": "done",
+                  "summary": "cabins near Cradle Mountain",
+                  "type": "tool"
+                },
+                {
+                  "id": "mac-w2",
+                  "name": "food",
+                  "state": "running",
+                  "summary": "vegetarian dinners",
+                  "type": "tool"
+                }
+              ],
+              "id": "mac-work",
+              "name": "Pip",
+              "role": "agent",
+              "type": "message"
+            },
+            {
+              "blocks": [
+                {
+                  "id": "mac-sum-h",
+                  "markdown": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+                  "type": "text"
+                },
+                {
+                  "id": "mac-sum-l",
+                  "rows": [
+                    {
+                      "id": "mac-sum-l-0",
+                      "subtitle": "14–21 March, waiting for your OK",
+                      "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+                      "type": "row"
+                    },
+                    {
+                      "id": "mac-sum-l-1",
+                      "subtitle": "each under 3 hours' drive",
+                      "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+                      "type": "row"
+                    },
+                    {
+                      "id": "mac-sum-l-2",
+                      "subtitle": "vegetarian mains, tables for two",
+                      "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+                      "type": "row"
+                    }
+                  ],
+                  "type": "list"
+                }
+              ],
+              "id": "mac-sum",
+              "name": "Pip",
+              "role": "agent",
+              "type": "message"
+            },
+            {
+              "action": "send",
+              "id": "mac-say",
+              "placeholder": "Message",
+              "type": "composer"
+            }
+          ],
+          "column": {
+            "fill": 3
+          },
+          "id": "mac-chat",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "mac-plan-h",
+              "markdown": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+              "type": "text"
+            },
+            {
+              "id": "mac-plan",
+              "rows": [
+                {
+                  "id": "mac-plan-0",
+                  "subtitle": "the one you already pay for",
+                  "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+                  "type": "row"
+                }
+              ],
+              "type": "list"
+            },
+            {
+              "id": "mac-mem-h",
+              "markdown": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+              "type": "text"
+            },
+            {
+              "id": "mac-mem",
+              "rows": [
+                {
+                  "id": "mac-mem-0",
+                  "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+                  "type": "row"
+                },
+                {
+                  "id": "mac-mem-1",
+                  "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+                  "type": "row"
+                },
+                {
+                  "id": "mac-mem-2",
+                  "subtitle": "never in someone else's cloud",
+                  "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+                  "type": "row"
+                }
+              ],
+              "type": "list"
+            }
+          ],
+          "column": {
+            "fill": 2
+          },
+          "header": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+          "id": "mac-side",
+          "type": "section"
+        }
+      ],
+      "columns": true,
+      "id": "mac-panes",
+      "type": "section"
+    }
+  ],
+  "frame": "window",
+  "header": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+  "id": "window",
+  "type": "section"
+}

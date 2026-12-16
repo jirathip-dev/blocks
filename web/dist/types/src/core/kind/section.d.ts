@@ -20,4 +20,5 @@ export type CardMove = {
     lane: string;
 };
 export declare const board: Rules<Section, string, number, CardMove>;
+export declare const deviceClass: (b: Section) => string;
 export {};

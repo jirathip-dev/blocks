@@ -6,9 +6,9 @@ use blocks::{
     ChoiceOption, ColourField, Composer, ComposerChip, DateField, DatePresetToken, Diagram, Diff, Editor, Face,
     FaceName, Fallback, Field, FieldValue, Form, Hero, HeroLayout, Hunk, Image, Images, Island, IslandSize, Keyboard,
     Label, Lane, LaneState, LineError, List, Mark, MarkKind, Media, Modal, NavItem, Node, NumberField, Other, Pages,
-    Part, PickerField, Queued, Row, Run, ScanField, Scene, Screen, SearchField, Secret, SecretField, Section, Shown,
-    SignatureField, SliderField, Span, Stage, Stat, Steps, Submit, Tap, Text, TextField, TickField, Tile, TimeField,
-    ToggleField, Tone, Toned, UploadField, Web,
+    Part, PickerField, Queued, Row, Run, ScanField, Scene, Screen, SearchField, Secret, SecretField, Section,
+    SectionFrame, Shown, SignatureField, SliderField, Span, Stage, Stat, Steps, Submit, Tap, Text, TextField,
+    TickField, Tile, TimeField, ToggleField, Tone, Toned, UploadField, Web,
 };
 use serde_json::{Number, Value};
 
@@ -119,7 +119,7 @@ fn markup() -> Vec<Mark> {
 pub fn about(kind: &str) -> &'static str {
     match kind {
         "screen" => "A whole screen: its title and its blocks.",
-        "section" => "A titled group of blocks.",
+        "section" => "A titled group of blocks, or a product's real screen in a laptop window or a phone.",
         "modal" => "A box over a screen: a dialog dragged by its header, a fixed confirm, or a tool window that resizes and folds to a pill.",
         "sheet" => "The modal kind under its older name: it reads as a dialog.",
         "card" => "A card with a title, a line and its actions.",
@@ -698,6 +698,7 @@ pub fn samples() -> Vec<(String, Vec<Block>)> {
                 Block::Steps(s) if s.ticks() => Some(b),
                 Block::Nav(n) if n.trail() => Some(b),
                 Block::Choice(c) if c.cards() || c.follow_up() => Some(b),
+                Block::Section(s) if matches!(s.frame, Some(SectionFrame::Window | SectionFrame::Phone)) => Some(b),
                 _ => None,
             })
             .collect(),

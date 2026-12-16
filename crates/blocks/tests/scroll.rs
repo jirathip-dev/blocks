@@ -108,3 +108,29 @@ fn static_site_renders_scroll_strips_table_frame_and_streaming_jump_anchor() {
     let wrapped: Block = Block::Screen(Box::new(opted_out));
     assert_eq!(serde_json::to_value(&wrapped).unwrap()["follow"], false);
 }
+
+#[test]
+fn a_window_or_phone_holding_a_chat_does_not_make_its_screen_follow() {
+    for frame in ["window", "phone"] {
+        let device: Screen = serde_json::from_value(json!({
+            "id": "dv",
+            "blocks": [{
+                "type": "section",
+                "id": "cols",
+                "columns": true,
+                "blocks": [{
+                    "type": "section",
+                    "id": "d",
+                    "header": "cooee",
+                    "frame": frame,
+                    "blocks": [{"type": "message", "id": "m", "role": "agent", "name": "Pip", "blocks": [{"type": "text", "id": "mt", "markdown": "hi"}]}]
+                }]
+            }]
+        }))
+        .unwrap();
+        assert!(!device.follows(), "{frame}");
+        let html = fragment(&Built::of(&device), "/act");
+        assert!(!html.contains("scr-jump-static"), "{frame}: {html}");
+        assert!(!html.contains("class=\"scr follow"), "{frame}: {html}");
+    }
+}

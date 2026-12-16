@@ -8,7 +8,7 @@ pub(super) const RULE: Rule = Rule {
     id: "lint/nesting",
     severity: Severity::Error,
     since: 8,
-    what: "a section inside a card or section, or a card inside a non-inset section (except a lane of a `columns` or `move` section, a card row of such a lane's list, or a direct card inside a `frame: \"inset\"` section or a `carousel`), or a wrapper with no effect: a card or section below the root with one child and no field but its `type`, `id` and `blocks`",
+    what: "a section inside a card or section, or a card inside a non-inset section (except a lane of a `columns` or `move` section, a card row of such a lane's list, or a direct card inside a `frame: \"inset\"` section or a `carousel`), or a wrapper with no effect: a card or section below the root with one child and no field but its `type`, `id` and `blocks`; a `frame: \"window\"` or `\"phone\"` section holds its blocks as a screen of their own",
     fix: "Keep the screen to screen, section, row: lift the inner card or section to the screen's level, opt into `section.frame = \"inset\"`, or put the wrapper's one child in its place.",
 };
 
@@ -25,7 +25,9 @@ pub(super) fn check(cx: &Cx, out: &mut Vec<Seen>) {
 }
 
 fn boxed_by<'b, 'a>(cx: &'b Cx<'a>, b: &Node) -> Option<&'b Node<'a>> {
-    std::iter::successors(cx.parent(b), |p| cx.parent(p)).find(|p| BOXES.contains(&p.kind))
+    std::iter::successors(cx.parent(b), |p| cx.parent(p))
+        .take_while(|p| !p.device())
+        .find(|p| BOXES.contains(&p.kind))
 }
 
 fn lane(cx: &Cx, b: &Node) -> bool {

@@ -1,0 +1,163 @@
+{
+  "type": "section",
+  "id": "window",
+  "header": "cooee",
+  "blocks": [
+    {
+      "type": "section",
+      "id": "mac-panes",
+      "blocks": [
+        {
+          "type": "section",
+          "id": "mac-chat",
+          "blocks": [
+            {
+              "type": "message",
+              "id": "mac-ask",
+              "role": "owner",
+              "name": "You",
+              "blocks": [
+                {
+                  "type": "text",
+                  "id": "mac-ask-t",
+                  "markdown": "Plan our Tassie trip for March?"
+                }
+              ]
+            },
+            {
+              "type": "message",
+              "id": "mac-work",
+              "role": "agent",
+              "name": "Pip",
+              "blocks": [
+                {
+                  "type": "tool",
+                  "id": "mac-w0",
+                  "name": "flights",
+                  "state": "done",
+                  "summary": "Hobart, 14–21 March"
+                },
+                {
+                  "type": "tool",
+                  "id": "mac-w1",
+                  "name": "stays",
+                  "state": "done",
+                  "summary": "cabins near Cradle Mountain"
+                },
+                {
+                  "type": "tool",
+                  "id": "mac-w2",
+                  "name": "food",
+                  "state": "running",
+                  "summary": "vegetarian dinners"
+                }
+              ]
+            },
+            {
+              "type": "message",
+              "id": "mac-sum",
+              "role": "agent",
+              "name": "Pip",
+              "blocks": [
+                {
+                  "type": "text",
+                  "id": "mac-sum-h",
+                  "markdown": "**While you were away**"
+                },
+                {
+                  "type": "list",
+                  "id": "mac-sum-l",
+                  "rows": [
+                    {
+                      "type": "row",
+                      "id": "mac-sum-l-0",
+                      "title": "Flights held",
+                      "subtitle": "14–21 March, waiting for your OK"
+                    },
+                    {
+                      "type": "row",
+                      "id": "mac-sum-l-1",
+                      "title": "Two cabins picked",
+                      "subtitle": "each under 3 hours' drive"
+                    },
+                    {
+                      "type": "row",
+                      "id": "mac-sum-l-2",
+                      "title": "Three dinners",
+                      "subtitle": "vegetarian mains, tables for two"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "composer",
+              "id": "mac-say",
+              "action": "send",
+              "placeholder": "Message"
+            }
+          ],
+          "column": {
+            "fill": 3
+          }
+        },
+        {
+          "type": "section",
+          "id": "mac-side",
+          "header": "Pip on this Mac",
+          "blocks": [
+            {
+              "type": "text",
+              "id": "mac-plan-h",
+              "markdown": "**Runs on**"
+            },
+            {
+              "type": "list",
+              "id": "mac-plan",
+              "rows": [
+                {
+                  "type": "row",
+                  "id": "mac-plan-0",
+                  "title": "Your AI plan",
+                  "subtitle": "the one you already pay for"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "mac-mem-h",
+              "markdown": "**Pip remembers**"
+            },
+            {
+              "type": "list",
+              "id": "mac-mem",
+              "rows": [
+                {
+                  "type": "row",
+                  "id": "mac-mem-0",
+                  "title": "No drives over 3 hours"
+                },
+                {
+                  "type": "row",
+                  "id": "mac-mem-1",
+                  "title": "Sam is vegetarian"
+                },
+                {
+                  "type": "row",
+                  "id": "mac-mem-2",
+                  "title": "Kept on this Mac",
+                  "subtitle": "never in someone else's cloud"
+                }
+              ]
+            }
+          ],
+          "column": {
+            "fill": 2
+          }
+        }
+      ],
+      "columns": true
+    }
+  ],
+  "frame": "window"
+}

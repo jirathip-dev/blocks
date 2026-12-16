@@ -1902,12 +1902,14 @@ export type SecretField = {
     was?: string | null;
 };
 export type Section = {
+    anchor?: SectionAnchor | null;
     backdrop?: BackdropLayer | null;
     bar?: Act[] | null;
     blocks: Block[];
     column?: SectionColumn | null;
     columns?: boolean | null;
     drawer?: string | null;
+    first?: boolean | null;
     fold?: SectionFold | null;
     foot?: SectionFoot | null;
     footer?: string | null;
@@ -1921,6 +1923,7 @@ export type Section = {
     stretch?: Gesture | null;
     tab?: string | null;
 };
+export type SectionAnchor = "start" | "end";
 export type SectionColumn = {
     fill?: number | null;
     max?: number | null;
@@ -1935,7 +1938,7 @@ export type SectionFoot = {
     profile: Act;
     quick: Act;
 };
-export type SectionFrame = "inset";
+export type SectionFrame = "inset" | "window" | "phone";
 export type SectionLook = "default" | "trace";
 export type SectionSide = boolean | SectionEdge;
 export type Seen = {

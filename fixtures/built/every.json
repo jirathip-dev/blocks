@@ -4048,6 +4048,340 @@
       "type": "section"
     },
     {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "blocks": [
+                {
+                  "blocks": [
+                    {
+                      "id": "mac-ask-t",
+                      "markdown": "Plan our Tassie trip for March?",
+                      "type": "text"
+                    }
+                  ],
+                  "fallback": {
+                    "title": "You"
+                  },
+                  "id": "mac-ask",
+                  "name": "You",
+                  "role": "owner",
+                  "type": "message"
+                },
+                {
+                  "blocks": [
+                    {
+                      "fallback": {
+                        "title": "flights"
+                      },
+                      "id": "mac-w0",
+                      "name": "flights",
+                      "state": "done",
+                      "summary": "Hobart, 14–21 March",
+                      "type": "tool"
+                    },
+                    {
+                      "fallback": {
+                        "title": "stays"
+                      },
+                      "id": "mac-w1",
+                      "name": "stays",
+                      "state": "done",
+                      "summary": "cabins near Cradle Mountain",
+                      "type": "tool"
+                    },
+                    {
+                      "fallback": {
+                        "title": "food"
+                      },
+                      "id": "mac-w2",
+                      "name": "food",
+                      "state": "running",
+                      "summary": "vegetarian dinners",
+                      "type": "tool"
+                    }
+                  ],
+                  "fallback": {
+                    "title": "Pip"
+                  },
+                  "id": "mac-work",
+                  "name": "Pip",
+                  "role": "agent",
+                  "type": "message"
+                },
+                {
+                  "blocks": [
+                    {
+                      "id": "mac-sum-h",
+                      "markdown": "**While you were away**",
+                      "type": "text"
+                    },
+                    {
+                      "fallback": {
+                        "title": "list"
+                      },
+                      "id": "mac-sum-l",
+                      "rows": [
+                        {
+                          "id": "mac-sum-l-0",
+                          "subtitle": "14–21 March, waiting for your OK",
+                          "title": "Flights held",
+                          "type": "row"
+                        },
+                        {
+                          "id": "mac-sum-l-1",
+                          "subtitle": "each under 3 hours' drive",
+                          "title": "Two cabins picked",
+                          "type": "row"
+                        },
+                        {
+                          "id": "mac-sum-l-2",
+                          "subtitle": "vegetarian mains, tables for two",
+                          "title": "Three dinners",
+                          "type": "row"
+                        }
+                      ],
+                      "type": "list"
+                    }
+                  ],
+                  "fallback": {
+                    "title": "Pip"
+                  },
+                  "id": "mac-sum",
+                  "name": "Pip",
+                  "role": "agent",
+                  "type": "message"
+                },
+                {
+                  "action": "send",
+                  "fallback": {
+                    "title": "composer"
+                  },
+                  "id": "mac-say",
+                  "placeholder": "Message",
+                  "type": "composer"
+                }
+              ],
+              "column": {
+                "fill": 3
+              },
+              "fallback": {
+                "title": "section"
+              },
+              "id": "mac-chat",
+              "type": "section"
+            },
+            {
+              "blocks": [
+                {
+                  "id": "mac-plan-h",
+                  "markdown": "**Runs on**",
+                  "type": "text"
+                },
+                {
+                  "fallback": {
+                    "title": "list"
+                  },
+                  "id": "mac-plan",
+                  "rows": [
+                    {
+                      "id": "mac-plan-0",
+                      "subtitle": "the one you already pay for",
+                      "title": "Your AI plan",
+                      "type": "row"
+                    }
+                  ],
+                  "type": "list"
+                },
+                {
+                  "id": "mac-mem-h",
+                  "markdown": "**Pip remembers**",
+                  "type": "text"
+                },
+                {
+                  "fallback": {
+                    "title": "list"
+                  },
+                  "id": "mac-mem",
+                  "rows": [
+                    {
+                      "id": "mac-mem-0",
+                      "title": "No drives over 3 hours",
+                      "type": "row"
+                    },
+                    {
+                      "id": "mac-mem-1",
+                      "title": "Sam is vegetarian",
+                      "type": "row"
+                    },
+                    {
+                      "id": "mac-mem-2",
+                      "subtitle": "never in someone else's cloud",
+                      "title": "Kept on this Mac",
+                      "type": "row"
+                    }
+                  ],
+                  "type": "list"
+                }
+              ],
+              "column": {
+                "fill": 2
+              },
+              "fallback": {
+                "title": "Pip on this Mac"
+              },
+              "header": "Pip on this Mac",
+              "id": "mac-side",
+              "type": "section"
+            }
+          ],
+          "columns": true,
+          "fallback": {
+            "title": "section"
+          },
+          "id": "mac-panes",
+          "type": "section"
+        }
+      ],
+      "fallback": {
+        "title": "cooee"
+      },
+      "frame": "window",
+      "header": "cooee",
+      "id": "window",
+      "type": "section"
+    },
+    {
+      "anchor": "end",
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "ph-ask-t",
+              "markdown": "Plan our Tassie trip for March?",
+              "type": "text"
+            }
+          ],
+          "fallback": {
+            "title": "You"
+          },
+          "id": "ph-ask",
+          "name": "You",
+          "role": "owner",
+          "type": "message"
+        },
+        {
+          "blocks": [
+            {
+              "id": "ph-nod-t",
+              "markdown": "Ooh, Tassie! Leave it with me.",
+              "type": "text"
+            }
+          ],
+          "fallback": {
+            "title": "Pip"
+          },
+          "id": "ph-nod",
+          "name": "Pip",
+          "role": "agent",
+          "type": "message"
+        },
+        {
+          "blocks": [
+            {
+              "id": "ph-recall-t",
+              "markdown": "Noted from last time: no drives over 3 hours, and Sam is vegetarian.",
+              "type": "text"
+            }
+          ],
+          "fallback": {
+            "title": "Pip"
+          },
+          "id": "ph-recall",
+          "name": "Pip",
+          "role": "agent",
+          "type": "message"
+        },
+        {
+          "blocks": [
+            {
+              "id": "ph-away-t",
+              "markdown": "You're away. Pip keeps going.",
+              "type": "text"
+            }
+          ],
+          "fallback": {
+            "title": "cooee"
+          },
+          "id": "ph-away",
+          "name": "cooee",
+          "role": "system",
+          "type": "message"
+        },
+        {
+          "blocks": [
+            {
+              "id": "ph-sum-h",
+              "markdown": "**While you were away**",
+              "type": "text"
+            },
+            {
+              "fallback": {
+                "title": "list"
+              },
+              "id": "ph-sum-l",
+              "rows": [
+                {
+                  "id": "ph-sum-l-0",
+                  "subtitle": "14–21 March, waiting for your OK",
+                  "title": "Flights held",
+                  "type": "row"
+                },
+                {
+                  "id": "ph-sum-l-1",
+                  "subtitle": "each under 3 hours' drive",
+                  "title": "Two cabins picked",
+                  "type": "row"
+                },
+                {
+                  "id": "ph-sum-l-2",
+                  "subtitle": "vegetarian mains, tables for two",
+                  "title": "Three dinners",
+                  "type": "row"
+                }
+              ],
+              "type": "list"
+            }
+          ],
+          "fallback": {
+            "title": "Pip"
+          },
+          "id": "ph-sum",
+          "name": "Pip",
+          "role": "agent",
+          "type": "message"
+        },
+        {
+          "action": "send",
+          "fallback": {
+            "title": "composer"
+          },
+          "id": "ph-say",
+          "placeholder": "Message",
+          "type": "composer"
+        }
+      ],
+      "fallback": {
+        "title": "cooee"
+      },
+      "first": true,
+      "frame": "phone",
+      "header": "cooee",
+      "id": "phone",
+      "type": "section"
+    },
+    {
       "empty": "No rows yet.",
       "fallback": {
         "title": "list"

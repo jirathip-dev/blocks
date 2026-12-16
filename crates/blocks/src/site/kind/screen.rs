@@ -90,7 +90,11 @@ fn has_stream(blocks: &[Value]) -> bool {
         Some("text" | "prose") => b.get("streaming").and_then(Value::as_bool) == Some(true),
         Some("list") => has_stream(list(b, "rows")),
         Some("card") => has_stream(list(b, "blocks")),
-        Some("section") => b.get("side").is_none() && has_stream(list(b, "blocks")),
+        Some("section") => {
+            b.get("side").is_none()
+                && !matches!(get(b, "frame"), Some("window" | "phone"))
+                && has_stream(list(b, "blocks"))
+        }
         _ => false,
     })
 }

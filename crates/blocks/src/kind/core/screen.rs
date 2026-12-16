@@ -7,7 +7,7 @@ use crate::kind::sample::field;
 use crate::kind::{
     Act, Block, Button, ButtonStyle, Card, Choice, ChoiceOption, Composer, ComposerChip, ComposerLook, Confirm, Fields, Figure, Fit, Form, Hero,
     Label, List, Locale, Message, Modal, ModalPhone, ModalVariant, NavPhone, Part, Pending, Role, Row, SearchField, Section, SectionEdge, SectionSide,
-    SectionFold, SectionFoot, Shown, Span, Stat, Submit, Tap, Text, Tone, Toned,
+    SectionFold, SectionFoot, SectionFrame, Shown, Span, Stat, Submit, Tap, Text, Tone, Toned,
 };
 
 listed! { 0: Screen(Screen) = "screen" }
@@ -183,7 +183,11 @@ fn block_streams(b: &Block) -> bool {
         Block::Text(t) | Block::Prose(t) => t.streaming == Some(true),
         Block::List(l) => has_stream(&l.rows),
         Block::Card(c) => c.blocks.as_deref().is_some_and(has_stream),
-        Block::Section(s) => s.side.is_none() && has_stream(&s.blocks),
+        Block::Section(s) => {
+            s.side.is_none()
+                && !matches!(s.frame, Some(SectionFrame::Window | SectionFrame::Phone))
+                && has_stream(&s.blocks)
+        }
         _ => false,
     }
 }

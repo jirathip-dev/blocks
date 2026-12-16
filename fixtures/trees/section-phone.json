@@ -1,0 +1,151 @@
+{
+  "kind": "section",
+  "id": "phone",
+  "variant": null,
+  "drawn": "native",
+  "role": "region",
+  "name": "cooee",
+  "children": [
+    {
+      "kind": "message",
+      "id": "ph-ask",
+      "variant": "owner",
+      "drawn": "native",
+      "role": "article",
+      "name": "You",
+      "children": [
+        {
+          "kind": "text",
+          "id": "ph-ask-t",
+          "variant": null,
+          "drawn": "native",
+          "role": "group",
+          "name": "ph-ask-t",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "message",
+      "id": "ph-nod",
+      "variant": "agent",
+      "drawn": "native",
+      "role": "article",
+      "name": "Pip",
+      "children": [
+        {
+          "kind": "text",
+          "id": "ph-nod-t",
+          "variant": null,
+          "drawn": "native",
+          "role": "group",
+          "name": "ph-nod-t",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "message",
+      "id": "ph-recall",
+      "variant": "agent",
+      "drawn": "native",
+      "role": "article",
+      "name": "Pip",
+      "children": [
+        {
+          "kind": "text",
+          "id": "ph-recall-t",
+          "variant": null,
+          "drawn": "native",
+          "role": "group",
+          "name": "ph-recall-t",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "message",
+      "id": "ph-away",
+      "variant": "system",
+      "drawn": "native",
+      "role": "article",
+      "name": "cooee",
+      "children": [
+        {
+          "kind": "text",
+          "id": "ph-away-t",
+          "variant": null,
+          "drawn": "native",
+          "role": "group",
+          "name": "ph-away-t",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "message",
+      "id": "ph-sum",
+      "variant": "agent",
+      "drawn": "native",
+      "role": "article",
+      "name": "Pip",
+      "children": [
+        {
+          "kind": "text",
+          "id": "ph-sum-h",
+          "variant": null,
+          "drawn": "native",
+          "role": "group",
+          "name": "ph-sum-h",
+          "children": []
+        },
+        {
+          "kind": "list",
+          "id": "ph-sum-l",
+          "variant": null,
+          "drawn": "native",
+          "role": "group",
+          "name": "ph-sum-l",
+          "children": [
+            {
+              "kind": "row",
+              "id": "ph-sum-l-0",
+              "variant": null,
+              "drawn": "native",
+              "role": "group",
+              "name": "Flights held",
+              "children": []
+            },
+            {
+              "kind": "row",
+              "id": "ph-sum-l-1",
+              "variant": null,
+              "drawn": "native",
+              "role": "group",
+              "name": "Two cabins picked",
+              "children": []
+            },
+            {
+              "kind": "row",
+              "id": "ph-sum-l-2",
+              "variant": null,
+              "drawn": "native",
+              "role": "group",
+              "name": "Three dinners",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "composer",
+      "id": "ph-say",
+      "variant": null,
+      "drawn": "native",
+      "role": "group",
+      "name": "Message",
+      "children": []
+    }
+  ]
+}

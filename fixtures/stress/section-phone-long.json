@@ -1,0 +1,105 @@
+{
+  "anchor": "end",
+  "blocks": [
+    {
+      "blocks": [
+        {
+          "id": "ph-ask-t",
+          "markdown": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+          "type": "text"
+        }
+      ],
+      "id": "ph-ask",
+      "name": "You",
+      "role": "owner",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-nod-t",
+          "markdown": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+          "type": "text"
+        }
+      ],
+      "id": "ph-nod",
+      "name": "Pip",
+      "role": "agent",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-recall-t",
+          "markdown": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+          "type": "text"
+        }
+      ],
+      "id": "ph-recall",
+      "name": "Pip",
+      "role": "agent",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-away-t",
+          "markdown": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+          "type": "text"
+        }
+      ],
+      "id": "ph-away",
+      "name": "cooee",
+      "role": "system",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-sum-h",
+          "markdown": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+          "type": "text"
+        },
+        {
+          "id": "ph-sum-l",
+          "rows": [
+            {
+              "id": "ph-sum-l-0",
+              "subtitle": "14–21 March, waiting for your OK",
+              "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+              "type": "row"
+            },
+            {
+              "id": "ph-sum-l-1",
+              "subtitle": "each under 3 hours' drive",
+              "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+              "type": "row"
+            },
+            {
+              "id": "ph-sum-l-2",
+              "subtitle": "vegetarian mains, tables for two",
+              "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "id": "ph-sum",
+      "name": "Pip",
+      "role": "agent",
+      "type": "message"
+    },
+    {
+      "action": "send",
+      "id": "ph-say",
+      "placeholder": "Message",
+      "type": "composer"
+    }
+  ],
+  "first": true,
+  "frame": "phone",
+  "header": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+  "id": "phone",
+  "type": "section"
+}

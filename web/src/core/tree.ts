@@ -217,7 +217,7 @@ function blockStreams(b: unknown): boolean {
   if (x["type"] === "text" || x["type"] === "prose") return x["streaming"] === true;
   if (x["type"] === "list") return hasStream(x["rows"]);
   if (x["type"] === "card") return hasStream(x["blocks"]);
-  if (x["type"] === "section") return !x["side"] && hasStream(x["blocks"]);
+  if (x["type"] === "section") return !x["side"] && x["frame"] !== "window" && x["frame"] !== "phone" && hasStream(x["blocks"]);
   return false;
 }
 

@@ -1,0 +1,3570 @@
+{
+  "anchor": "end",
+  "blocks": [
+    {
+      "blocks": [
+        {
+          "id": "ph-ask-t-0",
+          "markdown": "Plan our Tassie trip for March?",
+          "type": "text"
+        }
+      ],
+      "id": "ph-ask-0",
+      "name": "You-0",
+      "role": "owner",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-nod-t-1",
+          "markdown": "Ooh, Tassie! Leave it with me.",
+          "type": "text"
+        }
+      ],
+      "id": "ph-nod-1",
+      "name": "Pip-1",
+      "role": "agent",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-recall-t-2",
+          "markdown": "Noted from last time: no drives over 3 hours, and Sam is vegetarian.",
+          "type": "text"
+        }
+      ],
+      "id": "ph-recall-2",
+      "name": "Pip-2",
+      "role": "agent",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-away-t-3",
+          "markdown": "You're away. Pip keeps going.",
+          "type": "text"
+        }
+      ],
+      "id": "ph-away-3",
+      "name": "cooee-3",
+      "role": "system",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-sum-h-4",
+          "markdown": "**While you were away**",
+          "type": "text"
+        },
+        {
+          "id": "ph-sum-l-4",
+          "rows": [
+            {
+              "id": "ph-sum-l-0-4",
+              "subtitle": "14–21 March, waiting for your OK",
+              "title": "Flights held",
+              "type": "row"
+            },
+            {
+              "id": "ph-sum-l-1-4",
+              "subtitle": "each under 3 hours' drive",
+              "title": "Two cabins picked",
+              "type": "row"
+            },
+            {
+              "id": "ph-sum-l-2-4",
+              "subtitle": "vegetarian mains, tables for two",
+              "title": "Three dinners",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "id": "ph-sum-4",
+      "name": "Pip-4",
+      "role": "agent",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-ask-t-5",
+          "markdown": "Plan our Tassie trip for March?",
+          "type": "text"
+        }
+      ],
+      "id": "ph-ask-5",
+      "name": "You-5",
+      "role": "owner",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-nod-t-6",
+          "markdown": "Ooh, Tassie! Leave it with me.",
+          "type": "text"
+        }
+      ],
+      "id": "ph-nod-6",
+      "name": "Pip-6",
+      "role": "agent",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-recall-t-7",
+          "markdown": "Noted from last time: no drives over 3 hours, and Sam is vegetarian.",
+          "type": "text"
+        }
+      ],
+      "id": "ph-recall-7",
+      "name": "Pip-7",
+      "role": "agent",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-away-t-8",
+          "markdown": "You're away. Pip keeps going.",
+          "type": "text"
+        }
+      ],
+      "id": "ph-away-8",
+      "name": "cooee-8",
+      "role": "system",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-sum-h-9",
+          "markdown": "**While you were away**",
+          "type": "text"
+        },
+        {
+          "id": "ph-sum-l-9",
+          "rows": [
+            {
+              "id": "ph-sum-l-0-9",
+              "subtitle": "14–21 March, waiting for your OK",
+              "title": "Flights held",
+              "type": "row"
+            },
+            {
+              "id": "ph-sum-l-1-9",
+              "subtitle": "each under 3 hours' drive",
+              "title": "Two cabins picked",
+              "type": "row"
+            },
+            {
+              "id": "ph-sum-l-2-9",
+              "subtitle": "vegetarian mains, tables for two",
+              "title": "Three dinners",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "id": "ph-sum-9",
+      "name": "Pip-9",
+      "role": "agent",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-ask-t-10",
+          "markdown": "Plan our Tassie trip for March?",
+          "type": "text"
+        }
+      ],
+      "id": "ph-ask-10",
+      "name": "You-10",
+      "role": "owner",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-nod-t-11",
+          "markdown": "Ooh, Tassie! Leave it with me.",
+          "type": "text"
+        }
+      ],
+      "id": "ph-nod-11",
+      "name": "Pip-11",
+      "role": "agent",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-recall-t-12",
+          "markdown": "Noted from last time: no drives over 3 hours, and Sam is vegetarian.",
+          "type": "text"
+        }
+      ],
+      "id": "ph-recall-12",
+      "name": "Pip-12",
+      "role": "agent",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-away-t-13",
+          "markdown": "You're away. Pip keeps going.",
+          "type": "text"
+        }
+      ],
+      "id": "ph-away-13",
+      "name": "cooee-13",
+      "role": "system",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-sum-h-14",
+          "markdown": "**While you were away**",
+          "type": "text"
+        },
+        {
+          "id": "ph-sum-l-14",
+          "rows": [
+            {
+              "id": "ph-sum-l-0-14",
+              "subtitle": "14–21 March, waiting for your OK",
+              "title": "Flights held",
+              "type": "row"
+            },
+            {
+              "id": "ph-sum-l-1-14",
+              "subtitle": "each under 3 hours' drive",
+              "title": "Two cabins picked",
+              "type": "row"
+            },
+            {
+              "id": "ph-sum-l-2-14",
+              "subtitle": "vegetarian mains, tables for two",
+              "title": "Three dinners",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "id": "ph-sum-14",
+      "name": "Pip-14",
+      "role": "agent",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-ask-t-15",
+          "markdown": "Plan our Tassie trip for March?",
+          "type": "text"
+        }
+      ],
+      "id": "ph-ask-15",
+      "name": "You-15",
+      "role": "owner",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-nod-t-16",
+          "markdown": "Ooh, Tassie! Leave it with me.",
+          "type": "text"
+        }
+      ],
+      "id": "ph-nod-16",
+      "name": "Pip-16",
+      "role": "agent",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-recall-t-17",
+          "markdown": "Noted from last time: no drives over 3 hours, and Sam is vegetarian.",
+          "type": "text"
+        }
+      ],
+      "id": "ph-recall-17",
+      "name": "Pip-17",
+      "role": "agent",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-away-t-18",
+          "markdown": "You're away. Pip keeps going.",
+          "type": "text"
+        }
+      ],
+      "id": "ph-away-18",
+      "name": "cooee-18",
+      "role": "system",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-sum-h-19",
+          "markdown": "**While you were away**",
+          "type": "text"
+        },
+        {
+          "id": "ph-sum-l-19",
+          "rows": [
+            {
+              "id": "ph-sum-l-0-19",
+              "subtitle": "14–21 March, waiting for your OK",
+              "title": "Flights held",
+              "type": "row"
+            },
+            {
+              "id": "ph-sum-l-1-19",
+              "subtitle": "each under 3 hours' drive",
+              "title": "Two cabins picked",
+              "type": "row"
+            },
+            {
+              "id": "ph-sum-l-2-19",
+              "subtitle": "vegetarian mains, tables for two",
+              "title": "Three dinners",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "id": "ph-sum-19",
+      "name": "Pip-19",
+      "role": "agent",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-ask-t-20",
+          "markdown": "Plan our Tassie trip for March?",
+          "type": "text"
+        }
+      ],
+      "id": "ph-ask-20",
+      "name": "You-20",
+      "role": "owner",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-nod-t-21",
+          "markdown": "Ooh, Tassie! Leave it with me.",
+          "type": "text"
+        }
+      ],
+      "id": "ph-nod-21",
+      "name": "Pip-21",
+      "role": "agent",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-recall-t-22",
+          "markdown": "Noted from last time: no drives over 3 hours, and Sam is vegetarian.",
+          "type": "text"
+        }
+      ],
+      "id": "ph-recall-22",
+      "name": "Pip-22",
+      "role": "agent",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-away-t-23",
+          "markdown": "You're away. Pip keeps going.",
+          "type": "text"
+        }
+      ],
+      "id": "ph-away-23",
+      "name": "cooee-23",
+      "role": "system",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-sum-h-24",
+          "markdown": "**While you were away**",
+          "type": "text"
+        },
+        {
+          "id": "ph-sum-l-24",
+          "rows": [
+            {
+              "id": "ph-sum-l-0-24",
+              "subtitle": "14–21 March, waiting for your OK",
+              "title": "Flights held",
+              "type": "row"
+            },
+            {
+              "id": "ph-sum-l-1-24",
+              "subtitle": "each under 3 hours' drive",
+              "title": "Two cabins picked",
+              "type": "row"
+            },
+            {
+              "id": "ph-sum-l-2-24",
+              "subtitle": "vegetarian mains, tables for two",
+              "title": "Three dinners",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "id": "ph-sum-24",
+      "name": "Pip-24",
+      "role": "agent",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-ask-t-25",
+          "markdown": "Plan our Tassie trip for March?",
+          "type": "text"
+        }
+      ],
+      "id": "ph-ask-25",
+      "name": "You-25",
+      "role": "owner",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-nod-t-26",
+          "markdown": "Ooh, Tassie! Leave it with me.",
+          "type": "text"
+        }
+      ],
+      "id": "ph-nod-26",
+      "name": "Pip-26",
+      "role": "agent",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-recall-t-27",
+          "markdown": "Noted from last time: no drives over 3 hours, and Sam is vegetarian.",
+          "type": "text"
+        }
+      ],
+      "id": "ph-recall-27",
+      "name": "Pip-27",
+      "role": "agent",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-away-t-28",
+          "markdown": "You're away. Pip keeps going.",
+          "type": "text"
+        }
+      ],
+      "id": "ph-away-28",
+      "name": "cooee-28",
+      "role": "system",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-sum-h-29",
+          "markdown": "**While you were away**",
+          "type": "text"
+        },
+        {
+          "id": "ph-sum-l-29",
+          "rows": [
+            {
+              "id": "ph-sum-l-0-29",
+              "subtitle": "14–21 March, waiting for your OK",
+              "title": "Flights held",
+              "type": "row"
+            },
+            {
+              "id": "ph-sum-l-1-29",
+              "subtitle": "each under 3 hours' drive",
+              "title": "Two cabins picked",
+              "type": "row"
+            },
+            {
+              "id": "ph-sum-l-2-29",
+              "subtitle": "vegetarian mains, tables for two",
+              "title": "Three dinners",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "id": "ph-sum-29",
+      "name": "Pip-29",
+      "role": "agent",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-ask-t-30",
+          "markdown": "Plan our Tassie trip for March?",
+          "type": "text"
+        }
+      ],
+      "id": "ph-ask-30",
+      "name": "You-30",
+      "role": "owner",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-nod-t-31",
+          "markdown": "Ooh, Tassie! Leave it with me.",
+          "type": "text"
+        }
+      ],
+      "id": "ph-nod-31",
+      "name": "Pip-31",
+      "role": "agent",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-recall-t-32",
+          "markdown": "Noted from last time: no drives over 3 hours, and Sam is vegetarian.",
+          "type": "text"
+        }
+      ],
+      "id": "ph-recall-32",
+      "name": "Pip-32",
+      "role": "agent",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-away-t-33",
+          "markdown": "You're away. Pip keeps going.",
+          "type": "text"
+        }
+      ],
+      "id": "ph-away-33",
+      "name": "cooee-33",
+      "role": "system",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-sum-h-34",
+          "markdown": "**While you were away**",
+          "type": "text"
+        },
+        {
+          "id": "ph-sum-l-34",
+          "rows": [
+            {
+              "id": "ph-sum-l-0-34",
+              "subtitle": "14–21 March, waiting for your OK",
+              "title": "Flights held",
+              "type": "row"
+            },
+            {
+              "id": "ph-sum-l-1-34",
+              "subtitle": "each under 3 hours' drive",
+              "title": "Two cabins picked",
+              "type": "row"
+            },
+            {
+              "id": "ph-sum-l-2-34",
+              "subtitle": "vegetarian mains, tables for two",
+              "title": "Three dinners",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "id": "ph-sum-34",
+      "name": "Pip-34",
+      "role": "agent",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-ask-t-35",
+          "markdown": "Plan our Tassie trip for March?",
+          "type": "text"
+        }
+      ],
+      "id": "ph-ask-35",
+      "name": "You-35",
+      "role": "owner",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-nod-t-36",
+          "markdown": "Ooh, Tassie! Leave it with me.",
+          "type": "text"
+        }
+      ],
+      "id": "ph-nod-36",
+      "name": "Pip-36",
+      "role": "agent",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-recall-t-37",
+          "markdown": "Noted from last time: no drives over 3 hours, and Sam is vegetarian.",
+          "type": "text"
+        }
+      ],
+      "id": "ph-recall-37",
+      "name": "Pip-37",
+      "role": "agent",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-away-t-38",
+          "markdown": "You're away. Pip keeps going.",
+          "type": "text"
+        }
+      ],
+      "id": "ph-away-38",
+      "name": "cooee-38",
+      "role": "system",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-sum-h-39",
+          "markdown": "**While you were away**",
+          "type": "text"
+        },
+        {
+          "id": "ph-sum-l-39",
+          "rows": [
+            {
+              "id": "ph-sum-l-0-39",
+              "subtitle": "14–21 March, waiting for your OK",
+              "title": "Flights held",
+              "type": "row"
+            },
+            {
+              "id": "ph-sum-l-1-39",
+              "subtitle": "each under 3 hours' drive",
+              "title": "Two cabins picked",
+              "type": "row"
+            },
+            {
+              "id": "ph-sum-l-2-39",
+              "subtitle": "vegetarian mains, tables for two",
+              "title": "Three dinners",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "id": "ph-sum-39",
+      "name": "Pip-39",
+      "role": "agent",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-ask-t-40",
+          "markdown": "Plan our Tassie trip for March?",
+          "type": "text"
+        }
+      ],
+      "id": "ph-ask-40",
+      "name": "You-40",
+      "role": "owner",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-nod-t-41",
+          "markdown": "Ooh, Tassie! Leave it with me.",
+          "type": "text"
+        }
+      ],
+      "id": "ph-nod-41",
+      "name": "Pip-41",
+      "role": "agent",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-recall-t-42",
+          "markdown": "Noted from last time: no drives over 3 hours, and Sam is vegetarian.",
+          "type": "text"
+        }
+      ],
+      "id": "ph-recall-42",
+      "name": "Pip-42",
+      "role": "agent",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-away-t-43",
+          "markdown": "You're away. Pip keeps going.",
+          "type": "text"
+        }
+      ],
+      "id": "ph-away-43",
+      "name": "cooee-43",
+      "role": "system",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-sum-h-44",
+          "markdown": "**While you were away**",
+          "type": "text"
+        },
+        {
+          "id": "ph-sum-l-44",
+          "rows": [
+            {
+              "id": "ph-sum-l-0-44",
+              "subtitle": "14–21 March, waiting for your OK",
+              "title": "Flights held",
+              "type": "row"
+            },
+            {
+              "id": "ph-sum-l-1-44",
+              "subtitle": "each under 3 hours' drive",
+              "title": "Two cabins picked",
+              "type": "row"
+            },
+            {
+              "id": "ph-sum-l-2-44",
+              "subtitle": "vegetarian mains, tables for two",
+              "title": "Three dinners",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "id": "ph-sum-44",
+      "name": "Pip-44",
+      "role": "agent",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-ask-t-45",
+          "markdown": "Plan our Tassie trip for March?",
+          "type": "text"
+        }
+      ],
+      "id": "ph-ask-45",
+      "name": "You-45",
+      "role": "owner",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-nod-t-46",
+          "markdown": "Ooh, Tassie! Leave it with me.",
+          "type": "text"
+        }
+      ],
+      "id": "ph-nod-46",
+      "name": "Pip-46",
+      "role": "agent",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-recall-t-47",
+          "markdown": "Noted from last time: no drives over 3 hours, and Sam is vegetarian.",
+          "type": "text"
+        }
+      ],
+      "id": "ph-recall-47",
+      "name": "Pip-47",
+      "role": "agent",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-away-t-48",
+          "markdown": "You're away. Pip keeps going.",
+          "type": "text"
+        }
+      ],
+      "id": "ph-away-48",
+      "name": "cooee-48",
+      "role": "system",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-sum-h-49",
+          "markdown": "**While you were away**",
+          "type": "text"
+        },
+        {
+          "id": "ph-sum-l-49",
+          "rows": [
+            {
+              "id": "ph-sum-l-0-49",
+              "subtitle": "14–21 March, waiting for your OK",
+              "title": "Flights held",
+              "type": "row"
+            },
+            {
+              "id": "ph-sum-l-1-49",
+              "subtitle": "each under 3 hours' drive",
+              "title": "Two cabins picked",
+              "type": "row"
+            },
+            {
+              "id": "ph-sum-l-2-49",
+              "subtitle": "vegetarian mains, tables for two",
+              "title": "Three dinners",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "id": "ph-sum-49",
+      "name": "Pip-49",
+      "role": "agent",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-ask-t-50",
+          "markdown": "Plan our Tassie trip for March?",
+          "type": "text"
+        }
+      ],
+      "id": "ph-ask-50",
+      "name": "You-50",
+      "role": "owner",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-nod-t-51",
+          "markdown": "Ooh, Tassie! Leave it with me.",
+          "type": "text"
+        }
+      ],
+      "id": "ph-nod-51",
+      "name": "Pip-51",
+      "role": "agent",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-recall-t-52",
+          "markdown": "Noted from last time: no drives over 3 hours, and Sam is vegetarian.",
+          "type": "text"
+        }
+      ],
+      "id": "ph-recall-52",
+      "name": "Pip-52",
+      "role": "agent",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-away-t-53",
+          "markdown": "You're away. Pip keeps going.",
+          "type": "text"
+        }
+      ],
+      "id": "ph-away-53",
+      "name": "cooee-53",
+      "role": "system",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-sum-h-54",
+          "markdown": "**While you were away**",
+          "type": "text"
+        },
+        {
+          "id": "ph-sum-l-54",
+          "rows": [
+            {
+              "id": "ph-sum-l-0-54",
+              "subtitle": "14–21 March, waiting for your OK",
+              "title": "Flights held",
+              "type": "row"
+            },
+            {
+              "id": "ph-sum-l-1-54",
+              "subtitle": "each under 3 hours' drive",
+              "title": "Two cabins picked",
+              "type": "row"
+            },
+            {
+              "id": "ph-sum-l-2-54",
+              "subtitle": "vegetarian mains, tables for two",
+              "title": "Three dinners",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "id": "ph-sum-54",
+      "name": "Pip-54",
+      "role": "agent",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-ask-t-55",
+          "markdown": "Plan our Tassie trip for March?",
+          "type": "text"
+        }
+      ],
+      "id": "ph-ask-55",
+      "name": "You-55",
+      "role": "owner",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-nod-t-56",
+          "markdown": "Ooh, Tassie! Leave it with me.",
+          "type": "text"
+        }
+      ],
+      "id": "ph-nod-56",
+      "name": "Pip-56",
+      "role": "agent",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-recall-t-57",
+          "markdown": "Noted from last time: no drives over 3 hours, and Sam is vegetarian.",
+          "type": "text"
+        }
+      ],
+      "id": "ph-recall-57",
+      "name": "Pip-57",
+      "role": "agent",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-away-t-58",
+          "markdown": "You're away. Pip keeps going.",
+          "type": "text"
+        }
+      ],
+      "id": "ph-away-58",
+      "name": "cooee-58",
+      "role": "system",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-sum-h-59",
+          "markdown": "**While you were away**",
+          "type": "text"
+        },
+        {
+          "id": "ph-sum-l-59",
+          "rows": [
+            {
+              "id": "ph-sum-l-0-59",
+              "subtitle": "14–21 March, waiting for your OK",
+              "title": "Flights held",
+              "type": "row"
+            },
+            {
+              "id": "ph-sum-l-1-59",
+              "subtitle": "each under 3 hours' drive",
+              "title": "Two cabins picked",
+              "type": "row"
+            },
+            {
+              "id": "ph-sum-l-2-59",
+              "subtitle": "vegetarian mains, tables for two",
+              "title": "Three dinners",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "id": "ph-sum-59",
+      "name": "Pip-59",
+      "role": "agent",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-ask-t-60",
+          "markdown": "Plan our Tassie trip for March?",
+          "type": "text"
+        }
+      ],
+      "id": "ph-ask-60",
+      "name": "You-60",
+      "role": "owner",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-nod-t-61",
+          "markdown": "Ooh, Tassie! Leave it with me.",
+          "type": "text"
+        }
+      ],
+      "id": "ph-nod-61",
+      "name": "Pip-61",
+      "role": "agent",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-recall-t-62",
+          "markdown": "Noted from last time: no drives over 3 hours, and Sam is vegetarian.",
+          "type": "text"
+        }
+      ],
+      "id": "ph-recall-62",
+      "name": "Pip-62",
+      "role": "agent",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-away-t-63",
+          "markdown": "You're away. Pip keeps going.",
+          "type": "text"
+        }
+      ],
+      "id": "ph-away-63",
+      "name": "cooee-63",
+      "role": "system",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-sum-h-64",
+          "markdown": "**While you were away**",
+          "type": "text"
+        },
+        {
+          "id": "ph-sum-l-64",
+          "rows": [
+            {
+              "id": "ph-sum-l-0-64",
+              "subtitle": "14–21 March, waiting for your OK",
+              "title": "Flights held",
+              "type": "row"
+            },
+            {
+              "id": "ph-sum-l-1-64",
+              "subtitle": "each under 3 hours' drive",
+              "title": "Two cabins picked",
+              "type": "row"
+            },
+            {
+              "id": "ph-sum-l-2-64",
+              "subtitle": "vegetarian mains, tables for two",
+              "title": "Three dinners",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "id": "ph-sum-64",
+      "name": "Pip-64",
+      "role": "agent",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-ask-t-65",
+          "markdown": "Plan our Tassie trip for March?",
+          "type": "text"
+        }
+      ],
+      "id": "ph-ask-65",
+      "name": "You-65",
+      "role": "owner",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-nod-t-66",
+          "markdown": "Ooh, Tassie! Leave it with me.",
+          "type": "text"
+        }
+      ],
+      "id": "ph-nod-66",
+      "name": "Pip-66",
+      "role": "agent",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-recall-t-67",
+          "markdown": "Noted from last time: no drives over 3 hours, and Sam is vegetarian.",
+          "type": "text"
+        }
+      ],
+      "id": "ph-recall-67",
+      "name": "Pip-67",
+      "role": "agent",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-away-t-68",
+          "markdown": "You're away. Pip keeps going.",
+          "type": "text"
+        }
+      ],
+      "id": "ph-away-68",
+      "name": "cooee-68",
+      "role": "system",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-sum-h-69",
+          "markdown": "**While you were away**",
+          "type": "text"
+        },
+        {
+          "id": "ph-sum-l-69",
+          "rows": [
+            {
+              "id": "ph-sum-l-0-69",
+              "subtitle": "14–21 March, waiting for your OK",
+              "title": "Flights held",
+              "type": "row"
+            },
+            {
+              "id": "ph-sum-l-1-69",
+              "subtitle": "each under 3 hours' drive",
+              "title": "Two cabins picked",
+              "type": "row"
+            },
+            {
+              "id": "ph-sum-l-2-69",
+              "subtitle": "vegetarian mains, tables for two",
+              "title": "Three dinners",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "id": "ph-sum-69",
+      "name": "Pip-69",
+      "role": "agent",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-ask-t-70",
+          "markdown": "Plan our Tassie trip for March?",
+          "type": "text"
+        }
+      ],
+      "id": "ph-ask-70",
+      "name": "You-70",
+      "role": "owner",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-nod-t-71",
+          "markdown": "Ooh, Tassie! Leave it with me.",
+          "type": "text"
+        }
+      ],
+      "id": "ph-nod-71",
+      "name": "Pip-71",
+      "role": "agent",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-recall-t-72",
+          "markdown": "Noted from last time: no drives over 3 hours, and Sam is vegetarian.",
+          "type": "text"
+        }
+      ],
+      "id": "ph-recall-72",
+      "name": "Pip-72",
+      "role": "agent",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-away-t-73",
+          "markdown": "You're away. Pip keeps going.",
+          "type": "text"
+        }
+      ],
+      "id": "ph-away-73",
+      "name": "cooee-73",
+      "role": "system",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-sum-h-74",
+          "markdown": "**While you were away**",
+          "type": "text"
+        },
+        {
+          "id": "ph-sum-l-74",
+          "rows": [
+            {
+              "id": "ph-sum-l-0-74",
+              "subtitle": "14–21 March, waiting for your OK",
+              "title": "Flights held",
+              "type": "row"
+            },
+            {
+              "id": "ph-sum-l-1-74",
+              "subtitle": "each under 3 hours' drive",
+              "title": "Two cabins picked",
+              "type": "row"
+            },
+            {
+              "id": "ph-sum-l-2-74",
+              "subtitle": "vegetarian mains, tables for two",
+              "title": "Three dinners",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "id": "ph-sum-74",
+      "name": "Pip-74",
+      "role": "agent",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-ask-t-75",
+          "markdown": "Plan our Tassie trip for March?",
+          "type": "text"
+        }
+      ],
+      "id": "ph-ask-75",
+      "name": "You-75",
+      "role": "owner",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-nod-t-76",
+          "markdown": "Ooh, Tassie! Leave it with me.",
+          "type": "text"
+        }
+      ],
+      "id": "ph-nod-76",
+      "name": "Pip-76",
+      "role": "agent",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-recall-t-77",
+          "markdown": "Noted from last time: no drives over 3 hours, and Sam is vegetarian.",
+          "type": "text"
+        }
+      ],
+      "id": "ph-recall-77",
+      "name": "Pip-77",
+      "role": "agent",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-away-t-78",
+          "markdown": "You're away. Pip keeps going.",
+          "type": "text"
+        }
+      ],
+      "id": "ph-away-78",
+      "name": "cooee-78",
+      "role": "system",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-sum-h-79",
+          "markdown": "**While you were away**",
+          "type": "text"
+        },
+        {
+          "id": "ph-sum-l-79",
+          "rows": [
+            {
+              "id": "ph-sum-l-0-79",
+              "subtitle": "14–21 March, waiting for your OK",
+              "title": "Flights held",
+              "type": "row"
+            },
+            {
+              "id": "ph-sum-l-1-79",
+              "subtitle": "each under 3 hours' drive",
+              "title": "Two cabins picked",
+              "type": "row"
+            },
+            {
+              "id": "ph-sum-l-2-79",
+              "subtitle": "vegetarian mains, tables for two",
+              "title": "Three dinners",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "id": "ph-sum-79",
+      "name": "Pip-79",
+      "role": "agent",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-ask-t-80",
+          "markdown": "Plan our Tassie trip for March?",
+          "type": "text"
+        }
+      ],
+      "id": "ph-ask-80",
+      "name": "You-80",
+      "role": "owner",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-nod-t-81",
+          "markdown": "Ooh, Tassie! Leave it with me.",
+          "type": "text"
+        }
+      ],
+      "id": "ph-nod-81",
+      "name": "Pip-81",
+      "role": "agent",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-recall-t-82",
+          "markdown": "Noted from last time: no drives over 3 hours, and Sam is vegetarian.",
+          "type": "text"
+        }
+      ],
+      "id": "ph-recall-82",
+      "name": "Pip-82",
+      "role": "agent",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-away-t-83",
+          "markdown": "You're away. Pip keeps going.",
+          "type": "text"
+        }
+      ],
+      "id": "ph-away-83",
+      "name": "cooee-83",
+      "role": "system",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-sum-h-84",
+          "markdown": "**While you were away**",
+          "type": "text"
+        },
+        {
+          "id": "ph-sum-l-84",
+          "rows": [
+            {
+              "id": "ph-sum-l-0-84",
+              "subtitle": "14–21 March, waiting for your OK",
+              "title": "Flights held",
+              "type": "row"
+            },
+            {
+              "id": "ph-sum-l-1-84",
+              "subtitle": "each under 3 hours' drive",
+              "title": "Two cabins picked",
+              "type": "row"
+            },
+            {
+              "id": "ph-sum-l-2-84",
+              "subtitle": "vegetarian mains, tables for two",
+              "title": "Three dinners",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "id": "ph-sum-84",
+      "name": "Pip-84",
+      "role": "agent",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-ask-t-85",
+          "markdown": "Plan our Tassie trip for March?",
+          "type": "text"
+        }
+      ],
+      "id": "ph-ask-85",
+      "name": "You-85",
+      "role": "owner",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-nod-t-86",
+          "markdown": "Ooh, Tassie! Leave it with me.",
+          "type": "text"
+        }
+      ],
+      "id": "ph-nod-86",
+      "name": "Pip-86",
+      "role": "agent",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-recall-t-87",
+          "markdown": "Noted from last time: no drives over 3 hours, and Sam is vegetarian.",
+          "type": "text"
+        }
+      ],
+      "id": "ph-recall-87",
+      "name": "Pip-87",
+      "role": "agent",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-away-t-88",
+          "markdown": "You're away. Pip keeps going.",
+          "type": "text"
+        }
+      ],
+      "id": "ph-away-88",
+      "name": "cooee-88",
+      "role": "system",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-sum-h-89",
+          "markdown": "**While you were away**",
+          "type": "text"
+        },
+        {
+          "id": "ph-sum-l-89",
+          "rows": [
+            {
+              "id": "ph-sum-l-0-89",
+              "subtitle": "14–21 March, waiting for your OK",
+              "title": "Flights held",
+              "type": "row"
+            },
+            {
+              "id": "ph-sum-l-1-89",
+              "subtitle": "each under 3 hours' drive",
+              "title": "Two cabins picked",
+              "type": "row"
+            },
+            {
+              "id": "ph-sum-l-2-89",
+              "subtitle": "vegetarian mains, tables for two",
+              "title": "Three dinners",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "id": "ph-sum-89",
+      "name": "Pip-89",
+      "role": "agent",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-ask-t-90",
+          "markdown": "Plan our Tassie trip for March?",
+          "type": "text"
+        }
+      ],
+      "id": "ph-ask-90",
+      "name": "You-90",
+      "role": "owner",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-nod-t-91",
+          "markdown": "Ooh, Tassie! Leave it with me.",
+          "type": "text"
+        }
+      ],
+      "id": "ph-nod-91",
+      "name": "Pip-91",
+      "role": "agent",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-recall-t-92",
+          "markdown": "Noted from last time: no drives over 3 hours, and Sam is vegetarian.",
+          "type": "text"
+        }
+      ],
+      "id": "ph-recall-92",
+      "name": "Pip-92",
+      "role": "agent",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-away-t-93",
+          "markdown": "You're away. Pip keeps going.",
+          "type": "text"
+        }
+      ],
+      "id": "ph-away-93",
+      "name": "cooee-93",
+      "role": "system",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-sum-h-94",
+          "markdown": "**While you were away**",
+          "type": "text"
+        },
+        {
+          "id": "ph-sum-l-94",
+          "rows": [
+            {
+              "id": "ph-sum-l-0-94",
+              "subtitle": "14–21 March, waiting for your OK",
+              "title": "Flights held",
+              "type": "row"
+            },
+            {
+              "id": "ph-sum-l-1-94",
+              "subtitle": "each under 3 hours' drive",
+              "title": "Two cabins picked",
+              "type": "row"
+            },
+            {
+              "id": "ph-sum-l-2-94",
+              "subtitle": "vegetarian mains, tables for two",
+              "title": "Three dinners",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "id": "ph-sum-94",
+      "name": "Pip-94",
+      "role": "agent",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-ask-t-95",
+          "markdown": "Plan our Tassie trip for March?",
+          "type": "text"
+        }
+      ],
+      "id": "ph-ask-95",
+      "name": "You-95",
+      "role": "owner",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-nod-t-96",
+          "markdown": "Ooh, Tassie! Leave it with me.",
+          "type": "text"
+        }
+      ],
+      "id": "ph-nod-96",
+      "name": "Pip-96",
+      "role": "agent",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-recall-t-97",
+          "markdown": "Noted from last time: no drives over 3 hours, and Sam is vegetarian.",
+          "type": "text"
+        }
+      ],
+      "id": "ph-recall-97",
+      "name": "Pip-97",
+      "role": "agent",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-away-t-98",
+          "markdown": "You're away. Pip keeps going.",
+          "type": "text"
+        }
+      ],
+      "id": "ph-away-98",
+      "name": "cooee-98",
+      "role": "system",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-sum-h-99",
+          "markdown": "**While you were away**",
+          "type": "text"
+        },
+        {
+          "id": "ph-sum-l-99",
+          "rows": [
+            {
+              "id": "ph-sum-l-0-99",
+              "subtitle": "14–21 March, waiting for your OK",
+              "title": "Flights held",
+              "type": "row"
+            },
+            {
+              "id": "ph-sum-l-1-99",
+              "subtitle": "each under 3 hours' drive",
+              "title": "Two cabins picked",
+              "type": "row"
+            },
+            {
+              "id": "ph-sum-l-2-99",
+              "subtitle": "vegetarian mains, tables for two",
+              "title": "Three dinners",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "id": "ph-sum-99",
+      "name": "Pip-99",
+      "role": "agent",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-ask-t-100",
+          "markdown": "Plan our Tassie trip for March?",
+          "type": "text"
+        }
+      ],
+      "id": "ph-ask-100",
+      "name": "You-100",
+      "role": "owner",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-nod-t-101",
+          "markdown": "Ooh, Tassie! Leave it with me.",
+          "type": "text"
+        }
+      ],
+      "id": "ph-nod-101",
+      "name": "Pip-101",
+      "role": "agent",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-recall-t-102",
+          "markdown": "Noted from last time: no drives over 3 hours, and Sam is vegetarian.",
+          "type": "text"
+        }
+      ],
+      "id": "ph-recall-102",
+      "name": "Pip-102",
+      "role": "agent",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-away-t-103",
+          "markdown": "You're away. Pip keeps going.",
+          "type": "text"
+        }
+      ],
+      "id": "ph-away-103",
+      "name": "cooee-103",
+      "role": "system",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-sum-h-104",
+          "markdown": "**While you were away**",
+          "type": "text"
+        },
+        {
+          "id": "ph-sum-l-104",
+          "rows": [
+            {
+              "id": "ph-sum-l-0-104",
+              "subtitle": "14–21 March, waiting for your OK",
+              "title": "Flights held",
+              "type": "row"
+            },
+            {
+              "id": "ph-sum-l-1-104",
+              "subtitle": "each under 3 hours' drive",
+              "title": "Two cabins picked",
+              "type": "row"
+            },
+            {
+              "id": "ph-sum-l-2-104",
+              "subtitle": "vegetarian mains, tables for two",
+              "title": "Three dinners",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "id": "ph-sum-104",
+      "name": "Pip-104",
+      "role": "agent",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-ask-t-105",
+          "markdown": "Plan our Tassie trip for March?",
+          "type": "text"
+        }
+      ],
+      "id": "ph-ask-105",
+      "name": "You-105",
+      "role": "owner",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-nod-t-106",
+          "markdown": "Ooh, Tassie! Leave it with me.",
+          "type": "text"
+        }
+      ],
+      "id": "ph-nod-106",
+      "name": "Pip-106",
+      "role": "agent",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-recall-t-107",
+          "markdown": "Noted from last time: no drives over 3 hours, and Sam is vegetarian.",
+          "type": "text"
+        }
+      ],
+      "id": "ph-recall-107",
+      "name": "Pip-107",
+      "role": "agent",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-away-t-108",
+          "markdown": "You're away. Pip keeps going.",
+          "type": "text"
+        }
+      ],
+      "id": "ph-away-108",
+      "name": "cooee-108",
+      "role": "system",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-sum-h-109",
+          "markdown": "**While you were away**",
+          "type": "text"
+        },
+        {
+          "id": "ph-sum-l-109",
+          "rows": [
+            {
+              "id": "ph-sum-l-0-109",
+              "subtitle": "14–21 March, waiting for your OK",
+              "title": "Flights held",
+              "type": "row"
+            },
+            {
+              "id": "ph-sum-l-1-109",
+              "subtitle": "each under 3 hours' drive",
+              "title": "Two cabins picked",
+              "type": "row"
+            },
+            {
+              "id": "ph-sum-l-2-109",
+              "subtitle": "vegetarian mains, tables for two",
+              "title": "Three dinners",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "id": "ph-sum-109",
+      "name": "Pip-109",
+      "role": "agent",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-ask-t-110",
+          "markdown": "Plan our Tassie trip for March?",
+          "type": "text"
+        }
+      ],
+      "id": "ph-ask-110",
+      "name": "You-110",
+      "role": "owner",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-nod-t-111",
+          "markdown": "Ooh, Tassie! Leave it with me.",
+          "type": "text"
+        }
+      ],
+      "id": "ph-nod-111",
+      "name": "Pip-111",
+      "role": "agent",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-recall-t-112",
+          "markdown": "Noted from last time: no drives over 3 hours, and Sam is vegetarian.",
+          "type": "text"
+        }
+      ],
+      "id": "ph-recall-112",
+      "name": "Pip-112",
+      "role": "agent",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-away-t-113",
+          "markdown": "You're away. Pip keeps going.",
+          "type": "text"
+        }
+      ],
+      "id": "ph-away-113",
+      "name": "cooee-113",
+      "role": "system",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-sum-h-114",
+          "markdown": "**While you were away**",
+          "type": "text"
+        },
+        {
+          "id": "ph-sum-l-114",
+          "rows": [
+            {
+              "id": "ph-sum-l-0-114",
+              "subtitle": "14–21 March, waiting for your OK",
+              "title": "Flights held",
+              "type": "row"
+            },
+            {
+              "id": "ph-sum-l-1-114",
+              "subtitle": "each under 3 hours' drive",
+              "title": "Two cabins picked",
+              "type": "row"
+            },
+            {
+              "id": "ph-sum-l-2-114",
+              "subtitle": "vegetarian mains, tables for two",
+              "title": "Three dinners",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "id": "ph-sum-114",
+      "name": "Pip-114",
+      "role": "agent",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-ask-t-115",
+          "markdown": "Plan our Tassie trip for March?",
+          "type": "text"
+        }
+      ],
+      "id": "ph-ask-115",
+      "name": "You-115",
+      "role": "owner",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-nod-t-116",
+          "markdown": "Ooh, Tassie! Leave it with me.",
+          "type": "text"
+        }
+      ],
+      "id": "ph-nod-116",
+      "name": "Pip-116",
+      "role": "agent",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-recall-t-117",
+          "markdown": "Noted from last time: no drives over 3 hours, and Sam is vegetarian.",
+          "type": "text"
+        }
+      ],
+      "id": "ph-recall-117",
+      "name": "Pip-117",
+      "role": "agent",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-away-t-118",
+          "markdown": "You're away. Pip keeps going.",
+          "type": "text"
+        }
+      ],
+      "id": "ph-away-118",
+      "name": "cooee-118",
+      "role": "system",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-sum-h-119",
+          "markdown": "**While you were away**",
+          "type": "text"
+        },
+        {
+          "id": "ph-sum-l-119",
+          "rows": [
+            {
+              "id": "ph-sum-l-0-119",
+              "subtitle": "14–21 March, waiting for your OK",
+              "title": "Flights held",
+              "type": "row"
+            },
+            {
+              "id": "ph-sum-l-1-119",
+              "subtitle": "each under 3 hours' drive",
+              "title": "Two cabins picked",
+              "type": "row"
+            },
+            {
+              "id": "ph-sum-l-2-119",
+              "subtitle": "vegetarian mains, tables for two",
+              "title": "Three dinners",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "id": "ph-sum-119",
+      "name": "Pip-119",
+      "role": "agent",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-ask-t-120",
+          "markdown": "Plan our Tassie trip for March?",
+          "type": "text"
+        }
+      ],
+      "id": "ph-ask-120",
+      "name": "You-120",
+      "role": "owner",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-nod-t-121",
+          "markdown": "Ooh, Tassie! Leave it with me.",
+          "type": "text"
+        }
+      ],
+      "id": "ph-nod-121",
+      "name": "Pip-121",
+      "role": "agent",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-recall-t-122",
+          "markdown": "Noted from last time: no drives over 3 hours, and Sam is vegetarian.",
+          "type": "text"
+        }
+      ],
+      "id": "ph-recall-122",
+      "name": "Pip-122",
+      "role": "agent",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-away-t-123",
+          "markdown": "You're away. Pip keeps going.",
+          "type": "text"
+        }
+      ],
+      "id": "ph-away-123",
+      "name": "cooee-123",
+      "role": "system",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-sum-h-124",
+          "markdown": "**While you were away**",
+          "type": "text"
+        },
+        {
+          "id": "ph-sum-l-124",
+          "rows": [
+            {
+              "id": "ph-sum-l-0-124",
+              "subtitle": "14–21 March, waiting for your OK",
+              "title": "Flights held",
+              "type": "row"
+            },
+            {
+              "id": "ph-sum-l-1-124",
+              "subtitle": "each under 3 hours' drive",
+              "title": "Two cabins picked",
+              "type": "row"
+            },
+            {
+              "id": "ph-sum-l-2-124",
+              "subtitle": "vegetarian mains, tables for two",
+              "title": "Three dinners",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "id": "ph-sum-124",
+      "name": "Pip-124",
+      "role": "agent",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-ask-t-125",
+          "markdown": "Plan our Tassie trip for March?",
+          "type": "text"
+        }
+      ],
+      "id": "ph-ask-125",
+      "name": "You-125",
+      "role": "owner",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-nod-t-126",
+          "markdown": "Ooh, Tassie! Leave it with me.",
+          "type": "text"
+        }
+      ],
+      "id": "ph-nod-126",
+      "name": "Pip-126",
+      "role": "agent",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-recall-t-127",
+          "markdown": "Noted from last time: no drives over 3 hours, and Sam is vegetarian.",
+          "type": "text"
+        }
+      ],
+      "id": "ph-recall-127",
+      "name": "Pip-127",
+      "role": "agent",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-away-t-128",
+          "markdown": "You're away. Pip keeps going.",
+          "type": "text"
+        }
+      ],
+      "id": "ph-away-128",
+      "name": "cooee-128",
+      "role": "system",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-sum-h-129",
+          "markdown": "**While you were away**",
+          "type": "text"
+        },
+        {
+          "id": "ph-sum-l-129",
+          "rows": [
+            {
+              "id": "ph-sum-l-0-129",
+              "subtitle": "14–21 March, waiting for your OK",
+              "title": "Flights held",
+              "type": "row"
+            },
+            {
+              "id": "ph-sum-l-1-129",
+              "subtitle": "each under 3 hours' drive",
+              "title": "Two cabins picked",
+              "type": "row"
+            },
+            {
+              "id": "ph-sum-l-2-129",
+              "subtitle": "vegetarian mains, tables for two",
+              "title": "Three dinners",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "id": "ph-sum-129",
+      "name": "Pip-129",
+      "role": "agent",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-ask-t-130",
+          "markdown": "Plan our Tassie trip for March?",
+          "type": "text"
+        }
+      ],
+      "id": "ph-ask-130",
+      "name": "You-130",
+      "role": "owner",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-nod-t-131",
+          "markdown": "Ooh, Tassie! Leave it with me.",
+          "type": "text"
+        }
+      ],
+      "id": "ph-nod-131",
+      "name": "Pip-131",
+      "role": "agent",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-recall-t-132",
+          "markdown": "Noted from last time: no drives over 3 hours, and Sam is vegetarian.",
+          "type": "text"
+        }
+      ],
+      "id": "ph-recall-132",
+      "name": "Pip-132",
+      "role": "agent",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-away-t-133",
+          "markdown": "You're away. Pip keeps going.",
+          "type": "text"
+        }
+      ],
+      "id": "ph-away-133",
+      "name": "cooee-133",
+      "role": "system",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-sum-h-134",
+          "markdown": "**While you were away**",
+          "type": "text"
+        },
+        {
+          "id": "ph-sum-l-134",
+          "rows": [
+            {
+              "id": "ph-sum-l-0-134",
+              "subtitle": "14–21 March, waiting for your OK",
+              "title": "Flights held",
+              "type": "row"
+            },
+            {
+              "id": "ph-sum-l-1-134",
+              "subtitle": "each under 3 hours' drive",
+              "title": "Two cabins picked",
+              "type": "row"
+            },
+            {
+              "id": "ph-sum-l-2-134",
+              "subtitle": "vegetarian mains, tables for two",
+              "title": "Three dinners",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "id": "ph-sum-134",
+      "name": "Pip-134",
+      "role": "agent",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-ask-t-135",
+          "markdown": "Plan our Tassie trip for March?",
+          "type": "text"
+        }
+      ],
+      "id": "ph-ask-135",
+      "name": "You-135",
+      "role": "owner",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-nod-t-136",
+          "markdown": "Ooh, Tassie! Leave it with me.",
+          "type": "text"
+        }
+      ],
+      "id": "ph-nod-136",
+      "name": "Pip-136",
+      "role": "agent",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-recall-t-137",
+          "markdown": "Noted from last time: no drives over 3 hours, and Sam is vegetarian.",
+          "type": "text"
+        }
+      ],
+      "id": "ph-recall-137",
+      "name": "Pip-137",
+      "role": "agent",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-away-t-138",
+          "markdown": "You're away. Pip keeps going.",
+          "type": "text"
+        }
+      ],
+      "id": "ph-away-138",
+      "name": "cooee-138",
+      "role": "system",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-sum-h-139",
+          "markdown": "**While you were away**",
+          "type": "text"
+        },
+        {
+          "id": "ph-sum-l-139",
+          "rows": [
+            {
+              "id": "ph-sum-l-0-139",
+              "subtitle": "14–21 March, waiting for your OK",
+              "title": "Flights held",
+              "type": "row"
+            },
+            {
+              "id": "ph-sum-l-1-139",
+              "subtitle": "each under 3 hours' drive",
+              "title": "Two cabins picked",
+              "type": "row"
+            },
+            {
+              "id": "ph-sum-l-2-139",
+              "subtitle": "vegetarian mains, tables for two",
+              "title": "Three dinners",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "id": "ph-sum-139",
+      "name": "Pip-139",
+      "role": "agent",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-ask-t-140",
+          "markdown": "Plan our Tassie trip for March?",
+          "type": "text"
+        }
+      ],
+      "id": "ph-ask-140",
+      "name": "You-140",
+      "role": "owner",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-nod-t-141",
+          "markdown": "Ooh, Tassie! Leave it with me.",
+          "type": "text"
+        }
+      ],
+      "id": "ph-nod-141",
+      "name": "Pip-141",
+      "role": "agent",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-recall-t-142",
+          "markdown": "Noted from last time: no drives over 3 hours, and Sam is vegetarian.",
+          "type": "text"
+        }
+      ],
+      "id": "ph-recall-142",
+      "name": "Pip-142",
+      "role": "agent",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-away-t-143",
+          "markdown": "You're away. Pip keeps going.",
+          "type": "text"
+        }
+      ],
+      "id": "ph-away-143",
+      "name": "cooee-143",
+      "role": "system",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-sum-h-144",
+          "markdown": "**While you were away**",
+          "type": "text"
+        },
+        {
+          "id": "ph-sum-l-144",
+          "rows": [
+            {
+              "id": "ph-sum-l-0-144",
+              "subtitle": "14–21 March, waiting for your OK",
+              "title": "Flights held",
+              "type": "row"
+            },
+            {
+              "id": "ph-sum-l-1-144",
+              "subtitle": "each under 3 hours' drive",
+              "title": "Two cabins picked",
+              "type": "row"
+            },
+            {
+              "id": "ph-sum-l-2-144",
+              "subtitle": "vegetarian mains, tables for two",
+              "title": "Three dinners",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "id": "ph-sum-144",
+      "name": "Pip-144",
+      "role": "agent",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-ask-t-145",
+          "markdown": "Plan our Tassie trip for March?",
+          "type": "text"
+        }
+      ],
+      "id": "ph-ask-145",
+      "name": "You-145",
+      "role": "owner",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-nod-t-146",
+          "markdown": "Ooh, Tassie! Leave it with me.",
+          "type": "text"
+        }
+      ],
+      "id": "ph-nod-146",
+      "name": "Pip-146",
+      "role": "agent",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-recall-t-147",
+          "markdown": "Noted from last time: no drives over 3 hours, and Sam is vegetarian.",
+          "type": "text"
+        }
+      ],
+      "id": "ph-recall-147",
+      "name": "Pip-147",
+      "role": "agent",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-away-t-148",
+          "markdown": "You're away. Pip keeps going.",
+          "type": "text"
+        }
+      ],
+      "id": "ph-away-148",
+      "name": "cooee-148",
+      "role": "system",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-sum-h-149",
+          "markdown": "**While you were away**",
+          "type": "text"
+        },
+        {
+          "id": "ph-sum-l-149",
+          "rows": [
+            {
+              "id": "ph-sum-l-0-149",
+              "subtitle": "14–21 March, waiting for your OK",
+              "title": "Flights held",
+              "type": "row"
+            },
+            {
+              "id": "ph-sum-l-1-149",
+              "subtitle": "each under 3 hours' drive",
+              "title": "Two cabins picked",
+              "type": "row"
+            },
+            {
+              "id": "ph-sum-l-2-149",
+              "subtitle": "vegetarian mains, tables for two",
+              "title": "Three dinners",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "id": "ph-sum-149",
+      "name": "Pip-149",
+      "role": "agent",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-ask-t-150",
+          "markdown": "Plan our Tassie trip for March?",
+          "type": "text"
+        }
+      ],
+      "id": "ph-ask-150",
+      "name": "You-150",
+      "role": "owner",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-nod-t-151",
+          "markdown": "Ooh, Tassie! Leave it with me.",
+          "type": "text"
+        }
+      ],
+      "id": "ph-nod-151",
+      "name": "Pip-151",
+      "role": "agent",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-recall-t-152",
+          "markdown": "Noted from last time: no drives over 3 hours, and Sam is vegetarian.",
+          "type": "text"
+        }
+      ],
+      "id": "ph-recall-152",
+      "name": "Pip-152",
+      "role": "agent",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-away-t-153",
+          "markdown": "You're away. Pip keeps going.",
+          "type": "text"
+        }
+      ],
+      "id": "ph-away-153",
+      "name": "cooee-153",
+      "role": "system",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-sum-h-154",
+          "markdown": "**While you were away**",
+          "type": "text"
+        },
+        {
+          "id": "ph-sum-l-154",
+          "rows": [
+            {
+              "id": "ph-sum-l-0-154",
+              "subtitle": "14–21 March, waiting for your OK",
+              "title": "Flights held",
+              "type": "row"
+            },
+            {
+              "id": "ph-sum-l-1-154",
+              "subtitle": "each under 3 hours' drive",
+              "title": "Two cabins picked",
+              "type": "row"
+            },
+            {
+              "id": "ph-sum-l-2-154",
+              "subtitle": "vegetarian mains, tables for two",
+              "title": "Three dinners",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "id": "ph-sum-154",
+      "name": "Pip-154",
+      "role": "agent",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-ask-t-155",
+          "markdown": "Plan our Tassie trip for March?",
+          "type": "text"
+        }
+      ],
+      "id": "ph-ask-155",
+      "name": "You-155",
+      "role": "owner",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-nod-t-156",
+          "markdown": "Ooh, Tassie! Leave it with me.",
+          "type": "text"
+        }
+      ],
+      "id": "ph-nod-156",
+      "name": "Pip-156",
+      "role": "agent",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-recall-t-157",
+          "markdown": "Noted from last time: no drives over 3 hours, and Sam is vegetarian.",
+          "type": "text"
+        }
+      ],
+      "id": "ph-recall-157",
+      "name": "Pip-157",
+      "role": "agent",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-away-t-158",
+          "markdown": "You're away. Pip keeps going.",
+          "type": "text"
+        }
+      ],
+      "id": "ph-away-158",
+      "name": "cooee-158",
+      "role": "system",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-sum-h-159",
+          "markdown": "**While you were away**",
+          "type": "text"
+        },
+        {
+          "id": "ph-sum-l-159",
+          "rows": [
+            {
+              "id": "ph-sum-l-0-159",
+              "subtitle": "14–21 March, waiting for your OK",
+              "title": "Flights held",
+              "type": "row"
+            },
+            {
+              "id": "ph-sum-l-1-159",
+              "subtitle": "each under 3 hours' drive",
+              "title": "Two cabins picked",
+              "type": "row"
+            },
+            {
+              "id": "ph-sum-l-2-159",
+              "subtitle": "vegetarian mains, tables for two",
+              "title": "Three dinners",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "id": "ph-sum-159",
+      "name": "Pip-159",
+      "role": "agent",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-ask-t-160",
+          "markdown": "Plan our Tassie trip for March?",
+          "type": "text"
+        }
+      ],
+      "id": "ph-ask-160",
+      "name": "You-160",
+      "role": "owner",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-nod-t-161",
+          "markdown": "Ooh, Tassie! Leave it with me.",
+          "type": "text"
+        }
+      ],
+      "id": "ph-nod-161",
+      "name": "Pip-161",
+      "role": "agent",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-recall-t-162",
+          "markdown": "Noted from last time: no drives over 3 hours, and Sam is vegetarian.",
+          "type": "text"
+        }
+      ],
+      "id": "ph-recall-162",
+      "name": "Pip-162",
+      "role": "agent",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-away-t-163",
+          "markdown": "You're away. Pip keeps going.",
+          "type": "text"
+        }
+      ],
+      "id": "ph-away-163",
+      "name": "cooee-163",
+      "role": "system",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-sum-h-164",
+          "markdown": "**While you were away**",
+          "type": "text"
+        },
+        {
+          "id": "ph-sum-l-164",
+          "rows": [
+            {
+              "id": "ph-sum-l-0-164",
+              "subtitle": "14–21 March, waiting for your OK",
+              "title": "Flights held",
+              "type": "row"
+            },
+            {
+              "id": "ph-sum-l-1-164",
+              "subtitle": "each under 3 hours' drive",
+              "title": "Two cabins picked",
+              "type": "row"
+            },
+            {
+              "id": "ph-sum-l-2-164",
+              "subtitle": "vegetarian mains, tables for two",
+              "title": "Three dinners",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "id": "ph-sum-164",
+      "name": "Pip-164",
+      "role": "agent",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-ask-t-165",
+          "markdown": "Plan our Tassie trip for March?",
+          "type": "text"
+        }
+      ],
+      "id": "ph-ask-165",
+      "name": "You-165",
+      "role": "owner",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-nod-t-166",
+          "markdown": "Ooh, Tassie! Leave it with me.",
+          "type": "text"
+        }
+      ],
+      "id": "ph-nod-166",
+      "name": "Pip-166",
+      "role": "agent",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-recall-t-167",
+          "markdown": "Noted from last time: no drives over 3 hours, and Sam is vegetarian.",
+          "type": "text"
+        }
+      ],
+      "id": "ph-recall-167",
+      "name": "Pip-167",
+      "role": "agent",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-away-t-168",
+          "markdown": "You're away. Pip keeps going.",
+          "type": "text"
+        }
+      ],
+      "id": "ph-away-168",
+      "name": "cooee-168",
+      "role": "system",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-sum-h-169",
+          "markdown": "**While you were away**",
+          "type": "text"
+        },
+        {
+          "id": "ph-sum-l-169",
+          "rows": [
+            {
+              "id": "ph-sum-l-0-169",
+              "subtitle": "14–21 March, waiting for your OK",
+              "title": "Flights held",
+              "type": "row"
+            },
+            {
+              "id": "ph-sum-l-1-169",
+              "subtitle": "each under 3 hours' drive",
+              "title": "Two cabins picked",
+              "type": "row"
+            },
+            {
+              "id": "ph-sum-l-2-169",
+              "subtitle": "vegetarian mains, tables for two",
+              "title": "Three dinners",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "id": "ph-sum-169",
+      "name": "Pip-169",
+      "role": "agent",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-ask-t-170",
+          "markdown": "Plan our Tassie trip for March?",
+          "type": "text"
+        }
+      ],
+      "id": "ph-ask-170",
+      "name": "You-170",
+      "role": "owner",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-nod-t-171",
+          "markdown": "Ooh, Tassie! Leave it with me.",
+          "type": "text"
+        }
+      ],
+      "id": "ph-nod-171",
+      "name": "Pip-171",
+      "role": "agent",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-recall-t-172",
+          "markdown": "Noted from last time: no drives over 3 hours, and Sam is vegetarian.",
+          "type": "text"
+        }
+      ],
+      "id": "ph-recall-172",
+      "name": "Pip-172",
+      "role": "agent",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-away-t-173",
+          "markdown": "You're away. Pip keeps going.",
+          "type": "text"
+        }
+      ],
+      "id": "ph-away-173",
+      "name": "cooee-173",
+      "role": "system",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-sum-h-174",
+          "markdown": "**While you were away**",
+          "type": "text"
+        },
+        {
+          "id": "ph-sum-l-174",
+          "rows": [
+            {
+              "id": "ph-sum-l-0-174",
+              "subtitle": "14–21 March, waiting for your OK",
+              "title": "Flights held",
+              "type": "row"
+            },
+            {
+              "id": "ph-sum-l-1-174",
+              "subtitle": "each under 3 hours' drive",
+              "title": "Two cabins picked",
+              "type": "row"
+            },
+            {
+              "id": "ph-sum-l-2-174",
+              "subtitle": "vegetarian mains, tables for two",
+              "title": "Three dinners",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "id": "ph-sum-174",
+      "name": "Pip-174",
+      "role": "agent",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-ask-t-175",
+          "markdown": "Plan our Tassie trip for March?",
+          "type": "text"
+        }
+      ],
+      "id": "ph-ask-175",
+      "name": "You-175",
+      "role": "owner",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-nod-t-176",
+          "markdown": "Ooh, Tassie! Leave it with me.",
+          "type": "text"
+        }
+      ],
+      "id": "ph-nod-176",
+      "name": "Pip-176",
+      "role": "agent",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-recall-t-177",
+          "markdown": "Noted from last time: no drives over 3 hours, and Sam is vegetarian.",
+          "type": "text"
+        }
+      ],
+      "id": "ph-recall-177",
+      "name": "Pip-177",
+      "role": "agent",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-away-t-178",
+          "markdown": "You're away. Pip keeps going.",
+          "type": "text"
+        }
+      ],
+      "id": "ph-away-178",
+      "name": "cooee-178",
+      "role": "system",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-sum-h-179",
+          "markdown": "**While you were away**",
+          "type": "text"
+        },
+        {
+          "id": "ph-sum-l-179",
+          "rows": [
+            {
+              "id": "ph-sum-l-0-179",
+              "subtitle": "14–21 March, waiting for your OK",
+              "title": "Flights held",
+              "type": "row"
+            },
+            {
+              "id": "ph-sum-l-1-179",
+              "subtitle": "each under 3 hours' drive",
+              "title": "Two cabins picked",
+              "type": "row"
+            },
+            {
+              "id": "ph-sum-l-2-179",
+              "subtitle": "vegetarian mains, tables for two",
+              "title": "Three dinners",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "id": "ph-sum-179",
+      "name": "Pip-179",
+      "role": "agent",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-ask-t-180",
+          "markdown": "Plan our Tassie trip for March?",
+          "type": "text"
+        }
+      ],
+      "id": "ph-ask-180",
+      "name": "You-180",
+      "role": "owner",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-nod-t-181",
+          "markdown": "Ooh, Tassie! Leave it with me.",
+          "type": "text"
+        }
+      ],
+      "id": "ph-nod-181",
+      "name": "Pip-181",
+      "role": "agent",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-recall-t-182",
+          "markdown": "Noted from last time: no drives over 3 hours, and Sam is vegetarian.",
+          "type": "text"
+        }
+      ],
+      "id": "ph-recall-182",
+      "name": "Pip-182",
+      "role": "agent",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-away-t-183",
+          "markdown": "You're away. Pip keeps going.",
+          "type": "text"
+        }
+      ],
+      "id": "ph-away-183",
+      "name": "cooee-183",
+      "role": "system",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-sum-h-184",
+          "markdown": "**While you were away**",
+          "type": "text"
+        },
+        {
+          "id": "ph-sum-l-184",
+          "rows": [
+            {
+              "id": "ph-sum-l-0-184",
+              "subtitle": "14–21 March, waiting for your OK",
+              "title": "Flights held",
+              "type": "row"
+            },
+            {
+              "id": "ph-sum-l-1-184",
+              "subtitle": "each under 3 hours' drive",
+              "title": "Two cabins picked",
+              "type": "row"
+            },
+            {
+              "id": "ph-sum-l-2-184",
+              "subtitle": "vegetarian mains, tables for two",
+              "title": "Three dinners",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "id": "ph-sum-184",
+      "name": "Pip-184",
+      "role": "agent",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-ask-t-185",
+          "markdown": "Plan our Tassie trip for March?",
+          "type": "text"
+        }
+      ],
+      "id": "ph-ask-185",
+      "name": "You-185",
+      "role": "owner",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-nod-t-186",
+          "markdown": "Ooh, Tassie! Leave it with me.",
+          "type": "text"
+        }
+      ],
+      "id": "ph-nod-186",
+      "name": "Pip-186",
+      "role": "agent",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-recall-t-187",
+          "markdown": "Noted from last time: no drives over 3 hours, and Sam is vegetarian.",
+          "type": "text"
+        }
+      ],
+      "id": "ph-recall-187",
+      "name": "Pip-187",
+      "role": "agent",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-away-t-188",
+          "markdown": "You're away. Pip keeps going.",
+          "type": "text"
+        }
+      ],
+      "id": "ph-away-188",
+      "name": "cooee-188",
+      "role": "system",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-sum-h-189",
+          "markdown": "**While you were away**",
+          "type": "text"
+        },
+        {
+          "id": "ph-sum-l-189",
+          "rows": [
+            {
+              "id": "ph-sum-l-0-189",
+              "subtitle": "14–21 March, waiting for your OK",
+              "title": "Flights held",
+              "type": "row"
+            },
+            {
+              "id": "ph-sum-l-1-189",
+              "subtitle": "each under 3 hours' drive",
+              "title": "Two cabins picked",
+              "type": "row"
+            },
+            {
+              "id": "ph-sum-l-2-189",
+              "subtitle": "vegetarian mains, tables for two",
+              "title": "Three dinners",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "id": "ph-sum-189",
+      "name": "Pip-189",
+      "role": "agent",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-ask-t-190",
+          "markdown": "Plan our Tassie trip for March?",
+          "type": "text"
+        }
+      ],
+      "id": "ph-ask-190",
+      "name": "You-190",
+      "role": "owner",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-nod-t-191",
+          "markdown": "Ooh, Tassie! Leave it with me.",
+          "type": "text"
+        }
+      ],
+      "id": "ph-nod-191",
+      "name": "Pip-191",
+      "role": "agent",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-recall-t-192",
+          "markdown": "Noted from last time: no drives over 3 hours, and Sam is vegetarian.",
+          "type": "text"
+        }
+      ],
+      "id": "ph-recall-192",
+      "name": "Pip-192",
+      "role": "agent",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-away-t-193",
+          "markdown": "You're away. Pip keeps going.",
+          "type": "text"
+        }
+      ],
+      "id": "ph-away-193",
+      "name": "cooee-193",
+      "role": "system",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-sum-h-194",
+          "markdown": "**While you were away**",
+          "type": "text"
+        },
+        {
+          "id": "ph-sum-l-194",
+          "rows": [
+            {
+              "id": "ph-sum-l-0-194",
+              "subtitle": "14–21 March, waiting for your OK",
+              "title": "Flights held",
+              "type": "row"
+            },
+            {
+              "id": "ph-sum-l-1-194",
+              "subtitle": "each under 3 hours' drive",
+              "title": "Two cabins picked",
+              "type": "row"
+            },
+            {
+              "id": "ph-sum-l-2-194",
+              "subtitle": "vegetarian mains, tables for two",
+              "title": "Three dinners",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "id": "ph-sum-194",
+      "name": "Pip-194",
+      "role": "agent",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-ask-t-195",
+          "markdown": "Plan our Tassie trip for March?",
+          "type": "text"
+        }
+      ],
+      "id": "ph-ask-195",
+      "name": "You-195",
+      "role": "owner",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-nod-t-196",
+          "markdown": "Ooh, Tassie! Leave it with me.",
+          "type": "text"
+        }
+      ],
+      "id": "ph-nod-196",
+      "name": "Pip-196",
+      "role": "agent",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-recall-t-197",
+          "markdown": "Noted from last time: no drives over 3 hours, and Sam is vegetarian.",
+          "type": "text"
+        }
+      ],
+      "id": "ph-recall-197",
+      "name": "Pip-197",
+      "role": "agent",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-away-t-198",
+          "markdown": "You're away. Pip keeps going.",
+          "type": "text"
+        }
+      ],
+      "id": "ph-away-198",
+      "name": "cooee-198",
+      "role": "system",
+      "type": "message"
+    },
+    {
+      "blocks": [
+        {
+          "id": "ph-sum-h-199",
+          "markdown": "**While you were away**",
+          "type": "text"
+        },
+        {
+          "id": "ph-sum-l-199",
+          "rows": [
+            {
+              "id": "ph-sum-l-0-199",
+              "subtitle": "14–21 March, waiting for your OK",
+              "title": "Flights held",
+              "type": "row"
+            },
+            {
+              "id": "ph-sum-l-1-199",
+              "subtitle": "each under 3 hours' drive",
+              "title": "Two cabins picked",
+              "type": "row"
+            },
+            {
+              "id": "ph-sum-l-2-199",
+              "subtitle": "vegetarian mains, tables for two",
+              "title": "Three dinners",
+              "type": "row"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "id": "ph-sum-199",
+      "name": "Pip-199",
+      "role": "agent",
+      "type": "message"
+    }
+  ],
+  "first": true,
+  "frame": "phone",
+  "header": "cooee",
+  "id": "phone",
+  "type": "section"
+}

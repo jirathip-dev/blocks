@@ -21,6 +21,12 @@ pub(super) struct Node<'a> {
     pub(super) kids: Vec<usize>,
 }
 
+impl Node<'_> {
+    pub(super) fn device(&self) -> bool {
+        self.kind == "section" && matches!(self.o.get("frame").and_then(Value::as_str), Some("window" | "phone"))
+    }
+}
+
 pub(super) struct Cx<'a> {
     pub(super) screen: &'a Built,
     pub(super) app: &'a [&'a str],
@@ -204,6 +210,12 @@ impl<'a> Cx<'a> {
 
     pub(super) fn kids<'b>(&'b self, b: &'b Node) -> impl Iterator<Item = &'b Node<'a>> {
         b.kids.iter().filter_map(|i| self.blocks.get(*i))
+    }
+
+    pub(super) fn rooted_depth(&self, b: &Node) -> usize {
+        std::iter::successors(self.parent(b), |p| self.parent(p))
+            .position(Node::device)
+            .map_or(b.depth, |i| i + 1)
     }
 
     pub(super) fn parent(&self, b: &Node) -> Option<&Node<'a>> {

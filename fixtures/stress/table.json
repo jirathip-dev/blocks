@@ -68,6 +68,8 @@
   "secret": { "long": ["label"], "why": "one secret field: no rows to empty or repeat" },
   "section": { "long": ["header", "markdown"], "empty": "blocks", "many": "blocks" },
   "section-columns": { "long": ["header", "markdown"], "empty": "blocks", "why": "columns past the window scroll sideways by design, so many of them leave the screen's width: the many-row is a plain section's" },
+  "section-window": { "long": ["header", "title", "markdown"], "empty": "blocks", "why": "the window sample holds one columns section of two panes; the phone sample's many-row repeats a chat inside a phone" },
+  "section-phone": { "long": ["header", "title", "markdown"], "empty": "blocks", "many": "blocks" },
   "section-trace": { "long": ["name", "summary", "body", "label"], "empty": "blocks", "many": "blocks" },
   "section-backdrop": { "long": ["label", "title", "subtitle"], "why": "a backdrop holds at most 32 items that land on named blocks, so copies of its blocks would land nowhere and emptying them leaves an untitled section with nothing to draw: its many-row is the 22-item sample itself" },
   "section-trace-live": { "long": ["name", "summary", "body"], "empty": "blocks", "why": "a live trace section's many-row is section-trace-many" },

@@ -2,7 +2,9 @@ use std::time::Duration;
 
 use blocks::gesture::{Dir, Nudge, Rules};
 use blocks::theme::LabelRole;
-use blocks::{trace_summary_blocks, Block, Gesture, ListStyle, Section, SectionColumn, SectionFrame, SectionLook, ToolState};
+use blocks::{
+    trace_summary_blocks, Block, Gesture, ListStyle, Section, SectionColumn, SectionFrame, SectionLook, ToolState,
+};
 use egui::accesskit::Role;
 use egui::{vec2, Align, Button, Id, Key, Layout, Rect, RichText, ScrollArea, Sense, Ui, UiBuilder, WidgetInfo};
 use serde_json::Value;
@@ -10,6 +12,9 @@ use serde_json::Value;
 use crate::act;
 use crate::bidi;
 use crate::cx::{Cx, Draw};
+use device::PHONE;
+
+mod device;
 
 pub(super) const DRAW: Option<Draw<Section>> = Some(draw);
 
@@ -25,6 +30,9 @@ fn draw(b: &Section, ui: &mut Ui, cx: &mut Cx<'_>) {
     }
     if b.look == Some(SectionLook::Trace) {
         return trace_section(b, ui, cx);
+    }
+    if device::framed(b) {
+        return device::draw(b, ui, cx);
     }
     if let (Some(edge), Some(_)) = (cx.column, &b.column) {
         return column(b, edge, ui, cx);
@@ -244,7 +252,9 @@ fn fixed(ui: &Ui, s: &Section, c: &SectionColumn) -> Option<f32> {
 fn columns(blocks: &[Block], ui: &mut Ui, cx: &mut Cx<'_>) {
     let room = ui.available_width();
     if room < WIDE {
-        return cx.blocks(ui, blocks);
+        let first = |b: &&Block| device::leads(b);
+        let stacked: Vec<Block> = blocks.iter().filter(first).chain(blocks.iter().filter(|b| !first(b))).cloned().collect();
+        return cx.blocks(ui, &stacked);
     }
     let cols: Vec<(Option<&Section>, Option<&SectionColumn>)> = blocks
         .iter()
@@ -253,16 +263,20 @@ fn columns(blocks: &[Block], ui: &mut Ui, cx: &mut Cx<'_>) {
             _ => (None, None),
         })
         .collect();
-    let width = |(s, c): &(Option<&Section>, Option<&SectionColumn>)| s.zip(*c).and_then(|(s, c)| fixed(ui, s, c));
+    let phone = |i: usize| matches!(blocks.get(i), Some(Block::Section(s)) if s.frame == Some(SectionFrame::Phone));
+    let width = |(i, (s, c)): (usize, &(Option<&Section>, Option<&SectionColumn>))| {
+        phone(i).then_some(PHONE).or_else(|| s.zip(*c).and_then(|(s, c)| fixed(ui, s, c)))
+    };
     let share = |c: Option<&SectionColumn>| px(c.map_or(Some(1), |c| c.fill.or(Some(1)))).unwrap_or(1.0);
-    let set: f32 = cols.iter().filter_map(width).sum();
-    let shares: f32 = cols.iter().filter(|c| width(c).is_none()).map(|c| share(c.1)).sum();
+    let set: f32 = cols.iter().enumerate().filter_map(width).sum();
+    let shares: f32 = cols.iter().enumerate().filter(|&c| width(c).is_none()).map(|(_, c)| share(c.1)).sum();
     let gaps = GAP * f32::from(u16::try_from(blocks.len().saturating_sub(1)).unwrap_or(u16::MAX));
     let left = (room - set - gaps).max(0.0);
     let widths: Vec<f32> = cols
         .iter()
-        .map(|c| {
-            width(c).unwrap_or_else(|| {
+        .enumerate()
+        .map(|(i, c)| {
+            width((i, c)).unwrap_or_else(|| {
                 let least = px(c.1.and_then(|c| c.min)).unwrap_or(LEAST);
                 let most = px(c.1.and_then(|c| c.max)).unwrap_or(f32::INFINITY).max(least);
                 (left * share(c.1) / shares.max(1.0)).clamp(least, most)

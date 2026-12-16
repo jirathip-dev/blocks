@@ -1,0 +1,28 @@
+:root{--dv-bar:2.5;--dv-dot:0.75;--dv-tall:42.5;--dv-wide:21.25;--dv-rim:0.625;--dv-curve:3;--dv-notch-w:6;--dv-notch-h:1.625;--dv-round:1.5}
+.dev{box-sizing:border-box;display:flex;flex-direction:column;min-width:0;margin:var(--seam) 0;color:var(--fg)}
+.dev.window{overflow:hidden;background:var(--bg);border:1px solid var(--edge);border-radius:calc(var(--radius) * var(--dv-round));box-shadow:0 var(--s2) var(--s4) var(--scrim)}
+.dev-h{position:relative;flex:none;display:flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:calc(var(--s4) * var(--dv-bar));padding:0 calc(var(--s4) * 2 + var(--s4) * var(--dv-dot) * 3 + var(--s2) * 2);background:var(--card);border-bottom:1px solid var(--line)}
+.dev-d{position:absolute;inset-block:0;inset-inline-start:var(--s4);display:flex;align-items:center;gap:var(--s2)}
+.dev-d>i{width:calc(var(--s4) * var(--dv-dot));height:calc(var(--s4) * var(--dv-dot));border-radius:var(--r-pill);background:var(--r)}
+.dev-d>i+i{background:var(--a)}
+.dev-d>i+i+i{background:var(--g)}
+.dev-t{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:var(--fs-meta);color:var(--mute)}
+.dev-s{min-height:0;overflow-y:auto;overscroll-behavior:contain;background:var(--bg)}
+.dev.window>.dev-s{max-height:calc(var(--s4) * var(--dv-tall));padding:var(--s3)}
+.dev.end>.dev-s{display:flex;flex-direction:column-reverse}
+.dev-k{min-width:0}
+.dev-k>:first-child{margin-top:0}
+.dev.phone{position:relative;align-self:center;width:min(calc(var(--s4) * var(--dv-wide)),100%);height:calc(var(--s4) * var(--dv-tall));margin-inline:auto;padding:calc(var(--s4) * var(--dv-rim));background:var(--fg);border-radius:calc(var(--s4) * var(--dv-curve))}
+.dev.phone>.dev-n{position:absolute;z-index:1;top:calc(var(--s4) * var(--dv-rim));inset-inline:0;margin:0 auto;width:calc(var(--s4) * var(--dv-notch-w));height:calc(var(--s4) * var(--dv-notch-h));border-radius:var(--r-pill);background:var(--fg)}
+.dev.phone>.dev-h{min-height:0;padding:calc(var(--s4) * var(--dv-notch-h) + var(--s2)) var(--s4) var(--s2);background:var(--bg);border:0;border-radius:calc(var(--s4) * (var(--dv-curve) - var(--dv-rim))) calc(var(--s4) * (var(--dv-curve) - var(--dv-rim))) 0 0}
+.dev.phone>.dev-h>.dev-t{font-size:var(--fs);font-weight:600;color:var(--fg)}
+.dev.phone>.dev-s{flex:1;padding:0 var(--s3) var(--s3);border-radius:0 0 calc(var(--s4) * (var(--dv-curve) - var(--dv-rim))) calc(var(--s4) * (var(--dv-curve) - var(--dv-rim)))}
+.cols:has(>.dev.first){display:flex;flex-direction:column}
+.cols>.dev.first{order:-1}
+@container cols (min-width:720px){
+.cols:has(>.dev.first){flex-direction:row}
+.cols>.dev.first{order:0}
+.cols>.dev{max-height:none;overflow:hidden;margin:0}
+.cols>.dev{align-self:flex-start}
+.cols>.dev.phone{flex:0 0 auto;min-width:0}
+}

@@ -11785,6 +11785,16 @@ export const defs: Record<string, Shape> = {
   "Section": {
     "additionalProperties": true,
     "properties": {
+      "anchor": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/SectionAnchor"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "backdrop": {
         "anyOf": [
           {
@@ -11829,6 +11839,12 @@ export const defs: Record<string, Shape> = {
       "drawer": {
         "type": [
           "string",
+          "null"
+        ]
+      },
+      "first": {
+        "type": [
+          "boolean",
           "null"
         ]
       },
@@ -11942,6 +11958,20 @@ export const defs: Record<string, Shape> = {
     ],
     "type": "object"
   },
+  "SectionAnchor": {
+    "anyOf": [
+      {
+        "enum": [
+          "start",
+          "end"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
+      }
+    ]
+  },
   "SectionColumn": {
     "properties": {
       "fill": {
@@ -12019,7 +12049,9 @@ export const defs: Record<string, Shape> = {
     "anyOf": [
       {
         "enum": [
-          "inset"
+          "inset",
+          "window",
+          "phone"
         ],
         "type": "string"
       },

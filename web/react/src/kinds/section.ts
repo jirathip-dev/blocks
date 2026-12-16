@@ -10,6 +10,7 @@ import { btn, SourceIndexContext, type V } from "../draw.ts";
 import { h } from "../h.ts";
 import { pressed } from "../chrome.ts";
 import { shutOver } from "../../../src/cite.ts";
+import { device } from "../device.ts";
 import { holder, layer, useBackdrop } from "../backdrop.ts";
 
 const GROUP: Record<string, string> = { waiting: "needs", blocked: "needs", asleep: "idle", in: "working" };
@@ -47,6 +48,11 @@ function TraceSection({ b, hooks }: V<Section>) {
 
 export function section({ b, hooks }: V<Section>) {
   if (b.look === "trace") return createElement(TraceSection, { b, hooks });
+  if (b.frame === "window" || b.frame === "phone") return device({ b, hooks });
+  return plain({ b, hooks });
+}
+
+function plain({ b, hooks }: V<Section>) {
   const cx = useContext(Cx);
   const w = (b.header ?? "").split(" ")[0] ?? "";
   const k = GROUP[w] ?? w;

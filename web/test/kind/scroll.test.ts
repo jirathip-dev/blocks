@@ -53,6 +53,11 @@ test("scroll core helpers enforce 2 px fade epsilon, 48 px follow threshold, and
   strictEqual(screenFollows({ type: "screen", id: "a", focus: true, blocks: [] }), true);
   strictEqual(screenFollows({ type: "screen", id: "a", focus: true, follow: false, blocks: [] }), false);
   strictEqual(screenFollows({ type: "screen", id: "a", blocks: [{ type: "text", streaming: true, parts: [{ part: "para", spans: [{ text: "hi" }] }] }] }), true);
+  for (const frame of ["window", "phone"] as const) {
+    const msg = { type: "message", id: "m", role: "agent", name: "Pip", blocks: [{ type: "text", id: "mt", markdown: "hi" }] } as const;
+    const device = { type: "section", id: "d", header: "cooee", frame, blocks: [msg] } as const;
+    strictEqual(screenFollows({ type: "screen", id: "a", blocks: [{ type: "section", id: "c", columns: true, blocks: [device] }] }), false, frame);
+  }
 });
 
 async function checkRtlStrips(page, strips) {

@@ -40,6 +40,7 @@ extension Screen {
             case .prose(let p): p.streaming == true
             case .list(let l): hasStream(l.rows)
             case .card(let c): hasStream(c.blocks ?? [])
+            case .section(let s) where s.frame == .window || s.frame == .phone: false
             case .section(let s):
                 switch s.side {
                 case nil, .bool(false): hasStream(s.blocks)

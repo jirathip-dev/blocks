@@ -14,6 +14,8 @@ internal struct SectionBlock: View {
                 TraceSectionView(block: block)
             } else if let edge, block.column != nil {
                 ColumnBlock(block: block, edge: edge)
+            } else if block.frame == .window || block.frame == .phone {
+                DeviceBlock(block: block)
             } else if block.frame == .inset {
                 plain.insetFrame(look)
             } else {
@@ -94,7 +96,7 @@ private struct Columns: View {
                     }
                 }
             } else {
-                BlockStack(blocks: blocks)
+                BlockStack(blocks: blocks.filter(DeviceBlock.leads) + blocks.filter { !DeviceBlock.leads($0) })
             }
         }
         .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { width = $0 }
@@ -102,7 +104,11 @@ private struct Columns: View {
 
     private var fills: [CGFloat?] {
         let cols = blocks.map { b -> (SectionColumn?, Bool) in
-            if case .section(let s) = b { (s.column, s.fold?.open == false) } else { (nil, false) }
+            switch b {
+            case .section(let s) where s.frame == .phone: (SectionColumn(width: UInt32(DeviceBlock.phoneWidth)), false)
+            case .section(let s): (s.column, s.fold?.open == false)
+            default: (nil, false)
+            }
         }
         let fixed = cols.reduce(CGFloat(0)) { sum, c in
             sum + (c.1 ? ColumnBlock.strip : c.0?.width.map { CGFloat($0) } ?? 0)

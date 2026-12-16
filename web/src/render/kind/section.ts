@@ -8,6 +8,7 @@ import { kids } from "../block.ts";
 import type { Ctx } from "../ctx.ts";
 import { el, h } from "../dom.ts";
 import { board } from "../board.ts";
+import { device } from "../device.ts";
 import { pressed } from "../chrome.ts";
 import { flipDefaultOpen, isDefaultOpen, withSourceCounter } from "./tool.ts";
 import { shutOver } from "../../cite.ts";
@@ -18,6 +19,11 @@ const SH: Record<string, string> = { needs: "r", working: "g" };
 
 export function section(b: Section, c: Ctx): HTMLElement {
   if (b.look === "trace") return traceSection(b, c);
+  if (b.frame === "window" || b.frame === "phone") return device(b, c);
+  return plain(b, c);
+}
+
+function plain(b: Section, c: Ctx): HTMLElement {
   const s = el("section", secClass(b));
   if (b.id) s.id = b.id;
   const col = b.column;

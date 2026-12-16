@@ -937,7 +937,7 @@ function blockStreams(b) {
   if (x["type"] === "text" || x["type"] === "prose") return x["streaming"] === true;
   if (x["type"] === "list") return hasStream(x["rows"]);
   if (x["type"] === "card") return hasStream(x["blocks"]);
-  if (x["type"] === "section") return !x["side"] && hasStream(x["blocks"]);
+  if (x["type"] === "section") return !x["side"] && x["frame"] !== "window" && x["frame"] !== "phone" && hasStream(x["blocks"]);
   return false;
 }
 function hasStream(blocks) {
@@ -13979,6 +13979,16 @@ var defs = {
   "Section": {
     "additionalProperties": true,
     "properties": {
+      "anchor": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/SectionAnchor"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "backdrop": {
         "anyOf": [
           {
@@ -14023,6 +14033,12 @@ var defs = {
       "drawer": {
         "type": [
           "string",
+          "null"
+        ]
+      },
+      "first": {
+        "type": [
+          "boolean",
           "null"
         ]
       },
@@ -14136,6 +14152,20 @@ var defs = {
     ],
     "type": "object"
   },
+  "SectionAnchor": {
+    "anyOf": [
+      {
+        "enum": [
+          "start",
+          "end"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
+      }
+    ]
+  },
   "SectionColumn": {
     "properties": {
       "fill": {
@@ -14213,7 +14243,9 @@ var defs = {
     "anyOf": [
       {
         "enum": [
-          "inset"
+          "inset",
+          "window",
+          "phone"
         ],
         "type": "string"
       },
@@ -18623,6 +18655,9 @@ var alertMark = (b) => b.icon?.trim() ? b.icon : marks[b.tone ?? ""] ?? "i";
 var alertDismiss = (b) => typeof b.dismiss === "string" ? b.dismiss : null;
 var alertDismissible = (b) => b.dismiss === true || typeof b.dismiss === "string";
 
+// src/core/kind/section.ts
+var deviceClass = (b) => `dev ${b.frame ?? ""}${b.first ? " first" : ""}${b.anchor === "end" ? " end" : ""}`;
+
 // src/core/kind/button.ts
 var buttonGroup = (b) => {
   const btn = b?.["type"] === "button" ? b : {};
@@ -19455,6 +19490,7 @@ export {
   defaultOp,
   defaultPair,
   defaultStyle,
+  deviceClass,
   diagram,
   diff,
   diffFolds,

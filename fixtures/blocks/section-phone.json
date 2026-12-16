@@ -1,0 +1,105 @@
+{
+  "type": "section",
+  "id": "phone",
+  "header": "cooee",
+  "blocks": [
+    {
+      "type": "message",
+      "id": "ph-ask",
+      "role": "owner",
+      "name": "You",
+      "blocks": [
+        {
+          "type": "text",
+          "id": "ph-ask-t",
+          "markdown": "Plan our Tassie trip for March?"
+        }
+      ]
+    },
+    {
+      "type": "message",
+      "id": "ph-nod",
+      "role": "agent",
+      "name": "Pip",
+      "blocks": [
+        {
+          "type": "text",
+          "id": "ph-nod-t",
+          "markdown": "Ooh, Tassie! Leave it with me."
+        }
+      ]
+    },
+    {
+      "type": "message",
+      "id": "ph-recall",
+      "role": "agent",
+      "name": "Pip",
+      "blocks": [
+        {
+          "type": "text",
+          "id": "ph-recall-t",
+          "markdown": "Noted from last time: no drives over 3 hours, and Sam is vegetarian."
+        }
+      ]
+    },
+    {
+      "type": "message",
+      "id": "ph-away",
+      "role": "system",
+      "name": "cooee",
+      "blocks": [
+        {
+          "type": "text",
+          "id": "ph-away-t",
+          "markdown": "You're away. Pip keeps going."
+        }
+      ]
+    },
+    {
+      "type": "message",
+      "id": "ph-sum",
+      "role": "agent",
+      "name": "Pip",
+      "blocks": [
+        {
+          "type": "text",
+          "id": "ph-sum-h",
+          "markdown": "**While you were away**"
+        },
+        {
+          "type": "list",
+          "id": "ph-sum-l",
+          "rows": [
+            {
+              "type": "row",
+              "id": "ph-sum-l-0",
+              "title": "Flights held",
+              "subtitle": "14–21 March, waiting for your OK"
+            },
+            {
+              "type": "row",
+              "id": "ph-sum-l-1",
+              "title": "Two cabins picked",
+              "subtitle": "each under 3 hours' drive"
+            },
+            {
+              "type": "row",
+              "id": "ph-sum-l-2",
+              "title": "Three dinners",
+              "subtitle": "vegetarian mains, tables for two"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "composer",
+      "id": "ph-say",
+      "action": "send",
+      "placeholder": "Message"
+    }
+  ],
+  "frame": "phone",
+  "first": true,
+  "anchor": "end"
+}

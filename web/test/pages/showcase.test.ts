@@ -538,3 +538,25 @@ test("kind pages: Copy page puts the page's markdown on the clipboard", async ()
   strictEqual(await page.evaluate(() => window.copied), readFileSync(join(SITE, "kind-stat.md"), "utf8"));
   await close();
 });
+
+test("the gallery's window and phone keep their frame, and nothing in their screen runs past it", async () => {
+  const file = "kind-section.html";
+  for (const width of [390, 1440]) {
+    const { page, close } = await open(file, { width });
+    const frames = await page.$$eval(".dev", (ds) =>
+      ds.map((d) => {
+        const s = getComputedStyle(d);
+        const screen = d.querySelector(".dev-s").getBoundingClientRect();
+        const over = [...d.querySelectorAll(".dev-s button")].filter((b) => b.getBoundingClientRect().right > screen.right + 0.5).length;
+        return { kind: d.classList.contains("phone") ? "phone" : "window", pad: s.paddingLeft, border: s.borderTopWidth, over };
+      }),
+    );
+    deepStrictEqual(frames.map((f) => f.kind).sort(), ["phone", "window"], `${file} ${width}`);
+    for (const f of frames) {
+      strictEqual(f.over, 0, `${file} ${width} ${f.kind}: a button runs past the screen`);
+      if (f.kind === "phone") ok(f.pad !== "0px", `${file} ${width} phone: no bezel`);
+      else strictEqual(f.border, "1px", `${file} ${width} window: no edge`);
+    }
+    await close();
+  }
+});

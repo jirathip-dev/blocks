@@ -20,8 +20,8 @@ main>.scr>.b-section{background:none;border:0;padding:0;margin:var(--sp) 0 0}
 html[data-look=terminal] .b-section:not([data-id=looks])>.sh{font-size:var(--fs-meta);letter-spacing:.04em;margin:var(--s3) 0 var(--s2)}
 .b-section>*{min-width:0}
 .b-section>button{justify-self:start}
-.b-section>.b-section{background:var(--card);border:1px solid var(--edge);border-radius:var(--radius);padding:var(--sp);gap:var(--in)}
-.b-section>.b-section>.b:not(button){background:none;border:0;padding:0}
+.b-section>.b-section:not(.dev){background:var(--card);border:1px solid var(--edge);border-radius:var(--radius);padding:var(--sp);gap:var(--in)}
+.b-section>.b-section>.b:not(button):not(.dev){background:none;border:0;padding:0}
 
 [data-id^=group-],[data-id=panels]{grid-template-columns:repeat(3,1fr)}
 [data-id^=pair-]{grid-template-columns:1fr 1fr}
@@ -47,7 +47,7 @@ html[data-look=terminal] .b-section:not([data-id=looks])>.sh{font-size:var(--fs-
 [data-id^=spec] .card{margin:0;border-radius:0}
 [data-id^=spec] .st{flex-basis:90px;padding:12px}
 [data-id^=spec] .st b{font-size:24px}
-[data-id^=spec] .form.say,[data-id^=spec] .cmp{position:static;display:grid;gap:4px;border:0;background:none;padding:0}
+[data-id^=spec] .form.say,[data-id^=spec] .cmp{position:static;display:grid;grid-template-columns:minmax(0,1fr);gap:4px;border:0;background:none;padding:0}
 [data-id^=spec] .form.say>button{justify-self:start;margin-top:8px}
 [data-id^=spec] .fd .fk{flex:0 0 72px;color:var(--mute)}
 [data-id^=spec] .fd input[type=text]{flex:1;min-width:0}

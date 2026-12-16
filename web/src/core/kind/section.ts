@@ -104,3 +104,5 @@ export const board: Rules<Section, string, number, CardMove> = {
     return `${title}, ${all[at]?.header ?? c.lane}, ${at + 1} of ${all.length}`;
   },
 };
+/// A device's classes: its frame, `first` when it leads stacked columns and `end` when its scroll opens at the last block.
+export const deviceClass = (b: Section): string => `dev ${b.frame ?? ""}${b.first ? " first" : ""}${b.anchor === "end" ? " end" : ""}`;

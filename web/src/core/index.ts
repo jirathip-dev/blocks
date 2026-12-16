@@ -41,6 +41,7 @@ export { keyrowKeys } from "./kind/keyrow.ts";
 export { heroArt, heroMask } from "./kind/hero.ts";
 export { folded as toolbarFolded, slots as toolbarSlots } from "./kind/toolbar.ts";
 export { alertDismiss, alertDismissible, alertMark } from "./kind/alert.ts";
+export { deviceClass } from "./kind/section.ts";
 export { type Bone, skeletonBones, skeletonClass, skeletonColumns, skeletonName } from "./kind/skeleton.ts";
 export { buttonGroup } from "./kind/button.ts";
 export { ticksEmpty, ticksKey, ticksName, ticksReading, ticksShown, ticksTappable } from "./kind/steps/ticks.ts";

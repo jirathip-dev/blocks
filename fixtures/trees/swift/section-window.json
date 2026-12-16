@@ -1,0 +1,217 @@
+{
+  "kind": "section",
+  "id": "window",
+  "variant": null,
+  "drawn": "native",
+  "role": "region",
+  "name": "cooee",
+  "children": [
+    {
+      "kind": "section",
+      "id": "mac-panes",
+      "variant": null,
+      "drawn": "native",
+      "role": "region",
+      "name": "mac-panes",
+      "children": [
+        {
+          "kind": "section",
+          "id": "mac-chat",
+          "variant": null,
+          "drawn": "native",
+          "role": "region",
+          "name": "mac-chat",
+          "children": [
+            {
+              "kind": "message",
+              "id": "mac-ask",
+              "variant": "owner",
+              "drawn": "native",
+              "role": "article",
+              "name": "You",
+              "children": [
+                {
+                  "kind": "text",
+                  "id": "mac-ask-t",
+                  "variant": null,
+                  "drawn": "native",
+                  "role": "group",
+                  "name": "mac-ask-t",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "kind": "message",
+              "id": "mac-work",
+              "variant": "agent",
+              "drawn": "native",
+              "role": "article",
+              "name": "Pip",
+              "children": [
+                {
+                  "kind": "tool",
+                  "id": "mac-w2",
+                  "variant": "running",
+                  "drawn": "native",
+                  "role": "group",
+                  "name": "food",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "kind": "message",
+              "id": "mac-sum",
+              "variant": "agent",
+              "drawn": "native",
+              "role": "article",
+              "name": "Pip",
+              "children": [
+                {
+                  "kind": "text",
+                  "id": "mac-sum-h",
+                  "variant": null,
+                  "drawn": "native",
+                  "role": "group",
+                  "name": "mac-sum-h",
+                  "children": []
+                },
+                {
+                  "kind": "list",
+                  "id": "mac-sum-l",
+                  "variant": null,
+                  "drawn": "native",
+                  "role": "group",
+                  "name": "mac-sum-l",
+                  "children": [
+                    {
+                      "kind": "row",
+                      "id": "mac-sum-l-0",
+                      "variant": null,
+                      "drawn": "native",
+                      "role": "group",
+                      "name": "Flights held",
+                      "children": []
+                    },
+                    {
+                      "kind": "row",
+                      "id": "mac-sum-l-1",
+                      "variant": null,
+                      "drawn": "native",
+                      "role": "group",
+                      "name": "Two cabins picked",
+                      "children": []
+                    },
+                    {
+                      "kind": "row",
+                      "id": "mac-sum-l-2",
+                      "variant": null,
+                      "drawn": "native",
+                      "role": "group",
+                      "name": "Three dinners",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "composer",
+              "id": "mac-say",
+              "variant": null,
+              "drawn": "fallback",
+              "role": "group",
+              "name": "Message",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "section",
+          "id": "mac-side",
+          "variant": null,
+          "drawn": "native",
+          "role": "region",
+          "name": "Pip on this Mac",
+          "children": [
+            {
+              "kind": "text",
+              "id": "mac-plan-h",
+              "variant": null,
+              "drawn": "native",
+              "role": "group",
+              "name": "mac-plan-h",
+              "children": []
+            },
+            {
+              "kind": "list",
+              "id": "mac-plan",
+              "variant": null,
+              "drawn": "native",
+              "role": "group",
+              "name": "mac-plan",
+              "children": [
+                {
+                  "kind": "row",
+                  "id": "mac-plan-0",
+                  "variant": null,
+                  "drawn": "native",
+                  "role": "group",
+                  "name": "Your AI plan",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "kind": "text",
+              "id": "mac-mem-h",
+              "variant": null,
+              "drawn": "native",
+              "role": "group",
+              "name": "mac-mem-h",
+              "children": []
+            },
+            {
+              "kind": "list",
+              "id": "mac-mem",
+              "variant": null,
+              "drawn": "native",
+              "role": "group",
+              "name": "mac-mem",
+              "children": [
+                {
+                  "kind": "row",
+                  "id": "mac-mem-0",
+                  "variant": null,
+                  "drawn": "native",
+                  "role": "group",
+                  "name": "No drives over 3 hours",
+                  "children": []
+                },
+                {
+                  "kind": "row",
+                  "id": "mac-mem-1",
+                  "variant": null,
+                  "drawn": "native",
+                  "role": "group",
+                  "name": "Sam is vegetarian",
+                  "children": []
+                },
+                {
+                  "kind": "row",
+                  "id": "mac-mem-2",
+                  "variant": null,
+                  "drawn": "native",
+                  "role": "group",
+                  "name": "Kept on this Mac",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

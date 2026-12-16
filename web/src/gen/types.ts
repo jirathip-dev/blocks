@@ -542,7 +542,9 @@ export type Secret = { action: string; id?: string | null; label?: string | null
 
 export type SecretField = { badge?: Label | null; changed?: boolean | null; checks?: Check[] | null; default?: FieldDefault | null; divider?: boolean | null; doc?: string | null; enabled?: Expr | null; error?: string | null; label?: string | null; name: string; open?: boolean | null; placeholder?: string | null; prefix?: Affix | null; reveal?: boolean | null; set?: boolean | null; show?: Expr | null; suffix?: Affix | null; value?: string | null; was?: string | null };
 
-export type Section = { backdrop?: BackdropLayer | null; bar?: Act[] | null; blocks: Block[]; column?: SectionColumn | null; columns?: boolean | null; drawer?: string | null; fold?: SectionFold | null; foot?: SectionFoot | null; footer?: string | null; frame?: SectionFrame | null; header?: string | null; id?: string | null; look?: SectionLook | null; move?: Gesture | null; show?: Expr | null; side?: SectionSide | null; stretch?: Gesture | null; tab?: string | null };
+export type Section = { anchor?: SectionAnchor | null; backdrop?: BackdropLayer | null; bar?: Act[] | null; blocks: Block[]; column?: SectionColumn | null; columns?: boolean | null; drawer?: string | null; first?: boolean | null; fold?: SectionFold | null; foot?: SectionFoot | null; footer?: string | null; frame?: SectionFrame | null; header?: string | null; id?: string | null; look?: SectionLook | null; move?: Gesture | null; show?: Expr | null; side?: SectionSide | null; stretch?: Gesture | null; tab?: string | null };
+
+export type SectionAnchor = "start" | "end";
 
 export type SectionColumn = { fill?: number | null; max?: number | null; min?: number | null; width?: number | null };
 
@@ -552,7 +554,7 @@ export type SectionFold = { open: boolean };
 
 export type SectionFoot = { profile: Act; quick: Act };
 
-export type SectionFrame = "inset";
+export type SectionFrame = "inset" | "window" | "phone";
 
 export type SectionLook = "default" | "trace";
 

@@ -5055,12 +5055,14 @@ public struct SecretField: Codable, Equatable, Sendable {
 }
 
 public struct Section: Codable, Equatable, Sendable {
+    public var anchor: SectionAnchor?
     public var backdrop: BackdropLayer?
     public var bar: [Act]?
     public var blocks: [Block]
     public var column: SectionColumn?
     public var columns: Bool?
     public var drawer: String?
+    public var first: Bool?
     public var fold: SectionFold?
     public var foot: SectionFoot?
     public var footer: String?
@@ -5074,13 +5076,15 @@ public struct Section: Codable, Equatable, Sendable {
     public var stretch: Gesture?
     public var tab: String?
 
-    public init(backdrop: BackdropLayer? = nil, bar: [Act]? = nil, blocks: [Block], column: SectionColumn? = nil, columns: Bool? = nil, drawer: String? = nil, fold: SectionFold? = nil, foot: SectionFoot? = nil, footer: String? = nil, frame: SectionFrame? = nil, header: String? = nil, id: String? = nil, look: SectionLook? = nil, move: Gesture? = nil, show: Expr? = nil, side: SectionSide? = nil, stretch: Gesture? = nil, tab: String? = nil) {
+    public init(anchor: SectionAnchor? = nil, backdrop: BackdropLayer? = nil, bar: [Act]? = nil, blocks: [Block], column: SectionColumn? = nil, columns: Bool? = nil, drawer: String? = nil, first: Bool? = nil, fold: SectionFold? = nil, foot: SectionFoot? = nil, footer: String? = nil, frame: SectionFrame? = nil, header: String? = nil, id: String? = nil, look: SectionLook? = nil, move: Gesture? = nil, show: Expr? = nil, side: SectionSide? = nil, stretch: Gesture? = nil, tab: String? = nil) {
+        self.anchor = anchor
         self.backdrop = backdrop
         self.bar = bar
         self.blocks = blocks
         self.column = column
         self.columns = columns
         self.drawer = drawer
+        self.first = first
         self.fold = fold
         self.foot = foot
         self.footer = footer
@@ -5094,6 +5098,14 @@ public struct Section: Codable, Equatable, Sendable {
         self.stretch = stretch
         self.tab = tab
     }
+}
+
+public struct SectionAnchor: RawRepresentable, Hashable, Codable, Equatable, Sendable {
+    public let rawValue: String
+    public init(rawValue: String) { self.rawValue = rawValue }
+    public static let start = Self(rawValue: "start")
+    public static let end = Self(rawValue: "end")
+    public static let all: [Self] = [.start, .end]
 }
 
 public struct SectionColumn: Codable, Equatable, Sendable {
@@ -5140,7 +5152,9 @@ public struct SectionFrame: RawRepresentable, Hashable, Codable, Equatable, Send
     public let rawValue: String
     public init(rawValue: String) { self.rawValue = rawValue }
     public static let inset = Self(rawValue: "inset")
-    public static let all: [Self] = [.inset]
+    public static let window = Self(rawValue: "window")
+    public static let phone = Self(rawValue: "phone")
+    public static let all: [Self] = [.inset, .window, .phone]
 }
 
 public struct SectionLook: RawRepresentable, Hashable, Codable, Equatable, Sendable {

@@ -3,9 +3,14 @@ use serde_json::{Map, Value};
 use super::{backdrop, kids};
 use crate::site::write::{get, list, W};
 
+mod device;
+
 pub(super) fn draw(w: &mut W<'_>, b: &Value) {
     if get(b, "look") == Some("trace") {
         return draw_trace(w, b);
+    }
+    if let Some(f @ ("window" | "phone")) = get(b, "frame") {
+        return device::draw(w, b, f == "window");
     }
     let mut attrs: Vec<_> = get(b, "id").map(|i| ("id", i)).into_iter().collect();
     let style = b.get("column").map(column_style);
