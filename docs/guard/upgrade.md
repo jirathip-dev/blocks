@@ -1,3 +1,7 @@
+---
+description: each release's breaking changes, with a pattern that finds the old usage and what to write
+---
+
 # Upgrading blocks: the breaking changes
 
 One entry per release that breaks an app, oldest first. Each heading names the release (semver) and the wire's

@@ -62,18 +62,20 @@ A screen is data: a `screen` or `modal` block of typed blocks, checked, then dra
 
 ## Guides
 
-- [`rules/compose.md`](rules/compose.md): canonical full-page composition recipes for ops dashboards, master-detail splits, settings, filterable tables, and agent chat consoles
-- [`rules/dense-screens.md`](rules/dense-screens.md): "Keep 100% Data, Cut 60% Chrome" dense-screen packing playbook (8+ actions, 10+ fields, 6+ filters, 10+ table columns, rich row details) and `blocks scaffold` starter archetypes
-- [`rules/quality.md`](rules/quality.md): visual craft bar covering typographic hierarchy, hairlined lists, elevation, tabular numbers, icon tiles, density, and required screen states
 - [`rules/anti-patterns.md`](rules/anti-patterns.md): concrete DO vs DON'T pairs for production failures caught by guard and review
 - [`rules/components.md`](rules/components.md): complete core kind, field type, and theme axis selection matrix
-- [`rules/steering.md`](rules/steering.md): 10-verb craft steering vocabulary, 8-item Cognitive Load rubric, and Surface Mode to theme preset mapping
-- [`rules/design-read.md`](rules/design-read.md): 1-line 3-dial Design Read (ENERGY/RHYTHM/MOTION), Purpose Gate, and Placebo Control check
+- [`rules/compose.md`](rules/compose.md): canonical full-page composition recipes for ops dashboards, master-detail splits, settings, filterable tables, and agent chat consoles
 - [`rules/delivery-gate.md`](rules/delivery-gate.md): mandatory pre-review PASS/FAIL Delivery Gate checklist and `blocks check --hook` workspace setup
+- [`rules/dense-screens.md`](rules/dense-screens.md): "Keep 100% Data, Cut 60% Chrome" dense-screen packing playbook (8+ actions, 10+ fields, 6+ filters, 10+ table columns, rich row details) and `blocks scaffold` starter archetypes
+- [`rules/design-read.md`](rules/design-read.md): 1-line 3-dial Design Read (ENERGY/RHYTHM/MOTION), Purpose Gate, and Placebo Control check
+- [`rules/quality.md`](rules/quality.md): visual craft bar covering typographic hierarchy, hairlined lists, elevation, tabular numbers, icon tiles, density, and required screen states
 - [`rules/refactor-contract.md`](rules/refactor-contract.md): 2-step Zero-Loss Refactor Contract Gate (`blocks inventory` → redesign → `blocks check --contract`), waivers, and MCP tools
-- [ok-ops-dashboard](examples/ok-ops-dashboard.md): full-context ops dashboard: top bar with search, kbd-hinted actions and status, KPI `stat` strip with tinted icon tiles, facet `filter` bar, connected range button group, dense pinned-column `table` with a structured empty state, and an inset side inspector
+- [`rules/steering.md`](rules/steering.md): 10-verb craft steering vocabulary, 8-item Cognitive Load rubric, and Surface Mode to theme preset mapping
 - [ok-agent-console](examples/ok-agent-console.md): full-context agent console: floating chat header that follows the stream, `message` turns with a collapsible `trace` section (thought, tool, source, inline code), a `diff`, streaming prose with explicit 3-knob rhythm, and a pill `composer` with chips, attach menu and working state
+- [ok-ops-dashboard](examples/ok-ops-dashboard.md): full-context ops dashboard: top bar with search, kbd-hinted actions and status, KPI `stat` strip with tinted icon tiles, facet `filter` bar, connected range button group, dense pinned-column `table` with a structured empty state, and an inset side inspector
 - [`templates/design.md`](templates/design.md): ready-to-adopt Blocks-native `design.md` workflow template for design lanes
+- [`upgrade.md`](upgrade.md): each release's breaking changes, with a pattern that finds the old usage and what to write
+- [`upgrading-blocks.md`](upgrading-blocks.md): move an app's pins to a new release and apply `upgrade.md`
 
 ## More
 
@@ -82,8 +84,6 @@ A screen is data: a `screen` or `modal` block of typed blocks, checked, then dra
 - `evals/`: prompts and what a screen built for each must hold
 - `testing.md`: a Rust feature test of a screen and an answer
 - `extensions.md`: an app's and its packages' own kinds in one bundle
-- [`upgrade.md`](upgrade.md): each release's breaking changes, with a pattern that finds the old usage and what to write
-- [`upgrading-blocks.md`](upgrading-blocks.md): move an app's pins to a new release and apply `upgrade.md`
 
 ## MCP server
 

@@ -1,3 +1,7 @@
+---
+description: 10-verb craft steering vocabulary, 8-item Cognitive Load rubric, and Surface Mode to theme preset mapping
+---
+
 # Steering Vocabulary & Surface Modes
 
 Use these 10 craft verbs during design and implementation iteration to steer any Blocks screen without ambiguous feedback. Each verb maps directly to Blocks primitives, the 12 theme axes (`rules/components.md`), and `style.json` tokens (`space`, `radius`, `motion`, `easing`).

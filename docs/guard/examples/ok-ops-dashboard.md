@@ -1,0 +1,1 @@
+full-context ops dashboard: top bar with search, kbd-hinted actions and status, KPI `stat` strip with tinted icon tiles, facet `filter` bar, connected range button group, dense pinned-column `table` with a structured empty state, and an inset side inspector

@@ -1,3 +1,7 @@
+---
+description: 1-line 3-dial Design Read (ENERGY/RHYTHM/MOTION), Purpose Gate, and Placebo Control check
+---
+
 # 3-Dial Design Read & Purpose Gate
 
 Every new screen or redesign **must** open with a 1-line **Design Read** before authoring Blocks JSON or layout changes. Setting the Surface Mode and 3 liveliness dials upfront prevents generic default screens and gives reviewers an explicit calibration target.

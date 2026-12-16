@@ -140,8 +140,7 @@ fn assert_valid_example(source: &str, index: usize, raw: &str, require_screen: b
 #[test]
 fn generated_skill_docs_cover_every_kind_field_axis_and_rule_index() {
     let (components_md, skill_md, rules) = skill_inputs();
-    let refs: Vec<&str> = rules.iter().map(String::as_str).collect();
-    assert_eq!(check_stale(&components_md, &skill_md, &refs), []);
+    assert_eq!(check_stale(&components_md), []);
     for expected in [
         "anti-patterns.md",
         "components.md",
@@ -267,8 +266,7 @@ fn skill_rule_json_examples_pass_guard_lint_and_schema_round_trip() {
 
 #[test]
 fn skill_stale_fails_on_undocumented_core_kind_field_or_theme_axis() {
-    let (components_md, skill_md, rules) = skill_inputs();
-    let refs: Vec<&str> = rules.iter().map(String::as_str).collect();
+    let (components_md, _, _) = skill_inputs();
 
     let drop_row = |needle: &str| -> String {
         components_md
@@ -279,27 +277,25 @@ fn skill_stale_fails_on_undocumented_core_kind_field_or_theme_axis() {
     };
 
     let no_stat = drop_row("| `stat` |");
-    let found = check_stale(&no_stat, &skill_md, &refs);
+    let found = check_stale(&no_stat);
     assert_eq!(found.len(), 1, "{found:?}");
     assert_eq!(found[0].rule, "skill/stale");
     assert!(found[0].detail.contains("stat"), "{found:?}");
 
     let no_slider = drop_row("| `slider` |");
-    let found = check_stale(&no_slider, &skill_md, &refs);
+    let found = check_stale(&no_slider);
     assert_eq!(found.len(), 1, "{found:?}");
     assert_eq!(found[0].rule, "skill/stale");
     assert!(found[0].detail.contains("slider"), "{found:?}");
 
     let no_surface = drop_row("| `surface` |");
-    let found = check_stale(&no_surface, &skill_md, &refs);
+    let found = check_stale(&no_surface);
     assert_eq!(found.len(), 1, "{found:?}");
     assert_eq!(found[0].rule, "skill/stale");
     assert!(found[0].detail.contains("surface"), "{found:?}");
 
     let extra = check_stale_for(
         &components_md,
-        &skill_md,
-        &refs,
         &["screen", "phantom_kind"],
         &["text", "phantom_field"],
         &["type", "phantom_axis"],
@@ -309,23 +305,4 @@ fn skill_stale_fails_on_undocumented_core_kind_field_or_theme_axis() {
     assert!(details.iter().any(|d| d.contains("phantom_kind")), "{details:?}");
     assert!(details.iter().any(|d| d.contains("phantom_field")), "{details:?}");
     assert!(details.iter().any(|d| d.contains("phantom_axis")), "{details:?}");
-}
-
-#[test]
-fn skill_stale_fails_when_skill_index_and_rules_directory_drift() {
-    let (components_md, skill_md, rules) = skill_inputs();
-    let mut with_extra = rules.clone();
-    with_extra.push("orphan.md".into());
-    let extra_refs: Vec<&str> = with_extra.iter().map(String::as_str).collect();
-    let unindexed = check_stale(&components_md, &skill_md, &extra_refs);
-    assert_eq!(unindexed.len(), 1, "{unindexed:?}");
-    assert_eq!(unindexed[0].rule, "skill/stale");
-    assert!(unindexed[0].detail.contains("rules/orphan.md"), "{unindexed:?}");
-
-    let refs: Vec<&str> = rules.iter().map(String::as_str).collect();
-    let dangling_index = format!("{skill_md}\n- [`rules/ghost.md`](rules/ghost.md): missing\n");
-    let dangling = check_stale(&components_md, &dangling_index, &refs);
-    assert_eq!(dangling.len(), 1, "{dangling:?}");
-    assert_eq!(dangling[0].rule, "skill/stale");
-    assert!(dangling[0].detail.contains("rules/ghost.md"), "{dangling:?}");
 }

@@ -1,0 +1,1 @@
+full-context agent console: floating chat header that follows the stream, `message` turns with a collapsible `trace` section (thought, tool, source, inline code), a `diff`, streaming prose with explicit 3-knob rhythm, and a pill `composer` with chips, attach menu and working state

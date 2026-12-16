@@ -1,3 +1,7 @@
+---
+description: canonical full-page composition recipes for ops dashboards, master-detail splits, settings, filterable tables, and agent chat consoles
+---
+
 # Composition Recipes
 
 Build every screen from Blocks' shallow hierarchy: `screen` -> `section` -> content (`list`, `table`, `form`, `card`, `stat`, `chart`, `message`), at most one overlay (`modal`) deep. Start from one of the five canonical recipes below instead of inventing ad-hoc nesting.

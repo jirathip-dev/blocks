@@ -6,6 +6,7 @@ use super::Files;
 
 mod axes;
 mod cards;
+mod cli;
 mod kinds;
 mod rules;
 mod site;
@@ -16,6 +17,7 @@ pub(super) fn files(root: &Path, s: &Value) -> std::io::Result<Files> {
     out.extend(axes::files(root, s)?);
     out.extend(site::files(root)?);
     out.extend(cards::files(root, s)?);
+    out.extend(cli::files(root)?);
     Ok(out)
 }
 

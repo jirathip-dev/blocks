@@ -1,3 +1,7 @@
+---
+description: "Keep 100% Data, Cut 60% Chrome" dense-screen packing playbook (8+ actions, 10+ fields, 6+ filters, 10+ table columns, rich row details) and `blocks scaffold` starter archetypes
+---
+
 # Dense-Screen Packing Playbook ("Keep 100% Data, Cut 60% Chrome")
 
 Dense operational apps legitimately carry 10+ actions, 12+ table columns, 8+ filter facets, and 15+ metadata fields on a single screen. Never drop controls, data fields, or confirmations to satisfy restraint rules (`<= 4` primary visual groups, `<= 3` visible actions per bar/row, `<= 1` primary CTA, zero box soup, zero pill soup). Instead, keep **100% of capabilities and data** and pack secondary chrome into Blocks' progressive-disclosure primitives.

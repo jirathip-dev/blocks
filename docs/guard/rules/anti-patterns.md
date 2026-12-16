@@ -1,3 +1,7 @@
+---
+description: concrete DO vs DON'T pairs for production failures caught by guard and review
+---
+
 # Anti-Patterns (DO vs DON'T)
 
 Each pair below comes from real regressions caught in production or review. Where a machine can catch it, the enforcing guard rule is linked by ID (see `rules.md` for full rule rows and auto-tested fixtures).

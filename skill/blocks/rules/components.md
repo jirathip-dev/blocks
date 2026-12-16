@@ -1,3 +1,7 @@
+---
+description: complete core kind, field type, and theme axis selection matrix
+---
+
 # Component, Field & Theme Axis Selection Matrix
 
 Use this matrix to pick the exact Blocks primitive, form field type, or theme axis for each job. Every active core kind, field kind, and theme axis registered in `blocks` is listed below and enforced by the skill/stale guard rule.

@@ -1,3 +1,7 @@
+---
+description: ready-to-adopt Blocks-native `design.md` workflow template for design lanes
+---
+
 # Design Workflow Template (`design.md`)
 
 Copy this file into your repository's design lane workflow config (`design.md`) in any Blocks consumer repository to run Blocks-native design lanes.

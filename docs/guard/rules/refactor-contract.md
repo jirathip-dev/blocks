@@ -1,3 +1,7 @@
+---
+description: 2-step Zero-Loss Refactor Contract Gate (`blocks inventory` → redesign → `blocks check --contract`), waivers, and MCP tools
+---
+
 # Zero-Loss Refactor Contract Gate
 
 When refactoring dense legacy screens (React/HTML pages or existing Blocks fixtures) to adopt Blocks or apply anti-slop restraint, **reorganize freely, drop nothing silently**. The Refactor Contract Gate extracts every action, input/filter field, displayed datum, and reachable view *before* the refactor and mechanically proves 100% parity *after* the refactor.

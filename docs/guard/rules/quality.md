@@ -1,3 +1,7 @@
+---
+description: visual craft bar covering typographic hierarchy, hairlined lists, elevation, tabular numbers, icon tiles, density, and required screen states
+---
+
 # Visual Craft & Quality Bar
 
 Every Blocks screen is judged against two bars: zero `blocks check --render` findings and visual craft at both `1440x900` (desktop) and `390x844` (phone), in both light and dark modes.

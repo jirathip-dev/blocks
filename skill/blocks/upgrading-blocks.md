@@ -1,3 +1,7 @@
+---
+description: move an app's pins to a new release and apply `upgrade.md`
+---
+
 # Upgrading blocks in an app
 
 Move an app from its pinned blocks release to a target one, in this order.

@@ -858,3 +858,90 @@ fn changing_layout_capabilities_rechecks_screens_in_pr_mode() {
     assert_eq!(new[0].0, "guard/capability-undeclared");
     assert!(new[0].3.contains("mic"), "{new:?}");
 }
+
+fn modes_repo(name: &str) -> Repo {
+    let r = Repo::new(name);
+    r.write(".blocks/guard.json", CONFIG);
+    r.write("screens/ok-queue.json", OK);
+    r.commit("base");
+    r
+}
+
+fn each_row(rows: &[(&Repo, &[&str], i32, &str)]) {
+    for (repo, args, code, stderr) in rows {
+        let (got, stdout, err) = repo.run(args);
+        assert_eq!(got, *code, "{args:?}: {stdout}{err}");
+        assert!(err.starts_with(stderr), "{args:?}: {err}");
+        if *code == 0 {
+            assert!(stdout.ends_with("PASS\n"), "{args:?}: {stdout}");
+        }
+    }
+}
+
+#[test]
+fn the_one_mode_that_takes_every_other_trigger_given_runs() {
+    let r = modes_repo("modes-run");
+    let empty = Repo::new("modes-empty");
+    empty.write(".blocks/guard.json", CONFIG);
+    empty.write("screens/notes.txt", "no screens yet\n");
+    each_row(&[
+        (&r, &["--all", "--base", "main"], 0, ""),
+        (
+            &r,
+            &["--visual", "base", "--app", "http://127.0.0.1:9", "--shot", "ok-queue"],
+            2,
+            "blocks: --visual with --app takes no fixtures\n",
+        ),
+        (
+            &r,
+            &["--stress", "--shot", "nope"],
+            2,
+            "blocks: --shot nope: no such fixture\n",
+        ),
+        (&r, &["--shot"], 2, "blocks: --shot needs a value\n"),
+        (&empty, &["--fix", "--dry-run", "--stress"], 0, ""),
+    ]);
+}
+
+#[test]
+fn triggers_no_one_mode_takes_are_refused_and_a_flag_the_mode_does_not_know_is_named() {
+    let r = modes_repo("modes-refused");
+    each_row(&[
+        (
+            &r,
+            &["--app", "http://127.0.0.1:9", "--contract", "before.json"],
+            2,
+            "blocks: --app and --contract are separate modes\n",
+        ),
+        (
+            &r,
+            &["--fix", "--app", "http://127.0.0.1:9"],
+            2,
+            "blocks: --fix and --app are separate modes\n",
+        ),
+        (
+            &r,
+            &["--stress", "--visual", "base"],
+            2,
+            "blocks: --stress and --visual are separate modes\n",
+        ),
+        (
+            &r,
+            &["--fix", "--stress", "--shot", "ok-queue"],
+            2,
+            "blocks: --fix and --stress and --shot are separate modes\n",
+        ),
+        (
+            &r,
+            &["--hook", "--render"],
+            2,
+            "blocks: --render: unknown flag; usage: blocks check [--base <ref>]",
+        ),
+        (
+            &r,
+            &["--dry-run"],
+            2,
+            "blocks: --dry-run: unknown flag; usage: blocks check [--base <ref>]",
+        ),
+    ]);
+}

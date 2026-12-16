@@ -245,11 +245,11 @@ fn check_fix_flag_validation_rejects_invalid_combinations() {
 
     let (code, _, stderr) = r.run(&["--dry-run"]);
     assert_eq!(code, 2, "{stderr}");
-    assert!(stderr.contains("--dry-run requires --fix"), "{stderr}");
+    assert!(stderr.contains("--dry-run: unknown flag"), "{stderr}");
 
     let (code2, _, stderr2) = r.run(&["--fix", "--app", "http://127.0.0.1:1"]);
     assert_eq!(code2, 2, "{stderr2}");
-    assert!(stderr2.contains("--fix cannot be combined"), "{stderr2}");
+    assert!(stderr2.contains("--fix and --app are separate modes"), "{stderr2}");
 
     let (code3, _, stderr3) = r.run(&["--fix", "--dry-run", "--tighten"]);
     assert_eq!(code3, 2, "{stderr3}");

@@ -6,6 +6,7 @@ frozen = [
     ".drover/arch-baseline.txt",
     "ci/parity/known.txt",
     "docs/guard.md", "docs/consume.md",
+    "crates/blocks-cli/src/lib.rs", "scripts/publish.test.sh",
 ]
 generated = [
     "schema/blocks.schema.json", "schema/sample.json",
@@ -28,6 +29,7 @@ generated = [
     "fixtures/mood/poses.json", "web/src/css/kind/mood.css",
     "fixtures/prop/*.json",
     "fixtures/theme-repo/gen/*",
+    "crates/blocks-cli/src/cmd/mod.rs", "crates/blocks-cli/src/common/mod.rs", "crates/blocks-cli/src/cmd/check/mode/mod.rs",
 ]
 generate = "sh scripts/arch-gen.sh"
 shared = [
@@ -73,6 +75,10 @@ shared = [
     "crates/blocks/src/theme/mod.rs", "crates/blocks/tests/theme_css/main.rs",
     "crates/blocks/tests/guard/main.rs", "crates/blocks/src/guard/mod.rs",
     "crates/blocks-desktop/tests/stage/main.rs", "crates/blocks-desk/tests/rtl/screen.json",
+    "Cargo.toml", "Cargo.lock",
+    "crates/blocks-cli/src/cmd/check.rs", "crates/blocks-cli/src/common/lint.rs",
+    "crates/blocks/src/codegen/skill.rs", "docs/guard/skill/head.md",
+    "scripts/publish.sh",
 ]
 
 [[collect]]
@@ -850,7 +856,7 @@ reason = "one way to draw a screen: mount and adopt take their Ctx and their pat
 [[ban]]
 pattern = "\"fetch\""
 paths = ["crates/blocks-cli/src/**"]
-except = ["crates/blocks-cli/src/fetch.rs"]
+except = ["crates/blocks-cli/src/common/fetch.rs"]
 reason = "one module reaches a theme's repo: the rest ask fetch for the pinned files"
 
 [[ban]]
@@ -966,3 +972,64 @@ max_file_lines = 30
 [[size]]
 paths = ["crates/blocks-desktop/tests/stage/main.rs"]
 max_file_lines = 240
+
+[[size]]
+paths = ["Cargo.toml"]
+max_file_lines = 90
+
+[[size]]
+paths = ["Cargo.lock"]
+max_file_lines = 2000
+
+[[collect]]
+dir = "crates/blocks-cli/src/cmd"
+glob = "*.rs"
+
+[[collect]]
+dir = "crates/blocks-cli/src/common"
+glob = "*.rs"
+
+[[ban]]
+pattern = "crate::cmd"
+paths = ["crates/blocks-cli/src/cmd/**", "crates/blocks-cli/src/common/**"]
+reason = "a command reaches common/ and gen, never another command: code two commands use goes in common/"
+
+[[collect]]
+dir = "crates/blocks-cli/src/cmd/check/mode"
+glob = "*.rs"
+
+[[size]]
+paths = ["crates/blocks-cli/src/cmd/check.rs"]
+max_file_lines = 120
+
+[[size]]
+paths = ["crates/blocks-cli/src/common/lint.rs"]
+max_file_lines = 400
+
+[[collect]]
+dir = "docs/guard/skill/sections"
+glob = "*.md"
+
+[[collect]]
+dir = "docs/guard/examples"
+glob = "*.md"
+
+[[collect]]
+dir = "docs/guard/rules"
+glob = "*.md"
+
+[[size]]
+paths = ["crates/blocks/src/codegen/skill.rs"]
+max_file_lines = 280
+
+[[size]]
+paths = ["docs/guard/skill/head.md"]
+max_file_lines = 15
+
+[[collect]]
+dir = "scripts/publish"
+glob = "*.sh"
+
+[[size]]
+paths = ["scripts/publish.sh"]
+max_file_lines = 30

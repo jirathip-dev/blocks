@@ -1,3 +1,7 @@
+---
+description: mandatory pre-review PASS/FAIL Delivery Gate checklist and `blocks check --hook` workspace setup
+---
+
 # Mandatory Delivery Gate
 
 Both `design` and `impl` lanes must complete this PASS/FAIL checklist before requesting owner review or handing off a screen. Any `FAIL` item blocks sign-off until fixed (never waive a defect with inline waivers `guard/no-inline-waiver` or unreasoned `.blocks/baseline/` entries).

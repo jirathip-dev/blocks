@@ -1,0 +1,3 @@
+# Extensions: an app's and its packages' kinds in one bundle
+
+An app's own kinds, and each package's, go in one `Extensions` value: `kind(name)` adds one, `and(other)` merges a package's in, and `kinds()` is the list `check`, `guard::lint` and `testing`'s `gate` take. A core kind's name is refused as `Refused::Core`, a kind two bundles take as `Refused::Twice`. A desktop app builds `Extensions` from `blocks-desktop` the same way with each kind's view, island and wrap, hands it to `Kit::extensions` and checks against `kit.names().kinds()`. A package depends on `blocks` with `default-features = false` and puts each renderer behind its own feature: `docs/consume/packages.md` in the blocks repo.
