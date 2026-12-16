@@ -4,7 +4,8 @@ use blocks_guard::guard::{Config, Theme};
 use serde::Serialize;
 
 use crate::common::files::{self, CONFIG};
-use crate::common::{out, pin};
+use crate::common::out;
+use crate::common::pin::{self, AppPins};
 
 const SUPPORTED: &[&str] = &["Cargo.toml", "package.json", "Package.swift"];
 const UNSUPPORTED: &[(&str, &str)] = &[
@@ -94,14 +95,21 @@ fn guard(gaps: &mut Vec<Missing>) {
 }
 
 fn gaps() -> Vec<Missing> {
-    let adopted = pin::adopted();
-    if !adopted && !Path::new(".blocks").is_dir() {
+    let pins = pin::app();
+    if matches!(pins, AppPins::None) && !Path::new(".blocks").is_dir() {
         return vec![];
     }
     let mut gaps = vec![];
     guard(&mut gaps);
+    if let AppPins::Disagree(list) = &pins {
+        gaps.push(repo(
+            "pin-mismatch",
+            format!("the app pins blocks at more than one version: {list}"),
+            "pin one blocks version in every manifest and lockfile (docs/consume.md)",
+        ));
+    }
     if SUPPORTED.iter().any(|f| Path::new(f).is_file()) {
-        if !adopted {
+        if matches!(pins, AppPins::None) {
             gaps.push(repo(
                 "component-library",
                 "the app's manifests do not depend on blocks, so its screens are not drawn by the component library",

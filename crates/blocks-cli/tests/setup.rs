@@ -120,3 +120,56 @@ fn setup_refuses_a_call_without_json() {
         .unwrap();
     assert_eq!(out.status.code(), Some(2));
 }
+
+const PNPM_LOCK: &str = "lockfileVersion: '9.0'\n\nimporters:\n\n  .: {}\n\n  packages/a:\n    dependencies:\n      '@jirathip-dev/blocks':\n        specifier: ^3.2.0\n        version: 3.2.0(react@19.0.0)\n\n  packages/b:\n    dependencies:\n      '@jirathip-dev/blocks':\n        specifier: ^3.2.0\n        version: 3.2.0(react@19.0.0)\n\npackages:\n\n  '@jirathip-dev/blocks@3.2.0':\n    resolution: {integrity: sha512-x}\n";
+const YARN_LOCK: &str = "# yarn lockfile v1\n\n\n\"@jirathip-dev/blocks@^3.2.0\":\n  version \"3.2.0\"\n  resolved \"https://registry.yarnpkg.com/@jirathip-dev/blocks/-/blocks-3.2.0.tgz\"\n";
+const PACKAGE: &str = r#"{"name": "a", "dependencies": {"@jirathip-dev/blocks": "^3.2.0"}}"#;
+
+fn tool_lock(version: &str) -> String {
+    format!("version = 4\n\n[[package]]\nname = \"x\"\nversion = \"0.1.0\"\n\n[[package]]\nname = \"blocks-cli\"\nversion = \"{version}\"\nsource = \"registry+https://github.com/rust-lang/crates.io-index\"\n")
+}
+
+fn workspace<'a>(lock: (&'a str, &'a str), tool: &'a str) -> Vec<(&'a str, &'a str)> {
+    vec![
+        (
+            "package.json",
+            r#"{"name": "app", "private": true, "workspaces": ["packages/*"]}"#,
+        ),
+        ("pnpm-workspace.yaml", "packages:\n  - 'packages/*'\n"),
+        lock,
+        ("packages/a/package.json", PACKAGE),
+        ("packages/b/package.json", PACKAGE),
+        ("tools/x/Cargo.toml", "[package]\nname = \"x\"\n"),
+        ("tools/x/Cargo.lock", tool),
+        (".blocks/guard.json", PINNED),
+        ("justfile", "guard:\n    blocks check\n"),
+    ]
+}
+
+#[test]
+fn a_pnpm_workspace_with_a_nested_tool_lock_has_no_component_library_gap() {
+    let tool = tool_lock("3.2.0");
+    let (code, lines, err) = setup(&repo("pnpm", &workspace(("pnpm-lock.yaml", PNPM_LOCK), &tool)));
+    assert_eq!((code, lines), (0, vec![]), "{err}");
+}
+
+#[test]
+fn a_yarn_workspace_with_a_nested_tool_lock_has_no_component_library_gap() {
+    let tool = tool_lock("3.2.0");
+    let (code, lines, err) = setup(&repo("yarn", &workspace(("yarn.lock", YARN_LOCK), &tool)));
+    assert_eq!((code, lines), (0, vec![]), "{err}");
+}
+
+#[test]
+fn npm_and_crate_pins_that_disagree_are_a_pin_mismatch_gap() {
+    let tool = tool_lock("3.1.0");
+    let (code, lines, err) = setup(&repo("mismatch", &workspace(("pnpm-lock.yaml", PNPM_LOCK), &tool)));
+    assert_eq!(code, 0, "{err}");
+    assert_eq!(lines.len(), 1, "{lines:?}");
+    assert_eq!(lines[0]["gap"], "pin-mismatch");
+    assert_eq!(lines[0]["scope"], "repo");
+    let what = lines[0]["what"].as_str().unwrap();
+    for part in ["3.2.0", "pnpm-lock.yaml", "3.1.0", "tools/x/Cargo.lock"] {
+        assert!(what.contains(part), "{what}");
+    }
+}
