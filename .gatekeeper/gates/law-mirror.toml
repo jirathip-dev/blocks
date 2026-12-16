@@ -1,3 +1,4 @@
+# #1088 moved mirror.rs from crates/blocks to crates/blocks-core and this law with it.
 about = "Mirror::hello rejects version drift beyond one version and empties have() whenever outdated"
 fix = "fix Mirror::hello or Mirror::have in crates/blocks-core/src/mirror.rs to satisfy the counterexample Kani printed"
 run = "{tool:kani} kani -p blocks-core --lib --exact --harness mirror::proofs::hello_version_window"

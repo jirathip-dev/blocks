@@ -1,3 +1,4 @@
+# #1088 moved layout.rs from crates/blocks to crates/blocks-core and this law with it.
 about = "Route::current matches only the same node and longest whole-segment prefix without confusing partial segment names"
 fix = "fix Route::parse or Route::current in crates/blocks-core/src/layout.rs to satisfy the counterexample Kani printed"
 run = "{tool:kani} kani -p blocks-core --lib --exact --harness layout::proofs::route_current_whole_segment"

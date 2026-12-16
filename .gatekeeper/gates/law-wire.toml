@@ -1,3 +1,4 @@
+# #1088 moved wire.rs from crates/blocks to crates/blocks-core and this law with it.
 about = "MediaType::pick negotiates only within one version of SCHEMA_VERSION and returns Outdated::App or Outdated::Server outside it"
 fix = "fix MediaType::pick version window logic in crates/blocks-core/src/wire.rs to satisfy the counterexample Kani printed"
 run = "{tool:kani} kani -p blocks-core --lib --exact --harness wire::proofs::media_type_pick_version_window"

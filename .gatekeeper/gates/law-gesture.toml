@@ -1,3 +1,4 @@
+# #1088 moved gesture.rs from crates/blocks to crates/blocks-core and this law with it.
 about = "gesture::step sends only on changed preview release, taps only on pressed release, cancels active phases to idle, and holds Sent until an Answer"
 fix = "fix the gesture::step transition in crates/blocks-core/src/gesture.rs to satisfy the counterexample Kani printed"
 run = "{tool:kani} kani -p blocks-core --lib --exact --harness gesture::proofs::step_invariants"
