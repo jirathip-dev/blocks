@@ -173,3 +173,25 @@ fn a_footer_item_with_a_menu_writes_a_popover_menu_in_the_rail_and_an_opener_in_
         "{h}"
     );
 }
+
+#[test]
+fn gate_gauge_and_pulse_are_built_in_line_icons_not_their_words() {
+    let bar = Built::new(
+        serde_json::json!({"type": "nav", "id": "n", "label": "site", "variant": "bar", "groups": [{"links": [
+            {"label": "Gates", "href": "#gates", "icon": "gate"},
+            {"label": "Load", "href": "#load", "icon": "gauge"},
+            {"label": "Activity", "href": "#activity", "icon": "pulse"}
+        ]}]}),
+    );
+    let h = site::fragment(&bar, "/act");
+    assert_eq!(
+        h.matches("<svg class=\"b-ic\" viewBox=\"0 0 16 16\" aria-hidden=\"true\">")
+            .count(),
+        3,
+        "{h}"
+    );
+    assert!(h.contains("<a href=\"#activity\"><svg class=\"b-ic\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><polyline points=\"2.25,8.5 5,8.5 6.5,3.75 9.5,12.25 11,8.5 13.75,8.5\"></polyline></svg>Activity</a>"), "{h}");
+    for word in [">gate<", ">gauge<", ">pulse<"] {
+        assert!(!h.contains(word), "{word} drawn as text: {h}");
+    }
+}

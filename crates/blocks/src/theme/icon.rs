@@ -72,6 +72,41 @@ pub(crate) const ICONS: &[Icon] = &[
         ])],
     },
     Icon {
+        name: "gate",
+        symbol: "checkmark.shield",
+        marks: &[
+            IconMark::Shape(&[
+                [8.0, 1.75],
+                [13.25, 3.75],
+                [13.25, 8.0],
+                [11.75, 11.25],
+                [8.0, 14.25],
+                [4.25, 11.25],
+                [2.75, 8.0],
+                [2.75, 3.75],
+            ]),
+            IconMark::Line(&[[5.5, 8.0], [7.25, 9.75], [10.5, 6.5]]),
+        ],
+    },
+    Icon {
+        name: "gauge",
+        symbol: "gauge.with.dots.needle.33percent",
+        marks: &[
+            IconMark::Line(&[
+                [2.25, 11.5],
+                [2.69, 9.3],
+                [3.93, 7.43],
+                [5.8, 6.19],
+                [8.0, 5.75],
+                [10.2, 6.19],
+                [12.07, 7.43],
+                [13.31, 9.3],
+                [13.75, 11.5],
+            ]),
+            IconMark::Line(&[[8.0, 11.5], [10.5, 8.5]]),
+        ],
+    },
+    Icon {
         name: "gear",
         symbol: "gearshape",
         marks: &[
@@ -185,6 +220,18 @@ pub(crate) const ICONS: &[Icon] = &[
             IconMark::Line(&[[5.5, 8.0], [10.5, 8.0]]),
             IconMark::Line(&[[8.0, 5.5], [8.0, 10.5]]),
         ],
+    },
+    Icon {
+        name: "pulse",
+        symbol: "waveform.path.ecg",
+        marks: &[IconMark::Line(&[
+            [2.25, 8.5],
+            [5.0, 8.5],
+            [6.5, 3.75],
+            [9.5, 12.25],
+            [11.0, 8.5],
+            [13.75, 8.5],
+        ])],
     },
     Icon {
         name: "search",

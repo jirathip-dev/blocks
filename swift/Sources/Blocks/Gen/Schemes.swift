@@ -28,4 +28,4 @@ public let blocksSeriesLight: [String] = ["#1d64bd","#0f7c78","#2a7f3e","#6b7514
 
 public let blocksSeriesDark: [String] = ["#5ca4f8","#36c2be","#52c870","#a8bd38","#e6b632","#f57e36","#f05b62","#ee6cb8","#be7ee8","#787ef2","#a87c64","#98a2ab"]
 
-public let blocksIconSymbols: [String: String] = ["arrow-down": "arrow.down", "chat": "bubble.left", "chevron-down": "chevron.down", "chevron-left": "chevron.left", "folder": "folder", "gear": "gearshape", "grid": "square.grid.2x2", "home": "house", "inbox": "tray", "list": "list.bullet", "mic": "mic", "phone": "phone", "plus": "plus.square", "search": "magnifyingglass", "send": "arrow.up", "user": "person"]
+public let blocksIconSymbols: [String: String] = ["arrow-down": "arrow.down", "chat": "bubble.left", "chevron-down": "chevron.down", "chevron-left": "chevron.left", "folder": "folder", "gate": "checkmark.shield", "gauge": "gauge.with.dots.needle.33percent", "gear": "gearshape", "grid": "square.grid.2x2", "home": "house", "inbox": "tray", "list": "list.bullet", "mic": "mic", "phone": "phone", "plus": "plus.square", "pulse": "waveform.path.ecg", "search": "magnifyingglass", "send": "arrow.up", "user": "person"]
