@@ -2,11 +2,24 @@ use serde::{Deserialize, Serialize};
 use serde_json::Value;
 
 use crate::kind::sample::{stack, text};
-use crate::kind::{Act, Block, Fallback, Fields, Figure, Fit, Label, Row, Shown, Tap, Text, Tone, Toned};
+use crate::kind::{
+    Act, Block, Face, FaceName, Fallback, Fields, Figure, Fit, Label, LaneState, Row, Shown, Tap, Text, Tone, Toned, Tool,
+    ToolState,
+};
 
 listed! { 53: HoverCard(HoverCard) = "hover_card" }
 
 words!(HoverSide { Auto, Top, Bottom, Start, End });
+
+words!(HoverOpen { Hover, Tap });
+
+wire! {
+    /// When a tapped card folds away: `after_ms` after it opens (never when unset), and on a tap outside it unless `tap_outside` is false.
+    pub struct HoverDismiss {
+        after_ms: Option<u64>,
+        tap_outside: Option<bool>,
+    }
+}
 
 /// The row count past which a `list` or `table` with no `virtualize` draws only its rows in view.
 pub const VIRTUAL_THRESHOLD: usize = 200;
@@ -35,7 +48,7 @@ fn is_card(o: &Fields) -> bool {
 const BARRED: [&str; 9] = ["screen", "modal", "sheet", "hover_card", "nav", "sidebar", "table", "list", "section"];
 
 kind! {
-    /// A preview anchored to its `trigger`: a pointer resting 300 ms on it or keyboard focus opens a floating card (`title`, `subtitle`, `figure`, `badge`, the `blocks` and at most 2 `actions`) beside it on its `side`, flipped at the viewport's edges; it stays open while the pointer crosses onto it, closes 150 ms after the pointer leaves both, on Escape or on a scroll; on a touch screen a tap on a trigger that does nothing else opens it as a bottom sheet, and a trigger that taps through gets a trailing preview button instead.
+    /// A preview anchored to its `trigger`: a pointer resting 300 ms on it or keyboard focus opens a floating card (`title`, `subtitle`, `figure`, `badge`, the `blocks` and at most 2 `actions`) beside it on its `side`, flipped at the viewport's edges; it stays open while the pointer crosses onto it, closes 150 ms after the pointer leaves both, on Escape or on a scroll; on a touch screen a tap on a trigger that does nothing else opens it as a bottom sheet, and a trigger that taps through gets a trailing preview button instead; with `open: "tap"` it is a tip instead: a tap on the trigger (an avatar, an island) springs a small glass callout out under it (over it with no room), an arrow at the trigger, on every screen size, following its blocks as they change, folding away `dismiss.after_ms` after it opens, on a tap outside it (unless `dismiss.tap_outside` is false), on Escape or a second tap, and fading in under reduced motion.
     pub struct HoverCard {
         id: Option<String>,
         trigger: Box<Block>,
@@ -46,6 +59,8 @@ kind! {
         blocks: Vec<Block>,
         actions: Option<Vec<Act>>,
         side: Option<HoverSide>,
+        open: Option<HoverOpen>,
+        dismiss: Option<HoverDismiss>,
     }
 }
 
@@ -110,5 +125,26 @@ pub(super) fn sample() -> Vec<Block> {
         .figure(stack(&["Mira", "Kit"]))
         .badge(badge)
         .actions(vec![review]);
-    vec![Block::HoverCard(Box::new(card))]
+    vec![Block::HoverCard(Box::new(card)), tip()]
+}
+
+fn tip() -> Block {
+    let bird = Face::new("Kook").id("kook-face").face(FaceName::Kook).state(LaneState::Working);
+    let step = Tool::new("Terminal", ToolState::Running)
+        .id("kook-step")
+        .summary("cargo test -p cooee-core");
+    let body = vec![
+        Block::Tool(Box::new(step)),
+        text("kook-step-caption", "Step 3 of 5 · 0:42"),
+    ];
+    let dismiss = HoverDismiss {
+        after_ms: Some(6000),
+        tap_outside: Some(true),
+    };
+    let tip = HoverCard::new(Block::Face(Box::new(bird)), body)
+        .id("kook-tip")
+        .title("What Kook is doing")
+        .open(HoverOpen::Tap)
+        .dismiss(dismiss);
+    Block::HoverCard(Box::new(tip))
 }

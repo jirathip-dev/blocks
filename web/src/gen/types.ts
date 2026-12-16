@@ -274,7 +274,11 @@ export type Hero = { actions?: Act[] | null; backdrop?: BackdropLayer | null; id
 
 export type HeroLayout = "start" | "center";
 
-export type HoverCard = { actions?: Act[] | null; badge?: Label | null; blocks: Block[]; figure?: Figure | null; id?: string | null; show?: Expr | null; side?: HoverSide | null; subtitle?: Toned | null; title?: string | null; trigger: Block };
+export type HoverCard = { actions?: Act[] | null; badge?: Label | null; blocks: Block[]; dismiss?: HoverDismiss | null; figure?: Figure | null; id?: string | null; open?: HoverOpen | null; show?: Expr | null; side?: HoverSide | null; subtitle?: Toned | null; title?: string | null; trigger: Block };
+
+export type HoverDismiss = { after_ms?: number | null; tap_outside?: boolean | null };
+
+export type HoverOpen = "hover" | "tap";
 
 export type HoverSide = "auto" | "top" | "bottom" | "start" | "end";
 

@@ -1,0 +1,18 @@
+{
+  "blocks": [],
+  "dismiss": {
+    "after_ms": 6000,
+    "tap_outside": true
+  },
+  "id": "kook-tip",
+  "open": "tap",
+  "title": "What Kook is doing",
+  "trigger": {
+    "face": "kook",
+    "id": "kook-face",
+    "name": "Kook",
+    "state": "working",
+    "type": "face"
+  },
+  "type": "hover_card"
+}

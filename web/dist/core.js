@@ -8144,6 +8144,16 @@ var defs = {
         },
         "type": "array"
       },
+      "dismiss": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/HoverDismiss"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "figure": {
         "anyOf": [
           {
@@ -8158,6 +8168,16 @@ var defs = {
         "type": [
           "string",
           "null"
+        ]
+      },
+      "open": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/HoverOpen"
+          },
+          {
+            "type": "null"
+          }
         ]
       },
       "show": {
@@ -8205,6 +8225,38 @@ var defs = {
       "blocks"
     ],
     "type": "object"
+  },
+  "HoverDismiss": {
+    "properties": {
+      "after_ms": {
+        "minimum": 0,
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "tap_outside": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      }
+    },
+    "type": "object"
+  },
+  "HoverOpen": {
+    "anyOf": [
+      {
+        "enum": [
+          "hover",
+          "tap"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
+      }
+    ]
   },
   "HoverSide": {
     "anyOf": [

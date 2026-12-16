@@ -1,0 +1,37 @@
+{
+  "kind": "hover_card",
+  "id": "kook-tip",
+  "variant": null,
+  "drawn": "native",
+  "role": "group",
+  "name": "What Kook is doing",
+  "children": [
+    {
+      "kind": "face",
+      "id": "kook-face",
+      "variant": null,
+      "drawn": "native",
+      "role": "img",
+      "name": "Kook",
+      "children": []
+    },
+    {
+      "kind": "tool",
+      "id": "kook-step",
+      "variant": "running",
+      "drawn": "native",
+      "role": "group",
+      "name": "Terminal",
+      "children": []
+    },
+    {
+      "kind": "text",
+      "id": "kook-step-caption",
+      "variant": null,
+      "drawn": "native",
+      "role": "group",
+      "name": "kook-step-caption",
+      "children": []
+    }
+  ]
+}

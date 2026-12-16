@@ -18,7 +18,9 @@ internal struct HoverCardBlock: View {
                 .buttonStyle(.plain)
                 .sheet(isPresented: $shown) { HoverCardBody(block: block) }
         #else
-            if compact {
+            if block.open == .tap {
+                tip
+            } else if compact {
                 touch
             } else {
                 BlockNode(block: block.trigger)
@@ -76,6 +78,33 @@ internal struct HoverCardBlock: View {
             }
         }
     #endif
+
+    #if !os(watchOS)
+        private var tip: some View {
+            Button { shown.toggle() } label: { BlockNode(block: block.trigger) }
+                .buttonStyle(.plain)
+                .accessibilityLabel(block.title ?? block.trigger.said)
+                .accessibilityValue(shown ? "expanded" : "collapsed")
+                .popover(isPresented: $shown, arrowEdge: .bottom) {
+                    HoverCardBody(block: block)
+                        .presentationCompactAdaptation(.popover)
+                        .interactiveDismissDisabled(block.dismiss?.tapOutside == false)
+                        .transition(still ? .opacity : .scale(scale: Scale.dip, anchor: .top).combined(with: .opacity))
+                }
+                .onChange(of: shown) { _, on in fold(on) }
+                .onDisappear { timer?.cancel() }
+        }
+    #endif
+
+    private func fold(_ on: Bool) {
+        timer?.cancel()
+        guard on, let after = block.dismiss?.afterMs else { return }
+        timer = Task { @MainActor in
+            try? await Task.sleep(for: .milliseconds(Int(after)))
+            guard !Task.isCancelled else { return }
+            shown = false
+        }
+    }
 
     private var edge: Edge {
         switch block.side {

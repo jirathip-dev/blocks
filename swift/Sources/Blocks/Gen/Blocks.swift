@@ -2467,26 +2467,48 @@ public struct HoverCard: Codable, Equatable, Sendable {
     public var actions: [Act]?
     public var badge: Label?
     public var blocks: [Block]
+    public var dismiss: HoverDismiss?
     public var figure: Figure?
     public var id: String?
+    public var open: HoverOpen?
     public var show: Expr?
     public var side: HoverSide?
     public var subtitle: Toned?
     public var title: String?
     public var trigger: Block
 
-    public init(actions: [Act]? = nil, badge: Label? = nil, blocks: [Block], figure: Figure? = nil, id: String? = nil, show: Expr? = nil, side: HoverSide? = nil, subtitle: Toned? = nil, title: String? = nil, trigger: Block) {
+    public init(actions: [Act]? = nil, badge: Label? = nil, blocks: [Block], dismiss: HoverDismiss? = nil, figure: Figure? = nil, id: String? = nil, open: HoverOpen? = nil, show: Expr? = nil, side: HoverSide? = nil, subtitle: Toned? = nil, title: String? = nil, trigger: Block) {
         self.actions = actions
         self.badge = badge
         self.blocks = blocks
+        self.dismiss = dismiss
         self.figure = figure
         self.id = id
+        self.open = open
         self.show = show
         self.side = side
         self.subtitle = subtitle
         self.title = title
         self.trigger = trigger
     }
+}
+
+public struct HoverDismiss: Codable, Equatable, Sendable {
+    public var after_ms: UInt64?
+    public var tap_outside: Bool?
+
+    public init(after_ms: UInt64? = nil, tap_outside: Bool? = nil) {
+        self.after_ms = after_ms
+        self.tap_outside = tap_outside
+    }
+}
+
+public struct HoverOpen: RawRepresentable, Hashable, Codable, Equatable, Sendable {
+    public let rawValue: String
+    public init(rawValue: String) { self.rawValue = rawValue }
+    public static let hover = Self(rawValue: "hover")
+    public static let tap = Self(rawValue: "tap")
+    public static let all: [Self] = [.hover, .tap]
 }
 
 public struct HoverSide: RawRepresentable, Hashable, Codable, Equatable, Sendable {

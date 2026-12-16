@@ -16220,6 +16220,46 @@
         "type": "row"
       },
       "type": "hover_card"
+    },
+    {
+      "blocks": [
+        {
+          "fallback": {
+            "title": "Terminal"
+          },
+          "id": "kook-step",
+          "name": "Terminal",
+          "state": "running",
+          "summary": "cargo test -p cooee-core",
+          "type": "tool"
+        },
+        {
+          "id": "kook-step-caption",
+          "markdown": "Step 3 of 5 · 0:42",
+          "type": "text"
+        }
+      ],
+      "dismiss": {
+        "after_ms": 6000,
+        "tap_outside": true
+      },
+      "fallback": {
+        "title": "What Kook is doing"
+      },
+      "id": "kook-tip",
+      "open": "tap",
+      "title": "What Kook is doing",
+      "trigger": {
+        "face": "kook",
+        "fallback": {
+          "title": "Kook"
+        },
+        "id": "kook-face",
+        "name": "Kook",
+        "state": "working",
+        "type": "face"
+      },
+      "type": "hover_card"
     }
   ],
   "fallback": {

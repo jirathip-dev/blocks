@@ -5950,6 +5950,16 @@ export const defs: Record<string, Shape> = {
         },
         "type": "array"
       },
+      "dismiss": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/HoverDismiss"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "figure": {
         "anyOf": [
           {
@@ -5964,6 +5974,16 @@ export const defs: Record<string, Shape> = {
         "type": [
           "string",
           "null"
+        ]
+      },
+      "open": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/HoverOpen"
+          },
+          {
+            "type": "null"
+          }
         ]
       },
       "show": {
@@ -6011,6 +6031,38 @@ export const defs: Record<string, Shape> = {
       "blocks"
     ],
     "type": "object"
+  },
+  "HoverDismiss": {
+    "properties": {
+      "after_ms": {
+        "minimum": 0,
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "tap_outside": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      }
+    },
+    "type": "object"
+  },
+  "HoverOpen": {
+    "anyOf": [
+      {
+        "enum": [
+          "hover",
+          "tap"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
+      }
+    ]
   },
   "HoverSide": {
     "anyOf": [

@@ -14,8 +14,10 @@ pub(super) fn draw(w: &mut W<'_>, b: &Value) {
         .unwrap_or("Preview")
         .to_owned();
     let id = w.id("hv");
-    let nav = trigger.is_some_and(navigates);
-    let inert = !nav && !trigger.and_then(|t| get(t, "type")).is_some_and(|k| ["button", "choice", "chips", "form", "config"].contains(&k));
+    let tap = get(b, "open") == Some("tap");
+    let nav = !tap && trigger.is_some_and(navigates);
+    let inert = tap
+        || !nav && !trigger.and_then(|t| get(t, "type")).is_some_and(|k| ["button", "choice", "chips", "form", "config"].contains(&k));
     w.open_block("div", "hva", b, &[]);
     let at: &[(&str, &str)] = if inert {
         &[("tabindex", "0"), ("role", "button"), ("aria-label", &said), ("aria-haspopup", "dialog"), ("aria-expanded", "false")]
@@ -33,15 +35,21 @@ pub(super) fn draw(w: &mut W<'_>, b: &Value) {
         w.el("span", "as-button-label", "⋯");
         w.close("button");
     }
-    w.open("div", "hvc as-surface", &[("id", &id), ("popover", ""), ("role", "dialog"), ("aria-label", &said)]);
+    let manual = b.get("dismiss").and_then(|d| d.get("tap_outside")).and_then(Value::as_bool) == Some(false);
+    let (cls, pop, mark) = match (tap, manual) {
+        (false, _) => ("hvc as-surface", "", "hvg"),
+        (true, false) => ("tpc as-surface", "auto", "tpw"),
+        (true, true) => ("tpc as-surface", "manual", "tpw"),
+    };
+    w.open("div", cls, &[("id", &id), ("popover", pop), ("role", "dialog"), ("aria-label", &said)]);
+    w.open("span", mark, &[("aria-hidden", "true")]);
+    w.close("span");
     card(w, b, &id);
     w.close("div");
     w.close("div");
 }
 
 fn card(w: &mut W<'_>, b: &Value, id: &str) {
-    w.open("span", "hvg", &[("aria-hidden", "true")]);
-    w.close("span");
     w.open("div", "hvh", &[]);
     if let Some(f) = b.get("figure").filter(|f| f.is_object()) {
         super::row::avatars(w, f, "");

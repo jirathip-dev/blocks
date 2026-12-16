@@ -1,0 +1,31 @@
+{
+  "blocks": [
+    {
+      "id": "kook-step",
+      "name": "Terminal",
+      "state": "running",
+      "summary": "cargo test -p cooee-core",
+      "type": "tool"
+    },
+    {
+      "id": "kook-step-caption",
+      "markdown": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+      "type": "text"
+    }
+  ],
+  "dismiss": {
+    "after_ms": 6000,
+    "tap_outside": true
+  },
+  "id": "kook-tip",
+  "open": "tap",
+  "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+  "trigger": {
+    "face": "kook",
+    "id": "kook-face",
+    "name": "Kook",
+    "state": "working",
+    "type": "face"
+  },
+  "type": "hover_card"
+}
