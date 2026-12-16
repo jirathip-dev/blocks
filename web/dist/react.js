@@ -11569,6 +11569,7 @@ function controls(b, cx, float2) {
     return svg2 ? cloneElement(x, { "aria-label": a.label }, svg2) : x;
   };
   const acts3 = (b.actions ?? []).map((a) => a.menu ? menu(a.label, a.label, a.menu, "b-screen__actions", { kbd: a.kbd, pressed: a.pressed, icon: a.icon }) : iconic(a));
+  if (b.done) acts3.push(cloneElement(button4(b.done, "primary b-screen__done"), { disabled: b.done.off === true }));
   const said9 = b.back?.startsWith("/") ? "Back" : b.back ?? "";
   const back = said9 ? button4({ label: float2 ? said9 : `\u2039 ${said9}`, action: "back" }, "b-back") : null;
   const chevron = float2 ? svgIcon("chevron-left") : null;

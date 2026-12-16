@@ -462,7 +462,7 @@ var init_schemes = __esm({
       figures: { "tabular": "", "default": ".b-stat,.b-table,.b-lines,.b-chart{font-variant-numeric:normal}" },
       page: { "plain": "", "dots": ":root{--dot:var(--edge)}html{background:conic-gradient(from 90deg at calc(100% - var(--dot-size)) calc(100% - var(--dot-size)),var(--dot) 25%,transparent 0) 0 0/var(--dot-gap) var(--dot-gap),var(--bg)}" },
       current: { "bar": "", "fill": '.sd{--icon:16px}.sdp{border-right-color:transparent}:is(.sdh,.sdf,.sdgr+.sdgr){border-color:transparent}.sdgt{color:var(--mute);font-size:var(--fs-meta);font-weight:500}.sdk{color:var(--fg);font-weight:500}.sdk:hover{background:var(--line)}.sdi{color:var(--mute)}.sdk:is([aria-current=page],.in) .sdi{color:var(--fg)}img.sdi{width:var(--icon);height:var(--icon)}.sdk[aria-current=page],.sd[data-side=rail] .sdk.in,.sdtb .sdk:is(.in,[aria-expanded=true]){box-shadow:none;background:var(--edge);color:var(--fg);font-weight:500}.sdk .tag{border:0;padding:0;background:none;color:var(--mute);font-size:var(--fs-meta);font-weight:500}.sdk[aria-current=page] .tag,.sd[data-side=rail] .sdk.in .tag,.sdtb .sdk:is(.in,[aria-expanded=true]) .tag{color:var(--fg)}.sdk .tag.bad::before{content:"";display:inline-block;width:6px;height:6px;margin-right:5px;border-radius:50%;background:var(--r);vertical-align:1px}.chips{gap:var(--s2);padding:0}.chips button{padding:0 var(--s3);border:0;background:none;color:var(--mute);font-weight:500}:root{--tab-mark:none;--tab-fill:var(--edge)}.chips button.on{box-shadow:none;background:var(--edge);color:var(--fg)}button.st[aria-pressed=true]{box-shadow:none;background:var(--edge);border-color:var(--edge);color:var(--fg)}button.st[aria-pressed=true] :is(.m,small){color:var(--fg)}@media (min-width:600px){.sdk{min-height:28px;gap:var(--s2);padding:0 var(--s2);font-size:13px}.sdgr{padding:var(--s1) 0}.sdgr+.sdgr{margin-top:var(--s3)}.sdgt{padding:var(--s1) var(--s2);min-height:0;font-size:12px}.sd[data-side=rail] .sdk .tag{position:static}}' },
-      frames: { "line": "", "fill": ':is(.as-surface,.sp,.pg,.im,.tm,.dcs,.mkbar,.rdb,.st){border-color:transparent;box-shadow:none}.sdtb{border-color:transparent}.st{background:var(--card)}.stats{gap:var(--s1);margin-inline:var(--s3)}.list{gap:0}.list>:is(.row,.rw){background:linear-gradient(var(--line),var(--line)) 50% 100%/calc(100% - 2 * var(--s3)) 1px no-repeat;border:0;box-shadow:none}.list>:is(.row,.rw):last-child{background:none}.list>.row.tap:hover{background:var(--card)}.list>.row[aria-current=page]{background:var(--edge)}.sh{color:var(--mute);font-size:var(--fs-meta);font-weight:500}.sec>.sh{margin:var(--s4) 0 var(--s1);padding:0 var(--s3)}.sec>.sh:has(>.sf){margin:0 0 var(--s2);padding:0}.sec>.sh:has(>.sf[aria-expanded=false]){margin:0}.sf{padding:var(--s2) var(--s3);background:var(--card);border:0;border-radius:var(--radius);color:var(--fg);font-size:var(--fs);font-weight:500}.sf>.as-header-label{font-size:var(--fs);font-weight:500}.sec:has(>.sh>.sf[aria-expanded=false])+.sec:has(>.sh>.sf),.sec:has(>.sh>.sf[aria-expanded=false])+form[hidden]+.sec:has(>.sh>.sf){margin-top:var(--s2)}@media (hover:hover){.sf:hover{background:color-mix(in oklab,var(--fg) var(--hover),var(--card))}}.list>.row{gap:10px;padding:0 var(--s3)}.rm{flex:0 1 auto;flex-wrap:nowrap;gap:0 10px}.rt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rs{flex-basis:auto;flex-shrink:0}:is(.rs,.rs.bad,.rs.warn,.rv){color:var(--mute);font-size:var(--fs-meta)}.list>.row[aria-current=page] :is(.rs,.rs.bad,.rs.warn,.rv){color:var(--fg)}.rv{margin-right:auto;font-variant-numeric:tabular-nums}.rv::before{content:"\xB7";margin-right:10px}.rsg{width:16px;height:16px}.rsg .gl{display:block;box-sizing:border-box;width:13px;height:13px;padding:2px;border:1.5px solid var(--mute);border-radius:50%;font-size:0;background-clip:content-box}.rsg.working .gl{border-color:var(--g);background:conic-gradient(var(--g) 0 50%,transparent 0) content-box}.rsg.needs .gl{border-color:var(--a);background:var(--a) content-box;padding:3px}.rsg.fail .gl{border-color:var(--r);padding:1px;background:linear-gradient(45deg,transparent 42%,var(--r) 42% 58%,transparent 58%) content-box,linear-gradient(-45deg,transparent 42%,var(--r) 42% 58%,transparent 58%) content-box}.rsg.done .gl{background:conic-gradient(var(--mute) 0 75%,transparent 0) content-box}.rsg.merged .gl{border-color:var(--l)}.rsg.idle .gl{border-style:dashed}.st .m{color:var(--mute)}:is(.st.warn,.st.bad):not(.has-fig) .m::before{content:"";display:inline-block;width:7px;height:7px;margin-right:6px;border-radius:50%;background:var(--a);vertical-align:1px}.st.bad:not(.has-fig) .m::before{background:var(--r)}@media (max-width:599px){.list>.row{padding:var(--s2) var(--s3)}.rm{flex:1 1 auto;flex-wrap:wrap;gap:2px var(--s2)}.rs{flex-basis:100%}.rv{margin:0}.rv::before{content:none}.rsg{align-self:flex-start;margin-top:4px}}' },
+      frames: { "line": "", "fill": ':is(.as-surface,.sp,.pg,.im,.tm,.dcs,.mkbar,.rdb,.st){border-color:transparent;box-shadow:none}.sdtb{border-color:transparent}.st{background:var(--card)}.stats{gap:var(--s1);margin-inline:var(--s3)}.list{gap:0}.list>:is(.row,.rw){background:linear-gradient(var(--line),var(--line)) 50% 100%/calc(100% - 2 * var(--s3)) 1px no-repeat;border:0;box-shadow:none}.list>:is(.row,.rw):last-child{background:none}.list>.row.tap:hover{background:var(--card)}.list>.row[aria-current=page]{background:var(--edge)}.sh{color:var(--mute);font-size:var(--fs-meta);font-weight:500}.sec>.sh{margin:var(--s4) 0 var(--s1);padding:0 var(--s3)}.sec>.sh:has(>.sf){margin:0 0 var(--s2);padding:0}.sec>.sh:has(>.sf[aria-expanded=false]){margin:0}.sf{padding:var(--s2) var(--s3);background:var(--card);border:0;border-radius:var(--radius);color:var(--fg);font-size:var(--fs);font-weight:500}.sf>.as-header-label{font-size:var(--fs);font-weight:500}.sec:has(>.sh>.sf[aria-expanded=false])+.sec:has(>.sh>.sf),.sec:has(>.sh>.sf[aria-expanded=false])+form[hidden]+.sec:has(>.sh>.sf){margin-top:var(--s2)}@media (hover:hover){.sf:hover{background:color-mix(in oklab,var(--fg) var(--hover),var(--card))}}.list>.row{gap:10px;padding:0 var(--s3)}.rm{flex:0 1 auto;flex-wrap:nowrap;gap:0 10px}.rt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rs{flex-basis:auto;flex-shrink:0}:is(.rs,.rs.bad,.rs.warn,.rv){color:var(--mute);font-size:var(--fs-meta)}.list>.row[aria-current=page] :is(.rk,.rs,.rs.bad,.rs.warn,.rv){color:var(--fg)}.rv{margin-right:auto;font-variant-numeric:tabular-nums}.rv::before{content:"\xB7";margin-right:10px}.rsg{width:16px;height:16px}.rsg .gl{display:block;box-sizing:border-box;width:13px;height:13px;padding:2px;border:1.5px solid var(--mute);border-radius:50%;font-size:0;background-clip:content-box}.rsg.working .gl{border-color:var(--g);background:conic-gradient(var(--g) 0 50%,transparent 0) content-box}.rsg.needs .gl{border-color:var(--a);background:var(--a) content-box;padding:3px}.rsg.fail .gl{border-color:var(--r);padding:1px;background:linear-gradient(45deg,transparent 42%,var(--r) 42% 58%,transparent 58%) content-box,linear-gradient(-45deg,transparent 42%,var(--r) 42% 58%,transparent 58%) content-box}.rsg.done .gl{background:conic-gradient(var(--mute) 0 75%,transparent 0) content-box}.rsg.merged .gl{border-color:var(--l)}.rsg.idle .gl{border-style:dashed}.st .m{color:var(--mute)}:is(.st.warn,.st.bad):not(.has-fig) .m::before{content:"";display:inline-block;width:7px;height:7px;margin-right:6px;border-radius:50%;background:var(--a);vertical-align:1px}.st.bad:not(.has-fig) .m::before{background:var(--r)}@media (max-width:599px){.list>.row{padding:var(--s2) var(--s3)}.rm{flex:1 1 auto;flex-wrap:wrap;gap:2px var(--s2)}.rs{flex-basis:100%}.rv{margin:0}.rv::before{content:none}.rsg{align-self:flex-start;margin-top:4px}}' },
       corners: { "nested": "", "one": ":root{--r-row:var(--radius);--r-pill:var(--radius)}" },
       sizes: { "readable": "", "fit": ":root{--fs:13px;--fs-meta:11px;--hit:44px;--ctl:28px;--st-basis:0;--pitch-sm:32px;--bh-sm:28px}@media (max-width:599px){:root{--ctl:44px}.scr>.tabh:not(.float){margin:var(--s3) 0 var(--s2);padding:0 var(--s2)}.scr>.tabh:not(.float)>.b-screen__title{font-weight:400;letter-spacing:normal}}.st{flex:1 1 0;min-width:max-content;flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:0;padding:var(--s2)}.st b{font-size:var(--fs);line-height:normal}.st :is(.m,.spark){flex-basis:auto}.spark{height:var(--s3);margin-top:0}" },
       surface: { "glass": ":root{--glass-tint:color-mix(in oklab,var(--card) 92%,transparent);--glass-blur:none;--glass-rim:light-dark(color-mix(in oklab,var(--fg) 10%,transparent),color-mix(in oklab,var(--fg) 16%,transparent));--glass-shine:light-dark(color-mix(in oklab,var(--paper) 75%,transparent),color-mix(in oklab,var(--paper) 20%,transparent));--glass-lift:0 12px 32px light-dark(rgb(0 0 0/.1),rgb(0 0 0/.42))}@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){:root{--glass-tint:color-mix(in oklab,var(--card) 78%,transparent);--glass-blur:blur(20px) saturate(160%)}.tabh:not(.float){background:color-mix(in oklab,var(--bg) 78%,transparent);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}}@media (prefers-reduced-transparency:reduce){:root{--glass-tint:var(--card);--glass-blur:none;--glass-rim:var(--edge);--glass-shine:transparent;--glass-lift:0 4px 12px light-dark(rgb(0 0 0/.08),rgb(0 0 0/.28))}.tabh:not(.float){background:var(--bg)}}:is(.cmp .cpr,.sdtb,.fd.sr.solo .sb,.sfind>.sb,.tabh>:is(button,a.btn):not(.primary),.sha>.b-screen__actions,.tabh.float>.b-screen__title,.mdh .mdx,.mdp>button,.mnu,dialog.md,.tst,.scr-rnd,.scr-pill,.scr-call,.scr-jump){background:var(--glass-tint);border:1px solid var(--glass-rim);box-shadow:inset 0 1px 0 var(--glass-shine),var(--glass-lift);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}:is(.cmp .cpr,.sdtb,.fd.sr.solo .sb,.sfind>.sb,.tabh>:is(button,a.btn):not(.primary),.sha>.b-screen__actions,.tabh.float>.b-screen__title,.mdh .mdx,.mdp>button,.cmp .cpr>button,.mdf>button,.sdtb .sdk,.scr-jump){border-radius:var(--r-pill,999px)}.tabh>:is(button,a.btn):not(.primary){min-width:var(--hit);min-height:var(--hit);color:var(--fg);font-size:var(--fs-input)}.tabh:not(.float)>:is(button,a.btn):not(.primary,.sfo){padding:0 var(--s3)}.mdh .mdx{min-width:var(--hit);min-height:var(--hit);padding:0}.tabh:not(.float){padding-bottom:var(--s1);border-bottom:1px solid var(--line)}.tabh:not(.float)>.b-screen__title,.scr>.tabh:not(.float)>.b-screen__title{display:inline-flex;align-items:center;min-height:var(--hit);padding:0;font-size:calc(var(--fs) * 1.25);font-weight:600;letter-spacing:-.02em;line-height:1.15}.tabh>[role=img]~.tw.b-screen__title.as-screen-label{display:block;padding:0;border:0;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;line-height:var(--hit)}.fd.sr.solo .fl{display:block}.form:has(>.fd.sr.solo){position:sticky;top:calc(var(--hit) + var(--s4) + var(--s1));z-index:1;background:transparent;border:0;box-shadow:none}:is(.cmp .cpr>button:not(.primary),.mdf>.mdc,.sdtb .sdk[aria-current=page],.sdtb .sdk:is(.in,[aria-expanded=true])){background:light-dark(color-mix(in oklab,var(--fg) 6%,transparent),color-mix(in oklab,var(--fg) 12%,transparent));border:1px solid var(--glass-rim);box-shadow:inset 0 1px 0 var(--glass-shine);color:var(--fg)}.mdf>button{min-height:var(--hit);padding:0 var(--s4)}.mdf>.mdo:not(.bad){color:var(--bg);background:var(--l);font-weight:600}", "dashed": ".as-surface{border-style:dashed}", "solid": ".as-surface{border-width:2px}" },
@@ -946,8 +946,8 @@ function node(v, kinds4, state3) {
   const field4 = Object.entries(hooks).find(([k]) => k === kind)?.[1].variant;
   const variant2 = field4 ? str(b, field4) : null;
   const shown10 = "show" in b && isExpr(b["show"]) ? evaluate(b["show"], state3) : true;
-  const off = shown10 === null || shown10 === false;
-  const drawn6 = off ? "hidden" : kinds4.includes(kind) ? "native" : "fallback";
+  const off2 = shown10 === null || shown10 === false;
+  const drawn6 = off2 ? "hidden" : kinds4.includes(kind) ? "native" : "fallback";
   const split3 = drawn6 === "native" ? columns(b) : null;
   const veiled = split3 && isBlk(b["pill"]) && b["pill"]["open"] !== true ? split3[3] : [];
   const entries3 = drawn6 === "native" && kind === "list" && b["style"] === "feed";
@@ -991,7 +991,7 @@ function blockStreams(b) {
   if (x["type"] === "text" || x["type"] === "prose") return x["streaming"] === true;
   if (x["type"] === "list") return hasStream(x["rows"]);
   if (x["type"] === "card") return hasStream(x["blocks"]);
-  if (x["type"] === "section") return !x["side"] && hasStream(x["blocks"]);
+  if (x["type"] === "section") return !x["side"] && x["frame"] !== "window" && x["frame"] !== "phone" && hasStream(x["blocks"]);
   return false;
 }
 function hasStream(blocks3) {
@@ -3155,12 +3155,12 @@ function needs(x) {
   return p;
 }
 function empty3(x) {
-  const off = x.v.phase === "off", i = Object.assign(el("input"), { type: "file", hidden: true, accept: kinds3(x.b).join(",") });
+  const off2 = x.v.phase === "off", i = Object.assign(el("input"), { type: "file", hidden: true, accept: kinds3(x.b).join(",") });
   const open2 = (f) => f && upload3(x, f);
   i.onchange = () => open2(i.files?.[0]);
-  const hint3 = off ? x.w("imOff") : x.w("imHint", { types: kinds3(x.b).join(` ${x.w("imOr")} `), mb: x.b.mb ?? 10 });
-  const d3 = h("div", "imd", h("span", "", x.w("imDrop")), h("span", "m", x.w("imOr")), press3(x.w("file1"), () => i.click(), off, "", `${x.w("file1")}: ${x.b.title}`), h("span", "m", hint3), i);
-  if (!off) {
+  const hint3 = off2 ? x.w("imOff") : x.w("imHint", { types: kinds3(x.b).join(` ${x.w("imOr")} `), mb: x.b.mb ?? 10 });
+  const d3 = h("div", "imd", h("span", "", x.w("imDrop")), h("span", "m", x.w("imOr")), press3(x.w("file1"), () => i.click(), off2, "", `${x.w("file1")}: ${x.b.title}`), h("span", "m", hint3), i);
+  if (!off2) {
     d3.ondragover = (e) => (e.preventDefault(), d3.classList.add("over"));
     d3.ondragleave = () => d3.classList.remove("over");
     d3.ondrop = (e) => (e.preventDefault(), d3.classList.remove("over"), open2(e.dataTransfer?.files[0]));
@@ -3300,8 +3300,8 @@ var init_import2 = __esm({
     states = /* @__PURE__ */ new Map();
     latest = /* @__PURE__ */ new Map();
     num10 = (c) => c.type === "money" || c.type === "number";
-    press3 = (label6, go3, off = false, cls = "", name = "") => {
-      const e = Object.assign(el("button", cls), { type: "button", disabled: off });
+    press3 = (label6, go3, off2 = false, cls = "", name = "") => {
+      const e = Object.assign(el("button", cls), { type: "button", disabled: off2 });
       if (name) e.setAttribute("aria-label", name);
       e.append(h("span", "", label6));
       e.onclick = () => void go3();
@@ -4577,8 +4577,8 @@ function folded(b, from, g) {
 var unfolded = (out2, hid) => out2 && out2.flatMap((id) => [id, ...hid.get(id) ?? []]);
 var tone2 = (r) => r.tone ? `tn tn-${r.tone}` : "";
 var drawn3 = (rows5) => {
-  let off = false;
-  return rows5.filter((r) => r.group ? (off = shut(r), true) : !off);
+  let off2 = false;
+  return rows5.filter((r) => r.group ? (off2 = shut(r), true) : !off2);
 };
 var along = (rows5, col) => drawn3(rows5).flatMap((r) => !r.group || r.cells[col] !== void 0 ? [r.id] : []);
 var row2 = (b, id) => b.rows.find((r) => r.id === id);
@@ -4866,10 +4866,10 @@ function colIndexOf(tr, target2) {
   return -1;
 }
 function pinState(wrap, t) {
-  const off = /* @__PURE__ */ new Set();
+  const off2 = /* @__PURE__ */ new Set();
   const rows5 = t.tHead?.rows;
   const head7 = rows5 && rows5.length ? rows5[rows5.length - 1] : null;
-  if (!head7) return { off, startEdge: null, endEdge: null };
+  if (!head7) return { off: off2, startEdge: null, endEdge: null };
   const cells = Array.from(head7.cells);
   const starts = [];
   const ends3 = [];
@@ -4892,14 +4892,14 @@ function pinState(wrap, t) {
         kept5.add(item6.idx);
         used += item6.w;
       } else {
-        off.add(item6.idx);
+        off2.add(item6.idx);
       }
     }
   }
-  const activeStart = starts.filter((s) => !off.has(s.idx));
-  const activeEnd = ends3.filter((e) => !off.has(e.idx));
+  const activeStart = starts.filter((s) => !off2.has(s.idx));
+  const activeEnd = ends3.filter((e) => !off2.has(e.idx));
   return {
-    off,
+    off: off2,
     startEdge: activeStart.length ? activeStart[activeStart.length - 1]?.idx ?? null : null,
     endEdge: activeEnd[0]?.idx ?? null
   };
@@ -5372,9 +5372,9 @@ function wireCarousel(root) {
     const edge3 = fadeEdge(track3.scrollLeft, track3.clientWidth, track3.scrollWidth);
     const fits2 = track3.scrollWidth - track3.clientWidth <= 2;
     const at5 = edge3 === "start" ? n - 1 : Math.min(n - 1, Math.round(Math.abs(track3.scrollLeft) / (stride(track3) || 1)));
-    for (const [b, off] of [[prev, edge3 === "none" || edge3 === "end"], [next, edge3 === "none" || edge3 === "start"]]) {
+    for (const [b, off2] of [[prev, edge3 === "none" || edge3 === "end"], [next, edge3 === "none" || edge3 === "start"]]) {
       if (!b) continue;
-      b.disabled = off;
+      b.disabled = off2;
       b.hidden = fits2;
     }
     dots3.forEach((d3, i) => d3.classList.toggle("on", i === at5));
@@ -6236,8 +6236,8 @@ var el2 = (tag3, cls = "", ...kids5) => {
   e.append(...kids5);
   return e;
 };
-var btn2 = (label6, f, cls = "", name = "", off = false) => {
-  const b = Object.assign(el2("button", cls, el2("span", "", label6)), { type: "button", disabled: off, onclick: f });
+var btn2 = (label6, f, cls = "", name = "", off2 = false) => {
+  const b = Object.assign(el2("button", cls, el2("span", "", label6)), { type: "button", disabled: off2, onclick: f });
   if (name) b.setAttribute("aria-label", name);
   return b;
 };
@@ -6368,7 +6368,7 @@ function inked(src, label6) {
   return i;
 }
 function signing(box6, x, o) {
-  const w2 = o.w, label6 = x.label ?? x.name, off = !o.file, locked = x.enabled === false;
+  const w2 = o.w, label6 = x.label ?? x.name, off2 = !o.file, locked = x.enabled === false;
   let row8 = x.file ? { name: x.file.name ?? x.file.id, size: 0, mime: "image/png", state: "done", part: 1, id: x.file.id, src: x.file.src ?? void 0 } : void 0;
   let kept5, editing = !row8, p, typing4 = false, alt;
   const typed5 = Object.assign(el2("input", "sigy"), { type: "text", autocomplete: "name" });
@@ -6401,7 +6401,7 @@ function signing(box6, x, o) {
     return [r.name, r.size ? sized(r.size) : ""].filter(Boolean).join(" \xB7 ");
   };
   const shown10 = (r) => r.src ? inked(r.src, alt ?? label6) : el2("span", "fun", r.name);
-  const named7 = (k, f, dim = off) => btn2(w2(k), f, "", `${w2(k)}: ${label6}`, dim);
+  const named7 = (k, f, dim = off2) => btn2(w2(k), f, "", `${w2(k)}: ${label6}`, dim);
   const clear = () => (p?.clear(), typed5.value = "", row8 !== kept5 && row8?.stop?.abort(), row8 = kept5, changed(true));
   const paint2 = (to2) => {
     const held6 = document.activeElement instanceof HTMLElement && box6.contains(document.activeElement) ? document.activeElement.getAttribute("aria-label") : null;
@@ -6418,8 +6418,8 @@ function signing(box6, x, o) {
       const change = named7("signChange", () => wide2() || typing4 ? ([kept5, editing, p] = [row8, true, void 0], paint2()) : full2());
       return box6.replaceChildren(...error, shown10(row8), el2("div", "fub", ...status3, ...retry, change));
     }
-    const at5 = p ??= pad2(w2, { off, open: full2, inPlace: wide2, drawn: async () => take(await at5.png(), true) });
-    const swap = x.typed === false || off ? [] : [named7(typing4 ? "signDraw" : "signType", () => (typing4 = !typing4, paint2(typing4 ? `${w2("signName")}: ${label6}` : `${w2("signType")}: ${label6}`)))];
+    const at5 = p ??= pad2(w2, { off: off2, open: full2, inPlace: wide2, drawn: async () => take(await at5.png(), true) });
+    const swap = x.typed === false || off2 ? [] : [named7(typing4 ? "signDraw" : "signType", () => (typing4 = !typing4, paint2(typing4 ? `${w2("signName")}: ${label6}` : `${w2("signType")}: ${label6}`)))];
     const back = kept5 ? [named7("cancel", () => ([row8, kept5, editing, p] = [kept5, void 0, false, void 0], paint2()), false)] : [];
     box6.replaceChildren(...error, typing4 ? typed5 : at5.el, el2("div", "fub", named7("signClear", clear), ...swap, ...back, ...status3, ...retry));
   };
@@ -7560,8 +7560,8 @@ function tableFilterFields(b) {
   return out2;
 }
 function matchPick(col, cell5, clause) {
-  const plain3 = cellValue(cell5);
-  const raw = typeof plain3 === "string" ? plain3 : "";
+  const plain4 = cellValue(cell5);
+  const raw = typeof plain4 === "string" ? plain4 : "";
   const disp = shown(col, cell5, false);
   const hit = (v) => {
     const lo = v.toLowerCase();
@@ -7579,30 +7579,30 @@ function matchText(col, cell5, clause) {
   return false;
 }
 function matchNumber(cell5, clause) {
-  const plain3 = cellValue(cell5);
-  if (typeof plain3 !== "number" || !Number.isFinite(plain3)) return false;
+  const plain4 = cellValue(cell5);
+  if (typeof plain4 !== "number" || !Number.isFinite(plain4)) return false;
   if (clause.op === "gt") {
     const b = parseFilterNumber(clause.values[0] ?? "");
-    return b !== null && plain3 > b;
+    return b !== null && plain4 > b;
   }
   if (clause.op === "lt") {
     const b = parseFilterNumber(clause.values[0] ?? "");
-    return b !== null && plain3 < b;
+    return b !== null && plain4 < b;
   }
   if (clause.op === "between") {
     const lo = parseFilterNumber(clause.values[0] ?? "");
     const hi = parseFilterNumber(clause.values[1] ?? "");
-    return lo !== null && hi !== null && plain3 >= lo && plain3 <= hi;
+    return lo !== null && hi !== null && plain4 >= lo && plain4 <= hi;
   }
   const targets = clause.values.map(parseFilterNumber).filter((n) => n !== null);
-  if (clause.op === "is") return targets.some((t) => Math.abs(plain3 - t) <= Number.EPSILON);
-  if (clause.op === "is_not") return !targets.some((t) => Math.abs(plain3 - t) <= Number.EPSILON);
+  if (clause.op === "is") return targets.some((t) => Math.abs(plain4 - t) <= Number.EPSILON);
+  if (clause.op === "is_not") return !targets.some((t) => Math.abs(plain4 - t) <= Number.EPSILON);
   return false;
 }
 function matchDate(cell5, clause) {
-  const plain3 = cellValue(cell5);
-  if (typeof plain3 !== "string") return false;
-  const d3 = plain3.trim();
+  const plain4 = cellValue(cell5);
+  if (typeof plain4 !== "string") return false;
+  const d3 = plain4.trim();
   if (!d3) return false;
   if (clause.op === "between") {
     const lo = (clause.values[0] ?? "").trim();
@@ -7615,9 +7615,9 @@ function matchDate(cell5, clause) {
   return false;
 }
 function matchBool(cell5, clause) {
-  const plain3 = cellValue(cell5);
-  if (typeof plain3 !== "boolean" || clause.op !== "is") return false;
-  return clause.values.map(parseFilterBool).some((t) => t === plain3);
+  const plain4 = cellValue(cell5);
+  if (typeof plain4 !== "boolean" || clause.op !== "is") return false;
+  return clause.values.map(parseFilterBool).some((t) => t === plain4);
 }
 function cellMatchesClause(col, cell5, field4, clause) {
   if (cell5 === void 0) return false;
@@ -7654,8 +7654,8 @@ function facetCounts(b, field4, fields2, active, query, thai2 = false) {
     if (!matchesTable(b, r, fields2, others, query, thai2)) continue;
     const cell5 = r.cells[col.id];
     if (cell5 === void 0) continue;
-    const plain3 = cellValue(cell5);
-    const key4 = col.kind === "pick" && typeof plain3 === "string" ? plain3 : shown(col, cell5, false);
+    const plain4 = cellValue(cell5);
+    const key4 = col.kind === "pick" && typeof plain4 === "string" ? plain4 : shown(col, cell5, false);
     out2.set(key4, (out2.get(key4) ?? 0) + 1);
   }
   return out2;
@@ -7666,9 +7666,9 @@ function optionTones(b, field4) {
   if (!col || col.kind !== "tone") return out2;
   for (const row8 of b.rows) {
     const cell5 = row8.cells[col.id];
-    const plain3 = cellValue(cell5);
-    if (plain3 && typeof plain3 === "object" && !Array.isArray(plain3) && typeof plain3.tone === "string") {
-      out2.set(shown(col, cell5, false), plain3.tone);
+    const plain4 = cellValue(cell5);
+    if (plain4 && typeof plain4 === "object" && !Array.isArray(plain4) && typeof plain4.tone === "string") {
+      out2.set(shown(col, cell5, false), plain4.tone);
     }
   }
   return out2;
@@ -8793,18 +8793,18 @@ var FOCUSABLE = "a[href],button,input,select,textarea,[tabindex]";
 var PHONE3 = "(max-width: 599px)";
 var named5 = (b) => b.title ?? ["title", "label", "markdown"].map((k) => k in b.trigger ? Reflect.get(b.trigger, k) : null).find((v) => typeof v === "string" && v !== "") ?? "Preview";
 var navigates = (b) => ["tap", "action", "url"].some((k) => k in b && Reflect.get(b, k) != null);
-function placed2(t, w2, h5, vw, vh, side2, rtl2, off, gap) {
+function placed2(t, w2, h5, vw, vh, side2, rtl2, off2, gap) {
   const clamp6 = (v, lo, hi) => Math.max(lo, Math.min(v, Math.max(lo, hi)));
   const across2 = side2 === "start" || side2 === "end";
   if (across2) {
     const after = side2 === "end" !== rtl2;
-    const right = t.x + t.w + off, left = t.x - off - w2;
+    const right = t.x + t.w + off2, left = t.x - off2 - w2;
     const fitsRight = right + w2 <= vw - gap, fitsLeft = left >= gap;
     const goRight = after ? fitsRight || !fitsLeft : !fitsLeft && fitsRight;
     const x2 = clamp6(goRight ? right : left, gap, vw - gap - w2);
     return { x: x2, y: clamp6(t.y, gap, vh - gap - h5), side: goRight === !rtl2 ? "end" : "start" };
   }
-  const below = t.y + t.h + off, above = t.y - off - h5;
+  const below = t.y + t.h + off2, above = t.y - off2 - h5;
   const fitsBelow = below + h5 <= vh - gap, fitsAbove = above >= gap;
   const down = side2 === "top" ? !fitsAbove && fitsBelow : fitsBelow || !fitsAbove;
   const x = clamp6(rtl2 ? t.x + t.w - w2 : t.x, gap, vw - gap - w2);
@@ -9078,12 +9078,12 @@ function balance(k, [dr = "", cr = ""]) {
   const gap = total2(k, dr) - total2(k, cr);
   return { off: gap !== 0, say: gap ? `out of balance \xB7 ${name(gap > 0 ? cr : dr)} short by ${money2(Math.abs(gap), k.scale)}` : `balanced \xB7 ${name(dr)} = ${name(cr)}` };
 }
-function holds2(k, off) {
+function holds2(k, off2) {
   const errs = errors(k).filter((e) => e.tone !== "warn");
   const bad = new Set(errs.flatMap((e) => e.row == null ? [] : [e.row])).size;
   const fix2 = bad === 1 ? "fix 1 line" : `fix ${bad} lines`;
   const err = errs.length ? "fix the error" : "";
-  return [bad ? fix2 : err, off ? "balance the entry" : ""].filter(Boolean).join(" and ");
+  return [bad ? fix2 : err, off2 ? "balance the entry" : ""].filter(Boolean).join(" and ");
 }
 
 // src/render/kind/lines.ts
@@ -9238,7 +9238,7 @@ function held4(e, go3) {
   let down = false;
   let due = false;
   const stop3 = () => clearTimeout(wait);
-  const off = () => (down = false, due = false, stop3());
+  const off2 = () => (down = false, due = false, stop3());
   e.addEventListener("contextmenu", (x) => {
     x.preventDefault();
     stop3();
@@ -9253,10 +9253,10 @@ function held4(e, go3) {
   e.addEventListener("pointermove", (x) => Math.hypot(x.clientX - (at5[0] ?? 0), x.clientY - (at5[1] ?? 0)) > 10 && stop3());
   e.addEventListener("pointerup", () => {
     const run5 = due;
-    off();
+    off2();
     if (run5) go3();
   });
-  for (const k of ["pointercancel", "pointerleave"]) e.addEventListener(k, off);
+  for (const k of ["pointercancel", "pointerleave"]) e.addEventListener(k, off2);
 }
 var NS2 = "http://www.w3.org/2000/svg";
 var icon = (cls, paths) => {
@@ -9861,7 +9861,7 @@ var sideIcon = (l) => [l.icon || l.label.slice(0, 1).toUpperCase(), /^[A-Z]{2}$/
 var sideCount = (b) => [b.count > 99 ? "99+" : String(b.count), `${b.count} ${b.tone === "bad" ? "need attention" : "new"}`];
 var isParent = (l) => "children" in l && !!l.children?.length;
 var isMenu = (l) => "menu" in l && !!l.menu?.length;
-function sideSheet(b, only, extra = [], word7 = "More", off) {
+function sideSheet(b, only, extra = [], word7 = "More", off2) {
   const id = b.id ?? "side";
   const to2 = [];
   let n = 0;
@@ -9874,7 +9874,7 @@ function sideSheet(b, only, extra = [], word7 = "More", off) {
   };
   const named7 = (l) => l.icon && !sideIcon(l)[1] && !lineIcon(l.icon) ? `${l.icon}  ${l.label}` : l.label;
   const list6 = (k, ls) => ls.length ? [{ type: "list", id: `${id}-${k}`, rows: ls.map((l) => row8(named7(l), l.href && linkable(l.href) ? l.href : null, l.current, l.badge)) }] : [];
-  const actList = (k, acts3) => acts3.length ? [{ type: "list", id: `${id}-${k}`, rows: acts3.map((a2) => row8(a2.label, actionOf(a2) && off?.has(actionOf(a2) ?? "") ? null : a2, false, null, a2.tone === "bad")) }] : [];
+  const actList = (k, acts3) => acts3.length ? [{ type: "list", id: `${id}-${k}`, rows: acts3.map((a2) => row8(a2.label, actionOf(a2) && off2?.has(actionOf(a2) ?? "") ? null : a2, false, null, a2.tone === "bad")) }] : [];
   if (only) return { sheet: { id: `${id}-sheet`, title: only.label, blocks: isMenu(only) ? actList("only", only.menu) : list6("only", ("children" in only ? only.children : null) ?? []) }, to: to2, here };
   const { tabs } = sideTabs(b, extra.length > 0);
   const blocks3 = b.groups.flatMap((g, gi) => {
@@ -10442,6 +10442,7 @@ var board = {
     return `${title3}, ${all[at5]?.header ?? c.lane}, ${at5 + 1} of ${all.length}`;
   }
 };
+var deviceClass = (b) => `dev ${b.frame ?? ""}${b.first ? " first" : ""}${b.anchor === "end" ? " end" : ""}`;
 
 // src/columns.ts
 function colStyle(c) {
@@ -10528,6 +10529,9 @@ function handles(row8, b, g, c) {
 }
 
 // src/render/board.ts
+init_dom();
+
+// src/render/device.ts
 init_dom();
 
 // src/render/kind/tool.ts
@@ -10952,14 +10956,14 @@ function btnKids(label6, part3, hint3, opt) {
     hint3 ? h4("small", "b-hint", { "aria-hidden": "true" }, hint3) : null
   ];
 }
-var btn4 = (label6, cls, url2, action, attrs, off = false, part3 = "as-button-label", hint3, opt) => {
+var btn4 = (label6, cls, url2, action, attrs, off2 = false, part3 = "as-button-label", hint3, opt) => {
   const own4 = {
     "data-action": typeof action === "string" && action ? action : void 0,
     ...btnAria(hint3, opt?.pressed, opt?.kbd),
     ...attrs
   };
   const kids5 = btnKids(label6, part3, hint3, opt);
-  return url2 ? h4("a", `btn ${cls}`, { ...own4, ...out(url2) }, ...kids5) : h4("button", cls, { type: "button", ...own4, disabled: off || void 0 }, ...kids5);
+  return url2 ? h4("a", `btn ${cls}`, { ...own4, ...out(url2) }, ...kids5) : h4("button", cls, { type: "button", ...own4, disabled: off2 || void 0 }, ...kids5);
 };
 var act2 = (a2, cls, cx, url2, go3) => {
   const k = actionOf(a2);
@@ -11327,7 +11331,7 @@ function button3({ b, hooks: hooks2 }) {
   const cls = b.style ?? "";
   const acts3 = b.menu ?? [];
   const main = Boolean(b.action || b.tap);
-  const off = b.id != null && cx.v.disabled.has(b.id);
+  const off2 = b.id != null && cx.v.disabled.has(b.id);
   if (acts3.length && !main) {
     return menu2("menu", b.label, acts3, cls, {
       block: b.id,
@@ -11337,23 +11341,23 @@ function button3({ b, hooks: hooks2 }) {
       tail: svgIcon2("chevron-down", "b-ic-end"),
       hint: b.hint,
       attrs: { ...hooks2, "data-id": b.id ?? "" },
-      disabled: off
+      disabled: off2
     });
   }
   const url2 = urlOf2(b.tap);
   const go3 = () => b.tap ? cx.tap(b.tap) : void cx.act({ action: b.action ?? "", block: b.id, values: b.values ?? {}, confirm: b.confirm, form: b.form });
   const opt = { kbd: b.kbd, pressed: b.pressed, icon: b.icon };
   if (!acts3.length) {
-    return btn4(b.label, cls, url2, sends3(b.tap, b.action), { ...hooks2, "data-id": b.id ?? "", onClick: url2 ? void 0 : go3 }, off, void 0, b.hint, opt);
+    return btn4(b.label, cls, url2, sends3(b.tap, b.action), { ...hooks2, "data-id": b.id ?? "", onClick: url2 ? void 0 : go3 }, off2, void 0, b.hint, opt);
   }
-  const primary = btn4(b.label, cls, url2, sends3(b.tap, b.action), { "data-id": b.id ?? "", onClick: url2 ? void 0 : go3 }, off, void 0, b.hint, opt);
+  const primary = btn4(b.label, cls, url2, sends3(b.tap, b.action), { "data-id": b.id ?? "", onClick: url2 ? void 0 : go3 }, off2, void 0, b.hint, opt);
   const chev = svgIcon2("chevron-down") ?? h4("span", "", null, "\u25BE");
   const trigger = menu2("menu", "", acts3, `${cls} b-split__menu`.trim(), {
     block: b.id,
     said: `More ${b.label}`.trim(),
     expanded: true,
     kids: [chev],
-    disabled: off
+    disabled: off2
   });
   return h4("div", "b-btng b-split", { ...hooks2, role: "group" }, primary, trigger);
 }
@@ -11594,11 +11598,11 @@ function donut({ c, over: over5, hover, tap }) {
   const total3 = parts2.reduce((a2, p) => a2 + p.v, 0);
   const share2 = (v) => total3 > 0 ? v / total3 * 100 : 0;
   const sel = parts2.find((p) => p.name === c.selected);
-  let off = 0;
+  let off2 = 0;
   const arcs = parts2.map((p, i) => {
     const len = share2(p.v);
-    const arc = h4("circle", [sel === p ? "sel" : "", sel !== p && over5 === i ? "on" : ""].join(""), { onMouseEnter: () => hover(i), onMouseLeave: () => hover(null), cx: "50", cy: "50", r: "40", pathLength: "100", strokeDasharray: `${num9(Math.max(0, len - 0.8))} ${num9(100 - len + 0.8)}`, strokeDashoffset: num9(-off), style: colour5(p.tone, i) });
-    off += len;
+    const arc = h4("circle", [sel === p ? "sel" : "", sel !== p && over5 === i ? "on" : ""].join(""), { onMouseEnter: () => hover(i), onMouseLeave: () => hover(null), cx: "50", cy: "50", r: "40", pathLength: "100", strokeDasharray: `${num9(Math.max(0, len - 0.8))} ${num9(100 - len + 0.8)}`, strokeDashoffset: num9(-off2), style: colour5(p.tone, i) });
+    off2 += len;
     return arc;
   });
   const sum = th(c) ? "\u0E23\u0E27\u0E21" : "Total";
@@ -11672,8 +11676,8 @@ ${x}`;
       const a2 = sends3(b.tap);
       if (a2 && selected !== null) void cx.act({ action: a2, block: b.id, values: { ...b.tap?.values, x } });
     };
-    const on = () => set({ over: i }), off = () => set({ over: null });
-    return h4("button", cls, { ...attrs, type: "button", "data-action": sends3(b.tap), onClick: go3, onMouseEnter: on, onMouseLeave: off, onFocus: on, onBlur: off }, ...kids5);
+    const on = () => set({ over: i }), off2 = () => set({ over: null });
+    return h4("button", cls, { ...attrs, type: "button", "data-action": sends3(b.tap), onClick: go3, onMouseEnter: on, onMouseLeave: off2, onFocus: on, onBlur: off2 }, ...kids5);
   };
   const point2 = (si, i) => {
     const s = c.series[si], x = c.x[i], move = b.move;
@@ -12495,8 +12499,8 @@ function Stepper({ x, c, attrs }) {
   const now2 = held5(x, c.value);
   const [text8, setText] = (0, import_react22.useState)(null);
   const label6 = x.label ?? x.name;
-  const off = x.disabled === true || attrs["disabled"] === true;
-  const still5 = off || x.read_only === true;
+  const off2 = x.disabled === true || attrs["disabled"] === true;
+  const still5 = off2 || x.read_only === true;
   const put = (n) => (setText(null), c.put(n ?? ""));
   const commit = () => {
     const n = text8 == null ? now2 : numCommitted(x, text8, now2);
@@ -12519,7 +12523,7 @@ function Stepper({ x, c, attrs }) {
     role: "spinbutton",
     value: text8 ?? (now2 == null ? "" : numShown(x, now2)),
     placeholder: x.placeholder ?? void 0,
-    disabled: off,
+    disabled: off2,
     readOnly: x.read_only === true,
     required: x.required === true,
     "aria-label": label6,
@@ -12536,7 +12540,7 @@ function Stepper({ x, c, attrs }) {
   };
   const affix = (t) => t ? h4("span", "nx", null, t) : null;
   const well = h4("span", "nw", null, affix(x.prefix), (0, import_react22.createElement)("input", { ...attrs, ...own4 }), affix(x.suffix));
-  return h4("span", "nmf", { "data-field": x.name }, h4("span", off ? "num off" : "num", null, cap(false), well, cap(true)), x.error ? h4("span", "fe", null, x.error) : null);
+  return h4("span", "nmf", { "data-field": x.name }, h4("span", off2 ? "num off" : "num", null, cap(false), well, cap(true)), x.error ? h4("span", "fe", null, x.error) : null);
 }
 var number3 = {
   row: " nm",
@@ -12701,16 +12705,16 @@ function Upload({ x: field4, c, attrs }) {
   const label6 = x.label ?? x.name;
   const choice3 = pick(x, rows5, w2);
   const tip = hint(x, w2, !!c.file);
-  const off = !c.file;
+  const off2 = !c.file;
   const shot17 = rows5.some((r) => r.state !== "refused");
-  const camera = photo ? !shot17 && btn4(w2("camera"), "fpb", void 0, void 0, { "aria-label": `${w2("camera")}: ${label6}`, onClick: () => open2(true) }, off) : x.capture && btn4(w2("camera"), "fuc", void 0, void 0, { onClick: () => open2(true) }, off);
-  const retake = (r) => photo && r.state !== "refused" ? [btn4(w2("retake"), "", void 0, void 0, { "aria-label": `${w2("retake")} ${r.name}`, onClick: () => open2(true) }, off)] : [];
+  const camera = photo ? !shot17 && btn4(w2("camera"), "fpb", void 0, void 0, { "aria-label": `${w2("camera")}: ${label6}`, onClick: () => open2(true) }, off2) : x.capture && btn4(w2("camera"), "fuc", void 0, void 0, { onClick: () => open2(true) }, off2);
+  const retake = (r) => photo && r.state !== "refused" ? [btn4(w2("retake"), "", void 0, void 0, { "aria-label": `${w2("retake")} ${r.name}`, onClick: () => open2(true) }, off2)] : [];
   const fub = h4(
     "div",
     "fub",
     null,
     camera || null,
-    photo ? null : btn4(choice3, "", void 0, void 0, { "aria-label": `${choice3}: ${label6}`, onClick: () => open2(false) }, off),
+    photo ? null : btn4(choice3, "", void 0, void 0, { "aria-label": `${choice3}: ${label6}`, onClick: () => open2(false) }, off2),
     tip ? h4("span", "fuh", null, tip) : null,
     h4("input", "", { ref: input5, type: "file", tabIndex: -1, multiple: !!x.many, accept: accepts(x.accept ?? []), capture: photo ? "environment" : void 0, "aria-hidden": "true", onChange: take })
   );
@@ -12727,7 +12731,7 @@ var upload2 = {
 
 // react/src/fields/scan.ts
 function Scan2({ x, c, attrs }) {
-  const w2 = (k) => word4(c, k), label6 = x.label ?? x.name, off = !c.file;
+  const w2 = (k) => word4(c, k), label6 = x.label ?? x.name, off2 = !c.file;
   const [rows5, setRows] = (0, import_react26.useState)(() => scanHeld(x));
   const live3 = (0, import_react26.useRef)(rows5), kept5 = (0, import_react26.useRef)(void 0);
   const changed = (next) => {
@@ -12750,11 +12754,11 @@ function Scan2({ x, c, attrs }) {
     changed([r]);
     go3(r);
   };
-  const named7 = (k, name, f) => btn4(w2(k), "", void 0, void 0, { "aria-label": `${w2(k)}: ${name}`, onClick: f }, off);
+  const named7 = (k, name, f) => btn4(w2(k), "", void 0, void 0, { "aria-label": `${w2(k)}: ${name}`, onClick: f }, off2);
   const list6 = rows5.map((r) => item2(scanLine(r, w2), r, w2, drop2, go3, kept5.current ? [named7("editPages", r.name, () => open2(true))] : []));
   const again = rows5.length ? "rescan" : "scan";
   const group3 = { role: "group", "data-field": x.name, "aria-label": label6, "aria-invalid": attrs["aria-invalid"] };
-  return h4("div", "fu", group3, x.error ? h4("span", "fe", null, x.error) : null, list6.length ? h4("ul", "fuf", null, ...list6) : null, h4("div", "fub", null, named7(again, label6, () => open2(false)), h4("span", "fuh", null, scanHint(x, w2, !off))));
+  return h4("div", "fu", group3, x.error ? h4("span", "fe", null, x.error) : null, list6.length ? h4("ul", "fuf", null, ...list6) : null, h4("div", "fub", null, named7(again, label6, () => open2(false)), h4("span", "fuh", null, scanHint(x, w2, !off2))));
 }
 var scan2 = {
   row: " up",
@@ -13042,9 +13046,9 @@ function formRows(b, cx, held6, live3) {
   const groups3 = (b.groups ?? []).map((g, i) => (0, import_react35.createElement)(FieldGroupView, { key: `${groupKey(g)}:${i}`, b, g, cx, held: held6, live: live3 }));
   return [...top3, ...groups3];
 }
-function submitButton(b, s, cx, off, send3) {
+function submitButton(b, s, cx, off2, send3) {
   const busy3 = cx.busy.has(b.id ?? s.action);
-  return btn4(busy3 ? "sending\u2026" : s.label, "", void 0, s.action, { "data-submit": "", onClick: send3 }, off);
+  return btn4(busy3 ? "sending\u2026" : s.label, "", void 0, s.action, { "data-submit": "", onClick: send3 }, off2);
 }
 function form2({ b, hooks: hooks2 }) {
   const cx = (0, import_react35.useContext)(Cx);
@@ -13059,9 +13063,9 @@ function form2({ b, hooks: hooks2 }) {
   const [saved, edited2] = useAutosave(b.autosave, cx, b.id, () => values4(all, sent5.current, cx, formId));
   const heard = b.autosave ? { onInput: edited2, onChange: edited2 } : null;
   const out2 = live3 ? (name, v) => cx.act({ action: live3, block: b.id, values: { [name]: v } }) : void 0;
-  const off = b.id != null && cx.v.disabled.has(b.id) || stop3;
+  const off2 = b.id != null && cx.v.disabled.has(b.id) || stop3;
   const send3 = (extra) => {
-    if (!s || off || s.off || holding(all, cx, formId)) return;
+    if (!s || off2 || s.off || holding(all, cx, formId)) return;
     const v = { ...values4(all, sent5.current, cx, formId), ...extra };
     if (!s.empty && Object.values(v).every((x) => !String(x || "").trim())) return;
     void cx.act({ action: s.action, block: b.id, values: { ...s.values, ...v } }).then((ok) => ok && all.forEach((x) => cx.put(x.name, void 0, formId)));
@@ -13079,7 +13083,7 @@ function form2({ b, hooks: hooks2 }) {
   const [cls, grid5] = cols(b);
   const wide2 = `${cls}${b.inline ? " inline" : ""}`;
   if (!s) return h4("div", `form as-surface${wide2}`, { ...hooks2, ...heard, "data-id": formId, style: grid5 }, ...rows5, saved);
-  const go3 = submitButton(b, s, cx, off, () => send3());
+  const go3 = submitButton(b, s, cx, off2, () => send3());
   return h4("div", wide2 ? `form as-surface${wide2}` : "form say", { ...hooks2, ...heard, "data-id": formId, style: grid5, "data-busy": stop3 ? "" : void 0, onKeyDown: onEnter(() => send3()) }, ...rows5, wait, saved, footer3(b, cx, go3));
 }
 function waiting(b, allFields, cx, waits3) {
@@ -15373,6 +15377,7 @@ function controls(b, cx, float2) {
     return svg2 ? (0, import_react67.cloneElement)(x, { "aria-label": a2.label }, svg2) : x;
   };
   const acts3 = (b.actions ?? []).map((a2) => a2.menu ? menu2(a2.label, a2.label, a2.menu, "b-screen__actions", { kbd: a2.kbd, pressed: a2.pressed, icon: a2.icon }) : iconic(a2));
+  if (b.done) acts3.push((0, import_react67.cloneElement)(button5(b.done, "primary b-screen__done"), { disabled: b.done.off === true }));
   const said9 = b.back?.startsWith("/") ? "Back" : b.back ?? "";
   const back = said9 ? button5({ label: float2 ? said9 : `\u2039 ${said9}`, action: "back" }, "b-back") : null;
   const chevron = float2 ? svgIcon2("chevron-left") : null;
@@ -15514,6 +15519,16 @@ function secret4({ b, hooks: hooks2 }) {
 // react/src/kinds/section.ts
 var import_react69 = __toESM(require_react(), 1);
 init_clock();
+
+// react/src/device.ts
+var off = { "aria-hidden": "true" };
+function device2({ b, hooks: hooks2 }) {
+  const title3 = h4("span", "dev-t", null, b.header ?? "");
+  const chrome = b.frame === "window" ? [h4("div", "dev-h", null, h4("span", "dev-d", off, h4("i", "", null), h4("i", "", null), h4("i", "", null)), title3)] : [h4("i", "dev-n", off), h4("div", "dev-h", null, title3)];
+  return h4("div", deviceClass(b), hooks2, ...chrome, h4("div", "dev-s", null, h4("div", "dev-k", null, ...kids4(b.blocks))));
+}
+
+// react/src/kinds/section.ts
 var GROUP = { waiting: "needs", blocked: "needs", asleep: "idle", in: "working" };
 var SH = { needs: "r", working: "g" };
 function TraceSection({ b, hooks: hooks2 }) {
@@ -15545,6 +15560,10 @@ function TraceSection({ b, hooks: hooks2 }) {
 }
 function section3({ b, hooks: hooks2 }) {
   if (b.look === "trace") return (0, import_react69.createElement)(TraceSection, { b, hooks: hooks2 });
+  if (b.frame === "window" || b.frame === "phone") return device2({ b, hooks: hooks2 });
+  return plain3({ b, hooks: hooks2 });
+}
+function plain3({ b, hooks: hooks2 }) {
   const cx = (0, import_react69.useContext)(Cx);
   const w2 = (b.header ?? "").split(" ")[0] ?? "";
   const k = GROUP[w2] ?? w2;
@@ -15886,12 +15905,12 @@ var applyFilters = (v, next) => (v.st.filters = next, saveTableFilters(v.b, v.cx
 var unfilter = (v) => (clearTimeout(v.st.qTimer), v.st.q = "", v.st.filters = [], saveTableFilters(v.b, v.cx.store, v.cx.screen, []), v.b.filters?.action && send2(v, v.b.filters.action, { query: "", filters: [] }));
 var cellAt2 = (v, p) => Array.from(v.box.current?.querySelectorAll("tbody td[data-c]") ?? []).find((td) => td.dataset["c"] === p.col && td.parentElement?.dataset["id"] === p.row);
 var fit5 = (ids2, i, by) => ids2[Math.max(0, Math.min(ids2.length - 1, ids2.indexOf(i) + by))] ?? i;
-function tick4(v, on, label6, set, mixed = false, cls = "", off = false) {
+function tick4(v, on, label6, set, mixed = false, cls = "", off2 = false) {
   const ref3 = (e) => {
     if (e) e.indeterminate = mixed;
   };
   const change = (e) => (set(e.target.checked), v.draw());
-  return h4("input", cls, { type: "checkbox", checked: on, disabled: off || void 0, "aria-label": label6, ref: ref3, onClick: (e) => e.stopPropagation(), onChange: change });
+  return h4("input", cls, { type: "checkbox", checked: on, disabled: off2 || void 0, "aria-label": label6, ref: ref3, onClick: (e) => e.stopPropagation(), onChange: change });
 }
 var box4 = (v, r, x, on, live3) => h4("input", "tbck", { type: "checkbox", checked: on, readOnly: true, disabled: !live3 || void 0, tabIndex: -1, "aria-label": `${x.label}, ${named3(v.b, r)}`, onClick: (e) => e.preventDefault() });
 function flip(v, p) {
@@ -15964,8 +15983,8 @@ function bar4(v, d3) {
   else if (formats.length) out2.push(menu4(v, "export", w(v, "export")));
   if (d3.sel) out2.push(btn4(w(v, "clear"), "", void 0, void 0, go2(v, () => st.sel.clear())));
   const menus = [];
-  const tk = (on, label6, set, off = false) => tick4(v, on, label6, set, false, "", off);
-  const press4 = (t, label6, f, off) => btn4(t, "", void 0, void 0, { "aria-label": label6, ...go2(v, f) }, off);
+  const tk = (on, label6, set, off2 = false) => tick4(v, on, label6, set, false, "", off2);
+  const press4 = (t, label6, f, off2) => btn4(t, "", void 0, void 0, { "aria-label": label6, ...go2(v, f) }, off2);
   if (st.menu === "columns" && !d3.sel && n && !b.hide?.includes("columns")) menus.push(columnsPanel2(b, layout(st), tk, press4, (l) => saveLayout(v, l)));
   if (st.menu === "density" && !d3.sel && n && !b.hide?.includes("density"))
     menus.push(
@@ -16438,7 +16457,7 @@ var label5 = (month, year) => {
   return h4("b", "", null, ...forms.map((t, i) => h4("s", "", i < 2 ? { "aria-hidden": "true" } : null, h4("i", "", null, t))));
 };
 var isSpan = (v) => typeof v === "object" && v !== null && "start" in v && "end" in v;
-function axis3(x, off, aside2) {
+function axis3(x, off2, aside2) {
   const mo = [];
   const dy = [];
   for (let d3 = x.f; d3 <= x.t; ) {
@@ -16452,7 +16471,7 @@ function axis3(x, off, aside2) {
     const isToday = x.today === d3;
     const { date: date3, weekday } = parts(d3);
     const items2 = x.z === 1 ? [h4("b", "", null, String(date3)), h4("i", "", null, WEEKDAYS[weekday] ?? "")] : x.z === 2 && (weekday === 1 || d3 === x.f) ? [h4("b", "", null, String(date3))] : [];
-    const cls = [off.has(d3) ? "off" : "", isToday ? "today" : ""].filter(Boolean).join(" ");
+    const cls = [off2.has(d3) ? "off" : "", isToday ? "today" : ""].filter(Boolean).join(" ");
     dy.push(h4("span", cls, isToday ? { "aria-current": "date" } : null, ...items2));
   }
   const head7 = aside2 !== null ? h4("div", "tmlead", null, h4("div", "tmc", null), h4("div", "tmca", null, aside2)) : h4("div", "tmc", null);
@@ -16606,13 +16625,13 @@ function asideCell(b, r, col, cx) {
   const flip2 = () => void cx.act({ action: "fold", block: b.id, values: { row: r.id, open: !open2 } });
   return h4("div", "tma", null, h4("button", "tmaf", { type: "button", "data-action": "fold", "aria-expanded": String(open2), "aria-label": name, onClick: flip2 }, tag2("", r.aside, cx)));
 }
-function track2(b, r, ax, off, aside2, fold5, cx, wires, depth) {
+function track2(b, r, ax, off2, aside2, fold5, cx, wires, depth) {
   const hasKids = (r.children?.length ?? 0) > 0;
   const isOpen = hasKids && fold5.isOpen(r.id, depth);
   const L = lanes(r.bars);
   const marks5 = [];
   for (let d3 = ax.f; d3 <= ax.t; d3++) {
-    if (off.has(d3)) marks5.push(h4("div", "tmo", vars2({ o: d3 - ax.f })));
+    if (off2.has(d3)) marks5.push(h4("div", "tmo", vars2({ o: d3 - ax.f })));
     else if (ax.z > 1 && parts(d3).weekday === 1) marks5.push(h4("div", "tmk", vars2({ o: d3 - ax.f })));
   }
   const drawG = r.draw ?? b.draw;
@@ -16629,7 +16648,7 @@ function track2(b, r, ax, off, aside2, fold5, cx, wires, depth) {
   const attrs = { key: r.id, "data-track": r.id, ...depth > 0 ? vars2({ depth }) : null };
   const nowLine = ax.today !== null ? h4("div", "tmnow", { ...vars2({ o: ax.today - ax.f }), "aria-hidden": "true" }) : null;
   const row8 = h4("div", depth > 0 ? "tmr tmch" : "tmr", attrs, lead2, h4("div", "tmn", { ...vars2({ rows: L.n }), role: "list", "aria-label": r.title }, ...marks5, ...drawn6, ...bars2, nowLine));
-  const nested = hasKids && isOpen ? (r.children ?? []).flatMap((ch) => track2(b, ch, ax, off, aside2, fold5, cx, wires, depth + 1)) : [];
+  const nested = hasKids && isOpen ? (r.children ?? []).flatMap((ch) => track2(b, ch, ax, off2, aside2, fold5, cx, wires, depth + 1)) : [];
   return [row8, ...trackDetail(r, aside2), ...nested];
 }
 function rove2(root) {
@@ -16663,9 +16682,9 @@ function makeAxis(b, px5, grid5, locale) {
 }
 function gridWrap(b, ax, px5, k, wrap, grid5, fold5, cx, wires) {
   const aside2 = b.aside?.label ?? null;
-  const off = new Set((b.off ?? []).flatMap((d3) => day(d3) ?? []));
+  const off2 = new Set((b.off ?? []).flatMap((d3) => day(d3) ?? []));
   const wcls = ["tmw", aside2 !== null ? "tmas" : "", anyActions(b.tracks) ? "tmacts" : ""].filter(Boolean).join(" ");
-  const body6 = h4("div", "tmg", { ref: grid5 }, axis3(ax, off, aside2), ...b.tracks.flatMap((r) => track2(b, r, ax, off, aside2, fold5, cx, wires, 0)));
+  const body6 = h4("div", "tmg", { ref: grid5 }, axis3(ax, off2, aside2), ...b.tracks.flatMap((r) => track2(b, r, ax, off2, aside2, fold5, cx, wires, 0)));
   return h4("div", wcls, { key: k, ref: wrap, "data-fold-one": fold5.key ?? void 0, style: { "--n": ax.n, ...px5 === null ? null : { "--day": `${px5}px` } } }, body6);
 }
 function timeline3({ b, hooks: hooks2 }) {
@@ -17047,11 +17066,11 @@ function mark3(n) {
 function actions3(n, b, cx) {
   const all = (n.actions ?? []).map((a2) => withId(n, a2));
   if (!all.length) return null;
-  const plain3 = all.filter((a2) => !a2.menu?.length);
+  const plain4 = all.filter((a2) => !a2.menu?.length);
   const lists2 = all.filter((a2) => a2.menu?.length);
-  const own4 = plain3.map((a2, i) => pressable2(a2, i, b.id, cx, "trab"));
+  const own4 = plain4.map((a2, i) => pressable2(a2, i, b.id, cx, "trab"));
   const menus = lists2.map((m) => menu2(`${n.id}-menu`, "\u22EF", m.menu ?? [], "tram", { block: b.id, said: `${m.label}: ${n.label}` }));
-  const fold5 = plain3.length ? menu2(`${n.id}-fold`, "\u22EF", [...plain3, ...lists2.flatMap((m) => m.menu ?? [])], "traf", { block: b.id, said: `More: ${n.label}` }) : null;
+  const fold5 = plain4.length ? menu2(`${n.id}-fold`, "\u22EF", [...plain4, ...lists2.flatMap((m) => m.menu ?? [])], "traf", { block: b.id, said: `More: ${n.label}` }) : null;
   return h4("span", "tra", { onClick: stop2, onKeyDown: stop2 }, ...own4, ...menus, fold5);
 }
 function described(n) {

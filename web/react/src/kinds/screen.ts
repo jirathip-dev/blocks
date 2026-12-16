@@ -111,6 +111,7 @@ function controls(b: Screen, cx: Ctx, float: boolean) {
     return svg ? cloneElement<Record<string, unknown>>(x, { "aria-label": a.label }, svg) : x;
   };
   const acts = (b.actions ?? []).map((a) => (a.menu ? menu(a.label, a.label, a.menu, "b-screen__actions", { kbd: a.kbd, pressed: a.pressed, icon: a.icon }) : iconic(a)));
+  if (b.done) acts.push(cloneElement<Record<string, unknown>>(button(b.done, "primary b-screen__done"), { disabled: b.done.off === true }));
   const said = b.back?.startsWith("/") ? "Back" : (b.back ?? "");
   const back = said ? button({ label: float ? said : `‹ ${said}`, action: "back" }, "b-back") : null;
   const chevron = float ? svgIcon("chevron-left") : null;

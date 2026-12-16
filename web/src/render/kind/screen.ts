@@ -62,6 +62,7 @@ function buttons(b: Screen, c: Ctx, float: boolean): { back: HTMLElement[]; acts
   const acts = (b.actions ?? []).flatMap((a) =>
     a.menu ? menu(a.label, a.label, a.menu, "b-screen__actions", c, { kbd: a.kbd, pressed: a.pressed, icon: a.icon }) : [iconic(button(a, "b-screen__actions"), a)],
   );
+  if (b.done) acts.push(Object.assign(button(b.done, "primary b-screen__done"), { disabled: b.done.off === true }));
   return { back, acts: float && acts.length ? [h("span", "sha", ...acts)] : acts };
 }
 
@@ -95,7 +96,7 @@ function bar(b: Screen, c: Ctx): HTMLElement[] {
       ]
     : [];
   head.append(...(ham ? [ham] : []), ...back, ...mark, ...trail(b, c), ...faces(b), title, ...aside, ...acts, ...status, ...(b.search ? [opener()] : []));
-  return b.bar !== false && (b.title || b.back || b.actions?.length || ham || b.search) ? [head] : [];
+  return b.bar !== false && (b.title || b.back || b.actions?.length || b.done || ham || b.search) ? [head] : [];
 }
 
 function opener(): HTMLElement {
