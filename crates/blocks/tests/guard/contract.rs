@@ -606,3 +606,177 @@ fn extracts_lines_schema() {
     );
     assert!(!inv.data.iter().any(|d| d.key.as_deref() == Some("l1")), "{inv:?}");
 }
+
+fn labels(inv: &contract::Inventory, container: &str) -> Vec<String> {
+    inv.actions
+        .iter()
+        .filter(|a| a.container == container)
+        .map(|a| a.label.clone())
+        .collect()
+}
+
+#[test]
+fn toolbar_items_keep_a_live_pages_buttons() {
+    let before: contract::Inventory = serde_json::from_value(json!({
+        "actions": [
+            { "label": "‹ Week", "container": "screen" },
+            { "label": "Week ›", "container": "screen" },
+            { "label": "Today", "container": "screen" },
+            { "label": "Jump to a date", "container": "screen" },
+            { "label": "Day", "container": "screen" },
+            { "label": "Print", "container": "screen" }
+        ]
+    }))
+    .unwrap();
+    let after = contract::extract(
+        "planner.json",
+        &blocks::Built::new(json!({
+            "type": "screen",
+            "id": "planner",
+            "blocks": [{
+                "type": "toolbar",
+                "id": "nav",
+                "label": "Week",
+                "start": [
+                    { "label": "‹ Week", "tap": { "action": "week_back" } },
+                    { "label": "Week ›", "tap": { "action": "week_next" } }
+                ],
+                "center": [{ "label": "View", "group": [
+                    { "label": "Day", "tap": { "action": "view_day" } },
+                    { "label": "Week", "pressed": true, "tap": { "action": "view_week" } }
+                ] }],
+                "end": [
+                    { "label": "Today", "tap": { "action": "today" } },
+                    { "label": "Jump to a date", "tap": { "action": "jump" } },
+                    { "label": "More", "menu": [{ "label": "Print", "action": "print" }] }
+                ]
+            }]
+        })),
+    );
+    let report = contract::check(&before, &after, &ContractWaivers::default(), "planner.json");
+    assert!(report.pass, "{:?}", report.findings);
+    assert!(labels(&after, "toolbar").contains(&"‹ Week".to_owned()), "{after:?}");
+    assert!(
+        labels(&after, "toolbar.menu").contains(&"Print".to_owned()),
+        "{after:?}"
+    );
+}
+
+#[test]
+fn timeline_tracks_fold_and_zoom_are_read() {
+    let inv = contract::extract(
+        "plan.json",
+        &blocks::Built::new(json!({
+            "type": "screen",
+            "id": "plan",
+            "blocks": [{
+                "type": "timeline",
+                "id": "tl",
+                "from": "2026-12-01",
+                "to": "2026-12-31",
+                "tracks": [{
+                    "id": "crew",
+                    "title": "Crew A",
+                    "bars": [],
+                    "actions": [
+                        { "label": "Assign", "action": "assign" },
+                        { "label": "More", "menu": [{ "label": "Archive", "action": "archive" }] }
+                    ],
+                    "children": [{
+                        "id": "ann",
+                        "title": "Ann",
+                        "bars": [],
+                        "tap": { "action": "open_ann" }
+                    }]
+                }]
+            }]
+        })),
+    );
+    let acts = labels(&inv, "timeline");
+    for want in ["Assign", "Crew A", "Ann", "zoom out", "fit to width", "zoom in"] {
+        assert!(acts.contains(&want.to_owned()), "{want}: {acts:?}");
+    }
+    assert!(labels(&inv, "timeline.menu").contains(&"Archive".to_owned()), "{inv:?}");
+    assert!(
+        inv.fields
+            .iter()
+            .any(|f| f.name == "zoom" && f.container == "timeline" && f.options.len() == 3),
+        "{inv:?}"
+    );
+}
+
+#[test]
+fn table_built_ins_follow_hide_and_export_says_what_the_page_says() {
+    let table = |hide: Value, export: Value| {
+        contract::extract(
+            "t.json",
+            &blocks::Built::new(json!({
+                "type": "screen",
+                "id": "s",
+                "blocks": [{
+                    "type": "table",
+                    "id": "t",
+                    "columns": [
+                        { "id": "a", "label": "Name" },
+                        { "id": "b", "label": "Amount", "kind": "number", "total": "sum" },
+                        { "id": "c", "label": "Note", "sort": false }
+                    ],
+                    "rows": [{ "id": "r1", "cells": { "a": "x", "b": 1, "c": "y" } }],
+                    "hide": hide,
+                    "export": export,
+                    "more": { "action": "next_page", "cursor": "2" }
+                }]
+            })),
+        )
+    };
+    let inv = table(json!([]), json!(["xlsx"]));
+    let acts = labels(&inv, "table");
+    for want in ["columns", "density", "Show more"] {
+        assert!(acts.contains(&want.to_owned()), "{want}: {acts:?}");
+    }
+    assert_eq!(labels(&inv, "table.total"), vec!["Total".to_owned()]);
+    assert_eq!(labels(&inv, "table.export"), vec!["export excel".to_owned()]);
+    let sort = inv.fields.iter().find(|f| f.name == "sort").expect("sort field");
+    assert_eq!(sort.options, vec!["Amount".to_owned(), "Name".to_owned()]);
+    assert!(inv.fields.iter().any(|f| f.name == "filter"), "{inv:?}");
+    let hidden = table(json!(["columns", "density"]), json!(["csv", "xlsx"]));
+    let acts = labels(&hidden, "table");
+    assert!(
+        !acts.contains(&"columns".to_owned()) && !acts.contains(&"density".to_owned()),
+        "{acts:?}"
+    );
+    assert_eq!(
+        labels(&hidden, "table.export"),
+        vec!["CSV".to_owned(), "Excel".to_owned()]
+    );
+}
+
+#[test]
+fn modal_close_and_cancel_are_actions() {
+    let modal = |variant: &str, ok: Value| {
+        contract::extract(
+            "m.json",
+            &blocks::Built::new(json!({
+                "type": "modal",
+                "id": "m",
+                "title": "Edit",
+                "variant": variant,
+                "ok": ok,
+                "cancel": "Keep editing",
+                "blocks": []
+            })),
+        )
+    };
+    let dialog = labels(&modal("dialog", json!("Save")), "modal");
+    assert!(
+        dialog.contains(&"close".to_owned()) && dialog.contains(&"Keep editing".to_owned()),
+        "{dialog:?}"
+    );
+    let read_only = labels(&modal("dialog", Value::Null), "modal");
+    assert_eq!(read_only, vec!["close".to_owned()]);
+    let alert = labels(&modal("alert", json!("Delete")), "modal");
+    assert!(
+        !alert.contains(&"close".to_owned()) && alert.contains(&"Keep editing".to_owned()),
+        "{alert:?}"
+    );
+}

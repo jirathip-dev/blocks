@@ -6,6 +6,7 @@ use super::extract_helpers::{
     collect_option_labels, confirm_destructive, extract_generic_disclosure, is_enabled, push_act, push_field_obj,
     push_kv_data, push_submit, push_submit_val, push_tap_action, shown_text, tap_href,
 };
+use super::extract_kinds::{extract_modal_dismiss, extract_table_builtins, extract_timeline, extract_toolbar};
 use super::{ActionItem, DataItem, DataKind, FieldItem, Inventory, ViewItem, ViewKind, INVENTORY_VERSION};
 use crate::built::{children, Built};
 use crate::guard::cx::{list, md_links, sends, text, Fields};
@@ -214,6 +215,8 @@ fn extract_kind(o: &Fields, kind: &str, at: &str, container: &str, inv: &mut Inv
     match kind {
         "screen" => extract_screen(o, at, inv),
         "modal" | "sheet" => extract_modal(o, at, container, inv),
+        "toolbar" => extract_toolbar(o, at, inv),
+        "timeline" => extract_timeline(o, at, inv),
         "section" => extract_section(o, at, container, inv),
         "button" => extract_button(o, at, container, inv),
         "row" => extract_row(o, at, container, inv),
@@ -317,6 +320,9 @@ fn extract_modal(o: &Fields, at: &str, container: &str, inv: &mut Inventory) {
             at: at.to_owned(),
             ..ActionItem::default()
         });
+    }
+    if text(o, "type") == Some("modal") {
+        extract_modal_dismiss(o, at, container, inv);
     }
 }
 
@@ -502,16 +508,7 @@ fn extract_table(o: &Fields, at: &str, inv: &mut Inventory) {
         extract_table_column(col, at, inv);
     }
     extract_table_summaries(o, at, inv);
-    if o.get("filter").and_then(Value::as_bool) == Some(true) {
-        inv.fields.push(FieldItem {
-            name: "filter".to_owned(),
-            label: Some("Filter".to_owned()),
-            kind: "search".to_owned(),
-            container: "table.filter".to_owned(),
-            at: at.to_owned(),
-            ..FieldItem::default()
-        });
-    }
+    extract_table_builtins(o, at, inv);
     if let Some(sel) = o.get("select").and_then(Value::as_object) {
         for act in list(sel, "actions") {
             let label = text(act, "label").unwrap_or_default().to_owned();
@@ -522,17 +519,6 @@ fn extract_table(o: &Fields, at: &str, inv: &mut Inventory) {
                 id,
                 destructive,
                 container: "table.bulk".to_owned(),
-                at: at.to_owned(),
-                ..ActionItem::default()
-            });
-        }
-    }
-    if let Some(exports) = o.get("export").and_then(Value::as_array) {
-        for fmt in exports.iter().filter_map(Value::as_str) {
-            inv.actions.push(ActionItem {
-                label: format!("Export {}", fmt.to_ascii_uppercase()),
-                id: Some(format!("export-{}", fmt.to_ascii_lowercase())),
-                container: "table.export".to_owned(),
                 at: at.to_owned(),
                 ..ActionItem::default()
             });

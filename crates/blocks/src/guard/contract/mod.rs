@@ -1,6 +1,7 @@
 mod diff;
 mod extract;
 mod extract_helpers;
+mod extract_kinds;
 
 use std::collections::BTreeSet;
 
