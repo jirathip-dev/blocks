@@ -120,7 +120,7 @@ checksum = "3ded4057c258ba199e2d26386d3af3780957ecaee6c4ef4041c6b4b8b97c0b06"
 
 [[package]]
 name = "blocks"
-version = "3.4.0"
+version = "3.4.1"
 dependencies = [
  "blocks-core",
  "blocks-guard",
@@ -132,7 +132,7 @@ dependencies = [
 
 [[package]]
 name = "blocks-cli"
-version = "3.4.0"
+version = "3.4.1"
 dependencies = [
  "blocks-core",
  "blocks-guard",
@@ -142,7 +142,7 @@ dependencies = [
 
 [[package]]
 name = "blocks-core"
-version = "3.4.0"
+version = "3.4.1"
 dependencies = [
  "blocks-macros",
  "schemars",
@@ -152,7 +152,7 @@ dependencies = [
 
 [[package]]
 name = "blocks-desk"
-version = "3.4.0"
+version = "3.4.1"
 dependencies = [
  "blocks-core",
  "blocks-desktop",
@@ -163,7 +163,7 @@ dependencies = [
 
 [[package]]
 name = "blocks-desktop"
-version = "3.4.0"
+version = "3.4.1"
 dependencies = [
  "blocks-core",
  "egui",
@@ -175,7 +175,7 @@ dependencies = [
 
 [[package]]
 name = "blocks-guard"
-version = "3.4.0"
+version = "3.4.1"
 dependencies = [
  "blocks-core",
  "schemars",
@@ -185,7 +185,7 @@ dependencies = [
 
 [[package]]
 name = "blocks-html"
-version = "3.4.0"
+version = "3.4.1"
 dependencies = [
  "blocks-core",
  "serde",
@@ -194,7 +194,7 @@ dependencies = [
 
 [[package]]
 name = "blocks-macros"
-version = "3.4.0"
+version = "3.4.1"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -203,7 +203,7 @@ dependencies = [
 
 [[package]]
 name = "blocks-server"
-version = "3.4.0"
+version = "3.4.1"
 dependencies = [
  "axum",
  "blocks-core",
@@ -217,7 +217,7 @@ dependencies = [
 
 [[package]]
 name = "blocks-site"
-version = "3.4.0"
+version = "3.4.1"
 dependencies = [
  "blocks-core",
  "blocks-html",
