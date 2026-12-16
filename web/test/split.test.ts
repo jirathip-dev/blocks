@@ -130,7 +130,7 @@ const cls = (c) => (e) => e.classList.contains(c);
 const byId = (e, id) => find(e, (x) => x.dataset.id === id && x.dataset.block);
 const tap = (e) => (find(e, cls("tap")) ?? find(e, (x) => x.onclick)).onclick();
 const split = (root) => find(root, cls("b-split"));
-const marked = (root) => all(root).filter((e) => e.tagName === "A" && e.getAttribute("aria-current") === "page").map((e) => find(e, cls("sdl")).textContent);
+const marked = (root) => [...new Set(all(root).filter((e) => e.tagName === "A" && e.getAttribute("aria-current") === "page").map((e) => find(e, cls("sdl")).textContent))];
 const rowsMarked = (root) => all(root).filter((e) => e.dataset.sheet && e.hasAttribute("aria-current")).map((e) => e.dataset.id);
 const shown = (root) => ({ list: find(find(root, cls("b-main")), cls("b-screen__title"))?.textContent, detail: find(find(root, cls("b-detail__body")), cls("b-screen__title"))?.textContent, at: split(root).dataset.detail });
 

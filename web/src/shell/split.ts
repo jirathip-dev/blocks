@@ -33,8 +33,10 @@ const without = (r: Route): Route => ({ node: r.node, ...(r.rest && { rest: r.re
 function mark(x: State) {
   for (const b of x.sides) {
     const links = [...b.querySelectorAll<HTMLAnchorElement>("a")].filter((a) => !a.matches(".sdb, .brand") && !a.closest(".b-trail"));
-    const at = current(x.route, links.map((a) => a.getAttribute("href") ?? ""));
-    links.forEach((a, i) => (i === at ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current")));
+    const hrefs = links.map((a) => a.getAttribute("href") ?? "");
+    const at = current(x.route, hrefs);
+    const href = at === undefined ? undefined : hrefs[at];
+    links.forEach((a, i) => (hrefs[i] === href ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current")));
   }
   for (const r of x.list.querySelectorAll<HTMLElement>(".tap")) if (r.dataset["sheet"]) r.toggleAttribute("aria-current", r.dataset["sheet"] === x.route.detail);
 }
