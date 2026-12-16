@@ -12882,6 +12882,24 @@ export const defs: Record<string, Shape> = {
           "null"
         ]
       },
+      "blocks": {
+        "items": {
+          "$ref": "#/$defs/Block"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "captions": {
+        "items": {
+          "$ref": "#/$defs/StoryCaption"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
       "compact": {
         "type": [
           "boolean",
@@ -12937,6 +12955,12 @@ export const defs: Record<string, Shape> = {
           "null"
         ]
       },
+      "repeat": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
       "show": {
         "anyOf": [
           {
@@ -12950,6 +12974,15 @@ export const defs: Record<string, Shape> = {
       "steps": {
         "items": {
           "$ref": "#/$defs/Stage"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "stories": {
+        "items": {
+          "$ref": "#/$defs/Storyline"
         },
         "type": [
           "array",
@@ -13003,7 +13036,8 @@ export const defs: Record<string, Shape> = {
         "enum": [
           "stepper",
           "dots",
-          "ticks"
+          "ticks",
+          "play"
         ],
         "type": "string"
       },
@@ -13052,6 +13086,110 @@ export const defs: Record<string, Shape> = {
     },
     "required": [
       "label"
+    ],
+    "type": "object"
+  },
+  "StoryCaption": {
+    "properties": {
+      "step": {
+        "minimum": 0,
+        "type": "integer"
+      },
+      "subtitle": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "title": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "title",
+      "step"
+    ],
+    "type": "object"
+  },
+  "StorySet": {
+    "properties": {
+      "mood": {
+        "$ref": "#/$defs/Mood"
+      },
+      "target": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "target",
+      "mood"
+    ],
+    "type": "object"
+  },
+  "StoryStep": {
+    "properties": {
+      "hide": {
+        "items": {
+          "type": "string"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "hold": {
+        "minimum": 0,
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "label": {
+        "type": "string"
+      },
+      "set": {
+        "items": {
+          "$ref": "#/$defs/StorySet"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "show": {
+        "items": {
+          "type": "string"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "label"
+    ],
+    "type": "object"
+  },
+  "Storyline": {
+    "properties": {
+      "id": {
+        "type": "string"
+      },
+      "label": {
+        "type": "string"
+      },
+      "steps": {
+        "items": {
+          "$ref": "#/$defs/StoryStep"
+        },
+        "type": "array"
+      }
+    },
+    "required": [
+      "id",
+      "label",
+      "steps"
     ],
     "type": "object"
   },

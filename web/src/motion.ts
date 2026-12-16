@@ -1,6 +1,6 @@
 const TILE = ".card,.st,.list>.row,.list>.rw,.form:not(.say),.choice,.secret,.run,.sp,.pg";
 
-const once = (e: Element, cls: string) => {
+export const once = (e: Element, cls: string) => {
   const end = (ev: Event) => {
     if (ev.target !== e) return;
     e.classList.remove(cls);

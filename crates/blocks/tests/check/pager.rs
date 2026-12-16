@@ -127,6 +127,6 @@ fn the_samples_pass_the_check() {
         .filter(|(k, _)| ["steps", "nav", "pagination"].contains(k))
         .map(|(_, b)| b)
         .collect();
-    assert_eq!(all.len(), 12);
+    assert_eq!(all.len(), 13);
     assert_eq!(Built::of(&Screen::new().id("s").blocks(all)).check(&[]), vec![]);
 }

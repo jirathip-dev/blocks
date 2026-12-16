@@ -5,8 +5,10 @@ import { h } from "./render/dom.ts";
 const views = new Map<string, Record<string, unknown>>();
 const MOST = 4;
 
-const calm = (e: Element) => matchMedia("(prefers-reduced-motion: reduce)").matches || getComputedStyle(e).getPropertyValue("--motion").trim() === "0";
+export const calm = (e: Element) => matchMedia("(prefers-reduced-motion: reduce)").matches || getComputedStyle(e).getPropertyValue("--motion").trim() === "0";
 
+export const SEEN = Array.from({ length: 21 }, (_, i) => i / 20);
+export const onScreen = (e: IntersectionObserverEntry | undefined) => !!e?.isIntersecting && (e.intersectionRatio >= 0.5 || e.intersectionRect.height * 2 >= (e.rootBounds?.height ?? innerHeight));
 export const scroller = (e: Element): Element => {
   for (let p = e.parentElement; p; p = p.parentElement) if (/auto|scroll/.test(getComputedStyle(p).overflowY) && p.scrollHeight > p.clientHeight) return p;
   return document.scrollingElement ?? document.documentElement;

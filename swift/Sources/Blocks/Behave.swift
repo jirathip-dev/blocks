@@ -246,6 +246,9 @@ public struct Behaviour: Equatable, Sendable {
         if b.type == "timeline", b.string("fold") == "one", let id = b.string("id"), !id.isEmpty {
             s[id] = openParent(b.list("tracks")).map(Lit.string) ?? .null
         }
+        if b.type == "steps", let id = b.string("id"), !id.isEmpty, let story = try? b.decode(Steps.self), story.plays {
+            s[id] = .string(story.held(story.at(nil)))
+        }
         for c in kids(b) { seed(c, &s) }
     }
 
@@ -266,6 +269,7 @@ public struct Behaviour: Equatable, Sendable {
             if let id { hidden.insert(id) }
             return
         }
+        if b.type == "steps", let id, let story = try? b.decode(Steps.self), story.plays { hidden.formUnion(story.hidden(story.at(state[id]))) }
         if Self.holds(b["enabled"], state) == false, let id { disabled.insert(id) }
         var failing = false
         for f in Self.fields(b) {

@@ -1,3 +1,4 @@
+mod play;
 mod ticks;
 
 use serde_json::Value;
@@ -162,8 +163,10 @@ fn bar(w: &mut W<'_>, r: &Value) {
 }
 
 pub(super) fn draw(w: &mut W<'_>, b: &Value) {
-    if get(b, "style") == Some("ticks") {
-        return ticks::draw(w, b);
+    match get(b, "style") {
+        Some("ticks") => return ticks::draw(w, b),
+        Some("play") => return play::draw(w, b),
+        _ => {}
     }
     let (steps, bars) = (list(b, "steps"), list(b, "bars"));
     let at = match get(b, "current") {

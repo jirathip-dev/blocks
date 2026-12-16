@@ -1,0 +1,510 @@
+{
+  "kind": "steps",
+  "id": "story",
+  "variant": null,
+  "drawn": "native",
+  "role": "region",
+  "name": "Watch a bird at work",
+  "children": [
+    {
+      "kind": "section",
+      "id": "story-stage",
+      "variant": null,
+      "drawn": "native",
+      "role": "region",
+      "name": "story-stage",
+      "children": [
+        {
+          "kind": "section",
+          "id": "story-mac",
+          "variant": null,
+          "drawn": "native",
+          "role": "region",
+          "name": "cooee · Mac",
+          "children": [
+            {
+              "kind": "message",
+              "id": "trip-mask",
+              "variant": "owner",
+              "drawn": "native",
+              "role": "article",
+              "name": "You",
+              "children": [
+                {
+                  "kind": "text",
+                  "id": "trip-mask-t",
+                  "variant": null,
+                  "drawn": "native",
+                  "role": "group",
+                  "name": "trip-mask-t",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "kind": "message",
+              "id": "trip-work",
+              "variant": "agent",
+              "drawn": "native",
+              "role": "article",
+              "name": "Pip",
+              "children": [
+                {
+                  "kind": "row",
+                  "id": "trip-work-0",
+                  "variant": null,
+                  "drawn": "native",
+                  "role": "group",
+                  "name": "Flights held",
+                  "children": []
+                },
+                {
+                  "kind": "row",
+                  "id": "trip-work-1",
+                  "variant": null,
+                  "drawn": "native",
+                  "role": "group",
+                  "name": "Two cabins picked",
+                  "children": []
+                },
+                {
+                  "kind": "row",
+                  "id": "trip-work-2",
+                  "variant": null,
+                  "drawn": "native",
+                  "role": "group",
+                  "name": "Three dinners",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "kind": "message",
+              "id": "trip-msum",
+              "variant": "agent",
+              "drawn": "native",
+              "role": "article",
+              "name": "Pip",
+              "children": [
+                {
+                  "kind": "text",
+                  "id": "trip-msum-h",
+                  "variant": null,
+                  "drawn": "native",
+                  "role": "group",
+                  "name": "trip-msum-h",
+                  "children": []
+                },
+                {
+                  "kind": "row",
+                  "id": "trip-msum-0",
+                  "variant": null,
+                  "drawn": "native",
+                  "role": "group",
+                  "name": "Flights held",
+                  "children": []
+                },
+                {
+                  "kind": "row",
+                  "id": "trip-msum-1",
+                  "variant": null,
+                  "drawn": "native",
+                  "role": "group",
+                  "name": "Two cabins picked",
+                  "children": []
+                },
+                {
+                  "kind": "row",
+                  "id": "trip-msum-2",
+                  "variant": null,
+                  "drawn": "native",
+                  "role": "group",
+                  "name": "Three dinners",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "kind": "message",
+              "id": "dinner-mask",
+              "variant": "owner",
+              "drawn": "hidden",
+              "role": "article",
+              "name": "You",
+              "children": []
+            },
+            {
+              "kind": "message",
+              "id": "dinner-work",
+              "variant": "agent",
+              "drawn": "hidden",
+              "role": "article",
+              "name": "Basil",
+              "children": []
+            },
+            {
+              "kind": "message",
+              "id": "dinner-msum",
+              "variant": "agent",
+              "drawn": "hidden",
+              "role": "article",
+              "name": "Basil",
+              "children": []
+            },
+            {
+              "kind": "message",
+              "id": "gift-mask",
+              "variant": "owner",
+              "drawn": "hidden",
+              "role": "article",
+              "name": "You",
+              "children": []
+            },
+            {
+              "kind": "message",
+              "id": "gift-work",
+              "variant": "agent",
+              "drawn": "hidden",
+              "role": "article",
+              "name": "Rosie",
+              "children": []
+            },
+            {
+              "kind": "message",
+              "id": "gift-msum",
+              "variant": "agent",
+              "drawn": "hidden",
+              "role": "article",
+              "name": "Rosie",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "section",
+          "id": "story-side",
+          "variant": null,
+          "drawn": "native",
+          "role": "region",
+          "name": "Mac · beside the chat",
+          "children": [
+            {
+              "kind": "card",
+              "id": "trip-plan",
+              "variant": null,
+              "drawn": "native",
+              "role": "group",
+              "name": "Runs on",
+              "children": [
+                {
+                  "kind": "row",
+                  "id": "trip-plan-r",
+                  "variant": null,
+                  "drawn": "native",
+                  "role": "group",
+                  "name": "Your AI plan",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "kind": "card",
+              "id": "trip-mem",
+              "variant": null,
+              "drawn": "native",
+              "role": "group",
+              "name": "Pip remembers",
+              "children": [
+                {
+                  "kind": "row",
+                  "id": "trip-know-0",
+                  "variant": null,
+                  "drawn": "native",
+                  "role": "group",
+                  "name": "No drives over 3 hours",
+                  "children": []
+                },
+                {
+                  "kind": "row",
+                  "id": "trip-know-1",
+                  "variant": null,
+                  "drawn": "native",
+                  "role": "group",
+                  "name": "Sam is vegetarian",
+                  "children": []
+                },
+                {
+                  "kind": "row",
+                  "id": "trip-home",
+                  "variant": null,
+                  "drawn": "native",
+                  "role": "group",
+                  "name": "Kept on this Mac",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "kind": "card",
+              "id": "dinner-plan",
+              "variant": null,
+              "drawn": "hidden",
+              "role": "group",
+              "name": "Runs on",
+              "children": []
+            },
+            {
+              "kind": "card",
+              "id": "dinner-mem",
+              "variant": null,
+              "drawn": "hidden",
+              "role": "group",
+              "name": "Basil remembers",
+              "children": []
+            },
+            {
+              "kind": "card",
+              "id": "gift-plan",
+              "variant": null,
+              "drawn": "hidden",
+              "role": "group",
+              "name": "Runs on",
+              "children": []
+            },
+            {
+              "kind": "card",
+              "id": "gift-mem",
+              "variant": null,
+              "drawn": "hidden",
+              "role": "group",
+              "name": "Rosie remembers",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "section",
+          "id": "story-phone",
+          "variant": null,
+          "drawn": "native",
+          "role": "region",
+          "name": "cooee · iPhone",
+          "children": [
+            {
+              "kind": "message",
+              "id": "trip-ask",
+              "variant": "owner",
+              "drawn": "native",
+              "role": "article",
+              "name": "You",
+              "children": [
+                {
+                  "kind": "text",
+                  "id": "trip-ask-t",
+                  "variant": null,
+                  "drawn": "native",
+                  "role": "group",
+                  "name": "trip-ask-t",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "kind": "message",
+              "id": "trip-nod",
+              "variant": "agent",
+              "drawn": "native",
+              "role": "article",
+              "name": "Pip",
+              "children": [
+                {
+                  "kind": "text",
+                  "id": "trip-nod-t",
+                  "variant": null,
+                  "drawn": "native",
+                  "role": "group",
+                  "name": "trip-nod-t",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "kind": "message",
+              "id": "trip-recall",
+              "variant": "agent",
+              "drawn": "native",
+              "role": "article",
+              "name": "Pip",
+              "children": [
+                {
+                  "kind": "text",
+                  "id": "trip-recall-t",
+                  "variant": null,
+                  "drawn": "native",
+                  "role": "group",
+                  "name": "trip-recall-t",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "kind": "message",
+              "id": "trip-away",
+              "variant": "system",
+              "drawn": "native",
+              "role": "article",
+              "name": "cooee",
+              "children": [
+                {
+                  "kind": "text",
+                  "id": "trip-away-t",
+                  "variant": null,
+                  "drawn": "native",
+                  "role": "group",
+                  "name": "trip-away-t",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "kind": "message",
+              "id": "trip-sum",
+              "variant": "agent",
+              "drawn": "native",
+              "role": "article",
+              "name": "Pip",
+              "children": [
+                {
+                  "kind": "text",
+                  "id": "trip-sum-h",
+                  "variant": null,
+                  "drawn": "native",
+                  "role": "group",
+                  "name": "trip-sum-h",
+                  "children": []
+                },
+                {
+                  "kind": "row",
+                  "id": "trip-sum-0",
+                  "variant": null,
+                  "drawn": "native",
+                  "role": "group",
+                  "name": "Flights held",
+                  "children": []
+                },
+                {
+                  "kind": "row",
+                  "id": "trip-sum-1",
+                  "variant": null,
+                  "drawn": "native",
+                  "role": "group",
+                  "name": "Two cabins picked",
+                  "children": []
+                },
+                {
+                  "kind": "row",
+                  "id": "trip-sum-2",
+                  "variant": null,
+                  "drawn": "native",
+                  "role": "group",
+                  "name": "Three dinners",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "kind": "message",
+              "id": "dinner-ask",
+              "variant": "owner",
+              "drawn": "hidden",
+              "role": "article",
+              "name": "You",
+              "children": []
+            },
+            {
+              "kind": "message",
+              "id": "dinner-nod",
+              "variant": "agent",
+              "drawn": "hidden",
+              "role": "article",
+              "name": "Basil",
+              "children": []
+            },
+            {
+              "kind": "message",
+              "id": "dinner-recall",
+              "variant": "agent",
+              "drawn": "hidden",
+              "role": "article",
+              "name": "Basil",
+              "children": []
+            },
+            {
+              "kind": "message",
+              "id": "dinner-away",
+              "variant": "system",
+              "drawn": "hidden",
+              "role": "article",
+              "name": "cooee",
+              "children": []
+            },
+            {
+              "kind": "message",
+              "id": "dinner-sum",
+              "variant": "agent",
+              "drawn": "hidden",
+              "role": "article",
+              "name": "Basil",
+              "children": []
+            },
+            {
+              "kind": "message",
+              "id": "gift-ask",
+              "variant": "owner",
+              "drawn": "hidden",
+              "role": "article",
+              "name": "You",
+              "children": []
+            },
+            {
+              "kind": "message",
+              "id": "gift-nod",
+              "variant": "agent",
+              "drawn": "hidden",
+              "role": "article",
+              "name": "Rosie",
+              "children": []
+            },
+            {
+              "kind": "message",
+              "id": "gift-recall",
+              "variant": "agent",
+              "drawn": "hidden",
+              "role": "article",
+              "name": "Rosie",
+              "children": []
+            },
+            {
+              "kind": "message",
+              "id": "gift-away",
+              "variant": "system",
+              "drawn": "hidden",
+              "role": "article",
+              "name": "cooee",
+              "children": []
+            },
+            {
+              "kind": "message",
+              "id": "gift-sum",
+              "variant": "agent",
+              "drawn": "hidden",
+              "role": "article",
+              "name": "Rosie",
+              "children": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

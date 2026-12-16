@@ -1,11 +1,16 @@
+mod play;
+
 use serde::{Deserialize, Serialize};
+
+pub(crate) use play::StoryRefs;
+pub use play::{StoryCaption, StorySet, StoryStep, Storyline};
 
 use crate::kind::{Bar, Block, Fallback, Fields, Fit, Row, Section, Shown, Stage, Tap, Tone, Toned};
 
 listed! { 29: Steps(Steps) = "steps" }
 old! { "steps" . "bars" => "a `section` of rows, each with its `bar`", gone: 4 }
 
-words!(StepsStyle { Stepper, Dots, Ticks });
+words!(StepsStyle { Stepper, Dots, Ticks, Play });
 
 wire! {
     /// One tick of a `ticks` strip: its label, tone, a meta line for its hint, whether it is the current one, and a tap.
@@ -19,7 +24,7 @@ wire! {
 }
 
 kind! {
-    /// A stepper of named steps with its current one; `style` "dots" draws a compact track of dots (the desktop renderer draws the normal stepper); `style` "ticks" draws `items` as a strip of status ticks, oldest first (an uptime bar, a run history or a compact stage strip) under `title`, `summary` and `tone`, between `from` and `to`: with no tap on any tick the strip is one group read by arrow keys and scrub, else each tick is a button.
+    /// A stepper of named steps with its current one; `style` "dots" draws a compact track of dots (the desktop renderer draws the normal stepper); `style` "ticks" draws `items` as a strip of status ticks, oldest first (an uptime bar, a run history or a compact stage strip) under `title`, `summary` and `tone`, between `from` and `to`: with no tap on any tick the strip is one group read by arrow keys and scrub, else each tick is a button; `style` "play" plays a scripted demo named `title`: chips pick one of its `stories`, each step shows and hides blocks by id anywhere on the screen (a device's too) and the blocks it adds rise in; `captions` jump to their step and the current one is lit; it plays once on screen (`repeat` goes round again), any tap or key stops that and a tap on its `blocks` steps on; with Reduce Motion or no script it shows the first story's last step; it needs an `id`, which holds its step in local state.
     pub struct Steps {
         id: Option<String>,
         title: Option<String>,
@@ -36,6 +41,10 @@ kind! {
         to: Option<String>,
         compact: Option<bool>,
         empty: Option<String>,
+        stories: Option<Vec<Storyline>>,
+        captions: Option<Vec<StoryCaption>>,
+        repeat: Option<bool>,
+        blocks: Option<Vec<Block>>,
     }
 }
 
@@ -138,6 +147,7 @@ pub(super) fn sample() -> Vec<Block> {
             .done(true),
     ))];
     out.extend(ticks());
+    out.push(play::sample());
     out
 }
 
@@ -181,6 +191,9 @@ impl Steps {
     }
 
     fn unfit(&self) -> Option<String> {
+        if self.plays() {
+            return self.unfit_play();
+        }
         if self.ticks() {
             return self.unfit_ticks();
         }

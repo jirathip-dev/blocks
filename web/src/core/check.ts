@@ -1,6 +1,7 @@
 import { defs, type Fault, kinds, type Shape } from "../gen/shapes.ts";
 import type { Built } from "./built.ts";
 import { WORDS } from "./gesture.ts";
+import { StoryRefs, storyUnfit } from "./kind/steps/play.ts";
 
 type Obj = Record<string, unknown>;
 
@@ -325,6 +326,7 @@ class Walk {
   keys: string[] = [];
   rows = new Set<string>();
   aims: [string, string][] = [];
+  stage = new StoryRefs();
   lands: [string, string, string][] = [];
   out: Fault[] = [];
   app: readonly string[];
@@ -345,7 +347,7 @@ class Walk {
       const first = this.ids.get(id);
       this.ids.set(id, at);
       if (first !== undefined) this.out.push({ fault: "twice", id, at: [first, at] });
-    } else if (kind === "island" || tlNeed || WORDS.some((w) => isObj(v[w]))) this.out.push({ fault: "unnamed", kind });
+    } else if (kind === "island" || (kind === "steps" && v["style"] === "play") || tlNeed || WORDS.some((w) => isObj(v[w]))) this.out.push({ fault: "unnamed", kind });
     const core = KINDS.includes(kind);
     const fallback = isObj(v["fallback"]) ? str(v["fallback"]["title"]) : undefined;
     if ((kind === "island" || (this.app.includes(kind) && !core)) && !fallback) this.out.push({ fault: "bare", kind, id: id ?? "" });
@@ -411,7 +413,7 @@ class Walk {
       for (const field of sorted(top)) if (!(field in known) && field !== "type" && field !== "fallback") this.out.push({ fault: "extra", kind, field });
       const why =
         kind === "steps"
-          ? unplaced(top)
+          ? (storyUnfit(top) ?? unplaced(top))
           : kind === "row"
             ? unrow(top, o)
             : kind === "stat"
@@ -450,6 +452,7 @@ class Walk {
     for (const n of names) if (typeof n === "string") this.keys.push(n);
     const id = str(o["id"]);
     if ((kind === "list" || kind === "table") && id !== undefined) this.rows.add(id);
+    if (kind === "message" || kind === "steps") this.stage.walk(kind, o, id, this.keys);
     for (const f of fields) if (isObj(f) && f["type"] === "search" && typeof f["name"] === "string" && typeof f["filters"] === "string") this.aims.push([f["name"], f["filters"]]);
   }
 }
@@ -470,6 +473,7 @@ export function check(screen: unknown, app: readonly string[] = []): Fault[] {
   if (isObj(screen) && isObj(screen["state"])) w.keys.push(...sorted(screen["state"]));
   w.block(screen, "", "");
   for (const [field, id] of w.aims) if (!w.rows.has(id)) w.out.push({ fault: "aim", field, id });
+  w.out.push(...w.stage.faults(w.ids));
   for (const [holder, item, on] of w.lands) if (`${w.ids.get(on) ?? holder}/`.startsWith(`${holder}/`)) w.out.push({ fault: "land", item, on });
   const declared = new Set<string>();
   const twice = w.keys.filter((k) => declared.has(k) || !declared.add(k));

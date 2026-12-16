@@ -1,5 +1,6 @@
 import type { Lit } from "../gen/types.ts";
 import { WORDS } from "./gesture.ts";
+import { storyHides, storySeed } from "./kind/steps/play.ts";
 
 /// A screen's local state: a value by key.
 export type State = Record<string, Lit>;
@@ -183,6 +184,7 @@ function seedKind(b: Rec, s: State): void {
   if (b["type"] === "pagination" && typeof b["name"] === "string" && b["name"] !== "") s[b["name"]] = plain(b["page"] ?? null);
   if (b["type"] === "stat" && rec(b["pick"]) && typeof b["pick"]["name"] === "string" && b["pick"]["name"] !== "") s[b["pick"]["name"]] = plain(b["pick"]["default"] ?? null);
   if (b["type"] === "timeline" && b["fold"] === "one" && typeof b["id"] === "string" && b["id"] !== "") s[b["id"]] = openParentId(list(b["tracks"]));
+  storySeed(b, s);
 }
 
 function seedFilter(b: Rec, s: State): void {
@@ -225,6 +227,7 @@ export function view(screen: unknown, s: State): View {
       if (id !== undefined) v.hidden.add(id);
       return;
     }
+    storyHides(b, s, id, v.hidden);
     if (holds(b["enabled"], s) === false && id !== undefined) v.disabled.add(id);
     let failing = false;
     for (const f of named(b)) {

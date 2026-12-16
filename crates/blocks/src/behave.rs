@@ -6,7 +6,7 @@ use serde_json::Value;
 use crate::built::{children, Built};
 use crate::expr::{eval, text, Expr, Lit, Pattern, State};
 use crate::gesture::Word;
-use crate::kind::{Check, Fields, Lines};
+use crate::kind::{Check, Fields, Lines, Steps};
 
 /// What the state makes of a screen: hidden blocks and fields, disabled controls and acts, messages, bound values.
 #[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
@@ -193,6 +193,12 @@ fn seed(b: &Value, s: &mut State) {
     }
     match o.get("type").and_then(Value::as_str) {
         Some("pagination") => seed_named(o, "page", s),
+        Some("steps") => {
+            let id = o.get("id").and_then(Value::as_str).filter(|n| !n.is_empty());
+            if let (Some(id), Some(story)) = (id, played(b)) {
+                s.insert(id.into(), Lit::Str(story.start()));
+            }
+        }
         Some("filter") => crate::kind::Filter::seed_state(o, s),
         Some("stat") => {
             if let Some(pick) = o.get("pick").and_then(Value::as_object) {
@@ -233,12 +239,32 @@ pub fn view(screen: &Built, state: &State) -> View {
     v
 }
 
+fn played(b: &Value) -> Option<Steps> {
+    Steps::deserialize(b).ok().filter(Steps::plays)
+}
+
+fn staged(b: &Value, state: &State, v: &mut View) {
+    let Some(id) = b.get("id").and_then(Value::as_str) else {
+        return;
+    };
+    let Some(story) = played(b) else { return };
+    let held = match state.get(id) {
+        Some(Lit::Str(h)) => Some(h.as_str()),
+        _ => None,
+    };
+    let (i, n) = story.at(held);
+    v.hidden.extend(story.hidden(i, n));
+}
+
 fn walk(b: &Value, state: &State, v: &mut View) {
     let Some(o) = b.as_object() else { return };
     let id = o.get("id").and_then(Value::as_str).map(String::from);
     if holds(b, "show", state) == Some(false) {
         v.hidden.extend(id);
         return;
+    }
+    if o.get("type").and_then(Value::as_str) == Some("steps") {
+        staged(b, state, v);
     }
     if holds(b, "enabled", state) == Some(false) {
         v.disabled.extend(id.clone());

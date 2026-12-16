@@ -122,7 +122,12 @@ fn start_takes_the_screen_state_each_field_value_and_the_first_chip() {
     assert_eq!(s.get("ada"), Some(&Lit::Str("8".into())));
     assert_eq!(s.get("bo"), Some(&Lit::Bool(false)));
     assert_eq!(s.get("pg"), Some(&Lit::Num(3.into())));
+    assert_eq!(s.get("tour"), Some(&Lit::Str("a/2".into())));
     let v = view(&screen(), &s);
+    assert_eq!(
+        v.hidden.iter().filter(|h| h.starts_with('t')).collect::<Vec<_>>(),
+        ["t1", "t3"]
+    );
     assert_eq!(v.says.get("email").map(String::as_str), Some("Enter an email"));
 }
 

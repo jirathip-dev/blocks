@@ -624,11 +624,19 @@ export type StepSlide = { field: string; to: number };
 
 export type StepType = { id: string; text: string };
 
-export type Steps = { bars?: Bar[] | null; compact?: boolean | null; current?: string | null; done?: boolean | null; empty?: string | null; fallback?: Fallback | null; from?: string | null; id?: string | null; items?: StepsTick[] | null; show?: Expr | null; steps?: Stage[] | null; style?: StepsStyle | null; summary?: string | null; title?: string | null; to?: string | null; tone?: Tone | null };
+export type Steps = { bars?: Bar[] | null; blocks?: Block[] | null; captions?: StoryCaption[] | null; compact?: boolean | null; current?: string | null; done?: boolean | null; empty?: string | null; fallback?: Fallback | null; from?: string | null; id?: string | null; items?: StepsTick[] | null; repeat?: boolean | null; show?: Expr | null; steps?: Stage[] | null; stories?: Storyline[] | null; style?: StepsStyle | null; summary?: string | null; title?: string | null; to?: string | null; tone?: Tone | null };
 
-export type StepsStyle = "stepper" | "dots" | "ticks";
+export type StepsStyle = "stepper" | "dots" | "ticks" | "play";
 
 export type StepsTick = { current?: boolean | null; label: string; meta?: string | null; tap?: Tap | null; tone?: Tone | null };
+
+export type StoryCaption = { step: number; subtitle?: string | null; title: string };
+
+export type StorySet = { mood: Mood; target: string };
+
+export type StoryStep = { hide?: string[] | null; hold?: number | null; label: string; set?: StorySet[] | null; show?: string[] | null };
+
+export type Storyline = { id: string; label: string; steps: StoryStep[] };
 
 export type Submit = { action: string; empty?: boolean | null; label: string; off?: boolean | null; values?: Record<string, unknown> | null };
 

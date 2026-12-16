@@ -128,7 +128,7 @@ pub(crate) enum Spot<'a> {
 }
 
 #[cfg(any(test, feature = "schema"))]
-pub(crate) const HOSTS: [(&str, &str); 14] = [
+pub(crate) const HOSTS: [(&str, &str); 15] = [
     ("screen", "blocks"),
     ("carousel", "blocks"),
     ("modal", "blocks"),
@@ -143,6 +143,7 @@ pub(crate) const HOSTS: [(&str, &str); 14] = [
     ("table", "rows"),
     ("tokens", "rows"),
     ("hover_card", "blocks"),
+    ("steps", "blocks"),
 ];
 
 #[cfg(any(test, feature = "schema"))]
@@ -168,6 +169,7 @@ impl Block {
             Self::Message(b) => b.blocks.as_ref(),
             Self::Tool(b) => b.blocks.as_ref(),
             Self::HoverCard(b) => Some(&b.blocks),
+            Self::Steps(b) => b.blocks.as_ref(),
             _ => None,
         }
     }
@@ -185,6 +187,7 @@ impl Block {
             (Self::Message(a), Self::Message(o)) => a.blocks.clone_from(&o.blocks),
             (Self::Tool(a), Self::Tool(o)) => a.blocks.clone_from(&o.blocks),
             (Self::HoverCard(a), Self::HoverCard(o)) => a.blocks.clone_from(&o.blocks),
+            (Self::Steps(a), Self::Steps(o)) => a.blocks.clone_from(&o.blocks),
             (Self::Text(a), Self::Text(o)) | (Self::Prose(a), Self::Prose(o)) => a.parts.clone_from(&o.parts),
             _ => {}
         }
@@ -211,6 +214,7 @@ impl Block {
             Self::Message(b) => Kids::Blocks(b.blocks.get_or_insert_with(Vec::new)),
             Self::Tool(b) => Kids::Blocks(b.blocks.get_or_insert_with(Vec::new)),
             Self::HoverCard(b) => Kids::Blocks(&mut b.blocks),
+            Self::Steps(b) => Kids::Blocks(b.blocks.get_or_insert_with(Vec::new)),
             Self::Scene(b) => Kids::Lanes(b.lanes.get_or_insert_with(Vec::new)),
             Self::Row(b) => Kids::Rounds(b.rounds.get_or_insert_with(Vec::new)),
             Self::Table(b) => Kids::Rows(&mut b.rows),
@@ -230,6 +234,7 @@ impl Block {
             Self::Message(b) => b.blocks.iter_mut().collect(),
             Self::Tool(b) => b.blocks.iter_mut().collect(),
             Self::HoverCard(b) => vec![&mut b.blocks],
+            Self::Steps(b) => b.blocks.iter_mut().collect(),
             Self::Row(b) => b
                 .rounds
                 .iter_mut()

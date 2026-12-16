@@ -142,6 +142,7 @@ struct Walk<'a> {
     keys: Vec<String>,
     rows: BTreeSet<String>,
     aims: Vec<(String, String)>,
+    stage: crate::kind::StoryRefs,
     lands: Vec<land::Land>,
     out: Vec<Fault>,
 }
@@ -149,11 +150,7 @@ struct Walk<'a> {
 impl Walk<'_> {
     fn block(&mut self, v: &Value, at: &str, scope: &str) {
         let Value::Object(o) = v else {
-            let why = "a block that is no object".into();
-            return self.out.push(Fault::Shape {
-                kind: String::new(),
-                why,
-            });
+            return self.out.push(shape("", "a block that is no object"));
         };
         let k = kind(o).to_string();
         let id = o.get("id").and_then(Value::as_str);
@@ -168,6 +165,7 @@ impl Walk<'_> {
                 }
             }
             None if k == "island"
+                || (k == "steps" && o.get("style").and_then(Value::as_str) == Some("play"))
                 || (k == "section"
                     && (o.get("fold").is_some_and(Value::is_object)
                         || o.get("column")
@@ -216,10 +214,7 @@ impl Walk<'_> {
         } else {
             return;
         };
-        self.out.push(Fault::Shape {
-            kind: "section".into(),
-            why: why.into(),
-        });
+        self.out.push(shape("section", why));
     }
 
     fn sends(&mut self, v: &Value, at: &str, scope: &str) {
@@ -269,10 +264,7 @@ impl Walk<'_> {
             v.get("name").and_then(Value::as_str)
         }
         match Block::read(k, top) {
-            Err(e) => self.out.push(Fault::Shape {
-                kind: k.into(),
-                why: e.to_string(),
-            }),
+            Err(e) => self.out.push(shape(k, e.to_string())),
             Ok(b) => {
                 let extra = b.more().into_iter().flat_map(Map::keys).filter(|f| *f != "fallback");
                 let extra = extra.map(|f| Fault::Extra {
@@ -303,8 +295,16 @@ impl Walk<'_> {
                 }
             }
             "list" | "table" => self.rows.extend(o.get("id").and_then(Value::as_str).map(Into::into)),
+            "message" | "steps" => self.stage.walk(k, o, &mut self.keys),
             _ => {}
         }
+    }
+}
+
+fn shape(kind: &str, why: impl Into<String>) -> Fault {
+    Fault::Shape {
+        kind: kind.into(),
+        why: why.into(),
     }
 }
 
@@ -347,6 +347,7 @@ impl Built {
         w.block(&self.0, "", "");
         let aims = w.aims.into_iter().filter(|(_, id)| !w.rows.contains(id));
         w.out.extend(aims.map(|(field, id)| Fault::Aim { field, id }));
+        w.out.extend(std::mem::take(&mut w.stage).faults(&w.ids));
         w.out.extend(land::faults(w.lands, &w.ids));
         let (mut declared, mut state) = (BTreeSet::new(), BTreeSet::new());
         state.extend(w.keys.iter().filter(|k| !declared.insert(k.as_str())).cloned());

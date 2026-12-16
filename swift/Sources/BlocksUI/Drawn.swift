@@ -104,6 +104,7 @@ extension Block {
             case .modal(let b) where b.variant == .alert, .sheet(let b) where b.variant == .alert: "alertdialog"
             case .alert(let b) where b.tone == .bad: "alert"
             case .toolbar(let b) where b.style == .status: "status"
+            case .steps(let b) where b.plays: "region"
             default: Self.roles[head.type] ?? "group"
             }
         let id = head.id.flatMap { $0.isEmpty ? nil : $0 }

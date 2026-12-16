@@ -2,6 +2,7 @@ import { toneVar } from "../../core/text.ts";
 import type { Bar, Stage, Steps } from "../../gen/types.ts";
 import { acts, sends, urlOf } from "../act.ts";
 import { fallback } from "../block.ts";
+import { stepsPlay } from "./steps/play.ts";
 import { ticks } from "./steps/ticks.ts";
 import type { Ctx } from "../ctx.ts";
 import { el, h, href } from "../dom.ts";
@@ -73,6 +74,7 @@ function bar(r: Bar): HTMLElement {
 
 export function steps(b: Steps, c: Ctx): HTMLElement {
   if (b.style === "ticks") return ticks(b, c);
+  if (b.style === "play") return stepsPlay(b, c) ?? fallback(b, c);
   const list = b.steps ?? [];
   const bars = b.bars ?? [];
   const n = list.length;

@@ -2,7 +2,7 @@ import { hooks, names, roles } from "../gen/hooks.ts";
 import { LOADING } from "./kind/skeleton.ts";
 import { windowed } from "./windowed.ts";
 import type { Block, Lit, Screen, TreeDrawn, TreeNode } from "../gen/types.ts";
-import { evaluate, openParentId, type State } from "./eval.ts";
+import { evaluate, openParentId, type State, view } from "./eval.ts";
 import { isSettledTool, messageRuns } from "./kind/message.ts";
 
 export type Blk = { [k: string]: unknown };
@@ -127,22 +127,24 @@ export function role(b: Blk, kind: string): string {
   if ((kind === "modal" || kind === "sheet") && b["variant"] === "alert") return "alertdialog";
   if (kind === "alert" && b["tone"] === "bad") return "alert";
   if (kind === "toolbar" && b["style"] === "status") return "status";
+  if (kind === "steps" && b["style"] === "play") return "region";
   return roles[kind] ?? "group";
 }
 
-function node(v: unknown, kinds: readonly string[], state: State): TreeNode {
+function node(v: unknown, kinds: readonly string[], state: State, hide: ReadonlySet<string>): TreeNode {
   const b = isBlk(v) ? v : {};
   const kind = str(b, "type") ?? "";
   const field = Object.entries(hooks).find(([k]) => k === kind)?.[1].variant;
   const variant = field ? str(b, field) : null;
   const shown = "show" in b && isExpr(b["show"]) ? evaluate(b["show"], state) : true;
-  const off = shown === null || shown === false;
+  const id = str(b, "id");
+  const off = shown === null || shown === false || (id !== null && hide.has(id));
   const drawn: TreeDrawn = off ? "hidden" : kinds.includes(kind) ? "native" : "fallback";
   const split = drawn === "native" ? columns(b) : null;
   const veiled = split && isBlk(b["pill"]) && b["pill"]["open"] !== true ? split[3] : [];
   const entries = drawn === "native" && kind === "list" && b["style"] === "feed";
   const kid = (c: unknown): TreeNode => {
-    const n = node(c, kinds, state);
+    const n = node(c, kinds, state, hide);
     const m = entries && n.kind === "row" ? { ...n, role: "group" } : n;
     return veiled.some((x) => x === c) ? { ...m, drawn: "hidden", children: [] } : m;
   };
@@ -154,7 +156,8 @@ export function tree(screen: Block, kinds: readonly string[], state?: State): Tr
   const b: Blk = screen;
   const own: State = {};
   for (const [k, v] of Object.entries(isBlk(b["state"]) ? b["state"] : {})) if (isLit(v)) own[k] = v;
-  return node(b, kinds, state ?? own);
+  const st = state ?? own;
+  return node(b, kinds, st, view(b, st).hidden);
 }
 
 const who = (n: TreeNode) => `${n.kind}${n.id ? `#${n.id}` : ""}`;

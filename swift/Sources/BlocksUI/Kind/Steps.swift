@@ -10,6 +10,8 @@ internal struct StepsBlock: View {
         let bars = block.bars ?? []
         if block.style == .ticks {
             TicksBlock(block: block)
+        } else if block.plays {
+            StepsPlayBlock(block: block)
         } else if !steps.isEmpty, let at = place(steps) {
             if block.style == .dots {
                 dots(steps, at)

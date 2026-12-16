@@ -14504,11 +14504,29 @@
     },
     "Steps": {
       "additionalProperties": true,
-      "description": "A stepper of named steps with its current one; `style` \"dots\" draws a compact track of dots (the desktop renderer draws the normal stepper); `style` \"ticks\" draws `items` as a strip of status ticks, oldest first (an uptime bar, a run history or a compact stage strip) under `title`, `summary` and `tone`, between `from` and `to`: with no tap on any tick the strip is one group read by arrow keys and scrub, else each tick is a button.",
+      "description": "A stepper of named steps with its current one; `style` \"dots\" draws a compact track of dots (the desktop renderer draws the normal stepper); `style` \"ticks\" draws `items` as a strip of status ticks, oldest first (an uptime bar, a run history or a compact stage strip) under `title`, `summary` and `tone`, between `from` and `to`: with no tap on any tick the strip is one group read by arrow keys and scrub, else each tick is a button; `style` \"play\" plays a scripted demo named `title`: chips pick one of its `stories`, each step shows and hides blocks by id anywhere on the screen (a device's too) and the blocks it adds rise in; `captions` jump to their step and the current one is lit; it plays once on screen (`repeat` goes round again), any tap or key stops that and a tap on its `blocks` steps on; with Reduce Motion or no script it shows the first story's last step; it needs an `id`, which holds its step in local state.",
       "properties": {
         "bars": {
           "items": {
             "$ref": "#/$defs/Bar"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "blocks": {
+          "items": {
+            "$ref": "#/$defs/Block"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "captions": {
+          "items": {
+            "$ref": "#/$defs/StoryCaption"
           },
           "type": [
             "array",
@@ -14570,6 +14588,12 @@
             "null"
           ]
         },
+        "repeat": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
         "show": {
           "anyOf": [
             {
@@ -14583,6 +14607,15 @@
         "steps": {
           "items": {
             "$ref": "#/$defs/Stage"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "stories": {
+          "items": {
+            "$ref": "#/$defs/Storyline"
           },
           "type": [
             "array",
@@ -14636,7 +14669,8 @@
           "enum": [
             "stepper",
             "dots",
-            "ticks"
+            "ticks",
+            "play"
           ],
           "type": "string"
         },
@@ -14686,6 +14720,116 @@
       },
       "required": [
         "label"
+      ],
+      "type": "object"
+    },
+    "StoryCaption": {
+      "description": "A caption under the stage: its `title`, `subtitle` and the `step` (from 1) a tap jumps to; it is lit from that step until the next caption's.",
+      "properties": {
+        "step": {
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "subtitle": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "title": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "title",
+        "step"
+      ],
+      "type": "object"
+    },
+    "StorySet": {
+      "description": "A step's state change on one block: the `mood` of the message `target` names.",
+      "properties": {
+        "mood": {
+          "$ref": "#/$defs/Mood"
+        },
+        "target": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "target",
+        "mood"
+      ],
+      "type": "object"
+    },
+    "StoryStep": {
+      "description": "One step of a storyline: its `label` read out, the block ids it `show`s and `hide`s, the moods it `set`s and how long it holds in ms (default 2000).",
+      "properties": {
+        "hide": {
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "hold": {
+          "format": "uint32",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "label": {
+          "type": "string"
+        },
+        "set": {
+          "items": {
+            "$ref": "#/$defs/StorySet"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "show": {
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "label"
+      ],
+      "type": "object"
+    },
+    "Storyline": {
+      "description": "One storyline a chip picks: its `id`, its chip `label` and its ordered `steps`.",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "steps": {
+          "items": {
+            "$ref": "#/$defs/StoryStep"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "label",
+        "steps"
       ],
       "type": "object"
     },

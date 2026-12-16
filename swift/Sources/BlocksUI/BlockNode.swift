@@ -5,6 +5,7 @@ import SwiftUI
 public struct BlockNode: View {
     @Environment(\.behaved) private var behaved
     @Environment(\.appBlocks) private var appBlocks
+    @Environment(\.look) private var look
     private let block: Block
 
     public init(block: Block) {
@@ -17,6 +18,7 @@ public struct BlockNode: View {
         } else {
             drawn.disabled(!["form", "config"].contains(block.type) && block.id.map(behaved.view.disabled.contains) == true)
                 .hinted(block.buttonHint)
+                .transition(.opacity.combined(with: .offset(y: look.tiles?.rise ?? 0)))
         }
     }
 

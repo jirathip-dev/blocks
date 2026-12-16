@@ -1774,6 +1774,15 @@ span.pnp[aria-current]{background:var(--l);color:var(--bg);font-weight:600}
 .pns{display:inline-flex;align-items:center;gap:var(--s2);color:var(--mute);font-size:var(--fs-meta)}
 .pns select{box-sizing:border-box;height:44px;font-size:var(--fs)}
 @container (width < 600px){.pnl{order:-1;flex:1 0 100%;justify-content:space-between}.pnn{display:none}.pno{display:block}}
+.sty{display:flex;flex-direction:column;gap:var(--s2);margin:var(--seam) 0}
+.sty-h{display:flex;align-items:center;gap:var(--s2)}
+.sty-c.chips{flex:1;min-width:0;margin:0}
+.sty-c button[aria-checked=true]>span::before{visibility:visible}
+.sty-p{flex:none}
+.sty-l{margin:0}
+.sty-k{list-style:none;margin:0;padding:0}
+.sty-k :is(button,a).oc-card[aria-current=step]{box-shadow:inset 0 0 0 var(--ring) var(--l)}
+.sty-in{animation:b-settle calc(var(--enter) * 2 * var(--motion,1)) var(--ease) backwards}
 .plot{container-type:inline-size;padding:var(--s2) var(--s3) var(--s3);--plh:calc(12.5 * var(--s4))}
 .plot .plt{font-weight:600}
 .pll{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--s1) var(--s4);margin:var(--s1) 0 var(--s2);font-size:var(--fs-meta);color:var(--mute)}

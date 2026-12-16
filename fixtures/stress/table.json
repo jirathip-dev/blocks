@@ -78,6 +78,7 @@
   "steps": { "long": ["title", "label", "sub"], "empty": "steps", "many": "steps" },
   "steps-gates": { "long": ["title", "summary", "label", "meta", "from", "to"], "empty": "items", "many": "items" },
   "steps-stages": { "long": ["title", "summary", "label", "meta", "from", "to"], "empty": "items", "many": "items" },
+  "steps-story": { "long": ["title", "label", "subtitle"], "empty": "captions", "many": "stories" },
   "steps-uptime": { "long": ["title", "summary", "label", "meta", "from", "to"], "empty": "items", "many": "items" },
   "skeleton": { "why": "a placeholder writes no text of its own, and its lines, rows and columns are capped counts (Skeleton::unfit), not a list to empty or repeat" },
   "skeleton-lanes": { "long": ["label"], "why": "its rows are a capped count (Skeleton::unfit), not a list to empty or repeat" },

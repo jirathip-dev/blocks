@@ -87,6 +87,7 @@ pub fn a11y(v: &Value) -> (&str, &str) {
         "modal" | "sheet" if text_of(v, "variant") == Some("alert") => "alertdialog",
         "alert" if text_of(v, "tone") == Some("bad") => "alert",
         "toolbar" if text_of(v, "style") == Some("status") => "status",
+        "steps" if text_of(v, "style") == Some("play") => "region",
         _ => ROLES.iter().find(|(k, _)| *k == kind).map_or("group", |(_, r)| r),
     };
     let name = NAMES

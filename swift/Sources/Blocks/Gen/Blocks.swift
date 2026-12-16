@@ -5727,6 +5727,8 @@ public struct StepType: Codable, Equatable, Sendable {
 
 public struct Steps: Codable, Equatable, Sendable {
     public var bars: [Bar]?
+    public var blocks: [Block]?
+    public var captions: [StoryCaption]?
     public var compact: Bool?
     public var current: String?
     public var done: Bool?
@@ -5735,16 +5737,20 @@ public struct Steps: Codable, Equatable, Sendable {
     public var from: String?
     public var id: String?
     public var items: [StepsTick]?
+    public var `repeat`: Bool?
     public var show: Expr?
     public var steps: [Stage]?
+    public var stories: [Storyline]?
     public var style: StepsStyle?
     public var summary: String?
     public var title: String?
     public var to: String?
     public var tone: Tone?
 
-    public init(bars: [Bar]? = nil, compact: Bool? = nil, current: String? = nil, done: Bool? = nil, empty: String? = nil, fallback: Fallback? = nil, from: String? = nil, id: String? = nil, items: [StepsTick]? = nil, show: Expr? = nil, steps: [Stage]? = nil, style: StepsStyle? = nil, summary: String? = nil, title: String? = nil, to: String? = nil, tone: Tone? = nil) {
+    public init(bars: [Bar]? = nil, blocks: [Block]? = nil, captions: [StoryCaption]? = nil, compact: Bool? = nil, current: String? = nil, done: Bool? = nil, empty: String? = nil, fallback: Fallback? = nil, from: String? = nil, id: String? = nil, items: [StepsTick]? = nil, `repeat`: Bool? = nil, show: Expr? = nil, steps: [Stage]? = nil, stories: [Storyline]? = nil, style: StepsStyle? = nil, summary: String? = nil, title: String? = nil, to: String? = nil, tone: Tone? = nil) {
         self.bars = bars
+        self.blocks = blocks
+        self.captions = captions
         self.compact = compact
         self.current = current
         self.done = done
@@ -5753,8 +5759,10 @@ public struct Steps: Codable, Equatable, Sendable {
         self.from = from
         self.id = id
         self.items = items
+        self.`repeat` = `repeat`
         self.show = show
         self.steps = steps
+        self.stories = stories
         self.style = style
         self.summary = summary
         self.title = title
@@ -5769,7 +5777,8 @@ public struct StepsStyle: RawRepresentable, Hashable, Codable, Equatable, Sendab
     public static let stepper = Self(rawValue: "stepper")
     public static let dots = Self(rawValue: "dots")
     public static let ticks = Self(rawValue: "ticks")
-    public static let all: [Self] = [.stepper, .dots, .ticks]
+    public static let play = Self(rawValue: "play")
+    public static let all: [Self] = [.stepper, .dots, .ticks, .play]
 }
 
 public struct StepsTick: Codable, Equatable, Sendable {
@@ -5785,6 +5794,56 @@ public struct StepsTick: Codable, Equatable, Sendable {
         self.meta = meta
         self.tap = tap
         self.tone = tone
+    }
+}
+
+public struct StoryCaption: Codable, Equatable, Sendable {
+    public var step: UInt32
+    public var subtitle: String?
+    public var title: String
+
+    public init(step: UInt32, subtitle: String? = nil, title: String) {
+        self.step = step
+        self.subtitle = subtitle
+        self.title = title
+    }
+}
+
+public struct StorySet: Codable, Equatable, Sendable {
+    public var mood: Mood
+    public var target: String
+
+    public init(mood: Mood, target: String) {
+        self.mood = mood
+        self.target = target
+    }
+}
+
+public struct StoryStep: Codable, Equatable, Sendable {
+    public var hide: [String]?
+    public var hold: UInt32?
+    public var label: String
+    public var set: [StorySet]?
+    public var show: [String]?
+
+    public init(hide: [String]? = nil, hold: UInt32? = nil, label: String, set: [StorySet]? = nil, show: [String]? = nil) {
+        self.hide = hide
+        self.hold = hold
+        self.label = label
+        self.set = set
+        self.show = show
+    }
+}
+
+public struct Storyline: Codable, Equatable, Sendable {
+    public var id: String
+    public var label: String
+    public var steps: [StoryStep]
+
+    public init(id: String, label: String, steps: [StoryStep]) {
+        self.id = id
+        self.label = label
+        self.steps = steps
     }
 }
 

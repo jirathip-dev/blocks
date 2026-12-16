@@ -13511,6 +13511,834 @@
   {
     "app": [],
     "faults": [],
+    "name": "fixtures/blocks/steps-story.json",
+    "screen": {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "blocks": [
+                {
+                  "blocks": [
+                    {
+                      "id": "trip-mask-t",
+                      "markdown": "Plan our Tassie trip for March?",
+                      "type": "text"
+                    }
+                  ],
+                  "id": "trip-mask",
+                  "name": "You",
+                  "role": "owner",
+                  "type": "message"
+                },
+                {
+                  "blocks": [
+                    {
+                      "id": "trip-work-0",
+                      "subtitle": "done",
+                      "title": "Flights held",
+                      "type": "row"
+                    },
+                    {
+                      "id": "trip-work-1",
+                      "subtitle": "done",
+                      "title": "Two cabins picked",
+                      "type": "row"
+                    },
+                    {
+                      "id": "trip-work-2",
+                      "subtitle": "done",
+                      "title": "Three dinners",
+                      "type": "row"
+                    }
+                  ],
+                  "id": "trip-work",
+                  "name": "Pip",
+                  "role": "agent",
+                  "type": "message"
+                },
+                {
+                  "blocks": [
+                    {
+                      "id": "trip-msum-h",
+                      "markdown": "**While you were away**",
+                      "type": "text"
+                    },
+                    {
+                      "id": "trip-msum-0",
+                      "subtitle": "14–21 March, waiting for your OK",
+                      "title": "Flights held",
+                      "type": "row"
+                    },
+                    {
+                      "id": "trip-msum-1",
+                      "subtitle": "each under 3 hours' drive",
+                      "title": "Two cabins picked",
+                      "type": "row"
+                    },
+                    {
+                      "id": "trip-msum-2",
+                      "subtitle": "vegetarian mains, tables for two",
+                      "title": "Three dinners",
+                      "type": "row"
+                    }
+                  ],
+                  "id": "trip-msum",
+                  "name": "Pip",
+                  "role": "agent",
+                  "type": "message"
+                },
+                {
+                  "blocks": [
+                    {
+                      "id": "dinner-mask-t",
+                      "markdown": "Can you plan dinners for this week?",
+                      "type": "text"
+                    }
+                  ],
+                  "id": "dinner-mask",
+                  "name": "You",
+                  "role": "owner",
+                  "type": "message"
+                },
+                {
+                  "blocks": [
+                    {
+                      "id": "dinner-work-0",
+                      "subtitle": "done",
+                      "title": "Seven dinners",
+                      "type": "row"
+                    },
+                    {
+                      "id": "dinner-work-1",
+                      "subtitle": "done",
+                      "title": "Shopping list",
+                      "type": "row"
+                    },
+                    {
+                      "id": "dinner-work-2",
+                      "subtitle": "done",
+                      "title": "Delivery held",
+                      "type": "row"
+                    }
+                  ],
+                  "id": "dinner-work",
+                  "name": "Basil",
+                  "role": "agent",
+                  "type": "message"
+                },
+                {
+                  "blocks": [
+                    {
+                      "id": "dinner-msum-h",
+                      "markdown": "**While you were away**",
+                      "type": "text"
+                    },
+                    {
+                      "id": "dinner-msum-0",
+                      "subtitle": "nut-free, quick Monday to Thursday",
+                      "title": "Seven dinners",
+                      "type": "row"
+                    },
+                    {
+                      "id": "dinner-msum-1",
+                      "subtitle": "23 items, about $64",
+                      "title": "Shopping list",
+                      "type": "row"
+                    },
+                    {
+                      "id": "dinner-msum-2",
+                      "subtitle": "Sunday 9 am, waiting for your OK",
+                      "title": "Delivery held",
+                      "type": "row"
+                    }
+                  ],
+                  "id": "dinner-msum",
+                  "name": "Basil",
+                  "role": "agent",
+                  "type": "message"
+                },
+                {
+                  "blocks": [
+                    {
+                      "id": "gift-mask-t",
+                      "markdown": "Find a birthday gift for Mum?",
+                      "type": "text"
+                    }
+                  ],
+                  "id": "gift-mask",
+                  "name": "You",
+                  "role": "owner",
+                  "type": "message"
+                },
+                {
+                  "blocks": [
+                    {
+                      "id": "gift-work-0",
+                      "subtitle": "done",
+                      "title": "A kneeling garden seat",
+                      "type": "row"
+                    },
+                    {
+                      "id": "gift-work-1",
+                      "subtitle": "done",
+                      "title": "Card drafted",
+                      "type": "row"
+                    },
+                    {
+                      "id": "gift-work-2",
+                      "subtitle": "done",
+                      "title": "Nothing bought yet",
+                      "type": "row"
+                    }
+                  ],
+                  "id": "gift-work",
+                  "name": "Rosie",
+                  "role": "agent",
+                  "type": "message"
+                },
+                {
+                  "blocks": [
+                    {
+                      "id": "gift-msum-h",
+                      "markdown": "**While you were away**",
+                      "type": "text"
+                    },
+                    {
+                      "id": "gift-msum-0",
+                      "subtitle": "$72, arrives Thursday",
+                      "title": "A kneeling garden seat",
+                      "type": "row"
+                    },
+                    {
+                      "id": "gift-msum-1",
+                      "subtitle": "ready for you to sign",
+                      "title": "Card drafted",
+                      "type": "row"
+                    },
+                    {
+                      "id": "gift-msum-2",
+                      "subtitle": "one tap to order",
+                      "title": "Nothing bought yet",
+                      "type": "row"
+                    }
+                  ],
+                  "id": "gift-msum",
+                  "name": "Rosie",
+                  "role": "agent",
+                  "type": "message"
+                }
+              ],
+              "frame": "inset",
+              "header": "cooee · Mac",
+              "id": "story-mac",
+              "type": "section"
+            },
+            {
+              "blocks": [
+                {
+                  "blocks": [
+                    {
+                      "id": "trip-plan-r",
+                      "subtitle": "the one you already pay for",
+                      "title": "Your AI plan",
+                      "type": "row"
+                    }
+                  ],
+                  "id": "trip-plan",
+                  "title": "Runs on",
+                  "type": "card"
+                },
+                {
+                  "blocks": [
+                    {
+                      "id": "trip-know-0",
+                      "title": "No drives over 3 hours",
+                      "type": "row"
+                    },
+                    {
+                      "id": "trip-know-1",
+                      "title": "Sam is vegetarian",
+                      "type": "row"
+                    },
+                    {
+                      "id": "trip-home",
+                      "subtitle": "never in someone else's cloud",
+                      "title": "Kept on this Mac",
+                      "type": "row"
+                    }
+                  ],
+                  "id": "trip-mem",
+                  "title": "Pip remembers",
+                  "type": "card"
+                },
+                {
+                  "blocks": [
+                    {
+                      "id": "dinner-plan-r",
+                      "subtitle": "the one you already pay for",
+                      "title": "Your AI plan",
+                      "type": "row"
+                    }
+                  ],
+                  "id": "dinner-plan",
+                  "title": "Runs on",
+                  "type": "card"
+                },
+                {
+                  "blocks": [
+                    {
+                      "id": "dinner-know-0",
+                      "title": "No nuts in the house",
+                      "type": "row"
+                    },
+                    {
+                      "id": "dinner-know-1",
+                      "title": "Quick on weeknights",
+                      "type": "row"
+                    },
+                    {
+                      "id": "dinner-home",
+                      "subtitle": "never in someone else's cloud",
+                      "title": "Kept on this Mac",
+                      "type": "row"
+                    }
+                  ],
+                  "id": "dinner-mem",
+                  "title": "Basil remembers",
+                  "type": "card"
+                },
+                {
+                  "blocks": [
+                    {
+                      "id": "gift-plan-r",
+                      "subtitle": "the one you already pay for",
+                      "title": "Your AI plan",
+                      "type": "row"
+                    }
+                  ],
+                  "id": "gift-plan",
+                  "title": "Runs on",
+                  "type": "card"
+                },
+                {
+                  "blocks": [
+                    {
+                      "id": "gift-know-0",
+                      "title": "Mum loves her garden",
+                      "type": "row"
+                    },
+                    {
+                      "id": "gift-know-1",
+                      "title": "Gifts around $80",
+                      "type": "row"
+                    },
+                    {
+                      "id": "gift-home",
+                      "subtitle": "never in someone else's cloud",
+                      "title": "Kept on this Mac",
+                      "type": "row"
+                    }
+                  ],
+                  "id": "gift-mem",
+                  "title": "Rosie remembers",
+                  "type": "card"
+                }
+              ],
+              "frame": "inset",
+              "header": "Mac · beside the chat",
+              "id": "story-side",
+              "type": "section"
+            },
+            {
+              "blocks": [
+                {
+                  "blocks": [
+                    {
+                      "id": "trip-ask-t",
+                      "markdown": "Plan our Tassie trip for March?",
+                      "type": "text"
+                    }
+                  ],
+                  "id": "trip-ask",
+                  "name": "You",
+                  "role": "owner",
+                  "type": "message"
+                },
+                {
+                  "blocks": [
+                    {
+                      "id": "trip-nod-t",
+                      "markdown": "Ooh, Tassie! Leave it with me.",
+                      "type": "text"
+                    }
+                  ],
+                  "id": "trip-nod",
+                  "name": "Pip",
+                  "role": "agent",
+                  "type": "message"
+                },
+                {
+                  "blocks": [
+                    {
+                      "id": "trip-recall-t",
+                      "markdown": "Noted from last time: no drives over 3 hours, and Sam is vegetarian.",
+                      "type": "text"
+                    }
+                  ],
+                  "id": "trip-recall",
+                  "name": "Pip",
+                  "role": "agent",
+                  "type": "message"
+                },
+                {
+                  "blocks": [
+                    {
+                      "id": "trip-away-t",
+                      "markdown": "You're away. Pip keeps going.",
+                      "type": "text"
+                    }
+                  ],
+                  "id": "trip-away",
+                  "name": "cooee",
+                  "role": "system",
+                  "type": "message"
+                },
+                {
+                  "blocks": [
+                    {
+                      "id": "trip-sum-h",
+                      "markdown": "**While you were away**",
+                      "type": "text"
+                    },
+                    {
+                      "id": "trip-sum-0",
+                      "subtitle": "14–21 March, waiting for your OK",
+                      "title": "Flights held",
+                      "type": "row"
+                    },
+                    {
+                      "id": "trip-sum-1",
+                      "subtitle": "each under 3 hours' drive",
+                      "title": "Two cabins picked",
+                      "type": "row"
+                    },
+                    {
+                      "id": "trip-sum-2",
+                      "subtitle": "vegetarian mains, tables for two",
+                      "title": "Three dinners",
+                      "type": "row"
+                    }
+                  ],
+                  "id": "trip-sum",
+                  "name": "Pip",
+                  "role": "agent",
+                  "type": "message"
+                },
+                {
+                  "blocks": [
+                    {
+                      "id": "dinner-ask-t",
+                      "markdown": "Can you plan dinners for this week?",
+                      "type": "text"
+                    }
+                  ],
+                  "id": "dinner-ask",
+                  "name": "You",
+                  "role": "owner",
+                  "type": "message"
+                },
+                {
+                  "blocks": [
+                    {
+                      "id": "dinner-nod-t",
+                      "markdown": "Yes chef! On it.",
+                      "type": "text"
+                    }
+                  ],
+                  "id": "dinner-nod",
+                  "name": "Basil",
+                  "role": "agent",
+                  "type": "message"
+                },
+                {
+                  "blocks": [
+                    {
+                      "id": "dinner-recall-t",
+                      "markdown": "Keeping it nut-free like always, and quick on weeknights.",
+                      "type": "text"
+                    }
+                  ],
+                  "id": "dinner-recall",
+                  "name": "Basil",
+                  "role": "agent",
+                  "type": "message"
+                },
+                {
+                  "blocks": [
+                    {
+                      "id": "dinner-away-t",
+                      "markdown": "You're away. Basil keeps going.",
+                      "type": "text"
+                    }
+                  ],
+                  "id": "dinner-away",
+                  "name": "cooee",
+                  "role": "system",
+                  "type": "message"
+                },
+                {
+                  "blocks": [
+                    {
+                      "id": "dinner-sum-h",
+                      "markdown": "**While you were away**",
+                      "type": "text"
+                    },
+                    {
+                      "id": "dinner-sum-0",
+                      "subtitle": "nut-free, quick Monday to Thursday",
+                      "title": "Seven dinners",
+                      "type": "row"
+                    },
+                    {
+                      "id": "dinner-sum-1",
+                      "subtitle": "23 items, about $64",
+                      "title": "Shopping list",
+                      "type": "row"
+                    },
+                    {
+                      "id": "dinner-sum-2",
+                      "subtitle": "Sunday 9 am, waiting for your OK",
+                      "title": "Delivery held",
+                      "type": "row"
+                    }
+                  ],
+                  "id": "dinner-sum",
+                  "name": "Basil",
+                  "role": "agent",
+                  "type": "message"
+                },
+                {
+                  "blocks": [
+                    {
+                      "id": "gift-ask-t",
+                      "markdown": "Find a birthday gift for Mum?",
+                      "type": "text"
+                    }
+                  ],
+                  "id": "gift-ask",
+                  "name": "You",
+                  "role": "owner",
+                  "type": "message"
+                },
+                {
+                  "blocks": [
+                    {
+                      "id": "gift-nod-t",
+                      "markdown": "A present hunt! My favourite.",
+                      "type": "text"
+                    }
+                  ],
+                  "id": "gift-nod",
+                  "name": "Rosie",
+                  "role": "agent",
+                  "type": "message"
+                },
+                {
+                  "blocks": [
+                    {
+                      "id": "gift-recall-t",
+                      "markdown": "She's into her garden these days, and you like to keep it around $80.",
+                      "type": "text"
+                    }
+                  ],
+                  "id": "gift-recall",
+                  "name": "Rosie",
+                  "role": "agent",
+                  "type": "message"
+                },
+                {
+                  "blocks": [
+                    {
+                      "id": "gift-away-t",
+                      "markdown": "You're away. Rosie keeps going.",
+                      "type": "text"
+                    }
+                  ],
+                  "id": "gift-away",
+                  "name": "cooee",
+                  "role": "system",
+                  "type": "message"
+                },
+                {
+                  "blocks": [
+                    {
+                      "id": "gift-sum-h",
+                      "markdown": "**While you were away**",
+                      "type": "text"
+                    },
+                    {
+                      "id": "gift-sum-0",
+                      "subtitle": "$72, arrives Thursday",
+                      "title": "A kneeling garden seat",
+                      "type": "row"
+                    },
+                    {
+                      "id": "gift-sum-1",
+                      "subtitle": "ready for you to sign",
+                      "title": "Card drafted",
+                      "type": "row"
+                    },
+                    {
+                      "id": "gift-sum-2",
+                      "subtitle": "one tap to order",
+                      "title": "Nothing bought yet",
+                      "type": "row"
+                    }
+                  ],
+                  "id": "gift-sum",
+                  "name": "Rosie",
+                  "role": "agent",
+                  "type": "message"
+                }
+              ],
+              "frame": "inset",
+              "header": "cooee · iPhone",
+              "id": "story-phone",
+              "type": "section"
+            }
+          ],
+          "columns": true,
+          "id": "story-stage",
+          "type": "section"
+        }
+      ],
+      "captions": [
+        {
+          "step": 1,
+          "subtitle": "Runs on the AI plan you already pay for.",
+          "title": "Your own plan"
+        },
+        {
+          "step": 2,
+          "subtitle": "Each agent is a bird that reacts as it works.",
+          "title": "Alive"
+        },
+        {
+          "step": 3,
+          "subtitle": "It learns what you like; its memory stays on your Mac.",
+          "title": "Remembers you and stays home"
+        },
+        {
+          "step": 4,
+          "subtitle": "Ask, walk away, come back to it done.",
+          "title": "Works while you're away"
+        }
+      ],
+      "id": "story",
+      "repeat": true,
+      "stories": [
+        {
+          "id": "trip",
+          "label": "Plan our Tassie trip",
+          "steps": [
+            {
+              "hold": 1800,
+              "label": "you ask",
+              "show": [
+                "trip-ask",
+                "trip-mask",
+                "trip-plan"
+              ]
+            },
+            {
+              "hold": 2000,
+              "label": "the bird reacts",
+              "set": [
+                {
+                  "mood": "curious",
+                  "target": "trip-nod"
+                }
+              ],
+              "show": [
+                "trip-nod"
+              ]
+            },
+            {
+              "hold": 2600,
+              "label": "it remembers you",
+              "show": [
+                "trip-recall",
+                "trip-mem"
+              ]
+            },
+            {
+              "hold": 3400,
+              "label": "you're away, it works",
+              "set": [
+                {
+                  "mood": "busy",
+                  "target": "trip-nod"
+                }
+              ],
+              "show": [
+                "trip-away",
+                "trip-work"
+              ]
+            },
+            {
+              "hold": 4600,
+              "label": "while you were away",
+              "set": [
+                {
+                  "mood": "happy",
+                  "target": "trip-nod"
+                }
+              ],
+              "show": [
+                "trip-sum",
+                "trip-msum"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "dinner",
+          "label": "Plan this week's dinners",
+          "steps": [
+            {
+              "hold": 1800,
+              "label": "you ask",
+              "show": [
+                "dinner-ask",
+                "dinner-mask",
+                "dinner-plan"
+              ]
+            },
+            {
+              "hold": 2000,
+              "label": "the bird reacts",
+              "set": [
+                {
+                  "mood": "curious",
+                  "target": "dinner-nod"
+                }
+              ],
+              "show": [
+                "dinner-nod"
+              ]
+            },
+            {
+              "hold": 2600,
+              "label": "it remembers you",
+              "show": [
+                "dinner-recall",
+                "dinner-mem"
+              ]
+            },
+            {
+              "hold": 3400,
+              "label": "you're away, it works",
+              "set": [
+                {
+                  "mood": "busy",
+                  "target": "dinner-nod"
+                }
+              ],
+              "show": [
+                "dinner-away",
+                "dinner-work"
+              ]
+            },
+            {
+              "hold": 4600,
+              "label": "while you were away",
+              "set": [
+                {
+                  "mood": "happy",
+                  "target": "dinner-nod"
+                }
+              ],
+              "show": [
+                "dinner-sum",
+                "dinner-msum"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "gift",
+          "label": "Find a gift for Mum",
+          "steps": [
+            {
+              "hold": 1800,
+              "label": "you ask",
+              "show": [
+                "gift-ask",
+                "gift-mask",
+                "gift-plan"
+              ]
+            },
+            {
+              "hold": 2000,
+              "label": "the bird reacts",
+              "set": [
+                {
+                  "mood": "curious",
+                  "target": "gift-nod"
+                }
+              ],
+              "show": [
+                "gift-nod"
+              ]
+            },
+            {
+              "hold": 2600,
+              "label": "it remembers you",
+              "show": [
+                "gift-recall",
+                "gift-mem"
+              ]
+            },
+            {
+              "hold": 3400,
+              "label": "you're away, it works",
+              "set": [
+                {
+                  "mood": "busy",
+                  "target": "gift-nod"
+                }
+              ],
+              "show": [
+                "gift-away",
+                "gift-work"
+              ]
+            },
+            {
+              "hold": 4600,
+              "label": "while you were away",
+              "set": [
+                {
+                  "mood": "happy",
+                  "target": "gift-nod"
+                }
+              ],
+              "show": [
+                "gift-sum",
+                "gift-msum"
+              ]
+            }
+          ]
+        }
+      ],
+      "style": "play",
+      "title": "Watch a bird at work",
+      "type": "steps"
+    }
+  },
+  {
+    "app": [],
+    "faults": [],
     "name": "fixtures/blocks/steps-uptime.json",
     "screen": {
       "from": "30 days ago",
@@ -18430,7 +19258,7 @@
       {
         "at": [
           "/blocks/10",
-          "/blocks/165"
+          "/blocks/166"
         ],
         "fault": "twice",
         "id": "chat"
@@ -18438,7 +19266,7 @@
       {
         "at": [
           "/blocks/52/rows/3",
-          "/blocks/168"
+          "/blocks/169"
         ],
         "fault": "twice",
         "id": "owner"
@@ -18446,7 +19274,7 @@
       {
         "at": [
           "/blocks/42",
-          "/blocks/175"
+          "/blocks/176"
         ],
         "fault": "twice",
         "id": "trace"
@@ -18454,7 +19282,7 @@
       {
         "at": [
           "/blocks/42/blocks/1",
-          "/blocks/175/blocks/1"
+          "/blocks/176/blocks/1"
         ],
         "fault": "twice",
         "id": "trace-edit"
@@ -18462,7 +19290,7 @@
       {
         "at": [
           "/blocks/16",
-          "/blocks/190"
+          "/blocks/191"
         ],
         "fault": "twice",
         "id": "bare"
@@ -18470,7 +19298,7 @@
       {
         "at": [
           "/blocks/63",
-          "/blocks/203"
+          "/blocks/204"
         ],
         "fault": "twice",
         "id": "card"
@@ -18478,7 +19306,7 @@
       {
         "at": [
           "/blocks/9/blocks/0",
-          "/blocks/205"
+          "/blocks/206"
         ],
         "fault": "twice",
         "id": "runs"
@@ -18486,7 +19314,7 @@
       {
         "at": [
           "/blocks/52/rows/2",
-          "/blocks/214"
+          "/blocks/215"
         ],
         "fault": "twice",
         "id": "status"
@@ -29051,6 +29879,934 @@
           ],
           "style": "ticks",
           "title": "#1138 stages",
+          "type": "steps"
+        },
+        {
+          "blocks": [
+            {
+              "blocks": [
+                {
+                  "blocks": [
+                    {
+                      "blocks": [
+                        {
+                          "id": "trip-mask-t",
+                          "markdown": "Plan our Tassie trip for March?",
+                          "type": "text"
+                        }
+                      ],
+                      "fallback": {
+                        "title": "You"
+                      },
+                      "id": "trip-mask",
+                      "name": "You",
+                      "role": "owner",
+                      "type": "message"
+                    },
+                    {
+                      "blocks": [
+                        {
+                          "id": "trip-work-0",
+                          "subtitle": "done",
+                          "title": "Flights held",
+                          "type": "row"
+                        },
+                        {
+                          "id": "trip-work-1",
+                          "subtitle": "done",
+                          "title": "Two cabins picked",
+                          "type": "row"
+                        },
+                        {
+                          "id": "trip-work-2",
+                          "subtitle": "done",
+                          "title": "Three dinners",
+                          "type": "row"
+                        }
+                      ],
+                      "fallback": {
+                        "title": "Pip"
+                      },
+                      "id": "trip-work",
+                      "name": "Pip",
+                      "role": "agent",
+                      "type": "message"
+                    },
+                    {
+                      "blocks": [
+                        {
+                          "id": "trip-msum-h",
+                          "markdown": "**While you were away**",
+                          "type": "text"
+                        },
+                        {
+                          "id": "trip-msum-0",
+                          "subtitle": "14–21 March, waiting for your OK",
+                          "title": "Flights held",
+                          "type": "row"
+                        },
+                        {
+                          "id": "trip-msum-1",
+                          "subtitle": "each under 3 hours' drive",
+                          "title": "Two cabins picked",
+                          "type": "row"
+                        },
+                        {
+                          "id": "trip-msum-2",
+                          "subtitle": "vegetarian mains, tables for two",
+                          "title": "Three dinners",
+                          "type": "row"
+                        }
+                      ],
+                      "fallback": {
+                        "title": "Pip"
+                      },
+                      "id": "trip-msum",
+                      "name": "Pip",
+                      "role": "agent",
+                      "type": "message"
+                    },
+                    {
+                      "blocks": [
+                        {
+                          "id": "dinner-mask-t",
+                          "markdown": "Can you plan dinners for this week?",
+                          "type": "text"
+                        }
+                      ],
+                      "fallback": {
+                        "title": "You"
+                      },
+                      "id": "dinner-mask",
+                      "name": "You",
+                      "role": "owner",
+                      "type": "message"
+                    },
+                    {
+                      "blocks": [
+                        {
+                          "id": "dinner-work-0",
+                          "subtitle": "done",
+                          "title": "Seven dinners",
+                          "type": "row"
+                        },
+                        {
+                          "id": "dinner-work-1",
+                          "subtitle": "done",
+                          "title": "Shopping list",
+                          "type": "row"
+                        },
+                        {
+                          "id": "dinner-work-2",
+                          "subtitle": "done",
+                          "title": "Delivery held",
+                          "type": "row"
+                        }
+                      ],
+                      "fallback": {
+                        "title": "Basil"
+                      },
+                      "id": "dinner-work",
+                      "name": "Basil",
+                      "role": "agent",
+                      "type": "message"
+                    },
+                    {
+                      "blocks": [
+                        {
+                          "id": "dinner-msum-h",
+                          "markdown": "**While you were away**",
+                          "type": "text"
+                        },
+                        {
+                          "id": "dinner-msum-0",
+                          "subtitle": "nut-free, quick Monday to Thursday",
+                          "title": "Seven dinners",
+                          "type": "row"
+                        },
+                        {
+                          "id": "dinner-msum-1",
+                          "subtitle": "23 items, about $64",
+                          "title": "Shopping list",
+                          "type": "row"
+                        },
+                        {
+                          "id": "dinner-msum-2",
+                          "subtitle": "Sunday 9 am, waiting for your OK",
+                          "title": "Delivery held",
+                          "type": "row"
+                        }
+                      ],
+                      "fallback": {
+                        "title": "Basil"
+                      },
+                      "id": "dinner-msum",
+                      "name": "Basil",
+                      "role": "agent",
+                      "type": "message"
+                    },
+                    {
+                      "blocks": [
+                        {
+                          "id": "gift-mask-t",
+                          "markdown": "Find a birthday gift for Mum?",
+                          "type": "text"
+                        }
+                      ],
+                      "fallback": {
+                        "title": "You"
+                      },
+                      "id": "gift-mask",
+                      "name": "You",
+                      "role": "owner",
+                      "type": "message"
+                    },
+                    {
+                      "blocks": [
+                        {
+                          "id": "gift-work-0",
+                          "subtitle": "done",
+                          "title": "A kneeling garden seat",
+                          "type": "row"
+                        },
+                        {
+                          "id": "gift-work-1",
+                          "subtitle": "done",
+                          "title": "Card drafted",
+                          "type": "row"
+                        },
+                        {
+                          "id": "gift-work-2",
+                          "subtitle": "done",
+                          "title": "Nothing bought yet",
+                          "type": "row"
+                        }
+                      ],
+                      "fallback": {
+                        "title": "Rosie"
+                      },
+                      "id": "gift-work",
+                      "name": "Rosie",
+                      "role": "agent",
+                      "type": "message"
+                    },
+                    {
+                      "blocks": [
+                        {
+                          "id": "gift-msum-h",
+                          "markdown": "**While you were away**",
+                          "type": "text"
+                        },
+                        {
+                          "id": "gift-msum-0",
+                          "subtitle": "$72, arrives Thursday",
+                          "title": "A kneeling garden seat",
+                          "type": "row"
+                        },
+                        {
+                          "id": "gift-msum-1",
+                          "subtitle": "ready for you to sign",
+                          "title": "Card drafted",
+                          "type": "row"
+                        },
+                        {
+                          "id": "gift-msum-2",
+                          "subtitle": "one tap to order",
+                          "title": "Nothing bought yet",
+                          "type": "row"
+                        }
+                      ],
+                      "fallback": {
+                        "title": "Rosie"
+                      },
+                      "id": "gift-msum",
+                      "name": "Rosie",
+                      "role": "agent",
+                      "type": "message"
+                    }
+                  ],
+                  "fallback": {
+                    "title": "cooee · Mac"
+                  },
+                  "frame": "inset",
+                  "header": "cooee · Mac",
+                  "id": "story-mac",
+                  "type": "section"
+                },
+                {
+                  "blocks": [
+                    {
+                      "blocks": [
+                        {
+                          "id": "trip-plan-r",
+                          "subtitle": "the one you already pay for",
+                          "title": "Your AI plan",
+                          "type": "row"
+                        }
+                      ],
+                      "fallback": {
+                        "title": "Runs on"
+                      },
+                      "id": "trip-plan",
+                      "title": "Runs on",
+                      "type": "card"
+                    },
+                    {
+                      "blocks": [
+                        {
+                          "id": "trip-know-0",
+                          "title": "No drives over 3 hours",
+                          "type": "row"
+                        },
+                        {
+                          "id": "trip-know-1",
+                          "title": "Sam is vegetarian",
+                          "type": "row"
+                        },
+                        {
+                          "id": "trip-home",
+                          "subtitle": "never in someone else's cloud",
+                          "title": "Kept on this Mac",
+                          "type": "row"
+                        }
+                      ],
+                      "fallback": {
+                        "title": "Pip remembers"
+                      },
+                      "id": "trip-mem",
+                      "title": "Pip remembers",
+                      "type": "card"
+                    },
+                    {
+                      "blocks": [
+                        {
+                          "id": "dinner-plan-r",
+                          "subtitle": "the one you already pay for",
+                          "title": "Your AI plan",
+                          "type": "row"
+                        }
+                      ],
+                      "fallback": {
+                        "title": "Runs on"
+                      },
+                      "id": "dinner-plan",
+                      "title": "Runs on",
+                      "type": "card"
+                    },
+                    {
+                      "blocks": [
+                        {
+                          "id": "dinner-know-0",
+                          "title": "No nuts in the house",
+                          "type": "row"
+                        },
+                        {
+                          "id": "dinner-know-1",
+                          "title": "Quick on weeknights",
+                          "type": "row"
+                        },
+                        {
+                          "id": "dinner-home",
+                          "subtitle": "never in someone else's cloud",
+                          "title": "Kept on this Mac",
+                          "type": "row"
+                        }
+                      ],
+                      "fallback": {
+                        "title": "Basil remembers"
+                      },
+                      "id": "dinner-mem",
+                      "title": "Basil remembers",
+                      "type": "card"
+                    },
+                    {
+                      "blocks": [
+                        {
+                          "id": "gift-plan-r",
+                          "subtitle": "the one you already pay for",
+                          "title": "Your AI plan",
+                          "type": "row"
+                        }
+                      ],
+                      "fallback": {
+                        "title": "Runs on"
+                      },
+                      "id": "gift-plan",
+                      "title": "Runs on",
+                      "type": "card"
+                    },
+                    {
+                      "blocks": [
+                        {
+                          "id": "gift-know-0",
+                          "title": "Mum loves her garden",
+                          "type": "row"
+                        },
+                        {
+                          "id": "gift-know-1",
+                          "title": "Gifts around $80",
+                          "type": "row"
+                        },
+                        {
+                          "id": "gift-home",
+                          "subtitle": "never in someone else's cloud",
+                          "title": "Kept on this Mac",
+                          "type": "row"
+                        }
+                      ],
+                      "fallback": {
+                        "title": "Rosie remembers"
+                      },
+                      "id": "gift-mem",
+                      "title": "Rosie remembers",
+                      "type": "card"
+                    }
+                  ],
+                  "fallback": {
+                    "title": "Mac · beside the chat"
+                  },
+                  "frame": "inset",
+                  "header": "Mac · beside the chat",
+                  "id": "story-side",
+                  "type": "section"
+                },
+                {
+                  "blocks": [
+                    {
+                      "blocks": [
+                        {
+                          "id": "trip-ask-t",
+                          "markdown": "Plan our Tassie trip for March?",
+                          "type": "text"
+                        }
+                      ],
+                      "fallback": {
+                        "title": "You"
+                      },
+                      "id": "trip-ask",
+                      "name": "You",
+                      "role": "owner",
+                      "type": "message"
+                    },
+                    {
+                      "blocks": [
+                        {
+                          "id": "trip-nod-t",
+                          "markdown": "Ooh, Tassie! Leave it with me.",
+                          "type": "text"
+                        }
+                      ],
+                      "fallback": {
+                        "title": "Pip"
+                      },
+                      "id": "trip-nod",
+                      "name": "Pip",
+                      "role": "agent",
+                      "type": "message"
+                    },
+                    {
+                      "blocks": [
+                        {
+                          "id": "trip-recall-t",
+                          "markdown": "Noted from last time: no drives over 3 hours, and Sam is vegetarian.",
+                          "type": "text"
+                        }
+                      ],
+                      "fallback": {
+                        "title": "Pip"
+                      },
+                      "id": "trip-recall",
+                      "name": "Pip",
+                      "role": "agent",
+                      "type": "message"
+                    },
+                    {
+                      "blocks": [
+                        {
+                          "id": "trip-away-t",
+                          "markdown": "You're away. Pip keeps going.",
+                          "type": "text"
+                        }
+                      ],
+                      "fallback": {
+                        "title": "cooee"
+                      },
+                      "id": "trip-away",
+                      "name": "cooee",
+                      "role": "system",
+                      "type": "message"
+                    },
+                    {
+                      "blocks": [
+                        {
+                          "id": "trip-sum-h",
+                          "markdown": "**While you were away**",
+                          "type": "text"
+                        },
+                        {
+                          "id": "trip-sum-0",
+                          "subtitle": "14–21 March, waiting for your OK",
+                          "title": "Flights held",
+                          "type": "row"
+                        },
+                        {
+                          "id": "trip-sum-1",
+                          "subtitle": "each under 3 hours' drive",
+                          "title": "Two cabins picked",
+                          "type": "row"
+                        },
+                        {
+                          "id": "trip-sum-2",
+                          "subtitle": "vegetarian mains, tables for two",
+                          "title": "Three dinners",
+                          "type": "row"
+                        }
+                      ],
+                      "fallback": {
+                        "title": "Pip"
+                      },
+                      "id": "trip-sum",
+                      "name": "Pip",
+                      "role": "agent",
+                      "type": "message"
+                    },
+                    {
+                      "blocks": [
+                        {
+                          "id": "dinner-ask-t",
+                          "markdown": "Can you plan dinners for this week?",
+                          "type": "text"
+                        }
+                      ],
+                      "fallback": {
+                        "title": "You"
+                      },
+                      "id": "dinner-ask",
+                      "name": "You",
+                      "role": "owner",
+                      "type": "message"
+                    },
+                    {
+                      "blocks": [
+                        {
+                          "id": "dinner-nod-t",
+                          "markdown": "Yes chef! On it.",
+                          "type": "text"
+                        }
+                      ],
+                      "fallback": {
+                        "title": "Basil"
+                      },
+                      "id": "dinner-nod",
+                      "name": "Basil",
+                      "role": "agent",
+                      "type": "message"
+                    },
+                    {
+                      "blocks": [
+                        {
+                          "id": "dinner-recall-t",
+                          "markdown": "Keeping it nut-free like always, and quick on weeknights.",
+                          "type": "text"
+                        }
+                      ],
+                      "fallback": {
+                        "title": "Basil"
+                      },
+                      "id": "dinner-recall",
+                      "name": "Basil",
+                      "role": "agent",
+                      "type": "message"
+                    },
+                    {
+                      "blocks": [
+                        {
+                          "id": "dinner-away-t",
+                          "markdown": "You're away. Basil keeps going.",
+                          "type": "text"
+                        }
+                      ],
+                      "fallback": {
+                        "title": "cooee"
+                      },
+                      "id": "dinner-away",
+                      "name": "cooee",
+                      "role": "system",
+                      "type": "message"
+                    },
+                    {
+                      "blocks": [
+                        {
+                          "id": "dinner-sum-h",
+                          "markdown": "**While you were away**",
+                          "type": "text"
+                        },
+                        {
+                          "id": "dinner-sum-0",
+                          "subtitle": "nut-free, quick Monday to Thursday",
+                          "title": "Seven dinners",
+                          "type": "row"
+                        },
+                        {
+                          "id": "dinner-sum-1",
+                          "subtitle": "23 items, about $64",
+                          "title": "Shopping list",
+                          "type": "row"
+                        },
+                        {
+                          "id": "dinner-sum-2",
+                          "subtitle": "Sunday 9 am, waiting for your OK",
+                          "title": "Delivery held",
+                          "type": "row"
+                        }
+                      ],
+                      "fallback": {
+                        "title": "Basil"
+                      },
+                      "id": "dinner-sum",
+                      "name": "Basil",
+                      "role": "agent",
+                      "type": "message"
+                    },
+                    {
+                      "blocks": [
+                        {
+                          "id": "gift-ask-t",
+                          "markdown": "Find a birthday gift for Mum?",
+                          "type": "text"
+                        }
+                      ],
+                      "fallback": {
+                        "title": "You"
+                      },
+                      "id": "gift-ask",
+                      "name": "You",
+                      "role": "owner",
+                      "type": "message"
+                    },
+                    {
+                      "blocks": [
+                        {
+                          "id": "gift-nod-t",
+                          "markdown": "A present hunt! My favourite.",
+                          "type": "text"
+                        }
+                      ],
+                      "fallback": {
+                        "title": "Rosie"
+                      },
+                      "id": "gift-nod",
+                      "name": "Rosie",
+                      "role": "agent",
+                      "type": "message"
+                    },
+                    {
+                      "blocks": [
+                        {
+                          "id": "gift-recall-t",
+                          "markdown": "She's into her garden these days, and you like to keep it around $80.",
+                          "type": "text"
+                        }
+                      ],
+                      "fallback": {
+                        "title": "Rosie"
+                      },
+                      "id": "gift-recall",
+                      "name": "Rosie",
+                      "role": "agent",
+                      "type": "message"
+                    },
+                    {
+                      "blocks": [
+                        {
+                          "id": "gift-away-t",
+                          "markdown": "You're away. Rosie keeps going.",
+                          "type": "text"
+                        }
+                      ],
+                      "fallback": {
+                        "title": "cooee"
+                      },
+                      "id": "gift-away",
+                      "name": "cooee",
+                      "role": "system",
+                      "type": "message"
+                    },
+                    {
+                      "blocks": [
+                        {
+                          "id": "gift-sum-h",
+                          "markdown": "**While you were away**",
+                          "type": "text"
+                        },
+                        {
+                          "id": "gift-sum-0",
+                          "subtitle": "$72, arrives Thursday",
+                          "title": "A kneeling garden seat",
+                          "type": "row"
+                        },
+                        {
+                          "id": "gift-sum-1",
+                          "subtitle": "ready for you to sign",
+                          "title": "Card drafted",
+                          "type": "row"
+                        },
+                        {
+                          "id": "gift-sum-2",
+                          "subtitle": "one tap to order",
+                          "title": "Nothing bought yet",
+                          "type": "row"
+                        }
+                      ],
+                      "fallback": {
+                        "title": "Rosie"
+                      },
+                      "id": "gift-sum",
+                      "name": "Rosie",
+                      "role": "agent",
+                      "type": "message"
+                    }
+                  ],
+                  "fallback": {
+                    "title": "cooee · iPhone"
+                  },
+                  "frame": "inset",
+                  "header": "cooee · iPhone",
+                  "id": "story-phone",
+                  "type": "section"
+                }
+              ],
+              "columns": true,
+              "fallback": {
+                "title": "section"
+              },
+              "id": "story-stage",
+              "type": "section"
+            }
+          ],
+          "captions": [
+            {
+              "step": 1,
+              "subtitle": "Runs on the AI plan you already pay for.",
+              "title": "Your own plan"
+            },
+            {
+              "step": 2,
+              "subtitle": "Each agent is a bird that reacts as it works.",
+              "title": "Alive"
+            },
+            {
+              "step": 3,
+              "subtitle": "It learns what you like; its memory stays on your Mac.",
+              "title": "Remembers you and stays home"
+            },
+            {
+              "step": 4,
+              "subtitle": "Ask, walk away, come back to it done.",
+              "title": "Works while you're away"
+            }
+          ],
+          "fallback": {
+            "title": "Watch a bird at work"
+          },
+          "id": "story",
+          "repeat": true,
+          "stories": [
+            {
+              "id": "trip",
+              "label": "Plan our Tassie trip",
+              "steps": [
+                {
+                  "hold": 1800,
+                  "label": "you ask",
+                  "show": [
+                    "trip-ask",
+                    "trip-mask",
+                    "trip-plan"
+                  ]
+                },
+                {
+                  "hold": 2000,
+                  "label": "the bird reacts",
+                  "set": [
+                    {
+                      "mood": "curious",
+                      "target": "trip-nod"
+                    }
+                  ],
+                  "show": [
+                    "trip-nod"
+                  ]
+                },
+                {
+                  "hold": 2600,
+                  "label": "it remembers you",
+                  "show": [
+                    "trip-recall",
+                    "trip-mem"
+                  ]
+                },
+                {
+                  "hold": 3400,
+                  "label": "you're away, it works",
+                  "set": [
+                    {
+                      "mood": "busy",
+                      "target": "trip-nod"
+                    }
+                  ],
+                  "show": [
+                    "trip-away",
+                    "trip-work"
+                  ]
+                },
+                {
+                  "hold": 4600,
+                  "label": "while you were away",
+                  "set": [
+                    {
+                      "mood": "happy",
+                      "target": "trip-nod"
+                    }
+                  ],
+                  "show": [
+                    "trip-sum",
+                    "trip-msum"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "dinner",
+              "label": "Plan this week's dinners",
+              "steps": [
+                {
+                  "hold": 1800,
+                  "label": "you ask",
+                  "show": [
+                    "dinner-ask",
+                    "dinner-mask",
+                    "dinner-plan"
+                  ]
+                },
+                {
+                  "hold": 2000,
+                  "label": "the bird reacts",
+                  "set": [
+                    {
+                      "mood": "curious",
+                      "target": "dinner-nod"
+                    }
+                  ],
+                  "show": [
+                    "dinner-nod"
+                  ]
+                },
+                {
+                  "hold": 2600,
+                  "label": "it remembers you",
+                  "show": [
+                    "dinner-recall",
+                    "dinner-mem"
+                  ]
+                },
+                {
+                  "hold": 3400,
+                  "label": "you're away, it works",
+                  "set": [
+                    {
+                      "mood": "busy",
+                      "target": "dinner-nod"
+                    }
+                  ],
+                  "show": [
+                    "dinner-away",
+                    "dinner-work"
+                  ]
+                },
+                {
+                  "hold": 4600,
+                  "label": "while you were away",
+                  "set": [
+                    {
+                      "mood": "happy",
+                      "target": "dinner-nod"
+                    }
+                  ],
+                  "show": [
+                    "dinner-sum",
+                    "dinner-msum"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "gift",
+              "label": "Find a gift for Mum",
+              "steps": [
+                {
+                  "hold": 1800,
+                  "label": "you ask",
+                  "show": [
+                    "gift-ask",
+                    "gift-mask",
+                    "gift-plan"
+                  ]
+                },
+                {
+                  "hold": 2000,
+                  "label": "the bird reacts",
+                  "set": [
+                    {
+                      "mood": "curious",
+                      "target": "gift-nod"
+                    }
+                  ],
+                  "show": [
+                    "gift-nod"
+                  ]
+                },
+                {
+                  "hold": 2600,
+                  "label": "it remembers you",
+                  "show": [
+                    "gift-recall",
+                    "gift-mem"
+                  ]
+                },
+                {
+                  "hold": 3400,
+                  "label": "you're away, it works",
+                  "set": [
+                    {
+                      "mood": "busy",
+                      "target": "gift-nod"
+                    }
+                  ],
+                  "show": [
+                    "gift-away",
+                    "gift-work"
+                  ]
+                },
+                {
+                  "hold": 4600,
+                  "label": "while you were away",
+                  "set": [
+                    {
+                      "mood": "happy",
+                      "target": "gift-nod"
+                    }
+                  ],
+                  "show": [
+                    "gift-sum",
+                    "gift-msum"
+                  ]
+                }
+              ]
+            }
+          ],
+          "style": "play",
+          "title": "Watch a bird at work",
           "type": "steps"
         },
         {

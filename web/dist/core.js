@@ -66,7 +66,7 @@ var hooks = {
 };
 var roles = { modal: "dialog", sheet: "dialog", section: "region", form: "form", config: "form", nav: "navigation", chart: "figure", plot: "figure", toast: "status", message: "article", sidebar: "navigation", heat: "figure", boxplot: "figure", glance: "status", terminal: "log", face: "img", keyrow: "toolbar", filter: "region", alert: "status", skeleton: "status", pagination: "navigation", carousel: "region", toolbar: "toolbar" };
 var names = ["label", "title", "header", "question", "alt", "file", "command", "placeholder", "name"];
-var hosts = { screen: "blocks", carousel: "blocks", modal: "blocks", sheet: "blocks", section: "blocks", card: "blocks", message: "blocks", tool: "blocks", list: "rows", scene: "lanes", row: "rounds", table: "rows", tokens: "rows", hover_card: "blocks" };
+var hosts = { screen: "blocks", carousel: "blocks", modal: "blocks", sheet: "blocks", section: "blocks", card: "blocks", message: "blocks", tool: "blocks", list: "rows", scene: "lanes", row: "rounds", table: "rows", tokens: "rows", hover_card: "blocks", steps: "blocks" };
 var walked = ["blocks", "rows", "buttons", "rounds", "lanes"];
 var finishes = ["surface", "tint", "button", "mark", "gauge", "kind-label", "header-label", "group-label", "section-label", "title-label", "button-label", "chip-label", "back-label", "said-label", "picked-label", "screen-label"];
 
@@ -163,6 +163,102 @@ var icons = { "arrow-down": [{ "line": [[8, 2.25], [8, 13.5]] }, { "line": [[3.7
 
 // src/core/gesture.ts
 var WORDS = ["reorder", "move", "stretch", "edit", "draw", "remove"];
+
+// src/core/kind/steps/play.ts
+var isStory = (o) => o["type"] === "steps" && o["style"] === "play" && Array.isArray(o["stories"]);
+var storyNamed = (b) => new Set(b.stories.flatMap((s) => s.steps.flatMap((x) => [...x.show ?? [], ...x.hide ?? []])));
+function storyAt(b, held2) {
+  if (typeof held2 === "string") {
+    const cut = held2.lastIndexOf("/");
+    const i = b.stories.findIndex((s) => s.id === held2.slice(0, cut));
+    const n = Number(held2.slice(cut + 1));
+    const len = b.stories[i]?.steps.length ?? 0;
+    if (cut >= 0 && i >= 0 && /^\+?\d+$/.test(held2.slice(cut + 1)) && n >= 1 && n <= len) return [i, n];
+  }
+  return [0, b.stories[0]?.steps.length ?? 0];
+}
+var storyHeld = (b, [i, n]) => `${b.stories[i]?.id ?? ""}/${n}`;
+function storyHidden(b, [i, n]) {
+  const out = storyNamed(b);
+  for (const s of (b.stories[i]?.steps ?? []).slice(0, n)) {
+    for (const id of s.show ?? []) out.delete(id);
+    for (const id of s.hide ?? []) out.add(id);
+  }
+  return out;
+}
+function storyMoods(b, [i, n]) {
+  const steps2 = b.stories[i]?.steps ?? [];
+  const out = new Map(steps2.flatMap((s) => (s.set ?? []).map((x) => [x.target, null])));
+  for (const s of steps2.slice(0, n)) for (const x of s.set ?? []) out.set(x.target, x.mood);
+  return out;
+}
+function storyLit(b, n) {
+  let lit2;
+  (b.captions ?? []).forEach((c, k) => {
+    if (c.step <= n && (lit2 === void 0 || c.step >= (b.captions?.[lit2]?.step ?? 0))) lit2 = k;
+  });
+  return lit2;
+}
+function storyLine(b, [i, n]) {
+  const s = b.stories[i];
+  return s ? `${s.label}, step ${n} of ${s.steps.length}: ${s.steps[n - 1]?.label ?? ""}` : "";
+}
+function storyNext(b, [i, n]) {
+  if (n < (b.stories[i]?.steps.length ?? 0)) return [i, n + 1];
+  if (i + 1 < b.stories.length) return [i + 1, 1];
+  return b.repeat === true ? [0, 1] : null;
+}
+function storySeed(b, s) {
+  if (isStory(b) && typeof b.id === "string" && b.id !== "") s[b.id] = storyHeld(b, storyAt(b, null));
+}
+function storyHides(b, s, id, hidden) {
+  if (!isStory(b) || id === void 0) return;
+  for (const x of storyHidden(b, storyAt(b, s[id]))) hidden.add(x);
+}
+function storyUnfit(s) {
+  if (s["style"] !== "play") return void 0;
+  if (s["steps"] != null || s["bars"] != null || s["items"] != null) return "a play steps block with steps, bars or items";
+  if (typeof s["title"] !== "string" || s["title"].trim() === "") return "a play steps block with no `title`";
+  if (!isStory(s) || s.stories.length === 0) return "no story in `stories`";
+  const twice = s.stories.find((x, i) => s.stories.findIndex((y) => y.id === x.id) !== i);
+  if (twice) return `two stories share the id ${twice.id}`;
+  const bare = s.stories.find((x) => x.steps.length === 0);
+  if (bare) return `story ${bare.id}: no step`;
+  const shortest = Math.min(...s.stories.map((x) => x.steps.length));
+  const off2 = (s.captions ?? []).find((c) => c.step < 1 || c.step > shortest);
+  return off2 && `caption ${JSON.stringify(off2.title)}: step ${off2.step} is not from 1 to ${shortest}, the shortest story's length`;
+}
+var items = (v) => Array.isArray(v) ? v : [];
+var field = (v, k) => typeof v === "object" && v !== null && !Array.isArray(v) ? Object.entries(v).find(([f]) => f === k)?.[1] : void 0;
+var StoryRefs = class {
+  constructor() {
+    this.named = [];
+    this.moods = [];
+    this.messages = /* @__PURE__ */ new Set();
+  }
+  walk(kind, o, id, keys) {
+    if (kind === "message") {
+      if (id !== void 0) this.messages.add(id);
+      return;
+    }
+    if (o["style"] !== "play") return;
+    if (id !== void 0) keys.push(id);
+    for (const step2 of items(o["stories"]).flatMap((s) => items(field(s, "steps")))) {
+      for (const k of ["show", "hide"]) for (const x of items(field(step2, k))) if (typeof x === "string") this.named.push([k, x]);
+      for (const x of items(field(step2, "set"))) {
+        const t = field(x, "target");
+        if (typeof t !== "string") continue;
+        this.named.push(["set", t]);
+        this.moods.push(t);
+      }
+    }
+  }
+  faults(ids2) {
+    const aims = this.named.filter(([, id]) => !ids2.has(id)).map(([field2, id]) => ({ fault: "aim", field: field2, id }));
+    const moodless = this.moods.filter((t) => ids2.has(t) && !this.messages.has(t));
+    return [...aims, ...moodless.map((t) => ({ fault: "shape", kind: "steps", why: `set gives ${t} a mood, but it is no message` }))];
+  }
+};
 
 // src/core/eval.ts
 var own = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
@@ -322,6 +418,7 @@ function seedKind(b, s) {
   if (b["type"] === "pagination" && typeof b["name"] === "string" && b["name"] !== "") s[b["name"]] = plain(b["page"] ?? null);
   if (b["type"] === "stat" && rec(b["pick"]) && typeof b["pick"]["name"] === "string" && b["pick"]["name"] !== "") s[b["pick"]["name"]] = plain(b["pick"]["default"] ?? null);
   if (b["type"] === "timeline" && b["fold"] === "one" && typeof b["id"] === "string" && b["id"] !== "") s[b["id"]] = openParentId(list(b["tracks"]));
+  storySeed(b, s);
 }
 function seedFilter(b, s) {
   const name = typeof b["name"] === "string" ? b["name"] : "";
@@ -360,6 +457,7 @@ function view(screen2, s) {
       if (id !== void 0) v.hidden.add(id);
       return;
     }
+    storyHides(b, s, id, v.hidden);
     if (holds(b["enabled"], s) === false && id !== void 0) v.disabled.add(id);
     let failing = false;
     for (const f of named(b)) {
@@ -657,13 +755,13 @@ function isSettledTool(b) {
   if (b["type"] !== "tool" || b["state"] !== "done") return false;
   return b["kind"] == null || b["kind"] === "tool";
 }
-function messageRuns(items, settled) {
+function messageRuns(items2, settled) {
   const out = [];
   let i = 0;
-  while (i < items.length) {
+  while (i < items2.length) {
     const start2 = i;
-    while (i < items.length) {
-      const cur = items[i];
+    while (i < items2.length) {
+      const cur = items2[i];
       if (cur === void 0 || !settled(cur)) break;
       i += 1;
     }
@@ -737,10 +835,10 @@ function thoughtDurationMs(s, elapsedMs) {
   return 0;
 }
 function planProgress(s) {
-  const items = Array.isArray(s["items"]) ? s["items"] : [];
+  const items2 = Array.isArray(s["items"]) ? s["items"] : [];
   let done = 0;
-  for (const item of items) if (isRec(item) && item["state"] === "done") done += 1;
-  return [done, items.length];
+  for (const item of items2) if (isRec(item) && item["state"] === "done") done += 1;
+  return [done, items2.length];
 }
 function formatTraceParts(c) {
   const parts = [];
@@ -870,21 +968,23 @@ function role(b, kind) {
   if ((kind === "modal" || kind === "sheet") && b["variant"] === "alert") return "alertdialog";
   if (kind === "alert" && b["tone"] === "bad") return "alert";
   if (kind === "toolbar" && b["style"] === "status") return "status";
+  if (kind === "steps" && b["style"] === "play") return "region";
   return roles[kind] ?? "group";
 }
-function node(v, kinds3, state) {
+function node(v, kinds3, state, hide) {
   const b = isBlk(v) ? v : {};
   const kind = str(b, "type") ?? "";
-  const field = Object.entries(hooks).find(([k]) => k === kind)?.[1].variant;
-  const variant = field ? str(b, field) : null;
+  const field2 = Object.entries(hooks).find(([k]) => k === kind)?.[1].variant;
+  const variant = field2 ? str(b, field2) : null;
   const shown3 = "show" in b && isExpr(b["show"]) ? evaluate(b["show"], state) : true;
-  const off2 = shown3 === null || shown3 === false;
+  const id = str(b, "id");
+  const off2 = shown3 === null || shown3 === false || id !== null && hide.has(id);
   const drawn2 = off2 ? "hidden" : kinds3.includes(kind) ? "native" : "fallback";
   const split = drawn2 === "native" ? columns(b) : null;
   const veiled = split && isBlk(b["pill"]) && b["pill"]["open"] !== true ? split[3] : [];
   const entries = drawn2 === "native" && kind === "list" && b["style"] === "feed";
   const kid = (c) => {
-    const n = node(c, kinds3, state);
+    const n = node(c, kinds3, state, hide);
     const m = entries && n.kind === "row" ? { ...n, role: "group" } : n;
     return veiled.some((x) => x === c) ? { ...m, drawn: "hidden", children: [] } : m;
   };
@@ -894,7 +994,8 @@ function tree(screen2, kinds3, state) {
   const b = screen2;
   const own2 = {};
   for (const [k, v] of Object.entries(isBlk(b["state"]) ? b["state"] : {})) if (isLit(v)) own2[k] = v;
-  return node(b, kinds3, state ?? own2);
+  const st = state ?? own2;
+  return node(b, kinds3, st, view(b, st).hidden);
 }
 var who = (n) => `${n.kind}${n.id ? `#${n.id}` : ""}`;
 function expect(got, want, at2 = "tree", out = []) {
@@ -1821,23 +1922,23 @@ function opLabel(op) {
   if (op === "lt") return "<";
   return op;
 }
-function opsFor(field) {
-  const base = allowedOps(field.kind);
-  if (!field.ops?.length) return base;
-  const kept2 = field.ops.filter((o) => base.includes(o));
+function opsFor(field2) {
+  const base = allowedOps(field2.kind);
+  if (!field2.ops?.length) return base;
+  const kept2 = field2.ops.filter((o) => base.includes(o));
   return kept2.length ? kept2 : base;
 }
-function allowsOp(field, op) {
-  if (!allowedOps(field.kind).includes(op)) return false;
-  return !field.ops || field.ops.includes(op);
+function allowsOp(field2, op) {
+  if (!allowedOps(field2.kind).includes(op)) return false;
+  return !field2.ops || field2.ops.includes(op);
 }
-function defaultOp(field) {
-  const first2 = field.ops?.[0];
-  if (first2 && allowsOp(field, first2)) return first2;
-  if (field.kind === "pick" || field.kind === "bool") return "is";
-  if (field.kind === "text") return field.options?.length ? "is" : "contains";
-  if (field.kind === "number") return "gt";
-  if (field.kind === "date") return "between";
+function defaultOp(field2) {
+  const first2 = field2.ops?.[0];
+  if (first2 && allowsOp(field2, first2)) return first2;
+  if (field2.kind === "pick" || field2.kind === "bool") return "is";
+  if (field2.kind === "text") return field2.options?.length ? "is" : "contains";
+  if (field2.kind === "number") return "gt";
+  if (field2.kind === "date") return "between";
   return "is";
 }
 function parseFilterNumber(raw) {
@@ -1860,36 +1961,36 @@ function groupedNum(v, digits, fixed2) {
   const out = frac ? `${intGrouped}.${frac}` : intGrouped;
   return v < 0 && /[1-9]/.test(out) ? `-${out}` : out;
 }
-function formatFilterValue(field, value2, thai = false) {
-  if (field.kind === "pick" || field.kind === "text") {
-    return field.options?.find((o) => o.value === value2)?.label ?? value2;
+function formatFilterValue(field2, value2, thai = false) {
+  if (field2.kind === "pick" || field2.kind === "text") {
+    return field2.options?.find((o) => o.value === value2)?.label ?? value2;
   }
-  if (field.kind === "bool") {
+  if (field2.kind === "bool") {
     const b = parseFilterBool(value2);
     if (b === null) return value2;
     return b ? "yes" : "no";
   }
-  if (field.kind === "date") return dated(value2, field.era === "be", thai);
-  if (field.kind === "number") {
+  if (field2.kind === "date") return dated(value2, field2.era === "be", thai);
+  if (field2.kind === "number") {
     const n = parseFilterNumber(value2);
     if (n === null) return value2;
-    if (field.currency) {
+    if (field2.currency) {
       const fixed2 = Math.abs(n - Math.trunc(n)) > 1e-9;
-      return `${SIGNS[field.currency] ?? field.currency}${groupedNum(n, 2, fixed2)}`;
+      return `${SIGNS[field2.currency] ?? field2.currency}${groupedNum(n, 2, fixed2)}`;
     }
     const fmt = groupedNum(n, 2, false);
-    return field.unit ? `${fmt} ${field.unit}` : fmt;
+    return field2.unit ? `${fmt} ${field2.unit}` : fmt;
   }
   return value2;
 }
-function formatClauseValues(field, clause, thai = false) {
+function formatClauseValues(field2, clause, thai = false) {
   if (clause.op === "between" && clause.values.length >= 2) {
-    const a = formatFilterValue(field, clause.values[0] ?? "", thai);
-    const b = formatFilterValue(field, clause.values[1] ?? "", thai);
+    const a = formatFilterValue(field2, clause.values[0] ?? "", thai);
+    const b = formatFilterValue(field2, clause.values[1] ?? "", thai);
     const both = `${a} \u2013 ${b}`;
     return [both, both];
   }
-  const parts = clause.values.map((v) => formatFilterValue(field, v, thai));
+  const parts = clause.values.map((v) => formatFilterValue(field2, v, thai));
   const full = parts.join(", ");
   const short = parts.length > 2 ? `${parts[0] ?? ""}, ${parts[1] ?? ""} +${parts.length - 2}` : full;
   return [short, full];
@@ -2014,21 +2115,21 @@ function matchBool(cell, clause) {
   if (typeof plain3 !== "boolean" || clause.op !== "is") return false;
   return clause.values.map(parseFilterBool).some((t) => t === plain3);
 }
-function cellMatchesClause(col, cell, field, clause) {
+function cellMatchesClause(col, cell, field2, clause) {
   if (cell === void 0) return false;
-  if (field.kind === "pick") return matchPick(col, cell, clause);
-  if (field.kind === "text") return matchText(col, cell, clause);
-  if (field.kind === "number") return matchNumber(cell, clause);
-  if (field.kind === "date") return matchDate(cell, clause);
-  if (field.kind === "bool") return matchBool(cell, clause);
+  if (field2.kind === "pick") return matchPick(col, cell, clause);
+  if (field2.kind === "text") return matchText(col, cell, clause);
+  if (field2.kind === "number") return matchNumber(cell, clause);
+  if (field2.kind === "date") return matchDate(cell, clause);
+  if (field2.kind === "bool") return matchBool(cell, clause);
   return true;
 }
 function matchesClauses(b, r, fields, active) {
   return active.every((clause) => {
     const col = b.columns.find((c) => c.id === clause.field);
-    const field = fields.find((f) => f.id === clause.field);
-    if (!col || !field) return true;
-    return cellMatchesClause(col, r.cells[col.id], field, clause);
+    const field2 = fields.find((f) => f.id === clause.field);
+    if (!col || !field2) return true;
+    return cellMatchesClause(col, r.cells[col.id], field2, clause);
   });
 }
 function matchesTable(b, r, fields, active, query, thai = false) {
@@ -2038,11 +2139,11 @@ function matchesTable(b, r, fields, active, query, thai = false) {
   const line2 = b.columns.map((c) => shown2(c, r.cells[c.id], thai).toLowerCase()).join(" ");
   return words2.every((w) => line2.includes(w));
 }
-function facetCounts(b, field, fields, active, query, thai = false) {
+function facetCounts(b, field2, fields, active, query, thai = false) {
   const out = /* @__PURE__ */ new Map();
-  const col = b.columns.find((c) => c.id === field.id);
+  const col = b.columns.find((c) => c.id === field2.id);
   if (!col) return out;
-  const others = active.filter((c) => c.field !== field.id);
+  const others = active.filter((c) => c.field !== field2.id);
   for (const row2 of b.rows) {
     if (row2.group) continue;
     const r = worked(b, row2);
@@ -2055,9 +2156,9 @@ function facetCounts(b, field, fields, active, query, thai = false) {
   }
   return out;
 }
-function optionTones(b, field) {
+function optionTones(b, field2) {
   const out = /* @__PURE__ */ new Map();
-  const col = b.columns.find((c) => c.id === field.id);
+  const col = b.columns.find((c) => c.id === field2.id);
   if (!col || col.kind !== "tone") return out;
   for (const row2 of b.rows) {
     const cell = row2.cells[col.id];
@@ -2134,10 +2235,10 @@ function readStoredFilters(raw) {
 function filterFallback(f) {
   const parts = [];
   for (const c of f.active ?? []) {
-    const field = f.fields.find((x) => x.id === c.field);
-    if (!field) continue;
-    const [short] = formatClauseValues(field, c, false);
-    parts.push(`${field.label} ${opLabel(c.op)} ${short}`);
+    const field2 = f.fields.find((x) => x.id === c.field);
+    if (!field2) continue;
+    const [short] = formatClauseValues(field2, c, false);
+    parts.push(`${field2.label} ${opLabel(c.op)} ${short}`);
   }
   const subtitle = parts.length ? parts.join(" \xB7 ") : f.count ?? void 0;
   return subtitle !== void 0 ? { title: "Filters", subtitle } : { title: "Filters" };
@@ -15076,6 +15177,24 @@ var defs = {
           "null"
         ]
       },
+      "blocks": {
+        "items": {
+          "$ref": "#/$defs/Block"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "captions": {
+        "items": {
+          "$ref": "#/$defs/StoryCaption"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
       "compact": {
         "type": [
           "boolean",
@@ -15131,6 +15250,12 @@ var defs = {
           "null"
         ]
       },
+      "repeat": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
       "show": {
         "anyOf": [
           {
@@ -15144,6 +15269,15 @@ var defs = {
       "steps": {
         "items": {
           "$ref": "#/$defs/Stage"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "stories": {
+        "items": {
+          "$ref": "#/$defs/Storyline"
         },
         "type": [
           "array",
@@ -15197,7 +15331,8 @@ var defs = {
         "enum": [
           "stepper",
           "dots",
-          "ticks"
+          "ticks",
+          "play"
         ],
         "type": "string"
       },
@@ -15246,6 +15381,110 @@ var defs = {
     },
     "required": [
       "label"
+    ],
+    "type": "object"
+  },
+  "StoryCaption": {
+    "properties": {
+      "step": {
+        "minimum": 0,
+        "type": "integer"
+      },
+      "subtitle": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "title": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "title",
+      "step"
+    ],
+    "type": "object"
+  },
+  "StorySet": {
+    "properties": {
+      "mood": {
+        "$ref": "#/$defs/Mood"
+      },
+      "target": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "target",
+      "mood"
+    ],
+    "type": "object"
+  },
+  "StoryStep": {
+    "properties": {
+      "hide": {
+        "items": {
+          "type": "string"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "hold": {
+        "minimum": 0,
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "label": {
+        "type": "string"
+      },
+      "set": {
+        "items": {
+          "$ref": "#/$defs/StorySet"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "show": {
+        "items": {
+          "type": "string"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "label"
+    ],
+    "type": "object"
+  },
+  "Storyline": {
+    "properties": {
+      "id": {
+        "type": "string"
+      },
+      "label": {
+        "type": "string"
+      },
+      "steps": {
+        "items": {
+          "$ref": "#/$defs/StoryStep"
+        },
+        "type": "array"
+      }
+    },
+    "required": [
+      "id",
+      "label",
+      "steps"
     ],
     "type": "object"
   },
@@ -18247,8 +18486,8 @@ function fits2(s, v) {
   if (typeof v === "number" && (v < (s.minimum ?? -Infinity) || v > (s.maximum ?? Infinity))) return false;
   if (Array.isArray(v)) {
     if (v.length < (s.minItems ?? 0) || v.length > (s.maxItems ?? Infinity)) return false;
-    const items = s.items;
-    return items === void 0 || v.every((x) => fits2(items, x));
+    const items2 = s.items;
+    return items2 === void 0 || v.every((x) => fits2(items2, x));
   }
   if (!isObj(v)) return true;
   if (s.required?.some((k) => !(k in v))) return false;
@@ -18357,10 +18596,10 @@ function unstat(s) {
   const pick2 = s["pick"];
   if (!isObj(pick2)) return void 0;
   if (str2(pick2["name"]) === "") return "`pick.name` is empty";
-  const items = s["items"];
-  if (!Array.isArray(items)) return "`pick` requires `items`";
+  const items2 = s["items"];
+  if (!Array.isArray(items2)) return "`pick` requires `items`";
   const seen = /* @__PURE__ */ new Set();
-  for (const tile of items) {
+  for (const tile of items2) {
     const id = isObj(tile) ? str2(tile["id"]) : void 0;
     if (!id) return "every tile needs a non-empty `id` when `pick` is set";
     if (seen.has(id)) return `duplicate tile id \`${id}\``;
@@ -18496,6 +18735,7 @@ var Walk = class {
     this.keys = [];
     this.rows = /* @__PURE__ */ new Set();
     this.aims = [];
+    this.stage = new StoryRefs();
     this.lands = [];
     this.out = [];
     this.app = app;
@@ -18513,7 +18753,7 @@ var Walk = class {
       const first2 = this.ids.get(id);
       this.ids.set(id, at2);
       if (first2 !== void 0) this.out.push({ fault: "twice", id, at: [first2, at2] });
-    } else if (kind === "island" || tlNeed || WORDS.some((w) => isObj(v[w]))) this.out.push({ fault: "unnamed", kind });
+    } else if (kind === "island" || kind === "steps" && v["style"] === "play" || tlNeed || WORDS.some((w) => isObj(v[w]))) this.out.push({ fault: "unnamed", kind });
     const core = KINDS2.includes(kind);
     const fallback3 = isObj(v["fallback"]) ? str2(v["fallback"]["title"]) : void 0;
     if ((kind === "island" || this.app.includes(kind) && !core) && !fallback3) this.out.push({ fault: "bare", kind, id: id ?? "" });
@@ -18524,8 +18764,8 @@ var Walk = class {
       else if (kind === "command") this.commands(top, at2, inner);
       else this.sends(sentOnce(top), at2, inner);
       this.core(kind, v, top);
-      const items = isObj(v["backdrop"]) && Array.isArray(v["backdrop"]["items"]) ? v["backdrop"]["items"] : [];
-      items.forEach((it, i) => isObj(it) && isObj(it["land"]) && typeof it["land"]["on"] === "string" && this.lands.push([at2, `${at2}/backdrop/items/${i}`, it["land"]["on"]]));
+      const items2 = isObj(v["backdrop"]) && Array.isArray(v["backdrop"]["items"]) ? v["backdrop"]["items"] : [];
+      items2.forEach((it, i) => isObj(it) && isObj(it["land"]) && typeof it["land"]["on"] === "string" && this.lands.push([at2, `${at2}/backdrop/items/${i}`, it["land"]["on"]]));
       const own2 = kind === "screen" && v["focus"] !== true || kind === "modal" || kind === "sheet";
       for (const [p, c] of placed(v)) {
         if (isObj(c) && c["type"] === "section" && c["side"] === true && !(own2 && p.startsWith("blocks/")))
@@ -18572,8 +18812,8 @@ var Walk = class {
       this.out.push({ fault: "shape", kind, why: "a block that does not fit its kind" });
     } else {
       const known = props(def, top);
-      for (const field of sorted2(top)) if (!(field in known) && field !== "type" && field !== "fallback") this.out.push({ fault: "extra", kind, field });
-      const why = kind === "steps" ? unplaced(top) : kind === "row" ? unrow(top, o) : kind === "stat" ? unstat(top) : kind === "screen" ? unscreen(top) : kind === "timeline" ? untimeline(top) : kind === "filter" ? unfilter(o) : kind === "table" ? untable(o) : void 0;
+      for (const field2 of sorted2(top)) if (!(field2 in known) && field2 !== "type" && field2 !== "fallback") this.out.push({ fault: "extra", kind, field: field2 });
+      const why = kind === "steps" ? storyUnfit(top) ?? unplaced(top) : kind === "row" ? unrow(top, o) : kind === "stat" ? unstat(top) : kind === "screen" ? unscreen(top) : kind === "timeline" ? untimeline(top) : kind === "filter" ? unfilter(o) : kind === "table" ? untable(o) : void 0;
       if (why !== void 0) this.out.push({ fault: "shape", kind, why });
       if (Object.entries(o).some(([f, v]) => (kind !== "row" || f !== "subtitle") && hit(v))) this.out.push({ fault: "shape", kind, why: "hits on a label that is not a row's subtitle" });
     }
@@ -18586,6 +18826,7 @@ var Walk = class {
     for (const n of names3) if (typeof n === "string") this.keys.push(n);
     const id = str2(o["id"]);
     if ((kind === "list" || kind === "table") && id !== void 0) this.rows.add(id);
+    if (kind === "message" || kind === "steps") this.stage.walk(kind, o, id, this.keys);
     for (const f of fields) if (isObj(f) && f["type"] === "search" && typeof f["name"] === "string" && typeof f["filters"] === "string") this.aims.push([f["name"], f["filters"]]);
   }
 };
@@ -18602,7 +18843,8 @@ function check(screen2, app = []) {
   for (const kind of app) if (KINDS2.includes(kind)) w.out.push({ fault: "clash", kind });
   if (isObj(screen2) && isObj(screen2["state"])) w.keys.push(...sorted2(screen2["state"]));
   w.block(screen2, "", "");
-  for (const [field, id] of w.aims) if (!w.rows.has(id)) w.out.push({ fault: "aim", field, id });
+  for (const [field2, id] of w.aims) if (!w.rows.has(id)) w.out.push({ fault: "aim", field: field2, id });
+  w.out.push(...w.stage.faults(w.ids));
   for (const [holder, item, on] of w.lands) if (`${w.ids.get(on) ?? holder}/`.startsWith(`${holder}/`)) w.out.push({ fault: "land", item, on });
   const declared = /* @__PURE__ */ new Set();
   const twice = w.keys.filter((k) => declared.has(k) || !declared.add(k));
@@ -18643,11 +18885,11 @@ var slots = (b) => {
     ["center", b.center ?? []],
     ["end", b.end ?? []]
   ];
-  return all.filter(([name, items]) => name !== "center" || items.length);
+  return all.filter(([name, items2]) => name !== "center" || items2.length);
 };
 var sent = (i) => i.confirm && i.tap?.action ? { tap: null, action: i.tap.action, values: i.tap.values ?? null, confirm: i.confirm } : { tap: i.tap ?? null, confirm: i.confirm ?? null };
 var act = (i) => i.group?.length ? i.group.flatMap(act) : [{ label: i.label, icon: i.icon ?? null, ...sent(i), menu: i.menu ?? null, style: i.style ?? null, pressed: i.pressed ?? null }];
-var folded = (b) => slots(b).flatMap(([, items]) => items.filter((i) => i.priority === "low").flatMap(act));
+var folded = (b) => slots(b).flatMap(([, items2]) => items2.filter((i) => i.priority === "low").flatMap(act));
 
 // src/core/kind/alert.ts
 var marks = { ok: "\u2713", warn: "!", bad: "\xD7" };
@@ -18669,9 +18911,9 @@ var ticksReading = (i) => i.meta ? `${i.label} \xB7 ${i.meta}` : i.label;
 var ticksTappable = (t) => (t.items ?? []).some((i) => i.tap != null);
 var ticksName = (t) => t.title?.trim() ? t.title : "Status tracker";
 function ticksShown(t) {
-  const items = t.items ?? [];
-  for (let i = items.length - 1; i >= 0; i--) if (items[i]?.current === true) return i;
-  return items.length - 1;
+  const items2 = t.items ?? [];
+  for (let i = items2.length - 1; i >= 0; i--) if (items2[i]?.current === true) return i;
+  return items2.length - 1;
 }
 var ticksEmpty = (t) => t.empty?.trim() ? t.empty : "No status history";
 function ticksKey(key, at2, n) {
@@ -19675,6 +19917,13 @@ export {
   stat,
   status,
   steps,
+  storyAt,
+  storyHeld,
+  storyHidden,
+  storyLine,
+  storyLit,
+  storyMoods,
+  storyNext,
   swatches,
   table,
   tableFilterFields,

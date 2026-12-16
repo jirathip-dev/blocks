@@ -1,0 +1,823 @@
+{
+  "blocks": [
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "blocks": [
+                {
+                  "id": "trip-mask-t",
+                  "markdown": "Plan our Tassie trip for March?",
+                  "type": "text"
+                }
+              ],
+              "id": "trip-mask",
+              "name": "You",
+              "role": "owner",
+              "type": "message"
+            },
+            {
+              "blocks": [
+                {
+                  "id": "trip-work-0",
+                  "subtitle": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+                  "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+                  "type": "row"
+                },
+                {
+                  "id": "trip-work-1",
+                  "subtitle": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+                  "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+                  "type": "row"
+                },
+                {
+                  "id": "trip-work-2",
+                  "subtitle": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+                  "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+                  "type": "row"
+                }
+              ],
+              "id": "trip-work",
+              "name": "Pip",
+              "role": "agent",
+              "type": "message"
+            },
+            {
+              "blocks": [
+                {
+                  "id": "trip-msum-h",
+                  "markdown": "**While you were away**",
+                  "type": "text"
+                },
+                {
+                  "id": "trip-msum-0",
+                  "subtitle": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+                  "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+                  "type": "row"
+                },
+                {
+                  "id": "trip-msum-1",
+                  "subtitle": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+                  "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+                  "type": "row"
+                },
+                {
+                  "id": "trip-msum-2",
+                  "subtitle": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+                  "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+                  "type": "row"
+                }
+              ],
+              "id": "trip-msum",
+              "name": "Pip",
+              "role": "agent",
+              "type": "message"
+            },
+            {
+              "blocks": [
+                {
+                  "id": "dinner-mask-t",
+                  "markdown": "Can you plan dinners for this week?",
+                  "type": "text"
+                }
+              ],
+              "id": "dinner-mask",
+              "name": "You",
+              "role": "owner",
+              "type": "message"
+            },
+            {
+              "blocks": [
+                {
+                  "id": "dinner-work-0",
+                  "subtitle": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+                  "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+                  "type": "row"
+                },
+                {
+                  "id": "dinner-work-1",
+                  "subtitle": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+                  "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+                  "type": "row"
+                },
+                {
+                  "id": "dinner-work-2",
+                  "subtitle": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+                  "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+                  "type": "row"
+                }
+              ],
+              "id": "dinner-work",
+              "name": "Basil",
+              "role": "agent",
+              "type": "message"
+            },
+            {
+              "blocks": [
+                {
+                  "id": "dinner-msum-h",
+                  "markdown": "**While you were away**",
+                  "type": "text"
+                },
+                {
+                  "id": "dinner-msum-0",
+                  "subtitle": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+                  "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+                  "type": "row"
+                },
+                {
+                  "id": "dinner-msum-1",
+                  "subtitle": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+                  "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+                  "type": "row"
+                },
+                {
+                  "id": "dinner-msum-2",
+                  "subtitle": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+                  "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+                  "type": "row"
+                }
+              ],
+              "id": "dinner-msum",
+              "name": "Basil",
+              "role": "agent",
+              "type": "message"
+            },
+            {
+              "blocks": [
+                {
+                  "id": "gift-mask-t",
+                  "markdown": "Find a birthday gift for Mum?",
+                  "type": "text"
+                }
+              ],
+              "id": "gift-mask",
+              "name": "You",
+              "role": "owner",
+              "type": "message"
+            },
+            {
+              "blocks": [
+                {
+                  "id": "gift-work-0",
+                  "subtitle": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+                  "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+                  "type": "row"
+                },
+                {
+                  "id": "gift-work-1",
+                  "subtitle": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+                  "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+                  "type": "row"
+                },
+                {
+                  "id": "gift-work-2",
+                  "subtitle": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+                  "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+                  "type": "row"
+                }
+              ],
+              "id": "gift-work",
+              "name": "Rosie",
+              "role": "agent",
+              "type": "message"
+            },
+            {
+              "blocks": [
+                {
+                  "id": "gift-msum-h",
+                  "markdown": "**While you were away**",
+                  "type": "text"
+                },
+                {
+                  "id": "gift-msum-0",
+                  "subtitle": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+                  "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+                  "type": "row"
+                },
+                {
+                  "id": "gift-msum-1",
+                  "subtitle": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+                  "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+                  "type": "row"
+                },
+                {
+                  "id": "gift-msum-2",
+                  "subtitle": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+                  "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+                  "type": "row"
+                }
+              ],
+              "id": "gift-msum",
+              "name": "Rosie",
+              "role": "agent",
+              "type": "message"
+            }
+          ],
+          "frame": "inset",
+          "header": "cooee · Mac",
+          "id": "story-mac",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "blocks": [
+                {
+                  "id": "trip-plan-r",
+                  "subtitle": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+                  "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+                  "type": "row"
+                }
+              ],
+              "id": "trip-plan",
+              "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+              "type": "card"
+            },
+            {
+              "blocks": [
+                {
+                  "id": "trip-know-0",
+                  "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+                  "type": "row"
+                },
+                {
+                  "id": "trip-know-1",
+                  "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+                  "type": "row"
+                },
+                {
+                  "id": "trip-home",
+                  "subtitle": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+                  "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+                  "type": "row"
+                }
+              ],
+              "id": "trip-mem",
+              "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+              "type": "card"
+            },
+            {
+              "blocks": [
+                {
+                  "id": "dinner-plan-r",
+                  "subtitle": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+                  "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+                  "type": "row"
+                }
+              ],
+              "id": "dinner-plan",
+              "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+              "type": "card"
+            },
+            {
+              "blocks": [
+                {
+                  "id": "dinner-know-0",
+                  "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+                  "type": "row"
+                },
+                {
+                  "id": "dinner-know-1",
+                  "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+                  "type": "row"
+                },
+                {
+                  "id": "dinner-home",
+                  "subtitle": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+                  "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+                  "type": "row"
+                }
+              ],
+              "id": "dinner-mem",
+              "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+              "type": "card"
+            },
+            {
+              "blocks": [
+                {
+                  "id": "gift-plan-r",
+                  "subtitle": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+                  "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+                  "type": "row"
+                }
+              ],
+              "id": "gift-plan",
+              "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+              "type": "card"
+            },
+            {
+              "blocks": [
+                {
+                  "id": "gift-know-0",
+                  "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+                  "type": "row"
+                },
+                {
+                  "id": "gift-know-1",
+                  "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+                  "type": "row"
+                },
+                {
+                  "id": "gift-home",
+                  "subtitle": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+                  "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+                  "type": "row"
+                }
+              ],
+              "id": "gift-mem",
+              "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+              "type": "card"
+            }
+          ],
+          "frame": "inset",
+          "header": "Mac · beside the chat",
+          "id": "story-side",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "blocks": [
+                {
+                  "id": "trip-ask-t",
+                  "markdown": "Plan our Tassie trip for March?",
+                  "type": "text"
+                }
+              ],
+              "id": "trip-ask",
+              "name": "You",
+              "role": "owner",
+              "type": "message"
+            },
+            {
+              "blocks": [
+                {
+                  "id": "trip-nod-t",
+                  "markdown": "Ooh, Tassie! Leave it with me.",
+                  "type": "text"
+                }
+              ],
+              "id": "trip-nod",
+              "name": "Pip",
+              "role": "agent",
+              "type": "message"
+            },
+            {
+              "blocks": [
+                {
+                  "id": "trip-recall-t",
+                  "markdown": "Noted from last time: no drives over 3 hours, and Sam is vegetarian.",
+                  "type": "text"
+                }
+              ],
+              "id": "trip-recall",
+              "name": "Pip",
+              "role": "agent",
+              "type": "message"
+            },
+            {
+              "blocks": [
+                {
+                  "id": "trip-away-t",
+                  "markdown": "You're away. Pip keeps going.",
+                  "type": "text"
+                }
+              ],
+              "id": "trip-away",
+              "name": "cooee",
+              "role": "system",
+              "type": "message"
+            },
+            {
+              "blocks": [
+                {
+                  "id": "trip-sum-h",
+                  "markdown": "**While you were away**",
+                  "type": "text"
+                },
+                {
+                  "id": "trip-sum-0",
+                  "subtitle": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+                  "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+                  "type": "row"
+                },
+                {
+                  "id": "trip-sum-1",
+                  "subtitle": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+                  "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+                  "type": "row"
+                },
+                {
+                  "id": "trip-sum-2",
+                  "subtitle": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+                  "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+                  "type": "row"
+                }
+              ],
+              "id": "trip-sum",
+              "name": "Pip",
+              "role": "agent",
+              "type": "message"
+            },
+            {
+              "blocks": [
+                {
+                  "id": "dinner-ask-t",
+                  "markdown": "Can you plan dinners for this week?",
+                  "type": "text"
+                }
+              ],
+              "id": "dinner-ask",
+              "name": "You",
+              "role": "owner",
+              "type": "message"
+            },
+            {
+              "blocks": [
+                {
+                  "id": "dinner-nod-t",
+                  "markdown": "Yes chef! On it.",
+                  "type": "text"
+                }
+              ],
+              "id": "dinner-nod",
+              "name": "Basil",
+              "role": "agent",
+              "type": "message"
+            },
+            {
+              "blocks": [
+                {
+                  "id": "dinner-recall-t",
+                  "markdown": "Keeping it nut-free like always, and quick on weeknights.",
+                  "type": "text"
+                }
+              ],
+              "id": "dinner-recall",
+              "name": "Basil",
+              "role": "agent",
+              "type": "message"
+            },
+            {
+              "blocks": [
+                {
+                  "id": "dinner-away-t",
+                  "markdown": "You're away. Basil keeps going.",
+                  "type": "text"
+                }
+              ],
+              "id": "dinner-away",
+              "name": "cooee",
+              "role": "system",
+              "type": "message"
+            },
+            {
+              "blocks": [
+                {
+                  "id": "dinner-sum-h",
+                  "markdown": "**While you were away**",
+                  "type": "text"
+                },
+                {
+                  "id": "dinner-sum-0",
+                  "subtitle": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+                  "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+                  "type": "row"
+                },
+                {
+                  "id": "dinner-sum-1",
+                  "subtitle": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+                  "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+                  "type": "row"
+                },
+                {
+                  "id": "dinner-sum-2",
+                  "subtitle": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+                  "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+                  "type": "row"
+                }
+              ],
+              "id": "dinner-sum",
+              "name": "Basil",
+              "role": "agent",
+              "type": "message"
+            },
+            {
+              "blocks": [
+                {
+                  "id": "gift-ask-t",
+                  "markdown": "Find a birthday gift for Mum?",
+                  "type": "text"
+                }
+              ],
+              "id": "gift-ask",
+              "name": "You",
+              "role": "owner",
+              "type": "message"
+            },
+            {
+              "blocks": [
+                {
+                  "id": "gift-nod-t",
+                  "markdown": "A present hunt! My favourite.",
+                  "type": "text"
+                }
+              ],
+              "id": "gift-nod",
+              "name": "Rosie",
+              "role": "agent",
+              "type": "message"
+            },
+            {
+              "blocks": [
+                {
+                  "id": "gift-recall-t",
+                  "markdown": "She's into her garden these days, and you like to keep it around $80.",
+                  "type": "text"
+                }
+              ],
+              "id": "gift-recall",
+              "name": "Rosie",
+              "role": "agent",
+              "type": "message"
+            },
+            {
+              "blocks": [
+                {
+                  "id": "gift-away-t",
+                  "markdown": "You're away. Rosie keeps going.",
+                  "type": "text"
+                }
+              ],
+              "id": "gift-away",
+              "name": "cooee",
+              "role": "system",
+              "type": "message"
+            },
+            {
+              "blocks": [
+                {
+                  "id": "gift-sum-h",
+                  "markdown": "**While you were away**",
+                  "type": "text"
+                },
+                {
+                  "id": "gift-sum-0",
+                  "subtitle": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+                  "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+                  "type": "row"
+                },
+                {
+                  "id": "gift-sum-1",
+                  "subtitle": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+                  "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+                  "type": "row"
+                },
+                {
+                  "id": "gift-sum-2",
+                  "subtitle": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+                  "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+                  "type": "row"
+                }
+              ],
+              "id": "gift-sum",
+              "name": "Rosie",
+              "role": "agent",
+              "type": "message"
+            }
+          ],
+          "frame": "inset",
+          "header": "cooee · iPhone",
+          "id": "story-phone",
+          "type": "section"
+        }
+      ],
+      "columns": true,
+      "id": "story-stage",
+      "type": "section"
+    }
+  ],
+  "captions": [
+    {
+      "step": 1,
+      "subtitle": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+      "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it"
+    },
+    {
+      "step": 2,
+      "subtitle": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+      "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it"
+    },
+    {
+      "step": 3,
+      "subtitle": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+      "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it"
+    },
+    {
+      "step": 4,
+      "subtitle": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+      "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it"
+    }
+  ],
+  "id": "story",
+  "repeat": true,
+  "stories": [
+    {
+      "id": "trip",
+      "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+      "steps": [
+        {
+          "hold": 1800,
+          "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+          "show": [
+            "trip-ask",
+            "trip-mask",
+            "trip-plan"
+          ]
+        },
+        {
+          "hold": 2000,
+          "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+          "set": [
+            {
+              "mood": "curious",
+              "target": "trip-nod"
+            }
+          ],
+          "show": [
+            "trip-nod"
+          ]
+        },
+        {
+          "hold": 2600,
+          "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+          "show": [
+            "trip-recall",
+            "trip-mem"
+          ]
+        },
+        {
+          "hold": 3400,
+          "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+          "set": [
+            {
+              "mood": "busy",
+              "target": "trip-nod"
+            }
+          ],
+          "show": [
+            "trip-away",
+            "trip-work"
+          ]
+        },
+        {
+          "hold": 4600,
+          "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+          "set": [
+            {
+              "mood": "happy",
+              "target": "trip-nod"
+            }
+          ],
+          "show": [
+            "trip-sum",
+            "trip-msum"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dinner",
+      "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+      "steps": [
+        {
+          "hold": 1800,
+          "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+          "show": [
+            "dinner-ask",
+            "dinner-mask",
+            "dinner-plan"
+          ]
+        },
+        {
+          "hold": 2000,
+          "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+          "set": [
+            {
+              "mood": "curious",
+              "target": "dinner-nod"
+            }
+          ],
+          "show": [
+            "dinner-nod"
+          ]
+        },
+        {
+          "hold": 2600,
+          "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+          "show": [
+            "dinner-recall",
+            "dinner-mem"
+          ]
+        },
+        {
+          "hold": 3400,
+          "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+          "set": [
+            {
+              "mood": "busy",
+              "target": "dinner-nod"
+            }
+          ],
+          "show": [
+            "dinner-away",
+            "dinner-work"
+          ]
+        },
+        {
+          "hold": 4600,
+          "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+          "set": [
+            {
+              "mood": "happy",
+              "target": "dinner-nod"
+            }
+          ],
+          "show": [
+            "dinner-sum",
+            "dinner-msum"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gift",
+      "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+      "steps": [
+        {
+          "hold": 1800,
+          "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+          "show": [
+            "gift-ask",
+            "gift-mask",
+            "gift-plan"
+          ]
+        },
+        {
+          "hold": 2000,
+          "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+          "set": [
+            {
+              "mood": "curious",
+              "target": "gift-nod"
+            }
+          ],
+          "show": [
+            "gift-nod"
+          ]
+        },
+        {
+          "hold": 2600,
+          "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+          "show": [
+            "gift-recall",
+            "gift-mem"
+          ]
+        },
+        {
+          "hold": 3400,
+          "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+          "set": [
+            {
+              "mood": "busy",
+              "target": "gift-nod"
+            }
+          ],
+          "show": [
+            "gift-away",
+            "gift-work"
+          ]
+        },
+        {
+          "hold": 4600,
+          "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+          "set": [
+            {
+              "mood": "happy",
+              "target": "gift-nod"
+            }
+          ],
+          "show": [
+            "gift-sum",
+            "gift-msum"
+          ]
+        }
+      ]
+    }
+  ],
+  "style": "play",
+  "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+  "type": "steps"
+}

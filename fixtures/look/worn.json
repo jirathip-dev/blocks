@@ -176,6 +176,9 @@
       "surface"
     ],
     "steps": [
+      "button",
+      "button-label",
+      "chip-label",
       "mark",
       "section-label",
       "surface",

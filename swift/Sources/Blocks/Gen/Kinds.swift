@@ -1,5 +1,5 @@
 extension Block {
-    package static let hosts: [String: String] = ["screen": "blocks", "carousel": "blocks", "modal": "blocks", "sheet": "blocks", "section": "blocks", "card": "blocks", "message": "blocks", "tool": "blocks", "list": "rows", "scene": "lanes", "row": "rounds", "table": "rows", "tokens": "rows", "hover_card": "blocks"]
+    package static let hosts: [String: String] = ["screen": "blocks", "carousel": "blocks", "modal": "blocks", "sheet": "blocks", "section": "blocks", "card": "blocks", "message": "blocks", "tool": "blocks", "list": "rows", "scene": "lanes", "row": "rounds", "table": "rows", "tokens": "rows", "hover_card": "blocks", "steps": "blocks"]
     package static let walked = ["blocks", "rows", "buttons", "rounds", "lanes"]
 
     package var typeAndID: (type: String, id: String?) {

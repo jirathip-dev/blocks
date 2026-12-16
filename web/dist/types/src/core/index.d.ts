@@ -20,6 +20,7 @@ export { keyrowKeys } from "./kind/keyrow.ts";
 export { heroArt, heroMask } from "./kind/hero.ts";
 export { folded as toolbarFolded, slots as toolbarSlots } from "./kind/toolbar.ts";
 export { alertDismiss, alertDismissible, alertMark } from "./kind/alert.ts";
+export { type At, type Story, storyAt, storyHeld, storyHidden, storyLine, storyLit, storyMoods, storyNext } from "./kind/steps/play.ts";
 export { deviceClass } from "./kind/section.ts";
 export { type Bone, skeletonBones, skeletonClass, skeletonColumns, skeletonName } from "./kind/skeleton.ts";
 export { buttonGroup } from "./kind/button.ts";

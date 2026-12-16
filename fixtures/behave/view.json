@@ -1,5 +1,5 @@
 {
-  "state": { "email": "ada@", "name": "Ada Lovelace", "plan": "free", "more": false, "places": 3 },
+  "state": { "email": "ada@", "name": "Ada Lovelace", "plan": "free", "more": false, "places": 3, "tour": "a/1" },
   "cases": [
     { "expr": { "eq": [{ "get": "plan" }, "team"] }, "want": false },
     { "expr": { "not": { "lt": [20, { "len": { "get": "name" } }] } }, "want": true }
@@ -38,8 +38,19 @@
       { "type": "list", "id": "sum", "rows": [{ "type": "row", "id": "chosen", "title": "Plan", "value": { "get": "plan" } }] },
       { "type": "stat", "id": "count", "label": "Seats", "value": { "get": "places" } },
       { "type": "section", "id": "box", "show": { "get": "more" }, "blocks": [{ "type": "button", "id": "inner", "label": "Off", "enabled": false }] },
-      { "type": "pagination", "id": "pager", "label": "Plan pages", "page": 3, "pages": 9, "name": "pg" }
+      { "type": "pagination", "id": "pager", "label": "Plan pages", "page": 3, "pages": 9, "name": "pg" },
+      {
+        "type": "steps",
+        "style": "play",
+        "id": "tour",
+        "title": "Tour",
+        "stories": [
+          { "id": "a", "label": "A", "steps": [{ "label": "one", "show": ["t1"] }, { "label": "two", "show": ["t2"], "hide": ["t1"] }] },
+          { "id": "b", "label": "B", "steps": [{ "label": "one", "show": ["t3"] }] }
+        ],
+        "blocks": [{ "type": "text", "id": "t1", "markdown": "one" }, { "type": "text", "id": "t2", "markdown": "two" }, { "type": "text", "id": "t3", "markdown": "three" }]
+      }
     ]
   },
-  "view": { "hidden": ["box", "plans", "seats"], "disabled": ["join", "news"], "says": { "email": "Enter an email address" }, "acts": ["save"], "values": { "plan": "free", "places": "3" } }
+  "view": { "hidden": ["box", "plans", "seats", "t2", "t3"], "disabled": ["join", "news"], "says": { "email": "Enter an email address" }, "acts": ["save"], "values": { "plan": "free", "places": "3" } }
 }
