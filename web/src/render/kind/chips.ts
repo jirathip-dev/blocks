@@ -26,7 +26,7 @@ export function chips(b: Choice, c: Ctx): HTMLElement {
     s.append(o.acts?.length ? h("span", "tab", x, ...o.acts.map((a) => act(a, b, c))) : x);
   }
   if (b.across) scrollFade(s, "x");
-  return b.question ? h("div", "chq", h("span", "chq-q", b.question), s) : s;
+  return b.question ? h("div", "chips-q", h("span", "chips-ql", b.question), s) : s;
 }
 
 /// Picks chip `x` of a choice with no action in the page: it alone, or toggled among `all` when `multi`.

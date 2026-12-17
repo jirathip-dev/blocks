@@ -1,0 +1,28 @@
+{
+  "type": "screen",
+  "id": "s",
+  "title": "S",
+  "blocks": [
+    {
+      "type": "choice",
+      "id": "month",
+      "name": "month",
+      "question": "Month",
+      "action": "month",
+      "selected": "b",
+      "options": [
+        { "value": "a", "label": "Sep · open" },
+        { "value": "b", "label": "Oct · review" },
+        { "value": "c", "label": "Nov · open" }
+      ]
+    },
+    {
+      "type": "stat",
+      "id": "figures",
+      "items": [
+        { "label": "Sold", "value": "1,000" },
+        { "label": "Paid", "value": "0" }
+      ]
+    }
+  ]
+}

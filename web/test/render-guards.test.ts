@@ -262,3 +262,14 @@ test("existing blocks repo fixtures pass all 4 new render guard rules with zero 
     }
   }
 });
+
+test("every fixtures/guard/ok screen draws at 390 and 1440 over no sibling", async () => {
+  const dir = at("../../fixtures/guard/ok/");
+  const names = readdirSync(dir).filter((n) => n.endsWith(".json")).sort();
+  ok(names.includes("ok-choice-question.json"));
+  for (const f of names)
+    for (const size of ["390x844", "1440x900"]) {
+      const res = await shot({ screen: JSON.parse(readFileSync(join(dir, f), "utf8")), size, probes: true, browser });
+      deepStrictEqual(res.seen.filter((s) => s.rule === "render/overlap").map((s) => s.at), [], `${f} ${size}`);
+    }
+});
