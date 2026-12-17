@@ -1,6 +1,8 @@
 import { deepStrictEqual, ok } from "node:assert/strict";
 import { after, before, test } from "node:test";
 import { webkit } from "playwright";
+import { defaultPair } from "../../src/gen/schemes.ts";
+import { css } from "../../src/theme.ts";
 import { drawn } from "./pair.ts";
 
 const row = (tick) => ({ type: "row", id: "doc", title: "Technical", tap: { action: "open-doc" }, tick, badge: { text: "ready", tone: "ok" }, button: { label: "Attach", action: "attach" }, menu: [{ label: "Remove", action: "remove" }] });
@@ -30,5 +32,35 @@ for (const r of ["html", "react"] as const) {
     ok(out.checked);
     deepStrictEqual(out.sent, 0);
     await p.close();
+  });
+}
+
+for (const r of ["html", "react"] as const) {
+  test(`${r}: a checklist keeps the status beside a short date and wraps a long date without losing the action`, async () => {
+    for (const width of [390, 1440]) {
+      for (const scheme of [defaultPair.dark, defaultPair.light]) {
+        const p = await drawn(browser, r, { ...row({ checked: true, action: "pick" }), subtitle: "Fri 4", menu: [] }, { width, height: 844 });
+        await p.addStyleTag({ content: css(scheme) });
+        const seen = await p.evaluate(() => {
+          const item = document.querySelector(".b-row");
+          const rect = (part) => item.querySelector(".b-row__" + part).getBoundingClientRect();
+          const date = rect("subtitle");
+          const badge = rect("badge");
+          const tick = item.querySelector(".b-row__tick");
+          const tint = getComputedStyle(item).backgroundColor;
+          tick.querySelector("input").checked = false;
+          item.querySelector(".b-row__subtitle").textContent = "Monday 30 November – Wednesday 2 December";
+          return {
+            aligned: badge.left >= date.right && badge.top < date.bottom && date.top < badge.bottom,
+            below: date.top >= rect("title").bottom - 1,
+            plain: getComputedStyle(tick).borderTopWidth === "0px",
+            tinted: tint !== getComputedStyle(item).backgroundColor,
+            fits: rect("badge").right <= rect("trail").left && rect("trail").right <= item.getBoundingClientRect().right && rect("subtitle").right <= rect("trail").left,
+          };
+        });
+        await p.close();
+        deepStrictEqual(seen, { aligned: true, below: true, plain: true, tinted: true, fits: true });
+      }
+    }
   });
 }
