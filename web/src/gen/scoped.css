@@ -3,7 +3,7 @@
 .bar{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s4);align-items:center;margin:var(--s2) 0}
 .bar.b-btng{gap:0}
 .scr>button,.scr-main>button,.scr-side>button,.msgs>button,.sec>button,.mdb>button,.card>button,.scr>.b-btng,.scr-main>.b-btng,.scr-side>.b-btng,.msgs>.b-btng,.sec>.b-btng,.mdb>.b-btng,.card>.b-btng{margin:var(--s2) var(--s4) var(--s2) 0}
-button,a.btn{text-decoration:none;position:relative;display:inline-flex;align-items:center;justify-content:center;flex:none;height:var(--ctl);min-width:28px;max-width:100%;margin:0;padding:0 1ch;border:0;border-radius:var(--radius);background:none;color:var(--l);font:inherit;font-size:var(--fs);line-height:1;white-space:nowrap}
+button,a.btn{text-decoration:none;position:relative;display:inline-flex;align-items:center;justify-content:center;flex:none;height:var(--ctl);min-width:28px;max-width:100%;margin:0;padding:0 1ch;border:0;border-radius:var(--radius);background:none;color:var(--l);font:inherit;font-size:var(--fs);line-height:1.35;white-space:nowrap}
 button>span,a.btn>span{min-width:0;overflow:hidden;text-overflow:ellipsis}
 button::after,a.btn::after{content:"";position:absolute;inset:calc(-1 * var(--s2));display:flex;align-items:center;justify-content:flex-end;padding-right:var(--s2)}
 button.primary,a.btn.primary{background:var(--l);color:var(--bg);padding:0 var(--s3);font-weight:600}
@@ -850,7 +850,7 @@ button.gco:disabled>i{background:var(--edge)}
 .fd>.sg{flex:2;display:flex;flex-direction:column;gap:var(--s1);min-width:0;padding:var(--s1) 0}
 .sgt{display:flex;gap:var(--ring);padding:var(--ring);background:var(--edge);border-radius:var(--radius)}
 .sgt>label{position:relative;flex:1;min-width:0;display:flex;align-items:center;justify-content:center;min-height:var(--hit);padding:0 var(--s2);border-radius:var(--radius);color:var(--fg);cursor:pointer}
-.sgt>label>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sgt>label>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.35}
 .fd .sgt>label>input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
 .sgt>label:has(>input:checked){background:var(--l);color:var(--bg)}
 .sgt>label:has(>input:focus-visible){outline:var(--ring) solid var(--l);outline-offset:var(--ring)}
@@ -866,7 +866,7 @@ button.gco:disabled>i{background:var(--edge)}
 .fd .cb>input{flex:1 1 calc(var(--hit) * 3);min-width:0}
 .cbc{display:contents}
 .cb .chip{display:inline-flex;align-items:center;max-width:100%;min-height:var(--ctl);padding-inline-start:var(--s2);border-radius:var(--radius);background:var(--edge);color:var(--fg)}
-.cb .chip>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cb .chip>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.35}
 .cbx{flex:none;min-width:var(--ctl);min-height:var(--ctl);padding:0;background:none;border:0;color:var(--mute);cursor:pointer}
 .cbx::before{content:"✕";position:static}
 .cbx::after{content:none}
@@ -1073,7 +1073,7 @@ button.gco:disabled>i{background:var(--edge)}
 .fbc{display:inline-flex;align-items:stretch;flex:none;min-height:calc(var(--ctl) + var(--s1));border:1px solid var(--edge);border-radius:var(--r-pill);background:var(--bg);font-size:var(--fs);font-variant-numeric:tabular-nums;overflow:hidden}
 .fbc.editing{border-color:var(--l);box-shadow:0 0 0 1px var(--l)}
 .fbc-f{display:inline-flex;align-items:center;padding:0 var(--s2) 0 var(--s3);color:var(--mute);font-weight:500;white-space:nowrap}
-.fbc-op,.fbc-v,.fbc-x,.fb-add,.fb-clr,.fbp-back,.fbp-close,.fbp-op,.fbp-btn,.fbp-fld{display:inline-flex;align-items:center;justify-content:center;flex:none;border:0;background:transparent;font:inherit;font-size:var(--fs);line-height:1;text-transform:none;white-space:nowrap;cursor:pointer}
+.fbc-op,.fbc-v,.fbc-x,.fb-add,.fb-clr,.fbp-back,.fbp-close,.fbp-op,.fbp-btn,.fbp-fld{display:inline-flex;align-items:center;justify-content:center;flex:none;border:0;background:transparent;font:inherit;font-size:var(--fs);line-height:1.35;text-transform:none;white-space:nowrap;cursor:pointer}
 .fbc-op::before,.fbc-op::after,.fbc-v::before,.fbc-v::after,.fbc-x::before,.fbc-x::after,.fb-add::before,.fb-add::after,.fb-clr::before,.fb-clr::after,.fbp-back::before,.fbp-back::after,.fbp-close::before,.fbp-close::after,.fbp-op::before,.fbp-op::after,.fbp-btn::before,.fbp-btn::after,.fbp-fld::before,.fbp-fld::after{content:none}
 .fbc-op{height:auto;min-width:var(--ctl);padding:0 var(--s2);border-inline:1px solid var(--line);border-radius:0;background:var(--card);color:var(--mute);font-weight:500}
 .fbc-v{height:auto;min-width:var(--ctl);max-width:calc(var(--hit) * 4);padding:0 var(--s2);border-radius:0;color:var(--fg);font-weight:500;overflow:hidden;text-overflow:ellipsis}
@@ -1185,7 +1185,7 @@ button.gco:disabled>i{background:var(--edge)}
 .fd.chg:not(.err) .fed{border-color:var(--a)}
 .fd.chg:not(.err) .fed>input{color:var(--fk-a)}
 .fet{flex:none;color:var(--mute);font-size:var(--fs-meta)}
-.fda{flex:none;display:inline-flex;align-items:center;gap:var(--ring);max-width:var(--fda-cap);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--mute);font-size:var(--fs);line-height:1;user-select:none;pointer-events:none}
+.fda{flex:none;display:inline-flex;align-items:center;gap:var(--ring);max-width:var(--fda-cap);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--mute);font-size:var(--fs);line-height:1.35;user-select:none;pointer-events:none}
 .fda-pre{padding-inline-start:var(--s2)}
 .fda-suf{padding-inline-end:var(--s2)}
 .fda>.b-ic{width:var(--s4);height:var(--s4);flex:none}
@@ -2330,7 +2330,7 @@ svg.sdi{height:var(--icon)}
 .sdtb .sdl{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(100%);white-space:nowrap}
 .sdtb .sdk .tag{padding:0 var(--s1);line-height:1.2}
 .sd[data-phone=labelled] .sdtb .sdk{flex-direction:column;gap:0}
-.sd[data-phone=labelled] .sdtb .sdl{flex:none;position:static;width:auto;height:auto;max-width:100%;clip-path:none;font-size:var(--fs-meta);line-height:1.2}
+.sd[data-phone=labelled] .sdtb .sdl{flex:none;position:static;width:auto;height:auto;max-width:100%;clip-path:none;font-size:var(--fs-meta);line-height:1.35}
 .sd[data-phone=labelled] .sdtb .sdk .tag{position:absolute;top:0;right:0}
 .scr>.sd{position:fixed;z-index:4;top:auto;left:var(--tb-gap);right:var(--tb-gap);bottom:max(var(--tb-gap),env(safe-area-inset-bottom))}
 .scr>.sd>.sdtb{position:static}

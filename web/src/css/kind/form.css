@@ -32,7 +32,7 @@
 .fd.chg:not(.err) .fed{border-color:var(--a)}
 .fd.chg:not(.err) .fed>input{color:var(--fk-a)}
 .fet{flex:none;color:var(--mute);font-size:var(--fs-meta)}
-.fda{flex:none;display:inline-flex;align-items:center;gap:var(--ring);max-width:var(--fda-cap);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--mute);font-size:var(--fs);line-height:1;user-select:none;pointer-events:none}
+.fda{flex:none;display:inline-flex;align-items:center;gap:var(--ring);max-width:var(--fda-cap);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--mute);font-size:var(--fs);line-height:1.35;user-select:none;pointer-events:none}
 .fda-pre{padding-inline-start:var(--s2)}
 .fda-suf{padding-inline-end:var(--s2)}
 .fda>.b-ic{width:var(--s4);height:var(--s4);flex:none}

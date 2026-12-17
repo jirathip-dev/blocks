@@ -7,7 +7,7 @@
 .fbc{display:inline-flex;align-items:stretch;flex:none;min-height:calc(var(--ctl) + var(--s1));border:1px solid var(--edge);border-radius:var(--r-pill);background:var(--bg);font-size:var(--fs);font-variant-numeric:tabular-nums;overflow:hidden}
 .fbc.editing{border-color:var(--l);box-shadow:0 0 0 1px var(--l)}
 .fbc-f{display:inline-flex;align-items:center;padding:0 var(--s2) 0 var(--s3);color:var(--mute);font-weight:500;white-space:nowrap}
-.fbc-op,.fbc-v,.fbc-x,.fb-add,.fb-clr,.fbp-back,.fbp-close,.fbp-op,.fbp-btn,.fbp-fld{display:inline-flex;align-items:center;justify-content:center;flex:none;border:0;background:transparent;font:inherit;font-size:var(--fs);line-height:1;text-transform:none;white-space:nowrap;cursor:pointer}
+.fbc-op,.fbc-v,.fbc-x,.fb-add,.fb-clr,.fbp-back,.fbp-close,.fbp-op,.fbp-btn,.fbp-fld{display:inline-flex;align-items:center;justify-content:center;flex:none;border:0;background:transparent;font:inherit;font-size:var(--fs);line-height:1.35;text-transform:none;white-space:nowrap;cursor:pointer}
 .fbc-op::before,.fbc-op::after,.fbc-v::before,.fbc-v::after,.fbc-x::before,.fbc-x::after,.fb-add::before,.fb-add::after,.fb-clr::before,.fb-clr::after,.fbp-back::before,.fbp-back::after,.fbp-close::before,.fbp-close::after,.fbp-op::before,.fbp-op::after,.fbp-btn::before,.fbp-btn::after,.fbp-fld::before,.fbp-fld::after{content:none}
 .fbc-op{height:auto;min-width:var(--ctl);padding:0 var(--s2);border-inline:1px solid var(--line);border-radius:0;background:var(--card);color:var(--mute);font-weight:500}
 .fbc-v{height:auto;min-width:var(--ctl);max-width:calc(var(--hit) * 4);padding:0 var(--s2);border-radius:0;color:var(--fg);font-weight:500;overflow:hidden;text-overflow:ellipsis}

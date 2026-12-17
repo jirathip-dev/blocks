@@ -6,6 +6,8 @@ import { after, before, test } from "node:test";
 import { fileURLToPath } from "node:url";
 import { webkit } from "playwright";
 import { shot } from "../shot/shot.ts";
+import { css as themeCss } from "../src/core/look.ts";
+import { defaultPair } from "../src/gen/schemes.ts";
 
 const at = (p) => fileURLToPath(new URL(p, import.meta.url));
 const out = mkdtempSync(join(process.env.DROVER_SCRATCH_TARGET ?? tmpdir(), "render-guards-"));
@@ -263,7 +265,7 @@ test("existing blocks repo fixtures pass all 4 new render guard rules with zero 
   }
 });
 
-test("every fixtures/guard/ok screen draws at 390 and 1440 over no sibling", async () => {
+test("every fixtures/guard/ok screen draws at 390 and 1440 with zero overlap or clipped-text", async () => {
   const dir = at("../../fixtures/guard/ok/");
   const names = readdirSync(dir).filter((n) => n.endsWith(".json")).sort();
   ok(names.includes("ok-choice-question.json"));
@@ -271,5 +273,170 @@ test("every fixtures/guard/ok screen draws at 390 and 1440 over no sibling", asy
     for (const size of ["390x844", "1440x900"]) {
       const res = await shot({ screen: JSON.parse(readFileSync(join(dir, f), "utf8")), size, probes: true, browser });
       deepStrictEqual(res.seen.filter((s) => s.rule === "render/overlap").map((s) => s.at), [], `${f} ${size}`);
+      deepStrictEqual(res.seen.filter((s) => s.rule === "render/clipped-text").map((s) => `${s.at}: ${s.detail}`), [], `${f} ${size}`);
     }
+});
+
+const measureControlLabels = async (screen, tallFontCss, width, height) => {
+  const page = await browser.newPage({ viewport: { width, height } });
+  try {
+    const blocksCss = readFileSync(at("../dist/blocks.css"), "utf8");
+    const blocksJs = readFileSync(at("../dist/blocks.js"));
+    const lookCss = `${themeCss(defaultPair)}\n${tallFontCss}`;
+    await page.route("http://blocks.test/*", (r) => {
+      const p = r.request().url().slice("http://blocks.test/".length);
+      if (p === "") return r.fulfill({ contentType: "text/html", body: '<!doctype html><meta charset=utf-8><link rel=stylesheet href=blocks.css><link rel=stylesheet href=look.css><body><div id=root></div><script type=module>import * as B from "./blocks.js"; window.B = B;</script>' });
+      if (p === "blocks.css") return r.fulfill({ contentType: "text/css", body: blocksCss });
+      if (p === "look.css") return r.fulfill({ contentType: "text/css", body: lookCss });
+      if (p === "blocks.js") return r.fulfill({ contentType: "text/javascript", body: blocksJs });
+      return r.fulfill({ status: 404 });
+    });
+    await page.goto("http://blocks.test/");
+    await page.waitForFunction(() => window.B);
+    await page.evaluate((s) => {
+      const root = document.getElementById("root");
+      const ctx = { screen: s.id, act: async () => true, tap: () => {}, open: new Set(), theme: window.B.plain, store: { get: () => null, put: () => {} }, drop: () => {}, held: new Map() };
+      root.replaceChildren(window.B.render(s, ctx));
+    }, screen);
+    await page.evaluate(() => document.fonts.ready);
+    return await page.evaluate(() => {
+      const sels = [".chips button > span", ".fup button > span", "[data-id=act] > span", "[data-id=lnk] > span", ".fbc-v", ".fda-pre", ".fda-suf", ".sgt > label > span", ".cb .chip > span"];
+      return sels.map((sel) => {
+        const el = document.querySelector(sel);
+        if (!el) return { sel, missing: true };
+        const cs = getComputedStyle(el);
+        const range = document.createRange();
+        range.selectNodeContents(el);
+        const host = el.matches(".fbc-v") ? el : el.closest("button, a.btn, .fed, .sgt > label, .cb .chip");
+        return {
+          sel,
+          fs: parseFloat(cs.fontSize),
+          lh: cs.lineHeight === "normal" ? parseFloat(cs.fontSize) * 1.35 : parseFloat(cs.lineHeight),
+          ch: el.clientHeight,
+          sh: el.scrollHeight,
+          cw: el.clientWidth,
+          sw: el.scrollWidth,
+          ox: cs.overflowX,
+          te: cs.textOverflow,
+          rh: range.getBoundingClientRect().height,
+          hostH: host ? host.getBoundingClientRect().height : 0,
+        };
+      });
+    });
+  } finally {
+    await page.close();
+  }
+};
+
+const singleLineControls = {
+  type: "screen",
+  id: "single-line-controls",
+  title: "Controls",
+  blocks: [
+    {
+      type: "choice",
+      id: "month",
+      name: "month",
+      question: "Month",
+      action: "month",
+      selected: "a",
+      options: [
+        { value: "a", label: "Sep 2569 · open" },
+        { value: "b", label: "กันยายน ๒๕๖๙ · ปั๊ม" },
+      ],
+    },
+    {
+      type: "choice",
+      id: "follow",
+      style: "follow_up",
+      action: "ask",
+      options: [{ value: "a", label: "Explain · ปั๊ม" }],
+    },
+    { type: "button", id: "act", label: "Save · ปั๊ม", action: "go" },
+    { type: "button", id: "lnk", label: "Open · ปั๊ม", href: "https://example.invalid" },
+    {
+      type: "filter",
+      id: "flt",
+      action: "flt",
+      fields: [{ id: "m", label: "Month", kind: "pick", options: [{ value: "a", label: "Sep 2569 · ปั๊ม" }] }],
+      active: [{ field: "m", op: "is", values: ["a"] }],
+    },
+    {
+      type: "form",
+      id: "frm",
+      action: "save",
+      fields: [
+        { type: "text", name: "a", label: "Amount", prefix: "THB", suffix: "ปั๊ม" },
+        { type: "picker", name: "seg", label: "Seg", as: "segmented", value: "Alpha · ปั๊ม", options: ["Alpha · ปั๊ม", "Beta"] },
+        { type: "picker", name: "multi", label: "Multi", multi: true, values: ["Alpha · ปั๊ม"], options: ["Alpha · ปั๊ม", "Beta"] },
+      ],
+    },
+  ],
+};
+
+const narrowEllipsisScreen = {
+  type: "screen",
+  id: "narrow-ellipsis",
+  title: "Narrow",
+  blocks: [
+    { type: "button", id: "act", label: "A very long single line button label that must truncate with horizontal ellipsis on phone", action: "go" },
+    { type: "choice", id: "month", name: "month", action: "month", options: [{ value: "a", label: "A very long single line chip option label that must truncate with horizontal ellipsis on phone" }] },
+  ],
+};
+
+const desktopCtlSelectors = new Set([".chips button > span", ".fup button > span", "[data-id=act] > span", "[data-id=lnk] > span"]);
+
+const assertControlMetrics = (rows, w, h) => {
+  for (const m of rows) {
+    ok(!m.missing, `missing ${m.sel} at ${w}x${h}`);
+    ok(m.lh >= m.fs * 1.25, `${m.sel} at ${w}x${h} collapsed line-height ${m.lh} for ${m.fs}px`);
+    ok(m.sh <= m.ch + 1, `${m.sel} at ${w}x${h} overflowed vertically: ${m.sh} > ${m.ch}`);
+    ok(m.rh <= m.ch + 1, `${m.sel} at ${w}x${h} clipped text glyphs: ${m.rh} > ${m.ch}`);
+    if (w === 390) ok(m.hostH >= 44, `${m.sel} at ${w}x${h} lost 44px phone tap target: ${m.hostH}`);
+    if (w === 1440 && desktopCtlSelectors.has(m.sel)) {
+      ok(Math.abs(m.hostH - 30) <= 0.5, `${m.sel} at ${w}x${h} changed desktop --ctl height: ${m.hostH}`);
+    }
+  }
+};
+
+const assertNarrowEllipsis = async (tallRule) => {
+  const ellRows = (await measureControlLabels(narrowEllipsisScreen, tallRule, 390, 844)).filter((m) => !m.missing);
+  ok(ellRows.length === 2, `expected 2 ellipsis targets, got ${ellRows.length}`);
+  for (const m of ellRows) {
+    ok(m.ox === "hidden", `${m.sel} overflowX=${m.ox}`);
+    ok(m.te === "ellipsis", `${m.sel} textOverflow=${m.te}`);
+    ok(m.sw > m.cw, `${m.sel} expected horizontal truncation (${m.sw} vs ${m.cw})`);
+    ok(m.sh <= m.ch + 1, `${m.sel} clipped vertically while ellipsizing (${m.sh} vs ${m.ch})`);
+  }
+};
+
+test("single-line button, chip, filter value, field adornment and picker labels avoid vertical clipping under tall font metrics while preserving control heights and ellipsis", async () => {
+  const woff = readFileSync(at("../dist/InterVariable.woff2")).toString("base64");
+  const tallRule = `@font-face{font-family:"TallMetric";src:url("data:font/woff2;base64,${woff}") format("woff2");ascent-override:100%;descent-override:35%;line-gap-override:0%}:root{font-family:"TallMetric",sans-serif}`;
+  const tallCss = writeCss("tall-metric", tallRule);
+  const terminal = JSON.parse(readFileSync(at("../../themes/terminal/theme.json"), "utf8"));
+  const terminalCss = writeCss("terminal-theme", themeCss(defaultPair, terminal.style));
+  const okChoice = JSON.parse(readFileSync(at("../../fixtures/guard/ok/ok-choice-question.json"), "utf8"));
+
+  for (const size of ["390x844", "1440x900"]) {
+    const okChoiceRes = await shot({ screen: okChoice, size, css: [tallCss], probes: true, browser });
+    deepStrictEqual(
+      okChoiceRes.seen.filter((s) => s.rule === "render/clipped-text").map((s) => `${s.at}: ${s.detail}`),
+      [],
+      `ok-choice-question ${size}`,
+    );
+    for (const [label, theme] of [["default", undefined], ["terminal", { css: terminalCss }]]) {
+      const res = await shot({ screen: singleLineControls, size, css: [tallCss], theme, probes: true, browser });
+      deepStrictEqual(
+        res.seen.filter((s) => s.rule === "render/clipped-text").map((s) => `${s.at}: ${s.detail}`),
+        [],
+        `controls ${label} ${size}`,
+      );
+    }
+  }
+
+  for (const [w, h] of [[390, 844], [1440, 900]]) {
+    assertControlMetrics(await measureControlLabels(singleLineControls, tallRule, w, h), w, h);
+  }
+  await assertNarrowEllipsis(tallRule);
 });
