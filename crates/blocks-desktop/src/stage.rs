@@ -1,104 +1,17 @@
-use std::rc::Rc;
-
 use blocks_core::behave::{forms, lit, start, view};
 use blocks_core::expr::{eval, Lit, State};
 use blocks_core::tree::{expect, Node};
-use blocks_core::{AppBlock, Block, Built};
+use blocks_core::{Block, Built};
 use egui::{Frame, Ui};
 use serde_json::Value;
 
 use crate::act::{Did, Event};
-use crate::art::{Art, Plain};
 use crate::cx::{ids, Arrivals, Cx, Ground, Local, Scoped};
 use crate::draw::{kinds, reopen};
 use crate::drawn::{Drawn, Rec};
-use crate::island::{Clash, Extensions, Island, Live, Out, Styled};
-use crate::look::Look;
-use crate::picture::{self, Pictures};
-
-/// What an app hands every pass: its look, its art, its pictures and one bundle of its and its packages' views.
-#[derive(Clone)]
-pub struct Kit {
-    look: Look,
-    art: Rc<dyn Art>,
-    apps: Extensions,
-    pictures: Option<Pictures>,
-}
-
-impl Default for Kit {
-    fn default() -> Self {
-        Self::new(Look::default())
-    }
-}
-
-impl Kit {
-    /// A kit that draws with `look`, no art and no extensions.
-    pub fn new(look: Look) -> Self {
-        Self {
-            look,
-            art: Rc::new(Plain),
-            apps: Extensions::default(),
-            pictures: None,
-        }
-    }
-
-    /// The kit with `art` for figures and words.
-    #[must_use]
-    pub fn art(self, art: impl Art + 'static) -> Self {
-        Self {
-            art: Rc::new(art),
-            ..self
-        }
-    }
-
-    /// The kit with `pictures`; without them every picture draws its label.
-    #[must_use]
-    pub fn pictures(self, pictures: Pictures) -> Self {
-        Self {
-            pictures: Some(pictures),
-            ..self
-        }
-    }
-
-    /// The kit drawing `ext`'s kinds, islands and wraps, in place of the ones it had.
-    #[must_use]
-    pub fn extensions(self, ext: Extensions) -> Self {
-        Self { apps: ext, ..self }
-    }
-
-    /// The kinds the kit has views for, as `check`, `lint` and `gate` take them.
-    #[must_use]
-    pub fn names(&self) -> &blocks_core::Extensions {
-        self.apps.names()
-    }
-
-    /// The kit with `draw` for the app's own kind `name`; a core kind's name or one it has is refused.
-    #[deprecated(note = "use `Kit::extensions` with `Extensions::kind`; goes at 4.0")]
-    pub fn kind(self, name: &str, draw: impl Fn(&mut Ui, &AppBlock, &mut Out<'_>) + 'static) -> Result<Self, Clash> {
-        let apps = self.apps.kind(name, draw).map_err(|_| Clash { kind: name.into() })?;
-        Ok(Self { apps, ..self })
-    }
-
-    /// The kit with `make` for the island `name`; an island it has already keeps its first maker.
-    #[must_use]
-    #[deprecated(note = "use `Kit::extensions` with `Extensions::island`; goes at 4.0")]
-    pub fn island<I: Island + 'static>(self, name: &str, make: impl Fn() -> Box<I> + 'static) -> Self {
-        let apps = self
-            .apps
-            .clone()
-            .island(name, make)
-            .unwrap_or_else(|_| self.apps.clone());
-        Self { apps, ..self }
-    }
-
-    /// The kit with `wrap` around every drawn block of `kind`, core or the app's.
-    #[must_use]
-    #[deprecated(note = "use `Kit::extensions` with `Extensions::wrap`; goes at 4.0")]
-    pub fn wrap(self, kind: &str, wrap: impl Fn(&mut Ui, &Styled<'_>, &mut dyn FnMut(&mut Ui)) + 'static) -> Self {
-        let apps = self.apps.wrap(kind, wrap);
-        Self { apps, ..self }
-    }
-}
+use crate::island::Live;
+use crate::kit::Kit;
+use crate::picture;
 
 struct Held {
     block: Block,
@@ -117,6 +30,7 @@ pub struct Stage {
     islands: Live,
     loading: usize,
     arrivals: Arrivals,
+    opened: Option<f64>,
 }
 
 fn local(built: &Built, state: &State, scoped: &Scoped) -> Local {
@@ -142,6 +56,27 @@ fn local(built: &Built, state: &State, scoped: &Scoped) -> Local {
         hidden: v.hidden,
         says: v.says,
     }
+}
+
+fn page(ui: &mut Ui, kit: &Kit, modal: bool, opened: &mut Option<f64>, draw: impl FnOnce(&mut Ui)) {
+    let dialog = kit.desktop.is_some() && modal;
+    if !dialog {
+        ui.painter().rect_filled(ui.max_rect(), 0.0, kit.look.bg(ui));
+    }
+    Frame::new()
+        .inner_margin(if dialog { 0.0 } else { kit.look.margin() })
+        .show(ui, |ui| {
+            kit.look.dress(ui);
+            if kit.desktop.is_some() {
+                crate::desktop::dress(ui, &kit.look);
+                if dialog {
+                    crate::desktop::enter(ui, opened);
+                } else {
+                    *opened = None;
+                }
+            }
+            draw(ui);
+        });
 }
 
 impl Stage {
@@ -174,10 +109,11 @@ impl Stage {
     /// One pass: draws the screen into `ui` and gives back what the user did.
     pub fn show(&mut self, ui: &mut Ui, kit: &Kit, unix_now: f64) -> Vec<Event> {
         let Some(h) = &self.held else { return vec![] };
-        ui.painter().rect_filled(ui.max_rect(), 0.0, kit.look.bg(ui));
         let mut rec = Rec::default();
         rec.islands = std::mem::take(&mut self.islands);
         let ground = Ground {
+            desktop: kit.desktop,
+            icon_rail: false,
             look: &kit.look,
             art: kit.art.as_ref(),
             apps: &kit.apps,
@@ -187,10 +123,8 @@ impl Stage {
             arrivals: &self.arrivals,
         };
         let mut cx = Cx::new(ground, &mut rec, std::slice::from_ref(&h.plan));
-        Frame::new().inner_margin(kit.look.margin()).show(ui, |ui| {
-            kit.look.dress(ui);
-            cx.block(ui, &h.block);
-        });
+        let dialog = matches!(h.block, Block::Modal(_));
+        page(ui, kit, dialog, &mut self.opened, |ui| cx.block(ui, &h.block));
         cx.full(ui);
         let tree = cx.done().into_iter().next();
         self.islands = std::mem::take(&mut rec.islands);

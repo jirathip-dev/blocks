@@ -235,10 +235,20 @@ pub(crate) fn whole(
         let author = format!("action:{a}");
         ui.ctx().accesskit_node_builder(r.id, |n| n.set_author_id(author));
     }
-    if cx.on && (r.hovered() || r.has_focus()) {
+    if cx.icon_rail {
+        ui.ctx().accesskit_node_builder(r.id, |n| n.set_label(name));
+        hinted(ui, r.clone(), Some(name));
+    }
+    let hot = cx.on && (r.hovered() || r.has_focus());
+    let fade = if cx.desktop.is_some() && ui.style().animation_time > 0.0 {
+        ui.ctx().animate_bool(r.id.with("row-hover"), hot)
+    } else {
+        f32::from(hot)
+    };
+    if fade > 0.0 {
         let v = ui.style().interact(&r);
-        let fill = cx.look.hover(ui).gamma_multiply(0.55);
-        let stroke = egui::Stroke::new(1.0, cx.look.line(ui));
+        let fill = cx.look.hover(ui).gamma_multiply(0.55 * fade);
+        let stroke = egui::Stroke::new(1.0, cx.look.line(ui).gamma_multiply(fade));
         ui.painter().set(
             bg_slot,
             egui::epaint::RectShape::new(r.rect, v.corner_radius, fill, stroke, StrokeKind::Inside),

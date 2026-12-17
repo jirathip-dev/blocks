@@ -67,7 +67,7 @@ fn draw(b: &Row, ui: &mut Ui, cx: &mut Cx<'_>) {
     super::peek::watch(b, false, r.rect, ui, cx);
     super::peek::draw(b, false, ui, cx);
     if b.current == Some(true) {
-        let fill = cx.look.hover(ui);
+        let fill = if cx.desktop.is_some() { cx.look.accent_tint(ui) } else { cx.look.hover(ui) };
         let stroke = egui::Stroke::new(1.0, cx.look.line(ui));
         ui.painter().set(
             under,
@@ -157,7 +157,21 @@ fn paired(b: &Row, cells: &[Block], ui: &mut Ui, cx: &mut Cx<'_>) {
     }
 }
 
+fn rail_icon(b: &Row, ui: &mut Ui, cx: &mut Cx<'_>) -> bool {
+    let simple = cx.icon_rail && b.tap.is_some() && b.buttons.is_none() && b.button.is_none()
+        && b.subtitle.is_none() && b.value.is_none() && b.tick.is_none() && b.badge.is_none() && b.menu.is_none();
+    let figure = b.figure.as_ref().filter(|f| simple && f.icon.as_deref().is_some_and(|i| !i.trim().is_empty()));
+    let Some(f) = figure else { return false };
+    let mut icon = f.clone();
+    icon.tile = Some(blocks_core::FigureTile::Flag(false));
+    ui.vertical_centered(|ui| draw_figure(&icon, b.id.as_deref().unwrap_or_default(), ui, cx));
+    true
+}
+
 fn head(b: &Row, fold: Option<Id>, ui: &mut Ui, cx: &mut Cx<'_>) {
+    if rail_icon(b, ui, cx) {
+        return;
+    }
     let (look, values, now) = (cx.look, cx.values(), cx.now);
     let text = |s| shown(s, values, now);
     ui.horizontal(|ui| {

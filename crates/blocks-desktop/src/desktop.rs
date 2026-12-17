@@ -1,0 +1,75 @@
+use crate::look::{Look, FACE_ROW, RISE, S4, TAP};
+use egui::{vec2, Frame, Stroke, TextStyle, Ui};
+
+/// Local desktop presentation for forms, dialogs and side sections, independent of screen data.
+#[derive(Clone, Copy, Debug, Default)]
+pub struct Desktop {
+    panes: Option<[u16; 3]>,
+    pub(crate) rail: bool,
+}
+
+impl Desktop {
+    /// Request start and end widths and a per-pane scroll limit in points on wide screens.
+    #[must_use]
+    pub fn panes(mut self, start: u16, end: u16, max_height: u16) -> Self {
+        self.panes = Some([start, end, max_height]);
+        self
+    }
+
+    /// Show simple leading navigation rows as named icons with tooltips where figures exist.
+    #[must_use]
+    pub fn icon_rail(mut self) -> Self {
+        self.rail = true;
+        self
+    }
+
+    pub(crate) fn layout(self, room: f32, left: bool, right: bool, min: f32) -> Option<[f32; 4]> {
+        let [a, b, h] = self.panes?.map(f32::from);
+        let rail = FACE_ROW + S4 * 2.0;
+        let start = if left {
+            a.max(if self.rail { rail } else { min })
+        } else {
+            0.0
+        };
+        let end = if right { b.max(min) } else { 0.0 };
+        let center = room - start - end;
+        (center >= min && h >= TAP).then_some([start, center, end, h])
+    }
+}
+
+pub(crate) fn dress(ui: &mut Ui, look: &Look) {
+    let style = ui.style_mut();
+    let body = style.text_styles.get(&TextStyle::Body).map_or(S4, |f| f.size);
+    if let Some(head) = style.text_styles.get_mut(&TextStyle::Heading) {
+        head.size = body * 1.2;
+    }
+    style.spacing.button_padding = vec2(RISE * 1.5, RISE * 0.75);
+    style.spacing.interact_size.y = body + S4;
+    style.spacing.item_spacing.y = style.spacing.item_spacing.y.max(RISE * 0.75);
+    let motion = look.style.as_ref().map_or(1.0, |s| f64::from(s.motion));
+    style.animation_time = if look.still {
+        0.0
+    } else {
+        egui::emath::Numeric::from_f64(0.14 * motion)
+    };
+    style.visuals.widgets.active.bg_stroke = style.visuals.selection.stroke;
+}
+
+pub(crate) fn enter(ui: &mut Ui, opened: &mut Option<f64>) {
+    let now = ui.input(|i| i.time);
+    let elapsed = now - *opened.get_or_insert(now);
+    let duration = f64::from(ui.style().animation_time);
+    if duration > 0.0 && elapsed < duration {
+        let progress = (elapsed / duration).clamp(0.0, 1.0);
+        ui.multiply_opacity(egui::emath::Numeric::from_f64(0.8 + 0.2 * progress));
+        ui.ctx().request_repaint();
+    }
+}
+
+pub(crate) fn surface(ui: &Ui, look: &Look) -> Frame {
+    look.floating(ui)
+        .unwrap_or_else(|| Frame::popup(ui.style()).fill(look.card(ui)))
+        .corner_radius(look.radius())
+        .stroke(Stroke::new(1.0, look.edge(ui)))
+        .inner_margin(S4)
+}

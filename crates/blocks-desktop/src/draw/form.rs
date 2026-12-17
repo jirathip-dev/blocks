@@ -268,6 +268,7 @@ fn plain_input(
             match copy {
                 _ if search => e.margin(egui::Margin { left: 28, right: 6, top: 4, bottom: 4 }),
                 Some(pad) => e.margin(trailing(pad)),
+                None if cx.desktop.is_some() => e.margin(egui::Margin::from(crate::look::RISE * 0.75)),
                 None => e,
             }
         })
@@ -700,15 +701,29 @@ fn draw(b: &Form, ui: &mut Ui, cx: &mut Cx<'_>) {
         _ => false,
     });
     let on = cx.on && s.off != Some(true) && !held;
-    let (me, label) = (cx.me, Button::new(bidi::text(ui, &s.label)));
-    let pressed = act::press_as(ui, cx, me, on, Some(&s.action), label);
+    let pressed = if cx.desktop.is_some() {
+        let size = egui::vec2(ui.available_width(), ui.spacing().interact_size.y);
+        let layout = Layout::right_to_left(Align::Center).with_main_wrap(true);
+        ui.allocate_ui_with_layout(size, layout, |ui| {
+            let text = egui::RichText::new(&s.label).strong().color(cx.look.bg(ui));
+            let label = Button::new(bidi::text(ui, text)).fill(cx.look.lead(ui)).stroke(egui::Stroke::NONE);
+            let hit = act::press_as(ui, cx, cx.me, on, Some(&s.action), label);
+            if let Some(a) = &b.beside {
+                act::act(ui, cx, a);
+            }
+            hit
+        }).inner
+    } else {
+        let label = Button::new(bidi::text(ui, &s.label));
+        act::press_as(ui, cx, cx.me, on, Some(&s.action), label)
+    };
     if (pressed || (on && pending)) && (s.empty == Some(true) || !values.values().all(blank)) {
         b.all_fields().for_each(|f| forget(ui, f.name()));
         let mut all = s.values.clone().unwrap_or_default();
         all.extend(values);
         act::send(cx, &s.action, all);
     }
-    if let Some(a) = &b.beside {
+    if let Some(a) = b.beside.as_ref().filter(|_| cx.desktop.is_none()) {
         act::act(ui, cx, a);
     }
 }

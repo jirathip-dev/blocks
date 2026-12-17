@@ -60,7 +60,7 @@ fn draw_split(b: &Button, items: &[blocks_core::Act], ui: &mut Ui, cx: &mut Cx<'
     let action = tap.map_or(b.action.as_deref(), |t| t.action.as_deref());
     let (key, on) = (cx.me, cx.on);
     let keys = b.kbd.as_deref().unwrap_or_default();
-    let filled_primary = b.style == Some(ButtonStyle::Primary) && cx.look.buttons() != Buttons::Plain;
+    let filled_primary = b.style == Some(ButtonStyle::Primary) && (cx.desktop.is_some() || cx.look.buttons() != Buttons::Plain);
     let draw_frame = cx.joined.is_none() && !filled_primary && b.style != Some(ButtonStyle::Plain);
     let no_stroke = cx.joined.is_some() || draw_frame;
     let mut focus_target: Option<(egui::Rect, CornerRadius)> = None;
@@ -129,7 +129,7 @@ fn fire(b: &Button, ui: &mut Ui, cx: &mut Cx<'_>) {
 fn finish(b: &Button, ui: &Ui, cx: &mut Cx<'_>, r: &Response, corner: CornerRadius, keys: &[String]) {
     if !keys.is_empty() {
         let tone = match &b.style {
-            Some(ButtonStyle::Primary) if cx.look.buttons() != Buttons::Plain => KbdTone::Primary,
+            Some(ButtonStyle::Primary) if (cx.desktop.is_some() || cx.look.buttons() != Buttons::Plain) => KbdTone::Primary,
             Some(ButtonStyle::Destructive) => KbdTone::Destructive,
             _ => KbdTone::Plain,
         };
@@ -162,7 +162,7 @@ fn split_trigger<'a>(b: &Button, ui: &Ui, cx: &Cx<'_>, corner: CornerRadius, no_
     let buttons = look.buttons();
     let chev = act::glyph("chevron-down").unwrap_or("▾");
     let press = match &b.style {
-        Some(ButtonStyle::Primary) if buttons == Buttons::Plain => {
+        Some(ButtonStyle::Primary) if cx.desktop.is_none() && buttons == Buttons::Plain => {
             Press::new(bidi::text(ui, RichText::new(chev).color(look.lead(ui))))
                 .fill(Color32::TRANSPARENT)
                 .stroke(Stroke::NONE)
@@ -207,7 +207,7 @@ fn styled<'a>(b: &Button, ui: &Ui, cx: &Cx<'_>, corner: CornerRadius, chevron: b
     }
     let mut text = RichText::new(shown);
     let press = match &b.style {
-        Some(ButtonStyle::Primary) if buttons == Buttons::Plain => {
+        Some(ButtonStyle::Primary) if cx.desktop.is_none() && buttons == Buttons::Plain => {
             text = text.color(look.lead(ui));
             press_with(ui, text, kw).fill(Color32::TRANSPARENT).stroke(Stroke::NONE)
         }

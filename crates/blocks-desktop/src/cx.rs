@@ -139,6 +139,8 @@ fn messages(v: &Value, out: &mut Vec<String>) {
 
 #[derive(Clone, Copy)]
 pub(crate) struct Ground<'a> {
+    pub(crate) desktop: Option<crate::Desktop>,
+    pub(crate) icon_rail: bool,
     pub(crate) look: &'a Look,
     pub(crate) art: &'a dyn Art,
     pub(crate) apps: &'a Extensions,
@@ -174,6 +176,8 @@ pub(crate) struct Cx<'a> {
     pub(crate) leads: bool,
     pub(crate) column: Option<Align>,
     pub(crate) lane: bool,
+    pub(crate) desktop: Option<crate::Desktop>,
+    pub(crate) icon_rail: bool,
     pub(crate) slot: f32,
     pub(crate) tile: bool,
     pub(crate) pair: Option<bool>,
@@ -246,6 +250,8 @@ impl<'a> Cx<'a> {
             leads: false,
             column: None,
             lane: false,
+            desktop: g.desktop,
+            icon_rail: g.icon_rail,
             slot: 0.0,
             tile: false,
             pair: None,
@@ -295,6 +301,8 @@ impl<'a> Cx<'a> {
 
     fn ground(&self) -> Ground<'a> {
         Ground {
+            desktop: self.desktop,
+            icon_rail: self.icon_rail,
             look: self.look,
             art: self.art,
             apps: self.apps,

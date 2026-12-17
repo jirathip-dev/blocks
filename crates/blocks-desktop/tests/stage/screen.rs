@@ -1,9 +1,10 @@
-use blocks_desktop::{Event, Kit, Stage};
+use blocks_desktop::{Desktop, Event, Kit, Stage};
 use egui::epaint::{ClippedShape, Shape};
 use egui::{pos2, vec2, Key, Modifiers, MouseWheelSource, MouseWheelUnit, Rect, TouchPhase};
 use serde_json::{json, Value};
 
 use crate::support::run::{fixture, key, sent, sized};
+use crate::support::{node_at, pass_with, staged};
 
 const PHONE: Rect = Rect::from_min_max(pos2(0.0, 0.0), pos2(390.0, 844.0));
 
@@ -385,4 +386,74 @@ fn a_phone_draws_side_sections_as_tabs_over_the_screen_and_a_wide_window_draws_t
     assert!(!wide.has("Trip") && wide.has("Sourdough loaf × 24") && wide.has("Vehicle") && wide.has("Ana Marlow"));
     let stacked = sized(fixture("screen-rail.json"), Some(PHONE));
     assert!(stacked.has("Sourdough loaf × 24") && stacked.has("stops left"));
+}
+
+#[test]
+fn desktop_dialog_aligns_submit_and_beside_without_changing_the_default() {
+    let mut stage = staged(json!({"type":"modal","title":"Create","id":"dialog","blocks":[
+        {"type":"form","id":"entry","fields":[{"type":"text","name":"name","label":"Name"}],
+        "submit":{"label":"Create project","action":"create"},"beside":{"label":"Cancel","action":"cancel"}}]}));
+    let standard = pass_with(&mut stage, &Kit::default(), 0.0);
+    let desktop = pass_with(&mut stage, &Kit::default().desktop(Desktop::default()), 0.0);
+    let save = node_at(&desktop, "Create project");
+    let cancel = node_at(&desktop, "Cancel");
+    assert!(
+        save.x > cancel.x && (save.y - cancel.y).abs() < 1.0,
+        "{save:?} {cancel:?}"
+    );
+    assert!(node_at(&standard, "Cancel").y > node_at(&standard, "Create project").y);
+}
+
+#[test]
+fn a_wide_navigation_pane_preserves_names_and_limits_the_scrolling_area() {
+    let mut stage = staged(json!({"type":"screen","id":"s","blocks":[
+        {"type":"section","id":"start","side":"start","blocks":[
+          {"type":"row","id":"all","title":"All","tap":{"action":"all"}},
+          {"type":"row","id":"sun","title":"Sunshine","current":true,"figure":{"icon":"sun"},"tap":{"action":"sun"}}]},
+        {"type":"section","id":"center","blocks":(0..30).map(|i|json!({"type":"row","id":format!("r{i}"),"title":"Item"})).collect::<Vec<_>>()},
+        {"type":"section","id":"end","side":"end","blocks":[{"type":"text","text":"Settings"}]}
+    ]}));
+    let kit = Kit::default().desktop(Desktop::default().panes(84, 210, 180).icon_rail());
+    let tree = pass_with(&mut stage, &kit, 0.0);
+    let hits = &stage.drawn().unwrap().hits;
+    for name in ["All", "Sunshine"] {
+        assert!(tree
+            .nodes
+            .iter()
+            .any(|(_, n)| n.label() == Some(name) && n.bounds().is_some_and(|r| r.x1 < 120.0)));
+    }
+    assert!(tree.nodes.iter().any(|(_, n)| n.value() == Some("All")));
+    assert!(!tree.nodes.iter().any(|(_, n)| n.value() == Some("Sunshine")));
+    assert!(hits["s"].rect[3] < 250.0, "{:?}", hits["s"]);
+    assert!((hits["start"].rect[2] - 84.0).abs() < 1.0, "{:?}", hits["start"]);
+}
+
+#[test]
+fn a_phone_width_keeps_the_narrow_layout_when_panes_are_requested() {
+    let screen = json!({"type":"screen","id":"s","blocks":[
+        {"type":"section","id":"start","side":"start","blocks":[
+          {"type":"row","id":"sun","title":"Sunshine","figure":{"icon":"sun"},"tap":{"action":"sun"}}]},
+        {"type":"section","id":"center","blocks":[{"type":"row","id":"r","title":"Item"}]},
+        {"type":"section","id":"end","side":"end","blocks":[{"type":"text","text":"Settings"}]}
+    ]});
+    let at = |kit: &Kit| {
+        let mut stage = staged(screen.clone());
+        let ctx = egui::Context::default();
+        let input = || egui::RawInput {
+            screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(390.0, 844.0))),
+            ..Default::default()
+        };
+        for _ in 0..2 {
+            let mut out = ctx.run_ui(input(), |ui| {
+                stage.show(ui, kit, 0.0);
+            });
+            out.textures_delta.clear();
+        }
+        let hits = &stage.drawn().unwrap().hits;
+        hits.iter().map(|(id, h)| (id.clone(), h.rect)).collect::<Vec<_>>()
+    };
+    let kit = Kit::default().desktop(Desktop::default().panes(84, 210, 180).icon_rail());
+    let (desktop, standard) = (at(&kit), at(&Kit::default()));
+    assert!(standard.iter().any(|(id, _)| id == "center"), "{standard:?}");
+    assert_eq!(desktop, standard);
 }

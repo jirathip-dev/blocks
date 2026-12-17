@@ -2,7 +2,8 @@ use blocks_core::Block;
 use egui::{vec2, FocusDirection, Id, Key, KeyboardShortcut, Modal, Modifiers, ScrollArea, Ui};
 
 use crate::act::Event;
-use crate::stage::{Kit, Stage};
+use crate::kit::Kit;
+use crate::stage::Stage;
 
 const KEY: KeyboardShortcut = KeyboardShortcut::new(Modifiers::COMMAND, Key::K);
 const WIDE: f32 = 560.0;
