@@ -47,7 +47,7 @@ function useBar(b: Tokens, cx: Ctx) {
   };
   const vis = tokenRows(b).filter((r) => !picked.some((t) => t.id === r.id) && tokenMatch(r, text));
   const now = Math.max(0, Math.min(at, vis.length - 1));
-  const hidden = shut || !(focused || text !== "") || (!vis.length && !text);
+  const hidden = shut || !focused || (!vis.length && !text);
   const keyed = (k: KeyboardEvent<HTMLInputElement>) => {
     const does = tokenKey(k.nativeEvent, { shown: vis.length, at: now, open: !hidden, typed: text, tokens: picked.length, mac: apple() });
     if (!does) return;
@@ -59,7 +59,7 @@ function useBar(b: Tokens, cx: Ctx) {
     else if (hidden) setShut(false);
     else setAt((now + does.move + vis.length) % Math.max(vis.length, 1));
   };
-  return { input, picked, text, vis, now, hidden, remove, pick, typed, keyed, setFocused };
+  return { input, picked, text, vis, now, hidden, remove, pick, typed, keyed, setFocused, setShut };
 }
 
 type State = ReturnType<typeof useBar>;
@@ -87,7 +87,7 @@ function combo(s: State, b: Tokens, id: string, rows: Pick[]) {
     "aria-activedescendant": active && !s.hidden ? `${id}-${rows.indexOf(active)}` : undefined,
     onChange: (e: { target: HTMLInputElement }) => s.typed(e.target.value),
     onKeyDown: s.keyed,
-    onFocus: () => s.setFocused(true),
+    onFocus: () => { s.setShut(false); s.setFocused(true); },
     onBlur: () => s.setFocused(false),
   };
 }

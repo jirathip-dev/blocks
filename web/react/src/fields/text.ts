@@ -40,7 +40,7 @@ function Money({ x, c, attrs, code }: { x: TextField; c: FieldCx; attrs: Record<
   };
   const { "aria-invalid": bad, ...own } = attrs;
   const pair = affixPair({ name: x.name, suffix: x.suffix }, c, own);
-  const box = { ...pair.attrs, ref: t, type: "text", inputMode: "decimal", value, placeholder: x.placeholder ?? "", autoComplete: "off", "data-was": grouped(String(x.value ?? "")), "data-draft": c.key + x.name, onChange: typed };
+  const box = { ...pair.attrs, "aria-invalid": bad, ref: t, type: "text", inputMode: "decimal", value, placeholder: x.placeholder ?? "", autoComplete: "off", "data-was": grouped(String(x.value ?? "")), "data-draft": c.key + x.name, onChange: typed };
   if (!pair.suf) return h("span", "cur", { "aria-invalid": bad }, h("span", "cuc", null, code), h("input", "", box));
   return h("span", "fed cur", { "aria-invalid": bad, onMouseDown: focusFrame }, h("span", "cuc", null, code), h("input", "", box), pair.suf);
 }
@@ -106,7 +106,7 @@ export const text: FieldView<Extract<Field, { type: "text" }>> = {
     const one = input(x, c, pair.attrs, false, x.placeholder ?? "");
     const kept = String(x.value ?? "");
     const copy = x.enabled === false && kept ? kept : null;
-    return copy !== null || pair.pre || pair.suf ? edged(one, copy, c, pair.pre, pair.suf) : one;
+    return copy !== null || pair.pre || pair.suf ? edged(one, copy, c, pair.pre, pair.suf, attrs["aria-invalid"]) : one;
   },
   sent: (x, v) => {
     if (x.code != null && x.code > 0) return codeDigits(v == null ? "" : String(v), Math.max(1, x.code));

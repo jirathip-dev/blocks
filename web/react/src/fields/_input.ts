@@ -60,6 +60,6 @@ function Copy({ text, c }: { text: string; c: FieldCx }) {
 }
 
 /// `t` inside `.fed` with optional prefix/suffix nodes, `tools`, and an optional Copy button for `text`.
-export const edged = (t: ReactNode, text: string | null, c: FieldCx, pre: ReactNode, suf: ReactNode, ...tools: ReactNode[]) =>
-  h("span", "fed", { onMouseDown: focusFrame }, pre, t, suf, ...tools, text !== null ? createElement(Copy, { text, c }) : null);
+export const edged = (t: ReactNode, text: string | null, c: FieldCx, pre: ReactNode, suf: ReactNode, invalid: unknown, ...tools: ReactNode[]) =>
+  h("span", "fed", { "aria-invalid": invalid, onMouseDown: focusFrame }, pre, t, suf, ...tools, text !== null ? createElement(Copy, { text, c }) : null);
 

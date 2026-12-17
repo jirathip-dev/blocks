@@ -68,9 +68,10 @@ const face = readFileSync(at("src/css/face.css"), "utf8");
 const minified = async (source) => (await transform(source, { loader: "css", minify: true })).code;
 
 writeFileSync(at("dist/blocks.css"), await minified(`${face}@layer blocks{\n${css}}\n`));
+const outer = "[data-terminal-drawer] :is(.b-main,.b-pane,.b-part):has(.term:not(.ro)){height:100%}\n";
 const scoped = `${face}@layer blocks{@scope (.b-view) to (:is(.b-island, .b-app):not([data-fallback]) > *){\n${css
   .replaceAll(":root", ":scope")
-  .replace(/^html\{/gm, ":scope{")}}}\n`;
+  .replace(/^html\{/gm, ":scope{")}}${outer}}\n`;
 writeFileSync(at("src/gen/scoped.css"), scoped);
 writeFileSync(at("dist/blocks.scoped.css"), await minified(scoped));
 

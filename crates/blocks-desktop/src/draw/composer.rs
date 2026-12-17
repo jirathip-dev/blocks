@@ -2,7 +2,7 @@ use std::collections::BTreeMap;
 
 use std::f32::consts::{FRAC_PI_2, FRAC_PI_4};
 
-use blocks_core::{Composer, ComposerLook, Fields, Queued};
+use blocks_core::{Composer, ComposerChip, ComposerLook, Fields, Queued};
 use egui::emath::Numeric;
 use egui::{
     vec2, Align, Button, Color32, CornerRadius, Frame, Key, Label, Layout, Margin, Response, RichText, Stroke,
@@ -195,7 +195,11 @@ fn toolbar(b: &Composer, d: &mut Draft, keyed: bool, ui: &mut Ui, cx: &mut Cx<'_
     let has_text = !d.text.trim().is_empty();
     let mut fired = keyed;
     ui.horizontal(|ui| {
-        attach(b, ui, cx);
+        if b.adds.as_ref().and_then(|a| a.menu.as_ref()).is_some_and(|m| !m.is_empty()) {
+            plus(b, ui, cx);
+        } else {
+            attach(b, ui, cx);
+        }
         ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
             if send_button(b, d, queue, action, has_text, ui, cx) {
                 fired = true;
@@ -366,7 +370,6 @@ fn pill_chips(b: &Composer, d: &mut Draft, ui: &mut Ui, cx: &mut Cx<'_>) {
     if all.is_empty() {
         return;
     }
-    let model = act(b, "model");
     ui.horizontal_wrapped(|ui| {
         let n = f32::from(u16::try_from(all.len()).unwrap_or(1));
         let gaps = ui.spacing().item_spacing.x * (n - 1.0);
@@ -380,15 +383,7 @@ fn pill_chips(b: &Composer, d: &mut Draft, ui: &mut Ui, cx: &mut Cx<'_>) {
                 .and_then(act::glyph)
                 .map_or(base.clone(), |i| format!("{i}  {base}"));
             let chip = Button::new(bidi::text(ui, shown)).min_size(vec2(each, 0.0));
-            let on = cx.act_on(model);
-            let picked = menu::options(ui, cx, &c.name, chip, on, &c.all, cur).1;
-            let Some(next) = picked.filter(|p| Some(*p) != cur) else { continue };
-            match model {
-                Some(a) => post(b, cx, a, Fields::from_iter([(c.name.clone(), Value::from(next))])),
-                None => {
-                    d.picks.insert(c.name.clone(), next.into());
-                }
-            }
+            pick(b, d, ui, cx, c, chip);
         }
     });
 }
@@ -396,7 +391,6 @@ fn pill_chips(b: &Composer, d: &mut Draft, ui: &mut Ui, cx: &mut Cx<'_>) {
 fn chips(b: &Composer, d: &mut Draft, ui: &mut Ui, cx: &mut Cx<'_>) {
     let look = cx.look;
     let all = b.chips.as_deref().unwrap_or_default();
-    let model = act(b, "model");
     let pic = PicFrame {
         size: Size::Exact(vec2(15.0, 15.0)),
         fit: Fit::Thumb,
@@ -407,23 +401,28 @@ fn chips(b: &Composer, d: &mut Draft, ui: &mut Ui, cx: &mut Cx<'_>) {
         let value = cur.unwrap_or(&c.name);
         let color = if i == 0 { look.fg(ui) } else { look.mute(ui) };
         let chip = chip_button(ui, cx, c.icon.as_deref(), value, color, &pic);
-        let on = cx.act_on(model);
-        if c.all.is_empty() {
-            if let Some(a) = model {
-                let k = key(cx, &c.name);
-                if act::press_as(ui, cx, k.as_deref(), cx.on && on, Some(a), chip) {
-                    post(b, cx, a, Fields::from_iter([("open".into(), Value::from(c.name.clone()))]));
-                }
+        pick(b, d, ui, cx, c, chip);
+    }
+}
+
+fn pick(b: &Composer, d: &mut Draft, ui: &mut Ui, cx: &mut Cx<'_>, c: &ComposerChip, chip: Button<'_>) {
+    let model = act(b, "model");
+    if c.all.is_empty() {
+        if let Some(a) = model {
+            let k = key(cx, &c.name);
+            if act::press_as(ui, cx, k.as_deref(), cx.on && cx.act_on(model), Some(a), chip) {
+                post(b, cx, a, Fields::from_iter([("open".into(), Value::from(c.name.clone()))]));
             }
-            continue;
         }
-        let picked = menu::options(ui, cx, &c.name, chip, on, &c.all, cur).1;
-        let Some(next) = picked.filter(|p| Some(*p) != cur) else { continue };
-        match model {
-            Some(a) => post(b, cx, a, Fields::from_iter([(c.name.clone(), Value::from(next))])),
-            None => {
-                d.picks.insert(c.name.clone(), next.into());
-            }
+        return;
+    }
+    let cur = d.picks.get(&c.name).map(String::as_str).or(c.cur.as_deref());
+    let picked = menu::options(ui, cx, &c.name, chip, cx.act_on(model), &c.all, cur).1;
+    let Some(next) = picked.filter(|p| Some(*p) != cur) else { return };
+    match model {
+        Some(a) => post(b, cx, a, Fields::from_iter([(c.name.clone(), Value::from(next))])),
+        None => {
+            d.picks.insert(c.name.clone(), next.into());
         }
     }
 }

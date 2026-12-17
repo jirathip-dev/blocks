@@ -142,6 +142,7 @@ pub(crate) struct Ground<'a> {
     pub(crate) desktop: Option<crate::Desktop>,
     pub(crate) icon_rail: bool,
     pub(crate) look: &'a Look,
+    pub(crate) terminal_drawer: bool,
     pub(crate) art: &'a dyn Art,
     pub(crate) apps: &'a Extensions,
     pub(crate) pictures: Option<&'a Pictures>,
@@ -163,6 +164,7 @@ pub(crate) struct Lit {
 
 pub(crate) struct Cx<'a> {
     pub(crate) look: &'a Look,
+    pub(crate) terminal_drawer: bool,
     pub(crate) art: &'a dyn Art,
     pub(crate) apps: &'a Extensions,
     pictures: Option<&'a Pictures>,
@@ -237,6 +239,7 @@ impl<'a> Cx<'a> {
     pub(crate) fn new(g: Ground<'a>, rec: &'a mut Rec, plan: &'a [Node]) -> Self {
         Self {
             look: g.look,
+            terminal_drawer: g.terminal_drawer,
             art: g.art,
             apps: g.apps,
             pictures: g.pictures,
@@ -304,6 +307,7 @@ impl<'a> Cx<'a> {
             desktop: self.desktop,
             icon_rail: self.icon_rail,
             look: self.look,
+            terminal_drawer: self.terminal_drawer,
             art: self.art,
             apps: self.apps,
             pictures: self.pictures,

@@ -1,4 +1,4 @@
-import { face, fit, isTerminal, outbox, pen, post, pressed, SETTLE_MS, type TermOutbox, typed } from "../../core/kind/terminal.ts";
+import { face, fit, isTerminal, outbox, pen, post, pressed, SETTLE_MS, type TermOutbox, typed, usedRows } from "../../core/kind/terminal.ts";
 import type { Block, TermEvent, TermRow, TermRun, TermSize, Terminal } from "../../gen/types.ts";
 import type { Ctx } from "../ctx.ts";
 import { el, h, href } from "../dom.ts";
@@ -41,6 +41,7 @@ function rows(grid: HTMLElement, live: Live, b: Terminal): void {
   els.slice(all.length).forEach((e) => e.remove());
   live.rows = json;
   cursor(cur, b);
+  grid.style.setProperty("--used-rows", String(usedRows(b)));
   grid.style.setProperty("--cols", String(b.cols));
   grid.parentElement?.style.setProperty("--rows", String(b.rows.length));
 }

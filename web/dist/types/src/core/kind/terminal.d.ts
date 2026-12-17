@@ -26,6 +26,7 @@ export type TermOutboxIn = {
 } | {
     answer: "ok" | "failed";
 };
+export declare function usedRows(b: Terminal): number;
 export declare const isTerminal: (b: Record<string, unknown>) => b is Record<string, unknown> & Terminal;
 export declare function paint(t: Terminal, p: PaintOp): boolean;
 export declare function fallback(t: Terminal): Fallback;

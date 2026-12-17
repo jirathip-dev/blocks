@@ -12,7 +12,7 @@
 .cmp .pk select{flex:1;min-width:0;max-height:var(--hit)}
 .cmp[data-variant=pill]:not(:has(.pill,.qd,.pk)){background:none;border-top:0}
 .cmp .cpr{align-items:center;gap:var(--s1);padding:var(--s1);border-radius:var(--r-pill,var(--radius))}
-.cmp .cpr textarea{border:0;padding:var(--s2) var(--s1)}
+.cmp .cpr textarea{min-height:var(--ctl);border:0;padding:var(--s2) var(--s1)}
 .cmp .cpr>button{flex:none;min-width:var(--hit);min-height:var(--hit);border-radius:var(--r-pill,var(--radius))}
 .cmp .cpa>span{transition:transform calc(var(--enter) * var(--motion,1)) var(--ease)}
 .cmp .cpa[aria-expanded=true]>span{transform:rotate(45deg)}

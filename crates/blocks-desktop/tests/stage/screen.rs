@@ -388,6 +388,52 @@ fn a_phone_draws_side_sections_as_tabs_over_the_screen_and_a_wide_window_draws_t
     assert!(stacked.has("Sourdough loaf × 24") && stacked.has("stops left"));
 }
 
+fn shell() -> blocks_core::Terminal {
+    let mut rows = vec![json!({"runs":[]}); 30];
+    rows[1] = json!({"runs":[{"text":"$ "}]});
+    serde_json::from_value(json!({"type":"terminal","id":"live","input":"type","title":"Shell",
+        "cols":20,"rows":rows,"cursor":{"row":1,"col":2}}))
+    .unwrap()
+}
+
+#[test]
+fn used_rows_keep_the_cursor_and_painted_blanks_without_padding_or_history() {
+    let mut t = shell();
+    t.history = Some(t.rows.clone());
+    assert_eq!(t.used_rows(), 2);
+    t.cursor.row = 4;
+    assert_eq!(t.used_rows(), 5);
+    t.rows[8] = serde_json::from_value(json!({"runs":[{"text":" ","bg":0}]})).unwrap();
+    assert_eq!(t.used_rows(), 9);
+    assert_eq!(t.rows.len(), 30);
+}
+
+#[test]
+fn live_drawer_resizes_to_its_panel_and_the_regular_terminal_keeps_24_rows() {
+    for (kit, height, rows) in [
+        (Kit::default().terminal_drawer(), 96.0, 6),
+        (Kit::default().terminal_drawer(), 192.0, 12),
+        (Kit::default(), 640.0, 24),
+    ] {
+        let ctx = egui::Context::default();
+        let mut stage = Stage::default();
+        stage.set(Some(&blocks_core::Block::Terminal(Box::new(shell()))));
+        let mut events = vec![];
+        for t in [0.0, 0.1, 0.6, 1.2] {
+            let input = egui::RawInput {
+                screen_rect: Some(Rect::from_min_size(pos2(0.0, 0.0), vec2(600.0, height))),
+                time: Some(t),
+                ..egui::RawInput::default()
+            };
+            let mut output = ctx.run_ui(input, |ui| events.extend(stage.show(ui, &kit, t)));
+            output.textures_delta.clear();
+        }
+        let batch = sent(&events);
+        assert_eq!(batch.len(), 1, "{batch:?}");
+        assert_eq!(batch[0].2["events"][0]["rows"], rows);
+    }
+}
+
 #[test]
 fn desktop_dialog_aligns_submit_and_beside_without_changing_the_default() {
     let mut stage = staged(json!({"type":"modal","title":"Create","id":"dialog","blocks":[

@@ -6,6 +6,7 @@ import { buildSync } from "esbuild";
 import { webkit } from "playwright";
 import { reactJs } from "../../shot/shot.ts";
 import { native } from "../src/view.ts";
+import { markup } from "./pair.ts";
 
 const web = fileURLToPath(new URL("../../", import.meta.url));
 const fixture = (k) => JSON.parse(readFileSync(new URL(`../../../fixtures/blocks/${k}.json`, import.meta.url), "utf8"));
@@ -21,23 +22,6 @@ let browser;
 before(async () => (browser = await webkit.launch()));
 after(() => browser.close());
 const page = async () => { const p = await browser.newPage(); await p.setContent("<base href=https://x.test/><div id=html></div><div id=react></div>"); await p.addScriptTag({ content: reactJs() }); await p.addScriptTag({ content: html }); return p; };
-
-async function markup(p, b) {
-  return p.evaluate(async (b) => {
-    window.posts = [];
-    window.sent = [];
-    const ctx = { screen: String(b.id ?? ""), act: async (a) => (window.posts.push(a), true), tap: () => {}, open: new Set(), theme: window.H.plain, store: { get: () => null, put: () => {} }, held: new Map() };
-    const a = document.getElementById("html"), r = document.getElementById("react");
-    a.replaceChildren(window.H.render(b, ctx));
-    if (window.view) window.view.set(b);
-    else window.view = window.R.boot(r, b, { sent: (a) => (window.sent.push(a), true), dropped: () => {} });
-    await new Promise((t) => requestAnimationFrame(t));
-    const kept = (n) => n === "role" || n.startsWith("data-") || n.startsWith("aria-");
-    const seen = (e) => [e.tagName, [...e.classList].sort().join(" "), e.getAttributeNames().filter(kept).sort().map((n) => `${n}=${e.getAttribute(n)}`), [...e.childNodes].filter((t) => t.nodeType === 3).map((t) => t.textContent).join("")];
-    const all = (root) => (root ? [root, ...root.querySelectorAll("*")].map(seen) : []);
-    return [all(a.firstElementChild), all(r.querySelector(".b-view").firstElementChild)];
-  }, b);
-}
 
 test("each kind React draws natively writes the HTML renderer's markup: tags, classes, data-*, role, aria-* and own text, in order", async () => {
   const p = await page();
@@ -116,5 +100,19 @@ test("React's composer puts a fresh nonce on each send and repeats it on a retry
   ok(/^[0-9a-f]{32}$/.test(first), first);
   deepStrictEqual(retry, first);
   ok(next !== first && /^[0-9a-f]{32}$/.test(next), next);
+  await p.close();
+});
+
+test("a saved recipient query only opens suggestions while focused", async () => {
+  const p = await page();
+  const [html, react] = await markup(p, fixture("tokens"));
+  deepStrictEqual(react, html);
+  for (const root of ["#html", "#react"]) {
+    const field = p.locator(root + " .tki");
+    await field.focus();
+    await p.waitForSelector(root + ' .tki[aria-expanded="true"]', { timeout: 3000 });
+    await field.blur();
+    await p.waitForSelector(root + ' .tki[aria-expanded="false"]', { timeout: 3000 });
+  }
   await p.close();
 });

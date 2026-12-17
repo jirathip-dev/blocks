@@ -56,7 +56,7 @@ function Stepper({ x, c, attrs }: { x: NumberOf; c: FieldCx; attrs: Record<strin
   };
   const affix = (t: string | null | undefined) => (t ? h("span", "nx", null, t) : null);
   const well = h("span", "nw", null, affix(x.prefix), createElement("input", { ...attrs, ...own }), affix(x.suffix));
-  return h("span", "nmf", { "data-field": x.name }, h("span", off ? "num off" : "num", null, cap(false), well, cap(true)), x.error ? h("span", "fe", null, x.error) : null);
+  return h("span", "nmf", { "data-field": x.name, "aria-invalid": attrs["aria-invalid"] }, h("span", off ? "num off" : "num", null, cap(false), well, cap(true)), x.error ? h("span", "fe", null, x.error) : null);
 }
 
 export const number: FieldView<NumberOf> = {

@@ -127,7 +127,7 @@ export function command({ b, hooks }: V<Command>) {
   return h(
     "div",
     "cmd",
-    { ...hooks, ref: root, "data-query": query ?? undefined },
+    { ...hooks, ref: root, "data-cmd": `${cx.screen}/${b.id ?? ""}`, "data-query": query ?? undefined },
     h("div", "cmdf", null, svgIcon("search", "cmdi"), field),
     h("div", "cmdl", { id: `${ids}-l`, role: "listbox", "aria-label": name, hidden: seen.length ? undefined : true }, ...groups),
     h("div", "cmde", { role: "status", hidden: seen.length ? true : undefined }, emptyView(commandEmpty(b), cx, b.id)),

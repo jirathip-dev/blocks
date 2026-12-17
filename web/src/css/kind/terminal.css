@@ -13,3 +13,9 @@
 .term:not(:focus-within) .txc:not([data-shape]){background:none;box-shadow:inset 0 0 0 1px var(--fg)}
 .txk{position:absolute;top:0;left:0;width:1px;height:1px;padding:0;border:0;opacity:0;resize:none}
 .txo{margin-top:var(--s1);font-size:var(--fs-meta);color:var(--mute)}
+[data-terminal-drawer] :scope:has(.term:not(.ro)),[data-terminal-drawer] :is(.b-main,.b-pane,.b-part,.b-view):has(.term:not(.ro)){height:100%}
+[data-terminal-drawer] :scope .scr:has(>.term:not(.ro)),:scope[data-terminal-drawer] .scr:has(>.term:not(.ro)),[data-terminal-drawer] .scr:has(>.term:not(.ro)){display:flex;flex-direction:column;height:100%;min-height:0}
+[data-terminal-drawer] :scope .term:not(.ro),:scope[data-terminal-drawer] .term:not(.ro),[data-terminal-drawer] .term:not(.ro){display:flex;flex-direction:column;height:100%;min-height:0;padding:0;border:0;border-radius:0}
+[data-terminal-drawer] :scope .scr>.term:not(.ro),:scope[data-terminal-drawer] .scr>.term:not(.ro),[data-terminal-drawer] .scr>.term:not(.ro){flex:1 1 0;height:auto;min-height:0}
+[data-terminal-drawer] :scope .term:not(.ro) .txv,:scope[data-terminal-drawer] .term:not(.ro) .txv,[data-terminal-drawer] .term:not(.ro) .txv{flex:1 1 0;min-height:0;height:100%}
+[data-terminal-drawer] :scope .term:not(.ro) .txg,:scope[data-terminal-drawer] .term:not(.ro) .txg,[data-terminal-drawer] .term:not(.ro) .txg{max-height:calc(var(--used-rows) * var(--s4));overflow:clip}

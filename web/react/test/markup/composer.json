@@ -1,4 +1,5 @@
 [
   {"type":"composer","id":"cm","action":"say","label":"Send","acts":{"steer":"steer","unqueue":"unq"},"queued":[{"q":1,"text":"later"}],"chips":[{"name":"model","all":["m1","m2"],"cur":"m2"},{"name":"effort","all":["lo","hi"]}]},
-  {"type":"composer","id":"ci","action":"say","chips":[{"name":"model","icon":"◆","all":["m1","m2"],"cur":"m1"},{"name":"effort","all":["lo","hi"]}]}
+  {"type":"composer","id":"ci","action":"say","chips":[{"name":"model","icon":"◆","all":["m1","m2"],"cur":"m1"},{"name":"effort","all":["lo","hi"]}]},
+  {"type":"screen","id":"s","blocks":[{"type":"composer","id":"box","action":"send","values":{"thread":"t"},"acts":{"model":"choose"},"chips":[{"name":"model","all":[],"cur":"Astra"}],"add":{"label":"Add","menu":[{"label":"File","action":"file"}]}}]}
 ]

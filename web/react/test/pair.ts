@@ -59,3 +59,32 @@ export async function clocked(browser, block, ready) {
   await page.clock.pauseAt(60_000);
   return { page, close: () => ctx.close() };
 }
+
+/// Draws `b` into both `#html` and `#react` on `p` and gives back each one's elements as tag, classes, kept attributes and own text.
+export async function markup(p, b) {
+  return p.evaluate(async (b) => {
+    window.posts = [];
+    window.sent = [];
+    const ctx = { screen: String(b.id ?? ""), act: async (a) => (window.posts.push(a), true), tap: () => {}, open: new Set(), theme: window.H.plain, store: { get: () => null, put: () => {} }, held: new Map() };
+    const a = document.getElementById("html"), r = document.getElementById("react");
+    a.replaceChildren(window.H.render(b, ctx));
+    window.view?.unmount();
+    window.view = window.R.boot(r, b, { sent: (a) => (window.sent.push(a), true), dropped: () => {} });
+    await new Promise((t) => requestAnimationFrame(t));
+    const kept = (n) => n === "role" || n.startsWith("data-") || n.startsWith("aria-");
+    const attr = (e, name) => {
+      const value = e.getAttribute(name);
+      const cmd = e.closest(".cmd");
+      if (!cmd || !["aria-controls", "aria-labelledby", "aria-activedescendant"].includes(name)) return value;
+      const nodes = [...cmd.querySelectorAll("*")];
+      return value.split(/\s+/).map((id) => {
+        const hits = nodes.filter((node) => node.id === id);
+        if (hits.length !== 1) throw new Error("Unresolved command reference " + id);
+        return nodes.indexOf(hits[0]);
+      }).join(" ");
+    };
+    const seen = (e) => [e.tagName, [...e.classList].sort().join(" "), e.getAttributeNames().filter(kept).sort().map((n) => `${n}=${attr(e, n)}`), [...e.childNodes].filter((t) => t.nodeType === 3).map((t) => t.textContent).join("")];
+    const all = (root) => (root ? [root, ...root.querySelectorAll("*")].map(seen) : []);
+    return [all(a.firstElementChild), all(r.querySelector(".b-view").firstElementChild)];
+  }, b);
+}

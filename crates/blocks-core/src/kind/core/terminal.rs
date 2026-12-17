@@ -225,6 +225,16 @@ impl TermEvent {
 }
 
 impl Terminal {
+    /// Rows through the cursor or last painted cell, excluding history and unused trailing space.
+    pub fn used_rows(&self) -> usize {
+        let painted = self.rows.iter().rposition(|row| {
+            row.runs.iter().any(|r| {
+                r.bg.is_some() || r.inverse == Some(true) || r.underline == Some(true) || !r.text.trim_matches(' ').is_empty()
+            })
+        });
+        painted.map_or(0, |i| i + 1).max(usize::from(self.cursor.row) + 1).min(self.rows.len())
+    }
+
     /// The colour tokens of the sixteen named colours, by index.
     pub const TOKENS: [&'static str; 16] = [
         "--bg", "--r", "--g", "--a", "--link", "--p", "--c", "--fg", "--mute", "--r", "--g", "--a", "--link", "--p",

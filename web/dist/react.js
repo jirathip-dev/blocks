@@ -4821,7 +4821,7 @@ function command({ b, hooks: hooks4 }) {
   return h(
     "div",
     "cmd",
-    { ...hooks4, ref: root, "data-query": query ?? void 0 },
+    { ...hooks4, ref: root, "data-cmd": `${cx.screen}/${b.id ?? ""}`, "data-query": query ?? void 0 },
     h("div", "cmdf", null, svgIcon("search", "cmdi"), field4),
     h("div", "cmdl", { id: `${ids3}-l`, role: "listbox", "aria-label": name, hidden: seen3.length ? void 0 : true }, ...groups2),
     h("div", "cmde", { role: "status", hidden: seen3.length ? true : void 0 }, emptyView(commandEmpty(b), cx, b.id)),
@@ -4860,11 +4860,12 @@ function Attached({ files, drop: drop3 }) {
   const tile = (a, i) => h("span", `tb ${a.state}`, { key: i }, a.src ? h("img", "", { alt: a.name, src: a.src }) : h("span", "", null, a.name), btn("\xD7", "", void 0, void 0, { "aria-label": `remove ${a.name}`, onClick: () => drop3(a) }));
   return h("div", "th", { ref: ref3 }, ...files.map(tile));
 }
-function chips3(b, picks, pick2) {
+function chips3(b, picks, pick2, post2) {
   const all = (b.chips ?? []).map(({ name: n, ...ch }) => {
     const cur = String(picks[n] ?? ch.cur ?? "");
     const opts = [...cur ? [] : [h("option", "", { key: "", value: "" }, n)], ...ch.all.map((o) => h("option", "", { key: o, value: o }, o))];
-    const s = h("select", "", { key: n, "aria-label": n, value: cur, onChange: (e) => pick2(n, e.target.value) }, ...opts);
+    const model = b.acts?.["model"];
+    const s = !ch.all.length && model ? btn(cur || n, "", void 0, model, { key: n, onClick: () => void post2(model, { open: n }) }) : h("select", "", { key: n, "aria-label": n, value: cur, onChange: (e) => pick2(n, e.target.value) }, ...opts);
     return ch.icon ? h("span", "pkc", { key: n }, h("span", "pki", { "aria-hidden": "true" }, ch.icon), s) : s;
   });
   return all.length ? h("div", "pk", null, ...all) : null;
@@ -4899,6 +4900,10 @@ function useHold(tap, hold) {
     h5.current.held = false;
   };
   return { onPointerDown: down, onPointerUp: up, onPointerLeave: up, onContextMenu: (e) => e.preventDefault(), onClick };
+}
+function plus(b, pick2, took, off2) {
+  if (b.add?.menu?.length) return [menu("add", "+", b.add.menu, b.look === "pill" ? "cpa" : "", { block: b.id, said: "More" })];
+  return [btn("+", "", void 0, void 0, { "aria-label": "attach", onClick: () => pick2.current?.click() }, off2), h("input", "", { ref: pick2, type: "file", multiple: true, hidden: true, onChange: took })];
 }
 function composer({ b, hooks: hooks4 }) {
   const cx = useContext13(Cx);
@@ -4968,8 +4973,7 @@ function composer({ b, hooks: hooks4 }) {
     "div",
     b.look === "pill" ? "cr cpr as-surface" : "cr",
     { key: "cr" },
-    btn("+", "", void 0, void 0, { "aria-label": "attach", onClick: () => pick2.current?.click() }, !cx.file),
-    h("input", "", { ref: pick2, type: "file", multiple: true, hidden: true, onChange: took }),
+    ...plus(b, pick2, took, !cx.file),
     h("textarea", "", { ref: ta, name: "text", rows: 1, value: text5, placeholder: b.placeholder ?? "", "aria-label": b.placeholder || "Message", onChange: typed4, onKeyDown: key4, ...caret2 == null ? {} : { style: { caretColor: `var(--cat-${caret2})` } } }),
     go3,
     b.working && steering ? btn("steer", "", void 0, void 0, { onClick: () => void send5(true) }) : null
@@ -4978,7 +4982,7 @@ function composer({ b, hooks: hooks4 }) {
   const status3 = st ? h("p", `cs ${st === "failed" ? "r" : "m"}`, null, SAID[st] ?? "", ...retry) : null;
   const top4 = [b.working ? createElement5(Pill, { key: "pill", b, post: post2 }) : null, ...(b.queued ?? []).map((x) => queued(x, act3("steer"), act3("unqueue"), post2, edit2(x))), files.length ? createElement5(Attached, { key: "th", files, drop: drop3 }) : null, status3];
   const chose = (n, v) => act3("model") ? void post2(act3("model"), { [n]: v }) : setPicks((p) => ({ ...p, [n]: v }));
-  return h("div", "cmp", { ...hooks4, ref: root, "data-id": b.id ?? "" }, ...top4, row7, chips3(b, picks, chose));
+  return h("div", "cmp", { ...hooks4, ref: root, "data-id": b.id ?? "" }, ...top4, row7, chips3(b, picks, chose, post2));
 }
 
 // react/src/kinds/config.ts
@@ -5074,7 +5078,7 @@ function Copy({ text: text5, c }) {
   });
   return h("button", "fet", { type: "button", onClick: copy }, h("span", "as-button-label", null, word4(c, said9 ? "copied" : "copy")));
 }
-var edged = (t, text5, c, pre, suf, ...tools2) => h("span", "fed", { onMouseDown: focusFrame }, pre, t, suf, ...tools2, text5 !== null ? createElement6(Copy, { text: text5, c }) : null);
+var edged = (t, text5, c, pre, suf, invalid, ...tools2) => h("span", "fed", { "aria-invalid": invalid, onMouseDown: focusFrame }, pre, t, suf, ...tools2, text5 !== null ? createElement6(Copy, { text: text5, c }) : null);
 
 // react/src/fields/text.ts
 function Box({ x, c, attrs, lines: lines3 }) {
@@ -5112,7 +5116,7 @@ function Money({ x, c, attrs, code: code2 }) {
   };
   const { "aria-invalid": bad, ...own5 } = attrs;
   const pair2 = affixPair({ name: x.name, suffix: x.suffix }, c, own5);
-  const box4 = { ...pair2.attrs, ref: t, type: "text", inputMode: "decimal", value: value7, placeholder: x.placeholder ?? "", autoComplete: "off", "data-was": grouped2(String(x.value ?? "")), "data-draft": c.key + x.name, onChange: typed4 };
+  const box4 = { ...pair2.attrs, "aria-invalid": bad, ref: t, type: "text", inputMode: "decimal", value: value7, placeholder: x.placeholder ?? "", autoComplete: "off", "data-was": grouped2(String(x.value ?? "")), "data-draft": c.key + x.name, onChange: typed4 };
   if (!pair2.suf) return h("span", "cur", { "aria-invalid": bad }, h("span", "cuc", null, code2), h("input", "", box4));
   return h("span", "fed cur", { "aria-invalid": bad, onMouseDown: focusFrame }, h("span", "cuc", null, code2), h("input", "", box4), pair2.suf);
 }
@@ -5176,7 +5180,7 @@ var text2 = {
     const one = input(x, c, pair2.attrs, false, x.placeholder ?? "");
     const kept4 = String(x.value ?? "");
     const copy = x.enabled === false && kept4 ? kept4 : null;
-    return copy !== null || pair2.pre || pair2.suf ? edged(one, copy, c, pair2.pre, pair2.suf) : one;
+    return copy !== null || pair2.pre || pair2.suf ? edged(one, copy, c, pair2.pre, pair2.suf, attrs["aria-invalid"]) : one;
   },
   sent: (x, v) => {
     if (x.code != null && x.code > 0) return codeDigits(v == null ? "" : String(v), Math.max(1, x.code));
@@ -5225,6 +5229,7 @@ function keyed(b, e) {
 }
 function menu2(b, id, open2, find4) {
   const { x, c, q, sep, trail: trail3 } = b;
+  if (!open2) return h("div", "csm", { id, role: "group", "aria-label": x.label ?? x.name, hidden: true }, h("div", "csh", null), find4, h("div", "csc", null), h("div", "csf", null));
   const up = casLabels(x, trail3);
   const back2 = h("button", "csb", { type: "button", hidden: !trail3.length || !!q.trim(), "aria-label": word4(c, "casBack"), onClick: () => b.setTrail(trail3.slice(0, -1)) }, `\u2039 ${up[up.length - 2] ?? word4(c, "casBack")}`);
   const pick2 = h("button", "csk", { type: "button", hidden: !x.change_on_select || !trail3.length, onClick: () => b.commit(trail3, true) }, fill3(word4(c, "casSelect"), { path: up.join(sep) }));
@@ -5326,10 +5331,10 @@ function Range({ x, c, attrs }) {
   const rail2 = h("div", "dtps", { hidden: !x.presets?.length }, ...(x.presets ?? []).map((p, n) => h("button", "dtp", { key: n, type: "button", "aria-pressed": String(span3(p) === value7), disabled: span3(p) == null, onClick: () => commit(span3(p) ?? "") }, presetLabel(p, w2))));
   const said9 = e ? `${shown9} \xB7 ${fill4(w2("dtDays"), { n: daySpan(e[0], e[1]) })}` : "";
   const foot3 = h("div", "dtx", null, h("span", "dto", null, said9), h("button", "dtk", { type: "button", disabled: !e, onClick: () => commit("") }, w2("dtClear")), h("button", "dtk done", { type: "button", onClick: () => setOpen(false) }, w2("dtDone")));
-  const pop2 = open2 && first3 ? h("div", "dtm", { role: "dialog", "aria-label": x.label ?? x.name, onKeyDown: (k) => k.key === "Escape" && setOpen(false) }, rail2, h("div", "dtb", null, h("div", "dtc", null, month(first3, true, false), month(monthOf(first3, 1) ?? first3, false, true)), foot3)) : null;
+  const pop2 = open2 && first3 ? h("div", "dtm", { role: "dialog", "aria-label": x.label ?? x.name, onKeyDown: (k) => k.key === "Escape" && setOpen(false) }, rail2, h("div", "dtb", null, h("div", "dtc", null, month(first3, true, false), month(monthOf(first3, 1) ?? first3, false, true)), foot3)) : h("div", "dtm", { role: "dialog", "aria-label": x.label ?? x.name, hidden: true });
   const face7 = h("button", "dtt", { type: "button", disabled: attrs["disabled"], "aria-haspopup": "dialog", "aria-expanded": String(open2), "aria-label": x.label ?? x.name, "aria-invalid": attrs["aria-invalid"], "aria-description": attrs["aria-description"], onClick: toggle3 }, h("span", e ? "dtv" : "dtv none", null, shown9), tag2 ? h("span", "dtg", null, presetLabel(tag2, w2)) : null, h("span", "csv", { "aria-hidden": "true" }, "\u25BE"));
   const held6 = createElement10("input", { type: "hidden", hidden: true, name: x.name, value: value7, "data-was": dayStart(x, c.locale), "data-draft": c.key + x.name });
-  return h("span", "dtq", { "data-field": x.name }, face7, held6, pop2, x.error ? h("span", "fe", null, x.error) : null);
+  return h("span", "dtq", { "data-field": x.name, "aria-invalid": attrs["aria-invalid"] }, face7, held6, pop2, x.error ? h("span", "fe", null, x.error) : null);
 }
 var date = {
   row: " dt",
@@ -5395,7 +5400,7 @@ function Stepper({ x, c, attrs }) {
   };
   const affix = (t) => t ? h("span", "nx", null, t) : null;
   const well = h("span", "nw", null, affix(x.prefix), createElement11("input", { ...attrs, ...own5 }), affix(x.suffix));
-  return h("span", "nmf", { "data-field": x.name }, h("span", off2 ? "num off" : "num", null, cap(false), well, cap(true)), x.error ? h("span", "fe", null, x.error) : null);
+  return h("span", "nmf", { "data-field": x.name, "aria-invalid": attrs["aria-invalid"] }, h("span", off2 ? "num off" : "num", null, cap(false), well, cap(true)), x.error ? h("span", "fe", null, x.error) : null);
 }
 var number2 = {
   row: " nm",
@@ -5678,14 +5683,14 @@ function Shown({ x, c, attrs }) {
   const pair2 = affixPair(x, c, attrs);
   const t = h("input", "", { ...pair2.attrs, type: shown9 ? "text" : "password", value: value7, placeholder: word4(c, "set"), autoComplete: "off", "data-was": "", onChange: (e) => c.put(e.target.value) });
   const eye = h("button", "fet", { type: "button", "aria-pressed": String(shown9), onClick: () => show3(!shown9) }, h("span", "as-button-label", null, word4(c, shown9 ? "conceal" : "reveal")));
-  return edged(t, value7, c, pair2.pre, pair2.suf, eye);
+  return edged(t, value7, c, pair2.pre, pair2.suf, attrs["aria-invalid"], eye);
 }
 var secret = {
   draw: (x, c, attrs) => {
     if (x.set && x.reveal && x.value) return createElement16(Shown, { x, c, attrs });
     const pair2 = affixPair(x, c, attrs);
     const t = input({ name: x.name }, c, pair2.attrs, true, x.set ? word4(c, "set") : x.placeholder ?? word4(c, "unset"));
-    return pair2.pre || pair2.suf ? edged(t, null, c, pair2.pre, pair2.suf) : t;
+    return pair2.pre || pair2.suf ? edged(t, null, c, pair2.pre, pair2.suf, attrs["aria-invalid"]) : t;
   },
   sent: (_x, v) => v === "" || v == null ? void 0 : v
 };
@@ -9742,8 +9747,8 @@ function Said({ b, hooks: hooks4 }) {
   const cls = ["msg", group3 ? "grp" : "", shimmer ? "shimmer" : ""].filter(Boolean).join(" ");
   const style = group3 ? { "--who": `var(--cat-${hue3(b.name, b.color)})` } : void 0;
   const live3 = action != null;
-  const plus = live3 ? h("button", "rxc rxa", { key: "add", ref: add, type: "button", "aria-label": "Add reaction", "aria-haspopup": "dialog", "aria-expanded": "false", onClick: () => open2(add.current) }, h("span", "rxpill", null, smiley())) : null;
-  const rx = b.role !== "system" && (b.reactions || b.react) ? h("div", "rxr", { role: "group", "aria-label": "Reactions", hidden: list5.length ? void 0 : true }, ...list5.map((r) => chip2(r, was, live3, send5)), list5.length ? plus : null) : null;
+  const plus2 = live3 ? h("button", "rxc rxa", { key: "add", ref: add, type: "button", "aria-label": "Add reaction", "aria-haspopup": "dialog", "aria-expanded": "false", onClick: () => open2(add.current) }, h("span", "rxpill", null, smiley())) : null;
+  const rx = b.role !== "system" && (b.reactions || b.react) ? h("div", "rxr", { role: "group", "aria-label": "Reactions", hidden: list5.length ? void 0 : true }, ...list5.map((r) => chip2(r, was, live3, send5)), list5.length ? plus2 : null) : null;
   const more = b.role === "system" ? null : menu("menu", "\u22EF", b.menu ?? [], "mmo", { block: b.id, said: `More: ${b.name}`, bare: true, first: b.react ? { label: "Add reaction\u2026", go: () => open2(opener3()) } : void 0 });
   const merged2 = { ...hooks4, ref: ref3, style, className: [hooks4.className, cls].filter(Boolean).join(" ") };
   const attached = box2(b.files ?? [], (f) => cx.tap(f.tap));
@@ -11032,7 +11037,7 @@ function prose({ b, hooks: hooks4 }) {
 
 // react/src/kinds/row.ts
 import { createElement as createElement37, Fragment as Fragment6, useContext as useContext40, useEffect as useEffect19, useRef as useRef38, useState as useState39 } from "react";
-import { actionOf as actionOf6, haptic as haptic9, hitRuns as hitRuns2, kbdAriaShortcuts as kbdAriaShortcuts4, toneVar as toneVar15 } from "./core.js";
+import { actionOf as actionOf6, haptic as haptic9, hitRuns as hitRuns2, kbdAriaShortcuts as kbdAriaShortcuts4, toneVar as toneVar15, value as badgeValue } from "./core.js";
 
 // src/held.ts
 var HOLD = 400;
@@ -11522,7 +11527,7 @@ function row4({ b, hooks: hooks4 }) {
   }), chips("span", "rcp b-row__badges", "b-row__chip", b.badges, cx), b.bar ? meter("span", "rpg", b.bar, { style: barStyle }, h("b", "", null)) : null);
   const parts2 = [rail(b), tick2(b, cx), b.figure?.avatars?.length ? avatars(b.figure, `${cx.screen}:${String(b.id)}`, cx.locale.lang === "th", " b-row__figure") : b.figure ? figure(b.figure, "b-row__figure") : null, main, b.value != null ? h("span", "rv b-row__value", null, ticked2(b.value, cx)) : null, buttons(b, cx), trail2(b, cx), dot(b, cx)];
   const told = across2 && b.id ? unread(b, cx.locale.lang === "th") : "";
-  const id = { "data-id": b.id ?? "", "aria-current": b.current ? "page" : void 0, "aria-description": told || void 0 };
+  const id = { "data-id": b.id ?? "", "aria-current": b.current ? "page" : void 0, "aria-description": told || void 0, "data-dot": told && [...badgeValue(b.badge?.text ?? "")].length < 2 ? "" : void 0 };
   if (b.cells?.length) {
     return h("div", `${cls} paired${tile}`, { ...hooks4, ...id }, rail(b), h("div", "rcs b-row__cells", null, ...kids3(b.cells)));
   }
@@ -12427,7 +12432,7 @@ function windowRows(v, d3, draw3) {
     const [tr, ...rest] = draw3(i, r);
     return [win && isValidElement2(tr) ? cloneElement2(tr, { "aria-rowindex": k + 1 + heads(v) }) : tr, ...rest];
   };
-  return win ? [win.top ? pad2(d3, "~top", win.top) : null, ...Array.from({ length: win.end - win.start }, (_, n) => row7(win.start + n)).flat(), win.bottom ? pad2(d3, "~bottom", win.bottom) : null] : v.lines.flatMap(row7);
+  return win ? [win.top ? pad2(d3, "~top", win.top) : null, ...Array.from({ length: win.end - win.start }, (_, n) => row7(win.start + n)).flat(), win.bottom ? pad2(d3, "~bottom", win.bottom) : null] : v.lines.flatMap((_, k) => row7(k));
 }
 
 // react/src/table-detail.ts
@@ -12885,6 +12890,14 @@ function table4({ b, hooks: hooks4 }) {
 import { useContext as useContext48, useEffect as useEffect23, useLayoutEffect as useLayoutEffect20, useRef as useRef43 } from "react";
 
 // src/core/kind/terminal.ts
+function usedRows(b) {
+  let n = b.rows.length;
+  while (n > b.cursor.row + 1) {
+    if (b.rows[n - 1]?.runs.some((r) => r.bg != null || r.inverse || r.underline || /[^ ]/.test(r.text))) break;
+    n--;
+  }
+  return (b.history?.length ?? 0) + n;
+}
 var MOST2 = 500;
 var NAMED = ["enter", "tab", "esc", "backspace", "delete", "insert", "up", "down", "left", "right", "home", "end", "page-up", "page-down"];
 function colour4(c) {
@@ -13013,7 +13026,7 @@ function terminal({ b, hooks: hooks4 }) {
   const shape3 = b.cursor.shape && b.cursor.shape !== "block" ? b.cursor.shape : void 0;
   const caret2 = h("i", "txc", { key: "c", style: { "--row": (b.history?.length ?? 0) + b.cursor.row, "--col": b.cursor.col }, "data-shape": shape3, "data-hidden": b.cursor.hidden === true ? "" : void 0 });
   const focus = () => getSelection()?.isCollapsed !== false && box4.current?.focus({ preventScroll: true });
-  const scroller3 = h("div", "txv", { ref: view3, style: { "--rows": b.rows.length }, onScroll: scrolled, onClick: b.input ? focus : void 0 }, h("div", "txg", { ref: grid5, style: { "--cols": b.cols } }, ...all.map(row5), caret2));
+  const scroller3 = h("div", "txv", { ref: view3, style: { "--rows": b.rows.length }, onScroll: scrolled, onClick: b.input ? focus : void 0 }, h("div", "txg", { ref: grid5, style: { "--cols": b.cols, "--used-rows": usedRows(b) } }, ...all.map(row5), caret2));
   return h("div", b.input ? "term" : "term ro", hooks4, scroller3, b.input ? typing6(b, box4, push, refit) : h("div", "txo", null, "Read only"));
 }
 function useFollow(view3, live3, refit) {
@@ -13507,7 +13520,7 @@ function useBar(b, cx) {
   };
   const vis = tokenRows(b).filter((r) => !picked3.some((t) => t.id === r.id) && tokenMatch(r, text5));
   const now2 = Math.max(0, Math.min(at3, vis.length - 1));
-  const hidden4 = shut5 || !(focused || text5 !== "") || !vis.length && !text5;
+  const hidden4 = shut5 || !focused || !vis.length && !text5;
   const keyed3 = (k) => {
     const does = tokenKey(k.nativeEvent, { shown: vis.length, at: now2, open: !hidden4, typed: text5, tokens: picked3.length, mac: apple3() });
     if (!does) return;
@@ -13519,7 +13532,7 @@ function useBar(b, cx) {
     else if (hidden4) setShut(false);
     else setAt((now2 + does.move + vis.length) % Math.max(vis.length, 1));
   };
-  return { input: input4, picked: picked3, text: text5, vis, now: now2, hidden: hidden4, remove: remove2, pick: pick2, typed: typed4, keyed: keyed3, setFocused };
+  return { input: input4, picked: picked3, text: text5, vis, now: now2, hidden: hidden4, remove: remove2, pick: pick2, typed: typed4, keyed: keyed3, setFocused, setShut };
 }
 function option3(s, id, r, i) {
   const n = s.vis.indexOf(r);
@@ -13543,7 +13556,10 @@ function combo(s, b, id, rows5) {
     "aria-activedescendant": active && !s.hidden ? `${id}-${rows5.indexOf(active)}` : void 0,
     onChange: (e) => s.typed(e.target.value),
     onKeyDown: s.keyed,
-    onFocus: () => s.setFocused(true),
+    onFocus: () => {
+      s.setShut(false);
+      s.setFocused(true);
+    },
     onBlur: () => s.setFocused(false)
   };
 }

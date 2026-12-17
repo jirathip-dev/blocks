@@ -23,3 +23,16 @@ room for the main footer below the scroll area and avoid an additional scrolling
 If the requested layout cannot fit, Blocks uses the standard columns or narrow layout.
 Use icon figures on simple tappable start rows. Each keeps its accessible name and
 tooltip. Rows without icons keep their titles. Omit the section heading on short rails.
+
+### Chat drawers
+
+Use `Kit::new(look).terminal_drawer()` for a dedicated, height-bounded stage. Pass a live
+`Terminal` directly or put it last in a screen below the toolbar. Give the stage the panel's
+remaining space and let the terminal own scrolling. Supply the complete grid, cursor and history.
+The renderer skips unused trailing rows and sends the fitted dimensions through the usual resize
+events. The default kit retains its framed 24-row viewport.
+
+For HTML and React, put `data-terminal-drawer` on the height-bounded host container wrapping
+`<BlocksView>` or `mount()`. A box composer can use `add.menu` for its plus button. For an
+app-owned picker, set `acts.model` and give the chip an empty `all` list. Its action carries the
+chip name in `values.open`. A nonempty list keeps the built-in choices.

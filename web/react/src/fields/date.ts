@@ -58,10 +58,10 @@ function Range({ x, c, attrs }: { x: DateOf; c: FieldCx; attrs: Record<string, u
   const rail = h("div", "dtps", { hidden: !x.presets?.length }, ...(x.presets ?? []).map((p, n) => h("button", "dtp", { key: n, type: "button", "aria-pressed": String(span(p) === value), disabled: span(p) == null, onClick: () => commit(span(p) ?? "") }, presetLabel(p, w))));
   const said = e ? `${shown} · ${fill(w("dtDays"), { n: daySpan(e[0], e[1]) })}` : "";
   const foot = h("div", "dtx", null, h("span", "dto", null, said), h("button", "dtk", { type: "button", disabled: !e, onClick: () => commit("") }, w("dtClear")), h("button", "dtk done", { type: "button", onClick: () => setOpen(false) }, w("dtDone")));
-  const pop = open && first ? h("div", "dtm", { role: "dialog", "aria-label": x.label ?? x.name, onKeyDown: (k: { key: string }) => k.key === "Escape" && setOpen(false) }, rail, h("div", "dtb", null, h("div", "dtc", null, month(first, true, false), month(monthOf(first, 1) ?? first, false, true)), foot)) : null;
+  const pop = open && first ? h("div", "dtm", { role: "dialog", "aria-label": x.label ?? x.name, onKeyDown: (k: { key: string }) => k.key === "Escape" && setOpen(false) }, rail, h("div", "dtb", null, h("div", "dtc", null, month(first, true, false), month(monthOf(first, 1) ?? first, false, true)), foot)) : h("div", "dtm", { role: "dialog", "aria-label": x.label ?? x.name, hidden: true });
   const face = h("button", "dtt", { type: "button", disabled: attrs["disabled"], "aria-haspopup": "dialog", "aria-expanded": String(open), "aria-label": x.label ?? x.name, "aria-invalid": attrs["aria-invalid"], "aria-description": attrs["aria-description"], onClick: toggle }, h("span", e ? "dtv" : "dtv none", null, shown), tag ? h("span", "dtg", null, presetLabel(tag, w)) : null, h("span", "csv", { "aria-hidden": "true" }, "▾"));
   const held = createElement("input", { type: "hidden", hidden: true, name: x.name, value, "data-was": dayStart(x, c.locale), "data-draft": c.key + x.name });
-  return h("span", "dtq", { "data-field": x.name }, face, held, pop, x.error ? h("span", "fe", null, x.error) : null);
+  return h("span", "dtq", { "data-field": x.name, "aria-invalid": attrs["aria-invalid"] }, face, held, pop, x.error ? h("span", "fe", null, x.error) : null);
 }
 
 export const date: FieldView<DateOf> = {

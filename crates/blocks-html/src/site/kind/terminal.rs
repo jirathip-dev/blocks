@@ -76,7 +76,7 @@ pub(super) fn draw(w: &mut W<'_>, b: &Value) {
     let history = t.history.as_deref().unwrap_or_default();
     w.open_block("div", if t.input.is_some() { "term" } else { "term ro" }, b, &[]);
     w.open("div", "txv", &[("style", &format!("--rows:{}", t.rows.len()))]);
-    w.open("div", "txg", &[("style", &format!("--cols:{}", t.cols))]);
+    w.open("div", "txg", &[("style", &format!("--cols:{};--used-rows:{}", t.cols, history.len() + t.used_rows()))]);
     for r in history.iter().chain(&t.rows) {
         row(w, r);
     }

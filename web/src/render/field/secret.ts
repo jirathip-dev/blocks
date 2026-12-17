@@ -10,7 +10,7 @@ export const secret: FieldView<Extract<Field, { type: "secret" }>> = {
       return x.prefix != null || x.suffix != null ? { ...out, el: edged(x, out.el, c) } : out;
     }
     const t = out.el;
-    t.value = t.dataset["was"] = x.value;
+    t.value = x.value;
     const eye = btn(word(c, "reveal"), "fet");
     eye.setAttribute("aria-pressed", "false");
     eye.onclick = () => {

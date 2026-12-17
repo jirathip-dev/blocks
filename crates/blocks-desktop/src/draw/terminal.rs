@@ -257,6 +257,25 @@ fn earlier(b: &Terminal, cx: &mut Cx<'_>, shown: &ScrollAreaOutput<Response>, ke
     }
 }
 
+fn height(b: &Terminal, drawer: bool, count: usize, ui: &Ui) -> f32 {
+    match (drawer, b.input.is_some()) {
+        (true, _) if ui.available_height().is_finite() => ui.available_height().max(S4),
+        (_, true) => f32::from(TALL) * S4,
+        _ => n(count) * S4,
+    }
+}
+
+fn framed(drawer: bool, cx: &Cx<'_>, ui: &Ui) -> Frame {
+    if drawer {
+        return Frame::NONE;
+    }
+    Frame::new()
+        .fill(cx.look.bg(ui))
+        .stroke(Stroke::new(1.0, cx.look.edge(ui)))
+        .corner_radius(ui.visuals().widgets.inactive.corner_radius)
+        .inner_margin(ui.spacing().item_spacing.x)
+}
+
 fn draw(b: &Terminal, ui: &mut Ui, cx: &mut Cx<'_>) {
     let look = cx.look;
     let key = ui.scope_id().with("terminal");
@@ -265,23 +284,23 @@ fn draw(b: &Terminal, ui: &mut Ui, cx: &mut Cx<'_>) {
     let font = TextStyle::Monospace.resolve(ui.style());
     let cell = [ui.fonts_mut(|f| f.glyph_width(&font, 'M')), S4];
     let held = b.history.as_deref().unwrap_or_default();
-    let tall = if b.input.is_some() { f32::from(TALL) * S4 } else { n(b.rows.len()) * S4 };
-    let out = Frame::new()
-        .fill(look.bg(ui))
-        .stroke(Stroke::new(1.0, look.edge(ui)))
-        .corner_radius(ui.visuals().widgets.inactive.corner_radius)
-        .inner_margin(ui.spacing().item_spacing.x)
+    let drawer = cx.terminal_drawer && b.input.is_some();
+    let count = if drawer { b.used_rows() } else { b.rows.len() };
+    let tall = height(b, drawer, count, ui);
+    let out = framed(drawer, cx, ui)
         .show(ui, |ui| {
             let wide = ui.available_width();
             let sense = if live { Sense::click() } else { Sense::hover() };
-            let shown = ScrollArea::both()
+            let scroll = ScrollArea::both();
+            let scroll = if drawer { scroll.min_scrolled_height(S4) } else { scroll };
+            let shown = scroll
                 .id_salt("grid")
                 .auto_shrink([false, true])
                 .max_height(tall)
                 .stick_to_bottom(true)
                 .show(ui, |ui| {
                     let min = if b.input.is_some() { tall } else { 0.0 };
-                    let size = vec2((f32::from(b.cols) * cell[0]).max(wide), (n(held.len() + b.rows.len()) * S4).max(min));
+                    let size = vec2((f32::from(b.cols) * cell[0]).max(wide), (n(held.len() + count) * S4).max(min));
                     let (rect, r) = ui.allocate_exact_size(size, sense);
                     let g = Grid {
                         look,
@@ -290,7 +309,7 @@ fn draw(b: &Terminal, ui: &mut Ui, cx: &mut Cx<'_>) {
                         origin: rect.min,
                         clip: ui.clip_rect(),
                     };
-                    for (i, x) in held.iter().chain(&b.rows).enumerate() {
+                    for (i, x) in held.iter().chain(b.rows.iter().take(count)).enumerate() {
                         row(&g, ui, cx, key, i, x);
                     }
                     cursor(&g, ui, &b.cursor, held.len(), r.has_focus());

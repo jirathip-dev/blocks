@@ -16,9 +16,8 @@ const drafts = new Map<string, Draft>();
 const SAID: Record<string, string> = { sending: "sending…", sent: "✓ sent", failed: "not sent" };
 type Post = (action: string, values: Blk, x?: HTMLElement) => Promise<boolean>;
 
-function pilled(b: Composer, c: Ctx, go: HTMLElement, attach: HTMLElement[], post: Post) {
+function pilled(b: Composer, c: Ctx, go: HTMLElement, post: Post) {
   const [call, mic] = [b.acts?.["call"] ?? "", b.acts?.["mic"] ?? ""];
-  const plus = b.add?.menu?.length ? menu("add", "+", b.add.menu, "cpa", c, { block: b.id, said: "More", open: "Close" }) : attach;
   const dictate = mic ? [btn("mic", "cpm", undefined, mic)] : [];
   for (const x of dictate) {
     x.setAttribute("aria-label", "Dictate");
@@ -32,7 +31,7 @@ function pilled(b: Composer, c: Ctx, go: HTMLElement, attach: HTMLElement[], pos
     go.setAttribute("aria-label", calls ? "Call" : "Send");
     acts(go, calls ? call : b.action);
   };
-  return { plus, dictate, morph };
+  return { dictate, morph };
 }
 
 function attached(d: Draft, draw: () => void): HTMLElement {
@@ -52,6 +51,20 @@ function attached(d: Draft, draw: () => void): HTMLElement {
   return th;
 }
 
+function chip(n: string, all: string[], cur: string, model: string, post: Post, pick: (v: string) => void): HTMLElement {
+  if (!all.length && model) {
+    const open = btn(cur || n, "", undefined, model);
+    open.onclick = () => post(model, { open: n }, open);
+    return open;
+  }
+  const s = el("select");
+  s.setAttribute("aria-label", n);
+  if (!cur) s.append(new Option(n, "", true, true));
+  for (const o of all) s.append(new Option(o, o, o === cur, o === cur));
+  s.onchange = () => (model ? post(model, { [n]: s.value }, s) : pick(s.value));
+  return s;
+}
+
 function iconed(s: HTMLElement, icon: string | null | undefined): HTMLElement {
   if (!icon) return s;
   const glyph = h("span", "pki", icon);
@@ -66,7 +79,7 @@ function tinted(ta: HTMLTextAreaElement, b: Composer): HTMLTextAreaElement {
 }
 
 function attachBtn(b: Composer, c: Ctx, pill: boolean) {
-  if (!c.file && !(pill && b.add?.menu?.length)) warnNoFile("composer", c.warned);
+  if (!c.file && !b.add?.menu?.length) warnNoFile("composer", c.warned);
   return Object.assign(btn("+", pill ? "cpa" : ""), { disabled: !c.file });
 }
 
@@ -91,7 +104,8 @@ export function composer(b: Composer, c: Ctx): HTMLElement {
   const row = el("div", pill ? "cr cpr as-surface" : "cr");
   const add = attachBtn(b, c, pill);
   const go = btn("", "primary", undefined, b.action);
-  const p = pill ? pilled(b, c, go, [add, pick], post) : null;
+  const plus = b.add?.menu?.length ? menu("add", "+", b.add.menu, pill ? "cpa" : "", c, { block: b.id, said: "More", open: "Close" }) : [add, pick];
+  const p = pill ? pilled(b, c, go, post) : null;
   const empty = () => !ta.value.trim() && !d.files.length;
   const st = btn("steer");
   const send = async (steer = false) => {
@@ -151,7 +165,7 @@ export function composer(b: Composer, c: Ctx): HTMLElement {
     held = false;
   };
   st.onclick = () => send(true);
-  row.append(...(p ? [...p.plus, ta, ...p.dictate] : [add, pick, ta]), go);
+  row.append(...plus, ta, ...(p?.dictate ?? []), go);
   function working(): HTMLElement {
     const p = el("div", "pill");
     const tick = () => {
@@ -214,13 +228,8 @@ export function composer(b: Composer, c: Ctx): HTMLElement {
     if (d.steer) row.append(st); else st.remove();
     const picks = el("div", "pk");
     for (const { name: n, ...ch } of b.chips ?? []) {
-      const s = el("select");
-      const cur = String(d.picks[n] ?? ch.cur ?? "");
-      s.setAttribute("aria-label", n);
-      if (!cur) s.append(new Option(n, "", true, true));
-      for (const o of ch.all) s.append(new Option(o, o, o === cur, o === cur));
-      s.onchange = () => (act("model") ? post(act("model"), { [n]: s.value }, s) : ((d.picks[n] = s.value), draw()));
-      picks.append(iconed(s, ch.icon));
+      const pick = (v: string) => ((d.picks[n] = v), draw());
+      picks.append(iconed(chip(n, ch.all, String(d.picks[n] ?? ch.cur ?? ""), act("model"), post, pick), ch.icon));
     }
     for (const k of Array.from(f.children)) if (k !== row) k.remove();
     if (row.parentNode !== f) f.append(row);

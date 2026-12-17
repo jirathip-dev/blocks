@@ -75,3 +75,21 @@ fn a_caret_tints_the_field_with_its_series_colour_by_name_or_index_and_none_keep
     assert!(html.contains("caret-color:var(--cat-7)"), "{html}");
     assert!(!drawn("composer-pill").contains("caret-color"));
 }
+
+#[test]
+fn box_composer_posts_the_model_chip_name_and_offers_add_actions() {
+    let b = serde_json::json!({"type":"composer","id":"chat","action":"say","acts":{"model":"choose"},
+        "chips":[{"name":"model","cur":"Astra","all":[]}],
+        "add":{"label":"Add","menu":[{"label":"File","action":"file"}]}});
+    let html = site::fragment(&Built::new(b), "/act");
+    for part in [
+        r#"data-action="choose""#,
+        r#"data-action="file""#,
+        "Astra",
+        "open",
+        "model",
+    ] {
+        assert!(html.contains(part), "{html}");
+    }
+    assert!(!html.contains("<select") && !html.contains("type=\"file\""));
+}

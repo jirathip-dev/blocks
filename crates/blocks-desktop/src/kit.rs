@@ -13,6 +13,7 @@ use crate::picture::Pictures;
 pub struct Kit {
     pub(crate) desktop: Option<crate::Desktop>,
     pub(crate) look: Look,
+    pub(crate) terminal_drawer: bool,
     pub(crate) art: Rc<dyn Art>,
     pub(crate) apps: Extensions,
     pub(crate) pictures: Option<Pictures>,
@@ -30,6 +31,7 @@ impl Kit {
         Self {
             desktop: None,
             look,
+            terminal_drawer: false,
             art: Rc::new(Plain),
             apps: Extensions::default(),
             pictures: None,
@@ -41,6 +43,15 @@ impl Kit {
     pub fn desktop(self, desktop: crate::Desktop) -> Self {
         Self {
             desktop: Some(desktop),
+            ..self
+        }
+    }
+
+    /// Use a dedicated bounded stage with no outer padding and fit its live terminal to the remaining space.
+    #[must_use]
+    pub fn terminal_drawer(self) -> Self {
+        Self {
+            terminal_drawer: true,
             ..self
         }
     }

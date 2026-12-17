@@ -1,5 +1,5 @@
 import { type ChangeEvent, createElement, Fragment, type MouseEvent, type TouchEvent, useContext, useEffect, useRef, useState } from "react";
-import { type Act, actionOf, haptic, hitRuns, kbdAriaShortcuts, type Label, type Round, type Row, toneVar } from "../../../src/core/index.ts";
+import { type Act, actionOf, haptic, hitRuns, kbdAriaShortcuts, type Label, type Round, type Row, toneVar, value as badgeValue } from "../../../src/core/index.ts";
 import { words } from "../../../src/gen/words.ts";
 import { svgIcon } from "../icon.ts";
 import { type Ctx, Cx } from "../act.ts";
@@ -137,7 +137,7 @@ export function row({ b, hooks }: V<Row>) {
   })), chips("span", "rcp b-row__badges", "b-row__chip", b.badges, cx), b.bar ? meter("span", "rpg", b.bar, { style: barStyle }, h("b", "", null)) : null);
   const parts = [rail(b), tick(b, cx), b.figure?.avatars?.length ? avatars(b.figure, `${cx.screen}:${String(b.id)}`, cx.locale.lang === "th", " b-row__figure") : b.figure ? figure(b.figure, "b-row__figure") : null, main, b.value != null ? h("span", "rv b-row__value", null, ticked(b.value, cx)) : null, buttons(b, cx), trail(b, cx), dot(b, cx)];
   const told = across && b.id ? unread(b, cx.locale.lang === "th") : "";
-  const id = { "data-id": b.id ?? "", "aria-current": b.current ? "page" : undefined, "aria-description": told || undefined };
+  const id = { "data-id": b.id ?? "", "aria-current": b.current ? "page" : undefined, "aria-description": told || undefined, "data-dot": told && [...badgeValue(b.badge?.text ?? "")].length < 2 ? "" : undefined };
   if (b.cells?.length) {
     return h("div", `${cls} paired${tile}`, { ...hooks, ...id }, rail(b), h("div", "rcs b-row__cells", null, ...kids(b.cells)));
   }

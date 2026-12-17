@@ -12,7 +12,7 @@ function Shown({ x, c, attrs }: { x: Secret; c: FieldCx; attrs: Record<string, u
   const pair = affixPair(x, c, attrs);
   const t = h("input", "", { ...pair.attrs, type: shown ? "text" : "password", value, placeholder: word(c, "set"), autoComplete: "off", "data-was": "", onChange: (e: { target: { value: string } }) => c.put(e.target.value) });
   const eye = h("button", "fet", { type: "button", "aria-pressed": String(shown), onClick: () => show(!shown) }, h("span", "as-button-label", null, word(c, shown ? "conceal" : "reveal")));
-  return edged(t, value, c, pair.pre, pair.suf, eye);
+  return edged(t, value, c, pair.pre, pair.suf, attrs["aria-invalid"], eye);
 }
 
 export const secret: FieldView<Secret> = {
@@ -20,7 +20,7 @@ export const secret: FieldView<Secret> = {
     if (x.set && x.reveal && x.value) return createElement(Shown, { x, c, attrs });
     const pair = affixPair(x, c, attrs);
     const t = input({ name: x.name }, c, pair.attrs, true, x.set ? word(c, "set") : (x.placeholder ?? word(c, "unset")));
-    return pair.pre || pair.suf ? edged(t, null, c, pair.pre, pair.suf) : t;
+    return pair.pre || pair.suf ? edged(t, null, c, pair.pre, pair.suf, attrs["aria-invalid"]) : t;
   },
   sent: (_x, v) => (v === "" || v == null ? undefined : v),
 };

@@ -25,6 +25,6 @@ export declare function input(x: TextField, c: FieldCx, attrs: Record<string, un
         };
     }) => void;
 }, string | import("react").JSXElementConstructor<any>>;
-export declare const edged: (t: ReactNode, text: string | null, c: FieldCx, pre: ReactNode, suf: ReactNode, ...tools: ReactNode[]) => import("react").ReactElement<{
+export declare const edged: (t: ReactNode, text: string | null, c: FieldCx, pre: ReactNode, suf: ReactNode, invalid: unknown, ...tools: ReactNode[]) => import("react").ReactElement<{
     className: string | undefined;
 }, string | import("react").JSXElementConstructor<any>>;

@@ -64,7 +64,11 @@ fn page(ui: &mut Ui, kit: &Kit, modal: bool, opened: &mut Option<f64>, draw: imp
         ui.painter().rect_filled(ui.max_rect(), 0.0, kit.look.bg(ui));
     }
     Frame::new()
-        .inner_margin(if dialog { 0.0 } else { kit.look.margin() })
+        .inner_margin(if dialog || kit.terminal_drawer {
+            0.0
+        } else {
+            kit.look.margin()
+        })
         .show(ui, |ui| {
             kit.look.dress(ui);
             if kit.desktop.is_some() {
@@ -115,6 +119,7 @@ impl Stage {
             desktop: kit.desktop,
             icon_rail: false,
             look: &kit.look,
+            terminal_drawer: kit.terminal_drawer,
             art: kit.art.as_ref(),
             apps: &kit.apps,
             pictures: kit.pictures.as_ref(),

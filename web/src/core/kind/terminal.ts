@@ -11,6 +11,16 @@ export type TermOutbox = { held: TermEvent[]; flying: boolean; waiting: TermEven
 /// One thing an outbox hears: an event, the display frame's end, or the answer to the action in flight.
 export type TermOutboxIn = { event: TermEvent } | { frame: true } | { answer: "ok" | "failed" };
 
+/// Grid rows through the cursor or last painted cell, including scrollback.
+export function usedRows(b: Terminal): number {
+  let n = b.rows.length;
+  while (n > b.cursor.row + 1) {
+    if (b.rows[n - 1]?.runs.some((r) => r.bg != null || r.inverse || r.underline || /[^ ]/.test(r.text))) break;
+    n--;
+  }
+  return (b.history?.length ?? 0) + n;
+}
+
 const HISTORY = 2000;
 const MOST = 500;
 const NAMED = ["enter", "tab", "esc", "backspace", "delete", "insert", "up", "down", "left", "right", "home", "end", "page-up", "page-down"];

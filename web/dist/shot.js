@@ -10699,6 +10699,14 @@ init_dom();
 
 // src/core/kind/terminal.ts
 init_schemes();
+function usedRows(b) {
+  let n = b.rows.length;
+  while (n > b.cursor.row + 1) {
+    if (b.rows[n - 1]?.runs.some((r) => r.bg != null || r.inverse || r.underline || /[^ ]/.test(r.text))) break;
+    n--;
+  }
+  return (b.history?.length ?? 0) + n;
+}
 var MOST2 = 500;
 var NAMED = ["enter", "tab", "esc", "backspace", "delete", "insert", "up", "down", "left", "right", "home", "end", "page-up", "page-down"];
 function colour4(c) {
@@ -12113,7 +12121,7 @@ function command2({ b, hooks: hooks2 }) {
   return h4(
     "div",
     "cmd",
-    { ...hooks2, ref: root, "data-query": query ?? void 0 },
+    { ...hooks2, ref: root, "data-cmd": `${cx.screen}/${b.id ?? ""}`, "data-query": query ?? void 0 },
     h4("div", "cmdf", null, svgIcon2("search", "cmdi"), field4),
     h4("div", "cmdl", { id: `${ids2}-l`, role: "listbox", "aria-label": name, hidden: seen3.length ? void 0 : true }, ...groups3),
     h4("div", "cmde", { role: "status", hidden: seen3.length ? true : void 0 }, emptyView(commandEmpty(b), cx, b.id)),
@@ -12153,11 +12161,12 @@ function Attached({ files, drop: drop2 }) {
   const tile = (a2, i) => h4("span", `tb ${a2.state}`, { key: i }, a2.src ? h4("img", "", { alt: a2.name, src: a2.src }) : h4("span", "", null, a2.name), btn4("\xD7", "", void 0, void 0, { "aria-label": `remove ${a2.name}`, onClick: () => drop2(a2) }));
   return h4("div", "th", { ref: ref3 }, ...files.map(tile));
 }
-function chips5(b, picks, pick3) {
+function chips5(b, picks, pick3, post2) {
   const all = (b.chips ?? []).map(({ name: n, ...ch }) => {
     const cur = String(picks[n] ?? ch.cur ?? "");
     const opts = [...cur ? [] : [h4("option", "", { key: "", value: "" }, n)], ...ch.all.map((o) => h4("option", "", { key: o, value: o }, o))];
-    const s = h4("select", "", { key: n, "aria-label": n, value: cur, onChange: (e) => pick3(n, e.target.value) }, ...opts);
+    const model = b.acts?.["model"];
+    const s = !ch.all.length && model ? btn4(cur || n, "", void 0, model, { key: n, onClick: () => void post2(model, { open: n }) }) : h4("select", "", { key: n, "aria-label": n, value: cur, onChange: (e) => pick3(n, e.target.value) }, ...opts);
     return ch.icon ? h4("span", "pkc", { key: n }, h4("span", "pki", { "aria-hidden": "true" }, ch.icon), s) : s;
   });
   return all.length ? h4("div", "pk", null, ...all) : null;
@@ -12192,6 +12201,10 @@ function useHold(tap, hold) {
     h5.current.held = false;
   };
   return { onPointerDown: down, onPointerUp: up, onPointerLeave: up, onContextMenu: (e) => e.preventDefault(), onClick };
+}
+function plus(b, pick3, took, off2) {
+  if (b.add?.menu?.length) return [menu2("add", "+", b.add.menu, b.look === "pill" ? "cpa" : "", { block: b.id, said: "More" })];
+  return [btn4("+", "", void 0, void 0, { "aria-label": "attach", onClick: () => pick3.current?.click() }, off2), h4("input", "", { ref: pick3, type: "file", multiple: true, hidden: true, onChange: took })];
 }
 function composer2({ b, hooks: hooks2 }) {
   const cx = (0, import_react15.useContext)(Cx);
@@ -12261,8 +12274,7 @@ function composer2({ b, hooks: hooks2 }) {
     "div",
     b.look === "pill" ? "cr cpr as-surface" : "cr",
     { key: "cr" },
-    btn4("+", "", void 0, void 0, { "aria-label": "attach", onClick: () => pick3.current?.click() }, !cx.file),
-    h4("input", "", { ref: pick3, type: "file", multiple: true, hidden: true, onChange: took }),
+    ...plus(b, pick3, took, !cx.file),
     h4("textarea", "", { ref: ta, name: "text", rows: 1, value: text8, placeholder: b.placeholder ?? "", "aria-label": b.placeholder || "Message", onChange: typed5, onKeyDown: key4, ...caret2 == null ? {} : { style: { caretColor: `var(--cat-${caret2})` } } }),
     go3,
     b.working && steering ? btn4("steer", "", void 0, void 0, { onClick: () => void send3(true) }) : null
@@ -12271,7 +12283,7 @@ function composer2({ b, hooks: hooks2 }) {
   const status3 = st ? h4("p", `cs ${st === "failed" ? "r" : "m"}`, null, SAID2[st] ?? "", ...retry) : null;
   const top3 = [b.working ? (0, import_react15.createElement)(Pill, { key: "pill", b, post: post2 }) : null, ...(b.queued ?? []).map((x) => queued(x, act5("steer"), act5("unqueue"), post2, edit2(x))), files.length ? (0, import_react15.createElement)(Attached, { key: "th", files, drop: drop2 }) : null, status3];
   const chose = (n, v) => act5("model") ? void post2(act5("model"), { [n]: v }) : setPicks((p) => ({ ...p, [n]: v }));
-  return h4("div", "cmp", { ...hooks2, ref: root, "data-id": b.id ?? "" }, ...top3, row8, chips5(b, picks, chose));
+  return h4("div", "cmp", { ...hooks2, ref: root, "data-id": b.id ?? "" }, ...top3, row8, chips5(b, picks, chose, post2));
 }
 
 // react/src/kinds/config.ts
@@ -12359,7 +12371,7 @@ function Copy({ text: text8, c }) {
   });
   return h4("button", "fet", { type: "button", onClick: copy }, h4("span", "as-button-label", null, word4(c, said9 ? "copied" : "copy")));
 }
-var edged2 = (t, text8, c, pre, suf, ...tools2) => h4("span", "fed", { onMouseDown: focusFrame }, pre, t, suf, ...tools2, text8 !== null ? (0, import_react17.createElement)(Copy, { text: text8, c }) : null);
+var edged2 = (t, text8, c, pre, suf, invalid, ...tools2) => h4("span", "fed", { "aria-invalid": invalid, onMouseDown: focusFrame }, pre, t, suf, ...tools2, text8 !== null ? (0, import_react17.createElement)(Copy, { text: text8, c }) : null);
 
 // react/src/fields/text.ts
 function Box({ x, c, attrs, lines: lines5 }) {
@@ -12397,7 +12409,7 @@ function Money({ x, c, attrs, code: code2 }) {
   };
   const { "aria-invalid": bad, ...own4 } = attrs;
   const pair3 = affixPair({ name: x.name, suffix: x.suffix }, c, own4);
-  const box6 = { ...pair3.attrs, ref: t, type: "text", inputMode: "decimal", value: value3, placeholder: x.placeholder ?? "", autoComplete: "off", "data-was": grouped2(String(x.value ?? "")), "data-draft": c.key + x.name, onChange: typed5 };
+  const box6 = { ...pair3.attrs, "aria-invalid": bad, ref: t, type: "text", inputMode: "decimal", value: value3, placeholder: x.placeholder ?? "", autoComplete: "off", "data-was": grouped2(String(x.value ?? "")), "data-draft": c.key + x.name, onChange: typed5 };
   if (!pair3.suf) return h4("span", "cur", { "aria-invalid": bad }, h4("span", "cuc", null, code2), h4("input", "", box6));
   return h4("span", "fed cur", { "aria-invalid": bad, onMouseDown: focusFrame }, h4("span", "cuc", null, code2), h4("input", "", box6), pair3.suf);
 }
@@ -12461,7 +12473,7 @@ var text5 = {
     const one = input2(x, c, pair3.attrs, false, x.placeholder ?? "");
     const kept5 = String(x.value ?? "");
     const copy = x.enabled === false && kept5 ? kept5 : null;
-    return copy !== null || pair3.pre || pair3.suf ? edged2(one, copy, c, pair3.pre, pair3.suf) : one;
+    return copy !== null || pair3.pre || pair3.suf ? edged2(one, copy, c, pair3.pre, pair3.suf, attrs["aria-invalid"]) : one;
   },
   sent: (x, v) => {
     if (x.code != null && x.code > 0) return codeDigits(v == null ? "" : String(v), Math.max(1, x.code));
@@ -12509,6 +12521,7 @@ function keyed2(b, e) {
 }
 function menu3(b, id, open2, find4) {
   const { x, c, q, sep: sep2, trail: trail4 } = b;
+  if (!open2) return h4("div", "csm", { id, role: "group", "aria-label": x.label ?? x.name, hidden: true }, h4("div", "csh", null), find4, h4("div", "csc", null), h4("div", "csf", null));
   const up = casLabels(x, trail4);
   const back2 = h4("button", "csb", { type: "button", hidden: !trail4.length || !!q.trim(), "aria-label": word4(c, "casBack"), onClick: () => b.setTrail(trail4.slice(0, -1)) }, `\u2039 ${up[up.length - 2] ?? word4(c, "casBack")}`);
   const pick3 = h4("button", "csk", { type: "button", hidden: !x.change_on_select || !trail4.length, onClick: () => b.commit(trail4, true) }, fill2(word4(c, "casSelect"), { path: up.join(sep2) }));
@@ -12608,10 +12621,10 @@ function Range({ x, c, attrs }) {
   const rail2 = h4("div", "dtps", { hidden: !x.presets?.length }, ...(x.presets ?? []).map((p, n) => h4("button", "dtp", { key: n, type: "button", "aria-pressed": String(span3(p) === value3), disabled: span3(p) == null, onClick: () => commit(span3(p) ?? "") }, presetLabel(p, w2))));
   const said9 = e ? `${shown10} \xB7 ${fill2(w2("dtDays"), { n: daySpan(e[0], e[1]) })}` : "";
   const foot3 = h4("div", "dtx", null, h4("span", "dto", null, said9), h4("button", "dtk", { type: "button", disabled: !e, onClick: () => commit("") }, w2("dtClear")), h4("button", "dtk done", { type: "button", onClick: () => setOpen(false) }, w2("dtDone")));
-  const pop2 = open2 && first4 ? h4("div", "dtm", { role: "dialog", "aria-label": x.label ?? x.name, onKeyDown: (k) => k.key === "Escape" && setOpen(false) }, rail2, h4("div", "dtb", null, h4("div", "dtc", null, month(first4, true, false), month(monthOf(first4, 1) ?? first4, false, true)), foot3)) : null;
+  const pop2 = open2 && first4 ? h4("div", "dtm", { role: "dialog", "aria-label": x.label ?? x.name, onKeyDown: (k) => k.key === "Escape" && setOpen(false) }, rail2, h4("div", "dtb", null, h4("div", "dtc", null, month(first4, true, false), month(monthOf(first4, 1) ?? first4, false, true)), foot3)) : h4("div", "dtm", { role: "dialog", "aria-label": x.label ?? x.name, hidden: true });
   const face8 = h4("button", "dtt", { type: "button", disabled: attrs["disabled"], "aria-haspopup": "dialog", "aria-expanded": String(open2), "aria-label": x.label ?? x.name, "aria-invalid": attrs["aria-invalid"], "aria-description": attrs["aria-description"], onClick: toggle5 }, h4("span", e ? "dtv" : "dtv none", null, shown10), tag3 ? h4("span", "dtg", null, presetLabel(tag3, w2)) : null, h4("span", "csv", { "aria-hidden": "true" }, "\u25BE"));
   const held6 = (0, import_react21.createElement)("input", { type: "hidden", hidden: true, name: x.name, value: value3, "data-was": dayStart(x, c.locale), "data-draft": c.key + x.name });
-  return h4("span", "dtq", { "data-field": x.name }, face8, held6, pop2, x.error ? h4("span", "fe", null, x.error) : null);
+  return h4("span", "dtq", { "data-field": x.name, "aria-invalid": attrs["aria-invalid"] }, face8, held6, pop2, x.error ? h4("span", "fe", null, x.error) : null);
 }
 var date2 = {
   row: " dt",
@@ -12676,7 +12689,7 @@ function Stepper({ x, c, attrs }) {
   };
   const affix = (t) => t ? h4("span", "nx", null, t) : null;
   const well = h4("span", "nw", null, affix(x.prefix), (0, import_react22.createElement)("input", { ...attrs, ...own4 }), affix(x.suffix));
-  return h4("span", "nmf", { "data-field": x.name }, h4("span", off2 ? "num off" : "num", null, cap(false), well, cap(true)), x.error ? h4("span", "fe", null, x.error) : null);
+  return h4("span", "nmf", { "data-field": x.name, "aria-invalid": attrs["aria-invalid"] }, h4("span", off2 ? "num off" : "num", null, cap(false), well, cap(true)), x.error ? h4("span", "fe", null, x.error) : null);
 }
 var number3 = {
   row: " nm",
@@ -12954,14 +12967,14 @@ function Shown({ x, c, attrs }) {
   const pair3 = affixPair(x, c, attrs);
   const t = h4("input", "", { ...pair3.attrs, type: shown10 ? "text" : "password", value: value3, placeholder: word4(c, "set"), autoComplete: "off", "data-was": "", onChange: (e) => c.put(e.target.value) });
   const eye = h4("button", "fet", { type: "button", "aria-pressed": String(shown10), onClick: () => show3(!shown10) }, h4("span", "as-button-label", null, word4(c, shown10 ? "conceal" : "reveal")));
-  return edged2(t, value3, c, pair3.pre, pair3.suf, eye);
+  return edged2(t, value3, c, pair3.pre, pair3.suf, attrs["aria-invalid"], eye);
 }
 var secret3 = {
   draw: (x, c, attrs) => {
     if (x.set && x.reveal && x.value) return (0, import_react28.createElement)(Shown, { x, c, attrs });
     const pair3 = affixPair(x, c, attrs);
     const t = input2({ name: x.name }, c, pair3.attrs, true, x.set ? word4(c, "set") : x.placeholder ?? word4(c, "unset"));
-    return pair3.pre || pair3.suf ? edged2(t, null, c, pair3.pre, pair3.suf) : t;
+    return pair3.pre || pair3.suf ? edged2(t, null, c, pair3.pre, pair3.suf, attrs["aria-invalid"]) : t;
   },
   sent: (_x, v) => v === "" || v == null ? void 0 : v
 };
@@ -14547,8 +14560,8 @@ function Said({ b, hooks: hooks2 }) {
   const cls = ["msg", group3 ? "grp" : "", shimmer ? "shimmer" : ""].filter(Boolean).join(" ");
   const style = group3 ? { "--who": `var(--cat-${hue(b.name, b.color)})` } : void 0;
   const live3 = action != null;
-  const plus = live3 ? h4("button", "rxc rxa", { key: "add", ref: add, type: "button", "aria-label": "Add reaction", "aria-haspopup": "dialog", "aria-expanded": "false", onClick: () => open2(add.current) }, h4("span", "rxpill", null, smiley())) : null;
-  const rx = b.role !== "system" && (b.reactions || b.react) ? h4("div", "rxr", { role: "group", "aria-label": "Reactions", hidden: list6.length ? void 0 : true }, ...list6.map((r) => chip2(r, was, live3, send3)), list6.length ? plus : null) : null;
+  const plus2 = live3 ? h4("button", "rxc rxa", { key: "add", ref: add, type: "button", "aria-label": "Add reaction", "aria-haspopup": "dialog", "aria-expanded": "false", onClick: () => open2(add.current) }, h4("span", "rxpill", null, smiley())) : null;
+  const rx = b.role !== "system" && (b.reactions || b.react) ? h4("div", "rxr", { role: "group", "aria-label": "Reactions", hidden: list6.length ? void 0 : true }, ...list6.map((r) => chip2(r, was, live3, send3)), list6.length ? plus2 : null) : null;
   const more = b.role === "system" ? null : menu2("menu", "\u22EF", b.menu ?? [], "mmo", { block: b.id, said: `More: ${b.name}`, bare: true, first: b.react ? { label: "Add reaction\u2026", go: () => open2(opener4()) } : void 0 });
   const merged2 = { ...hooks2, ref: ref3, style, className: [hooks2.className, cls].filter(Boolean).join(" ") };
   const attached = box3(b.files ?? [], (f) => cx.tap(f.tap));
@@ -15399,7 +15412,7 @@ function row5({ b, hooks: hooks2 }) {
   }), chips3("span", "rcp b-row__badges", "b-row__chip", b.badges, cx), b.bar ? meter2("span", "rpg", b.bar, { style: barStyle }, h4("b", "", null)) : null);
   const parts2 = [rail(b), tick3(b, cx), b.figure?.avatars?.length ? avatars2(b.figure, `${cx.screen}:${String(b.id)}`, cx.locale.lang === "th", " b-row__figure") : b.figure ? figure2(b.figure, "b-row__figure") : null, main, b.value != null ? h4("span", "rv b-row__value", null, ticked3(b.value, cx)) : null, buttons(b, cx), trail3(b, cx), dot(b, cx)];
   const told = across2 && b.id ? unread(b, cx.locale.lang === "th") : "";
-  const id = { "data-id": b.id ?? "", "aria-current": b.current ? "page" : void 0, "aria-description": told || void 0 };
+  const id = { "data-id": b.id ?? "", "aria-current": b.current ? "page" : void 0, "aria-description": told || void 0, "data-dot": told && [...value(b.badge?.text ?? "")].length < 2 ? "" : void 0 };
   if (b.cells?.length) {
     return h4("div", `${cls} paired${tile}`, { ...hooks2, ...id }, rail(b), h4("div", "rcs b-row__cells", null, ...kids4(b.cells)));
   }
@@ -16117,7 +16130,7 @@ function windowRows2(v, d3, draw4) {
     const [tr, ...rest] = draw4(i, r);
     return [win && (0, import_react72.isValidElement)(tr) ? (0, import_react72.cloneElement)(tr, { "aria-rowindex": k + 1 + heads(v) }) : tr, ...rest];
   };
-  return win ? [win.top ? pad3(d3, "~top", win.top) : null, ...Array.from({ length: win.end - win.start }, (_, n) => row8(win.start + n)).flat(), win.bottom ? pad3(d3, "~bottom", win.bottom) : null] : v.lines.flatMap(row8);
+  return win ? [win.top ? pad3(d3, "~top", win.top) : null, ...Array.from({ length: win.end - win.start }, (_, n) => row8(win.start + n)).flat(), win.bottom ? pad3(d3, "~bottom", win.bottom) : null] : v.lines.flatMap((_, k) => row8(k));
 }
 
 // react/src/table-detail.ts
@@ -16620,7 +16633,7 @@ function terminal2({ b, hooks: hooks2 }) {
   const shape3 = b.cursor.shape && b.cursor.shape !== "block" ? b.cursor.shape : void 0;
   const caret2 = h4("i", "txc", { key: "c", style: { "--row": (b.history?.length ?? 0) + b.cursor.row, "--col": b.cursor.col }, "data-shape": shape3, "data-hidden": b.cursor.hidden === true ? "" : void 0 });
   const focus = () => getSelection()?.isCollapsed !== false && box6.current?.focus({ preventScroll: true });
-  const scroller3 = h4("div", "txv", { ref: view3, style: { "--rows": b.rows.length }, onScroll: scrolled, onClick: b.input ? focus : void 0 }, h4("div", "txg", { ref: grid5, style: { "--cols": b.cols } }, ...all.map(row6), caret2));
+  const scroller3 = h4("div", "txv", { ref: view3, style: { "--rows": b.rows.length }, onScroll: scrolled, onClick: b.input ? focus : void 0 }, h4("div", "txg", { ref: grid5, style: { "--cols": b.cols, "--used-rows": usedRows(b) } }, ...all.map(row6), caret2));
   return h4("div", b.input ? "term" : "term ro", hooks2, scroller3, b.input ? typing3(b, box6, push, refit) : h4("div", "txo", null, "Read only"));
 }
 function useFollow(view3, live3, refit) {
@@ -17082,7 +17095,7 @@ function useBar(b, cx) {
   };
   const vis = tokenRows(b).filter((r) => !picked4.some((t) => t.id === r.id) && tokenMatch(r, text8));
   const now2 = Math.max(0, Math.min(at5, vis.length - 1));
-  const hidden4 = shut5 || !(focused || text8 !== "") || !vis.length && !text8;
+  const hidden4 = shut5 || !focused || !vis.length && !text8;
   const keyed3 = (k) => {
     const does = tokenKey(k.nativeEvent, { shown: vis.length, at: now2, open: !hidden4, typed: text8, tokens: picked4.length, mac: apple() });
     if (!does) return;
@@ -17094,7 +17107,7 @@ function useBar(b, cx) {
     else if (hidden4) setShut(false);
     else setAt((now2 + does.move + vis.length) % Math.max(vis.length, 1));
   };
-  return { input: input5, picked: picked4, text: text8, vis, now: now2, hidden: hidden4, remove: remove2, pick: pick3, typed: typed5, keyed: keyed3, setFocused };
+  return { input: input5, picked: picked4, text: text8, vis, now: now2, hidden: hidden4, remove: remove2, pick: pick3, typed: typed5, keyed: keyed3, setFocused, setShut };
 }
 function option3(s, id, r, i) {
   const n = s.vis.indexOf(r);
@@ -17118,7 +17131,10 @@ function combo2(s, b, id, rows5) {
     "aria-activedescendant": active && !s.hidden ? `${id}-${rows5.indexOf(active)}` : void 0,
     onChange: (e) => s.typed(e.target.value),
     onKeyDown: s.keyed,
-    onFocus: () => s.setFocused(true),
+    onFocus: () => {
+      s.setShut(false);
+      s.setFocused(true);
+    },
     onBlur: () => s.setFocused(false)
   };
 }

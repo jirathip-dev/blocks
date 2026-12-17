@@ -1,4 +1,4 @@
-import { createElement, type KeyboardEvent, type MouseEvent, type ReactNode, useContext, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { createElement, type KeyboardEvent, type MouseEvent, type ReactNode, type RefObject, useContext, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { type Composer, type FileRow, nonce as mint, type Queued, send as upload } from "../../../src/core/index.ts";
 import { clock, secs } from "../../../src/core/clock.ts";
 import { barSeries } from "../../../src/core/kind/timeline.ts";
@@ -6,6 +6,7 @@ import { scrollFade } from "../../../src/fade.ts";
 import { onFill } from "../../../src/prompt.ts";
 import { type Ctx, Cx } from "../act.ts";
 import { btn, figure, type V } from "../draw.ts";
+import { menu } from "../menu.ts";
 import { h } from "../h.ts";
 
 type Blk = Record<string, unknown>;
@@ -43,11 +44,12 @@ function Attached({ files, drop }: { files: FileRow[]; drop: (r: FileRow) => voi
   return h("div", "th", { ref }, ...files.map(tile));
 }
 
-function chips(b: Composer, picks: Blk, pick: (n: string, v: string) => void): ReactNode {
+function chips(b: Composer, picks: Blk, pick: (n: string, v: string) => void, post: Post): ReactNode {
   const all = (b.chips ?? []).map(({ name: n, ...ch }) => {
     const cur = String(picks[n] ?? ch.cur ?? "");
     const opts = [...(cur ? [] : [h("option", "", { key: "", value: "" }, n)]), ...ch.all.map((o) => h("option", "", { key: o, value: o }, o))];
-    const s = h("select", "", { key: n, "aria-label": n, value: cur, onChange: (e: { target: { value: string } }) => pick(n, e.target.value) }, ...opts);
+    const model = b.acts?.["model"];
+    const s = !ch.all.length && model ? btn(cur || n, "", undefined, model, { key: n, onClick: () => void post(model, { open: n }) }) : h("select", "", { key: n, "aria-label": n, value: cur, onChange: (e: { target: { value: string } }) => pick(n, e.target.value) }, ...opts);
     return ch.icon ? h("span", "pkc", { key: n }, h("span", "pki", { "aria-hidden": "true" }, ch.icon), s) : s;
   });
   return all.length ? h("div", "pk", null, ...all) : null;
@@ -84,6 +86,11 @@ function useHold(tap: () => void, hold: () => void) {
     h.current.held = false;
   };
   return { onPointerDown: down, onPointerUp: up, onPointerLeave: up, onContextMenu: (e: MouseEvent) => e.preventDefault(), onClick };
+}
+
+function plus(b: Composer, pick: RefObject<HTMLInputElement | null>, took: (e: { target: HTMLInputElement }) => void, off: boolean): ReactNode[] {
+  if (b.add?.menu?.length) return [menu("add", "+", b.add.menu, b.look === "pill" ? "cpa" : "", { block: b.id, said: "More" })];
+  return [btn("+", "", undefined, undefined, { "aria-label": "attach", onClick: () => pick.current?.click() }, off), h("input", "", { ref: pick, type: "file", multiple: true, hidden: true, onChange: took })];
 }
 
 export function composer({ b, hooks }: V<Composer>) {
@@ -154,8 +161,7 @@ export function composer({ b, hooks }: V<Composer>) {
     "div",
     b.look === "pill" ? "cr cpr as-surface" : "cr",
     { key: "cr" },
-    btn("+", "", undefined, undefined, { "aria-label": "attach", onClick: () => pick.current?.click() }, !cx.file),
-    h("input", "", { ref: pick, type: "file", multiple: true, hidden: true, onChange: took }),
+    ...plus(b, pick, took, !cx.file),
     h("textarea", "", { ref: ta, name: "text", rows: 1, value: text, placeholder: b.placeholder ?? "", "aria-label": b.placeholder || "Message", onChange: typed, onKeyDown: key, ...(caret == null ? {} : { style: { caretColor: `var(--cat-${caret})` } }) }),
     go,
     b.working && steering ? btn("steer", "", undefined, undefined, { onClick: () => void send(true) }) : null,
@@ -164,5 +170,5 @@ export function composer({ b, hooks }: V<Composer>) {
   const status = st ? h("p", `cs ${st === "failed" ? "r" : "m"}`, null, SAID[st] ?? "", ...retry) : null;
   const top = [b.working ? createElement(Pill, { key: "pill", b, post }) : null, ...(b.queued ?? []).map((x) => queued(x, act("steer"), act("unqueue"), post, edit(x))), files.length ? createElement(Attached, { key: "th", files, drop }) : null, status];
   const chose = (n: string, v: string) => (act("model") ? void post(act("model"), { [n]: v }) : setPicks((p) => ({ ...p, [n]: v })));
-  return h("div", "cmp", { ...hooks, ref: root, "data-id": b.id ?? "" }, ...top, row, chips(b, picks, chose));
+  return h("div", "cmp", { ...hooks, ref: root, "data-id": b.id ?? "" }, ...top, row, chips(b, picks, chose, post));
 }

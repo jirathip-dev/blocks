@@ -1,6 +1,6 @@
 import { type ClipboardEvent, type FormEvent, type KeyboardEvent, useContext, useEffect, useLayoutEffect, useRef } from "react";
 import type { TermEvent, TermRow, TermRun, TermSize, Terminal } from "../../../src/core/index.ts";
-import { face, fit, outbox, pen, post, pressed, SETTLE_MS, type TermOutbox, typed } from "../../../src/core/kind/terminal.ts";
+import { face, fit, outbox, pen, post, pressed, SETTLE_MS, type TermOutbox, typed, usedRows } from "../../../src/core/kind/terminal.ts";
 import { type Ctx, Cx } from "../act.ts";
 import { out, type V } from "../draw.ts";
 import { h } from "../h.ts";
@@ -60,7 +60,7 @@ export function terminal({ b, hooks }: V<Terminal>) {
   const shape = b.cursor.shape && b.cursor.shape !== "block" ? b.cursor.shape : undefined;
   const caret = h("i", "txc", { key: "c", style: { "--row": (b.history?.length ?? 0) + b.cursor.row, "--col": b.cursor.col }, "data-shape": shape, "data-hidden": b.cursor.hidden === true ? "" : undefined });
   const focus = () => getSelection()?.isCollapsed !== false && box.current?.focus({ preventScroll: true });
-  const scroller = h("div", "txv", { ref: view, style: { "--rows": b.rows.length }, onScroll: scrolled, onClick: b.input ? focus : undefined }, h("div", "txg", { ref: grid, style: { "--cols": b.cols } }, ...all.map(row), caret));
+  const scroller = h("div", "txv", { ref: view, style: { "--rows": b.rows.length }, onScroll: scrolled, onClick: b.input ? focus : undefined }, h("div", "txg", { ref: grid, style: { "--cols": b.cols, "--used-rows": usedRows(b) } }, ...all.map(row), caret));
   return h("div", b.input ? "term" : "term ro", hooks, scroller, b.input ? typing(b, box, push, refit) : h("div", "txo", null, "Read only"));
 }
 

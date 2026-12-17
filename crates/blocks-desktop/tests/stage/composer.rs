@@ -97,3 +97,20 @@ fn the_menu_grows_from_plus_and_a_still_look_opens_it_at_full_size() {
     assert!(moving.len() == 1 && moving[0] < 0.5, "{moving:?}");
     assert_eq!(grown(true), Vec::<f32>::new());
 }
+
+#[test]
+fn box_add_menu_and_external_model_picker_dispatch_distinct_actions() {
+    let mut b = fixture("composer-pill.json");
+    b["look"] = "box".into();
+    b["acts"]["model"] = "choose".into();
+    b["chips"] = serde_json::json!([{"name":"model","cur":"Astra","all":[]}]);
+    let mut r = run(b);
+    let picked = sent(&r.press("Astra"));
+    assert_eq!(picked[0].1, "choose");
+    assert_eq!(picked[0].2["open"], "model");
+    r.press("More");
+    for _ in 0..30 {
+        r.pass(vec![]);
+    }
+    assert_eq!(sent(&r.press("Poll"))[0].1, "poll");
+}

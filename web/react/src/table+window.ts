@@ -70,5 +70,5 @@ export function windowRows(v: View, d: Shown, draw: (i: number, r: TableRow) => 
     const [tr, ...rest] = draw(i, r);
     return [win && isValidElement<Attrs>(tr) ? cloneElement(tr, { "aria-rowindex": k + 1 + heads(v) }) : tr, ...rest];
   };
-  return win ? [win.top ? pad(d, "~top", win.top) : null, ...Array.from({ length: win.end - win.start }, (_, n) => row(win.start + n)).flat(), win.bottom ? pad(d, "~bottom", win.bottom) : null] : v.lines.flatMap(row);
+  return win ? [win.top ? pad(d, "~top", win.top) : null, ...Array.from({ length: win.end - win.start }, (_, n) => row(win.start + n)).flat(), win.bottom ? pad(d, "~bottom", win.bottom) : null] : v.lines.flatMap((_, k) => row(k));
 }

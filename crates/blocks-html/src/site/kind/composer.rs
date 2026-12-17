@@ -39,10 +39,22 @@ pub(super) fn draw(w: &mut W<'_>, b: &Value) {
     w.close("div");
 }
 
+fn add(w: &mut W<'_>, b: &Value, class: &str) {
+    if let Some(items) = b.get("add").map(|a| list(a, "menu")).filter(|m| !m.is_empty()) {
+        let on = On {
+            block: b.get("id"),
+            said: Some("More"),
+        };
+        menu(w, "add", "+", items, class, &on);
+    } else {
+        w.btn("+", class, &Go::Stay, &[("aria-label", "attach")], None);
+        w.open("input", "", &[("type", "file"), ("multiple", ""), ("hidden", "")]);
+    }
+}
+
 fn row(w: &mut W<'_>, b: &Value, f: &str) {
     w.open("div", "cr", &[]);
-    w.btn("+", "", &Go::Stay, &[("aria-label", "attach")], None);
-    w.open("input", "", &[("type", "file"), ("multiple", ""), ("hidden", "")]);
+    add(w, b, "");
     field(w, b, f, "");
     let label = if b.get("working").is_some_and(|x| !x.is_null()) {
         "queue".into()
@@ -64,16 +76,7 @@ fn pill(w: &mut W<'_>, b: &Value, f: &str, act: &dyn Fn(&str) -> String) {
     let values = fields(&[b.get("values")]);
     let typed = values.get("text").and_then(Value::as_str).unwrap_or_default().to_string();
     w.open("div", "cr cpr as-surface", &[]);
-    if let Some(items) = b.get("add").map(|a| list(a, "menu")).filter(|m| !m.is_empty()) {
-        let on = On {
-            block: b.get("id"),
-            said: Some("More"),
-        };
-        menu(w, "add", "+", items, "cpa", &on);
-    } else {
-        w.btn("+", "cpa", &Go::Stay, &[("aria-label", "attach")], None);
-        w.open("input", "", &[("type", "file"), ("multiple", ""), ("hidden", "")]);
-    }
+    add(w, b, "cpa");
     field(w, b, f, &typed);
     let (mic, call) = (act("mic"), act("call"));
     if !mic.is_empty() {
@@ -135,14 +138,30 @@ fn chips(w: &mut W<'_>, b: &Value, f: &str) {
             w.text(i);
             w.close("span");
         }
-        w.open("select", "", &[("aria-label", &n), ("name", &n), ("form", f)]);
-        if cur.is_empty() {
-            w.option("", &n, true);
+        if let Some(model) = b
+            .get("acts")
+            .and_then(|a| get(a, "model"))
+            .filter(|a| !a.is_empty() && list(ch, "all").is_empty())
+        {
+            let values = fields(&[b.get("values"), Some(&one("open", ch.get("name")))]);
+            w.submit(
+                if cur.is_empty() { &n } else { &cur },
+                "",
+                b.get("id"),
+                model,
+                &values,
+                &[],
+            );
+        } else {
+            w.open("select", "", &[("aria-label", &n), ("name", &n), ("form", f)]);
+            if cur.is_empty() {
+                w.option("", &n, true);
+            }
+            for o in list(ch, "all").iter().map(|o| shown(Some(o))) {
+                w.option(&o, &o, o == cur);
+            }
+            w.close("select");
         }
-        for o in list(ch, "all").iter().map(|o| shown(Some(o))) {
-            w.option(&o, &o, o == cur);
-        }
-        w.close("select");
         if icon.is_some() {
             w.close("span");
         }

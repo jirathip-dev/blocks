@@ -48,6 +48,7 @@ function keyed(b: Box, e: KeyboardEvent<HTMLElement>): boolean {
 
 function menu(b: Box, id: string, open: boolean, find: ReactNode) {
   const { x, c, q, sep, trail } = b;
+  if (!open) return h("div", "csm", { id, role: "group", "aria-label": x.label ?? x.name, hidden: true }, h("div", "csh", null), find, h("div", "csc", null), h("div", "csf", null));
   const up = casLabels(x, trail);
   const back = h("button", "csb", { type: "button", hidden: !trail.length || !!q.trim(), "aria-label": word(c, "casBack"), onClick: () => b.setTrail(trail.slice(0, -1)) }, `‹ ${up[up.length - 2] ?? word(c, "casBack")}`);
   const pick = h("button", "csk", { type: "button", hidden: !x.change_on_select || !trail.length, onClick: () => b.commit(trail, true) }, fill(word(c, "casSelect"), { path: up.join(sep) }));
