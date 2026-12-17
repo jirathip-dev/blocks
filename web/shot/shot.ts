@@ -6,7 +6,7 @@ import { native as drawn } from "../react/src/view.ts";
 import { defaultPair } from "../src/gen/schemes.ts";
 import { tree } from "../src/core/tree.ts";
 import { at, blocks } from "./at.ts";
-import { inside, leaks, pick, sign } from "./file.ts";
+import { beside, inside, leaks, pick, served, sign } from "./file.ts";
 import { slide } from "./slide.ts"; import { keys } from "./keys.ts";
 import { gesture, menuTap } from "./gesture.ts";
 import { declared, measure, wore } from "./look.ts";
@@ -25,8 +25,8 @@ let bundled;
 /// The React boot (`shot/react.ts`) as one script that sets `window.R`, built once.
 export const reactJs = () => (bundled ??= createRequire(import.meta.url)("esbuild").buildSync({ entryPoints: [new URL("./react.ts", import.meta.url).pathname], bundle: true, format: "iife", globalName: "R", write: false, define: { "process.env.NODE_ENV": '"production"' } }).outputFiles[0].text);
 const PAGE = (css, scripts, adapter) =>
-  `<!doctype html><meta charset=utf-8><link rel=stylesheet href=blocks.css><link rel=stylesheet href=look.css>${css.map((_, i) => `<link rel=stylesheet href=css/${i}>`).join("")}` +
-  `<body><div id=root></div><script type=module>import * as B from "./blocks.js"; window.B = B;</script><script>${ECHO}var at = ${at};</script>${scripts.map((_, i) => `<script src=js/${i}></script>`).join("")}${adapter === "react" ? "<script src=react.js></script>" : ""}`;
+  `<!doctype html><meta charset=utf-8><link rel=stylesheet href=blocks.css><link rel=stylesheet href=look.css>${served("css", css).map((h) => `<link rel=stylesheet href="${h}">`).join("")}` +
+  `<body><div id=root></div><script type=module>import * as B from "./blocks.js"; window.B = B;</script><script>${ECHO}var at = ${at};</script>${served("js", scripts).map((h) => `<script src="${h}"></script>`).join("")}${adapter === "react" ? "<script src=react.js></script>" : ""}`;
 
 /// What the `css/` probes see in the stylesheet `file`, as `Seen`s.
 export const sheets = (file) => PROBES.filter((p) => p.sheet).flatMap((p) => p.sheet(readFileSync(file, "utf8")).map((s) => ({ rule: p.rule, at: "", file, ...s })));
@@ -127,12 +127,10 @@ export async function shot({ screen, steps = [], name = "shot", size = "390x844"
       const p = r.request().url().slice(BASE.length);
       if (!r.request().url().startsWith(BASE)) return r.abort();
       if (p === "") return r.fulfill({ body: PAGE(css, scripts, adapter), contentType: "text/html" });
-      if (p.startsWith("js/")) return r.fulfill({ body: readFileSync(scripts[Number(p.slice(3))]), contentType: "text/javascript" });
       if (p === "react.js") return r.fulfill({ body: reactJs(), contentType: "text/javascript" });
       if (p === "look.css") return r.fulfill({ body: worn(theme, banner), contentType: "text/css" });
-      if (p.startsWith("css/")) return r.fulfill({ body: readFileSync(css[Number(p.slice(4))]), contentType: "text/css" });
       if (p === "blocks.js" || p === "import.js" || p === "scan.js" || p === "blocks.css") return r.fulfill({ body: dist(p), contentType: p.endsWith(".css") ? "text/css" : "text/javascript" });
-      const f = root && inside(root, p);
+      const f = p.startsWith("css/") ? beside(css, p.slice(4)) : p.startsWith("js/") ? beside(scripts, p.slice(3)) : root && inside(root, p);
       return f ? r.fulfill({ path: f }) : r.fulfill({ status: 404 });
     });
     const logged = [];

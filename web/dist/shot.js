@@ -3405,7 +3405,7 @@ ${b.id ?? b.title}`;
 
 // shot/cli.ts
 import { mkdirSync, readFileSync as readFileSync3, writeFileSync } from "node:fs";
-import { basename, dirname, join } from "node:path";
+import { basename, dirname as dirname2, join } from "node:path";
 import { parseArgs } from "node:util";
 import { webkit as webkit2 } from "playwright";
 
@@ -5067,15 +5067,15 @@ function keyResize(e, handle, currentPx, onCommit) {
   const th3 = handle.closest("th");
   const t = th3?.closest("table");
   if (!(th3 instanceof HTMLTableCellElement) || !(t instanceof HTMLTableElement)) return;
-  const base = currentPx ?? Math.round(th3.getBoundingClientRect().width || 120);
+  const base2 = currentPx ?? Math.round(th3.getBoundingClientRect().width || 120);
   const rtl2 = getComputedStyle(t).direction === "rtl";
   const step7 = e.shiftKey ? 48 : 16;
   if (e.key === "ArrowRight") {
     e.preventDefault();
-    onCommit(clampWidth(base + (rtl2 ? -step7 : step7)));
+    onCommit(clampWidth(base2 + (rtl2 ? -step7 : step7)));
   } else if (e.key === "ArrowLeft") {
     e.preventDefault();
-    onCommit(clampWidth(base + (rtl2 ? step7 : -step7)));
+    onCommit(clampWidth(base2 + (rtl2 ? step7 : -step7)));
   } else if (e.key === "Enter") {
     e.preventDefault();
     autoFitResize(t, th3, currentPx, onCommit);
@@ -6827,9 +6827,9 @@ var num3 = (x) => String(Math.round(x * 100) / 100 + 0);
 var tall = (v, lo, hi) => H - (v - lo) / (hi - lo) * H;
 function guides(lo, hi) {
   const hasZero = lo < 0 && hi >= 0;
-  const base = hasZero ? tall(0, lo, hi) : H;
-  const grid5 = (hasZero ? [0, 0.5, 1] : [0.5, 1]).map((t) => H - t * H).filter((y) => Math.abs(y - base) > 0.01);
-  return { grid: grid5, base };
+  const base2 = hasZero ? tall(0, lo, hi) : H;
+  const grid5 = (hasZero ? [0, 0.5, 1] : [0.5, 1]).map((t) => H - t * H).filter((y) => Math.abs(y - base2) > 0.01);
+  return { grid: grid5, base: base2 };
 }
 function rects(c, lo, hi) {
   const n = c.x.length, gap = n > 16 ? 1.5 : 2.5, out2 = [];
@@ -7434,15 +7434,15 @@ function route(f, t, s, m) {
 function place2(g, b, id, at5, counts, was) {
   const n = node2(b, id);
   const name = g.names.get(id) ?? id, label6 = String(n["label"] ?? name), tap = n["tap"];
-  const base = { id, at: at5, title: label6, tap, chips: [] };
+  const base2 = { id, at: at5, title: label6, tap, chips: [] };
   if (n["limit"] != null) {
     const value3 = String(n["value"] ?? "");
-    return { ...base, name: label6, cls: "dgn timer", aria: `${label6} ${value3}, opens its setting`, timer: { value: value3 }, count: null };
+    return { ...base2, name: label6, cls: "dgn timer", aria: `${label6} ${value3}, opens its setting`, timer: { value: value3 }, count: null };
   }
   const count = counts[id] ?? 0, before2 = was[id], moved7 = before2 !== void 0 && before2 !== count, opt = g.optional.has(id);
   const cls = `dgn ${String(n["state"] ?? "idle")}${count === 0 ? " zero" : ""}${moved7 ? " moved" : ""}${b["selected"] === id ? " picked" : ""}`;
   const note3 = moved7 ? { cls: "", text: `was ${before2}` } : opt ? { cls: "opt", text: "optional" } : null;
-  return { ...base, name, cls, aria: `${name}, ${count} issue${count === 1 ? "" : "s"}${opt ? ", optional" : ""}`, timer: null, count: { n: String(count), note: note3 } };
+  return { ...base2, name, cls, aria: `${name}, ${count} issue${count === 1 ? "" : "s"}${opt ? ", optional" : ""}`, timer: null, count: { n: String(count), note: note3 } };
 }
 function plan2(g, b, m, counts, was) {
   const centre2 = /* @__PURE__ */ new Map(), used = new Set(g.side.values());
@@ -7591,10 +7591,10 @@ function opLabel(op) {
   return op;
 }
 function opsFor(field4) {
-  const base = allowedOps(field4.kind);
-  if (!field4.ops?.length) return base;
-  const kept5 = field4.ops.filter((o) => base.includes(o));
-  return kept5.length ? kept5 : base;
+  const base2 = allowedOps(field4.kind);
+  if (!field4.ops?.length) return base2;
+  const kept5 = field4.ops.filter((o) => base2.includes(o));
+  return kept5.length ? kept5 : base2;
 }
 function allowsOp(field4, op) {
   if (!allowedOps(field4.kind).includes(op)) return false;
@@ -10543,10 +10543,10 @@ var laneEmpty = (l) => {
   return typeof e === "string" ? e : e.title;
 };
 function secClass(b) {
-  let base = "sec";
-  if (b.move) base = "sec board";
-  else if (b.columns) base = "sec cl";
-  return b.frame === "inset" ? `${base} inset` : base;
+  let base2 = "sec";
+  if (b.move) base2 = "sec board";
+  else if (b.columns) base2 = "sec cl";
+  return b.frame === "inset" ? `${base2} inset` : base2;
 }
 var laneOf = (b, g) => lanes2(b).findIndex((l) => cards(l).some((k) => k.id === g));
 var to = (b, g, at5) => {
@@ -10998,9 +10998,9 @@ function Menu({ name, label: label6, acts: acts3, cls, on }) {
 }
 var menu2 = (name, label6, acts3, cls, on = {}) => acts3.length || on.first ? (0, import_react3.createElement)(Menu, { key: name, name, label: label6, acts: acts3, cls, on }) : null;
 var opened2 = /* @__PURE__ */ new WeakSet();
-function options2(name, said9, all, now2, pick3, closed, beside3) {
+function options2(name, said9, all, now2, pick3, closed, beside4) {
   const wire2 = (e) => {
-    const button5 = (beside3 ? e?.previousElementSibling : e?.parentElement) ?? null;
+    const button5 = (beside4 ? e?.previousElementSibling : e?.parentElement) ?? null;
     if (!e || !(button5 instanceof HTMLElement) || opened2.has(e)) return;
     opened2.add(e);
     const stop3 = wired(button5, e);
@@ -11701,11 +11701,11 @@ var isMove = (v) => typeof v === "object" && v !== null && "y" in v && typeof v.
 var withY = (c, si, i, y) => ({ ...c, series: c.series.map((o, k) => k === si ? { ...o, values: o.values.map((v, j) => j === i ? y : v) } : o) });
 function svg(c, lo, hi) {
   const n = c.x.length, w2 = num9(n * 10);
-  const { grid: grid5, base } = guides(lo, hi);
+  const { grid: grid5, base: base2 } = guides(lo, hi);
   const line7 = (cls, at5) => h4("line", cls, { x1: "0", x2: w2, y1: num9(at5), y2: num9(at5) });
   const bars2 = rects(c, lo, hi).map((r) => h4("rect", "s", { x: num9(r.x), width: num9(r.width), y: num9(r.y), height: num9(r.height), style: colour5(r.tone, r.si) }));
   const paths = c.series.flatMap((s, si) => isLine(c, s) ? [h4("path", `s${s.dash === true ? " dash" : ""}`, { d: trace(c, s, lo, hi), style: colour5(s.tone, si) })] : []);
-  return h4("svg", "", { viewBox: `0 0 ${w2} ${num9(H)}`, preserveAspectRatio: "none", "aria-hidden": "true" }, ...grid5.map((y) => line7("grid", y)), ...bars2, line7("base", base), ...paths);
+  return h4("svg", "", { viewBox: `0 0 ${w2} ${num9(H)}`, preserveAspectRatio: "none", "aria-hidden": "true" }, ...grid5.map((y) => line7("grid", y)), ...bars2, line7("base", base2), ...paths);
 }
 var key2 = (c, s, si) => h4("i", `chk${isLine(c, s) ? " chkl" : ""}${s.dash === true ? " chkd" : ""}`, { style: colour5(s.tone, si) });
 function legend2(c, i, drag) {
@@ -12643,10 +12643,10 @@ function Stepper({ x, c, attrs }) {
     if (n === now2) setText(null);
     else put(n);
   };
-  const base = now2 ?? x.min ?? 0;
-  const cap = (up) => h4("button", "nb", { type: "button", disabled: still5 || !numCan(x, base, up), "aria-label": fill2(word4(c, up ? "numInc" : "numDec"), { label: label6 }), onClick: () => put(numStepped(x, base, up ? 1 : -1)) }, up ? "+" : "\u2212");
+  const base2 = now2 ?? x.min ?? 0;
+  const cap = (up) => h4("button", "nb", { type: "button", disabled: still5 || !numCan(x, base2, up), "aria-label": fill2(word4(c, up ? "numInc" : "numDec"), { label: label6 }), onClick: () => put(numStepped(x, base2, up ? 1 : -1)) }, up ? "+" : "\u2212");
   const keys5 = (e) => {
-    const n = still5 ? null : numKeyed(x, e.key, e.shiftKey, base);
+    const n = still5 ? null : numKeyed(x, e.key, e.shiftKey, base2);
     if (n != null) {
       e.preventDefault();
       put(n);
@@ -14123,9 +14123,9 @@ function lines3({ b, hooks: hooks2 }) {
   const focus = (0, import_react48.useRef)(null);
   const root = (0, import_react48.useRef)(null);
   const key4 = `${cx.screen}:${String(b.id)}`;
-  const base = JSON.stringify(b.items);
+  const base2 = JSON.stringify(b.items);
   const was = drafts.get(key4);
-  const d3 = was?.base === base ? was : { base, rows: b.items.map((r) => ({ ...r, values: { ...r.values } })), gen: 0, open: new Set(b.items.filter((r) => r.open).map((r) => r.id)) };
+  const d3 = was?.base === base2 ? was : { base: base2, rows: b.items.map((r) => ({ ...r, values: { ...r.values } })), gen: 0, open: new Set(b.items.filter((r) => r.open).map((r) => r.id)) };
   drafts.set(key4, d3);
   (0, import_react48.useLayoutEffect)(() => {
     const f = focus.current;
@@ -15256,10 +15256,10 @@ function dots2(list6, at5) {
   return h4("ol", "spo", { "aria-label": cur ? `Step ${at5 + 1} of ${n}: ${cur.label}` : `All ${n} steps done` }, ...list6.map(dot2));
 }
 var percent2 = (r) => Math.max(0, Math.min(100, Math.round(r.value)));
-function meter2(tag3, base, r, more, ...kids5) {
+function meter2(tag3, base2, r, more, ...kids5) {
   const v = percent2(r);
   const aria2 = { role: "progressbar", "aria-valuemin": "0", "aria-valuemax": "100", "aria-valuenow": String(v), "aria-label": r.label, "aria-valuetext": r.sub ? `${v}%, ${r.sub}` : void 0 };
-  return h4(tag3, `${base}${r.tone ? ` ${r.tone}` : ""}${v === 0 ? " zero" : ""}`, { ...aria2, ...more }, ...kids5);
+  return h4(tag3, `${base2}${r.tone ? ` ${r.tone}` : ""}${v === 0 ? " zero" : ""}`, { ...aria2, ...more }, ...kids5);
 }
 function bar3(r) {
   const v = percent2(r);
@@ -16155,8 +16155,8 @@ var setWidth = (v, id, px5) => {
   const next = { ...v.st.widths };
   if (px5 === null) delete next[id];
   else next[id] = px5;
-  const { widths: _, ...base } = layout(v.st);
-  saveLayout(v, Object.keys(next).length ? { ...base, widths: next } : base);
+  const { widths: _, ...base2 } = layout(v.st);
+  saveLayout(v, Object.keys(next).length ? { ...base2, widths: next } : base2);
 };
 var narrowed = (st) => !!st.q || st.filters.length > 0;
 var applyFilters = (v, next) => (v.st.filters = next, saveTableFilters(v.b, v.cx.store, v.cx.screen, next), v.draw(), v.b.filters?.action && send2(v, v.b.filters.action, { query: v.st.q, filters: next }));
@@ -17162,9 +17162,9 @@ function useLiveSeconds(active) {
   return n;
 }
 function summaryText(b) {
-  const base = b.summary ?? "";
+  const base2 = b.summary ?? "";
   const dur = b.duration_ms != null ? formatDurationMs(b.duration_ms) : "";
-  const text8 = base && dur ? `${base} \xB7 ${dur}` : base || dur;
+  const text8 = base2 && dur ? `${base2} \xB7 ${dur}` : base2 || dur;
   if (b.state === "running" && b.since && b.duration_ms == null) {
     const s = secs(b.since);
     return { base: text8, live: s > 0 ? `${text8 ? " \xB7 " : ""}${formatDurationMs(s * 1e3)}` : "" };
@@ -17670,7 +17670,7 @@ function at4(e) {
 
 // shot/file.ts
 import { realpathSync, statSync } from "node:fs";
-import { resolve, sep } from "node:path";
+import { dirname, relative, resolve, sep } from "node:path";
 var inside = (root, p) => {
   try {
     const d3 = realpathSync(root), f = realpathSync(resolve(d3, decodeURIComponent(p.split(/[?#]/)[0])));
@@ -17678,6 +17678,13 @@ var inside = (root, p) => {
   } catch {
     return null;
   }
+};
+var base = (f) => resolve(f).startsWith(resolve() + sep) ? resolve() : dirname(resolve(f));
+var served = (dir, files) => files.map((f, i) => `${dir}/${i}/${relative(base(f), resolve(f)).split(sep).map(encodeURIComponent).join("/")}`);
+var beside3 = (files, p) => {
+  const [, i, rest] = /^(\d+)\/(.*)$/.exec(p) ?? [];
+  const f = rest === void 0 ? void 0 : files[Number(i)];
+  return f === void 0 ? null : inside(base(f), rest);
 };
 async function pick2(page, f, dropped) {
   const input5 = page.locator(`[data-field="${f.field}"] input[type=file]`).first();
@@ -18539,7 +18546,7 @@ var ECHO = `customElements.define("x-echo", class extends HTMLElement {
 var CHECKED = ["render/tree", "render/no-size", "render/overflow", "render/overlap", "render/no-name"];
 var bundled;
 var reactJs = () => bundled ??= createRequire(import.meta.url)("esbuild").buildSync({ entryPoints: [new URL("./react.ts", import.meta.url).pathname], bundle: true, format: "iife", globalName: "R", write: false, define: { "process.env.NODE_ENV": '"production"' } }).outputFiles[0].text;
-var PAGE = (css2, scripts, adapter) => `<!doctype html><meta charset=utf-8><link rel=stylesheet href=blocks.css><link rel=stylesheet href=look.css>${css2.map((_, i) => `<link rel=stylesheet href=css/${i}>`).join("")}<body><div id=root></div><script type=module>import * as B from "./blocks.js"; window.B = B;</script><script>${ECHO}var at = ${at4};</script>${scripts.map((_, i) => `<script src=js/${i}></script>`).join("")}${adapter === "react" ? "<script src=react.js></script>" : ""}`;
+var PAGE = (css2, scripts, adapter) => `<!doctype html><meta charset=utf-8><link rel=stylesheet href=blocks.css><link rel=stylesheet href=look.css>${served("css", css2).map((h5) => `<link rel=stylesheet href="${h5}">`).join("")}<body><div id=root></div><script type=module>import * as B from "./blocks.js"; window.B = B;</script><script>${ECHO}var at = ${at4};</script>${served("js", scripts).map((h5) => `<script src="${h5}"></script>`).join("")}${adapter === "react" ? "<script src=react.js></script>" : ""}`;
 var sheets2 = (file2) => PROBES.filter((p) => p.sheet).flatMap((p) => p.sheet(readFileSync2(file2, "utf8")).map((s) => ({ rule: p.rule, at: "", file: file2, ...s })));
 function boot(screen3) {
   const B = window.B, T = window.__pwClock?.builtins ?? window;
@@ -18637,12 +18644,10 @@ async function shot16({ screen: screen3, steps: steps4 = [], name = "shot", size
       const p = r.request().url().slice(BASE.length);
       if (!r.request().url().startsWith(BASE)) return r.abort();
       if (p === "") return r.fulfill({ body: PAGE(css2, scripts, adapter), contentType: "text/html" });
-      if (p.startsWith("js/")) return r.fulfill({ body: readFileSync2(scripts[Number(p.slice(3))]), contentType: "text/javascript" });
       if (p === "react.js") return r.fulfill({ body: reactJs(), contentType: "text/javascript" });
       if (p === "look.css") return r.fulfill({ body: worn(theme, banner), contentType: "text/css" });
-      if (p.startsWith("css/")) return r.fulfill({ body: readFileSync2(css2[Number(p.slice(4))]), contentType: "text/css" });
       if (p === "blocks.js" || p === "import.js" || p === "scan.js" || p === "blocks.css") return r.fulfill({ body: dist(p), contentType: p.endsWith(".css") ? "text/css" : "text/javascript" });
-      const f = root && inside(root, p);
+      const f = p.startsWith("css/") ? beside3(css2, p.slice(4)) : p.startsWith("js/") ? beside3(scripts, p.slice(3)) : root && inside(root, p);
       return f ? r.fulfill({ path: f }) : r.fulfill({ status: 404 });
     });
     const logged = [];
@@ -18746,7 +18751,7 @@ if (a.plan) {
     const browser = await webkit2.launch();
     try {
       for (const r of plan3.runs) {
-        const run5 = await shot16({ ...r, theme: plan3.theme, banner: plan3.banner, screen: json(r.screen), root: dirname(r.screen), name: basename(r.screen, ".json"), browser });
+        const run5 = await shot16({ ...r, theme: plan3.theme, banner: plan3.banner, screen: json(r.screen), root: dirname2(r.screen), name: basename(r.screen, ".json"), browser });
         save2(join(plan3.out, r.name), run5);
         seen3.push(...run5.seen.map((s) => ({ ...s, run: r.name })));
       }
@@ -18765,7 +18770,7 @@ if (a.plan) {
 }
 var run4 = await shot16({
   screen: json(a.screen),
-  root: dirname(a.screen),
+  root: dirname2(a.screen),
   steps: a.script ? json(a.script) : [],
   name: basename(a.screen, ".json"),
   size: a.size,

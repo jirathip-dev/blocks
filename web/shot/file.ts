@@ -1,5 +1,5 @@
 import { realpathSync, statSync } from "node:fs";
-import { resolve, sep } from "node:path";
+import { dirname, relative, resolve, sep } from "node:path";
 
 /// The file `p` names inside folder `root`, or null when it leaves the folder or is no file.
 export const inside = (root, p) => {
@@ -9,6 +9,18 @@ export const inside = (root, p) => {
   } catch {
     return null;
   }
+};
+
+const base = (f) => (resolve(f).startsWith(resolve() + sep) ? resolve() : dirname(resolve(f)));
+
+/// The page paths that serve `files` under `dir/<i>/`, each at its path inside the working directory (or beside itself), so its relative `@import`s and `url()`s land beside it.
+export const served = (dir, files) => files.map((f, i) => `${dir}/${i}/${relative(base(f), resolve(f)).split(sep).map(encodeURIComponent).join("/")}`);
+
+/// The file the page path `p` (under a `served` folder's `<i>/`) names beside `files[i]`, or null.
+export const beside = (files, p) => {
+  const [, i, rest] = /^(\d+)\/(.*)$/.exec(p) ?? [];
+  const f = rest === undefined ? undefined : files[Number(i)];
+  return f === undefined ? null : inside(base(f), rest);
 };
 
 /// Picks a file in an upload field's input, with the harness's handler set to answer, fail or wait; a field with no file input is dropped.
