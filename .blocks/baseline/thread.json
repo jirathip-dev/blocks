@@ -2,10 +2,6 @@
   "guard": 16,
   "known": [
     {
-      "rule": "render/contrast",
-      "at": "screen#thread-t2/row#who"
-    },
-    {
       "rule": "render/tap-target",
       "at": "screen#thread-t2/card#m-8/text#m-8-t"
     },

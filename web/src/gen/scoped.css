@@ -32,7 +32,7 @@ button:disabled{cursor:not-allowed}
 .b-ic-btn{width:var(--s4);height:var(--s4);margin-inline-end:var(--s1)}
 .b-ic-end{width:var(--s4);height:var(--s4);margin-inline-start:var(--s1)}
 @media (max-width:599px),(hover:none) and (pointer:coarse){:is(button,a.btn,.fda) .b-kbds{display:none}}
-:is(button,a.btn)[aria-pressed=true]{background:var(--edge);color:var(--fg);font-weight:600}
+:is(button,a.btn)[aria-pressed=true]{background:var(--edge);color:var(--fg);font-weight:600}:is(button,a.btn)[aria-pressed=true] .b-kbd{color:var(--fg)}
 .b-btng{display:inline-flex;align-items:stretch;max-width:100%;gap:0}
 .b-btng>:is(button,a.btn){position:relative;z-index:0;padding:0 var(--s3);border:1px solid var(--edge);border-inline-start-width:0;border-radius:0;background:var(--card);color:var(--fg)}
 .b-btng>:is(button,a.btn)::before,.b-btng>:is(button,a.btn)::after{content:none}
@@ -1891,7 +1891,7 @@ span.pnp[aria-current]{background:var(--l);color:var(--bg);font-weight:600}
 .prose .ptable :is(th,td){padding-block:max(var(--s1),calc(.22 * var(--pr-f)));padding-inline:max(var(--s2),calc(.45 * var(--pr-i)))}
 .ptable [data-align=center]{text-align:center}
 .ptable [data-align=end]{text-align:end}
-:scope{--it-bg-l:6%;--it-bg-d:10%;--it-bd-l:9%;--it-bd-d:14%;--it-t-bg:14%;--it-t-bd:22%}
+:scope{--it-bg-l:6%;--it-bg-d:10%;--it-bd-l:9%;--it-bd-d:14%;--it-t-bg:14%;--it-t-bd:22%;--rs-warn-ink:80%}
 .row{display:flex;align-items:center;gap:var(--s2);min-height:var(--hit);padding:var(--s1) 0;border-bottom:1px solid var(--line)}
 .row.tap{cursor:pointer}a.row{color:inherit;text-decoration:none}
 .row.link .rt{color:var(--fg);text-decoration:none}
@@ -1906,7 +1906,7 @@ a.row.link[target=_blank]:not(.paired)::after{content:"↗"}
 .rt{min-width:0;max-width:100%}
 .rk{flex:none;color:var(--mute);white-space:nowrap}.rk+.rt{flex:1 1 0}
 .rs{flex-basis:100%;color:var(--tc,var(--mute));font-size:var(--fs-meta);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.rs.bad{color:var(--r)}.rs.warn{color:var(--a)}
+.rs.bad{color:var(--r)}.rs.warn{color:color-mix(in oklab,var(--a) var(--rs-warn-ink),var(--fg))}
 .rs.hit{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;white-space:normal}
 .rs>b{font-weight:600;color:var(--fg)}.rs:is(.bad,.warn,.toned)>b{color:inherit}
 .rcp{flex-basis:100%;display:flex;flex-wrap:wrap;align-items:center;gap:var(--s1);margin-top:var(--s1)}

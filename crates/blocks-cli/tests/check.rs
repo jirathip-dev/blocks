@@ -356,38 +356,54 @@ fn plan(r: &Repo) -> Value {
 }
 
 #[test]
-fn render_hands_the_harness_one_plan_and_judges_what_it_saw() {
+fn render_probes_each_screen_at_390_and_1440_and_names_the_size_of_each_finding() {
     let r = drawn("render");
     r.write("screens/b.json", OK);
     r.write(
         "seen.json",
-        r#"[{ "rule": "render/tap-target", "at": "screen#s/button#go", "detail": "28 by 28 px", "run": "a", "shot": "a" },
+        r#"[{ "rule": "render/overflow", "at": "screen#s", "detail": "1520 px wide", "run": "1440/a", "shot": "a" },
             { "rule": "css/motion", "at": "", "detail": "transition: height", "file": "app.css", "line": 1 }]"#,
     );
     let (code, o) = r.check(&["--render"]);
     assert_eq!(code, 1, "{o}");
-    assert_eq!(
-        new_rules(&o),
-        ["render/tap-target screens/a.json", "css/motion app.css"]
+    assert_eq!(new_rules(&o), ["render/overflow screens/a.json", "css/motion app.css"]);
+    assert!(
+        o["new"][0]["message"]
+            .as_str()
+            .unwrap()
+            .ends_with(": at 1440x900: 1520 px wide"),
+        "{o}"
     );
     let p = plan(&r);
     assert_eq!(p["out"], "shots/render");
     let runs = p["runs"].as_array().unwrap();
-    assert_eq!(runs.len(), 2);
+    let sized: Vec<_> = runs
+        .iter()
+        .map(|x| (x["name"].as_str().unwrap(), x["size"].as_str().unwrap()))
+        .collect();
+    assert_eq!(
+        sized,
+        [
+            ("390/a", "390x844"),
+            ("1440/a", "1440x900"),
+            ("390/b", "390x844"),
+            ("1440/b", "1440x900")
+        ]
+    );
     assert_eq!(
         runs[0],
-        serde_json::json!({ "name": "a", "screen": "screens/a.json", "size": "390x844", "css": ["app.css"],
+        serde_json::json!({ "name": "390/a", "screen": "screens/a.json", "size": "390x844", "css": ["app.css"],
             "scripts": [], "kinds": [], "steps": [], "probes": true,
             "clock": { "now": "2026-01-01T09:00:00Z", "elapsed": 0 } })
     );
     r.write(
         "seen.json",
-        r#"[{ "rule": "render/nope", "at": "", "detail": "", "run": "a" }]"#,
+        r#"[{ "rule": "render/nope", "at": "", "detail": "", "run": "390/a" }]"#,
     );
     assert_eq!(r.check(&["--render"]).0, 2, "a rule the table lacks is a broken setup");
     r.write(
         "seen.json",
-        r#"[{ "rule": "render/tree", "at": "", "detail": "", "run": "zz" }]"#,
+        r#"[{ "rule": "render/tree", "at": "", "detail": "", "run": "a" }]"#,
     );
     assert_eq!(r.check(&["--render"]).0, 2, "a run the plan lacks is a broken setup");
     r.write("seen.json", "[]");
@@ -403,7 +419,7 @@ fn render_hands_the_harness_one_plan_and_judges_what_it_saw() {
 fn a_drawn_rules_baseline_entry_goes_stale_only_when_the_screens_are_drawn() {
     let r = drawn("drawn-stale");
     r.write("screens/b.json", OK);
-    let tap = r#"[{ "rule": "render/tap-target", "at": "screen#s/button#go", "detail": "", "run": "a" }]"#;
+    let tap = r#"[{ "rule": "render/tap-target", "at": "screen#s/button#go", "detail": "", "run": "390/a" }]"#;
     r.write("seen.json", tap);
     assert_eq!(r.check(&["--render", "--tighten"]).0, 0);
     let b: Value =

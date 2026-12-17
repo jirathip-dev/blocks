@@ -19,11 +19,7 @@ fn runs<'a>(
     for (name, fx) in screens {
         for size in sizes {
             out.push(Run {
-                name: if probes {
-                    name.clone()
-                } else {
-                    format!("{}/{name}", size.split('x').next().unwrap_or(size))
-                },
+                name: format!("{}/{name}", size.split('x').next().unwrap_or(size)),
                 screen: fx.path.clone(),
                 size: (*size).into(),
                 scheme: None,
@@ -77,12 +73,17 @@ pub(crate) fn render(
     screens: &BTreeMap<String, Fixture>,
 ) -> Result<Vec<Finding>, String> {
     let mut found = vec![];
-    for s in draw(config, worn, &runs(config, screens, &[PHONE], true), "shots/render")? {
-        let fixture = match (&s.file, s.run.as_deref().and_then(|r| screens.get(r))) {
+    let runs = runs(config, screens, &[PHONE, DESK], true);
+    for mut s in draw(config, worn, &runs, "shots/render")? {
+        let run = s.run.as_deref().and_then(|r| runs.iter().find(|run| run.name == r));
+        let fixture = match (&s.file, run) {
             (Some(_), _) => "",
-            (None, Some(fx)) => &fx.path,
+            (None, Some(run)) => &run.screen,
             (None, None) => return Err(format!("the harness saw {} in no run of the plan", s.rule)),
         };
+        if let Some(run) = run {
+            s.detail = format!("at {}: {}", run.size, s.detail);
+        }
         let rule = s.rule.clone();
         found.push(guard::finding(s, fixture).ok_or_else(|| format!("the harness saw {rule}, which is no rule"))?);
     }

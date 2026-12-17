@@ -6,4 +6,4 @@ const SMALL = () =>
     .map(([e, r]) => ({ at: at(e), detail: `the ${e.tagName.toLowerCase()} is ${Math.round(r.width)} by ${Math.round(r.height)} px` }));
 
 export const rule = "render/tap-target";
-export const shot = ({ page }) => page.evaluate(SMALL);
+export const shot = ({ page }) => ((page.viewportSize()?.width ?? 0) < 600 ? page.evaluate(SMALL) : []);

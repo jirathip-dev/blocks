@@ -1,7 +1,0 @@
-[
-  {
-    "rule": "render/contrast",
-    "at": "screen#threads/section#r-tidepool/list#l-tidepool/row#t2",
-    "reason": "the same finding the baseline held before #722 renamed this sample fixture's ids"
-  }
-]

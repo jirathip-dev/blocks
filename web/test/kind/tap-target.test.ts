@@ -175,3 +175,17 @@ test("at 390 the timeline, choice and table samples pass render/tap-target and r
     await browser.close();
   }
 });
+
+test("at 1440 the probe holds no control to the 44 px touch size, and at 390 the same shrunk control still fails", async () => {
+  const shrink = join(out, "shrink-desk.css");
+  writeFileSync(shrink, "#root button{height:20px;min-height:0}\n");
+  const browser = await webkit.launch();
+  try {
+    const desk = await shot({ screen, browser, probes: true, size: "1440x900", css: [shrink] });
+    deepStrictEqual(desk.seen.filter((s) => s.rule === "render/tap-target").map((s) => `${s.at}: ${s.detail}`), []);
+    const phone = await shot({ screen, browser, probes: true, size: "390x844", css: [shrink] });
+    ok(phone.seen.some((s) => s.rule === "render/tap-target" && s.at === "screen#s/button#plain"), JSON.stringify(phone.seen.map((s) => `${s.rule} ${s.at}`)));
+  } finally {
+    await browser.close();
+  }
+});
