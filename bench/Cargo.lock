@@ -214,7 +214,7 @@ dependencies = [
 
 [[package]]
 name = "blocks"
-version = "3.4.1"
+version = "3.4.2"
 dependencies = [
  "blocks-core",
  "blocks-guard",
@@ -236,7 +236,7 @@ dependencies = [
 
 [[package]]
 name = "blocks-core"
-version = "3.4.1"
+version = "3.4.2"
 dependencies = [
  "serde",
  "serde_json",
@@ -244,7 +244,7 @@ dependencies = [
 
 [[package]]
 name = "blocks-guard"
-version = "3.4.1"
+version = "3.4.2"
 dependencies = [
  "blocks-core",
  "serde",
@@ -253,7 +253,7 @@ dependencies = [
 
 [[package]]
 name = "blocks-html"
-version = "3.4.1"
+version = "3.4.2"
 dependencies = [
  "blocks-core",
  "serde",

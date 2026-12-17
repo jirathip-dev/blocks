@@ -642,7 +642,18 @@ dependencies = [
 
 [[package]]
 name = "blocks"
-version = "2.3.0"
+version = "3.4.2"
+dependencies = [
+ "blocks-core",
+ "blocks-guard",
+ "blocks-html",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "blocks-core"
+version = "3.4.2"
 dependencies = [
  "serde",
  "serde_json",
@@ -656,6 +667,24 @@ dependencies = [
  "gpui",
  "gpui_platform",
  "image",
+]
+
+[[package]]
+name = "blocks-guard"
+version = "3.4.2"
+dependencies = [
+ "blocks-core",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "blocks-html"
+version = "3.4.2"
+dependencies = [
+ "blocks-core",
+ "serde",
+ "serde_json",
 ]
 
 [[package]]
