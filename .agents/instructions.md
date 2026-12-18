@@ -1,4 +1,4 @@
-# AGENTS.md
+# Blocks repository instructions
 
 `blocks` is an opinionated UI framework whose screens are data: one set of Rust types defines a screen and
 generates JSON Schema, TypeScript and Swift types, with HTML/React, SwiftUI, desktop (egui) and static-site
