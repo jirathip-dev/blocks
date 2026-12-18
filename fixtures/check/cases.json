@@ -12828,6 +12828,30 @@
   {
     "app": [],
     "faults": [],
+    "name": "fixtures/blocks/section-nested.json",
+    "screen": {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "nested-generator-note",
+              "markdown": "Diesel, 5 kVA",
+              "type": "text"
+            }
+          ],
+          "header": "1. Generator · L100307",
+          "id": "nested-generator",
+          "type": "section"
+        }
+      ],
+      "header": "Equipment · 2",
+      "id": "nested",
+      "type": "section"
+    }
+  },
+  {
+    "app": [],
+    "faults": [],
     "name": "fixtures/blocks/section-phone.json",
     "screen": {
       "anchor": "end",
@@ -19234,16 +19258,16 @@
       },
       {
         "at": [
-          "/blocks/46/blocks/1/blocks/1",
-          "/blocks/48"
+          "/blocks/47/blocks/1/blocks/1",
+          "/blocks/49"
         ],
         "fault": "twice",
         "id": "phone"
       },
       {
         "at": [
-          "/blocks/64",
-          "/blocks/67"
+          "/blocks/65",
+          "/blocks/68"
         ],
         "fault": "twice",
         "id": "joined"
@@ -19251,23 +19275,23 @@
       {
         "at": [
           "/blocks/7/blocks/1",
-          "/blocks/67/blocks/0"
+          "/blocks/68/blocks/0"
         ],
         "fault": "twice",
         "id": "hint"
       },
       {
         "at": [
-          "/blocks/60",
-          "/blocks/72"
+          "/blocks/61",
+          "/blocks/73"
         ],
         "fault": "twice",
         "id": "chips"
       },
       {
         "at": [
-          "/blocks/42",
-          "/blocks/75"
+          "/blocks/43",
+          "/blocks/76"
         ],
         "fault": "twice",
         "id": "tabs"
@@ -19275,39 +19299,39 @@
       {
         "at": [
           "/blocks/11",
-          "/blocks/79"
+          "/blocks/80"
         ],
         "fault": "twice",
         "id": "crew"
       },
       {
         "at": [
-          "/blocks/61",
-          "/blocks/82"
+          "/blocks/62",
+          "/blocks/83"
         ],
         "fault": "twice",
         "id": "changed"
       },
       {
         "at": [
-          "/blocks/79",
-          "/blocks/88"
+          "/blocks/80",
+          "/blocks/89"
         ],
         "fault": "twice",
         "id": "crew"
       },
       {
         "at": [
-          "/blocks/67/blocks/0",
-          "/blocks/94"
+          "/blocks/68/blocks/0",
+          "/blocks/95"
         ],
         "fault": "twice",
         "id": "hint"
       },
       {
         "at": [
-          "/blocks/83",
-          "/blocks/105"
+          "/blocks/84",
+          "/blocks/106"
         ],
         "fault": "twice",
         "id": "code"
@@ -19315,7 +19339,7 @@
       {
         "at": [
           "/blocks/7/blocks/2",
-          "/blocks/116"
+          "/blocks/117"
         ],
         "fault": "twice",
         "id": "say"
@@ -19324,15 +19348,15 @@
         "action": "say",
         "at": [
           "/blocks/7/blocks/2",
-          "/blocks/116"
+          "/blocks/117"
         ],
         "block": "say",
         "fault": "act-twice"
       },
       {
         "at": [
-          "/blocks/46",
-          "/blocks/127"
+          "/blocks/47",
+          "/blocks/128"
         ],
         "fault": "twice",
         "id": "backdrop"
@@ -19340,7 +19364,7 @@
       {
         "at": [
           "/blocks/8",
-          "/blocks/130"
+          "/blocks/131"
         ],
         "fault": "twice",
         "id": "bar"
@@ -19348,7 +19372,7 @@
       {
         "at": [
           "/blocks/2",
-          "/blocks/134"
+          "/blocks/135"
         ],
         "fault": "twice",
         "id": "side"
@@ -19356,7 +19380,7 @@
       {
         "at": [
           "/blocks/2/blocks/0",
-          "/blocks/141"
+          "/blocks/142"
         ],
         "fault": "twice",
         "id": "lines"
@@ -19364,31 +19388,31 @@
       {
         "at": [
           "/blocks/10",
-          "/blocks/169"
+          "/blocks/170"
         ],
         "fault": "twice",
         "id": "chat"
       },
       {
         "at": [
-          "/blocks/54/rows/3",
-          "/blocks/172"
+          "/blocks/55/rows/3",
+          "/blocks/173"
         ],
         "fault": "twice",
         "id": "owner"
       },
       {
         "at": [
-          "/blocks/44",
-          "/blocks/179"
+          "/blocks/45",
+          "/blocks/180"
         ],
         "fault": "twice",
         "id": "trace"
       },
       {
         "at": [
-          "/blocks/44/blocks/1",
-          "/blocks/179/blocks/1"
+          "/blocks/45/blocks/1",
+          "/blocks/180/blocks/1"
         ],
         "fault": "twice",
         "id": "trace-edit"
@@ -19396,15 +19420,15 @@
       {
         "at": [
           "/blocks/16",
-          "/blocks/194"
+          "/blocks/195"
         ],
         "fault": "twice",
         "id": "bare"
       },
       {
         "at": [
-          "/blocks/65",
-          "/blocks/207"
+          "/blocks/66",
+          "/blocks/208"
         ],
         "fault": "twice",
         "id": "card"
@@ -19412,15 +19436,15 @@
       {
         "at": [
           "/blocks/9/blocks/0",
-          "/blocks/209"
+          "/blocks/210"
         ],
         "fault": "twice",
         "id": "runs"
       },
       {
         "at": [
-          "/blocks/54/rows/2",
-          "/blocks/218"
+          "/blocks/55/rows/2",
+          "/blocks/219"
         ],
         "fault": "twice",
         "id": "status"
@@ -22756,6 +22780,31 @@
           },
           "header": "Needs approval",
           "id": "fold-shut",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "blocks": [
+                {
+                  "id": "nested-generator-note",
+                  "markdown": "Diesel, 5 kVA",
+                  "type": "text"
+                }
+              ],
+              "fallback": {
+                "title": "1. Generator · L100307"
+              },
+              "header": "1. Generator · L100307",
+              "id": "nested-generator",
+              "type": "section"
+            }
+          ],
+          "fallback": {
+            "title": "Equipment · 2"
+          },
+          "header": "Equipment · 2",
+          "id": "nested",
           "type": "section"
         },
         {

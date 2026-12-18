@@ -290,3 +290,16 @@ fn inset_frame_icon_tiles_and_structured_empty_states_render_and_fire_cta() {
         "{sent_table:?}"
     );
 }
+
+#[test]
+fn a_section_holding_sections_draws_its_header_larger_than_the_nested_one_which_matches_a_lone_section() {
+    let screen = serde_json::json!({"type": "screen", "id": "s", "blocks": [
+        crate::support::run::fixture("section-nested.json"),
+        crate::support::run::fixture("section.json")
+    ]});
+    let r = crate::support::run::run(screen);
+    let [outer, inner, lone] = ["Equipment · 2", "1. Generator · L100307", "Today"].map(|t| r.text(t));
+    let tall = |x: Rect| x.y1 - x.y0;
+    assert!(tall(outer) > tall(inner), "{outer:?} {inner:?}");
+    assert!((tall(inner) - tall(lone)).abs() < 0.5, "{inner:?} {lone:?}");
+}

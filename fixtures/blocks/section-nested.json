@@ -1,0 +1,19 @@
+{
+  "type": "section",
+  "id": "nested",
+  "header": "Equipment · 2",
+  "blocks": [
+    {
+      "type": "section",
+      "id": "nested-generator",
+      "header": "1. Generator · L100307",
+      "blocks": [
+        {
+          "type": "text",
+          "id": "nested-generator-note",
+          "markdown": "Diesel, 5 kVA"
+        }
+      ]
+    }
+  ]
+}

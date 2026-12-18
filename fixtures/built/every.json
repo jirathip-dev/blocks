@@ -3306,6 +3306,31 @@
         {
           "blocks": [
             {
+              "id": "nested-generator-note",
+              "markdown": "Diesel, 5 kVA",
+              "type": "text"
+            }
+          ],
+          "fallback": {
+            "title": "1. Generator · L100307"
+          },
+          "header": "1. Generator · L100307",
+          "id": "nested-generator",
+          "type": "section"
+        }
+      ],
+      "fallback": {
+        "title": "Equipment · 2"
+      },
+      "header": "Equipment · 2",
+      "id": "nested",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
               "id": "pane-form-note",
               "markdown": "Quiet",
               "type": "text"

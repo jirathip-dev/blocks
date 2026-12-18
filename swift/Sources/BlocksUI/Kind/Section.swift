@@ -38,18 +38,18 @@ internal struct SectionBlock: View {
                     } label: {
                         HStack(spacing: Scale.gap) {
                             Image(systemName: open ? "chevron.down" : "chevron.right").imageScale(.small)
-                            LookText(.header, header, 12, .semibold)
+                            heading(header)
                         }
                         .frame(maxWidth: .infinity, alignment: .leading).contentShape(.rect)
                     }
-                    .buttonStyle(.plain).foregroundStyle(palette.mute)
+                    .buttonStyle(.plain).foregroundStyle(outer ? palette.foreground : palette.mute)
                     .accessibilityValue(open ? "expanded" : "collapsed")
                     .modifier(Identified(id: "fold", action: true))
                 } else if look.terminal {
-                    BoxHeader { LookText(.header, header, 12, .semibold) }
+                    BoxHeader { heading(header) }
                 } else {
-                    LookText(.header, header, 12, .semibold)
-                        .foregroundStyle(palette.mute)
+                    heading(header)
+                        .foregroundStyle(outer ? palette.foreground : palette.mute)
                 }
             }
             if block.fold?.open != false {
@@ -67,6 +67,14 @@ internal struct SectionBlock: View {
         .background {
             if let backdrop = block.backdrop, block.fold?.open != false { BackdropStill(backdrop: backdrop) }
         }
+    }
+
+    private var outer: Bool {
+        block.blocks.contains { if case .section = $0 { true } else { false } }
+    }
+
+    private func heading(_ header: String) -> LookText {
+        outer ? LookText(.header, header, Scale.cell, .bold) : LookText(.header, header, Scale.meta, .semibold)
     }
 }
 

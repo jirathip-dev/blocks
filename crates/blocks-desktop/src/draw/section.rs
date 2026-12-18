@@ -58,15 +58,16 @@ fn draw_inner(b: &Section, ui: &mut Ui, cx: &mut Cx<'_>) {
         let plain = look.label(LabelRole::Section, h);
         let key = h.split(' ').next().unwrap_or_default();
         let said = cx.art.word(key).map_or(plain.clone(), |w| format!("{w} · {plain}"));
+        let said = header_text(b, said, look, ui);
         if b.frame != Some(SectionFrame::Inset) {
             ui.add_space(6.0);
         }
         match open {
             None => {
-                bidi::label(ui, RichText::new(said).small().color(look.mute(ui)));
+                bidi::label(ui, said);
             }
             Some(is_open) => {
-                if fold_header(ui, cx, &said, is_open) {
+                if fold_header(ui, cx, said, is_open) {
                     let values = [("open".to_string(), Value::Bool(!is_open))].into_iter().collect();
                     act::send(cx, "fold", values);
                 }
@@ -198,7 +199,15 @@ fn fold(ui: &mut Ui, cx: &mut Cx<'_>, text: RichText, open: bool) {
     }
 }
 
-fn fold_header(ui: &mut Ui, cx: &mut Cx<'_>, said: &str, open: bool) -> bool {
+fn header_text(b: &Section, said: String, look: &crate::look::Look, ui: &Ui) -> RichText {
+    if b.blocks.iter().any(|x| matches!(x, Block::Section(_))) {
+        RichText::new(said).strong().color(look.fg(ui))
+    } else {
+        RichText::new(said).small().color(look.mute(ui))
+    }
+}
+
+fn fold_header(ui: &mut Ui, cx: &mut Cx<'_>, said: RichText, open: bool) -> bool {
     let look = cx.look;
     let mark = if open { "▾" } else { "▸" };
     let sense = if cx.on { Sense::click() } else { Sense::hover() };
@@ -211,7 +220,7 @@ fn fold_header(ui: &mut Ui, cx: &mut Cx<'_>, said: &str, open: bool) -> bool {
                 ui.add_enabled(false, Button::new(RichText::new(mark).small().color(look.mute(ui))).frame(false));
                 ui.with_layout(Layout::top_down(Align::Min), |ui| {
                     ui.style_mut().wrap_mode = Some(egui::TextWrapMode::Wrap);
-                    bidi::label(ui, RichText::new(said).small().color(look.mute(ui)));
+                    bidi::label(ui, said);
                 });
             });
         })

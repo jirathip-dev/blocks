@@ -1,0 +1,29 @@
+{
+  "kind": "section",
+  "id": "nested",
+  "variant": null,
+  "drawn": "native",
+  "role": "region",
+  "name": "Equipment · 2",
+  "children": [
+    {
+      "kind": "section",
+      "id": "nested-generator",
+      "variant": null,
+      "drawn": "native",
+      "role": "region",
+      "name": "1. Generator · L100307",
+      "children": [
+        {
+          "kind": "text",
+          "id": "nested-generator-note",
+          "variant": null,
+          "drawn": "native",
+          "role": "group",
+          "name": "nested-generator-note",
+          "children": []
+        }
+      ]
+    }
+  ]
+}

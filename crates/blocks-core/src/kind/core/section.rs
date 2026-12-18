@@ -125,6 +125,15 @@ pub(super) fn sample() -> Vec<Block> {
         folds("fold-open", "Working", true),
         folds("fold-shut", "Needs approval", false),
         Block::Section(Box::new(
+            Section::new(vec![Block::Section(Box::new(
+                Section::new(vec![text("nested-generator-note", "Diesel, 5 kVA")])
+                    .id("nested-generator")
+                    .header("1. Generator · L100307"),
+            ))])
+            .id("nested")
+            .header("Equipment · 2"),
+        )),
+        Block::Section(Box::new(
             Section::new(panes()).id("columns").header("Panes").columns(true),
         )),
         tabs(),

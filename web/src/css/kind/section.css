@@ -64,3 +64,4 @@
 .col-tabs>button[aria-pressed=true]{background:var(--line);color:var(--fg)}
 .cols>[data-pane=off]{display:none}
 }
+.sec:has(>.sec,>.cols>.sec)>.sh,.sec:has(>.sec,>.cols>.sec)>.sh .as-header-label{font-size:calc(var(--fs) + var(--s1) / 2)!important;font-weight:700!important;color:var(--fg)}
