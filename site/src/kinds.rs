@@ -10,7 +10,7 @@ use blocks_core::{
     TickField, Tile, TimeField, ToggleField, Tone, Toned, UploadField, Web,
 };
 use blocks_html::site::fragment;
-use serde_json::{Number, Value};
+use serde_json::Number;
 
 use crate::play;
 use crate::ui::{
@@ -196,11 +196,6 @@ fn more(kind: &str) -> &'static str {
         }
         _ => "",
     }
-}
-
-fn kind_of(b: &Block) -> String {
-    let v = serde_json::to_value(b).unwrap_or_default();
-    v.get("type").and_then(Value::as_str).unwrap_or_default().into()
 }
 
 fn button(id: &str, label: &str, style: ButtonStyle) -> Block {
@@ -669,11 +664,12 @@ fn document() -> Block {
 
 /// Every core kind's sample, one or more blocks each, in `Block::KINDS` order.
 pub fn samples() -> Vec<(String, Vec<Block>)> {
+    let catalog = blocks_core::samples();
     let picked = |kind: &str| {
-        blocks_core::samples()
-            .into_iter()
+        catalog
+            .iter()
             .filter(|(k, _)| *k == kind)
-            .map(|(_, b)| b)
+            .map(|(_, b)| b.clone())
             .collect::<Vec<_>>()
     };
     let all = [
@@ -697,8 +693,9 @@ pub fn samples() -> Vec<(String, Vec<Block>)> {
         picked("keyrow"),
         picked("alert"),
         picked("skeleton"),
-        blocks_core::samples()
-            .into_iter()
+        catalog
+            .iter()
+            .cloned()
             .filter_map(|(_, b)| match &b {
                 Block::Steps(s) if s.ticks() => Some(b),
                 Block::Nav(n) if n.trail() => Some(b),
@@ -715,7 +712,7 @@ pub fn samples() -> Vec<(String, Vec<Block>)> {
     Block::KINDS
         .iter()
         .map(|k| {
-            let of: Vec<Block> = all.iter().filter(|b| kind_of(b) == *k).cloned().collect();
+            let of: Vec<Block> = all.iter().filter(|b| b.kind() == *k).cloned().collect();
             ((*k).to_string(), of)
         })
         .collect()
