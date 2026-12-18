@@ -21,7 +21,7 @@ const layout = {
   },
 };
 
-function app(l) {
+function app({ l, work }) {
   const link = (label, href, icon) => ({ label, href, icon });
   const rows = Array.from({ length: 40 }, (_, i) => ({ type: "row", id: `r${i}`, title: `Item ${i}`, tap: { sheet: i % 2 ? "/screens/pr" : "/screens/thread" } }));
   const lines = Array.from({ length: 40 }, (_, i) => ({ type: "text", id: `t${i}`, markdown: `Line ${i} of the conversation.` }));
@@ -36,7 +36,7 @@ function app(l) {
   const screens = {
     "/screens/side": { type: "screen", id: "side", title: "Side", bar: false, blocks: [nav] },
     "/screens/inbox": { type: "screen", id: "inbox", title: "Inbox", blocks: rows },
-    "/screens/work": { type: "screen", id: "work", title: "Work", blocks: rows },
+    "/screens/work": { type: "screen", id: "work", title: "Work", blocks: work ?? rows },
     "/screens/thread": {
       type: "screen",
       id: "thread",
@@ -65,13 +65,13 @@ let browser;
 before(async () => (browser = await webkit.launch()));
 after(() => browser.close());
 
-async function open(width, height, hash) {
+async function open(width, height, hash, model = layout, work = null) {
   const p = await served(browser, { viewport: { width, height }, ready: (p) => p.addInitScript((h) => (location.hash = h), hash) });
   await p.evaluate(async () => {
     const url = "/blocks.js";
     window.B = await import(url);
   });
-  await p.evaluate(app, layout);
+  await p.evaluate(app, { l: model, work });
   return p;
 }
 
@@ -144,4 +144,109 @@ test("at 1440 the page is 900 px tall, the detail panel and the list each scroll
     strictEqual(bar.top, top.top, `${hash}: the list's sticky bar sits at the list's top`);
     await p.close();
   }
+});
+
+test("split pane spacing is per layout and keeps panel widths and phone navigation intact", async () => {
+  for (const width of [1440, 390]) {
+    const widths = [];
+    for (const spacing of ["", "compact", "comfortable"]) {
+      const model = structuredClone(layout);
+      if (spacing) model.root.config.paneSpacing = spacing;
+      const p = await open(width, 844, width === 390 ? "#work" : "#work~/screens/thread", model);
+      const read = await p.evaluate(() => {
+        const pane = document.querySelector(".b-main");
+        return [pane.offsetWidth, parseFloat(getComputedStyle(pane).paddingLeft), document.documentElement.scrollWidth];
+      });
+      widths.push(read[0]);
+      const inset = { "": 0, compact: 8, comfortable: width === 390 ? 8 : 16 };
+      strictEqual(read[1], inset[spacing]);
+      ok(read[2] <= width);
+      await p.close();
+    }
+    strictEqual(new Set(widths).size, 1);
+  }
+});
+
+test("spaced board columns align the first card and the empty state", async () => {
+  const model = structuredClone(layout);
+  model.root.config.paneSpacing = "comfortable";
+  const blocks = ["Queued", "Ready"].map((header, i) => ({
+    type: "section", id: header, header, column: { min: 168 },
+    blocks: [{ type: "list", id: "list-" + i, empty: "No issues", rows: i ? [] : [{ type: "card", id: "task", title: "Deliver" }] }],
+  }));
+  const p = await open(1440, 844, "#work", model, [{ type: "section", id: "board", columns: true, blocks }]);
+  await p.waitForSelector(".b-split[data-pane-spacing] .cols .card");
+  await p.evaluate(() => Promise.all(document.getAnimations().filter((a) => a.effect.getTiming().iterations !== Infinity).map((a) => a.finished.catch(() => {}))));
+  const card = await box(p, ".cols .card");
+  const empty = await box(p, ".cols .empty");
+  strictEqual(card.top, empty.top);
+  ok(await p.$eval(".cols .empty", (e) => e.getBoundingClientRect().left > document.querySelector(".cols .card").getBoundingClientRect().left));
+  await p.close();
+});
+
+test("a numbered file fills its pane and selected thread actions share one surface", async () => {
+  const model = structuredClone(layout);
+  model.root.config.paneSpacing = "comfortable";
+  const work = [
+    { type: "text", id: "source", parts: [{ part: "code", first: 1, lang: "rs", text: "fn main() {}" }] },
+    { type: "list", rows: [{ type: "row", id: "r", title: "Thread", tap: { sheet: "/screens/thread" }, swipe: [{ label: "Hide", action: "hide" }] }] },
+  ];
+  const p = await open(1440, 844, "#work", model, work);
+  const width = await p.$eval(".pcode", (e) => e.offsetWidth / e.closest(".scr").clientWidth);
+  ok(width > 0.98);
+  await p.locator(".b-main .row.tap").click();
+  await p.waitForSelector(".b-main .row[aria-current]");
+  const frames = await p.$eval(".b-main .row[aria-current]", (e) => [getComputedStyle(e).boxShadow, getComputedStyle(e.parentElement).borderTopWidth]);
+  deepStrictEqual(frames, ["none", "0px"]);
+  await p.close();
+});
+
+test("navigation placement and selection can vary independently", async () => {
+  for (const desktopRail of ["flush", "inset", "floating"]) {
+    const model = structuredClone(layout);
+    const navSelection = desktopRail === "flush" ? "marker" : "fill";
+    Object.assign(model.root.config, { desktopRail, navSelection });
+    const p = await open(1440, 900, "#work", model);
+    await p.locator(".sdpin").click();
+    await p.mouse.move(900, 400);
+    const panel = await p.locator(".sdp").boundingBox();
+    const main = await p.locator(".b-main").boundingBox();
+    strictEqual(panel.x > 0, desktopRail !== "flush");
+    ok(panel.x + panel.width <= main.x);
+    strictEqual(await p.locator(".sdp").evaluate(e => getComputedStyle(e).boxShadow !== "none"), desktopRail === "floating");
+    strictEqual(await p.locator(".sdp .sdk[aria-current]").first().evaluate(e => getComputedStyle(e).boxShadow === "none"), navSelection === "fill");
+    await p.close();
+  }
+  for (const phoneBar of ["floating", "docked"]) {
+    const model = structuredClone(layout);
+    model.root.config.phoneBar = phoneBar;
+    const p = await open(390, 844, "#work", model);
+    const bar = await p.locator(".sdtb").boundingBox();
+    strictEqual(bar.x > 0 && bar.y + bar.height < 844, phoneBar === "floating");
+    strictEqual(Math.round(bar.width) === 390, phoneBar === "docked");
+    await p.close();
+  }
+});
+
+test("an explicit pin or unpin holds across split navigation at 1440", async () => {
+  const p = await open(1440, 900, "#work");
+  const side = () => p.$eval(".sd", (e) => [e.getAttribute("data-side"), e.querySelector(".sdpin").getAttribute("aria-pressed")]);
+  deepStrictEqual(await side(), ["pinned", "true"]);
+  await p.locator(".sdpin").click();
+  await p.mouse.move(900, 400);
+  await p.waitForFunction(() => document.querySelector(".sd").getAttribute("data-side") === "rail");
+  await p.locator('.sdp .sdk[href="#inbox"]').first().click();
+  await p.waitForFunction(() => location.hash === "#inbox");
+  await p.mouse.move(900, 400);
+  await p.waitForTimeout(800);
+  deepStrictEqual(await side(), ["rail", "false"]);
+  await p.mouse.move(30, 400);
+  await p.waitForFunction(() => document.querySelector(".sd").getAttribute("data-side") === "open");
+  await p.locator(".sdpin").click();
+  await p.locator('.sdp .sdk[href="#work"]').first().click();
+  await p.waitForFunction(() => location.hash === "#work");
+  await p.mouse.move(900, 400);
+  await p.waitForTimeout(800);
+  deepStrictEqual(await side(), ["pinned", "true"]);
+  await p.close();
 });

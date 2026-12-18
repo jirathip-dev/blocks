@@ -178,3 +178,22 @@ test("a tap on a chip of a choice with no action moves its pick in the page, and
   chip(many)[0].onclick();
   deepStrictEqual(on(many), [["false", false], ["true", true]]);
 });
+
+test("across wraps plain answers while keeping free text and the answer action", async () => {
+  const posts = [];
+  const b = { type: "choice", id: "q", across: true, action: "answer", options: [{ label: "Daily", value: "day" }], other: { placeholder: "Other" } };
+  const e = render(b, ctx({ act: async (a) => (posts.push(a), true) }));
+  ok(e.classList.contains("answers-across"));
+  const more = all(e).find((x) => x.tagName === "DETAILS");
+  strictEqual(more.open, false);
+  strictEqual(more.children[0].textContent, "Other");
+  const restored = render(b, ctx({ store: { get: () => "custom answer", put() {} } }));
+  strictEqual(all(restored).find((x) => x.tagName === "DETAILS").open, true);
+  const only = render({ ...b, options: [] }, ctx());
+  ok(!all(only).some((x) => x.tagName === "DETAILS"));
+  ok(all(e).some((x) => x.tagName === "INPUT"));
+  await picks(e)[0].onclick();
+  deepStrictEqual(posts[0].values, { choice: "day" });
+  ok(!render({ ...b, across: false }, ctx()).classList.contains("answers-across"));
+  ok(!render({ ...fixture("choice-icon"), across: true }, ctx()).classList.contains("answers-across"));
+});

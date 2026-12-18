@@ -14,3 +14,4 @@
 .hvf{justify-content:flex-end}
 .hvg,.hvx{display:none}
 @media (max-width:599px){.hvc{inset:auto 0 0 0;inline-size:100%;max-inline-size:none;max-block-size:var(--hv-sheet);border-radius:var(--radius) var(--radius) 0 0}.hvc::backdrop{background:var(--scrim)}.hvg{display:block;align-self:center;inline-size:var(--hv-grip);block-size:var(--hv-bar);border-radius:var(--r-pill);background:var(--line)}.hvx{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;margin-inline-start:auto}}
+@media (max-width:599px){.hva>.hvt[role=button]{min-height:var(--hit);align-content:center}}

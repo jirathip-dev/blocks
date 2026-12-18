@@ -1,3 +1,4 @@
+import { checkedNavigation } from "../navigation.ts";
 import { btn, el, h } from "../render/dom.ts";
 import { isScreen, type Resolved } from "./layout.ts";
 import { current, format, parse, type Route } from "./route.ts";
@@ -142,6 +143,7 @@ export function split(root: Resolved, kit: Kit): Split {
   list.dataset["slot"] = "main";
   const [body, lead] = [el("div", "b-detail__body"), btn("", "b-back")];
   const box = h("div", "b-split", ...sides, list, h("section", "b-detail", h("div", "b-detail__head", lead), body));
+  for (const [name, value] of Object.entries(checkedNavigation(config))) box.setAttribute(name, value);
   const det = slot("detail")[0];
   const home = mains.find((n) => n.id === config["home"]) ?? mains[0];
   const x: State = { kit, mains, home, det, sides, box, list, body, lead, route: { node: "" }, opener: null, heading: false, top: 0 };

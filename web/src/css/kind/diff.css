@@ -22,3 +22,9 @@ font:var(--fs-meta)/1.5 var(--font-code,ui-monospace,SFMono-Regular,Menlo,monosp
 .dfd:not([open])>summary::before{content:"▸"}
 .dfz{color:var(--mute);padding:var(--s1) var(--s3) var(--s1) calc(var(--s3) + var(--s1));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .dfu[open]>.dfz{display:none}
+.dfl.add{background:color-mix(in oklab,var(--g) var(--hover),var(--bg))}
+.dfl.del{background:color-mix(in oklab,var(--r) var(--hover),var(--bg))}
+.dfd>summary{align-items:center;min-height:var(--ctl);padding-block:var(--s1)}
+.dfd>summary:hover{background:color-mix(in oklab,var(--fg) var(--hover),var(--bg))}
+@media(max-width:599px){.dfd>summary{min-height:var(--hit)}}
+.dfl:is(.add,.del) :is(.dfm,.dfn){color:var(--fg)}

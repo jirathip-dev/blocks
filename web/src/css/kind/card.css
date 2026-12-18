@@ -28,3 +28,8 @@
 .fold .main{max-width:40%}
 .b-card__subtitle{color:var(--tc,var(--mute))}
 .b-card__divider{border:0;border-top:1px solid var(--line);margin:var(--s2) 0}
+.card.tap{cursor:pointer}
+.card.tap:hover{border-color:var(--mute)}
+.card>.ch>.card-open{display:block;min-width:0;max-width:100%;min-height:0;height:auto;margin:0;padding:0;border:0;box-shadow:none;background:none;color:inherit;text-align:start;white-space:normal;font:inherit;text-decoration:none}
+.card>.ch>.card-open:focus-visible{outline:var(--ring) solid var(--l)}
+@media(max-width:599px){.card>.ch>.card-open{display:flex;align-items:center;min-width:var(--hit);min-height:var(--hit)}}

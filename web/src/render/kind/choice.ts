@@ -22,6 +22,7 @@ function drawn(b: Choice, c: Ctx): HTMLElement {
   const tiled = form === "tiles";
   const picked = Array.isArray(b.selected) ? b.selected[0] : b.selected;
   const s = el("div", tiled ? "choice as-surface tiles" : "choice as-surface");
+  if (form === "answers" && b.across) s.classList.add("answers-across");
   if (form === "cards") s.append(cards(b, c));
   const opts = form === "cards" ? [] : [...b.options].sort((x, y) => Number(y.value === b.recommended) - Number(x.value === b.recommended));
   for (const o of opts) {
@@ -36,22 +37,27 @@ function drawn(b: Choice, c: Ctx): HTMLElement {
   const dflt = b.default;
   const other = b.other;
   if (dflt) s.append(h("p", "m", ticked({ until: dflt.until, label: dflt.label })));
-  if (other) {
-    const f = el("form", "other");
-    const i = el("input");
-    Object.assign(i, { name: "other", placeholder: other.placeholder ?? "other…", autocomplete: "off" });
-    draft(i, `draft:${c.screen}:${String(b.id)}:other`, c.store);
-    const go = btn("send", "", undefined, b.action);
-    go.type = "submit";
-    f.append(i, go);
-    f.onsubmit = (e) => {
-      e.preventDefault();
-      if (i.value.trim())
-        c.act({ action: b.action, block: b.id, values: { ...b.values, choice: other.for ?? "", other: i.value } }, go).then((ok) => ok && sent(f, c.store));
-    };
-    s.append(f);
-  }
+  if (other) s.append(otherAnswer(b, other, c, form === "answers" && Boolean(b.across) && b.options.length > 0));
   return s;
+}
+
+function otherAnswer(b: Choice, other: NonNullable<Choice["other"]>, c: Ctx, folded: boolean): HTMLElement {
+  const f = el("form", "other");
+  const i = el("input");
+  Object.assign(i, { name: "other", placeholder: other.placeholder ?? "other…", autocomplete: "off" });
+  draft(i, `draft:${c.screen}:${String(b.id)}:other`, c.store);
+  const go = btn("send", "", undefined, b.action);
+  go.type = "submit";
+  f.append(i, go);
+  f.onsubmit = (e) => {
+    e.preventDefault();
+    if (i.value.trim())
+      c.act({ action: b.action, block: b.id, values: { ...b.values, choice: other.for ?? "", other: i.value } }, go).then((ok) => ok && sent(f, c.store));
+  };
+  if (!folded) return f;
+  const more = h("details", "answer-other", h("summary", "", other.placeholder?.trim() || "Other…"), f);
+  more.open = Boolean(i.value);
+  return more;
 }
 
 const pic = (src: string | null | undefined): HTMLElement => {

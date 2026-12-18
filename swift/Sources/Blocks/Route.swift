@@ -31,16 +31,19 @@ public struct Route: Sendable, Equatable, Hashable, Codable {
         return "#" + node + part("/", esc(rest)) + part("?", esc(query)) + part("~", detail)
     }
 
-    /// The index of the link whose href best matches: same node, its rest a whole-segment prefix of ours, the longest.
+    /// Choose the longest matching path, then the most specific matching query, ignoring detail.
     public func current(_ hrefs: [String]) -> Int? {
         let mine = rest ?? ""
-        var best: (Int, Int)?
+        let params = Set(query?.split(separator: "&") ?? [])
+        var best: (Int, Int, Int)?
         for (i, href) in hrefs.enumerated() where href.hasPrefix("#") {
             let link = Route(parsing: href)
             let at = link.rest ?? ""
             let under = at.isEmpty || mine == at || mine.hasPrefix(at + "/")
-            if link.node == node, under, best.map({ at.count > $0.0 }) ?? true { best = (at.count, i) }
+            let required = link.query?.split(separator: "&") ?? []
+            guard link.node == node, under, required.allSatisfy(params.contains) else { continue }
+            if best.map({ (at.count, required.count) > ($0.0, $0.1) }) ?? true { best = (at.count, required.count, i) }
         }
-        return best?.1
+        return best?.2
     }
 }

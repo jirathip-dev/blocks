@@ -1,9 +1,9 @@
 import { toneVar } from "../../core/text.ts";
 import type { Card } from "../../gen/types.ts";
-import { toggle } from "../act.ts";
+import { acts, sends, toggle, urlOf } from "../act.ts";
 import { kids } from "../block.ts";
 import type { Ctx } from "../ctx.ts";
-import { btn, el, h } from "../dom.ts";
+import { btn, el, h, href } from "../dom.ts";
 import { menu } from "../menu.ts";
 import { badge, chips } from "../badge.ts";
 import { ticked, tone } from "../text.ts";
@@ -27,6 +27,24 @@ function cardFold(b: Card, k: HTMLElement, c: Ctx, shut: boolean): HTMLElement {
   return line;
 }
 
+function cardOpen(b: Card, tap: NonNullable<Card["tap"]>, title: HTMLElement, k: HTMLElement, c: Ctx): HTMLElement {
+  const url = urlOf(tap);
+  const target = url ? href(el("a", "card-open"), url) : acts(el("button", "card-open"), sends(tap));
+  if (!url) {
+    target.setAttribute("type", "button");
+    target.onclick = () => c.tap(tap);
+  }
+  if (tap.sheet) target.dataset["sheet"] = tap.sheet;
+  target.setAttribute("aria-label", b.title || b.id || "Open");
+  target.append(title);
+  k.classList.add("tap");
+  k.onclick = (e) => {
+    if (!(e.target instanceof Element) || e.target.closest("a,button,input,select,textarea,summary,[role=button],[role=link],[contenteditable],.tap:not(.card),.card .card")) return;
+    if (!window.getSelection()?.toString()) target.click();
+  };
+  return target;
+}
+
 export function card(b: Card, c: Ctx): HTMLElement {
   const cv = toneVar(b.tone);
   const k = el("div", `card as-surface ${b.tone ?? ""}${cv ? " toned" : ""} k-${b.kind ?? ""}`);
@@ -48,7 +66,9 @@ export function card(b: Card, c: Ctx): HTMLElement {
     dot.setAttribute("aria-hidden", "true");
     head.append(dot);
   }
-  head.append(h("b", "b-card__title as-title-label", b.title ?? ""));
+  const title = h("b", "b-card__title as-title-label", b.title ?? "");
+  const tap = b.tap;
+  head.append(tap ? cardOpen(b, tap, title, k, c) : title);
   if (b.badge) head.append(" ", badge("b-card__badge", b.badge));
   if (b.meta) head.append(" ", h("span", "m", ticked(b.meta)));
   if (avatars.length) {
@@ -68,7 +88,7 @@ export function card(b: Card, c: Ctx): HTMLElement {
   if (headButtons && bar) head.append(bar);
   const more = menu("menu", "⋯", b.menu ?? [], "", c, { block: b.id, said: `More ${b.title ?? ""}`.trim() });
   head.append(...more);
-  if (b.title || b.badge || b.dot || avatars.length || headButtons || more.length) k.append(head);
+  if (tap || b.title || b.badge || b.dot || avatars.length || headButtons || more.length) k.append(head);
   k.append(...chips("div", "b-card__badges", "b-card__badge", badges, c));
   if (b.subtitle) {
     const s = tone(b.subtitle);

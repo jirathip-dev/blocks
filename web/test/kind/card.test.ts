@@ -228,3 +228,19 @@ test("card buttons_at header places buttons beside the title at 1440, wraps unde
 
   await web.page.setViewportSize({ width: 390, height: 900 });
 });
+
+test("a card opens its sheet from its title, keyboard and background without stealing a nested action", async () => {
+  const p = web.page;
+  await p.evaluate(() => {
+    const root = document.getElementById("root");
+    const tap = (t) => (root.dataset.calls = (root.dataset.calls ?? "") + t.sheet);
+    const ctx = { screen: "s", act: async () => true, tap, open: new Set(), theme: window.B.plain, store: { get: () => null, put: () => {} } };
+    const card = { type: "card", id: "task", title: "Deliver", subtitle: "Queued", tap: { sheet: "/history" }, buttons: [{ type: "button", label: "Edit", tap: { sheet: "/edit" } }] };
+    root.replaceChildren(window.B.render({ type: "screen", id: "s", blocks: [card] }, ctx));
+  });
+  await p.getByText("Deliver", { exact: true }).click();
+  await p.getByRole("button", { name: "Deliver" }).press("Enter");
+  await p.getByText("Queued", { exact: true }).click();
+  await p.getByRole("button", { name: "Edit" }).click();
+  strictEqual(await p.locator("#root").getAttribute("data-calls"), "/history/history/history/edit");
+});

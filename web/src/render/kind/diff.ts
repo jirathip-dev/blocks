@@ -1,5 +1,6 @@
 import { diffFolds, diffHead, diffMark, diffNumbers } from "../../core/kind/diff.ts";
 import type { Diff, Hunk } from "../../gen/types.ts";
+import { coloured, drawRuns } from "../text.ts";
 import { fallback } from "../block.ts";
 import type { Ctx } from "../ctx.ts";
 import { el, h } from "../dom.ts";
@@ -10,12 +11,16 @@ const fold = (d: HTMLDetailsElement, key: string, shut: boolean, c: Ctx) => {
   return d;
 };
 
-const line = (l: string, at: [string, string] | undefined) =>
-  h("div", `dfl ${diffMark(l)}`, ...(at ? at.map((n) => h("i", "dfn", n)) : []), h("i", "dfm", l.slice(0, 1) || " "), l.slice(1));
+function line(l: string, at: [string, string] | undefined, lang: string) {
+  const body = l.slice(1);
+  const runs = body.length <= 8192 ? coloured(lang, body)?.[0] : undefined;
+  const content = runs && runs.map((r) => r[1]).join("") === body ? drawRuns(runs) : [body];
+  return h("div", `dfl ${diffMark(l)}`, ...(at ? at.map((n) => h("i", "dfn", n)) : []), h("i", "dfm", l.slice(0, 1) || " "), ...content);
+}
 
-function hunk(k: Hunk, key: string, c: Ctx): HTMLElement[] {
+function hunk(k: Hunk, key: string, c: Ctx, lang: string): HTMLElement[] {
   const at = diffNumbers(k.old, k.new, k.lines);
-  const rows = k.lines.map((l, i) => line(l, at?.[i]));
+  const rows = k.lines.map((l, i) => line(l, at?.[i], lang));
   const out: HTMLElement[] = [h("div", "dfk", k.at)];
   let i = 0;
   for (const [from, to] of diffFolds(k.lines)) {
@@ -35,7 +40,8 @@ export function diff(b: Diff, c: Ctx): HTMLElement {
   const root = el("div", "df");
   root.setAttribute("role", "group");
   root.setAttribute("aria-label", b.file);
-  const box = () => h("div", "dfb", ...b.hunks.flatMap((k, i) => hunk(k, `${key}:${i}`, c)));
+  const lang = b.file.split(".").pop() ?? "";
+  const box = () => h("div", "dfb", ...b.hunks.flatMap((k, i) => hunk(k, `${key}:${i}`, c, lang)));
   if (!v.hunks) root.append(h("div", "dfh", ...parts));
   else root.append(fold(h("details", "dfd", h("summary", "dfh", ...parts), box()), key, b.folded === true, c));
   return root;

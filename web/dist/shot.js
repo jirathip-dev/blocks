@@ -10124,7 +10124,8 @@ init_dom();
 
 // src/sidebar.ts
 var HOVER_IN = 150;
-var HOVER_OUT = 300;
+var HOVER_OUT = 550;
+var FLYOUT_OUT = 300;
 var WIDE4 = "(min-width: 600px)";
 function flyouts(root, signal, rail2, hold) {
   let at5 = null;
@@ -10134,6 +10135,8 @@ function flyouts(root, signal, rail2, hold) {
     clearTimeout(wait);
     if (!at5) return;
     if (at5.sub.matches(":popover-open")) at5.sub.hidePopover();
+    at5.sub.removeAttribute("popover");
+    at5.sub.hidden = at5.hidden;
     at5.by.setAttribute("aria-expanded", String(!at5.sub.hidden));
     at5 = null;
   };
@@ -10143,17 +10146,19 @@ function flyouts(root, signal, rail2, hold) {
     const keep2 = at5?.sub === sub && at5.held;
     if (at5?.sub !== sub) shut5();
     const r = by.getBoundingClientRect();
+    const hidden4 = at5?.hidden ?? sub.hidden;
+    sub.hidden = false;
     sub.popover = "manual";
     sub.style.top = `${r.top}px`;
     sub.style.left = `${r.right}px`;
     if (!sub.matches(":popover-open")) sub.showPopover();
     by.setAttribute("aria-expanded", "true");
-    at5 = { by, sub, held: held6 || keep2 };
+    at5 = { by, sub, hidden: hidden4, held: held6 || keep2 };
   };
   const later = () => {
     if (!at5 || at5.held) return;
     clearTimeout(wait);
-    wait = setTimeout(shut5, HOVER_OUT);
+    wait = setTimeout(shut5, FLYOUT_OUT);
   };
   for (const by of root.querySelectorAll("button.sdk[aria-controls]:not(.sdm)")) {
     const sub = root.querySelector(`#${CSS.escape(by.getAttribute("aria-controls") ?? "")}`);
@@ -10168,18 +10173,29 @@ function flyouts(root, signal, rail2, hold) {
     by.addEventListener("pointerleave", later, o);
     sub.addEventListener("pointerenter", () => clearTimeout(wait), o);
     sub.addEventListener("pointerleave", later, o);
+    sub.addEventListener("click", (e) => {
+      if (at5?.sub === sub && e.target instanceof Element && e.target.closest("a[href]")) shut5();
+    }, o);
   }
   const outside2 = (e) => at5 && e.target instanceof Node && !at5.sub.contains(e.target) && !at5.by.contains(e.target) && shut5();
   document.addEventListener("pointerdown", outside2, { signal, capture: true });
-  document.addEventListener("keydown", (e) => {
-    if (!at5 || e.key !== "Escape") return;
-    e.preventDefault();
-    const { by, sub } = at5;
-    const back2 = sub.contains(document.activeElement);
-    shut5();
-    if (back2) by.focus();
-  }, { signal, capture: true });
+  escapes(signal, () => at5, shut5);
   return { shut: shut5, open: () => at5 !== null };
+}
+function escapes(signal, at5, shut5) {
+  document.addEventListener("keydown", (e) => {
+    const fly2 = at5();
+    if (!fly2 || e.key !== "Escape") return;
+    e.preventDefault();
+    const back2 = fly2.sub.contains(document.activeElement);
+    shut5();
+    if (back2) fly2.by.focus();
+  }, { signal, capture: true });
+}
+function showPin(pin2, pinned, lang) {
+  pin2.setAttribute("aria-pressed", String(pinned));
+  pin2.title = word(lang, pinned ? "unpinSide" : "pinSide");
+  pin2.setAttribute("aria-label", pin2.title);
 }
 function toggles(root, signal, open2) {
   for (const g of root.querySelectorAll("button.sdk[aria-controls]:not(.sdm)")) {
@@ -10244,15 +10260,15 @@ function behave(root, key4, store, asked2, sheet7, open2, lang) {
     fly2.shut();
     shown10 = s;
     root.dataset["side"] = shown10 === "rail" && pinned ? "pinned" : shown10;
-    pin2.setAttribute("aria-pressed", String(pinned));
-    pin2.setAttribute("aria-label", word(lang, pinned ? "unpinSide" : "pinSide"));
+    showPin(pin2, pinned, lang);
   };
   const menuOpen = () => Boolean(panel2.querySelector(".sdf .mnu:popover-open"));
   const hover = (s, ms) => (e) => {
     const mouse = !(e instanceof PointerEvent) || e.pointerType === "mouse";
     const inside2 = s === "rail" && e instanceof FocusEvent && e.relatedTarget instanceof Node && panel2.contains(e.relatedTarget);
-    if (!mouse || inside2 || pinned || fly2.open() || menuOpen() || shown10 !== (s === "open" ? "rail" : "open")) return;
+    if (!mouse || inside2 || pinned || fly2.open() || menuOpen()) return;
     clearTimeout(timer);
+    if (shown10 === s) return;
     timer = setTimeout(() => to2(s), ms);
   };
   const drop2 = () => {
@@ -10279,7 +10295,7 @@ function behave(root, key4, store, asked2, sheet7, open2, lang) {
     }
   });
   toggles(root, signal, open2);
-  to2("rail");
+  to2(!pinned && root.dataset["side"] === "open" && panel2.matches(":hover") ? "open" : "rail");
   return () => {
     fly2.shut();
     life.abort();
@@ -11237,13 +11253,13 @@ function md2(s, refs, th3 = false) {
     const [lang, body6] = splitFence(part3);
     const head7 = h4("div", "pcode-h", null, lang ? h4("span", "pcode-l", null, lang) : null, (0, import_react4.createElement)(CodeCopy, { text: body6, th: th3 }));
     const runs = coloured2(lang, body6);
-    const drawn6 = runs ? runs.flatMap((r, i) => i ? ["\n", ...drawRuns(r)] : drawRuns(r)) : [body6];
+    const drawn6 = runs ? runs.flatMap((r, i) => i ? ["\n", ...drawRuns2(r)] : drawRuns2(r)) : [body6];
     return h4("div", "pcode", null, head7, h4("pre", "", null, h4("code", [lang ? `lang-${lang}` : "", runs ? "sx" : ""].filter(Boolean).join(" "), null, ...drawn6)));
   };
   return String(s ?? "").split("```").flatMap((part3, i) => i % 2 ? [cb(part3)] : inline(i > 0 && part3.startsWith("\n") ? part3.slice(1) : part3, stages));
 }
 var SourceIndexContext = (0, import_react4.createContext)(/* @__PURE__ */ new Map());
-var drawRuns = (runs) => runs.map(([r, t]) => r ? h4("span", roleClass(r), null, t) : t);
+var drawRuns2 = (runs) => runs.map(([r, t]) => r ? h4("span", roleClass(r), null, t) : t);
 var coloured2 = (lang, text8) => codeLang(lang) ? codeLines(lang, text8) : void 0;
 function lineNo(n, g) {
   const tap = g.tap;
@@ -11256,14 +11272,14 @@ function renderCode(text8, lang, hl, startLine, wrapCode, runs, g, digits = 0) {
   if (!hl.size && !g) {
     if (!runs) return wrapCode ? h4("code", lang, null, text8) : text8;
     const shown10 = runs.slice(0, text8.split("\n").length);
-    return h4("code", sx, null, ...shown10.flatMap((r, i) => i ? ["\n", ...drawRuns(r)] : drawRuns(r)));
+    return h4("code", sx, null, ...shown10.flatMap((r, i) => i ? ["\n", ...drawRuns2(r)] : drawRuns2(r)));
   }
   const cls = sx ? `${sx} clns` : "clns";
   const rows5 = text8.split("\n").map((line7, i) => {
     const at5 = startLine + i;
     const lit3 = hl.has(at5) || g?.mark != null && g.mark === g.first + at5 - 1;
     const r = runs?.[i];
-    const body6 = r ? drawRuns(r) : [line7];
+    const body6 = r ? drawRuns2(r) : [line7];
     const c = lit3 ? "cln hl" : "cln";
     return g ? h4("span", c, { key: at5 }, lineNo(g.first + at5 - 1, g), h4("span", "ctx", null, ...body6)) : h4("span", c, { key: at5 }, ...body6);
   });

@@ -10,7 +10,14 @@ pub use capability::{capabilities, required_capabilities, Capability, ScreenFaul
 const NAV: Component = Component {
     kind: "nav",
     slots: &["side", "main", "menu", "detail"],
-    config: &["home", "thread"],
+    config: &[
+        "home",
+        "thread",
+        "paneSpacing",
+        "desktopRail",
+        "phoneBar",
+        "navSelection",
+    ],
 };
 const SCREEN: &[&str] = &["key"];
 const MAX_BYTES: usize = 64 * 1024;
@@ -64,13 +71,17 @@ impl Route {
         )
     }
 
-    /// The index of the link whose href best matches: same node, its rest a whole-segment prefix of ours, the longest.
+    /// Choose the longest matching path, then the most specific matching query, ignoring detail.
     pub fn current(&self, hrefs: &[&str]) -> Option<usize> {
         let rest = self.rest.as_deref().unwrap_or_default();
         let score = |href: &str| {
             let l = Self::parse(href.strip_prefix('#')?);
             let at = l.rest.as_deref().unwrap_or_default();
-            (l.node == self.node && whole_segment_under(rest, at)).then_some(at.len())
+            let required = l.query.as_deref().into_iter().flat_map(|q| q.split('&'));
+            let matches = required
+                .clone()
+                .all(|q| self.query.as_deref().is_some_and(|v| v.split('&').any(|x| x == q)));
+            (l.node == self.node && whole_segment_under(rest, at) && matches).then_some((at.len(), required.count()))
         };
         let found = hrefs.iter().enumerate().filter_map(|(i, h)| Some((score(h)?, i)));
         found.rev().max_by_key(|&(s, _)| s).map(|(_, i)| i)
@@ -414,6 +425,22 @@ fn word<T: for<'de> Deserialize<'de>>(s: &str) -> Option<T> {
     serde_json::from_value(Value::String(s.into())).ok()
 }
 
+fn unsupported_nav_option(config: &Map<String, Value>) -> Option<&'static str> {
+    [
+        ("paneSpacing", &["compact", "comfortable"][..]),
+        ("desktopRail", &["flush", "inset", "floating"][..]),
+        ("phoneBar", &["floating", "docked"][..]),
+        ("navSelection", &["fill", "marker"][..]),
+    ]
+    .into_iter()
+    .find(|(key, options)| {
+        config
+            .get(*key)
+            .is_some_and(|v| !v.as_str().is_some_and(|value| options.contains(&value)))
+    })
+    .map(|(key, _)| key)
+}
+
 struct Reader<'c> {
     c: &'c Contract,
     ids: HashSet<String>,
@@ -471,6 +498,11 @@ impl Reader<'_> {
         let (slots, keys) = component.map_or((&[][..], SCREEN), |c| (c.slots, c.config));
         if let Some(k) = config.keys().find(|k| !keys.contains(&k.as_str())) {
             return Err(fail("unknown config", k));
+        }
+        if kind == "nav" {
+            if let Some(key) = unsupported_nav_option(&config) {
+                return Err(fail("unsupported navigation option", key));
+            }
         }
         if component.is_none() {
             self.key(&config).map_err(|(what, bad)| fail(what, &bad))?;

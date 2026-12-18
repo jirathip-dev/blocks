@@ -38,7 +38,7 @@
 .pfolded{margin:var(--s3) 0}
 .pfold{display:flex;align-items:center;min-height:var(--hit);padding:0 var(--s2);color:var(--l);cursor:pointer}
 .pfolded>details[open]>summary{display:none}
-.pfolded>details>pre{padding-top:0}
+.pfolded>details[open]>pre{padding-top:0}
 .pfolded:has(>details[open])>pre{padding-bottom:0}
 .prose :is(p,li,blockquote,h1,h2,h3,h4,h5,h6){white-space:pre-line}
 .prose [data-depth]{--depth:1;margin-inline-start:calc(var(--depth) * var(--pr-i))}
@@ -57,3 +57,4 @@
 .prose .ptable :is(th,td){padding-block:max(var(--s1),calc(.22 * var(--pr-f)));padding-inline:max(var(--s2),calc(.45 * var(--pr-i)))}
 .ptable [data-align=center]{text-align:center}
 .ptable [data-align=end]{text-align:end}
+:is(.scr,.scr-main)>.prose:has(>.pcode.lined:only-child){max-width:100%;width:100%;min-width:0}

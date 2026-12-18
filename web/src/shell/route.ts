@@ -21,16 +21,19 @@ export function format(r: Route): string {
   return `#${r.node}${part("/", esc(r.rest))}${part("?", esc(r.query))}${part("~", r.detail)}`;
 }
 
-/// The index of the link whose href best matches: same node, its rest a whole-segment prefix of ours, the longest.
+/// Choose the longest matching path, then the most specific matching query, ignoring detail.
 export function current(r: Route, hrefs: string[]): number | undefined {
   const mine = r.rest ?? "";
-  let best: [number, number] | undefined;
+  const params = new Set(r.query?.split("&"));
+  let best: [number, number, number] | undefined;
   hrefs.forEach((href, i) => {
     if (!href.startsWith("#")) return;
     const link = parse(href);
     const at = link.rest ?? "";
     const under = !at || mine === at || mine.startsWith(`${at}/`);
-    if (link.node === r.node && under && (!best || at.length > best[0])) best = [at.length, i];
+    const required = link.query?.split("&") ?? [];
+    if (link.node !== r.node || !under || !required.every((q) => params.has(q))) return;
+    if (!best || at.length > best[0] || (at.length === best[0] && required.length > best[1])) best = [at.length, required.length, i];
   });
-  return best?.[1];
+  return best?.[2];
 }

@@ -28,3 +28,4 @@ export { Refused } from "./shell/source.ts";
 export { adopt };
 
 if (typeof document !== "undefined" && document.getElementById?.("blocks-screen")) adopt();
+export { navigationProps, type NavigationStyle } from "./navigation.ts";

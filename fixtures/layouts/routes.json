@@ -16,10 +16,13 @@
     { "route": { "node": "a", "rest": "b~c", "query": "q=~", "detail": "d~e" }, "hash": "#a/b%7Ec?q=%7E~d~e" },
     { "route": { "node": "inbox" }, "hash": "#inbox" }
   ],
-  "links": ["#inbox", "#issues", "#threads/t4", "#threads/t2", "#threads", "https://example.com/issues", "#issues/open"],
+  "links": ["#inbox", "#issues", "#threads/t4", "#threads/t2", "#threads", "https://example.com/issues", "#issues/open", "#issues?view=queued", "#issues?view=done"],
   "current": [
     { "hash": "#issues", "link": 1 },
     { "hash": "#issues/open~issue?id=52", "link": 6 },
+    { "hash": "#issues?view=queued", "link": 7 },
+    { "hash": "#issues?fleet=a&view=done~/issue/9", "link": 8 },
+    { "hash": "#issues?view=unknown", "link": 1 },
     { "hash": "#issues/opened", "link": 1 },
     { "hash": "#threads/t4", "link": 2 },
     { "hash": "#threads/t9?x=1", "link": 4 },

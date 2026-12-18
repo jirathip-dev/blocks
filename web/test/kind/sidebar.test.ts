@@ -77,9 +77,15 @@ for (const adapter of ["html", "react"]) {
     deepStrictEqual([await state(page), await width(page), await left(page, ".list")], ["open", 224, 72]);
     ok(await page.isVisible(".sdp .sdgt"), "group titles show when open");
     await page.mouse.move(900, 300);
-    await page.clock.runFor(200);
+    await page.clock.runFor(400);
     strictEqual(await state(page), "open");
-    await page.clock.runFor(200);
+    await page.mouse.move(30, 300);
+    await page.clock.runFor(600);
+    strictEqual(await state(page), "open", "re-entry cancels a pending close");
+    await page.locator('.sdp a[href="#inbox"]').first().click();
+    strictEqual(await page.evaluate(() => localStorage.getItem("sidebar-pin:side")), null);
+    await page.mouse.move(900, 300);
+    await page.clock.runFor(600);
     deepStrictEqual([await state(page), await width(page)], ["rail", 64]);
     await page.locator(".sdb").focus();
     await page.clock.runFor(200);
@@ -93,6 +99,7 @@ for (const adapter of ["html", "react"]) {
     const page = await open(1440, adapter);
     const group = page.locator(".sdp button.sdk[aria-controls]").first();
     const id = await group.getAttribute("aria-controls");
+    await page.$eval(`#${id}`, e => { e.hidden = true; });
     const flown = () => page.$eval(`#${id}`, (e) => e.matches(":popover-open"));
     const at = await group.boundingBox();
     await page.mouse.move(at.x + at.width / 2, at.y + at.height / 2);
@@ -105,6 +112,7 @@ for (const adapter of ["html", "react"]) {
     deepStrictEqual(await page.$eval(`#${id}`, (e) => [getComputedStyle(e, "::backdrop").backgroundColor, document.querySelectorAll("dialog[open]").length]), ["rgba(0, 0, 0, 0)", 0], "no dimmed backdrop");
     await page.keyboard.press("Escape");
     strictEqual(await flown(), false, "Escape closes it");
+    deepStrictEqual(await page.$eval(`#${id}`, e => [e.hidden, e.hasAttribute("popover")]), [true, false]);
     await page.mouse.move(900, 300);
     await page.clock.runFor(400);
     await group.click();
@@ -117,6 +125,9 @@ for (const adapter of ["html", "react"]) {
     await page.mouse.move(900, 300);
     await page.clock.runFor(400);
     strictEqual(await flown(), false, "a hover alone closes after the pointer leaves");
+    await group.click();
+    await page.locator(`#${id} a`).first().click();
+    strictEqual(await flown(), false, "selecting a destination dismisses a held group");
     await page.close();
   });
 
@@ -126,6 +137,7 @@ for (const adapter of ["html", "react"]) {
     await page.clock.runFor(200);
     const pin = page.locator(".sdpin");
     deepStrictEqual([await pin.getAttribute("aria-pressed"), await pin.getAttribute("aria-label")], ["false", "pin sidebar"]);
+    strictEqual(await pin.getAttribute("title"), "pin sidebar");
     await pin.click();
     await page.mouse.move(900, 300);
     await page.clock.runFor(500);

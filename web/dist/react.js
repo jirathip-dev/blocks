@@ -6790,17 +6790,17 @@ function fieldFromColumn(b, col) {
   else if (col.kind === "date") kind = "date";
   else if (col.kind === "check") kind = "bool";
   else return null;
-  let options2;
-  if (col.kind === "pick") options2 = col.options ?? void 0;
+  let options3;
+  if (col.kind === "pick") options3 = col.options ?? void 0;
   else if (col.kind === "tone" || col.kind === "text") {
     const vals = facets(b, col);
-    if (vals.length) options2 = vals.map((v) => ({ value: v, label: v }));
+    if (vals.length) options3 = vals.map((v) => ({ value: v, label: v }));
   }
   return {
     id: col.id,
     label: col.label,
     kind,
-    ...options2 ? { options: options2 } : {},
+    ...options3 ? { options: options3 } : {},
     ...col.unit ? { unit: col.unit } : {},
     ...col.currency ? { currency: col.currency } : {},
     ...col.era ? { era: col.era } : {}
@@ -8069,8 +8069,8 @@ function bar2(o, t) {
     v["into"] = e.currentTarget.value;
     o.again();
   };
-  const options2 = t.groups.map((g) => h("option", "", { value: g }, g));
-  const groups2 = t.groups.length ? h("label", "mkgp", null, h("span", "m", null, word5(o.lang, "into")), h("select", "", { "aria-label": word5(o.lang, "intoGroup"), value: t.into, onChange: into }, ...options2)) : null;
+  const options3 = t.groups.map((g) => h("option", "", { value: g }, g));
+  const groups2 = t.groups.length ? h("label", "mkgp", null, h("span", "m", null, word5(o.lang, "into")), h("select", "", { "aria-label": word5(o.lang, "intoGroup"), value: t.into, onChange: into }, ...options3)) : null;
   const right = h("div", "mkr", null, b.remove ? remove(o, t.sel) : null, ...t.zoom ? zoom(o, t.zoom) : []);
   return h("div", "mkbar", null, h("div", "mktl", { role: "toolbar", "aria-label": "Marks" }, ...tools2), groups2, right);
 }
@@ -8993,8 +8993,8 @@ function input2(k, r, i, x, bad) {
     onChange: put
   };
   if (x.type !== "picker") return h("input", "", { ...own5, type: "text", autoComplete: "off", placeholder: hint2(x) ?? "", inputMode: num7(k, x) ? "decimal" : "text" });
-  const options2 = "options" in x && Array.isArray(x.options) ? x.options.map(String) : [];
-  return h("select", "", own5, ...["", ...options2].map((o) => h("option", "", { key: o, value: o }, o || (hint2(x) ?? "choose\u2026"))));
+  const options3 = "options" in x && Array.isArray(x.options) ? x.options.map(String) : [];
+  return h("select", "", own5, ...["", ...options3].map((o) => h("option", "", { key: o, value: o }, o || (hint2(x) ?? "choose\u2026"))));
 }
 function box(k, r, i, x, bad) {
   const v = ro(k, x) ? h("span", "lqv", { "data-row": r.id, "data-cell": x.name }, shown5(k, r, x)) : input2(k, r, i, x, bad);
@@ -10436,7 +10436,8 @@ import { actionOf as actionOf5, haptic as haptic8, linkable as linkable8, sideCo
 
 // src/sidebar.ts
 var HOVER_IN = 150;
-var HOVER_OUT = 300;
+var HOVER_OUT = 550;
+var FLYOUT_OUT = 300;
 var WIDE4 = "(min-width: 600px)";
 function flyouts(root, signal, rail2, hold) {
   let at3 = null;
@@ -10446,6 +10447,8 @@ function flyouts(root, signal, rail2, hold) {
     clearTimeout(wait);
     if (!at3) return;
     if (at3.sub.matches(":popover-open")) at3.sub.hidePopover();
+    at3.sub.removeAttribute("popover");
+    at3.sub.hidden = at3.hidden;
     at3.by.setAttribute("aria-expanded", String(!at3.sub.hidden));
     at3 = null;
   };
@@ -10455,17 +10458,19 @@ function flyouts(root, signal, rail2, hold) {
     const keep = at3?.sub === sub && at3.held;
     if (at3?.sub !== sub) shut5();
     const r = by.getBoundingClientRect();
+    const hidden4 = at3?.hidden ?? sub.hidden;
+    sub.hidden = false;
     sub.popover = "manual";
     sub.style.top = `${r.top}px`;
     sub.style.left = `${r.right}px`;
     if (!sub.matches(":popover-open")) sub.showPopover();
     by.setAttribute("aria-expanded", "true");
-    at3 = { by, sub, held: held6 || keep };
+    at3 = { by, sub, hidden: hidden4, held: held6 || keep };
   };
   const later = () => {
     if (!at3 || at3.held) return;
     clearTimeout(wait);
-    wait = setTimeout(shut5, HOVER_OUT);
+    wait = setTimeout(shut5, FLYOUT_OUT);
   };
   for (const by of root.querySelectorAll("button.sdk[aria-controls]:not(.sdm)")) {
     const sub = root.querySelector(`#${CSS.escape(by.getAttribute("aria-controls") ?? "")}`);
@@ -10480,18 +10485,29 @@ function flyouts(root, signal, rail2, hold) {
     by.addEventListener("pointerleave", later, o);
     sub.addEventListener("pointerenter", () => clearTimeout(wait), o);
     sub.addEventListener("pointerleave", later, o);
+    sub.addEventListener("click", (e) => {
+      if (at3?.sub === sub && e.target instanceof Element && e.target.closest("a[href]")) shut5();
+    }, o);
   }
   const outside2 = (e) => at3 && e.target instanceof Node && !at3.sub.contains(e.target) && !at3.by.contains(e.target) && shut5();
   document.addEventListener("pointerdown", outside2, { signal, capture: true });
-  document.addEventListener("keydown", (e) => {
-    if (!at3 || e.key !== "Escape") return;
-    e.preventDefault();
-    const { by, sub } = at3;
-    const back2 = sub.contains(document.activeElement);
-    shut5();
-    if (back2) by.focus();
-  }, { signal, capture: true });
+  escapes(signal, () => at3, shut5);
   return { shut: shut5, open: () => at3 !== null };
+}
+function escapes(signal, at3, shut5) {
+  document.addEventListener("keydown", (e) => {
+    const fly2 = at3();
+    if (!fly2 || e.key !== "Escape") return;
+    e.preventDefault();
+    const back2 = fly2.sub.contains(document.activeElement);
+    shut5();
+    if (back2) fly2.by.focus();
+  }, { signal, capture: true });
+}
+function showPin(pin2, pinned, lang) {
+  pin2.setAttribute("aria-pressed", String(pinned));
+  pin2.title = word(lang, pinned ? "unpinSide" : "pinSide");
+  pin2.setAttribute("aria-label", pin2.title);
 }
 function toggles(root, signal, open2) {
   for (const g of root.querySelectorAll("button.sdk[aria-controls]:not(.sdm)")) {
@@ -10556,15 +10572,15 @@ function behave(root, key4, store, asked2, sheet2, open2, lang) {
     fly2.shut();
     shown9 = s;
     root.dataset["side"] = shown9 === "rail" && pinned ? "pinned" : shown9;
-    pin2.setAttribute("aria-pressed", String(pinned));
-    pin2.setAttribute("aria-label", word(lang, pinned ? "unpinSide" : "pinSide"));
+    showPin(pin2, pinned, lang);
   };
   const menuOpen = () => Boolean(panel2.querySelector(".sdf .mnu:popover-open"));
   const hover = (s, ms) => (e) => {
     const mouse = !(e instanceof PointerEvent) || e.pointerType === "mouse";
     const inside = s === "rail" && e instanceof FocusEvent && e.relatedTarget instanceof Node && panel2.contains(e.relatedTarget);
-    if (!mouse || inside || pinned || fly2.open() || menuOpen() || shown9 !== (s === "open" ? "rail" : "open")) return;
+    if (!mouse || inside || pinned || fly2.open() || menuOpen()) return;
     clearTimeout(timer);
+    if (shown9 === s) return;
     timer = setTimeout(() => to2(s), ms);
   };
   const drop3 = () => {
@@ -10591,7 +10607,7 @@ function behave(root, key4, store, asked2, sheet2, open2, lang) {
     }
   });
   toggles(root, signal, open2);
-  to2("rail");
+  to2(!pinned && root.dataset["side"] === "open" && panel2.matches(":hover") ? "open" : "rail");
   return () => {
     fly2.shut();
     life.abort();
@@ -14182,8 +14198,30 @@ function BlocksView(p) {
   const style = s ? { ...s.tokens, ...toneVars(s.tones), colorScheme: s["color-scheme"] } : void 0;
   return h("div", "b-view", { style }, createElement48(Cx.Provider, { value: cx }, createElement48(Block, { b: screen2 })), ask, p.command ? createElement48(Palette, { p, c: p.command }) : null);
 }
+
+// src/navigation.ts
+var options2 = {
+  paneSpacing: ["compact", "comfortable"],
+  desktopRail: ["flush", "inset", "floating"],
+  phoneBar: ["floating", "docked"],
+  navSelection: ["fill", "marker"]
+};
+function navigationProps(style) {
+  return checkedNavigation(style);
+}
+function checkedNavigation(config2) {
+  const attrs = {};
+  for (const [key4, values4] of Object.entries(options2)) {
+    const value7 = config2[key4];
+    if (typeof value7 === "string" && values4.some((v) => v === value7)) {
+      attrs["data-" + key4.replace(/[A-Z]/g, (c) => "-" + c.toLowerCase())] = value7;
+    }
+  }
+  return attrs;
+}
 export {
   Arrange,
   BlocksView,
-  native
+  native,
+  navigationProps
 };

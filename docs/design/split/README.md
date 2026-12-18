@@ -48,3 +48,65 @@ From this folder, with `.blocks/guard.json` pointing at `screens/` (this branch'
 ## Files
 
 `screens/*.json` holds the three screens, drawn by Blocks' own renderer through `blocks check --shot` at 390 and 1440. `.blocks/guard.json` points the check at them. There is no hand-written CSS. Nothing here moves, so there is no clip.
+
+## Optional web pane spacing
+
+Set `root.config.paneSpacing` on a split nav to `compact` or `comfortable`.
+Omit the key to keep the existing layout. The renderer uses the theme's
+spacing scale for the list and detail gutters. Compact uses two steps
+and comfortable uses four steps, dropping to two on phones. The sidebar
+and the outer panel widths stay unchanged. This setting also separates
+cards and list rows and tints the current detail's source row.
+
+With pane spacing enabled, a single header action can stay beside the title on
+phones when it fits. Multiple actions still take a separate line.
+
+For a short list of immediate answers in the web renderer, set `across: true`
+on a plain `choice` with no `name`. The buttons share a row and wrap when they
+run out of room. An optional free-text answer keeps its own row. Picture tiles,
+cards, named chips and follow-up prompts keep their own layouts.
+
+When an inline answer group has preset options, the free-text input opens
+from its placeholder label. A saved draft reopens the input automatically.
+A free-text-only prompt always shows its input.
+
+### Shared navigation behavior
+
+Keep the renderer and theme source pinned. Choose placement independently
+of the palette. Use the same layout config for each colour scheme unless the
+product explicitly calls for different behavior.
+
+```json
+{"home":"inbox","desktopRail":"inset","phoneBar":"floating","navSelection":"fill","paneSpacing":"comfortable"}
+```
+
+The Rust layout reader checks these optional split nav keys. The web shell
+applies them to the split root. A React host with an existing split can
+import `navigationProps` from the React entry point and spread its return
+value onto the split root with side and main children.
+
+```tsx
+<div className="b-split" {...navigationProps({desktopRail: "floating", phoneBar: "floating", navSelection: "fill"})}>
+  <section className="b-part">{side}</section>
+  <main className="b-main">{main}</main>
+</div>
+```
+
+Use `flush` for an edge rail, `inset` for a separated rail and `floating`
+to add elevation. Expanded panels keep their full width. Choose `docked`
+for an edge-to-edge phone bar or `floating` for a raised bar with safe-area
+clearance. Select `marker` for a desktop leading line or `fill` for a quiet
+selected background. Omission preserves theme defaults. Use labelled tabs
+with short names and retain the overflow menu.
+
+A stable nav id keeps the user's pin across routes. Set the screen's
+`pinned` default to false for a hover rail or true for a persistent sidebar.
+Only the pin control writes this preference. Re-entry cancels a pending
+collapse. Follow the [navigation checklist](../../guard/rules/delivery-gate.md#navigation)
+before handing off.
+
+A link matches only when all of its query pairs are present. Match the longest
+path first, then the most query pairs, retaining the first tie. Ignore detail
+routes. Keep web, Rust and Swift aligned with `fixtures/layouts/routes.json`.
+Test both phone and desktop with the actual app theme, including a selected
+thread with swipe actions and a numbered source block beside a file tree.

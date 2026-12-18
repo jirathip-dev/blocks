@@ -67,3 +67,14 @@ Claude Code (`.claude/settings.json`):
 ```
 
 `blocks check --hook` reads edited paths from the `PostToolUse` JSON payload on stdin (or accepts explicit paths: `blocks check --hook fixtures/screens/home.json web/app.css`), exits `0` when clean, and exits `1` printing one actionable nudge per finding with its `skill/blocks/rules/*.md` pointer.
+
+## Navigation
+
+Apply this checklist when adding or changing navigation, including migrations.
+Record the renderer version, app theme, route, viewport and result for each check.
+
+1. Inventory routes, actions and selected states before changing the shell. Check the pinned schema and skill. Use Blocks MCP when available or the matching CLI offline. Preserve the migration contract and run the normal stress and delivery checks.
+2. Use one sidebar nav with a stable id. Put destinations, labels, badges and the initial pin preference in the screen. Set `pinned: false` for hover-first use. Preserve a user's stored choice. Use `phone: "labelled"` for visible tab names.
+3. On web split layouts with these options, choose `root.config` values per app. `desktopRail` accepts `inset`, `floating` or `flush`. `phoneBar` accepts `floating` or `docked`. `navSelection` accepts `fill` or `marker`. `paneSpacing` accepts `compact` or `comfortable`. Omit optional keys to inherit defaults. Use app tokens for color, type and corners. Avoid private renderer selectors and duplicate nav wrappers. When a pin lacks a capability, test a candidate separately and upgrade the published pin before shipping.
+4. At 1440 px, hover, leave and return before collapse. Navigate without pinning, test explicit pin and unpin across routes, Tab, Escape and visible focus. Verify exact query selections, detail links and back navigation.
+5. At 390 px, test the tab bar, overflow menu, long translated labels, badges and the last scrollable action above the safe area. Check light and dark modes with the app's real theme. Preserve actions and avoid clipping or overlapping the composer. Include the results in design, implementation and review evidence.

@@ -60,3 +60,12 @@ test("a folded diff starts shut, and a trimmed one draws one row of its tag and 
   ok(!part(t, "dfb") && !part(t, "dfd"));
   deepStrictEqual([part(t, "dft")?.textContent, ...of(fold(t, "dfc"), "add").map((x) => x.textContent), ...of(fold(t, "dfc"), "del").map((x) => x.textContent)], ["lockfile", "+3", "−2"]);
 });
+
+test("diff syntax keeps the literal patch, including unknown languages", () => {
+  const lines = ['-let msg = "hi";', '+let msg = "<b>hello</b>";'];
+  for (const file of ["src/a.rs", "example.unknown"]) {
+    const e = render({ type: "diff", file, hunks: [{ at: "@@", lines }] }, ctx());
+    strictEqual(Boolean(part(e, "sx-k")), file.endsWith(".rs"));
+    deepStrictEqual(all(e).filter((x) => x.classList.contains("dfl")).map((x) => x.textContent), lines);
+  }
+});

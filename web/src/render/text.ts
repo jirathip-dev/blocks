@@ -19,7 +19,7 @@ function copyTextOf(box: Element): string {
 /// A line-number gutter: the first drawn line's number, the tap a number sends, and the marked line.
 export type Gutter = { first: number; digits: number; tap?: ((line: number) => void) | undefined; mark?: number | null | undefined };
 
-const drawRuns = (runs: readonly Run[]): Node[] => runs.map(([r, t]) => (r ? h("span", roleClass(r), t) : document.createTextNode(t)));
+export const drawRuns = (runs: readonly Run[]): Node[] => runs.map(([r, t]) => (r ? h("span", roleClass(r), t) : document.createTextNode(t)));
 
 /// The coloured runs of each line of a fence's `text`, or undefined when its `lang` is not one blocks colours.
 export const coloured = (lang: string | null | undefined, text: string): Run[][] | undefined => (codeLang(lang) ? readCode(lang, text) : undefined);

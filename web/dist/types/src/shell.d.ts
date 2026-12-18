@@ -25,3 +25,4 @@ export { local } from "./shell/local.ts";
 export type { Source } from "./shell/source.ts";
 export { Refused } from "./shell/source.ts";
 export { adopt };
+export { navigationProps, type NavigationStyle } from "./navigation.ts";

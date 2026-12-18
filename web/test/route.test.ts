@@ -14,3 +14,11 @@ test("routes parse, format and mark the current link as fixtures/layouts/routes.
   for (const c of f.format) strictEqual(format(c.route), c.hash);
   for (const c of f.current) strictEqual(current(parse(c.hash), f.links), c.link ?? undefined, c.hash);
 });
+
+test("split host attributes accept only known navigation values", async () => {
+  const { navigationProps } = await import("../src/navigation.ts");
+  deepStrictEqual(navigationProps({ desktopRail: "floating", phoneBar: "docked", navSelection: "fill", paneSpacing: "compact" }), {
+    "data-desktop-rail": "floating", "data-phone-bar": "docked", "data-nav-selection": "fill", "data-pane-spacing": "compact",
+  });
+  deepStrictEqual(navigationProps(JSON.parse('{"onclick":"x","desktopRail":"docked","phoneBar":null}')), {});
+});

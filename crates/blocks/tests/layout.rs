@@ -414,3 +414,30 @@ fn capabilities_are_validated_round_tripped_and_enforced_by_validate_screen_and_
     let rendered = zero_arg.render(&layout).unwrap();
     assert_eq!(rendered.value()["type"], "screen");
 }
+
+#[test]
+fn nav_pane_spacing_is_optional_and_bounded() {
+    for spacing in ["compact", "comfortable", "arbitrary"] {
+        let file = serde_json::json!({"format":1,"root":{"id":"root","type":"nav","place":"inline","config":{"paneSpacing":spacing}}});
+        let result = check(&file.to_string(), &CHAT);
+        assert_eq!(result.is_ok(), spacing != "arbitrary", "{result:?}");
+    }
+}
+
+#[test]
+fn navigation_presentation_is_bounded_per_axis() {
+    for (key, good, bad) in [
+        ("desktopRail", "inset", "docked"),
+        ("desktopRail", "floating", "fill"),
+        ("desktopRail", "flush", "flat"),
+        ("phoneBar", "floating", "inset"),
+        ("phoneBar", "docked", "flush"),
+        ("navSelection", "fill", "floating"),
+        ("navSelection", "marker", "bar"),
+    ] {
+        for value in [serde_json::json!(good), serde_json::json!(bad), serde_json::Value::Null] {
+            let file = serde_json::json!({"format":1,"root":{"id":"root","type":"nav","place":"inline","config":{(key):value}}});
+            assert_eq!(check(&file.to_string(), &CHAT).is_ok(), value == good, "{file}");
+        }
+    }
+}

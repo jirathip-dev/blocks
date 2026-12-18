@@ -8,6 +8,7 @@ export type Gutter = {
     tap?: ((line: number) => void) | undefined;
     mark?: number | null | undefined;
 };
+export declare const drawRuns: (runs: readonly Run[]) => Node[];
 export declare const coloured: (lang: string | null | undefined, text: string) => Run[][] | undefined;
 export declare function codeLines(text: string, lang: string, highlight: ReadonlySet<number>, startLine?: number, runs?: Run[][], gutter?: Gutter): HTMLElement;
 export declare function wireCopy(root: Element, th: boolean): void;
