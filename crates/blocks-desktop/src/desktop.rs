@@ -9,7 +9,7 @@ pub struct Desktop {
 }
 
 impl Desktop {
-    /// Request start and end widths and a per-pane scroll limit in points on wide screens.
+    /// Request start and end widths and a per-pane scroll limit in points when they fit.
     #[must_use]
     pub fn panes(mut self, start: u16, end: u16, max_height: u16) -> Self {
         self.panes = Some([start, end, max_height]);
@@ -23,6 +23,10 @@ impl Desktop {
         self
     }
 
+    pub(crate) fn bounded(self) -> bool {
+        self.panes.is_some()
+    }
+
     pub(crate) fn layout(self, room: f32, left: bool, right: bool, min: f32) -> Option<[f32; 4]> {
         let [a, b, h] = self.panes?.map(f32::from);
         let rail = FACE_ROW + S4 * 2.0;
@@ -33,7 +37,7 @@ impl Desktop {
         };
         let end = if right { b.max(min) } else { 0.0 };
         let center = room - start - end;
-        (center >= min && h >= TAP).then_some([start, center, end, h])
+        (room >= 480.0 && center >= min && h >= TAP).then_some([start, center, end, h])
     }
 }
 
@@ -61,7 +65,7 @@ pub(crate) fn enter(ui: &mut Ui, opened: &mut Option<f64>) {
     let duration = f64::from(ui.style().animation_time);
     if duration > 0.0 && elapsed < duration {
         let progress = (elapsed / duration).clamp(0.0, 1.0);
-        ui.multiply_opacity(egui::emath::Numeric::from_f64(0.8 + 0.2 * progress));
+        ui.multiply_opacity(egui::emath::Numeric::from_f64(1.0 - 0.2 * (1.0 - progress).powi(2)));
         ui.ctx().request_repaint();
     }
 }

@@ -217,17 +217,21 @@ pub(crate) fn whole(
         return false;
     };
     let sense = if cx.on { Sense::click() } else { Sense::hover() };
+    let compact = cx.desktop.is_some() && ui.available_width() < 320.0;
+    let margin = if compact {
+        egui::Margin::symmetric(7, 5)
+    } else {
+        egui::Margin::symmetric(10, 7)
+    };
     let bg_slot = ui.painter().add(egui::Shape::Noop);
     let r = ui
         .scope_builder(UiBuilder::new().sense(sense), |ui| {
             ui.set_min_width(ui.available_width());
             ui.style_mut().interaction.selectable_labels = false;
-            egui::Frame::new()
-                .inner_margin(egui::Margin::symmetric(10, 7))
-                .show(ui, |ui| {
-                    ui.set_min_width(ui.available_width());
-                    add(ui, cx);
-                });
+            egui::Frame::new().inner_margin(margin).show(ui, |ui| {
+                ui.set_min_width(ui.available_width());
+                add(ui, cx);
+            });
         })
         .response;
     r.widget_info(|| WidgetInfo::labeled(Role::Button, cx.on, name));
@@ -241,17 +245,22 @@ pub(crate) fn whole(
     }
     let hot = cx.on && (r.hovered() || r.has_focus());
     let fade = if cx.desktop.is_some() && ui.style().animation_time > 0.0 {
-        ui.ctx().animate_bool(r.id.with("row-hover"), hot)
+        ui.ctx()
+            .animate_bool_with_time(r.id.with("row-hover"), hot, ui.style().animation_time)
     } else {
         f32::from(hot)
     };
     if fade > 0.0 {
-        let v = ui.style().interact(&r);
+        let radius = if cx.desktop.is_some() {
+            cx.look.control_radius()
+        } else {
+            ui.style().interact(&r).corner_radius
+        };
         let fill = cx.look.hover(ui).gamma_multiply(0.55 * fade);
         let stroke = egui::Stroke::new(1.0, cx.look.line(ui).gamma_multiply(fade));
         ui.painter().set(
             bg_slot,
-            egui::epaint::RectShape::new(r.rect, v.corner_radius, fill, stroke, StrokeKind::Inside),
+            egui::epaint::RectShape::new(r.rect, radius, fill, stroke, StrokeKind::Inside),
         );
     }
     tapped(ui, cx, t, &r);

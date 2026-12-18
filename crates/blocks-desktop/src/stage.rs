@@ -73,7 +73,7 @@ fn page(ui: &mut Ui, kit: &Kit, modal: bool, opened: &mut Option<f64>, draw: imp
             kit.look.dress(ui);
             if kit.desktop.is_some() {
                 crate::desktop::dress(ui, &kit.look);
-                if dialog {
+                if dialog || kit.desktop.is_some_and(crate::Desktop::bounded) {
                     crate::desktop::enter(ui, opened);
                 } else {
                     *opened = None;

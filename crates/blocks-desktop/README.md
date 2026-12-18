@@ -16,10 +16,12 @@ Use a frameless host (`egui::Frame::NONE`) for a root Modal. Blocks draws the su
 title, inputs and actions. Form submit and beside share one line when space permits.
 Use the normal Kit on other stages to retain the existing presentation.
 
-For a wide Screen with start and end side sections, pass
+For a Screen with start and end side sections, pass
 `Desktop::default().panes(80, 220, 360).icon_rail()`. These values are the requested
 start width, end width and maximum scroll height in points. Give the host enough
-room for the main footer below the scroll area and avoid an additional scrolling wrapper. Pane widths respect minimums.
+room for the full-width footer below the scroll area and avoid an additional scrolling wrapper.
+With a footer, all panes reserve the same height even when search narrows the results to a single row.
+The pane layout requires at least 480 points after gaps, with at least 180 points for the main pane.
 If the requested layout cannot fit, Blocks uses the standard columns or narrow layout.
 Use icon figures on simple tappable start rows. Each keeps its accessible name and
 tooltip. Rows without icons keep their titles. Omit the section heading on short rails.

@@ -257,43 +257,48 @@ fn sides(
         cx.prose = was;
     };
     let end_role = if b.pill.is_some() { ProseRole::Compact } else { ProseRole::Body };
-    if avail >= WIDE {
-        let gap = ui.spacing().item_spacing.x * 2.0;
-        let two = !start.is_empty() && !end.is_empty();
-        let gaps = if two { gap * 2.0 } else { gap };
+    let gap = ui.spacing().item_spacing.x * if avail < WIDE { 1.0 } else { 2.0 };
+    let two = !start.is_empty() && !end.is_empty();
+    let gaps = gap * f32::from(u8::from(!start.is_empty()) + u8::from(!end.is_empty()));
+    let panes = cx.desktop.and_then(|d| d.layout(avail - gaps, !start.is_empty(), !end.is_empty(), 180.0));
+    if avail >= WIDE || panes.is_some() {
         let main_w = ((avail - gaps) * if two { 0.5 } else { 0.68 }).max(240.0).floor();
         let side_w = ((avail - gaps - main_w) / if two { 2.0 } else { 1.0 }).max(180.0).floor();
-        let panes = cx.desktop.and_then(|d| d.layout(avail - gaps, !start.is_empty(), !end.is_empty(), 180.0));
         let [left, center, right, height] = panes.unwrap_or([side_w, main_w, side_w, 0.0]);
         ui.horizontal_top(|ui| {
+            let spacing = ui.spacing().item_spacing.x;
+            if panes.is_some() { ui.spacing_mut().item_spacing.x = gap; }
             let cols = [
                 (start, left, false, ProseRole::Body),
                 (main, center, true, cx.prose),
                 (end, right, false, end_role),
             ];
             for (i, (col, w, is_main, role)) in cols.into_iter().filter(|(c, _, _, _)| !c.is_empty()).enumerate() {
-                if i > 0 {
-                    ui.add_space(gap);
-                }
+                if i > 0 && panes.is_none() { ui.add_space(gap); }
                 ui.vertical(|ui| {
+                    ui.spacing_mut().item_spacing.x = spacing;
                     ui.set_width(w);
                     let was = cx.icon_rail;
                     cx.icon_rail = i == 0 && !start.is_empty() && cx.desktop.is_some_and(|d| d.rail);
                     if panes.is_some() {
                         egui::ScrollArea::vertical().id_salt((b.id.as_deref(), "pane", i))
+                            .min_scrolled_height(TAP)
                             .max_height(height)
-                            .auto_shrink([false, true])
+                            .auto_shrink([false, foot.is_none()])
                             .show(ui, |ui| draw_col(col, role, ui, cx));
                     } else {
                         draw_col(col, role, ui, cx);
                     }
                     cx.icon_rail = was;
-                    if let Some(f) = foot.filter(|_| is_main) {
+                    if let Some(f) = foot.filter(|_| is_main && panes.is_none()) {
                         footer(f, ui, cx);
                     }
                 });
             }
         });
+        if let Some(f) = foot.filter(|_| panes.is_some()) {
+            footer(f, ui, cx);
+        }
         return;
     }
     let at = b.phone_tabs().map(|tabs| tab_row(b, &tabs, ui, cx));

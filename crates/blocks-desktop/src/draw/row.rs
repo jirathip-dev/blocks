@@ -66,13 +66,21 @@ fn draw(b: &Row, ui: &mut Ui, cx: &mut Cx<'_>) {
     cx.on = was;
     super::peek::watch(b, false, r.rect, ui, cx);
     super::peek::draw(b, false, ui, cx);
-    if b.current == Some(true) {
+    let selected = b.current == Some(true);
+    let fade = if cx.desktop.is_some() && ui.style().animation_time > 0.0 {
+        ui.ctx().animate_bool_with_time(r.id.with("selected"), selected, ui.style().animation_time)
+    } else {
+        f32::from(selected)
+    };
+    if fade > 0.0 {
         let fill = if cx.desktop.is_some() { cx.look.accent_tint(ui) } else { cx.look.hover(ui) };
-        let stroke = egui::Stroke::new(1.0, cx.look.line(ui));
+        let stroke = egui::Stroke::new(1.0, cx.look.line(ui).gamma_multiply(fade));
         ui.painter().set(
             under,
-            egui::epaint::RectShape::new(r.rect, cx.look.control_radius(), fill, stroke, egui::StrokeKind::Inside),
+            egui::epaint::RectShape::new(r.rect, cx.look.control_radius(), fill.gamma_multiply(fade), stroke, egui::StrokeKind::Inside),
         );
+    }
+    if selected {
         ui.ctx().accesskit_node_builder(r.id, |n| n.set_selected(true));
     }
     for r in b.rounds.iter().flatten() {

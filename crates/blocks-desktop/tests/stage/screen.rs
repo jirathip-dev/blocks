@@ -1,4 +1,4 @@
-use blocks_desktop::{Desktop, Event, Kit, Stage};
+use blocks_desktop::{Desktop, Event, Kit, Look, Stage};
 use egui::epaint::{ClippedShape, Shape};
 use egui::{pos2, vec2, Key, Modifiers, MouseWheelSource, MouseWheelUnit, Rect, TouchPhase};
 use serde_json::{json, Value};
@@ -413,6 +413,8 @@ fn live_drawer_resizes_to_its_panel_and_the_regular_terminal_keeps_24_rows() {
     for (kit, height, rows) in [
         (Kit::default().terminal_drawer(), 96.0, 6),
         (Kit::default().terminal_drawer(), 192.0, 12),
+        (Kit::default().desktop(Desktop::default()).terminal_drawer(), 96.0, 6),
+        (Kit::default().desktop(Desktop::default()).terminal_drawer(), 192.0, 12),
         (Kit::default(), 640.0, 24),
     ] {
         let ctx = egui::Context::default();
@@ -502,4 +504,316 @@ fn a_phone_width_keeps_the_narrow_layout_when_panes_are_requested() {
     let (desktop, standard) = (at(&kit), at(&Kit::default()));
     assert!(standard.iter().any(|(id, _)| id == "center"), "{standard:?}");
     assert_eq!(desktop, standard);
+}
+
+#[test]
+fn compact_panes_scroll_separately_and_keep_the_full_footer_still() -> Result<(), &'static str> {
+    let rows = |prefix: &str| {
+        (0..24)
+            .map(|i| json!({"type":"row","id":format!("{prefix}{i}"),"title":"Entry","tap":{"action":"pick"}}))
+            .collect::<Vec<_>>()
+    };
+    let mut stage = staged(json!({"type":"screen","id":"s","blocks":[
+        {"type":"section","id":"start","side":"start","blocks":rows("a")},
+        {"type":"section","id":"center","blocks":rows("b")},
+        {"type":"section","id":"end","side":"end","blocks":rows("c")}
+    ],"footer":{"primary":{"label":"Finish","action":"finish"}}}));
+    let ctx = egui::Context::default();
+    let kit = Kit::default().desktop(Desktop::default().panes(76, 208, 180).icon_rail());
+    let mut frame = |events| {
+        let input = egui::RawInput {
+            events,
+            screen_rect: Some(Rect::from_min_size(egui::Pos2::ZERO, vec2(590.0, 380.0))),
+            ..Default::default()
+        };
+        let mut out = ctx.run_ui(input, |ui| {
+            stage.show(ui, &kit, 0.0);
+        });
+        out.textures_delta.clear();
+        let hits = &stage.drawn().ok_or("missing draw")?.hits;
+        let done = find_text(&out.shapes, "Finish").ok_or("missing footer")?;
+        Ok::<_, &str>(([hits["a0"].rect, hits["b0"].rect, hits["c0"].rect], done))
+    };
+    frame(vec![])?;
+    let ([a, b, c], footer) = frame(vec![])?;
+    assert!(a[0] < b[0] && b[0] < c[0] && c[0] + c[2] <= 590.0, "{a:?} {b:?} {c:?}");
+    assert!(footer.left() > 410.0 && footer.top() >= 180.0, "{footer:?}");
+    let mut scroll = wheel(-60.0);
+    *scroll.first_mut().ok_or("missing scroll")? = egui::Event::PointerMoved(pos2(185.0, 90.0));
+    frame(scroll)?;
+    let ([left, main, right], done) = frame(vec![])?;
+    assert!(main[1] < b[1], "{main:?} {b:?}");
+    assert_eq!((left, right, done), (a, c, footer));
+    Ok(())
+}
+
+fn rect_alpha(shapes: &[ClippedShape], target: [f64; 4]) -> u8 {
+    fn walk(s: &Shape, target: [f32; 4], most: &mut u8) {
+        match s {
+            Shape::Vec(v) => v.iter().for_each(|x| walk(x, target, most)),
+            Shape::Rect(r) => {
+                let near = (r.rect.left() - target[0]).abs() <= 2.0
+                    && (r.rect.top() - target[1]).abs() <= 2.0
+                    && (r.rect.width() - target[2]).abs() <= 2.0
+                    && (r.rect.height() - target[3]).abs() <= 2.0;
+                if near {
+                    *most = (*most).max(r.fill.a());
+                }
+            }
+            _ => {}
+        }
+    }
+    let box_f32 = target.map(egui::emath::Numeric::from_f64);
+    let mut most = 0u8;
+    for s in shapes {
+        walk(&s.shape, box_f32, &mut most);
+    }
+    most
+}
+
+fn tap_in(ctx: &egui::Context, stage: &mut Stage, kit: &Kit, size: egui::Vec2, pos: egui::Pos2) -> Vec<Event> {
+    let press = |pressed| egui::Event::PointerButton {
+        pos,
+        button: egui::PointerButton::Primary,
+        pressed,
+        modifiers: Modifiers::NONE,
+    };
+    let mut events = vec![];
+    for batch in [vec![egui::Event::PointerMoved(pos), press(true)], vec![press(false)]] {
+        let input = egui::RawInput {
+            events: batch,
+            screen_rect: Some(Rect::from_min_size(egui::Pos2::ZERO, size)),
+            ..Default::default()
+        };
+        let mut out = ctx.run_ui(input, |ui| events.extend(stage.show(ui, kit, 0.0)));
+        out.textures_delta.clear();
+    }
+    events
+}
+
+fn compact_workspace(count: usize, selected_nav: &str) -> Value {
+    let rows: Vec<Value> = (0..count)
+        .map(|i| json!({"type":"row","id":format!("item{i}"),"title":format!("Item {i}"),"tap":{"action":"open"}}))
+        .collect();
+    let nav = |id: &str, title: &str, icon: Option<&str>| {
+        let mut r = json!({"type":"row","id":id,"title":title,"tap":{"action":id}});
+        if let Some(name) = icon {
+            r["figure"] = json!({"icon": name});
+        }
+        if id == selected_nav {
+            r["current"] = json!(true);
+        }
+        r
+    };
+    json!({"type":"screen","id":"ws","blocks":[
+        {"type":"section","id":"start","side":"start","blocks":[
+            nav("all", "All", None),
+            nav("sun", "Sunshine", Some("sun")),
+            nav("star", "Saved", Some("star"))
+        ]},
+        {"type":"section","id":"center","blocks":rows},
+        {"type":"section","id":"end","side":"end","blocks":[{"type":"text","id":"detail","text":"Inspector"}]}
+    ],"footer":{
+        "title":"Summary",
+        "actions":[{"label":"Reset","action":"reset"}],
+        "primary":{"label":"Apply","action":"apply"}
+    }})
+}
+
+#[test]
+fn compact_panes_keep_named_nav_actions_and_stable_footer_when_results_shrink() {
+    let mut stage = staged(compact_workspace(12, "sun"));
+    let ctx = egui::Context::default();
+    ctx.enable_accesskit();
+    let kit = Kit::default().desktop(Desktop::default().panes(76, 208, 180).icon_rail());
+    let size = vec2(590.0, 380.0);
+    let pass = |stage: &mut Stage| {
+        let input = egui::RawInput {
+            screen_rect: Some(Rect::from_min_size(egui::Pos2::ZERO, size)),
+            ..Default::default()
+        };
+        let mut out = ctx.run_ui(input, |ui| {
+            stage.show(ui, &kit, 0.0);
+        });
+        out.textures_delta.clear();
+        (out.platform_output.accesskit_update.unwrap(), out.shapes)
+    };
+    let _ = pass(&mut stage);
+    let (tree, shapes) = pass(&mut stage);
+    for name in ["All", "Sunshine", "Saved"] {
+        assert!(tree
+            .nodes
+            .iter()
+            .any(|(_, n)| n.label() == Some(name) && n.bounds().is_some_and(|r| r.x1 < 120.0)));
+    }
+    assert!(!tree.nodes.iter().any(|(_, n)| n.value() == Some("Sunshine")));
+    let apply_before = find_text(&shapes, "Apply").unwrap();
+    let reset_pos = find_text(&shapes, "Reset").unwrap().center();
+    let star_pos = crate::support::centre(stage.drawn().unwrap().hits["star"].rect);
+    let item_pos = crate::support::centre(stage.drawn().unwrap().hits["item0"].rect);
+    let nav_acts = sent(&tap_in(&ctx, &mut stage, &kit, size, star_pos));
+    let row_acts = sent(&tap_in(&ctx, &mut stage, &kit, size, item_pos));
+    let foot_acts = sent(&tap_in(&ctx, &mut stage, &kit, size, reset_pos));
+    let primary_acts = sent(&tap_in(&ctx, &mut stage, &kit, size, apply_before.center()));
+    assert_eq!(nav_acts[0].1, "star");
+    assert_eq!(row_acts[0].1, "open");
+    assert_eq!(foot_acts[0].1, "reset");
+    assert_eq!(primary_acts[0].1, "apply");
+    stage.set(Some(&serde_json::from_value(compact_workspace(1, "star")).unwrap()));
+    let _ = pass(&mut stage);
+    let (_, after_shapes) = pass(&mut stage);
+    let apply_after = find_text(&after_shapes, "Apply").unwrap();
+    assert_eq!(apply_after, apply_before);
+}
+
+#[test]
+fn compact_spacing_tightens_panes_and_falls_back_when_widths_exceed_room() {
+    let measure = |width: f32, panes: Desktop| {
+        let mut stage = staged(compact_workspace(4, "sun"));
+        let ctx = egui::Context::default();
+        let kit = Kit::default().desktop(panes);
+        for _ in 0..2 {
+            let input = egui::RawInput {
+                screen_rect: Some(Rect::from_min_size(egui::Pos2::ZERO, vec2(width, 400.0))),
+                ..Default::default()
+            };
+            ctx.run_ui(input, |ui| {
+                stage.show(ui, &kit, 0.0);
+            })
+            .textures_delta
+            .clear();
+        }
+        let h = &stage.drawn().unwrap().hits;
+        (h["start"].rect, h["center"].rect, h["item0"].rect)
+    };
+    let panes = Desktop::default().panes(76, 208, 180).icon_rail();
+    let mid = measure(590.0, panes);
+    let wide = measure(960.0, panes);
+    let gap_mid = mid.1[0] - (mid.0[0] + mid.0[2]);
+    let gap_wide = wide.1[0] - (wide.0[0] + wide.0[2]);
+    assert!(gap_mid < gap_wide, "mid={gap_mid} wide={gap_wide}");
+    assert!(mid.2[3] < wide.2[3], "compact row={:?} wide row={:?}", mid.2, wide.2);
+    let fallback = measure(590.0, Desktop::default().panes(220, 220, 180));
+    assert!(
+        fallback.1[1] > fallback.0[1] && (fallback.1[0] - fallback.0[0]).abs() < 1.0,
+        "start={:?} center={:?}",
+        fallback.0,
+        fallback.1
+    );
+}
+
+fn two_rows(selected: &str) -> Value {
+    let row = |id: &str, title: &str| {
+        let mut v = json!({"type":"row","id":id,"title":title,"tap":{"action":id}});
+        if id == selected {
+            v["current"] = json!(true);
+        }
+        v
+    };
+    json!({"type":"screen","id":"list","blocks":[row("r0", "First"), row("r1", "Second")]})
+}
+
+fn motion_stage(still: bool) -> (egui::Context, Stage, Kit) {
+    let stage = staged(two_rows("r0"));
+    let ctx = egui::Context::default();
+    ctx.enable_accesskit();
+    let kit = Kit::new(Look {
+        still,
+        ..Look::default()
+    })
+    .desktop(Desktop::default());
+    (ctx, stage, kit)
+}
+
+fn run_step(
+    ctx: &egui::Context,
+    stage: &mut Stage,
+    kit: &Kit,
+    time: f64,
+    events: Vec<egui::Event>,
+) -> (u8, u8, egui::CursorIcon, egui::accesskit::TreeUpdate) {
+    let input = egui::RawInput {
+        events,
+        time: Some(time),
+        screen_rect: Some(Rect::from_min_size(egui::Pos2::ZERO, vec2(480.0, 320.0))),
+        ..Default::default()
+    };
+    let mut out = ctx.run_ui(input, |ui| {
+        stage.show(ui, kit, time);
+    });
+    out.textures_delta.clear();
+    let h = &stage.drawn().unwrap().hits;
+    (
+        rect_alpha(&out.shapes, h["r0"].rect),
+        rect_alpha(&out.shapes, h["r1"].rect),
+        out.platform_output.cursor_icon,
+        out.platform_output.accesskit_update.unwrap(),
+    )
+}
+
+fn hover_and_focus_probe(still: bool) -> (egui::CursorIcon, [u8; 2], [u8; 2]) {
+    let (ctx, mut stage, kit) = motion_stage(still);
+    let _ = run_step(&ctx, &mut stage, &kit, 0.0, vec![]);
+    let (_, _, _, tree) = run_step(&ctx, &mut stage, &kit, 0.02, vec![]);
+    let target = crate::support::centre(stage.drawn().unwrap().hits["r1"].rect);
+    let (_, _, cursor, _) = run_step(&ctx, &mut stage, &kit, 0.04, vec![egui::Event::PointerMoved(target)]);
+    let (_, hover_mid, _, _) = run_step(&ctx, &mut stage, &kit, 0.06, vec![egui::Event::PointerMoved(target)]);
+    let (_, hover_end, _, _) = run_step(&ctx, &mut stage, &kit, 0.30, vec![egui::Event::PointerMoved(target)]);
+    let _ = run_step(&ctx, &mut stage, &kit, 0.32, vec![egui::Event::PointerGone]);
+    let _ = run_step(&ctx, &mut stage, &kit, 0.60, vec![]);
+    let _ = run_step(&ctx, &mut stage, &kit, 0.62, vec![]);
+    let second_node = tree.nodes.iter().find(|(_, n)| n.label() == Some("Second")).unwrap().0;
+    let focus = egui::Event::AccessKitActionRequest(egui::accesskit::ActionRequest {
+        action: egui::accesskit::Action::Focus,
+        target_tree: egui::accesskit::TreeId::ROOT,
+        target_node: second_node,
+        data: None,
+    });
+    let _ = run_step(&ctx, &mut stage, &kit, 0.64, vec![focus]);
+    let (_, focus_mid, _, _) = run_step(&ctx, &mut stage, &kit, 0.66, vec![]);
+    let (_, focus_end, _, _) = run_step(&ctx, &mut stage, &kit, 0.90, vec![]);
+    (cursor, [hover_mid, hover_end], [focus_mid, focus_end])
+}
+
+fn selection_probe(still: bool) -> (u8, u8, [u8; 3], [u8; 3]) {
+    let (ctx, mut stage, kit) = motion_stage(still);
+    let _ = run_step(&ctx, &mut stage, &kit, 0.0, vec![]);
+    let (initial_first, initial_second, _, _) = run_step(&ctx, &mut stage, &kit, 0.02, vec![]);
+    stage.set(Some(&serde_json::from_value(two_rows("r1")).unwrap()));
+    let (leaving_start, entering_start, _, _) = run_step(&ctx, &mut stage, &kit, 0.04, vec![]);
+    let (leaving_mid, entering_mid, _, _) = run_step(&ctx, &mut stage, &kit, 0.08, vec![]);
+    let (leaving_end, entering_end, _, _) = run_step(&ctx, &mut stage, &kit, 0.30, vec![]);
+    (
+        initial_first,
+        initial_second,
+        [leaving_start, leaving_mid, leaving_end],
+        [entering_start, entering_mid, entering_end],
+    )
+}
+
+#[test]
+fn hover_focus_and_selection_transition_and_respect_reduced_motion() {
+    let (cursor, hover, focus) = hover_and_focus_probe(false);
+    let (initial_first, initial_second, leaving, entering) = selection_probe(false);
+    assert!(initial_first > 0 && initial_second == 0 && cursor == egui::CursorIcon::PointingHand);
+    assert!(hover[0] > 0 && hover[0] < hover[1], "hover={hover:?}");
+    assert!(focus[0] > 0 && focus[0] < focus[1], "focus={focus:?}");
+    assert!(
+        entering[1] > 0 && entering[1] < entering[2] && leaving[1] > 0 && leaving[1] < initial_first && leaving[2] == 0,
+        "leaving={leaving:?} entering={entering:?}"
+    );
+    let (_, still_hover, still_focus) = hover_and_focus_probe(true);
+    let (_, _, still_leaving, still_entering) = selection_probe(true);
+    assert!(
+        still_hover[1] > 0 && still_hover[0] == still_hover[1],
+        "still hover={still_hover:?}"
+    );
+    assert!(
+        still_focus[1] > 0 && still_focus[0] == still_focus[1],
+        "still focus={still_focus:?}"
+    );
+    assert!(
+        still_leaving[0] == 0 && still_entering[0] > 0 && still_entering[0] == still_entering[2],
+        "still leaving={still_leaving:?} entering={still_entering:?}"
+    );
 }
