@@ -21,4 +21,9 @@ export type CardMove = {
 };
 export declare const board: Rules<Section, string, number, CardMove>;
 export declare const deviceClass: (b: Section) => string;
+export declare function phoneTabs(b: Section): {
+    id: string;
+    label: string;
+    selected: boolean;
+}[];
 export {};

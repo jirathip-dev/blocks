@@ -11861,9 +11861,13 @@ export const defs: Record<string, Shape> = {
         ]
       },
       "columns": {
-        "type": [
-          "boolean",
-          "null"
+        "anyOf": [
+          {
+            "$ref": "#/$defs/SectionColumns"
+          },
+          {
+            "type": "null"
+          }
         ]
       },
       "drawer": {
@@ -11944,6 +11948,12 @@ export const defs: Record<string, Shape> = {
           {
             "type": "null"
           }
+        ]
+      },
+      "pane": {
+        "type": [
+          "string",
+          "null"
         ]
       },
       "show": {
@@ -12035,6 +12045,16 @@ export const defs: Record<string, Shape> = {
     },
     "type": "object"
   },
+  "SectionColumns": {
+    "anyOf": [
+      {
+        "type": "boolean"
+      },
+      {
+        "$ref": "#/$defs/SectionPhone"
+      }
+    ]
+  },
   "SectionEdge": {
     "anyOf": [
       {
@@ -12096,6 +12116,20 @@ export const defs: Record<string, Shape> = {
         "enum": [
           "default",
           "trace"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
+      }
+    ]
+  },
+  "SectionPhone": {
+    "anyOf": [
+      {
+        "enum": [
+          "stack",
+          "tabs"
         ],
         "type": "string"
       },

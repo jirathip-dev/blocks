@@ -1,0 +1,41 @@
+{
+  "blocks": [
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note",
+              "markdown": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note",
+              "markdown": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes",
+      "pane": "assign-picker",
+      "type": "section"
+    }
+  ],
+  "cancel": "close",
+  "id": "assign-crew",
+  "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+  "type": "modal",
+  "variant": "full"
+}

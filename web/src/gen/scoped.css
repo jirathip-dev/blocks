@@ -2296,6 +2296,13 @@ a.row.link[target=_blank]:not(.paired)::after{content:"↗"}
 .board .bc{position:relative}
 .board .bc>.b-hd{position:absolute;top:var(--s1);inset-inline-end:var(--s1);min-width:var(--hit);min-height:var(--hit);border:0;background:none;color:var(--mute);cursor:grab;touch-action:none}
 .board .bc:has(>.b-hd:is([data-phase=pressed],[data-phase=previewing],[data-phase=dragging])){z-index:1;box-shadow:0 0 0 var(--ring) var(--l)}
+.col-tabs{display:none}
+@container cols (width < 720px){
+.col-tabs{display:flex;gap:var(--s1);overflow-x:auto;padding-block:var(--s1)}
+.col-tabs>button{flex:none;min-width:var(--hit);min-height:var(--hit);margin:0;background:transparent;color:var(--mute)}
+.col-tabs>button[aria-pressed=true]{background:var(--line);color:var(--fg)}
+.cols>[data-pane=off]{display:none}
+}
 :scope{--tb-gap:12px;--tb-lift:0 2px 12px rgb(0 0 0 / .12)}
 .sd{--rail:calc(4 * var(--s4));--side:calc(14 * var(--s4));--icon:calc(2 * var(--s3));--slide:calc(var(--enter) * var(--motion,1)) var(--ease);position:fixed;z-index:6;top:0;bottom:0;left:0;width:var(--rail)}
 .sd,.sd *{box-sizing:border-box}

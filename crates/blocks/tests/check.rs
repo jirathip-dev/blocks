@@ -449,3 +449,31 @@ fn a_toolbar_with_nothing_in_it_or_a_bad_group_and_a_pairs_list_out_of_range_are
         shape("list", "`columns` on a list that is not `style: \"pairs\"`")
     );
 }
+
+#[test]
+fn tab_columns_need_an_id_and_titled_sections_and_a_pane_needs_tab_columns() {
+    let pane = |id: &str, header: &str| json!({"type": "section", "id": id, "header": header, "blocks": []});
+    let faults = |s: Value| {
+        serde_json::to_value(Built::new(json!({"type": "screen", "id": "s", "blocks": [s]})).check(&[])).unwrap()
+    };
+    let tabs = |extra: Value| {
+        let mut s = json!({"type": "section", "id": "crew", "columns": "tabs", "blocks": [pane("seats", "Seats"), pane("needs", "Requirements")]});
+        s.as_object_mut().unwrap().extend(extra.as_object().unwrap().clone());
+        s
+    };
+    assert_eq!(faults(tabs(json!({}))), json!([]));
+    assert_eq!(faults(tabs(json!({"pane": "needs"}))), json!([]));
+    assert_eq!(faults(tabs(json!({"columns": "stack"}))), json!([]));
+    let mut nameless = tabs(json!({}));
+    nameless.as_object_mut().unwrap().remove("id");
+    assert_eq!(faults(nameless), json!([{"fault": "unnamed", "kind": "section"}]));
+    let why = |w: &str| json!([{"fault": "shape", "kind": "section", "why": w}]);
+    assert_eq!(
+        faults(tabs(json!({"columns": "stack", "pane": "needs"}))),
+        why("pane is set on a section whose columns are not \"tabs\"")
+    );
+    assert_eq!(
+        faults(tabs(json!({"blocks": [pane("seats", "Seats"), pane("needs", " ")]}))),
+        why("columns is \"tabs\" on a section whose blocks are not each a section with an id and a header")
+    );
+}

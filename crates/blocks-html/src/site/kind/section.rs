@@ -15,7 +15,7 @@ pub(super) fn draw(w: &mut W<'_>, b: &Value) {
     let mut attrs: Vec<_> = get(b, "id").map(|i| ("id", i)).into_iter().collect();
     let style = b.get("column").map(column_style);
     attrs.extend(style.as_deref().map(|s| ("style", s)));
-    let cols = b.get("columns") == Some(&Value::Bool(true));
+    let cols = blocks_core::SectionColumns::on(b.get("columns"));
     let inset = get(b, "frame") == Some("inset");
     let class = match (cols, inset) {
         (true, true) => "sec cl inset",
@@ -42,14 +42,45 @@ pub(super) fn draw(w: &mut W<'_>, b: &Value) {
         return w.close("section");
     }
     if cols {
+        let tabs = column_tabs(b);
+        if !tabs.is_empty() {
+            let name = get(b, "header").or_else(|| get(b, "id")).unwrap_or_default();
+            w.open("div", "col-tabs", &[("role", "group"), ("aria-label", name)]);
+            for (child, on) in &tabs {
+                let v = Map::from_iter([("tab".into(), child.get("id").cloned().unwrap_or_default())]);
+                let label = get(child, "header").unwrap_or_default();
+                w.submit(label, "", b.get("id"), "fold", &v, &[("aria-pressed", if *on { "true" } else { "false" })]);
+            }
+            w.close("div");
+        }
+        let off = tabs.iter().filter(|(_, on)| !on).filter_map(|(c, _)| get(c, "id").map(str::to_owned));
+        let was = std::mem::replace(&mut w.off, off.collect());
         w.open("div", "cols", &[]);
         kids(w, list(b, "blocks"));
         w.close("div");
+        w.off = was;
     } else {
         kids(w, list(b, "blocks"));
     }
     draw_foot(w, b);
     w.close("section");
+}
+
+fn column_tabs(b: &Value) -> Vec<(&Value, bool)> {
+    let blocks = list(b, "blocks");
+    let filled = |v: &Value, k: &str| get(v, k).is_some_and(|s| !s.is_empty());
+    let mut ids: Vec<&str> = blocks.iter().filter_map(|c| get(c, "id")).collect();
+    ids.sort_unstable();
+    ids.dedup();
+    let fit = filled(b, "id")
+        && blocks.len() > 1
+        && ids.len() == blocks.len()
+        && blocks.iter().all(|c| get(c, "type") == Some("section") && filled(c, "id") && filled(c, "header"));
+    if !fit || get(b, "columns") != Some("tabs") {
+        return Vec::new();
+    }
+    let at = blocks.iter().position(|c| get(c, "id").is_some_and(|i| Some(i) == get(b, "pane"))).unwrap_or(0);
+    blocks.iter().enumerate().map(|(i, c)| (c, i == at)).collect()
 }
 
 fn draw_header(w: &mut W<'_>, b: &Value, fold: Option<bool>) {

@@ -1,0 +1,32 @@
+{
+  "blocks": [
+    {
+      "blocks": [
+        {
+          "id": "tabs-seats-note",
+          "markdown": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+          "type": "text"
+        }
+      ],
+      "header": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+      "id": "tabs-seats",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "id": "tabs-needs-note",
+          "markdown": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+          "type": "text"
+        }
+      ],
+      "header": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+      "id": "tabs-needs",
+      "type": "section"
+    }
+  ],
+  "columns": "tabs",
+  "header": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+  "id": "tabs",
+  "type": "section"
+}

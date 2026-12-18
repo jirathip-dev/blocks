@@ -1,0 +1,48 @@
+{
+  "kind": "section",
+  "id": "tabs",
+  "variant": null,
+  "drawn": "native",
+  "role": "region",
+  "name": "Crew",
+  "children": [
+    {
+      "kind": "section",
+      "id": "tabs-seats",
+      "variant": null,
+      "drawn": "native",
+      "role": "region",
+      "name": "Seats",
+      "children": [
+        {
+          "kind": "text",
+          "id": "tabs-seats-note",
+          "variant": null,
+          "drawn": "native",
+          "role": "group",
+          "name": "tabs-seats-note",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "section",
+      "id": "tabs-needs",
+      "variant": null,
+      "drawn": "native",
+      "role": "region",
+      "name": "Requirements",
+      "children": [
+        {
+          "kind": "text",
+          "id": "tabs-needs-note",
+          "variant": null,
+          "drawn": "native",
+          "role": "group",
+          "name": "tabs-needs-note",
+          "children": []
+        }
+      ]
+    }
+  ]
+}

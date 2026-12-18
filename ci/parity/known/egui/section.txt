@@ -2,3 +2,4 @@ side #492
 drawer #966
 backdrop #1036
 tab #1208
+pane #1297

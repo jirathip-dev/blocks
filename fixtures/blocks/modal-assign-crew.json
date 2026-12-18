@@ -1,0 +1,41 @@
+{
+  "type": "modal",
+  "id": "assign-crew",
+  "title": "Assign crew",
+  "variant": "full",
+  "cancel": "close",
+  "blocks": [
+    {
+      "type": "section",
+      "id": "assign-panes",
+      "blocks": [
+        {
+          "type": "section",
+          "id": "assign-seats",
+          "header": "Seats",
+          "blocks": [
+            {
+              "type": "text",
+              "id": "assign-seats-note",
+              "markdown": "Seat 1 Somchai K., seat 2 open"
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "id": "assign-picker",
+          "header": "Requirements",
+          "blocks": [
+            {
+              "type": "text",
+              "id": "assign-picker-note",
+              "markdown": "Pick a worker for seat 2"
+            }
+          ]
+        }
+      ],
+      "columns": "tabs",
+      "pane": "assign-picker"
+    }
+  ]
+}

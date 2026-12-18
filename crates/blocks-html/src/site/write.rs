@@ -87,6 +87,7 @@ pub(crate) struct W<'a> {
     pub(crate) listed: bool,
     pub(crate) tile: Option<String>,
     pub(crate) label: &'static str,
+    pub(crate) off: Vec<String>,
     pub(crate) pic: Option<Pic>,
     pub(crate) kbd: Vec<String>,
     pub(crate) viewed: Vec<Value>,
@@ -113,6 +114,7 @@ impl<'a> W<'a> {
             listed: false,
             tile: None,
             label: "",
+            off: Vec::new(),
             pic: None,
             kbd: Vec::new(),
             viewed: Vec::new(),
@@ -179,6 +181,9 @@ impl<'a> W<'a> {
         all.extend(get(b, "tone").map(|v| ("data-tone", v)));
         if id.as_ref().is_some_and(|i| self.view.hidden.contains(i)) {
             all.push(("hidden", ""));
+        }
+        if id.as_ref().is_some_and(|i| self.off.contains(i)) {
+            all.push(("data-pane", "off"));
         }
         let (role, name) = a11y(b);
         all.extend(attrs.iter().filter(|(k, _)| !["role", "aria-label"].contains(k)));

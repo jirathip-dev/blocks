@@ -15,7 +15,7 @@ const core = (b: Blk): b is Of<Kind> => Object.prototype.hasOwnProperty.call(hoo
 const isIsland = (b: Blk): b is Of<"island"> & Blk => b["type"] === "island" && typeof b["name"] === "string" && isBlk(b["fallback"]);
 const isFallback = (v: unknown): v is Fallback => isBlk(v) && typeof v["title"] === "string";
 
-function hooksOf(b: Blk, cx: Ctx, fallback: boolean, cont = false, ahead = false): Attrs {
+function hooksOf(b: Blk, cx: Ctx, fallback: boolean, cont = false, ahead = false, pane?: "off"): Attrs {
   const t = String(b["type"]);
   const id = typeof b["id"] === "string" ? b["id"] : undefined;
   const v = core(b) ? hooks[b.type].variant : null;
@@ -26,6 +26,7 @@ function hooksOf(b: Blk, cx: Ctx, fallback: boolean, cont = false, ahead = false
     "data-variant": v && b[v] != null ? String(b[v]) : undefined,
     "data-tone": typeof b["tone"] === "string" ? b["tone"] : undefined,
     "data-fallback": fallback ? "" : undefined,
+    "data-pane": pane,
     hidden: id !== undefined && cx.v.hidden.has(id) ? true : undefined,
     "aria-busy": id !== undefined && cx.busy.has(id) ? true : undefined,
     role: role(b, t),
@@ -102,18 +103,18 @@ const own = <K extends Kind>(t: K, b: Of<K>, attrs: Attrs): ReactNode => {
   return V ? createElement(V, { b, hooks: attrs }) : undefined;
 };
 
-function Draw({ b, cont, ahead }: { b: Blk; cont: boolean; ahead: boolean }): ReactNode {
+function Draw({ b, cont, ahead, pane }: { b: Blk; cont: boolean; ahead: boolean; pane: "off" | undefined }): ReactNode {
   const cx = useContext(Cx);
   if (isIsland(b)) return createElement(Isle, { b, attrs: hooksOf(b, cx, false) });
-  if (core(b)) return own(b.type, b, hooksOf(b, cx, false, cont, ahead)) ?? createElement(Fallen, { b });
+  if (core(b)) return own(b.type, b, hooksOf(b, cx, false, cont, ahead, pane)) ?? createElement(Fallen, { b });
   const K = cx.kinds[String(b["type"])];
   const act = (a: Parameters<Ctx["act"]>[0]) => cx.act({ ...a, block: typeof b["id"] === "string" ? b["id"] : null });
   return K ? h("div", "", hooksOf(b, cx, false), createElement(K, { block: { ...b, type: String(b["type"]) }, act })) : createElement(Fallen, { b });
 }
 
 /// One block by the draw rule: its kind's view, else the app's, else its fallback and then its children; one that throws draws its fallback.
-export const Block = memo(function Block({ b, cont = false, ahead = false }: { b: Blk; cont?: boolean; ahead?: boolean }): ReactNode {
+export const Block = memo(function Block({ b, cont = false, ahead = false, pane }: { b: Blk; cont?: boolean; ahead?: boolean; pane?: "off" | undefined }): ReactNode {
   const cx = useContext(Cx);
-  return createElement(Boundary, { b, report: cx.report, fallback: createElement(Fallen, { b }) }, createElement(Draw, { b, cont, ahead }));
+  return createElement(Boundary, { b, report: cx.report, fallback: createElement(Fallen, { b }) }, createElement(Draw, { b, cont, ahead, pane }));
 });
 

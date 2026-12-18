@@ -1,5 +1,3 @@
-use serde_json::Value;
-
 use crate::guard::cx::{text, Cx, Node};
 use crate::guard::{Rule, Seen, Severity};
 use blocks_core::LISTS;
@@ -31,7 +29,7 @@ fn boxed_by<'b, 'a>(cx: &'b Cx<'a>, b: &Node) -> Option<&'b Node<'a>> {
 }
 
 fn lane(cx: &Cx, b: &Node) -> bool {
-    let lays_out = |p: &Node| p.o.get("columns") == Some(&Value::Bool(true)) || p.o.contains_key("move");
+    let lays_out = |p: &Node| blocks_core::SectionColumns::on(p.o.get("columns")) || p.o.contains_key("move");
     b.kind == "section" && cx.parent(b).is_some_and(|p| p.kind == "section" && lays_out(p))
 }
 

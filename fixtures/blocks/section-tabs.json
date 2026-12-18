@@ -1,0 +1,32 @@
+{
+  "type": "section",
+  "id": "tabs",
+  "header": "Crew",
+  "blocks": [
+    {
+      "type": "section",
+      "id": "tabs-seats",
+      "header": "Seats",
+      "blocks": [
+        {
+          "type": "text",
+          "id": "tabs-seats-note",
+          "markdown": "Seats"
+        }
+      ]
+    },
+    {
+      "type": "section",
+      "id": "tabs-needs",
+      "header": "Requirements",
+      "blocks": [
+        {
+          "type": "text",
+          "id": "tabs-needs-note",
+          "markdown": "Requirements"
+        }
+      ]
+    }
+  ],
+  "columns": "tabs"
+}

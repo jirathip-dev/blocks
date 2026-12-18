@@ -106,3 +106,12 @@ export const board: Rules<Section, string, number, CardMove> = {
 };
 /// A device's classes: its frame, `first` when it leads stacked columns and `end` when its scroll opens at the last block.
 export const deviceClass = (b: Section): string => `dev ${b.frame ?? ""}${b.first ? " first" : ""}${b.anchor === "end" ? " end" : ""}`;
+
+/// A missing or stale selection starts at the first pane. Invalid groups keep the stack.
+export function phoneTabs(b: Section) {
+  if (!b.id || b.columns !== "tabs" || b.blocks.length < 2) return [];
+  const tabs = b.blocks.flatMap((child) => child.type === "section" && typeof child.id === "string" && child.id && typeof child.header === "string" && child.header ? [{ id: child.id, label: child.header }] : []);
+  if (tabs.length !== b.blocks.length || new Set(tabs.map((t) => t.id)).size !== tabs.length) return [];
+  const current = tabs.find((t) => t.id === b.pane) ?? tabs[0];
+  return tabs.map((t) => ({ ...t, selected: t === current }));
+}

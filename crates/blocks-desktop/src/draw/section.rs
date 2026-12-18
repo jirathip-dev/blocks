@@ -3,7 +3,7 @@ use std::time::Duration;
 use blocks_core::gesture::{Dir, Nudge, Rules};
 use blocks_core::theme::LabelRole;
 use blocks_core::{
-    trace_summary_blocks, Block, Gesture, ListStyle, Section, SectionColumn, SectionFrame, SectionLook, ToolState,
+    trace_summary_blocks, Block, Gesture, ListStyle, Section, SectionColumn, SectionColumns, SectionFrame, SectionLook, ToolState,
 };
 use egui::accesskit::Role;
 use egui::{vec2, Align, Button, Id, Key, Layout, Rect, RichText, ScrollArea, Sense, Ui, UiBuilder, WidgetInfo};
@@ -78,7 +78,7 @@ fn draw_inner(b: &Section, ui: &mut Ui, cx: &mut Cx<'_>) {
     }
     if let Some(g) = &b.moves {
         super::board::draw(b, g, ui, cx);
-    } else if b.columns == Some(true) {
+    } else if matches!(b.columns, Some(SectionColumns::Flag(true) | SectionColumns::Phone(_))) {
         columns(&b.blocks, ui, cx);
     } else {
         cx.blocks(ui, &b.blocks);

@@ -14,6 +14,7 @@ words!(SectionEdge { End, Start });
 words!(SectionLook { Default, Trace });
 words!(SectionFrame { Inset, Window, Phone });
 words!(SectionAnchor { Start, End });
+words!(SectionPhone { Stack, Tabs });
 
 mod device;
 
@@ -38,6 +39,35 @@ impl From<SectionEdge> for SectionSide {
     }
 }
 
+/// A `columns` section's layout: `true` (or "stack") stacks its blocks under 720 px, "tabs" shows one there under a chip row of their headers.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[serde(untagged)]
+pub enum SectionColumns {
+    Flag(bool),
+    Phone(SectionPhone),
+}
+
+impl SectionColumns {
+    /// Whether a section's `columns` value lays its blocks out as columns.
+    #[must_use]
+    pub fn on(v: Option<&serde_json::Value>) -> bool {
+        v.and_then(|v| Self::deserialize(v).ok()).is_some_and(|c| c != Self::Flag(false))
+    }
+}
+
+impl From<bool> for SectionColumns {
+    fn from(b: bool) -> Self {
+        Self::Flag(b)
+    }
+}
+
+impl From<SectionPhone> for SectionColumns {
+    fn from(p: SectionPhone) -> Self {
+        Self::Phone(p)
+    }
+}
+
 wire! {
     /// A start column's footer pinned to its bottom: the `profile` button at the start and one round `quick` action at the end.
     pub struct SectionFoot {
@@ -47,7 +77,7 @@ wire! {
 }
 
 kind! {
-    /// A titled group of blocks; `frame` (`"inset"`) wraps its blocks in a subtle nested surface container, `"window"` draws them as a product's screen in a laptop window (a title bar with red, amber and green dots and the `header` centred, one line) and `"phone"` in a 340 × 680 px phone (bezel, notch, the `header` under it) whose screen scrolls inside, each a region named by its `header` (keep it under 60 characters) that holds its blocks as a screen of their own; in a `columns` section the window fills its lane while the phone keeps its width, a `first` one comes first when the columns stack, and `anchor: "end"` opens its scroll at the last block, as a chat does; with `fold`, its header folds it and the app keeps whether it is open; with `look: "trace"`, it draws a compact collapsible vertical trace rail whose summary is derived from its steps when `header` is omitted; with `columns`, its blocks sit side by side; with `side` (`true` or "end", or "start") a screen's own section sits in a column beside the main one (web, React and HTML), which folds to a rail with its header drawn upright when every section there is shut, and with `drawer` leaves the page at phone widths for a drawer its labelled button opens, else it is a tab there named by `tab` (else its header); a side section's `bar` is a top row of round glass icon actions with no title and its `foot` a footer pinned to the column's bottom, and its current row is a soft pill; with `move` it is a board: its sections are lanes side by side, each with its header, its count and its cards (its lists' card rows), and a card drags to another lane or steps there by keys or named actions, sending a `CardMove`; with `backdrop` (not on a side section or a board), images fill its box behind its blocks, face the pointer, drift on scroll and may land on another block.
+    /// A titled group of blocks; `frame` (`"inset"`) wraps its blocks in a subtle nested surface container, `"window"` draws them as a product's screen in a laptop window (a title bar with red, amber and green dots and the `header` centred, one line) and `"phone"` in a 340 × 680 px phone (bezel, notch, the `header` under it) whose screen scrolls inside, each a region named by its `header` (keep it under 60 characters) that holds its blocks as a screen of their own; in a `columns` section the window fills its lane while the phone keeps its width, a `first` one comes first when the columns stack, and `anchor: "end"` opens its scroll at the last block, as a chat does; with `fold`, its header folds it and the app keeps whether it is open; with `look: "trace"`, it draws a compact collapsible vertical trace rail whose summary is derived from its steps when `header` is omitted; with `columns`, its blocks sit side by side, and stack under 720 px unless it is `"tabs"`, which there shows one of its sections (each with an id and a header) under a chip row of their headers: `pane` names the shown one (else the first), and a tap sends `fold` with `tab` the picked id for the app to send back as `pane`; with `side` (`true` or "end", or "start") a screen's own section sits in a column beside the main one (web, React and HTML), which folds to a rail with its header drawn upright when every section there is shut, and with `drawer` leaves the page at phone widths for a drawer its labelled button opens, else it is a tab there named by `tab` (else its header); a side section's `bar` is a top row of round glass icon actions with no title and its `foot` a footer pinned to the column's bottom, and its current row is a soft pill; with `move` it is a board: its sections are lanes side by side, each with its header, its count and its cards (its lists' card rows), and a card drags to another lane or steps there by keys or named actions, sending a `CardMove`; with `backdrop` (not on a side section or a board), images fill its box behind its blocks, face the pointer, drift on scroll and may land on another block.
     pub struct Section {
         id: Option<String>,
         header: Option<String>,
@@ -63,7 +93,8 @@ kind! {
         foot: Option<SectionFoot>,
         fold: Option<SectionFold>,
         look: Option<SectionLook>,
-        columns: Option<bool>,
+        columns: Option<SectionColumns>,
+        pane: Option<String>,
         column: Option<SectionColumn>,
         stretch: Option<Gesture>,
         #[serde(rename = "move")]
@@ -96,6 +127,7 @@ pub(super) fn sample() -> Vec<Block> {
         Block::Section(Box::new(
             Section::new(panes()).id("columns").header("Panes").columns(true),
         )),
+        tabs(),
         board(),
         trace(),
         trace_live(),
@@ -257,6 +289,20 @@ fn board() -> Block {
     ))
 }
 
+fn tabs() -> Block {
+    let pane = |id: &str, header: &str| {
+        Block::Section(Box::new(
+            Section::new(vec![text(&format!("{id}-note"), header)]).id(id).header(header),
+        ))
+    };
+    Block::Section(Box::new(
+        Section::new(vec![pane("tabs-seats", "Seats"), pane("tabs-needs", "Requirements")])
+            .id("tabs")
+            .header("Crew")
+            .columns(SectionPhone::Tabs),
+    ))
+}
+
 fn panes() -> Vec<Block> {
     let pane = |id: &str, header: &str, column: SectionColumn| {
         Section::new(vec![text(&format!("{id}-note"), "Quiet")])
@@ -303,6 +349,9 @@ impl Section {
             if let Some(why) = b.unfit() {
                 return Some(why);
             }
+        }
+        if self.pane.is_some() && self.columns != Some(SectionColumns::Phone(SectionPhone::Tabs)) {
+            return Some("pane is set on a section whose columns are not \"tabs\"".into());
         }
         if self.drawer.is_some() && !sided {
             return Some("drawer is set on a section that is not a side section".into());

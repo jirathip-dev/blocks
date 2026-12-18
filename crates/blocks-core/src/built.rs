@@ -1,7 +1,9 @@
 use std::collections::{BTreeMap, BTreeSet};
 
 use crate::gesture::Word;
-use crate::kind::{astray, linkable, stray, tracks, Block, Fallback, Fields, HoverCard, Row, Screen, Tap};
+use crate::kind::{
+    astray, linkable, stray, tracks, Block, Fallback, Fields, HoverCard, Row, Screen, SectionColumns, Tap,
+};
 use serde_json::{Map, Value};
 
 mod fault;
@@ -171,6 +173,7 @@ impl Walk<'_> {
                 || (k == "steps" && o.get("style").and_then(Value::as_str) == Some("play"))
                 || (k == "section"
                     && (o.get("fold").is_some_and(Value::is_object)
+                        || o.get("columns").is_some_and(|c| c == "tabs")
                         || o.get("column")
                             .and_then(|c| c.get("resize"))
                             .is_some_and(Value::is_object)))
@@ -208,12 +211,18 @@ impl Walk<'_> {
         let section = c.get("type") == Some(&"section".into());
         let modal = k == "modal" || k == "sheet";
         let own = (modal || (k == "screen" && o.get("focus") != Some(&Value::Bool(true)))) && p.starts_with("blocks/");
-        let cols = k == "section" && o.get("columns") == Some(&Value::Bool(true));
+        let cols = k == "section" && SectionColumns::on(o.get("columns"));
         let side = c.get("side").is_some_and(|s| s == true || s == "start" || s == "end");
+        let filled = |f: &str| c.get(f).and_then(Value::as_str).is_some_and(|v| !v.trim().is_empty());
         let why = if section && side && !own {
             "side is set on a section that is not a non-focus screen's or a modal's own block"
         } else if section && !cols && c.get("column").is_some_and(Value::is_object) {
             "column is set on a section that is not a columns section's own block"
+        } else if cols
+            && o.get("columns").is_some_and(|c| c == "tabs")
+            && !(section && filled("id") && filled("header"))
+        {
+            "columns is \"tabs\" on a section whose blocks are not each a section with an id and a header"
         } else {
             return;
         };

@@ -1,11 +1,11 @@
-import { createElement, useContext, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { createElement, type ReactNode, useContext, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { secs } from "../../../src/core/clock.ts";
 import { type Section, sourceIndexMap, traceSummary } from "../../../src/core/index.ts";
-import { secClass } from "../../../src/core/kind/section.ts";
+import { phoneTabs, secClass } from "../../../src/core/kind/section.ts";
 import { colStyle, grip } from "../../../src/columns.ts";
 import { counted, handles, laid } from "../../../src/board.ts";
-import { Cx } from "../act.ts";
-import { kids } from "../block.ts";
+import { type Ctx, Cx } from "../act.ts";
+import { Block, kids } from "../block.ts";
 import { btn, SourceIndexContext, type V } from "../draw.ts";
 import { h } from "../h.ts";
 import { pressed } from "../chrome.ts";
@@ -52,6 +52,19 @@ export function section({ b, hooks }: V<Section>) {
   return plain({ b, hooks });
 }
 
+function tabbed(b: Section, cx: Ctx, tabs: ReturnType<typeof phoneTabs>): ReactNode[] {
+  const pick = (t: (typeof tabs)[number]) =>
+    h("button", "", { key: t.id, type: "button", "aria-pressed": t.selected, "data-action": "fold", onClick: () => void cx.act({ action: "fold", block: b.id, values: { tab: t.id } }) }, h("span", "as-button-label", null, t.label));
+  const panes = tabs.map((t, i) => createElement(Block, { key: t.id, b: b.blocks[i] ?? {}, pane: t.selected ? undefined : "off" }));
+  return [h("div", "col-tabs", { role: "group", "aria-label": b.header ?? b.id }, ...tabs.map(pick)), h("div", "cols", null, ...panes)];
+}
+
+function body(b: Section, cx: Ctx): ReactNode[] {
+  const tabs = phoneTabs(b);
+  if (tabs.length) return tabbed(b, cx, tabs);
+  return b.columns ? [h("div", "cols", null, ...kids(b.blocks))] : kids(b.blocks);
+}
+
 function plain({ b, hooks }: V<Section>) {
   const cx = useContext(Cx);
   const w = (b.header ?? "").split(" ")[0] ?? "";
@@ -93,6 +106,5 @@ function plain({ b, hooks }: V<Section>) {
     );
     return h("section", cls, { ...at, ref }, head, h("div", "lanes", { ref: lanes }, ...row));
   }
-  const body = b.columns ? [h("div", "cols", null, ...kids(b.blocks))] : kids(b.blocks);
-  return h("section", holder(cls, b.backdrop), { ...at, ref }, layer(b.backdrop), bar, head, ...body, b.footer ? h("p", "m foot", null, b.footer) : null, foot);
+  return h("section", holder(cls, b.backdrop), { ...at, ref }, layer(b.backdrop), bar, head, ...body(b, cx), b.footer ? h("p", "m foot", null, b.footer) : null, foot);
 }

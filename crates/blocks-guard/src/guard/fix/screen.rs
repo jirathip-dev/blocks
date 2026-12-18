@@ -387,7 +387,7 @@ fn boxed_by<'b, 'a>(tree: &'b Tree<'a>, b: &Node<'a>) -> Option<&'b Node<'a>> {
 }
 
 fn lane(tree: &Tree<'_>, b: &Node<'_>) -> bool {
-    let lays_out = |p: &Node<'_>| p.o.get("columns") == Some(&Value::Bool(true)) || p.o.contains_key("move");
+    let lays_out = |p: &Node<'_>| blocks_core::SectionColumns::on(p.o.get("columns")) || p.o.contains_key("move");
     b.kind == "section" && tree.parent(b).is_some_and(|p| p.kind == "section" && lays_out(p))
 }
 

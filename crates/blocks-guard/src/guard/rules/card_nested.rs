@@ -1,5 +1,3 @@
-use serde_json::Value;
-
 use crate::guard::cx::{list, text, Cx, Node};
 use crate::guard::{Rule, Seen, Severity};
 
@@ -43,7 +41,7 @@ fn in_board_lane(cx: &Cx, b: &Node) -> bool {
     let is_lane = |s: &Node| {
         s.kind == "section"
             && cx.parent(s).is_some_and(|p| {
-                p.kind == "section" && (p.o.contains_key("move") || p.o.get("columns") == Some(&Value::Bool(true)))
+                p.kind == "section" && (p.o.contains_key("move") || blocks_core::SectionColumns::on(p.o.get("columns")))
             })
     };
     is_lane(b) || (b.kind == "list" && cx.parent(b).is_some_and(is_lane))

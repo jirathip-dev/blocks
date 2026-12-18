@@ -33,9 +33,10 @@ export declare class Boundary extends Component<Caught, {
     componentDidUpdate(was: Caught): void;
     render(): ReactNode;
 }
-export declare const Block: import("react").MemoExoticComponent<({ b, cont, ahead }: {
+export declare const Block: import("react").MemoExoticComponent<({ b, cont, ahead, pane }: {
     b: Blk;
     cont?: boolean;
     ahead?: boolean;
+    pane?: "off" | undefined;
 }) => ReactNode>;
 export {};

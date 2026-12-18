@@ -14165,9 +14165,13 @@ var defs = {
         ]
       },
       "columns": {
-        "type": [
-          "boolean",
-          "null"
+        "anyOf": [
+          {
+            "$ref": "#/$defs/SectionColumns"
+          },
+          {
+            "type": "null"
+          }
         ]
       },
       "drawer": {
@@ -14248,6 +14252,12 @@ var defs = {
           {
             "type": "null"
           }
+        ]
+      },
+      "pane": {
+        "type": [
+          "string",
+          "null"
         ]
       },
       "show": {
@@ -14339,6 +14349,16 @@ var defs = {
     },
     "type": "object"
   },
+  "SectionColumns": {
+    "anyOf": [
+      {
+        "type": "boolean"
+      },
+      {
+        "$ref": "#/$defs/SectionPhone"
+      }
+    ]
+  },
   "SectionEdge": {
     "anyOf": [
       {
@@ -14400,6 +14420,20 @@ var defs = {
         "enum": [
           "default",
           "trace"
+        ],
+        "type": "string"
+      },
+      {
+        "type": "string"
+      }
+    ]
+  },
+  "SectionPhone": {
+    "anyOf": [
+      {
+        "enum": [
+          "stack",
+          "tabs"
         ],
         "type": "string"
       },

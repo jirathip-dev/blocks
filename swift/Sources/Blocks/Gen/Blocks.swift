@@ -5074,7 +5074,7 @@ public struct Section: Codable, Equatable, Sendable {
     public var bar: [Act]?
     public var blocks: [Block]
     public var column: SectionColumn?
-    public var columns: Bool?
+    public var columns: SectionColumns?
     public var drawer: String?
     public var first: Bool?
     public var fold: SectionFold?
@@ -5085,12 +5085,13 @@ public struct Section: Codable, Equatable, Sendable {
     public var id: String?
     public var look: SectionLook?
     public var move: Gesture?
+    public var pane: String?
     public var show: Expr?
     public var side: SectionSide?
     public var stretch: Gesture?
     public var tab: String?
 
-    public init(anchor: SectionAnchor? = nil, backdrop: BackdropLayer? = nil, bar: [Act]? = nil, blocks: [Block], column: SectionColumn? = nil, columns: Bool? = nil, drawer: String? = nil, first: Bool? = nil, fold: SectionFold? = nil, foot: SectionFoot? = nil, footer: String? = nil, frame: SectionFrame? = nil, header: String? = nil, id: String? = nil, look: SectionLook? = nil, move: Gesture? = nil, show: Expr? = nil, side: SectionSide? = nil, stretch: Gesture? = nil, tab: String? = nil) {
+    public init(anchor: SectionAnchor? = nil, backdrop: BackdropLayer? = nil, bar: [Act]? = nil, blocks: [Block], column: SectionColumn? = nil, columns: SectionColumns? = nil, drawer: String? = nil, first: Bool? = nil, fold: SectionFold? = nil, foot: SectionFoot? = nil, footer: String? = nil, frame: SectionFrame? = nil, header: String? = nil, id: String? = nil, look: SectionLook? = nil, move: Gesture? = nil, pane: String? = nil, show: Expr? = nil, side: SectionSide? = nil, stretch: Gesture? = nil, tab: String? = nil) {
         self.anchor = anchor
         self.backdrop = backdrop
         self.bar = bar
@@ -5107,6 +5108,7 @@ public struct Section: Codable, Equatable, Sendable {
         self.id = id
         self.look = look
         self.move = move
+        self.pane = pane
         self.show = show
         self.side = side
         self.stretch = stretch
@@ -5133,6 +5135,22 @@ public struct SectionColumn: Codable, Equatable, Sendable {
         self.max = max
         self.min = min
         self.width = width
+    }
+}
+
+public enum SectionColumns: Codable, Equatable, Sendable {
+    case bool(Bool)
+    case sectionPhone(SectionPhone)
+
+    public init(from decoder: any Decoder) throws {
+        if let v = try? Bool(from: decoder) { self = .bool(v) } else if let v = try? SectionPhone(from: decoder) { self = .sectionPhone(v) } else { throw DecodingError.dataCorrupted(.init(codingPath: decoder.codingPath, debugDescription: "no SectionColumns")) }
+    }
+
+    public func encode(to encoder: any Encoder) throws {
+        switch self {
+        case .bool(let v): try v.encode(to: encoder)
+        case .sectionPhone(let v): try v.encode(to: encoder)
+        }
     }
 }
 
@@ -5177,6 +5195,14 @@ public struct SectionLook: RawRepresentable, Hashable, Codable, Equatable, Senda
     public static let `default` = Self(rawValue: "default")
     public static let trace = Self(rawValue: "trace")
     public static let all: [Self] = [.`default`, .trace]
+}
+
+public struct SectionPhone: RawRepresentable, Hashable, Codable, Equatable, Sendable {
+    public let rawValue: String
+    public init(rawValue: String) { self.rawValue = rawValue }
+    public static let stack = Self(rawValue: "stack")
+    public static let tabs = Self(rawValue: "tabs")
+    public static let all: [Self] = [.stack, .tabs]
 }
 
 public enum SectionSide: Codable, Equatable, Sendable {

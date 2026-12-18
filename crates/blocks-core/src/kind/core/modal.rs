@@ -1,7 +1,7 @@
 use serde::{Deserialize, Serialize};
 
 use crate::kind::sample::text;
-use crate::kind::{Act, Block, Confirm, Label, Locale, Section, Shown, Submit, Tone};
+use crate::kind::{Act, Block, Confirm, Label, Locale, Section, SectionPhone, Shown, Submit, Tone};
 
 listed! { 1: Modal(Modal) = "modal", 1: #[doc = "The modal kind under its older name, drawn the same way: write `modal` in a new screen."] Sheet(Modal) = "sheet" }
 
@@ -171,6 +171,23 @@ fn wide() -> Vec<Block> {
     ]
 }
 
+fn crew_tabs() -> Block {
+    let pane = |id: &str, header: &str, body: &str| Block::Section(Box::new(Section::new(vec![text(&format!("{id}-note"), body)]).id(id).header(header)));
+    let panes = Section::new(vec![
+        pane("assign-seats", "Seats", "Seat 1 Somchai K., seat 2 open"),
+        pane("assign-picker", "Requirements", "Pick a worker for seat 2"),
+    ])
+    .id("assign-panes")
+    .columns(SectionPhone::Tabs)
+    .pane("assign-picker");
+    Block::Modal(Box::new(
+        Modal::new("Assign crew", vec![Block::Section(Box::new(panes))])
+            .id("assign-crew")
+            .variant(ModalVariant::Full)
+            .cancel("close"),
+    ))
+}
+
 pub(super) fn sample() -> Vec<Block> {
     let mut out = vec![
         Block::Modal(Box::new(
@@ -202,6 +219,7 @@ pub(super) fn sample() -> Vec<Block> {
             .variant(ModalVariant::Full)
             .cancel("close"),
     )));
+    out.push(crew_tabs());
     out.push(Block::Sheet(Box::new(
         Modal::new("Add a repo", vec![text("sheet-note", "Pick one")]).id("add"),
     )));

@@ -1,0 +1,58 @@
+{
+  "kind": "modal",
+  "id": "assign-crew",
+  "variant": "full",
+  "drawn": "native",
+  "role": "dialog",
+  "name": "Assign crew",
+  "children": [
+    {
+      "kind": "section",
+      "id": "assign-panes",
+      "variant": null,
+      "drawn": "native",
+      "role": "region",
+      "name": "assign-panes",
+      "children": [
+        {
+          "kind": "section",
+          "id": "assign-seats",
+          "variant": null,
+          "drawn": "native",
+          "role": "region",
+          "name": "Seats",
+          "children": [
+            {
+              "kind": "text",
+              "id": "assign-seats-note",
+              "variant": null,
+              "drawn": "native",
+              "role": "group",
+              "name": "assign-seats-note",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "section",
+          "id": "assign-picker",
+          "variant": null,
+          "drawn": "native",
+          "role": "region",
+          "name": "Requirements",
+          "children": [
+            {
+              "kind": "text",
+              "id": "assign-picker-note",
+              "variant": null,
+              "drawn": "native",
+              "role": "group",
+              "name": "assign-picker-note",
+              "children": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

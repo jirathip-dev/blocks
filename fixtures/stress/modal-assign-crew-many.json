@@ -1,0 +1,6409 @@
+{
+  "blocks": [
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-0",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-0",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-0",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-0",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-0",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-1",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-1",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-1",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-1",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-1",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-2",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-2",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-2",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-2",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-2",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-3",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-3",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-3",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-3",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-3",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-4",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-4",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-4",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-4",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-4",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-5",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-5",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-5",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-5",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-5",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-6",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-6",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-6",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-6",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-6",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-7",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-7",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-7",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-7",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-7",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-8",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-8",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-8",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-8",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-8",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-9",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-9",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-9",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-9",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-9",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-10",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-10",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-10",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-10",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-10",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-11",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-11",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-11",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-11",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-11",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-12",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-12",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-12",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-12",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-12",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-13",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-13",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-13",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-13",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-13",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-14",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-14",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-14",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-14",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-14",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-15",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-15",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-15",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-15",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-15",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-16",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-16",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-16",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-16",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-16",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-17",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-17",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-17",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-17",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-17",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-18",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-18",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-18",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-18",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-18",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-19",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-19",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-19",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-19",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-19",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-20",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-20",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-20",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-20",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-20",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-21",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-21",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-21",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-21",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-21",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-22",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-22",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-22",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-22",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-22",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-23",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-23",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-23",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-23",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-23",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-24",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-24",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-24",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-24",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-24",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-25",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-25",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-25",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-25",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-25",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-26",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-26",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-26",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-26",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-26",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-27",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-27",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-27",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-27",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-27",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-28",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-28",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-28",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-28",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-28",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-29",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-29",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-29",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-29",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-29",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-30",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-30",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-30",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-30",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-30",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-31",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-31",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-31",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-31",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-31",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-32",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-32",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-32",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-32",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-32",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-33",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-33",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-33",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-33",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-33",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-34",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-34",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-34",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-34",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-34",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-35",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-35",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-35",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-35",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-35",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-36",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-36",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-36",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-36",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-36",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-37",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-37",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-37",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-37",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-37",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-38",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-38",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-38",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-38",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-38",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-39",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-39",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-39",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-39",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-39",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-40",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-40",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-40",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-40",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-40",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-41",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-41",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-41",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-41",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-41",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-42",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-42",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-42",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-42",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-42",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-43",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-43",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-43",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-43",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-43",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-44",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-44",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-44",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-44",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-44",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-45",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-45",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-45",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-45",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-45",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-46",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-46",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-46",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-46",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-46",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-47",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-47",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-47",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-47",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-47",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-48",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-48",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-48",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-48",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-48",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-49",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-49",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-49",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-49",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-49",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-50",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-50",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-50",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-50",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-50",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-51",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-51",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-51",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-51",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-51",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-52",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-52",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-52",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-52",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-52",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-53",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-53",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-53",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-53",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-53",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-54",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-54",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-54",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-54",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-54",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-55",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-55",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-55",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-55",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-55",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-56",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-56",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-56",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-56",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-56",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-57",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-57",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-57",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-57",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-57",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-58",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-58",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-58",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-58",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-58",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-59",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-59",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-59",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-59",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-59",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-60",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-60",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-60",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-60",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-60",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-61",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-61",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-61",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-61",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-61",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-62",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-62",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-62",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-62",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-62",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-63",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-63",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-63",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-63",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-63",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-64",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-64",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-64",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-64",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-64",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-65",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-65",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-65",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-65",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-65",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-66",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-66",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-66",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-66",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-66",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-67",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-67",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-67",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-67",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-67",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-68",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-68",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-68",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-68",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-68",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-69",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-69",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-69",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-69",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-69",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-70",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-70",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-70",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-70",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-70",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-71",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-71",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-71",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-71",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-71",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-72",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-72",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-72",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-72",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-72",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-73",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-73",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-73",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-73",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-73",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-74",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-74",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-74",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-74",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-74",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-75",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-75",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-75",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-75",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-75",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-76",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-76",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-76",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-76",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-76",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-77",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-77",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-77",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-77",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-77",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-78",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-78",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-78",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-78",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-78",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-79",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-79",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-79",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-79",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-79",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-80",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-80",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-80",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-80",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-80",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-81",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-81",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-81",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-81",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-81",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-82",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-82",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-82",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-82",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-82",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-83",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-83",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-83",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-83",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-83",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-84",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-84",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-84",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-84",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-84",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-85",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-85",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-85",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-85",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-85",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-86",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-86",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-86",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-86",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-86",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-87",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-87",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-87",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-87",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-87",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-88",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-88",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-88",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-88",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-88",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-89",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-89",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-89",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-89",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-89",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-90",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-90",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-90",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-90",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-90",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-91",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-91",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-91",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-91",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-91",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-92",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-92",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-92",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-92",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-92",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-93",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-93",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-93",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-93",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-93",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-94",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-94",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-94",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-94",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-94",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-95",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-95",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-95",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-95",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-95",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-96",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-96",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-96",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-96",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-96",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-97",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-97",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-97",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-97",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-97",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-98",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-98",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-98",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-98",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-98",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-99",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-99",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-99",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-99",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-99",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-100",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-100",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-100",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-100",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-100",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-101",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-101",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-101",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-101",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-101",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-102",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-102",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-102",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-102",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-102",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-103",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-103",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-103",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-103",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-103",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-104",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-104",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-104",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-104",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-104",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-105",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-105",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-105",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-105",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-105",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-106",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-106",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-106",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-106",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-106",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-107",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-107",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-107",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-107",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-107",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-108",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-108",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-108",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-108",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-108",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-109",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-109",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-109",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-109",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-109",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-110",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-110",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-110",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-110",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-110",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-111",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-111",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-111",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-111",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-111",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-112",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-112",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-112",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-112",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-112",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-113",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-113",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-113",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-113",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-113",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-114",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-114",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-114",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-114",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-114",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-115",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-115",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-115",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-115",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-115",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-116",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-116",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-116",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-116",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-116",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-117",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-117",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-117",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-117",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-117",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-118",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-118",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-118",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-118",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-118",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-119",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-119",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-119",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-119",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-119",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-120",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-120",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-120",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-120",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-120",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-121",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-121",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-121",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-121",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-121",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-122",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-122",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-122",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-122",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-122",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-123",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-123",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-123",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-123",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-123",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-124",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-124",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-124",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-124",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-124",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-125",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-125",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-125",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-125",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-125",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-126",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-126",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-126",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-126",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-126",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-127",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-127",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-127",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-127",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-127",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-128",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-128",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-128",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-128",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-128",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-129",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-129",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-129",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-129",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-129",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-130",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-130",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-130",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-130",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-130",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-131",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-131",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-131",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-131",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-131",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-132",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-132",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-132",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-132",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-132",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-133",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-133",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-133",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-133",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-133",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-134",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-134",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-134",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-134",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-134",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-135",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-135",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-135",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-135",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-135",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-136",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-136",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-136",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-136",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-136",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-137",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-137",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-137",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-137",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-137",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-138",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-138",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-138",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-138",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-138",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-139",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-139",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-139",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-139",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-139",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-140",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-140",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-140",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-140",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-140",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-141",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-141",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-141",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-141",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-141",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-142",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-142",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-142",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-142",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-142",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-143",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-143",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-143",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-143",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-143",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-144",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-144",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-144",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-144",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-144",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-145",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-145",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-145",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-145",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-145",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-146",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-146",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-146",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-146",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-146",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-147",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-147",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-147",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-147",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-147",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-148",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-148",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-148",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-148",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-148",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-149",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-149",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-149",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-149",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-149",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-150",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-150",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-150",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-150",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-150",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-151",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-151",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-151",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-151",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-151",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-152",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-152",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-152",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-152",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-152",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-153",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-153",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-153",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-153",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-153",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-154",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-154",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-154",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-154",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-154",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-155",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-155",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-155",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-155",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-155",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-156",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-156",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-156",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-156",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-156",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-157",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-157",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-157",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-157",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-157",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-158",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-158",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-158",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-158",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-158",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-159",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-159",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-159",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-159",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-159",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-160",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-160",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-160",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-160",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-160",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-161",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-161",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-161",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-161",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-161",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-162",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-162",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-162",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-162",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-162",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-163",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-163",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-163",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-163",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-163",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-164",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-164",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-164",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-164",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-164",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-165",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-165",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-165",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-165",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-165",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-166",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-166",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-166",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-166",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-166",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-167",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-167",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-167",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-167",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-167",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-168",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-168",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-168",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-168",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-168",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-169",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-169",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-169",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-169",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-169",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-170",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-170",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-170",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-170",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-170",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-171",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-171",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-171",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-171",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-171",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-172",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-172",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-172",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-172",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-172",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-173",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-173",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-173",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-173",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-173",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-174",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-174",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-174",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-174",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-174",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-175",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-175",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-175",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-175",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-175",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-176",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-176",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-176",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-176",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-176",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-177",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-177",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-177",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-177",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-177",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-178",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-178",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-178",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-178",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-178",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-179",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-179",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-179",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-179",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-179",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-180",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-180",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-180",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-180",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-180",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-181",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-181",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-181",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-181",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-181",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-182",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-182",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-182",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-182",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-182",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-183",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-183",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-183",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-183",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-183",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-184",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-184",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-184",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-184",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-184",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-185",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-185",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-185",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-185",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-185",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-186",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-186",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-186",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-186",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-186",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-187",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-187",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-187",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-187",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-187",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-188",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-188",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-188",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-188",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-188",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-189",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-189",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-189",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-189",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-189",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-190",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-190",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-190",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-190",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-190",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-191",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-191",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-191",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-191",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-191",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-192",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-192",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-192",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-192",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-192",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-193",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-193",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-193",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-193",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-193",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-194",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-194",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-194",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-194",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-194",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-195",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-195",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-195",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-195",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-195",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-196",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-196",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-196",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-196",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-196",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-197",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-197",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-197",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-197",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-197",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-198",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-198",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-198",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-198",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-198",
+      "pane": "assign-picker",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "assign-seats-note-199",
+              "markdown": "Seat 1 Somchai K., seat 2 open",
+              "type": "text"
+            }
+          ],
+          "header": "Seats",
+          "id": "assign-seats-199",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "assign-picker-note-199",
+              "markdown": "Pick a worker for seat 2",
+              "type": "text"
+            }
+          ],
+          "header": "Requirements",
+          "id": "assign-picker-199",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "id": "assign-panes-199",
+      "pane": "assign-picker",
+      "type": "section"
+    }
+  ],
+  "cancel": "close",
+  "id": "assign-crew",
+  "title": "Assign crew",
+  "type": "modal",
+  "variant": "full"
+}

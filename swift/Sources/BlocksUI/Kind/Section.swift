@@ -55,8 +55,8 @@ internal struct SectionBlock: View {
             if block.fold?.open != false {
                 if let move = block.move {
                     BoardBlock(block: block, move: move)
-                } else if block.columns == true {
-                    Columns(blocks: block.blocks)
+                } else if let columns = block.columns, columns != .bool(false) {
+                    Columns(blocks: block.blocks, parent: block.id, tabbed: columns == .sectionPhone(.tabs), pane: block.pane)
                 } else {
                     BlockStack(blocks: block.blocks)
                 }
@@ -82,6 +82,19 @@ private struct SectionFoot: View {
 private struct Columns: View {
     @State private var width: CGFloat = 0
     let blocks: [Block]
+    let parent: String?
+    let tabbed: Bool
+    let pane: String?
+    @Environment(\.act) private var act
+
+    private var tabs: [(id: String, title: String)] {
+        guard parent != nil, tabbed, blocks.count > 1 else { return [] }
+        let items = blocks.compactMap { b -> (id: String, title: String)? in
+            guard case .section(let s) = b, let id = s.id, !id.isEmpty, let title = s.header, !title.isEmpty else { return nil }
+            return (id, title)
+        }
+        return Set(items.map { $0.id }).count == blocks.count ? items : []
+    }
 
     var body: some View {
         Group {
@@ -93,6 +106,17 @@ private struct Columns: View {
                                 .frame(width: fills[i], alignment: .topLeading)
                                 .environment(\.columnEdge, i == blocks.count - 1 && i > 0 ? .leading : .trailing)
                         }
+                    }
+                }
+            } else if !tabs.isEmpty {
+                let at = tabs.firstIndex { $0.id == pane } ?? 0
+                let pick = Binding(get: { at }, set: { i in
+                    if tabs.indices.contains(i) { act(BlockAction(action: "fold", block: parent, values: ["tab": .string(tabs[i].id)])) }
+                })
+                VStack(alignment: .leading, spacing: Token.s3) {
+                    ScreenTabs(labels: tabs.map(\.title), at: pick)
+                    ForEach(Array(blocks.enumerated()), id: \.offset) { i, b in
+                        if i == at { BlockNode(block: b) } else { Color.clear.frame(width: 0, height: 0).modifier(Reported(block: b, hidden: true)) }
                     }
                 }
             } else {

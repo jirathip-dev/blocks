@@ -3185,6 +3185,59 @@
     {
       "blocks": [
         {
+          "blocks": [
+            {
+              "blocks": [
+                {
+                  "id": "assign-seats-note",
+                  "markdown": "Seat 1 Somchai K., seat 2 open",
+                  "type": "text"
+                }
+              ],
+              "fallback": {
+                "title": "Seats"
+              },
+              "header": "Seats",
+              "id": "assign-seats",
+              "type": "section"
+            },
+            {
+              "blocks": [
+                {
+                  "id": "assign-picker-note",
+                  "markdown": "Pick a worker for seat 2",
+                  "type": "text"
+                }
+              ],
+              "fallback": {
+                "title": "Requirements"
+              },
+              "header": "Requirements",
+              "id": "assign-picker",
+              "type": "section"
+            }
+          ],
+          "columns": "tabs",
+          "fallback": {
+            "title": "section"
+          },
+          "id": "assign-panes",
+          "pane": "assign-picker",
+          "type": "section"
+        }
+      ],
+      "cancel": "close",
+      "fallback": {
+        "title": "Assign crew"
+      },
+      "id": "assign-crew",
+      "title": "Assign crew",
+      "type": "modal",
+      "variant": "full"
+    },
+    {
+      "blocks": [
+        {
           "id": "sheet-note",
           "markdown": "Pick one",
           "type": "text"
@@ -3319,6 +3372,47 @@
       },
       "header": "Panes",
       "id": "columns",
+      "type": "section"
+    },
+    {
+      "blocks": [
+        {
+          "blocks": [
+            {
+              "id": "tabs-seats-note",
+              "markdown": "Seats",
+              "type": "text"
+            }
+          ],
+          "fallback": {
+            "title": "Seats"
+          },
+          "header": "Seats",
+          "id": "tabs-seats",
+          "type": "section"
+        },
+        {
+          "blocks": [
+            {
+              "id": "tabs-needs-note",
+              "markdown": "Requirements",
+              "type": "text"
+            }
+          ],
+          "fallback": {
+            "title": "Requirements"
+          },
+          "header": "Requirements",
+          "id": "tabs-needs",
+          "type": "section"
+        }
+      ],
+      "columns": "tabs",
+      "fallback": {
+        "title": "Crew"
+      },
+      "header": "Crew",
+      "id": "tabs",
       "type": "section"
     },
     {

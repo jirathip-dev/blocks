@@ -1913,7 +1913,7 @@ export type Section = {
     bar?: Act[] | null;
     blocks: Block[];
     column?: SectionColumn | null;
-    columns?: boolean | null;
+    columns?: SectionColumns | null;
     drawer?: string | null;
     first?: boolean | null;
     fold?: SectionFold | null;
@@ -1924,6 +1924,7 @@ export type Section = {
     id?: string | null;
     look?: SectionLook | null;
     move?: Gesture | null;
+    pane?: string | null;
     show?: Expr | null;
     side?: SectionSide | null;
     stretch?: Gesture | null;
@@ -1936,6 +1937,7 @@ export type SectionColumn = {
     min?: number | null;
     width?: number | null;
 };
+export type SectionColumns = boolean | SectionPhone;
 export type SectionEdge = "end" | "start";
 export type SectionFold = {
     open: boolean;
@@ -1946,6 +1948,7 @@ export type SectionFoot = {
 };
 export type SectionFrame = "inset" | "window" | "phone";
 export type SectionLook = "default" | "trace";
+export type SectionPhone = "stack" | "tabs";
 export type SectionSide = boolean | SectionEdge;
 export type Seen = {
     at: string;
