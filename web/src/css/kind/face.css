@@ -1,7 +1,7 @@
 :root{--face-idle:5440ms;--face-working:880ms;--face-done:2420ms;--face-needs:1680ms;--face-fail:3600ms}
 .face{--face:var(--fg);display:inline-grid;place-items:center;min-width:var(--hit);min-height:var(--hit);padding:0 var(--s1);box-sizing:border-box;border:1px solid var(--face);border-radius:var(--radius);color:var(--face);font:700 var(--fs-meta)/1 var(--font-code,ui-monospace,SFMono-Regular,Menlo,Consolas,monospace);white-space:pre}
 .face>i{grid-area:1/1;font-style:normal;opacity:0}.face>i:first-child{opacity:1}
-.face[data-face=kook]{--face:var(--a)}.face[data-face=owo]{--face:var(--p)}.face[data-face=zap]{--face:var(--c)}.face[data-face=tin]{--face:var(--fg)}.face[data-face=bit]{--face:var(--link)}.face[data-face=dj]{--face:var(--l)}.face[data-face=moss]{--face:var(--g)}.face[data-face=cat]{--face:color-mix(in srgb,var(--link),var(--p))}
+.face[data-face=kook]{--face:var(--fk-a)}.face[data-face=owo]{--face:var(--p)}.face[data-face=zap]{--face:var(--c)}.face[data-face=tin]{--face:var(--fg)}.face[data-face=bit]{--face:var(--link)}.face[data-face=dj]{--face:var(--l)}.face[data-face=moss]{--face:var(--g)}.face[data-face=cat]{--face:color-mix(in srgb,var(--link),var(--p))}
 .face[data-state=needs]{border-color:var(--a)}.face[data-state=fail]{border-color:var(--r);color:color-mix(in srgb,var(--face),var(--mute))}
 .face[data-state=idle]>i:nth-child(1){animation:face-idle0 var(--face-idle) step-end infinite}
 .face[data-state=idle]>i:nth-child(2){animation:face-idle1 var(--face-idle) step-end infinite}

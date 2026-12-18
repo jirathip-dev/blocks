@@ -4469,7 +4469,7 @@ function chart2({ b, hooks: hooks4 }) {
 
 // react/src/kinds/chips.ts
 import { useContext as useContext10, useEffect as useEffect4, useRef as useRef8, useState as useState10 } from "react";
-import { actionOf as actionOf4, haptic as haptic4, toneVar as toneVar7 } from "./core.js";
+import { actionOf as actionOf4, haptic as haptic4, imageUrl as imageUrl2, toneVar as toneVar7 } from "./core.js";
 
 // src/prompt.ts
 var FILL = "blocks-fill";
@@ -4531,7 +4531,9 @@ function chips2({ b, hooks: hooks4 }) {
   const chip3 = (o) => {
     const tv = toneVar7(o.tone, "var(--l)");
     const cls = [sel.includes(o.value) ? "on as-tint" : "", o.tone ?? "", tv ? "toned" : ""].join(" ").trim();
-    const x = btn(o.label, cls, void 0, b.action, { key: o.value, "aria-pressed": String(sel.includes(o.value)), style: tv ? { "--t": tv } : void 0, onClick: () => pick2(o) }, false, "as-chip-label");
+    const mark5 = o.image && imageUrl2(o.image) ? h("img", "chip-icon", { src: o.image, alt: "" }) : iconMark(o.icon, "chip-icon");
+    const own5 = { key: o.value, "aria-pressed": String(sel.includes(o.value)), style: tv ? { "--t": tv } : void 0, onClick: () => pick2(o) };
+    const x = mark5 ? h("button", cls, { ...own5, type: "button", "data-action": b.action ?? void 0 }, mark5, h("span", "as-chip-label", null, o.label)) : btn(o.label, cls, void 0, b.action, own5, false, "as-chip-label");
     return o.acts?.length ? h("span", "tab", { key: o.value }, x, ...o.acts.map((a, i) => act2(a, i, b, cx))) : x;
   };
   return h("div", b.across ? "chips across" : "chips", { ...hooks4, ref: ref3 }, ...settled(b.settled, b.options.map(chip3)));
@@ -8362,7 +8364,7 @@ var kinds = {
 
 // src/core/check.ts
 var KINDS = Object.keys(kinds);
-var imageUrl2 = (url2) => {
+var imageUrl3 = (url2) => {
   const s = url2.trim();
   if (!s) return false;
   const clean = s.replace(/[\u0000-\u0020\u007f-\u009f]/g, "");
@@ -8419,7 +8421,7 @@ function frames(f) {
   const all = [["rest", f.rest], ...(f.looks ?? []).map((l) => [l.toward, l.src]), ["blink", f.blink]];
   return all.flatMap(([n, s]) => {
     const src = s?.trim();
-    return src && imageUrl2(src) ? [[n, src]] : [];
+    return src && imageUrl3(src) ? [[n, src]] : [];
   });
 }
 function itemAttrs(it) {

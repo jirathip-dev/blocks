@@ -1,6 +1,6 @@
 use serde::{Deserialize, Serialize};
 
-use crate::kind::{Act, Block, ChoiceDefault, ChoiceOption, Confirm, Fields, Fit, Label, Other, Settled, Tap, Tone};
+use crate::kind::{Act, Block, Confirm, Fields, Fit, Label, Settled, Tap, Tone};
 
 listed! { 6: Choice(Choice) = "choice" }
 
@@ -9,7 +9,7 @@ words!(ChoiceStyle {
     FollowUp
 });
 words!(ChoiceMode { Send, Fill });
-words!(ChoiceLayout { Cards });
+words!(ChoiceLayout { Cards, Chips });
 
 /// What is picked: one value, or several under `multi`.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
@@ -32,8 +32,43 @@ impl From<Vec<String>> for Picked {
     }
 }
 
+wire! {
+    /// One answer of a choice; `src` is its picture; a `tap` runs instead of the choice's action; a chip's `tone` colours it and its `acts` (at most 3) sit after its label; an `icon`, `subtitle` or `badge` draws it as a card; under `layout: chips` its `image` (a URL or `data:image/` URI) or `icon` leads its label.
+    pub struct ChoiceOption {
+        value: String,
+        label: String,
+        src: Option<String>,
+        image: Option<String>,
+        icon: Option<String>,
+        subtitle: Option<String>,
+        badge: Option<Label>,
+        values: Option<Fields>,
+        confirm: Option<Confirm>,
+        tap: Option<Tap>,
+        tone: Option<Tone>,
+        acts: Option<Vec<Act>>,
+    }
+}
+
+wire! {
+    /// A choice's free-text answer.
+    pub struct Other {
+        placeholder: Option<String>,
+        r#for: Option<String>,
+    }
+}
+
+wire! {
+    /// The answer a choice takes by itself at `until`.
+    pub struct ChoiceDefault {
+        value: String,
+        until: String,
+        label: Option<String>,
+    }
+}
+
 kind! {
-    /// Options to pick from: buttons that send an answer, a grid of pictures, cards, chips kept under a name, or `style: follow_up` prompts that `send` or `fill`; with `across: true`, a chip or prompt row stays on one horizontally scrolling line with edge fades on overflow.
+    /// Options to pick from: buttons that send an answer, a grid of pictures, cards, chips kept under a name (`layout: chips` keeps them chips, each led by its option's `image` or `icon`), or `style: follow_up` prompts that `send` or `fill`; with `across: true`, a chip or prompt row stays on one horizontally scrolling line with edge fades on overflow.
     pub struct Choice {
         id: Option<String>,
         name: Option<String>,
@@ -58,7 +93,7 @@ impl Choice {
     /// Whether it is drawn as tiles: an option carries a picture.
     #[must_use]
     pub fn tiled(&self) -> bool {
-        self.options.iter().any(|o| o.src.is_some())
+        self.layout != Some(ChoiceLayout::Chips) && self.options.iter().any(|o| o.src.is_some())
     }
 
     /// Whether it is drawn as follow-up prompts.
@@ -71,13 +106,29 @@ impl Choice {
     #[must_use]
     pub fn cards(&self) -> bool {
         let rich = |o: &ChoiceOption| o.icon.is_some() || o.subtitle.is_some() || o.badge.is_some();
-        !self.follow_up() && !self.tiled() && (self.layout == Some(ChoiceLayout::Cards) || self.options.iter().any(rich))
+        self.layout != Some(ChoiceLayout::Chips)
+            && !self.follow_up()
+            && !self.tiled()
+            && (self.layout == Some(ChoiceLayout::Cards) || self.options.iter().any(rich))
     }
 
     fn unfit(&self) -> Option<String> {
         let multi = self.multi == Some(true);
         if self.follow_up() {
             return self.unfit_follow_up();
+        }
+        if self.layout == Some(ChoiceLayout::Chips) {
+            let off = |o: &ChoiceOption| {
+                o.src.is_some() || o.subtitle.is_some() || o.badge.is_some() || (o.image.is_some() && o.icon.is_some())
+            };
+            if self.name.is_none() || self.options.iter().any(off) {
+                return Some(
+                    "`layout: chips` with no `name`, or an option with a `src`, `subtitle`, `badge` or both `image` and `icon`"
+                        .into(),
+                );
+            }
+        } else if self.options.iter().any(|o| o.image.is_some()) {
+            return Some("an option's `image` outside `layout: chips`".into());
         }
         if self.mode.is_some() {
             return Some("`mode` outside `style: follow_up`".into());
@@ -299,7 +350,7 @@ fn tabs() -> Block {
     ))
 }
 
-fn chips() -> [Block; 2] {
+fn chips() -> [Block; 3] {
     let chip = |v: &str| ChoiceOption {
         value: v.into(),
         label: v.into(),
@@ -320,6 +371,24 @@ fn chips() -> [Block; 2] {
                 .multi(true)
                 .action("filter")
                 .selected(vec!["lint".to_string(), "test".to_string()]),
+        )),
+        Block::Choice(Box::new(
+            Choice::new(vec![
+                ChoiceOption {
+                    image: Some("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAAAFklEQVR42mOQz39NEmIY1TCqYfhqAACg0HkQHKvk/AAAAABJRU5ErkJggg==".into()),
+                    ..chip("Scout")
+                },
+                ChoiceOption {
+                    icon: Some("✦".into()),
+                    ..chip("Mira")
+                },
+                chip("Any agent"),
+            ])
+            .id("chips-icon")
+            .name("agent")
+            .layout(ChoiceLayout::Chips)
+            .action("pick-agent")
+            .selected("Scout"),
         )),
     ]
 }

@@ -15,10 +15,10 @@ internal struct ChoiceBlock: View {
         SettledBlock(settled: block.settled) { full }
     }
 
-    private var tiled: Bool { block.options.contains { $0.src != nil } }
+    private var tiled: Bool { block.layout != .chips && block.options.contains { $0.src != nil } }
 
     private var carded: Bool {
-        !tiled && (block.layout == .cards || block.options.contains { $0.icon != nil || $0.subtitle != nil || $0.badge != nil })
+        block.layout != .chips && !tiled && (block.layout == .cards || block.options.contains { $0.icon != nil || $0.subtitle != nil || $0.badge != nil })
     }
 
     @ViewBuilder private var full: some View {

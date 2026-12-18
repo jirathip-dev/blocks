@@ -65,7 +65,14 @@ internal struct ChipsBlock: View {
     }
 
     private func chip(_ option: ChoiceOption, selected: Bool) -> some View {
-        Text(option.label).ui(13, .semibold, look).foregroundStyle(
+        HStack(spacing: Scale.gap) {
+            if let image = option.image {
+                Picture(src: image, alt: nil).frame(width: Scale.glyph, height: Scale.glyph).clipped().accessibilityHidden(true)
+            } else {
+                OptionIcon(icon: option.icon, tint: selected ? look.palette.background : look.palette.foreground)
+            }
+            Text(option.label).ui(13, .semibold, look)
+        }.foregroundStyle(
             selected ? look.palette.background : look.palette.foreground
         )
         .padding(.horizontal, 12).frame(height: 30)

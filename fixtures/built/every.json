@@ -5638,6 +5638,33 @@
       "type": "choice"
     },
     {
+      "action": "pick-agent",
+      "fallback": {
+        "title": "agent"
+      },
+      "id": "chips-icon",
+      "layout": "chips",
+      "name": "agent",
+      "options": [
+        {
+          "image": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAAAFklEQVR42mOQz39NEmIY1TCqYfhqAACg0HkQHKvk/AAAAABJRU5ErkJggg==",
+          "label": "Scout",
+          "value": "Scout"
+        },
+        {
+          "icon": "✦",
+          "label": "Mira",
+          "value": "Mira"
+        },
+        {
+          "label": "Any agent",
+          "value": "Any agent"
+        }
+      ],
+      "selected": "Scout",
+      "type": "choice"
+    },
+    {
       "action": "filter",
       "fallback": {
         "title": "phase"

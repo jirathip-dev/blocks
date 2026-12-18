@@ -9,9 +9,10 @@ pub(super) fn draw(w: &mut W<'_>, b: &Value) {
         return super::chips::follow_up(w, b);
     }
     let opts: Vec<&Value> = list(b, "options").iter().filter(|o| o.is_object()).collect();
-    let tiled = opts.iter().any(|o| o.get("src").is_some_and(|s| !s.is_null()));
+    let chips = get(b, "layout") == Some("chips");
+    let tiled = !chips && opts.iter().any(|o| o.get("src").is_some_and(|s| !s.is_null()));
     let rich = |o: &&Value| ["icon", "subtitle", "badge"].iter().any(|k| o.get(*k).is_some_and(|v| !v.is_null()));
-    let carded = !tiled && (get(b, "layout") == Some("cards") || opts.iter().any(rich));
+    let carded = !chips && !tiled && (get(b, "layout") == Some("cards") || opts.iter().any(rich));
     if !tiled && !carded && b.get("name").is_some_and(Value::is_string) && b.get("settled").is_none() {
         return super::chips::draw(w, b);
     }

@@ -410,13 +410,14 @@ export type ChoiceDefault = {
     until: string;
     value: string;
 };
-export type ChoiceLayout = "cards";
+export type ChoiceLayout = "cards" | "chips";
 export type ChoiceMode = "send" | "fill";
 export type ChoiceOption = {
     acts?: Act[] | null;
     badge?: Label | null;
     confirm?: Confirm | null;
     icon?: string | null;
+    image?: string | null;
     label: string;
     src?: string | null;
     subtitle?: string | null;

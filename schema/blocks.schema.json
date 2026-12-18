@@ -2635,7 +2635,7 @@
     },
     "Choice": {
       "additionalProperties": true,
-      "description": "Options to pick from: buttons that send an answer, a grid of pictures, cards, chips kept under a name, or `style: follow_up` prompts that `send` or `fill`; with `across: true`, a chip or prompt row stays on one horizontally scrolling line with edge fades on overflow.",
+      "description": "Options to pick from: buttons that send an answer, a grid of pictures, cards, chips kept under a name (`layout: chips` keeps them chips, each led by its option's `image` or `icon`), or `style: follow_up` prompts that `send` or `fill`; with `across: true`, a chip or prompt row stays on one horizontally scrolling line with edge fades on overflow.",
       "properties": {
         "across": {
           "type": [
@@ -2804,7 +2804,8 @@
       "anyOf": [
         {
           "enum": [
-            "cards"
+            "cards",
+            "chips"
           ],
           "type": "string"
         },
@@ -2828,7 +2829,7 @@
       ]
     },
     "ChoiceOption": {
-      "description": "One answer of a choice; `src` is its picture; a `tap` runs instead of the choice's action; a chip's `tone` colours it and its `acts` (at most 3) sit after its label; an `icon`, `subtitle` or `badge` draws it as a card.",
+      "description": "One answer of a choice; `src` is its picture; a `tap` runs instead of the choice's action; a chip's `tone` colours it and its `acts` (at most 3) sit after its label; an `icon`, `subtitle` or `badge` draws it as a card; under `layout: chips` its `image` (a URL or `data:image/` URI) or `icon` leads its label.",
       "properties": {
         "acts": {
           "items": {
@@ -2860,6 +2861,12 @@
           ]
         },
         "icon": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "image": {
           "type": [
             "string",
             "null"

@@ -1,0 +1,9 @@
+{
+  "action": "pick-agent",
+  "id": "chips-icon",
+  "layout": "chips",
+  "name": "agent",
+  "options": [],
+  "selected": "Scout",
+  "type": "choice"
+}

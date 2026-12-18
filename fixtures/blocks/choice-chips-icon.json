@@ -1,0 +1,24 @@
+{
+  "type": "choice",
+  "id": "chips-icon",
+  "name": "agent",
+  "layout": "chips",
+  "action": "pick-agent",
+  "selected": "Scout",
+  "options": [
+    {
+      "value": "Scout",
+      "label": "Scout",
+      "image": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAAAFklEQVR42mOQz39NEmIY1TCqYfhqAACg0HkQHKvk/AAAAABJRU5ErkJggg=="
+    },
+    {
+      "value": "Mira",
+      "label": "Mira",
+      "icon": "✦"
+    },
+    {
+      "value": "Any agent",
+      "label": "Any agent"
+    }
+  ]
+}

@@ -1,6 +1,8 @@
 use serde_json::Value;
 
-use crate::site::write::{fields, get, go_tag, list, one, shown, tone_style, Go, W};
+use blocks_core::image_url;
+
+use crate::site::write::{esc, fields, get, go_tag, list, one, shown, tone_style, Go, Pic, W};
 
 pub(super) fn draw(w: &mut W<'_>, b: &Value) {
     let across = b.get("across").and_then(Value::as_bool) == Some(true);
@@ -28,6 +30,7 @@ pub(super) fn draw(w: &mut W<'_>, b: &Value) {
             w.open("span", "tab", &[]);
         }
         w.label = "as-chip-label";
+        w.pic = lead(o).map(|m| Pic::Icon(m, false));
         w.submit(&shown(o.get("label")), &cls, b.get("id"), &shown(b.get("action")), &v, &at);
         if !acts.is_empty() {
             for a in acts.iter().filter(|a| a.is_object()) {
@@ -37,6 +40,17 @@ pub(super) fn draw(w: &mut W<'_>, b: &Value) {
         }
     }
     w.close("div");
+}
+
+fn lead(o: &Value) -> Option<String> {
+    if let Some(src) = get(o, "image").map(str::trim).filter(|s| image_url(s)) {
+        return Some(format!(r#"<img class="chip-icon" src="{}" alt="" aria-hidden="true">"#, esc(src)));
+    }
+    let name = get(o, "icon").filter(|i| !i.is_empty())?;
+    Some(blocks_core::theme::icon(name).map_or_else(
+        || format!(r#"<i class="chip-icon" aria-hidden="true">{}</i>"#, esc(name)),
+        |i| i.svg("chip-icon"),
+    ))
 }
 
 fn act(w: &mut W<'_>, a: &Value, block: Option<&Value>) {

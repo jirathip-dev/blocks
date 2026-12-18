@@ -1064,7 +1064,8 @@ public struct ChoiceLayout: RawRepresentable, Hashable, Codable, Equatable, Send
     public let rawValue: String
     public init(rawValue: String) { self.rawValue = rawValue }
     public static let cards = Self(rawValue: "cards")
-    public static let all: [Self] = [.cards]
+    public static let chips = Self(rawValue: "chips")
+    public static let all: [Self] = [.cards, .chips]
 }
 
 public struct ChoiceMode: RawRepresentable, Hashable, Codable, Equatable, Sendable {
@@ -1080,6 +1081,7 @@ public struct ChoiceOption: Codable, Equatable, Sendable {
     public var badge: Label?
     public var confirm: Confirm?
     public var icon: String?
+    public var image: String?
     public var label: String
     public var src: String?
     public var subtitle: String?
@@ -1088,11 +1090,12 @@ public struct ChoiceOption: Codable, Equatable, Sendable {
     public var value: String
     public var values: [String: JSONValue]?
 
-    public init(acts: [Act]? = nil, badge: Label? = nil, confirm: Confirm? = nil, icon: String? = nil, label: String, src: String? = nil, subtitle: String? = nil, tap: Tap? = nil, tone: Tone? = nil, value: String, values: [String: JSONValue]? = nil) {
+    public init(acts: [Act]? = nil, badge: Label? = nil, confirm: Confirm? = nil, icon: String? = nil, image: String? = nil, label: String, src: String? = nil, subtitle: String? = nil, tap: Tap? = nil, tone: Tone? = nil, value: String, values: [String: JSONValue]? = nil) {
         self.acts = acts
         self.badge = badge
         self.confirm = confirm
         self.icon = icon
+        self.image = image
         self.label = label
         self.src = src
         self.subtitle = subtitle

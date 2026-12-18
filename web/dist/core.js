@@ -1743,6 +1743,7 @@ function apply(screen2, ops) {
 // src/core/kind/choice.ts
 function choiceForm(b) {
   if (b.style === "follow_up") return "follow_up";
+  if (b.layout === "chips") return "chips";
   if (b.options.some((o) => o.src != null)) return "tiles";
   if (b.layout === "cards" || b.options.some((o) => o.icon != null || o.subtitle != null || o.badge != null)) return "cards";
   return b.name ? "chips" : "answers";
@@ -5035,7 +5036,8 @@ var defs = {
     "anyOf": [
       {
         "enum": [
-          "cards"
+          "cards",
+          "chips"
         ],
         "type": "string"
       },
@@ -5090,6 +5092,12 @@ var defs = {
         ]
       },
       "icon": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "image": {
         "type": [
           "string",
           "null"

@@ -1,5 +1,5 @@
 import { useContext, useEffect, useRef, useState } from "react";
-import { type Act, actionOf, type Choice, haptic, toneVar } from "../../../src/core/index.ts";
+import { type Act, actionOf, type Choice, haptic, imageUrl, toneVar } from "../../../src/core/index.ts";
 import { scrollFade } from "../../../src/fade.ts";
 import { fill, roam } from "../../../src/prompt.ts";
 import { Cx, type Ctx } from "../act.ts";
@@ -23,7 +23,9 @@ export function chips({ b, hooks }: V<Choice>) {
   const chip = (o: Choice["options"][number]) => {
     const tv = toneVar(o.tone, "var(--l)");
     const cls = [sel.includes(o.value) ? "on as-tint" : "", o.tone ?? "", tv ? "toned" : ""].join(" ").trim();
-    const x = btn(o.label, cls, undefined, b.action, { key: o.value, "aria-pressed": String(sel.includes(o.value)), style: tv ? { "--t": tv } : undefined, onClick: () => pick(o) }, false, "as-chip-label");
+    const mark = o.image && imageUrl(o.image) ? h("img", "chip-icon", { src: o.image, alt: "" }) : iconMark(o.icon, "chip-icon");
+    const own = { key: o.value, "aria-pressed": String(sel.includes(o.value)), style: tv ? { "--t": tv } : undefined, onClick: () => pick(o) };
+    const x = mark ? h("button", cls, { ...own, type: "button", "data-action": b.action ?? undefined }, mark, h("span", "as-chip-label", null, o.label)) : btn(o.label, cls, undefined, b.action, own, false, "as-chip-label");
     return o.acts?.length ? h("span", "tab", { key: o.value }, x, ...o.acts.map((a, i) => act(a, i, b, cx))) : x;
   };
   return h("div", b.across ? "chips across" : "chips", { ...hooks, ref }, ...settled(b.settled, b.options.map(chip)));

@@ -110,11 +110,11 @@ export type Choice = { across?: boolean | null; action?: string | null; default?
 
 export type ChoiceDefault = { label?: string | null; until: string; value: string };
 
-export type ChoiceLayout = "cards";
+export type ChoiceLayout = "cards" | "chips";
 
 export type ChoiceMode = "send" | "fill";
 
-export type ChoiceOption = { acts?: Act[] | null; badge?: Label | null; confirm?: Confirm | null; icon?: string | null; label: string; src?: string | null; subtitle?: string | null; tap?: Tap | null; tone?: Tone | null; value: string; values?: Record<string, unknown> | null };
+export type ChoiceOption = { acts?: Act[] | null; badge?: Label | null; confirm?: Confirm | null; icon?: string | null; image?: string | null; label: string; src?: string | null; subtitle?: string | null; tap?: Tap | null; tone?: Tone | null; value: string; values?: Record<string, unknown> | null };
 
 export type ChoiceStyle = "follow_up";
 

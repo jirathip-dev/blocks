@@ -1,6 +1,6 @@
 # `choice`
 
-Options to pick from: buttons that send an answer, a grid of pictures, cards, chips kept under a name, or `style: follow_up` prompts that `send` or `fill`; with `across: true`, a chip or prompt row stays on one horizontally scrolling line with edge fades on overflow.
+Options to pick from: buttons that send an answer, a grid of pictures, cards, chips kept under a name (`layout: chips` keeps them chips, each led by its option's `image` or `icon`), or `style: follow_up` prompts that `send` or `fill`; with `across: true`, a chip or prompt row stays on one horizontally scrolling line with edge fades on overflow.
 
 The Rust type `Choice`; in TS, `choice(fields: Choice)` from `web/src/gen/builders.ts`.
 

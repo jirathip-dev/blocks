@@ -2730,7 +2730,8 @@ export const defs: Record<string, Shape> = {
     "anyOf": [
       {
         "enum": [
-          "cards"
+          "cards",
+          "chips"
         ],
         "type": "string"
       },
@@ -2785,6 +2786,12 @@ export const defs: Record<string, Shape> = {
         ]
       },
       "icon": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "image": {
         "type": [
           "string",
           "null"

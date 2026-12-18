@@ -1,0 +1,9 @@
+{
+  "kind": "choice",
+  "id": "chips-icon",
+  "variant": null,
+  "drawn": "native",
+  "role": "group",
+  "name": "agent",
+  "children": []
+}

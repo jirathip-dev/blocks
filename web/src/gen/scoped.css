@@ -49,6 +49,7 @@ button:disabled{cursor:not-allowed}
 .b-btng>.b-split__menu{padding:0 var(--s2);min-width:var(--ctl)}
 .b-btng>.b-split__menu>.b-ic{width:var(--s4);height:var(--s4)}
 @media (max-width:599px){.b-btng:not(.b-split){flex-wrap:wrap;gap:var(--s1)}.b-btng:not(.b-split)>:is(button,a.btn){border-inline-start-width:1px;border-radius:var(--r-btn,var(--r-row,var(--radius)))}.b-btng>:is(button,a.btn){min-height:44px}.b-btng>.b-split__menu{min-width:44px}}
+.chips .chip-icon{display:inline-block;flex:none;width:var(--s4);height:var(--s4);margin-inline-end:var(--s1);object-fit:contain;font-style:normal;line-height:1}
 :scope{--bt-round:50%;--bt-round-size:max(44px,var(--hit))}
 :is(button,a.btn).b-round{display:inline-flex;justify-content:center;align-items:center;box-sizing:border-box;width:var(--bt-round-size);min-width:var(--bt-round-size);height:var(--bt-round-size);padding:0;border-radius:var(--bt-round);background:var(--line);color:var(--fg)}
 .b-round>.as-button-label,.b-round>kbd{display:none}
@@ -617,7 +618,7 @@ font:var(--fs-meta)/1.5 var(--font-code,ui-monospace,SFMono-Regular,Menlo,monosp
 :scope{--face-idle:5440ms;--face-working:880ms;--face-done:2420ms;--face-needs:1680ms;--face-fail:3600ms}
 .face{--face:var(--fg);display:inline-grid;place-items:center;min-width:var(--hit);min-height:var(--hit);padding:0 var(--s1);box-sizing:border-box;border:1px solid var(--face);border-radius:var(--radius);color:var(--face);font:700 var(--fs-meta)/1 var(--font-code,ui-monospace,SFMono-Regular,Menlo,Consolas,monospace);white-space:pre}
 .face>i{grid-area:1/1;font-style:normal;opacity:0}.face>i:first-child{opacity:1}
-.face[data-face=kook]{--face:var(--a)}.face[data-face=owo]{--face:var(--p)}.face[data-face=zap]{--face:var(--c)}.face[data-face=tin]{--face:var(--fg)}.face[data-face=bit]{--face:var(--link)}.face[data-face=dj]{--face:var(--l)}.face[data-face=moss]{--face:var(--g)}.face[data-face=cat]{--face:color-mix(in srgb,var(--link),var(--p))}
+.face[data-face=kook]{--face:var(--fk-a)}.face[data-face=owo]{--face:var(--p)}.face[data-face=zap]{--face:var(--c)}.face[data-face=tin]{--face:var(--fg)}.face[data-face=bit]{--face:var(--link)}.face[data-face=dj]{--face:var(--l)}.face[data-face=moss]{--face:var(--g)}.face[data-face=cat]{--face:color-mix(in srgb,var(--link),var(--p))}
 .face[data-state=needs]{border-color:var(--a)}.face[data-state=fail]{border-color:var(--r);color:color-mix(in srgb,var(--face),var(--mute))}
 .face[data-state=idle]>i:nth-child(1){animation:face-idle0 var(--face-idle) step-end infinite}
 .face[data-state=idle]>i:nth-child(2){animation:face-idle1 var(--face-idle) step-end infinite}

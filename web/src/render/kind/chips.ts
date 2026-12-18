@@ -2,6 +2,7 @@ import { toneVar } from "../../core/text.ts";
 import type { Act, Choice } from "../../gen/types.ts";
 import { scrollFade } from "../../fade.ts";
 import { fill, roam } from "../../prompt.ts";
+import { imageUrl } from "../../core/check.ts";
 import { fire, offable, sends, urlOf } from "../act.ts";
 import type { Ctx } from "../ctx.ts";
 import { btn, el, h } from "../dom.ts";
@@ -15,6 +16,8 @@ export function chips(b: Choice, c: Ctx): HTMLElement {
   for (const o of b.options) {
     const tv = toneVar(o.tone, "var(--l)");
     const x = btn(o.label, [sel.includes(o.value) ? "on as-tint" : "", o.tone ?? "", tv ? "toned" : ""].filter(Boolean).join(" "), undefined, b.action, "as-chip-label");
+    const mark = o.image && imageUrl(o.image) ? Object.assign(el("img", "chip-icon"), { src: o.image, alt: "" }) : iconMark(o.icon, "chip-icon");
+    if (mark) x.prepend(mark);
     if (tv) x.style.setProperty("--t", tv);
     x.setAttribute("aria-pressed", String(sel.includes(o.value)));
     x.onclick = () => {

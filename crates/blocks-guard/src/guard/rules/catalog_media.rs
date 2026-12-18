@@ -5,7 +5,7 @@ pub(super) const RULE: Rule = Rule {
     id: "catalog/media",
     severity: Severity::Error,
     since: 4,
-    what: "a `src`, `avatar`, `poster`, sidebar `image` or hero `logo` or `wordmark` that starts with none of its catalog's `media`",
+    what: "a `src`, `avatar`, `poster`, sidebar or chip `image` or hero `logo` or `wordmark` that starts with none of its catalog's `media`",
     fix: "Load a file only from a start the finding lists; else describe it in text.",
 };
 

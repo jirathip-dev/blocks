@@ -772,40 +772,6 @@ wire! {
 }
 
 wire! {
-    /// One answer of a choice; `src` is its picture; a `tap` runs instead of the choice's action; a chip's `tone` colours it and its `acts` (at most 3) sit after its label; an `icon`, `subtitle` or `badge` draws it as a card.
-    pub struct ChoiceOption {
-        value: String,
-        label: String,
-        src: Option<String>,
-        icon: Option<String>,
-        subtitle: Option<String>,
-        badge: Option<Label>,
-        values: Option<Fields>,
-        confirm: Option<Confirm>,
-        tap: Option<Tap>,
-        tone: Option<Tone>,
-        acts: Option<Vec<Act>>,
-    }
-}
-
-wire! {
-    /// A choice's free-text answer.
-    pub struct Other {
-        placeholder: Option<String>,
-        r#for: Option<String>,
-    }
-}
-
-wire! {
-    /// The answer a choice takes by itself at `until`.
-    pub struct ChoiceDefault {
-        value: String,
-        until: String,
-        label: Option<String>,
-    }
-}
-
-wire! {
     /// One figure of a stat.
     pub struct Tile {
         id: Option<String>,

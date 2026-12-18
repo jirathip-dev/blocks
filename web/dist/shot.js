@@ -7122,6 +7122,7 @@ function roam(e, box6) {
 }
 
 // src/render/kind/chips.ts
+init_check();
 init_act();
 init_dom();
 init_icon2();
@@ -7129,6 +7130,7 @@ init_icon2();
 // src/core/kind/choice.ts
 function choiceForm(b) {
   if (b.style === "follow_up") return "follow_up";
+  if (b.layout === "chips") return "chips";
   if (b.options.some((o) => o.src != null)) return "tiles";
   if (b.layout === "cards" || b.options.some((o) => o.icon != null || o.subtitle != null || o.badge != null)) return "cards";
   return b.name ? "chips" : "answers";
@@ -11960,7 +11962,9 @@ function chips4({ b, hooks: hooks2 }) {
   const chip3 = (o) => {
     const tv = toneVar(o.tone, "var(--l)");
     const cls = [sel.includes(o.value) ? "on as-tint" : "", o.tone ?? "", tv ? "toned" : ""].join(" ").trim();
-    const x = btn4(o.label, cls, void 0, b.action, { key: o.value, "aria-pressed": String(sel.includes(o.value)), style: tv ? { "--t": tv } : void 0, onClick: () => pick3(o) }, false, "as-chip-label");
+    const mark4 = o.image && imageUrl(o.image) ? h4("img", "chip-icon", { src: o.image, alt: "" }) : iconMark2(o.icon, "chip-icon");
+    const own4 = { key: o.value, "aria-pressed": String(sel.includes(o.value)), style: tv ? { "--t": tv } : void 0, onClick: () => pick3(o) };
+    const x = mark4 ? h4("button", cls, { ...own4, type: "button", "data-action": b.action ?? void 0 }, mark4, h4("span", "as-chip-label", null, o.label)) : btn4(o.label, cls, void 0, b.action, own4, false, "as-chip-label");
     return o.acts?.length ? h4("span", "tab", { key: o.value }, x, ...o.acts.map((a2, i) => act3(a2, i, b, cx))) : x;
   };
   return h4("div", b.across ? "chips across" : "chips", { ...hooks2, ref: ref3 }, ...settled2(b.settled, b.options.map(chip3)));

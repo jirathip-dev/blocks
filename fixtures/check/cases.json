@@ -3097,6 +3097,35 @@
   {
     "app": [],
     "faults": [],
+    "name": "fixtures/blocks/choice-chips-icon.json",
+    "screen": {
+      "action": "pick-agent",
+      "id": "chips-icon",
+      "layout": "chips",
+      "name": "agent",
+      "options": [
+        {
+          "image": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAAAFklEQVR42mOQz39NEmIY1TCqYfhqAACg0HkQHKvk/AAAAABJRU5ErkJggg==",
+          "label": "Scout",
+          "value": "Scout"
+        },
+        {
+          "icon": "✦",
+          "label": "Mira",
+          "value": "Mira"
+        },
+        {
+          "label": "Any agent",
+          "value": "Any agent"
+        }
+      ],
+      "selected": "Scout",
+      "type": "choice"
+    }
+  },
+  {
+    "app": [],
+    "faults": [],
     "name": "fixtures/blocks/choice-chips.json",
     "screen": {
       "action": "filter",
@@ -19291,7 +19320,7 @@
       {
         "at": [
           "/blocks/43",
-          "/blocks/76"
+          "/blocks/77"
         ],
         "fault": "twice",
         "id": "tabs"
@@ -19299,7 +19328,7 @@
       {
         "at": [
           "/blocks/11",
-          "/blocks/80"
+          "/blocks/81"
         ],
         "fault": "twice",
         "id": "crew"
@@ -19307,15 +19336,15 @@
       {
         "at": [
           "/blocks/62",
-          "/blocks/83"
+          "/blocks/84"
         ],
         "fault": "twice",
         "id": "changed"
       },
       {
         "at": [
-          "/blocks/80",
-          "/blocks/89"
+          "/blocks/81",
+          "/blocks/90"
         ],
         "fault": "twice",
         "id": "crew"
@@ -19323,15 +19352,15 @@
       {
         "at": [
           "/blocks/68/blocks/0",
-          "/blocks/95"
+          "/blocks/96"
         ],
         "fault": "twice",
         "id": "hint"
       },
       {
         "at": [
-          "/blocks/84",
-          "/blocks/106"
+          "/blocks/85",
+          "/blocks/107"
         ],
         "fault": "twice",
         "id": "code"
@@ -19339,7 +19368,7 @@
       {
         "at": [
           "/blocks/7/blocks/2",
-          "/blocks/117"
+          "/blocks/118"
         ],
         "fault": "twice",
         "id": "say"
@@ -19348,7 +19377,7 @@
         "action": "say",
         "at": [
           "/blocks/7/blocks/2",
-          "/blocks/117"
+          "/blocks/118"
         ],
         "block": "say",
         "fault": "act-twice"
@@ -19356,7 +19385,7 @@
       {
         "at": [
           "/blocks/47",
-          "/blocks/128"
+          "/blocks/129"
         ],
         "fault": "twice",
         "id": "backdrop"
@@ -19364,7 +19393,7 @@
       {
         "at": [
           "/blocks/8",
-          "/blocks/131"
+          "/blocks/132"
         ],
         "fault": "twice",
         "id": "bar"
@@ -19372,7 +19401,7 @@
       {
         "at": [
           "/blocks/2",
-          "/blocks/135"
+          "/blocks/136"
         ],
         "fault": "twice",
         "id": "side"
@@ -19380,7 +19409,7 @@
       {
         "at": [
           "/blocks/2/blocks/0",
-          "/blocks/142"
+          "/blocks/143"
         ],
         "fault": "twice",
         "id": "lines"
@@ -19388,7 +19417,7 @@
       {
         "at": [
           "/blocks/10",
-          "/blocks/170"
+          "/blocks/171"
         ],
         "fault": "twice",
         "id": "chat"
@@ -19396,7 +19425,7 @@
       {
         "at": [
           "/blocks/55/rows/3",
-          "/blocks/173"
+          "/blocks/174"
         ],
         "fault": "twice",
         "id": "owner"
@@ -19404,7 +19433,7 @@
       {
         "at": [
           "/blocks/45",
-          "/blocks/180"
+          "/blocks/181"
         ],
         "fault": "twice",
         "id": "trace"
@@ -19412,7 +19441,7 @@
       {
         "at": [
           "/blocks/45/blocks/1",
-          "/blocks/180/blocks/1"
+          "/blocks/181/blocks/1"
         ],
         "fault": "twice",
         "id": "trace-edit"
@@ -19420,7 +19449,7 @@
       {
         "at": [
           "/blocks/16",
-          "/blocks/195"
+          "/blocks/196"
         ],
         "fault": "twice",
         "id": "bare"
@@ -19428,7 +19457,7 @@
       {
         "at": [
           "/blocks/66",
-          "/blocks/208"
+          "/blocks/209"
         ],
         "fault": "twice",
         "id": "card"
@@ -19436,7 +19465,7 @@
       {
         "at": [
           "/blocks/9/blocks/0",
-          "/blocks/210"
+          "/blocks/211"
         ],
         "fault": "twice",
         "id": "runs"
@@ -19444,7 +19473,7 @@
       {
         "at": [
           "/blocks/55/rows/2",
-          "/blocks/219"
+          "/blocks/220"
         ],
         "fault": "twice",
         "id": "status"
@@ -25116,6 +25145,33 @@
             "lint",
             "test"
           ],
+          "type": "choice"
+        },
+        {
+          "action": "pick-agent",
+          "fallback": {
+            "title": "agent"
+          },
+          "id": "chips-icon",
+          "layout": "chips",
+          "name": "agent",
+          "options": [
+            {
+              "image": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAAAFklEQVR42mOQz39NEmIY1TCqYfhqAACg0HkQHKvk/AAAAABJRU5ErkJggg==",
+              "label": "Scout",
+              "value": "Scout"
+            },
+            {
+              "icon": "✦",
+              "label": "Mira",
+              "value": "Mira"
+            },
+            {
+              "label": "Any agent",
+              "value": "Any agent"
+            }
+          ],
+          "selected": "Scout",
           "type": "choice"
         },
         {
