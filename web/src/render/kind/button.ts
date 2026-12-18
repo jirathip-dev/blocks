@@ -20,6 +20,11 @@ export function button(b: Button, c: Ctx): HTMLElement {
     }
   }
   const x = hinted(decorate(btn(b.label, cls, urlOf(b.tap), sends(b.tap, b.action)), { kbd: b.kbd, pressed: b.pressed, icon: b.icon }), b.hint);
+  if (b.icon_only && !acts.length && x.querySelector(".b-ic-btn")) {
+    x.classList.add("b-round");
+    x.setAttribute("aria-label", b.label);
+    x.title = b.label;
+  }
   x.dataset["id"] = b.id ?? "";
   x.onclick = () => fire({ action: b.action, tap: b.tap, values: b.values, confirm: b.confirm, form: b.form }, x, c, b.id);
   if (!acts.length) return x;

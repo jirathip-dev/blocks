@@ -237,6 +237,7 @@ pub(crate) static KINDS: &[Card] = &[
         Slot { name: "group", ty: "string", need: false, names: &[], sends: false },
         Slot { name: "hint", ty: "string", need: false, names: &[], sends: false },
         Slot { name: "icon", ty: "string", need: false, names: &[], sends: false },
+        Slot { name: "icon_only", ty: "bool", need: false, names: &[], sends: false },
         Slot { name: "kbd", ty: "string[]", need: false, names: &[], sends: false },
         Slot { name: "menu", ty: "Act[]", need: false, names: &["Act"], sends: true },
         Slot { name: "pressed", ty: "bool", need: false, names: &[], sends: false },

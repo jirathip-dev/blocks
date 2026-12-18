@@ -1713,6 +1713,12 @@ export const defs: Record<string, Shape> = {
           "null"
         ]
       },
+      "icon_only": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
       "id": {
         "type": [
           "string",

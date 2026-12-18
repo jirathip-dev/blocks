@@ -44,3 +44,7 @@ button:disabled{cursor:not-allowed}
 .b-btng>.b-split__menu{padding:0 var(--s2);min-width:var(--ctl)}
 .b-btng>.b-split__menu>.b-ic{width:var(--s4);height:var(--s4)}
 @media (max-width:599px){.b-btng:not(.b-split){flex-wrap:wrap;gap:var(--s1)}.b-btng:not(.b-split)>:is(button,a.btn){border-inline-start-width:1px;border-radius:var(--r-btn,var(--r-row,var(--radius)))}.b-btng>:is(button,a.btn){min-height:44px}.b-btng>.b-split__menu{min-width:44px}}
+:root{--bt-round:50%;--bt-round-size:max(44px,var(--hit))}
+:is(button,a.btn).b-round{display:inline-flex;justify-content:center;align-items:center;box-sizing:border-box;width:var(--bt-round-size);min-width:var(--bt-round-size);height:var(--bt-round-size);padding:0;border-radius:var(--bt-round);background:var(--line);color:var(--fg)}
+.b-round>.as-button-label,.b-round>kbd{display:none}
+.b-round>.b-ic-btn{margin:0}

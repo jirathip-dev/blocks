@@ -274,6 +274,7 @@ export type Button = {
     group?: string | null;
     hint?: string | null;
     icon?: string | null;
+    icon_only?: boolean | null;
     id?: string | null;
     kbd?: string[] | null;
     label: string;

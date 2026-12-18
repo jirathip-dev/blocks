@@ -3084,7 +3084,9 @@ function button({ b, hooks: hooks4 }) {
   const go3 = () => b.tap ? cx.tap(b.tap) : void cx.act({ action: b.action ?? "", block: b.id, values: b.values ?? {}, confirm: b.confirm, form: b.form });
   const opt = { kbd: b.kbd, pressed: b.pressed, icon: b.icon };
   if (!acts3.length) {
-    return btn(b.label, cls, url2, sends2(b.tap, b.action), { ...hooks4, "data-id": b.id ?? "", onClick: url2 ? void 0 : go3 }, off2, void 0, b.hint, opt);
+    const round4 = b.icon_only && svgIcon(b.icon);
+    const name = round4 ? { "aria-label": b.label, title: b.label } : {};
+    return btn(b.label, round4 ? `${cls} b-round`.trim() : cls, url2, sends2(b.tap, b.action), { ...hooks4, ...name, "data-id": b.id ?? "", onClick: url2 ? void 0 : go3 }, off2, void 0, b.hint, opt);
   }
   const primary = btn(b.label, cls, url2, sends2(b.tap, b.action), { "data-id": b.id ?? "", onClick: url2 ? void 0 : go3 }, off2, void 0, b.hint, opt);
   const chev = svgIcon("chevron-down") ?? h("span", "", null, "\u25BE");

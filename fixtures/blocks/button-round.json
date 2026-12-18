@@ -1,0 +1,10 @@
+{
+  "type": "button",
+  "id": "round",
+  "label": "Call Ada",
+  "tap": {
+    "url": "tel:+441234567890"
+  },
+  "icon": "phone",
+  "icon_only": true
+}

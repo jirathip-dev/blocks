@@ -6340,6 +6340,22 @@
     },
     {
       "fallback": {
+        "tap": {
+          "url": "tel:+441234567890"
+        },
+        "title": "Call Ada"
+      },
+      "icon": "phone",
+      "icon_only": true,
+      "id": "round",
+      "label": "Call Ada",
+      "tap": {
+        "url": "tel:+441234567890"
+      },
+      "type": "button"
+    },
+    {
+      "fallback": {
         "title": "effort"
       },
       "id": "effort",

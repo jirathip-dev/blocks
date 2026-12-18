@@ -620,6 +620,7 @@ public struct Button: Codable, Equatable, Sendable {
     public var group: String?
     public var hint: String?
     public var icon: String?
+    public var icon_only: Bool?
     public var id: String?
     public var kbd: [String]?
     public var label: String
@@ -630,7 +631,7 @@ public struct Button: Codable, Equatable, Sendable {
     public var tap: Tap?
     public var values: [String: JSONValue]?
 
-    public init(action: String? = nil, confirm: Confirm? = nil, enabled: Expr? = nil, form: String? = nil, group: String? = nil, hint: String? = nil, icon: String? = nil, id: String? = nil, kbd: [String]? = nil, label: String, menu: [Act]? = nil, pressed: Bool? = nil, show: Expr? = nil, style: ButtonStyle? = nil, tap: Tap? = nil, values: [String: JSONValue]? = nil) {
+    public init(action: String? = nil, confirm: Confirm? = nil, enabled: Expr? = nil, form: String? = nil, group: String? = nil, hint: String? = nil, icon: String? = nil, icon_only: Bool? = nil, id: String? = nil, kbd: [String]? = nil, label: String, menu: [Act]? = nil, pressed: Bool? = nil, show: Expr? = nil, style: ButtonStyle? = nil, tap: Tap? = nil, values: [String: JSONValue]? = nil) {
         self.action = action
         self.confirm = confirm
         self.enabled = enabled
@@ -638,6 +639,7 @@ public struct Button: Codable, Equatable, Sendable {
         self.group = group
         self.hint = hint
         self.icon = icon
+        self.icon_only = icon_only
         self.id = id
         self.kbd = kbd
         self.label = label

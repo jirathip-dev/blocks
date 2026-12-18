@@ -41,7 +41,14 @@ internal struct ButtonBlock: View {
     }
 
     @ViewBuilder private func labelView(primary: Bool, tint: Color?, chevron: Bool, joined: Bool) -> some View {
-        if headerButton && !joined {
+        if block.icon_only == true, !chevron, let icon = block.icon, let symbol = blocksIconSymbols[icon] {
+            Image(systemName: symbol)
+                .frame(width: 44, height: 44)
+                .background(.tint.opacity(0.12), in: Circle())
+                .contentShape(Circle())
+                .accessibilityLabel(Text(block.label))
+                .help(block.label)
+        } else if headerButton && !joined {
             CardButton(
                 title: block.label, primary: primary, tint: tint, compact: true,
                 icon: block.icon, kbd: block.kbd, pressed: block.pressed, chevron: chevron

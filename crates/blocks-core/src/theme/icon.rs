@@ -124,6 +124,24 @@ pub const ICONS: &[Icon] = &[
         ],
     },
     Icon {
+        name: "globe",
+        symbol: "globe",
+        marks: &[
+            circle(8.0, 8.0, 5.75),
+            IconMark::Line(&[[2.25, 8.0], [13.75, 8.0]]),
+            IconMark::Shape(&[
+                [8.0, 2.25],
+                [10.25, 5.0],
+                [10.75, 8.0],
+                [10.25, 11.0],
+                [8.0, 13.75],
+                [5.75, 11.0],
+                [5.25, 8.0],
+                [5.75, 5.0],
+            ]),
+        ],
+    },
+    Icon {
         name: "grid",
         symbol: "square.grid.2x2",
         marks: &[
@@ -173,6 +191,14 @@ pub const ICONS: &[Icon] = &[
             IconMark::Line(&[[5.75, 4.0], [13.75, 4.0]]),
             IconMark::Line(&[[5.75, 8.0], [13.75, 8.0]]),
             IconMark::Line(&[[5.75, 12.0], [13.75, 12.0]]),
+        ],
+    },
+    Icon {
+        name: "mail",
+        symbol: "envelope",
+        marks: &[
+            rect(2.25, 3.75, 11.5, 8.5, 1.25),
+            IconMark::Line(&[[2.75, 4.5], [8.0, 8.75], [13.25, 4.5]]),
         ],
     },
     Icon {

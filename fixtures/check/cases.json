@@ -1987,6 +1987,21 @@
   {
     "app": [],
     "faults": [],
+    "name": "fixtures/blocks/button-round.json",
+    "screen": {
+      "icon": "phone",
+      "icon_only": true,
+      "id": "round",
+      "label": "Call Ada",
+      "tap": {
+        "url": "tel:+441234567890"
+      },
+      "type": "button"
+    }
+  },
+  {
+    "app": [],
+    "faults": [],
     "name": "fixtures/blocks/button-split.json",
     "screen": {
       "action": "merge",
@@ -19201,7 +19216,7 @@
       {
         "at": [
           "/blocks/81",
-          "/blocks/102"
+          "/blocks/103"
         ],
         "fault": "twice",
         "id": "code"
@@ -19209,7 +19224,7 @@
       {
         "at": [
           "/blocks/7/blocks/2",
-          "/blocks/113"
+          "/blocks/114"
         ],
         "fault": "twice",
         "id": "say"
@@ -19218,7 +19233,7 @@
         "action": "say",
         "at": [
           "/blocks/7/blocks/2",
-          "/blocks/113"
+          "/blocks/114"
         ],
         "block": "say",
         "fault": "act-twice"
@@ -19226,7 +19241,7 @@
       {
         "at": [
           "/blocks/44",
-          "/blocks/124"
+          "/blocks/125"
         ],
         "fault": "twice",
         "id": "backdrop"
@@ -19234,7 +19249,7 @@
       {
         "at": [
           "/blocks/8",
-          "/blocks/127"
+          "/blocks/128"
         ],
         "fault": "twice",
         "id": "bar"
@@ -19242,7 +19257,7 @@
       {
         "at": [
           "/blocks/2",
-          "/blocks/131"
+          "/blocks/132"
         ],
         "fault": "twice",
         "id": "side"
@@ -19250,7 +19265,7 @@
       {
         "at": [
           "/blocks/2/blocks/0",
-          "/blocks/138"
+          "/blocks/139"
         ],
         "fault": "twice",
         "id": "lines"
@@ -19258,7 +19273,7 @@
       {
         "at": [
           "/blocks/10",
-          "/blocks/166"
+          "/blocks/167"
         ],
         "fault": "twice",
         "id": "chat"
@@ -19266,7 +19281,7 @@
       {
         "at": [
           "/blocks/52/rows/3",
-          "/blocks/169"
+          "/blocks/170"
         ],
         "fault": "twice",
         "id": "owner"
@@ -19274,7 +19289,7 @@
       {
         "at": [
           "/blocks/42",
-          "/blocks/176"
+          "/blocks/177"
         ],
         "fault": "twice",
         "id": "trace"
@@ -19282,7 +19297,7 @@
       {
         "at": [
           "/blocks/42/blocks/1",
-          "/blocks/176/blocks/1"
+          "/blocks/177/blocks/1"
         ],
         "fault": "twice",
         "id": "trace-edit"
@@ -19290,7 +19305,7 @@
       {
         "at": [
           "/blocks/16",
-          "/blocks/191"
+          "/blocks/192"
         ],
         "fault": "twice",
         "id": "bare"
@@ -19298,7 +19313,7 @@
       {
         "at": [
           "/blocks/63",
-          "/blocks/204"
+          "/blocks/205"
         ],
         "fault": "twice",
         "id": "card"
@@ -19306,7 +19321,7 @@
       {
         "at": [
           "/blocks/9/blocks/0",
-          "/blocks/206"
+          "/blocks/207"
         ],
         "fault": "twice",
         "id": "runs"
@@ -19314,7 +19329,7 @@
       {
         "at": [
           "/blocks/52/rows/2",
-          "/blocks/215"
+          "/blocks/216"
         ],
         "fault": "twice",
         "id": "status"
@@ -25687,6 +25702,22 @@
               "label": "JSON"
             }
           ],
+          "type": "button"
+        },
+        {
+          "fallback": {
+            "tap": {
+              "url": "tel:+441234567890"
+            },
+            "title": "Call Ada"
+          },
+          "icon": "phone",
+          "icon_only": true,
+          "id": "round",
+          "label": "Call Ada",
+          "tap": {
+            "url": "tel:+441234567890"
+          },
           "type": "button"
         },
         {

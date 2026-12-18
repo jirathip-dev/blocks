@@ -33,7 +33,18 @@ pub(super) fn draw(w: &mut W<'_>, b: &Value) {
         (None, None) => Go::Stay,
     };
     if acts.is_empty() {
-        w.btn(&label, &style, &go, &[], Some(b));
+        if b.get("icon_only") == Some(&Value::Bool(true)) && get(b, "icon").and_then(blocks_core::theme::icon).is_some()
+        {
+            w.btn(
+                &label,
+                format!("{style} b-round").trim(),
+                &go,
+                &[("aria-label", &label), ("title", &label)],
+                Some(b),
+            );
+        } else {
+            w.btn(&label, &style, &go, &[], Some(b));
+        }
         return;
     }
     draw_split(w, b, &label, &style, &go, acts);
