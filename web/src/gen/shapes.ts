@@ -11248,6 +11248,16 @@ export const defs: Record<string, Shape> = {
           "null"
         ]
       },
+      "toggle": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/ScreenToggle"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "trail": {
         "items": {
           "type": "string"
@@ -11445,6 +11455,41 @@ export const defs: Record<string, Shape> = {
       }
     },
     "required": [
+      "action"
+    ],
+    "type": "object"
+  },
+  "ScreenToggle": {
+    "properties": {
+      "action": {
+        "type": "string"
+      },
+      "off": {
+        "type": "string"
+      },
+      "on": {
+        "type": "string"
+      },
+      "pressed": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "tone": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Tone"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "required": [
+      "on",
+      "off",
       "action"
     ],
     "type": "object"

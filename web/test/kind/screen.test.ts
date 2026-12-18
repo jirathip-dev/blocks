@@ -58,6 +58,24 @@ test("a screen's bar draws its mark, trail and aside around the title, its actio
   deepStrictEqual(plain.children.map((x) => x.className), ["tw b-screen__title as-screen-label", "sbl"]);
 });
 
+test("a screen's toggle chip sits right after the title, filled with its on word while pressed, and a tap sends its action with the flipped state", () => {
+  const sent = [];
+  const bar = part(render(fixture("screen-toggled"), ctx({ act: async (a) => (sent.push(a), true) })), "tabh");
+  deepStrictEqual(
+    bar.children.map((x) => [x.className, x.textContent, x.getAttribute("aria-pressed")]),
+    [
+      ["b-back", "‹ Pages", null],
+      ["tw b-screen__title as-screen-label", "Harbour notes", null],
+      ["sbt ok", "Public", "true"],
+      ["b-screen__actions", "Share", null],
+    ],
+  );
+  part(bar, "sbt").onclick();
+  deepStrictEqual([sent[0].action, sent[0].values], ["visibility", { on: false }]);
+  const off = part(render({ type: "screen", id: "s", title: "S", toggle: { on: "Public", off: "Hidden", action: "v" } }, ctx()), "sbt");
+  deepStrictEqual([off.className, off.textContent, off.getAttribute("aria-pressed")], ["sbt", "Hidden", "false"]);
+});
+
 test("a phone's tab row names the main tab by main_tab, else the first main section's header, else the title, and each side section by its tab, else its header", () => {
   const sec = (id, more) => ({ type: "section", id, blocks: [], ...more });
   const labels = (s) => {

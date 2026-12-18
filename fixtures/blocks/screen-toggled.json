@@ -1,0 +1,26 @@
+{
+  "type": "screen",
+  "id": "toggled",
+  "title": "Harbour notes",
+  "toggle": {
+    "on": "Public",
+    "off": "Hidden",
+    "action": "visibility",
+    "pressed": true,
+    "tone": "ok"
+  },
+  "actions": [
+    {
+      "label": "Share",
+      "action": "share"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "id": "toggled-say",
+      "markdown": "Anyone with the link can read this page."
+    }
+  ],
+  "back": "Pages"
+}

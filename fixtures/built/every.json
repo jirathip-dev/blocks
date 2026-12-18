@@ -1142,6 +1142,35 @@
     {
       "actions": [
         {
+          "action": "share",
+          "label": "Share"
+        }
+      ],
+      "back": "Pages",
+      "blocks": [
+        {
+          "id": "toggled-say",
+          "markdown": "Anyone with the link can read this page.",
+          "type": "text"
+        }
+      ],
+      "fallback": {
+        "title": "Harbour notes"
+      },
+      "id": "toggled",
+      "title": "Harbour notes",
+      "toggle": {
+        "action": "visibility",
+        "off": "Hidden",
+        "on": "Public",
+        "pressed": true,
+        "tone": "ok"
+      },
+      "type": "screen"
+    },
+    {
+      "actions": [
+        {
           "action": "call",
           "icon": "phone",
           "label": "Call"

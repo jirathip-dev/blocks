@@ -69,10 +69,29 @@ wire! {
         primary: Option<Act>,
     }
 }
+wire! {
+    /// A toggle chip beside a screen's title: filled in its `tone` and reading `on` while `pressed`, outlined and reading `off` otherwise; a tap sends `action` with `on` set to the state it flips to.
+    pub struct ScreenToggle {
+        on: String,
+        off: String,
+        action: String,
+        pressed: Option<bool>,
+        tone: Option<Tone>,
+    }
+}
+
+impl ScreenToggle {
+    /// The word the chip reads now: `on` while pressed, else `off`.
+    #[must_use]
+    pub fn word(&self) -> &str {
+        if self.pressed == Some(true) { &self.on } else { &self.off }
+    }
+}
+
 words!(ScreenWidth { Narrow, Medium, Wide });
 
 kind! {
-    /// A whole screen; on the web (HTML and React) its `title`, a Back control for `back` (it sends the action `back`) and its `actions` draw as one top bar that stays at the top while the blocks scroll, and no bar when all three are unset; `at` names a message to open at: on first draw it sits a quarter of the view below the bar and its row is lit for 2 s, and no `at` or an id that is no message opens as before; `narrow` keeps the bar and blocks in one centred column of a capped width on wide screens (web); `width` (narrow, medium or wide) centres the blocks in a column of that width on wide screens, full width below it, and leaves the bar and a side nav at full width; `bar: false` draws no top bar, the title still naming the screen for screen readers; the Swift views and the desktop draw the title and actions and leave Back to the host app. Around the title: `figure` is an avatar stack before it, `mark` is a short badge before it (a project's initials), `trail` the muted crumbs that lead to it, each followed by a `/`, `aside` muted words after it, and `status` a light at the bar's end (a dot in its tone, then its text). Floating glass over the blocks: `chrome` (a corner button and a bottom search pill), `pill` (a centred header pill toggling the end column) and `call` (a voice call pill under the header). `header` swaps the bar for a floating chat header, `search` adds a search field hidden at the top of the scroll, `footer` pins a sticky action bar (summary and up to three buttons, one primary) at the bottom of the main column, above the phone bottom nav, and `follow` toggles bottom-anchored streaming follow (auto-enabled on focus/floating screens or screens carrying messages or streaming text). Under the side-column width its end side sections (not a `drawer` one, nor under a `pill`) draw as a row of tabs over the screen, the main blocks first (named by `main_tab`, else the first main section's header, else the title) then each side section (its `tab`, else its header), showing one at a time; `side_stack: true` stacks them under the main blocks instead.
+    /// A whole screen; on the web (HTML and React) its `title`, a Back control for `back` (it sends the action `back`) and its `actions` draw as one top bar that stays at the top while the blocks scroll, and no bar when all three are unset; `at` names a message to open at: on first draw it sits a quarter of the view below the bar and its row is lit for 2 s, and no `at` or an id that is no message opens as before; `narrow` keeps the bar and blocks in one centred column of a capped width on wide screens (web); `width` (narrow, medium or wide) centres the blocks in a column of that width on wide screens, full width below it, and leaves the bar and a side nav at full width; `bar: false` draws no top bar, the title still naming the screen for screen readers; the Swift views and the desktop draw the title and actions and leave Back to the host app. Around the title: `figure` is an avatar stack before it, `mark` is a short badge before it (a project's initials), `trail` the muted crumbs that lead to it, each followed by a `/`, `aside` muted words after it, `toggle` a chip after those (filled when pressed, reading its on or off word) that sends its action when tapped, and `status` a light at the bar's end (a dot in its tone, then its text). Floating glass over the blocks: `chrome` (a corner button and a bottom search pill), `pill` (a centred header pill toggling the end column) and `call` (a voice call pill under the header). `header` swaps the bar for a floating chat header, `search` adds a search field hidden at the top of the scroll, `footer` pins a sticky action bar (summary and up to three buttons, one primary) at the bottom of the main column, above the phone bottom nav, and `follow` toggles bottom-anchored streaming follow (auto-enabled on focus/floating screens or screens carrying messages or streaming text). Under the side-column width its end side sections (not a `drawer` one, nor under a `pill`) draw as a row of tabs over the screen, the main blocks first (named by `main_tab`, else the first main section's header, else the title) then each side section (its `tab`, else its header), showing one at a time; `side_stack: true` stacks them under the main blocks instead.
     pub struct Screen {
         id: Option<String>,
         title: Option<String>,
@@ -80,6 +99,7 @@ kind! {
         figure: Option<Figure>,
         trail: Option<Vec<String>>,
         aside: Option<String>,
+        toggle: Option<ScreenToggle>,
         status: Option<Label>,
         large: Option<bool>,
         state: Option<State>,
@@ -202,6 +222,9 @@ impl Fit for Screen {
         {
             return Some(why);
         }
+        if s.toggle.as_ref().is_some_and(|t| t.on.trim().is_empty() || t.off.trim().is_empty()) {
+            return Some("a toggle chip with an empty on or off word".into());
+        }
         let f = s.footer.as_ref()?;
         let n = f.actions.as_ref().map_or(0, Vec::len) + usize::from(f.primary.is_some());
         match n {
@@ -220,7 +243,7 @@ pub(super) fn sample() -> Vec<Block> {
         .title("Home")
         .state(state)
         .blocks(vec![Block::Text(Box::new(shown))]);
-    let mut all = vec![Block::Screen(Box::new(screen)), found(), side(), rail(), projects(true), projects(false), taps(), menus(), bar(), crumbs(), chat(), crew(), inbox(None), inbox(Some("ship")), inbox(Some("zebra")), opened(), bare(), column(), stacked("two", &["Ana", "Ben"]), stacked("three", &["Ana", "Ben", "Chai"]), stacked("six", &["Ana", "Ben", "Chai", "Dao", "Eve", "Fah"])];
+    let mut all = vec![Block::Screen(Box::new(screen)), found(), side(), rail(), projects(true), projects(false), taps(), menus(), bar(), crumbs(), toggled(), chat(), crew(), inbox(None), inbox(Some("ship")), inbox(Some("zebra")), opened(), bare(), column(), stacked("two", &["Ana", "Ben"]), stacked("three", &["Ana", "Ben", "Chai"]), stacked("six", &["Ana", "Ben", "Chai", "Dao", "Eve", "Fah"])];
     all.extend([home(), split(true), split(false), call(false), call(true), footer()]);
     all
 }
@@ -498,6 +521,25 @@ fn crumbs() -> Block {
         .status(status)
         .actions(vec![act("Report", "report")])
         .blocks(vec![Block::List(Box::new(List::new(rows.collect::<Vec<_>>()).id("runs")))]);
+    Block::Screen(Box::new(screen))
+}
+
+fn toggled() -> Block {
+    let toggle = ScreenToggle {
+        on: "Public".into(),
+        off: "Hidden".into(),
+        action: "visibility".into(),
+        pressed: Some(true),
+        tone: Some(Tone::Ok),
+    };
+    let say = Text::new().id("toggled-say").markdown("Anyone with the link can read this page.");
+    let screen = Screen::new()
+        .id("toggled")
+        .title("Harbour notes")
+        .back("Pages")
+        .toggle(toggle)
+        .actions(vec![act("Share", "share")])
+        .blocks(vec![Block::Text(Box::new(say))]);
     Block::Screen(Box::new(screen))
 }
 

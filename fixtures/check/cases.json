@@ -12081,6 +12081,37 @@
   {
     "app": [],
     "faults": [],
+    "name": "fixtures/blocks/screen-toggled.json",
+    "screen": {
+      "actions": [
+        {
+          "action": "share",
+          "label": "Share"
+        }
+      ],
+      "back": "Pages",
+      "blocks": [
+        {
+          "id": "toggled-say",
+          "markdown": "Anyone with the link can read this page.",
+          "type": "text"
+        }
+      ],
+      "id": "toggled",
+      "title": "Harbour notes",
+      "toggle": {
+        "action": "visibility",
+        "off": "Hidden",
+        "on": "Public",
+        "pressed": true,
+        "tone": "ok"
+      },
+      "type": "screen"
+    }
+  },
+  {
+    "app": [],
+    "faults": [],
     "name": "fixtures/blocks/screen-two.json",
     "screen": {
       "blocks": [
@@ -19177,57 +19208,6 @@
       },
       {
         "at": [
-          "/blocks/12/blocks/0/rows/0",
-          "/blocks/13/blocks/0/rows/0"
-        ],
-        "fault": "twice",
-        "id": "in-pip"
-      },
-      {
-        "action": "open",
-        "at": [
-          "/blocks/12/blocks/0/rows/0/tap",
-          "/blocks/13/blocks/0/rows/0/tap"
-        ],
-        "block": "in-pip",
-        "fault": "act-twice"
-      },
-      {
-        "at": [
-          "/blocks/12/blocks/0/rows/1",
-          "/blocks/13/blocks/0/rows/1"
-        ],
-        "fault": "twice",
-        "id": "in-crew"
-      },
-      {
-        "action": "open",
-        "at": [
-          "/blocks/12/blocks/0/rows/1/tap",
-          "/blocks/13/blocks/0/rows/1/tap"
-        ],
-        "block": "in-crew",
-        "fault": "act-twice"
-      },
-      {
-        "at": [
-          "/blocks/12/blocks/0/rows/2",
-          "/blocks/13/blocks/0/rows/2"
-        ],
-        "fault": "twice",
-        "id": "in-ana"
-      },
-      {
-        "action": "open",
-        "at": [
-          "/blocks/12/blocks/0/rows/2/tap",
-          "/blocks/13/blocks/0/rows/2/tap"
-        ],
-        "block": "in-ana",
-        "fault": "act-twice"
-      },
-      {
-        "at": [
           "/blocks/13/blocks/0/rows/0",
           "/blocks/14/blocks/0/rows/0"
         ],
@@ -19279,24 +19259,75 @@
       },
       {
         "at": [
-          "/blocks/16/blocks/0",
-          "/blocks/21"
+          "/blocks/14/blocks/0/rows/0",
+          "/blocks/15/blocks/0/rows/0"
+        ],
+        "fault": "twice",
+        "id": "in-pip"
+      },
+      {
+        "action": "open",
+        "at": [
+          "/blocks/14/blocks/0/rows/0/tap",
+          "/blocks/15/blocks/0/rows/0/tap"
+        ],
+        "block": "in-pip",
+        "fault": "act-twice"
+      },
+      {
+        "at": [
+          "/blocks/14/blocks/0/rows/1",
+          "/blocks/15/blocks/0/rows/1"
+        ],
+        "fault": "twice",
+        "id": "in-crew"
+      },
+      {
+        "action": "open",
+        "at": [
+          "/blocks/14/blocks/0/rows/1/tap",
+          "/blocks/15/blocks/0/rows/1/tap"
+        ],
+        "block": "in-crew",
+        "fault": "act-twice"
+      },
+      {
+        "at": [
+          "/blocks/14/blocks/0/rows/2",
+          "/blocks/15/blocks/0/rows/2"
+        ],
+        "fault": "twice",
+        "id": "in-ana"
+      },
+      {
+        "action": "open",
+        "at": [
+          "/blocks/14/blocks/0/rows/2/tap",
+          "/blocks/15/blocks/0/rows/2/tap"
+        ],
+        "block": "in-ana",
+        "fault": "act-twice"
+      },
+      {
+        "at": [
+          "/blocks/17/blocks/0",
+          "/blocks/22"
         ],
         "fault": "twice",
         "id": "chats"
       },
       {
         "at": [
-          "/blocks/47/blocks/1/blocks/1",
-          "/blocks/49"
+          "/blocks/48/blocks/1/blocks/1",
+          "/blocks/50"
         ],
         "fault": "twice",
         "id": "phone"
       },
       {
         "at": [
-          "/blocks/65",
-          "/blocks/68"
+          "/blocks/66",
+          "/blocks/69"
         ],
         "fault": "twice",
         "id": "joined"
@@ -19304,63 +19335,63 @@
       {
         "at": [
           "/blocks/7/blocks/1",
-          "/blocks/68/blocks/0"
+          "/blocks/69/blocks/0"
         ],
         "fault": "twice",
         "id": "hint"
       },
       {
         "at": [
-          "/blocks/61",
-          "/blocks/73"
+          "/blocks/62",
+          "/blocks/74"
         ],
         "fault": "twice",
         "id": "chips"
       },
       {
         "at": [
-          "/blocks/43",
-          "/blocks/77"
+          "/blocks/44",
+          "/blocks/78"
         ],
         "fault": "twice",
         "id": "tabs"
       },
       {
         "at": [
-          "/blocks/11",
-          "/blocks/81"
+          "/blocks/12",
+          "/blocks/82"
         ],
         "fault": "twice",
         "id": "crew"
       },
       {
         "at": [
-          "/blocks/62",
-          "/blocks/84"
+          "/blocks/63",
+          "/blocks/85"
         ],
         "fault": "twice",
         "id": "changed"
       },
       {
         "at": [
-          "/blocks/81",
-          "/blocks/90"
+          "/blocks/82",
+          "/blocks/91"
         ],
         "fault": "twice",
         "id": "crew"
       },
       {
         "at": [
-          "/blocks/68/blocks/0",
-          "/blocks/96"
+          "/blocks/69/blocks/0",
+          "/blocks/97"
         ],
         "fault": "twice",
         "id": "hint"
       },
       {
         "at": [
-          "/blocks/85",
-          "/blocks/107"
+          "/blocks/86",
+          "/blocks/108"
         ],
         "fault": "twice",
         "id": "code"
@@ -19368,7 +19399,7 @@
       {
         "at": [
           "/blocks/7/blocks/2",
-          "/blocks/118"
+          "/blocks/119"
         ],
         "fault": "twice",
         "id": "say"
@@ -19377,15 +19408,15 @@
         "action": "say",
         "at": [
           "/blocks/7/blocks/2",
-          "/blocks/118"
+          "/blocks/119"
         ],
         "block": "say",
         "fault": "act-twice"
       },
       {
         "at": [
-          "/blocks/47",
-          "/blocks/129"
+          "/blocks/48",
+          "/blocks/130"
         ],
         "fault": "twice",
         "id": "backdrop"
@@ -19393,7 +19424,7 @@
       {
         "at": [
           "/blocks/8",
-          "/blocks/132"
+          "/blocks/133"
         ],
         "fault": "twice",
         "id": "bar"
@@ -19401,7 +19432,7 @@
       {
         "at": [
           "/blocks/2",
-          "/blocks/136"
+          "/blocks/137"
         ],
         "fault": "twice",
         "id": "side"
@@ -19409,55 +19440,55 @@
       {
         "at": [
           "/blocks/2/blocks/0",
-          "/blocks/143"
+          "/blocks/144"
         ],
         "fault": "twice",
         "id": "lines"
       },
       {
         "at": [
-          "/blocks/10",
-          "/blocks/171"
+          "/blocks/11",
+          "/blocks/172"
         ],
         "fault": "twice",
         "id": "chat"
       },
       {
         "at": [
-          "/blocks/55/rows/3",
-          "/blocks/174"
+          "/blocks/56/rows/3",
+          "/blocks/175"
         ],
         "fault": "twice",
         "id": "owner"
       },
       {
         "at": [
-          "/blocks/45",
-          "/blocks/181"
+          "/blocks/46",
+          "/blocks/182"
         ],
         "fault": "twice",
         "id": "trace"
       },
       {
         "at": [
-          "/blocks/45/blocks/1",
-          "/blocks/181/blocks/1"
+          "/blocks/46/blocks/1",
+          "/blocks/182/blocks/1"
         ],
         "fault": "twice",
         "id": "trace-edit"
       },
       {
         "at": [
-          "/blocks/16",
-          "/blocks/196"
+          "/blocks/17",
+          "/blocks/197"
         ],
         "fault": "twice",
         "id": "bare"
       },
       {
         "at": [
-          "/blocks/66",
-          "/blocks/209"
+          "/blocks/67",
+          "/blocks/210"
         ],
         "fault": "twice",
         "id": "card"
@@ -19465,15 +19496,15 @@
       {
         "at": [
           "/blocks/9/blocks/0",
-          "/blocks/211"
+          "/blocks/212"
         ],
         "fault": "twice",
         "id": "runs"
       },
       {
         "at": [
-          "/blocks/55/rows/2",
-          "/blocks/220"
+          "/blocks/56/rows/2",
+          "/blocks/221"
         ],
         "fault": "twice",
         "id": "status"
@@ -20647,6 +20678,35 @@
             "Harbour",
             "Runs"
           ],
+          "type": "screen"
+        },
+        {
+          "actions": [
+            {
+              "action": "share",
+              "label": "Share"
+            }
+          ],
+          "back": "Pages",
+          "blocks": [
+            {
+              "id": "toggled-say",
+              "markdown": "Anyone with the link can read this page.",
+              "type": "text"
+            }
+          ],
+          "fallback": {
+            "title": "Harbour notes"
+          },
+          "id": "toggled",
+          "title": "Harbour notes",
+          "toggle": {
+            "action": "visibility",
+            "off": "Hidden",
+            "on": "Public",
+            "pressed": true,
+            "tone": "ok"
+          },
           "type": "screen"
         },
         {

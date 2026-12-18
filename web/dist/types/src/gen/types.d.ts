@@ -1820,6 +1820,7 @@ export type Screen = {
     stream?: string | null;
     threads?: Record<string, unknown>[] | null;
     title?: string | null;
+    toggle?: ScreenToggle | null;
     trail?: string[] | null;
     url?: string | null;
     width?: ScreenWidth | null;
@@ -1855,6 +1856,13 @@ export type ScreenSearch = {
     placeholder?: string | null;
     results?: Block[] | null;
     value?: string | null;
+};
+export type ScreenToggle = {
+    action: string;
+    off: string;
+    on: string;
+    pressed?: boolean | null;
+    tone?: Tone | null;
 };
 export type ScreenWidth = "narrow" | "medium" | "wide";
 export type SearchField = {

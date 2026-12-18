@@ -4,7 +4,7 @@ import { initial } from "../../core/kind/message.ts";
 import { apple, pressed } from "../../core/keys.ts";
 import { toneVar } from "../../core/text.ts";
 import { type Blk, columns, navDrawer, phoneTabs, screenFollows, sideColumn } from "../../core/tree.ts";
-import type { Act, Block, Figure, Nav, Screen, ScreenSearch } from "../../gen/types.ts";
+import type { Act, Block, Figure, Nav, Screen, ScreenSearch, ScreenToggle } from "../../gen/types.ts";
 import { fire, linkable, offable, sends, urlOf } from "../act.ts";
 import { kids } from "../block.ts";
 import type { Ctx } from "../ctx.ts";
@@ -76,6 +76,17 @@ function trail(b: Screen, c: Ctx): HTMLElement[] {
   return out;
 }
 
+function toggle(t: ScreenToggle, c: Ctx): HTMLElement {
+  const on = t.pressed === true;
+  const a: Act = { label: on ? t.on : t.off, action: t.action, values: { on: !on } };
+  const x = btn(a.label, `sbt ${t.tone ?? ""}`.trim(), undefined, a.action);
+  x.setAttribute("aria-pressed", String(on));
+  const tv = toneVar(t.tone);
+  if (tv) x.style.setProperty("--t", tv);
+  x.onclick = () => fire(a, x, c);
+  return x;
+}
+
 function bar(b: Screen, c: Ctx): HTMLElement[] {
   const float = b.header?.look === "floating";
   const title = el("span", float ? "tw b-screen__title as-screen-label as-surface" : "tw b-screen__title as-screen-label");
@@ -85,6 +96,7 @@ function bar(b: Screen, c: Ctx): HTMLElement[] {
   const ham = navOpener(b);
   const mark = b.mark ? [h("span", "sbm", b.mark)] : [];
   const aside = b.aside ? [h("span", "sba", b.aside)] : [];
+  const chip = b.toggle ? [toggle(b.toggle, c)] : [];
   const status = b.status
     ? [
         (() => {
@@ -95,7 +107,7 @@ function bar(b: Screen, c: Ctx): HTMLElement[] {
         })(),
       ]
     : [];
-  head.append(...(ham ? [ham] : []), ...back, ...mark, ...trail(b, c), ...faces(b), title, ...aside, ...acts, ...status, ...(b.search ? [opener()] : []));
+  head.append(...(ham ? [ham] : []), ...back, ...mark, ...trail(b, c), ...faces(b), title, ...aside, ...chip, ...acts, ...status, ...(b.search ? [opener()] : []));
   return b.bar !== false && (b.title || b.back || b.actions?.length || b.done || ham || b.search) ? [head] : [];
 }
 

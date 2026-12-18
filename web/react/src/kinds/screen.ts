@@ -112,10 +112,14 @@ function controls(b: Screen, cx: Ctx, float: boolean) {
   };
   const acts = (b.actions ?? []).map((a) => (a.menu ? menu(a.label, a.label, a.menu, "b-screen__actions", { kbd: a.kbd, pressed: a.pressed, icon: a.icon }) : iconic(a)));
   if (b.done) acts.push(cloneElement<Record<string, unknown>>(button(b.done, "primary b-screen__done"), { disabled: b.done.off === true }));
+  const t = b.toggle;
+  const tv = toneVar(t?.tone);
+  const flip: Act | null = t ? { label: t.pressed === true ? t.on : t.off, action: t.action, values: { on: t.pressed !== true }, pressed: t.pressed === true } : null;
+  const chip = t && flip ? cloneElement<Record<string, unknown>>(button(flip, `sbt ${t.tone ?? ""}`.trim()), tv ? { style: { "--t": tv } } : {}) : null;
   const said = b.back?.startsWith("/") ? "Back" : (b.back ?? "");
   const back = said ? button({ label: float ? said : `‹ ${said}`, action: "back" }, "b-back") : null;
   const chevron = float ? svgIcon("chevron-left") : null;
-  return { back: back && chevron ? cloneElement<Record<string, unknown>>(back, { "aria-label": said }, chevron) : back, acts: float && acts.length ? [h("span", "sha", null, ...acts)] : acts };
+  return { chip, back: back && chevron ? cloneElement<Record<string, unknown>>(back, { "aria-label": said }, chevron) : back, acts: float && acts.length ? [h("span", "sha", null, ...acts)] : acts };
 }
 
 function words(b: Screen, cx: Ctx) {
@@ -130,13 +134,13 @@ function words(b: Screen, cx: Ctx) {
 
 function top(b: Screen, cx: Ctx, find: Find) {
   const float = b.header?.look === "floating";
-  const { back, acts } = controls(b, cx, float);
+  const { chip, back, acts } = controls(b, cx, float);
   const { mark, trail, stack, aside, status } = words(b, cx);
   const title = h("span", float ? "tw b-screen__title as-screen-label as-surface" : "tw b-screen__title as-screen-label", null, b.title ?? "");
   const nav = (b.blocks ?? []).find((x): x is Block & Nav => navDrawer(x));
   const ham = nav ? drawerOpener("sdo", `sd-${nav.id ?? "side"}`, nav.label, "\u2630") : null;
   const opener = b.search ? h("button", "sfo", { type: "button", title: "Search (⌘K / ⌘F)", "aria-label": "Search", onClick: () => find.show(true) }, svgIcon("search")) : null;
-  return b.bar !== false && (b.title || back || acts.length || nav || b.search) ? h("p", float ? "tabh float" : "tabh", null, ham, back, mark, ...trail, faces(b), stack, title, aside, ...acts, status, opener) : null;
+  return b.bar !== false && (b.title || back || acts.length || nav || b.search) ? h("p", float ? "tabh float" : "tabh", null, ham, back, mark, ...trail, faces(b), stack, title, aside, chip, ...acts, status, opener) : null;
 }
 
 function useSearch(b: Screen, cx: Ctx, find: Find) {

@@ -467,6 +467,9 @@ fn bar(w: &mut W<'_>, b: &Value, back: Option<&str>, acts: &[Value], float: bool
     if let Some(a) = get(b, "aside") {
         w.el("span", "sba", a);
     }
+    if let Some(t) = b.get("toggle").filter(|t| t.is_object()) {
+        toggle(w, t);
+    }
     let wrap = float && !acts.is_empty();
     if wrap {
         w.open("span", "sha", &[]);
@@ -484,6 +487,26 @@ fn bar(w: &mut W<'_>, b: &Value, back: Option<&str>, acts: &[Value], float: bool
         search_button(w, find_id);
     }
     w.close("p");
+}
+
+fn toggle(w: &mut W<'_>, t: &Value) {
+    let on = t.get("pressed").and_then(Value::as_bool) == Some(true);
+    let word = if on { "on" } else { "off" };
+    let mut values = serde_json::Map::new();
+    values.insert("on".into(), Value::Bool(!on));
+    let mut act = serde_json::Map::new();
+    act.insert("label".into(), shown(t.get(word)).into());
+    if let Some(x) = get(t, "action") {
+        act.insert("action".into(), x.into());
+    }
+    act.insert("values".into(), Value::Object(values));
+    act.insert("pressed".into(), Value::Bool(on));
+    let act = Value::Object(act);
+    let tone = get(t, "tone");
+    let cls = tone.map_or_else(|| "sbt".to_owned(), |x| format!("sbt {x}"));
+    let style = tone.and_then(|x| crate::site::write::tone_style("--t", x, None));
+    let at: Vec<(&str, &str)> = style.iter().map(|s| ("style", s.as_str())).collect();
+    w.act(&act, &cls, None, &at);
 }
 
 fn bar_act(w: &mut W<'_>, a: &Value, float: bool) {

@@ -4832,11 +4832,12 @@ public struct Screen: Codable, Equatable, Sendable {
     public var stream: String?
     public var threads: [[String: JSONValue]]?
     public var title: String?
+    public var toggle: ScreenToggle?
     public var trail: [String]?
     public var url: String?
     public var width: ScreenWidth?
 
-    public init(actions: [Act]? = nil, aside: String? = nil, at: String? = nil, back: String? = nil, badge: UInt64? = nil, bar: Bool? = nil, blocks: [Block]? = nil, call: ScreenCall? = nil, chrome: ScreenChrome? = nil, done: Submit? = nil, figure: Figure? = nil, focus: Bool? = nil, follow: Bool? = nil, footer: ScreenFooter? = nil, header: ScreenHeader? = nil, id: String? = nil, large: Bool? = nil, locale: Locale? = nil, main_tab: String? = nil, mark: String? = nil, narrow: Bool? = nil, pending: Pending? = nil, personas: [[String: JSONValue]]? = nil, pill: ScreenPill? = nil, refresh: Bool? = nil, search: ScreenSearch? = nil, show: Expr? = nil, side_stack: Bool? = nil, sites: UInt64? = nil, source: String? = nil, state: [String: Lit]? = nil, status: Label? = nil, stream: String? = nil, threads: [[String: JSONValue]]? = nil, title: String? = nil, trail: [String]? = nil, url: String? = nil, width: ScreenWidth? = nil) {
+    public init(actions: [Act]? = nil, aside: String? = nil, at: String? = nil, back: String? = nil, badge: UInt64? = nil, bar: Bool? = nil, blocks: [Block]? = nil, call: ScreenCall? = nil, chrome: ScreenChrome? = nil, done: Submit? = nil, figure: Figure? = nil, focus: Bool? = nil, follow: Bool? = nil, footer: ScreenFooter? = nil, header: ScreenHeader? = nil, id: String? = nil, large: Bool? = nil, locale: Locale? = nil, main_tab: String? = nil, mark: String? = nil, narrow: Bool? = nil, pending: Pending? = nil, personas: [[String: JSONValue]]? = nil, pill: ScreenPill? = nil, refresh: Bool? = nil, search: ScreenSearch? = nil, show: Expr? = nil, side_stack: Bool? = nil, sites: UInt64? = nil, source: String? = nil, state: [String: Lit]? = nil, status: Label? = nil, stream: String? = nil, threads: [[String: JSONValue]]? = nil, title: String? = nil, toggle: ScreenToggle? = nil, trail: [String]? = nil, url: String? = nil, width: ScreenWidth? = nil) {
         self.actions = actions
         self.aside = aside
         self.at = at
@@ -4872,6 +4873,7 @@ public struct Screen: Codable, Equatable, Sendable {
         self.stream = stream
         self.threads = threads
         self.title = title
+        self.toggle = toggle
         self.trail = trail
         self.url = url
         self.width = width
@@ -4951,6 +4953,22 @@ public struct ScreenSearch: Codable, Equatable, Sendable {
         self.placeholder = placeholder
         self.results = results
         self.value = value
+    }
+}
+
+public struct ScreenToggle: Codable, Equatable, Sendable {
+    public var action: String
+    public var off: String
+    public var on: String
+    public var pressed: Bool?
+    public var tone: Tone?
+
+    public init(action: String, off: String, on: String, pressed: Bool? = nil, tone: Tone? = nil) {
+        self.action = action
+        self.off = off
+        self.on = on
+        self.pressed = pressed
+        self.tone = tone
     }
 }
 

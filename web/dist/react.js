@@ -11945,10 +11945,14 @@ function controls(b, cx, float2) {
   };
   const acts3 = (b.actions ?? []).map((a) => a.menu ? menu(a.label, a.label, a.menu, "b-screen__actions", { kbd: a.kbd, pressed: a.pressed, icon: a.icon }) : iconic(a));
   if (b.done) acts3.push(cloneElement(button4(b.done, "primary b-screen__done"), { disabled: b.done.off === true }));
+  const t = b.toggle;
+  const tv = toneVar16(t?.tone);
+  const flip2 = t ? { label: t.pressed === true ? t.on : t.off, action: t.action, values: { on: t.pressed !== true }, pressed: t.pressed === true } : null;
+  const chip3 = t && flip2 ? cloneElement(button4(flip2, `sbt ${t.tone ?? ""}`.trim()), tv ? { style: { "--t": tv } } : {}) : null;
   const said9 = b.back?.startsWith("/") ? "Back" : b.back ?? "";
   const back2 = said9 ? button4({ label: float2 ? said9 : `\u2039 ${said9}`, action: "back" }, "b-back") : null;
   const chevron = float2 ? svgIcon("chevron-left") : null;
-  return { back: back2 && chevron ? cloneElement(back2, { "aria-label": said9 }, chevron) : back2, acts: float2 && acts3.length ? [h("span", "sha", null, ...acts3)] : acts3 };
+  return { chip: chip3, back: back2 && chevron ? cloneElement(back2, { "aria-label": said9 }, chevron) : back2, acts: float2 && acts3.length ? [h("span", "sha", null, ...acts3)] : acts3 };
 }
 function words4(b, cx) {
   const mark5 = b.mark ? h("span", "sbm", null, b.mark) : null;
@@ -11961,13 +11965,13 @@ function words4(b, cx) {
 }
 function top3(b, cx, find4) {
   const float2 = b.header?.look === "floating";
-  const { back: back2, acts: acts3 } = controls(b, cx, float2);
+  const { chip: chip3, back: back2, acts: acts3 } = controls(b, cx, float2);
   const { mark: mark5, trail: trail3, stack: stack2, aside: aside2, status: status3 } = words4(b, cx);
   const title3 = h("span", float2 ? "tw b-screen__title as-screen-label as-surface" : "tw b-screen__title as-screen-label", null, b.title ?? "");
   const nav2 = (b.blocks ?? []).find((x) => navDrawer(x));
   const ham = nav2 ? drawerOpener("sdo", `sd-${nav2.id ?? "side"}`, nav2.label, "\u2630") : null;
   const opener3 = b.search ? h("button", "sfo", { type: "button", title: "Search (\u2318K / \u2318F)", "aria-label": "Search", onClick: () => find4.show(true) }, svgIcon("search")) : null;
-  return b.bar !== false && (b.title || back2 || acts3.length || nav2 || b.search) ? h("p", float2 ? "tabh float" : "tabh", null, ham, back2, mark5, ...trail3, faces(b), stack2, title3, aside2, ...acts3, status3, opener3) : null;
+  return b.bar !== false && (b.title || back2 || acts3.length || nav2 || b.search) ? h("p", float2 ? "tabh float" : "tabh", null, ham, back2, mark5, ...trail3, faces(b), stack2, title3, aside2, chip3, ...acts3, status3, opener3) : null;
 }
 function useSearch(b, cx, find4) {
   const val = b.search?.value ?? "";

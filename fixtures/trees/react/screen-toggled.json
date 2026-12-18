@@ -1,0 +1,19 @@
+{
+  "kind": "screen",
+  "id": "toggled",
+  "variant": null,
+  "drawn": "native",
+  "role": "group",
+  "name": "Harbour notes",
+  "children": [
+    {
+      "kind": "text",
+      "id": "toggled-say",
+      "variant": null,
+      "drawn": "native",
+      "role": "group",
+      "name": "toggled-say",
+      "children": []
+    }
+  ]
+}

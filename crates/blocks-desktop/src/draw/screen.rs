@@ -1,5 +1,5 @@
 use blocks_core::theme::ProseRole;
-use blocks_core::{Act, Block, Built, Screen, ScreenCall, ScreenFooter, ScreenPill, ScreenWidth, SectionEdge, SectionSide, Tone};
+use blocks_core::{Act, Block, Built, Screen, ScreenCall, ScreenFooter, ScreenPill, ScreenToggle, ScreenWidth, SectionEdge, SectionSide, Tone};
 use egui::{Align, Button, Color32, Frame, Id, Layout, RichText, Role, Stroke, Ui, WidgetInfo};
 
 use crate::act;
@@ -120,7 +120,7 @@ fn head(b: &Screen, all: &[Block], ui: &mut Ui, cx: &mut Cx<'_>) {
             ui.horizontal_top(|ui| {
                 mark(b, ui, cx);
                 ui.vertical(|ui| {
-                    bidi::label(ui, words(b, true, ui, cx));
+                    titled(b, true, ui, cx);
                     if let Some(s) = &b.status {
                         ui.horizontal(|ui| status(s, ui, cx));
                     }
@@ -454,11 +454,37 @@ fn draw_bar(b: &Screen, acts: &[blocks_core::Act], ui: &mut Ui, cx: &mut Cx<'_>)
                 mark(b, ui, cx);
                 ui.with_layout(Layout::top_down(Align::Min), |ui| {
                     ui.set_width(ui.available_width().max(0.0));
-                    bidi::label(ui, words(b, false, ui, cx));
+                    titled(b, false, ui, cx);
                 });
             });
         });
     });
+}
+
+fn titled(b: &Screen, heading: bool, ui: &mut Ui, cx: &mut Cx<'_>) {
+    let Some(t) = &b.toggle else {
+        bidi::label(ui, words(b, heading, ui, cx));
+        return;
+    };
+    ui.horizontal_wrapped(|ui| {
+        bidi::label(ui, words(b, heading, ui, cx));
+        toggle(t, ui, cx);
+    });
+}
+
+fn toggle(t: &ScreenToggle, ui: &mut Ui, cx: &mut Cx<'_>) {
+    let look = cx.look;
+    let on = t.pressed == Some(true);
+    let tint = t.tone.as_ref().map_or_else(|| look.link(ui), |x| look.tone(ui, Some(x)));
+    let ink = if on { look.bg(ui) } else { tint };
+    let chip = Button::selectable(on, bidi::text(ui, RichText::new(t.word()).small().color(ink)))
+        .corner_radius(look.pill_radius())
+        .fill(if on { tint } else { Color32::TRANSPARENT })
+        .stroke(Stroke::new(1.0, tint));
+    let live = cx.act_on(Some(&t.action));
+    if act::press_as(ui, cx, Some(&t.action), live, Some(&t.action), chip) {
+        act::send(cx, &t.action, blocks_core::Fields::from_iter([("on".to_owned(), (!on).into())]));
+    }
 }
 
 fn mark(b: &Screen, ui: &mut Ui, cx: &Cx<'_>) {

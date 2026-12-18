@@ -309,6 +309,7 @@ internal struct ScreenBlock: View {
             }
             .ui(block.large == false ? 17 : 30, .bold, look).layoutPriority(1)
             if let aside = block.aside { Text(aside).ui(Token.fs, .regular, look).foregroundStyle(mute).lineLimit(1) }
+            if let toggle = block.toggle { ScreenToggleChip(toggle: toggle) }
         }
     }
 
@@ -448,6 +449,25 @@ internal struct ScreenStatus: View {
                 .foregroundStyle(look.palette.mute).lineLimit(1)
         }
         .accessibilityElement(children: .combine)
+    }
+}
+
+internal struct ScreenToggleChip: View {
+    @Environment(\.look) private var look
+    internal let toggle: ScreenToggle
+
+    internal var body: some View {
+        let on = toggle.pressed == true
+        let tint = look.palette.tone(toggle.tone?.rawValue) ?? look.palette.link
+        ActButton(source: Source(action: toggle.action, values: ["on": .bool(!on)])) {
+            Text(on ? toggle.on : toggle.off).ui(Token.meta, .semibold, look).lineLimit(1)
+                .foregroundStyle(on ? look.palette.background : tint)
+                .padding(.horizontal, Token.s3).padding(.vertical, Scale.pad)
+                .background(on ? tint : .clear, in: look.pill)
+                .overlay(look.pill.stroke(tint, lineWidth: 1))
+        }
+        .buttonStyle(.plain).fixedSize()
+        .accessibilityAddTraits(on ? .isSelected : [])
     }
 }
 
