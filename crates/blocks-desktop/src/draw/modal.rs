@@ -14,7 +14,7 @@ fn draw(b: &Modal, ui: &mut Ui, cx: &mut Cx<'_>) {
         cx.prose = blocks_core::theme::ProseRole::Body;
     }
     let was = ui.scope_id().with("was");
-    let shown = if let Some(frame) = cx.desktop.map(|_| crate::desktop::surface(ui, cx.look)).or_else(|| cx.look.floating(ui)) {
+    let shown = if let Some(frame) = cx.desktop.map(|d| crate::desktop::surface(ui, cx.look, d)).or_else(|| cx.look.floating(ui)) {
         frame.show(ui, |ui| inner(b, ui, cx, was))
     } else {
         ui.scope(|ui| inner(b, ui, cx, was))

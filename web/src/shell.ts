@@ -15,6 +15,7 @@ export { kids, render } from "./render/block.ts";
 export { el, h } from "./render/dom.ts";
 export type { OnFile, Picked } from "./core/field/files.ts";
 export { packs, plain, tiles } from "./theme.ts";
+export type { Presentation } from "./core/presentation.ts";
 export type { Layout, LayoutCapability, Placed, Resolved } from "./shell/layout.ts";
 export { capabilities, resolved } from "./shell/layout.ts";
 export type { AppBlocks } from "./shell/host.ts";

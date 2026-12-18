@@ -26,6 +26,7 @@ mod gate;
 mod icon;
 mod pack;
 mod pinned;
+mod presentation;
 #[doc(hidden)]
 pub mod prose;
 mod scheme;
@@ -34,7 +35,6 @@ mod style;
 mod tone;
 
 pub use finish::{At, Axis, Finish, LabelCase, LabelRole, On, Rule, Variant};
-pub use style::{Affix, Easing, Format, Scale, Style, StyleLabel};
-pub use {axis::*, brand::*, css::css, icon::*, prose::*, scheme::*, series::*, tone::*};
+pub use {axis::*, brand::*, css::css, icon::*, presentation::*, prose::*, scheme::*, series::*, tone::*};
 pub use {code::CodeError, code::LookCode, code::SchemeName, gate::gate, gate::gate_series, gate::Miss};
-pub use {pack::check_pack, pack::Theme, pinned::resolve, pinned::Pinned};
+pub use {pack::check_pack, pack::Theme, pinned::resolve, pinned::Pinned, style::*};

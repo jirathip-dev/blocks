@@ -5,3 +5,14 @@
 :is(.chips button,.sdk .tag,.tabh.float>[data-action=back],.sha>.b-screen__actions,.sfo,.sfind>.sb,.scr-rnd,.scr-pill,.scr-call,.scr-end,.scr-side .row[aria-current=page]){border-radius:var(--r-pill)}
 :is(.b-stat,.b-table,.b-lines,.b-chart){font-variant-numeric:tabular-nums}
 @media (max-width:599px){:is(button,a.btn,select,summary,input:not([type=checkbox]):not([type=radio])){min-height:var(--ctl)}label:has(>input:is([type=checkbox],[type=radio])){min-height:var(--ctl)}label:not(.fd):has(>input:is([type=checkbox],[type=radio])){display:inline-flex;align-items:center}input:is([type=checkbox],[type=radio]):not(label>*){height:var(--ctl);margin-block:0}:is(.b-nav a,.web .wm a){display:inline-flex;align-items:center;min-height:var(--ctl)}.ed,:is(.sdm,.sdx){min-height:var(--ctl)}:is(.sdm,.sdx){min-width:var(--ctl);justify-content:center}.cmp .pk select{height:var(--ctl)}.tmw{--pitch:var(--pitch-sm);--bh:var(--bh-sm)}.mdk{height:var(--ctl)}.st{box-sizing:border-box;flex:1 1 var(--st-basis);min-width:0}:is(.scr-corner,.sbar,.sfoot)>button.scr-rnd{min-height:0}.scr>.tabh{margin:var(--s4) 0 var(--s3);padding:0 var(--s3)}.scr>.tabh>.b-screen__title{font-weight:600;letter-spacing:var(--ls-title)}}
+[data-b-rows=compact] .b-row{gap:var(--s1);padding-block:0}
+[data-b-rows=byline] .b-row .b-row__key{display:block;color:var(--mute);font-size:var(--fs-meta)}
+[data-b-selection=neutral] .b-row[aria-current=page]{background:var(--line);box-shadow:none}
+[data-b-selection=tinted] .b-row[aria-current=page]{background:color-mix(in oklab,var(--l) var(--fx-tint),var(--bg));box-shadow:none}
+[data-b-selection=edge] .b-row[aria-current=page]{border-inline-start:var(--mark) solid var(--l)}
+[data-b-inputs=outlined] .b-form :is(input[type=text],input[type=search]):not(:focus,:invalid,[aria-invalid=true]){border-color:var(--edge)}
+[data-b-inputs=filled] .b-form :is(input[type=text],input[type=search]):not(:focus,:invalid,[aria-invalid=true]){background:var(--card);border-color:transparent}
+[data-b-inputs=minimal] .b-form :is(input[type=text],input[type=search]):not(:focus,:invalid,[aria-invalid=true]){background:transparent;border-color:transparent}
+[data-b-dialogs=flat] .md{border-color:transparent;box-shadow:none}
+[data-b-dialogs=bordered] .md{border-color:var(--edge);box-shadow:none}
+[data-b-dialogs=raised] .md{background:var(--card);border-color:var(--edge);box-shadow:var(--md-lift)}

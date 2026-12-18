@@ -5,6 +5,7 @@ import { type Theme } from "../theme.ts";
 import { type AppBlocks } from "./host.ts";
 import { type CapabilityHandlers, type DeclaredOf, type Layout, type Resolved } from "./layout.ts";
 import { type Source } from "./source.ts";
+import { type Presentation } from "../core/presentation.ts";
 export type { OnMic };
 type FromServers = {
     url: (source: string, path: string) => string;
@@ -25,6 +26,7 @@ type MountBase<L extends Layout> = {
     look?: string;
     store?: Store;
     edit?: Editing;
+    presentation?: Presentation;
 } & (FromServers | FromTheApp);
 export type MountFor<L extends Layout> = MountBase<L> & CapabilityHandlers<DeclaredOf<NoInfer<L>>>;
 export type Mount = MountFor<Layout>;

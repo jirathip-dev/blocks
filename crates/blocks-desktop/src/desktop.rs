@@ -4,11 +4,19 @@ use egui::{vec2, Frame, Stroke, TextStyle, Ui};
 /// Local desktop presentation for forms, dialogs and side sections, independent of screen data.
 #[derive(Clone, Copy, Debug, Default)]
 pub struct Desktop {
+    pub(crate) profile: crate::Presentation,
     panes: Option<[u16; 3]>,
     pub(crate) rail: bool,
 }
 
 impl Desktop {
+    /// Set host variants without changing any serialized screen.
+    #[must_use]
+    pub fn presentation(mut self, profile: crate::Presentation) -> Self {
+        self.profile = profile;
+        self
+    }
+
     /// Request start and end widths and a per-pane scroll limit in points when they fit.
     #[must_use]
     pub fn panes(mut self, start: u16, end: u16, max_height: u16) -> Self {
@@ -70,10 +78,17 @@ pub(crate) fn enter(ui: &mut Ui, opened: &mut Option<f64>) {
     }
 }
 
-pub(crate) fn surface(ui: &Ui, look: &Look) -> Frame {
-    look.floating(ui)
+pub(crate) fn surface(ui: &Ui, look: &Look, desktop: Desktop) -> Frame {
+    let base = look
+        .floating(ui)
         .unwrap_or_else(|| Frame::popup(ui.style()).fill(look.card(ui)))
         .corner_radius(look.radius())
         .stroke(Stroke::new(1.0, look.edge(ui)))
-        .inner_margin(S4)
+        .inner_margin(S4);
+    match desktop.profile.dialogs {
+        None => base,
+        Some(crate::DialogStyle::Flat) => base.stroke(Stroke::NONE).shadow(egui::Shadow::NONE),
+        Some(crate::DialogStyle::Bordered) => base.shadow(egui::Shadow::NONE),
+        Some(crate::DialogStyle::Raised) => base.shadow(ui.visuals().window_shadow).inner_margin(S4 * 1.5),
+    }
 }

@@ -19,6 +19,7 @@ pub mod words;
 
 pub use act::Event;
 pub use art::{Art, Pack, Plain};
+pub use blocks_core::theme::{DialogStyle, InputStyle, Presentation, RowLayout, SelectionStyle};
 pub use desktop::Desktop;
 pub use draw::kinds;
 pub use drawn::{Drawn, Hit};

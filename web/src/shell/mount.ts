@@ -19,6 +19,7 @@ import { confirmer, type Sheet, sheet } from "./sheet.ts";
 import { type Source, Refused, served } from "./source.ts";
 import { type Split, split } from "./split.ts";
 import { local } from "./store.ts";
+import { type Presentation, presentationAttributes } from "../core/presentation.ts";
 
 export type { OnMic };
 
@@ -36,6 +37,7 @@ type MountBase<L extends Layout> = {
   look?: string;
   store?: Store;
   edit?: Editing;
+  presentation?: Presentation;
 } & (FromServers | FromTheApp);
 
 /// What a page hands `mount`, requiring `file` or `mic` whenever `L` declares them in `capabilities`.
@@ -76,6 +78,7 @@ export function mount(o: Mount): { layout(next: Layout): void; close(): void } {
   wear(store.get("b:look"));
   const wide = matchMedia("(min-width: 1000px)");
   const ed = o.edit && editor(o.edit, o.root);
+  if (o.presentation) for (const [name, value] of Object.entries(presentationAttributes(o.presentation))) o.root.setAttribute(name, value);
   let shell: { close(): void } = { close() {} };
   const change = () => {
     shell.close();

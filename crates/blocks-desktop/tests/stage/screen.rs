@@ -817,3 +817,66 @@ fn hover_focus_and_selection_transition_and_respect_reduced_motion() {
         "still leaving={still_leaving:?} entering={still_entering:?}"
     );
 }
+
+fn workspace() -> Stage {
+    staged(json!({"type":"modal","title":"Workspace","id":"dialog","blocks":[
+        {"type":"row","id":"story","title":"การออกแบบ • Review changes","subtitle":"Jo asked for a review","meta":["2m"],"current":true,"actor":{"name":"Team","avatar":"TM"},"figure":{"avatars":[{"name":"Jo"}]},"tap":{"action":"open"}},
+        {"type":"form","id":"entry","fields":[{"type":"text","name":"name","label":"Name"}],"submit":{"label":"Create project","action":"create"},"beside":{"label":"Cancel","action":"cancel"}}]}))
+}
+
+fn painted(profile: Value) -> String {
+    let p: blocks_desktop::Presentation = serde_json::from_value(profile).unwrap();
+    let kit = Kit::default().desktop(Desktop::default().presentation(p));
+    let (ctx, mut stage) = (egui::Context::default(), workspace());
+    let mut shapes = vec![];
+    for t in [0.0, 1.0, 2.0] {
+        let input = egui::RawInput {
+            time: Some(t),
+            ..Default::default()
+        };
+        let mut out = ctx.run_ui(input, |ui| {
+            stage.show(ui, &kit, t);
+        });
+        out.textures_delta.clear();
+        shapes = out.shapes;
+    }
+    format!("{shapes:?}")
+}
+
+#[test]
+fn presentation_profiles_keep_the_dialog_controls_and_inbox_accessible() {
+    for value in [
+        json!({"rows":"byline","selection":"neutral","inputs":"filled","dialogs":"raised"}),
+        json!({"rows":"standard","selection":"edge","inputs":"outlined","dialogs":"bordered"}),
+        json!({"rows":"compact","selection":"tinted","inputs":"minimal","dialogs":"flat"}),
+    ] {
+        let p: blocks_desktop::Presentation = serde_json::from_value(value.clone()).unwrap();
+        assert_eq!(serde_json::to_value(p).unwrap(), value);
+        let kit = Kit::default().desktop(Desktop::default().presentation(p));
+        let mut stage = workspace();
+        let tree = pass_with(&mut stage, &kit, 0.0);
+        let save = node_at(&tree, "Create project");
+        let cancel = node_at(&tree, "Cancel");
+        assert!(save.x > cancel.x && (save.y - cancel.y).abs() < 1.0);
+        assert!(stage.drawn().unwrap().hits["story"].tap.is_some());
+    }
+    assert!(serde_json::from_value::<blocks_desktop::Presentation>(json!({"inputs":"invalid"})).is_err());
+}
+
+#[test]
+fn an_unset_presentation_draws_the_desktop_default_and_each_variant_draws_its_own_look() {
+    let unset = painted(json!({}));
+    assert_eq!(painted(json!({"rows":"byline","selection":"tinted"})), unset);
+    for (group, names) in [
+        ("rows", ["standard", "compact", "byline"]),
+        ("selection", ["neutral", "tinted", "edge"]),
+        ("inputs", ["outlined", "filled", "minimal"]),
+        ("dialogs", ["bordered", "flat", "raised"]),
+    ] {
+        let looks = names.map(|name| painted(json!({ group: name })));
+        assert!(
+            looks[0] != looks[1] && looks[1] != looks[2] && looks[0] != looks[2],
+            "{group}"
+        );
+    }
+}

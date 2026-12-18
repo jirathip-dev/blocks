@@ -188,8 +188,12 @@ pub(super) fn affix_frame(
     } else {
         egui::Stroke::new(1.0, stroke_color)
     };
+    let variant = cx.desktop.and_then(|d| d.profile.inputs);
+    let quiet = matches!(variant, Some(crate::InputStyle::Minimal | crate::InputStyle::Filled));
+    let stroke = if quiet && !was_focused && !spec.bad && spec.amber.is_none() { egui::Stroke::NONE } else { stroke };
+    let fill = if variant == Some(crate::InputStyle::Minimal) { egui::Color32::TRANSPARENT } else { cx.look.card(ui) };
     let framed = egui::Frame::NONE
-        .fill(cx.look.card(ui))
+        .fill(fill)
         .stroke(stroke)
         .corner_radius(cx.look.radius())
         .inner_margin(egui::Margin::symmetric(8, 4))
@@ -220,6 +224,17 @@ pub(super) fn affix_frame(
     }
     cx.rec.field(spec.name, framed.response.rect, spec.on);
     (r, framed.response.rect)
+}
+
+fn input_frame(ui: &Ui, cx: &Cx<'_>) -> Option<egui::Frame> {
+    let inputs = cx.desktop.and_then(|d| d.profile.inputs)?;
+    let frame =
+        egui::Frame::new().inner_margin(egui::Margin::symmetric(8, 4)).corner_radius(cx.look.control_radius());
+    Some(match inputs {
+        crate::InputStyle::Minimal => frame,
+        crate::InputStyle::Filled => frame.fill(cx.look.card(ui)),
+        crate::InputStyle::Outlined => frame.fill(cx.look.card(ui)).stroke(egui::Stroke::new(1.0, cx.look.edge(ui))),
+    })
 }
 
 fn plain_input(
@@ -264,9 +279,11 @@ fn plain_input(
         }
         return (r, Value::from(v));
     }
+    let framed = input_frame(ui, cx).filter(|_| !bad && amber.is_none());
     let r = warn_scope(ui, amber, |ui| {
         bidi::edit(ui, &mut v, on, |e| {
             let e = e.hint_text(hint).desired_width(wide);
+            let e = if let Some(frame) = framed { e.frame(frame) } else { e };
             match copy {
                 _ if search => e.margin(egui::Margin { left: 28, right: 6, top: 4, bottom: 4 }),
                 Some(pad) => e.margin(trailing(pad)),

@@ -59,6 +59,9 @@ fn draw(b: &Row, ui: &mut Ui, cx: &mut Cx<'_>) {
     cx.on &= !super::peek::open(b, false, ui);
     let r = ui
         .scope(|ui| {
+            if cx.desktop.and_then(|d| d.profile.rows) == Some(crate::RowLayout::Compact) {
+                tighten(ui);
+            }
             menu::beside(ui, cx, &b.title, list, b.peek.is_none(), |ui, cx| {
                 act::whole(ui, cx, b.tap.as_ref(), &b.title, |ui, cx| head(b, fold, ui, cx));
             });
@@ -74,12 +77,7 @@ fn draw(b: &Row, ui: &mut Ui, cx: &mut Cx<'_>) {
         f32::from(selected)
     };
     if fade > 0.0 {
-        let fill = if cx.desktop.is_some() { cx.look.accent_tint(ui) } else { cx.look.hover(ui) };
-        let stroke = egui::Stroke::new(1.0, cx.look.line(ui).gamma_multiply(fade));
-        ui.painter().set(
-            under,
-            egui::epaint::RectShape::new(r.rect, cx.look.control_radius(), fill.gamma_multiply(fade), stroke, egui::StrokeKind::Inside),
-        );
+        mark_selected(r.rect, under, fade, ui, cx);
     }
     if selected {
         ui.ctx().accesskit_node_builder(r.id, |n| n.set_selected(true));
@@ -87,6 +85,29 @@ fn draw(b: &Row, ui: &mut Ui, cx: &mut Cx<'_>) {
     for r in b.rounds.iter().flatten() {
         cx.blocks(ui, r.blocks.as_deref().unwrap_or_default());
     }
+}
+
+fn tighten(ui: &mut Ui) {
+    ui.spacing_mut().item_spacing.y *= 0.5;
+    ui.spacing_mut().button_padding.y *= 0.5;
+}
+
+fn mark_selected(rect: egui::Rect, under: egui::layers::ShapeIdx, fade: f32, ui: &Ui, cx: &Cx<'_>) {
+    let selection = cx.desktop.and_then(|d| d.profile.selection);
+    let fill = match selection {
+        Some(crate::SelectionStyle::Neutral | crate::SelectionStyle::Edge) => cx.look.hover(ui),
+        _ if cx.desktop.is_some() => cx.look.accent_tint(ui),
+        _ => cx.look.hover(ui),
+    };
+    if selection == Some(crate::SelectionStyle::Edge) {
+        let x = if ui.layout().prefer_right_to_left() { rect.right() - 1.0 } else { rect.left() + 1.0 };
+        ui.painter().vline(x, rect.y_range(), egui::Stroke::new(2.0, cx.look.link(ui).gamma_multiply(fade)));
+    }
+    let stroke = egui::Stroke::new(1.0, cx.look.line(ui).gamma_multiply(fade));
+    ui.painter().set(
+        under,
+        egui::epaint::RectShape::new(rect, cx.look.control_radius(), fill.gamma_multiply(fade), stroke, egui::StrokeKind::Inside),
+    );
 }
 
 fn rail(r: &RowRail, stacked: bool, ui: &mut Ui, cx: &Cx<'_>) {
@@ -178,7 +199,9 @@ fn rail_icon(b: &Row, ui: &mut Ui, cx: &mut Cx<'_>) -> bool {
 }
 
 fn head(b: &Row, fold: Option<Id>, ui: &mut Ui, cx: &mut Cx<'_>) {
-    if !byline::draw(b, ui, cx) {
+    if cx.desktop.and_then(|d| d.profile.rows).is_some_and(|rows| rows != crate::RowLayout::Byline)
+        || !byline::draw(b, ui, cx)
+    {
         full_head(b, fold, ui, cx);
     }
 }
