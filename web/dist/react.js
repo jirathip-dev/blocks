@@ -5087,9 +5087,19 @@ function Box({ x, c, attrs, lines: lines3 }) {
   useLayoutEffect4(() => {
     const e = t.current;
     if (!e) return;
-    e.style.height = "auto";
-    e.style.height = `${Math.min(e.scrollHeight + e.offsetHeight - e.clientHeight, e.offsetHeight * 2)}px`;
-  }, [value7]);
+    const grow2 = () => {
+      e.style.height = "auto";
+      if (!e.offsetHeight) return false;
+      e.style.height = `${Math.min(e.scrollHeight + e.offsetHeight - e.clientHeight, e.offsetHeight * 2)}px`;
+      return true;
+    };
+    if (grow2() || typeof ResizeObserver !== "function") return;
+    const observer = new ResizeObserver(() => {
+      if (grow2()) observer.disconnect();
+    });
+    observer.observe(e);
+    return () => observer.disconnect();
+  }, [value7, lines3]);
   const own5 = { ref: t, rows: Math.max(1, lines3), maxLength: x.max ?? void 0, value: value7, placeholder: x.placeholder ?? "", autoComplete: "off", "data-was": String(x.value ?? ""), "data-draft": c.key + x.name };
   const typed4 = (e) => c.put(e.target.value);
   return h(

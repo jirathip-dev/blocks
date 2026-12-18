@@ -10,9 +10,19 @@ function Box({ x, c, attrs, lines }: { x: TextField; c: FieldCx; attrs: Record<s
   useLayoutEffect(() => {
     const e = t.current;
     if (!e) return;
-    e.style.height = "auto";
-    e.style.height = `${Math.min(e.scrollHeight + e.offsetHeight - e.clientHeight, e.offsetHeight * 2)}px`;
-  }, [value]);
+    const grow = () => {
+      e.style.height = "auto";
+      if (!e.offsetHeight) return false;
+      e.style.height = `${Math.min(e.scrollHeight + e.offsetHeight - e.clientHeight, e.offsetHeight * 2)}px`;
+      return true;
+    };
+    if (grow() || typeof ResizeObserver !== "function") return;
+    const observer = new ResizeObserver(() => {
+      if (grow()) observer.disconnect();
+    });
+    observer.observe(e);
+    return () => observer.disconnect();
+  }, [value, lines]);
   const own = { ref: t, rows: Math.max(1, lines), maxLength: x.max ?? undefined, value, placeholder: x.placeholder ?? "", autoComplete: "off", "data-was": String(x.value ?? ""), "data-draft": c.key + x.name };
   const typed = (e: { target: { value: string } }) => c.put(e.target.value);
   return h(

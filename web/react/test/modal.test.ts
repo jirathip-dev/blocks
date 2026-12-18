@@ -557,3 +557,21 @@ for (const adapter of ["react", "html"]) {
     await close();
   });
 }
+
+const noted = (variant, value) => ({ ...dialog, ...(variant ? { variant } : {}), blocks: [{ type: "form", id: "f", fields: [{ type: "text", name: "note", label: "Note", lines: 3, value }] }] });
+const rowsShown = (page) => page.$eval('dialog.md textarea[name="note"]', (t) => Math.round((t.clientHeight - parseFloat(getComputedStyle(t).paddingTop) - parseFloat(getComputedStyle(t).paddingBottom)) / parseFloat(getComputedStyle(t).lineHeight)));
+
+for (const adapter of ["react", "html"]) {
+  test(`${adapter}: a three-line text field opens at its three rows in every modal variant and grows with its text`, async () => {
+    for (const variant of [undefined, "side", "full", "alert", "tool"]) {
+      for (const value of ["", "a\nb"]) {
+        const { page, close } = await open(adapter, noted(variant, value));
+        const shown = await rowsShown(page);
+        await page.fill('dialog.md textarea[name="note"]', "1\n2\n3\n4\n5");
+        const grown = await rowsShown(page);
+        deepStrictEqual({ shown, grew: grown > shown }, { shown: 3, grew: true }, `${variant ?? "dialog"} ${JSON.stringify(value)}`);
+        await close();
+      }
+    }
+  });
+}

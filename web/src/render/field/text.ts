@@ -84,6 +84,7 @@ function box(x: TextField, c: FieldCtx, lines: number): FieldOut {
     if (n) n.textContent = `${t.value.length}/${String(x.max)}`;
     if (!t.isConnected) return;
     t.style.height = "auto";
+    if (!t.offsetHeight) return;
     t.style.height = `${Math.min(t.scrollHeight + t.offsetHeight - t.clientHeight, t.offsetHeight * 2)}px`;
   };
   grow();

@@ -12396,9 +12396,19 @@ function Box({ x, c, attrs, lines: lines5 }) {
   (0, import_react18.useLayoutEffect)(() => {
     const e = t.current;
     if (!e) return;
-    e.style.height = "auto";
-    e.style.height = `${Math.min(e.scrollHeight + e.offsetHeight - e.clientHeight, e.offsetHeight * 2)}px`;
-  }, [value3]);
+    const grow4 = () => {
+      e.style.height = "auto";
+      if (!e.offsetHeight) return false;
+      e.style.height = `${Math.min(e.scrollHeight + e.offsetHeight - e.clientHeight, e.offsetHeight * 2)}px`;
+      return true;
+    };
+    if (grow4() || typeof ResizeObserver !== "function") return;
+    const observer = new ResizeObserver(() => {
+      if (grow4()) observer.disconnect();
+    });
+    observer.observe(e);
+    return () => observer.disconnect();
+  }, [value3, lines5]);
   const own4 = { ref: t, rows: Math.max(1, lines5), maxLength: x.max ?? void 0, value: value3, placeholder: x.placeholder ?? "", autoComplete: "off", "data-was": String(x.value ?? ""), "data-draft": c.key + x.name };
   const typed5 = (e) => c.put(e.target.value);
   return h4(
