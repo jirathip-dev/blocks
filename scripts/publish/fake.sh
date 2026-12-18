@@ -14,6 +14,11 @@ NPM
 cat > "$t/bin/cargo" <<'CARGO'
 #!/bin/sh
 echo cargo >> "$FAKE/tools"
+if [ -f "$FAKE/once" ]; then
+  cat "$FAKE/once" >&2
+  rm "$FAKE/once"
+  exit 1
+fi
 case "$*" in
 "publish -p blocks-macros --locked --token cio-short" | "publish -p blocks-core --locked --token cio-short" | "publish -p blocks-html --locked --token cio-short" | "publish -p blocks-guard --locked --token cio-short" | "publish -p blocks --locked --token cio-short" | "publish -p blocks-desktop --locked --token cio-short" | "publish -p blocks-cli --locked --token cio-short") echo "cargo $*" >> "$FAKE/calls" ;;
 *) echo "fake cargo: $*" >&2; exit 1 ;;

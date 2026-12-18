@@ -8,6 +8,11 @@ CRT=cio-short ID= run "--crates v3.2" 3.2.0 3.2.0 || fail "--crates with the aut
 test "$(cat "$t/calls")" = "$(printf '%s\n' "$want_crates" | sed 1d)" || fail "--crates with a token exchanged or published: $(cat "$t/calls" 2>/dev/null)"
 if grep -q cio-short "$t/out.log" "$t/err.log"; then fail "the crates.io token reached the log"; fi
 unset CRT ID
+echo 'HTTP 503 Service Unavailable' > "$t/once"
+run "--crates v3.2" 3.2.0 3.2.0 || fail "transient failure not retried"
+test "$(cat "$t/calls")" = "$want_crates" || fail "wrong retry order"
+echo 'HTTP 403 Forbidden' > "$t/once"
+if run "--crates v3.2" 3.2.0 3.2.0; then fail "retried a permission error"; fi
 if run "--crates v3.2" 3.2.0 3.1.0; then fail "--crates bypassed version check"; fi
 test ! -e "$t/tools" || fail "--crates mismatch called tools: $(cat "$t/tools")"
 printf '{"name":"blocks-macros","vers":"3.2.0"}\n' > "$t/crate-blocks-macros"
