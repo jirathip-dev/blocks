@@ -54,3 +54,24 @@ The navigation, menu, chips, shell and old-name rules are `lint/nav-depth` (a 3r
 nav group), `chips/too-many` (more than 10 options in a chips block), `shell/side-chrome` (unrelated content blocks
 beside a sidebar nav on the same screen), `lint/menu-nested` (a menu entry with a menu of its own) and `lint/old-kind`
 (a block under a kind's older name, a warning).
+
+### Optional agent integration scan
+
+Run `blocks setup --json --agent` to include consumer declarations in the offline scan.
+A consumer adds a short `.agents/skills/blocks/SKILL.md` adapter pointing at its locked
+`blocks skill --to <scratch-dir>` and declares the following in an `agent.json` file in its `.blocks/` folder.
+
+```json
+{"skill":"pinned","tools":"mcp-or-cli","contract":"required"}
+```
+
+This reports declared support only. At lane startup discover the live tools with MCP
+tools/list or fall back to the same pinned CLI. Require the migration inventory and
+contract in CI. Setup never starts servers or executes repository commands.
+
+Use `blocks version` to compare the installed CLI with the consumer's exact
+lock, including SwiftPM's `Package.resolved`. A generated skill or an adapter
+containing `blocks skill --to` supplies the entry point. A declaration alone
+cannot establish that the server is running or that the CLI version matches.
+For SwiftUI, verify the native renderer with its own light and dark snapshots,
+Dynamic Type and keyboard or VoiceOver checks. A browser pass covers web only.

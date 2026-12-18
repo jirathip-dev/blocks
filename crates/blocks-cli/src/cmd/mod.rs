@@ -9,6 +9,7 @@ mod scaffold;
 mod setup;
 mod skill;
 mod theme;
+mod version;
 
 use crate::Command;
 
@@ -67,5 +68,10 @@ pub(crate) static COMMANDS: &[Command] = &[
         name: "theme",
         usage: theme::usage,
         run: theme::run,
+    },
+    Command {
+        name: "version",
+        usage: version::usage,
+        run: version::run,
     },
 ];

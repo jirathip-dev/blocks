@@ -173,3 +173,62 @@ fn npm_and_crate_pins_that_disagree_are_a_pin_mismatch_gap() {
         assert!(what.contains(part), "{what}");
     }
 }
+
+#[test]
+fn agent_readiness_is_optional_and_only_for_consumers() {
+    let scan = |path: &Path| {
+        let out = Command::new(env!("CARGO_BIN_EXE_blocks"))
+            .args(["setup", "--json", "--agent"])
+            .current_dir(path)
+            .output()
+            .unwrap();
+        assert!(out.status.success());
+        String::from_utf8(out.stdout).unwrap()
+    };
+    assert_eq!(scan(&repo("agent-none", &[])), "");
+    let app = repo("agent-app", &set_up());
+    assert_eq!(setup(&app).1, Vec::<Value>::new());
+    assert!(scan(&app).contains("agent-config"));
+    let config = app.join(".blocks/agent.json");
+    std::fs::write(&config, "{").unwrap();
+    assert!(scan(&app).contains("agent-config"));
+    std::fs::write(&config, "{}").unwrap();
+    for gap in ["agent-skill", "agent-tools", "agent-contract", "agent-entry"] {
+        assert!(scan(&app).contains(gap));
+    }
+    std::fs::write(
+        config,
+        r#"{"skill":"pinned","tools":"mcp-or-cli","contract":"required"}"#,
+    )
+    .unwrap();
+    std::fs::create_dir_all(app.join(".agents/skills/blocks")).unwrap();
+    std::fs::write(app.join(".agents/skills/blocks/SKILL.md"), "Use the locked CLI").unwrap();
+    assert!(scan(&app).contains("agent-entry"));
+    std::fs::write(
+        app.join(".agents/skills/blocks/SKILL.md"),
+        "Use blocks skill --to <scratch> at the lock pin",
+    )
+    .unwrap();
+    assert_eq!(scan(&app), "");
+    let swift = repo(
+        "swift-consumer",
+        &[(
+            "Package.resolved",
+            r#"{"pins":[{"identity":"blocks","state":{"version":"3.4.2"}}]}"#,
+        )],
+    );
+    assert!(scan(&swift).contains("agent-config"));
+}
+
+#[test]
+fn version_is_machine_readable_outside_a_consumer() {
+    let out = Command::new(env!("CARGO_BIN_EXE_blocks"))
+        .arg("version")
+        .output()
+        .unwrap();
+    assert!(out.status.success());
+    assert_eq!(
+        String::from_utf8(out.stdout).unwrap(),
+        format!("blocks {}\n", env!("CARGO_PKG_VERSION"))
+    );
+}

@@ -46,7 +46,7 @@ fn repo(gap: &str, what: impl Into<String>, fix: &str) -> Missing {
 }
 
 pub(super) fn usage() -> String {
-    "blocks setup --json".into()
+    "blocks setup --json [--agent]".into()
 }
 
 fn has_guard_recipe() -> bool {
@@ -94,13 +94,62 @@ fn guard(gaps: &mut Vec<Missing>) {
     }
 }
 
-fn gaps() -> Vec<Missing> {
+fn agent_gaps(gaps: &mut Vec<Missing>) {
+    let path = ".blocks/agent.json";
+    let Ok(Some(value)) = files::read::<serde_json::Value>(path) else {
+        gaps.push(repo(
+            "agent-config",
+            "missing or invalid .blocks/agent.json",
+            "declare skill, tools and contract in .blocks/agent.json (docs/guard/commands.md)",
+        ));
+        return;
+    };
+    for (key, expected, gap, fix) in [
+        (
+            "skill",
+            "pinned",
+            "agent-skill",
+            "generate the usage skill with the locked CLI and declare skill=pinned",
+        ),
+        (
+            "tools",
+            "mcp-or-cli",
+            "agent-tools",
+            "offer blocks mcp with CLI fallback and declare tools=mcp-or-cli",
+        ),
+        (
+            "contract",
+            "required",
+            "agent-contract",
+            "require before inventories for migrations and declare contract=required",
+        ),
+    ] {
+        if value.get(key).and_then(serde_json::Value::as_str) != Some(expected) {
+            gaps.push(repo(gap, format!("{path} lacks {key}={expected}"), fix));
+        }
+    }
+    let adapter = Path::new(".agents/skills/blocks/SKILL.md");
+    if !std::fs::read_to_string(adapter).is_ok_and(|s| {
+        s.contains("blocks skill --to") || (s.contains("name: blocks") && s.contains("rules/delivery-gate.md"))
+    }) {
+        gaps.push(repo(
+            "agent-entry",
+            "missing or unusable Blocks skill adapter",
+            "install the generated skill or document blocks skill --to in .agents/skills/blocks/SKILL.md",
+        ));
+    }
+}
+
+fn gaps(agent: bool) -> Vec<Missing> {
     let pins = pin::app();
     if matches!(pins, AppPins::None) && !Path::new(".blocks").is_dir() {
         return vec![];
     }
     let mut gaps = vec![];
     guard(&mut gaps);
+    if agent {
+        agent_gaps(&mut gaps);
+    }
     if let AppPins::Disagree(list) = &pins {
         gaps.push(repo(
             "pin-mismatch",
@@ -134,14 +183,13 @@ fn gaps() -> Vec<Missing> {
 }
 
 pub(super) fn run(args: &[String]) -> Result<bool, String> {
-    let [flag] = args else {
-        return Err(format!("usage: {}", usage()));
+    let agent = match args {
+        [flag] if flag == "--json" => false,
+        [flag, mode] if (flag == "--json" && mode == "--agent") || (flag == "--agent" && mode == "--json") => true,
+        _ => return Err(format!("usage: {}", usage())),
     };
-    if flag != "--json" {
-        return Err(format!("usage: {}", usage()));
-    }
     let mut text = String::new();
-    for gap in gaps() {
+    for gap in gaps(agent) {
         text.push_str(&serde_json::to_string(&gap).map_err(|e| e.to_string())?);
         text.push('\n');
     }
