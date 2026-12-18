@@ -39,6 +39,8 @@ const probeTokens = () =>
       r: probe("borderTopColor", "--r"),
       g: probe("backgroundColor", "--g"),
       c: probe("color", "--c"),
+      a: probe("color", "--a"),
+      mute: probe("color", "--mute"),
       fkA: probe("color", "--fk-a"),
     };
   });
@@ -58,6 +60,7 @@ const mountCard = (block, width) =>
         cardBox: { left: r.left, right: r.right, top: r.top, bottom: r.bottom, width: r.width, height: r.height },
         cardBg: cs.backgroundColor,
         cardBorders: [cs.borderTopColor, cs.borderRightColor, cs.borderBottomColor, cs.borderLeftColor],
+        cardShadow: cs.boxShadow,
       };
     },
     [block, width],
@@ -141,6 +144,16 @@ test("card.tone bad colours all four border edges in --r and adds a faint danger
   strictEqual(plain.dot, null);
   strictEqual(plain.avatars.length, 0);
   strictEqual(plain.pills.length, 0);
+});
+
+test("card.tone ok, info, mute and warn each draw a 3px left edge in their tone colour; a plain card draws none", async () => {
+  const plain = await draw({ type: "card", id: "p", title: "Normal" });
+  strictEqual(plain.cardShadow, "none", "plain card has no edge");
+  const want = { ok: "g", info: "c", mute: "mute", warn: "a" };
+  for (const [tone, token] of Object.entries(want)) {
+    const r = await draw({ type: "card", id: tone, title: tone, tone });
+    strictEqual(r.cardShadow, `${r.tokens[token]} 3px 0px 0px 0px inset`, `${tone} card edge is --${token}`);
+  }
 });
 
 const makeCrewCard = (buttonsAt = "") => ({
