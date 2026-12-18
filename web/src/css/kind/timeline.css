@@ -28,7 +28,7 @@
 .tmdet>:last-child{margin-bottom:0}
 .tmdet .form.say{position:static;flex-wrap:wrap;border:0;padding:0;background:none}
 .tmdet .form.say .fd,.tmdet .form.say .fd input:not([type=checkbox]){min-width:0}
-@container (max-width:600px){.tmw.tmas .tmlead{flex-direction:column;align-items:stretch;justify-content:center}.tmw.tmas .tmlead>.tmc,.tmw.tmas .tmlead>.tml{width:100%;border-right:0}.tmw.tmas .tmca{display:none}.tmw.tmas .tma{width:100%;justify-content:flex-start;padding:0 var(--s3) var(--s1)}.tmw.tmas .tma:has(>.tmaf){padding:0 var(--s2)}.tmdet .form.say>.fd{flex:1 0 100%}.tmdet .form.say>button,.tmdet .form.say>a.btn{margin-left:auto}}
+@container (max-width:600px){.tmw.tmas .tmlead{flex-direction:column;align-items:stretch;justify-content:center}.tmw.tmas .tmlead>.tmc,.tmw.tmas .tmlead>.tml{width:100%;border-right:0}.tmw.tmas .tmca{display:none}.tmw.tmas .tma{width:100%;justify-content:flex-start;padding:0 var(--s3) var(--s1)}.tmw.tmas .tma:has(>.tmaf){padding:0 var(--s2)}.tmw.tmas .tma .tag{white-space:normal;overflow-wrap:anywhere}.tmdet .form.say>.fd{flex:1 0 100%}.tmdet .form.say>button,.tmdet .form.say>a.btn{margin-left:auto}}
 .tmx{flex:none;width:calc(var(--n) * var(--day))}
 .tmm{display:flex;height:24px}
 .tmm>span{flex:none;box-sizing:border-box;width:calc(var(--k) * var(--day));padding-left:var(--s2);border-left:1px solid var(--edge);line-height:24px;font-size:var(--fs-meta);white-space:nowrap;overflow:clip}

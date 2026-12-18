@@ -58,7 +58,7 @@ beside a sidebar nav on the same screen), `lint/menu-nested` (a menu entry with 
 ### Optional agent integration scan
 
 Run `blocks setup --json --agent` to include consumer declarations in the offline scan.
-A consumer adds a short `.agents/skills/blocks/SKILL.md` adapter pointing at its locked
+A consumer adds a short Blocks skill adapter (a SKILL.md in its own repo's .agents/skills/blocks folder) pointing at its locked
 `blocks skill --to <scratch-dir>` and declares the following in an `agent.json` file in its `.blocks/` folder.
 
 ```json

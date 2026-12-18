@@ -889,7 +889,7 @@ pub(super) fn crew_timeline(id: &str, prefix: &str) -> Block {
             id: "s2".into(),
             title: "Nida P.".into(),
             subtitle: Some("Safety officer".into()),
-            aside: Some(doc_badge("3/5 +1", Tone::Bad, "✕")),
+            aside: Some(doc_badge("Missing 3 of 5 +1", Tone::Bad, "✕")),
             detail: Some(aside_detail(prefix)),
             fold: Some(SectionFold { open: true }),
             bars: vec![bar_one("a21", "2026-12-03", "2026-12-11", "Site A", Some(Tone::Warn))],

@@ -3,6 +3,12 @@ const AFTER = "left:calc(100% + var(--s1));color:var(--fg)";
 /// Draws each bar's label in its bar, else after it while it fits before the next bar, else leaves it off with the label as the bar's tooltip.
 export function fitLabels(root: HTMLElement): void {
   if (!root.isConnected) return;
+  for (const wrap of root.querySelectorAll<HTMLElement>(".tmw.tmas")) {
+    wrap.style.setProperty("--tm-as", "max-content");
+    const widest = Math.max(0, ...[...wrap.querySelectorAll<HTMLElement>(".tma")].map((cell) => Math.ceil(cell.getBoundingClientRect().width)));
+    if (widest) wrap.style.setProperty("--tm-as", `min(calc(var(--s4) * 10), max(calc(var(--hit) * 2 + var(--s3) * 2), ${widest}px))`);
+    else wrap.style.removeProperty("--tm-as");
+  }
   for (const t of root.querySelectorAll<HTMLElement>(".tmb>.tmbx")) {
     const w = t.parentElement;
     const body = w?.querySelector<HTMLElement>(":scope>.tmbb");

@@ -13273,6 +13273,12 @@ import { toneVar as toneVar21, value as value5 } from "./core.js";
 var AFTER = "left:calc(100% + var(--s1));color:var(--fg)";
 function fitLabels(root) {
   if (!root.isConnected) return;
+  for (const wrap of root.querySelectorAll(".tmw.tmas")) {
+    wrap.style.setProperty("--tm-as", "max-content");
+    const widest = Math.max(0, ...[...wrap.querySelectorAll(".tma")].map((cell4) => Math.ceil(cell4.getBoundingClientRect().width)));
+    if (widest) wrap.style.setProperty("--tm-as", `min(calc(var(--s4) * 10), max(calc(var(--hit) * 2 + var(--s3) * 2), ${widest}px))`);
+    else wrap.style.removeProperty("--tm-as");
+  }
   for (const t of root.querySelectorAll(".tmb>.tmbx")) {
     const w2 = t.parentElement;
     const body5 = w2?.querySelector(":scope>.tmbb");

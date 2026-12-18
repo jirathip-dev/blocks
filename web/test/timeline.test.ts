@@ -224,6 +224,25 @@ test("timeline aside badge and in-place detail draw and fold identically in HTML
   await probeAside(390, aside, plain);
 });
 
+test("timeline aside column fits its widest badge in HTML and React at 1440, up to 160 px", async () => {
+  const page = await openAsidePage(1440, fixture("stress/timeline-aside-long.json"), fixture("blocks/timeline.json"));
+  await page.waitForFunction(() => document.fonts.status === "loaded");
+  const cells = await page.evaluate(() =>
+    ["#html", "#react"].flatMap((root) =>
+      [...document.querySelectorAll(`${root} .tma`)].map((cell) => {
+        const tag = cell.querySelector(".tag");
+        return { root, text: tag.textContent, width: cell.getBoundingClientRect().width, cut: tag.scrollWidth > tag.clientWidth };
+      }),
+    ),
+  );
+  ok(cells.some((c) => c.text.includes("Missing 3 of 5 +1")));
+  for (const c of cells) {
+    deepStrictEqual(c.cut, false, `${c.root} ${c.text}: badge cut short`);
+    ok(c.width <= 160, `${c.root}: aside column ${c.width} px over 160`);
+  }
+  await page.close();
+});
+
 async function probeAdopted(name, blockId, formId, formAction) {
   const page = await browser.newPage({ viewport: { width: 1200, height: 800 } });
   const logs = [];
