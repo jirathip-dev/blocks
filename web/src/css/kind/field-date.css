@@ -6,8 +6,8 @@
 .dtf:has(input:focus-visible) .dtv{outline:var(--ring) solid var(--l);outline-offset:var(--ring)}
 .dtf:has(input:disabled) .dtv{color:var(--mute);opacity:.6}
 .dtf:has(input:disabled) input{cursor:default}
-.fd.dt.err .dtv,.fd.tm.err .dtv{border-color:var(--r)}
-.fd.tm.chg:not(.err) .dtv{border-color:var(--a);color:var(--fk-a)}
+.fd.dt.err .dtv,.fd.time-field.err .dtv{border-color:var(--r)}
+.fd.time-field.chg:not(.err) .dtv{border-color:var(--a);color:var(--fk-a)}
 .dtr{flex:2;display:flex;align-items:center;gap:var(--s1);min-width:0}
 .dtr>span:not(.dtf){color:var(--mute)}
 @media (max-width:599px){.dtv{display:flex;align-items:center;min-height:var(--ctl);box-sizing:border-box}}

@@ -96,7 +96,7 @@ test("a time field shows 24-hour HH:MM over the native time picker with step in 
   const clock = (more, locale) => rows(render({ type: "config", id: "shift", action: "shift", fields: [{ type: "time", name: "start", label: "Start time", min: "06:00", max: "22:00", step: 15, ...more }] }, ctx({ locale, act: async (a) => (sent.push(a), true) })))[0];
   const r = clock({ value: "08:00" }, { lang: "en" });
   const i = ctl(r);
-  deepStrictEqual([r.className, i.type, i.name, i.min, i.max, i.step, i.value, part(r, "dtv").textContent], ["fd tm", "time", "start", "06:00", "22:00", "900", "08:00", "08:00"]);
+  deepStrictEqual([r.className, i.type, i.name, i.min, i.max, i.step, i.value, part(r, "dtv").textContent], ["fd time-field", "time", "start", "06:00", "22:00", "900", "08:00", "08:00"]);
   const emptyEn = clock({}, { lang: "en" });
   deepStrictEqual([ctl(emptyEn).value, part(emptyEn, "dtv").className, part(emptyEn, "dtv").textContent], ["", "dtv none", "Pick a time"]);
   const emptyTh = clock({}, { lang: "th" });

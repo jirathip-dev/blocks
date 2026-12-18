@@ -6111,7 +6111,7 @@ var tick = {
 // react/src/fields/time.ts
 import { createElement as createElement20 } from "react";
 var time = {
-  row: " tm",
+  row: " time-field",
   draw(x, c, attrs) {
     const start2 = x.value ?? "";
     const now2 = typeof c.value === "string" ? c.value : start2;
@@ -9388,7 +9388,7 @@ function Face2({ a }) {
 }
 function actor(a, compact) {
   const name = h("span", "fdan", null, a.name);
-  return h("span", "fda", null, compact ? null : createElement29(Face2, { a }), name);
+  return h("span", "feed-author", null, compact ? null : createElement29(Face2, { a }), name);
 }
 var meta = (i) => (i.meta ?? []).map((m) => typeof m === "string" ? m : value(m.text)).filter((m) => m !== "").join(" \xB7 ");
 function title(i, cx) {

@@ -27,9 +27,9 @@
 .fdw.compact .fdm{gap:0;padding-bottom:var(--s2)}
 .fdi:last-child>.fdm{padding-bottom:var(--s2)}
 .fdh{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--s1) var(--s2);min-width:0}
-.fda{flex:0 1 auto;min-width:0;display:inline-flex;align-items:center;gap:var(--s1);font-weight:600;color:var(--fg)}
+.feed-author{flex:0 1 auto;min-width:0;display:inline-flex;align-items:center;gap:var(--s1);font-weight:600;color:var(--fg)}
 .fdan{min-width:0;overflow-wrap:anywhere}
-.fdw.compact .fda{font-size:var(--fs-meta)}
+.fdw.compact .feed-author{font-size:var(--fs-meta)}
 .fdav{flex:none;display:inline-grid;place-items:center;overflow:hidden;width:var(--fd-av);height:var(--fd-av);border-radius:var(--r-pill);background:var(--who,var(--line));color:var(--bg);font-size:var(--fs-meta);font-weight:700;line-height:1}
 .fdav.ic{background:var(--line);color:var(--fg)}
 .fdav>svg{width:var(--s3);height:var(--s3)}

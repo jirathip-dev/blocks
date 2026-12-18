@@ -1,3 +1,5 @@
+import { views as htmlFields } from "../src/gen/fields.ts";
+import { views as reactFields } from "../react/src/gen/fields.ts";
 import { deepStrictEqual, ok } from "node:assert/strict";
 import { mkdtempSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -439,4 +441,38 @@ test("single-line button, chip, filter value, field adornment and picker labels 
     assertControlMetrics(await measureControlLabels(singleLineControls, tallRule, w, h), w, h);
   }
   await assertNarrowEllipsis(tallRule);
+});
+
+test("a bare component class belongs to one kind stylesheet and never doubles as a field row marker", async () => {
+  const dir = at("../src/css/kind");
+  const sources = readdirSync(dir).filter((name) => name.endsWith(".css")).map((name) => [name, readFileSync(join(dir, name), "utf8")]);
+  const page = await browser.newPage();
+  const roots = await page.evaluate((files) => {
+    const found = [];
+    for (const [owner, css] of files) {
+      const sheet = new CSSStyleSheet();
+      sheet.replaceSync(css);
+      const collect = (rules) => {
+        for (const rule of rules) {
+          if (rule instanceof CSSStyleRule && /^\.[\w-]+$/.test(rule.selectorText)) found.push([rule.selectorText.slice(1), owner]);
+          if (rule instanceof CSSGroupingRule) collect(rule.cssRules);
+        }
+      };
+      collect(sheet.cssRules);
+    }
+    return found;
+  }, sources);
+  await page.close();
+  const owners = new Map();
+  for (const [name, owner] of roots) {
+    if (!owners.has(name)) owners.set(name, new Set());
+    owners.get(name).add(owner);
+  }
+  const siteRows = [...readFileSync(at("../../crates/blocks-html/src/site/field/mod.rs"), "utf8").matchAll(/^\s*\("[\w-]+", "([^"]*)", \w+::view\),$/gm)].map((m) => m[1]);
+  ok(siteRows.length >= Object.keys(htmlFields).length / 2, "read the site field row markers from VIEWS");
+  const rows = [...[htmlFields, reactFields].flatMap((registry) => Object.values(registry).map((field) => field?.row ?? "")), ...siteRows];
+  for (const row of rows) {
+    for (const name of row.trim().split(/\s+/)) owners.get(name)?.add("field row");
+  }
+  deepStrictEqual([...owners].filter(([, files]) => files.size > 1), [], "Give unrelated components distinct classes or qualify the selector");
 });

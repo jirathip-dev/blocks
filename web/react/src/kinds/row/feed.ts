@@ -25,7 +25,7 @@ function Face({ a }: { a: RowActor }) {
 
 function actor(a: RowActor, compact: boolean) {
   const name = h("span", "fdan", null, a.name);
-  return h("span", "fda", null, compact ? null : createElement(Face, { a }), name);
+  return h("span", "feed-author", null, compact ? null : createElement(Face, { a }), name);
 }
 
 const meta = (i: Row) => (i.meta ?? []).map((m) => (typeof m === "string" ? m : value(m.text))).filter((m) => m !== "").join(" · ");

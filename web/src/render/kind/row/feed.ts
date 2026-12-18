@@ -24,7 +24,7 @@ function node(i: Row, compact: boolean): HTMLElement {
 
 function actor(a: RowActor, compact: boolean): HTMLElement {
   const name = h("span", "fdan", a.name);
-  if (compact) return h("span", "fda", name);
+  if (compact) return h("span", "feed-author", name);
   const face = hidden(el("span", "fdav"));
   face.style.setProperty("--who", `var(--cat-${hue(a.name)})`);
   const svg = a.avatar ? null : svgIcon(a.icon);
@@ -36,7 +36,7 @@ function actor(a: RowActor, compact: boolean): HTMLElement {
     face.append(svg);
     face.classList.add("ic");
   } else face.append(initial(a.name));
-  return h("span", "fda", face, name);
+  return h("span", "feed-author", face, name);
 }
 
 const meta = (i: Row) => (i.meta ?? []).map((m) => (typeof m === "string" ? m : value(m.text))).filter((m) => m !== "").join(" · ");

@@ -317,7 +317,7 @@ function body(s: S): HTMLElement {
 function paint(s: S): void {
   if (!s.open) return;
   const listed = s.step === "review" || s.step === "pdf";
-  s.box.className = `scn${listed ? " review" : ""}`;
+  s.box.className = `scan-panel${listed ? " review" : ""}`;
   const title = listed ? say(s, "pageOf", { n: s.sel + 1, of: s.pages.length }) : say(s, "pageN", { n: (s.edit?.at ?? s.at) + 1 });
   const head = el("div", "snh", btn(s.o.w("cancel"), () => s.close()), el("span", "tw", `${s.o.label} `, el("small", "", `· ${title}`)));
   if (s.step === "capture") head.append(btn(s.o.w("pickImages"), () => s.input.click(), "", "", full(s)));
@@ -380,7 +380,7 @@ export function scan(o: Opts): Promise<Scanned | undefined> {
   video.setAttribute("aria-hidden", "true");
   return new Promise((done) => {
     const pages = [...(o.pages ?? [])];
-    const s: S = { o, pages, step: pages.length ? "review" : "capture", sel: 0, made: 0, cam: "wait", at: pages.length, open: true, queue: [], box: el("div", "scn"), video, input, focus: -1, close: () => undefined };
+    const s: S = { o, pages, step: pages.length ? "review" : "capture", sel: 0, made: 0, cam: "wait", at: pages.length, open: true, queue: [], box: el("div", "scan-panel"), video, input, focus: -1, close: () => undefined };
     let stream: MediaStream | undefined;
     s.close = (out) => {
       s.open = false;

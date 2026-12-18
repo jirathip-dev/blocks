@@ -28,7 +28,7 @@ fn node(w: &mut W<'_>, i: &Value, compact: bool) {
 
 fn actor(w: &mut W<'_>, a: &Value, compact: bool) {
     let name = shown(a.get("name"));
-    w.open("span", "fda", &[]);
+    w.open("span", "feed-author", &[]);
     if !compact {
         let who = format!("--who:var(--cat-{})", slot(&name));
         let at = [("aria-hidden", "true"), ("style", who.as_str())];

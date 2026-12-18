@@ -6,7 +6,7 @@ import { word, type FieldView } from "./_view.ts";
 type TimeOf = Extract<Field, { type: "time" }>;
 
 export const time: FieldView<TimeOf> = {
-  row: " tm",
+  row: " time-field",
   draw(x, c) {
     const i = Object.assign(el("input"), { type: "time", name: x.name, value: x.value ?? "" });
     if (x.min) i.min = x.min;

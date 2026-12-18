@@ -6,7 +6,7 @@ import { type FieldView, word } from "./_view.ts";
 type TimeOf = Extract<Field, { type: "time" }>;
 
 export const time: FieldView<TimeOf> = {
-  row: " tm",
+  row: " time-field",
   draw(x, c, attrs) {
     const start = x.value ?? "";
     const now = typeof c.value === "string" ? c.value : start;

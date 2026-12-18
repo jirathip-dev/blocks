@@ -40,7 +40,6 @@ a.tr-src-btn,button.tr-src-btn{cursor:pointer}
 .tob-box{overflow:hidden;background:var(--bg)}
 .tov>.tob-box{margin:0}
 .tr-list .tob-box{border:1px solid var(--edge);border-radius:var(--radius)}
-.pcode{overflow:hidden}
 .pcode-h,.tob-h{display:flex;align-items:center;justify-content:flex-end;gap:0;min-height:var(--hit);padding:0 var(--s1) 0 var(--s3);border-bottom:1px solid var(--edge);background:var(--card)}
 .pcode-l,.tob-l{margin-inline-end:auto;color:var(--mute);font-size:var(--fs-meta);font-family:var(--font-code,ui-monospace,SFMono-Regular,Menlo,monospace)}
 .pcode-h :is(button,label.wrp),.tob-h :is(button,label.wrp){display:inline-grid;place-items:center;min-width:var(--hit);min-height:var(--hit);height:var(--hit);padding:0 var(--s1);border:0;background:transparent;color:var(--mute);cursor:pointer;box-sizing:border-box}

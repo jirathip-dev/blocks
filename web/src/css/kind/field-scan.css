@@ -1,7 +1,7 @@
 .scd{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:var(--bg);color:var(--fg)}
 .scd::backdrop{background:var(--scrim)}
 .scw{container-type:inline-size;height:100%;min-height:0}
-.scn{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"h" "s" "b";height:100%;min-height:0;background:var(--card);border:1px solid var(--edge)}
+.scan-panel{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"h" "s" "b";height:100%;min-height:0;background:var(--card);border:1px solid var(--edge)}
 .snh{grid-area:h;display:flex;align-items:center;gap:var(--s2);min-height:var(--hit);padding:0 var(--s2);border-bottom:1px solid var(--line)}
 .snh>.tw{margin-right:auto;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .snh>.tw small{font-weight:400;color:var(--mute);font-size:var(--fs-meta)}
@@ -54,14 +54,14 @@
 .sne>b{color:var(--fg);font-weight:600}
 .snx{display:flex;flex-direction:column;align-items:stretch;gap:var(--s1);min-width:calc(var(--hit) * 4)}
 .snx>span{color:var(--mute);font-size:var(--fs-meta);text-align:end;font-variant-numeric:tabular-nums}
-.scn.review{grid-template-rows:auto minmax(0,1fr) auto auto;grid-template-areas:"h" "s" "r" "b"}
+.scan-panel.review{grid-template-rows:auto minmax(0,1fr) auto auto;grid-template-areas:"h" "s" "r" "b"}
 @container (min-width:720px){
- .scn{grid-template-columns:minmax(0,1fr) calc(var(--hit) * 4);grid-template-areas:"h h" "s r" "b b"}
- .scn.review{grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"h h" "s r" "b b"}
+ .scan-panel{grid-template-columns:minmax(0,1fr) calc(var(--hit) * 4);grid-template-areas:"h h" "s r" "b b"}
+ .scan-panel.review{grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"h h" "s r" "b b"}
  .snr{flex-direction:column;align-items:center;overflow:auto;border-top:0;border-left:1px solid var(--line)}
  .snr li.gap{width:auto;height:var(--s1);align-self:stretch}
  .snb{grid-template-columns:1fr auto 1fr}
 }
-.scn:not(.review) .snr{display:none}
-@container (min-width:720px){.scn:not(.review) .snr{display:flex}.snb>.snk{visibility:hidden}}
+.scan-panel:not(.review) .snr{display:none}
+@container (min-width:720px){.scan-panel:not(.review) .snr{display:flex}.snb>.snk{visibility:hidden}}
 .snx>button{align-self:flex-end}

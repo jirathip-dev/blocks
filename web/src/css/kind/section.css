@@ -22,7 +22,6 @@
 .sec>.sh:has(>.sf[aria-expanded=false]){margin:0}
 .sh.r{color:var(--r)}.sh.g{color:var(--g)}
 .sh .thw{color:inherit}
-.foot{font-size:var(--fs-meta)}
 .sf{box-sizing:border-box;display:flex;align-items:center;gap:var(--s1);width:100%;min-height:var(--hit);padding:var(--s2);border:0;border-bottom:1px solid var(--line);border-radius:var(--radius);background:none;font:inherit;color:var(--fg);text-align:start;justify-content:flex-start;cursor:pointer}
 .sh:is(.r,.g)>.sf{color:inherit}
 .sf::before{content:"▾"!important;position:static;flex:none;min-width:var(--s2);text-align:center;color:var(--mute)}

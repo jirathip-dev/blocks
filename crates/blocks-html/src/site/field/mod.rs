@@ -33,7 +33,7 @@ const VIEWS: &[(&str, &str, View)] = &[
     ("slider", " sl", slider::view),
     ("search", " sr", search::view),
     ("date", " dt", date::view),
-    ("time", " tm", time::view),
+    ("time", " time-field", time::view),
     ("colour", " co", colour::view),
     ("signature", " up", signature::view),
     ("number", " nm", number::view),

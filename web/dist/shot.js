@@ -13212,7 +13212,7 @@ var tick2 = {
 // react/src/fields/time.ts
 var import_react33 = __toESM(require_react(), 1);
 var time2 = {
-  row: " tm",
+  row: " time-field",
   draw(x, c, attrs) {
     const start2 = x.value ?? "";
     const now2 = typeof c.value === "string" ? c.value : start2;
@@ -14392,7 +14392,7 @@ function Face2({ a: a2 }) {
 }
 function actor(a2, compact) {
   const name = h4("span", "fdan", null, a2.name);
-  return h4("span", "fda", null, compact ? null : (0, import_react50.createElement)(Face2, { a: a2 }), name);
+  return h4("span", "feed-author", null, compact ? null : (0, import_react50.createElement)(Face2, { a: a2 }), name);
 }
 var meta = (i) => (i.meta ?? []).map((m) => typeof m === "string" ? m : value(m.text)).filter((m) => m !== "").join(" \xB7 ");
 function title(i, cx) {
