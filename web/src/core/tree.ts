@@ -96,8 +96,9 @@ function genericChildren(b: Blk): unknown[] {
   return lists.concat([...blks(b["rounds"]), ...blks(b["items"]), ...open].flatMap((r) => (Array.isArray(r["blocks"]) ? r["blocks"] : [])));
 }
 
-function under(b: Blk, drawn: TreeDrawn): unknown[] {
+function under(b: Blk, drawn: TreeDrawn, expanded: ReadonlySet<string>): unknown[] {
   if (drawn === "fallback") return Array.isArray(b["blocks"]) ? b["blocks"] : [];
+  if (b["type"] === "card" && isBlk(b["fold"]) && !expanded.has(String(b["id"]))) return [];
   if (drawn === "hidden" || b["type"] === "tool" || isFoldedShut(b)) return [];
   if (b["type"] === "list" && b["across"] !== true && windowed(typeof b["virtualize"] === "boolean" ? b["virtualize"] : null, Array.isArray(b["rows"]) ? b["rows"].length : 0)) return [];
   if (b["type"] === "message") return messageChildren(b);
@@ -131,7 +132,7 @@ export function role(b: Blk, kind: string): string {
   return roles[kind] ?? "group";
 }
 
-function node(v: unknown, kinds: readonly string[], state: State, hide: ReadonlySet<string>): TreeNode {
+function node(v: unknown, kinds: readonly string[], state: State, hide: ReadonlySet<string>, expanded: ReadonlySet<string>): TreeNode {
   const b = isBlk(v) ? v : {};
   const kind = str(b, "type") ?? "";
   const field = Object.entries(hooks).find(([k]) => k === kind)?.[1].variant;
@@ -144,20 +145,20 @@ function node(v: unknown, kinds: readonly string[], state: State, hide: Readonly
   const veiled = split && isBlk(b["pill"]) && b["pill"]["open"] !== true ? split[3] : [];
   const entries = drawn === "native" && kind === "list" && b["style"] === "feed";
   const kid = (c: unknown): TreeNode => {
-    const n = node(c, kinds, state, hide);
+    const n = node(c, kinds, state, hide, expanded);
     const m = entries && n.kind === "row" ? { ...n, role: "group" } : n;
     return veiled.some((x) => x === c) ? { ...m, drawn: "hidden", children: [] } : m;
   };
-  return { kind, id: str(b, "id"), variant, drawn, role: role(b, kind), name: named(b, kind), children: under(b, drawn).map(kid) };
+  return { kind, id: str(b, "id"), variant, drawn, role: role(b, kind), name: named(b, kind), children: under(b, drawn, expanded).map(kid) };
 }
 
 /// The tree a renderer drawing `kinds` natively must draw for `screen`, roles and names included, as the crate's `tree::expect`: no rect, no text.
-export function tree(screen: Block, kinds: readonly string[], state?: State): TreeNode {
+export function tree(screen: Block, kinds: readonly string[], state?: State, expanded: ReadonlySet<string> = new Set()): TreeNode {
   const b: Blk = screen;
   const own: State = {};
   for (const [k, v] of Object.entries(isBlk(b["state"]) ? b["state"] : {})) if (isLit(v)) own[k] = v;
   const st = state ?? own;
-  return node(b, kinds, st, view(b, st).hidden);
+  return node(b, kinds, st, view(b, st).hidden, expanded);
 }
 
 const who = (n: TreeNode) => `${n.kind}${n.id ? `#${n.id}` : ""}`;

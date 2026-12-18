@@ -18,7 +18,7 @@ export declare function sideColumn(bs: Blk[], start: boolean, screen: string, pi
 };
 export declare const navDrawer: (b: Blk) => boolean;
 export declare function role(b: Blk, kind: string): string;
-export declare function tree(screen: Block, kinds: readonly string[], state?: State): TreeNode;
+export declare function tree(screen: Block, kinds: readonly string[], state?: State, expanded?: ReadonlySet<string>): TreeNode;
 export declare function expect(got: TreeNode | undefined, want: TreeNode, at?: string, out?: string[]): string[];
 export declare const FADE_EPS = 2;
 export declare const FOLLOW_NEAR = 48;

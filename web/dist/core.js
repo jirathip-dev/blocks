@@ -950,8 +950,9 @@ function genericChildren(b) {
   const open = t === "table" ? blks(b["rows"]).flatMap((r) => blks(r["detail"]).filter((d) => d["open"] === true)) : [];
   return lists.concat([...blks(b["rounds"]), ...blks(b["items"]), ...open].flatMap((r) => Array.isArray(r["blocks"]) ? r["blocks"] : []));
 }
-function under(b, drawn2) {
+function under(b, drawn2, expanded) {
   if (drawn2 === "fallback") return Array.isArray(b["blocks"]) ? b["blocks"] : [];
+  if (b["type"] === "card" && isBlk(b["fold"]) && !expanded.has(String(b["id"]))) return [];
   if (drawn2 === "hidden" || b["type"] === "tool" || isFoldedShut(b)) return [];
   if (b["type"] === "list" && b["across"] !== true && windowed(typeof b["virtualize"] === "boolean" ? b["virtualize"] : null, Array.isArray(b["rows"]) ? b["rows"].length : 0)) return [];
   if (b["type"] === "message") return messageChildren(b);
@@ -980,7 +981,7 @@ function role(b, kind) {
   if (kind === "steps" && b["style"] === "play") return "region";
   return roles[kind] ?? "group";
 }
-function node(v, kinds3, state, hide) {
+function node(v, kinds3, state, hide, expanded) {
   const b = isBlk(v) ? v : {};
   const kind = str(b, "type") ?? "";
   const field2 = Object.entries(hooks).find(([k]) => k === kind)?.[1].variant;
@@ -993,18 +994,18 @@ function node(v, kinds3, state, hide) {
   const veiled = split && isBlk(b["pill"]) && b["pill"]["open"] !== true ? split[3] : [];
   const entries = drawn2 === "native" && kind === "list" && b["style"] === "feed";
   const kid = (c) => {
-    const n = node(c, kinds3, state, hide);
+    const n = node(c, kinds3, state, hide, expanded);
     const m = entries && n.kind === "row" ? { ...n, role: "group" } : n;
     return veiled.some((x) => x === c) ? { ...m, drawn: "hidden", children: [] } : m;
   };
-  return { kind, id: str(b, "id"), variant, drawn: drawn2, role: role(b, kind), name: named2(b, kind), children: under(b, drawn2).map(kid) };
+  return { kind, id: str(b, "id"), variant, drawn: drawn2, role: role(b, kind), name: named2(b, kind), children: under(b, drawn2, expanded).map(kid) };
 }
-function tree(screen2, kinds3, state) {
+function tree(screen2, kinds3, state, expanded = /* @__PURE__ */ new Set()) {
   const b = screen2;
   const own2 = {};
   for (const [k, v] of Object.entries(isBlk(b["state"]) ? b["state"] : {})) if (isLit(v)) own2[k] = v;
   const st = state ?? own2;
-  return node(b, kinds3, st, view(b, st).hidden);
+  return node(b, kinds3, st, view(b, st).hidden, expanded);
 }
 var who = (n) => `${n.kind}${n.id ? `#${n.id}` : ""}`;
 function expect(got, want, at2 = "tree", out = []) {

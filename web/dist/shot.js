@@ -969,8 +969,9 @@ function genericChildren(b) {
   const open2 = t === "table" ? blks(b["rows"]).flatMap((r) => blks(r["detail"]).filter((d3) => d3["open"] === true)) : [];
   return lists2.concat([...blks(b["rounds"]), ...blks(b["items"]), ...open2].flatMap((r) => Array.isArray(r["blocks"]) ? r["blocks"] : []));
 }
-function under(b, drawn6) {
+function under(b, drawn6, expanded) {
   if (drawn6 === "fallback") return Array.isArray(b["blocks"]) ? b["blocks"] : [];
+  if (b["type"] === "card" && isBlk(b["fold"]) && !expanded.has(String(b["id"]))) return [];
   if (drawn6 === "hidden" || b["type"] === "tool" || isFoldedShut(b)) return [];
   if (b["type"] === "list" && b["across"] !== true && windowed(typeof b["virtualize"] === "boolean" ? b["virtualize"] : null, Array.isArray(b["rows"]) ? b["rows"].length : 0)) return [];
   if (b["type"] === "message") return messageChildren(b);
@@ -998,7 +999,7 @@ function role(b, kind) {
   if (kind === "steps" && b["style"] === "play") return "region";
   return roles[kind] ?? "group";
 }
-function node(v, kinds4, state3, hide) {
+function node(v, kinds4, state3, hide, expanded) {
   const b = isBlk(v) ? v : {};
   const kind = str(b, "type") ?? "";
   const field4 = Object.entries(hooks).find(([k]) => k === kind)?.[1].variant;
@@ -1011,18 +1012,18 @@ function node(v, kinds4, state3, hide) {
   const veiled = split3 && isBlk(b["pill"]) && b["pill"]["open"] !== true ? split3[3] : [];
   const entries3 = drawn6 === "native" && kind === "list" && b["style"] === "feed";
   const kid = (c) => {
-    const n = node(c, kinds4, state3, hide);
+    const n = node(c, kinds4, state3, hide, expanded);
     const m = entries3 && n.kind === "row" ? { ...n, role: "group" } : n;
     return veiled.some((x) => x === c) ? { ...m, drawn: "hidden", children: [] } : m;
   };
-  return { kind, id: str(b, "id"), variant: variant2, drawn: drawn6, role: role(b, kind), name: named2(b, kind), children: under(b, drawn6).map(kid) };
+  return { kind, id: str(b, "id"), variant: variant2, drawn: drawn6, role: role(b, kind), name: named2(b, kind), children: under(b, drawn6, expanded).map(kid) };
 }
-function tree(screen3, kinds4, state3) {
+function tree(screen3, kinds4, state3, expanded = /* @__PURE__ */ new Set()) {
   const b = screen3;
   const own4 = {};
   for (const [k, v] of Object.entries(isBlk(b["state"]) ? b["state"] : {})) if (isLit(v)) own4[k] = v;
   const st = state3 ?? own4;
-  return node(b, kinds4, st, view(b, st).hidden);
+  return node(b, kinds4, st, view(b, st).hidden, expanded);
 }
 function fadeEdge(offset2, client, scroll, eps = FADE_EPS) {
   const overflow = scroll - client;
@@ -18886,7 +18887,8 @@ async function shot16({ screen: screen3, steps: steps4 = [], name = "shot", size
         report.shots.push(n);
         const f = await page.evaluate(() => document.activeElement instanceof HTMLInputElement ? `${document.activeElement.name}@${document.activeElement.selectionStart}` : "");
         if (f) (report.focus ??= {})[n] = f;
-        const want = expect2 ?? (probes ? tree(await page.evaluate(() => window.h.model), [...adapter === "react" ? native2 : native, ...kinds4]) : void 0);
+        const expanded = probes && !expect2 ? await page.$$eval('.card[data-id] > .fold[aria-expanded="true"]', (rows5) => rows5.map((row8) => row8.parentElement.dataset.id)) : [];
+        const want = expect2 ?? (probes ? tree(await page.evaluate(() => window.h.model), [...adapter === "react" ? native2 : native, ...kinds4], void 0, new Set(expanded)) : void 0);
         const cx = { page, width, height, logged, tree: trees[n], want, blocks: trees[n] ? blocks(trees[n]) : [] };
         for (const p of PROBES.filter((p2) => p2.shot && (probes || check2 && CHECKED.includes(p2.rule)))) seen3.push(...(await p.shot(cx)).map((s2) => ({ rule: p.rule, shot: n, ...s2 })));
         if (check2 && look) faults.push(...measure(pngs[n], trees[n], defaultPair[scheme].tokens, await declared(page)).map((f2) => `${n}: ${f2}`));
