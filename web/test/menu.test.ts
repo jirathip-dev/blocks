@@ -65,8 +65,8 @@ test("a screen action's menu draws one header button whose open menu lists its e
     strictEqual(await open(p), true, size);
     strictEqual(await p.getAttribute("[data-menu=Account]", "aria-expanded"), "true", size);
     strictEqual(await p.evaluate(() => document.activeElement.textContent), "Settings", size);
-    const [b, m, w] = await p.evaluate(() => [document.querySelector("[data-menu=Account]").getBoundingClientRect().toJSON(), document.querySelector(".tabh [role=menu]").getBoundingClientRect().toJSON(), innerWidth]);
-    ok(m.top >= b.bottom && m.left >= 0 && m.right <= w && m.width >= 176, `${size}: menu ${JSON.stringify(m)} under button ${JSON.stringify(b)}`);
+    const [b, m, w, hit] = await p.evaluate(() => [document.querySelector("[data-menu=Account]").getBoundingClientRect().toJSON(), document.querySelector(".tabh [role=menu]").getBoundingClientRect().toJSON(), innerWidth, parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--hit"))]);
+    ok(m.top >= b.bottom && m.left >= 0 && m.right <= w && m.width >= 4 * hit, `${size}: menu ${JSON.stringify(m)} under button ${JSON.stringify(b)}`);
     ok(await p.isVisible("text=Sign out"), size);
     await p.keyboard.press("Escape");
     strictEqual(await open(p), false, size);
@@ -85,7 +85,7 @@ test("each entry sends its own action or tap, and the menu is closed before it r
   strictEqual(await p.evaluate(() => document.activeElement.dataset.menu), "Account");
   await p.click("[data-menu=Account]");
   await p.click("[role=menuitem] >> text=Settings");
-  deepStrictEqual(await p.evaluate(() => window.sent), [{ action: "install", block: undefined, values: undefined, confirm: undefined }, { tap: { open: "/screens/settings" } }]);
+  deepStrictEqual(await p.evaluate(() => window.sent), [{ action: "install", values: {}, confirm: undefined, haptic: undefined }, { tap: { open: "/screens/settings" } }]);
   await p.close();
 });
 
@@ -121,12 +121,13 @@ test("blocks-shot picks Install app from the Account menu and Move down from a r
   }
 });
 
-test("a card's and a chip's menu tap and a key step are still dropped in HTML and React until their slices play them", () => {
+test("a card's menu tap plays in HTML, while React's card menu tap, a chip's menu tap and a key step are still dropped until their slices play them", () => {
   const path = join(out, "keys.steps.json");
   writeFileSync(path, JSON.stringify(JSON.parse(readFileSync(steps("keys"), "utf8")).filter((s) => s.tap?.id !== "brakes")));
   for (const adapter of ["html", "react"]) {
     const { report } = shoot(adapter, "keys", "390x844", path);
-    for (const d of ["tap pack menu menu", "key ArrowDown", "key Enter", "key s", "key Escape"]) ok(report.dropped.includes(d), `${adapter}: ${d} in ${JSON.stringify(report.dropped)}`);
+    for (const d of ["tap say menu model", "key ArrowDown", "key Enter", "key s", "key Escape"]) ok(report.dropped.includes(d), `${adapter}: ${d} in ${JSON.stringify(report.dropped)}`);
+    strictEqual(report.dropped.includes("tap pack menu menu"), adapter === "react", `${adapter}: ${JSON.stringify(report.dropped)}`);
     deepStrictEqual(report.sent, [], adapter);
   }
 });
@@ -144,8 +145,8 @@ test("a row draws its button then its menu at its end, before a reorder handle; 
   strictEqual(await p.$eval("[data-id=brakes] [role=menu]", (m) => m.matches(":popover-open")), false);
   await p.click("[data-id=lights] [role=menuitem] >> text=Move up");
   deepStrictEqual(await p.evaluate(() => window.sent), [
-    { action: "drop", block: "brakes", values: {}, confirm: { title: "Remove Brakes?", destructive: true } },
-    { action: "up", block: "lights", values: undefined, confirm: undefined },
+    { action: "drop", block: "brakes", values: {}, confirm: { title: "Remove Brakes?", destructive: true }, haptic: undefined },
+    { action: "up", block: "lights", values: {}, confirm: undefined, haptic: undefined },
   ]);
   await p.evaluate(async () => {
     const url = "/blocks.js";

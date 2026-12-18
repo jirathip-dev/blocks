@@ -6180,6 +6180,7 @@
     "name": "fixtures/blocks/list-pairs.json",
     "screen": {
       "columns": 3,
+      "empty": "No details yet.",
       "id": "pairs",
       "rows": [
         {
@@ -24498,6 +24499,7 @@
         },
         {
           "columns": 3,
+          "empty": "No details yet.",
           "fallback": {
             "title": "list"
           },

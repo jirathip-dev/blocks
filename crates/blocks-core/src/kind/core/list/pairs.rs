@@ -46,4 +46,5 @@ pub(super) fn sample() -> List {
         .id("pairs")
         .style(ListStyle::Pairs)
         .columns(3)
+        .empty("No details yet.")
 }

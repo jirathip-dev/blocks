@@ -127,7 +127,7 @@ function bar(v: View, d: Shown): ReactNode[] {
     if (ui.inline) out.push(ui.inline);
     out.push(sorter(v, d));
     if (b.columns.length > 2 && !b.hide?.includes("columns")) out.push(menu(v, "columns", st.hidden.size ? w(v, "colsHidden", { n: st.hidden.size }) : w(v, "columns")));
-    if (!b.hide?.includes("density")) out.push(menu(v, "density", densityLabel(dens)));
+    if (!b.hide?.includes("density")) out.push(menu(v, "density", densityLabel(dens, v.lang)));
   }
   const formats = n ? (b.export ?? []) : [];
   if (formats.length === 1 && formats[0]) out.push(exporter(v, d, formats[0]));
@@ -142,7 +142,8 @@ function bar(v: View, d: Shown): ReactNode[] {
       densityPanel(
         dens,
         (val) => ((st.menu = ""), saveLayout(v, { ...layout(st), density: val })),
-        () => ((st.menu = ""), v.draw(), Array.from(v.box.current?.querySelectorAll<HTMLButtonElement>(".tbh button") ?? []).find((e) => e.textContent?.startsWith("density"))?.focus()),
+        () => ((st.menu = ""), v.draw(), Array.from(v.box.current?.querySelectorAll<HTMLButtonElement>(".tbh button") ?? []).find((e) => e.textContent?.startsWith(w(v, "density")))?.focus()),
+        v.lang,
       ),
     );
   const note = d.sel ? w(v, "exportSel", { n: d.sel }) : w(v, "exportAll", { n: d.items.length });

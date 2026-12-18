@@ -56,8 +56,8 @@
 @media (max-width:599px){.scr>.tabh>.b-screen__title{font-size:var(--fs-title);line-height:1}}
 .scr-corner{position:sticky;top:0;z-index:2;display:flex;justify-content:flex-end;padding:var(--s2) var(--s2) 0;pointer-events:none}
 .scr-corner>*,.scr-pill-at>*,.scr-call-at>*{pointer-events:auto}
-.scr-rnd{display:inline-grid;place-items:center;width:calc(2 * var(--s4) + var(--s1));height:calc(2 * var(--s4) + var(--s1));min-width:0;min-height:0;padding:0;border-radius:var(--hit)}
-@media (max-width:599px){:is(.scr-corner,.sbar,.sfoot)>button.scr-rnd::after{inset:calc(-1 * var(--s1))}}
+:is(button,a).scr-rnd{display:inline-grid;place-items:center;width:calc(2 * var(--s4) + var(--s1));height:calc(2 * var(--s4) + var(--s1));min-width:0;min-height:0;padding:0;border-radius:var(--hit)}
+@media (max-width:599px){:is(.scr-corner,.sbar,.sfoot)>button.scr-rnd::after{inset:calc((100% - var(--hit)) / 2)}}
 .scr-rnd>.b-ic,.sfp>.b-ic{width:calc(var(--s4) + var(--s1));height:calc(var(--s4) + var(--s1))}
 .scr:has(>.scr-find){display:flex;flex-direction:column;min-height:var(--view)}
 .scr-find{margin-top:auto;position:sticky;bottom:0;z-index:2;padding:var(--s2) var(--s2) calc(var(--s2) + env(safe-area-inset-bottom))}

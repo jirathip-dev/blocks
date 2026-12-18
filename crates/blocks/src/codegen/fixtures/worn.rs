@@ -15,15 +15,31 @@ fn attr<'t>(tag: &'t str, name: &str) -> Option<&'t str> {
 
 fn wears(file: &str, html: &str, kinds: &mut BTreeMap<String, BTreeSet<&'static str>>) -> std::io::Result<()> {
     let mut open: Vec<Option<String>> = vec![];
+    let mut shut: Option<usize> = None;
+    let mut head: Option<usize> = None;
     for piece in html.split('<').skip(1) {
         let tag = piece.split('>').next().unwrap_or_default();
         if tag.starts_with('/') {
             open.pop();
+            shut = shut.filter(|&d| open.len() >= d);
+            head = head.filter(|&d| open.len() >= d);
             continue;
         }
         let name = tag.split([' ', '/']).next().unwrap_or_default();
         let classes: Vec<&str> = attr(tag, "class").unwrap_or_default().split(' ').collect();
         open.push(attr(tag, "data-block").map(String::from));
+        if shut.is_some_and(|d| open.len() == d + 1 && name == "summary") {
+            head = Some(open.len());
+        }
+        if shut.is_some() && head.is_none() {
+            if VOID.contains(&name) || tag.ends_with('/') {
+                open.pop();
+            }
+            continue;
+        }
+        if shut.is_none() && name == "details" && !tag.split(' ').any(|a| a == "open" || a.starts_with("open=")) {
+            shut = Some(open.len());
+        }
         let Some(kind) = open.iter().rev().find_map(Option::as_ref) else {
             continue;
         };

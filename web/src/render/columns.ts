@@ -1,5 +1,6 @@
 import { arranged, banded, DENSITIES, type Layout, layoutOf, moved, pinEdges, readLayout } from "../core/kind/table.ts";
 import type { Ctx } from "./ctx.ts";
+import { word } from "../core/text.ts";
 import type { Column, Table, TableDensity } from "../gen/types.ts";
 import { autoFitResize, bandPin, colWidthValue, keyResize, RESIZE_BOUNDS, startResize } from "../pin.ts";
 import { btn, el, h } from "./dom.ts";
@@ -94,18 +95,18 @@ export function columnsPanel(b: Table, l: Layout, set: (l: Layout) => void): HTM
 }
 
 /// The row density panel: three radio choices (`Compact`, `Default`, `Comfortable`) with Escape to close.
-export function densityPanel(now: TableDensity, pick: (d: TableDensity) => void, close: () => void): HTMLElement {
+export function densityPanel(now: TableDensity, pick: (d: TableDensity) => void, close: () => void, lang: string | null | undefined): HTMLElement {
   const m = el("div", "tbm");
   m.setAttribute("role", "radiogroup");
-  m.setAttribute("aria-label", "Row density");
+  m.setAttribute("aria-label", word(lang, "rowDensity"));
   m.onkeydown = (e) => {
     if (e.key === "Escape") {
       e.preventDefault();
       close();
     }
   };
-  for (const [value, label] of DENSITIES) {
-    const b = Object.assign(h("button", "tbmd", label), { type: "button" });
+  for (const [value, key] of DENSITIES) {
+    const b = Object.assign(h("button", "tbmd", word(lang, key)), { type: "button" });
     b.setAttribute("role", "radio");
     b.setAttribute("aria-checked", String(value === now));
     b.onclick = () => pick(value);

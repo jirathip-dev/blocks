@@ -14,9 +14,9 @@
 .sec.inset>:is(.card,.list,.tbl){margin:0}
 .sec.inset>:is(.card,.list,.tbl)+:is(.card,.list,.tbl){margin-top:var(--s2)}
 @media (max-width:599px){.sec.inset{padding:var(--s3)}}
-.sec:has(>.sh>.sf){margin-top:var(--s3)}
+.sec:not(.cols>*):has(>.sh>.sf){margin-top:var(--s3)}
 .sec:has(>.sh>.sf[aria-expanded=false])+.sec:has(>.sh>.sf),.sec:has(>.sh>.sf[aria-expanded=false])+form[hidden]+.sec:has(>.sh>.sf){margin-top:0}
-.sec:has(>.sh>.sf[aria-expanded=true])+.sec:has(>.sh>.sf),.sec:has(>.sh>.sf[aria-expanded=true])+form[hidden]+.sec:has(>.sh>.sf){margin-top:var(--s3)}
+.sec:has(>.sh>.sf[aria-expanded=true])+.sec:not(.cols>*):has(>.sh>.sf),.sec:has(>.sh>.sf[aria-expanded=true])+form[hidden]+.sec:not(.cols>*):has(>.sh>.sf){margin-top:var(--s3)}
 .sh{font-size:var(--fs);color:var(--mute);margin:var(--s3) 0 var(--s1)}
 .sec>.sh:has(>.sf){margin:0 0 var(--s2)}
 .sec>.sh:has(>.sf[aria-expanded=false]){margin:0}
@@ -35,6 +35,7 @@
 @container cols (min-width:720px){
 .cols{display:flex;align-items:stretch;gap:var(--s3);overflow-x:auto}
 .cols>*{flex:var(--cg,1) 0 var(--cw,0);min-width:var(--cm,calc(15 * var(--s4)));max-width:var(--cx,none);max-height:var(--view);overflow-y:auto;margin-top:0}
+.cols>.sec>.sh:has(>.sf){margin-top:var(--s3)}
 .cols>.sec:has(>h3>.sf[aria-expanded=false]){flex:0 0 calc(3 * var(--s3));min-width:0}
 .cols>.sec:has(>h3>.sf[aria-expanded=false])>h3{writing-mode:vertical-rl;margin:0}
 .cols>.sec:has(>h3>.sf[aria-expanded=false])>h3>.sf{border-bottom:0;background:none}

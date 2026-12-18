@@ -14,7 +14,7 @@ function got(c) {
   if (c.ops) return apply(c.screen, c.ops) ?? null;
   if ("expr" in c) return evaluate(c.expr, c.state);
   const v = view(c.screen, c.state);
-  return { hidden: [...v.hidden].sort(), disabled: [...v.disabled].sort(), says: v.says };
+  return { hidden: [...v.hidden].sort(), disabled: [...v.disabled].sort(), says: v.says, acts: [...v.acts].sort(), values: v.values };
 }
 
 function shortest(corpus) {

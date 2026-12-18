@@ -18,16 +18,6 @@ struct Saving {
     due: Option<f64>,
 }
 
-fn said(s: &SaveState) -> &str {
-    match s {
-        SaveState::Dirty => "Unsaved changes",
-        SaveState::Saving => "Saving…",
-        SaveState::Saved => "Saved",
-        SaveState::Conflict => "Not saved: changed elsewhere, reload to see it",
-        SaveState::Other(s) => s,
-    }
-}
-
 pub(super) fn save(a: &Autosave, values: Fields, ui: &mut Ui, cx: &mut Cx<'_>) {
     let key = ui.scope_id().with("autosave");
     let mut s: Saving = ui.data_mut(|d| d.get_temp(key)).unwrap_or_default();
@@ -69,7 +59,7 @@ pub(super) fn save(a: &Autosave, values: Fields, ui: &mut Ui, cx: &mut Cx<'_>) {
         } else {
             cx.look.mute(ui)
         };
-        bidi::label(ui, RichText::new(said(shown)).small().color(ink));
+        bidi::label(ui, RichText::new(shown.said()).small().color(ink));
     }
     ui.data_mut(|d| d.insert_temp(key, s));
 }

@@ -21,7 +21,9 @@ export function Isle({ b, attrs }: { b: Of<"island">; attrs: Attrs }): ReactNode
   const id = b.id ?? "";
   const emit = (name: string, values?: Record<string, unknown>) =>
     b.events?.includes(name) ? void cx.act({ action: name, block: id, values: values ?? {} }) : cx.report({ what: "dropped", block: id, event: name });
-  const style = { overflow: "hidden", aspectRatio: b.size?.aspect ?? undefined, width: b.size?.width ?? undefined, height: b.size?.height ?? undefined };
+  const s = b.size;
+  const ratio = s?.aspect ?? (s?.width && s.height ? `${s.width} / ${s.height}` : undefined);
+  const style = { overflow: "hidden", aspectRatio: ratio, maxWidth: ratio && s?.width ? s.width : undefined };
   const inner = C && createElement(Boundary, { b, report: cx.report, fallback }, createElement(Suspense, { fallback }, createElement(Mark, { on: setLive }), createElement(C, { props: b.props ?? {}, emit })));
   return h("div", "", { ...attrs, "data-fallback": C && live ? undefined : "", style }, inner || fallback);
 }

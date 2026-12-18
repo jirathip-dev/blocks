@@ -28,7 +28,7 @@ const busy = (label: string) => {
 const link = (label: string, f: FileLink, name: string) => {
   const a = Object.assign(el("a", "btn"), { href: linkable(f.src) ? f.src : "", download: f.name });
   a.setAttribute("aria-label", name);
-  a.append(h("span", "", label));
+  a.append(h("span", "as-button-label", label));
   return a;
 };
 

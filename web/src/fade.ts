@@ -4,7 +4,7 @@ import { bottomGap, FADE_EPS, fadeEdge, FOLLOW_NEAR, followStep, type FollowStat
 type Axis = "x" | "y" | "xy";
 type FadeOpts = { host?: HTMLElement; table?: HTMLTableElement };
 type FollowView = { show: boolean; unread: boolean };
-type FollowOpts = { at?: string | null | undefined; onChange: (view: FollowView) => void };
+type FollowOpts = { at?: string | null | undefined; held?: { top: number; following: boolean } | undefined; onChange: (view: FollowView) => void };
 type Anchor = { el: HTMLElement; top: number };
 
 function reducedMotion(): boolean {
@@ -198,6 +198,7 @@ type FollowCtx = {
 };
 
 function emitFollow(ctx: FollowCtx): void {
+  ctx.scroller.dataset["following"] = ctx.state.following ? "1" : "0";
   const show = !ctx.state.following && ctx.scroller.scrollHeight - ctx.scroller.clientHeight > FADE_EPS;
   const unread = show && ctx.state.unread;
   if (show === ctx.lastView.show && unread === ctx.lastView.unread) return;
@@ -260,7 +261,7 @@ export function scrollFollow(screenEl: HTMLElement, scroller: HTMLElement, opts:
   const ctx: FollowCtx = {
     scroller,
     onChange: opts.onChange,
-    state: { following: !opened, unread: false },
+    state: { following: opts.held ? opts.held.following : !opened, unread: false },
     jumping: false,
     anchor: null,
     lastHeight: scroller.scrollHeight,
@@ -286,7 +287,9 @@ export function scrollFollow(screenEl: HTMLElement, scroller: HTMLElement, opts:
     cancelJump,
     jump,
   });
-  if (ctx.state.following) pinBottom(scroller, false);
+  const held = opts.held;
+  if (held && !held.following) queueMicrotask(() => ((scroller.scrollTop = held.top), (ctx.lastScrollTop = scroller.scrollTop), (ctx.anchor = visibleAnchor(scroller))));
+  else if (ctx.state.following) pinBottom(scroller, false);
   else ctx.anchor = visibleAnchor(scroller);
   ctx.lastScrollTop = scroller.scrollTop;
   emitFollow(ctx);

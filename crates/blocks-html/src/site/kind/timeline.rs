@@ -245,6 +245,7 @@ fn track_meta(w: &mut W<'_>, b: &Value, r: &TimeRow, raw: Option<&Value>, menu_s
                 let on = crate::site::menu::On {
                     block: b.get("id"),
                     said: Some(said),
+                    bare: false,
                 };
                 crate::site::menu::menu(w, &name, "⋯", items, "tmam", &on);
             }

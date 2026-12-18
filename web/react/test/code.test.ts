@@ -59,10 +59,10 @@ for (const r of ["html", "react"] as const) {
       deepStrictEqual(await pre.evaluate(() => window.sent), []);
       const rect = await pre.locator(".otp").evaluate((e) => {
         const r = e.getBoundingClientRect();
-        return { right: r.right, height: r.height };
+        return { right: r.right, height: r.height, hit: parseFloat(getComputedStyle(e).getPropertyValue("--hit")) };
       });
       ok(rect.right <= width, `code boxes fit ${width}`);
-      ok(rect.height >= 44, "code boxes meet tap target height");
+      ok(rect.height >= rect.hit, "code boxes meet tap target height");
       await pre.close();
 
       const multi = await drawn(browser, r, textCode, { width, height: 844 });

@@ -1398,6 +1398,12 @@ var init_words = __esm({
       into: ["into", "\u0E25\u0E07\u0E01\u0E25\u0E38\u0E48\u0E21"],
       intoGroup: ["Into group", "\u0E25\u0E07\u0E01\u0E25\u0E38\u0E48\u0E21"],
       columns: ["columns", "\u0E04\u0E2D\u0E25\u0E31\u0E21\u0E19\u0E4C"],
+      density: ["density", "\u0E04\u0E27\u0E32\u0E21\u0E2B\u0E19\u0E32\u0E41\u0E19\u0E48\u0E19"],
+      densityAt: ["density \xB7 {d}", "\u0E04\u0E27\u0E32\u0E21\u0E2B\u0E19\u0E32\u0E41\u0E19\u0E48\u0E19 \xB7 {d}"],
+      rowDensity: ["Row density", "\u0E04\u0E27\u0E32\u0E21\u0E2B\u0E19\u0E32\u0E41\u0E19\u0E48\u0E19\u0E02\u0E2D\u0E07\u0E41\u0E16\u0E27"],
+      compact: ["Compact", "\u0E01\u0E23\u0E30\u0E0A\u0E31\u0E1A"],
+      densityDefault: ["Default", "\u0E04\u0E48\u0E32\u0E40\u0E23\u0E34\u0E48\u0E21\u0E15\u0E49\u0E19"],
+      comfortable: ["Comfortable", "\u0E42\u0E1B\u0E23\u0E48\u0E07"],
       colsHidden: ["columns \xB7 {n} hidden", "\u0E04\u0E2D\u0E25\u0E31\u0E21\u0E19\u0E4C \xB7 \u0E0B\u0E48\u0E2D\u0E19 {n}"],
       row1: ["{n} row", "{n} \u0E41\u0E16\u0E27"],
       rowsN: ["{n} rows", "{n} \u0E41\u0E16\u0E27"],
@@ -3396,7 +3402,7 @@ var init_import2 = __esm({
     link = (label6, f, name) => {
       const a2 = Object.assign(el("a", "btn"), { href: linkable(f.src) ? f.src : "", download: f.name });
       a2.setAttribute("aria-label", name);
-      a2.append(h("span", "", label6));
+      a2.append(h("span", "as-button-label", label6));
       return a2;
     };
     keyOf = (b, c) => `${c.screen}
@@ -4728,9 +4734,9 @@ var cellRole = (b, x) => b.edit && editable(b, x) ? "ed" : b.calc?.[x.id] != nul
 var WIDTH_MIN = 72;
 var WIDTH_MAX = 640;
 var DENSITIES = [
-  ["compact", "Compact"],
-  ["default", "Default"],
-  ["comfortable", "Comfortable"]
+  ["compact", "compact"],
+  ["default", "densityDefault"],
+  ["comfortable", "comfortable"]
 ];
 var clampWidth = (px5) => Math.max(WIDTH_MIN, Math.min(WIDTH_MAX, Math.round(px5)));
 var isDensity = (v) => v === "compact" || v === "default" || v === "comfortable";
@@ -4815,7 +4821,7 @@ function bandPin(run5, edges) {
   if (side2 === "end" && run5.some((c) => c.id === edges.end)) return `${pinClass.end} pin-e-edge`;
   return pinClass[side2];
 }
-var densityLabel = (d3) => d3 === "default" ? "density" : `density \xB7 ${d3}`;
+var densityLabel = (d3, lang) => d3 === "default" ? word(lang, "density") : word(lang, "densityAt", { d: word(lang, d3).toLowerCase() });
 function colWidthCss(px5, fallbackCh) {
   if (px5 != null) return `${px5}px`;
   return fallbackCh ? `${fallbackCh}ch` : void 0;
@@ -5233,6 +5239,7 @@ function followEvents(screenEl, scroller3, handlers) {
   };
 }
 function emitFollow(ctx) {
+  ctx.scroller.dataset["following"] = ctx.state.following ? "1" : "0";
   const show3 = !ctx.state.following && ctx.scroller.scrollHeight - ctx.scroller.clientHeight > FADE_EPS;
   const unread2 = show3 && ctx.state.unread;
   if (show3 === ctx.lastView.show && unread2 === ctx.lastView.unread) return;
@@ -5291,7 +5298,7 @@ function scrollFollow(screenEl, scroller3, opts) {
   const ctx = {
     scroller: scroller3,
     onChange: opts.onChange,
-    state: { following: !opened3, unread: false },
+    state: { following: opts.held ? opts.held.following : !opened3, unread: false },
     jumping: false,
     anchor: null,
     lastHeight: scroller3.scrollHeight,
@@ -5317,7 +5324,9 @@ function scrollFollow(screenEl, scroller3, opts) {
     cancelJump,
     jump
   });
-  if (ctx.state.following) pinBottom(scroller3, false);
+  const held6 = opts.held;
+  if (held6 && !held6.following) queueMicrotask(() => (scroller3.scrollTop = held6.top, ctx.lastScrollTop = scroller3.scrollTop, ctx.anchor = visibleAnchor(scroller3)));
+  else if (ctx.state.following) pinBottom(scroller3, false);
   else ctx.anchor = visibleAnchor(scroller3);
   ctx.lastScrollTop = scroller3.scrollTop;
   emitFollow(ctx);
@@ -5755,6 +5764,7 @@ function paging(s, b, had) {
   });
   const at5 = () => Math.min(n - 1, Math.max(0, typeof keep2["at"] === "number" ? keep2["at"] : 0));
   let w2 = 1;
+  const held6 = () => keep2["top"] = figs[at5()]?.getBoundingClientRect().top;
   const sync2 = () => {
     count.textContent = `page ${at5() + 1} of ${n}`;
     const had2 = document.activeElement;
@@ -5765,7 +5775,9 @@ function paging(s, b, had) {
   };
   const go3 = (i) => {
     keep2["at"] = Math.min(n - 1, Math.max(0, i));
+    s.style.setProperty("--dch", `${s.querySelector(".dch")?.offsetHeight ?? 0}px`);
     figs[at5()]?.scrollIntoView({ block: "start", behavior: calm(s) ? "instant" : "smooth" });
+    held6();
     sync2();
     say(`page ${at5() + 1} of ${n}`);
   };
@@ -5773,6 +5785,7 @@ function paging(s, b, had) {
     if (!well.isConnected) return s.ownerDocument.removeEventListener("scroll", seen3, true);
     const shown10 = figs.map((f) => f.getBoundingClientRect()).map((r) => Math.min(r.bottom, innerHeight) - Math.max(r.top, 0));
     keep2["at"] = shown10.indexOf(Math.max(...shown10));
+    held6();
     sync2();
   };
   s.ownerDocument.addEventListener("scroll", seen3, { capture: true, passive: true });
@@ -5785,6 +5798,8 @@ function paging(s, b, had) {
   const step7 = (k) => () => well.dispatchEvent(new KeyboardEvent("keydown", { key: k }));
   [prev.onclick, next.onclick] = [() => go3(at5() - 1), () => go3(at5() + 1)];
   [into.onclick, out2.onclick, fit6.onclick] = [step7("+"), step7("-"), step7("0")];
+  const top3 = keep2["top"];
+  if (typeof top3 === "number") queueMicrotask(() => scroller(s).scrollTop += (figs[at5()]?.getBoundingClientRect().top ?? top3) - top3);
   if (had) queueMicrotask(() => [well, ...s.querySelectorAll("button, a")].find((x) => x.getAttribute("aria-label") === had)?.focus({ preventScroll: true }));
 }
 
@@ -10522,7 +10537,8 @@ function land(s) {
     const view3 = scroller(m);
     const page = view3 === document.scrollingElement || view3 === document.documentElement;
     const top3 = page ? 0 : view3.getBoundingClientRect().top;
-    const bar6 = s.querySelector(".tabh")?.getBoundingClientRect().height ?? 0;
+    const head7 = s.querySelector(".tabh")?.getBoundingClientRect();
+    const bar6 = head7 && (page || head7.bottom > top3) ? head7.height : 0;
     const room = (page ? innerHeight : view3.clientHeight) - bar6;
     view3.scrollTop += m.getBoundingClientRect().top - top3 - bar6 - (m.offsetHeight > room ? 0 : room / 4);
   });
@@ -12084,19 +12100,22 @@ function useShortcuts(root, b, run5) {
 function option2(f, id, on, run5, cx) {
   const c = f.item;
   const keys5 = c.shortcut ?? [];
+  const href2 = commandOn(c) ? urlOf2(c.tap) : void 0;
   return h4(
-    "div",
+    href2 ? "a" : "button",
     "cmdo",
     {
       key: c.id,
       id,
+      ...href2 ? { href: href2, target: "_blank", rel: "noopener" } : { type: "button" },
+      tabIndex: -1,
       role: "option",
       "aria-selected": String(on),
       "aria-disabled": commandOn(c) ? void 0 : "true",
       "aria-keyshortcuts": keys5.length ? kbdAriaShortcuts(keys5) : void 0,
       "data-action": c.tap ? sends3(c.tap) : void 0,
       onMouseDown: (e) => e.preventDefault(),
-      onClick: () => run5(c)
+      onClick: (e) => (e.preventDefault(), run5(c))
     },
     c.icon?.trim() ? iconTileView(c.icon, null, false, " cmdt") : null,
     h4("span", "cmdb", null, label3(f), c.subtitle ? h4("span", "cmds", null, c.subtitle) : null),
@@ -13799,7 +13818,7 @@ var painted = (b, m, cls = "", g) => {
 function frame4(b, img, art, top3, o = {}) {
   const svg2 = h4("svg", "mkv", { viewBox: `0 0 ${b.width} ${b.height}`, preserveAspectRatio: "none", "aria-hidden": "true" }, ...art);
   const z = h4("div", "mkz", { ref: o.z, style: { aspectRatio: `${b.width} / ${b.height}` } }, img, svg2, o.under, h4("div", "mko", null, ...top3));
-  return h4("div", `mkw${o.cls ?? ""}`, { ref: o.w, style: { width: `min(100%, ${b.width}px)` } }, z);
+  return h4("div", `mkw${o.cls ?? ""}`, { ref: o.w, style: { width: `${b.width}px` } }, z);
 }
 function still3(b, hooks2, open2 = false) {
   const marks5 = b.marks ?? [];
@@ -16173,7 +16192,7 @@ function columnsPanel2(b, l, tick5, press4, set) {
   }) : null;
   return h4("div", "tbm", { role: "group", "aria-label": "Columns" }, ...rows5, reset);
 }
-function densityPanel2(now2, pick3, close3) {
+function densityPanel2(now2, pick3, close3, lang) {
   const onKeyDown = (e) => {
     if (e.key === "Escape") {
       e.preventDefault();
@@ -16181,9 +16200,9 @@ function densityPanel2(now2, pick3, close3) {
     }
   };
   const items2 = DENSITIES.map(
-    ([value3, label6]) => h4("button", "tbmd", { key: value3, type: "button", role: "radio", "aria-checked": String(value3 === now2), onClick: () => pick3(value3) }, label6)
+    ([value3, key4]) => h4("button", "tbmd", { key: value3, type: "button", role: "radio", "aria-checked": String(value3 === now2), onClick: () => pick3(value3) }, word(lang, key4))
   );
-  return h4("div", "tbm", { role: "radiogroup", "aria-label": "Row density", onKeyDown }, ...items2);
+  return h4("div", "tbm", { role: "radiogroup", "aria-label": word(lang, "rowDensity"), onKeyDown }, ...items2);
 }
 
 // react/src/table-cell.ts
@@ -16433,7 +16452,7 @@ function bar4(v, d3) {
     if (ui.inline) out2.push(ui.inline);
     out2.push(sorter(v, d3));
     if (b.columns.length > 2 && !b.hide?.includes("columns")) out2.push(menu4(v, "columns", st.hidden.size ? w(v, "colsHidden", { n: st.hidden.size }) : w(v, "columns")));
-    if (!b.hide?.includes("density")) out2.push(menu4(v, "density", densityLabel(dens)));
+    if (!b.hide?.includes("density")) out2.push(menu4(v, "density", densityLabel(dens, v.lang)));
   }
   const formats = n ? b.export ?? [] : [];
   if (formats.length === 1 && formats[0]) out2.push(exporter(v, d3, formats[0]));
@@ -16448,7 +16467,8 @@ function bar4(v, d3) {
       densityPanel2(
         dens,
         (val) => (st.menu = "", saveLayout(v, { ...layout(st), density: val })),
-        () => (st.menu = "", v.draw(), Array.from(v.box.current?.querySelectorAll(".tbh button") ?? []).find((e) => e.textContent?.startsWith("density"))?.focus())
+        () => (st.menu = "", v.draw(), Array.from(v.box.current?.querySelectorAll(".tbh button") ?? []).find((e) => e.textContent?.startsWith(w(v, "density")))?.focus()),
+        v.lang
       )
     );
   const note3 = d3.sel ? w(v, "exportSel", { n: d3.sel }) : w(v, "exportAll", { n: d3.items.length });
@@ -17746,7 +17766,9 @@ function Isle({ b, attrs }) {
   const fallback4 = row7(b.fallback, cx);
   const id = b.id ?? "";
   const emit = (name, values6) => b.events?.includes(name) ? void cx.act({ action: name, block: id, values: values6 ?? {} }) : cx.report({ what: "dropped", block: id, event: name });
-  const style = { overflow: "hidden", aspectRatio: b.size?.aspect ?? void 0, width: b.size?.width ?? void 0, height: b.size?.height ?? void 0 };
+  const s = b.size;
+  const ratio = s?.aspect ?? (s?.width && s.height ? `${s.width} / ${s.height}` : void 0);
+  const style = { overflow: "hidden", aspectRatio: ratio, maxWidth: ratio && s?.width ? s.width : void 0 };
   const inner = C && (0, import_react83.createElement)(Boundary, { b, report: cx.report, fallback: fallback4 }, (0, import_react83.createElement)(import_react83.Suspense, { fallback: fallback4 }, (0, import_react83.createElement)(Mark, { on: setLive }), (0, import_react83.createElement)(C, { props: b.props ?? {}, emit })));
   return h4("div", "", { ...attrs, "data-fallback": C && live3 ? void 0 : "", style }, inner || fallback4);
 }

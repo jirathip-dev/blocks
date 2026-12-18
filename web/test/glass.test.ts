@@ -37,7 +37,7 @@ async function draw(adapter, [width, height], style, opaque = false, shown = scr
     root.append(window.B.render(s, ctx));
     window.B.behave(root, () => s)();
   }, shown);
-  await page.evaluate(() => window.scrollTo(0, 480));
+  await page.evaluate(() => ((document.querySelector(".scr>.msgs") ?? document.scrollingElement).scrollTop = 480));
   return page;
 }
 
@@ -103,12 +103,12 @@ test("site: the static page of the same screen in clean dark, no JS, wears the s
         return r.fulfill({ status: 404 });
       });
       await page.goto(BASE);
-      await page.evaluate(() => window.scrollTo(0, 480));
+      await page.evaluate(() => ((document.querySelector(".scr>.msgs") ?? document.scrollingElement).scrollTop = 480));
       const got = await styles(page, chrome([width]));
       const title = (await styles(page, { title: ".tabh:not(.float)>.b-screen__title" })).title;
       const sheet = await page.evaluate(() => {
         const r = document.querySelector("dialog.md").getBoundingClientRect();
-        return { scrolled: scrollY, top: r.top, bottom: r.bottom, position: getComputedStyle(document.querySelector("dialog.md")).position };
+        return { scrolled: (document.querySelector(".scr>.msgs") ?? document.scrollingElement).scrollTop, top: r.top, bottom: r.bottom, position: getComputedStyle(document.querySelector("dialog.md")).position };
       });
       ok(sheet.scrolled === 480 && sheet.position === "fixed" && sheet.top >= 0 && sheet.bottom <= height + 1, `site ${width} sheet over the scrolled chat: ${JSON.stringify(sheet)}`);
       if (!opaque) {

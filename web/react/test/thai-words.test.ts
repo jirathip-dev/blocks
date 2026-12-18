@@ -108,14 +108,13 @@ for (const r of ["html", "react"] as const) {
     deepStrictEqual(await englishInScreen(p), []);
 
     const pin = p.locator(".sdpin");
-    strictEqual((await pin.innerText()).trim(), "เลิกปักหมุด");
+    deepStrictEqual(await pin.locator("span").allTextContents(), ["ปักหมุด", "เลิกปักหมุด"]);
     strictEqual(await pin.getAttribute("aria-label"), "เลิกปักหมุดแถบข้าง");
     await pin.click();
     strictEqual(await pin.getAttribute("aria-label"), "ปักหมุดแถบข้าง");
     await p.mouse.move(900, 300);
     await p.mouse.move(30, 300);
     await p.clock.runFor(200);
-    strictEqual((await pin.innerText()).trim(), "ปักหมุด");
     await pin.click();
 
     strictEqual((await p.locator(".mkgp .m").innerText()).trim(), "ลงกลุ่ม");

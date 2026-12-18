@@ -108,8 +108,8 @@ test("the five steps come from the theme: darker step by step in light, lighter 
 test("cells stay near square on a wide card and keep their tap size on a phone, where the grid scrolls", async () => {
   for (const width of [1440, 390]) {
     const p = await open([fixture("heat")], { width });
-    const [w, h] = await p.$eval('[data-id="load"] tbody td', (t) => [t.getBoundingClientRect().width, t.getBoundingClientRect().height]);
-    ok(w <= 44 && w >= 28 && h === 44, `${width}: ${w}×${h}`);
+    const [w, h, hit, ctl] = await p.$eval('[data-id="load"] tbody td', (t) => [t.getBoundingClientRect().width, t.getBoundingClientRect().height, ...["--hit", "--ctl"].map((k) => parseFloat(getComputedStyle(t).getPropertyValue(k)))]);
+    ok(w <= hit && w >= ctl && h === hit, `${width}: ${w}×${h}`);
     await p.close();
   }
 });

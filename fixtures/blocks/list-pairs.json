@@ -55,6 +55,7 @@
       "value": "ap-southeast-1"
     }
   ],
+  "empty": "No details yet.",
   "style": "pairs",
   "columns": 3
 }

@@ -77,7 +77,7 @@ const painted = (b: Media, m: Drawn, cls = "", g?: Ref<Element>) => {
 function frame(b: Media, img: ReactNode, art: ReactNode[], top: ReactNode[], o: { w?: Ref; z?: Ref; cls?: string; under?: ReactNode } = {}) {
   const svg = h("svg", "mkv", { viewBox: `0 0 ${b.width} ${b.height}`, preserveAspectRatio: "none", "aria-hidden": "true" }, ...art);
   const z = h("div", "mkz", { ref: o.z, style: { aspectRatio: `${b.width} / ${b.height}` } }, img, svg, o.under, h("div", "mko", null, ...top));
-  return h("div", `mkw${o.cls ?? ""}`, { ref: o.w, style: { width: `min(100%, ${b.width}px)` } }, z);
+  return h("div", `mkw${o.cls ?? ""}`, { ref: o.w, style: { width: `${b.width}px` } }, z);
 }
 
 /// A picture with no editing, as the HTML renderer's `figure` draws one.

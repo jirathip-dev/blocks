@@ -5,7 +5,7 @@ export type PinEdges = {
 };
 export declare function pin(c: Column, edges?: PinEdges): string;
 export declare function bandPin(run: Column[], edges: PinEdges): string;
-export declare const densityLabel: (d: TableDensity) => string;
+export declare const densityLabel: (d: TableDensity, lang: string | null | undefined) => string;
 export declare function colWidthCss(px: number | null | undefined, fallbackCh?: number | null): string | undefined;
 export declare function slideRows(b: Table, box: Element | null, order: string[] | null, g: string): void;
 export declare function stick(t: HTMLTableElement): void;

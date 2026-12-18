@@ -12,7 +12,7 @@ const web = fileURLToPath(new URL("../../", import.meta.url));
 const html = buildSync({ stdin: { contents: 'export { render } from "./src/render/block.ts"; export { plain } from "./src/theme.ts";', resolveDir: web, loader: "ts" }, bundle: true, format: "iife", globalName: "H", write: false }).outputFiles[0].text;
 const sheet = readFileSync(new URL("../../dist/blocks.css", import.meta.url), "utf8");
 
-test("a screen title keeps its case in the markup and the look sets it: lowercase by default, as written with labels.screen as-is", async () => {
+test("a screen title keeps its case in the markup and the look sets it: as written by default, lowercase with labels.screen lower", async () => {
   const browser = await webkit.launch();
   const p = await browser.newPage();
   await p.setContent("<style id=sheet></style><style id=look></style><div id=html></div><div id=react></div>");
@@ -31,8 +31,8 @@ test("a screen title keeps its case in the markup and the look sets it: lowercas
       document.getElementById("look").textContent = l;
       return ["#html", "#react"].map((r) => document.querySelector(`${r} .b-screen__title`).innerText);
     }, look);
-  deepStrictEqual(await titles(css(defaultPair)), ["delivery · trips", "delivery · trips"]);
-  deepStrictEqual(await titles(css(defaultPair, { labels: { screen: { case: "as-is" } } })), ["Delivery · Trips", "Delivery · Trips"]);
+  deepStrictEqual(await titles(css(defaultPair)), ["Delivery · Trips", "Delivery · Trips"]);
+  deepStrictEqual(await titles(css(defaultPair, { labels: { screen: { case: "lower" } } })), ["delivery · trips", "delivery · trips"]);
   await browser.close();
 });
 

@@ -336,9 +336,9 @@ export const WIDTH_MIN = 72;
 export const WIDTH_MAX = 640;
 /// Row density choices in display order.
 export const DENSITIES: readonly [TableDensity, string][] = [
-  ["compact", "Compact"],
-  ["default", "Default"],
-  ["comfortable", "Comfortable"],
+  ["compact", "compact"],
+  ["default", "densityDefault"],
+  ["comfortable", "comfortable"],
 ];
 /// Clamps a column width in pixels into `[72, 640]`.
 export const clampWidth = (px: number) => Math.max(WIDTH_MIN, Math.min(WIDTH_MAX, Math.round(px)));

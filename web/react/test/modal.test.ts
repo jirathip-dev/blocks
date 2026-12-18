@@ -298,7 +298,7 @@ for (const adapter of ["react", "html"]) {
     near(f.width, s.width, "as wide as it");
     near(f.bottom, r.bottom - 1, "pinned at the bottom");
     await page.getByRole("button", { name: "fold the start column" }).click();
-    near((await rect(page, "dialog.md .mdq-s")).width, 44, "folds to a strip");
+    near((await rect(page, "dialog.md .mdq-s")).width, await page.evaluate(() => parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--hit"))), "folds to a strip");
     strictEqual(await page.getAttribute("dialog.md .mdq-s .mdq-f", "aria-expanded"), "false");
     await page.getByRole("button", { name: "fold the start column" }).click();
     near((await rect(page, "dialog.md .mdq-s")).width, 310, "and back");

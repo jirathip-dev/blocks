@@ -15,6 +15,7 @@
     ],
     "card": [
       "button",
+      "button-label",
       "surface",
       "title-label"
     ],
@@ -109,8 +110,7 @@
     ],
     "message": [
       "button",
-      "button-label",
-      "surface"
+      "button-label"
     ],
     "modal": [
       "button",
@@ -207,10 +207,7 @@
       "button",
       "button-label"
     ],
-    "tool": [
-      "button",
-      "button-label"
-    ],
+    "tool": [],
     "toolbar": [
       "button",
       "button-label",

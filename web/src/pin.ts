@@ -1,5 +1,6 @@
 import type { Column, Table, TableDensity } from "./gen/types.ts";
 import { chunks, clampWidth, WIDTH_MAX, WIDTH_MIN } from "./core/kind/table.ts";
+import { word } from "./core/text.ts";
 
 /// Innermost start and end pinned column ids.
 export type PinEdges = { start: string | null; end: string | null };
@@ -23,7 +24,7 @@ export function bandPin(run: Column[], edges: PinEdges): string {
 }
 
 /// The density toolbar button label for `d`.
-export const densityLabel = (d: TableDensity) => (d === "default" ? "density" : `density · ${d}`);
+export const densityLabel = (d: TableDensity, lang: string | null | undefined) => (d === "default" ? word(lang, "density") : word(lang, "densityAt", { d: word(lang, d).toLowerCase() }));
 
 /// CSS width string from an explicit pixel width or fallback character width.
 export function colWidthCss(px: number | null | undefined, fallbackCh?: number | null): string | undefined {

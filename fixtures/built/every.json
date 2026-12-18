@@ -4957,6 +4957,7 @@
     },
     {
       "columns": 3,
+      "empty": "No details yet.",
       "fallback": {
         "title": "list"
       },

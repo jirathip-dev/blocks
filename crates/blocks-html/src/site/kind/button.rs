@@ -69,7 +69,7 @@ fn draw_menu_only(w: &mut W<'_>, b: &Value, label: &str, style: &str, acts: &[Va
         extra.push(("aria-description", h));
     }
     let trig = Trigger { name: "menu", label, cls: style, title: None };
-    let on = On { block: b.get("id"), said: None };
+    let on = On { block: b.get("id"), said: None, bare: false };
     let part = w.part();
     menu_btn(w, &trig, acts, &on, Some(b), &extra, |w| {
         if let Some(svg) = get(b, "icon").and_then(blocks_core::theme::icon).map(|i| i.svg("b-ic-btn")) {
@@ -108,7 +108,7 @@ fn draw_split(w: &mut W<'_>, b: &Value, label: &str, style: &str, go: &Go, acts:
     let cls = format!("{style} b-split__menu");
     let said = format!("More {label}");
     let trig = Trigger { name: "menu", label: "", cls: cls.trim(), title: None };
-    let on = On { block: b.get("id"), said: Some(said.trim()) };
+    let on = On { block: b.get("id"), said: Some(said.trim()), bare: false };
     menu_btn(w, &trig, acts, &on, None, &[("aria-expanded", "false")], |w| match blocks_core::theme::icon("chevron-down") {
         Some(i) => w.raw(&i.svg("")),
         None => w.el("span", "", "▾"),

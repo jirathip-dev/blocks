@@ -145,6 +145,7 @@ fn foot_menu(w: &mut W<'_>, b: &Value, l: &Value, fi: usize, acts: &[Value]) {
     let on = crate::site::menu::On {
         block: b.get("id"),
         said: None,
+        bare: false,
     };
     crate::site::menu::menu_with(w, &t, acts, &on, |w| inner(w, l, false));
 }

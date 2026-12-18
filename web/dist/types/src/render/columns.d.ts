@@ -5,6 +5,6 @@ export declare function colgroup(cols: Column[], lead: number, widths: Record<st
 export declare function resizeHandle(x: Column, currentPx: number | undefined, commit: (px: number | null) => void): HTMLElement;
 export declare function bands(b: Table, cols: Column[], lead: string[]): HTMLElement[];
 export declare function columnsPanel(b: Table, l: Layout, set: (l: Layout) => void): HTMLElement;
-export declare function densityPanel(now: TableDensity, pick: (d: TableDensity) => void, close: () => void): HTMLElement;
+export declare function densityPanel(now: TableDensity, pick: (d: TableDensity) => void, close: () => void, lang: string | null | undefined): HTMLElement;
 export declare const kept: (b: Table, c: Ctx) => Layout;
 export declare const keep: (b: Table, c: Ctx, l: Layout) => undefined;

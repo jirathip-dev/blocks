@@ -743,6 +743,19 @@ words!(SaveState {
     Conflict
 });
 
+impl SaveState {
+    /// The words an autosave status shows for this state.
+    pub fn said(&self) -> &str {
+        match self {
+            Self::Dirty => "Unsaved changes",
+            Self::Saving => "Saving…",
+            Self::Saved => "Saved",
+            Self::Conflict => "Not saved: changed elsewhere, reload to see it",
+            Self::Other(s) => s,
+        }
+    }
+}
+
 wire! {
     /// Debounced autosave: `action` goes out once, `wait` ms (800 by default) after the last edit, with the values and `version`; `state` is the host's answer, `conflict` when it refused the version, and the renderer shows it instead of saving over it.
     pub struct Autosave {

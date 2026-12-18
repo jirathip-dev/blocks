@@ -266,7 +266,7 @@ fn tail(w: &mut W<'_>, k: &Cols<'_>, (i, r): (usize, &Value), fold: &str, few: b
         })
         .collect();
     let more = format!("More, line {}", i + 1);
-    menu(w, &format!("row-{id}"), "⋯", &acts, "lqm", &On { block: k.b.get("id"), said: Some(&more) });
+    menu(w, &format!("row-{id}"), "⋯", &acts, "lqm", &On { block: k.b.get("id"), said: Some(&more), bare: false });
     if !k.fixed {
         let aria = format!("remove line {}", i + 1);
         let mut at = vec![("aria-label", aria.as_str())];

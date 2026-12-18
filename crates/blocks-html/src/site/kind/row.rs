@@ -374,7 +374,7 @@ fn trail(w: &mut W<'_>, b: &Value) {
         w.act(a, cls, b.get("id"), &[]);
     }
     let said = format!("More {}", shown(b.get("title"))).trim().to_owned();
-    let on = On { block: b.get("id"), said: Some(&said) };
+    let on = On { block: b.get("id"), said: Some(&said), bare: false };
     menu(w, "menu", "⋯", acts, if all.is_empty() { "" } else { "rbm" }, &on);
     if !all.is_empty() {
         let folded: Vec<Value> = all.iter().chain(acts).cloned().collect();

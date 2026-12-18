@@ -2,6 +2,7 @@ import type { KeyboardEvent, MouseEvent, PointerEvent, ReactNode } from "react";
 import type { Column, Table, TableDensity } from "../../src/core/index.ts";
 import { arranged, banded, DENSITIES, type Layout, moved, pinEdges } from "../../src/core/kind/table.ts";
 import { autoFitResize, bandPin, colWidthCss, colWidthValue, keyResize, RESIZE_BOUNDS, startResize } from "../../src/pin.ts";
+import { word } from "../../src/core/text.ts";
 import { btn } from "./draw.ts";
 import { h } from "./h.ts";
 
@@ -79,15 +80,15 @@ export function columnsPanel(b: Table, l: Layout, tick: Tick, press: Press, set:
 }
 
 /// The row density panel: three radio choices (`Compact`, `Default`, `Comfortable`) with Escape to close.
-export function densityPanel(now: TableDensity, pick: (d: TableDensity) => void, close: () => void): ReactNode {
+export function densityPanel(now: TableDensity, pick: (d: TableDensity) => void, close: () => void, lang: string | null | undefined): ReactNode {
   const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
     if (e.key === "Escape") {
       e.preventDefault();
       close();
     }
   };
-  const items = DENSITIES.map(([value, label]) =>
-    h("button", "tbmd", { key: value, type: "button", role: "radio", "aria-checked": String(value === now), onClick: () => pick(value) }, label),
+  const items = DENSITIES.map(([value, key]) =>
+    h("button", "tbmd", { key: value, type: "button", role: "radio", "aria-checked": String(value === now), onClick: () => pick(value) }, word(lang, key)),
   );
-  return h("div", "tbm", { role: "radiogroup", "aria-label": "Row density", onKeyDown }, ...items);
+  return h("div", "tbm", { role: "radiogroup", "aria-label": word(lang, "rowDensity"), onKeyDown }, ...items);
 }

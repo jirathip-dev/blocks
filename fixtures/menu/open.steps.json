@@ -16,8 +16,9 @@
     }
   },
   {
-    "key": {
-      "key": "Escape"
+    "tap": {
+      "id": "menus",
+      "menu": "Account"
     }
   },
   {
@@ -32,8 +33,9 @@
     }
   },
   {
-    "key": {
-      "key": "Escape"
+    "tap": {
+      "id": "pack",
+      "menu": "menu"
     }
   },
   {
@@ -48,8 +50,9 @@
     }
   },
   {
-    "key": {
-      "key": "Escape"
+    "tap": {
+      "id": "brakes",
+      "menu": "menu"
     }
   },
   {
@@ -64,8 +67,9 @@
     }
   },
   {
-    "key": {
-      "key": "Escape"
+    "tap": {
+      "id": "say",
+      "menu": "model"
     }
   },
   {

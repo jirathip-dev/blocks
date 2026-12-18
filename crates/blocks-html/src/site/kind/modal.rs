@@ -1,7 +1,7 @@
 use serde_json::{Map, Value};
 
 use super::kids;
-use crate::site::write::{get, list, shown, Go, W};
+use crate::site::write::{get, list, on, shown, Go, W};
 
 pub(super) fn draw(w: &mut W<'_>, b: &Value) {
     let raw = get(b, "variant")
@@ -95,7 +95,7 @@ fn head(w: &mut W<'_>, b: &Value, v: &str, wide: bool, sheet: bool, shut: &Go) {
             w.close("div");
         }
         w.open("header", "mdh", &[]);
-        if moves {
+        if v == "tool" || (v == "dialog" && on(b, "drag")) {
             w.open("span", "mdg", &[("aria-hidden", "true")]);
             w.text("⋮⋮");
             w.close("span");

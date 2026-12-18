@@ -13,7 +13,7 @@
 .list.prs>.row{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"k k" "v t";align-items:center;gap:0 var(--s2);padding:var(--s2) 0;background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;box-shadow:none}
 .list.prs>.row>.rm{display:contents}
 .list.prs>.row .rt{grid-area:k;color:var(--mute);font-size:var(--fs-meta);font-weight:500}
-.list.prs>.row>.rv,.list.prs>.row .b-row__badge{grid-area:v;justify-self:start;min-width:0;color:var(--fg);font-size:var(--fs);font-weight:500;text-align:start;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.list.prs>.row>.rv,.list.prs>.row .b-row__badge{grid-area:v;justify-self:start;min-width:0;color:var(--fg);font-size:var(--fs);font-weight:500;text-align:start;font-variant-numeric:tabular-nums;white-space:normal;overflow-wrap:anywhere}
 .list.prs>.row .b-row__badge{font-size:var(--fs-meta)}
 .list.prs>.row>.rb{grid-area:t}
 .list.prs>a.row>.rv{color:var(--link,var(--l));text-decoration:underline;text-underline-offset:var(--s1)}

@@ -61,6 +61,7 @@ export function paging(s: HTMLElement, b: Pages, had: string | null): void {
   });
   const at = () => Math.min(n - 1, Math.max(0, typeof keep["at"] === "number" ? keep["at"] : 0));
   let w = 1;
+  const held = () => (keep["top"] = figs[at()]?.getBoundingClientRect().top);
   const sync = () => {
     count.textContent = `page ${at() + 1} of ${n}`;
     const had = document.activeElement;
@@ -71,7 +72,9 @@ export function paging(s: HTMLElement, b: Pages, had: string | null): void {
   };
   const go = (i: number) => {
     keep["at"] = Math.min(n - 1, Math.max(0, i));
+    s.style.setProperty("--dch", `${s.querySelector<HTMLElement>(".dch")?.offsetHeight ?? 0}px`);
     figs[at()]?.scrollIntoView({ block: "start", behavior: calm(s) ? "instant" : "smooth" });
+    held();
     sync();
     say(`page ${at() + 1} of ${n}`);
   };
@@ -79,6 +82,7 @@ export function paging(s: HTMLElement, b: Pages, had: string | null): void {
     if (!well.isConnected) return s.ownerDocument.removeEventListener("scroll", seen, true);
     const shown = figs.map((f) => f.getBoundingClientRect()).map((r) => Math.min(r.bottom, innerHeight) - Math.max(r.top, 0));
     keep["at"] = shown.indexOf(Math.max(...shown));
+    held();
     sync();
   };
   s.ownerDocument.addEventListener("scroll", seen, { capture: true, passive: true });
@@ -91,5 +95,7 @@ export function paging(s: HTMLElement, b: Pages, had: string | null): void {
   const step = (k: string) => () => well.dispatchEvent(new KeyboardEvent("keydown", { key: k }));
   [prev.onclick, next.onclick] = [() => go(at() - 1), () => go(at() + 1)];
   [into.onclick, out.onclick, fit.onclick] = [step("+"), step("-"), step("0")];
+  const top = keep["top"];
+  if (typeof top === "number") queueMicrotask(() => (scroller(s).scrollTop += (figs[at()]?.getBoundingClientRect().top ?? top) - top));
   if (had) queueMicrotask(() => [well, ...s.querySelectorAll<HTMLElement>("button, a")].find((x) => x.getAttribute("aria-label") === had)?.focus({ preventScroll: true }));
 }

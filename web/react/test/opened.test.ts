@@ -42,15 +42,18 @@ const seen = (p) =>
   p.evaluate(() => {
     const lit = [...document.querySelectorAll(".msg.lit")];
     const m = lit[0];
-    const bar = document.querySelector(".tabh").getBoundingClientRect().height;
-    const end = document.scrollingElement.scrollHeight - innerHeight;
+    const sc = document.querySelector(".scr>.msgs") ?? document.scrollingElement;
+    const end = sc.scrollHeight - sc.clientHeight;
+    const page = sc === document.scrollingElement;
+    const vt = page ? 0 : sc.getBoundingClientRect().top;
+    const bar = Math.max(0, document.querySelector(".tabh").getBoundingClientRect().bottom - vt);
     const a = m?.getAnimations({ subtree: true }).find((x) => x.animationName === "msg-lit");
     const tint = (t) => (a ? (a.pause(), (a.currentTime = t), (({ backgroundColor, opacity }) => `${backgroundColor} ${opacity}`)(getComputedStyle(m, "::before"))) : null);
     const timing = a?.effect.getComputedTiming();
     return {
       lit: lit.map((e) => e.dataset.id),
-      top: m ? Math.round(m.getBoundingClientRect().top - bar - (innerHeight - bar) / 4) : null,
-      y: Math.round(scrollY),
+      top: m ? Math.round(m.getBoundingClientRect().top - vt - bar - ((page ? innerHeight : sc.clientHeight) - bar) / 4) : null,
+      y: Math.round(sc.scrollTop),
       end: Math.round(end),
       timing: timing ? [timing.delay, timing.duration] : null,
       tints: [0, 1999, 2000 + (timing?.duration ?? 0)].map(tint),
@@ -82,25 +85,28 @@ for (const adapter of ADAPTERS) {
 }
 
 for (const adapter of ["html", "react"]) {
-  test(`${adapter}: a target at the end lands as low as the chat allows; an unknown id or no at lights nothing and stays put`, async () => {
+  test(`${adapter}: a target at the end lands as low as the chat allows; an unknown id or no at lights nothing and stays at the chat's latest message`, async () => {
     const last = await open(adapter, { ...chat, at: "at-m10" });
     const s = await seen(last);
     deepStrictEqual([s.lit, s.y], [["at-m10"], s.end]);
     await last.close();
     for (const at of ["nope", undefined]) {
       const p = await open(adapter, { ...chat, at });
-      deepStrictEqual((({ lit, y }) => ({ lit, y }))(await seen(p)), { lit: [], y: 0 });
+      const v = await seen(p);
+      deepStrictEqual({ lit: v.lit, y: v.y }, { lit: [], y: v.end }, "a following chat stays as drawn, at its latest message");
       await p.close();
     }
   });
 
   test(`${adapter}: a redraw after the user scrolled away neither lights the message again nor moves the view`, async () => {
     const p = await open(adapter, chat);
-    await p.evaluate(() => (document.querySelectorAll(".msg.lit").forEach((m) => m.getAnimations({ subtree: true }).forEach((a) => a.finish())), scrollTo(0, 0)));
+    await p.evaluate(() => (document.querySelectorAll(".msg.lit").forEach((m) => m.getAnimations({ subtree: true }).forEach((a) => a.finish())), ((document.querySelector(".scr>.msgs") ?? document.scrollingElement).scrollTop = 0)));
+    await p.clock.runFor(50);
+    const before = await p.evaluate(() => (document.querySelector(".scr>.msgs") ?? document.scrollingElement).scrollTop);
     await p.evaluate((s) => window.draw({ ...s, title: "Pip, redrawn" }), chat);
     await p.clock.runFor(50);
-    const after = await p.evaluate(() => [scrollY, [...document.querySelectorAll(".msg")].map((m) => getComputedStyle(m, "::before")).filter((c) => c.content !== "none" && c.opacity !== "0")]);
-    deepStrictEqual(after, [0, []]);
+    const after = await p.evaluate(() => [(document.querySelector(".scr>.msgs") ?? document.scrollingElement).scrollTop, [...document.querySelectorAll(".msg")].map((m) => getComputedStyle(m, "::before")).filter((c) => c.content !== "none" && c.opacity !== "0")]);
+    deepStrictEqual(after, [before, []]);
     strictEqual(await p.evaluate(() => document.querySelector(".b-screen__title").textContent), "Pip, redrawn");
     await p.close();
   });

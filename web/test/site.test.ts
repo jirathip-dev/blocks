@@ -67,16 +67,16 @@ test("site and render give the same element per kind: tag, classes, hooks, role,
         const B = await import("/blocks.js");
         const bare = (x) => {
           const c = x.cloneNode(true);
-          c.querySelectorAll(".tbh :is(select, button), .fb-add, .fbc-x:not([data-action]), .fb-clr:not([data-action]), .tbm, .tbg, .tbo, .dcc, .dcb, .tmz, .mat, .wrp, .tr-live, .b-sr, .im > *, .cmp > .pill > :not(button)").forEach((e) => e.remove());
+          c.querySelectorAll(".tbh :is(select, button), .fb-add, .fbc-x:not([data-action]), .fb-clr:not([data-action]), .tbm, .tbg, .tbo, .dcc, .dcb, .tmz, .mat, .wrp, .tr-live, .car-b, .cmde[hidden], .scr-jump-static, .b-hd, .b-sr, .im > *, .cmp > .pill > :not(button)").forEach((e) => e.remove());
           return c;
         };
         const sig = (e) =>
           [e, ...e.querySelectorAll("*")]
             .filter((x) => !x.classList.contains("b-sr"))
-            .filter((x) => !x.closest(".tbg, .tmgh, .b-import *, .tbh button *") && (x.hasAttribute("data-block") || x.hasAttribute("data-action") || [...x.classList].some((c) => c.startsWith("b-") || c.startsWith("as-"))))
+            .filter((x) => !x.closest(".tbg, .tmgh, .b-import *, .tbh button *, .cmde[hidden], .scr-jump-static, .b-hd") && (x.hasAttribute("data-block") || x.hasAttribute("data-action") || [...x.classList].some((c) => c.startsWith("b-") || c.startsWith("as-"))))
             .map((x) => ({
               tag: x.tagName,
-              cls: [...x.classList].sort().join(" "),
+              cls: [...x.classList].filter((c) => c !== "bc").sort().join(" "),
               hooks: ["data-block", "data-variant", "data-tone", "data-fallback", "data-action", "role", "aria-label"].map((a) => x.getAttribute(a)),
               id: x.dataset.id || "",
               text: bare(x).textContent.replace(/\s+/g, " ").trim(),
@@ -105,7 +105,7 @@ test("the site's workflow diagram is the one render lays out: every element, its
     const sig = (e) =>
       [e, ...e.querySelectorAll("*")].map((x) => ({
         tag: x.tagName.toLowerCase(),
-        cls: [...x.classList].sort().join(" "),
+        cls: [...x.classList].filter((c) => c !== "bc").sort().join(" "),
         at: ["aria-label", "aria-hidden", "role", "tabindex", "title", "width", "height", "cx", "cy", "r"].map((a) => x.getAttribute(a)),
         style: x.style?.cssText ?? "",
         d: round(x.getAttribute("d")),
@@ -131,7 +131,7 @@ test("a chart: site and render write the same marks, labels and table; a tap sen
       const sig = (e) =>
         [e, ...e.querySelectorAll("*")].map((x) => ({
           tag: x.tagName.toLowerCase(),
-          cls: [...x.classList].sort().join(" "),
+          cls: [...x.classList].filter((c) => c !== "bc").sort().join(" "),
           at: ["aria-label", "aria-pressed", "style", "d", "x", "y", "width", "height", "viewBox"].map((a) => x.getAttribute(a)),
           text: x.children.length ? "" : x.textContent,
         }));

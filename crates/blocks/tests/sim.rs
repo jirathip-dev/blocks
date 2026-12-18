@@ -442,6 +442,13 @@ fn the_forced_mismatch_corpus_names_its_shortest_differing_seed() {
 }
 
 #[test]
+fn the_fixed_seeds_read_back_from_corpus_text() {
+    let cases: Vec<Value> = SEEDS.iter().copied().chain([41_596_316]).flat_map(cases).collect();
+    let text = json!({"cases": cases}).to_string();
+    assert_eq!(shortest(&serde_json::from_str(&text).unwrap()), None);
+}
+
+#[test]
 #[ignore = "the nightly corpus: `just sim [n]` writes it, then the TS and Swift runners read it"]
 fn corpus() {
     let from = env("BLOCKS_SIM_FROM").unwrap_or(1000);

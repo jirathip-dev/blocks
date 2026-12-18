@@ -3,7 +3,7 @@ import { apple, kbdAriaShortcuts } from "../../core/keys.ts";
 import { commandEmpty, commandFirst, commandOn, commandPressed, commandSeen, commandStep, commandTyping, type Found } from "../../core/kind/command.ts";
 import { hitRuns } from "../../core/text.ts";
 import type { Command, CommandItem } from "../../gen/types.ts";
-import { sends } from "../act.ts";
+import { sends, urlOf } from "../act.ts";
 import { tag } from "../badge.ts";
 import { iconTileNode } from "../../theme.ts";
 import { emptyNode } from "../chrome.ts";
@@ -26,7 +26,11 @@ function label(f: Found): HTMLElement {
 
 function row(p: P, f: Found, i: number): HTMLElement {
   const c = f.item;
-  const o = el("div", "cmdo");
+  const href = commandOn(c) ? urlOf(c.tap) : undefined;
+  const o = el(href ? "a" : "button", "cmdo");
+  if (href) Object.assign(o, { href, target: "_blank", rel: "noopener" });
+  else o.setAttribute("type", "button");
+  o.tabIndex = -1;
   o.id = `${p.ids}-${i}`;
   o.setAttribute("role", "option");
   if (!commandOn(c)) o.setAttribute("aria-disabled", "true");
@@ -43,7 +47,7 @@ function row(p: P, f: Found, i: number): HTMLElement {
     o.append(h("span", "cmdk", kbds(c.shortcut, o)));
   }
   o.onmousedown = (e) => e.preventDefault();
-  o.onclick = () => run(p, c);
+  o.onclick = (e) => (e.preventDefault(), run(p, c));
   return o;
 }
 

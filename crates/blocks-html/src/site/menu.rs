@@ -7,6 +7,7 @@ use blocks_core::theme::icon;
 pub(crate) struct On<'a> {
     pub(crate) block: Option<&'a Value>,
     pub(crate) said: Option<&'a str>,
+    pub(crate) bare: bool,
 }
 
 pub(crate) struct Trigger<'a> {
@@ -112,7 +113,7 @@ pub(crate) fn menu_btn(
         ("role", "menu"),
         ("aria-label", on.said.unwrap_or(t.label)),
     ];
-    w.open("span", "mnu as-surface", &pop);
+    w.open("span", if on.bare { "mnu" } else { "mnu as-surface" }, &pop);
     let bad = |a: &Value| get(a, "tone") == Some("bad");
     let rule = acts.iter().position(bad);
     for (i, a) in acts.iter().enumerate() {

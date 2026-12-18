@@ -187,6 +187,7 @@ fn actions(w: &mut W<'_>, n: &Value, b: &Value) {
         let on = On {
             block: b.get("id"),
             said: Some(&said),
+            bare: false,
         };
         menu(w, &format!("{id}-menu"), "⋯", list(m, "menu"), "tram", &on);
     }
@@ -200,6 +201,7 @@ fn actions(w: &mut W<'_>, n: &Value, b: &Value) {
         let on = On {
             block: b.get("id"),
             said: Some(&said),
+            bare: false,
         };
         menu(w, &format!("{id}-fold"), "⋯", &folded, "traf", &on);
     }

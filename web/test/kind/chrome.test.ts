@@ -32,6 +32,8 @@ async function drawn(name, width, { motion = "no-preference", theme = css(defaul
   return page;
 }
 
+const hit = (page) => page.evaluate(() => parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--hit")));
+
 
 for (const width of [390, 1440])
   test(`at ${width} a titleless screen has no bar, a round Settings corner button at the top end and a search pill at the bottom that filters the list`, async () => {
@@ -41,7 +43,7 @@ for (const width of [390, 1440])
     ok(corner.width === 36 && corner.width === corner.height && corner.right >= width - 24 && corner.top <= 16, JSON.stringify(corner));
     deepStrictEqual(await page.locator(".scr-corner>.scr-rnd").getAttribute("aria-label"), "Settings");
     const find = await box(page, ".scr-find .sb");
-    ok(find.bottom >= 844 - 40 && find.height >= 44, JSON.stringify(find));
+    ok(find.bottom >= 844 - 40 && find.height >= (await hit(page)), JSON.stringify(find));
     const first = await box(page, '[data-id="home-c1"]');
     ok(first.top >= corner.bottom - 8, JSON.stringify({ first, corner }));
     await page.locator(".scr-corner>.scr-rnd").click();
@@ -103,7 +105,7 @@ for (const width of [390, 1440])
     const page = await drawn("screen-call", width, { clock: true });
     const head = await box(page, ".tabh");
     const call = await box(page, ".scr-call");
-    ok(call.top >= head.bottom - 4 && call.height >= 44 && call.width < 320, JSON.stringify({ head, call }));
+    ok(call.top >= head.bottom - 4 && call.height >= (await hit(page)) && call.width < 320, JSON.stringify({ head, call }));
     const tap = page.locator(".scr-ctap");
     deepStrictEqual(await tap.getAttribute("aria-label"), "Call with Scout, 02:14, Call settings");
     await page.clock.runFor(3000);

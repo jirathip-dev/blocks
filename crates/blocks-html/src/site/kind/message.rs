@@ -90,6 +90,7 @@ fn acts(w: &mut W<'_>, b: &Value, cls: &str, name: &str) {
     let on = On {
         block: b.get("id"),
         said: Some(&said),
+        bare: true,
     };
     menu(w, "menu", "⋯", list(b, "menu"), cls, &on);
 }

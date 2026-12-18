@@ -16,7 +16,8 @@ export function land(s: HTMLElement): void {
     const view = scroller(m);
     const page = view === document.scrollingElement || view === document.documentElement;
     const top = page ? 0 : view.getBoundingClientRect().top;
-    const bar = s.querySelector(".tabh")?.getBoundingClientRect().height ?? 0;
+    const head = s.querySelector(".tabh")?.getBoundingClientRect();
+    const bar = head && (page || head.bottom > top) ? head.height : 0;
     const room = (page ? innerHeight : view.clientHeight) - bar;
     view.scrollTop += m.getBoundingClientRect().top - top - bar - (m.offsetHeight > room ? 0 : room / 4);
   });

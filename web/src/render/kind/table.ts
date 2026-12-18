@@ -123,7 +123,7 @@ function bar(v: View, d: Shown): HTMLElement[] {
     if (ui.inline) out.append(ui.inline);
     out.append(sorter(v, d));
     if (b.columns.length > 2 && !b.hide?.includes("columns")) out.append(menu(v, "columns", st.hidden.size ? w(v, "colsHidden", { n: st.hidden.size }) : w(v, "columns")));
-    if (!b.hide?.includes("density")) out.append(menu(v, "density", densityLabel(dens)));
+    if (!b.hide?.includes("density")) out.append(menu(v, "density", densityLabel(dens, v.c.locale?.lang)));
   }
   const formats = n ? (b.export ?? []) : [];
   const [only] = formats;
@@ -134,8 +134,8 @@ function bar(v: View, d: Shown): HTMLElement[] {
   if (st.menu === "columns" && !d.sel && n && !b.hide?.includes("columns")) menus.push(columnsPanel(b, layout(st), (l: Layout) => saveLayout(v, l)));
   if (st.menu === "density" && !d.sel && n && !b.hide?.includes("density")) {
     const pick = (val: TableDensity) => ((st.menu = ""), saveLayout(v, { ...layout(st), density: val }));
-    const close = () => ((st.menu = ""), v.draw(), Array.from(v.box.querySelectorAll<HTMLButtonElement>(".tbh button")).find((e) => e.textContent?.startsWith("density"))?.focus());
-    menus.push(densityPanel(dens, pick, close));
+    const close = () => ((st.menu = ""), v.draw(), Array.from(v.box.querySelectorAll<HTMLButtonElement>(".tbh button")).find((e) => e.textContent?.startsWith(w(v, "density")))?.focus());
+    menus.push(densityPanel(dens, pick, close, v.c.locale?.lang));
   }
   const note = d.sel ? w(v, "exportSel", { n: d.sel }) : w(v, "exportAll", { n: d.items.length });
   if (st.menu === "export" && formats.length > 1) menus.push(h("div", "tbm", ...formats.map((f) => exporter(v, d, f)), h("p", "note", note)));

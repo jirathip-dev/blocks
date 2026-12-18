@@ -1,7 +1,8 @@
 use serde_json::{Map, Value};
 
 use crate::site::menu::{menu, On};
-use crate::site::write::{get, list, ticked, W};
+use crate::site::write::{get, go_tag, list, ticked, Pic, W};
+use blocks_core::theme::icon;
 
 const SLOTS: [&str; 3] = ["start", "center", "end"];
 
@@ -69,17 +70,32 @@ fn item(w: &mut W<'_>, i: &Value, b: &Value) {
     }
     let acts = list(i, "menu");
     if !acts.is_empty() && i.get("tap").is_none_or(Value::is_null) {
-        menu(w, &format!("tb-{}", get(i, "id").unwrap_or(label)), label, acts, &cls, &On { block: b.get("id"), said: Some(label) });
+        menu(w, &format!("tb-{}", get(i, "id").unwrap_or(label)), label, acts, &cls, &On { block: b.get("id"), said: Some(label), bare: false });
         return;
     }
     let mut at: Vec<(&str, &str)> = vec![];
     if !ic.is_empty() {
         at.push(("aria-label", label));
     }
-    w.act(&act_of(i), &cls, b.get("id"), &at);
-    if i.get("value").is_some_and(|v| !v.is_null()) {
-        ticked(w, "span", "tlv", i.get("value"));
+    let svg = get(i, "icon").and_then(icon).map(|x| x.svg("b-ic-btn"));
+    let Some(value) = i.get("value").filter(|v| !v.is_null()) else {
+        w.pic = svg.map(|x| Pic::Icon(x, false));
+        return w.act(&act_of(i), &cls, b.get("id"), &at);
+    };
+    if let Some(on) = i.get("pressed").and_then(Value::as_bool) {
+        at.push(("aria-pressed", if on { "true" } else { "false" }));
     }
+    let go = w.tap(i.get("tap"), b.get("id"));
+    let tag = go_tag(&go, &mut at);
+    let cls = if tag == "a" { format!("btn {cls}") } else { cls };
+    w.open(tag, &cls, &at);
+    if let Some(x) = svg {
+        w.raw(&x);
+    }
+    let part = w.part();
+    w.el("span", part, label);
+    ticked(w, "span", "tlv", Some(value));
+    w.close(tag);
 }
 
 pub(super) fn draw(w: &mut W<'_>, b: &Value) {
@@ -107,7 +123,7 @@ pub(super) fn draw(w: &mut W<'_>, b: &Value) {
         }
         if slot == "end" && !quiet {
             let said = format!("More: {}", get(b, "label").unwrap_or_default());
-            let on = On { block: b.get("id"), said: Some(&said) };
+            let on = On { block: b.get("id"), said: Some(&said), bare: false };
             menu(w, "more", "⋯", more, if fold.is_empty() { "tlo" } else { "tlo wide" }, &on);
             if !fold.is_empty() {
                 let all: Vec<Value> = fold.iter().chain(more).cloned().collect();

@@ -1,6 +1,7 @@
 .chips{display:flex;flex-wrap:wrap;gap:var(--s4) var(--s4);margin:var(--s4) 0;padding:0 var(--s1)}
 .chips button.on{background:var(--t,var(--l));color:var(--bg)}
 .chips button>span::before{content:"✓\a0"/"";visibility:hidden}
+.chips button[aria-pressed=true]{font-weight:inherit}
 .chips button[aria-pressed=true]>span::before{visibility:visible}
 :is(.chips,.fup,.oc) :is(.ok,.working){--t:var(--g)}:is(.chips,.fup,.oc) :is(.warn,.needs){--t:var(--a)}:is(.chips,.fup,.oc) :is(.bad,.fail){--t:var(--r)}:is(.chips,.fup,.oc) .done{--t:var(--l)}:is(.chips,.fup,.oc) .info{--t:var(--c)}:is(.chips,.fup,.oc) .accent{--t:var(--p)}:is(.chips,.fup,.oc) :is(.mute,.idle){--t:var(--mute)}
 .chips button:not(.on):is(.ok,.working,.warn,.needs,.bad,.fail,.done,.info,.accent,.mute,.idle,.toned){color:var(--t);box-shadow:inset 0 0 0 1px var(--t)}

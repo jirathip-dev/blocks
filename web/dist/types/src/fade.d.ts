@@ -9,6 +9,10 @@ type FollowView = {
 };
 type FollowOpts = {
     at?: string | null | undefined;
+    held?: {
+        top: number;
+        following: boolean;
+    } | undefined;
     onChange: (view: FollowView) => void;
 };
 export declare function isPinning(el: HTMLElement | null): boolean;

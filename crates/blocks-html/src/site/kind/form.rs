@@ -118,6 +118,16 @@ fn draw_group(w: &mut W<'_>, b: &Value, g: &Value, tie: &[(&str, &str)]) {
     w.close("div");
 }
 
+pub(super) fn saved(w: &mut W<'_>, b: &Value) {
+    let Some(a) = b.get("autosave").and_then(|a| serde_json::from_value::<blocks_core::Autosave>(a.clone()).ok()) else {
+        return;
+    };
+    let state = a.state.as_ref().map(|s| serde_json::to_value(s).ok().and_then(|v| v.as_str().map(str::to_owned)).unwrap_or_default()).unwrap_or_default();
+    w.open("p", "save", &[("role", "status"), ("data-state", &state)]);
+    w.text(a.state.as_ref().map_or("", |s| s.said()));
+    w.close("p");
+}
+
 pub(super) fn form_of(w: &mut W<'_>, b: &Value, cls: &str, bar: bool) {
     let submit = b.get("submit").filter(|s| s.is_object());
     let cls = if on(b, "inline") { format!("{cls} inline") } else { cls.to_owned() };
@@ -144,6 +154,7 @@ pub(super) fn form_of(w: &mut W<'_>, b: &Value, cls: &str, bar: bool) {
     for g in groups.iter().filter(|g| g.is_object()) {
         draw_group(w, b, g, tie);
     }
+    saved(w, b);
     if let (Some(s), Some(f)) = (submit, f) {
         let beside = b.get("beside").filter(|a| a.is_object());
         let foot = match (bar, beside.is_some()) {

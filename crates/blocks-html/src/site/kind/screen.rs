@@ -259,7 +259,7 @@ fn foot_act(w: &mut W<'_>, a: &Value, primary: bool) {
         (false, false) => "",
     };
     match a.get("menu").and_then(Value::as_array) {
-        Some(acts) => menu_act(w, a, acts, cls, &On { block: None, said: None }),
+        Some(acts) => menu_act(w, a, acts, cls, &On { block: None, said: None, bare: false }),
         None => pressed(w, a, cls, false),
     }
 }
@@ -511,7 +511,7 @@ fn toggle(w: &mut W<'_>, t: &Value) {
 
 fn bar_act(w: &mut W<'_>, a: &Value, float: bool) {
     match a.get("menu").and_then(Value::as_array) {
-        Some(acts) => menu_act(w, a, acts, "b-screen__actions", &On { block: None, said: None }),
+        Some(acts) => menu_act(w, a, acts, "b-screen__actions", &On { block: None, said: None, bare: false }),
         None => match get(a, "icon").filter(|_| float).and_then(icon) {
             Some(i) => {
                 w.pic = Some(Pic::Icon(i.svg(""), true));

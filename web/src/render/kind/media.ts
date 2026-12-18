@@ -93,7 +93,7 @@ function frame(m: Media, img: HTMLElement) {
   const z = el("div", "mkz");
   const art = svg("svg", { class: "mkv", viewBox: `0 0 ${m.width} ${m.height}`, preserveAspectRatio: "none", "aria-hidden": "true" });
   const top = el("div", "mko");
-  w.style.width = `min(100%, ${m.width}px)`;
+  w.style.width = `${m.width}px`;
   z.style.aspectRatio = `${m.width} / ${m.height}`;
   z.append(img, art, top);
   w.append(z);

@@ -44,6 +44,7 @@ fn add(w: &mut W<'_>, b: &Value, class: &str) {
         let on = On {
             block: b.get("id"),
             said: Some("More"),
+            bare: false,
         };
         menu(w, "add", "+", items, class, &on);
     } else {

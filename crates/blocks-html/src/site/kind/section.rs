@@ -16,13 +16,8 @@ pub(super) fn draw(w: &mut W<'_>, b: &Value) {
     let style = b.get("column").map(column_style);
     attrs.extend(style.as_deref().map(|s| ("style", s)));
     let cols = blocks_core::SectionColumns::on(b.get("columns"));
-    let inset = get(b, "frame") == Some("inset");
-    let class = match (cols, inset) {
-        (true, true) => "sec cl inset",
-        (true, false) => "sec cl",
-        (false, true) => "sec inset",
-        (false, false) => "sec",
-    };
+    let board = b.get("move").is_some_and(Value::is_object);
+    let class = class(b, board, cols);
     let fold = b.get("fold").and_then(|f| f.get("open")).and_then(Value::as_bool);
     let shut = fold == Some(false);
     w.open_block("section", &if shut { class.into() } else { backdrop::class(b, class) }, b, &attrs);
@@ -39,6 +34,10 @@ pub(super) fn draw(w: &mut W<'_>, b: &Value) {
     }
     draw_header(w, b, fold);
     if fold == Some(false) {
+        return w.close("section");
+    }
+    if board {
+        draw_lanes(w, b);
         return w.close("section");
     }
     if cols {
@@ -64,6 +63,56 @@ pub(super) fn draw(w: &mut W<'_>, b: &Value) {
     }
     draw_foot(w, b);
     w.close("section");
+}
+
+fn class(b: &Value, board: bool, cols: bool) -> &'static str {
+    match (board, cols, get(b, "frame") == Some("inset")) {
+        (true, _, true) => "sec board inset",
+        (true, _, false) => "sec board",
+        (false, true, true) => "sec cl inset",
+        (false, true, false) => "sec cl",
+        (false, false, true) => "sec inset",
+        (false, false, false) => "sec",
+    }
+}
+
+fn draw_lanes(w: &mut W<'_>, b: &Value) {
+    let with_id = |v: &&Value, t: &str| get(v, "type") == Some(t) && get(v, "id").is_some();
+    w.open("div", "lanes", &[]);
+    for l in list(b, "blocks").iter().filter(|v| with_id(v, "section")) {
+        let id = get(l, "id").unwrap_or_default();
+        let header = get(l, "header").unwrap_or(id);
+        let blocks = list(l, "blocks");
+        let lists: Vec<&Value> = blocks.iter().filter(|v| get(v, "type") == Some("list")).collect();
+        let cards: Vec<Value> = blocks
+            .iter()
+            .flat_map(|v| if get(v, "type") == Some("list") { list(v, "rows").iter().collect() } else { vec![v] })
+            .filter(|v| with_id(v, "card"))
+            .cloned()
+            .collect();
+        let empty = lists.iter().find_map(|k| k.get("empty").filter(|e| !e.is_null()));
+        let empty = empty.and_then(|e| e.as_str().or_else(|| get(e, "title"))).unwrap_or("No cards");
+        let n = cards.len();
+        let counted = format!("{n} {}", if n == 1 { "card" } else { "cards" });
+        w.open("div", "lane", &[("data-lane", id), ("data-block", "section"), ("data-id", id), ("role", "region"), ("aria-label", header)]);
+        w.open("h4", "lh", &[]);
+        w.el("span", "", header);
+        w.open("span", "ln", &[("aria-label", &counted)]);
+        w.text(&n.to_string());
+        w.close("span");
+        w.close("h4");
+        let body = lists.iter().find_map(|k| get(k, "id"));
+        let at: Vec<(&str, &str)> = body.map_or_else(Vec::new, |k| vec![("data-block", "list"), ("data-id", k), ("role", "group"), ("aria-label", k)]);
+        w.open("div", "lc", &at);
+        if cards.is_empty() {
+            w.el("p", "empty", empty);
+        } else {
+            kids(w, &cards);
+        }
+        w.close("div");
+        w.close("div");
+    }
+    w.close("div");
 }
 
 fn column_tabs(b: &Value) -> Vec<(&Value, bool)> {

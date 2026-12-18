@@ -26,5 +26,5 @@ else {
   process.exit(2);
 }
 
-const r = spawnSync(process.execPath, ["--no-warnings", "--test", ...files], { cwd: root, stdio: "inherit" });
+const r = spawnSync(process.execPath, ["--no-warnings", "--test", "--test-force-exit", ...files], { cwd: root, stdio: "inherit" });
 process.exit(r.status ?? 1);

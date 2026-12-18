@@ -1,7 +1,8 @@
 use serde_json::Value;
 
 use super::{kids, kids_plain};
-use crate::site::write::{badge, chips, fields, get, list, on, one, shown, ticked, toned, W};
+use crate::site::write::{badge, chips, fields, get, go_tag, list, on, one, shown, ticked, toned, Go, W};
+use crate::site::menu::{menu, On};
 
 fn draw_fold(w: &mut W<'_>, fold: &Value) {
     w.open(
@@ -42,7 +43,7 @@ fn draw_actions(w: &mut W<'_>, b: &Value, buttons: &[Value]) {
     w.close("div");
 }
 
-fn draw_head(w: &mut W<'_>, b: &Value, dot: Option<&str>, mark: Option<&Value>, avatars: &[&str], actions: &[Value]) {
+fn draw_head(w: &mut W<'_>, b: &Value, dot: Option<&str>, mark: Option<&Value>, avatars: &[&str], actions: &[Value], go: Option<&Go>) {
     w.open("div", "ch", &[]);
     if let Some(d) = dot {
         let style = crate::site::write::tone_style("--tc", d, None);
@@ -51,7 +52,16 @@ fn draw_head(w: &mut W<'_>, b: &Value, dot: Option<&str>, mark: Option<&Value>, 
         w.open("i", &format!("b-card__dot {d}"), &at);
         w.close("i");
     }
+    let named = [get(b, "title"), get(b, "id")].into_iter().flatten().find(|t| !t.is_empty()).unwrap_or("Open");
+    let mut at = vec![("aria-label", named)];
+    let tag = go.map(|g| go_tag(g, &mut at));
+    if let Some(t) = tag {
+        w.open(t, "card-open", &at);
+    }
     w.el("b", "b-card__title as-title-label", &shown(b.get("title")));
+    if let Some(t) = tag {
+        w.close(t);
+    }
     badge(w, "b-card__badge", mark);
     if let Some(m) = b.get("meta").filter(|v| !v.is_null()) {
         w.raw(" ");
@@ -67,6 +77,13 @@ fn draw_head(w: &mut W<'_>, b: &Value, dot: Option<&str>, mark: Option<&Value>, 
     if !actions.is_empty() {
         draw_actions(w, b, actions);
     }
+    let said = format!("More {}", shown(b.get("title"))).trim().to_owned();
+    let on = On {
+        block: b.get("id"),
+        said: Some(&said),
+        bare: false,
+    };
+    menu(w, "menu", "⋯", list(b, "menu"), "", &on);
     w.close("div");
 }
 
@@ -74,7 +91,10 @@ pub(super) fn draw(w: &mut W<'_>, b: &Value) {
     let tone = shown(b.get("tone"));
     let style = crate::site::write::tone_style("--cd-t", &tone, None);
     let custom_cls = if style.is_some() { " toned" } else { "" };
-    let cls = format!("card as-surface {tone}{custom_cls} k-{}", shown(b.get("kind")));
+    let tap = b.get("tap").filter(|t| t.is_object());
+    let go = tap.map(|t| w.tap(Some(t), b.get("id")));
+    let tapped = if tap.is_some() { " tap" } else { "" };
+    let cls = format!("card as-surface {tone}{custom_cls} k-{}{tapped}", shown(b.get("kind")));
     let at: Vec<(&str, &str)> = style.iter().map(|s| ("style", s.as_str())).collect();
     w.open_block("div", &cls, b, &at);
     if let Some(fold) = b.get("fold").filter(|f| f.is_object()) {
@@ -96,8 +116,9 @@ pub(super) fn draw(w: &mut W<'_>, b: &Value) {
     let has_buttons = buttons.iter().any(Value::is_object);
     let head_buttons = has_buttons && get(b, "buttons_at") == Some("header");
     let head_actions: &[Value] = if head_buttons { buttons } else { &[] };
-    if titled || mark.is_some() || dot.is_some() || !avatars.is_empty() || head_buttons {
-        draw_head(w, b, dot, mark, &avatars, head_actions);
+    let menued = !list(b, "menu").is_empty();
+    if titled || mark.is_some() || dot.is_some() || !avatars.is_empty() || head_buttons || menued || go.is_some() {
+        draw_head(w, b, dot, mark, &avatars, head_actions, go.as_ref());
     }
     chips(w, "div", "b-card__badges", "b-card__badge", badges, b.get("id"));
     if let Some(s) = sub {

@@ -259,14 +259,16 @@ function drawn(b: Screen, s: HTMLElement, c: Ctx, follow: boolean): HTMLElement 
   return m;
 }
 
-function jumpControl(s: HTMLElement, m: HTMLElement, at?: string | null): void {
+function jumpControl(s: HTMLElement, m: HTMLElement, at: string | null | undefined, was: HTMLElement | undefined): void {
   const dot = el("i", "scr-jump-dot");
   dot.setAttribute("aria-hidden", "true");
   const icon = svgIcon("arrow-down");
   const pillBtn = Object.assign(h("button", "scr-jump as-surface", ...(icon ? [icon] : []), h("span", "", "Jump to latest"), dot), { type: "button" });
   const wrap = h("div", "scr-jump-at", pillBtn);
+  const prev = was?.querySelector<HTMLElement>("[data-following]");
   const ctrl = scrollFollow(s, m, {
     at,
+    held: prev ? { top: prev.scrollTop, following: prev.dataset["following"] === "1" } : undefined,
     onChange: ({ show, unread }) => {
       pillBtn.toggleAttribute("data-unread", unread);
       pillBtn.setAttribute("aria-label", unread ? "Jump to latest, new messages" : "Jump to latest");
@@ -291,12 +293,13 @@ export function screen(b: Screen, c: Ctx): HTMLElement {
   if (seek) s.append(seek.box);
   const m = drawn(b, s, cx, follow);
   if (seek && m) m.prepend(seek.box);
-  if (b.at && !onPage(b)) openAt(s, b.at);
+  const was = onPage(b);
+  if (b.at && !was) openAt(s, b.at);
   if (m) scrollFade(m, "y");
-  if (m && follow) jumpControl(s, m, b.at);
+  if (m && follow) jumpControl(s, m, b.at, was);
   if (float) settles(s, m);
   if (seek) pulls(s, m, seek);
   return s;
 }
 
-const onPage = (b: Screen) => Array.from(document.querySelectorAll<HTMLElement>(".scr")).some((x) => x.dataset["id"] === String(b.id));
+const onPage = (b: Screen) => Array.from(document.querySelectorAll<HTMLElement>(".scr")).find((x) => x.dataset["id"] === String(b.id));

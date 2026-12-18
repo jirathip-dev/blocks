@@ -2,7 +2,7 @@ import { type KeyboardEvent, useContext, useEffect, useId, useMemo, useRef, useS
 import { apple, type Command, type CommandItem, hitRuns, kbdAriaShortcuts, typing } from "../../../src/core/index.ts";
 import { commandEmpty, commandFirst, commandOn, commandPressed, commandSeen, commandStep, commandTyping, type Found, type Shown } from "../../../src/core/kind/command.ts";
 import { type Ctx, Cx } from "../act.ts";
-import { emptyView, iconTileView, kbds, sends, tag, type V } from "../draw.ts";
+import { emptyView, iconTileView, kbds, sends, tag, urlOf, type V } from "../draw.ts";
 import { h } from "../h.ts";
 import { svgIcon } from "../icon.ts";
 
@@ -30,19 +30,22 @@ function useShortcuts(root: { current: HTMLElement | null }, b: Command, run: (c
 function option(f: Found, id: string, on: boolean, run: (c: CommandItem) => void, cx: Ctx) {
   const c = f.item;
   const keys = c.shortcut ?? [];
+  const href = commandOn(c) ? urlOf(c.tap) : undefined;
   return h(
-    "div",
+    href ? "a" : "button",
     "cmdo",
     {
       key: c.id,
       id,
+      ...(href ? { href, target: "_blank", rel: "noopener" } : { type: "button" }),
+      tabIndex: -1,
       role: "option",
       "aria-selected": String(on),
       "aria-disabled": commandOn(c) ? undefined : "true",
       "aria-keyshortcuts": keys.length ? kbdAriaShortcuts(keys) : undefined,
       "data-action": c.tap ? sends(c.tap) : undefined,
       onMouseDown: (e: { preventDefault: () => void }) => e.preventDefault(),
-      onClick: () => run(c),
+      onClick: (e: { preventDefault: () => void }) => (e.preventDefault(), run(c)),
     },
     c.icon?.trim() ? iconTileView(c.icon, null, false, " cmdt") : null,
     h("span", "cmdb", null, label(f), c.subtitle ? h("span", "cmds", null, c.subtitle) : null),
