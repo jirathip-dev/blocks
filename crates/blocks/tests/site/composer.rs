@@ -93,3 +93,44 @@ fn box_composer_posts_the_model_chip_name_and_offers_add_actions() {
     }
     assert!(!html.contains("<select") && !html.contains("type=\"file\""));
 }
+
+#[test]
+fn a_dictating_pill_draws_the_words_a_waveform_stop_and_send_in_the_pills_place() {
+    let html = drawn("composer-pill-dictating");
+    assert!(
+        !html.contains("<textarea") && !html.contains(r#"aria-label="Dictate""#),
+        "{html}"
+    );
+    assert!(
+        html.contains(r#"<div class="cpd as-surface" role="group" aria-label="Dictating">"#),
+        "{html}"
+    );
+    assert!(
+        html.contains(r#"<span class="cpd-f">Ship the fix tonight?</span> <span class="cpd-h">and tell the team the stage tests pass</span>"#),
+        "{html}"
+    );
+    assert!(
+        html.contains(r#"<span class="cpd-w" aria-hidden="true" style="--lv:0.6">"#),
+        "{html}"
+    );
+    assert!(
+        html.contains(r#"aria-label="Stop and edit""#) && html.contains(r#"data-action="dictate-stop""#),
+        "{html}"
+    );
+    assert!(
+        html.contains(r#"aria-keyshortcuts="Escape""#) && html.contains(r#"aria-keyshortcuts="Enter""#),
+        "{html}"
+    );
+    let send = html.find(r#"data-action="dictate-send""#).unwrap();
+    assert!(
+        !html[..send].rsplit("<button").next().unwrap().contains("disabled"),
+        "{html}"
+    );
+    assert!(html.contains("and tell the team the stage tests pass"), "{html}");
+    let quiet = drawn("composer-pill-dictating-quiet");
+    let send = quiet.find(r#"data-action="dictate-send""#).unwrap();
+    assert!(
+        quiet[..send].rsplit("<button").next().unwrap().contains("disabled"),
+        "{quiet}"
+    );
+}

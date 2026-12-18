@@ -136,7 +136,7 @@ export type CommandHint = { kbd: string[]; label: string };
 
 export type CommandItem = { badge?: Label | null; disabled?: boolean | null; icon?: string | null; id: string; keywords?: string[] | null; label: string; shortcut?: string[] | null; subtitle?: string | null; tap?: Tap | null };
 
-export type Composer = { action: string; acts?: Record<string, string> | null; add?: Act | null; caret?: SeriesColour | null; chips?: ComposerChip[] | null; id?: string | null; label?: string | null; look?: ComposerLook | null; placeholder?: string | null; queued?: Queued[] | null; show?: Expr | null; values?: Record<string, unknown> | null; working?: Working | null };
+export type Composer = { action: string; acts?: Record<string, string> | null; add?: Act | null; caret?: SeriesColour | null; chips?: ComposerChip[] | null; dictating?: Dictating | null; id?: string | null; label?: string | null; look?: ComposerLook | null; placeholder?: string | null; queued?: Queued[] | null; show?: Expr | null; values?: Record<string, unknown> | null; working?: Working | null };
 
 export type ComposerChip = { all: string[]; cur?: string | null; icon?: string | null; name: string };
 
@@ -163,6 +163,8 @@ export type Diagram = { counts?: Record<string, number> | null; edges?: DiagramE
 export type DiagramEdge = { from: string; to: string };
 
 export type DiagramLayout = "states" | "layers";
+
+export type Dictating = { heard?: string | null; level?: number | null; send: string; stop: string };
 
 export type Diff = { added?: number | null; file: string; folded?: boolean | null; from?: string | null; hunks: Hunk[]; id?: string | null; removed?: number | null; show?: Expr | null; status?: DiffStatus | null; summary?: string | null; trimmed?: DiffTrim | null };
 

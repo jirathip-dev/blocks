@@ -7029,6 +7029,82 @@
           }
         ]
       },
+      "dictating": {
+        "heard": "and tell the team the stage tests pass",
+        "level": 0.6,
+        "send": "dictate-send",
+        "stop": "dictate-stop"
+      },
+      "fallback": {
+        "title": "composer"
+      },
+      "id": "pill-dictating",
+      "look": "pill",
+      "placeholder": "Message",
+      "type": "composer",
+      "values": {
+        "text": "Ship the fix tonight?"
+      }
+    },
+    {
+      "action": "say",
+      "acts": {
+        "call": "call",
+        "mic": "dictate"
+      },
+      "add": {
+        "label": "More",
+        "menu": [
+          {
+            "action": "photo",
+            "label": "Photo"
+          },
+          {
+            "action": "file",
+            "label": "File"
+          },
+          {
+            "action": "poll",
+            "label": "Poll"
+          }
+        ]
+      },
+      "dictating": {
+        "level": 0.1,
+        "send": "dictate-send",
+        "stop": "dictate-stop"
+      },
+      "fallback": {
+        "title": "composer"
+      },
+      "id": "pill-dictating-quiet",
+      "look": "pill",
+      "placeholder": "Message",
+      "type": "composer"
+    },
+    {
+      "action": "say",
+      "acts": {
+        "call": "call",
+        "mic": "dictate"
+      },
+      "add": {
+        "label": "More",
+        "menu": [
+          {
+            "action": "photo",
+            "label": "Photo"
+          },
+          {
+            "action": "file",
+            "label": "File"
+          },
+          {
+            "action": "poll",
+            "label": "Poll"
+          }
+        ]
+      },
       "caret": "teal",
       "fallback": {
         "title": "composer"

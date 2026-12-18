@@ -110,17 +110,21 @@ internal struct ComposerBlock: View {
                     above
                     if profile?.personal != true || !hasAddMenu { chips }
                     suggestions
-                    pill
-                        .opacity(profile?.voice == nil ? 1 : 0)
-                        .allowsHitTesting(profile?.voice?.locked != true)
-                        .accessibilityHidden(profile?.voice != nil)
-                        .overlay {
-                            if let bar = profile?.voice {
-                                RecordingBar(bar: bar, post: record)
-                                    .transition(voiceMotion == nil ? .identity : .opacity.combined(with: .scale(scale: 0.96, anchor: .trailing)))
+                    if let on = block.dictating {
+                        DictatingBar(on: on, typed: draft) { post($0, $1) }
+                    } else {
+                        pill
+                            .opacity(profile?.voice == nil ? 1 : 0)
+                            .allowsHitTesting(profile?.voice?.locked != true)
+                            .accessibilityHidden(profile?.voice != nil)
+                            .overlay {
+                                if let bar = profile?.voice {
+                                    RecordingBar(bar: bar, post: record)
+                                        .transition(voiceMotion == nil ? .identity : .opacity.combined(with: .scale(scale: 0.96, anchor: .trailing)))
+                                }
                             }
-                        }
-                        .animation(voiceMotion, value: profile?.voice != nil)
+                            .animation(voiceMotion, value: profile?.voice != nil)
+                    }
                 }
             } else {
                 box

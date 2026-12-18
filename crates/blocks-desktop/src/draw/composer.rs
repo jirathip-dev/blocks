@@ -2,7 +2,7 @@ use std::collections::BTreeMap;
 
 use std::f32::consts::{FRAC_PI_2, FRAC_PI_4};
 
-use blocks_core::{Composer, ComposerChip, ComposerLook, Fields, Queued};
+use blocks_core::{Composer, ComposerChip, ComposerLook, Dictating, Fields, Queued};
 use egui::emath::Numeric;
 use egui::{
     vec2, Align, Button, Color32, CornerRadius, Frame, Key, Label, Layout, Margin, Response, RichText, Stroke,
@@ -47,7 +47,10 @@ fn draw(b: &Composer, ui: &mut Ui, cx: &mut Cx<'_>) {
             queued(b, q, &mut d, ui, cx);
         }
         pill_chips(b, &mut d, ui, cx);
-        pill(b, &mut d, ui, cx);
+        match &b.dictating {
+            Some(on) => dictating(b, on, &d, ui, cx),
+            None => pill(b, &mut d, ui, cx),
+        }
     } else {
         let look = cx.look;
         let r = if look.radius() == CornerRadius::ZERO {
@@ -319,6 +322,73 @@ fn pill(b: &Composer, d: &mut Draft, ui: &mut Ui, cx: &mut Cx<'_>) {
             }
         });
     });
+}
+
+fn dictating(b: &Composer, on: &Dictating, d: &Draft, ui: &mut Ui, cx: &mut Cx<'_>) {
+    let (typed, heard) = (d.text.trim(), on.heard.as_deref().unwrap_or_default().trim());
+    let text = [typed, heard].into_iter().filter(|t| !t.is_empty()).collect::<Vec<_>>().join(" ");
+    let level = on.level.as_ref().and_then(serde_json::Number::as_f64).unwrap_or(0.0).clamp(0.0, 1.0);
+    let look = cx.look;
+    let frame = look.floating(ui).unwrap_or_else(|| look.surface(ui, None));
+    frame.show(ui, |ui| {
+        ui.set_width(ui.available_width());
+        let row = ui.text_style_height(&TextStyle::Body);
+        egui::ScrollArea::vertical()
+            .id_salt("heard")
+            .max_height(row * 3.0 + ui.spacing().item_spacing.y * 2.0)
+            .stick_to_bottom(true)
+            .show(ui, |ui| {
+                let mut job = egui::text::LayoutJob::default();
+                job.wrap.max_width = ui.available_width();
+                let font = TextStyle::Body.resolve(ui.style());
+                if !typed.is_empty() {
+                    job.append(typed, 0.0, egui::TextFormat::simple(font.clone(), look.mute(ui)));
+                    job.append(" ", 0.0, egui::TextFormat::simple(font.clone(), look.mute(ui)));
+                }
+                job.append(heard, 0.0, egui::TextFormat::simple(font, look.fg(ui)));
+                bidi::para(ui, job);
+            });
+        ui.horizontal(|ui| {
+            let room = ui.available_width() - wide(ui, &["Stop", "Send"]);
+            meter(ui, cx, room, level);
+            let stop = round_said(ui, cx, "stop", &on.stop, ("Stop", "Stop and edit"), (true, false));
+            let go = round_said(ui, cx, "send", &on.send, ("Send", "Send"), (!heard.is_empty(), true));
+            let free = ui.memory(|m| m.focused().is_none());
+            let (esc, ret) = ui.input(|i| (free && i.key_pressed(Key::Escape), free && i.key_pressed(Key::Enter)));
+            let said = Fields::from_iter([("text".into(), Value::from(text))]);
+            if stop.clicked() || esc {
+                post(b, cx, &on.stop, said);
+            } else if (go.clicked() || ret) && !heard.is_empty() {
+                cx.sent = true;
+                post(b, cx, &on.send, said);
+            }
+        });
+    });
+}
+
+fn meter(ui: &mut Ui, cx: &Cx<'_>, room: f32, level: f64) {
+    let tone = cx.look.tone(ui, Some(&blocks_core::Tone::Ok));
+    let (rect, _) = ui.allocate_exact_size(vec2(room.max(0.0), 16.0), egui::Sense::hover());
+    for (i, k) in [0.6_f32, 0.8, 0.6, 1.0, 0.6, 0.8, 0.6].into_iter().enumerate() {
+        let n = f32::from(u8::try_from(i).unwrap_or_default());
+        let h = rect.height() * (0.15 + f32::from_f64(level) * 0.85 * k);
+        let at = egui::pos2(rect.left() + 3.0 + n * 6.0, rect.center().y);
+        ui.painter().line_segment([at - vec2(0.0, h / 2.0), at + vec2(0.0, h / 2.0)], (3.0, tone));
+    }
+}
+
+fn round_said(ui: &mut Ui, cx: &mut Cx<'_>, part: &str, action: &str, (label, said): (&str, &str), (on, lead): (bool, bool)) -> Response {
+    let k = key(cx, part);
+    let look = cx.look;
+    let face = RichText::new(label);
+    let b = if lead {
+        Button::new(bidi::text(ui, face.color(Color32::WHITE))).fill(look.link(ui))
+    } else {
+        Button::new(bidi::text(ui, face))
+    };
+    let r = act::pressed(ui, cx, k.as_deref(), on && cx.on && cx.act_on(Some(action)), Some(action), b.min_size(vec2(TAP, TAP)));
+    ui.ctx().accesskit_node_builder(r.id, |n| n.set_label(said));
+    r
 }
 
 fn round(ui: &mut Ui, cx: &mut Cx<'_>, part: &str, action: Option<&str>, label: &str, said: &str) -> Response {

@@ -1,0 +1,33 @@
+{
+  "type": "composer",
+  "id": "pill-dictating-quiet",
+  "action": "say",
+  "placeholder": "Message",
+  "acts": {
+    "call": "call",
+    "mic": "dictate"
+  },
+  "look": "pill",
+  "add": {
+    "label": "More",
+    "menu": [
+      {
+        "label": "Photo",
+        "action": "photo"
+      },
+      {
+        "label": "File",
+        "action": "file"
+      },
+      {
+        "label": "Poll",
+        "action": "poll"
+      }
+    ]
+  },
+  "dictating": {
+    "level": 0.1,
+    "stop": "dictate-stop",
+    "send": "dictate-send"
+  }
+}

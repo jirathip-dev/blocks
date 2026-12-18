@@ -10,6 +10,7 @@ import { acts } from "../act.ts";
 import { type Ctx, obj, warnNoFile } from "../ctx.ts";
 import { btn, el, h } from "../dom.ts";
 import { menu } from "../menu.ts";
+import { dictating } from "./composer/dictating.ts";
 
 type Draft = { files: FileRow[]; picks: Blk; nonce?: string | undefined; q?: number; st?: string | undefined; steer?: boolean; stopping?: boolean };
 const drafts = new Map<string, Draft>();
@@ -215,8 +216,7 @@ export function composer(b: Composer, c: Ctx): HTMLElement {
   }
   function draw() {
     if (!b.working) d.stopping = d.steer = false;
-    const top: HTMLElement[] = [];
-    if (b.working) top.push(working());
+    const top: HTMLElement[] = b.working ? [working()] : [];
     top.push(...(b.queued ?? []).map(queued));
     if (d.files.length) top.push(attached(d, draw));
     if (d.st) top.push(status());
@@ -231,10 +231,11 @@ export function composer(b: Composer, c: Ctx): HTMLElement {
       const pick = (v: string) => ((d.picks[n] = v), draw());
       picks.append(iconed(chip(n, ch.all, String(d.picks[n] ?? ch.cur ?? ""), act("model"), post, pick), ch.icon));
     }
-    for (const k of Array.from(f.children)) if (k !== row) k.remove();
-    if (row.parentNode !== f) f.append(row);
+    const main = pill && b.dictating ? dictating(b.dictating, ta.value, post, () => (d.nonce ??= nonce())) : row;
+    for (const k of Array.from(f.children)) if (k !== main) k.remove();
+    if (main.parentNode !== f) f.append(main);
     if (pill && picks.childElementCount) top.push(picks);
-    row.before(...top);
+    main.before(...top);
     if (!pill && picks.childElementCount) row.after(picks);
   }
   draw();

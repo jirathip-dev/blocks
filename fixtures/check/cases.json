@@ -3604,6 +3604,86 @@
   {
     "app": [],
     "faults": [],
+    "name": "fixtures/blocks/composer-pill-dictating-quiet.json",
+    "screen": {
+      "action": "say",
+      "acts": {
+        "call": "call",
+        "mic": "dictate"
+      },
+      "add": {
+        "label": "More",
+        "menu": [
+          {
+            "action": "photo",
+            "label": "Photo"
+          },
+          {
+            "action": "file",
+            "label": "File"
+          },
+          {
+            "action": "poll",
+            "label": "Poll"
+          }
+        ]
+      },
+      "dictating": {
+        "level": 0.1,
+        "send": "dictate-send",
+        "stop": "dictate-stop"
+      },
+      "id": "pill-dictating-quiet",
+      "look": "pill",
+      "placeholder": "Message",
+      "type": "composer"
+    }
+  },
+  {
+    "app": [],
+    "faults": [],
+    "name": "fixtures/blocks/composer-pill-dictating.json",
+    "screen": {
+      "action": "say",
+      "acts": {
+        "call": "call",
+        "mic": "dictate"
+      },
+      "add": {
+        "label": "More",
+        "menu": [
+          {
+            "action": "photo",
+            "label": "Photo"
+          },
+          {
+            "action": "file",
+            "label": "File"
+          },
+          {
+            "action": "poll",
+            "label": "Poll"
+          }
+        ]
+      },
+      "dictating": {
+        "heard": "and tell the team the stage tests pass",
+        "level": 0.6,
+        "send": "dictate-send",
+        "stop": "dictate-stop"
+      },
+      "id": "pill-dictating",
+      "look": "pill",
+      "placeholder": "Message",
+      "type": "composer",
+      "values": {
+        "text": "Ship the fix tonight?"
+      }
+    }
+  },
+  {
+    "app": [],
+    "faults": [],
     "name": "fixtures/blocks/composer-pill-typing.json",
     "screen": {
       "action": "say",
@@ -19417,7 +19497,7 @@
       {
         "at": [
           "/blocks/48",
-          "/blocks/130"
+          "/blocks/132"
         ],
         "fault": "twice",
         "id": "backdrop"
@@ -19425,7 +19505,7 @@
       {
         "at": [
           "/blocks/8",
-          "/blocks/133"
+          "/blocks/135"
         ],
         "fault": "twice",
         "id": "bar"
@@ -19433,7 +19513,7 @@
       {
         "at": [
           "/blocks/2",
-          "/blocks/137"
+          "/blocks/139"
         ],
         "fault": "twice",
         "id": "side"
@@ -19441,7 +19521,7 @@
       {
         "at": [
           "/blocks/2/blocks/0",
-          "/blocks/144"
+          "/blocks/146"
         ],
         "fault": "twice",
         "id": "lines"
@@ -19449,7 +19529,7 @@
       {
         "at": [
           "/blocks/11",
-          "/blocks/172"
+          "/blocks/174"
         ],
         "fault": "twice",
         "id": "chat"
@@ -19457,7 +19537,7 @@
       {
         "at": [
           "/blocks/56/rows/3",
-          "/blocks/175"
+          "/blocks/177"
         ],
         "fault": "twice",
         "id": "owner"
@@ -19465,7 +19545,7 @@
       {
         "at": [
           "/blocks/46",
-          "/blocks/182"
+          "/blocks/184"
         ],
         "fault": "twice",
         "id": "trace"
@@ -19473,7 +19553,7 @@
       {
         "at": [
           "/blocks/46/blocks/1",
-          "/blocks/182/blocks/1"
+          "/blocks/184/blocks/1"
         ],
         "fault": "twice",
         "id": "trace-edit"
@@ -19481,7 +19561,7 @@
       {
         "at": [
           "/blocks/17",
-          "/blocks/197"
+          "/blocks/199"
         ],
         "fault": "twice",
         "id": "bare"
@@ -19489,7 +19569,7 @@
       {
         "at": [
           "/blocks/67",
-          "/blocks/210"
+          "/blocks/212"
         ],
         "fault": "twice",
         "id": "card"
@@ -19497,7 +19577,7 @@
       {
         "at": [
           "/blocks/9/blocks/0",
-          "/blocks/212"
+          "/blocks/214"
         ],
         "fault": "twice",
         "id": "runs"
@@ -19505,7 +19585,7 @@
       {
         "at": [
           "/blocks/56/rows/2",
-          "/blocks/221"
+          "/blocks/223"
         ],
         "fault": "twice",
         "id": "status"
@@ -26547,6 +26627,82 @@
           "values": {
             "text": "Ship the fix tonight?"
           }
+        },
+        {
+          "action": "say",
+          "acts": {
+            "call": "call",
+            "mic": "dictate"
+          },
+          "add": {
+            "label": "More",
+            "menu": [
+              {
+                "action": "photo",
+                "label": "Photo"
+              },
+              {
+                "action": "file",
+                "label": "File"
+              },
+              {
+                "action": "poll",
+                "label": "Poll"
+              }
+            ]
+          },
+          "dictating": {
+            "heard": "and tell the team the stage tests pass",
+            "level": 0.6,
+            "send": "dictate-send",
+            "stop": "dictate-stop"
+          },
+          "fallback": {
+            "title": "composer"
+          },
+          "id": "pill-dictating",
+          "look": "pill",
+          "placeholder": "Message",
+          "type": "composer",
+          "values": {
+            "text": "Ship the fix tonight?"
+          }
+        },
+        {
+          "action": "say",
+          "acts": {
+            "call": "call",
+            "mic": "dictate"
+          },
+          "add": {
+            "label": "More",
+            "menu": [
+              {
+                "action": "photo",
+                "label": "Photo"
+              },
+              {
+                "action": "file",
+                "label": "File"
+              },
+              {
+                "action": "poll",
+                "label": "Poll"
+              }
+            ]
+          },
+          "dictating": {
+            "level": 0.1,
+            "send": "dictate-send",
+            "stop": "dictate-stop"
+          },
+          "fallback": {
+            "title": "composer"
+          },
+          "id": "pill-dictating-quiet",
+          "look": "pill",
+          "placeholder": "Message",
+          "type": "composer"
         },
         {
           "action": "say",

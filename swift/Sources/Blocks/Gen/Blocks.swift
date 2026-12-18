@@ -1309,6 +1309,7 @@ public struct Composer: Codable, Equatable, Sendable {
     public var add: Act?
     public var caret: SeriesColour?
     public var chips: [ComposerChip]?
+    public var dictating: Dictating?
     public var id: String?
     public var label: String?
     public var look: ComposerLook?
@@ -1318,12 +1319,13 @@ public struct Composer: Codable, Equatable, Sendable {
     public var values: [String: JSONValue]?
     public var working: Working?
 
-    public init(action: String, acts: [String: String]? = nil, add: Act? = nil, caret: SeriesColour? = nil, chips: [ComposerChip]? = nil, id: String? = nil, label: String? = nil, look: ComposerLook? = nil, placeholder: String? = nil, queued: [Queued]? = nil, show: Expr? = nil, values: [String: JSONValue]? = nil, working: Working? = nil) {
+    public init(action: String, acts: [String: String]? = nil, add: Act? = nil, caret: SeriesColour? = nil, chips: [ComposerChip]? = nil, dictating: Dictating? = nil, id: String? = nil, label: String? = nil, look: ComposerLook? = nil, placeholder: String? = nil, queued: [Queued]? = nil, show: Expr? = nil, values: [String: JSONValue]? = nil, working: Working? = nil) {
         self.action = action
         self.acts = acts
         self.add = add
         self.caret = caret
         self.chips = chips
+        self.dictating = dictating
         self.id = id
         self.label = label
         self.look = look
@@ -1525,6 +1527,20 @@ public struct DiagramLayout: RawRepresentable, Hashable, Codable, Equatable, Sen
     public static let states = Self(rawValue: "states")
     public static let layers = Self(rawValue: "layers")
     public static let all: [Self] = [.states, .layers]
+}
+
+public struct Dictating: Codable, Equatable, Sendable {
+    public var heard: String?
+    public var level: Double?
+    public var send: String
+    public var stop: String
+
+    public init(heard: String? = nil, level: Double? = nil, send: String, stop: String) {
+        self.heard = heard
+        self.level = level
+        self.send = send
+        self.stop = stop
+    }
 }
 
 public struct Diff: Codable, Equatable, Sendable {

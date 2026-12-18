@@ -27,3 +27,14 @@
 @media (prefers-reduced-motion:reduce){.cmp[data-variant=pill] .mnu:popover-open{animation:b-enter calc(var(--enter) * var(--motion,1)) var(--ease)!important}}
 .cmp .pkc{flex:1;min-width:0;display:flex;align-items:center;gap:var(--s1)}
 .cmp .pki{flex:none;color:var(--mute)}
+.cmp .cpd{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2);padding:var(--s2) var(--s3);border-radius:var(--radius)}
+.cmp .cpd:focus{outline:0}
+.cmp .cpd-l{flex:1 1 100%;display:flex;flex-direction:column;justify-content:flex-end;max-height:3lh;overflow:hidden;line-height:1.4}
+.cmp .cpd-t{margin:0;overflow-wrap:anywhere}
+.cmp .cpd-f{color:var(--mute)}
+.cmp .cpd-r{flex:1;display:flex;align-items:center;gap:var(--s2)}
+.cmp .cpd-w{flex:1;display:inline-flex;align-items:center;gap:var(--ring);height:var(--s4)}
+.cmp .cpd-w>i{width:var(--mark);height:100%;border-radius:var(--ring);background:var(--g);transform:scaleY(calc(.15 + var(--lv,0) * .85 * var(--k,1)));transition:transform calc(var(--enter) * var(--motion,1)) var(--ease)}
+.cmp .cpd-w>i:nth-child(odd){--k:.6}.cmp .cpd-w>i:nth-child(4){--k:1}.cmp .cpd-w>i:nth-child(3),.cmp .cpd-w>i:nth-child(5){--k:.8}
+.cmp .cpd-r>button{flex:none;min-height:var(--hit);border-radius:var(--r-pill,var(--radius))}
+.cmp .cpd-r>button:disabled{opacity:.5}

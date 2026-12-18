@@ -913,6 +913,16 @@ wire! {
 }
 
 wire! {
+    /// A composer's dictation in progress, drawn in place of its pill: the words `heard` so far after the field's text, up to 3 lines; a waveform at `level`, from 0 to 1; a plain Stop (`Esc`, named "Stop and edit") sending `stop` and a primary Send (`Return`) sending `send`, each with `values.text`, the field's text and the words heard; Send is disabled while nothing is heard.
+    pub struct Dictating {
+        heard: Option<String>,
+        level: Option<Number>,
+        stop: String,
+        send: String,
+    }
+}
+
+wire! {
     /// What a message's speaker is doing now: a short phrase and when it began; a sheen sweeps across it by default (`shimmer: false` turns it off, `shimmer: true` draws one quiet line), still under reduced motion.
     pub struct Activity {
         phrase: String,

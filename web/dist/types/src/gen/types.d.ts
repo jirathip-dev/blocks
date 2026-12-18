@@ -507,6 +507,7 @@ export type Composer = {
     add?: Act | null;
     caret?: SeriesColour | null;
     chips?: ComposerChip[] | null;
+    dictating?: Dictating | null;
     id?: string | null;
     label?: string | null;
     look?: ComposerLook | null;
@@ -580,6 +581,12 @@ export type DiagramEdge = {
     to: string;
 };
 export type DiagramLayout = "states" | "layers";
+export type Dictating = {
+    heard?: string | null;
+    level?: number | null;
+    send: string;
+    stop: string;
+};
 export type Diff = {
     added?: number | null;
     file: string;

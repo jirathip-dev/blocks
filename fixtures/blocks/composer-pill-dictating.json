@@ -1,0 +1,37 @@
+{
+  "type": "composer",
+  "id": "pill-dictating",
+  "action": "say",
+  "placeholder": "Message",
+  "acts": {
+    "call": "call",
+    "mic": "dictate"
+  },
+  "values": {
+    "text": "Ship the fix tonight?"
+  },
+  "look": "pill",
+  "add": {
+    "label": "More",
+    "menu": [
+      {
+        "label": "Photo",
+        "action": "photo"
+      },
+      {
+        "label": "File",
+        "action": "file"
+      },
+      {
+        "label": "Poll",
+        "action": "poll"
+      }
+    ]
+  },
+  "dictating": {
+    "heard": "and tell the team the stage tests pass",
+    "level": 0.6,
+    "stop": "dictate-stop",
+    "send": "dictate-send"
+  }
+}

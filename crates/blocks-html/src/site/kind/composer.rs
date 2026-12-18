@@ -31,7 +31,10 @@ pub(super) fn draw(w: &mut W<'_>, b: &Value) {
     let f = w.post(b.get("id"), &shown(b.get("action")), &fields(&[b.get("values")]));
     if get(b, "look") == Some("pill") {
         chips(w, b, &f);
-        pill(w, b, &f, &act);
+        match b.get("dictating").filter(|d| d.is_object()) {
+            Some(d) => dictating(w, b, d),
+            None => pill(w, b, &f, &act),
+        }
     } else {
         row(w, b, &f);
         chips(w, b, &f);
@@ -104,6 +107,38 @@ fn pill(w: &mut W<'_>, b: &Value, f: &str, act: &dyn Fn(&str) -> String) {
         w.close("span");
     }
     w.close("button");
+    w.close("div");
+}
+
+fn dictating(w: &mut W<'_>, b: &Value, d: &Value) {
+    let values = fields(&[b.get("values")]);
+    let typed = values.get("text").and_then(Value::as_str).unwrap_or_default().trim().to_string();
+    let heard = shown(d.get("heard")).trim().to_string();
+    let text = [typed.as_str(), heard.as_str()].iter().filter(|t| !t.is_empty()).copied().collect::<Vec<_>>().join(" ");
+    let level = d.get("level").and_then(Value::as_f64).unwrap_or(0.0).clamp(0.0, 1.0);
+    let said = fields(&[b.get("values"), Some(&one("text", Some(&Value::String(text))))]);
+    w.open("div", "cpd as-surface", &[("role", "group"), ("aria-label", "Dictating")]);
+    w.open("div", "cpd-l", &[]);
+    w.open("p", "cpd-t", &[]);
+    if !typed.is_empty() {
+        w.el("span", "cpd-f", &typed);
+        w.text(" ");
+    }
+    w.el("span", "cpd-h", &heard);
+    w.close("p");
+    w.close("div");
+    w.open("div", "cpd-r", &[]);
+    w.open("span", "cpd-w", &[("aria-hidden", "true"), ("style", &format!("--lv:{level}"))]);
+    for _ in 0..7 {
+        w.el("i", "", "");
+    }
+    w.close("span");
+    w.kbd = vec!["Esc".into()];
+    w.submit("Stop", "cpd-s", b.get("id"), get(d, "stop").unwrap_or_default(), &said, &[("aria-label", "Stop and edit")]);
+    w.kbd = vec!["↩".into()];
+    let off: &[(&str, &str)] = if heard.is_empty() { &[("disabled", "")] } else { &[] };
+    w.submit("Send", "primary cpd-g", b.get("id"), get(d, "send").unwrap_or_default(), &said, off);
+    w.close("div");
     w.close("div");
 }
 

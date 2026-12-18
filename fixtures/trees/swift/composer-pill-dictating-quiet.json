@@ -1,0 +1,9 @@
+{
+  "kind": "composer",
+  "id": "pill-dictating-quiet",
+  "variant": "pill",
+  "drawn": "fallback",
+  "role": "group",
+  "name": "Message",
+  "children": []
+}

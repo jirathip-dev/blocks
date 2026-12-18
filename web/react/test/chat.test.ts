@@ -89,6 +89,30 @@ test("box composers open app pickers and post add menu actions in both renderers
   await p.close();
 });
 
+test("a dictating composer draws the same words, waveform, Stop and Send in both renderers, and each sends its own action", async () => {
+  const p = await paired(browser);
+  const quiet = JSON.parse(read("../../../fixtures/blocks/composer-pill-dictating-quiet.json"));
+  for (const heard of [null, "hello there"]) {
+    const b = { ...quiet, dictating: { ...quiet.dictating, heard } };
+    await markup(p, { type: "screen", id: "s", blocks: [b] });
+    const [html, react] = await p.evaluate(() => {
+      const seen = (e) => [e.tagName, e.className, e.getAttributeNames().filter((n) => n === "role" || n === "disabled" || n.startsWith("aria-") || n.startsWith("data-")).sort().map((n) => `${n}=${e.getAttribute(n)}`), e.textContent];
+      return ["#html", "#react"].map((r) => [...document.querySelectorAll(`${r} .cpd, ${r} .cpd *`)].map(seen));
+    });
+    deepStrictEqual(react, html, String(heard));
+    strictEqual(html.filter(([tag, , at]) => tag === "BUTTON" && at.includes("disabled=")).length, heard ? 0 : 1, String(heard));
+  }
+  for (const root of ["#html", "#react"]) {
+    await p.click(`${root} [aria-label="Stop and edit"]`, { timeout: 3000 });
+    await p.click(`${root} .cpd-g`, { timeout: 3000 });
+  }
+  const [posts, sent] = await p.evaluate(() => [window.posts, window.sent]);
+  for (const actions of [posts, sent]) {
+    deepStrictEqual(actions.map((a) => [a.action, a.values.text]), [["dictate-stop", "hello there"], ["dictate-send", "hello there"]]);
+  }
+  await p.close();
+});
+
 test("data-terminal-drawer fits React BlocksView and HTML mount hosts in standards mode under scoped and unscoped CSS", async () => {
   for (const mode of ["react", "mount"]) {
     for (const cssKind of ["scoped", "unscoped"]) {

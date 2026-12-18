@@ -1,4 +1,4 @@
-use crate::support::run::{fixture, run, sent};
+use crate::support::run::{fixture, key, run, sent};
 use blocks_desktop::{Kit, Look, Stage};
 use egui::accesskit::{Rect, TreeUpdate};
 use egui::{Order, RawInput};
@@ -113,4 +113,44 @@ fn box_add_menu_and_external_model_picker_dispatch_distinct_actions() {
         r.pass(vec![]);
     }
     assert_eq!(sent(&r.press("Poll"))[0].1, "poll");
+}
+
+#[test]
+fn dictating_replaces_the_pill_and_stop_and_send_post_their_own_actions_with_the_words() {
+    let mut r = run(fixture("composer-pill-dictating.json"));
+    assert!(!r.has("Dictate"));
+    assert!(r.has("Ship the fix tonight? and tell the team the stage tests pass"));
+    assert_eq!(r.node("Stop and edit").author_id(), Some("action:dictate-stop"));
+    assert!(!r.node("Send").is_disabled());
+    let s = sent(&r.press("Stop and edit"));
+    assert_eq!(s[0].1, "dictate-stop");
+    assert_eq!(
+        s[0].2["text"],
+        "Ship the fix tonight? and tell the team the stage tests pass"
+    );
+    let s = sent(&r.press("Send"));
+    assert_eq!(s[0].1, "dictate-send");
+    assert_eq!(
+        s[0].2["text"],
+        "Ship the fix tonight? and tell the team the stage tests pass"
+    );
+    assert_eq!(
+        sent(&r.pass(vec![key(egui::Key::Escape, egui::Modifiers::NONE)]))[0].1,
+        "dictate-stop"
+    );
+    assert_eq!(
+        sent(&r.pass(vec![key(egui::Key::Enter, egui::Modifiers::NONE)]))[0].1,
+        "dictate-send"
+    );
+}
+
+#[test]
+fn dictating_with_nothing_heard_draws_send_disabled_and_return_sends_nothing() {
+    let mut r = run(fixture("composer-pill-dictating-quiet.json"));
+    assert!(r.node("Send").is_disabled());
+    assert_eq!(
+        sent(&r.pass(vec![key(egui::Key::Enter, egui::Modifiers::NONE)])),
+        vec![]
+    );
+    assert_eq!(sent(&r.press("Stop and edit"))[0].1, "dictate-stop");
 }

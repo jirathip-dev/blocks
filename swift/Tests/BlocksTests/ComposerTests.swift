@@ -31,6 +31,17 @@ final class ComposerTests: XCTestCase {
         XCTAssertNotNil(UUID(uuidString: c))
     }
 
+    func testADictationSendsTheFieldsTextThenTheWordsHeardAndOnlySendsOnceAWordIsHeard() {
+        let on = Dictating(heard: " and the tests pass ", level: 4, send: "dictate-send", stop: "dictate-stop")
+        let d = Dictation(on, typed: "Ship it ")
+        XCTAssertEqual([d.text, d.heard], ["Ship it and the tests pass", "and the tests pass"])
+        XCTAssertEqual(d.level, 1)
+        XCTAssertTrue(d.sends)
+        let quiet = Dictation(Dictating(heard: "  ", send: "s", stop: "x"), typed: "draft")
+        XCTAssertEqual([quiet.text, quiet.level.description], ["draft", "0.0"])
+        XCTAssertFalse(quiet.sends)
+    }
+
     func testThePillsLastButtonIsCallWhileTheFieldIsEmptyAndSendOnceTextOrFilesArePresent() {
         let b = Composer(action: "say", acts: ["call": "ring", "mic": "dictate"], look: .pill)
         let empty = PillGo(b, draft: "  \n")

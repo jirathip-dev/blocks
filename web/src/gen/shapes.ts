@@ -3411,6 +3411,16 @@ export const defs: Record<string, Shape> = {
           "null"
         ]
       },
+      "dictating": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Dictating"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "id": {
         "type": [
           "string",
@@ -3875,6 +3885,33 @@ export const defs: Record<string, Shape> = {
         "type": "string"
       }
     ]
+  },
+  "Dictating": {
+    "properties": {
+      "heard": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "level": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "send": {
+        "type": "string"
+      },
+      "stop": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "stop",
+      "send"
+    ],
+    "type": "object"
   },
   "Diff": {
     "additionalProperties": true,

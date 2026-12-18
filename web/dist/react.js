@@ -4848,6 +4848,34 @@ function command({ b, hooks: hooks4 }) {
 // react/src/kinds/composer.ts
 import { createElement as createElement5, useContext as useContext13, useEffect as useEffect6, useLayoutEffect as useLayoutEffect3, useRef as useRef10, useState as useState13 } from "react";
 import { nonce as mint, send as upload } from "./core.js";
+
+// src/core/kind/dictating.ts
+var dictated = (typed4, d3) => [typed4.trim(), (d3.heard ?? "").trim()].filter(Boolean).join(" ");
+var dictationHeard = (d3) => !!d3.heard?.trim();
+var dictationLevel = (d3) => Math.min(1, Math.max(0, d3.level ?? 0));
+
+// react/src/kinds/composer/dictating.ts
+function dictating(b, row7, typed4, post2, nonce) {
+  const d3 = b.look === "pill" ? b.dictating : null;
+  if (!d3) return row7;
+  const text5 = dictated(typed4, d3);
+  const heard = dictationHeard(d3);
+  const halt = () => void post2(d3.stop, { text: text5 });
+  const send5 = () => void (heard && post2(d3.send, { text: text5, nonce: nonce() }));
+  const key4 = (e) => {
+    if (e.key === "Escape") halt();
+    else if (e.key === "Enter" && !e.shiftKey) send5();
+    else return;
+    e.preventDefault();
+  };
+  const said9 = h("p", "cpd-t", null, ...typed4.trim() ? [h("span", "cpd-f", null, typed4.trim()), " "] : [], h("span", "cpd-h", null, (d3.heard ?? "").trim()));
+  const wave = h("span", "cpd-w", { "aria-hidden": "true", style: { "--lv": String(dictationLevel(d3)) } }, ...Array.from({ length: 7 }, (_, i) => h("i", "", { key: i })));
+  const stop3 = btn("Stop", "cpd-s", void 0, d3.stop, { "aria-label": "Stop and edit", onClick: halt }, false, void 0, void 0, { kbd: ["Esc"] });
+  const go3 = btn("Send", "primary cpd-g", void 0, d3.send, { onClick: send5 }, !heard, void 0, void 0, { kbd: ["\u21A9"] });
+  return h("div", "cpd as-surface", { key: "cpd", role: "group", "aria-label": "Dictating", tabIndex: -1, onKeyDown: key4 }, h("div", "cpd-l", null, said9), h("div", "cpd-r", null, wave, stop3, go3));
+}
+
+// react/src/kinds/composer.ts
 var SAID = { sending: "sending\u2026", sent: "\u2713 sent", failed: "not sent" };
 function Pill({ b, post: post2 }) {
   const [, tick4] = useState13(0);
@@ -4998,7 +5026,8 @@ function composer({ b, hooks: hooks4 }) {
   const status3 = st ? h("p", `cs ${st === "failed" ? "r" : "m"}`, null, SAID[st] ?? "", ...retry) : null;
   const top4 = [b.working ? createElement5(Pill, { key: "pill", b, post: post2 }) : null, ...(b.queued ?? []).map((x) => queued(x, act3("steer"), act3("unqueue"), post2, edit2(x))), files.length ? createElement5(Attached, { key: "th", files, drop: drop3 }) : null, status3];
   const chose = (n, v) => act3("model") ? void post2(act3("model"), { [n]: v }) : setPicks((p) => ({ ...p, [n]: v }));
-  return h("div", "cmp", { ...hooks4, ref: root, "data-id": b.id ?? "" }, ...top4, row7, chips3(b, picks, chose, post2));
+  const main = dictating(b, row7, text5, post2, () => nonce.current ??= mint());
+  return h("div", "cmp", { ...hooks4, ref: root, "data-id": b.id ?? "" }, ...top4, main, chips3(b, picks, chose, post2));
 }
 
 // react/src/kinds/config.ts

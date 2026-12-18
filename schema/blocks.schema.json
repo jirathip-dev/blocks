@@ -3454,7 +3454,7 @@
     },
     "Composer": {
       "additionalProperties": true,
-      "description": "A message box: its send action, its chips and the messages queued; each send, queue or steer carries `values.nonce`, a fresh random id a retry repeats. `look: \"pill\"` draws a glass pill of +, the field, `acts.mic` and `acts.call`, call turning into send once text is typed, and + opening `add`'s menu. `caret` tints the field's text caret a categorical series colour, as a thread's avatar is; left out, the caret keeps the theme's.",
+      "description": "A message box: its send action, its chips and the messages queued; each send, queue or steer carries `values.nonce`, a fresh random id a retry repeats. `look: \"pill\"` draws a glass pill of +, the field, `acts.mic` and `acts.call`, call turning into send once text is typed, and + opening `add`'s menu; `dictating` replaces the pill while the mic listens. `caret` tints the field's text caret a categorical series colour, as a thread's avatar is; left out, the caret keeps the theme's.",
       "properties": {
         "action": {
           "type": "string"
@@ -3495,6 +3495,16 @@
           "type": [
             "array",
             "null"
+          ]
+        },
+        "dictating": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Dictating"
+            },
+            {
+              "type": "null"
+            }
           ]
         },
         "id": {
@@ -3996,6 +4006,34 @@
           "type": "string"
         }
       ]
+    },
+    "Dictating": {
+      "description": "A composer's dictation in progress, drawn in place of its pill: the words `heard` so far after the field's text, up to 3 lines; a waveform at `level`, from 0 to 1; a plain Stop (`Esc`, named \"Stop and edit\") sending `stop` and a primary Send (`Return`) sending `send`, each with `values.text`, the field's text and the words heard; Send is disabled while nothing is heard.",
+      "properties": {
+        "heard": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "level": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "send": {
+          "type": "string"
+        },
+        "stop": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "stop",
+        "send"
+      ],
+      "type": "object"
     },
     "Diff": {
       "additionalProperties": true,

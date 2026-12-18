@@ -8,6 +8,7 @@ import { type Ctx, Cx } from "../act.ts";
 import { btn, figure, type V } from "../draw.ts";
 import { menu } from "../menu.ts";
 import { h } from "../h.ts";
+import { dictating } from "./composer/dictating.ts";
 
 type Blk = Record<string, unknown>;
 type Post = (action: string, values: Blk) => Promise<boolean>;
@@ -170,5 +171,6 @@ export function composer({ b, hooks }: V<Composer>) {
   const status = st ? h("p", `cs ${st === "failed" ? "r" : "m"}`, null, SAID[st] ?? "", ...retry) : null;
   const top = [b.working ? createElement(Pill, { key: "pill", b, post }) : null, ...(b.queued ?? []).map((x) => queued(x, act("steer"), act("unqueue"), post, edit(x))), files.length ? createElement(Attached, { key: "th", files, drop }) : null, status];
   const chose = (n: string, v: string) => (act("model") ? void post(act("model"), { [n]: v }) : setPicks((p) => ({ ...p, [n]: v })));
-  return h("div", "cmp", { ...hooks, ref: root, "data-id": b.id ?? "" }, ...top, row, chips(b, picks, chose, post));
+  const main = dictating(b, row, text, post, () => (nonce.current ??= mint()));
+  return h("div", "cmp", { ...hooks, ref: root, "data-id": b.id ?? "" }, ...top, main, chips(b, picks, chose, post));
 }
