@@ -45,3 +45,47 @@ test("a read-only text field with lines keeps its line breaks, in React as in th
     await p.close();
   }
 });
+
+test("React edits Markdown and previews the same stored value", async () => {
+  const p = await drawn(browser, "react", { ...form, fields: [{ type: "text", name: "notes", label: "Notes", lines: 3, rich: true, preview: "markdown", value: "hello" }] }, { width: 390, height: 844 });
+  try {
+    p.setDefaultTimeout(4000);
+    await p.$eval("textarea", (t) => t.setSelectionRange(0, 5));
+    await p.click(".rt-bold");
+    deepStrictEqual(await p.inputValue("textarea"), "**hello**");
+    await p.click(".rtp label:last-child");
+    deepStrictEqual(await p.textContent(".rtv b"), "hello");
+    await p.click(".rtp label:first-child");
+    deepStrictEqual(await p.inputValue("textarea"), "**hello**");
+  } finally {
+    await p.close();
+  }
+});
+
+test("a React lines column draws rich text with its toolbar, sends a second text stacked under it, and formats it when locked", async () => {
+  const b = {
+    type: "lines", id: "q", name: "items", action: "check",
+    columns: [{ type: "text", name: "desc", label: "Description", lines: 2, rich: true, under: "note" }, { type: "text", name: "qty" }],
+    items: [{ id: "a", values: { desc: "**Pump**", note: "spare", qty: "1" } }],
+  };
+  const p = await drawn(browser, "react", b, { width: 390, height: 844 });
+  try {
+    p.setDefaultTimeout(4000);
+    const desc = 'textarea[name="items.0.desc"]';
+    deepStrictEqual(
+      [await p.inputValue(desc), await p.$eval(desc, (t) => t.rows), await p.inputValue('[aria-label="note, line 1"]'), await p.getAttribute(".lqc .rtb", "role")],
+      ["**Pump**", 2, "spare", "toolbar"],
+    );
+    await p.fill('[aria-label="note, line 1"]', "two spares");
+    await p.waitForFunction(() => window.sent.length > 0);
+    deepStrictEqual((await p.evaluate(() => window.sent.at(-1).values)).items[0].values, { desc: "**Pump**", note: "two spares", qty: "1" });
+  } finally {
+    await p.close();
+  }
+  const locked = await drawn(browser, "react", { ...b, columns: [{ ...b.columns[0], enabled: false }] }, { width: 390, height: 844 });
+  try {
+    deepStrictEqual(await locked.textContent('.lqv[data-cell="desc"] .rtv b'), "Pump");
+  } finally {
+    await locked.close();
+  }
+});

@@ -1,3 +1,5 @@
+import { Editor, formatted } from "./_rich.ts";
+import { word } from "./_view.ts";
 import { type ClipboardEvent, createElement, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { caret, codeDigits, type Field, grouped, kept, type TextField, ungrouped } from "../../../src/core/index.ts";
 import { h } from "../h.ts";
@@ -5,6 +7,7 @@ import { affixPair, edged, focusFrame, input } from "./_input.ts";
 import type { FieldCx, FieldView } from "./_view.ts";
 
 function Box({ x, c, attrs, lines }: { x: TextField; c: FieldCx; attrs: Record<string, unknown>; lines: number }) {
+  const [preview, setPreview] = useState(false);
   const t = useRef<HTMLTextAreaElement | null>(null);
   const value = c.value == null ? "" : String(c.value);
   useLayoutEffect(() => {
@@ -24,6 +27,13 @@ function Box({ x, c, attrs, lines }: { x: TextField; c: FieldCx; attrs: Record<s
     return () => observer.disconnect();
   }, [value, lines]);
   const own = { ref: t, rows: Math.max(1, lines), maxLength: x.max ?? undefined, value, placeholder: x.placeholder ?? "", autoComplete: "off", "data-was": String(x.value ?? ""), "data-draft": c.key + x.name };
+  if (x.rich || x.preview) {
+    if (x.rich && x.enabled === false) return h("span", "ml rt", null, formatted(value, c.locale));
+    const tabs = x.preview ? h("span", "sgt rtp", { role: "radiogroup", "aria-label": x.label ?? x.name },
+      ...["write", "preview"].map((key) => h("label", "", { key }, h("input", "", { type: "radio", name: `${c.key}${x.name}~view`, value: key, checked: preview === (key === "preview"), onChange: () => setPreview(key === "preview") }), h("span", "", null, word(c, key))))) : null;
+    return h("span", "ml rt", null, tabs, createElement(Editor, { locale: c.locale, attrs: { ...attrs, ...own, "aria-label": x.label ?? x.name }, value, put: c.put, rich: !!x.rich, hidden: preview }), preview ? formatted(value, c.locale) : null,
+      x.max == null ? null : h("span", "mc", null, `${value.length}/${String(x.max)}`));
+  }
   const typed = (e: { target: { value: string } }) => c.put(e.target.value);
   return h(
     "span",

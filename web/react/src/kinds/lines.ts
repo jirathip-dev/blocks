@@ -1,6 +1,7 @@
-import { type ReactNode, useContext, useLayoutEffect, useReducer, useRef } from "react";
+import { Editor, formatted } from "../fields/_rich.ts";
+import { createElement, type ReactNode, useContext, useLayoutEffect, useReducer, useRef } from "react";
 import type { Field, LineItem, Lines } from "../../../src/core/index.ts";
-import { balance, drop, errors, fixed, folds, hint, holds, label, mark, minor, money, note, num, ro, rows, type Sheet, shown, tools, total } from "../../../src/core/kind/lines.ts";
+import { balance, drop, errors, fixed, folds, hint, holds, label, mark, minor, money, note, num, ro, rows, type Sheet, shown, tools, total, under } from "../../../src/core/kind/lines.ts";
 import { type Ctx, Cx } from "../act.ts";
 import { kids } from "../block.ts";
 import { btn, type V } from "../draw.ts";
@@ -53,8 +54,21 @@ function input(k: Live, r: LineItem, i: number, x: Field, bad: string) {
 }
 
 function box(k: Live, r: LineItem, i: number, x: Field, bad: string) {
-  const v = ro(k, x) ? h("span", "lqv", { "data-row": r.id, "data-cell": x.name }, shown(k, r, x)) : input(k, r, i, x, bad);
-  return h("label", `lqc${num(k, x) ? " num" : ""}${ro(k, x) ? " ro" : ""}${bad ? ` ${bad}` : ""}`, { key: x.name }, h("span", "lqk", null, label(x)), v);
+  const rich = x.type === "text" && x.rich;
+  const second = under(x);
+  const write = (name: string, value: string) => {
+    r.values[name] = value;
+    k.redraw();
+    k.check();
+  };
+  const cell = () => {
+    if (ro(k, x)) return h("span", "lqv", { "data-row": r.id, "data-cell": x.name }, rich ? formatted(shown(k, r, x), k.cx.locale) : shown(k, r, x));
+    if (!rich) return input(k, r, i, x, bad);
+    return createElement(Editor, { locale: k.cx.locale, attrs: { name: `${k.b.name}.${i}.${x.name}`, "aria-label": `${label(x)}, line ${i + 1}`, rows: x.type === "text" && typeof x.lines === "number" ? Math.max(1, x.lines) : 2, "aria-invalid": bad === "err" ? true : undefined, placeholder: hint(x) ?? "", autoComplete: "off" }, rich: true, value: text(r.values[x.name]), put: (s) => write(x.name, s) });
+  };
+  const v = cell();
+  const more = second == null ? null : h("input", "", { type: "text", name: `${k.b.name}.${i}.${second}`, "aria-label": `${second}, line ${i + 1}`, readOnly: ro(k, x), value: text(r.values[second]), onChange: (e: { target: HTMLInputElement }) => write(second, e.target.value) });
+  return h(rich || second ? "div" : "label", `lqc${num(k, x) ? " num" : ""}${ro(k, x) ? " ro" : ""}${bad ? ` ${bad}` : ""}`, { key: x.name }, h("span", "lqk", null, label(x)), v, more);
 }
 
 function noted(k: Live, r: LineItem, i: number) {
