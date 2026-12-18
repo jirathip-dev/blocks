@@ -33,6 +33,7 @@ const LOW = () => {
   };
   const texts = Array.from(document.querySelectorAll("#root *")).filter((e) => Array.from(e.childNodes).some((n) => n.nodeType === 3 && n.textContent.trim()) && e.checkVisibility() && e.getBoundingClientRect().width > 1);
   return texts.flatMap((e) => {
+    if (e.closest(':disabled,[aria-disabled="true"]')) return [];
     const s = getComputedStyle(e), bg = behind(e);
     if (!bg) return [];
     cx.fillStyle = s.color;
