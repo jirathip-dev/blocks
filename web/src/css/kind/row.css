@@ -91,5 +91,9 @@ a.row.link[target=_blank]:not(.paired)::after{content:"↗"}
 .rcs>.row,.rcs>.rw{min-width:0;border-bottom:0;padding:var(--s1) var(--s3)}
 .rcs>:nth-child(2){border-inline-start:1px solid var(--line)}
 @container (max-width:599px){.row.paired>.rrl{flex-basis:100%;max-width:100%;flex-direction:row;flex-wrap:wrap;justify-content:flex-start;gap:var(--s2);min-width:0;padding:var(--s1) var(--s3);border-inline-end:0;border-bottom:1px solid var(--line);text-align:start}.rcs{flex-basis:100%;grid-template-columns:minmax(0,1fr)}.rcs>:nth-child(2){border-inline-start:0;border-top:1px solid var(--line)}}
+.rm:has(>.rt:first-child+.rs:not(.hit)+.rcp:last-child):not(:has(.tgp)){display:grid;grid-template-columns:fit-content(100%) minmax(0,1fr);align-items:center}
+.rm:has(>.rt:first-child+.rs:not(.hit)+.rcp:last-child):not(:has(.tgp))>.rt{grid-column:1/-1}
+.rm:has(>.rt:first-child+.rs:not(.hit)+.rcp:last-child):not(:has(.tgp))>.rcp{grid-area:2/1;margin-top:0;min-width:0}
+.rm:has(>.rt:first-child+.rs:not(.hit)+.rcp:last-child):not(:has(.tgp))>.rs{grid-area:2/2;min-width:0}
 .gl.a{color:var(--a)}
 .rsg:is(.ok,.warn,.bad,.mute)>.gl{width:var(--s2);height:var(--s2);border-radius:var(--rs-round);background:currentColor;font-size:0}

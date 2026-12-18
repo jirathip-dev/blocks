@@ -55,3 +55,20 @@ for (const r of ["html", "react"] as const) {
     await q.close();
   });
 }
+
+for (const r of ["html", "react"] as const) {
+  test(r + ": read-only chips lead the subtitle and stay readable at phone width", async () => {
+    const p = await drawn(browser, r, { ...row(text), badges: [{ text: "impl", tone: "ok" }, { text: "mini", tone: "warn" }] }, { width: 390, height: 844 });
+    const fits = await p.evaluate(() => {
+      const sub = document.querySelector(".rs");
+      const chips = [...document.querySelectorAll(".rcp .tag")];
+      const rect = sub.getBoundingClientRect();
+      return chips.length === 2 && sub.scrollWidth > sub.clientWidth && chips.every((chip) => {
+        const b = chip.getBoundingClientRect();
+        return b.right <= rect.left && b.bottom > rect.top && b.top < rect.bottom && chip.scrollWidth <= chip.clientWidth;
+      });
+    });
+    await p.close();
+    ok(fits);
+  });
+}
