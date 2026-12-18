@@ -8034,7 +8034,7 @@ function still2(b, hooks4, open2 = false) {
   const marks4 = b.marks ?? [];
   const alt = marks4.length ? `${b.alt}. ${marks4.length} marks: ${marks4.map((x) => named5(b, x.id)).join("; ")}` : b.alt;
   const size = { width: b.width, height: b.height };
-  const v = b.video ? h("video", "", { src: b.src, "aria-label": b.alt, controls: true, preload: "metadata", ...size, poster: b.poster ?? void 0 }) : h("img", "", { src: b.src, alt, loading: "lazy", ...size });
+  const v = b.video ? h("video", "", { src: b.src, "aria-label": b.alt, controls: true, preload: "metadata", ...size, poster: b.poster ?? void 0 }) : h("img", "", { src: b.src, alt, loading: "lazy", style: b.width && b.height ? { aspectRatio: `${b.width} / ${b.height}`, contain: "inline-size" } : void 0, ...size });
   const drawn5 = marks4.map((m) => painted(b, m));
   const pic2 = !marks4.length || b.video ? v : frame2(b, v, drawn5.map((p) => p.art), drawn5.map((p) => p.top));
   const body6 = b.video || b.tools?.length || b.draw || !open2 ? pic2 : h("button", "mfo", { type: "button", "aria-label": `Open full screen: ${b.alt}`, ref: (e) => {

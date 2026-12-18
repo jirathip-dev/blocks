@@ -87,7 +87,7 @@ export function still(b: Media, hooks: Attrs, open = false): ReactNode {
   const size = { width: b.width, height: b.height };
   const v = b.video
     ? h("video", "", { src: b.src, "aria-label": b.alt, controls: true, preload: "metadata", ...size, poster: b.poster ?? undefined })
-    : h("img", "", { src: b.src, alt, loading: "lazy", ...size });
+    : h("img", "", { src: b.src, alt, loading: "lazy", style: b.width && b.height ? { aspectRatio: `${b.width} / ${b.height}`, contain: "inline-size" } : undefined, ...size });
   const drawn = marks.map((m) => painted(b, m));
   const pic = !marks.length || b.video ? v : frame(b, v, drawn.map((p) => p.art), drawn.map((p) => p.top));
   const body = b.video || b.tools?.length || b.draw || !open ? pic : h("button", "mfo", { type: "button", "aria-label": `Open full screen: ${b.alt}`, ref: (e: HTMLElement | null) => {

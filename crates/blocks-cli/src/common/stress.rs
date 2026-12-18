@@ -92,6 +92,7 @@ impl<'a> StressPlan<'a> {
                 scheme: Some(target.scheme),
                 css: config.css.clone(),
                 scripts: config.scripts.clone(),
+                media: config.media.clone(),
                 kinds: config.kinds.clone(),
                 steps: vec![],
                 probes: true,

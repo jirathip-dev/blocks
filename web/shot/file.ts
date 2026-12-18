@@ -11,6 +11,16 @@ export const inside = (root, p) => {
   }
 };
 
+/// Only map image requests to regular files under the declared fixture roots.
+export function mediaFile(folders: string[], path: string): string | null {
+  if (!/\.(?:png|jpe?g|webp|gif|avif|svg)(?:[?#]|$)/i.test(path)) return null;
+  for (const folder of folders) {
+    const file = inside(folder, path);
+    if (file && /\.(?:png|jpe?g|webp|gif|avif|svg)$/i.test(file)) return file;
+  }
+  return null;
+}
+
 const base = (f) => (resolve(f).startsWith(resolve() + sep) ? resolve() : dirname(resolve(f)));
 
 /// The page paths that serve `files` under `dir/<i>/`, each at its path inside the working directory (or beside itself), so its relative `@import`s and `url()`s land beside it.

@@ -13805,7 +13805,7 @@ function still3(b, hooks2, open2 = false) {
   const marks5 = b.marks ?? [];
   const alt = marks5.length ? `${b.alt}. ${marks5.length} marks: ${marks5.map((x) => named4(b, x.id)).join("; ")}` : b.alt;
   const size = { width: b.width, height: b.height };
-  const v = b.video ? h4("video", "", { src: b.src, "aria-label": b.alt, controls: true, preload: "metadata", ...size, poster: b.poster ?? void 0 }) : h4("img", "", { src: b.src, alt, loading: "lazy", ...size });
+  const v = b.video ? h4("video", "", { src: b.src, "aria-label": b.alt, controls: true, preload: "metadata", ...size, poster: b.poster ?? void 0 }) : h4("img", "", { src: b.src, alt, loading: "lazy", style: b.width && b.height ? { aspectRatio: `${b.width} / ${b.height}`, contain: "inline-size" } : void 0, ...size });
   const drawn6 = marks5.map((m) => painted(b, m));
   const pic2 = !marks5.length || b.video ? v : frame4(b, v, drawn6.map((p) => p.art), drawn6.map((p) => p.top));
   const body7 = b.video || b.tools?.length || b.draw || !open2 ? pic2 : h4("button", "mfo", { type: "button", "aria-label": `Open full screen: ${b.alt}`, ref: (e) => {
@@ -17878,6 +17878,14 @@ var inside = (root, p) => {
     return null;
   }
 };
+function mediaFile(folders, path2) {
+  if (!/\.(?:png|jpe?g|webp|gif|avif|svg)(?:[?#]|$)/i.test(path2)) return null;
+  for (const folder of folders) {
+    const file2 = inside(folder, path2);
+    if (file2 && /\.(?:png|jpe?g|webp|gif|avif|svg)$/i.test(file2)) return file2;
+  }
+  return null;
+}
 var base = (f) => resolve(f).startsWith(resolve() + sep) ? resolve() : dirname(resolve(f));
 var served = (dir, files) => files.map((f, i) => `${dir}/${i}/${relative(base(f), resolve(f)).split(sep).map(encodeURIComponent).join("/")}`);
 var beside3 = (files, p) => {
@@ -18835,7 +18843,7 @@ var patched = (patch) => {
   const sorted2 = [...patch].sort((a2, b) => a2 - b);
   return { longest_patch_ms: sorted2.at(-1), p99_patch_ms: sorted2[Math.ceil(sorted2.length * 0.99) - 1] };
 };
-async function shot16({ screen: screen3, steps: steps4 = [], name = "shot", size = "390x844", css: css2 = [], scripts = [], kinds: kinds4 = [], expect: expect2, ids: ids2, check: check2 = false, probes = false, scheme = "light", look = false, adapter = "html", browser, theme, banner, clock: clock4 = { now: NOW }, root }) {
+async function shot16({ screen: screen3, steps: steps4 = [], name = "shot", size = "390x844", css: css2 = [], scripts = [], media: media4 = [], kinds: kinds4 = [], expect: expect2, ids: ids2, check: check2 = false, probes = false, scheme = "light", look = false, adapter = "html", browser, theme, banner, clock: clock4 = { now: NOW }, root }) {
   const [width, height] = size.split("x").map(Number);
   const own4 = browser ?? await webkit.launch();
   const page = await own4.newPage({ viewport: { width, height }, colorScheme: scheme });
@@ -18847,7 +18855,7 @@ async function shot16({ screen: screen3, steps: steps4 = [], name = "shot", size
       if (p === "react.js") return r.fulfill({ body: reactJs(), contentType: "text/javascript" });
       if (p === "look.css") return r.fulfill({ body: worn(theme, banner), contentType: "text/css" });
       if (p === "blocks.js" || p === "import.js" || p === "scan.js" || p === "blocks.css") return r.fulfill({ body: dist(p), contentType: p.endsWith(".css") ? "text/css" : "text/javascript" });
-      const f = p.startsWith("css/") ? beside3(css2, p.slice(4)) : p.startsWith("js/") ? beside3(scripts, p.slice(3)) : root && inside(root, p);
+      const f = p.startsWith("css/") ? beside3(css2, p.slice(4)) : p.startsWith("js/") ? beside3(scripts, p.slice(3)) : media4.length && p.startsWith("media/") ? mediaFile(media4, p.slice(6)) : root && inside(root, p);
       return f ? r.fulfill({ path: f }) : r.fulfill({ status: 404 });
     });
     const logged = [];

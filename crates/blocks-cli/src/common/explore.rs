@@ -141,6 +141,7 @@ fn harness(config: &Config, worn: &Worn, walks: &[Drawn], out: &str) -> Result<V
             scheme: None,
             css: config.css.clone(),
             scripts: config.scripts.clone(),
+            media: config.media.clone(),
             kinds: config.kinds.clone(),
             steps: d.steps.clone(),
             probes: true,

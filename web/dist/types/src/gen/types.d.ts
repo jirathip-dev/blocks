@@ -1549,6 +1549,7 @@ export type PlanRun = {
     clock?: PlanClock | null;
     css: string[];
     kinds: string[];
+    media?: string[] | null;
     name: string;
     probes: boolean;
     scheme?: PlanScheme | null;

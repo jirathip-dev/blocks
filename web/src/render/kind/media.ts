@@ -77,6 +77,7 @@ export function figure(m: Media): HTMLElement {
   const alt = marks.length ? `${m.alt}. ${marks.length} marks: ${marks.map((x) => named(m, x.id)).join("; ")}` : m.alt;
   if (m.video) set(v, { src: m.src, "aria-label": m.alt, controls: "", preload: "metadata", width: m.width, height: m.height, poster: m.poster });
   else set(v, { src: m.src, alt, loading: "lazy", width: m.width, height: m.height });
+  if (!m.video && m.width && m.height) Object.assign(v.style, { aspectRatio: `${m.width} / ${m.height}`, contain: "inline-size" });
   if (!marks.length || m.video) f.append(v);
   else {
     const { w, art, top } = frame(m, v);

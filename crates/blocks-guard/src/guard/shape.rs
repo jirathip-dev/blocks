@@ -242,6 +242,7 @@ pub struct Config {
     pub kinds: Vec<String>,
     pub css: Vec<String>,
     pub scripts: Vec<String>,
+    pub media: Vec<String>,
     pub harness: Vec<Vec<String>>,
     pub inputs: Vec<String>,
     pub answer: Option<Vec<String>>,
@@ -311,6 +312,8 @@ pub struct Run {
     pub scheme: Option<PlanScheme>,
     pub css: Vec<String>,
     pub scripts: Vec<String>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub media: Vec<String>,
     pub kinds: Vec<String>,
     pub steps: Vec<Step>,
     pub probes: bool,

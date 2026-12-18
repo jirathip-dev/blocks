@@ -173,6 +173,7 @@ fn fixtures(
                     scheme: Some(scheme),
                     css: config.css.clone(),
                     scripts: config.scripts.clone(),
+                    media: config.media.clone(),
                     kinds: config.kinds.clone(),
                     steps: vec![],
                     probes: false,

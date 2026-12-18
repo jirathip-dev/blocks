@@ -27,3 +27,11 @@ the CSS transitions and animations under way and holds a looping one at its star
 `clock`); `Look(still:)` still turns motion off. The renderers read the time only through the clock
 (`web/src/core/clock.ts`, the `fixedNow` environment value in SwiftUI): `web/lint.mjs` refuses `Date.now()`,
 `new Date()` and `Date()` anywhere else in `web/src`, `web/react/src` and `swift/Sources/BlocksUI`.
+
+### Fixture images
+
+For web shots, set `"media": ["fixtures/media"]` in `.blocks/guard.json` and use
+`/media/a.png` in a screen. The harness checks directories in order and serves
+only image files inside their real paths. Without this setting, relative pictures
+continue to resolve beside the screen. Include fixture directories in `inputs`
+when image changes should redraw screens.

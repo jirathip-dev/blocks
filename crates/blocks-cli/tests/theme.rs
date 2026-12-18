@@ -488,6 +488,22 @@ fn render_and_shots_hand_the_harness_the_pinned_theme_or_the_no_theme_banner_in_
 }
 
 #[test]
+fn render_and_shots_hand_every_run_the_configured_media_folders() {
+    let app = App::new("plan-media", None);
+    let mut config: Value = serde_json::from_str(&app.read(".blocks/guard.json")).unwrap();
+    config["media"] = json!(["fixtures/media"]);
+    app.write(".blocks/guard.json", &config.to_string());
+    for args in [&["check", "--render"][..], &["check", "--shot", "ok"]] {
+        let plan = plan_of(&app, args);
+        let runs = plan["runs"].as_array().unwrap();
+        assert!(!runs.is_empty(), "{plan}");
+        for run in runs {
+            assert_eq!(run["media"], json!(["fixtures/media"]), "{plan}");
+        }
+    }
+}
+
+#[test]
 fn check_flags_undeclared_tones_and_accepts_those_declared_by_the_pinned_theme() {
     let mut themes = Themes::new("extra-tones");
     let orange_screen = serde_json::to_string_pretty(&json!({

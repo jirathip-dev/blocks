@@ -4216,6 +4216,7 @@ public struct PlanRun: Codable, Equatable, Sendable {
     public var clock: PlanClock?
     public var css: [String]
     public var kinds: [String]
+    public var media: [String]?
     public var name: String
     public var probes: Bool
     public var scheme: PlanScheme?
@@ -4224,10 +4225,11 @@ public struct PlanRun: Codable, Equatable, Sendable {
     public var size: String
     public var steps: [Step]
 
-    public init(clock: PlanClock? = nil, css: [String], kinds: [String], name: String, probes: Bool, scheme: PlanScheme? = nil, screen: String, scripts: [String], size: String, steps: [Step]) {
+    public init(clock: PlanClock? = nil, css: [String], kinds: [String], media: [String]? = nil, name: String, probes: Bool, scheme: PlanScheme? = nil, screen: String, scripts: [String], size: String, steps: [Step]) {
         self.clock = clock
         self.css = css
         self.kinds = kinds
+        self.media = media
         self.name = name
         self.probes = probes
         self.scheme = scheme

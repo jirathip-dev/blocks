@@ -6,7 +6,7 @@ import { native as drawn } from "../react/src/view.ts";
 import { defaultPair } from "../src/gen/schemes.ts";
 import { tree } from "../src/core/tree.ts";
 import { at, blocks } from "./at.ts";
-import { beside, inside, leaks, pick, served, sign } from "./file.ts";
+import { beside, inside, leaks, mediaFile, pick, served, sign } from "./file.ts";
 import { slide } from "./slide.ts"; import { keys } from "./keys.ts";
 import { gesture, menuTap } from "./gesture.ts";
 import { declared, measure, wore } from "./look.ts";
@@ -118,7 +118,7 @@ const patched = (patch) => {
 };
 
 /// Draws `screen` in WebKit in `scheme` at `clock` (its `now`, then `elapsed` ms run), serving its relative pictures from `root`, wearing a plan's `theme` and `banner`, runs `steps`, and gives each shot's PNG and tree, the report, what the probes saw, the failed checks and, with `look`, each shot's whole page and its finishes' rects.
-export async function shot({ screen, steps = [], name = "shot", size = "390x844", css = [], scripts = [], kinds = [], expect, ids, check = false, probes = false, scheme = "light", look = false, adapter = "html", browser, theme, banner, clock = { now: NOW }, root }) {
+export async function shot({ screen, steps = [], name = "shot", size = "390x844", css = [], scripts = [], media = [], kinds = [], expect, ids, check = false, probes = false, scheme = "light", look = false, adapter = "html", browser, theme, banner, clock = { now: NOW }, root }) {
   const [width, height] = size.split("x").map(Number);
   const own = browser ?? (await webkit.launch());
   const page = await own.newPage({ viewport: { width, height }, colorScheme: scheme });
@@ -130,7 +130,7 @@ export async function shot({ screen, steps = [], name = "shot", size = "390x844"
       if (p === "react.js") return r.fulfill({ body: reactJs(), contentType: "text/javascript" });
       if (p === "look.css") return r.fulfill({ body: worn(theme, banner), contentType: "text/css" });
       if (p === "blocks.js" || p === "import.js" || p === "scan.js" || p === "blocks.css") return r.fulfill({ body: dist(p), contentType: p.endsWith(".css") ? "text/css" : "text/javascript" });
-      const f = p.startsWith("css/") ? beside(css, p.slice(4)) : p.startsWith("js/") ? beside(scripts, p.slice(3)) : root && inside(root, p);
+      const f = p.startsWith("css/") ? beside(css, p.slice(4)) : p.startsWith("js/") ? beside(scripts, p.slice(3)) : media.length && p.startsWith("media/") ? mediaFile(media, p.slice(6)) : root && inside(root, p);
       return f ? r.fulfill({ path: f }) : r.fulfill({ status: 404 });
     });
     const logged = [];
