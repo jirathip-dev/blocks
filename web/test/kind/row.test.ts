@@ -61,3 +61,10 @@ test("the current row carries aria-current=page and the others none", () => {
   const rows = part(render(fixture("screen-crumbs"), ctx()), "b-list").children;
   deepStrictEqual(rows.map((x) => [x.dataset.id, x.getAttribute("aria-current")]), [["r-1", null], ["r-2", "page"], ["r-3", null]]);
 });
+
+test("a row's figure.state draws a dot in the state's tone and speaks the state", () => {
+  for (const [state, tone] of Object.entries({ ok: "g", warn: "a", bad: "r", mute: "mute" })) {
+    const dot = part(render({ type: "row", id: state, title: "Server", figure: { state } }, ctx()), "rsg");
+    deepStrictEqual([dot.className, dot.getAttribute("role"), dot.getAttribute("aria-label"), dot.children[0].className, dot.children[0].textContent], [`rsg ${state} b-row__figure`, "img", state, `gl ${tone}`, "●"]);
+  }
+});

@@ -3436,9 +3436,9 @@ var BUILTIN_TONES = /* @__PURE__ */ new Set(["ok", "warn", "bad", "info", "mute"
 var TONE_NAME = /^[a-z][a-z0-9-]{0,31}$/;
 var isCustomTone = (tone4) => typeof tone4 === "string" && TONE_NAME.test(tone4) && !BUILTIN_TONES.has(tone4);
 var toneVar = (tone4, fallback4) => isCustomTone(tone4) ? fallback4 ? `var(--tone-${tone4},${fallback4})` : `var(--tone-${tone4})` : void 0;
-var GLYPH = { working: "\u25CF", needs: "!", fail: "\u2717", done: "\u2713", merged: "\u2713", idle: "\u25CB" };
+var GLYPH = { ok: "\u25CF", warn: "\u25CF", bad: "\u25CF", mute: "\u25CF", working: "\u25CF", needs: "!", fail: "\u2717", done: "\u2713", merged: "\u2713", idle: "\u25CB" };
 var WORD = { working: "working", needs: "needs you", fail: "failed", done: "done", merged: "merged", idle: "idle" };
-var TONE = { working: "g", needs: "r", fail: "r", done: "mute", idle: "mute", merged: "g" };
+var TONE = { ok: "g", warn: "a", bad: "r", mute: "mute", working: "g", needs: "r", fail: "r", done: "mute", idle: "mute", merged: "g" };
 var figured = (s) => ({ glyph: GLYPH[s] ?? "\xB7", word: WORD[s] ?? s, tone: TONE[s] ?? "mute" });
 function value(v) {
   if (isBlk(v) && "until" in v) return String(v["label"] ?? "").replace("{rel}", `${Math.max(0, Math.round((Date.parse(String(v["until"])) - now()) / 6e4))}m`);

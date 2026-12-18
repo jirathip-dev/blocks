@@ -26,9 +26,9 @@ export const isCustomTone = (tone: string | null | undefined): tone is string =>
 export const toneVar = (tone: string | null | undefined, fallback?: string): string | undefined =>
   isCustomTone(tone) ? (fallback ? `var(--tone-${tone},${fallback})` : `var(--tone-${tone})`) : undefined;
 
-const GLYPH: Record<string, string> = { working: "●", needs: "!", fail: "✗", done: "✓", merged: "✓", idle: "○" };
+const GLYPH: Record<string, string> = { ok: "●", warn: "●", bad: "●", mute: "●", working: "●", needs: "!", fail: "✗", done: "✓", merged: "✓", idle: "○" };
 const WORD: Record<string, string> = { working: "working", needs: "needs you", fail: "failed", done: "done", merged: "merged", idle: "idle" };
-const TONE: Record<string, string> = { working: "g", needs: "r", fail: "r", done: "mute", idle: "mute", merged: "g" };
+const TONE: Record<string, string> = { ok: "g", warn: "a", bad: "r", mute: "mute", working: "g", needs: "r", fail: "r", done: "mute", idle: "mute", merged: "g" };
 
 /// A figure's state as the plain theme draws it: its glyph, its word and its tone.
 export const figured = (s: string) => ({ glyph: GLYPH[s] ?? "·", word: WORD[s] ?? s, tone: TONE[s] ?? "mute" });
