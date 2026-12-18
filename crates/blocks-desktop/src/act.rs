@@ -1,5 +1,8 @@
-use blocks_core::{Act, Action, Fields, Set, Tap};
-use egui::{Button, CursorIcon, OpenUrl, Response, Role, Sense, StrokeKind, Ui, UiBuilder, WidgetInfo};
+use blocks_core::{Act, Action, Confirm, Fields, Set, Tap};
+use egui::{
+    Area, Button, CursorIcon, Frame, Id, OpenUrl, Order, Response, RichText, Role, Sense, StrokeKind, Ui, UiBuilder,
+    WidgetInfo,
+};
 use serde_json::Value;
 
 pub(crate) use crate::art::icon_glyph as glyph;
@@ -198,6 +201,21 @@ pub(crate) fn with_form(cx: &Cx<'_>, own: Option<&Fields>, form: Option<&str>) -
 }
 
 pub(crate) fn run(ui: &Ui, cx: &mut Cx<'_>, a: &Act) {
+    if let Some(question) = &a.confirm {
+        let mut tap = a.tap.clone().unwrap_or_else(|| Tap {
+            action: a.action.clone(),
+            ..Tap::default()
+        });
+        if a.tap.is_none() {
+            tap.values = Some(with_form(cx, a.values.as_ref(), a.form.as_deref()));
+        }
+        cx.rec.pending = Some(Pending {
+            question: question.clone(),
+            tap,
+            block: cx.me.map(Into::into),
+        });
+        return;
+    }
     match (&a.tap, &a.action) {
         (Some(t), _) => tap(ui, cx, t),
         (None, Some(x)) => send(cx, x, with_form(cx, a.values.as_ref(), a.form.as_deref())),
@@ -294,6 +312,80 @@ pub(crate) fn tapped(ui: &Ui, cx: &mut Cx<'_>, t: &Tap, r: &Response) {
 }
 
 pub(crate) fn tap(ui: &Ui, cx: &mut Cx<'_>, t: &Tap) {
+    dispatch(ui, cx.rec, cx.me.map(Into::into), t);
+}
+
+pub(crate) struct Pending {
+    question: Confirm,
+    tap: Tap,
+    block: Option<String>,
+}
+
+impl Pending {
+    pub(crate) fn hold(held: &mut Option<Self>, ui: &Ui, cx: &mut Cx<'_>) {
+        if held.is_none() {
+            *held = cx.rec.pending.take();
+        }
+        if held.as_ref().is_some_and(|p| p.show(ui, cx)) {
+            *held = None;
+        }
+    }
+
+    fn show(&self, ui: &Ui, cx: &mut Cx<'_>) -> bool {
+        let Some(yes) = ask(ui, cx, &self.question, ui.scope_id().with("confirm")) else {
+            return false;
+        };
+        if yes {
+            dispatch(ui, cx.rec, self.block.clone(), &self.tap);
+        }
+        true
+    }
+}
+
+pub(crate) fn ask(ui: &Ui, cx: &mut Cx<'_>, c: &Confirm, key: Id) -> Option<bool> {
+    let screen = ui.ctx().content_rect();
+    let look = cx.look;
+    Area::new(key.with("area"))
+        .order(Order::Foreground)
+        .fixed_pos(screen.min)
+        .show(ui.ctx(), |ui| {
+            ui.set_min_size(screen.size());
+            ui.painter().rect_filled(screen, 0.0, look.bg(ui).gamma_multiply(0.6));
+            ui.interact(screen, key.with("backdrop"), Sense::click());
+            let dialog = UiBuilder::new()
+                .accessibility_role(Role::AlertDialog)
+                .accessibility_label(c.title.clone())
+                .max_rect(screen.shrink2(egui::vec2(screen.width() / 4.0, screen.height() / 3.0)));
+            ui.scope_builder(dialog, |ui| {
+                Frame::popup(ui.style())
+                    .show(ui, |ui| {
+                        bidi::label(ui, RichText::new(&c.title).strong().color(look.fg(ui)));
+                        if let Some(m) = &c.message {
+                            bidi::para(ui, RichText::new(m).color(look.mute(ui)));
+                        }
+                        ui.horizontal(|ui| {
+                            let no = press_as(
+                                ui,
+                                cx,
+                                Some("confirm:cancel"),
+                                true,
+                                None,
+                                Button::new(bidi::text(ui, "cancel")),
+                            );
+                            let ok = c.ok.as_deref().unwrap_or("ok");
+                            let yes = press_as(ui, cx, Some("confirm:ok"), true, None, Button::new(bidi::text(ui, ok)));
+                            (no || yes).then_some(yes)
+                        })
+                        .inner
+                    })
+                    .inner
+            })
+            .inner
+        })
+        .inner
+}
+
+fn dispatch(ui: &Ui, rec: &mut crate::drawn::Rec, block: Option<String>, t: &Tap) {
     if let Some(u) = &t.url {
         ui.ctx().open_url(OpenUrl::new_tab(u));
     }
@@ -301,7 +393,7 @@ pub(crate) fn tap(ui: &Ui, cx: &mut Cx<'_>, t: &Tap) {
         ui.ctx().copy_text(c.clone());
     }
     if let Some(s) = &t.set {
-        cx.rec.did(Did::Set(s.clone()));
+        rec.did(Did::Set(s.clone()));
     }
     let go = [
         t.open.clone().map(Event::Open),
@@ -309,10 +401,15 @@ pub(crate) fn tap(ui: &Ui, cx: &mut Cx<'_>, t: &Tap) {
         t.thread.clone().map(Event::Thread),
     ];
     for e in go.into_iter().flatten() {
-        cx.rec.did(Did::Event(e));
+        rec.did(Did::Event(e));
     }
     if let Some(a) = &t.action {
-        send(cx, a, t.values.clone().unwrap_or_default());
+        rec.did(Did::Event(Event::Act(Action {
+            screen: String::new(),
+            block,
+            action: a.clone(),
+            values: t.values.clone().unwrap_or_default(),
+        })));
     }
 }
 

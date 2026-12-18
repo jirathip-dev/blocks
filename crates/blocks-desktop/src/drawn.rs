@@ -39,6 +39,7 @@ pub(crate) fn menu_key(id: &str, menu: &str, entry: Option<&str>) -> String {
 
 #[derive(Default)]
 pub(crate) struct Rec {
+    pub(crate) pending: Option<crate::act::Pending>,
     blocks: Vec<String>,
     actions: Vec<String>,
     hits: BTreeMap<String, Hit>,

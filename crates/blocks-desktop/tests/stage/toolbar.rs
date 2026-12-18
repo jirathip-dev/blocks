@@ -33,7 +33,10 @@ fn the_overflow_menu_lists_its_acts_and_on_a_phone_the_low_items_too() {
     assert!(!narrow.has("Pause all"));
     narrow.press("More: Lanes");
     assert!(narrow.has("Pause all") && narrow.has("Export"));
-    let s = sent(&narrow.press("Pause all"));
+    assert_eq!(narrow.press("Pause all"), Vec::<blocks_desktop::Event>::new());
+    narrow.pass(vec![]);
+    assert!(narrow.has("Pause every lane?"));
+    let s = sent(&narrow.press("Pause"));
     assert_eq!(s[0].1, "pause");
 }
 

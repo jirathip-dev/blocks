@@ -5,7 +5,7 @@ use blocks_core::{Block, Built};
 use egui::{Frame, Ui};
 use serde_json::Value;
 
-use crate::act::{Did, Event};
+use crate::act::{Did, Event, Pending};
 use crate::cx::{ids, Arrivals, Cx, Ground, Local, Scoped};
 use crate::draw::{kinds, reopen};
 use crate::drawn::{Drawn, Rec};
@@ -23,6 +23,7 @@ struct Held {
 /// One screen on this client: the screen, its local state and what the last pass drew.
 #[derive(Default)]
 pub struct Stage {
+    asked: Option<Pending>,
     held: Option<Held>,
     state: State,
     scoped: Scoped,
@@ -58,8 +59,8 @@ fn local(built: &Built, state: &State, scoped: &Scoped) -> Local {
     }
 }
 
-fn page(ui: &mut Ui, kit: &Kit, modal: bool, opened: &mut Option<f64>, draw: impl FnOnce(&mut Ui)) {
-    let dialog = kit.desktop.is_some() && modal;
+fn page(ui: &mut Ui, kit: &Kit, block: &Block, opened: &mut Option<f64>, draw: impl FnOnce(&mut Ui)) {
+    let dialog = kit.desktop.is_some() && matches!(block, Block::Modal(_));
     if !dialog {
         ui.painter().rect_filled(ui.max_rect(), 0.0, kit.look.bg(ui));
     }
@@ -91,6 +92,9 @@ impl Stage {
             return;
         };
         let built = Built::new(serde_json::to_value(b).unwrap_or_default());
+        if self.held.as_ref().is_some_and(|h| h.block.id() != b.id()) {
+            self.asked = None;
+        }
         self.arrivals.saw(built.value(), self.held.is_none());
         for (k, v) in start(&built) {
             self.state.entry(k).or_insert(v);
@@ -128,9 +132,9 @@ impl Stage {
             arrivals: &self.arrivals,
         };
         let mut cx = Cx::new(ground, &mut rec, std::slice::from_ref(&h.plan));
-        let dialog = matches!(h.block, Block::Modal(_));
-        page(ui, kit, dialog, &mut self.opened, |ui| cx.block(ui, &h.block));
+        page(ui, kit, &h.block, &mut self.opened, |ui| cx.block(ui, &h.block));
         cx.full(ui);
+        Pending::hold(&mut self.asked, ui, &mut cx);
         let tree = cx.done().into_iter().next();
         self.islands = std::mem::take(&mut rec.islands);
         let (drawn, did) = rec.done(tree.unwrap_or_else(|| h.plan.clone()));

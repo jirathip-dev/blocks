@@ -1,4 +1,4 @@
-use crate::support::{centre, step, tap};
+use crate::support::{centre, click_at, frame, node_at, step, tap};
 use blocks_desktop::{Event, Stage};
 
 fn modal(extra: &serde_json::Value) -> Stage {
@@ -54,17 +54,17 @@ fn unsaved_asks_on_a_foreground_layer_before_closing_a_changed_modal() {
     let at = hit(&stage, "close-edit");
     assert_eq!(closes(&tap(&ctx, &mut stage, at)), 0, "asks first");
     step(&ctx, &mut stage, vec![]);
-    let no = hit(&stage, "unsaved:cancel");
+    let no = hit(&stage, "confirm:cancel");
     assert_eq!(closes(&tap(&ctx, &mut stage, no)), 0);
     step(&ctx, &mut stage, vec![]);
     assert!(
-        !stage.drawn().unwrap().hits.contains_key("unsaved:ok"),
+        !stage.drawn().unwrap().hits.contains_key("confirm:ok"),
         "cancel puts the ask away"
     );
     let at = hit(&stage, "close-edit");
     tap(&ctx, &mut stage, at);
     step(&ctx, &mut stage, vec![]);
-    let ok = hit(&stage, "unsaved:ok");
+    let ok = hit(&stage, "confirm:ok");
     let layer = ctx.layer_id_at(ok).map(|l| l.order);
     assert_eq!(layer, Some(egui::Order::Foreground), "the ask is above the modal");
     let sent = tap(&ctx, &mut stage, ok);
@@ -118,8 +118,63 @@ fn escape_on_a_changed_modal_with_unsaved_asks_first() {
     typed(&ctx, &mut stage);
     assert_eq!(closes(&escape(&ctx, &mut stage)), 0, "asks first");
     step(&ctx, &mut stage, vec![]);
-    let ok = hit(&stage, "unsaved:ok");
+    let ok = hit(&stage, "confirm:ok");
     let sent = tap(&ctx, &mut stage, ok);
     step(&ctx, &mut stage, vec![]);
     assert_eq!(closes(&sent), 1);
+}
+
+fn screen(id: &str) -> serde_json::Value {
+    serde_json::json!({"type":"screen","id":id,"blocks":[{"type":"row","id":"account","title":"Sample","button":{"label":"Remove","action":"rm","values":{"name":"sample"},"confirm":{"title":"Remove account?","ok":"Proceed","destructive":true}}}]})
+}
+
+fn named(ctx: &egui::Context, stage: &mut Stage, name: &str) -> bool {
+    frame(ctx, stage, vec![]);
+    let u = frame(ctx, stage, vec![]).0;
+    u.nodes.iter().any(|(_, n)| n.label() == Some(name))
+}
+
+fn press(ctx: &egui::Context, stage: &mut Stage, name: &str) -> crate::support::Sent {
+    frame(ctx, stage, vec![]);
+    let u = frame(ctx, stage, vec![]).0;
+    click_at(ctx, stage, node_at(&u, name))
+}
+
+#[test]
+fn confirm_defers_and_cancel_discards_the_original_target() -> Result<(), serde_json::Error> {
+    let ctx = egui::Context::default();
+    ctx.enable_accesskit();
+    let mut stage = Stage::default();
+    stage.set(Some(&serde_json::from_value(screen("s"))?));
+    assert_eq!(press(&ctx, &mut stage, "Remove"), crate::support::Sent::new());
+    assert!(named(&ctx, &mut stage, "Remove account?"));
+    assert_eq!(press(&ctx, &mut stage, "cancel"), crate::support::Sent::new());
+    assert!(!named(&ctx, &mut stage, "Remove account?"));
+    assert_eq!(press(&ctx, &mut stage, "Remove"), crate::support::Sent::new());
+    let sent = press(&ctx, &mut stage, "Proceed");
+    assert_eq!(sent.len(), 1);
+    assert!(sent
+        .first()
+        .is_some_and(|(id, a, v)| id == "account" && a == "rm" && v.get("name") == Some(&serde_json::json!("sample"))));
+    assert!(!named(&ctx, &mut stage, "Remove account?"));
+    Ok(())
+}
+
+#[test]
+fn a_new_screen_discards_the_open_prompt_and_a_patch_keeps_it() -> Result<(), serde_json::Error> {
+    let ctx = egui::Context::default();
+    ctx.enable_accesskit();
+    let mut stage = Stage::default();
+    stage.set(Some(&serde_json::from_value(screen("s"))?));
+    assert_eq!(press(&ctx, &mut stage, "Remove"), crate::support::Sent::new());
+    let mut patched = screen("s");
+    if let Some(t) = patched.pointer_mut("/blocks/0/title") {
+        *t = "Sample, renamed".into();
+    }
+    stage.set(Some(&serde_json::from_value(patched)?));
+    assert!(named(&ctx, &mut stage, "Remove account?"));
+    stage.set(Some(&serde_json::from_value(screen("other"))?));
+    assert!(!named(&ctx, &mut stage, "Remove account?"));
+    assert!(!named(&ctx, &mut stage, "Proceed"));
+    Ok(())
 }
