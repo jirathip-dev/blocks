@@ -83,3 +83,47 @@ fn a_diff_draws_its_status_counts_and_numbers_opens_a_folded_run_on_a_click_and_
     let said = labels(&update);
     assert!(!said.iter().any(|l| l == "k0"), "{said:?}");
 }
+
+#[test]
+fn review_controls_are_local_and_keep_context_in_both_columns() -> Result<(), Box<dyn std::error::Error>> {
+    let ctx = egui::Context::default();
+    ctx.enable_accesskit();
+    let mut v = json("blocks/diff.json");
+    *v.pointer_mut("/hunks/0/lines").ok_or("missing lines")? = serde_json::json!(["-a b", "-e", "+c d", " same"]);
+    let mut stage = Stage::default();
+    stage.set(Some(&serde_json::from_value(v)?));
+    for name in ["Wrap", "Whitespace", "Split"] {
+        let update = frame(&ctx, &mut stage, vec![]).0;
+        let rect = update
+            .nodes
+            .iter()
+            .find(|(_, n)| n.label() == Some(name))
+            .and_then(|(_, n)| n.bounds())
+            .ok_or("named control")?;
+        click(&ctx, &mut stage, rect);
+    }
+    let update = frame(&ctx, &mut stage, vec![]).0;
+    let text = labels(&update);
+    let mut columns: Vec<_> = update
+        .nodes
+        .iter()
+        .filter(|(_, n)| n.value() == Some("same") || n.label() == Some("same"))
+        .filter_map(|(_, n)| n.bounds().map(|rect| rect.x0.round()))
+        .collect();
+    columns.sort_by(f64::total_cmp);
+    columns.dedup();
+    assert_eq!(columns.len(), 2, "{columns:?}");
+    assert!(text.iter().any(|s| s == "a·b") && text.iter().any(|s| s == "c·d"));
+    let at = |name: &str| {
+        update
+            .nodes
+            .iter()
+            .find(|(_, n)| n.value() == Some(name) || n.label() == Some(name))
+            .and_then(|(_, n)| n.bounds())
+            .ok_or(format!("no {name}"))
+    };
+    let (removed, extra, added) = (at("a·b")?, at("e")?, at("c·d")?);
+    assert!((removed.y0 - added.y0).abs() < 1.0, "{removed:?} {added:?}");
+    assert!(added.x0 > removed.x0 && (extra.x0 - removed.x0).abs() < 1.0 && extra.y0 > removed.y0);
+    Ok(())
+}

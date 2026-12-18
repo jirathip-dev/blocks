@@ -52,6 +52,8 @@ fn blank(v: &Value) -> bool {
 }
 
 const COPIED: f64 = 1.5;
+const PICKER_WIDTH: f32 = 260.0;
+const PICKER_HEIGHT: f32 = 280.0;
 
 pub(super) fn word(k: &str) -> &'static str {
     Field::WORDS.iter().flat_map(|w| w.iter()).find(|w| w.0 == k).map_or("", |w| w.1)
@@ -420,7 +422,12 @@ fn picker_input(
             s.visuals.override_text_color = Some(amber);
         }
         ui.add_enabled_ui(on, |ui| {
-            let c = ComboBox::from_id_salt(name).selected_text(selected).popup_style(popup);
+            let c = ComboBox::from_id_salt(name)
+                .selected_text(selected)
+                .popup_style(popup)
+                .truncate()
+                .width(ui.available_width().min(PICKER_WIDTH))
+                .height(PICKER_HEIGHT);
             c.show_ui(ui, |ui| {
                 for o in opts {
                     let t = bidi::text(ui, o);

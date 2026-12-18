@@ -256,6 +256,18 @@ impl Look {
         v.selection.bg_fill = mix(card, link, 0.30);
         v.selection.stroke = Stroke::new(1.0, link);
         dress_widgets(&mut v.widgets, (bg, fg, card, edge, rule, link, hover, active), rc);
+        if self
+            .style
+            .as_ref()
+            .is_some_and(|s| s.frames == blocks_core::theme::Frames::Fill)
+        {
+            v.widgets.inactive.bg_stroke = Stroke::NONE;
+            v.widgets.hovered.bg_stroke = Stroke::new(1.0, edge);
+            v.widgets.active.bg_stroke = v.selection.stroke;
+            v.widgets.hovered.weak_bg_fill = hover;
+            v.widgets.inactive.weak_bg_fill = card;
+            v.text_edit_bg_color = Some(mix(bg, fg, 0.055));
+        }
         for (style, font) in &mut s.text_styles {
             font.size = match style {
                 TextStyle::Heading => fs * TITLE,

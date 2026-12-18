@@ -723,3 +723,22 @@ fn a_picker_with_eight_options_draws_a_search_box_unless_opted_out_or_segmented(
         serde_json::json!({"type": "picker", "name": "p", "as": "segmented", "options": opts(4)})
     ));
 }
+
+#[test]
+fn a_filled_look_quiets_resting_input_borders_and_keeps_hover_and_focus_strokes() {
+    let path = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../site/looks.json");
+    let all: serde_json::Value = serde_json::from_str(&std::fs::read_to_string(path).unwrap()).unwrap();
+    let widgets = |look: &str| {
+        let ctx = egui::Context::default();
+        blocks_desktop::Look {
+            style: Some(serde_json::from_value(all[look]["style"].clone()).unwrap()),
+            ..blocks_desktop::Look::default()
+        }
+        .apply(&ctx);
+        ctx.style_of(egui::Theme::Light).visuals.widgets.clone()
+    };
+    let fill = widgets("clean");
+    assert_eq!(fill.inactive.bg_stroke, egui::Stroke::NONE);
+    assert!(fill.hovered.bg_stroke.width > 0.0 && fill.active.bg_stroke.width > 0.0);
+    assert!(widgets("default").inactive.bg_stroke.width > 0.0);
+}
