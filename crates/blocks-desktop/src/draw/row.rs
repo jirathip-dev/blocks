@@ -18,6 +18,7 @@ use crate::text::shown;
 
 pub(super) const DRAW: Option<Draw<Row>> = Some(draw);
 
+mod byline;
 mod feed;
 mod sources;
 mod pair;
@@ -177,6 +178,12 @@ fn rail_icon(b: &Row, ui: &mut Ui, cx: &mut Cx<'_>) -> bool {
 }
 
 fn head(b: &Row, fold: Option<Id>, ui: &mut Ui, cx: &mut Cx<'_>) {
+    if !byline::draw(b, ui, cx) {
+        full_head(b, fold, ui, cx);
+    }
+}
+
+fn full_head(b: &Row, fold: Option<Id>, ui: &mut Ui, cx: &mut Cx<'_>) {
     if rail_icon(b, ui, cx) {
         return;
     }

@@ -603,3 +603,60 @@ fn a_rows_figure_avatar_honours_a_custom_art_hook() {
     assert_eq!(hook_hits.load(Ordering::SeqCst), 2);
     assert_eq!(fetch_hits.load(Ordering::SeqCst), 0);
 }
+
+fn portraits(r: &crate::support::run::Run) -> egui::accesskit::Rect {
+    r.tree_nodes()
+        .into_iter()
+        .filter(|n| n.role() == egui::accesskit::Role::Image)
+        .find_map(egui::accesskit::Node::bounds)
+        .unwrap()
+}
+
+#[test]
+fn actor_and_people_leave_the_subject_on_a_separate_line() {
+    use crate::support::run::{sent, sized};
+    let title = "Release review for the quarterly design system migration and every follow up";
+    for width in [230.0, 390.0] {
+        let rect = egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(width, 500.0));
+        let mut r = sized(
+            serde_json::json!({
+                "type":"row","id":"inbox","title":title,"actor":{"name":"Design","avatar":"DS"},
+                "figure":{"avatars":[{"name":"Lee"},{"name":"Sam"}]},"value":"2m","meta":["Shared"],
+                "tap":{"action":"open","values":{"target":"draft"}}
+            }),
+            Some(rect),
+        );
+        let heading = r.text("Design");
+        let subject = r.text(title);
+        let time = r.text("2m");
+        let faces = portraits(&r);
+        assert!(heading.y1 <= subject.y0 && heading.x1 <= time.x0 && time.x1 <= f64::from(width));
+        assert!(subject.x1 <= faces.x0 && faces.x1 <= f64::from(width));
+        assert!(subject.y1 - subject.y0 < 2.0 * (heading.y1 - heading.y0));
+        assert!(faces.y0 >= heading.y1 && subject.y1 <= r.text("Shared").y0);
+        let actions = sent(&r.hit("inbox"));
+        assert!(actions
+            .first()
+            .is_some_and(|(_, a, v)| a == "open" && v.get("target") == Some(&serde_json::json!("draft"))));
+    }
+}
+
+#[test]
+fn an_actor_row_with_a_button_keeps_the_full_row_and_its_action() {
+    use crate::support::run::{sent, sized};
+    for width in [230.0, 390.0] {
+        let rect = egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(width, 500.0));
+        let mut r = sized(
+            serde_json::json!({
+                "type":"row","id":"inbox","title":"Release review","actor":{"name":"Design","avatar":"DS"},
+                "figure":{"avatars":[{"name":"Lee"},{"name":"Sam"}]},
+                "button":{"id":"join","label":"Join","action":"join"}
+            }),
+            Some(rect),
+        );
+        let faces = portraits(&r);
+        assert!(faces.x1 <= r.text("Release review").x0);
+        let actions = sent(&r.press("Join"));
+        assert!(actions.iter().any(|(_, a, _)| a == "join"));
+    }
+}
