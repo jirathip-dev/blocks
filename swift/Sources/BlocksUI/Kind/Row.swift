@@ -3,6 +3,7 @@ import SwiftUI
 
 internal struct RowBlock: View {
     @Environment(\.look) private var look
+    @Environment(\.blocksConversation) private var conversation
     @Environment(\.pillRows) private var pills
     @Environment(\.behaved) private var behaved
     @Environment(\.route) private var route
@@ -106,6 +107,9 @@ internal struct RowBlock: View {
                 }
                 if let badges = block.badges, !badges.isEmpty { PillList(badges: badges).padding(.top, Scale.pad) }
                 if at == .under { HStack(spacing: Scale.gap) { buttons } }
+                if let id = block.id, let levels = conversation?.waveforms[id] {
+                    WaveMeter(levels: levels).foregroundStyle(palette.lead).frame(height: Scale.hit / 2)
+                }
                 if let bar = block.bar { RowBar(bar: bar).padding(.top, Scale.pad) }
             }
             Spacer(minLength: 4)

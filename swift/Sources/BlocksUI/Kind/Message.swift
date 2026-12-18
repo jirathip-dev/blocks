@@ -3,6 +3,7 @@ import SwiftUI
 
 internal struct MessageBlock: View {
     @Environment(\.look) private var look
+    @Environment(\.blocksConversation) private var profile
     @Environment(\.continues) private var continues
     @Environment(\.appBlocks) private var appBlocks
     #if os(iOS)
@@ -37,13 +38,16 @@ internal struct MessageBlock: View {
                 menued(Grouped(block: block) { bubble } chips: { reactions })
             } else if block.role == .owner {
                 menued(owned)
+            } else if profile?.personal == true {
+                menued(personal)
             } else {
                 menued(spoken)
             }
         }
+        .padding(.vertical, profile?.spacious == true && !continues ? Scale.pad : 0)
         .environment(\.proseContext, .compact)
         .background(lit != nil && lit == block.id ? look.palette.edge : .clear)
-        .modifier(Arrives(fresh: block.id.map(arrived.contains) ?? false))
+        .modifier(Arrives(fresh: block.id.map(arrived.contains) ?? false, sent: profile != nil && block.role == .owner))
         .id(block.id)
     }
 
@@ -105,7 +109,7 @@ internal struct MessageBlock: View {
                 }
             }
             if let time = block.time, !time.isEmpty {
-                Text(time).ui(Scale.meta, .regular, look).foregroundStyle(look.palette.mute).fixedSize()
+                Text(profile == nil ? time : time.date?.formatted(date: .omitted, time: .shortened) ?? time).ui(Scale.meta, .regular, look).foregroundStyle(look.palette.mute).fixedSize()
             }
             reactions.fixedSize(horizontal: true, vertical: false)
         }
@@ -113,6 +117,15 @@ internal struct MessageBlock: View {
         .animation(
             look.motion == 0 ? nil : eased(look.easing, (look.tiles ?? .default).enter * look.motion),
             value: block.activity == nil)
+    }
+
+    private var personal: some View {
+        VStack(alignment: .leading, spacing: Scale.pad) {
+            MessageBlocks(messageID: block.id, blocks: block.blocks ?? [], personal: true, compact: compact)
+            files()
+            if let activity = block.activity { Doing(name: block.name, activity: activity) }
+            reactions
+        }.frame(maxWidth: .infinity, alignment: .leading)
     }
 
     private var spoken: some View {
@@ -142,7 +155,7 @@ internal struct MessageBlock: View {
                 .accessibilityLabel(block.mood == .needsYou ? block.name + (fieldWords["asks"].map { thai ? $0.th : $0.en } ?? "") : block.name)
             Text(word).ui(Scale.meta, .regular, look).foregroundStyle(look.palette.mute).fixedSize()
             if let time = block.time, !time.isEmpty {
-                Text(time).ui(Scale.meta, .regular, look).foregroundStyle(look.palette.mute).fixedSize()
+                Text(profile == nil ? time : time.date?.formatted(date: .omitted, time: .shortened) ?? time).ui(Scale.meta, .regular, look).foregroundStyle(look.palette.mute).fixedSize()
             }
         }
     }
@@ -318,12 +331,15 @@ private struct Arrives: ViewModifier {
     @Environment(\.accessibilityReduceMotion) private var reduce
     @State private var shown = false
     let fresh: Bool
+    let sent: Bool
 
     func body(content: Content) -> some View {
         let tiles = look.tiles ?? .default
         let motion = MessageMotion(still: reduce || look.still, rise: tiles.rise)
         let seen = shown || !fresh || look.motion == 0
-        content.opacity(motion.opacity(shown: seen)).offset(y: motion.offset(shown: seen))
+        content
+            .scaleEffect(sent && !seen && !reduce && !look.still ? 0.96 : 1, anchor: .bottomTrailing)
+            .opacity(motion.opacity(shown: seen)).offset(y: motion.offset(shown: seen))
             .onAppear {
                 guard fresh, !shown else { return }
                 withAnimation(eased(look.easing, tiles.enter * look.motion)) { shown = true }
@@ -374,22 +390,29 @@ private struct MessageBlocks: View {
     @Environment(\.folds) private var folds
     let messageID: String?
     let blocks: [Block]
+    var personal = false
+    var compact = false
 
     var body: some View {
-        let runs = messageRuns(blocks)
+        let runs = personal ? PersonalTranscript.runs(blocks) : messageRuns(blocks)
         VStack(alignment: .leading, spacing: Scale.gap) {
             ForEach(Array(runs.enumerated()), id: \.offset) { _, run in
                 let slice = Array(blocks[run.start..<run.end])
                 if run.grouped {
                     let tag = slice.first?.id ?? "\(run.start)"
                     let key = "trace:\(messageID ?? ""):\(tag)"
+                    let state: ToolState? = { if case .tool(let tool) = slice.first { return tool.state }; return nil }()
                     TraceRail(
-                        head: autoGroupSummary(slice),
-                        running: false,
-                        failed: false,
+                        head: personal ? PersonalTranscript.title(slice) : autoGroupSummary(slice),
+                        running: state == .running,
+                        failed: state == .failed,
                         open: folds.open.contains(key),
                         toggle: { folds.flip(key) },
                         blocks: slice)
+                } else if personal, case .prose = slice.first {
+                    Capped(share: Capped.share(compact: compact), end: false) {
+                        Bubble(mine: false) { BlockStack(blocks: slice) }
+                    }
                 } else {
                     BlockStack(blocks: slice)
                 }

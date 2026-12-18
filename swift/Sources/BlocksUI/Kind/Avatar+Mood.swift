@@ -63,6 +63,7 @@ private func curve(_ points: [Double]) -> (Double) -> Double {
 }
 
 private struct Moved: ViewModifier {
+    @Environment(\.fixedNow) private var fixed
     @Environment(\.look) private var look
     @Environment(\.accessibilityReduceMotion) private var reduce
     let key: String
@@ -73,10 +74,10 @@ private struct Moved: ViewModifier {
     func body(content: Content) -> some View {
         let tiles = look.tiles ?? .default
         let motion = MoodMotion(still: reduce || look.still || look.motion == 0, beat: tiles.settle * look.motion, ease: look.easing)
-        let now = Date()
+        let now = fixed.orNow
         let seen = Moods.shared.saw(key, mood, at: now, motion)
         TimelineView(.animation(paused: !motion.moves(seen, at: now))) { ctx in
-            let p = motion.pose(seen, at: ctx.date)
+            let p = motion.pose(seen, at: fixed ?? ctx.date)
             content.overlay { if mood == .needsYou { ring } }
                 .rotationEffect(.degrees(p.turn), anchor: .bottom).offset(y: p.lift * rise)
         }

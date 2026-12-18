@@ -19,7 +19,7 @@ extension RenderTests {
 
     private func sources() throws -> Blocks.List {
         for case .section(let s) in try cited().blocks ?? [] {
-            for case .list(let l) in s.blocks ?? [] { return l }
+            for case .list(let l) in s.blocks { return l }
         }
         throw XCTSkip("message-cited holds no sources list")
     }

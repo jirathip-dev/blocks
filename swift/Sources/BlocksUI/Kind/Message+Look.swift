@@ -126,6 +126,7 @@ internal struct Bubble<Content: View>: View {
     @Environment(\.look) private var look
     @Environment(\.continues) private var continues
     @Environment(\.continued) private var continued
+    @Environment(\.blocksConversation) private var profile
     internal let mine: Bool
     internal var tinted = false
     @ViewBuilder internal let content: Content
@@ -142,7 +143,7 @@ internal struct Bubble<Content: View>: View {
             .padding(.horizontal, Token.s2 + Scale.pad).padding(.vertical, Token.s2)
             .background {
                 if tinted {
-                    shape.fill(look.palette.card).overlay(shape.fill(look.palette.lead.opacity(Token.wash)))
+                    shape.fill(look.palette.card).overlay(shape.fill((profile?.tint ?? look.palette.lead).opacity(Token.wash)))
                 } else {
                     shape.fill(mine ? look.palette.edge : look.palette.card)
                 }

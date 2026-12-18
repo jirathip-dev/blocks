@@ -3,6 +3,7 @@ import SwiftUI
 
 internal struct ScreenBlock: View {
     private static let bottomID = "blocks-screen-bottom"
+    @Environment(\.blocksConversation) private var conversation
     @Environment(\.look) private var look
     @Environment(\.refresh) private var refresh
     @Environment(\.screenTitle) private var shown
@@ -67,7 +68,8 @@ internal struct ScreenBlock: View {
     }
 
     private var standard: some View {
-        let all = block.blocks ?? []
+        let transcript = PersonalTranscript(block.blocks ?? [], personal: conversation?.personal == true && block.follows)
+        let all = transcript.blocks
         let pinned = all.filter(Self.composer)
         let scroll = all.filter { !Self.composer($0) }
         return VStack(alignment: .leading, spacing: 14) {
@@ -77,12 +79,13 @@ internal struct ScreenBlock: View {
             if block.bar != false { bar }
             if let call = block.call { CallPill(call: call) }
             if let pill = block.pill { HeaderPill(pill: pill, open: open) }
-            if block.follows && !look.still {
+            if block.follows && (!look.still || conversation != nil) {
                 followArea(scroll, pinned: pinned, floating: false)
             } else {
                 found(all)
             }
         }
+        .environment(\.conversationActivity, transcript.activity)
         .onGeometryChange(for: CGFloat?.self) { $0.bounds(of: .scrollView).map { -$0.minY } } action: { pulled($0) }
     }
 
@@ -108,10 +111,17 @@ internal struct ScreenBlock: View {
         return ScrollViewReader { proxy in
             VStack(alignment: .leading, spacing: Token.s2) {
                 Group {
-                    if look.still {
+                    if look.still && conversation == nil {
                         Color.clear
                             .overlay(alignment: .topLeading) { content.fixedSize(horizontal: false, vertical: true) }
                             .clipped()
+                    } else if look.still {
+                        GeometryReader { area in
+                            content.fixedSize(horizontal: false, vertical: true)
+                                .frame(minHeight: area.size.height, alignment: .topLeading)
+                                .frame(height: area.size.height, alignment: block.opensAtMessage ? .topLeading : .bottomLeading)
+                                .clipped()
+                        }
                     } else {
                         ScrollView {
                             VStack(alignment: .leading, spacing: 0) {
@@ -120,6 +130,7 @@ internal struct ScreenBlock: View {
                             }
                         }
                         .defaultScrollAnchor(block.follows && !block.opensAtMessage ? .bottom : .top)
+                        .defaultScrollAnchor(conversation == nil ? nil : .top, for: .alignment)
                         .mask {
                             ScrollFadeMask(
                                 axis: .vertical, edges: metrics.edges,

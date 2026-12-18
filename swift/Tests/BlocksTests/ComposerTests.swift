@@ -270,3 +270,13 @@ final class ComposerTests: XCTestCase {
         XCTAssertNil(outbox.send(block: composer, draft: "", picks: [:], files: files, editing: nil))
     }
 }
+
+extension ComposerTests {
+    func testCommandSearchIncludesNestedSkillsAndIgnoresEmptyParents() {
+        let skill = Act(action: "use", label: "Memory", values: ["name": .string("memory")])
+        let acts = [Act(label: "More", menu: [skill]), Act(label: "Missing"), Act(action: "stop", label: "Stop")]
+        XCTAssertEqual(Conversation.matches(acts, draft: "/me"), [skill])
+        XCTAssertEqual(Conversation.matches(acts, draft: "/ME"), [skill])
+        XCTAssertTrue(Conversation.matches(acts, draft: "/unknown").isEmpty)
+    }
+}

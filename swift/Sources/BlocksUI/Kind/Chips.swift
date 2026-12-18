@@ -9,7 +9,7 @@ internal struct ChipsBlock: View {
 
     internal var body: some View {
         if let question = block.question {
-            let label = Text(question).ui(15, .semibold, look)
+            let label = Text(question).ui(Scale.title, .semibold, look)
             ViewThatFits(in: .horizontal) {
                 HStack(spacing: Scale.gap) { label; row.fixedSize(horizontal: true, vertical: false) }
                 VStack(alignment: .leading, spacing: Scale.gap) { label; row }

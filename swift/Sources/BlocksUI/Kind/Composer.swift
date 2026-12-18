@@ -72,6 +72,7 @@ internal struct ComposerBlock: View {
     @Environment(\.screenID) private var screenID
     @Environment(\.onSendFollow) private var onSendFollow
     @Environment(\.accessibilityReduceMotion) private var reduce
+    @Environment(\.blocksConversation) private var profile
     @State private var draft: String
     @State private var picks: [String: JSONValue] = [:]
     @State private var editing: Queued?
@@ -95,15 +96,31 @@ internal struct ComposerBlock: View {
     private var attachOff: Bool { onFile == nil || files.rows.count >= ComposerFiles.limit }
     private var hasAddMenu: Bool { block.add?.menu?.isEmpty == false }
 
-    internal var caret: Color? { block.caret.flatMap(look.palette.series) }
+    private var voiceMotion: Animation? {
+        guard !reduce, !look.still, look.motion > 0 else { return nil }
+        return eased(look.easing, (look.tiles ?? .default).enter * look.motion)
+    }
+
+    internal var caret: Color? { block.caret.flatMap(look.palette.series) ?? profile?.tint }
 
     internal var body: some View {
         Group {
             if block.look == .pill {
                 VStack(alignment: .leading, spacing: Scale.pad * 2) {
                     above
-                    chips
+                    if profile?.personal != true || !hasAddMenu { chips }
+                    suggestions
                     pill
+                        .opacity(profile?.voice == nil ? 1 : 0)
+                        .allowsHitTesting(profile?.voice?.locked != true)
+                        .accessibilityHidden(profile?.voice != nil)
+                        .overlay {
+                            if let bar = profile?.voice {
+                                RecordingBar(bar: bar, post: record)
+                                    .transition(voiceMotion == nil ? .identity : .opacity.combined(with: .scale(scale: 0.96, anchor: .trailing)))
+                            }
+                        }
+                        .animation(voiceMotion, value: profile?.voice != nil)
                 }
             } else {
                 box
@@ -128,7 +145,11 @@ internal struct ComposerBlock: View {
     }
 
     @ViewBuilder private var above: some View {
-        if let working { strip(working) }
+        if let working {
+            if profile?.personal == true {
+                WorkingLine(working: working, stop: name("stop")) { post($0, [:]) }
+            } else { strip(working) }
+        }
         ForEach(Array((block.queued ?? []).enumerated()), id: \.offset) { _, item in queued(item) }
         if !activeRows.isEmpty { attached(activeRows) }
     }
@@ -172,7 +193,9 @@ internal struct ComposerBlock: View {
             }
             SwiftUI.TextField(block.placeholder ?? "", text: $draft, axis: .vertical).lineLimit(1...6)
                 .ui(Scale.title, .regular, look).textFieldStyle(.plain).tint(caret).accessibilityLabel("message")
-            if let mic = name("mic") {
+            if let mic = name("mic"), name("voice") != nil, profile != nil {
+                HoldMic(recording: profile?.voice?.locked == false, dictate: { post(mic, [:]) }, voice: record) { round("mic") }
+            } else if let mic = name("mic") {
                 Button { post(mic, [:]) } label: { round("mic") }.buttonStyle(.plain)
                     .accessibilityLabel("Dictate").modifier(Identified(id: mic, action: true))
             }
@@ -285,26 +308,67 @@ internal struct ComposerBlock: View {
     #endif
 
     private func round(_ word: String, off: Bool = false) -> some View {
-        Text(word).ui(Scale.meta, .regular, look).foregroundStyle(off ? look.palette.mute : look.palette.foreground)
+        let icons = ["+": "plus", "mic": "mic", "send": "arrow.up", "call": "waveform"]
+        return Group {
+            if profile != nil, let icon = icons[word] {
+                if word == "call" || word == "send" {
+                    Image(systemName: icon).font(.body.bold())
+                        .frame(width: Scale.avatar + Token.s2, height: Scale.avatar + Token.s2)
+                        .foregroundStyle(look.palette.foreground)
+                        .background((profile?.tint ?? look.palette.lead).opacity(Token.wash), in: Circle())
+                } else { Image(systemName: icon).font(.body) }
+            } else {
+                Text(word).ui(Scale.meta, .regular, look)
+            }
+        }.foregroundStyle(off ? look.palette.mute : look.palette.foreground)
             .frame(minWidth: 44, minHeight: 44).contentShape(.rect)
     }
 
     private func menu(_ items: [Act]) -> some View {
         VStack(alignment: .leading, spacing: 0) {
+            if profile?.personal == true { chips }
             ForEach(Array(items.enumerated()), id: \.offset) { _, item in
-                Button {
-                    open = false
-                    post(item.action, item.values ?? [:])
-                } label: {
-                    Text(item.label).ui(Scale.cell, .regular, look).foregroundStyle(look.palette.foreground)
-                        .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading).padding(.horizontal, Scale.gap * 2)
-                        .contentShape(.rect)
+                if let children = item.menu, !children.isEmpty {
+                    Menu(item.label) {
+                        ForEach(Array(children.enumerated()), id: \.offset) { _, child in
+                            ActButton(source: Source(child), values: carried(child)) { Text(child.label) }.simultaneousGesture(TapGesture().onEnded { open = false })
+                        }
+                    }.frame(minHeight: Scale.hit)
+                } else {
+                    ActButton(source: Source(item), values: carried(item)) {
+                        Text(item.label).ui(Scale.cell, .regular, look).foregroundStyle(look.palette.foreground)
+                            .frame(maxWidth: .infinity, minHeight: Scale.hit, alignment: .leading)
+                            .padding(.horizontal, Scale.gap * 2).contentShape(.rect)
+                    }.buttonStyle(.plain).simultaneousGesture(TapGesture().onEnded { open = false })
                 }
-                .buttonStyle(.plain).modifier(Identified(id: item.action, action: true))
             }
         }
         .frame(width: Scale.fold).padding(.vertical, Scale.pad).surface(look)
         .accessibilityElement(children: .contain).accessibilityLabel("More")
+    }
+
+    private func carried(_ item: Act) -> [String: JSONValue] {
+        (block.values ?? [:]).merging(item.values ?? [:]) { $1 }
+    }
+
+    private func record(_ phase: String) {
+        post(name("voice"), ["phase": .string(phase)])
+    }
+
+    @ViewBuilder private var suggestions: some View {
+        if profile?.commands == true, draft.hasPrefix("/"), !draft.contains(where: { $0.isWhitespace }) {
+            let choices = Conversation.matches((profile?.shortcuts ?? []) + (block.add?.menu ?? []), draft: draft)
+            if !choices.isEmpty {
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack(spacing: Scale.gap) {
+                        ForEach(Array(choices.enumerated()), id: \.offset) { _, item in
+                            ActButton(source: Source(item), values: carried(item)) { Text("/" + item.label).frame(minHeight: Scale.hit) }
+                                .simultaneousGesture(TapGesture().onEnded { draft = "" })
+                        }
+                    }
+                }
+            }
+        }
     }
 
     private var sendLabel: String {
@@ -351,7 +415,29 @@ internal struct ComposerBlock: View {
         .foregroundStyle(look.palette.mute)
     }
 
-    private func queued(_ item: Queued) -> some View {
+    @ViewBuilder private func queued(_ item: Queued) -> some View {
+        if profile?.personal == true {
+            let values = ["q": JSONValue.number(Double(item.q))]
+            HStack(spacing: Token.s2) {
+                Button { (editing, draft) = (item, item.text) } label: {
+                    Label(item.text, systemImage: "clock").lineLimit(2)
+                }.accessibilityHint("Edit queued message")
+                Spacer(minLength: 0)
+                Button("Send now") { post(name("steer"), values) }
+                    .foregroundStyle(look.palette.link).fixedSize()
+                    .modifier(Identified(id: name("steer"), action: true))
+                Button { post(name("unqueue"), values) } label: {
+                    Image(systemName: "xmark").frame(width: Scale.hit, height: Scale.hit)
+                }.accessibilityLabel("Remove queued message")
+                    .modifier(Identified(id: name("unqueue"), action: true))
+            }
+            .buttonStyle(.plain).ui(Scale.meta, .regular, look)
+            .padding(.leading, Token.s2 + Scale.pad)
+            .background(look.palette.card, in: RoundedRectangle(cornerRadius: look.radius(Token.s4)))
+        } else { queueRow(item) }
+    }
+
+    private func queueRow(_ item: Queued) -> some View {
         let q = JSONValue.number(Double(item.q))
         return HStack(spacing: 10) {
             Text(item.text).ui(14, .regular, look).lineLimit(2)
@@ -376,10 +462,16 @@ internal struct ComposerBlock: View {
                 ) { picks[key] = .string($0) } label: {
                     HStack(spacing: Scale.pad) {
                         if let icon = chip.icon { Text(icon).ui(Token.fs, .regular, look).accessibilityHidden(true) }
-                        Text(said).ui(13, .regular, look)
+                        if profile != nil {
+                            Text(cur ?? key).ui(Scale.meta, .medium, look)
+                            Image(systemName: "chevron.down").font(.caption2)
+                        } else {
+                            Text(said).ui(13, .regular, look)
+                        }
                     }
-                    .foregroundStyle(look.palette.foreground).padding(.horizontal, 10).frame(height: 28)
-                    .overlay(Rectangle().strokeBorder(look.palette.edge, lineWidth: 1))
+                    .foregroundStyle(profile == nil ? look.palette.foreground : look.palette.mute)
+                    .padding(.horizontal, profile == nil ? 10 : Token.s2).frame(height: profile == nil ? 28 : Scale.hit)
+                    .overlay { if profile == nil { Rectangle().strokeBorder(look.palette.edge, lineWidth: 1) } }
                 }
             }
         }

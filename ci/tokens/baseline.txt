@@ -104,7 +104,6 @@ swift/Sources/BlocksUI/Kind/Choice.swift .ui(14
 swift/Sources/BlocksUI/Kind/Choice.swift .ui(15
 swift/Sources/BlocksUI/Kind/Choice.swift height: 38
 swift/Sources/BlocksUI/Kind/Choice.swift spacing: 8
-swift/Sources/BlocksUI/Kind/Composer.swift .padding(.horizontal, 10
 swift/Sources/BlocksUI/Kind/Composer.swift .padding(.horizontal, 12
 swift/Sources/BlocksUI/Kind/Composer.swift .padding(.vertical, 9
 swift/Sources/BlocksUI/Kind/Composer.swift .padding(12
@@ -113,7 +112,6 @@ swift/Sources/BlocksUI/Kind/Composer.swift .ui(13
 swift/Sources/BlocksUI/Kind/Composer.swift .ui(13
 swift/Sources/BlocksUI/Kind/Composer.swift .ui(14
 swift/Sources/BlocksUI/Kind/Composer.swift .ui(15
-swift/Sources/BlocksUI/Kind/Composer.swift height: 28
 swift/Sources/BlocksUI/Kind/Composer.swift height: 6
 swift/Sources/BlocksUI/Kind/Composer.swift minLength: 4
 swift/Sources/BlocksUI/Kind/Composer.swift minLength: 4

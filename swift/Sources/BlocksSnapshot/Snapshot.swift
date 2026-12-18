@@ -150,7 +150,7 @@ public struct Snapshot {
         return try run.report(paint: paint)
     }
 
-    private func wrapped(_ wrap: @escaping @MainActor (AnyView) -> AnyView) -> Self {
+    internal func wrapped(_ wrap: @escaping @MainActor (AnyView) -> AnyView) -> Self {
         var copy = self
         copy.wraps.append(wrap)
         return copy

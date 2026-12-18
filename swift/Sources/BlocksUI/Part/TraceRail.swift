@@ -10,6 +10,7 @@ internal struct TraceRail: View {
     @Environment(\.look) private var look
     @Environment(\.accessibilityReduceMotion) private var reduce
 
+    @Environment(\.blocksConversation) private var conversation
     internal let head: String
     internal let running: Bool
     internal let failed: Bool
@@ -19,7 +20,7 @@ internal struct TraceRail: View {
 
     internal var body: some View {
         let palette = look.palette
-        let corner = look.radius(Token.s2)
+        let corner = look.radius(conversation?.personal == true ? Token.s4 : Token.s2)
         let glyph: (String, Color) =
             if failed { ("✕", palette.red) }
             else if running { ("↻", palette.green) }
@@ -29,8 +30,10 @@ internal struct TraceRail: View {
         VStack(alignment: .leading, spacing: 0) {
             Button(action: toggle) {
                 HStack(spacing: Token.s2) {
-                    Text(glyph.0)
-                        .ui(Scale.meta, .bold, look)
+                    Group {
+                        if running, conversation?.personal == true { ConversationProgress() }
+                        else { Text(glyph.0).ui(Scale.meta, .bold, look) }
+                    }
                         .foregroundStyle(glyph.1)
                         .frame(width: Scale.glyph)
                         .accessibilityHidden(true)
@@ -66,7 +69,7 @@ internal struct TraceRail: View {
             }
         }
         .background(palette.card)
-        .overlay { RoundedRectangle(cornerRadius: corner).stroke(palette.edge, lineWidth: 1) }
+        .overlay { if conversation?.personal != true { RoundedRectangle(cornerRadius: corner).stroke(palette.edge, lineWidth: 1) } }
         .clipShape(RoundedRectangle(cornerRadius: corner))
         .animation(reduce || look.still || look.motion == 0 ? nil : eased(look.easing, (look.tiles ?? .default).enter * look.motion), value: open)
         .accessibilityAddTraits(running ? .updatesFrequently : [])
