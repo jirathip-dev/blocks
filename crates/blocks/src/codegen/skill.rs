@@ -27,10 +27,6 @@ const EXTENSIONS: &str = "docs/guard/skill/extensions.md";
 const LOOKS: &str = "site/looks.json";
 
 pub(super) fn files(root: &Path, s: &Value) -> std::io::Result<Files> {
-    match std::fs::remove_dir_all(root.join(DIR)) {
-        Err(e) if e.kind() != std::io::ErrorKind::NotFound => return Err(e),
-        _ => {}
-    }
     let examples = examples(root)?;
     let rules_md = copy_dir(root, RULES_DIR, "rules")?;
     let mut tail_md = copy_dir(root, TEMPLATES_DIR, "templates")?;
@@ -64,6 +60,7 @@ pub(super) fn files(root: &Path, s: &Value) -> std::io::Result<Files> {
          pub(crate) static LOOKS: &str = {looks:?};\n"
     );
     let mut out: Files = out.into_iter().map(|(p, t)| (format!("{DIR}/{p}"), t)).collect();
+    super::disk::prune(root, DIR, &out)?;
     out.push((BIN.into(), bin));
     Ok(out)
 }

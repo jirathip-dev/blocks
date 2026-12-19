@@ -5,6 +5,7 @@ use serde_json::{Map, Value};
 use crate::{guard, tree, Action, Answer, Block, Bye, Frame, Hello, OldFrame, Sync, Synced, SCHEMA_VERSION};
 
 mod builders;
+mod disk;
 mod fields;
 mod fixtures;
 mod hooks;
@@ -71,9 +72,7 @@ pub fn write(root: &Path) -> std::io::Result<()> {
         syntax::files,
     ] {
         for (path, text) in area(root, &schema)? {
-            let path = root.join(path);
-            std::fs::create_dir_all(path.parent().unwrap_or(root))?;
-            std::fs::write(path, text)?;
+            disk::put(root, &path, &text)?;
         }
     }
     Ok(())

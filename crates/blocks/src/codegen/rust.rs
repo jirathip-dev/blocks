@@ -27,7 +27,7 @@ pub fn kinds(root: &Path) -> std::io::Result<()> {
         .into_iter()
         .chain(axes::files(root, &Value::Null)?)
     {
-        std::fs::write(root.join(path), text)?;
+        super::disk::put(root, &path, &text)?;
     }
     Ok(())
 }
