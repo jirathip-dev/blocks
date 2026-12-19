@@ -2,13 +2,13 @@ import { type ChangeEvent, type MouseEvent, type KeyboardEvent, type ReactNode, 
 import { type Act, actionOf, type Cell, type Column, type FilterClause, haptic, type Tap, type Table, type TableDensity, type TableRow, type TableSort, toneVar, word } from "../../../src/core/index.ts";
 import { along, atEnd, cellRole as role, densityOf, drawn, fillScope, fillTargets, grid as rules, itemsOf, laid, type Layout, layoutOf, named, pinEdges, readLayout, roles, sparkPoints, tone } from "../../../src/core/kind/table.ts";
 import { legacyFacets, liveTableRow, projectTableRows, saveTableFilters, syncTableFilters } from "../../../src/core/kind/filter.ts";
-import { at, cellBadge, cellValue, isAct, total, unit } from "../../../src/core/table.ts";
+import { at, cellBadge, cellSub, cellValue, isAct, total, unit } from "../../../src/core/table.ts";
 import { applyTableSearch, submitTableSearchOnEnter } from "../../../src/filter-picker.ts";
 import { applyFill, type Driven, edited, type Fill, gestured, type Held, held, ticked, tryFillKey } from "../../../src/gesture.ts";
 import { type Ctx, Cx } from "../act.ts";
 import { bands, colgroup, columnsPanel, densityPanel, resizeHandle } from "../columns.ts";
 import { tableFilterUi } from "../filter-bar.ts";
-import { cell, fillBar, fillButton, fillHandle, isEdit, isIds, pk, type Pos, sheetNode, shown, slide, wrapCell } from "../table-cell.ts";
+import { cell, fillBar, fillButton, fillHandle, groupHead, isEdit, isIds, pk, type Pos, sheetNode, shown, slide, wrapCell } from "../table-cell.ts";
 import { frameFades } from "../../../src/fade.ts";
 import { densityLabel, pin, type PinEdges } from "../../../src/pin.ts";
 import { Heights, type Span, viewHeight } from "../../../src/virtual.ts";
@@ -232,7 +232,7 @@ function fold(v: View, r: TableRow): ReactNode {
 function group(v: View, d: Shown, i: number): ReactNode {
   const r = d.rows[i] ?? { id: "", cells: {} };
   const items = itemsOf(d.rows, i);
-  const tds = d.cols.map((x, j) => {
+  const tds = r.head ? [groupHead(r.head, fold(v, r), items.length, d.cols.length)] : d.cols.map((x, j) => {
     if (j === 0) return own(v, d, r, x, j, waits(v, r), [fold(v, r)], [h("span", "tbgn", null, String(items.length))], false);
     if (r.cells[x.id] !== undefined) return own(v, d, r, x, j, waits(v, r));
     const sub = x.total && x.total !== "count" ? total(x, items) : null;
@@ -316,7 +316,7 @@ function own(v: View, d: Shown, r: TableRow, x: Column, i: number, wait: boolean
   const out = sent(v, r.id, x.id) !== undefined, ing = st.open !== null && pk(st.open) === pk(p), bad = ing && st.bad.has(`c\n${pk(p)}`);
   const [fs, fh] = ownFill(v, d, r, x, typed);
   const attrs = { key: x.id, className: marks(v, r, x, k === "app" && wait, out, ing && !badge) || undefined, ...aria(v, d, r, x, typed, out, fs) };
-  const inner = [...lead, ...wrapCell(kids, field, badge, ing, bad, ing ? input(v, r, x, false) : []), ...tail, fh, picker(v, r, x, false)];
+  const inner = [...lead, ...wrapCell(kids, field, badge, cellSub(c), ing, bad, ing ? input(v, r, x, false) : []), ...tail, fh, picker(v, r, x, false)];
   const canWrap = ownWrap(wrap, field, badge, ing, fh, st.pick === `c\n${pk(p)}`, kids.length);
   return cell("td", x, d.role[i] ?? "meta", inner, c === undefined && !typed, attrs, d.edges, st.widths[x.id], canWrap);
 }

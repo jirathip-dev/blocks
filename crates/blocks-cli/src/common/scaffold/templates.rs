@@ -331,6 +331,7 @@ fn order_row(
         tap: Some(tap_sheet("order-editor", "id", id)),
         fixed: None,
         group: None,
+        head: None,
         fold: None,
         tone: None,
         estimated: None,

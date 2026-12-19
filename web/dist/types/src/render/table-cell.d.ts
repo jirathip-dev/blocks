@@ -1,4 +1,4 @@
-import type { Act, Cell, CellBadge, Column, Table, TableDensity, TableRow } from "../gen/types.ts";
+import type { Act, Cell, CellBadge, Column, GroupHead, Table, TableDensity, TableRow } from "../gen/types.ts";
 import type { Ctx } from "./ctx.ts";
 import { type PinEdges, slideRows } from "../pin.ts";
 import { type CellEdit } from "../core/kind/table.ts";
@@ -20,7 +20,8 @@ export declare function box(b: Table, r: TableRow, x: Column, on: boolean, live:
     tabIndex: number;
 };
 export declare function kids(b: Table, r: TableRow, x: Column, typed: boolean, ctx: Ctx): (Element | string)[];
-export declare function wrapCell(kids: (Node | string)[], typed: boolean, badge: CellBadge | undefined): (Node | string)[];
+export declare function wrapCell(kids: (Node | string)[], typed: boolean, badge: CellBadge | undefined, sub: string | undefined): (Node | string)[];
+export declare function groupHead(g: GroupHead, lead: HTMLElement[], items: number, span: number): HTMLElement;
 export declare function sheetVal(inner: (Node | string)[], typed: boolean, badge: CellBadge | undefined): [HTMLElement, HTMLElement];
 export declare function cell(tag: "td" | "th", c: Column, role: string, kids: (Node | string)[], blank: boolean, edges?: PinEdges, px?: number, wrap?: boolean): HTMLTableCellElement;
 export declare const press: <E extends HTMLElement>(e: E, go: () => void) => E;

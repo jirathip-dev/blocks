@@ -682,21 +682,6 @@ export const defs: Record<string, Shape> = {
     ],
     "type": "object"
   },
-  "BadgedCell": {
-    "properties": {
-      "badge": {
-        "$ref": "#/$defs/CellBadge"
-      },
-      "value": {
-        "$ref": "#/$defs/CellValue"
-      }
-    },
-    "required": [
-      "value",
-      "badge"
-    ],
-    "type": "object"
-  },
   "Band": {
     "properties": {
       "blocks": {
@@ -2347,7 +2332,7 @@ export const defs: Record<string, Shape> = {
         "$ref": "#/$defs/Act"
       },
       {
-        "$ref": "#/$defs/BadgedCell"
+        "$ref": "#/$defs/DressedCell"
       }
     ]
   },
@@ -4042,6 +4027,33 @@ export const defs: Record<string, Shape> = {
       }
     ]
   },
+  "DressedCell": {
+    "properties": {
+      "badge": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/CellBadge"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "sub": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "value": {
+        "$ref": "#/$defs/CellValue"
+      }
+    },
+    "required": [
+      "value"
+    ],
+    "type": "object"
+  },
   "Editor": {
     "additionalProperties": true,
     "properties": {
@@ -5670,6 +5682,23 @@ export const defs: Record<string, Shape> = {
         ]
       }
     },
+    "type": "object"
+  },
+  "GroupHead": {
+    "properties": {
+      "label": {
+        "type": "string"
+      },
+      "meta": {
+        "type": [
+          "string",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "label"
+    ],
     "type": "object"
   },
   "Haptic": {
@@ -13724,6 +13753,16 @@ export const defs: Record<string, Shape> = {
         "type": [
           "boolean",
           "null"
+        ]
+      },
+      "head": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/GroupHead"
+          },
+          {
+            "type": "null"
+          }
         ]
       },
       "id": {

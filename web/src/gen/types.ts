@@ -46,8 +46,6 @@ export type BackdropLook = { src: string; toward: Toward };
 
 export type BackdropSpot = { x: number; y: number };
 
-export type BadgedCell = { badge: CellBadge; value: CellValue };
-
 export type Band = { blocks?: Block[] | null; header?: string | null; id: string; rows?: SceneRow[] | null; type: string };
 
 export type Bar = { label: string; sub?: string | null; tone?: Tone | null; value: number };
@@ -86,7 +84,7 @@ export type CascaderField = { badge?: Label | null; change_on_select?: boolean |
 
 export type CascaderOption = { children?: CascaderOption[] | null; disabled?: boolean | null; icon?: string | null; label: string; value: string };
 
-export type Cell = string | number | number[] | Label | boolean | Act | BadgedCell;
+export type Cell = string | number | number[] | Label | boolean | Act | DressedCell;
 
 export type CellAlign = "auto" | "start" | "center" | "end";
 
@@ -172,6 +170,8 @@ export type DiffStatus = "modified" | "added" | "deleted" | "renamed" | "binary"
 
 export type DiffTrim = "lockfile" | "generated" | "too-big";
 
+export type DressedCell = { badge?: CellBadge | null; sub?: string | null; value: CellValue };
+
 export type Editor = { action: string; errors?: LineError[] | null; first?: number | null; id?: string | null; name: string; show?: Expr | null; text: string };
 
 export type EmptyState = string | RichEmpty;
@@ -249,6 +249,8 @@ export type GlanceBody = { acts?: Act[] | null; foot?: string | null; line?: str
 export type GlanceRow = { figure?: Figure | null; subtitle?: string | null; tap?: Tap | null; title: string; tone?: Tone | null; value?: Shown | null };
 
 export type GlanceSide = { figure?: Figure | null; text?: Shown | null; tone?: Tone | null };
+
+export type GroupHead = { label: string; meta?: string | null };
 
 export type Handler = "answers" | "fails" | "waits";
 
@@ -666,7 +668,7 @@ export type TablePart = "count" | "columns" | "density";
 
 export type TablePhone = "cards" | "grid";
 
-export type TableRow = { cells: Record<string, Cell>; detail?: RowDetail[] | null; estimated?: string[] | null; fixed?: boolean | null; fold?: SectionFold | null; group?: boolean | null; id: string; tap?: Tap | null; tone?: Tone | null };
+export type TableRow = { cells: Record<string, Cell>; detail?: RowDetail[] | null; estimated?: string[] | null; fixed?: boolean | null; fold?: SectionFold | null; group?: boolean | null; head?: GroupHead | null; id: string; tap?: Tap | null; tone?: Tone | null };
 
 export type TableSelect = { actions: BulkAction[] };
 

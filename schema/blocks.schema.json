@@ -696,22 +696,6 @@
       ],
       "type": "object"
     },
-    "BadgedCell": {
-      "description": "A table cell carrying a value and a small badge drawn after it.",
-      "properties": {
-        "badge": {
-          "$ref": "#/$defs/CellBadge"
-        },
-        "value": {
-          "$ref": "#/$defs/CellValue"
-        }
-      },
-      "required": [
-        "value",
-        "badge"
-      ],
-      "type": "object"
-    },
     "Band": {
       "description": "A band of a scene's repo: a header over its rows, or over blocks.",
       "properties": {
@@ -2396,10 +2380,10 @@
           "$ref": "#/$defs/Act"
         },
         {
-          "$ref": "#/$defs/BadgedCell"
+          "$ref": "#/$defs/DressedCell"
         }
       ],
-      "description": "A table cell: text (an ISO date's too), a number, a spark column's numbers, a toned label, a check column's tick, an act column's button, or `{ value, badge }` carrying a small badge beside the value; a missing cell is blank."
+      "description": "A table cell: text (an ISO date's too), a number, a spark column's numbers, a toned label, a check column's tick, an act column's button, or `{ value, badge?, sub? }` carrying a small badge beside the value and a muted line under it; a missing cell is blank."
     },
     "CellAlign": {
       "anyOf": [
@@ -4166,6 +4150,34 @@
           "type": "string"
         }
       ]
+    },
+    "DressedCell": {
+      "description": "A table cell carrying a value with a small badge drawn after it, a smaller muted `sub` line under it, or both.",
+      "properties": {
+        "badge": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CellBadge"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "sub": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "value": {
+          "$ref": "#/$defs/CellValue"
+        }
+      },
+      "required": [
+        "value"
+      ],
+      "type": "object"
     },
     "Editor": {
       "additionalProperties": true,
@@ -6021,6 +6033,24 @@
           ]
         }
       },
+      "type": "object"
+    },
+    "GroupHead": {
+      "description": "A group row's heading drawn across every column in place of its cells: its label and an optional muted `meta` after it.",
+      "properties": {
+        "label": {
+          "type": "string"
+        },
+        "meta": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "label"
+      ],
       "type": "object"
     },
     "Handler": {
@@ -15371,7 +15401,7 @@
       ]
     },
     "TableRow": {
-      "description": "One row of a table: its id, its cells by column id, what a tap on it does, whether it stays put, heads a group (that may fold), its tint, its estimated cells' column ids and the `detail` it opens in place.",
+      "description": "One row of a table: its id, its cells by column id, what a tap on it does, whether it stays put, heads a group (that may fold, and may span every column with a `head`), its tint, its estimated cells' column ids and the `detail` it opens in place.",
       "properties": {
         "cells": {
           "additionalProperties": {
@@ -15417,6 +15447,16 @@
           "type": [
             "boolean",
             "null"
+          ]
+        },
+        "head": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/GroupHead"
+            },
+            {
+              "type": "null"
+            }
           ]
         },
         "id": {

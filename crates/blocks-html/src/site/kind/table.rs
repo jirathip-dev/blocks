@@ -3,7 +3,7 @@ use serde_json::{Map, Number, Value};
 
 use super::fallback;
 use blocks_core::{
-    Align, Cell, CellBadge, CellValue, Column, ColumnKind, ColumnLayout, PhonePart, SortDir, Table, TableDensity,
+    Align, Cell, CellBadge, CellValue, Column, ColumnKind, ColumnLayout, GroupHead, PhonePart, SortDir, Table, TableDensity,
     TablePart, TablePhone, TableRow, Total,
 };
 use crate::site::write::{esc, W};
@@ -187,6 +187,30 @@ fn cell(w: &mut W<'_>, t: &Table, b: &Value, r: &TableRow, c: &Column, role: &Ph
     } else {
         value(w, t, b, r, c, v, &text);
     }
+    if let Some(sub) = v.and_then(Cell::sub) {
+        w.el("span", "tbsub", sub);
+    }
+    w.close("td");
+}
+
+fn fold(w: &mut W<'_>, t: &Table, b: &Value, r: &TableRow) {
+    if let Some(open) = r.fold.as_ref().map(|f| f.open) {
+        let v = Map::from_iter([("row".into(), Value::String(r.id.clone())), ("open".into(), Value::Bool(!open))]);
+        let name = format!("{} {}", if open { "Collapse" } else { "Expand" }, t.name(r));
+        let at = [("aria-label", name.as_str()), ("aria-expanded", if open { "true" } else { "false" })];
+        w.submit(if open { "▾" } else { "▸" }, "tbfd", b.get("id"), "fold", &v, &at);
+    }
+}
+
+fn group_head(w: &mut W<'_>, t: &Table, b: &Value, r: &TableRow, h: &GroupHead, span: usize, n: usize) {
+    let span = span.to_string();
+    w.open("td", "start p-title tbgh", &[("colspan", span.as_str())]);
+    fold(w, t, b, r);
+    w.el("span", "tbgl", &h.label);
+    if let Some(m) = h.meta.as_deref() {
+        w.el("span", "tbgm", m);
+    }
+    w.el("span", "tbgn", &n.to_string());
     w.close("td");
 }
 
@@ -239,6 +263,11 @@ fn group(w: &mut W<'_>, t: &Table, b: &Value, rows: &[TableRow], at: usize, edge
     let mut rat = vec![("data-id", r.id.as_str())];
     rat.extend(rstyle.as_deref().map(|s| ("style", s)));
     w.open("tr", &tr(r, "grp"), &rat);
+    let n = rows.iter().skip(at + 1).take_while(|x| !x.is_group()).count();
+    if let Some(h) = &r.head {
+        group_head(w, t, b, r, h, cols.len(), n);
+        return w.close("tr");
+    }
     for (i, (c, role)) in cols.iter().zip(&roles).enumerate() {
         if i > 0 && r.cells.contains_key(&c.id) {
             cell(w, t, b, r, c, role, edges);
@@ -248,13 +277,7 @@ fn group(w: &mut W<'_>, t: &Table, b: &Value, rows: &[TableRow], at: usize, edge
         let blank = i > 0 && sub.is_none();
         w.open("td", &class(c, role, blank, edges), &[("data-l", &c.label)]);
         if i == 0 {
-            if let Some(open) = r.fold.as_ref().map(|f| f.open) {
-                let v = Map::from_iter([("row".into(), Value::String(r.id.clone())), ("open".into(), Value::Bool(!open))]);
-                let name = format!("{} {}", if open { "Collapse" } else { "Expand" }, t.name(r));
-                let at = [("aria-label", name.as_str()), ("aria-expanded", if open { "true" } else { "false" })];
-                w.submit(if open { "▾" } else { "▸" }, "tbfd", b.get("id"), "fold", &v, &at);
-            }
-            let n = rows.iter().skip(at + 1).take_while(|x| !x.is_group()).count();
+            fold(w, t, b, r);
             let v = r.cells.get(&c.id);
             w.text(&v.map(|v| c.shown(v, w.thai)).unwrap_or_default());
             if let Some(b) = v.and_then(Cell::badge) {

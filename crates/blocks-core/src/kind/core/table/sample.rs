@@ -1,7 +1,7 @@
 use std::collections::BTreeMap;
 
 use super::{
-    Align, BadgedCell, BulkAction, Cell, CellBadge, CellValue, Column, ColumnBand, ColumnKind, ExportFormat,
+    Align, BulkAction, Cell, CellBadge, DressedCell, CellValue, Column, ColumnBand, ColumnKind, ExportFormat,
     FillScope, PhonePart, PickOption, SortDir, Table, TablePart, TableRow, TableSelect, TableSort, Total,
 };
 use crate::expr::{Expr, Lit};
@@ -680,13 +680,14 @@ fn dense() -> Block {
 }
 
 fn badge_cell(value: CellValue, text: &str, tone: Tone, hint: &str) -> Cell {
-    Cell::Badged(Box::new(BadgedCell {
+    Cell::Dressed(Box::new(DressedCell {
         value,
-        badge: CellBadge {
+        badge: Some(CellBadge {
             text: text.into(),
             tone: Some(tone),
             hint: Some(hint.into()),
-        },
+        }),
+        sub: None,
     }))
 }
 
@@ -987,5 +988,6 @@ pub(in crate::kind::core) fn sample() -> Vec<Block> {
         rates(),
         deliveries(),
         super::detail::commission(),
+        super::request::request(),
     ]
 }

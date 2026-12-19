@@ -113,6 +113,24 @@ internal struct TableCardTitle: View {
             Text(text).ui(Scale.glyph, .regular, look)
             if let badge = cell?.badge { CellBadgeView(badge: badge) }
         }
+        .modifier(SubLine(sub: cell?.sub, end: false))
+    }
+}
+
+internal struct SubLine: ViewModifier {
+    @Environment(\.look) private var look
+    internal let sub: String?
+    internal let end: Bool
+
+    internal func body(content: Content) -> some View {
+        if let sub {
+            VStack(alignment: end ? .trailing : .leading, spacing: 0) {
+                content
+                Text(sub).ui(Scale.meta, .regular, look).foregroundStyle(look.palette.mute)
+            }
+        } else {
+            content
+        }
     }
 }
 
@@ -123,12 +141,14 @@ internal struct TableCardMeta: View {
     internal let row: Blocks.TableRow
     internal let thai: Bool
 
+    private func under(_ c: Column) -> String { row.cells[c.id]?.sub.map { "\n\($0)" } ?? "" }
+
     internal var body: some View {
         if cols.contains(where: { row.cells[$0.id]?.badge != nil || $0.highlight == true }) {
             PillRow(gap: Scale.gap) {
                 ForEach(Array(cols.enumerated()), id: \.element.id) { i, c in
                     HStack(spacing: Scale.pad) {
-                        Text("\(i > 0 ? "· " : "")\(c.label) \(c.shown(row.cells[c.id], thai: thai, at: fixed.orNow))")
+                        Text("\(i > 0 ? "· " : "")\(c.label) \(c.shown(row.cells[c.id], thai: thai, at: fixed.orNow))\(under(c))")
                             .ui(Scale.meta, .regular, look).foregroundStyle(look.palette.mute)
                         if let badge = row.cells[c.id]?.badge { CellBadgeView(badge: badge) }
                     }
@@ -136,7 +156,7 @@ internal struct TableCardMeta: View {
                 }
             }
         } else {
-            let text = cols.map { "\($0.label) \($0.shown(row.cells[$0.id], thai: thai, at: fixed.orNow))" }.joined(separator: " · ")
+            let text = cols.map { "\($0.label) \($0.shown(row.cells[$0.id], thai: thai, at: fixed.orNow))\(under($0))" }.joined(separator: " · ")
             Text(text).ui(Scale.meta, .regular, look).foregroundStyle(look.palette.mute)
         }
     }

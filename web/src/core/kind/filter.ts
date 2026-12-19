@@ -1,5 +1,5 @@
 import type { Cell, Column, Fallback, Filter, FilterClause, FilterField, FilterKind, FilterOp, Lit, PickOption, SortDir, Table, TableRow } from "../../gen/types.ts";
-import { at, cellValue, keepBadge } from "../table.ts";
+import { at, cellValue, keepDress } from "../table.ts";
 import { dated, facets, itemsOf, shown, sorted, worked } from "./table.ts";
 
 const OPS: Record<FilterKind, readonly FilterOp[]> = {
@@ -449,10 +449,10 @@ export function liveTableRow(
   const cells = { ...r.cells };
   for (const x of b.columns) {
     const s = sent(r.id, x.id);
-    if (s !== undefined) cells[x.id] = keepBadge(r.cells[x.id], s);
+    if (s !== undefined) cells[x.id] = keepDress(r.cells[x.id], s);
   }
-  if (typed?.row === r.id) cells[typed.col] = keepBadge(r.cells[typed.col], typed.value);
-  if (fill && fill.rows.includes(r.id)) cells[fill.col] = keepBadge(r.cells[fill.col], fill.value);
+  if (typed?.row === r.id) cells[typed.col] = keepDress(r.cells[typed.col], typed.value);
+  if (fill && fill.rows.includes(r.id)) cells[fill.col] = keepDress(r.cells[fill.col], fill.value);
   return r.group ? { ...r, cells } : worked(b, { ...r, cells });
 }
 

@@ -221,7 +221,7 @@ fn shows<'a>(b: &'a Table, st: &mut St) -> Shown<'a> {
                 return None;
             }
             if let Some(f) = preview.filter(|f| f.targets.iter().take(f.count).any(|id| id == &r.id)) {
-                let next = f.value.clone().keeping_badge(r.cells.get(&f.column));
+                let next = f.value.clone().keeping_dress(r.cells.get(&f.column));
                 r.cells.insert(f.column.clone(), next);
                 r = b.worked(&r);
             }
@@ -582,7 +582,20 @@ fn group(b: &Table, d: &Shown<'_>, cols: &[&Column], on: bool, i: usize, r: &Tab
     let first = d.cols.first().map(|c| c.id.as_str());
     for c in cols {
         let w = col_width(c, st);
-        if Some(c.id.as_str()) == first {
+        if let (true, Some(h)) = (Some(c.id.as_str()) == first, &r.head) {
+            aligned(ui, c, w, |ui| {
+                if let Some(f) = &r.fold {
+                    fold(b, r, f.open, ui, cx);
+                }
+                bidi::label(ui, RichText::new(&h.label).strong().color(look.fg(ui)));
+                if let Some(m) = h.meta.as_deref() {
+                    bidi::label(ui, RichText::new(format!("· {m}")).color(look.mute(ui)));
+                }
+                bidi::label(ui, RichText::new(n.to_string()).small().color(look.mute(ui)));
+            });
+        } else if r.head.is_some() {
+            ui.allocate_space(vec2(0.0, 0.0));
+        } else if Some(c.id.as_str()) == first {
             let v = r.cells.get(&c.id);
             let name = v.map(|v| c.shown(v, false)).unwrap_or_default();
             aligned(ui, c, w, |ui| {
@@ -743,6 +756,15 @@ fn cell(b: &Table, c: &Column, r: &TableRow, ui: &mut Ui, cx: &Cx<'_>) {
         ui.allocate_space(vec2(0.0, 0.0));
         return;
     };
+    let Some(sub) = v.sub() else { return valued(b, c, r, v, ui, look) };
+    ui.vertical(|ui| {
+        ui.style_mut().wrap_mode = Some(egui::TextWrapMode::Extend);
+        valued(b, c, r, v, ui, look);
+        bidi::label(ui, RichText::new(sub).small().color(look.mute(ui)));
+    });
+}
+
+fn valued(b: &Table, c: &Column, r: &TableRow, v: &Cell, ui: &mut Ui, look: &Look) {
     let text = c.shown(v, false);
     with_badge(ui, v.badge(), look, |ui| match v.plain() {
         CellValue::Label(l) => {

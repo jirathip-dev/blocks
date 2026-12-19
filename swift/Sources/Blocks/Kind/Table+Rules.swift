@@ -15,10 +15,15 @@ public enum GridReach: Equatable, Sendable {
 extension Cell {
     /// A cell's per-cell badge, if any.
     public var badge: CellBadge? {
-        if case .badgedCell(let b) = self { b.badge } else { nil }
+        if case .dressedCell(let d) = self { d.badge } else { nil }
     }
 
-    /// A cell's underlying value, unwrapped from any per-cell badge.
+    /// The smaller muted line under a cell's value, if any.
+    public var sub: String? {
+        if case .dressedCell(let d) = self { d.sub } else { nil }
+    }
+
+    /// A cell's underlying value, unwrapped from any badge or sub line.
     public var plain: CellValue {
         switch self {
         case .string(let s): .string(s)
@@ -27,7 +32,7 @@ extension Cell {
         case .label(let l): .label(l)
         case .bool(let b): .bool(b)
         case .act(let a): .act(a)
-        case .badgedCell(let b): b.value
+        case .dressedCell(let d): d.value
         }
     }
 
@@ -43,10 +48,11 @@ extension Cell {
         }
     }
 
-    /// Keeps `was`'s per-cell badge on `self` when previewing or holding an edited value.
-    public func keepingBadge(of was: Self?) -> Self {
-        guard let b = was?.badge else { return self }
-        return .badgedCell(BadgedCell(badge: b, value: plain))
+    /// Keeps `was`'s per-cell badge and sub line on `self` when previewing or holding an edited value.
+    public func keepingDress(of was: Self?) -> Self {
+        guard case .dressedCell(var d) = was else { return self }
+        d.value = plain
+        return .dressedCell(d)
     }
 }
 
@@ -260,8 +266,9 @@ extension Table {
         return "\(text) → \(count) \(noun) · release to fill · Escape cancels"
     }
 
-    /// A row's name: its first column's cell as drawn, else its id.
+    /// A row's name: a group row's head label, else its first column's cell as drawn, else its id.
     public func name(_ r: TableRow) -> String {
+        if let h = r.head, !h.label.isEmpty { return h.label }
         guard let c = columns.first else { return r.id }
         let s = c.shown(r.cells[c.id], thai: false) { Column.plain($0) ?? "" }
         return s.isEmpty ? r.id : s
@@ -284,8 +291,8 @@ extension Table {
             }
             let was = out.cells[c.id]
             switch e.eval(state) {
-            case .number(let n): out.cells[c.id] = Cell.number(n).keepingBadge(of: was)
-            case .string(let s): out.cells[c.id] = Cell.string(s).keepingBadge(of: was)
+            case .number(let n): out.cells[c.id] = Cell.number(n).keepingDress(of: was)
+            case .string(let s): out.cells[c.id] = Cell.string(s).keepingDress(of: was)
             default: out.cells[c.id] = nil
             }
         }

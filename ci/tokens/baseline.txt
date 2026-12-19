@@ -50,7 +50,6 @@ swift/Sources/BlocksUI/Finish/SurfaceFinish.swift lineWidth: 1.5
 swift/Sources/BlocksUI/Finish/SurfaceFinish.swift radius: 10
 swift/Sources/BlocksUI/Finish/SurfaceFinish.swift width: 3
 swift/Sources/BlocksUI/Finish/SurfaceFinish.swift y: 4
-swift/Sources/BlocksUI/Kind/Card.swift .ui(11
 swift/Sources/BlocksUI/Kind/Card.swift .ui(12
 swift/Sources/BlocksUI/Kind/Card.swift .ui(13
 swift/Sources/BlocksUI/Kind/Card.swift .ui(16
@@ -199,6 +198,7 @@ swift/Sources/BlocksUI/Kind/List.swift height: 0.5
 swift/Sources/BlocksUI/Kind/List.swift radius: 16
 swift/Sources/BlocksUI/Kind/Media.swift .ui(13
 swift/Sources/BlocksUI/Kind/Media.swift spacing: 6
+swift/Sources/BlocksUI/Kind/MissingPoster.swift .ui(11
 swift/Sources/BlocksUI/Kind/Row+Parts.swift .black
 swift/Sources/BlocksUI/Kind/Row+Parts.swift radius: 12
 swift/Sources/BlocksUI/Kind/Row+Parts.swift y: -6

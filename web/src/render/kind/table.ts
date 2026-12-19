@@ -2,7 +2,7 @@ import type { Cell, Column, FilterClause, Table, TableDensity, TableRow, TableSo
 import type { Ctx } from "../ctx.ts";
 import { btn, el, h } from "../dom.ts";
 import { emptyNode } from "../chrome.ts";
-import { at, cellBadge, cellValue, isAct, total, unit } from "../../core/table.ts";
+import { at, cellBadge, cellSub, cellValue, isAct, total, unit } from "../../core/table.ts";
 import { word } from "../../core/text.ts";
 import { along, atEnd as end, cellRole as role, densityOf, fillScope, grid as rules, itemsOf, laid, type Layout, named, pinEdges, roles, tone } from "../../core/kind/table.ts";
 import { legacyFacets, liveTableRow, projectTableRows, saveTableFilters, syncTableFilters } from "../../core/kind/filter.ts";
@@ -16,7 +16,7 @@ import { frame, reveal, spanOf, windowPort, windowRows } from "../table+window.t
 import { applyFill, edited, type Fill, gestured, held, ticked, tryFillKey } from "../../gesture.ts";
 import { options } from "../menu.ts";
 import { paged } from "../more.ts";
-import { actBtn, activeResize, attachFill, box, cell, fillBar, fillButton, isEdit, isIds, kids, pk, type Pos, press, restoreTableFocus, sheetVal, shown, slide, sync, syncTableBox, withTone, wrapCell } from "../table-cell.ts";
+import { actBtn, activeResize, attachFill, box, cell, fillBar, fillButton, groupHead, isEdit, isIds, kids, pk, type Pos, press, restoreTableFocus, sheetVal, shown, slide, sync, syncTableBox, withTone, wrapCell } from "../table-cell.ts";
 
 type St = { sort: TableSort | null; q: string; hidden: Set<string>; order: string[]; density?: TableDensity | undefined; widths: Record<string, number>; filters: FilterClause[]; fSeen: string; qTimer?: ReturnType<typeof setTimeout>; sel: Set<string>; menu: string; seen: Map<string, string>; changed: Set<string>; fresh: Set<string>; cur: Pos | null; typed: (Pos & { value: Cell }) | null; fill: Fill | null; no: string; sheet: string; top: number; view: number; hs: Heights };
 const FORMAT: Record<string, string> = { csv: "CSV", xlsx: "Excel" };
@@ -183,10 +183,10 @@ function fold(v: View, r: TableRow): HTMLElement[] {
 }
 
 function group(v: View, d: Shown, i: number): HTMLElement {
-  const r = d.rows[i] ?? { id: "", cells: {} };
-  const items = itemsOf(d.rows, i);
+  const r = d.rows[i] ?? { id: "", cells: {} }, items = itemsOf(d.rows, i);
   const tr = withTone(h("tr", `grp ${tone(r)}`.trim(), ...(d.handles ? [grip(v, r)] : []), ...(d.pick ? [el("td", "tbc")] : [])), "--t", r.tone);
   tr.dataset["id"] = r.id;
+  if (r.head) return tr.append(groupHead(r.head, fold(v, r), items.length, d.cols.length)), tr;
   d.cols.forEach((x, j) => {
     if (j === 0 || r.cells[x.id] !== undefined) {
       const td = own(v, d, r, x, j, waits(v, r), j > 0);
@@ -211,7 +211,7 @@ function own(v: View, d: Shown, r: TableRow, x: Column, i: number, wait: boolean
   const { b, st } = v;
   const c = at(r, x.id), t = shown(x, c), k = role(b, x), p = { row: r.id, col: x.id };
   const typed = k === "ed" && !r.fixed, kid = kids(b, r, x, typed, v.c), field = typed && x.kind !== "check", badge = cellBadge(c);
-  const td = cell("td", x, d.role[i] ?? "meta", wrapCell(kid, field, badge), c === undefined && !typed, d.edges, st.widths[x.id], wrap && !field && !badge);
+  const td = cell("td", x, d.role[i] ?? "meta", wrapCell(kid, field, badge, cellSub(c)), c === undefined && !typed, d.edges, st.widths[x.id], wrap && !field && !badge);
   if (x.width && c !== undefined) td.title = t;
   if (d.ed) (td.dataset["c"] = x.id), (td.tabIndex = st.cur && pk(st.cur) === pk(p) ? 0 : -1), td.setAttribute("aria-label", [x.label, named(b, r), ...(t ? [t] : [])].join(", "));
   if (typed && b.edit) td.dataset["act"] = b.edit.action;

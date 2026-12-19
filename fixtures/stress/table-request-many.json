@@ -1,0 +1,2307 @@
+{
+  "columns": [
+    {
+      "id": "line",
+      "kind": "text",
+      "label": "Line"
+    },
+    {
+      "id": "costed",
+      "kind": "text",
+      "label": "Costed",
+      "phone": "meta"
+    },
+    {
+      "currency": "THB",
+      "id": "amount",
+      "kind": "money",
+      "label": "Amount",
+      "total": "sum"
+    }
+  ],
+  "id": "request",
+  "rows": [
+    {
+      "cells": {},
+      "group": true,
+      "head": {
+        "label": "1. Air compressor",
+        "meta": "L100305"
+      },
+      "id": "g1-0"
+    },
+    {
+      "cells": {
+        "amount": 18000,
+        "costed": {
+          "sub": "Already on other PRs: 0",
+          "value": "1u × 1mo = 1 unit-month-1"
+        },
+        "line": {
+          "sub": "Site B, night shift",
+          "value": "Compressor hire-1"
+        }
+      },
+      "id": "l1-1"
+    },
+    {
+      "cells": {
+        "amount": 2400,
+        "costed": {
+          "sub": "Already on other PRs: 1",
+          "value": "2u × 1mo = 2 unit-months-2"
+        },
+        "line": "Hose kit"
+      },
+      "id": "l2-2"
+    },
+    {
+      "cells": {},
+      "group": true,
+      "head": {
+        "label": "2. Gas detector",
+        "meta": "L100306"
+      },
+      "id": "g2-3"
+    },
+    {
+      "cells": {
+        "amount": 3500,
+        "costed": {
+          "sub": "Already on other PRs: 0",
+          "value": "1u × 1mo = 1 unit-month-4"
+        },
+        "line": {
+          "sub": "Calibrated before handover",
+          "value": "Four-gas detector-4"
+        }
+      },
+      "id": "l3-4"
+    },
+    {
+      "cells": {},
+      "group": true,
+      "head": {
+        "label": "1. Air compressor",
+        "meta": "L100305"
+      },
+      "id": "g1-5"
+    },
+    {
+      "cells": {
+        "amount": 18000,
+        "costed": {
+          "sub": "Already on other PRs: 0",
+          "value": "1u × 1mo = 1 unit-month-6"
+        },
+        "line": {
+          "sub": "Site B, night shift",
+          "value": "Compressor hire-6"
+        }
+      },
+      "id": "l1-6"
+    },
+    {
+      "cells": {
+        "amount": 2400,
+        "costed": {
+          "sub": "Already on other PRs: 1",
+          "value": "2u × 1mo = 2 unit-months-7"
+        },
+        "line": "Hose kit"
+      },
+      "id": "l2-7"
+    },
+    {
+      "cells": {},
+      "group": true,
+      "head": {
+        "label": "2. Gas detector",
+        "meta": "L100306"
+      },
+      "id": "g2-8"
+    },
+    {
+      "cells": {
+        "amount": 3500,
+        "costed": {
+          "sub": "Already on other PRs: 0",
+          "value": "1u × 1mo = 1 unit-month-9"
+        },
+        "line": {
+          "sub": "Calibrated before handover",
+          "value": "Four-gas detector-9"
+        }
+      },
+      "id": "l3-9"
+    },
+    {
+      "cells": {},
+      "group": true,
+      "head": {
+        "label": "1. Air compressor",
+        "meta": "L100305"
+      },
+      "id": "g1-10"
+    },
+    {
+      "cells": {
+        "amount": 18000,
+        "costed": {
+          "sub": "Already on other PRs: 0",
+          "value": "1u × 1mo = 1 unit-month-11"
+        },
+        "line": {
+          "sub": "Site B, night shift",
+          "value": "Compressor hire-11"
+        }
+      },
+      "id": "l1-11"
+    },
+    {
+      "cells": {
+        "amount": 2400,
+        "costed": {
+          "sub": "Already on other PRs: 1",
+          "value": "2u × 1mo = 2 unit-months-12"
+        },
+        "line": "Hose kit"
+      },
+      "id": "l2-12"
+    },
+    {
+      "cells": {},
+      "group": true,
+      "head": {
+        "label": "2. Gas detector",
+        "meta": "L100306"
+      },
+      "id": "g2-13"
+    },
+    {
+      "cells": {
+        "amount": 3500,
+        "costed": {
+          "sub": "Already on other PRs: 0",
+          "value": "1u × 1mo = 1 unit-month-14"
+        },
+        "line": {
+          "sub": "Calibrated before handover",
+          "value": "Four-gas detector-14"
+        }
+      },
+      "id": "l3-14"
+    },
+    {
+      "cells": {},
+      "group": true,
+      "head": {
+        "label": "1. Air compressor",
+        "meta": "L100305"
+      },
+      "id": "g1-15"
+    },
+    {
+      "cells": {
+        "amount": 18000,
+        "costed": {
+          "sub": "Already on other PRs: 0",
+          "value": "1u × 1mo = 1 unit-month-16"
+        },
+        "line": {
+          "sub": "Site B, night shift",
+          "value": "Compressor hire-16"
+        }
+      },
+      "id": "l1-16"
+    },
+    {
+      "cells": {
+        "amount": 2400,
+        "costed": {
+          "sub": "Already on other PRs: 1",
+          "value": "2u × 1mo = 2 unit-months-17"
+        },
+        "line": "Hose kit"
+      },
+      "id": "l2-17"
+    },
+    {
+      "cells": {},
+      "group": true,
+      "head": {
+        "label": "2. Gas detector",
+        "meta": "L100306"
+      },
+      "id": "g2-18"
+    },
+    {
+      "cells": {
+        "amount": 3500,
+        "costed": {
+          "sub": "Already on other PRs: 0",
+          "value": "1u × 1mo = 1 unit-month-19"
+        },
+        "line": {
+          "sub": "Calibrated before handover",
+          "value": "Four-gas detector-19"
+        }
+      },
+      "id": "l3-19"
+    },
+    {
+      "cells": {},
+      "group": true,
+      "head": {
+        "label": "1. Air compressor",
+        "meta": "L100305"
+      },
+      "id": "g1-20"
+    },
+    {
+      "cells": {
+        "amount": 18000,
+        "costed": {
+          "sub": "Already on other PRs: 0",
+          "value": "1u × 1mo = 1 unit-month-21"
+        },
+        "line": {
+          "sub": "Site B, night shift",
+          "value": "Compressor hire-21"
+        }
+      },
+      "id": "l1-21"
+    },
+    {
+      "cells": {
+        "amount": 2400,
+        "costed": {
+          "sub": "Already on other PRs: 1",
+          "value": "2u × 1mo = 2 unit-months-22"
+        },
+        "line": "Hose kit"
+      },
+      "id": "l2-22"
+    },
+    {
+      "cells": {},
+      "group": true,
+      "head": {
+        "label": "2. Gas detector",
+        "meta": "L100306"
+      },
+      "id": "g2-23"
+    },
+    {
+      "cells": {
+        "amount": 3500,
+        "costed": {
+          "sub": "Already on other PRs: 0",
+          "value": "1u × 1mo = 1 unit-month-24"
+        },
+        "line": {
+          "sub": "Calibrated before handover",
+          "value": "Four-gas detector-24"
+        }
+      },
+      "id": "l3-24"
+    },
+    {
+      "cells": {},
+      "group": true,
+      "head": {
+        "label": "1. Air compressor",
+        "meta": "L100305"
+      },
+      "id": "g1-25"
+    },
+    {
+      "cells": {
+        "amount": 18000,
+        "costed": {
+          "sub": "Already on other PRs: 0",
+          "value": "1u × 1mo = 1 unit-month-26"
+        },
+        "line": {
+          "sub": "Site B, night shift",
+          "value": "Compressor hire-26"
+        }
+      },
+      "id": "l1-26"
+    },
+    {
+      "cells": {
+        "amount": 2400,
+        "costed": {
+          "sub": "Already on other PRs: 1",
+          "value": "2u × 1mo = 2 unit-months-27"
+        },
+        "line": "Hose kit"
+      },
+      "id": "l2-27"
+    },
+    {
+      "cells": {},
+      "group": true,
+      "head": {
+        "label": "2. Gas detector",
+        "meta": "L100306"
+      },
+      "id": "g2-28"
+    },
+    {
+      "cells": {
+        "amount": 3500,
+        "costed": {
+          "sub": "Already on other PRs: 0",
+          "value": "1u × 1mo = 1 unit-month-29"
+        },
+        "line": {
+          "sub": "Calibrated before handover",
+          "value": "Four-gas detector-29"
+        }
+      },
+      "id": "l3-29"
+    },
+    {
+      "cells": {},
+      "group": true,
+      "head": {
+        "label": "1. Air compressor",
+        "meta": "L100305"
+      },
+      "id": "g1-30"
+    },
+    {
+      "cells": {
+        "amount": 18000,
+        "costed": {
+          "sub": "Already on other PRs: 0",
+          "value": "1u × 1mo = 1 unit-month-31"
+        },
+        "line": {
+          "sub": "Site B, night shift",
+          "value": "Compressor hire-31"
+        }
+      },
+      "id": "l1-31"
+    },
+    {
+      "cells": {
+        "amount": 2400,
+        "costed": {
+          "sub": "Already on other PRs: 1",
+          "value": "2u × 1mo = 2 unit-months-32"
+        },
+        "line": "Hose kit"
+      },
+      "id": "l2-32"
+    },
+    {
+      "cells": {},
+      "group": true,
+      "head": {
+        "label": "2. Gas detector",
+        "meta": "L100306"
+      },
+      "id": "g2-33"
+    },
+    {
+      "cells": {
+        "amount": 3500,
+        "costed": {
+          "sub": "Already on other PRs: 0",
+          "value": "1u × 1mo = 1 unit-month-34"
+        },
+        "line": {
+          "sub": "Calibrated before handover",
+          "value": "Four-gas detector-34"
+        }
+      },
+      "id": "l3-34"
+    },
+    {
+      "cells": {},
+      "group": true,
+      "head": {
+        "label": "1. Air compressor",
+        "meta": "L100305"
+      },
+      "id": "g1-35"
+    },
+    {
+      "cells": {
+        "amount": 18000,
+        "costed": {
+          "sub": "Already on other PRs: 0",
+          "value": "1u × 1mo = 1 unit-month-36"
+        },
+        "line": {
+          "sub": "Site B, night shift",
+          "value": "Compressor hire-36"
+        }
+      },
+      "id": "l1-36"
+    },
+    {
+      "cells": {
+        "amount": 2400,
+        "costed": {
+          "sub": "Already on other PRs: 1",
+          "value": "2u × 1mo = 2 unit-months-37"
+        },
+        "line": "Hose kit"
+      },
+      "id": "l2-37"
+    },
+    {
+      "cells": {},
+      "group": true,
+      "head": {
+        "label": "2. Gas detector",
+        "meta": "L100306"
+      },
+      "id": "g2-38"
+    },
+    {
+      "cells": {
+        "amount": 3500,
+        "costed": {
+          "sub": "Already on other PRs: 0",
+          "value": "1u × 1mo = 1 unit-month-39"
+        },
+        "line": {
+          "sub": "Calibrated before handover",
+          "value": "Four-gas detector-39"
+        }
+      },
+      "id": "l3-39"
+    },
+    {
+      "cells": {},
+      "group": true,
+      "head": {
+        "label": "1. Air compressor",
+        "meta": "L100305"
+      },
+      "id": "g1-40"
+    },
+    {
+      "cells": {
+        "amount": 18000,
+        "costed": {
+          "sub": "Already on other PRs: 0",
+          "value": "1u × 1mo = 1 unit-month-41"
+        },
+        "line": {
+          "sub": "Site B, night shift",
+          "value": "Compressor hire-41"
+        }
+      },
+      "id": "l1-41"
+    },
+    {
+      "cells": {
+        "amount": 2400,
+        "costed": {
+          "sub": "Already on other PRs: 1",
+          "value": "2u × 1mo = 2 unit-months-42"
+        },
+        "line": "Hose kit"
+      },
+      "id": "l2-42"
+    },
+    {
+      "cells": {},
+      "group": true,
+      "head": {
+        "label": "2. Gas detector",
+        "meta": "L100306"
+      },
+      "id": "g2-43"
+    },
+    {
+      "cells": {
+        "amount": 3500,
+        "costed": {
+          "sub": "Already on other PRs: 0",
+          "value": "1u × 1mo = 1 unit-month-44"
+        },
+        "line": {
+          "sub": "Calibrated before handover",
+          "value": "Four-gas detector-44"
+        }
+      },
+      "id": "l3-44"
+    },
+    {
+      "cells": {},
+      "group": true,
+      "head": {
+        "label": "1. Air compressor",
+        "meta": "L100305"
+      },
+      "id": "g1-45"
+    },
+    {
+      "cells": {
+        "amount": 18000,
+        "costed": {
+          "sub": "Already on other PRs: 0",
+          "value": "1u × 1mo = 1 unit-month-46"
+        },
+        "line": {
+          "sub": "Site B, night shift",
+          "value": "Compressor hire-46"
+        }
+      },
+      "id": "l1-46"
+    },
+    {
+      "cells": {
+        "amount": 2400,
+        "costed": {
+          "sub": "Already on other PRs: 1",
+          "value": "2u × 1mo = 2 unit-months-47"
+        },
+        "line": "Hose kit"
+      },
+      "id": "l2-47"
+    },
+    {
+      "cells": {},
+      "group": true,
+      "head": {
+        "label": "2. Gas detector",
+        "meta": "L100306"
+      },
+      "id": "g2-48"
+    },
+    {
+      "cells": {
+        "amount": 3500,
+        "costed": {
+          "sub": "Already on other PRs: 0",
+          "value": "1u × 1mo = 1 unit-month-49"
+        },
+        "line": {
+          "sub": "Calibrated before handover",
+          "value": "Four-gas detector-49"
+        }
+      },
+      "id": "l3-49"
+    },
+    {
+      "cells": {},
+      "group": true,
+      "head": {
+        "label": "1. Air compressor",
+        "meta": "L100305"
+      },
+      "id": "g1-50"
+    },
+    {
+      "cells": {
+        "amount": 18000,
+        "costed": {
+          "sub": "Already on other PRs: 0",
+          "value": "1u × 1mo = 1 unit-month-51"
+        },
+        "line": {
+          "sub": "Site B, night shift",
+          "value": "Compressor hire-51"
+        }
+      },
+      "id": "l1-51"
+    },
+    {
+      "cells": {
+        "amount": 2400,
+        "costed": {
+          "sub": "Already on other PRs: 1",
+          "value": "2u × 1mo = 2 unit-months-52"
+        },
+        "line": "Hose kit"
+      },
+      "id": "l2-52"
+    },
+    {
+      "cells": {},
+      "group": true,
+      "head": {
+        "label": "2. Gas detector",
+        "meta": "L100306"
+      },
+      "id": "g2-53"
+    },
+    {
+      "cells": {
+        "amount": 3500,
+        "costed": {
+          "sub": "Already on other PRs: 0",
+          "value": "1u × 1mo = 1 unit-month-54"
+        },
+        "line": {
+          "sub": "Calibrated before handover",
+          "value": "Four-gas detector-54"
+        }
+      },
+      "id": "l3-54"
+    },
+    {
+      "cells": {},
+      "group": true,
+      "head": {
+        "label": "1. Air compressor",
+        "meta": "L100305"
+      },
+      "id": "g1-55"
+    },
+    {
+      "cells": {
+        "amount": 18000,
+        "costed": {
+          "sub": "Already on other PRs: 0",
+          "value": "1u × 1mo = 1 unit-month-56"
+        },
+        "line": {
+          "sub": "Site B, night shift",
+          "value": "Compressor hire-56"
+        }
+      },
+      "id": "l1-56"
+    },
+    {
+      "cells": {
+        "amount": 2400,
+        "costed": {
+          "sub": "Already on other PRs: 1",
+          "value": "2u × 1mo = 2 unit-months-57"
+        },
+        "line": "Hose kit"
+      },
+      "id": "l2-57"
+    },
+    {
+      "cells": {},
+      "group": true,
+      "head": {
+        "label": "2. Gas detector",
+        "meta": "L100306"
+      },
+      "id": "g2-58"
+    },
+    {
+      "cells": {
+        "amount": 3500,
+        "costed": {
+          "sub": "Already on other PRs: 0",
+          "value": "1u × 1mo = 1 unit-month-59"
+        },
+        "line": {
+          "sub": "Calibrated before handover",
+          "value": "Four-gas detector-59"
+        }
+      },
+      "id": "l3-59"
+    },
+    {
+      "cells": {},
+      "group": true,
+      "head": {
+        "label": "1. Air compressor",
+        "meta": "L100305"
+      },
+      "id": "g1-60"
+    },
+    {
+      "cells": {
+        "amount": 18000,
+        "costed": {
+          "sub": "Already on other PRs: 0",
+          "value": "1u × 1mo = 1 unit-month-61"
+        },
+        "line": {
+          "sub": "Site B, night shift",
+          "value": "Compressor hire-61"
+        }
+      },
+      "id": "l1-61"
+    },
+    {
+      "cells": {
+        "amount": 2400,
+        "costed": {
+          "sub": "Already on other PRs: 1",
+          "value": "2u × 1mo = 2 unit-months-62"
+        },
+        "line": "Hose kit"
+      },
+      "id": "l2-62"
+    },
+    {
+      "cells": {},
+      "group": true,
+      "head": {
+        "label": "2. Gas detector",
+        "meta": "L100306"
+      },
+      "id": "g2-63"
+    },
+    {
+      "cells": {
+        "amount": 3500,
+        "costed": {
+          "sub": "Already on other PRs: 0",
+          "value": "1u × 1mo = 1 unit-month-64"
+        },
+        "line": {
+          "sub": "Calibrated before handover",
+          "value": "Four-gas detector-64"
+        }
+      },
+      "id": "l3-64"
+    },
+    {
+      "cells": {},
+      "group": true,
+      "head": {
+        "label": "1. Air compressor",
+        "meta": "L100305"
+      },
+      "id": "g1-65"
+    },
+    {
+      "cells": {
+        "amount": 18000,
+        "costed": {
+          "sub": "Already on other PRs: 0",
+          "value": "1u × 1mo = 1 unit-month-66"
+        },
+        "line": {
+          "sub": "Site B, night shift",
+          "value": "Compressor hire-66"
+        }
+      },
+      "id": "l1-66"
+    },
+    {
+      "cells": {
+        "amount": 2400,
+        "costed": {
+          "sub": "Already on other PRs: 1",
+          "value": "2u × 1mo = 2 unit-months-67"
+        },
+        "line": "Hose kit"
+      },
+      "id": "l2-67"
+    },
+    {
+      "cells": {},
+      "group": true,
+      "head": {
+        "label": "2. Gas detector",
+        "meta": "L100306"
+      },
+      "id": "g2-68"
+    },
+    {
+      "cells": {
+        "amount": 3500,
+        "costed": {
+          "sub": "Already on other PRs: 0",
+          "value": "1u × 1mo = 1 unit-month-69"
+        },
+        "line": {
+          "sub": "Calibrated before handover",
+          "value": "Four-gas detector-69"
+        }
+      },
+      "id": "l3-69"
+    },
+    {
+      "cells": {},
+      "group": true,
+      "head": {
+        "label": "1. Air compressor",
+        "meta": "L100305"
+      },
+      "id": "g1-70"
+    },
+    {
+      "cells": {
+        "amount": 18000,
+        "costed": {
+          "sub": "Already on other PRs: 0",
+          "value": "1u × 1mo = 1 unit-month-71"
+        },
+        "line": {
+          "sub": "Site B, night shift",
+          "value": "Compressor hire-71"
+        }
+      },
+      "id": "l1-71"
+    },
+    {
+      "cells": {
+        "amount": 2400,
+        "costed": {
+          "sub": "Already on other PRs: 1",
+          "value": "2u × 1mo = 2 unit-months-72"
+        },
+        "line": "Hose kit"
+      },
+      "id": "l2-72"
+    },
+    {
+      "cells": {},
+      "group": true,
+      "head": {
+        "label": "2. Gas detector",
+        "meta": "L100306"
+      },
+      "id": "g2-73"
+    },
+    {
+      "cells": {
+        "amount": 3500,
+        "costed": {
+          "sub": "Already on other PRs: 0",
+          "value": "1u × 1mo = 1 unit-month-74"
+        },
+        "line": {
+          "sub": "Calibrated before handover",
+          "value": "Four-gas detector-74"
+        }
+      },
+      "id": "l3-74"
+    },
+    {
+      "cells": {},
+      "group": true,
+      "head": {
+        "label": "1. Air compressor",
+        "meta": "L100305"
+      },
+      "id": "g1-75"
+    },
+    {
+      "cells": {
+        "amount": 18000,
+        "costed": {
+          "sub": "Already on other PRs: 0",
+          "value": "1u × 1mo = 1 unit-month-76"
+        },
+        "line": {
+          "sub": "Site B, night shift",
+          "value": "Compressor hire-76"
+        }
+      },
+      "id": "l1-76"
+    },
+    {
+      "cells": {
+        "amount": 2400,
+        "costed": {
+          "sub": "Already on other PRs: 1",
+          "value": "2u × 1mo = 2 unit-months-77"
+        },
+        "line": "Hose kit"
+      },
+      "id": "l2-77"
+    },
+    {
+      "cells": {},
+      "group": true,
+      "head": {
+        "label": "2. Gas detector",
+        "meta": "L100306"
+      },
+      "id": "g2-78"
+    },
+    {
+      "cells": {
+        "amount": 3500,
+        "costed": {
+          "sub": "Already on other PRs: 0",
+          "value": "1u × 1mo = 1 unit-month-79"
+        },
+        "line": {
+          "sub": "Calibrated before handover",
+          "value": "Four-gas detector-79"
+        }
+      },
+      "id": "l3-79"
+    },
+    {
+      "cells": {},
+      "group": true,
+      "head": {
+        "label": "1. Air compressor",
+        "meta": "L100305"
+      },
+      "id": "g1-80"
+    },
+    {
+      "cells": {
+        "amount": 18000,
+        "costed": {
+          "sub": "Already on other PRs: 0",
+          "value": "1u × 1mo = 1 unit-month-81"
+        },
+        "line": {
+          "sub": "Site B, night shift",
+          "value": "Compressor hire-81"
+        }
+      },
+      "id": "l1-81"
+    },
+    {
+      "cells": {
+        "amount": 2400,
+        "costed": {
+          "sub": "Already on other PRs: 1",
+          "value": "2u × 1mo = 2 unit-months-82"
+        },
+        "line": "Hose kit"
+      },
+      "id": "l2-82"
+    },
+    {
+      "cells": {},
+      "group": true,
+      "head": {
+        "label": "2. Gas detector",
+        "meta": "L100306"
+      },
+      "id": "g2-83"
+    },
+    {
+      "cells": {
+        "amount": 3500,
+        "costed": {
+          "sub": "Already on other PRs: 0",
+          "value": "1u × 1mo = 1 unit-month-84"
+        },
+        "line": {
+          "sub": "Calibrated before handover",
+          "value": "Four-gas detector-84"
+        }
+      },
+      "id": "l3-84"
+    },
+    {
+      "cells": {},
+      "group": true,
+      "head": {
+        "label": "1. Air compressor",
+        "meta": "L100305"
+      },
+      "id": "g1-85"
+    },
+    {
+      "cells": {
+        "amount": 18000,
+        "costed": {
+          "sub": "Already on other PRs: 0",
+          "value": "1u × 1mo = 1 unit-month-86"
+        },
+        "line": {
+          "sub": "Site B, night shift",
+          "value": "Compressor hire-86"
+        }
+      },
+      "id": "l1-86"
+    },
+    {
+      "cells": {
+        "amount": 2400,
+        "costed": {
+          "sub": "Already on other PRs: 1",
+          "value": "2u × 1mo = 2 unit-months-87"
+        },
+        "line": "Hose kit"
+      },
+      "id": "l2-87"
+    },
+    {
+      "cells": {},
+      "group": true,
+      "head": {
+        "label": "2. Gas detector",
+        "meta": "L100306"
+      },
+      "id": "g2-88"
+    },
+    {
+      "cells": {
+        "amount": 3500,
+        "costed": {
+          "sub": "Already on other PRs: 0",
+          "value": "1u × 1mo = 1 unit-month-89"
+        },
+        "line": {
+          "sub": "Calibrated before handover",
+          "value": "Four-gas detector-89"
+        }
+      },
+      "id": "l3-89"
+    },
+    {
+      "cells": {},
+      "group": true,
+      "head": {
+        "label": "1. Air compressor",
+        "meta": "L100305"
+      },
+      "id": "g1-90"
+    },
+    {
+      "cells": {
+        "amount": 18000,
+        "costed": {
+          "sub": "Already on other PRs: 0",
+          "value": "1u × 1mo = 1 unit-month-91"
+        },
+        "line": {
+          "sub": "Site B, night shift",
+          "value": "Compressor hire-91"
+        }
+      },
+      "id": "l1-91"
+    },
+    {
+      "cells": {
+        "amount": 2400,
+        "costed": {
+          "sub": "Already on other PRs: 1",
+          "value": "2u × 1mo = 2 unit-months-92"
+        },
+        "line": "Hose kit"
+      },
+      "id": "l2-92"
+    },
+    {
+      "cells": {},
+      "group": true,
+      "head": {
+        "label": "2. Gas detector",
+        "meta": "L100306"
+      },
+      "id": "g2-93"
+    },
+    {
+      "cells": {
+        "amount": 3500,
+        "costed": {
+          "sub": "Already on other PRs: 0",
+          "value": "1u × 1mo = 1 unit-month-94"
+        },
+        "line": {
+          "sub": "Calibrated before handover",
+          "value": "Four-gas detector-94"
+        }
+      },
+      "id": "l3-94"
+    },
+    {
+      "cells": {},
+      "group": true,
+      "head": {
+        "label": "1. Air compressor",
+        "meta": "L100305"
+      },
+      "id": "g1-95"
+    },
+    {
+      "cells": {
+        "amount": 18000,
+        "costed": {
+          "sub": "Already on other PRs: 0",
+          "value": "1u × 1mo = 1 unit-month-96"
+        },
+        "line": {
+          "sub": "Site B, night shift",
+          "value": "Compressor hire-96"
+        }
+      },
+      "id": "l1-96"
+    },
+    {
+      "cells": {
+        "amount": 2400,
+        "costed": {
+          "sub": "Already on other PRs: 1",
+          "value": "2u × 1mo = 2 unit-months-97"
+        },
+        "line": "Hose kit"
+      },
+      "id": "l2-97"
+    },
+    {
+      "cells": {},
+      "group": true,
+      "head": {
+        "label": "2. Gas detector",
+        "meta": "L100306"
+      },
+      "id": "g2-98"
+    },
+    {
+      "cells": {
+        "amount": 3500,
+        "costed": {
+          "sub": "Already on other PRs: 0",
+          "value": "1u × 1mo = 1 unit-month-99"
+        },
+        "line": {
+          "sub": "Calibrated before handover",
+          "value": "Four-gas detector-99"
+        }
+      },
+      "id": "l3-99"
+    },
+    {
+      "cells": {},
+      "group": true,
+      "head": {
+        "label": "1. Air compressor",
+        "meta": "L100305"
+      },
+      "id": "g1-100"
+    },
+    {
+      "cells": {
+        "amount": 18000,
+        "costed": {
+          "sub": "Already on other PRs: 0",
+          "value": "1u × 1mo = 1 unit-month-101"
+        },
+        "line": {
+          "sub": "Site B, night shift",
+          "value": "Compressor hire-101"
+        }
+      },
+      "id": "l1-101"
+    },
+    {
+      "cells": {
+        "amount": 2400,
+        "costed": {
+          "sub": "Already on other PRs: 1",
+          "value": "2u × 1mo = 2 unit-months-102"
+        },
+        "line": "Hose kit"
+      },
+      "id": "l2-102"
+    },
+    {
+      "cells": {},
+      "group": true,
+      "head": {
+        "label": "2. Gas detector",
+        "meta": "L100306"
+      },
+      "id": "g2-103"
+    },
+    {
+      "cells": {
+        "amount": 3500,
+        "costed": {
+          "sub": "Already on other PRs: 0",
+          "value": "1u × 1mo = 1 unit-month-104"
+        },
+        "line": {
+          "sub": "Calibrated before handover",
+          "value": "Four-gas detector-104"
+        }
+      },
+      "id": "l3-104"
+    },
+    {
+      "cells": {},
+      "group": true,
+      "head": {
+        "label": "1. Air compressor",
+        "meta": "L100305"
+      },
+      "id": "g1-105"
+    },
+    {
+      "cells": {
+        "amount": 18000,
+        "costed": {
+          "sub": "Already on other PRs: 0",
+          "value": "1u × 1mo = 1 unit-month-106"
+        },
+        "line": {
+          "sub": "Site B, night shift",
+          "value": "Compressor hire-106"
+        }
+      },
+      "id": "l1-106"
+    },
+    {
+      "cells": {
+        "amount": 2400,
+        "costed": {
+          "sub": "Already on other PRs: 1",
+          "value": "2u × 1mo = 2 unit-months-107"
+        },
+        "line": "Hose kit"
+      },
+      "id": "l2-107"
+    },
+    {
+      "cells": {},
+      "group": true,
+      "head": {
+        "label": "2. Gas detector",
+        "meta": "L100306"
+      },
+      "id": "g2-108"
+    },
+    {
+      "cells": {
+        "amount": 3500,
+        "costed": {
+          "sub": "Already on other PRs: 0",
+          "value": "1u × 1mo = 1 unit-month-109"
+        },
+        "line": {
+          "sub": "Calibrated before handover",
+          "value": "Four-gas detector-109"
+        }
+      },
+      "id": "l3-109"
+    },
+    {
+      "cells": {},
+      "group": true,
+      "head": {
+        "label": "1. Air compressor",
+        "meta": "L100305"
+      },
+      "id": "g1-110"
+    },
+    {
+      "cells": {
+        "amount": 18000,
+        "costed": {
+          "sub": "Already on other PRs: 0",
+          "value": "1u × 1mo = 1 unit-month-111"
+        },
+        "line": {
+          "sub": "Site B, night shift",
+          "value": "Compressor hire-111"
+        }
+      },
+      "id": "l1-111"
+    },
+    {
+      "cells": {
+        "amount": 2400,
+        "costed": {
+          "sub": "Already on other PRs: 1",
+          "value": "2u × 1mo = 2 unit-months-112"
+        },
+        "line": "Hose kit"
+      },
+      "id": "l2-112"
+    },
+    {
+      "cells": {},
+      "group": true,
+      "head": {
+        "label": "2. Gas detector",
+        "meta": "L100306"
+      },
+      "id": "g2-113"
+    },
+    {
+      "cells": {
+        "amount": 3500,
+        "costed": {
+          "sub": "Already on other PRs: 0",
+          "value": "1u × 1mo = 1 unit-month-114"
+        },
+        "line": {
+          "sub": "Calibrated before handover",
+          "value": "Four-gas detector-114"
+        }
+      },
+      "id": "l3-114"
+    },
+    {
+      "cells": {},
+      "group": true,
+      "head": {
+        "label": "1. Air compressor",
+        "meta": "L100305"
+      },
+      "id": "g1-115"
+    },
+    {
+      "cells": {
+        "amount": 18000,
+        "costed": {
+          "sub": "Already on other PRs: 0",
+          "value": "1u × 1mo = 1 unit-month-116"
+        },
+        "line": {
+          "sub": "Site B, night shift",
+          "value": "Compressor hire-116"
+        }
+      },
+      "id": "l1-116"
+    },
+    {
+      "cells": {
+        "amount": 2400,
+        "costed": {
+          "sub": "Already on other PRs: 1",
+          "value": "2u × 1mo = 2 unit-months-117"
+        },
+        "line": "Hose kit"
+      },
+      "id": "l2-117"
+    },
+    {
+      "cells": {},
+      "group": true,
+      "head": {
+        "label": "2. Gas detector",
+        "meta": "L100306"
+      },
+      "id": "g2-118"
+    },
+    {
+      "cells": {
+        "amount": 3500,
+        "costed": {
+          "sub": "Already on other PRs: 0",
+          "value": "1u × 1mo = 1 unit-month-119"
+        },
+        "line": {
+          "sub": "Calibrated before handover",
+          "value": "Four-gas detector-119"
+        }
+      },
+      "id": "l3-119"
+    },
+    {
+      "cells": {},
+      "group": true,
+      "head": {
+        "label": "1. Air compressor",
+        "meta": "L100305"
+      },
+      "id": "g1-120"
+    },
+    {
+      "cells": {
+        "amount": 18000,
+        "costed": {
+          "sub": "Already on other PRs: 0",
+          "value": "1u × 1mo = 1 unit-month-121"
+        },
+        "line": {
+          "sub": "Site B, night shift",
+          "value": "Compressor hire-121"
+        }
+      },
+      "id": "l1-121"
+    },
+    {
+      "cells": {
+        "amount": 2400,
+        "costed": {
+          "sub": "Already on other PRs: 1",
+          "value": "2u × 1mo = 2 unit-months-122"
+        },
+        "line": "Hose kit"
+      },
+      "id": "l2-122"
+    },
+    {
+      "cells": {},
+      "group": true,
+      "head": {
+        "label": "2. Gas detector",
+        "meta": "L100306"
+      },
+      "id": "g2-123"
+    },
+    {
+      "cells": {
+        "amount": 3500,
+        "costed": {
+          "sub": "Already on other PRs: 0",
+          "value": "1u × 1mo = 1 unit-month-124"
+        },
+        "line": {
+          "sub": "Calibrated before handover",
+          "value": "Four-gas detector-124"
+        }
+      },
+      "id": "l3-124"
+    },
+    {
+      "cells": {},
+      "group": true,
+      "head": {
+        "label": "1. Air compressor",
+        "meta": "L100305"
+      },
+      "id": "g1-125"
+    },
+    {
+      "cells": {
+        "amount": 18000,
+        "costed": {
+          "sub": "Already on other PRs: 0",
+          "value": "1u × 1mo = 1 unit-month-126"
+        },
+        "line": {
+          "sub": "Site B, night shift",
+          "value": "Compressor hire-126"
+        }
+      },
+      "id": "l1-126"
+    },
+    {
+      "cells": {
+        "amount": 2400,
+        "costed": {
+          "sub": "Already on other PRs: 1",
+          "value": "2u × 1mo = 2 unit-months-127"
+        },
+        "line": "Hose kit"
+      },
+      "id": "l2-127"
+    },
+    {
+      "cells": {},
+      "group": true,
+      "head": {
+        "label": "2. Gas detector",
+        "meta": "L100306"
+      },
+      "id": "g2-128"
+    },
+    {
+      "cells": {
+        "amount": 3500,
+        "costed": {
+          "sub": "Already on other PRs: 0",
+          "value": "1u × 1mo = 1 unit-month-129"
+        },
+        "line": {
+          "sub": "Calibrated before handover",
+          "value": "Four-gas detector-129"
+        }
+      },
+      "id": "l3-129"
+    },
+    {
+      "cells": {},
+      "group": true,
+      "head": {
+        "label": "1. Air compressor",
+        "meta": "L100305"
+      },
+      "id": "g1-130"
+    },
+    {
+      "cells": {
+        "amount": 18000,
+        "costed": {
+          "sub": "Already on other PRs: 0",
+          "value": "1u × 1mo = 1 unit-month-131"
+        },
+        "line": {
+          "sub": "Site B, night shift",
+          "value": "Compressor hire-131"
+        }
+      },
+      "id": "l1-131"
+    },
+    {
+      "cells": {
+        "amount": 2400,
+        "costed": {
+          "sub": "Already on other PRs: 1",
+          "value": "2u × 1mo = 2 unit-months-132"
+        },
+        "line": "Hose kit"
+      },
+      "id": "l2-132"
+    },
+    {
+      "cells": {},
+      "group": true,
+      "head": {
+        "label": "2. Gas detector",
+        "meta": "L100306"
+      },
+      "id": "g2-133"
+    },
+    {
+      "cells": {
+        "amount": 3500,
+        "costed": {
+          "sub": "Already on other PRs: 0",
+          "value": "1u × 1mo = 1 unit-month-134"
+        },
+        "line": {
+          "sub": "Calibrated before handover",
+          "value": "Four-gas detector-134"
+        }
+      },
+      "id": "l3-134"
+    },
+    {
+      "cells": {},
+      "group": true,
+      "head": {
+        "label": "1. Air compressor",
+        "meta": "L100305"
+      },
+      "id": "g1-135"
+    },
+    {
+      "cells": {
+        "amount": 18000,
+        "costed": {
+          "sub": "Already on other PRs: 0",
+          "value": "1u × 1mo = 1 unit-month-136"
+        },
+        "line": {
+          "sub": "Site B, night shift",
+          "value": "Compressor hire-136"
+        }
+      },
+      "id": "l1-136"
+    },
+    {
+      "cells": {
+        "amount": 2400,
+        "costed": {
+          "sub": "Already on other PRs: 1",
+          "value": "2u × 1mo = 2 unit-months-137"
+        },
+        "line": "Hose kit"
+      },
+      "id": "l2-137"
+    },
+    {
+      "cells": {},
+      "group": true,
+      "head": {
+        "label": "2. Gas detector",
+        "meta": "L100306"
+      },
+      "id": "g2-138"
+    },
+    {
+      "cells": {
+        "amount": 3500,
+        "costed": {
+          "sub": "Already on other PRs: 0",
+          "value": "1u × 1mo = 1 unit-month-139"
+        },
+        "line": {
+          "sub": "Calibrated before handover",
+          "value": "Four-gas detector-139"
+        }
+      },
+      "id": "l3-139"
+    },
+    {
+      "cells": {},
+      "group": true,
+      "head": {
+        "label": "1. Air compressor",
+        "meta": "L100305"
+      },
+      "id": "g1-140"
+    },
+    {
+      "cells": {
+        "amount": 18000,
+        "costed": {
+          "sub": "Already on other PRs: 0",
+          "value": "1u × 1mo = 1 unit-month-141"
+        },
+        "line": {
+          "sub": "Site B, night shift",
+          "value": "Compressor hire-141"
+        }
+      },
+      "id": "l1-141"
+    },
+    {
+      "cells": {
+        "amount": 2400,
+        "costed": {
+          "sub": "Already on other PRs: 1",
+          "value": "2u × 1mo = 2 unit-months-142"
+        },
+        "line": "Hose kit"
+      },
+      "id": "l2-142"
+    },
+    {
+      "cells": {},
+      "group": true,
+      "head": {
+        "label": "2. Gas detector",
+        "meta": "L100306"
+      },
+      "id": "g2-143"
+    },
+    {
+      "cells": {
+        "amount": 3500,
+        "costed": {
+          "sub": "Already on other PRs: 0",
+          "value": "1u × 1mo = 1 unit-month-144"
+        },
+        "line": {
+          "sub": "Calibrated before handover",
+          "value": "Four-gas detector-144"
+        }
+      },
+      "id": "l3-144"
+    },
+    {
+      "cells": {},
+      "group": true,
+      "head": {
+        "label": "1. Air compressor",
+        "meta": "L100305"
+      },
+      "id": "g1-145"
+    },
+    {
+      "cells": {
+        "amount": 18000,
+        "costed": {
+          "sub": "Already on other PRs: 0",
+          "value": "1u × 1mo = 1 unit-month-146"
+        },
+        "line": {
+          "sub": "Site B, night shift",
+          "value": "Compressor hire-146"
+        }
+      },
+      "id": "l1-146"
+    },
+    {
+      "cells": {
+        "amount": 2400,
+        "costed": {
+          "sub": "Already on other PRs: 1",
+          "value": "2u × 1mo = 2 unit-months-147"
+        },
+        "line": "Hose kit"
+      },
+      "id": "l2-147"
+    },
+    {
+      "cells": {},
+      "group": true,
+      "head": {
+        "label": "2. Gas detector",
+        "meta": "L100306"
+      },
+      "id": "g2-148"
+    },
+    {
+      "cells": {
+        "amount": 3500,
+        "costed": {
+          "sub": "Already on other PRs: 0",
+          "value": "1u × 1mo = 1 unit-month-149"
+        },
+        "line": {
+          "sub": "Calibrated before handover",
+          "value": "Four-gas detector-149"
+        }
+      },
+      "id": "l3-149"
+    },
+    {
+      "cells": {},
+      "group": true,
+      "head": {
+        "label": "1. Air compressor",
+        "meta": "L100305"
+      },
+      "id": "g1-150"
+    },
+    {
+      "cells": {
+        "amount": 18000,
+        "costed": {
+          "sub": "Already on other PRs: 0",
+          "value": "1u × 1mo = 1 unit-month-151"
+        },
+        "line": {
+          "sub": "Site B, night shift",
+          "value": "Compressor hire-151"
+        }
+      },
+      "id": "l1-151"
+    },
+    {
+      "cells": {
+        "amount": 2400,
+        "costed": {
+          "sub": "Already on other PRs: 1",
+          "value": "2u × 1mo = 2 unit-months-152"
+        },
+        "line": "Hose kit"
+      },
+      "id": "l2-152"
+    },
+    {
+      "cells": {},
+      "group": true,
+      "head": {
+        "label": "2. Gas detector",
+        "meta": "L100306"
+      },
+      "id": "g2-153"
+    },
+    {
+      "cells": {
+        "amount": 3500,
+        "costed": {
+          "sub": "Already on other PRs: 0",
+          "value": "1u × 1mo = 1 unit-month-154"
+        },
+        "line": {
+          "sub": "Calibrated before handover",
+          "value": "Four-gas detector-154"
+        }
+      },
+      "id": "l3-154"
+    },
+    {
+      "cells": {},
+      "group": true,
+      "head": {
+        "label": "1. Air compressor",
+        "meta": "L100305"
+      },
+      "id": "g1-155"
+    },
+    {
+      "cells": {
+        "amount": 18000,
+        "costed": {
+          "sub": "Already on other PRs: 0",
+          "value": "1u × 1mo = 1 unit-month-156"
+        },
+        "line": {
+          "sub": "Site B, night shift",
+          "value": "Compressor hire-156"
+        }
+      },
+      "id": "l1-156"
+    },
+    {
+      "cells": {
+        "amount": 2400,
+        "costed": {
+          "sub": "Already on other PRs: 1",
+          "value": "2u × 1mo = 2 unit-months-157"
+        },
+        "line": "Hose kit"
+      },
+      "id": "l2-157"
+    },
+    {
+      "cells": {},
+      "group": true,
+      "head": {
+        "label": "2. Gas detector",
+        "meta": "L100306"
+      },
+      "id": "g2-158"
+    },
+    {
+      "cells": {
+        "amount": 3500,
+        "costed": {
+          "sub": "Already on other PRs: 0",
+          "value": "1u × 1mo = 1 unit-month-159"
+        },
+        "line": {
+          "sub": "Calibrated before handover",
+          "value": "Four-gas detector-159"
+        }
+      },
+      "id": "l3-159"
+    },
+    {
+      "cells": {},
+      "group": true,
+      "head": {
+        "label": "1. Air compressor",
+        "meta": "L100305"
+      },
+      "id": "g1-160"
+    },
+    {
+      "cells": {
+        "amount": 18000,
+        "costed": {
+          "sub": "Already on other PRs: 0",
+          "value": "1u × 1mo = 1 unit-month-161"
+        },
+        "line": {
+          "sub": "Site B, night shift",
+          "value": "Compressor hire-161"
+        }
+      },
+      "id": "l1-161"
+    },
+    {
+      "cells": {
+        "amount": 2400,
+        "costed": {
+          "sub": "Already on other PRs: 1",
+          "value": "2u × 1mo = 2 unit-months-162"
+        },
+        "line": "Hose kit"
+      },
+      "id": "l2-162"
+    },
+    {
+      "cells": {},
+      "group": true,
+      "head": {
+        "label": "2. Gas detector",
+        "meta": "L100306"
+      },
+      "id": "g2-163"
+    },
+    {
+      "cells": {
+        "amount": 3500,
+        "costed": {
+          "sub": "Already on other PRs: 0",
+          "value": "1u × 1mo = 1 unit-month-164"
+        },
+        "line": {
+          "sub": "Calibrated before handover",
+          "value": "Four-gas detector-164"
+        }
+      },
+      "id": "l3-164"
+    },
+    {
+      "cells": {},
+      "group": true,
+      "head": {
+        "label": "1. Air compressor",
+        "meta": "L100305"
+      },
+      "id": "g1-165"
+    },
+    {
+      "cells": {
+        "amount": 18000,
+        "costed": {
+          "sub": "Already on other PRs: 0",
+          "value": "1u × 1mo = 1 unit-month-166"
+        },
+        "line": {
+          "sub": "Site B, night shift",
+          "value": "Compressor hire-166"
+        }
+      },
+      "id": "l1-166"
+    },
+    {
+      "cells": {
+        "amount": 2400,
+        "costed": {
+          "sub": "Already on other PRs: 1",
+          "value": "2u × 1mo = 2 unit-months-167"
+        },
+        "line": "Hose kit"
+      },
+      "id": "l2-167"
+    },
+    {
+      "cells": {},
+      "group": true,
+      "head": {
+        "label": "2. Gas detector",
+        "meta": "L100306"
+      },
+      "id": "g2-168"
+    },
+    {
+      "cells": {
+        "amount": 3500,
+        "costed": {
+          "sub": "Already on other PRs: 0",
+          "value": "1u × 1mo = 1 unit-month-169"
+        },
+        "line": {
+          "sub": "Calibrated before handover",
+          "value": "Four-gas detector-169"
+        }
+      },
+      "id": "l3-169"
+    },
+    {
+      "cells": {},
+      "group": true,
+      "head": {
+        "label": "1. Air compressor",
+        "meta": "L100305"
+      },
+      "id": "g1-170"
+    },
+    {
+      "cells": {
+        "amount": 18000,
+        "costed": {
+          "sub": "Already on other PRs: 0",
+          "value": "1u × 1mo = 1 unit-month-171"
+        },
+        "line": {
+          "sub": "Site B, night shift",
+          "value": "Compressor hire-171"
+        }
+      },
+      "id": "l1-171"
+    },
+    {
+      "cells": {
+        "amount": 2400,
+        "costed": {
+          "sub": "Already on other PRs: 1",
+          "value": "2u × 1mo = 2 unit-months-172"
+        },
+        "line": "Hose kit"
+      },
+      "id": "l2-172"
+    },
+    {
+      "cells": {},
+      "group": true,
+      "head": {
+        "label": "2. Gas detector",
+        "meta": "L100306"
+      },
+      "id": "g2-173"
+    },
+    {
+      "cells": {
+        "amount": 3500,
+        "costed": {
+          "sub": "Already on other PRs: 0",
+          "value": "1u × 1mo = 1 unit-month-174"
+        },
+        "line": {
+          "sub": "Calibrated before handover",
+          "value": "Four-gas detector-174"
+        }
+      },
+      "id": "l3-174"
+    },
+    {
+      "cells": {},
+      "group": true,
+      "head": {
+        "label": "1. Air compressor",
+        "meta": "L100305"
+      },
+      "id": "g1-175"
+    },
+    {
+      "cells": {
+        "amount": 18000,
+        "costed": {
+          "sub": "Already on other PRs: 0",
+          "value": "1u × 1mo = 1 unit-month-176"
+        },
+        "line": {
+          "sub": "Site B, night shift",
+          "value": "Compressor hire-176"
+        }
+      },
+      "id": "l1-176"
+    },
+    {
+      "cells": {
+        "amount": 2400,
+        "costed": {
+          "sub": "Already on other PRs: 1",
+          "value": "2u × 1mo = 2 unit-months-177"
+        },
+        "line": "Hose kit"
+      },
+      "id": "l2-177"
+    },
+    {
+      "cells": {},
+      "group": true,
+      "head": {
+        "label": "2. Gas detector",
+        "meta": "L100306"
+      },
+      "id": "g2-178"
+    },
+    {
+      "cells": {
+        "amount": 3500,
+        "costed": {
+          "sub": "Already on other PRs: 0",
+          "value": "1u × 1mo = 1 unit-month-179"
+        },
+        "line": {
+          "sub": "Calibrated before handover",
+          "value": "Four-gas detector-179"
+        }
+      },
+      "id": "l3-179"
+    },
+    {
+      "cells": {},
+      "group": true,
+      "head": {
+        "label": "1. Air compressor",
+        "meta": "L100305"
+      },
+      "id": "g1-180"
+    },
+    {
+      "cells": {
+        "amount": 18000,
+        "costed": {
+          "sub": "Already on other PRs: 0",
+          "value": "1u × 1mo = 1 unit-month-181"
+        },
+        "line": {
+          "sub": "Site B, night shift",
+          "value": "Compressor hire-181"
+        }
+      },
+      "id": "l1-181"
+    },
+    {
+      "cells": {
+        "amount": 2400,
+        "costed": {
+          "sub": "Already on other PRs: 1",
+          "value": "2u × 1mo = 2 unit-months-182"
+        },
+        "line": "Hose kit"
+      },
+      "id": "l2-182"
+    },
+    {
+      "cells": {},
+      "group": true,
+      "head": {
+        "label": "2. Gas detector",
+        "meta": "L100306"
+      },
+      "id": "g2-183"
+    },
+    {
+      "cells": {
+        "amount": 3500,
+        "costed": {
+          "sub": "Already on other PRs: 0",
+          "value": "1u × 1mo = 1 unit-month-184"
+        },
+        "line": {
+          "sub": "Calibrated before handover",
+          "value": "Four-gas detector-184"
+        }
+      },
+      "id": "l3-184"
+    },
+    {
+      "cells": {},
+      "group": true,
+      "head": {
+        "label": "1. Air compressor",
+        "meta": "L100305"
+      },
+      "id": "g1-185"
+    },
+    {
+      "cells": {
+        "amount": 18000,
+        "costed": {
+          "sub": "Already on other PRs: 0",
+          "value": "1u × 1mo = 1 unit-month-186"
+        },
+        "line": {
+          "sub": "Site B, night shift",
+          "value": "Compressor hire-186"
+        }
+      },
+      "id": "l1-186"
+    },
+    {
+      "cells": {
+        "amount": 2400,
+        "costed": {
+          "sub": "Already on other PRs: 1",
+          "value": "2u × 1mo = 2 unit-months-187"
+        },
+        "line": "Hose kit"
+      },
+      "id": "l2-187"
+    },
+    {
+      "cells": {},
+      "group": true,
+      "head": {
+        "label": "2. Gas detector",
+        "meta": "L100306"
+      },
+      "id": "g2-188"
+    },
+    {
+      "cells": {
+        "amount": 3500,
+        "costed": {
+          "sub": "Already on other PRs: 0",
+          "value": "1u × 1mo = 1 unit-month-189"
+        },
+        "line": {
+          "sub": "Calibrated before handover",
+          "value": "Four-gas detector-189"
+        }
+      },
+      "id": "l3-189"
+    },
+    {
+      "cells": {},
+      "group": true,
+      "head": {
+        "label": "1. Air compressor",
+        "meta": "L100305"
+      },
+      "id": "g1-190"
+    },
+    {
+      "cells": {
+        "amount": 18000,
+        "costed": {
+          "sub": "Already on other PRs: 0",
+          "value": "1u × 1mo = 1 unit-month-191"
+        },
+        "line": {
+          "sub": "Site B, night shift",
+          "value": "Compressor hire-191"
+        }
+      },
+      "id": "l1-191"
+    },
+    {
+      "cells": {
+        "amount": 2400,
+        "costed": {
+          "sub": "Already on other PRs: 1",
+          "value": "2u × 1mo = 2 unit-months-192"
+        },
+        "line": "Hose kit"
+      },
+      "id": "l2-192"
+    },
+    {
+      "cells": {},
+      "group": true,
+      "head": {
+        "label": "2. Gas detector",
+        "meta": "L100306"
+      },
+      "id": "g2-193"
+    },
+    {
+      "cells": {
+        "amount": 3500,
+        "costed": {
+          "sub": "Already on other PRs: 0",
+          "value": "1u × 1mo = 1 unit-month-194"
+        },
+        "line": {
+          "sub": "Calibrated before handover",
+          "value": "Four-gas detector-194"
+        }
+      },
+      "id": "l3-194"
+    },
+    {
+      "cells": {},
+      "group": true,
+      "head": {
+        "label": "1. Air compressor",
+        "meta": "L100305"
+      },
+      "id": "g1-195"
+    },
+    {
+      "cells": {
+        "amount": 18000,
+        "costed": {
+          "sub": "Already on other PRs: 0",
+          "value": "1u × 1mo = 1 unit-month-196"
+        },
+        "line": {
+          "sub": "Site B, night shift",
+          "value": "Compressor hire-196"
+        }
+      },
+      "id": "l1-196"
+    },
+    {
+      "cells": {
+        "amount": 2400,
+        "costed": {
+          "sub": "Already on other PRs: 1",
+          "value": "2u × 1mo = 2 unit-months-197"
+        },
+        "line": "Hose kit"
+      },
+      "id": "l2-197"
+    },
+    {
+      "cells": {},
+      "group": true,
+      "head": {
+        "label": "2. Gas detector",
+        "meta": "L100306"
+      },
+      "id": "g2-198"
+    },
+    {
+      "cells": {
+        "amount": 3500,
+        "costed": {
+          "sub": "Already on other PRs: 0",
+          "value": "1u × 1mo = 1 unit-month-199"
+        },
+        "line": {
+          "sub": "Calibrated before handover",
+          "value": "Four-gas detector-199"
+        }
+      },
+      "id": "l3-199"
+    }
+  ],
+  "title": "Request lines",
+  "type": "table"
+}

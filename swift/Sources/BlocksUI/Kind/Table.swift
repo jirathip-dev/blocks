@@ -173,6 +173,7 @@ internal struct TableCell: View {
             if let badge = cell?.badge { CellBadgeView(badge: badge) }
         }
         .accessibilityHint(est ? "estimate" : "")
+        .modifier(SubLine(sub: cell?.sub, end: col.end))
     }
 }
 
@@ -443,6 +444,7 @@ internal struct TableCards: View {
     private func group(_ r: Blocks.TableRow, _ i: Int, _ part: (PhonePart) -> [Column]) -> some View {
         HStack(alignment: .firstTextBaseline, spacing: Token.s2) {
             Text(block.name(r)).ui(15, .semibold, look)
+            if let m = r.head?.meta { Text("· \(m)").ui(Scale.title, .regular, look).foregroundStyle(look.palette.mute) }
             if let c = cols.first, let badge = r.cells[c.id]?.badge { CellBadgeView(badge: badge) }
             Spacer(minLength: Scale.pad)
             if let c = part(.value).first { GroupCell(block: block, col: c, first: false, rows: rows, at: i, thai: thai, grid: grid) }

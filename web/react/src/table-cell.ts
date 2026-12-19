@@ -1,5 +1,5 @@
 import type { MouseEvent, ReactNode } from "react";
-import { type Cell, type CellBadge, type Column, type Table, type TableRow, toneVar } from "../../src/core/index.ts";
+import { type Cell, type CellBadge, type Column, type GroupHead, type Table, type TableRow, toneVar } from "../../src/core/index.ts";
 import { atEnd, type CellEdit, cellText, fillStatus, fillTargets } from "../../src/core/kind/table.ts";
 import { commitFill, type Fill, wireFill } from "../../src/gesture.ts";
 import { colWidthCss, pin, type PinEdges, slideRows } from "../../src/pin.ts";
@@ -21,10 +21,16 @@ function badgeNode(b: CellBadge): ReactNode {
   return h("span", b.tone ? `tag ${b.tone} tbdg` : "tag tbdg", attrs, b.text);
 }
 
-export function wrapCell(kids: ReactNode[], typed: boolean, badge: CellBadge | undefined, ing: boolean, bad: boolean, edit: ReactNode[]): ReactNode[] {
-  if (!badge) return [...(typed ? [h("span", "tbf", null, ...kids)] : kids), ...edit];
+export function wrapCell(kids: ReactNode[], typed: boolean, badge: CellBadge | undefined, sub: string | undefined, ing: boolean, bad: boolean, edit: ReactNode[]): ReactNode[] {
+  const under = sub ? [h("span", "tbsub", { key: "sub" }, sub)] : [];
+  if (!badge) return [...(typed ? [h("span", "tbf", null, ...kids)] : kids), ...edit, ...under];
   const inner = typed ? h("span", ["tbe", ing ? "ing" : "", bad ? "bad" : ""].filter(Boolean).join(" "), null, h("span", "tbf", null, ...kids), ...edit) : h("span", "tbtx", null, ...kids);
-  return [h("span", "tbv", null, inner, badgeNode(badge))];
+  return [h("span", "tbv", null, inner, badgeNode(badge)), ...under];
+}
+
+/// A group row's one cell across `span` columns: its fold toggle, label, muted meta and item count.
+export function groupHead(g: GroupHead, lead: ReactNode, items: number, span: number): ReactNode {
+  return h("td", "start p-title tbgh", { key: "head", colSpan: span }, lead, h("span", "tbgl", null, g.label), g.meta ? h("span", "tbgm", null, g.meta) : null, h("span", "tbgn", null, String(items)));
 }
 
 export function sheetNode(inner: ReactNode[], typed: boolean, badge: CellBadge | undefined, ing: boolean, bad: boolean, attrs: Attrs | null): ReactNode {

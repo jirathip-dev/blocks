@@ -1,0 +1,84 @@
+{
+  "columns": [
+    {
+      "id": "line",
+      "kind": "text",
+      "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it"
+    },
+    {
+      "id": "costed",
+      "kind": "text",
+      "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+      "phone": "meta"
+    },
+    {
+      "currency": "THB",
+      "id": "amount",
+      "kind": "money",
+      "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+      "total": "sum"
+    }
+  ],
+  "id": "request",
+  "rows": [
+    {
+      "cells": {},
+      "group": true,
+      "head": {
+        "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+        "meta": "L100305"
+      },
+      "id": "g1"
+    },
+    {
+      "cells": {
+        "amount": 18000,
+        "costed": {
+          "sub": "Already on other PRs: 0",
+          "value": "1u × 1mo = 1 unit-month"
+        },
+        "line": {
+          "sub": "Site B, night shift",
+          "value": "Compressor hire"
+        }
+      },
+      "id": "l1"
+    },
+    {
+      "cells": {
+        "amount": 2400,
+        "costed": {
+          "sub": "Already on other PRs: 1",
+          "value": "2u × 1mo = 2 unit-months"
+        },
+        "line": "Hose kit"
+      },
+      "id": "l2"
+    },
+    {
+      "cells": {},
+      "group": true,
+      "head": {
+        "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+        "meta": "L100306"
+      },
+      "id": "g2"
+    },
+    {
+      "cells": {
+        "amount": 3500,
+        "costed": {
+          "sub": "Already on other PRs: 0",
+          "value": "1u × 1mo = 1 unit-month"
+        },
+        "line": {
+          "sub": "Calibrated before handover",
+          "value": "Four-gas detector"
+        }
+      },
+      "id": "l3"
+    }
+  ],
+  "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+  "type": "table"
+}

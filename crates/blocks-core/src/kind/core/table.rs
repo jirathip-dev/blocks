@@ -15,6 +15,7 @@ use crate::kind::{
 listed! { 28: Table(Table) = "table" }
 
 mod detail;
+mod request;
 mod rules;
 mod sample;
 pub use rules::{CellEdit, GridChange, GridGrab, GridReach};
@@ -98,14 +99,15 @@ wire! {
 }
 
 wire! {
-    /// A table cell carrying a value and a small badge drawn after it.
-    pub struct BadgedCell {
+    /// A table cell carrying a value with a small badge drawn after it, a smaller muted `sub` line under it, or both.
+    pub struct DressedCell {
         value: CellValue,
-        badge: CellBadge,
+        badge: Option<CellBadge>,
+        sub: Option<String>,
     }
 }
 
-/// A table cell: text (an ISO date's too), a number, a spark column's numbers, a toned label, a check column's tick, an act column's button, or `{ value, badge }` carrying a small badge beside the value; a missing cell is blank.
+/// A table cell: text (an ISO date's too), a number, a spark column's numbers, a toned label, a check column's tick, an act column's button, or `{ value, badge?, sub? }` carrying a small badge beside the value and a muted line under it; a missing cell is blank.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 #[serde(untagged)]
@@ -116,7 +118,7 @@ pub enum Cell {
     Label(Label),
     Bool(bool),
     Act(Box<Act>),
-    Badged(Box<BadgedCell>),
+    Dressed(Box<DressedCell>),
 }
 
 impl From<CellValue> for Cell {
@@ -137,12 +139,21 @@ impl Cell {
     #[must_use]
     pub fn badge(&self) -> Option<&CellBadge> {
         match self {
-            Self::Badged(b) => Some(&b.badge),
+            Self::Dressed(d) => d.badge.as_ref(),
             _ => None,
         }
     }
 
-    /// The cell's plain value, unwrapping a badged cell.
+    /// The smaller muted line drawn under this cell's value, if any.
+    #[must_use]
+    pub fn sub(&self) -> Option<&str> {
+        match self {
+            Self::Dressed(d) => d.sub.as_deref(),
+            _ => None,
+        }
+    }
+
+    /// The cell's plain value, unwrapping a dressed cell.
     #[must_use]
     pub fn plain(&self) -> CellValue {
         match self {
@@ -152,16 +163,16 @@ impl Cell {
             Self::Label(l) => CellValue::Label(l.clone()),
             Self::Bool(b) => CellValue::Bool(*b),
             Self::Act(a) => CellValue::Act(a.clone()),
-            Self::Badged(b) => b.value.clone(),
+            Self::Dressed(d) => d.value.clone(),
         }
     }
 
-    /// Keeps `was`'s per-cell badge on `self` when replacing a cell's value.
+    /// Keeps `was`'s per-cell badge and sub line on `self` when replacing a cell's value.
     #[must_use]
-    pub fn keeping_badge(self, was: Option<&Self>) -> Self {
-        match was.and_then(Self::badge) {
-            Some(badge) => Self::Badged(Box::new(BadgedCell { value: self.plain(), badge: badge.clone() })),
-            None => self,
+    pub fn keeping_dress(self, was: Option<&Self>) -> Self {
+        match was {
+            Some(Self::Dressed(d)) => Self::Dressed(Box::new(DressedCell { value: self.plain(), ..(**d).clone() })),
+            _ => self,
         }
     }
 }
@@ -219,13 +230,22 @@ wire! {
 }
 
 wire! {
-    /// One row of a table: its id, its cells by column id, what a tap on it does, whether it stays put, heads a group (that may fold), its tint, its estimated cells' column ids and the `detail` it opens in place.
+    /// A group row's heading drawn across every column in place of its cells: its label and an optional muted `meta` after it.
+    pub struct GroupHead {
+        label: String,
+        meta: Option<String>,
+    }
+}
+
+wire! {
+    /// One row of a table: its id, its cells by column id, what a tap on it does, whether it stays put, heads a group (that may fold, and may span every column with a `head`), its tint, its estimated cells' column ids and the `detail` it opens in place.
     pub struct TableRow {
         id: String,
         cells: BTreeMap<String, Cell>,
         tap: Option<Tap>,
         fixed: Option<bool>,
         group: Option<bool>,
+        head: Option<GroupHead>,
         fold: Option<SectionFold>,
         tone: Option<Tone>,
         estimated: Option<Vec<String>>,

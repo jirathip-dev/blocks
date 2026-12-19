@@ -9,6 +9,7 @@ const BASE = "http://blocks.test/";
 const read = (p) => readFileSync(new URL(p, import.meta.url), "utf8");
 const table = JSON.parse(read("../../../fixtures/blocks/table.json"));
 const commission = JSON.parse(read("../../../fixtures/blocks/table-commission.json"));
+const request = JSON.parse(read("../../../fixtures/blocks/table-request.json"));
 const PAGE = (lang) =>
   `<!doctype html><html lang=${lang}><meta charset=utf-8><link rel=stylesheet href=blocks.css><style>${css(defaultPair.light)}</style>` +
   `<body><div id=root></div><script type=module>import * as B from "./blocks.js"; window.B = B;</script>`;
@@ -908,6 +909,28 @@ test("a figure opens its rows in place under its row: folded ones send fold with
       { action: "fold", block: "commission", values: { row: "arthit", open: true } },
       { action: "fold", block: "commission", values: { row: "somchai", column: "invoiced", open: false } },
     ]);
+    await page.close();
+  }
+});
+
+test("a group head spans every column with its muted meta, and a sub line sits under its cell's value in smaller muted type, on a phone card too", async () => {
+  for (const width of [1440, 390]) {
+    const { page, ids } = await open({ width, block: request });
+    deepStrictEqual(await ids(), ["g1", "l1", "l2", "g2", "l3"]);
+    const head = page.locator('tr[data-id="g2"] > td');
+    strictEqual(await head.count(), 1);
+    strictEqual(await head.getAttribute("colspan"), "3");
+    const said = await head.evaluate((td) => ({ label: td.querySelector(".tbgl")?.textContent, meta: td.querySelector(".tbgm")?.textContent, shown: td.getBoundingClientRect().width > 0, mutedMeta: getComputedStyle(td.querySelector(".tbgm")).color !== getComputedStyle(td.querySelector(".tbgl")).color }));
+    deepStrictEqual(said, { label: "2. Gas detector", meta: "L100306", shown: true, mutedMeta: true });
+    const under = (col) => page.$eval(`tr[data-id="l1"] td[data-l="${col}"]`, (td) => {
+      const s = td.querySelector(".tbsub"), main = document.createRange();
+      main.selectNodeContents(td.firstChild);
+      const a = getComputedStyle(td), b = getComputedStyle(s);
+      return { text: s.textContent, below: s.getBoundingClientRect().top >= main.getBoundingClientRect().bottom - 1, smaller: parseFloat(b.fontSize) < parseFloat(a.fontSize), muted: b.color !== a.color };
+    });
+    deepStrictEqual(await under("Line"), { text: "Site B, night shift", below: true, smaller: true, muted: true }, `${width}`);
+    deepStrictEqual((await under("Costed")).below, true, `${width}`);
+    strictEqual(await page.locator('tr[data-id="l2"] td[data-l="Line"] .tbsub').count(), 0);
     await page.close();
   }
 });

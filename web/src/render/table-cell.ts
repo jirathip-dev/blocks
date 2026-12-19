@@ -1,4 +1,4 @@
-import type { Act, Cell, CellBadge, Column, Table, TableDensity, TableRow } from "../gen/types.ts";
+import type { Act, Cell, CellBadge, Column, GroupHead, Table, TableDensity, TableRow } from "../gen/types.ts";
 import { fire, offable, sends, urlOf } from "./act.ts";
 import type { Ctx } from "./ctx.ts";
 import { btn, el, h } from "./dom.ts";
@@ -72,10 +72,18 @@ function badgeEl(b: CellBadge): HTMLElement {
   return e;
 }
 
-export function wrapCell(kids: (Node | string)[], typed: boolean, badge: CellBadge | undefined): (Node | string)[] {
-  if (!badge) return typed ? [h("span", "tbf", ...kids)] : kids;
+export function wrapCell(kids: (Node | string)[], typed: boolean, badge: CellBadge | undefined, sub: string | undefined): (Node | string)[] {
+  const under = sub ? [h("span", "tbsub", sub)] : [];
+  if (!badge) return [...(typed ? [h("span", "tbf", ...kids)] : kids), ...under];
   const inner = typed ? h("span", "tbe", h("span", "tbf", ...kids)) : h("span", "tbtx", ...kids);
-  return [h("span", "tbv", inner, badgeEl(badge))];
+  return [h("span", "tbv", inner, badgeEl(badge)), ...under];
+}
+
+/// A group row's one cell across `span` columns: its fold toggle, label, muted meta and item count.
+export function groupHead(g: GroupHead, lead: HTMLElement[], items: number, span: number): HTMLElement {
+  const td = h("td", "start p-title tbgh", ...lead, h("span", "tbgl", g.label), ...(g.meta ? [h("span", "tbgm", g.meta)] : []), h("span", "tbgn", String(items)));
+  td.colSpan = span;
+  return td;
 }
 
 export function sheetVal(inner: (Node | string)[], typed: boolean, badge: CellBadge | undefined): [HTMLElement, HTMLElement] {

@@ -42,6 +42,9 @@ impl Table {
         let cols: BTreeSet<String> = list(o.get("columns")).filter_map(|c| text(c, "id")).collect();
         for r in list(o.get("rows")) {
             let id = text(r, "id").unwrap_or_default();
+            if r.get("head").is_some_and(|h| !h.is_null()) && r.get("group") != Some(&Value::Bool(true)) {
+                return Some(format!("row {id} has a head but is not a group row"));
+            }
             let mut seen = BTreeSet::new();
             for d in list(r.get("detail")) {
                 let col = text(d, "column");

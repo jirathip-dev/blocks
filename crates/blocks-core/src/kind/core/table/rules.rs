@@ -181,8 +181,11 @@ impl Table {
         format!("{shown} → {count} {noun} · release to fill · Escape cancels")
     }
 
-    /// A row's name: its first column's cell as drawn, else its id.
+    /// A row's name: a group row's head label, else its first column's cell as drawn, else its id.
     pub fn name(&self, r: &TableRow) -> String {
+        if let Some(h) = r.head.as_ref().filter(|h| !h.label.is_empty()) {
+            return h.label.clone();
+        }
         let first = self.columns.first();
         let shown = first.and_then(|c| Some(c.shown(r.cells.get(&c.id)?, false)));
         shown.filter(|s| !s.is_empty()).unwrap_or_else(|| r.id.clone())
@@ -199,8 +202,8 @@ impl Table {
             let was = out.cells.get(&c.id).cloned();
             let state = out.cells.iter().map(|(k, v)| (k.clone(), lit(v))).collect();
             match eval(e, &state) {
-                Lit::Num(n) => out.cells.insert(c.id.clone(), Cell::Number(n).keeping_badge(was.as_ref())),
-                Lit::Str(s) => out.cells.insert(c.id.clone(), Cell::Text(s).keeping_badge(was.as_ref())),
+                Lit::Num(n) => out.cells.insert(c.id.clone(), Cell::Number(n).keeping_dress(was.as_ref())),
+                Lit::Str(s) => out.cells.insert(c.id.clone(), Cell::Text(s).keeping_dress(was.as_ref())),
                 _ => out.cells.remove(&c.id),
             };
         }

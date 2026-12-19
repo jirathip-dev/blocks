@@ -1,0 +1,84 @@
+{
+  "type": "table",
+  "id": "request",
+  "title": "Request lines",
+  "columns": [
+    {
+      "id": "line",
+      "label": "Line",
+      "kind": "text"
+    },
+    {
+      "id": "costed",
+      "label": "Costed",
+      "kind": "text",
+      "phone": "meta"
+    },
+    {
+      "id": "amount",
+      "label": "Amount",
+      "kind": "money",
+      "currency": "THB",
+      "total": "sum"
+    }
+  ],
+  "rows": [
+    {
+      "id": "g1",
+      "cells": {},
+      "group": true,
+      "head": {
+        "label": "1. Air compressor",
+        "meta": "L100305"
+      }
+    },
+    {
+      "id": "l1",
+      "cells": {
+        "amount": 18000,
+        "costed": {
+          "value": "1u × 1mo = 1 unit-month",
+          "sub": "Already on other PRs: 0"
+        },
+        "line": {
+          "value": "Compressor hire",
+          "sub": "Site B, night shift"
+        }
+      }
+    },
+    {
+      "id": "l2",
+      "cells": {
+        "amount": 2400,
+        "costed": {
+          "value": "2u × 1mo = 2 unit-months",
+          "sub": "Already on other PRs: 1"
+        },
+        "line": "Hose kit"
+      }
+    },
+    {
+      "id": "g2",
+      "cells": {},
+      "group": true,
+      "head": {
+        "label": "2. Gas detector",
+        "meta": "L100306"
+      }
+    },
+    {
+      "id": "l3",
+      "cells": {
+        "amount": 3500,
+        "costed": {
+          "value": "1u × 1mo = 1 unit-month",
+          "sub": "Already on other PRs: 0"
+        },
+        "line": {
+          "value": "Four-gas detector",
+          "sub": "Calibrated before handover"
+        }
+      }
+    }
+  ]
+}

@@ -507,6 +507,22 @@ fn a_cell_badge_draws_beside_text_and_editable_money_cells_and_editing_sends_the
     assert!(r.has("GROUP"));
 }
 
+#[test]
+fn a_group_head_draws_its_label_meta_and_count_and_a_sub_line_draws_under_its_value() {
+    let r = run(fixture("table-request.json"));
+    for label in [
+        "2. Gas detector",
+        "· L100306",
+        "Site B, night shift",
+        "Already on other PRs: 1",
+    ] {
+        assert!(r.has(label), "missing {label}");
+    }
+    let main = r.node("Compressor hire").bounds().unwrap();
+    let sub = r.node("Site B, night shift").bounds().unwrap();
+    assert!(sub.y0 >= main.y1 - 1.0, "{main:?} {sub:?}");
+}
+
 fn wide_rates() -> crate::support::run::Run {
     let wide = egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(1440.0, 900.0));
     crate::support::run::sized(fixture("table-rates.json"), Some(wide))

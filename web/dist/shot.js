@@ -4451,14 +4451,14 @@ init_eval();
 // src/core/table.ts
 var SIGN = { THB: "\u0E3F", USD: "$", EUR: "\u20AC" };
 var at2 = (r, id) => r.cells[id];
-var isBadged = (v) => typeof v === "object" && v !== null && !Array.isArray(v) && "badge" in v;
+var isDressed = (v) => typeof v === "object" && v !== null && !Array.isArray(v) && "value" in v;
 var isAct = (v) => typeof v === "object" && v !== null && !Array.isArray(v) && "label" in v;
-var cellValue = (v) => isBadged(v) ? v.value : v;
-var cellBadge = (v) => isBadged(v) ? v.badge : void 0;
-var keepBadge = (was, next) => {
-  const b = cellBadge(was);
+var cellValue = (v) => isDressed(v) ? v.value : v;
+var cellBadge = (v) => isDressed(v) ? v.badge ?? void 0 : void 0;
+var cellSub = (v) => isDressed(v) ? v.sub ?? void 0 : void 0;
+var keepDress = (was, next) => {
   const v = cellValue(next);
-  return b && v !== void 0 ? { value: v, badge: b } : next;
+  return isDressed(was) && v !== void 0 ? { ...was, value: v } : next;
 };
 var unit = (c) => c.kind === "money" ? c.currency ? SIGN[c.currency] ?? c.currency : null : c.unit;
 var grouped = (v, d3, fixed3) => v.toLocaleString("en-US", { minimumFractionDigits: fixed3 ? d3 : 0, maximumFractionDigits: d3 });
@@ -4538,7 +4538,7 @@ function fillTargets(b, rows5, rowId, colId) {
 var fillStatus = (c, v, count, thai2 = false) => `${shown(c, v, thai2)} \u2192 ${count} ${count === 1 ? "row" : "rows"} \xB7 release to fill \xB7 Escape cancels`;
 var named3 = (b, r) => {
   const c = b.columns[0];
-  return c && shown(c, r.cells[c.id]) || r.id;
+  return r.head?.label || c && shown(c, r.cells[c.id]) || r.id;
 };
 function worked(b, r) {
   if (!b.calc || r.group) return r;
@@ -4553,7 +4553,7 @@ function worked(b, r) {
       })
     );
     const v = evaluate(e, s);
-    if (typeof v === "number" || typeof v === "string") cells[c.id] = keepBadge(cells[c.id], v);
+    if (typeof v === "number" || typeof v === "string") cells[c.id] = keepDress(cells[c.id], v);
     else delete cells[c.id];
   }
   return { ...r, cells };
@@ -7981,10 +7981,10 @@ function liveTableRow(b, r, sent5, typed5, fill4) {
   const cells = { ...r.cells };
   for (const x of b.columns) {
     const s = sent5(r.id, x.id);
-    if (s !== void 0) cells[x.id] = keepBadge(r.cells[x.id], s);
+    if (s !== void 0) cells[x.id] = keepDress(r.cells[x.id], s);
   }
-  if (typed5?.row === r.id) cells[typed5.col] = keepBadge(r.cells[typed5.col], typed5.value);
-  if (fill4 && fill4.rows.includes(r.id)) cells[fill4.col] = keepBadge(r.cells[fill4.col], fill4.value);
+  if (typed5?.row === r.id) cells[typed5.col] = keepDress(r.cells[typed5.col], typed5.value);
+  if (fill4 && fill4.rows.includes(r.id)) cells[fill4.col] = keepDress(r.cells[fill4.col], fill4.value);
   return r.group ? { ...r, cells } : worked(b, { ...r, cells });
 }
 function projectTableRows(b, cols2, all, filters, q, sortCol, dir, sel, cellText2) {
@@ -16293,10 +16293,14 @@ function badgeNode(b) {
   const attrs = b.hint || tv ? { title: b.hint || void 0, "aria-description": b.hint || void 0, style: tv ? { "--tc": tv } : void 0 } : null;
   return h4("span", b.tone ? `tag ${b.tone} tbdg` : "tag tbdg", attrs, b.text);
 }
-function wrapCell2(kids5, typed5, badge5, ing, bad, edit2) {
-  if (!badge5) return [...typed5 ? [h4("span", "tbf", null, ...kids5)] : kids5, ...edit2];
+function wrapCell2(kids5, typed5, badge5, sub, ing, bad, edit2) {
+  const under3 = sub ? [h4("span", "tbsub", { key: "sub" }, sub)] : [];
+  if (!badge5) return [...typed5 ? [h4("span", "tbf", null, ...kids5)] : kids5, ...edit2, ...under3];
   const inner = typed5 ? h4("span", ["tbe", ing ? "ing" : "", bad ? "bad" : ""].filter(Boolean).join(" "), null, h4("span", "tbf", null, ...kids5), ...edit2) : h4("span", "tbtx", null, ...kids5);
-  return [h4("span", "tbv", null, inner, badgeNode(badge5))];
+  return [h4("span", "tbv", null, inner, badgeNode(badge5)), ...under3];
+}
+function groupHead2(g, lead2, items2, span3) {
+  return h4("td", "start p-title tbgh", { key: "head", colSpan: span3 }, lead2, h4("span", "tbgl", null, g.label), g.meta ? h4("span", "tbgm", null, g.meta) : null, h4("span", "tbgn", null, String(items2)));
 }
 function sheetNode(inner, typed5, badge5, ing, bad, attrs) {
   const cls = [ing ? "ing" : "", bad ? "bad" : ""].filter(Boolean).join(" ");
@@ -16627,7 +16631,7 @@ function fold4(v, r) {
 function group2(v, d3, i) {
   const r = d3.rows[i] ?? { id: "", cells: {} };
   const items2 = itemsOf(d3.rows, i);
-  const tds = d3.cols.map((x, j) => {
+  const tds = r.head ? [groupHead2(r.head, fold4(v, r), items2.length, d3.cols.length)] : d3.cols.map((x, j) => {
     if (j === 0) return own2(v, d3, r, x, j, waits2(v, r), [fold4(v, r)], [h4("span", "tbgn", null, String(items2.length))], false);
     if (r.cells[x.id] !== void 0) return own2(v, d3, r, x, j, waits2(v, r));
     const sub = x.total && x.total !== "count" ? total(x, items2) : null;
@@ -16701,7 +16705,7 @@ function own2(v, d3, r, x, i, wait, lead2 = [], tail2 = [], wrap = true) {
 ${pk2(p)}`);
   const [fs, fh] = ownFill(v, d3, r, x, typed5);
   const attrs = { key: x.id, className: marks4(v, r, x, k === "app" && wait, out2, ing && !badge5) || void 0, ...aria(v, d3, r, x, typed5, out2, fs) };
-  const inner = [...lead2, ...wrapCell2(kids5, field4, badge5, ing, bad, ing ? input4(v, r, x, false) : []), ...tail2, fh, picker4(v, r, x, false)];
+  const inner = [...lead2, ...wrapCell2(kids5, field4, badge5, cellSub(c), ing, bad, ing ? input4(v, r, x, false) : []), ...tail2, fh, picker4(v, r, x, false)];
   const canWrap = ownWrap(wrap, field4, badge5, ing, fh, st.pick === `c
 ${pk2(p)}`, kids5.length);
   return cell4("td", x, d3.role[i] ?? "meta", inner, c === void 0 && !typed5, attrs, d3.edges, st.widths[x.id], canWrap);

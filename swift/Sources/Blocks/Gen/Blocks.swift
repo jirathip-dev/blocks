@@ -307,16 +307,6 @@ public struct BackdropSpot: Codable, Equatable, Sendable {
     }
 }
 
-public struct BadgedCell: Codable, Equatable, Sendable {
-    public var badge: CellBadge
-    public var value: CellValue
-
-    public init(badge: CellBadge, value: CellValue) {
-        self.badge = badge
-        self.value = value
-    }
-}
-
 public struct Band: Codable, Equatable, Sendable {
     public var blocks: [Block]?
     public var header: String?
@@ -848,10 +838,10 @@ public enum Cell: Codable, Equatable, Sendable {
     case label(Label)
     case bool(Bool)
     case act(Act)
-    case badgedCell(BadgedCell)
+    case dressedCell(DressedCell)
 
     public init(from decoder: any Decoder) throws {
-        if let v = try? String(from: decoder) { self = .string(v) } else if let v = try? Double(from: decoder) { self = .number(v) } else if let v = try? [Double](from: decoder) { self = .list(v) } else if let v = try? Label(from: decoder) { self = .label(v) } else if let v = try? Bool(from: decoder) { self = .bool(v) } else if let v = try? Act(from: decoder) { self = .act(v) } else if let v = try? BadgedCell(from: decoder) { self = .badgedCell(v) } else { throw DecodingError.dataCorrupted(.init(codingPath: decoder.codingPath, debugDescription: "no Cell")) }
+        if let v = try? String(from: decoder) { self = .string(v) } else if let v = try? Double(from: decoder) { self = .number(v) } else if let v = try? [Double](from: decoder) { self = .list(v) } else if let v = try? Label(from: decoder) { self = .label(v) } else if let v = try? Bool(from: decoder) { self = .bool(v) } else if let v = try? Act(from: decoder) { self = .act(v) } else if let v = try? DressedCell(from: decoder) { self = .dressedCell(v) } else { throw DecodingError.dataCorrupted(.init(codingPath: decoder.codingPath, debugDescription: "no Cell")) }
     }
 
     public func encode(to encoder: any Encoder) throws {
@@ -862,7 +852,7 @@ public enum Cell: Codable, Equatable, Sendable {
         case .label(let v): try v.encode(to: encoder)
         case .bool(let v): try v.encode(to: encoder)
         case .act(let v): try v.encode(to: encoder)
-        case .badgedCell(let v): try v.encode(to: encoder)
+        case .dressedCell(let v): try v.encode(to: encoder)
         }
     }
 }
@@ -1593,6 +1583,18 @@ public struct DiffTrim: RawRepresentable, Hashable, Codable, Equatable, Sendable
     public static let all: [Self] = [.lockfile, .generated, .tooBig]
 }
 
+public struct DressedCell: Codable, Equatable, Sendable {
+    public var badge: CellBadge?
+    public var sub: String?
+    public var value: CellValue
+
+    public init(badge: CellBadge? = nil, sub: String? = nil, value: CellValue) {
+        self.badge = badge
+        self.sub = sub
+        self.value = value
+    }
+}
+
 public struct Editor: Codable, Equatable, Sendable {
     public var action: String
     public var errors: [LineError]?
@@ -2318,6 +2320,16 @@ public struct GlanceSide: Codable, Equatable, Sendable {
         self.figure = figure
         self.text = text
         self.tone = tone
+    }
+}
+
+public struct GroupHead: Codable, Equatable, Sendable {
+    public var label: String
+    public var meta: String?
+
+    public init(label: String, meta: String? = nil) {
+        self.label = label
+        self.meta = meta
     }
 }
 
@@ -6067,17 +6079,19 @@ public struct TableRow: Codable, Equatable, Sendable {
     public var fixed: Bool?
     public var fold: SectionFold?
     public var group: Bool?
+    public var head: GroupHead?
     public var id: String
     public var tap: Tap?
     public var tone: Tone?
 
-    public init(cells: [String: Cell], detail: [RowDetail]? = nil, estimated: [String]? = nil, fixed: Bool? = nil, fold: SectionFold? = nil, group: Bool? = nil, id: String, tap: Tap? = nil, tone: Tone? = nil) {
+    public init(cells: [String: Cell], detail: [RowDetail]? = nil, estimated: [String]? = nil, fixed: Bool? = nil, fold: SectionFold? = nil, group: Bool? = nil, head: GroupHead? = nil, id: String, tap: Tap? = nil, tone: Tone? = nil) {
         self.cells = cells
         self.detail = detail
         self.estimated = estimated
         self.fixed = fixed
         self.fold = fold
         self.group = group
+        self.head = head
         self.id = id
         self.tap = tap
         self.tone = tone

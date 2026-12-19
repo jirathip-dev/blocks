@@ -270,8 +270,8 @@ extension RenderTests {
         XCTAssertEqual(t.worked(t.rows[0]).cells["total"], .number(12000))
         var badgedCalc = t.rows[0]
         let calcBadge = CellBadge(hint: "Calculated", text: "AUTO", tone: .info)
-        badgedCalc.cells["total"] = .badgedCell(BadgedCell(badge: calcBadge, value: .number(0)))
-        XCTAssertEqual(t.worked(badgedCalc).cells["total"], .badgedCell(BadgedCell(badge: calcBadge, value: .number(12000))))
+        badgedCalc.cells["total"] = .dressedCell(DressedCell(badge: calcBadge, sub: "from the rate", value: .number(0)))
+        XCTAssertEqual(t.worked(badgedCalc).cells["total"], .dressedCell(DressedCell(badge: calcBadge, sub: "from the rate", value: .number(12000))))
         XCTAssertEqual(t.columns[2].total(t.rows)?.value, "8,850.00")
         XCTAssertEqual(
             t.start(.cell(row: "w1", column: "rate")),
@@ -343,6 +343,28 @@ extension RenderTests {
         }
         let badgeMinX = try XCTUnwrap(minBadgeX, "AUTO badge did not paint on TableSheet rate row")
         XCTAssertGreaterThanOrEqual(badgeMinX, rateInHost.maxX - 1)
+    }
+
+    func testAGroupHeadDrawsItsLabelAndMetaAndASubLinePaintsUnderItsValueWideAndOnAPhone() throws {
+        guard case .table(let t) = try fixture("table-request") else { return XCTFail("table-request is a table") }
+        XCTAssertEqual(t.rows[3].head, GroupHead(label: "2. Gas detector", meta: "L100306"))
+        XCTAssertEqual(t.name(t.rows[3]), "2. Gas detector")
+        XCTAssertEqual(t.rows[1].cells["line"]?.sub, "Site B, night shift")
+        XCTAssertEqual(t.rows[1].cells["line"]?.plain, .string("Compressor hire"))
+        XCTAssertNil(t.rows[2].cells["line"]?.sub)
+        var bare = t
+        bare.rows = t.rows.map { r in
+            var copy = r
+            copy.cells = r.cells.mapValues { Cell.of($0.plain) }
+            copy.head = r.head.map { GroupHead(label: $0.label) }
+            return copy
+        }
+        for width in [1440, 390] {
+            XCTAssertNotEqual(try image(t, width: CGFloat(width)), try image(bare, width: CGFloat(width)), "sub lines and meta paint at \(width)")
+            let tall = NSHostingView(rootView: BlocksView(.table(t), source: .core).environment(\.look, Look(still: true)).frame(width: CGFloat(width))).fittingSize.height
+            let short = NSHostingView(rootView: BlocksView(.table(bare), source: .core).environment(\.look, Look(still: true)).frame(width: CGFloat(width))).fittingSize.height
+            XCTAssertGreaterThan(tall, short, "a sub line sits under its value at \(width)")
+        }
     }
 
     func testColumnFillDefaultsOnRespectsGroupsOptOutAndDrawsWideAndPhone() throws {

@@ -2750,6 +2750,9 @@ button.st[aria-pressed=true]{background:var(--card);box-shadow:inset var(--mark)
 .tbl tr.grp>td.nil{font-weight:400}
 .tbl tbody:has(>tr.grp)>tr:not(.grp)>.p-title{padding-inline-start:calc(var(--s3) * 2)}
 .tbl .tbgn{margin-left:var(--sep);color:var(--mute);font-size:var(--fs-meta);font-weight:400}
+.tbl .tbgm{margin-left:var(--sep);color:var(--mute);font-weight:400}
+.tbl .tbgm::before{content:"· "}
+.tbl .tbsub{display:block;color:var(--mute);font-size:var(--fs-meta);font-weight:400}
 .tbl .tbfd{min-width:var(--s4);min-height:var(--s4);margin:0 var(--s1) 0 0;padding:0;border:0;background:none;color:var(--mute);font:inherit;cursor:pointer}
 .tbl .tbfd::before,.tbl .tbfd::after{content:none}
 .tbl .tba{padding:0 var(--s2);border:1px solid var(--edge);color:var(--tc,var(--l))}

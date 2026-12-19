@@ -1,0 +1,26 @@
+{
+  "columns": [
+    {
+      "id": "line",
+      "kind": "text",
+      "label": "Line"
+    },
+    {
+      "id": "costed",
+      "kind": "text",
+      "label": "Costed",
+      "phone": "meta"
+    },
+    {
+      "currency": "THB",
+      "id": "amount",
+      "kind": "money",
+      "label": "Amount",
+      "total": "sum"
+    }
+  ],
+  "id": "request",
+  "rows": [],
+  "title": "Request lines",
+  "type": "table"
+}

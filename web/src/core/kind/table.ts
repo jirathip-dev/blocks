@@ -1,7 +1,7 @@
 import type { Cell, Column, SortDir, Table, TableDensity, TableRow } from "../../gen/types.ts";
 import { evaluate } from "../eval.ts";
 import type { Nudge, Rules } from "../gesture.ts";
-import { at, cellValue, isAct, keepBadge, number } from "../table.ts";
+import { at, cellValue, isAct, keepDress, number } from "../table.ts";
 import { value } from "../text.ts";
 
 /// What a table's gesture grabs: one cell to type into, or a row id by its handle.
@@ -86,10 +86,10 @@ export function fillTargets(b: Table, rows: TableRow[], rowId: string, colId: st
 /// The status line shown while dragging a fill handle over `count` target rows.
 export const fillStatus = (c: Column, v: Cell, count: number, thai = false) => `${shown(c, v, thai)} → ${count} ${count === 1 ? "row" : "rows"} · release to fill · Escape cancels`;
 
-/// A row's name: its first column's cell as drawn, else its id.
+/// A row's name: a group row's head label, else its first column's cell as drawn, else its id.
 export const named = (b: Table, r: TableRow) => {
   const c = b.columns[0];
-  return (c && shown(c, r.cells[c.id])) || r.id;
+  return r.head?.label || (c && shown(c, r.cells[c.id])) || r.id;
 };
 
 /// A row with each `calc` column worked out by `expr`, in column order; a group row as it is.
@@ -106,7 +106,7 @@ export function worked(b: Table, r: TableRow): TableRow {
       }),
     );
     const v = evaluate(e, s);
-    if (typeof v === "number" || typeof v === "string") cells[c.id] = keepBadge(cells[c.id], v);
+    if (typeof v === "number" || typeof v === "string") cells[c.id] = keepDress(cells[c.id], v);
     else delete cells[c.id];
   }
   return { ...r, cells };

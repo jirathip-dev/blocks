@@ -39,9 +39,9 @@ internal struct GridState: Equatable {
 
     internal func live(_ b: Blocks.Table, _ row: Blocks.TableRow) -> Blocks.TableRow {
         var r = row
-        for c in b.columns { if let v = out[Self.key(r.id, c.id)] { r.cells[c.id] = v.keepingBadge(of: r.cells[c.id]) } }
-        if let f = fill, f.rows.contains(r.id) { r.cells[f.column] = f.value.keepingBadge(of: r.cells[f.column]) }
-        if let t = typed, t.row == r.id { r.cells[t.column] = t.value.keepingBadge(of: r.cells[t.column]) }
+        for c in b.columns { if let v = out[Self.key(r.id, c.id)] { r.cells[c.id] = v.keepingDress(of: r.cells[c.id]) } }
+        if let f = fill, f.rows.contains(r.id) { r.cells[f.column] = f.value.keepingDress(of: r.cells[f.column]) }
+        if let t = typed, t.row == r.id { r.cells[t.column] = t.value.keepingDress(of: r.cells[t.column]) }
         return b.worked(r)
     }
 
@@ -178,9 +178,12 @@ internal struct GroupCell: View {
             HStack(spacing: Scale.gap) {
                 RowFold(block: block, row: rows[at])
                 Text(block.name(rows[at])).ui(Scale.cell, .semibold, look)
+                if let m = rows[at].head?.meta { Text("· \(m)").ui(Scale.cell, .regular, look).foregroundStyle(look.palette.mute) }
                 if let badge = rows[at].cells[col.id]?.badge { CellBadgeView(badge: badge) }
                 Text("\(items.count)").ui(Scale.count, .regular, look).foregroundStyle(look.palette.mute)
             }
+        } else if rows.indices.contains(at), rows[at].head != nil {
+            Text("")
         } else if rows.indices.contains(at), let own = rows[at].cells[col.id] {
             TableCell(block: block, col: col, cell: own, thai: thai, est: rows[at].estimated?.contains(col.id) == true)
         } else if col.total != nil, col.total != .count, let t = col.total(items) {

@@ -1,8 +1,8 @@
 use blocks::gesture::{Rules, Word};
 use blocks::site::{self, Head, Look, Site};
 use blocks::{
-    apply, diff, samples, theme, BadgedCell, Block, Built, Cell, CellBadge, CellEdit, CellValue, Child, Column,
-    ColumnFill, ColumnKind, FillScope, GridChange, GridGrab, GridReach, Op, Screen, Table, TablePart, TablePhone,
+    apply, diff, samples, theme, Block, Built, Cell, CellBadge, CellEdit, CellValue, Child, Column, ColumnFill,
+    ColumnKind, DressedCell, FillScope, GridChange, GridGrab, GridReach, Op, Screen, Table, TablePart, TablePhone,
     TableRow, Tone, Total,
 };
 
@@ -525,16 +525,18 @@ fn a_cell_badge_survives_calc_and_editing() {
     };
     badged_calc.cells.insert(
         "total".into(),
-        Cell::Badged(Box::new(BadgedCell {
+        Cell::Dressed(Box::new(DressedCell {
             value: CellValue::Number(0.into()),
-            badge: calc_badge.clone(),
+            badge: Some(calc_badge.clone()),
+            sub: Some("from the rate".into()),
         })),
     );
     assert_eq!(
         t.worked(&badged_calc).cells["total"],
-        Cell::Badged(Box::new(BadgedCell {
+        Cell::Dressed(Box::new(DressedCell {
             value: CellValue::Number(12000.into()),
-            badge: calc_badge,
+            badge: Some(calc_badge),
+            sub: Some("from the rate".into()),
         }))
     );
     assert_eq!(
@@ -877,4 +879,48 @@ fn a_detail_must_open_on_a_column_once_and_its_blocks_are_checked() {
     let jobs = t.rows[0].detail.as_ref().unwrap()[0].blocks.clone();
     t.rows[1].detail.as_mut().unwrap()[0].blocks = jobs;
     assert!(format!("{:?}", faults(t)).contains("Twice { id: \"somchai-sold\""));
+}
+
+fn request() -> Table {
+    let (_, b) = samples()
+        .into_iter()
+        .find(|(_, b)| matches!(b, Block::Table(t) if t.id.as_deref() == Some("request")))
+        .unwrap();
+    let Block::Table(t) = b else { unreachable!() };
+    *t
+}
+
+#[test]
+fn a_group_head_spans_every_column_and_a_cell_draws_its_sub_line_under_its_value() {
+    let html = page(request(), "en");
+    let g2 = html_row(&html, "g2");
+    assert!(
+        g2.contains("<td class=\"start p-title tbgh\" colspan=\"3\"><span class=\"tbgl\">2. Gas detector</span><span class=\"tbgm\">L100306</span><span class=\"tbgn\">1</span></td>"),
+        "{g2}"
+    );
+    assert_eq!(g2.matches("<td").count(), 1, "{g2}");
+    let l1 = html_row(&html, "l1");
+    assert!(
+        l1.contains(">Compressor hire<span class=\"tbsub\">Site B, night shift</span></td>"),
+        "{l1}"
+    );
+    assert!(
+        l1.contains(">1u × 1mo = 1 unit-month<span class=\"tbsub\">Already on other PRs: 0</span></td>"),
+        "{l1}"
+    );
+    assert!(html_row(&html, "l2").contains(">Hose kit</td>"), "{html}");
+    assert_eq!(request().name(&request().rows[3]), "2. Gas detector");
+}
+
+#[test]
+fn a_head_on_an_item_row_is_a_fault() {
+    let faults = |t: Table| Built::new(serde_json::to_value(screen(t)).unwrap()).check(&[]);
+    assert_eq!(faults(request()), vec![]);
+    let mut t = request();
+    t.rows[3].group = None;
+    let f = faults(t);
+    assert!(
+        format!("{f:?}").contains("row g2 has a head but is not a group row"),
+        "{f:?}"
+    );
 }

@@ -153,6 +153,8 @@ worked out as you type; its `sum` columns are totalled in minor units (`scale` d
 
 A `table` cell may carry a small badge beside its value: `{"value": <cell>, "badge": {"text": "AUTO", "tone": "info", "hint": "..."}}`, on any column kind, editable or not (`fixtures/blocks/table-badges.json`). Renderers draw the badge after the value (after the input when `edit` is on, keeping the input at its full tap target) with `hint` as its tooltip and accessible description; calculations, sorting, totals and edit baselines read `value`.
 
+A `table` cell may also carry a smaller muted line under its value: `{"value": <cell>, "sub": "Already on other PRs: 0"}`, with or without a `badge` (`fixtures/blocks/table-request.json`); renderers draw it under the value, in the row and on the phone card, and keep it when the value is edited. A group row (`group: true`) with a `head: {"label": "2. Gas detector", "meta"?: "L100306"}` draws one heading across the row (its fold toggle, the label, the muted meta and the item count) in place of its cells and subtotals; a `head` on a row that is not a group row is a fault.
+
 A `toast` is a short line after an action: a `title`, a `tone` (`ok`, `warn`, `bad`, else plain) and an optional
 `undo` (`label`, default "undo", and the `action` it sends with its `values` and any `confirm`). An `Answer`'s
 `toast` carries one, and the web shell shows it over the screen: one at a time, at most 3 waiting, gone after 4 s

@@ -1510,14 +1510,12 @@ var expr = {
 // src/core/table.ts
 var SIGN = { THB: "\u0E3F", USD: "$", EUR: "\u20AC" };
 var at = (r, id) => r.cells[id];
-var isBadged = (v) => typeof v === "object" && v !== null && !Array.isArray(v) && "badge" in v;
+var isDressed = (v) => typeof v === "object" && v !== null && !Array.isArray(v) && "value" in v;
 var isAct = (v) => typeof v === "object" && v !== null && !Array.isArray(v) && "label" in v;
-var cellValue = (v) => isBadged(v) ? v.value : v;
-var cellBadge = (v) => isBadged(v) ? v.badge : void 0;
-var keepBadge = (was, next) => {
-  const b = cellBadge(was);
+var cellValue = (v) => isDressed(v) ? v.value : v;
+var keepDress = (was, next) => {
   const v = cellValue(next);
-  return b && v !== void 0 ? { value: v, badge: b } : next;
+  return isDressed(was) && v !== void 0 ? { ...was, value: v } : next;
 };
 var unit = (c) => c.kind === "money" ? c.currency ? SIGN[c.currency] ?? c.currency : null : c.unit;
 var grouped = (v, d, fixed2) => v.toLocaleString("en-US", { minimumFractionDigits: fixed2 ? d : 0, maximumFractionDigits: d });
@@ -1910,7 +1908,7 @@ function worked(b, r) {
       })
     );
     const v = evaluate(e, s);
-    if (typeof v === "number" || typeof v === "string") cells[c.id] = keepBadge(cells[c.id], v);
+    if (typeof v === "number" || typeof v === "string") cells[c.id] = keepDress(cells[c.id], v);
     else delete cells[c.id];
   }
   return { ...r, cells };
@@ -3006,21 +3004,6 @@ var defs = {
     "required": [
       "x",
       "y"
-    ],
-    "type": "object"
-  },
-  "BadgedCell": {
-    "properties": {
-      "badge": {
-        "$ref": "#/$defs/CellBadge"
-      },
-      "value": {
-        "$ref": "#/$defs/CellValue"
-      }
-    },
-    "required": [
-      "value",
-      "badge"
     ],
     "type": "object"
   },
@@ -4674,7 +4657,7 @@ var defs = {
         "$ref": "#/$defs/Act"
       },
       {
-        "$ref": "#/$defs/BadgedCell"
+        "$ref": "#/$defs/DressedCell"
       }
     ]
   },
@@ -6369,6 +6352,33 @@ var defs = {
       }
     ]
   },
+  "DressedCell": {
+    "properties": {
+      "badge": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/CellBadge"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "sub": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "value": {
+        "$ref": "#/$defs/CellValue"
+      }
+    },
+    "required": [
+      "value"
+    ],
+    "type": "object"
+  },
   "Editor": {
     "additionalProperties": true,
     "properties": {
@@ -7997,6 +8007,23 @@ var defs = {
         ]
       }
     },
+    "type": "object"
+  },
+  "GroupHead": {
+    "properties": {
+      "label": {
+        "type": "string"
+      },
+      "meta": {
+        "type": [
+          "string",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "label"
+    ],
     "type": "object"
   },
   "Haptic": {
@@ -16051,6 +16078,16 @@ var defs = {
         "type": [
           "boolean",
           "null"
+        ]
+      },
+      "head": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/GroupHead"
+          },
+          {
+            "type": "null"
+          }
         ]
       },
       "id": {
