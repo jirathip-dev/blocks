@@ -2,6 +2,7 @@ import type { Field, Form } from "../../gen/types.ts";
 import { readable } from "../act.ts";
 import { blocked, columns, type Drawn, field, footer, saving, values } from "./form.ts";
 import { groups } from "../group.ts";
+import { numpad } from "../numpad.ts";
 import { type Ctx, sent } from "../ctx.ts";
 import { btn, el } from "../dom.ts";
 
@@ -35,6 +36,7 @@ export function config(b: Form, c: Ctx): HTMLElement {
   const all: Drawn[] = [...top];
   const groupEls = groups(b, c, drawField, all, liveAction);
   f.append(...top.map((d) => d.row), ...groupEls);
+  numpad(f, b, c);
   readable(f, () => (blocked(all) ? null : values(all)));
   saving(f, b, c, all);
   const s = b.submit;

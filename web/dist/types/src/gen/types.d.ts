@@ -812,6 +812,7 @@ export type Form = {
     inline?: boolean | null;
     live?: boolean | null;
     more?: string | null;
+    numpad?: boolean | null;
     show?: Expr | null;
     submit?: Submit | null;
 };

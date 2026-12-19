@@ -230,7 +230,7 @@ export type Fold = { line: string; main?: FoldMain | null };
 
 export type FoldMain = { action: string; block?: string | null; label: string; value?: string | null; values?: Record<string, unknown> | null };
 
-export type Form = { action?: string | null; autosave?: Autosave | null; beside?: Act | null; columns?: number | null; fields?: Field[] | null; groups?: FieldGroup[] | null; id?: string | null; inline?: boolean | null; live?: boolean | null; more?: string | null; show?: Expr | null; submit?: Submit | null };
+export type Form = { action?: string | null; autosave?: Autosave | null; beside?: Act | null; columns?: number | null; fields?: Field[] | null; groups?: FieldGroup[] | null; id?: string | null; inline?: boolean | null; live?: boolean | null; more?: string | null; numpad?: boolean | null; show?: Expr | null; submit?: Submit | null };
 
 export type Gauge = { empty?: string | null; id?: string | null; marks?: GaugeMark[] | null; show?: Expr | null; sides?: GaugeSide[] | null; title: string; value?: number | null };
 

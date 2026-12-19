@@ -6243,6 +6243,39 @@
       "type": "form"
     },
     {
+      "fallback": {
+        "title": "form"
+      },
+      "fields": [
+        {
+          "keyboard": "number",
+          "label": "Reading 1 (mm)",
+          "name": "r1",
+          "type": "text",
+          "value": "-0.42"
+        },
+        {
+          "keyboard": "number",
+          "label": "Reading 2 (mm)",
+          "name": "r2",
+          "type": "text"
+        },
+        {
+          "keyboard": "number",
+          "label": "Reading 3 (mm)",
+          "name": "r3",
+          "type": "text"
+        }
+      ],
+      "id": "readings",
+      "numpad": true,
+      "submit": {
+        "action": "save-readings",
+        "label": "Save readings"
+      },
+      "type": "form"
+    },
+    {
       "action": "save",
       "fallback": {
         "title": "config"

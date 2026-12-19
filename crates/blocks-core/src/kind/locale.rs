@@ -44,6 +44,11 @@ pub(crate) const KIND_WORDS: &[super::Word] = &[
     ("dismissNamed", "Dismiss {title}", "ปิด {title}"),
     ("turnEdit", "Edit", "แก้ไข"),
     ("turnDone", "Done", "เสร็จสิ้น"),
+    ("numpad", "Number pad", "แป้นตัวเลข"),
+    ("padMinus", "Minus", "เครื่องหมายลบ"),
+    ("padPoint", "Decimal point", "จุดทศนิยม"),
+    ("padUndo", "Undo", "เลิกทำ"),
+    ("padNext", "Next", "ถัดไป"),
 ];
 
 impl Locale {

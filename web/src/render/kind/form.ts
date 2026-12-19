@@ -12,6 +12,7 @@ import { btn, el, h } from "../dom.ts";
 import { autosave } from "../autosave.ts";
 import { badge } from "../badge.ts";
 import { groups } from "../group.ts";
+import { numpad } from "../numpad.ts";
 
 /// A drawn field: its `.fd` row, its name, the value it sends and the files it waits on.
 export type Drawn = { row: HTMLElement; name: string; sent(): unknown; busy?: (() => { up: number; failed: number }) | undefined; held?: (() => boolean) | undefined };
@@ -58,7 +59,7 @@ function wireSubmit(f: HTMLElement, b: Form, s: NonNullable<Form["submit"]>, c: 
 }
 
 export function form(b: Form, c: Ctx): HTMLElement {
-  const f = columns(b, el("div", `form${b.submit && !formColumns(b) && !b.inline ? " say" : " as-surface"}${b.inline ? " inline" : ""}`));
+  const f = columns(b, el("div", `form${b.submit && !formColumns(b) && !b.inline && !b.numpad ? " say" : " as-surface"}${b.inline ? " inline" : ""}`));
   f.dataset["id"] = b.id ?? "";
   const s = b.submit;
   const live = s || b.autosave ? undefined : (b.action ?? undefined);
@@ -69,6 +70,7 @@ export function form(b: Form, c: Ctx): HTMLElement {
   const all: Drawn[] = [...top];
   const groupEls = groups(b, c, drawField, all, live);
   f.append(...top.map((d) => d.row), ...groupEls);
+  numpad(f, b, c);
   readable(f, () => (blocked(all) ? null : values(all)));
   if (!s && top.length === 1 && !groupEls.length) top[0]?.row.classList.add("solo");
   saving(f, b, c, all);

@@ -1,0 +1,10 @@
+{
+  "fields": [],
+  "id": "readings",
+  "numpad": true,
+  "submit": {
+    "action": "save-readings",
+    "label": "Save readings"
+  },
+  "type": "form"
+}

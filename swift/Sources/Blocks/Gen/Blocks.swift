@@ -2162,10 +2162,11 @@ public struct Form: Codable, Equatable, Sendable {
     public var inline: Bool?
     public var live: Bool?
     public var more: String?
+    public var numpad: Bool?
     public var show: Expr?
     public var submit: Submit?
 
-    public init(action: String? = nil, autosave: Autosave? = nil, beside: Act? = nil, columns: UInt8? = nil, fields: [Field]? = nil, groups: [FieldGroup]? = nil, id: String? = nil, inline: Bool? = nil, live: Bool? = nil, more: String? = nil, show: Expr? = nil, submit: Submit? = nil) {
+    public init(action: String? = nil, autosave: Autosave? = nil, beside: Act? = nil, columns: UInt8? = nil, fields: [Field]? = nil, groups: [FieldGroup]? = nil, id: String? = nil, inline: Bool? = nil, live: Bool? = nil, more: String? = nil, numpad: Bool? = nil, show: Expr? = nil, submit: Submit? = nil) {
         self.action = action
         self.autosave = autosave
         self.beside = beside
@@ -2176,6 +2177,7 @@ public struct Form: Codable, Equatable, Sendable {
         self.inline = inline
         self.live = live
         self.more = more
+        self.numpad = numpad
         self.show = show
         self.submit = submit
     }

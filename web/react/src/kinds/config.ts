@@ -6,6 +6,7 @@ import { h } from "../h.ts";
 import { useAutosave } from "../save.ts";
 import { cols, field, footer, type Held, holding, useFormRef, values } from "./form.ts";
 import { FieldGroupView } from "../group.ts";
+import { numpad } from "../numpad.ts";
 
 const typed = (i: HTMLInputElement | HTMLSelectElement): string | number | boolean => {
   if (i instanceof HTMLSelectElement) return i.value;
@@ -105,5 +106,5 @@ export function config({ b, hooks }: V<Form>) {
   const bar = s ? footer(b, cx, btn(s.label, "", undefined, s.action, { onClick: () => go() }, !!s.off || holding(all, cx, form)), "bar") : null;
   const [wide, grid] = cols(b);
   const heard = b.autosave ? { onInput: edited, onChange: edited } : null;
-  return h("div", `form cfg as-surface${wide}`, { ...hooks, ...heard, ref: root, "data-id": b.id ?? "", style: grid }, ...rows, ...groupRows, saved, bar);
+  return h("div", `form cfg as-surface${wide}`, { ...hooks, ...heard, ref: root, "data-id": b.id ?? "", style: grid }, ...rows, ...groupRows, numpad(b), saved, bar);
 }

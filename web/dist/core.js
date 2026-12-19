@@ -534,6 +534,11 @@ var words = {
   dismissNamed: ["Dismiss {title}", "\u0E1B\u0E34\u0E14 {title}"],
   turnEdit: ["Edit", "\u0E41\u0E01\u0E49\u0E44\u0E02"],
   turnDone: ["Done", "\u0E40\u0E2A\u0E23\u0E47\u0E08\u0E2A\u0E34\u0E49\u0E19"],
+  numpad: ["Number pad", "\u0E41\u0E1B\u0E49\u0E19\u0E15\u0E31\u0E27\u0E40\u0E25\u0E02"],
+  padMinus: ["Minus", "\u0E40\u0E04\u0E23\u0E37\u0E48\u0E2D\u0E07\u0E2B\u0E21\u0E32\u0E22\u0E25\u0E1A"],
+  padPoint: ["Decimal point", "\u0E08\u0E38\u0E14\u0E17\u0E28\u0E19\u0E34\u0E22\u0E21"],
+  padUndo: ["Undo", "\u0E40\u0E25\u0E34\u0E01\u0E17\u0E33"],
+  padNext: ["Next", "\u0E16\u0E31\u0E14\u0E44\u0E1B"],
   bold: ["Bold", "\u0E15\u0E31\u0E27\u0E2B\u0E19\u0E32"],
   italic: ["Italic", "\u0E15\u0E31\u0E27\u0E40\u0E2D\u0E35\u0E22\u0E07"],
   underline: ["Underline", "\u0E02\u0E35\u0E14\u0E40\u0E2A\u0E49\u0E19\u0E43\u0E15\u0E49"],
@@ -2326,6 +2331,59 @@ var keyrowKeys = [
   ["~", "~"],
   ["-", "-"]
 ];
+
+// src/core/kind/form.ts
+var formColumns = (b) => (b.columns ?? 0) > 1 ? b.columns ?? 0 : 0;
+var formFields = (b) => [...b.fields ?? [], ...(b.groups ?? []).flatMap((g) => g.fields)];
+var groupKey = (g) => g.id ? g.id : g.label;
+function groupCheck(g, read2, hidden) {
+  const toggles = g.fields.filter((f) => f.type === "toggle" && !hidden?.has(f.name));
+  if (!toggles.length) return null;
+  const on = toggles.filter(read2).length;
+  if (on === toggles.length) return "all";
+  return on > 0 ? "some" : "none";
+}
+function groupPatch(g, next, hidden, disabled) {
+  const out = {};
+  for (const f of g.fields) {
+    if (f.type === "toggle" && !hidden?.has(f.name) && !disabled?.has(f.name)) out[f.name] = next;
+  }
+  return out;
+}
+
+// src/core/kind/numpad.ts
+var padKeys = [
+  ["7", "7", null],
+  ["8", "8", null],
+  ["9", "9", null],
+  ["undo", null, "padUndo"],
+  ["4", "4", null],
+  ["5", "5", null],
+  ["6", "6", null],
+  ["-", "\u2212", "padMinus"],
+  ["1", "1", null],
+  ["2", "2", null],
+  ["3", "3", null],
+  [".", ".", "padPoint"],
+  ["0", "0", null],
+  ["next", null, "padNext"]
+];
+var takesNumpad = (f) => f.type === "number" || f.type === "text" && f.keyboard === "number" && f.lines == null && f.code == null && f.currency == null;
+var padFields = (b) => b.numpad ? formFields(b).filter(takesNumpad) : [];
+function padTyped(value2, key) {
+  if (key === "-") return value2.startsWith("-") ? value2.slice(1) : `-${value2}`;
+  const sign = value2.startsWith("-") ? "-" : "";
+  const digits = value2.slice(sign.length);
+  if (key === ".") return digits.includes(".") ? value2 : `${sign}${digits || "0"}.`;
+  return `${sign}${digits === "0" ? "" : digits}${key}`;
+}
+function padNext(values2, at2) {
+  for (let k = 1; k <= values2.length; k++) {
+    const i = (at2 + k) % values2.length;
+    if (i !== at2 && !(values2[i] ?? "").trim()) return i;
+  }
+  return null;
+}
 
 // src/gen/shapes.ts
 var kinds = {
@@ -7581,6 +7639,12 @@ var defs = {
       "more": {
         "type": [
           "string",
+          "null"
+        ]
+      },
+      "numpad": {
+        "type": [
+          "boolean",
           "null"
         ]
       },
@@ -19242,25 +19306,6 @@ function pageFilled(v, page, size) {
   return v;
 }
 
-// src/core/kind/form.ts
-var formColumns = (b) => (b.columns ?? 0) > 1 ? b.columns ?? 0 : 0;
-var formFields = (b) => [...b.fields ?? [], ...(b.groups ?? []).flatMap((g) => g.fields)];
-var groupKey = (g) => g.id ? g.id : g.label;
-function groupCheck(g, read2, hidden) {
-  const toggles = g.fields.filter((f) => f.type === "toggle" && !hidden?.has(f.name));
-  if (!toggles.length) return null;
-  const on = toggles.filter(read2).length;
-  if (on === toggles.length) return "all";
-  return on > 0 ? "some" : "none";
-}
-function groupPatch(g, next, hidden, disabled) {
-  const out = {};
-  for (const f of g.fields) {
-    if (f.type === "toggle" && !hidden?.has(f.name) && !disabled?.has(f.name)) out[f.name] = next;
-  }
-  return out;
-}
-
 // src/core/icon.ts
 var points2 = (p) => p.map((xy) => xy.join(",")).join(" ");
 function lineIcon(name) {
@@ -20122,6 +20167,10 @@ export {
   opLabel,
   opsFor,
   optionTones,
+  padFields,
+  padKeys,
+  padNext,
+  padTyped,
   pageAt,
   pageCount,
   pageFilled,
@@ -20211,6 +20260,7 @@ export {
   table,
   tableFilterFields,
   taken,
+  takesNumpad,
   termColours,
   terminal,
   text2 as text,

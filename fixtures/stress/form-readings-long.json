@@ -1,0 +1,30 @@
+{
+  "fields": [
+    {
+      "keyboard": "number",
+      "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+      "name": "r1",
+      "type": "text",
+      "value": "-0.42"
+    },
+    {
+      "keyboard": "number",
+      "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+      "name": "r2",
+      "type": "text"
+    },
+    {
+      "keyboard": "number",
+      "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+      "name": "r3",
+      "type": "text"
+    }
+  ],
+  "id": "readings",
+  "numpad": true,
+  "submit": {
+    "action": "save-readings",
+    "label": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it"
+  },
+  "type": "form"
+}

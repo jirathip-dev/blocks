@@ -33,6 +33,18 @@ impl Field {
             _ => None,
         }
     }
+
+    /// Whether a form's `numpad` types into it: a `number` field, or a one-line text input on the number keyboard.
+    #[must_use]
+    pub fn takes_numpad(&self) -> bool {
+        match self {
+            Self::Number(_) => true,
+            Self::Text(t) => {
+                t.keyboard == Some(Keyboard::Number) && t.lines.is_none() && t.code.is_none() && t.currency.is_none()
+            }
+            _ => false,
+        }
+    }
 }
 
 impl TextField {

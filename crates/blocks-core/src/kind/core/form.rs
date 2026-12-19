@@ -28,7 +28,7 @@ impl FieldGroup {
 }
 
 kind! {
-    /// A form of fields; also the `config` kind. `beside` draws a second button at the submit's leading side, the two at equal width (the desktop renderer stacks it under the submit). `columns` (2 or more) puts short fields side by side, that many to a line with each label above its value, fewer on a narrow screen (web, React and HTML; the Swift views and the desktop keep one field to a line). `autosave` sends its action once after the edits settle and shows unsaved, saving, saved or a conflict beside the fields. `groups` arranges fields under titled headers with optional `meta`, a tri-state tick-all header check for toggle rows, and optional `fold`.
+    /// A form of fields; also the `config` kind. `beside` draws a second button at the submit's leading side, the two at equal width (the desktop renderer stacks it under the submit). `columns` (2 or more) puts short fields side by side, that many to a line with each label above its value, fewer on a narrow screen (web, React and HTML; the Swift views and the desktop keep one field to a line). `autosave` sends its action once after the edits settle and shows unsaved, saving, saved or a conflict beside the fields. `groups` arranges fields under titled headers with optional `meta`, a tri-state tick-all header check for toggle rows, and optional `fold`. `numpad` draws an on-screen number pad under the fields that stays up between them, bound to its `number` fields and `keyboard: number` text fields in place of the phone's keyboard: digits, a decimal point, a minus that flips the sign, Undo (the last pad edit) and Next (the next empty number field); the web and React renderers only.
     pub struct Form {
         id: Option<String>,
         submit: Option<Submit>,
@@ -43,6 +43,7 @@ kind! {
         columns: Option<u8>,
         inline: Option<bool>,
         autosave: Option<Autosave>,
+        numpad: Option<bool>,
     }
 }
 
@@ -56,7 +57,12 @@ impl Form {
 }
 
 impl Fit for Form {
-    const UNFIT: Option<fn(&Self) -> Option<String>> = Some(|f| f.all_fields().find_map(Field::unfit));
+    const UNFIT: Option<fn(&Self) -> Option<String>> = Some(|f| {
+        f.all_fields().find_map(Field::unfit).or_else(|| {
+            (f.numpad == Some(true) && f.all_fields().next().is_some() && !f.all_fields().any(Field::takes_numpad))
+                .then(|| "`numpad` set on fields with no `number` field or `keyboard: number` text field".into())
+        })
+    });
 }
 
 pub(super) fn sample() -> Vec<Block> {
@@ -93,6 +99,7 @@ pub(super) fn sample() -> Vec<Block> {
         changed_sample(),
         code_sample(),
         affix_sample(),
+        readings_sample(),
         Block::Config(Box::new(
             Form::new(vec![field("repo", "Repo")]).id("settings").action("save"),
         )),
@@ -115,6 +122,17 @@ pub(super) fn sample() -> Vec<Block> {
         )),
         crew_sample(),
     ]
+}
+
+fn readings_sample() -> Block {
+    let reading = |name: &str, label: &str| -> Field { TextField::new(name).label(label).keyboard(Keyboard::Number).into() };
+    let first = TextField::new("r1").label("Reading 1 (mm)").keyboard(Keyboard::Number).value(FieldValue::Text("-0.42".into()));
+    Block::Form(Box::new(
+        Form::new(vec![first.into(), reading("r2", "Reading 2 (mm)"), reading("r3", "Reading 3 (mm)")])
+            .id("readings")
+            .submit(Submit { label: "Save readings".into(), action: "save-readings".into(), ..Submit::default() })
+            .numpad(true),
+    ))
 }
 
 fn affix_sample() -> Block {

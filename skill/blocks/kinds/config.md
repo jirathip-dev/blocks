@@ -18,6 +18,7 @@ The Rust type `Form`; in TS, `config(fields: Form)` from `web/src/gen/builders.t
 | `inline` | `boolean` | optional |
 | `live` | `boolean` | optional |
 | `more` | `string` | optional |
+| `numpad` | `boolean` | optional |
 | `show` | `Expr` | optional |
 | `submit` | `Submit` | optional |
 

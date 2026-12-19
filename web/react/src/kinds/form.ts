@@ -8,6 +8,7 @@ import { views } from "../gen/fields.ts";
 import { h } from "../h.ts";
 import { useAutosave } from "../save.ts";
 import { FieldGroupView } from "../group.ts";
+import { numpad } from "../numpad.ts";
 
 const viewOf = (x: Field): FieldView => views[x.type] ?? text;
 const note = (x: Field, def: string | null, was: string): [string, string] =>
@@ -142,12 +143,12 @@ export function form({ b, hooks }: V<Form>) {
     submit: s ? (n, v) => send({ [n]: v }) : undefined,
     solo: isSolo(b),
   };
-  const rows = formRows(b, cx, held, live);
+  const rows = [...formRows(b, cx, held, live), numpad(b)];
   const [cls, grid] = cols(b);
   const wide = `${cls}${b.inline ? " inline" : ""}`;
   if (!s) return h("div", `form as-surface${wide}`, { ...hooks, ...heard, "data-id": formId, style: grid }, ...rows, saved);
   const go = submitButton(b, s, cx, off, () => send());
-  return h("div", wide ? `form as-surface${wide}` : "form say", { ...hooks, ...heard, "data-id": formId, style: grid, "data-busy": stop ? "" : undefined, onKeyDown: onEnter(() => send()) }, ...rows, wait, saved, footer(b, cx, go));
+  return h("div", wide || b.numpad ? `form as-surface${wide}` : "form say", { ...hooks, ...heard, "data-id": formId, style: grid, "data-busy": stop ? "" : undefined, onKeyDown: onEnter(() => send()) }, ...rows, wait, saved, footer(b, cx, go));
 }
 
 function waiting(b: Form, allFields: Field[], cx: Ctx, waits: Record<string, Wait>): [boolean, ReactNode] {

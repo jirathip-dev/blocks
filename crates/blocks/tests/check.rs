@@ -10,6 +10,7 @@ mod footer;
 mod gauge;
 mod guard_rules;
 mod nav;
+mod numpad;
 mod pager;
 mod rich;
 mod toggle;

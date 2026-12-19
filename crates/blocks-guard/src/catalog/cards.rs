@@ -201,6 +201,7 @@ pub(crate) static KINDS: &[Card] = &[
         Slot { name: "inline", ty: "bool", need: false, names: &[], sends: false },
         Slot { name: "live", ty: "bool", need: false, names: &[], sends: false },
         Slot { name: "more", ty: "string", need: false, names: &[], sends: false },
+        Slot { name: "numpad", ty: "bool", need: false, names: &[], sends: false },
         Slot { name: "submit", ty: "Submit", need: false, names: &["Submit"], sends: true },
     ] },
     Card { kind: "config", about: "Settings as fields", fields: &[
@@ -213,6 +214,7 @@ pub(crate) static KINDS: &[Card] = &[
         Slot { name: "inline", ty: "bool", need: false, names: &[], sends: false },
         Slot { name: "live", ty: "bool", need: false, names: &[], sends: false },
         Slot { name: "more", ty: "string", need: false, names: &[], sends: false },
+        Slot { name: "numpad", ty: "bool", need: false, names: &[], sends: false },
         Slot { name: "submit", ty: "Submit", need: false, names: &["Submit"], sends: true },
     ] },
     Card { kind: "secret", about: "A secret's input", fields: &[

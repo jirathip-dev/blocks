@@ -4639,6 +4639,41 @@
   {
     "app": [],
     "faults": [],
+    "name": "fixtures/blocks/form-readings.json",
+    "screen": {
+      "fields": [
+        {
+          "keyboard": "number",
+          "label": "Reading 1 (mm)",
+          "name": "r1",
+          "type": "text",
+          "value": "-0.42"
+        },
+        {
+          "keyboard": "number",
+          "label": "Reading 2 (mm)",
+          "name": "r2",
+          "type": "text"
+        },
+        {
+          "keyboard": "number",
+          "label": "Reading 3 (mm)",
+          "name": "r3",
+          "type": "text"
+        }
+      ],
+      "id": "readings",
+      "numpad": true,
+      "submit": {
+        "action": "save-readings",
+        "label": "Save readings"
+      },
+      "type": "form"
+    }
+  },
+  {
+    "app": [],
+    "faults": [],
     "name": "fixtures/blocks/form.json",
     "screen": {
       "action": "sign-up",
@@ -19582,7 +19617,7 @@
       {
         "at": [
           "/blocks/83",
-          "/blocks/92"
+          "/blocks/93"
         ],
         "fault": "twice",
         "id": "crew"
@@ -19590,7 +19625,7 @@
       {
         "at": [
           "/blocks/69/blocks/0",
-          "/blocks/98"
+          "/blocks/99"
         ],
         "fault": "twice",
         "id": "hint"
@@ -19598,7 +19633,7 @@
       {
         "at": [
           "/blocks/87",
-          "/blocks/109"
+          "/blocks/110"
         ],
         "fault": "twice",
         "id": "code"
@@ -19606,7 +19641,7 @@
       {
         "at": [
           "/blocks/7/blocks/2",
-          "/blocks/120"
+          "/blocks/121"
         ],
         "fault": "twice",
         "id": "say"
@@ -19615,7 +19650,7 @@
         "action": "say",
         "at": [
           "/blocks/7/blocks/2",
-          "/blocks/120"
+          "/blocks/121"
         ],
         "block": "say",
         "fault": "act-twice"
@@ -19623,7 +19658,7 @@
       {
         "at": [
           "/blocks/48",
-          "/blocks/133"
+          "/blocks/134"
         ],
         "fault": "twice",
         "id": "backdrop"
@@ -19631,7 +19666,7 @@
       {
         "at": [
           "/blocks/8",
-          "/blocks/136"
+          "/blocks/137"
         ],
         "fault": "twice",
         "id": "bar"
@@ -19639,7 +19674,7 @@
       {
         "at": [
           "/blocks/2",
-          "/blocks/140"
+          "/blocks/141"
         ],
         "fault": "twice",
         "id": "side"
@@ -19647,7 +19682,7 @@
       {
         "at": [
           "/blocks/2/blocks/0",
-          "/blocks/147"
+          "/blocks/148"
         ],
         "fault": "twice",
         "id": "lines"
@@ -19655,7 +19690,7 @@
       {
         "at": [
           "/blocks/11",
-          "/blocks/176"
+          "/blocks/177"
         ],
         "fault": "twice",
         "id": "chat"
@@ -19663,7 +19698,7 @@
       {
         "at": [
           "/blocks/56/rows/3",
-          "/blocks/179"
+          "/blocks/180"
         ],
         "fault": "twice",
         "id": "owner"
@@ -19671,7 +19706,7 @@
       {
         "at": [
           "/blocks/46",
-          "/blocks/186"
+          "/blocks/187"
         ],
         "fault": "twice",
         "id": "trace"
@@ -19679,7 +19714,7 @@
       {
         "at": [
           "/blocks/46/blocks/1",
-          "/blocks/186/blocks/1"
+          "/blocks/187/blocks/1"
         ],
         "fault": "twice",
         "id": "trace-edit"
@@ -19687,7 +19722,7 @@
       {
         "at": [
           "/blocks/17",
-          "/blocks/201"
+          "/blocks/202"
         ],
         "fault": "twice",
         "id": "bare"
@@ -19695,7 +19730,7 @@
       {
         "at": [
           "/blocks/67",
-          "/blocks/214"
+          "/blocks/215"
         ],
         "fault": "twice",
         "id": "card"
@@ -19703,7 +19738,7 @@
       {
         "at": [
           "/blocks/9/blocks/0",
-          "/blocks/216"
+          "/blocks/217"
         ],
         "fault": "twice",
         "id": "runs"
@@ -19711,7 +19746,7 @@
       {
         "at": [
           "/blocks/56/rows/2",
-          "/blocks/225"
+          "/blocks/226"
         ],
         "fault": "twice",
         "id": "status"
@@ -25988,6 +26023,39 @@
             }
           ],
           "id": "affix",
+          "type": "form"
+        },
+        {
+          "fallback": {
+            "title": "form"
+          },
+          "fields": [
+            {
+              "keyboard": "number",
+              "label": "Reading 1 (mm)",
+              "name": "r1",
+              "type": "text",
+              "value": "-0.42"
+            },
+            {
+              "keyboard": "number",
+              "label": "Reading 2 (mm)",
+              "name": "r2",
+              "type": "text"
+            },
+            {
+              "keyboard": "number",
+              "label": "Reading 3 (mm)",
+              "name": "r3",
+              "type": "text"
+            }
+          ],
+          "id": "readings",
+          "numpad": true,
+          "submit": {
+            "action": "save-readings",
+            "label": "Save readings"
+          },
           "type": "form"
         },
         {

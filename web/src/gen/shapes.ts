@@ -5259,6 +5259,12 @@ export const defs: Record<string, Shape> = {
           "null"
         ]
       },
+      "numpad": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
       "show": {
         "anyOf": [
           {

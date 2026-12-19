@@ -1,0 +1,30 @@
+{
+  "type": "form",
+  "id": "readings",
+  "submit": {
+    "label": "Save readings",
+    "action": "save-readings"
+  },
+  "fields": [
+    {
+      "type": "text",
+      "name": "r1",
+      "label": "Reading 1 (mm)",
+      "value": "-0.42",
+      "keyboard": "number"
+    },
+    {
+      "type": "text",
+      "name": "r2",
+      "label": "Reading 2 (mm)",
+      "keyboard": "number"
+    },
+    {
+      "type": "text",
+      "name": "r3",
+      "label": "Reading 3 (mm)",
+      "keyboard": "number"
+    }
+  ],
+  "numpad": true
+}
