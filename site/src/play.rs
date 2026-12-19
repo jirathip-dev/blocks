@@ -1,59 +1,8 @@
 use blocks_core::{Block, Built, Fallback, Fields, Island, NavItem, Screen};
 use serde_json::{json, Value};
 
+use crate::sources::{CRATE, SITE};
 use crate::ui::{b, link_bar, open, page, section, Page, REPO};
-
-const SITE: (&str, &str) = ("site/src/kinds.rs", include_str!("kinds.rs"));
-macro_rules! core {
-    ($kind:literal) => {
-        (
-            concat!("crates/blocks-core/src/kind/core/", $kind, ".rs"),
-            include_str!(concat!("../../crates/blocks-core/src/kind/core/", $kind, ".rs")),
-        )
-    };
-}
-
-const CRATE: [(&str, &str); 36] = [
-    core!("chart"),
-    core!("choice"),
-    core!("import"),
-    core!("lines"),
-    core!("message"),
-    core!("modal"),
-    core!("table/sample"),
-    core!("table/detail"),
-    core!("table/request"),
-    core!("toast"),
-    core!("timeline"),
-    core!("tool"),
-    core!("nav"),
-    core!("heat"),
-    core!("plot"),
-    core!("chips"),
-    core!("boxplot"),
-    core!("glance"),
-    core!("gauge"),
-    core!("terminal"),
-    core!("keyrow"),
-    core!("tokens"),
-    core!("filter"),
-    core!("alert"),
-    core!("skeleton"),
-    core!("tree"),
-    core!("list/feed"),
-    core!("list/pairs"),
-    core!("toolbar"),
-    core!("steps"),
-    core!("pagination"),
-    core!("command"),
-    core!("carousel"),
-    core!("hover_card"),
-    core!("section/device"),
-    (
-        "crates/blocks-core/src/kind/sample.rs",
-        include_str!("../../crates/blocks-core/src/kind/sample.rs"),
-    ),
-];
 
 /// The lines of a source file that build a block: the whole `fn` its id is written in, numbered from 1.
 pub struct Cut {

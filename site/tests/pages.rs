@@ -5,6 +5,8 @@ use std::path::{Path, PathBuf};
 mod patterns;
 #[path = "pages/redesign.rs"]
 mod redesign;
+#[path = "../src/sources.rs"]
+mod sources;
 mod support;
 use support::{block, build, screen_of};
 
@@ -157,7 +159,6 @@ fn the_playground_picks_home_and_every_kind_and_each_kind_page_links_to_it() {
 #[test]
 fn each_rust_tab_is_the_source_function_that_builds_the_sample_line_for_line() {
     let (out, samples) = playground("play-rust");
-    let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("..");
     for s in samples.iter().filter(|s| s["name"] != "home") {
         let name = s["name"].as_str().unwrap();
         let cuts = s["rust"].as_array().unwrap();
@@ -173,7 +174,12 @@ fn each_rust_tab_is_the_source_function_that_builds_the_sample_line_for_line() {
             );
         }
         for c in cuts {
-            let src = fs::read_to_string(root.join(c["file"].as_str().unwrap())).unwrap();
+            let file = c["file"].as_str().unwrap();
+            let (_, src) = sources::CRATE
+                .iter()
+                .chain([&sources::SITE])
+                .find(|(f, _)| *f == file)
+                .unwrap_or_else(|| panic!("{name}: {file} is no source a cut is taken from"));
             let lines: Vec<&str> = src.lines().collect();
             let at = |k: &str| usize::try_from(c[k].as_u64().unwrap()).unwrap();
             let (from, to) = (at("from"), at("to"));

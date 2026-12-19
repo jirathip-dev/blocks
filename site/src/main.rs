@@ -7,6 +7,7 @@ mod pages;
 mod patterns;
 mod play;
 mod sizes;
+mod sources;
 mod styles;
 mod ui;
 
