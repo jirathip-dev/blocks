@@ -21,6 +21,9 @@ fn draw(b: &Screen, ui: &mut Ui, cx: &mut Cx<'_>) {
     cx.prose = ProseRole::Doc;
     cx.lit = b.at.as_deref().map(|at| super::message::opened(at, ui, cx));
     let all = b.blocks.as_deref().unwrap_or_default();
+    if inline_search(b, all, ui, cx) {
+        return;
+    }
     if let Some(s) = &b.search {
         find::field(s, ui, cx);
     }
@@ -489,7 +492,15 @@ fn toggle(t: &ScreenToggle, ui: &mut Ui, cx: &mut Cx<'_>) {
 
 fn mark(b: &Screen, ui: &mut Ui, cx: &Cx<'_>) {
     if let Some(f) = b.figure.as_ref().filter(|f| super::stack::has(f)) {
-        super::stack::draw(f, FACE, cx.look.bg(ui), ui, cx, b.id.as_deref().unwrap_or_default());
+        let size = if cx
+            .desktop
+            .is_some_and(|d| d.profile.rows.is_none_or(|r| r == crate::RowLayout::Byline))
+        {
+            20.0
+        } else {
+            FACE
+        };
+        super::stack::draw(f, size, cx.look.bg(ui), ui, cx, b.id.as_deref().unwrap_or_default());
     }
     let Some(m) = &b.mark else { return };
     let (bg, fg) = crate::art::coat_palette(None, m);
@@ -543,4 +554,51 @@ fn status(l: &blocks_core::Label, ui: &mut Ui, cx: &Cx<'_>) {
         dot(ui);
         bidi::label(ui, said);
     }
+}
+
+fn inline_search(b: &Screen, all: &[Block], ui: &mut Ui, cx: &mut Cx<'_>) -> bool {
+    let [Block::Form(form)] = all else { return false };
+    let Some(actions) = b.actions.as_deref() else {
+        return false;
+    };
+    if cx
+        .desktop
+        .is_none_or(|d| d.profile.rows.is_some_and(|r| r != crate::RowLayout::Byline))
+        || !matches!(form.fields.as_slice(), [blocks_core::Field::Search(_)])
+        || form.submit.is_some()
+        || form.beside.is_some()
+        || form.groups.is_some()
+        || b.bar == Some(false)
+        || b.search.is_some()
+        || b.chrome.is_some()
+        || b.footer.is_some()
+        || b.aside.is_some()
+        || b.header.is_some()
+        || b.done.is_some()
+        || b.back.is_some()
+        || b.status.is_some()
+        || b.call.is_some()
+        || b.pill.is_some()
+        || actions.is_empty()
+        || actions.len() > 3
+        || actions.iter().any(|a| a.icon.is_none())
+        || ui.available_width() < 178.0
+    {
+        return false;
+    }
+    if b.title.is_some() || b.figure.is_some() || b.mark.is_some() || b.trail.is_some() {
+        draw_bar(b, &[], ui, cx);
+    }
+    ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
+        ui.spacing_mut().item_spacing.x = 2.0;
+        ui.spacing_mut().button_padding.x = 4.0;
+        for a in actions.iter().rev() {
+            act::short(ui, cx, a);
+        }
+        ui.with_layout(Layout::top_down(Align::Min), |ui| {
+            ui.set_width(ui.available_width());
+            cx.blocks(ui, all);
+        });
+    });
+    true
 }

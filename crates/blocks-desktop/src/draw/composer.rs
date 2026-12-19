@@ -28,9 +28,19 @@ struct Draft {
     edit: Option<u64>,
     picks: BTreeMap<String, String>,
     stopping: bool,
+    composing: bool,
 }
 
 fn draw(b: &Composer, ui: &mut Ui, cx: &mut Cx<'_>) {
+    if let (Some(action), Some(target)) = (act(b, "row_drop"), b.id.as_deref()) {
+        let area = ui.scope(|ui| content(b, ui, cx)).response;
+        act::receive_row(ui, cx, &area, action, target);
+    } else {
+        content(b, ui, cx);
+    }
+}
+
+fn content(b: &Composer, ui: &mut Ui, cx: &mut Cx<'_>) {
     let id = ui.scope_id().with("draft");
     let mut d: Draft = ui.data_mut(|m| m.get_temp(id)).unwrap_or_else(|| seeded(b));
     if let Some(t) = ui.data_mut(|m| m.remove_temp::<String>(egui::Id::unique(super::chips::FILL))) {
@@ -179,17 +189,65 @@ fn caret(b: &Composer, ui: &mut Ui, cx: &Cx<'_>) {
     }
 }
 
+fn line_break(cx: &Cx<'_>) -> egui::KeyboardShortcut {
+    let modifiers = if cx.desktop.is_some_and(|d| d.enter_sends) {
+        egui::Modifiers::SHIFT
+    } else {
+        egui::Modifiers::NONE
+    };
+    egui::KeyboardShortcut::new(modifiers, Key::Enter)
+}
+
+fn submitted(ui: &Ui, cx: &Cx<'_>, r: &Response, d: &mut Draft) -> bool {
+    if !cx.on || !r.has_focus() {
+        d.composing = false;
+        return false;
+    }
+    let plain = cx.desktop.is_some_and(|desktop| desktop.enter_sends);
+    ui.input(|input| {
+        let mut ime = d.composing;
+        let mut send = false;
+        for event in &input.events {
+            match event {
+                egui::Event::Ime(egui::ImeEvent::Preedit { text, .. }) => {
+                    ime = true;
+                    d.composing = !text.is_empty();
+                }
+                egui::Event::Ime(egui::ImeEvent::Commit(_)) => {
+                    ime = true;
+                    d.composing = false;
+                }
+                egui::Event::Key {
+                    key: Key::Enter,
+                    pressed: true,
+                    repeat: false,
+                    modifiers,
+                    ..
+                } => {
+                    send |= !modifiers.shift && !modifiers.alt && (modifiers.command || (plain && modifiers.is_none()));
+                }
+                _ => {}
+            }
+        }
+        send && !ime
+    })
+}
+
 fn input_area(b: &Composer, d: &mut Draft, ui: &mut Ui, cx: &mut Cx<'_>) -> bool {
     caret(b, ui, cx);
     let hint = bidi::text(ui, b.placeholder.as_deref().unwrap_or_default());
     let width = ui.available_width();
     let r = bidi::area(ui, &mut d.text, cx.on, |e| {
-        e.frame(Frame::NONE).hint_text(hint).desired_rows(2).desired_width(width)
+        e.return_key(line_break(cx))
+            .frame(Frame::NONE)
+            .hint_text(hint)
+            .desired_rows(2)
+            .desired_width(width)
     });
     if let Some(me) = cx.me {
         cx.rec.field(me, r.rect, cx.on);
     }
-    r.has_focus() && ui.input(|i| i.modifiers.command && i.key_pressed(Key::Enter))
+    submitted(ui, cx, &r, d)
 }
 
 fn toolbar(b: &Composer, d: &mut Draft, keyed: bool, ui: &mut Ui, cx: &mut Cx<'_>) {
@@ -210,7 +268,7 @@ fn toolbar(b: &Composer, d: &mut Draft, keyed: bool, ui: &mut Ui, cx: &mut Cx<'_
             chips(b, d, ui, cx);
         });
     });
-    if fired && has_text {
+    if fired && has_text && cx.on && cx.act_on(Some(action)) {
         send(b, d, cx, action, queue.is_some());
     }
 }
@@ -302,11 +360,16 @@ fn pill(b: &Composer, d: &mut Draft, ui: &mut Ui, cx: &mut Cx<'_>) {
             let width = ui.available_width() - n * (TAP + ui.spacing().item_spacing.x);
             caret(b, ui, cx);
             let hint = bidi::text(ui, b.placeholder.as_deref().unwrap_or_default());
-            let r = bidi::area(ui, &mut d.text, cx.on, |e| e.hint_text(hint).desired_rows(1).desired_width(width));
+            let r = bidi::area(ui, &mut d.text, cx.on, |e| {
+                e.return_key(line_break(cx))
+                    .hint_text(hint)
+                    .desired_rows(1)
+                    .desired_width(width)
+            });
             if let Some(me) = cx.me {
                 cx.rec.field(me, r.rect, cx.on);
             }
-            let keyed = r.has_focus() && ui.input(|i| i.modifiers.command && i.key_pressed(Key::Enter));
+            let keyed = submitted(ui, cx, &r, d);
             if let Some(m) = mic.filter(|m| round(ui, cx, "mic", Some(m), "mic", "Dictate").clicked()) {
                 post(b, cx, m, Fields::new());
             }
@@ -315,7 +378,7 @@ fn pill(b: &Composer, d: &mut Draft, ui: &mut Ui, cx: &mut Cx<'_>) {
             morph(ui, cx, &go, call.is_none());
             match call {
                 Some(c) if go.clicked() => post(b, cx, c, Fields::new()),
-                None if (go.clicked() || keyed) && !d.text.trim().is_empty() => {
+                None if (go.clicked() || keyed) && !d.text.trim().is_empty() && cx.on && cx.act_on(Some(action)) => {
                     send(b, d, cx, action, queue.is_some());
                 }
                 _ => {}

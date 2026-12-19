@@ -288,39 +288,68 @@ fn table(ui: &mut Ui, cx: &Cx<'_>, at: usize, (align, head, rows): Rows<'_>, met
     };
     let frame = Frame::group(ui.style())
         .stroke((1.0, look.line(ui)))
-        .inner_margin(Margin::symmetric(pad_i8(metrics.table_pad_inline), pad_i8(metrics.table_pad_block)));
+        .inner_margin(Margin::symmetric(
+            pad_i8(metrics.table_pad_inline),
+            pad_i8(metrics.table_pad_block),
+        ));
     frame.show(ui, |ui| {
         ui.set_width(ui.available_width());
+        let columns = rows
+            .iter()
+            .map(Vec::len)
+            .max()
+            .unwrap_or_default()
+            .max(head.len())
+            .max(1);
+        let count = f32::from(u16::try_from(columns).unwrap_or(u16::MAX));
+        let gap = f32::from_f64(metrics.table_pad_inline);
+        let width = ((ui.available_width() - (count - 1.0) * gap) / count)
+            .floor()
+            .max(cell_size * 9.0);
         ScrollArea::horizontal().id_salt(("table", at)).show(ui, |ui| {
             Grid::new(("cells", at))
+                .min_col_width(width)
+                .max_col_width(width)
                 .striped(true)
                 .spacing(vec2(
                     f32::from_f64(metrics.table_pad_inline),
                     f32::from_f64(metrics.table_pad_block),
                 ))
-                .show(ui, |ui| {
-                    let strong: Vec<Vec<Span>> = head
-                        .iter()
-                        .map(|c| c.iter().map(|s| Span { bold: Some(true), ..s.clone() }).collect())
-                        .collect();
-                    let all = std::iter::once(strong.as_slice()).chain(rows.iter().map(Vec::as_slice));
-                    let n = rows.len();
-                    for (r, cells) in all.enumerate() {
-                        let last = cells.len().checked_sub(1);
-                        for (i, c) in cells.iter().enumerate() {
-                            let lean = match align.get(i) {
-                                Some(CellAlign::Center) => Align::Center,
-                                Some(CellAlign::End) => Align::Max,
-                                _ => Align::Min,
-                            };
-                            let tail = end && r == n && Some(i) == last;
-                            ui.with_layout(Layout::top_down(lean), |ui| spans(ui, cx, c, spec, tail));
-                        }
-                        ui.end_row();
-                    }
-                });
+                .show(ui, |ui| cells(ui, cx, (align, head, rows), (width, spec), end));
         });
     });
+}
+
+fn cells(ui: &mut Ui, cx: &Cx<'_>, (align, head, rows): Rows<'_>, (width, spec): (f32, FontSpec), end: bool) {
+    let strong: Vec<Vec<Span>> = head
+        .iter()
+        .map(|c| {
+            c.iter()
+                .map(|s| Span {
+                    bold: Some(true),
+                    ..s.clone()
+                })
+                .collect()
+        })
+        .collect();
+    let all = std::iter::once(strong.as_slice()).chain(rows.iter().map(Vec::as_slice));
+    let n = rows.len();
+    for (r, cells) in all.enumerate() {
+        let last = cells.len().checked_sub(1);
+        for (i, c) in cells.iter().enumerate() {
+            let lean = match align.get(i) {
+                Some(CellAlign::Center) => Align::Center,
+                Some(CellAlign::End) => Align::Max,
+                _ => Align::Min,
+            };
+            let tail = end && r == n && Some(i) == last;
+            ui.with_layout(Layout::top_down(lean), |ui| {
+                ui.set_width(width);
+                spans(ui, cx, c, spec, tail);
+            });
+        }
+        ui.end_row();
+    }
 }
 
 fn tick(ui: &mut Ui, on: bool, name: &str) {

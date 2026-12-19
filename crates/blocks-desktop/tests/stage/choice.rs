@@ -108,3 +108,47 @@ fn a_follow_up_prompt_sends_itself_and_a_filling_one_puts_its_text_in_the_compos
     let s = sent(&r.press("Send"));
     assert_eq!(s[0].2["text"], "Compare options");
 }
+
+#[test]
+fn desktop_picture_choices_keep_labels_and_selection_at_narrow_and_wide_widths() {
+    use blocks_desktop::{Desktop, Event, Kit};
+    use egui::{pos2, vec2, Event as Input, Modifiers, PointerButton, RawInput, Rect};
+    let kit = Kit::default().desktop(Desktop::default().presentation(blocks_desktop::Presentation::default()));
+    for width in [320.0, 870.0] {
+        let ctx = egui::Context::default();
+        ctx.enable_accesskit();
+        let mut stage = Stage::default();
+        let screen = serde_json::json!({"type":"screen","id":"test","blocks":[{
+            "type":"choice","id":"covers","name":"cover","action":"choose","selected":"one",
+            "options":[{"label":"First","value":"one","src":"one.png"},
+                       {"label":"Second","value":"two","src":"two.png"}]
+        }]});
+        stage.set(Some(&serde_json::from_value(screen).unwrap()));
+        let mut paint = |events| {
+            let mut sent = vec![];
+            let mut output = ctx.run_ui(
+                RawInput {
+                    events,
+                    screen_rect: Some(Rect::from_min_size(pos2(0.0, 0.0), vec2(width, 800.0))),
+                    ..Default::default()
+                },
+                |ui| sent.extend(stage.show(ui, &kit, 0.0)),
+            );
+            output.textures_delta.clear();
+            (output.platform_output.accesskit_update.unwrap(), sent)
+        };
+        let (update, _) = paint(vec![]);
+        let a = crate::support::node_at(&update, "First");
+        let b = crate::support::node_at(&update, "Second");
+        assert!(b.x < width && if width < 400.0 { b.y > a.y } else { b.x > a.x });
+        let press = |pressed| Input::PointerButton {
+            pos: b,
+            button: PointerButton::Primary,
+            pressed,
+            modifiers: Modifiers::NONE,
+        };
+        paint(vec![Input::PointerMoved(b), press(true)]);
+        let (_, sent) = paint(vec![press(false)]);
+        assert!(matches!(sent.as_slice(), [Event::Act(a)] if a.action == "choose" && a.values["cover"] == "two"));
+    }
+}

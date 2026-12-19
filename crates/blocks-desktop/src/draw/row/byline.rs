@@ -13,9 +13,11 @@ pub(super) fn draw(row: &Row, ui: &mut Ui, cx: &mut Cx<'_>) -> bool {
     let r=ui.vertical(|ui| {
         ui.set_min_width(ui.available_width());
         ui.style_mut().wrap_mode = Some(TextWrapMode::Truncate);
-        ui.spacing_mut().item_spacing.y = 3.0;
+        ui.spacing_mut().interact_size.y = 22.0;
+        ui.spacing_mut().item_spacing.y = 2.0;
+        ui.spacing_mut().item_spacing.x = 6.0;
         top(row, actor, ui, cx, actions);
-        subject(row, people, ui, cx);
+        subject(row, people, ui, cx, actions);
         for line in row.subtitle.iter().chain(row.meta.iter().flatten()) {
             super::toned(ui, cx, line);
         }
@@ -51,16 +53,7 @@ fn top(row: &Row, actor: &RowActor, ui: &mut Ui, cx: &mut Cx<'_>, actions:bool) 
     let look = cx.look;
     ui.horizontal(|ui| {
         if let Some(mark) = actor.avatar.as_ref() {
-            let (rect, _) = ui.allocate_exact_size(vec2(S4, S4), Sense::hover());
-            let (bg, fg) = art::coat_palette(None, &actor.name);
-            ui.painter().rect_filled(rect, 4.0, bg);
-            ui.painter().text(
-                rect.center(),
-                Align2::CENTER_CENTER,
-                mark.chars().take(2).collect::<String>(),
-                FontId::proportional(9.0),
-                fg,
-            );
+            monogram(ui,mark,&actor.name);
         }
         ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
             let mut quick=row.menu.iter().flatten().take(2).filter(|a|a.icon.is_some()).peekable();
@@ -88,14 +81,48 @@ fn top(row: &Row, actor: &RowActor, ui: &mut Ui, cx: &mut Cx<'_>, actions:bool) 
     });
 }
 
-fn subject(row: &Row, people: &Figure, ui: &mut Ui, cx: &mut Cx<'_>) {
+fn subject(row: &Row, people: &Figure, ui: &mut Ui, cx: &mut Cx<'_>, hot: bool) {
     let look = cx.look;
     ui.horizontal(|ui| {
         ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
-            stack::draw(people, 15.0, look.bg(ui), ui, cx, row.id.as_deref().unwrap_or_default());
+            ui.scope(|ui| {
+                let fade = if ui.style().animation_time > 0.0 {
+                    ui.ctx().animate_bool_with_time(ui.unique_id().with("portrait"), hot, ui.style().animation_time)
+                } else {
+                    f32::from(hot)
+                };
+                ui.multiply_opacity(0.62 + 0.38 * fade);
+                stack::draw(people, 13.0, look.bg(ui), ui, cx, row.id.as_deref().unwrap_or_default());
+            });
             ui.with_layout(Layout::left_to_right(Align::Center), |ui| {
-                bidi::label(ui, RichText::new(&row.title).color(look.fg(ui)));
+                let selected = row.current == Some(true);
+                let mut text = RichText::new(&row.title);
+                if selected || row.badge.is_some() {
+                    let (_, bold) = crate::draw::text::small_and_bold(ui);
+                    text = text.family(bold.family);
+                }
+                let emphasis = selected || hot || row.badge.is_some();
+                let fade = if ui.style().animation_time > 0.0 {
+                    ui.ctx().animate_bool_with_time(ui.unique_id().with("emphasis"), emphasis, ui.style().animation_time)
+                } else {
+                    f32::from(emphasis)
+                };
+                let color = look.fg(ui).gamma_multiply(0.76 + 0.24 * fade);
+                bidi::label(ui, text.color(color));
             });
         });
     });
+}
+
+pub(super) fn monogram(ui:&mut Ui, mark:&str, seed:&str) {
+let (rect, _) = ui.allocate_exact_size(vec2(S4, S4), Sense::hover());
+let (bg, fg) = art::coat_palette(None, seed);
+ui.painter().rect_filled(rect, 4.0, bg);
+ui.painter().text(
+    rect.center(),
+    Align2::CENTER_CENTER,
+    mark.chars().take(2).collect::<String>(),
+    FontId::new(8.5, crate::draw::text::small_and_bold(ui).1.family),
+    fg,
+);
 }

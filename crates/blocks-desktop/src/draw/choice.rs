@@ -105,6 +105,10 @@ fn answers(b: &Choice, selected: Option<&String>, ui: &mut Ui, cx: &mut Cx<'_>) 
     let look = cx.look;
     let mut opts: Vec<_> = b.options.iter().collect();
     opts.sort_by_key(|o| Some(&o.value) != b.recommended.as_ref());
+    if cx.desktop.is_some()
+        && b.tiled() && ui.available_width() >= 144.0 && opts.iter().all(|o| o.src.is_some()) {
+        return gallery(b, &opts, selected, ui, cx);
+    }
     ui.horizontal_wrapped(|ui| {
         for o in opts {
             let best = Some(&o.value) == b.recommended.as_ref();
@@ -129,14 +133,7 @@ fn answers(b: &Choice, selected: Option<&String>, ui: &mut Ui, cx: &mut Cx<'_>) 
             if !act::press(ui, cx, tap.map_or(b.action.as_deref(), |t| t.action.as_deref()), pick) {
                 continue;
             }
-            if let Some(t) = tap {
-                act::tap(ui, cx, t);
-            } else if let Some(a) = &b.action {
-                let mut values = b.values.clone().unwrap_or_default();
-                values.extend(o.values.clone().unwrap_or_default());
-                values.insert(b.name.clone().unwrap_or_else(|| "choice".into()), o.value.clone().into());
-                act::send(cx, a, values);
-            }
+            choose(b, o, ui, cx);
         }
     });
 }
@@ -157,4 +154,88 @@ fn other(b: &Choice, ui: &mut Ui, cx: &mut Cx<'_>) {
         act::send(cx, a, values);
     }
     ui.data_mut(|d| d.insert_temp(id, text));
+}
+
+fn choose(b: &Choice, o: &ChoiceOption, ui: &Ui, cx: &mut Cx<'_>) {
+    if let Some(t) = &o.tap {
+        act::tap(ui, cx, t);
+    } else if let Some(a) = &b.action {
+        let mut values = b.values.clone().unwrap_or_default();
+        values.extend(o.values.clone().unwrap_or_default());
+        values.insert(
+            b.name.clone().unwrap_or_else(|| "choice".into()),
+            o.value.clone().into(),
+        );
+        act::send(cx, a, values);
+    }
+}
+
+fn gallery(b: &Choice, options: &[&ChoiceOption], selected: Option<&String>, ui: &mut Ui, cx: &mut Cx<'_>) {
+    let gap = 12.0;
+    let room = ui.available_width();
+    let columns = ((room + gap) / 196.0).floor().clamp(1.0, 3.0);
+    let width = ((room + gap) / columns - gap).floor().min(320.0);
+    let height = (width * 0.58).round();
+    ui.horizontal_wrapped(|ui| {
+        ui.spacing_mut().item_spacing = vec2(gap, gap);
+        for o in options {
+            picture_option(b, o, selected.is_some_and(|s| s == &o.value), vec2(width, height), ui, cx);
+        }
+    });
+}
+
+fn picture_option(b: &Choice, o: &ChoiceOption, active: bool, size: egui::Vec2, ui: &mut Ui, cx: &mut Cx<'_>) {
+    let (width, height) = (size.x, size.y);
+    let label = if b.recommended.as_ref() == Some(&o.value) {
+        format!("{} · recommended", o.label)
+    } else {
+        o.label.clone()
+    };
+    let tile = Frame {
+        size: Size::Exact(vec2(width - 16.0, height)),
+        fit: Fit::Full,
+        crop: Crop::Contain,
+    };
+    let button = Button::new("").min_size(vec2(width, height + 42.0)).corner_radius(10);
+    let action = o.tap.as_ref().map_or(b.action.as_deref(), |t| t.action.as_deref());
+    let r = act::pressed(ui, cx, cx.me, cx.on, action, button);
+    ui.ctx().accesskit_node_builder(r.id, |n| {
+        n.set_label(label.as_str());
+        n.set_selected(active);
+    });
+    let area = egui::Rect::from_min_size(r.rect.min + vec2(8.0, 8.0), vec2(width - 16.0, height));
+    if let Some(src) = &o.src {
+        let region = ui.new_child(egui::UiBuilder::new().max_rect(area));
+        if let Have::Ready(texture) = cx.have(&region, src, &tile) {
+            let dest = egui::Rect::from_center_size(
+                area.center(),
+                texture.size * (area.width() / texture.size.x).min(height / texture.size.y),
+            );
+            tile.image(texture, dest.size()).corner_radius(6).paint_at(ui, dest);
+        }
+    }
+    let color = if active || r.hovered() {
+        cx.look.fg(ui)
+    } else {
+        cx.look.mute(ui)
+    };
+    let galley = bidi::text(ui, label.clone()).into_galley(
+        ui,
+        Some(egui::TextWrapMode::Truncate),
+        width - 16.0,
+        egui::TextStyle::Body,
+    );
+    let pos = r.rect.center_bottom() - vec2(galley.size().x / 2.0, 17.0 + galley.size().y / 2.0);
+    ui.painter().galley(pos, galley, color);
+    if active {
+        ui.painter().rect_stroke(
+            r.rect,
+            10,
+            egui::Stroke::new(2.0, cx.look.link(ui)),
+            egui::StrokeKind::Inside,
+        );
+    }
+    if r.on_hover_text(label).clicked() {
+        choose(b, o, ui, cx);
+    }
 }

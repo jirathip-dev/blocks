@@ -8,11 +8,19 @@ pub struct Desktop {
     panes: Option<[u16; 3]>,
     pub(crate) rail: bool,
     pub(crate) contextual: bool,
+    pub(crate) enter_sends: bool,
     pub(crate) hide_agent_headers: bool,
     pub(crate) drop_action: Option<&'static str>,
 }
 
 impl Desktop {
+    /// Send focused chat drafts with Enter and insert a line break with Shift+Enter.
+    #[must_use]
+    pub fn enter_sends(mut self) -> Self {
+        self.enter_sends = true;
+        self
+    }
+
     /// Omit the agent avatar and byline when another surface identifies the speaker.
     #[must_use]
     pub fn hide_agent_headers(mut self) -> Self {

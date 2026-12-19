@@ -165,10 +165,18 @@ fn icon_resp(
     } else {
         egui::Color32::TRANSPARENT
     };
+    let side = if cx
+        .desktop
+        .is_some_and(|d| d.profile.rows.is_none_or(|r| r == crate::RowLayout::Byline))
+    {
+        22.0
+    } else {
+        26.0
+    };
     let b = Button::new(text)
         .fill(fill)
         .stroke(egui::Stroke::NONE)
-        .min_size(egui::vec2(26.0, 26.0));
+        .min_size(egui::vec2(side, side));
     let r = ui.add_enabled(on, b);
     let said = label.to_owned();
     ui.ctx().accesskit_node_builder(r.id, |n| n.set_label(said));
@@ -246,24 +254,81 @@ pub(crate) fn row_target(
 
 struct RowDrag(String, String);
 
-fn drop_onto(r: &Response, cx: &mut Cx<'_>, (id, action, current): (&str, &str, bool), hot: bool) -> bool {
-    r.dnd_set_drag_payload(RowDrag(id.into(), action.into()));
-    if let Some(p) = r
-        .dnd_release_payload::<RowDrag>()
-        .filter(|p| p.0 != id && p.1 == action && cx.act_on(Some(action)))
+fn quick_drag(ui: &Ui, r: &Response) -> bool {
+    let press = ui.input(|i| {
+        if !i.pointer.primary_pressed() {
+            return None;
+        }
+        i.events.iter().rev().find_map(|e| match e {
+            egui::Event::PointerButton {
+                pos,
+                button: egui::PointerButton::Primary,
+                pressed: true,
+                ..
+            } => Some(*pos),
+            _ => None,
+        })
+    });
+    press.is_some_and(|p| {
+        r.interact_rect.contains(p)
+            && ui.ctx().layer_id_at(p) == Some(r.layer_id)
+            && ui
+                .ctx()
+                .pointer_interact_pos()
+                .is_some_and(|q| !r.rect.contains(q) && q.distance(p) > 6.0)
+    })
+}
+
+fn row_drag(ui: &Ui, cx: &Cx<'_>, r: &Response, id: &str, action: &str, title: &str) {
+    let ctx = ui.ctx();
+    if (r.is_pointer_button_down_on() && ui.input(|i| i.pointer.primary_pressed())) || quick_drag(ui, r) {
+        egui::DragAndDrop::set_payload(ctx, RowDrag(id.into(), action.into()));
+    }
+    if !r.dragged() || !egui::DragAndDrop::has_payload_of_type::<RowDrag>(ctx) {
+        return;
+    }
+    let Some(pos) = ctx.pointer_interact_pos() else { return };
+    let painter = ctx.layer_painter(egui::LayerId::new(egui::Order::Tooltip, r.id.with("moving")));
+    let text = painter.layout_no_wrap(
+        title.chars().take(36).collect(),
+        egui::TextStyle::Body.resolve(ui.style()),
+        cx.look.fg(ui),
+    );
+    let bounds = egui::Rect::from_min_size(pos + egui::vec2(13.0, 15.0), text.size() + egui::vec2(22.0, 14.0));
+    painter.rect(
+        bounds,
+        8,
+        cx.look.card(ui),
+        egui::Stroke::new(1.0, cx.look.edge(ui)),
+        egui::StrokeKind::Inside,
+    );
+    painter.galley(bounds.min + egui::vec2(11.0, 7.0), text, cx.look.fg(ui));
+}
+
+pub(crate) fn receive_row(ui: &Ui, cx: &mut Cx<'_>, r: &Response, action: &str, target: &str) {
+    if !cx.on
+        || !cx.act_on(Some(action))
+        || r.dnd_hover_payload::<RowDrag>()
+            .is_none_or(|p| p.1 != action || p.0 == target)
     {
+        return;
+    }
+    ui.painter().rect_stroke(
+        r.rect,
+        cx.look.control_radius(),
+        egui::Stroke::new(1.5, cx.look.link(ui)),
+        StrokeKind::Inside,
+    );
+    if let Some(payload) = r.dnd_release_payload::<RowDrag>() {
         send(
             cx,
             action,
             Fields::from_iter([
-                ("source".into(), Value::from(p.0.clone())),
-                ("target".into(), Value::from(id)),
+                ("source".into(), Value::from(payload.0.clone())),
+                ("target".into(), Value::from(target)),
             ]),
         );
     }
-    (!current && hot)
-        || r.dnd_hover_payload::<RowDrag>()
-            .is_some_and(|p| p.0 != id && p.1 == action)
 }
 
 fn whole_inner(
@@ -309,11 +374,14 @@ fn whole_inner(
         ui.ctx().accesskit_node_builder(r.id, |n| n.set_label(name));
         hinted(ui, r.clone(), Some(name));
     }
-    let hot = cx.on && (r.hovered() || r.has_focus());
-    let hot = match target.filter(|_| cx.on) {
-        Some(target) => drop_onto(&r, cx, target, hot),
-        None => hot,
-    };
+    let mut hot = cx.on && (r.hovered() || r.has_focus());
+    if let Some((id, action, current)) = target.filter(|_| cx.on) {
+        row_drag(ui, cx, &r, id, action, name);
+        hot = (!current && hot)
+            || r.dnd_hover_payload::<RowDrag>()
+                .is_some_and(|p| p.0 != id && p.1 == action);
+        receive_row(ui, cx, &r, action, id);
+    }
     hover_fill(ui, cx, &r, bg_slot, hot);
     tapped(ui, cx, t, &r);
     cx.on && r.clicked()
@@ -333,7 +401,14 @@ fn hover_fill(ui: &Ui, cx: &Cx<'_>, r: &Response, bg_slot: egui::layers::ShapeId
             ui.style().interact(r).corner_radius
         };
         let fill = cx.look.hover(ui).gamma_multiply(0.55 * fade);
-        let stroke = egui::Stroke::new(1.0, cx.look.line(ui).gamma_multiply(fade));
+        let stroke = if cx
+            .desktop
+            .is_some_and(|d| d.profile.selection == Some(crate::SelectionStyle::Neutral))
+        {
+            egui::Stroke::NONE
+        } else {
+            egui::Stroke::new(1.0, cx.look.line(ui).gamma_multiply(fade))
+        };
         ui.painter().set(
             bg_slot,
             egui::epaint::RectShape::new(r.rect, radius, fill, stroke, StrokeKind::Inside),
@@ -472,6 +547,42 @@ fn dispatch(ui: &Ui, rec: &mut crate::drawn::Rec, block: Option<String>, t: &Tap
 pub(crate) fn pick(cx: &mut Cx<'_>, name: &str, value: impl Into<Value>) {
     let scope = cx.me.map(String::from);
     cx.rec.did(Did::Pick(scope, name.into(), value.into()));
+}
+
+impl crate::Kit {
+    /// Accept a matching actor row in the remaining pane without adding a widget or intercepting clicks.
+    pub fn row_drop_zone(&self, ui: &Ui, screen: &str, target: &str, action: &str) -> Option<Event> {
+        let ctx = ui.ctx();
+        let source = egui::DragAndDrop::payload::<RowDrag>(ctx)?;
+        let rect = ui.available_rect_before_wrap().intersect(ui.clip_rect());
+        if source.1 != action || source.0 == target || !ui.is_enabled() || !ui.rect_contains_pointer(rect) {
+            return None;
+        }
+        let painter = ctx.layer_painter(egui::LayerId::new(egui::Order::Tooltip, ui.scope_id().with(target)));
+        let frame = rect.shrink(5.0);
+        let color = self.look.link(ui);
+        painter.rect(
+            frame,
+            self.look.control_radius(),
+            color.gamma_multiply(0.045),
+            egui::Stroke::new(1.5, color.gamma_multiply(0.85)),
+            StrokeKind::Inside,
+        );
+        ctx.set_cursor_icon(egui::CursorIcon::Copy);
+        if !ui.input(|i| i.pointer.primary_released()) {
+            return None;
+        }
+        let payload = egui::DragAndDrop::take_payload::<RowDrag>(ctx)?;
+        Some(Event::Act(Action {
+            screen: screen.into(),
+            block: Some(target.into()),
+            action: action.into(),
+            values: Fields::from_iter([
+                ("source".into(), Value::from(payload.0.clone())),
+                ("target".into(), Value::from(target)),
+            ]),
+        }))
+    }
 }
 
 #[cfg(test)]

@@ -107,7 +107,11 @@ fn mark_selected(rect: egui::Rect, under: egui::layers::ShapeIdx, fade: f32, ui:
         let x = if ui.layout().prefer_right_to_left() { rect.right() - 1.0 } else { rect.left() + 1.0 };
         ui.painter().vline(x, rect.y_range(), egui::Stroke::new(2.0, cx.look.link(ui).gamma_multiply(fade)));
     }
-    let stroke = egui::Stroke::new(1.0, cx.look.line(ui).gamma_multiply(fade));
+    let stroke = if selection == Some(crate::SelectionStyle::Neutral) {
+        egui::Stroke::NONE
+    } else {
+        egui::Stroke::new(1.0, cx.look.line(ui).gamma_multiply(fade))
+    };
     ui.painter().set(
         under,
         egui::epaint::RectShape::new(rect, cx.look.control_radius(), fill.gamma_multiply(fade), stroke, egui::StrokeKind::Inside),
@@ -214,8 +218,9 @@ fn full_head(b: &Row, fold: Option<Id>, ui: &mut Ui, cx: &mut Cx<'_>) {
     if rail_icon(b, ui, cx) {
         return;
     }
-    let (look, values, now) = (cx.look, cx.values(), cx.now);
-    let text = |s| shown(s, values, now);
+    if b.style == Some(blocks_core::RowStyle::Link) {
+        ui.spacing_mut().interact_size.y = crate::look::S4;
+    }
     ui.horizontal(|ui| {
         ui.set_min_width(ui.available_width());
         if let Some(rl) = &b.rail {
@@ -225,7 +230,7 @@ fn full_head(b: &Row, fold: Option<Id>, ui: &mut Ui, cx: &mut Cx<'_>) {
             tick(t, &b.title, ui, cx);
         }
         if let Some(f) = &b.figure {
-            draw_figure(f, b.id.as_deref().unwrap_or_default(), ui, cx);
+            head_figure(b, f, ui, cx);
         }
         let unread = b.unread == Some(true);
         let wide = if fold.is_none() { b.buttons.as_deref().unwrap_or_default() } else { &[] };
@@ -239,37 +244,52 @@ fn full_head(b: &Row, fold: Option<Id>, ui: &mut Ui, cx: &mut Cx<'_>) {
             left_col(b, fold, ui, cx);
             return;
         }
-        ui.with_layout(Layout::right_to_left(Align::Min), |ui| {
-            if unread {
-                dot(ui, cx);
-            }
-            let tall = ui.spacing().interact_size.y;
-            if b.buttons_joined == Some(true) && wide.len() >= 2 {
-                joined_actions(ui, cx, wide, tall);
-            } else {
-                for a in wide.iter().rev() {
-                    action(ui, cx, a, tall, None);
-                }
-            }
-            let cap = (ui.available_width() * 0.4).max(48.0).min(ui.available_width()).floor();
-            for a in b.button.iter().chain(b.swipe.iter().flatten()) {
-                row_act(ui, cx, a, cap);
-            }
-            if let Some(l) = &b.badge {
-                if l.popover.is_some() {
-                    super::card::pill(l, ui, cx);
-                } else {
-                    look.badge_pill(ui, &text(&l.text), l.tone.as_ref());
-                }
-            }
-            if let Some(v) = &b.value {
-                side(ui, RichText::new(text(v)).small().color(look.mute(ui)));
-            }
-            ui.with_layout(Layout::top_down(Align::Min), |ui| {
-                ui.set_width(ui.available_width().max(0.0));
-                left_col(b, fold, ui, cx);
-            });
-        });
+        ui.with_layout(Layout::right_to_left(Align::Min), |ui| head_end(b, fold, wide, ui, cx));
+    });
+}
+
+fn head_figure(b: &Row, f: &blocks_core::Figure, ui: &mut Ui, cx: &mut Cx<'_>) {
+    let mark = f.avatar.as_deref().filter(|m| {
+        b.style == Some(blocks_core::RowStyle::Link) && !m.is_empty() && m.chars().count() <= 2 && !super::stack::has(f)
+    });
+    if let Some(mark) = mark {
+        byline::monogram(ui, mark, mark);
+    } else {
+        draw_figure(f, b.id.as_deref().unwrap_or_default(), ui, cx);
+    }
+}
+
+fn head_end(b: &Row, fold: Option<Id>, wide: &[Act], ui: &mut Ui, cx: &mut Cx<'_>) {
+    let (look, values, now) = (cx.look, cx.values(), cx.now);
+    let text = |s| shown(s, values, now);
+    if b.unread == Some(true) {
+        dot(ui, cx);
+    }
+    let tall = ui.spacing().interact_size.y;
+    if b.buttons_joined == Some(true) && wide.len() >= 2 {
+        joined_actions(ui, cx, wide, tall);
+    } else {
+        for a in wide.iter().rev() {
+            action(ui, cx, a, tall, None);
+        }
+    }
+    let cap = (ui.available_width() * 0.4).max(48.0).min(ui.available_width()).floor();
+    for a in b.button.iter().chain(b.swipe.iter().flatten()) {
+        row_act(ui, cx, a, cap);
+    }
+    if let Some(l) = &b.badge {
+        if l.popover.is_some() {
+            super::card::pill(l, ui, cx);
+        } else {
+            look.badge_pill(ui, &text(&l.text), l.tone.as_ref());
+        }
+    }
+    if let Some(v) = &b.value {
+        side(ui, RichText::new(text(v)).small().color(look.mute(ui)));
+    }
+    ui.with_layout(Layout::top_down(Align::Min), |ui| {
+        ui.set_width(ui.available_width().max(0.0));
+        left_col(b, fold, ui, cx);
     });
 }
 
@@ -459,7 +479,8 @@ fn left_col(b: &Row, fold: Option<Id>, ui: &mut Ui, cx: &mut Cx<'_>) {
     let look = cx.look;
     ui.vertical(|ui| {
         ui.style_mut().wrap_mode = Some(TextWrapMode::Wrap);
-        let title = RichText::new(&b.title).color(look.fg(ui));
+        let ink = if b.style == Some(blocks_core::RowStyle::Link) { look.link(ui) } else { look.fg(ui) };
+        let title = RichText::new(&b.title).color(ink);
         let changed = b.changed == Some(true);
         if b.key.is_some() || changed {
             ui.horizontal(|ui| {

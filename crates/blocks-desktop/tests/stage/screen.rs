@@ -163,6 +163,26 @@ fn find_text(shapes: &[ClippedShape], needle: &str) -> Option<Rect> {
     shapes.iter().find_map(|s| text_rect(&s.shape, needle))
 }
 
+fn phone_at(time: f64, events: Vec<egui::Event>) -> egui::RawInput {
+    egui::RawInput {
+        screen_rect: Some(PHONE),
+        time: Some(time),
+        events,
+        ..Default::default()
+    }
+}
+
+fn assert_one_link(events: &[Event], source: &str, target: &str) {
+    let acts: Vec<_> = events
+        .iter()
+        .filter_map(|e| if let Event::Act(a) = e { Some(a) } else { None })
+        .collect();
+    assert_eq!(acts.len(), 1, "{events:?}");
+    assert_eq!(acts[0].action, "link");
+    assert_eq!(acts[0].values["source"], source);
+    assert_eq!(acts[0].values["target"], target);
+}
+
 fn click(at: egui::Pos2) -> Vec<egui::Event> {
     vec![
         egui::Event::PointerMoved(at),
@@ -931,17 +951,9 @@ fn dragging_actor_rows_emits_one_reference_and_no_navigation() {
     let mut events = vec![];
     let mut paint = |input| {
         app.time += 0.1;
-        let mut out = app.ctx.run_ui(
-            egui::RawInput {
-                screen_rect: Some(PHONE),
-                time: Some(app.time),
-                events: input,
-                ..Default::default()
-            },
-            |ui| {
-                events.extend(app.stage.show(ui, &kit, 0.0));
-            },
-        );
+        let mut out = app.ctx.run_ui(phone_at(app.time, input), |ui| {
+            events.extend(app.stage.show(ui, &kit, 0.0));
+        });
         out.textures_delta.clear();
         out.shapes
     };
@@ -961,14 +973,7 @@ fn dragging_actor_rows_emits_one_reference_and_no_navigation() {
     }
     paint(secondary);
     assert!(find_text(&paint(vec![]), "Later").is_some());
-    let acts: Vec<_> = events
-        .iter()
-        .filter_map(|e| if let Event::Act(a) = e { Some(a) } else { None })
-        .collect();
-    assert_eq!(acts.len(), 1, "{events:?}");
-    assert_eq!(acts[0].action, "link");
-    assert_eq!(acts[0].values["source"], "a");
-    assert_eq!(acts[0].values["target"], "b");
+    assert_one_link(&events, "a", "b");
 }
 
 #[test]
@@ -981,3 +986,7 @@ fn framed_preview_keeps_its_view_controls() {
         assert!(find_text(&shapes, "Source").is_some());
     }
 }
+
+mod byline;
+mod chat_input;
+mod row_drop;
