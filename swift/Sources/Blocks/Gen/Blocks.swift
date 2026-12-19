@@ -1075,6 +1075,7 @@ public struct ChoiceOption: Codable, Equatable, Sendable {
     public var icon: String?
     public var image: String?
     public var label: String
+    public var muted: Muted?
     public var src: String?
     public var subtitle: String?
     public var tap: Tap?
@@ -1082,13 +1083,14 @@ public struct ChoiceOption: Codable, Equatable, Sendable {
     public var value: String
     public var values: [String: JSONValue]?
 
-    public init(acts: [Act]? = nil, badge: Label? = nil, confirm: Confirm? = nil, icon: String? = nil, image: String? = nil, label: String, src: String? = nil, subtitle: String? = nil, tap: Tap? = nil, tone: Tone? = nil, value: String, values: [String: JSONValue]? = nil) {
+    public init(acts: [Act]? = nil, badge: Label? = nil, confirm: Confirm? = nil, icon: String? = nil, image: String? = nil, label: String, muted: Muted? = nil, src: String? = nil, subtitle: String? = nil, tap: Tap? = nil, tone: Tone? = nil, value: String, values: [String: JSONValue]? = nil) {
         self.acts = acts
         self.badge = badge
         self.confirm = confirm
         self.icon = icon
         self.image = image
         self.label = label
+        self.muted = muted
         self.src = src
         self.subtitle = subtitle
         self.tap = tap
@@ -3347,6 +3349,14 @@ public enum More: Codable, Equatable, Sendable {
     }
 }
 
+public struct Muted: Codable, Equatable, Sendable {
+    public var tap: Tap?
+
+    public init(tap: Tap? = nil) {
+        self.tap = tap
+    }
+}
+
 public struct Named: Codable, Equatable, Sendable {
     public var chart: ChartKind
     public var currency: String?
@@ -3495,9 +3505,10 @@ public struct NavItem: Codable, Equatable, Sendable {
     public var icon: String?
     public var image: String?
     public var label: String
+    public var muted: Muted?
     public var open: Bool?
 
-    public init(badge: NavBadge? = nil, children: [NavLink]? = nil, current: Bool? = nil, href: String? = nil, icon: String? = nil, image: String? = nil, label: String, open: Bool? = nil) {
+    public init(badge: NavBadge? = nil, children: [NavLink]? = nil, current: Bool? = nil, href: String? = nil, icon: String? = nil, image: String? = nil, label: String, muted: Muted? = nil, open: Bool? = nil) {
         self.badge = badge
         self.children = children
         self.current = current
@@ -3505,6 +3516,7 @@ public struct NavItem: Codable, Equatable, Sendable {
         self.icon = icon
         self.image = image
         self.label = label
+        self.muted = muted
         self.open = open
     }
 }
@@ -3516,14 +3528,16 @@ public struct NavLink: Codable, Equatable, Sendable {
     public var icon: String?
     public var image: String?
     public var label: String
+    public var muted: Muted?
 
-    public init(badge: NavBadge? = nil, current: Bool? = nil, href: String, icon: String? = nil, image: String? = nil, label: String) {
+    public init(badge: NavBadge? = nil, current: Bool? = nil, href: String, icon: String? = nil, image: String? = nil, label: String, muted: Muted? = nil) {
         self.badge = badge
         self.current = current
         self.href = href
         self.icon = icon
         self.image = image
         self.label = label
+        self.muted = muted
     }
 }
 
@@ -4560,6 +4574,7 @@ public struct Row: Codable, Equatable, Sendable {
     public var lifted: Bool?
     public var menu: [Act]?
     public var meta: [Toned]?
+    public var muted: Muted?
     public var open: Bool?
     public var peek: [Block]?
     public var rail: RowRail?
@@ -4577,7 +4592,7 @@ public struct Row: Codable, Equatable, Sendable {
     public var unread: Bool?
     public var value: Shown?
 
-    public init(accessory: Accessory? = nil, actor: RowActor? = nil, badge: Label? = nil, badges: [Chip]? = nil, bar: Bar? = nil, body: String? = nil, button: Act? = nil, buttons: [Act]? = nil, buttons_joined: Bool? = nil, cells: [Block]? = nil, changed: Bool? = nil, current: Bool? = nil, detail: [Block]? = nil, detail_label: String? = nil, figure: Figure? = nil, handle: Bool? = nil, icon: String? = nil, id: String? = nil, indent: UInt8? = nil, key: String? = nil, lifted: Bool? = nil, menu: [Act]? = nil, meta: [Toned]? = nil, open: Bool? = nil, peek: [Block]? = nil, rail: RowRail? = nil, rounds: [Round]? = nil, show: Expr? = nil, sticky: Bool? = nil, style: RowStyle? = nil, subtitle: Toned? = nil, swipe: [Act]? = nil, tap: Tap? = nil, tick: RowTick? = nil, time: Shown? = nil, title: String? = nil, tone: Tone? = nil, unread: Bool? = nil, value: Shown? = nil) {
+    public init(accessory: Accessory? = nil, actor: RowActor? = nil, badge: Label? = nil, badges: [Chip]? = nil, bar: Bar? = nil, body: String? = nil, button: Act? = nil, buttons: [Act]? = nil, buttons_joined: Bool? = nil, cells: [Block]? = nil, changed: Bool? = nil, current: Bool? = nil, detail: [Block]? = nil, detail_label: String? = nil, figure: Figure? = nil, handle: Bool? = nil, icon: String? = nil, id: String? = nil, indent: UInt8? = nil, key: String? = nil, lifted: Bool? = nil, menu: [Act]? = nil, meta: [Toned]? = nil, muted: Muted? = nil, open: Bool? = nil, peek: [Block]? = nil, rail: RowRail? = nil, rounds: [Round]? = nil, show: Expr? = nil, sticky: Bool? = nil, style: RowStyle? = nil, subtitle: Toned? = nil, swipe: [Act]? = nil, tap: Tap? = nil, tick: RowTick? = nil, time: Shown? = nil, title: String? = nil, tone: Tone? = nil, unread: Bool? = nil, value: Shown? = nil) {
         self.accessory = accessory
         self.actor = actor
         self.badge = badge
@@ -4601,6 +4616,7 @@ public struct Row: Codable, Equatable, Sendable {
         self.lifted = lifted
         self.menu = menu
         self.meta = meta
+        self.muted = muted
         self.open = open
         self.peek = peek
         self.rail = rail

@@ -539,6 +539,7 @@ var words = {
   padPoint: ["Decimal point", "\u0E08\u0E38\u0E14\u0E17\u0E28\u0E19\u0E34\u0E22\u0E21"],
   padUndo: ["Undo", "\u0E40\u0E25\u0E34\u0E01\u0E17\u0E33"],
   padNext: ["Next", "\u0E16\u0E31\u0E14\u0E44\u0E1B"],
+  unavailable: ["{label}, unavailable", "{label}, \u0E44\u0E21\u0E48\u0E1E\u0E23\u0E49\u0E2D\u0E21\u0E43\u0E0A\u0E49\u0E07\u0E32\u0E19"],
   bold: ["Bold", "\u0E15\u0E31\u0E27\u0E2B\u0E19\u0E32"],
   italic: ["Italic", "\u0E15\u0E31\u0E27\u0E40\u0E2D\u0E35\u0E22\u0E07"],
   underline: ["Underline", "\u0E02\u0E35\u0E14\u0E40\u0E2A\u0E49\u0E19\u0E43\u0E15\u0E49"],
@@ -897,7 +898,10 @@ function deriveTraceParts(steps2, elapsedMs) {
 // src/core/tree.ts
 var isBlk = (v) => typeof v === "object" && v !== null;
 var blks = (v) => Array.isArray(v) ? v.filter(isBlk) : [];
-var named2 = (b, t) => String(names.map((k) => b[k]).find((v) => typeof v === "string" && v) ?? (t === "skeleton" ? LOADING : typeof b["id"] === "string" && b["id"] ? b["id"] : t));
+var named2 = (b, t) => {
+  const name = String(names.map((k) => b[k]).find((v) => typeof v === "string" && v) ?? (t === "skeleton" ? LOADING : typeof b["id"] === "string" && b["id"] ? b["id"] : t));
+  return t === "row" && isBlk(b["muted"]) ? (words["unavailable"]?.[0] ?? "{label}").replace("{label}", () => name) : name;
+};
 var isLit = (v) => v === null || ["boolean", "number", "string"].includes(typeof v);
 var isExpr = (v) => v !== void 0 && !Array.isArray(v);
 var str = (b, k) => typeof b[k] === "string" && b[k] !== "" ? String(b[k]) : null;
@@ -983,8 +987,12 @@ function buttonRole(b, tap, wrapped) {
   if (hasList(b, "menu") && (str(b, "action") != null || tap !== null)) return "group";
   return !wrapped && tap?.["url"] != null ? "link" : "button";
 }
+var tapOf = (b, kind) => {
+  const own2 = kind === "row" && isBlk(b["muted"]) ? b["muted"]["tap"] : b["tap"];
+  return isBlk(own2) ? own2 : null;
+};
 function role(b, kind) {
-  const tap = isBlk(b["tap"]) ? b["tap"] : null;
+  const tap = tapOf(b, kind);
   const wrapped = ["rounds", "swipe", "cells"].some((k) => hasList(b, k));
   if (kind === "button") return buttonRole(b, tap, wrapped);
   if (kind === "row" && tap && !wrapped) return tap["url"] != null ? "link" : "button";
@@ -5177,6 +5185,16 @@ var defs = {
       },
       "label": {
         "type": "string"
+      },
+      "muted": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Muted"
+          },
+          {
+            "type": "null"
+          }
+        ]
       },
       "src": {
         "type": [
@@ -10440,6 +10458,21 @@ var defs = {
       }
     ]
   },
+  "Muted": {
+    "properties": {
+      "tap": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Tap"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "type": "object"
+  },
   "Named": {
     "additionalProperties": true,
     "properties": {
@@ -10870,6 +10903,16 @@ var defs = {
       "label": {
         "type": "string"
       },
+      "muted": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Muted"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "open": {
         "type": [
           "boolean",
@@ -10917,6 +10960,16 @@ var defs = {
       },
       "label": {
         "type": "string"
+      },
+      "muted": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Muted"
+          },
+          {
+            "type": "null"
+          }
+        ]
       }
     },
     "required": [
@@ -12769,6 +12822,16 @@ var defs = {
         "type": [
           "array",
           "null"
+        ]
+      },
+      "muted": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Muted"
+          },
+          {
+            "type": "null"
+          }
         ]
       },
       "open": {
@@ -19137,7 +19200,7 @@ var Walk = class {
       if (first2 !== void 0) this.out.push({ fault: "act-twice", block: scope, action, at: [first2, at2] });
     }
     const value2 = str2(v["value"]);
-    for (const k of sorted2(v)) if (k !== "fallback" && (isObj(v[k]) || Array.isArray(v[k]))) this.sends(v[k], `${at2}/${k}`, k === "acts" && value2 !== void 0 ? `${scope}/${value2}` : scope);
+    for (const k of sorted2(v)) if (k !== "fallback" && (isObj(v[k]) || Array.isArray(v[k]))) this.sends(v[k], `${at2}/${k}`, (k === "acts" || k === "muted") && value2 !== void 0 ? `${scope}/${value2}` : scope);
   }
   core(kind, o, top) {
     const def = defs[kinds[kind] ?? ""];
@@ -19334,14 +19397,21 @@ function sideSheet(b, only, extra = [], word2 = "More", off2) {
   const to = [];
   let n = 0;
   let here = null;
-  const row2 = (title, go, current, badge, bad = false) => {
+  const row2 = (title, go, current, badge, bad = false, muted = false) => {
     const rid = `${id}-r${n++}`;
     if (current) here = rid;
-    const tap = go === null ? {} : { tap: { action: "side", values: { at: to.push(go) - 1 } }, accessory: "chevron" };
+    const at2 = go === null ? null : { action: "side", values: { at: to.push(go) - 1 } };
+    const own2 = at2 ? { tap: at2 } : {};
+    const tap = muted ? { muted: own2 } : { ...own2, ...at2 ? { accessory: "chevron" } : {} };
     return { type: "row", id: rid, title, ...bad ? { style: "destructive" } : {}, ...badge ? { badge: { text: sideCount(badge)[0], tone: badge.tone === "bad" ? "bad" : null } } : {}, ...tap };
   };
   const named4 = (l) => l.icon && !sideIcon(l)[1] && !lineIcon(l.icon) ? `${l.icon}  ${l.label}` : l.label;
-  const list3 = (k, ls) => ls.length ? [{ type: "list", id: `${id}-${k}`, rows: ls.map((l) => row2(named4(l), l.href && linkable(l.href) ? l.href : null, l.current, l.badge)) }] : [];
+  const goes = (l) => {
+    const m = "muted" in l ? l.muted : null;
+    if (m) return m.tap ? { label: l.label, tap: m.tap } : null;
+    return l.href && linkable(l.href) ? l.href : null;
+  };
+  const list3 = (k, ls) => ls.length ? [{ type: "list", id: `${id}-${k}`, rows: ls.map((l) => row2(named4(l), goes(l), l.current, l.badge, false, "muted" in l && !!l.muted)) }] : [];
   const actList = (k, acts2) => acts2.length ? [{ type: "list", id: `${id}-${k}`, rows: acts2.map((a) => row2(a.label, actionOf(a) && off2?.has(actionOf(a) ?? "") ? null : a, false, null, a.tone === "bad")) }] : [];
   if (only) return { sheet: { id: `${id}-sheet`, title: only.label, blocks: isMenu(only) ? actList("only", only.menu) : list3("only", ("children" in only ? only.children : null) ?? []) }, to, here };
   const { tabs } = sideTabs(b, extra.length > 0);

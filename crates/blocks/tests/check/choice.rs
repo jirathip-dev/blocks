@@ -185,7 +185,7 @@ fn a_card_option_turns_on_cards_and_cards_are_refused_beside_a_picture() {
 fn a_follow_up_is_refused_without_a_way_to_send_or_with_card_fields() {
     let [sub, icon, _] = rich();
     let follow = |o: Vec<ChoiceOption>| Choice::new(o).style(ChoiceStyle::FollowUp);
-    let card_fields = Some("a follow-up prompt with an empty label, a `subtitle`, `badge` or `acts`");
+    let card_fields = Some("a follow-up prompt with an empty label, a `subtitle`, `badge`, `acts` or `muted`");
     let blank = ChoiceOption {
         label: " ".into(),
         ..icon.clone()

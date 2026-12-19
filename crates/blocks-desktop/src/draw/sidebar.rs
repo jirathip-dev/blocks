@@ -1,7 +1,7 @@
 use std::hash::{DefaultHasher, Hash, Hasher};
 
 use blocks_core::theme::{icon as named, Icon, IconMark, ICON_GRID, ICON_STROKE};
-use blocks_core::{Act, Nav, NavBadge, NavFooter, NavLink};
+use blocks_core::{Act, Muted, Nav, NavBadge, NavFooter, NavLink};
 use egui::epaint::PathShape;
 use egui::load::TexturePoll;
 use egui::{vec2, Button, Color32, Image, ImageSource, Rect, RichText, Sense, Stroke, StrokeKind, Ui};
@@ -18,6 +18,7 @@ struct Link<'a> {
     image: Option<&'a str>,
     current: bool,
     badge: Option<&'a NavBadge>,
+    muted: Option<&'a Muted>,
 }
 
 impl<'a> From<&'a NavLink> for Link<'a> {
@@ -29,6 +30,7 @@ impl<'a> From<&'a NavLink> for Link<'a> {
             image: l.image.as_deref(),
             current: l.current == Some(true),
             badge: l.badge.as_ref(),
+            muted: l.muted.as_ref(),
         }
     }
 }
@@ -42,6 +44,7 @@ impl<'a> From<&'a NavFooter> for Link<'a> {
             image: l.image.as_deref(),
             current: l.current == Some(true),
             badge: l.badge.as_ref(),
+            muted: None,
         }
     }
 }
@@ -63,6 +66,7 @@ pub(super) fn side(b: &Nav, ui: &mut Ui, cx: &mut Cx<'_>) {
                 image: i.image.as_deref(),
                 current: i.current == Some(true),
                 badge: i.badge.as_ref(),
+                muted: i.muted.as_ref(),
             };
             row(ui, cx, &parent, true);
             let Some(kids) = i.children.as_ref().filter(|k| !k.is_empty()) else {
@@ -105,14 +109,27 @@ fn foot_menu(ui: &mut Ui, cx: &mut Cx<'_>, fi: usize, l: &NavFooter, acts: &[Act
     });
 }
 
-fn row(ui: &mut Ui, cx: &Cx<'_>, l: &Link<'_>, with_icon: bool) {
+fn row(ui: &mut Ui, cx: &mut Cx<'_>, l: &Link<'_>, with_icon: bool) {
     ui.horizontal_wrapped(|ui| {
-        let ink = if l.current { cx.look.link(ui) } else { cx.look.fg(ui) };
+        let ink = if l.muted.is_some() {
+            cx.look.mute(ui)
+        } else if l.current {
+            cx.look.link(ui)
+        } else {
+            cx.look.fg(ui)
+        };
         if with_icon {
             icon(ui, l, ink);
         }
         let text = RichText::new(l.label).color(ink);
         let text = if l.current { text.strong() } else { text };
+        if let Some(m) = l.muted {
+            let r = ui.add(Button::new(bidi::text(ui, text)).frame(false));
+            if let Some(t) = &m.tap {
+                crate::act::tapped(ui, cx, t, &r);
+            }
+            return;
+        }
         match l.href {
             Some(href) => bidi::link(ui, text, href),
             None => bidi::label(ui, text),

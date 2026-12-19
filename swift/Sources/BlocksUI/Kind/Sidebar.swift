@@ -9,11 +9,13 @@ internal struct Entry {
     let current: Bool
     let badge: NavBadge?
     let menu: [Act]
+    var muted: Muted?
     var parent = false
     var inner = false
 
     init(_ l: NavLink) {
         (label, href, icon, image, current, badge, menu) = (l.label, l.href, l.icon, l.image, l.current == true, l.badge, [])
+        muted = l.muted
     }
 
     init(_ f: NavFooter) {
@@ -22,6 +24,7 @@ internal struct Entry {
 
     init(_ i: NavItem) {
         (label, href, icon, image, current, badge, menu) = (i.label, i.href, i.icon, i.image, i.current == true, i.badge, [])
+        muted = i.muted
         (parent, inner) = (i.children != nil, i.children?.contains { $0.current == true } == true)
     }
 
@@ -196,12 +199,27 @@ internal struct SidebarBlock: View {
                 }
             }
         }
-        .foregroundStyle(e.current ? look.palette.foreground : look.palette.lead)
+        .foregroundStyle(e.muted != nil ? look.palette.mute : e.current ? look.palette.foreground : look.palette.lead)
         .padding(.horizontal, Token.s2).frame(minHeight: 44)
         .background(e.current ? look.palette.background : .clear)
     }
 
-    private func row(_ e: Entry, labels: Bool, icon shows: Bool = true, then: @escaping () -> Void = {}) -> some View {
+    @ViewBuilder private func row(_ e: Entry, labels: Bool, icon shows: Bool = true, then: @escaping () -> Void = {}) -> some View {
+        if let muted = e.muted {
+            Group {
+                if let tap = muted.tap {
+                    ActButton(source: Source(tap: tap)) { line(e, labels: labels, icon: shows).contentShape(.rect) }.buttonStyle(.plain)
+                } else {
+                    line(e, labels: labels, icon: shows)
+                }
+            }
+            .help(e.label).accessibilityLabel(fieldWord("unavailable", ["label": e.label], thai: thai))
+        } else {
+            link(e, labels: labels, icon: shows, then: then)
+        }
+    }
+
+    private func link(_ e: Entry, labels: Bool, icon shows: Bool, then: @escaping () -> Void) -> some View {
         Button {
             then()
             if let href = e.href, linkable(href), let url = URL(string: href) {

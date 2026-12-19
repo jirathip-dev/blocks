@@ -143,6 +143,192 @@ var init_skeleton = __esm({
   }
 });
 
+// src/gen/words.ts
+var words;
+var init_words = __esm({
+  "src/gen/words.ts"() {
+    "use strict";
+    words = {
+      was: ["was", "\u0E40\u0E14\u0E34\u0E21"],
+      changed: ["changed", "\u0E40\u0E1B\u0E25\u0E35\u0E48\u0E22\u0E19\u0E41\u0E25\u0E49\u0E27"],
+      default: ["default", "\u0E04\u0E48\u0E32\u0E40\u0E23\u0E34\u0E48\u0E21\u0E15\u0E49\u0E19"],
+      and: [" and ", " \u0E41\u0E25\u0E30 "],
+      more: [" and {n} more", " \u0E41\u0E25\u0E30\u0E2D\u0E35\u0E01 {n} \u0E04\u0E19"],
+      unread: ["{n} unread", "\u0E22\u0E31\u0E07\u0E44\u0E21\u0E48\u0E2D\u0E48\u0E32\u0E19 {n}"],
+      dot: ["Unread", "\u0E22\u0E31\u0E07\u0E44\u0E21\u0E48\u0E2D\u0E48\u0E32\u0E19"],
+      asks: [", needs you", " \u0E15\u0E49\u0E2D\u0E07\u0E01\u0E32\u0E23\u0E04\u0E38\u0E13"],
+      copy: ["Copy", "\u0E04\u0E31\u0E14\u0E25\u0E2D\u0E01"],
+      copied: ["Copied", "\u0E04\u0E31\u0E14\u0E25\u0E2D\u0E01\u0E41\u0E25\u0E49\u0E27"],
+      reveal: ["Show", "\u0E41\u0E2A\u0E14\u0E07"],
+      conceal: ["Hide", "\u0E0B\u0E48\u0E2D\u0E19"],
+      pin: ["pin", "\u0E1B\u0E31\u0E01\u0E2B\u0E21\u0E38\u0E14"],
+      unpin: ["unpin", "\u0E40\u0E25\u0E34\u0E01\u0E1B\u0E31\u0E01\u0E2B\u0E21\u0E38\u0E14"],
+      pinSide: ["pin sidebar", "\u0E1B\u0E31\u0E01\u0E2B\u0E21\u0E38\u0E14\u0E41\u0E16\u0E1A\u0E02\u0E49\u0E32\u0E07"],
+      unpinSide: ["unpin sidebar", "\u0E40\u0E25\u0E34\u0E01\u0E1B\u0E31\u0E01\u0E2B\u0E21\u0E38\u0E14\u0E41\u0E16\u0E1A\u0E02\u0E49\u0E32\u0E07"],
+      into: ["into", "\u0E25\u0E07\u0E01\u0E25\u0E38\u0E48\u0E21"],
+      intoGroup: ["Into group", "\u0E25\u0E07\u0E01\u0E25\u0E38\u0E48\u0E21"],
+      columns: ["columns", "\u0E04\u0E2D\u0E25\u0E31\u0E21\u0E19\u0E4C"],
+      density: ["density", "\u0E04\u0E27\u0E32\u0E21\u0E2B\u0E19\u0E32\u0E41\u0E19\u0E48\u0E19"],
+      densityAt: ["density \xB7 {d}", "\u0E04\u0E27\u0E32\u0E21\u0E2B\u0E19\u0E32\u0E41\u0E19\u0E48\u0E19 \xB7 {d}"],
+      rowDensity: ["Row density", "\u0E04\u0E27\u0E32\u0E21\u0E2B\u0E19\u0E32\u0E41\u0E19\u0E48\u0E19\u0E02\u0E2D\u0E07\u0E41\u0E16\u0E27"],
+      compact: ["Compact", "\u0E01\u0E23\u0E30\u0E0A\u0E31\u0E1A"],
+      densityDefault: ["Default", "\u0E04\u0E48\u0E32\u0E40\u0E23\u0E34\u0E48\u0E21\u0E15\u0E49\u0E19"],
+      comfortable: ["Comfortable", "\u0E42\u0E1B\u0E23\u0E48\u0E07"],
+      colsHidden: ["columns \xB7 {n} hidden", "\u0E04\u0E2D\u0E25\u0E31\u0E21\u0E19\u0E4C \xB7 \u0E0B\u0E48\u0E2D\u0E19 {n}"],
+      row1: ["{n} row", "{n} \u0E41\u0E16\u0E27"],
+      rowsN: ["{n} rows", "{n} \u0E41\u0E16\u0E27"],
+      rowsOf: ["{n} of {m} rows", "{n} \u0E08\u0E32\u0E01 {m} \u0E41\u0E16\u0E27"],
+      sort: ["sort", "\u0E40\u0E23\u0E35\u0E22\u0E07"],
+      sortLabel: ["Sort", "\u0E40\u0E23\u0E35\u0E22\u0E07"],
+      asSent: ["as sent", "\u0E15\u0E32\u0E21\u0E40\u0E14\u0E34\u0E21"],
+      sortSent: ["sort: as sent", "\u0E40\u0E23\u0E35\u0E22\u0E07: \u0E15\u0E32\u0E21\u0E40\u0E14\u0E34\u0E21"],
+      sortBy: ["sort: {col} {dir}", "\u0E40\u0E23\u0E35\u0E22\u0E07: {col} {dir}"],
+      selected: ["{n} selected", "\u0E40\u0E25\u0E37\u0E2D\u0E01\u0E41\u0E25\u0E49\u0E27 {n}"],
+      export: ["export", "\u0E2A\u0E48\u0E07\u0E2D\u0E2D\u0E01"],
+      exportSel: ["{n} selected rows", "\u0E41\u0E16\u0E27\u0E17\u0E35\u0E48\u0E40\u0E25\u0E37\u0E2D\u0E01 {n} \u0E41\u0E16\u0E27"],
+      exportAll: ["{n} rows, as sorted and shown", "{n} \u0E41\u0E16\u0E27 \u0E15\u0E32\u0E21\u0E17\u0E35\u0E48\u0E40\u0E23\u0E35\u0E22\u0E07\u0E41\u0E25\u0E30\u0E41\u0E2A\u0E14\u0E07"],
+      filter: ["filter", "\u0E01\u0E23\u0E2D\u0E07"],
+      total: ["Total", "\u0E23\u0E27\u0E21"],
+      dismissNamed: ["Dismiss {title}", "\u0E1B\u0E34\u0E14 {title}"],
+      turnEdit: ["Edit", "\u0E41\u0E01\u0E49\u0E44\u0E02"],
+      turnDone: ["Done", "\u0E40\u0E2A\u0E23\u0E47\u0E08\u0E2A\u0E34\u0E49\u0E19"],
+      numpad: ["Number pad", "\u0E41\u0E1B\u0E49\u0E19\u0E15\u0E31\u0E27\u0E40\u0E25\u0E02"],
+      padMinus: ["Minus", "\u0E40\u0E04\u0E23\u0E37\u0E48\u0E2D\u0E07\u0E2B\u0E21\u0E32\u0E22\u0E25\u0E1A"],
+      padPoint: ["Decimal point", "\u0E08\u0E38\u0E14\u0E17\u0E28\u0E19\u0E34\u0E22\u0E21"],
+      padUndo: ["Undo", "\u0E40\u0E25\u0E34\u0E01\u0E17\u0E33"],
+      padNext: ["Next", "\u0E16\u0E31\u0E14\u0E44\u0E1B"],
+      unavailable: ["{label}, unavailable", "{label}, \u0E44\u0E21\u0E48\u0E1E\u0E23\u0E49\u0E2D\u0E21\u0E43\u0E0A\u0E49\u0E07\u0E32\u0E19"],
+      bold: ["Bold", "\u0E15\u0E31\u0E27\u0E2B\u0E19\u0E32"],
+      italic: ["Italic", "\u0E15\u0E31\u0E27\u0E40\u0E2D\u0E35\u0E22\u0E07"],
+      underline: ["Underline", "\u0E02\u0E35\u0E14\u0E40\u0E2A\u0E49\u0E19\u0E43\u0E15\u0E49"],
+      bullets: ["Bulleted list", "\u0E23\u0E32\u0E22\u0E01\u0E32\u0E23\u0E2A\u0E31\u0E0D\u0E25\u0E31\u0E01\u0E29\u0E13\u0E4C"],
+      numbers: ["Numbered list", "\u0E23\u0E32\u0E22\u0E01\u0E32\u0E23\u0E15\u0E31\u0E27\u0E40\u0E25\u0E02"],
+      plain: ["Clear formatting", "\u0E25\u0E49\u0E32\u0E07\u0E23\u0E39\u0E1B\u0E41\u0E1A\u0E1A"],
+      format: ["Formatting", "\u0E23\u0E39\u0E1B\u0E41\u0E1A\u0E1A"],
+      write: ["Write", "\u0E40\u0E02\u0E35\u0E22\u0E19"],
+      preview: ["Preview", "\u0E14\u0E39\u0E15\u0E31\u0E27\u0E2D\u0E22\u0E48\u0E32\u0E07"],
+      pickFind: ["Type to search", "\u0E1E\u0E34\u0E21\u0E1E\u0E4C\u0E40\u0E1E\u0E37\u0E48\u0E2D\u0E04\u0E49\u0E19\u0E2B\u0E32"],
+      pickAdd: ["Add \u201C{q}\u201D", "\u0E40\u0E1E\u0E34\u0E48\u0E21 \u201C{q}\u201D"],
+      pickDrop: ["Remove {x}", "\u0E40\u0E2D\u0E32 {x} \u0E2D\u0E2D\u0E01"],
+      set: ["set \u2713 \xB7 type to replace", "\u0E15\u0E31\u0E49\u0E07\u0E44\u0E27\u0E49\u0E41\u0E25\u0E49\u0E27 \u2713 \xB7 \u0E1E\u0E34\u0E21\u0E1E\u0E4C\u0E40\u0E1E\u0E37\u0E48\u0E2D\u0E41\u0E17\u0E19\u0E17\u0E35\u0E48"],
+      unset: ["not set", "\u0E22\u0E31\u0E07\u0E44\u0E21\u0E48\u0E44\u0E14\u0E49\u0E15\u0E31\u0E49\u0E07"],
+      clear: ["clear", "\u0E25\u0E49\u0E32\u0E07"],
+      hits: ["{n} of {m}", "{n} \u0E08\u0E32\u0E01 {m}"],
+      none: ["no match", "\u0E44\u0E21\u0E48\u0E1E\u0E1A"],
+      busy: ["searching", "\u0E01\u0E33\u0E25\u0E31\u0E07\u0E04\u0E49\u0E19\u0E2B\u0E32"],
+      nomatch: ["No rows match \u201C{q}\u201D.", "\u0E44\u0E21\u0E48\u0E21\u0E35\u0E41\u0E16\u0E27\u0E17\u0E35\u0E48\u0E15\u0E23\u0E07\u0E01\u0E31\u0E1A \u201C{q}\u201D"],
+      file1: ["choose file", "\u0E40\u0E25\u0E37\u0E2D\u0E01\u0E44\u0E1F\u0E25\u0E4C"],
+      fileN: ["add files", "\u0E40\u0E1E\u0E34\u0E48\u0E21\u0E44\u0E1F\u0E25\u0E4C"],
+      photo1: ["choose photo", "\u0E40\u0E25\u0E37\u0E2D\u0E01\u0E23\u0E39\u0E1B"],
+      photoN: ["add photos", "\u0E40\u0E1E\u0E34\u0E48\u0E21\u0E23\u0E39\u0E1B"],
+      camera: ["take photo", "\u0E16\u0E48\u0E32\u0E22\u0E23\u0E39\u0E1B"],
+      replace: ["replace", "\u0E40\u0E1B\u0E25\u0E35\u0E48\u0E22\u0E19"],
+      remove: ["remove", "\u0E25\u0E1A"],
+      retry: ["retry", "\u0E25\u0E2D\u0E07\u0E2D\u0E35\u0E01\u0E04\u0E23\u0E31\u0E49\u0E07"],
+      dismiss: ["dismiss", "\u0E1B\u0E34\u0E14"],
+      image: ["images", "\u0E23\u0E39\u0E1B\u0E20\u0E32\u0E1E"],
+      photo: ["photo", "\u0E23\u0E39\u0E1B\u0E16\u0E48\u0E32\u0E22"],
+      pdf: ["PDF", "PDF"],
+      sheet: ["sheets", "\u0E44\u0E1F\u0E25\u0E4C\u0E15\u0E32\u0E23\u0E32\u0E07"],
+      or: [" or ", " \u0E2B\u0E23\u0E37\u0E2D "],
+      upTo: ["up to {mb} MB", "\u0E44\u0E21\u0E48\u0E40\u0E01\u0E34\u0E19 {mb} MB"],
+      each: ["up to {mb} MB each", "\u0E44\u0E21\u0E48\u0E40\u0E01\u0E34\u0E19 {mb} MB \u0E15\u0E48\u0E2D\u0E44\u0E1F\u0E25\u0E4C"],
+      uploading: ["uploading {p} %", "\u0E01\u0E33\u0E25\u0E31\u0E07\u0E2D\u0E31\u0E1B\u0E42\u0E2B\u0E25\u0E14 {p} %"],
+      failed: ["upload failed", "\u0E2D\u0E31\u0E1B\u0E42\u0E2B\u0E25\u0E14\u0E44\u0E21\u0E48\u0E2A\u0E33\u0E40\u0E23\u0E47\u0E08"],
+      onlyType: ["refused: only {types}", "\u0E44\u0E21\u0E48\u0E23\u0E31\u0E1A: \u0E23\u0E31\u0E1A\u0E40\u0E09\u0E1E\u0E32\u0E30{types}"],
+      tooBig: ["refused: {size} is over {mb} MB", "\u0E44\u0E21\u0E48\u0E23\u0E31\u0E1A: {size} \u0E40\u0E01\u0E34\u0E19 {mb} MB"],
+      off: ["uploads are off here", "\u0E2D\u0E31\u0E1B\u0E42\u0E2B\u0E25\u0E14\u0E44\u0E21\u0E48\u0E44\u0E14\u0E49\u0E17\u0E35\u0E48\u0E19\u0E35\u0E48"],
+      wait1: ["waiting for {n} upload", "\u0E23\u0E2D\u0E2D\u0E31\u0E1B\u0E42\u0E2B\u0E25\u0E14 {n} \u0E44\u0E1F\u0E25\u0E4C"],
+      waitN: ["waiting for {n} uploads", "\u0E23\u0E2D\u0E2D\u0E31\u0E1B\u0E42\u0E2B\u0E25\u0E14 {n} \u0E44\u0E1F\u0E25\u0E4C"],
+      stuck: ["an upload failed: retry or remove it", "\u0E2D\u0E31\u0E1B\u0E42\u0E2B\u0E25\u0E14\u0E44\u0E21\u0E48\u0E2A\u0E33\u0E40\u0E23\u0E47\u0E08: \u0E25\u0E2D\u0E07\u0E2D\u0E35\u0E01\u0E04\u0E23\u0E31\u0E49\u0E07\u0E2B\u0E23\u0E37\u0E2D\u0E25\u0E1A"],
+      files: ["{label}, {n} files", "{label}, {n} \u0E44\u0E1F\u0E25\u0E4C"],
+      ghost: ["before photo", "\u0E23\u0E39\u0E1B\u0E01\u0E48\u0E2D\u0E19"],
+      before: ["before", "\u0E01\u0E48\u0E2D\u0E19"],
+      after: ["after", "\u0E2B\u0E25\u0E31\u0E07"],
+      usePhoto: ["use photo", "\u0E43\u0E0A\u0E49\u0E23\u0E39\u0E1B\u0E19\u0E35\u0E49"],
+      close: ["close", "\u0E1B\u0E34\u0E14"],
+      camBlocked: ["the camera is blocked here", "\u0E01\u0E25\u0E49\u0E2D\u0E07\u0E16\u0E39\u0E01\u0E1B\u0E34\u0E14\u0E2D\u0E22\u0E39\u0E48"],
+      camNone: ["no camera here", "\u0E44\u0E21\u0E48\u0E21\u0E35\u0E01\u0E25\u0E49\u0E2D\u0E07\u0E17\u0E35\u0E48\u0E19\u0E35\u0E48"],
+      camPick: ["the device's own camera or photo picker opens instead, with no before photo over it", "\u0E08\u0E30\u0E40\u0E1B\u0E34\u0E14\u0E01\u0E25\u0E49\u0E2D\u0E07\u0E2B\u0E23\u0E37\u0E2D\u0E04\u0E25\u0E31\u0E07\u0E23\u0E39\u0E1B\u0E02\u0E2D\u0E07\u0E40\u0E04\u0E23\u0E37\u0E48\u0E2D\u0E07\u0E41\u0E17\u0E19 \u0E42\u0E14\u0E22\u0E44\u0E21\u0E48\u0E21\u0E35\u0E23\u0E39\u0E1B\u0E01\u0E48\u0E2D\u0E19\u0E0B\u0E49\u0E2D\u0E19"],
+      camOpen: ["open camera", "\u0E40\u0E1B\u0E34\u0E14\u0E01\u0E25\u0E49\u0E2D\u0E07"],
+      scan: ["scan pages", "\u0E2A\u0E41\u0E01\u0E19\u0E40\u0E2D\u0E01\u0E2A\u0E32\u0E23"],
+      rescan: ["scan again", "\u0E2A\u0E41\u0E01\u0E19\u0E43\u0E2B\u0E21\u0E48"],
+      scanHint: ["makes one A4 PDF \xB7 up to {max} pages", "\u0E44\u0E14\u0E49 PDF \u0E02\u0E19\u0E32\u0E14 A4 \u0E2B\u0E19\u0E36\u0E48\u0E07\u0E44\u0E1F\u0E25\u0E4C \xB7 \u0E44\u0E21\u0E48\u0E40\u0E01\u0E34\u0E19 {max} \u0E2B\u0E19\u0E49\u0E32"],
+      editPages: ["edit pages", "\u0E41\u0E01\u0E49\u0E2B\u0E19\u0E49\u0E32"],
+      scanned1: ["1 page \xB7 A4 \xB7 {kb} KB", "1 \u0E2B\u0E19\u0E49\u0E32 \xB7 A4 \xB7 {kb} KB"],
+      scannedN: ["{n} pages \xB7 A4 \xB7 {kb} KB", "{n} \u0E2B\u0E19\u0E49\u0E32 \xB7 A4 \xB7 {kb} KB"],
+      scanOff: ["scanning is off here", "\u0E2A\u0E41\u0E01\u0E19\u0E44\u0E21\u0E48\u0E44\u0E14\u0E49\u0E17\u0E35\u0E48\u0E19\u0E35\u0E48"],
+      cancel: ["cancel", "\u0E22\u0E01\u0E40\u0E25\u0E34\u0E01"],
+      pickImages: ["pick images", "\u0E40\u0E25\u0E37\u0E2D\u0E01\u0E23\u0E39\u0E1B"],
+      pageN: ["page {n}", "\u0E2B\u0E19\u0E49\u0E32 {n}"],
+      pageOf: ["page {n} of {of}", "\u0E2B\u0E19\u0E49\u0E32 {n} \u0E08\u0E32\u0E01 {of}"],
+      seek: ["looking for the page's edges", "\u0E01\u0E33\u0E25\u0E31\u0E07\u0E2B\u0E32\u0E02\u0E2D\u0E1A\u0E01\u0E23\u0E30\u0E14\u0E32\u0E29"],
+      found: ["page found: hold still and take it", "\u0E1E\u0E1A\u0E2B\u0E19\u0E49\u0E32\u0E01\u0E23\u0E30\u0E14\u0E32\u0E29: \u0E16\u0E37\u0E2D\u0E19\u0E34\u0E48\u0E07\u0E46 \u0E41\u0E25\u0E49\u0E27\u0E16\u0E48\u0E32\u0E22"],
+      noEdge: ["no page edge found: fill the frame with the page, or take it and set the corners by hand", "\u0E44\u0E21\u0E48\u0E1E\u0E1A\u0E02\u0E2D\u0E1A\u0E01\u0E23\u0E30\u0E14\u0E32\u0E29: \u0E43\u0E2B\u0E49\u0E01\u0E23\u0E30\u0E14\u0E32\u0E29\u0E40\u0E15\u0E47\u0E21\u0E01\u0E23\u0E2D\u0E1A \u0E2B\u0E23\u0E37\u0E2D\u0E16\u0E48\u0E32\u0E22\u0E41\u0E25\u0E49\u0E27\u0E15\u0E31\u0E49\u0E07\u0E21\u0E38\u0E21\u0E40\u0E2D\u0E07"],
+      take: ["take page {n}", "\u0E16\u0E48\u0E32\u0E22\u0E2B\u0E19\u0E49\u0E32 {n}"],
+      done1: ["done \xB7 1 page", "\u0E40\u0E2A\u0E23\u0E47\u0E08 \xB7 1 \u0E2B\u0E19\u0E49\u0E32"],
+      doneN: ["done \xB7 {n} pages", "\u0E40\u0E2A\u0E23\u0E47\u0E08 \xB7 {n} \u0E2B\u0E19\u0E49\u0E32"],
+      retake: ["retake", "\u0E16\u0E48\u0E32\u0E22\u0E43\u0E2B\u0E21\u0E48"],
+      usePage: ["use page", "\u0E43\u0E0A\u0E49\u0E2B\u0E19\u0E49\u0E32\u0E19\u0E35\u0E49"],
+      reset: ["reset corners", "\u0E04\u0E37\u0E19\u0E21\u0E38\u0E21\u0E40\u0E14\u0E34\u0E21"],
+      drag: ["drag a corner onto the page's edge, or press space on it and move it with the arrow keys", "\u0E25\u0E32\u0E01\u0E21\u0E38\u0E21\u0E44\u0E1B\u0E17\u0E35\u0E48\u0E02\u0E2D\u0E1A\u0E01\u0E23\u0E30\u0E14\u0E32\u0E29"],
+      tl: ["top-left corner", "\u0E21\u0E38\u0E21\u0E1A\u0E19\u0E0B\u0E49\u0E32\u0E22"],
+      tr: ["top-right corner", "\u0E21\u0E38\u0E21\u0E1A\u0E19\u0E02\u0E27\u0E32"],
+      br: ["bottom-right corner", "\u0E21\u0E38\u0E21\u0E25\u0E48\u0E32\u0E07\u0E02\u0E27\u0E32"],
+      bl: ["bottom-left corner", "\u0E21\u0E38\u0E21\u0E25\u0E48\u0E32\u0E07\u0E0B\u0E49\u0E32\u0E22"],
+      corners: ["corners", "\u0E21\u0E38\u0E21"],
+      rotate: ["rotate", "\u0E2B\u0E21\u0E38\u0E19"],
+      delete: ["delete", "\u0E25\u0E1A"],
+      earlier: ["move earlier", "\u0E40\u0E25\u0E37\u0E48\u0E2D\u0E19\u0E02\u0E36\u0E49\u0E19"],
+      later: ["move later", "\u0E40\u0E25\u0E37\u0E48\u0E2D\u0E19\u0E25\u0E07"],
+      addPage: ["add page", "\u0E40\u0E1E\u0E34\u0E48\u0E21\u0E2B\u0E19\u0E49\u0E32"],
+      making: ["making the PDF \xB7 page {n} of {of}", "\u0E01\u0E33\u0E25\u0E31\u0E07\u0E17\u0E33 PDF \xB7 \u0E2B\u0E19\u0E49\u0E32 {n} \u0E08\u0E32\u0E01 {of}"],
+      noCam: ["no camera here", "\u0E44\u0E21\u0E48\u0E21\u0E35\u0E01\u0E25\u0E49\u0E2D\u0E07"],
+      noCamWhy: ["pick photos of the pages instead: each one gets its corners found the same way", "\u0E40\u0E25\u0E37\u0E2D\u0E01\u0E23\u0E39\u0E1B\u0E02\u0E2D\u0E07\u0E41\u0E15\u0E48\u0E25\u0E30\u0E2B\u0E19\u0E49\u0E32\u0E41\u0E17\u0E19"],
+      limit: ["{n} of {n} pages: the most one scan takes", "{n} \u0E08\u0E32\u0E01 {n} \u0E2B\u0E19\u0E49\u0E32: \u0E2A\u0E41\u0E01\u0E19\u0E44\u0E14\u0E49\u0E21\u0E32\u0E01\u0E17\u0E35\u0E48\u0E2A\u0E38\u0E14\u0E40\u0E17\u0E48\u0E32\u0E19\u0E35\u0E49"],
+      review: ["review", "\u0E15\u0E23\u0E27\u0E08"],
+      strip: ["pages, in order", "\u0E2B\u0E19\u0E49\u0E32\u0E15\u0E32\u0E21\u0E25\u0E33\u0E14\u0E31\u0E1A"],
+      denied: ["the camera is blocked for this site", "\u0E01\u0E25\u0E49\u0E2D\u0E07\u0E16\u0E39\u0E01\u0E1B\u0E34\u0E14\u0E2A\u0E33\u0E2B\u0E23\u0E31\u0E1A\u0E40\u0E27\u0E47\u0E1A\u0E19\u0E35\u0E49"],
+      deniedWhy: ["allow it in the browser's settings, or pick photos of the pages", "\u0E40\u0E1B\u0E34\u0E14\u0E44\u0E14\u0E49\u0E43\u0E19\u0E01\u0E32\u0E23\u0E15\u0E31\u0E49\u0E07\u0E04\u0E48\u0E32\u0E40\u0E1A\u0E23\u0E32\u0E27\u0E4C\u0E40\u0E0B\u0E2D\u0E23\u0E4C \u0E2B\u0E23\u0E37\u0E2D\u0E40\u0E25\u0E37\u0E2D\u0E01\u0E23\u0E39\u0E1B\u0E02\u0E2D\u0E07\u0E41\u0E15\u0E48\u0E25\u0E30\u0E2B\u0E19\u0E49\u0E32"],
+      day: ["Pick a day", "\u0E40\u0E25\u0E37\u0E2D\u0E01\u0E27\u0E31\u0E19"],
+      to: ["to", "\u0E16\u0E36\u0E07"],
+      dpToday: ["Today", "\u0E27\u0E31\u0E19\u0E19\u0E35\u0E49"],
+      dpYesterday: ["Yesterday", "\u0E40\u0E21\u0E37\u0E48\u0E2D\u0E27\u0E32\u0E19"],
+      dpLast7: ["Last 7 days", "7 \u0E27\u0E31\u0E19\u0E17\u0E35\u0E48\u0E1C\u0E48\u0E32\u0E19\u0E21\u0E32"],
+      dpLast30: ["Last 30 days", "30 \u0E27\u0E31\u0E19\u0E17\u0E35\u0E48\u0E1C\u0E48\u0E32\u0E19\u0E21\u0E32"],
+      dpThisMonth: ["This month", "\u0E40\u0E14\u0E37\u0E2D\u0E19\u0E19\u0E35\u0E49"],
+      dpLastMonth: ["Last month", "\u0E40\u0E14\u0E37\u0E2D\u0E19\u0E17\u0E35\u0E48\u0E41\u0E25\u0E49\u0E27"],
+      dpThisQuarter: ["This quarter", "\u0E44\u0E15\u0E23\u0E21\u0E32\u0E2A\u0E19\u0E35\u0E49"],
+      dtPrev: ["Previous month", "\u0E40\u0E14\u0E37\u0E2D\u0E19\u0E01\u0E48\u0E2D\u0E19\u0E2B\u0E19\u0E49\u0E32"],
+      dtNext: ["Next month", "\u0E40\u0E14\u0E37\u0E2D\u0E19\u0E16\u0E31\u0E14\u0E44\u0E1B"],
+      dtDone: ["Done", "\u0E40\u0E2A\u0E23\u0E47\u0E08\u0E2A\u0E34\u0E49\u0E19"],
+      dtClear: ["Clear", "\u0E25\u0E49\u0E32\u0E07"],
+      dtDays: ["{n} days", "{n} \u0E27\u0E31\u0E19"],
+      dtWeek: ["Su Mo Tu We Th Fr Sa", "\u0E2D\u0E32 \u0E08 \u0E2D \u0E1E \u0E1E\u0E24 \u0E28 \u0E2A"],
+      time: ["Pick a time", "\u0E40\u0E25\u0E37\u0E2D\u0E01\u0E40\u0E27\u0E25\u0E32"],
+      signHere: ["sign here", "\u0E40\u0E0B\u0E47\u0E19\u0E0A\u0E37\u0E48\u0E2D\u0E17\u0E35\u0E48\u0E19\u0E35\u0E48"],
+      signPad: ["signature pad", "\u0E0A\u0E48\u0E2D\u0E07\u0E40\u0E0B\u0E47\u0E19\u0E0A\u0E37\u0E48\u0E2D"],
+      signEmpty: ["empty", "\u0E27\u0E48\u0E32\u0E07"],
+      signed: ["signed", "\u0E40\u0E0B\u0E47\u0E19\u0E41\u0E25\u0E49\u0E27"],
+      signClear: ["clear", "\u0E25\u0E49\u0E32\u0E07"],
+      signDone: ["done", "\u0E40\u0E2A\u0E23\u0E47\u0E08"],
+      signChange: ["change", "\u0E40\u0E0B\u0E47\u0E19\u0E43\u0E2B\u0E21\u0E48"],
+      sideways: ["turn your phone sideways for more room", "\u0E2B\u0E21\u0E38\u0E19\u0E42\u0E17\u0E23\u0E28\u0E31\u0E1E\u0E17\u0E4C\u0E40\u0E1B\u0E47\u0E19\u0E41\u0E19\u0E27\u0E19\u0E2D\u0E19\u0E40\u0E1E\u0E37\u0E48\u0E2D\u0E43\u0E2B\u0E49\u0E21\u0E35\u0E17\u0E35\u0E48\u0E21\u0E32\u0E01\u0E02\u0E36\u0E49\u0E19"],
+      signOff: ["signing is off here", "\u0E40\u0E0B\u0E47\u0E19\u0E0A\u0E37\u0E48\u0E2D\u0E44\u0E21\u0E48\u0E44\u0E14\u0E49\u0E17\u0E35\u0E48\u0E19\u0E35\u0E48"],
+      signType: ["type your name instead", "\u0E1E\u0E34\u0E21\u0E1E\u0E4C\u0E0A\u0E37\u0E48\u0E2D\u0E41\u0E17\u0E19"],
+      signDraw: ["draw instead", "\u0E27\u0E32\u0E14\u0E41\u0E17\u0E19"],
+      signName: ["your name", "\u0E0A\u0E37\u0E48\u0E2D\u0E02\u0E2D\u0E07\u0E04\u0E38\u0E13"],
+      numDec: ["Decrease {label}", "\u0E25\u0E14 {label}"],
+      numInc: ["Increase {label}", "\u0E40\u0E1E\u0E34\u0E48\u0E21 {label}"],
+      casPick: ["Select\u2026", "\u0E40\u0E25\u0E37\u0E2D\u0E01\u2026"],
+      casFind: ["Type to filter paths\u2026", "\u0E1E\u0E34\u0E21\u0E1E\u0E4C\u0E40\u0E1E\u0E37\u0E48\u0E2D\u0E01\u0E23\u0E2D\u0E07\u2026"],
+      casNone: ["No matching paths", "\u0E44\u0E21\u0E48\u0E1E\u0E1A\u0E23\u0E32\u0E22\u0E01\u0E32\u0E23\u0E17\u0E35\u0E48\u0E15\u0E23\u0E07\u0E01\u0E31\u0E19"],
+      casBack: ["Back", "\u0E22\u0E49\u0E2D\u0E19\u0E01\u0E25\u0E31\u0E1A"],
+      casSelect: ["Select {path}", "\u0E40\u0E25\u0E37\u0E2D\u0E01 {path}"]
+    };
+  }
+});
+
 // src/core/windowed.ts
 var VIRTUAL_THRESHOLD, windowed;
 var init_windowed = __esm({
@@ -560,7 +746,7 @@ function day(s) {
   const n = Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3])) / MS;
   return iso(n) === s ? n : null;
 }
-function words(start2, end) {
+function words2(start2, end) {
   const [a2, b] = [day(start2), day(end)];
   if (a2 === null || b === null) return `${start2} to ${end}`;
   const k = b - a2 + 1;
@@ -727,9 +913,9 @@ var init_timeline = __esm({
         if ("row" in g) return [["Add a bar", { dir: "right" }]];
         return STEPS.filter(([p, , n]) => p === g.part && timeline.nudge(t, g, s, n) !== null).map(([, name, n]) => [name, n]);
       },
-      says: (_, __, c) => words(c.start, c.end)
+      says: (_, __, c) => words2(c.start, c.end)
     };
-    barName = (x) => `${x.label ?? "Bar"}, ${words(x.start, x.end)}${x.progress != null ? `, ${x.progress} % done` : ""}${x.fixed ? ", fixed" : ""}`;
+    barName = (x) => `${x.label ?? "Bar"}, ${words2(x.start, x.end)}${x.progress != null ? `, ${x.progress} % done` : ""}${x.fixed ? ", fixed" : ""}`;
     slot = (c) => {
       if (typeof c === "number") return Number.isFinite(c) ? (Math.trunc(c) % seriesNames.length + seriesNames.length) % seriesNames.length : null;
       const i = seriesNames.indexOf(c);
@@ -838,14 +1024,14 @@ function traceSummary(blocks3, header, elapsedMs) {
   if (steps4.some((s) => s["state"] === "failed")) state3 = "failed";
   else if (steps4.some((s) => s["state"] === "running")) state3 = "running";
   const live3 = steps4.some((s) => s["state"] === "running" && typeof s["since"] === "string" && s["since"] !== "");
-  const glyph2 = traceStateGlyph(state3);
+  const glyph3 = traceStateGlyph(state3);
   if (header && header.length > 0) {
     const [lead3, meta3] = splitTraceSummary(header);
-    return { state: state3, glyph: glyph2, lead: lead3, meta: meta3, full: header, live: live3 };
+    return { state: state3, glyph: glyph3, lead: lead3, meta: meta3, full: header, live: live3 };
   }
   const full2 = deriveTraceParts(steps4, elapsedMs);
   const [lead2, meta2] = splitTraceSummary(full2);
-  return { state: state3, glyph: glyph2, lead: lead2, meta: meta2, full: full2, live: live3 };
+  return { state: state3, glyph: glyph3, lead: lead2, meta: meta2, full: full2, live: live3 };
 }
 function thoughtDurationMs(s, elapsedMs) {
   if (typeof s["duration_ms"] === "number") return s["duration_ms"];
@@ -861,8 +1047,8 @@ function planProgress(s) {
 function formatTraceParts(c) {
   const parts2 = [];
   if (c.hasThought) {
-    const word7 = c.thoughtRunning ? "Thinking" : "Thought";
-    parts2.push(c.thoughtMs > 0 ? `${word7} ${formatDurationMs(c.thoughtMs)}` : word7);
+    const word6 = c.thoughtRunning ? "Thinking" : "Thought";
+    parts2.push(c.thoughtMs > 0 ? `${word6} ${formatDurationMs(c.thoughtMs)}` : word6);
   }
   if (c.tools > 0) parts2.push(c.tools === 1 ? "1 tool" : `${c.tools} tools`);
   if (c.sources > 0) parts2.push(c.sources === 1 ? "1 source" : `${c.sources} sources`);
@@ -988,7 +1174,7 @@ function buttonRole(b, tap, wrapped) {
   return !wrapped && tap?.["url"] != null ? "link" : "button";
 }
 function role(b, kind) {
-  const tap = isBlk(b["tap"]) ? b["tap"] : null;
+  const tap = tapOf(b, kind);
   const wrapped = ["rounds", "swipe", "cells"].some((k) => hasList(b, k));
   if (kind === "button") return buttonRole(b, tap, wrapped);
   if (kind === "row" && tap && !wrapped) return tap["url"] != null ? "link" : "button";
@@ -1066,18 +1252,22 @@ function screenFollows(b) {
   if (b.focus === true || b.header?.look === "floating") return true;
   return hasStream(b.blocks);
 }
-var isBlk, blks, named2, isLit, isExpr, str, edge, PHONE_TABS, navDrawer, front, hasList, FADE_EPS, FOLLOW_NEAR;
+var isBlk, blks, named2, isLit, isExpr, str, edge, PHONE_TABS, navDrawer, front, hasList, tapOf, FADE_EPS, FOLLOW_NEAR;
 var init_tree = __esm({
   "src/core/tree.ts"() {
     "use strict";
     init_hooks();
     init_skeleton();
+    init_words();
     init_windowed();
     init_eval();
     init_message();
     isBlk = (v) => typeof v === "object" && v !== null;
     blks = (v) => Array.isArray(v) ? v.filter(isBlk) : [];
-    named2 = (b, t) => String(names.map((k) => b[k]).find((v) => typeof v === "string" && v) ?? (t === "skeleton" ? LOADING : typeof b["id"] === "string" && b["id"] ? b["id"] : t));
+    named2 = (b, t) => {
+      const name = String(names.map((k) => b[k]).find((v) => typeof v === "string" && v) ?? (t === "skeleton" ? LOADING : typeof b["id"] === "string" && b["id"] ? b["id"] : t));
+      return t === "row" && isBlk(b["muted"]) ? (words["unavailable"]?.[0] ?? "{label}").replace("{label}", () => name) : name;
+    };
     isLit = (v) => v === null || ["boolean", "number", "string"].includes(typeof v);
     isExpr = (v) => v !== void 0 && !Array.isArray(v);
     str = (b, k) => typeof b[k] === "string" && b[k] !== "" ? String(b[k]) : null;
@@ -1086,6 +1276,10 @@ var init_tree = __esm({
     navDrawer = (b) => (b["type"] === "nav" || b["type"] === "sidebar") && b["variant"] !== "bar" && b["phone"] === "drawer";
     front = (b) => b["type"] === "card" ? blks([b["front"]]) : [];
     hasList = (b, k) => Array.isArray(b[k]) && b[k].length > 0;
+    tapOf = (b, kind) => {
+      const own4 = kind === "row" && isBlk(b["muted"]) ? b["muted"]["tap"] : b["tap"];
+      return isBlk(own4) ? own4 : null;
+    };
     FADE_EPS = 2;
     FOLLOW_NEAR = 48;
   }
@@ -1373,191 +1567,6 @@ var init_dom = __esm({
       const b = url2 ? href(el("a", `btn ${cls}`), url2) : Object.assign(el("button", cls), { type: "button" });
       b.append(h("span", part3, String(label6 ?? "")));
       return acts2(b, action);
-    };
-  }
-});
-
-// src/gen/words.ts
-var words2;
-var init_words = __esm({
-  "src/gen/words.ts"() {
-    "use strict";
-    words2 = {
-      was: ["was", "\u0E40\u0E14\u0E34\u0E21"],
-      changed: ["changed", "\u0E40\u0E1B\u0E25\u0E35\u0E48\u0E22\u0E19\u0E41\u0E25\u0E49\u0E27"],
-      default: ["default", "\u0E04\u0E48\u0E32\u0E40\u0E23\u0E34\u0E48\u0E21\u0E15\u0E49\u0E19"],
-      and: [" and ", " \u0E41\u0E25\u0E30 "],
-      more: [" and {n} more", " \u0E41\u0E25\u0E30\u0E2D\u0E35\u0E01 {n} \u0E04\u0E19"],
-      unread: ["{n} unread", "\u0E22\u0E31\u0E07\u0E44\u0E21\u0E48\u0E2D\u0E48\u0E32\u0E19 {n}"],
-      dot: ["Unread", "\u0E22\u0E31\u0E07\u0E44\u0E21\u0E48\u0E2D\u0E48\u0E32\u0E19"],
-      asks: [", needs you", " \u0E15\u0E49\u0E2D\u0E07\u0E01\u0E32\u0E23\u0E04\u0E38\u0E13"],
-      copy: ["Copy", "\u0E04\u0E31\u0E14\u0E25\u0E2D\u0E01"],
-      copied: ["Copied", "\u0E04\u0E31\u0E14\u0E25\u0E2D\u0E01\u0E41\u0E25\u0E49\u0E27"],
-      reveal: ["Show", "\u0E41\u0E2A\u0E14\u0E07"],
-      conceal: ["Hide", "\u0E0B\u0E48\u0E2D\u0E19"],
-      pin: ["pin", "\u0E1B\u0E31\u0E01\u0E2B\u0E21\u0E38\u0E14"],
-      unpin: ["unpin", "\u0E40\u0E25\u0E34\u0E01\u0E1B\u0E31\u0E01\u0E2B\u0E21\u0E38\u0E14"],
-      pinSide: ["pin sidebar", "\u0E1B\u0E31\u0E01\u0E2B\u0E21\u0E38\u0E14\u0E41\u0E16\u0E1A\u0E02\u0E49\u0E32\u0E07"],
-      unpinSide: ["unpin sidebar", "\u0E40\u0E25\u0E34\u0E01\u0E1B\u0E31\u0E01\u0E2B\u0E21\u0E38\u0E14\u0E41\u0E16\u0E1A\u0E02\u0E49\u0E32\u0E07"],
-      into: ["into", "\u0E25\u0E07\u0E01\u0E25\u0E38\u0E48\u0E21"],
-      intoGroup: ["Into group", "\u0E25\u0E07\u0E01\u0E25\u0E38\u0E48\u0E21"],
-      columns: ["columns", "\u0E04\u0E2D\u0E25\u0E31\u0E21\u0E19\u0E4C"],
-      density: ["density", "\u0E04\u0E27\u0E32\u0E21\u0E2B\u0E19\u0E32\u0E41\u0E19\u0E48\u0E19"],
-      densityAt: ["density \xB7 {d}", "\u0E04\u0E27\u0E32\u0E21\u0E2B\u0E19\u0E32\u0E41\u0E19\u0E48\u0E19 \xB7 {d}"],
-      rowDensity: ["Row density", "\u0E04\u0E27\u0E32\u0E21\u0E2B\u0E19\u0E32\u0E41\u0E19\u0E48\u0E19\u0E02\u0E2D\u0E07\u0E41\u0E16\u0E27"],
-      compact: ["Compact", "\u0E01\u0E23\u0E30\u0E0A\u0E31\u0E1A"],
-      densityDefault: ["Default", "\u0E04\u0E48\u0E32\u0E40\u0E23\u0E34\u0E48\u0E21\u0E15\u0E49\u0E19"],
-      comfortable: ["Comfortable", "\u0E42\u0E1B\u0E23\u0E48\u0E07"],
-      colsHidden: ["columns \xB7 {n} hidden", "\u0E04\u0E2D\u0E25\u0E31\u0E21\u0E19\u0E4C \xB7 \u0E0B\u0E48\u0E2D\u0E19 {n}"],
-      row1: ["{n} row", "{n} \u0E41\u0E16\u0E27"],
-      rowsN: ["{n} rows", "{n} \u0E41\u0E16\u0E27"],
-      rowsOf: ["{n} of {m} rows", "{n} \u0E08\u0E32\u0E01 {m} \u0E41\u0E16\u0E27"],
-      sort: ["sort", "\u0E40\u0E23\u0E35\u0E22\u0E07"],
-      sortLabel: ["Sort", "\u0E40\u0E23\u0E35\u0E22\u0E07"],
-      asSent: ["as sent", "\u0E15\u0E32\u0E21\u0E40\u0E14\u0E34\u0E21"],
-      sortSent: ["sort: as sent", "\u0E40\u0E23\u0E35\u0E22\u0E07: \u0E15\u0E32\u0E21\u0E40\u0E14\u0E34\u0E21"],
-      sortBy: ["sort: {col} {dir}", "\u0E40\u0E23\u0E35\u0E22\u0E07: {col} {dir}"],
-      selected: ["{n} selected", "\u0E40\u0E25\u0E37\u0E2D\u0E01\u0E41\u0E25\u0E49\u0E27 {n}"],
-      export: ["export", "\u0E2A\u0E48\u0E07\u0E2D\u0E2D\u0E01"],
-      exportSel: ["{n} selected rows", "\u0E41\u0E16\u0E27\u0E17\u0E35\u0E48\u0E40\u0E25\u0E37\u0E2D\u0E01 {n} \u0E41\u0E16\u0E27"],
-      exportAll: ["{n} rows, as sorted and shown", "{n} \u0E41\u0E16\u0E27 \u0E15\u0E32\u0E21\u0E17\u0E35\u0E48\u0E40\u0E23\u0E35\u0E22\u0E07\u0E41\u0E25\u0E30\u0E41\u0E2A\u0E14\u0E07"],
-      filter: ["filter", "\u0E01\u0E23\u0E2D\u0E07"],
-      total: ["Total", "\u0E23\u0E27\u0E21"],
-      dismissNamed: ["Dismiss {title}", "\u0E1B\u0E34\u0E14 {title}"],
-      turnEdit: ["Edit", "\u0E41\u0E01\u0E49\u0E44\u0E02"],
-      turnDone: ["Done", "\u0E40\u0E2A\u0E23\u0E47\u0E08\u0E2A\u0E34\u0E49\u0E19"],
-      numpad: ["Number pad", "\u0E41\u0E1B\u0E49\u0E19\u0E15\u0E31\u0E27\u0E40\u0E25\u0E02"],
-      padMinus: ["Minus", "\u0E40\u0E04\u0E23\u0E37\u0E48\u0E2D\u0E07\u0E2B\u0E21\u0E32\u0E22\u0E25\u0E1A"],
-      padPoint: ["Decimal point", "\u0E08\u0E38\u0E14\u0E17\u0E28\u0E19\u0E34\u0E22\u0E21"],
-      padUndo: ["Undo", "\u0E40\u0E25\u0E34\u0E01\u0E17\u0E33"],
-      padNext: ["Next", "\u0E16\u0E31\u0E14\u0E44\u0E1B"],
-      bold: ["Bold", "\u0E15\u0E31\u0E27\u0E2B\u0E19\u0E32"],
-      italic: ["Italic", "\u0E15\u0E31\u0E27\u0E40\u0E2D\u0E35\u0E22\u0E07"],
-      underline: ["Underline", "\u0E02\u0E35\u0E14\u0E40\u0E2A\u0E49\u0E19\u0E43\u0E15\u0E49"],
-      bullets: ["Bulleted list", "\u0E23\u0E32\u0E22\u0E01\u0E32\u0E23\u0E2A\u0E31\u0E0D\u0E25\u0E31\u0E01\u0E29\u0E13\u0E4C"],
-      numbers: ["Numbered list", "\u0E23\u0E32\u0E22\u0E01\u0E32\u0E23\u0E15\u0E31\u0E27\u0E40\u0E25\u0E02"],
-      plain: ["Clear formatting", "\u0E25\u0E49\u0E32\u0E07\u0E23\u0E39\u0E1B\u0E41\u0E1A\u0E1A"],
-      format: ["Formatting", "\u0E23\u0E39\u0E1B\u0E41\u0E1A\u0E1A"],
-      write: ["Write", "\u0E40\u0E02\u0E35\u0E22\u0E19"],
-      preview: ["Preview", "\u0E14\u0E39\u0E15\u0E31\u0E27\u0E2D\u0E22\u0E48\u0E32\u0E07"],
-      pickFind: ["Type to search", "\u0E1E\u0E34\u0E21\u0E1E\u0E4C\u0E40\u0E1E\u0E37\u0E48\u0E2D\u0E04\u0E49\u0E19\u0E2B\u0E32"],
-      pickAdd: ["Add \u201C{q}\u201D", "\u0E40\u0E1E\u0E34\u0E48\u0E21 \u201C{q}\u201D"],
-      pickDrop: ["Remove {x}", "\u0E40\u0E2D\u0E32 {x} \u0E2D\u0E2D\u0E01"],
-      set: ["set \u2713 \xB7 type to replace", "\u0E15\u0E31\u0E49\u0E07\u0E44\u0E27\u0E49\u0E41\u0E25\u0E49\u0E27 \u2713 \xB7 \u0E1E\u0E34\u0E21\u0E1E\u0E4C\u0E40\u0E1E\u0E37\u0E48\u0E2D\u0E41\u0E17\u0E19\u0E17\u0E35\u0E48"],
-      unset: ["not set", "\u0E22\u0E31\u0E07\u0E44\u0E21\u0E48\u0E44\u0E14\u0E49\u0E15\u0E31\u0E49\u0E07"],
-      clear: ["clear", "\u0E25\u0E49\u0E32\u0E07"],
-      hits: ["{n} of {m}", "{n} \u0E08\u0E32\u0E01 {m}"],
-      none: ["no match", "\u0E44\u0E21\u0E48\u0E1E\u0E1A"],
-      busy: ["searching", "\u0E01\u0E33\u0E25\u0E31\u0E07\u0E04\u0E49\u0E19\u0E2B\u0E32"],
-      nomatch: ["No rows match \u201C{q}\u201D.", "\u0E44\u0E21\u0E48\u0E21\u0E35\u0E41\u0E16\u0E27\u0E17\u0E35\u0E48\u0E15\u0E23\u0E07\u0E01\u0E31\u0E1A \u201C{q}\u201D"],
-      file1: ["choose file", "\u0E40\u0E25\u0E37\u0E2D\u0E01\u0E44\u0E1F\u0E25\u0E4C"],
-      fileN: ["add files", "\u0E40\u0E1E\u0E34\u0E48\u0E21\u0E44\u0E1F\u0E25\u0E4C"],
-      photo1: ["choose photo", "\u0E40\u0E25\u0E37\u0E2D\u0E01\u0E23\u0E39\u0E1B"],
-      photoN: ["add photos", "\u0E40\u0E1E\u0E34\u0E48\u0E21\u0E23\u0E39\u0E1B"],
-      camera: ["take photo", "\u0E16\u0E48\u0E32\u0E22\u0E23\u0E39\u0E1B"],
-      replace: ["replace", "\u0E40\u0E1B\u0E25\u0E35\u0E48\u0E22\u0E19"],
-      remove: ["remove", "\u0E25\u0E1A"],
-      retry: ["retry", "\u0E25\u0E2D\u0E07\u0E2D\u0E35\u0E01\u0E04\u0E23\u0E31\u0E49\u0E07"],
-      dismiss: ["dismiss", "\u0E1B\u0E34\u0E14"],
-      image: ["images", "\u0E23\u0E39\u0E1B\u0E20\u0E32\u0E1E"],
-      photo: ["photo", "\u0E23\u0E39\u0E1B\u0E16\u0E48\u0E32\u0E22"],
-      pdf: ["PDF", "PDF"],
-      sheet: ["sheets", "\u0E44\u0E1F\u0E25\u0E4C\u0E15\u0E32\u0E23\u0E32\u0E07"],
-      or: [" or ", " \u0E2B\u0E23\u0E37\u0E2D "],
-      upTo: ["up to {mb} MB", "\u0E44\u0E21\u0E48\u0E40\u0E01\u0E34\u0E19 {mb} MB"],
-      each: ["up to {mb} MB each", "\u0E44\u0E21\u0E48\u0E40\u0E01\u0E34\u0E19 {mb} MB \u0E15\u0E48\u0E2D\u0E44\u0E1F\u0E25\u0E4C"],
-      uploading: ["uploading {p} %", "\u0E01\u0E33\u0E25\u0E31\u0E07\u0E2D\u0E31\u0E1B\u0E42\u0E2B\u0E25\u0E14 {p} %"],
-      failed: ["upload failed", "\u0E2D\u0E31\u0E1B\u0E42\u0E2B\u0E25\u0E14\u0E44\u0E21\u0E48\u0E2A\u0E33\u0E40\u0E23\u0E47\u0E08"],
-      onlyType: ["refused: only {types}", "\u0E44\u0E21\u0E48\u0E23\u0E31\u0E1A: \u0E23\u0E31\u0E1A\u0E40\u0E09\u0E1E\u0E32\u0E30{types}"],
-      tooBig: ["refused: {size} is over {mb} MB", "\u0E44\u0E21\u0E48\u0E23\u0E31\u0E1A: {size} \u0E40\u0E01\u0E34\u0E19 {mb} MB"],
-      off: ["uploads are off here", "\u0E2D\u0E31\u0E1B\u0E42\u0E2B\u0E25\u0E14\u0E44\u0E21\u0E48\u0E44\u0E14\u0E49\u0E17\u0E35\u0E48\u0E19\u0E35\u0E48"],
-      wait1: ["waiting for {n} upload", "\u0E23\u0E2D\u0E2D\u0E31\u0E1B\u0E42\u0E2B\u0E25\u0E14 {n} \u0E44\u0E1F\u0E25\u0E4C"],
-      waitN: ["waiting for {n} uploads", "\u0E23\u0E2D\u0E2D\u0E31\u0E1B\u0E42\u0E2B\u0E25\u0E14 {n} \u0E44\u0E1F\u0E25\u0E4C"],
-      stuck: ["an upload failed: retry or remove it", "\u0E2D\u0E31\u0E1B\u0E42\u0E2B\u0E25\u0E14\u0E44\u0E21\u0E48\u0E2A\u0E33\u0E40\u0E23\u0E47\u0E08: \u0E25\u0E2D\u0E07\u0E2D\u0E35\u0E01\u0E04\u0E23\u0E31\u0E49\u0E07\u0E2B\u0E23\u0E37\u0E2D\u0E25\u0E1A"],
-      files: ["{label}, {n} files", "{label}, {n} \u0E44\u0E1F\u0E25\u0E4C"],
-      ghost: ["before photo", "\u0E23\u0E39\u0E1B\u0E01\u0E48\u0E2D\u0E19"],
-      before: ["before", "\u0E01\u0E48\u0E2D\u0E19"],
-      after: ["after", "\u0E2B\u0E25\u0E31\u0E07"],
-      usePhoto: ["use photo", "\u0E43\u0E0A\u0E49\u0E23\u0E39\u0E1B\u0E19\u0E35\u0E49"],
-      close: ["close", "\u0E1B\u0E34\u0E14"],
-      camBlocked: ["the camera is blocked here", "\u0E01\u0E25\u0E49\u0E2D\u0E07\u0E16\u0E39\u0E01\u0E1B\u0E34\u0E14\u0E2D\u0E22\u0E39\u0E48"],
-      camNone: ["no camera here", "\u0E44\u0E21\u0E48\u0E21\u0E35\u0E01\u0E25\u0E49\u0E2D\u0E07\u0E17\u0E35\u0E48\u0E19\u0E35\u0E48"],
-      camPick: ["the device's own camera or photo picker opens instead, with no before photo over it", "\u0E08\u0E30\u0E40\u0E1B\u0E34\u0E14\u0E01\u0E25\u0E49\u0E2D\u0E07\u0E2B\u0E23\u0E37\u0E2D\u0E04\u0E25\u0E31\u0E07\u0E23\u0E39\u0E1B\u0E02\u0E2D\u0E07\u0E40\u0E04\u0E23\u0E37\u0E48\u0E2D\u0E07\u0E41\u0E17\u0E19 \u0E42\u0E14\u0E22\u0E44\u0E21\u0E48\u0E21\u0E35\u0E23\u0E39\u0E1B\u0E01\u0E48\u0E2D\u0E19\u0E0B\u0E49\u0E2D\u0E19"],
-      camOpen: ["open camera", "\u0E40\u0E1B\u0E34\u0E14\u0E01\u0E25\u0E49\u0E2D\u0E07"],
-      scan: ["scan pages", "\u0E2A\u0E41\u0E01\u0E19\u0E40\u0E2D\u0E01\u0E2A\u0E32\u0E23"],
-      rescan: ["scan again", "\u0E2A\u0E41\u0E01\u0E19\u0E43\u0E2B\u0E21\u0E48"],
-      scanHint: ["makes one A4 PDF \xB7 up to {max} pages", "\u0E44\u0E14\u0E49 PDF \u0E02\u0E19\u0E32\u0E14 A4 \u0E2B\u0E19\u0E36\u0E48\u0E07\u0E44\u0E1F\u0E25\u0E4C \xB7 \u0E44\u0E21\u0E48\u0E40\u0E01\u0E34\u0E19 {max} \u0E2B\u0E19\u0E49\u0E32"],
-      editPages: ["edit pages", "\u0E41\u0E01\u0E49\u0E2B\u0E19\u0E49\u0E32"],
-      scanned1: ["1 page \xB7 A4 \xB7 {kb} KB", "1 \u0E2B\u0E19\u0E49\u0E32 \xB7 A4 \xB7 {kb} KB"],
-      scannedN: ["{n} pages \xB7 A4 \xB7 {kb} KB", "{n} \u0E2B\u0E19\u0E49\u0E32 \xB7 A4 \xB7 {kb} KB"],
-      scanOff: ["scanning is off here", "\u0E2A\u0E41\u0E01\u0E19\u0E44\u0E21\u0E48\u0E44\u0E14\u0E49\u0E17\u0E35\u0E48\u0E19\u0E35\u0E48"],
-      cancel: ["cancel", "\u0E22\u0E01\u0E40\u0E25\u0E34\u0E01"],
-      pickImages: ["pick images", "\u0E40\u0E25\u0E37\u0E2D\u0E01\u0E23\u0E39\u0E1B"],
-      pageN: ["page {n}", "\u0E2B\u0E19\u0E49\u0E32 {n}"],
-      pageOf: ["page {n} of {of}", "\u0E2B\u0E19\u0E49\u0E32 {n} \u0E08\u0E32\u0E01 {of}"],
-      seek: ["looking for the page's edges", "\u0E01\u0E33\u0E25\u0E31\u0E07\u0E2B\u0E32\u0E02\u0E2D\u0E1A\u0E01\u0E23\u0E30\u0E14\u0E32\u0E29"],
-      found: ["page found: hold still and take it", "\u0E1E\u0E1A\u0E2B\u0E19\u0E49\u0E32\u0E01\u0E23\u0E30\u0E14\u0E32\u0E29: \u0E16\u0E37\u0E2D\u0E19\u0E34\u0E48\u0E07\u0E46 \u0E41\u0E25\u0E49\u0E27\u0E16\u0E48\u0E32\u0E22"],
-      noEdge: ["no page edge found: fill the frame with the page, or take it and set the corners by hand", "\u0E44\u0E21\u0E48\u0E1E\u0E1A\u0E02\u0E2D\u0E1A\u0E01\u0E23\u0E30\u0E14\u0E32\u0E29: \u0E43\u0E2B\u0E49\u0E01\u0E23\u0E30\u0E14\u0E32\u0E29\u0E40\u0E15\u0E47\u0E21\u0E01\u0E23\u0E2D\u0E1A \u0E2B\u0E23\u0E37\u0E2D\u0E16\u0E48\u0E32\u0E22\u0E41\u0E25\u0E49\u0E27\u0E15\u0E31\u0E49\u0E07\u0E21\u0E38\u0E21\u0E40\u0E2D\u0E07"],
-      take: ["take page {n}", "\u0E16\u0E48\u0E32\u0E22\u0E2B\u0E19\u0E49\u0E32 {n}"],
-      done1: ["done \xB7 1 page", "\u0E40\u0E2A\u0E23\u0E47\u0E08 \xB7 1 \u0E2B\u0E19\u0E49\u0E32"],
-      doneN: ["done \xB7 {n} pages", "\u0E40\u0E2A\u0E23\u0E47\u0E08 \xB7 {n} \u0E2B\u0E19\u0E49\u0E32"],
-      retake: ["retake", "\u0E16\u0E48\u0E32\u0E22\u0E43\u0E2B\u0E21\u0E48"],
-      usePage: ["use page", "\u0E43\u0E0A\u0E49\u0E2B\u0E19\u0E49\u0E32\u0E19\u0E35\u0E49"],
-      reset: ["reset corners", "\u0E04\u0E37\u0E19\u0E21\u0E38\u0E21\u0E40\u0E14\u0E34\u0E21"],
-      drag: ["drag a corner onto the page's edge, or press space on it and move it with the arrow keys", "\u0E25\u0E32\u0E01\u0E21\u0E38\u0E21\u0E44\u0E1B\u0E17\u0E35\u0E48\u0E02\u0E2D\u0E1A\u0E01\u0E23\u0E30\u0E14\u0E32\u0E29"],
-      tl: ["top-left corner", "\u0E21\u0E38\u0E21\u0E1A\u0E19\u0E0B\u0E49\u0E32\u0E22"],
-      tr: ["top-right corner", "\u0E21\u0E38\u0E21\u0E1A\u0E19\u0E02\u0E27\u0E32"],
-      br: ["bottom-right corner", "\u0E21\u0E38\u0E21\u0E25\u0E48\u0E32\u0E07\u0E02\u0E27\u0E32"],
-      bl: ["bottom-left corner", "\u0E21\u0E38\u0E21\u0E25\u0E48\u0E32\u0E07\u0E0B\u0E49\u0E32\u0E22"],
-      corners: ["corners", "\u0E21\u0E38\u0E21"],
-      rotate: ["rotate", "\u0E2B\u0E21\u0E38\u0E19"],
-      delete: ["delete", "\u0E25\u0E1A"],
-      earlier: ["move earlier", "\u0E40\u0E25\u0E37\u0E48\u0E2D\u0E19\u0E02\u0E36\u0E49\u0E19"],
-      later: ["move later", "\u0E40\u0E25\u0E37\u0E48\u0E2D\u0E19\u0E25\u0E07"],
-      addPage: ["add page", "\u0E40\u0E1E\u0E34\u0E48\u0E21\u0E2B\u0E19\u0E49\u0E32"],
-      making: ["making the PDF \xB7 page {n} of {of}", "\u0E01\u0E33\u0E25\u0E31\u0E07\u0E17\u0E33 PDF \xB7 \u0E2B\u0E19\u0E49\u0E32 {n} \u0E08\u0E32\u0E01 {of}"],
-      noCam: ["no camera here", "\u0E44\u0E21\u0E48\u0E21\u0E35\u0E01\u0E25\u0E49\u0E2D\u0E07"],
-      noCamWhy: ["pick photos of the pages instead: each one gets its corners found the same way", "\u0E40\u0E25\u0E37\u0E2D\u0E01\u0E23\u0E39\u0E1B\u0E02\u0E2D\u0E07\u0E41\u0E15\u0E48\u0E25\u0E30\u0E2B\u0E19\u0E49\u0E32\u0E41\u0E17\u0E19"],
-      limit: ["{n} of {n} pages: the most one scan takes", "{n} \u0E08\u0E32\u0E01 {n} \u0E2B\u0E19\u0E49\u0E32: \u0E2A\u0E41\u0E01\u0E19\u0E44\u0E14\u0E49\u0E21\u0E32\u0E01\u0E17\u0E35\u0E48\u0E2A\u0E38\u0E14\u0E40\u0E17\u0E48\u0E32\u0E19\u0E35\u0E49"],
-      review: ["review", "\u0E15\u0E23\u0E27\u0E08"],
-      strip: ["pages, in order", "\u0E2B\u0E19\u0E49\u0E32\u0E15\u0E32\u0E21\u0E25\u0E33\u0E14\u0E31\u0E1A"],
-      denied: ["the camera is blocked for this site", "\u0E01\u0E25\u0E49\u0E2D\u0E07\u0E16\u0E39\u0E01\u0E1B\u0E34\u0E14\u0E2A\u0E33\u0E2B\u0E23\u0E31\u0E1A\u0E40\u0E27\u0E47\u0E1A\u0E19\u0E35\u0E49"],
-      deniedWhy: ["allow it in the browser's settings, or pick photos of the pages", "\u0E40\u0E1B\u0E34\u0E14\u0E44\u0E14\u0E49\u0E43\u0E19\u0E01\u0E32\u0E23\u0E15\u0E31\u0E49\u0E07\u0E04\u0E48\u0E32\u0E40\u0E1A\u0E23\u0E32\u0E27\u0E4C\u0E40\u0E0B\u0E2D\u0E23\u0E4C \u0E2B\u0E23\u0E37\u0E2D\u0E40\u0E25\u0E37\u0E2D\u0E01\u0E23\u0E39\u0E1B\u0E02\u0E2D\u0E07\u0E41\u0E15\u0E48\u0E25\u0E30\u0E2B\u0E19\u0E49\u0E32"],
-      day: ["Pick a day", "\u0E40\u0E25\u0E37\u0E2D\u0E01\u0E27\u0E31\u0E19"],
-      to: ["to", "\u0E16\u0E36\u0E07"],
-      dpToday: ["Today", "\u0E27\u0E31\u0E19\u0E19\u0E35\u0E49"],
-      dpYesterday: ["Yesterday", "\u0E40\u0E21\u0E37\u0E48\u0E2D\u0E27\u0E32\u0E19"],
-      dpLast7: ["Last 7 days", "7 \u0E27\u0E31\u0E19\u0E17\u0E35\u0E48\u0E1C\u0E48\u0E32\u0E19\u0E21\u0E32"],
-      dpLast30: ["Last 30 days", "30 \u0E27\u0E31\u0E19\u0E17\u0E35\u0E48\u0E1C\u0E48\u0E32\u0E19\u0E21\u0E32"],
-      dpThisMonth: ["This month", "\u0E40\u0E14\u0E37\u0E2D\u0E19\u0E19\u0E35\u0E49"],
-      dpLastMonth: ["Last month", "\u0E40\u0E14\u0E37\u0E2D\u0E19\u0E17\u0E35\u0E48\u0E41\u0E25\u0E49\u0E27"],
-      dpThisQuarter: ["This quarter", "\u0E44\u0E15\u0E23\u0E21\u0E32\u0E2A\u0E19\u0E35\u0E49"],
-      dtPrev: ["Previous month", "\u0E40\u0E14\u0E37\u0E2D\u0E19\u0E01\u0E48\u0E2D\u0E19\u0E2B\u0E19\u0E49\u0E32"],
-      dtNext: ["Next month", "\u0E40\u0E14\u0E37\u0E2D\u0E19\u0E16\u0E31\u0E14\u0E44\u0E1B"],
-      dtDone: ["Done", "\u0E40\u0E2A\u0E23\u0E47\u0E08\u0E2A\u0E34\u0E49\u0E19"],
-      dtClear: ["Clear", "\u0E25\u0E49\u0E32\u0E07"],
-      dtDays: ["{n} days", "{n} \u0E27\u0E31\u0E19"],
-      dtWeek: ["Su Mo Tu We Th Fr Sa", "\u0E2D\u0E32 \u0E08 \u0E2D \u0E1E \u0E1E\u0E24 \u0E28 \u0E2A"],
-      time: ["Pick a time", "\u0E40\u0E25\u0E37\u0E2D\u0E01\u0E40\u0E27\u0E25\u0E32"],
-      signHere: ["sign here", "\u0E40\u0E0B\u0E47\u0E19\u0E0A\u0E37\u0E48\u0E2D\u0E17\u0E35\u0E48\u0E19\u0E35\u0E48"],
-      signPad: ["signature pad", "\u0E0A\u0E48\u0E2D\u0E07\u0E40\u0E0B\u0E47\u0E19\u0E0A\u0E37\u0E48\u0E2D"],
-      signEmpty: ["empty", "\u0E27\u0E48\u0E32\u0E07"],
-      signed: ["signed", "\u0E40\u0E0B\u0E47\u0E19\u0E41\u0E25\u0E49\u0E27"],
-      signClear: ["clear", "\u0E25\u0E49\u0E32\u0E07"],
-      signDone: ["done", "\u0E40\u0E2A\u0E23\u0E47\u0E08"],
-      signChange: ["change", "\u0E40\u0E0B\u0E47\u0E19\u0E43\u0E2B\u0E21\u0E48"],
-      sideways: ["turn your phone sideways for more room", "\u0E2B\u0E21\u0E38\u0E19\u0E42\u0E17\u0E23\u0E28\u0E31\u0E1E\u0E17\u0E4C\u0E40\u0E1B\u0E47\u0E19\u0E41\u0E19\u0E27\u0E19\u0E2D\u0E19\u0E40\u0E1E\u0E37\u0E48\u0E2D\u0E43\u0E2B\u0E49\u0E21\u0E35\u0E17\u0E35\u0E48\u0E21\u0E32\u0E01\u0E02\u0E36\u0E49\u0E19"],
-      signOff: ["signing is off here", "\u0E40\u0E0B\u0E47\u0E19\u0E0A\u0E37\u0E48\u0E2D\u0E44\u0E21\u0E48\u0E44\u0E14\u0E49\u0E17\u0E35\u0E48\u0E19\u0E35\u0E48"],
-      signType: ["type your name instead", "\u0E1E\u0E34\u0E21\u0E1E\u0E4C\u0E0A\u0E37\u0E48\u0E2D\u0E41\u0E17\u0E19"],
-      signDraw: ["draw instead", "\u0E27\u0E32\u0E14\u0E41\u0E17\u0E19"],
-      signName: ["your name", "\u0E0A\u0E37\u0E48\u0E2D\u0E02\u0E2D\u0E07\u0E04\u0E38\u0E13"],
-      numDec: ["Decrease {label}", "\u0E25\u0E14 {label}"],
-      numInc: ["Increase {label}", "\u0E40\u0E1E\u0E34\u0E48\u0E21 {label}"],
-      casPick: ["Select\u2026", "\u0E40\u0E25\u0E37\u0E2D\u0E01\u2026"],
-      casFind: ["Type to filter paths\u2026", "\u0E1E\u0E34\u0E21\u0E1E\u0E4C\u0E40\u0E1E\u0E37\u0E48\u0E2D\u0E01\u0E23\u0E2D\u0E07\u2026"],
-      casNone: ["No matching paths", "\u0E44\u0E21\u0E48\u0E1E\u0E1A\u0E23\u0E32\u0E22\u0E01\u0E32\u0E23\u0E17\u0E35\u0E48\u0E15\u0E23\u0E07\u0E01\u0E31\u0E19"],
-      casBack: ["Back", "\u0E22\u0E49\u0E2D\u0E19\u0E01\u0E25\u0E31\u0E1A"],
-      casSelect: ["Select {path}", "\u0E40\u0E25\u0E37\u0E2D\u0E01 {path}"]
     };
   }
 });
@@ -3205,7 +3214,7 @@ var init_import = __esm({
     init_words();
     init_words_import();
     fresh = (b) => ({ phase: b.done ? "done" : b.sheet ? "review" : "idle", id: b.sheet?.file.id ?? "", name: b.sheet?.file.name ?? "", size: b.sheet?.file.size ?? 0, part: 0, why: "", map: null, sheet: null, show: "all", open: false, seq: 0 });
-    say2 = (lang, key4, v = {}) => ((importWords[key4] ?? words2[key4])?.[lang === "th" ? 1 : 0] ?? key4).replace(/\{(\w+)\}/g, (_, k) => {
+    say2 = (lang, key4, v = {}) => ((importWords[key4] ?? words[key4])?.[lang === "th" ? 1 : 0] ?? key4).replace(/\{(\w+)\}/g, (_, k) => {
       const x = v[k];
       return typeof x === "number" ? x.toLocaleString("en-US") : x ?? "";
     });
@@ -3442,7 +3451,7 @@ init_words();
 init_clock();
 init_tree();
 var word = (lang, key4, vars4) => {
-  const s = words2[key4]?.[lang === "th" ? 1 : 0] ?? "";
+  const s = words[key4]?.[lang === "th" ? 1 : 0] ?? "";
   return vars4 ? s.replace(/\{(\w+)\}/g, (_, k) => String(vars4[k] ?? "")) : s;
 };
 var toneGlyph = /* @__PURE__ */ new Map([
@@ -4395,16 +4404,16 @@ function stack(f) {
   return { faces: faces2, more: total3 - faces2.length };
 }
 function said(f, th3 = false) {
-  const word7 = (k) => words2[k]?.[th3 ? 1 : 0] ?? "";
+  const word6 = (k) => words[k]?.[th3 ? 1 : 0] ?? "";
   const { faces: faces2, more } = stack(f);
   const names3 = faces2.map((p) => p.name);
-  if (more != null) return names3.join(", ") + word7("more").replace("{n}", String(more));
+  if (more != null) return names3.join(", ") + word6("more").replace("{n}", String(more));
   const last = names3.pop() ?? "";
-  return names3.length ? names3.join(", ") + word7("and") + last : last;
+  return names3.length ? names3.join(", ") + word6("and") + last : last;
 }
 function unread(r, th3 = false) {
   const n = r.badge == null ? "" : value(r.badge.text);
-  return n ? (words2["unread"]?.[th3 ? 1 : 0] ?? "{n}").replace("{n}", n) : "";
+  return n ? (words["unread"]?.[th3 ? 1 : 0] ?? "{n}").replace("{n}", n) : "";
 }
 var played = /* @__PURE__ */ new Set();
 function arrival(key4, on) {
@@ -6159,7 +6168,7 @@ function isChanged(x, current2) {
   const now2 = current2 !== void 0 && current2 !== null ? current2 : initialValue(x);
   return !matchesDefault(now2, defaultValue(x.default), currencyOf(x) != null);
 }
-function defaultNote(x, current2, word7) {
+function defaultNote(x, current2, word6) {
   if (!isChanged(x, current2) || x.default == null) return null;
   const label6 = defaultLabel(x.default);
   if (label6 != null) return label6;
@@ -6171,7 +6180,7 @@ function defaultNote(x, current2, word7) {
   else if (code2 != null && typeof v === "number") shown10 = `${code2} ${grouped2(String(v))}`;
   else if (typeof v === "boolean") shown10 = v ? "on" : "off";
   else shown10 = String(v);
-  return `${word7("default")} ${shown10}`;
+  return `${word6("default")} ${shown10}`;
 }
 
 // src/render/kind/form.ts
@@ -6325,7 +6334,7 @@ function presetSpan(p, today2, min, max) {
   const hi = Math.min(span3[1], (max ? num2(max) : null) ?? Infinity);
   return lo <= hi ? [iso2(lo), iso2(hi)] : null;
 }
-var presetLabel = (p, word7) => typeof p === "string" ? word7(TOKENS[p]?.[0] ?? "") : p.label;
+var presetLabel = (p, word6) => typeof p === "string" ? word6(TOKENS[p]?.[0] ?? "") : p.label;
 function monthOf(day3, by) {
   const n = num2(day3);
   if (n == null) return null;
@@ -8616,8 +8625,8 @@ var el3 = (tag3, cls, ...kids5) => {
 };
 var SWIPE = 80;
 var shown4 = /* @__PURE__ */ new WeakMap();
-var button = (cls, glyph2, label6) => {
-  const b = Object.assign(el3("button", cls, glyph2), { type: "button" });
+var button = (cls, glyph3, label6) => {
+  const b = Object.assign(el3("button", cls, glyph3), { type: "button" });
   b.setAttribute("aria-label", label6);
   return b;
 };
@@ -10196,19 +10205,26 @@ var sideIcon = (l) => [l.icon || l.label.slice(0, 1).toUpperCase(), /^[A-Z]{2}$/
 var sideCount = (b) => [b.count > 99 ? "99+" : String(b.count), `${b.count} ${b.tone === "bad" ? "need attention" : "new"}`];
 var isParent = (l) => "children" in l && !!l.children?.length;
 var isMenu = (l) => "menu" in l && !!l.menu?.length;
-function sideSheet(b, only, extra = [], word7 = "More", off2) {
+function sideSheet(b, only, extra = [], word6 = "More", off2) {
   const id = b.id ?? "side";
   const to2 = [];
   let n = 0;
   let here = null;
-  const row8 = (title3, go3, current2, badge5, bad = false) => {
+  const row8 = (title3, go3, current2, badge5, bad = false, muted3 = false) => {
     const rid = `${id}-r${n++}`;
     if (current2) here = rid;
-    const tap = go3 === null ? {} : { tap: { action: "side", values: { at: to2.push(go3) - 1 } }, accessory: "chevron" };
+    const at5 = go3 === null ? null : { action: "side", values: { at: to2.push(go3) - 1 } };
+    const own4 = at5 ? { tap: at5 } : {};
+    const tap = muted3 ? { muted: own4 } : { ...own4, ...at5 ? { accessory: "chevron" } : {} };
     return { type: "row", id: rid, title: title3, ...bad ? { style: "destructive" } : {}, ...badge5 ? { badge: { text: sideCount(badge5)[0], tone: badge5.tone === "bad" ? "bad" : null } } : {}, ...tap };
   };
   const named7 = (l) => l.icon && !sideIcon(l)[1] && !lineIcon(l.icon) ? `${l.icon}  ${l.label}` : l.label;
-  const list6 = (k, ls) => ls.length ? [{ type: "list", id: `${id}-${k}`, rows: ls.map((l) => row8(named7(l), l.href && linkable(l.href) ? l.href : null, l.current, l.badge)) }] : [];
+  const goes = (l) => {
+    const m = "muted" in l ? l.muted : null;
+    if (m) return m.tap ? { label: l.label, tap: m.tap } : null;
+    return l.href && linkable(l.href) ? l.href : null;
+  };
+  const list6 = (k, ls) => ls.length ? [{ type: "list", id: `${id}-${k}`, rows: ls.map((l) => row8(named7(l), goes(l), l.current, l.badge, false, "muted" in l && !!l.muted)) }] : [];
   const actList = (k, acts3) => acts3.length ? [{ type: "list", id: `${id}-${k}`, rows: acts3.map((a2) => row8(a2.label, actionOf(a2) && off2?.has(actionOf(a2) ?? "") ? null : a2, false, null, a2.tone === "bad")) }] : [];
   if (only) return { sheet: { id: `${id}-sheet`, title: only.label, blocks: isMenu(only) ? actList("only", only.menu) : list6("only", ("children" in only ? only.children : null) ?? []) }, to: to2, here };
   const { tabs } = sideTabs(b, extra.length > 0);
@@ -10224,7 +10240,7 @@ function sideSheet(b, only, extra = [], word7 = "More", off2) {
   const foot3 = [...list6("foot", footLeft.filter((l) => !isMenu(l))), ...footMenus];
   const rows5 = extra.map((t, i) => row8(t, i));
   const menu5 = rows5.length ? [{ type: "list", id: `${id}-menu`, rows: rows5 }] : [];
-  return { sheet: { id: `${id}-sheet`, title: word7, blocks: [...blocks3, ...foot3, ...menu5] }, to: to2, here };
+  return { sheet: { id: `${id}-sheet`, title: word6, blocks: [...blocks3, ...foot3, ...menu5] }, to: to2, here };
 }
 
 // src/render/kind/nav.ts
@@ -11341,8 +11357,8 @@ var figure2 = (f, cls) => {
   const tile = figureTileView(f, cls ? ` ${cls}` : "");
   if (tile) return tile;
   const s = String(f.state);
-  const { glyph: glyph2, word: word7, tone: tone4 } = figured(s);
-  return h4("span", cls ? `rsg ${s} ${cls}` : `rsg ${s}`, { role: "img", "aria-label": word7, title: word7 }, h4("i", `gl ${tone4}`, null, glyph2));
+  const { glyph: glyph3, word: word6, tone: tone4 } = figured(s);
+  return h4("span", cls ? `rsg ${s} ${cls}` : `rsg ${s}`, { role: "img", "aria-label": word6, title: word6 }, h4("i", `gl ${tone4}`, null, glyph3));
 };
 function inline(s, stages) {
   const [stage2, ...rest] = stages;
@@ -11368,7 +11384,7 @@ function CodeCopy({ text: text8, th: th3 }) {
       timer.current = setTimeout(() => say3(false), 1500);
     });
   };
-  return h4("button", "cpy", { type: "button", onClick: copy }, h4("span", "ctl-pill as-button-label", null, words2[said9 ? "copied" : "copy"]?.[th3 ? 1 : 0] ?? ""));
+  return h4("button", "cpy", { type: "button", onClick: copy }, h4("span", "ctl-pill as-button-label", null, words[said9 ? "copied" : "copy"]?.[th3 ? 1 : 0] ?? ""));
 }
 function md2(s, refs, th3 = false) {
   const link4 = new RegExp(String.raw`\[([^\]]+)\]\((https?:[^)\s]+)\)|(https?:\/\/[^\s<]*[^\s<.,;:!?)])|\b(${refs ? "t\\d+" : "(?!)"})\b`, "g");
@@ -12070,21 +12086,30 @@ function chips4({ b, hooks: hooks2 }) {
     else setMine(b.multi ? sel.includes(v) ? sel.filter((x) => x !== v) : [...sel, v] : [v]);
   };
   const chip3 = (o) => {
+    const mark4 = o.image && imageUrl(o.image) ? h4("img", "chip-icon", { src: o.image, alt: "" }) : iconMark2(o.icon, "chip-icon");
+    if (o.muted) return muted(o.label, o.value, o.muted, mark4, cx);
     const tv = toneVar(o.tone, "var(--l)");
     const cls = [sel.includes(o.value) ? "on as-tint" : "", o.tone ?? "", tv ? "toned" : ""].join(" ").trim();
-    const mark4 = o.image && imageUrl(o.image) ? h4("img", "chip-icon", { src: o.image, alt: "" }) : iconMark2(o.icon, "chip-icon");
     const own4 = { key: o.value, "aria-pressed": String(sel.includes(o.value)), style: tv ? { "--t": tv } : void 0, onClick: () => pick3(o) };
     const x = mark4 ? h4("button", cls, { ...own4, type: "button", "data-action": b.action ?? void 0 }, mark4, h4("span", "as-chip-label", null, o.label)) : btn4(o.label, cls, void 0, b.action, own4, false, "as-chip-label");
     return o.acts?.length ? h4("span", "tab", { key: o.value }, x, ...o.acts.map((a2, i) => act3(a2, i, b, cx))) : x;
   };
   return h4("div", b.across ? "chips across" : "chips", { ...hooks2, ref: ref3 }, ...settled2(b.settled, b.options.map(chip3)));
 }
-var word3 = /^[\w-]+$/;
+function muted(label6, key4, m, mark4, cx) {
+  const tap = m.tap;
+  const url2 = urlOf2(tap);
+  const own4 = { key: key4, "aria-label": word(cx.locale.lang, "unavailable", { label: label6 }), "data-action": sends3(tap) || void 0 };
+  const face8 = [mark4, h4("span", "as-chip-label", null, label6)];
+  if (url2) return h4("a", "btn muted", { ...own4, ...out(url2) }, ...face8);
+  return h4("button", "muted", { ...own4, type: "button", onClick: tap ? () => cx.tap(tap) : void 0 }, ...face8);
+}
+var glyph2 = /^[\w-]+$/;
 function act3(a2, i, b, cx) {
   const url2 = urlOf2(a2.tap);
   const go3 = () => a2.tap ? (haptic(a2.haptic), cx.tap(a2.tap)) : void cx.act({ action: a2.action ?? "", block: b.id, values: a2.values ?? {}, confirm: a2.confirm, haptic: a2.haptic, form: a2.form });
   const k = actionOf(a2);
-  const face8 = svgIcon2(a2.icon) ?? h4("span", "", null, a2.icon && !word3.test(a2.icon) ? a2.icon : a2.label);
+  const face8 = svgIcon2(a2.icon) ?? h4("span", "", null, a2.icon && !glyph2.test(a2.icon) ? a2.icon : a2.label);
   const own4 = { key: i, "aria-label": a2.label, title: a2.label, "data-action": sends3(a2.tap, a2.action), "data-act": k || void 0 };
   if (url2) return h4("a", "btn ia", { ...own4, ...out(url2) }, face8);
   return h4("button", "ia", { ...own4, type: "button", disabled: k !== void 0 && cx.v.acts.has(k) || void 0, onClick: go3 }, face8);
@@ -12518,7 +12543,7 @@ var import_react37 = __toESM(require_react(), 1);
 
 // react/src/fields/_view.ts
 init_words();
-var word4 = (c, key4) => words2[key4]?.[c.locale.lang === "th" ? 1 : 0] ?? "";
+var word3 = (c, key4) => words[key4]?.[c.locale.lang === "th" ? 1 : 0] ?? "";
 
 // react/src/fields/_rich.ts
 var import_react17 = __toESM(require_react(), 1);
@@ -12577,10 +12602,10 @@ function Editor({ locale, attrs, value: value3, put, rich: rich2, hidden: hidden
     e.style.height = "auto";
     if (e.offsetHeight) e.style.height = `${Math.min(e.scrollHeight + e.offsetHeight - e.clientHeight, e.offsetHeight * 2)}px`;
   }, [value3, hidden4]);
-  const bar6 = rich2 ? h4("span", "rtb", { role: "toolbar", "aria-label": word4({ locale }, "format") }, ...tools2.map(([key4, face8, edit2]) => h4("button", `rtk rt-${key4}`, {
+  const bar6 = rich2 ? h4("span", "rtb", { role: "toolbar", "aria-label": word3({ locale }, "format") }, ...tools2.map(([key4, face8, edit2]) => h4("button", `rtk rt-${key4}`, {
     type: "button",
     key: key4,
-    "aria-label": word4({ locale }, key4),
+    "aria-label": word3({ locale }, key4),
     onMouseDown: (e) => e.preventDefault(),
     onClick: () => {
       const t = ref3.current;
@@ -12637,7 +12662,7 @@ function Copy({ text: text8, c }) {
     say3(true);
     setTimeout(() => say3(false), 1500);
   });
-  return h4("button", "fet", { type: "button", onClick: copy }, h4("span", "as-button-label", null, word4(c, said9 ? "copied" : "copy")));
+  return h4("button", "fet", { type: "button", onClick: copy }, h4("span", "as-button-label", null, word3(c, said9 ? "copied" : "copy")));
 }
 var edged2 = (t, text8, c, pre, suf, invalid, ...tools3) => h4("span", "fed", { "aria-invalid": invalid, onMouseDown: focusFrame }, pre, t, suf, ...tools3, text8 !== null ? (0, import_react18.createElement)(Copy, { text: text8, c }) : null);
 
@@ -12669,7 +12694,7 @@ function Box({ x, c, attrs, lines: lines6 }) {
       "span",
       "sgt rtp",
       { role: "radiogroup", "aria-label": x.label ?? x.name },
-      ...["write", "preview"].map((key4) => h4("label", "", { key: key4 }, h4("input", "", { type: "radio", name: `${c.key}${x.name}~view`, value: key4, checked: preview === (key4 === "preview"), onChange: () => setPreview(key4 === "preview") }), h4("span", "", null, word4(c, key4))))
+      ...["write", "preview"].map((key4) => h4("label", "", { key: key4 }, h4("input", "", { type: "radio", name: `${c.key}${x.name}~view`, value: key4, checked: preview === (key4 === "preview"), onChange: () => setPreview(key4 === "preview") }), h4("span", "", null, word3(c, key4))))
     ) : null;
     return h4(
       "span",
@@ -12796,7 +12821,7 @@ function lists(b) {
   const { x, c, q, sep: sep2, trail: trail4 } = b;
   if (q.trim()) {
     const hits2 = casFound(x, q);
-    if (!hits2.length) return [h4("p", "csz", { key: "none" }, word4(c, "casNone"))];
+    if (!hits2.length) return [h4("p", "csz", { key: "none" }, word3(c, "casNone"))];
     return [h4("div", "csl wide", { key: "hits", role: "listbox" }, ...hits2.map((p) => row4(b, { value: p.values[p.values.length - 1] ?? "", label: "" }, p.values.slice(0, -1), false, p.labels.join(sep2))))];
   }
   return casColumns(x, trail4).map((level2, n) => {
@@ -12820,8 +12845,8 @@ function menu3(b, id, open2, find4) {
   const { x, c, q, sep: sep2, trail: trail4 } = b;
   if (!open2) return h4("div", "csm", { id, role: "group", "aria-label": x.label ?? x.name, hidden: true }, h4("div", "csh", null), find4, h4("div", "csc", null), h4("div", "csf", null));
   const up = casLabels(x, trail4);
-  const back2 = h4("button", "csb", { type: "button", hidden: !trail4.length || !!q.trim(), "aria-label": word4(c, "casBack"), onClick: () => b.setTrail(trail4.slice(0, -1)) }, `\u2039 ${up[up.length - 2] ?? word4(c, "casBack")}`);
-  const pick3 = h4("button", "csk", { type: "button", hidden: !x.change_on_select || !trail4.length, onClick: () => b.commit(trail4, true) }, fill2(word4(c, "casSelect"), { path: up.join(sep2) }));
+  const back2 = h4("button", "csb", { type: "button", hidden: !trail4.length || !!q.trim(), "aria-label": word3(c, "casBack"), onClick: () => b.setTrail(trail4.slice(0, -1)) }, `\u2039 ${up[up.length - 2] ?? word3(c, "casBack")}`);
+  const pick3 = h4("button", "csk", { type: "button", hidden: !x.change_on_select || !trail4.length, onClick: () => b.commit(trail4, true) }, fill2(word3(c, "casSelect"), { path: up.join(sep2) }));
   return h4("div", "csm", { id, role: "group", "aria-label": x.label ?? x.name, hidden: !open2 }, h4("div", "csh", null, back2, h4("span", "csn", null, up[up.length - 1] ?? x.label ?? x.name)), find4, h4("div", "csc", null, ...lists(b)), h4("div", "csf", null, pick3));
 }
 function Cascade({ x, c, attrs }) {
@@ -12837,11 +12862,11 @@ function Cascade({ x, c, attrs }) {
   const b = { x, c, value: value3, trail: trail4, q, sep: casSeparator(x), commit, setTrail, setOpen };
   const id = `${c.key + x.name}:menu`;
   const labels = casLabels(x, value3);
-  const shown10 = labels.length ? labels.flatMap((l, n) => [n ? h4("span", "css", { key: `s${n}` }, b.sep) : null, h4("span", n === labels.length - 1 ? "csn" : "csa", { key: `l${n}` }, l)]) : [h4("span", "csa", { key: "e" }, x.placeholder ?? word4(c, "casPick"))];
-  const find4 = casSearched(x) ? h4("input", "csq", { type: "search", value: q, placeholder: word4(c, "casFind"), "aria-label": word4(c, "casFind"), autoComplete: "off", onChange: (e) => setQ(e.target.value) }) : null;
+  const shown10 = labels.length ? labels.flatMap((l, n) => [n ? h4("span", "css", { key: `s${n}` }, b.sep) : null, h4("span", n === labels.length - 1 ? "csn" : "csa", { key: `l${n}` }, l)]) : [h4("span", "csa", { key: "e" }, x.placeholder ?? word3(c, "casPick"))];
+  const find4 = casSearched(x) ? h4("input", "csq", { type: "search", value: q, placeholder: word3(c, "casFind"), "aria-label": word3(c, "casFind"), autoComplete: "off", onChange: (e) => setQ(e.target.value) }) : null;
   const keys5 = (e) => keyed2(b, e) && (e.preventDefault(), e.stopPropagation());
   const face8 = h4("button", "cst", { type: "button", disabled: attrs["disabled"], role: "combobox", "aria-haspopup": "listbox", "aria-expanded": String(open2), "aria-controls": id, "aria-label": x.label ?? x.name, "aria-description": attrs["aria-description"], onClick: () => (setTrail(value3), setQ(""), setOpen(!open2)) }, h4("span", "csp", null, ...shown10), h4("span", "csv", { "aria-hidden": "true" }, "\u25BE"));
-  const clear = x.clear && value3.length ? h4("button", "csx", { type: "button", "aria-label": word4(c, "clear"), onClick: () => commit([], true) }, "\u2715") : null;
+  const clear = x.clear && value3.length ? h4("button", "csx", { type: "button", "aria-label": word3(c, "clear"), onClick: () => commit([], true) }, "\u2715") : null;
   const held6 = (0, import_react20.createElement)("input", { type: "hidden", hidden: true, value: JSON.stringify(value3), "data-draft": c.key + x.name, "data-was": JSON.stringify(x.value ?? []) });
   return h4("span", "cs", { "data-field": x.name, "aria-invalid": attrs["aria-invalid"], onKeyDown: keys5 }, face8, clear, held6, menu3(b, id, open2, find4), x.error ? h4("span", "fe", null, x.error) : null);
 }
@@ -12869,7 +12894,7 @@ var colour6 = {
 // react/src/fields/date.ts
 var import_react22 = __toESM(require_react(), 1);
 var day2 = (x, c, attrs, value3, was, put) => {
-  const face8 = h4("span", value3 ? "dtv" : "dtv none", { "aria-hidden": "true" }, value3 ? dayShown(value3, c.locale) : word4(c, "day"));
+  const face8 = h4("span", value3 ? "dtv" : "dtv none", { "aria-hidden": "true" }, value3 ? dayShown(value3, c.locale) : word3(c, "day"));
   const at5 = { type: "date", min: x.min ?? void 0, max: x.max ?? void 0, value: value3, "data-was": was, "data-draft": c.key + x.name };
   const i = (0, import_react22.createElement)("input", { ...attrs, ...at5, onClick: (e) => e.currentTarget.showPicker(), onChange: (e) => put(e.target.value) });
   return h4("span", "dtf", { "aria-invalid": attrs["aria-invalid"] }, face8, i);
@@ -12883,7 +12908,7 @@ function Range({ x, c, attrs }) {
   const [open2, setOpen] = (0, import_react22.useState)(false);
   const [first4, setFirst] = (0, import_react22.useState)("");
   const [pending, setPending] = (0, import_react22.useState)(null);
-  const w2 = (k) => word4(c, k);
+  const w2 = (k) => word3(c, k);
   const e = ends2(value3);
   const span3 = (p) => presetSpan(p, c.locale.today, x.min, x.max)?.join("/");
   const commit = (v) => (c.put(v), setPending(null), setOpen(false));
@@ -12906,7 +12931,7 @@ function Range({ x, c, attrs }) {
     };
     return h4("button", cls, { key: d3, type: "button", "aria-label": dayShown(d3, c.locale), "aria-pressed": String(cap || inside2), disabled: !!x.min && d3 < x.min || !!x.max && d3 > x.max, onClick: click }, String(Number(d3.slice(8))));
   };
-  const arrow = (on, glyph2, k, by) => h4("button", "dtn", { type: "button", hidden: !on, "aria-label": w2(k), onClick: () => setFirst(monthOf(first4, by) ?? first4) }, glyph2);
+  const arrow = (on, glyph3, k, by) => h4("button", "dtn", { type: "button", hidden: !on, "aria-label": w2(k), onClick: () => setFirst(monthOf(first4, by) ?? first4) }, glyph3);
   const month = (start2, prev, next) => h4(
     "div",
     "dtmo",
@@ -12954,7 +12979,7 @@ function Stepper({ x, c, attrs }) {
     else put(n);
   };
   const base2 = now2 ?? x.min ?? 0;
-  const cap = (up) => h4("button", "nb", { type: "button", disabled: still5 || !numCan(x, base2, up), "aria-label": fill2(word4(c, up ? "numInc" : "numDec"), { label: label6 }), onClick: () => put(numStepped(x, base2, up ? 1 : -1)) }, up ? "+" : "\u2212");
+  const cap = (up) => h4("button", "nb", { type: "button", disabled: still5 || !numCan(x, base2, up), "aria-label": fill2(word3(c, up ? "numInc" : "numDec"), { label: label6 }), onClick: () => put(numStepped(x, base2, up ? 1 : -1)) }, up ? "+" : "\u2212");
   const keys5 = (e) => {
     const n = still5 ? null : numKeyed(x, e.key, e.shiftKey, base2);
     if (n != null) {
@@ -13052,7 +13077,7 @@ function useCombo(x, c) {
 }
 function Combo({ x, c, attrs }) {
   const s = useCombo(x, c);
-  const w2 = (k) => word4(c, k);
+  const w2 = (k) => word3(c, k);
   const id = `${c.key + x.name}:list`;
   const chip3 = (o) => h4("span", "chip", { key: o }, h4("span", "", null, o), h4("button", "cbx", { type: "button", "aria-label": fill2(w2("pickDrop"), { x: o }), onClick: () => s.drop(o) }));
   const add = (n) => n === s.hits.length;
@@ -13083,7 +13108,7 @@ var picker3 = {
     if (!segs && x.clear) {
       const now3 = c.value == null ? String(x.value ?? "") : String(c.value);
       const s = (0, import_react25.createElement)("select", { ...attrs, value: now3, onChange: (e) => c.put(e.target.value) }, ...["", ...choices(x)].map((o) => (0, import_react25.createElement)("option", { key: o, value: o }, o)));
-      return h4("span", "pk", { "aria-invalid": attrs["aria-invalid"] }, s, (0, import_react25.createElement)("button", { type: "button", className: "fx", "aria-label": word4(c, "clear"), onClick: () => c.put("") }));
+      return h4("span", "pk", { "aria-invalid": attrs["aria-invalid"] }, s, (0, import_react25.createElement)("button", { type: "button", className: "fx", "aria-label": word3(c, "clear"), onClick: () => c.put("") }));
     }
     if (!segs) return (0, import_react25.createElement)("select", { ...attrs, value: empty2(c.value) ? choices(x)[0] : String(c.value), onChange: (e) => c.put(e.target.value) }, ...choices(x).map((o) => (0, import_react25.createElement)("option", { key: o, value: o }, o)));
     const now2 = empty2(c.value) ? String(x.value ?? "") : String(c.value);
@@ -13120,7 +13145,7 @@ function item2(line7, r, w2, drop2, again, more = []) {
 function Upload({ x: field4, c, attrs }) {
   const photo = field4.style === "photo";
   const x = photo ? { ...field4, many: false, accept: field4.accept?.length ? field4.accept : ["image"] } : field4;
-  const w2 = (k) => word4(c, k);
+  const w2 = (k) => word3(c, k);
   const [rows5, setRows] = (0, import_react26.useState)(() => held3(x));
   const live3 = (0, import_react26.useRef)(rows5);
   const input5 = (0, import_react26.useRef)(null);
@@ -13177,7 +13202,7 @@ var upload2 = {
 
 // react/src/fields/scan.ts
 function Scan2({ x, c, attrs }) {
-  const w2 = (k) => word4(c, k), label6 = x.label ?? x.name, off2 = !c.file;
+  const w2 = (k) => word3(c, k), label6 = x.label ?? x.name, off2 = !c.file;
   const [rows5, setRows] = (0, import_react27.useState)(() => scanHeld(x));
   const live3 = (0, import_react27.useRef)(rows5), kept5 = (0, import_react27.useRef)(void 0);
   const changed = (next) => {
@@ -13217,7 +13242,7 @@ var scan2 = {
 // react/src/fields/search.ts
 var import_react28 = __toESM(require_react(), 1);
 function Search({ x, c, attrs }) {
-  const w2 = (k) => word4(c, k);
+  const w2 = (k) => word3(c, k);
   const [busy3, setBusy] = (0, import_react28.useState)(false);
   const out2 = (0, import_react28.useRef)(c.send);
   out2.current = c.send;
@@ -13262,15 +13287,15 @@ function Shown({ x, c, attrs }) {
   const [shown10, show3] = (0, import_react29.useState)(false);
   const value3 = c.value == null ? "" : String(c.value);
   const pair3 = affixPair(x, c, attrs);
-  const t = h4("input", "", { ...pair3.attrs, type: shown10 ? "text" : "password", value: value3, placeholder: word4(c, "set"), autoComplete: "off", "data-was": "", onChange: (e) => c.put(e.target.value) });
-  const eye = h4("button", "fet", { type: "button", "aria-pressed": String(shown10), onClick: () => show3(!shown10) }, h4("span", "as-button-label", null, word4(c, shown10 ? "conceal" : "reveal")));
+  const t = h4("input", "", { ...pair3.attrs, type: shown10 ? "text" : "password", value: value3, placeholder: word3(c, "set"), autoComplete: "off", "data-was": "", onChange: (e) => c.put(e.target.value) });
+  const eye = h4("button", "fet", { type: "button", "aria-pressed": String(shown10), onClick: () => show3(!shown10) }, h4("span", "as-button-label", null, word3(c, shown10 ? "conceal" : "reveal")));
   return edged2(t, value3, c, pair3.pre, pair3.suf, attrs["aria-invalid"], eye);
 }
 var secret3 = {
   draw: (x, c, attrs) => {
     if (x.set && x.reveal && x.value) return (0, import_react29.createElement)(Shown, { x, c, attrs });
     const pair3 = affixPair(x, c, attrs);
-    const t = input2({ name: x.name }, c, pair3.attrs, true, x.set ? word4(c, "set") : x.placeholder ?? word4(c, "unset"));
+    const t = input2({ name: x.name }, c, pair3.attrs, true, x.set ? word3(c, "set") : x.placeholder ?? word3(c, "unset"));
     return pair3.pre || pair3.suf ? edged2(t, null, c, pair3.pre, pair3.suf, attrs["aria-invalid"]) : t;
   },
   sent: (_x, v) => v === "" || v == null ? void 0 : v
@@ -13283,7 +13308,7 @@ function Signature({ x, c, attrs }) {
   const mount = (box6) => {
     if (!box6 || made2.current) return;
     made2.current = true;
-    signing(box6, x, { w: (k) => word4(c, k), file: c.file, about: { screen: c.screen, block: c.block, field: x.name }, changed: (sent5, busy3) => c.hold(sent5, busy3) });
+    signing(box6, x, { w: (k) => word3(c, k), file: c.file, about: { screen: c.screen, block: c.block, field: x.name }, changed: (sent5, busy3) => c.hold(sent5, busy3) });
   };
   return h4("div", "fu sig", { ref: mount, role: "group", "data-field": x.name, "aria-label": x.label ?? x.name, "aria-invalid": attrs["aria-invalid"] });
 }
@@ -13334,7 +13359,7 @@ var time2 = {
   draw(x, c, attrs) {
     const start2 = x.value ?? "";
     const now2 = typeof c.value === "string" ? c.value : start2;
-    const face8 = h4("span", now2 ? "dtv" : "dtv none", { "aria-hidden": "true" }, now2 || word4(c, "time"));
+    const face8 = h4("span", now2 ? "dtv" : "dtv none", { "aria-hidden": "true" }, now2 || word3(c, "time"));
     const at5 = {
       type: "time",
       min: x.min ?? void 0,
@@ -13475,7 +13500,7 @@ function Numpad({ b }) {
   const named7 = padFields(b).map((x) => x.name).join("\n");
   const paint2 = () => setCan({ undo: p.edits.current.length > 0, next: padNext(inputsOf(box6, named7).map((i) => i.value), p.at.current) != null });
   usePadWatch(box6, named7, p, paint2);
-  const w2 = (k) => word4(cx, k);
+  const w2 = (k) => word3(cx, k);
   const off2 = (key4) => key4 === "undo" && !can.undo || key4 === "next" && !can.next || void 0;
   const tap = (key4) => (press3(p, inputsOf(box6, named7), key4), paint2());
   return h4(
@@ -13483,7 +13508,7 @@ function Numpad({ b }) {
     "numpad",
     { ref: box6, role: "group", "aria-label": w2("numpad") },
     ...padKeys.map(
-      ([key4, glyph2, say3]) => h4("button", `pk${glyph2 ? "" : ` ${key4}`}`, { key: key4, type: "button", "aria-label": say3 ? w2(say3) : void 0, disabled: off2(key4), onMouseDown: keep2, onClick: () => tap(key4) }, h4("span", "as-button-label", null, glyph2 ?? w2(say3 ?? "")))
+      ([key4, glyph3, say3]) => h4("button", `pk${glyph3 ? "" : ` ${key4}`}`, { key: key4, type: "button", "aria-label": say3 ? w2(say3) : void 0, disabled: off2(key4), onMouseDown: keep2, onClick: () => tap(key4) }, h4("span", "as-button-label", null, glyph3 ?? w2(say3 ?? "")))
     )
   );
 }
@@ -13517,7 +13542,7 @@ var fieldAttrs = (x, cx, label6, nameIt, desc) => ({
 });
 function field2(x, key4, cx, held6, shown10) {
   const v = viewOf(x);
-  const w2 = (k) => word4(cx, k);
+  const w2 = (k) => word3(cx, k);
   const now2 = cx.held(x.name, held6.form);
   const chg = isChanged(x, now2);
   const def = defaultNote(x, now2, w2);
@@ -13609,7 +13634,7 @@ function form2({ b, hooks: hooks2 }) {
 }
 function waiting(b, allFields, cx, waits3) {
   const all = Object.values(waits3), up = all.reduce((n, w2) => n + w2.up, 0), bad = all.some((w2) => w2.failed > 0);
-  const line7 = bad ? word4(cx, "stuck") : up ? fill2(word4(cx, up > 1 ? "waitN" : "wait1"), { n: up }) : "";
+  const line7 = bad ? word3(cx, "stuck") : up ? fill2(word3(cx, up > 1 ? "waitN" : "wait1"), { n: up }) : "";
   const wait = allFields.some((x) => viewOf(x).waits) ? h4("span", `say-busy${bad ? " bad" : ""}`, null, line7) : null;
   return [up > 0 || bad || holding(allFields, cx, b.id ?? ""), wait];
 }
@@ -14700,7 +14725,7 @@ function useReorder(ref3, b, on) {
 function shape2(b, cx) {
   const s = cx.seek[b.id ?? ""];
   const rows5 = s?.q ? b.rows.filter((r) => hits(said3(r), s.q)) : b.rows;
-  const none2 = s?.q && !s.n ? h4("div", "lsm sm", null, fill2(word4(cx, "nomatch"), { q: s.q }), " ", btn4(word4(cx, "clear"), "", void 0, void 0, { onClick: () => cx.put(s.name, "") })) : null;
+  const none2 = s?.q && !s.n ? h4("div", "lsm sm", null, fill2(word3(cx, "nomatch"), { q: s.q }), " ", btn4(word3(cx, "clear"), "", void 0, void 0, { onClick: () => cx.put(s.name, "") })) : null;
   const wide2 = Math.max(0, ...b.rows.filter((r) => r.type === "row").map((r) => drawn2(r.figure)));
   const pairs2 = b.style === "pairs";
   const faces2 = wide2 > 1 ? { "--faces": String(wide2) } : void 0;
@@ -14877,7 +14902,7 @@ function face5(b, attrs) {
 function head5(b, th3) {
   const group3 = b.look === "group";
   if (b.activity?.shimmer || b.role === "owner") return null;
-  const asks2 = b.mood === "needs-you" ? h4("span", "b-sr", null, words2["asks"]?.[th3 ? 1 : 0] ?? "") : null;
+  const asks2 = b.mood === "needs-you" ? h4("span", "b-sr", null, words["asks"]?.[th3 ? 1 : 0] ?? "") : null;
   return h4("div", "mh", null, h4("span", "mn b-message__name", null, b.name, asks2), group3 ? null : h4("span", "mr", null, roleWord(b.role)), b.time ? h4("time", "mt", null, b.time) : null);
 }
 function chip2(r, was, live3, send3) {
@@ -15046,32 +15071,43 @@ var icon2 = (l) => {
   const [g, initials] = sideIcon(l);
   return h4("i", initials ? "sdi av" : "sdi", { "aria-hidden": "true" }, g);
 };
-var link2 = (l, child, cls = "sdk") => h4(
-  linkable(l.href ?? "") ? "a" : "span",
-  cls,
-  { href: linkable(l.href ?? "") ? l.href ?? void 0 : void 0, "aria-current": l.current ? "page" : void 0, title: l.label },
-  child ? null : icon2(l),
-  h4("span", "sdl", null, l.label),
-  badge3(l.badge)
-);
-function parent(l, id) {
+var muted2 = (l, cx) => {
+  const m = "muted" in l ? l.muted : null;
+  if (!m) return null;
+  const tap = m.tap;
+  const url2 = urlOf2(tap);
+  const own4 = { "aria-label": word(cx.locale.lang, "unavailable", { label: l.label }), "data-action": sends3(tap) || void 0 };
+  return url2 ? ["a", { ...own4, href: url2 }] : ["button", { ...own4, type: "button", onClick: tap ? () => cx.tap(tap) : void 0 }];
+};
+var link2 = (l, child, cx, cls = "sdk") => {
+  const m = muted2(l, cx);
+  const kids5 = [child ? null : icon2(l), h4("span", "sdl", null, l.label), badge3(l.badge)];
+  if (m) return h4(m[0], `${cls} muted`, { ...m[1], "aria-current": l.current ? "page" : void 0, title: l.label }, ...kids5);
+  return h4(
+    linkable(l.href ?? "") ? "a" : "span",
+    cls,
+    { href: linkable(l.href ?? "") ? l.href ?? void 0 : void 0, "aria-current": l.current ? "page" : void 0, title: l.label },
+    ...kids5
+  );
+};
+function parent(l, id, cx) {
   const kids5 = l.children ?? [];
   const inner = kids5.some((k) => k.current);
   const open2 = l.open === true || inner;
   return [
     h4("button", inner ? "sdk in" : "sdk", { key: "b", type: "button", "aria-controls": id, "aria-expanded": String(open2), title: l.label }, icon2(l), h4("span", "sdl", null, l.label), badge3(l.badge), h4("i", "sdc", { "aria-hidden": "true" }, "\u25B8")),
-    h4("ul", "sdsub", { key: "u", id, hidden: !open2 || void 0 }, ...kids5.map((k) => h4("li", "", null, link2(k, true))))
+    h4("ul", "sdsub", { key: "u", id, hidden: !open2 || void 0 }, ...kids5.map((k) => h4("li", "", null, link2(k, true, cx))))
   ];
 }
 var button4 = (cls, name, ...text8) => h4("button", cls, { type: "button", "aria-label": name }, ...text8.map((t) => h4("span", "", null, t)));
-var groupList = (b, id) => b.groups.flatMap(
+var groupList = (b, id, cx) => b.groups.flatMap(
   (g, gi) => g.links.length ? [
     h4(
       "section",
       "sdgr",
       { "aria-labelledby": g.title ? `${id}-t${gi}` : void 0 },
       g.title ? h4("h3", "sdgt", { id: `${id}-t${gi}` }, g.title) : null,
-      h4("ul", "", null, ...g.links.map((l, li2) => h4("li", "", null, ...l.children ? parent(l, `${id}-g${gi}-${li2}`) : [link2(l, false)])))
+      h4("ul", "", null, ...g.links.map((l, li2) => h4("li", "", null, ...l.children ? parent(l, `${id}-g${gi}-${li2}`, cx) : [link2(l, false, cx)])))
     )
   ] : []
 );
@@ -15110,14 +15146,14 @@ function sidebar2({ b, hooks: hooks2 }) {
   parents.current.clear();
   const tab = (l) => {
     const has2 = "children" in l && !!l.children || "menu" in l && !!l.menu?.length;
-    if (!has2) return link2(l, false);
+    if (!has2) return link2(l, false, cx);
     const inner = "children" in l && l.children?.some((k) => k.current);
     parents.current.set(l.label, l);
     return opener4(inner ? "sdk sdm in" : "sdk sdm", l.label, icon2(l), h4("span", "sdl", null, l.label), badge3(l.badge));
   };
-  const groups3 = groupList(b, id);
+  const groups3 = groupList(b, id, cx);
   const phone2 = b.phone === "drawer";
-  const foot3 = b.footer?.length ? h4("div", "sdf", null, h4("ul", "", null, ...b.footer.map((l, fi) => h4("li", "", null, l.menu?.length ? menu2(`foot-${fi}`, l.label, l.menu, "sdk", { block: b.id, title: l.label, kids: [icon2(l), h4("span", "sdl", null, l.label), badge3(l.badge)] }) : link2(l, false))))) : null;
+  const foot3 = b.footer?.length ? h4("div", "sdf", null, h4("ul", "", null, ...b.footer.map((l, fi) => h4("li", "", null, l.menu?.length ? menu2(`foot-${fi}`, l.label, l.menu, "sdk", { block: b.id, title: l.label, kids: [icon2(l), h4("span", "sdl", null, l.label), badge3(l.badge)] }) : link2(l, false, cx))))) : null;
   return h4(
     "div",
     "sd",
@@ -15127,7 +15163,7 @@ function sidebar2({ b, hooks: hooks2 }) {
       "div",
       "sdp",
       { id, ...asDrawer2(phone2, id) },
-      h4("div", "sdh", null, b.brand ? link2(b.brand, false, "sdk sdb") : null, button4("sdpin", word(lang, "pinSide"), word(lang, "pin"), word(lang, "unpin"))),
+      h4("div", "sdh", null, b.brand ? link2(b.brand, false, cx, "sdk sdb") : null, button4("sdpin", word(lang, "pinSide"), word(lang, "pin"), word(lang, "unpin"))),
       h4("div", "sdg", null, ...groups3.length ? groups3 : [h4("p", "empty", null, b.empty ?? "No pages yet")]),
       foot3
     ),
@@ -15703,14 +15739,14 @@ function round3(d3, now2, cx) {
   const body7 = now2 && (d3.lane || d3.blocks?.length || links.length) ? h4("div", "rdb", null, ...lane2, ...kids4(d3.blocks), links.length ? h4("div", "rdk", null, ...link4) : null) : null;
   return h4("li", `rd ${d3.state}${now2 ? " now" : ""}`, null, h4("i", "rdm", { "aria-label": d3.state }), h4("div", "rdx", null, l, body7));
 }
-var word5 = /^[\w-]+$/;
+var word4 = /^[\w-]+$/;
 var go = (x, block, cx) => () => x.tap ? (haptic(x.haptic), cx.tap(x.tap)) : void cx.act({ action: x.action ?? "", block, values: x.values ?? {}, confirm: x.confirm, haptic: x.haptic, form: x.form });
 function pressable2(a2, i, block, cx, more = "") {
   const url2 = urlOf2(a2.tap);
   const bad = [a2.tone === "bad" ? "bad" : "", more].filter(Boolean).join(" ");
   if (!a2.icon) return (0, import_react66.createElement)(import_react66.Fragment, { key: i }, act2(a2, bad, cx, url2, url2 ? void 0 : go(a2, block, cx)));
   const k = actionOf(a2);
-  const face8 = svgIcon2(a2.icon) ?? h4("span", "as-button-label", null, word5.test(a2.icon) ? a2.label : a2.icon);
+  const face8 = svgIcon2(a2.icon) ?? h4("span", "as-button-label", null, word4.test(a2.icon) ? a2.label : a2.icon);
   const own4 = {
     key: i,
     "aria-label": a2.label,
@@ -15745,7 +15781,7 @@ function trail3(b, cx) {
   const url2 = a2 ? urlOf2(a2.tap) : void 0;
   return h4("span", "rb b-row__trail", { onClick: (e) => e.stopPropagation() }, a2 ? act2(a2, a2.tone === "bad" ? "bad" : "", cx, url2, url2 ? void 0 : go(a2, b.id, cx)) : null, more, folded3);
 }
-var dot = (b, cx) => b.unread ? h4("i", "rud b-row__unread", { role: "img", "aria-label": words2["dot"]?.[cx.locale.lang === "th" ? 1 : 0] ?? "" }) : null;
+var dot = (b, cx) => b.unread ? h4("i", "rud b-row__unread", { role: "img", "aria-label": words["dot"]?.[cx.locale.lang === "th" ? 1 : 0] ?? "" }) : null;
 function useFold(me, on) {
   (0, import_react66.useEffect)(() => {
     const r = me.current;
@@ -15777,14 +15813,14 @@ function row5({ b, hooks: hooks2 }) {
   useFold(me, !!b.buttons?.length);
   const lifted = peeking ? (0, import_react66.createElement)(Peek, { key: "peek", b, from: () => me.current, done: () => setPeeking(false) }) : null;
   const toggle5 = () => setFlip((f) => !f);
-  const cls = `row${b.style === "link" ? " link" : ""}${b.sticky ? " sticky" : ""}${b.indent ? " in" + Math.min(b.indent, 3) : ""}`;
+  const cls = `row${b.style === "link" ? " link" : ""}${b.sticky ? " sticky" : ""}${b.indent ? " in" + Math.min(b.indent, 3) : ""}${b.muted ? " muted" : ""}`;
   const rounds = b.rounds ?? [];
   const last = rounds[rounds.length - 1];
   const open2 = last !== void 0 && last.state === "needs" !== flip2;
   const sub = b.subtitle == null || open2 ? null : typeof b.subtitle === "string" ? { text: b.subtitle } : b.subtitle;
   const stv = toneVar(sub?.tone);
   const badge5 = b.badge ? [" ", badge2("b-row__badge", b.badge, cx)] : [];
-  const changed = word4(cx, "changed");
+  const changed = word3(cx, "changed");
   const changedDot = b.changed ? h4("span", "b-changed", { role: "img", "aria-label": changed, title: changed }) : null;
   const barStyle = b.bar ? (() => {
     const v = percent2(b.bar);
@@ -15805,10 +15841,11 @@ function row5({ b, hooks: hooks2 }) {
     const r = h4("div", `${cls} tap`, { ...id, ref: me, "aria-expanded": String(open2), ...press2(toggle5) }, ...parts2, h4("span", "rc", null, "\u203A"));
     return h4("div", `rr${open2 ? " open" : ""}`, hooks2, r, open2 ? h4("ol", "rds", null, ...rounds.map((d3) => round3(d3, d3 === last, cx))) : null);
   }
-  const url2 = urlOf2(b.tap);
+  const tap = b.muted ? b.muted.tap : b.tap;
+  const url2 = urlOf2(tap);
   const swipe = b.swipe ?? [];
-  const tapped = !url2 && (b.tap != null || swipe.length > 0);
-  const own4 = { ...id, ref: me, ...tapped ? { "data-action": sends3(b.tap), ...press2(() => b.tap ? cx.tap(b.tap) : toggle5()) } : null };
+  const tapped = !url2 && (tap != null || swipe.length > 0);
+  const own4 = { ...id, ref: me, ...tapped ? { "data-action": sends3(tap), ...press2(() => tap ? cx.tap(tap) : toggle5()) } : null };
   const rc = url2 || tapped ? `${cls} tap` : cls;
   if (!swipe.length) return url2 ? h4("a", `${rc}${tile}`, { ...hooks2, ...own4, ...out(url2) }, ...parts2, lifted) : h4("div", `${rc}${tile}`, { ...hooks2, ...own4 }, ...parts2, lifted);
   const touch = { onTouchStart: (e) => x0.current = e.touches[0]?.clientX ?? x0.current, onTouchEnd: (e) => x0.current - (e.changedTouches[0]?.clientX ?? x0.current) > 40 && !flip2 && toggle5() };
@@ -17197,7 +17234,7 @@ function bar5(b, row8, x, y, gap, ax, wires) {
       const show3 = (span3) => {
         const [a2, z] = span3 ? [day(span3.start) ?? s, day(span3.end) ?? e] : [s, e];
         const px5 = ax.lane() / ax.n;
-        const text8 = span3 ? words(span3.start, span3.end) : g.dataset["phase"] === "dragging" ? "no drop here" : "";
+        const text8 = span3 ? words2(span3.start, span3.end) : g.dataset["phase"] === "dragging" ? "no drop here" : "";
         if (part3 !== "body") return shown9(gh, tg, home, span3 ? clip(a2, z, ax) : null, px5, text8);
         we.style.transform = span3 ? `translate(${(a2 - s) * px5}px, -3px)` : "";
         shown9(gh, tg, home, null, px5, text8);
@@ -17231,7 +17268,7 @@ function draw3(b, r, ax, gesture2, wires) {
     const grab = { row: r.id };
     const show3 = (span3) => {
       const to2 = span3 ? clip(day(span3.start) ?? ax.f, day(span3.end) ?? ax.f, ax) : null;
-      shown9(gh, tg, home, to2, ax.lane() / ax.n, span3 ? words(span3.start, span3.end) : "");
+      shown9(gh, tg, home, to2, ax.lane() / ax.n, span3 ? words2(span3.start, span3.end) : "");
     };
     const n = lane2.children.length;
     gestured(ht, c, { block: b, gesture: gesture2, rules: timeline, grab, item: `row:${r.id}`, reach: (dx) => ({ days: Math.round(dx / (ax.lane() / ax.n)), from }), show: show3 });
@@ -17721,13 +17758,13 @@ function toolbar3({ b, hooks: hooks2 }) {
 
 // react/src/kinds/tree.ts
 var import_react83 = __toESM(require_react(), 1);
-var word6 = /^[\w-]+$/;
+var word5 = /^[\w-]+$/;
 function toned2(v) {
   if (v == null) return null;
   return typeof v === "string" ? { text: v } : v;
 }
 var withId = (n, a2) => ({ ...a2, values: { id: n.id, ...a2.values }, ...a2.menu ? { menu: a2.menu.map((m) => withId(n, m)) } : {} });
-var tapOf = (n, t) => t.action != null ? { ...t, values: { id: n.id, ...t.values } } : t;
+var tapOf2 = (n, t) => t.action != null ? { ...t, values: { id: n.id, ...t.values } } : t;
 var stop2 = (e) => e.stopPropagation();
 function lead(level2, branch2) {
   const rails = Array.from({ length: level2 - 1 }, (_, i) => h4("i", "", { key: i }));
@@ -17737,7 +17774,7 @@ function mark3(n) {
   const t = n.tone ?? "";
   const svg2 = svgIcon2(n.icon, `tric ${t}`.trim());
   if (svg2) return svg2;
-  if (n.icon && !word6.test(n.icon)) return h4("span", `tric ${t}`.trim(), { "aria-hidden": "true" }, n.icon);
+  if (n.icon && !word5.test(n.icon)) return h4("span", `tric ${t}`.trim(), { "aria-hidden": "true" }, n.icon);
   return n.tone ? h4("i", `trd ${t}`, { "aria-hidden": "true" }) : null;
 }
 function actions3(n, b, cx) {
@@ -17761,7 +17798,7 @@ function entries2(seen3, cx, flip2, load) {
     for (const s of list6) {
       const n = s.node;
       const branch2 = isBranch(n);
-      const tap = n.tap ? tapOf(n, n.tap) : null;
+      const tap = n.tap ? tapOf2(n, n.tap) : null;
       order2.push({
         key: n.id,
         parent: parent2,
@@ -17799,7 +17836,7 @@ function moreRow(r, n, more, level2, pos, size) {
 function item5(r, s, level2, pos, size) {
   const n = s.node;
   const branch2 = isBranch(n);
-  const tap = n.tap ? tapOf(n, n.tap) : null;
+  const tap = n.tap ? tapOf2(n, n.tap) : null;
   const sub = toned2(n.subtitle);
   const body7 = h4("span", "trb", null, h4("span", "trt", null, n.label), sub ? h4("span", `trs ${sub.tone ?? ""}`.trim(), null, ticked3(sub.text, r.cx)) : null);
   const click = (e) => {

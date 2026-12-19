@@ -13,6 +13,10 @@ pub(super) fn draw(w: &mut W<'_>, b: &Value) {
         None => &[],
     };
     for o in list(b, "options").iter().filter(|o| o.is_object()) {
+        if let Some(m) = o.get("muted").filter(|m| m.is_object()) {
+            muted(w, o, m, b.get("id"));
+            continue;
+        }
         let v = o.get("value").cloned().unwrap_or(Value::Null);
         let pressed = sel.contains(&v);
         let tone = get(o, "tone").unwrap_or_default();
@@ -40,6 +44,15 @@ pub(super) fn draw(w: &mut W<'_>, b: &Value) {
         }
     }
     w.close("div");
+}
+
+fn muted(w: &mut W<'_>, o: &Value, m: &Value, block: Option<&Value>) {
+    let label = shown(o.get("label"));
+    let name = w.locale.word("unavailable").replace("{label}", &label);
+    let go = w.tap(m.get("tap"), block);
+    w.label = "as-chip-label";
+    w.pic = lead(o).map(|m| Pic::Icon(m, false));
+    w.btn(&label, "muted", &go, &[("aria-label", &name)], None);
 }
 
 fn lead(o: &Value) -> Option<String> {

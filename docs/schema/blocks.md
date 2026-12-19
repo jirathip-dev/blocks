@@ -115,7 +115,7 @@ lines; one column on a phone, a row of up to three wide (`fixtures/blocks/choice
 scrolling line with `across` (`fixtures/blocks/choice-follow-up.json`). With `mode: "send"` (the default) a tap sends
 `action` like any choice; with `mode: "fill"` it puts the option's `value` in the screen's composer instead.
 `Built::check` refuses a follow-up with `multi`, `other`,
-`default`, `layout`, a picture, a `subtitle`, `badge` or `acts`, or an empty label, a sending one with no `action`,
+`default`, `layout`, a picture, a `subtitle`, `badge`, `acts` or `muted`, or an empty label, a sending one with no `action`,
 and `mode` outside `style: "follow_up"`.
 
 A `section` with `fold` folds: its header is a button that says whether it is expanded, and `fold.open` says whether

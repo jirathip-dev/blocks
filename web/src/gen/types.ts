@@ -112,7 +112,7 @@ export type ChoiceLayout = "cards" | "chips";
 
 export type ChoiceMode = "send" | "fill";
 
-export type ChoiceOption = { acts?: Act[] | null; badge?: Label | null; confirm?: Confirm | null; icon?: string | null; image?: string | null; label: string; src?: string | null; subtitle?: string | null; tap?: Tap | null; tone?: Tone | null; value: string; values?: Record<string, unknown> | null };
+export type ChoiceOption = { acts?: Act[] | null; badge?: Label | null; confirm?: Confirm | null; icon?: string | null; image?: string | null; label: string; muted?: Muted | null; src?: string | null; subtitle?: string | null; tap?: Tap | null; tone?: Tone | null; value: string; values?: Record<string, unknown> | null };
 
 export type ChoiceStyle = "follow_up";
 
@@ -384,6 +384,8 @@ export type Mood = "idle" | "curious" | "busy" | "happy" | "needs-you";
 
 export type More = string | Page;
 
+export type Muted = { tap?: Tap | null };
+
 export type Named = { chart: ChartKind; currency?: string | null; empty?: string | null; era?: Era | null; format?: ChartFormat | null; id?: string | null; lang?: string | null; move?: Gesture | null; selected?: string | null; series: Series[]; show?: Expr | null; tap?: Tap | null; title: string; x: string[] };
 
 export type NamedDefault = { label?: string | null; value: FieldValue };
@@ -400,9 +402,9 @@ export type NavFooter = { badge?: NavBadge | null; current?: boolean | null; hre
 
 export type NavGroup = { links: NavItem[]; title?: string | null; wide?: boolean | null };
 
-export type NavItem = { badge?: NavBadge | null; children?: NavLink[] | null; current?: boolean | null; href?: string | null; icon?: string | null; image?: string | null; label: string; open?: boolean | null };
+export type NavItem = { badge?: NavBadge | null; children?: NavLink[] | null; current?: boolean | null; href?: string | null; icon?: string | null; image?: string | null; label: string; muted?: Muted | null; open?: boolean | null };
 
-export type NavLink = { badge?: NavBadge | null; current?: boolean | null; href: string; icon?: string | null; image?: string | null; label: string };
+export type NavLink = { badge?: NavBadge | null; current?: boolean | null; href: string; icon?: string | null; image?: string | null; label: string; muted?: Muted | null };
 
 export type NavPhone = "tabs" | "labelled" | "drawer";
 
@@ -498,7 +500,7 @@ export type Round = { blocks?: Block[] | null; id: string; lane?: RoundLane | nu
 
 export type RoundLane = { harness?: string | null; host?: string | null; lines?: string[] | null; model?: string | null; name?: string | null };
 
-export type Row = { accessory?: Accessory | null; actor?: RowActor | null; badge?: Label | null; badges?: Chip[] | null; bar?: Bar | null; body?: string | null; button?: Act | null; buttons?: Act[] | null; buttons_joined?: boolean | null; cells?: Block[] | null; changed?: boolean | null; current?: boolean | null; detail?: Block[] | null; detail_label?: string | null; figure?: Figure | null; handle?: boolean | null; icon?: string | null; id?: string | null; indent?: number | null; key?: string | null; lifted?: boolean | null; menu?: Act[] | null; meta?: Toned[] | null; open?: boolean | null; peek?: Block[] | null; rail?: RowRail | null; rounds?: Round[] | null; show?: Expr | null; sticky?: boolean | null; style?: RowStyle | null; subtitle?: Toned | null; swipe?: Act[] | null; tap?: Tap | null; tick?: RowTick | null; time?: Shown | null; title?: string | null; tone?: Tone | null; unread?: boolean | null; value?: Shown | null };
+export type Row = { accessory?: Accessory | null; actor?: RowActor | null; badge?: Label | null; badges?: Chip[] | null; bar?: Bar | null; body?: string | null; button?: Act | null; buttons?: Act[] | null; buttons_joined?: boolean | null; cells?: Block[] | null; changed?: boolean | null; current?: boolean | null; detail?: Block[] | null; detail_label?: string | null; figure?: Figure | null; handle?: boolean | null; icon?: string | null; id?: string | null; indent?: number | null; key?: string | null; lifted?: boolean | null; menu?: Act[] | null; meta?: Toned[] | null; muted?: Muted | null; open?: boolean | null; peek?: Block[] | null; rail?: RowRail | null; rounds?: Round[] | null; show?: Expr | null; sticky?: boolean | null; style?: RowStyle | null; subtitle?: Toned | null; swipe?: Act[] | null; tap?: Tap | null; tick?: RowTick | null; time?: Shown | null; title?: string | null; tone?: Tone | null; unread?: boolean | null; value?: Shown | null };
 
 export type RowActor = { avatar?: string | null; icon?: string | null; name: string };
 

@@ -1,5 +1,5 @@
 use blocks_core::theme::LabelRole;
-use blocks_core::{Choice, ChoiceMode, ChoiceOption};
+use blocks_core::{Choice, ChoiceMode, ChoiceOption, Muted};
 use egui::{vec2, Button, Id, RichText, ScrollArea, Ui};
 use serde_json::Value;
 
@@ -58,6 +58,10 @@ fn options(b: &Choice, name: &str, ui: &mut Ui, cx: &mut Cx<'_>) {
     for o in &b.options {
         let on = now == Some(o.value.as_str());
         let text = cx.look.label(LabelRole::Chip, &o.label);
+        if let Some(m) = &o.muted {
+            muted(ui, cx, text, m);
+            continue;
+        }
         let label = if on { format!("✓ {text}") } else { text };
         let mut chip = Button::selectable(on, bidi::text(ui, label)).corner_radius(cx.look.pill_radius());
         let tone = o.tone.as_ref().map(|t| cx.look.tone(ui, Some(t)));
@@ -87,6 +91,19 @@ fn options(b: &Choice, name: &str, ui: &mut Ui, cx: &mut Cx<'_>) {
             values.insert(name.into(), picked);
             act::send(cx, a, values);
         }
+    }
+}
+
+fn muted(ui: &mut Ui, cx: &mut Cx<'_>, text: String, m: &Muted) {
+    let ink = cx.look.mute(ui);
+    let r = ui
+        .scope(|ui| {
+            ui.visuals_mut().override_text_color = Some(ink);
+            ui.add(Button::new(bidi::text(ui, text)).corner_radius(cx.look.pill_radius()))
+        })
+        .inner;
+    if let Some(t) = &m.tap {
+        act::tapped(ui, cx, t, &r);
     }
 }
 

@@ -1,6 +1,6 @@
 use serde::{Deserialize, Serialize};
 
-use crate::kind::{Act, Block, Confirm, Fields, Fit, Label, Settled, Tap, Tone};
+use crate::kind::{Act, Block, Confirm, Fields, Fit, Label, Muted, Settled, Tap, Tone};
 
 listed! { 6: Choice(Choice) = "choice" }
 
@@ -33,7 +33,7 @@ impl From<Vec<String>> for Picked {
 }
 
 wire! {
-    /// One answer of a choice; `src` is its picture; a `tap` runs instead of the choice's action; a chip's `tone` colours it and its `acts` (at most 3) sit after its label; an `icon`, `subtitle` or `badge` draws it as a card; under `layout: chips` its `image` (a URL or `data:image/` URI) or `icon` leads its label.
+    /// One answer of a choice; `src` is its picture; a `tap` runs instead of the choice's action; a chip's `tone` colours it and its `acts` (at most 3) sit after its label; an `icon`, `subtitle` or `badge` draws it as a card; under `layout: chips` its `image` (a URL or `data:image/` URI) or `icon` leads its label; a chip `muted` is listed but cannot be picked.
     pub struct ChoiceOption {
         value: String,
         label: String,
@@ -47,6 +47,7 @@ wire! {
         tap: Option<Tap>,
         tone: Option<Tone>,
         acts: Option<Vec<Act>>,
+        muted: Option<Muted>,
     }
 }
 
@@ -152,11 +153,29 @@ impl Choice {
             return Some("an option with more than 3 `acts`".into());
         }
         let chips = self.name.is_some() && !self.tiled() && !self.cards();
+        if let Some(why) = self.unfit_muted(chips) {
+            return Some(why);
+        }
         if !chips && self.options.iter().any(|o| o.acts.is_some()) {
             return Some("an option's `acts` outside chips (a `name`, no `src` and no card)".into());
         }
         let toned = chips || self.cards();
         (!toned && self.options.iter().any(|o| o.tone.is_some())).then(|| "an option's `tone` outside chips or cards".into())
+    }
+
+    fn unfit_muted(&self, chips: bool) -> Option<String> {
+        let picked = |v: &str| match &self.selected {
+            Some(Picked::One(s)) => s == v,
+            Some(Picked::Many(all)) => all.iter().any(|s| s == v),
+            None => false,
+        } || self.recommended.as_deref() == Some(v);
+        let mut muted = self.options.iter().filter(|o| o.muted.is_some()).peekable();
+        if muted.peek().is_some() && !chips {
+            return Some("an option's `muted` outside chips (a `name`, no `src` and no card)".into());
+        }
+        muted
+            .any(|o| o.tap.is_some() || o.acts.is_some() || picked(&o.value))
+            .then(|| "a `muted` option with a `tap` or `acts`, or picked or recommended".into())
     }
 
     fn unfit_follow_up(&self) -> Option<String> {
@@ -169,8 +188,8 @@ impl Choice {
         if self.mode != Some(ChoiceMode::Fill) && self.action.is_none() {
             return Some("a `follow_up` that sends with no `action`".into());
         }
-        let off = |o: &ChoiceOption| o.subtitle.is_some() || o.badge.is_some() || o.acts.is_some() || o.label.trim().is_empty();
-        self.options.iter().any(off).then(|| "a follow-up prompt with an empty label, a `subtitle`, `badge` or `acts`".into())
+        let off = |o: &ChoiceOption| o.subtitle.is_some() || o.badge.is_some() || o.acts.is_some() || o.muted.is_some() || o.label.trim().is_empty();
+        self.options.iter().any(off).then(|| "a follow-up prompt with an empty label, a `subtitle`, `badge`, `acts` or `muted`".into())
     }
 }
 
@@ -350,7 +369,7 @@ fn tabs() -> Block {
     ))
 }
 
-fn chips() -> [Block; 3] {
+fn chips() -> [Block; 4] {
     let chip = |v: &str| ChoiceOption {
         value: v.into(),
         label: v.into(),
@@ -389,6 +408,26 @@ fn chips() -> [Block; 3] {
             .layout(ChoiceLayout::Chips)
             .action("pick-agent")
             .selected("Scout"),
+        )),
+        Block::Choice(Box::new(
+            Choice::new(vec![
+                chip("Claude"),
+                ChoiceOption {
+                    icon: Some("◎".into()),
+                    muted: Some(Muted {
+                        tap: Some(Tap {
+                            action: Some("sign-in-codex".into()),
+                            ..Tap::default()
+                        }),
+                    }),
+                    ..chip("Codex")
+                },
+            ])
+            .id("muted")
+            .name("agent")
+            .layout(ChoiceLayout::Chips)
+            .action("pick-agent")
+            .selected("Claude"),
         )),
     ]
 }

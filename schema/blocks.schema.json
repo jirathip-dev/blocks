@@ -2823,7 +2823,7 @@
       ]
     },
     "ChoiceOption": {
-      "description": "One answer of a choice; `src` is its picture; a `tap` runs instead of the choice's action; a chip's `tone` colours it and its `acts` (at most 3) sit after its label; an `icon`, `subtitle` or `badge` draws it as a card; under `layout: chips` its `image` (a URL or `data:image/` URI) or `icon` leads its label.",
+      "description": "One answer of a choice; `src` is its picture; a `tap` runs instead of the choice's action; a chip's `tone` colours it and its `acts` (at most 3) sit after its label; an `icon`, `subtitle` or `badge` draws it as a card; under `layout: chips` its `image` (a URL or `data:image/` URI) or `icon` leads its label; a chip `muted` is listed but cannot be picked.",
       "properties": {
         "acts": {
           "items": {
@@ -2868,6 +2868,16 @@
         },
         "label": {
           "type": "string"
+        },
+        "muted": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Muted"
+            },
+            {
+              "type": "null"
+            }
+          ]
         },
         "src": {
           "type": [
@@ -8583,6 +8593,22 @@
       ],
       "description": "A list's next page: a link to it, or an action that loads it in place."
     },
+    "Muted": {
+      "description": "A listed item that cannot be picked: drawn in the muted tone, its name saying it is unavailable; its own `tap` (such as signing in) runs instead of a pick, a link or a selection change.",
+      "properties": {
+        "tap": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Tap"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "type": "object"
+    },
     "Named": {
       "additionalProperties": true,
       "description": "A chart of named series over x values: bar, stacked, line, combo or donut; `move` drags a point's value.",
@@ -8976,7 +9002,7 @@
       "type": "object"
     },
     "NavItem": {
-      "description": "A group's row: a link, or with `children` a parent that opens to show its links.",
+      "description": "A group's row: a link (`muted` when it is listed but cannot be picked), or with `children` a parent that opens to show its links.",
       "properties": {
         "badge": {
           "anyOf": [
@@ -9024,6 +9050,16 @@
         "label": {
           "type": "string"
         },
+        "muted": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Muted"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "open": {
           "type": [
             "boolean",
@@ -9037,7 +9073,7 @@
       "type": "object"
     },
     "NavLink": {
-      "description": "A nav link: its label, page, glyph icon or image icon (a URL or data URI), badge and whether it is current.",
+      "description": "A nav link: its label, page, glyph icon or image icon (a URL or data URI), badge, whether it is current, and `muted` when it is listed but cannot be picked.",
       "properties": {
         "badge": {
           "anyOf": [
@@ -9072,6 +9108,16 @@
         },
         "label": {
           "type": "string"
+        },
+        "muted": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Muted"
+            },
+            {
+              "type": "null"
+            }
+          ]
         }
       },
       "required": [
@@ -11363,7 +11409,7 @@
     },
     "Row": {
       "additionalProperties": true,
-      "description": "One row of a list; `key` (an issue ID) leads its title in muted text, `meta` adds up to two more muted lines under the subtitle, `bar` draws a thin progress bar under its title and subtitle, its count shown in `value`; `current` marks the row whose page is in view, drawn highlighted; `unread` draws one accent dot at its trailing edge; `tick` draws a checkbox before its title; `badges` wrap in a line of chips under its subtitle, each tap running its own `tap`, not the row's; `buttons` draws up to three acts as buttons, at the row's end on a wide screen and under its subtitle on a phone, folding into its ⋯ menu when they do not fit; `peek` is the preview a long press or right-click lifts above its `menu`, a tap on it running `tap`; `rail` adds a leading label (such as a day number and weekday) `cells` lays one or two child rows side by side at wide widths and stacked on a phone; in a list styled `feed` the row is one entry on its rail: a `tone` dot (or a ringed `icon`), its `actor`, `time`, `body` text and `detail` blocks behind a disclosure named `detail_label`, shown at first with `open`.",
+      "description": "One row of a list; `key` (an issue ID) leads its title in muted text, `meta` adds up to two more muted lines under the subtitle, `bar` draws a thin progress bar under its title and subtitle, its count shown in `value`; `current` marks the row whose page is in view, drawn highlighted; `unread` draws one accent dot at its trailing edge; `tick` draws a checkbox before its title; `badges` wrap in a line of chips under its subtitle, each tap running its own `tap`, not the row's; `buttons` draws up to three acts as buttons, at the row's end on a wide screen and under its subtitle on a phone, folding into its ⋯ menu when they do not fit; `peek` is the preview a long press or right-click lifts above its `menu`, a tap on it running `tap`; `rail` adds a leading label (such as a day number and weekday) `cells` lays one or two child rows side by side at wide widths and stacked on a phone; `muted` lists a row that cannot be picked, drawn in the muted tone with its own tap; in a list styled `feed` the row is one entry on its rail: a `tone` dot (or a ringed `icon`), its `actor`, `time`, `body` text and `detail` blocks behind a disclosure named `detail_label`, shown at first with `open`.",
       "properties": {
         "accessory": {
           "anyOf": [
@@ -11546,6 +11592,16 @@
           "type": [
             "array",
             "null"
+          ]
+        },
+        "muted": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Muted"
+            },
+            {
+              "type": "null"
+            }
           ]
         },
         "open": {

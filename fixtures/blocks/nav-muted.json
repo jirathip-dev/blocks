@@ -1,0 +1,29 @@
+{
+  "type": "nav",
+  "id": "muted",
+  "label": "Agents",
+  "groups": [
+    {
+      "title": "Agents",
+      "links": [
+        {
+          "label": "Claude",
+          "href": "#claude",
+          "icon": "✳",
+          "current": true
+        },
+        {
+          "label": "Codex",
+          "href": "#codex",
+          "icon": "◎",
+          "muted": {
+            "tap": {
+              "action": "sign-in-codex"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "empty": "No agents yet"
+}

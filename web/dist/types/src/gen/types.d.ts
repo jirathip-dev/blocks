@@ -416,6 +416,7 @@ export type ChoiceOption = {
     icon?: string | null;
     image?: string | null;
     label: string;
+    muted?: Muted | null;
     src?: string | null;
     subtitle?: string | null;
     tap?: Tap | null;
@@ -1232,6 +1233,9 @@ export type ModalTab = {
 export type ModalVariant = "dialog" | "alert" | "tool" | "side" | "full";
 export type Mood = "idle" | "curious" | "busy" | "happy" | "needs-you";
 export type More = string | Page;
+export type Muted = {
+    tap?: Tap | null;
+};
 export type Named = {
     chart: ChartKind;
     currency?: string | null;
@@ -1302,6 +1306,7 @@ export type NavItem = {
     icon?: string | null;
     image?: string | null;
     label: string;
+    muted?: Muted | null;
     open?: boolean | null;
 };
 export type NavLink = {
@@ -1311,6 +1316,7 @@ export type NavLink = {
     icon?: string | null;
     image?: string | null;
     label: string;
+    muted?: Muted | null;
 };
 export type NavPhone = "tabs" | "labelled" | "drawer";
 export type NavVariant = "side" | "bar" | "trail";
@@ -1697,6 +1703,7 @@ export type Row = {
     lifted?: boolean | null;
     menu?: Act[] | null;
     meta?: Toned[] | null;
+    muted?: Muted | null;
     open?: boolean | null;
     peek?: Block[] | null;
     rail?: RowRail | null;

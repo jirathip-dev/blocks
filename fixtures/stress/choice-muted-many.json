@@ -1,0 +1,1410 @@
+{
+  "action": "pick-agent",
+  "id": "muted",
+  "layout": "chips",
+  "name": "agent",
+  "options": [
+    {
+      "label": "Claude",
+      "value": "Claude-0"
+    },
+    {
+      "icon": "◎",
+      "label": "Codex",
+      "muted": {
+        "tap": {
+          "action": "sign-in-codex"
+        }
+      },
+      "value": "Codex-1"
+    },
+    {
+      "label": "Claude",
+      "value": "Claude-2"
+    },
+    {
+      "icon": "◎",
+      "label": "Codex",
+      "muted": {
+        "tap": {
+          "action": "sign-in-codex"
+        }
+      },
+      "value": "Codex-3"
+    },
+    {
+      "label": "Claude",
+      "value": "Claude-4"
+    },
+    {
+      "icon": "◎",
+      "label": "Codex",
+      "muted": {
+        "tap": {
+          "action": "sign-in-codex"
+        }
+      },
+      "value": "Codex-5"
+    },
+    {
+      "label": "Claude",
+      "value": "Claude-6"
+    },
+    {
+      "icon": "◎",
+      "label": "Codex",
+      "muted": {
+        "tap": {
+          "action": "sign-in-codex"
+        }
+      },
+      "value": "Codex-7"
+    },
+    {
+      "label": "Claude",
+      "value": "Claude-8"
+    },
+    {
+      "icon": "◎",
+      "label": "Codex",
+      "muted": {
+        "tap": {
+          "action": "sign-in-codex"
+        }
+      },
+      "value": "Codex-9"
+    },
+    {
+      "label": "Claude",
+      "value": "Claude-10"
+    },
+    {
+      "icon": "◎",
+      "label": "Codex",
+      "muted": {
+        "tap": {
+          "action": "sign-in-codex"
+        }
+      },
+      "value": "Codex-11"
+    },
+    {
+      "label": "Claude",
+      "value": "Claude-12"
+    },
+    {
+      "icon": "◎",
+      "label": "Codex",
+      "muted": {
+        "tap": {
+          "action": "sign-in-codex"
+        }
+      },
+      "value": "Codex-13"
+    },
+    {
+      "label": "Claude",
+      "value": "Claude-14"
+    },
+    {
+      "icon": "◎",
+      "label": "Codex",
+      "muted": {
+        "tap": {
+          "action": "sign-in-codex"
+        }
+      },
+      "value": "Codex-15"
+    },
+    {
+      "label": "Claude",
+      "value": "Claude-16"
+    },
+    {
+      "icon": "◎",
+      "label": "Codex",
+      "muted": {
+        "tap": {
+          "action": "sign-in-codex"
+        }
+      },
+      "value": "Codex-17"
+    },
+    {
+      "label": "Claude",
+      "value": "Claude-18"
+    },
+    {
+      "icon": "◎",
+      "label": "Codex",
+      "muted": {
+        "tap": {
+          "action": "sign-in-codex"
+        }
+      },
+      "value": "Codex-19"
+    },
+    {
+      "label": "Claude",
+      "value": "Claude-20"
+    },
+    {
+      "icon": "◎",
+      "label": "Codex",
+      "muted": {
+        "tap": {
+          "action": "sign-in-codex"
+        }
+      },
+      "value": "Codex-21"
+    },
+    {
+      "label": "Claude",
+      "value": "Claude-22"
+    },
+    {
+      "icon": "◎",
+      "label": "Codex",
+      "muted": {
+        "tap": {
+          "action": "sign-in-codex"
+        }
+      },
+      "value": "Codex-23"
+    },
+    {
+      "label": "Claude",
+      "value": "Claude-24"
+    },
+    {
+      "icon": "◎",
+      "label": "Codex",
+      "muted": {
+        "tap": {
+          "action": "sign-in-codex"
+        }
+      },
+      "value": "Codex-25"
+    },
+    {
+      "label": "Claude",
+      "value": "Claude-26"
+    },
+    {
+      "icon": "◎",
+      "label": "Codex",
+      "muted": {
+        "tap": {
+          "action": "sign-in-codex"
+        }
+      },
+      "value": "Codex-27"
+    },
+    {
+      "label": "Claude",
+      "value": "Claude-28"
+    },
+    {
+      "icon": "◎",
+      "label": "Codex",
+      "muted": {
+        "tap": {
+          "action": "sign-in-codex"
+        }
+      },
+      "value": "Codex-29"
+    },
+    {
+      "label": "Claude",
+      "value": "Claude-30"
+    },
+    {
+      "icon": "◎",
+      "label": "Codex",
+      "muted": {
+        "tap": {
+          "action": "sign-in-codex"
+        }
+      },
+      "value": "Codex-31"
+    },
+    {
+      "label": "Claude",
+      "value": "Claude-32"
+    },
+    {
+      "icon": "◎",
+      "label": "Codex",
+      "muted": {
+        "tap": {
+          "action": "sign-in-codex"
+        }
+      },
+      "value": "Codex-33"
+    },
+    {
+      "label": "Claude",
+      "value": "Claude-34"
+    },
+    {
+      "icon": "◎",
+      "label": "Codex",
+      "muted": {
+        "tap": {
+          "action": "sign-in-codex"
+        }
+      },
+      "value": "Codex-35"
+    },
+    {
+      "label": "Claude",
+      "value": "Claude-36"
+    },
+    {
+      "icon": "◎",
+      "label": "Codex",
+      "muted": {
+        "tap": {
+          "action": "sign-in-codex"
+        }
+      },
+      "value": "Codex-37"
+    },
+    {
+      "label": "Claude",
+      "value": "Claude-38"
+    },
+    {
+      "icon": "◎",
+      "label": "Codex",
+      "muted": {
+        "tap": {
+          "action": "sign-in-codex"
+        }
+      },
+      "value": "Codex-39"
+    },
+    {
+      "label": "Claude",
+      "value": "Claude-40"
+    },
+    {
+      "icon": "◎",
+      "label": "Codex",
+      "muted": {
+        "tap": {
+          "action": "sign-in-codex"
+        }
+      },
+      "value": "Codex-41"
+    },
+    {
+      "label": "Claude",
+      "value": "Claude-42"
+    },
+    {
+      "icon": "◎",
+      "label": "Codex",
+      "muted": {
+        "tap": {
+          "action": "sign-in-codex"
+        }
+      },
+      "value": "Codex-43"
+    },
+    {
+      "label": "Claude",
+      "value": "Claude-44"
+    },
+    {
+      "icon": "◎",
+      "label": "Codex",
+      "muted": {
+        "tap": {
+          "action": "sign-in-codex"
+        }
+      },
+      "value": "Codex-45"
+    },
+    {
+      "label": "Claude",
+      "value": "Claude-46"
+    },
+    {
+      "icon": "◎",
+      "label": "Codex",
+      "muted": {
+        "tap": {
+          "action": "sign-in-codex"
+        }
+      },
+      "value": "Codex-47"
+    },
+    {
+      "label": "Claude",
+      "value": "Claude-48"
+    },
+    {
+      "icon": "◎",
+      "label": "Codex",
+      "muted": {
+        "tap": {
+          "action": "sign-in-codex"
+        }
+      },
+      "value": "Codex-49"
+    },
+    {
+      "label": "Claude",
+      "value": "Claude-50"
+    },
+    {
+      "icon": "◎",
+      "label": "Codex",
+      "muted": {
+        "tap": {
+          "action": "sign-in-codex"
+        }
+      },
+      "value": "Codex-51"
+    },
+    {
+      "label": "Claude",
+      "value": "Claude-52"
+    },
+    {
+      "icon": "◎",
+      "label": "Codex",
+      "muted": {
+        "tap": {
+          "action": "sign-in-codex"
+        }
+      },
+      "value": "Codex-53"
+    },
+    {
+      "label": "Claude",
+      "value": "Claude-54"
+    },
+    {
+      "icon": "◎",
+      "label": "Codex",
+      "muted": {
+        "tap": {
+          "action": "sign-in-codex"
+        }
+      },
+      "value": "Codex-55"
+    },
+    {
+      "label": "Claude",
+      "value": "Claude-56"
+    },
+    {
+      "icon": "◎",
+      "label": "Codex",
+      "muted": {
+        "tap": {
+          "action": "sign-in-codex"
+        }
+      },
+      "value": "Codex-57"
+    },
+    {
+      "label": "Claude",
+      "value": "Claude-58"
+    },
+    {
+      "icon": "◎",
+      "label": "Codex",
+      "muted": {
+        "tap": {
+          "action": "sign-in-codex"
+        }
+      },
+      "value": "Codex-59"
+    },
+    {
+      "label": "Claude",
+      "value": "Claude-60"
+    },
+    {
+      "icon": "◎",
+      "label": "Codex",
+      "muted": {
+        "tap": {
+          "action": "sign-in-codex"
+        }
+      },
+      "value": "Codex-61"
+    },
+    {
+      "label": "Claude",
+      "value": "Claude-62"
+    },
+    {
+      "icon": "◎",
+      "label": "Codex",
+      "muted": {
+        "tap": {
+          "action": "sign-in-codex"
+        }
+      },
+      "value": "Codex-63"
+    },
+    {
+      "label": "Claude",
+      "value": "Claude-64"
+    },
+    {
+      "icon": "◎",
+      "label": "Codex",
+      "muted": {
+        "tap": {
+          "action": "sign-in-codex"
+        }
+      },
+      "value": "Codex-65"
+    },
+    {
+      "label": "Claude",
+      "value": "Claude-66"
+    },
+    {
+      "icon": "◎",
+      "label": "Codex",
+      "muted": {
+        "tap": {
+          "action": "sign-in-codex"
+        }
+      },
+      "value": "Codex-67"
+    },
+    {
+      "label": "Claude",
+      "value": "Claude-68"
+    },
+    {
+      "icon": "◎",
+      "label": "Codex",
+      "muted": {
+        "tap": {
+          "action": "sign-in-codex"
+        }
+      },
+      "value": "Codex-69"
+    },
+    {
+      "label": "Claude",
+      "value": "Claude-70"
+    },
+    {
+      "icon": "◎",
+      "label": "Codex",
+      "muted": {
+        "tap": {
+          "action": "sign-in-codex"
+        }
+      },
+      "value": "Codex-71"
+    },
+    {
+      "label": "Claude",
+      "value": "Claude-72"
+    },
+    {
+      "icon": "◎",
+      "label": "Codex",
+      "muted": {
+        "tap": {
+          "action": "sign-in-codex"
+        }
+      },
+      "value": "Codex-73"
+    },
+    {
+      "label": "Claude",
+      "value": "Claude-74"
+    },
+    {
+      "icon": "◎",
+      "label": "Codex",
+      "muted": {
+        "tap": {
+          "action": "sign-in-codex"
+        }
+      },
+      "value": "Codex-75"
+    },
+    {
+      "label": "Claude",
+      "value": "Claude-76"
+    },
+    {
+      "icon": "◎",
+      "label": "Codex",
+      "muted": {
+        "tap": {
+          "action": "sign-in-codex"
+        }
+      },
+      "value": "Codex-77"
+    },
+    {
+      "label": "Claude",
+      "value": "Claude-78"
+    },
+    {
+      "icon": "◎",
+      "label": "Codex",
+      "muted": {
+        "tap": {
+          "action": "sign-in-codex"
+        }
+      },
+      "value": "Codex-79"
+    },
+    {
+      "label": "Claude",
+      "value": "Claude-80"
+    },
+    {
+      "icon": "◎",
+      "label": "Codex",
+      "muted": {
+        "tap": {
+          "action": "sign-in-codex"
+        }
+      },
+      "value": "Codex-81"
+    },
+    {
+      "label": "Claude",
+      "value": "Claude-82"
+    },
+    {
+      "icon": "◎",
+      "label": "Codex",
+      "muted": {
+        "tap": {
+          "action": "sign-in-codex"
+        }
+      },
+      "value": "Codex-83"
+    },
+    {
+      "label": "Claude",
+      "value": "Claude-84"
+    },
+    {
+      "icon": "◎",
+      "label": "Codex",
+      "muted": {
+        "tap": {
+          "action": "sign-in-codex"
+        }
+      },
+      "value": "Codex-85"
+    },
+    {
+      "label": "Claude",
+      "value": "Claude-86"
+    },
+    {
+      "icon": "◎",
+      "label": "Codex",
+      "muted": {
+        "tap": {
+          "action": "sign-in-codex"
+        }
+      },
+      "value": "Codex-87"
+    },
+    {
+      "label": "Claude",
+      "value": "Claude-88"
+    },
+    {
+      "icon": "◎",
+      "label": "Codex",
+      "muted": {
+        "tap": {
+          "action": "sign-in-codex"
+        }
+      },
+      "value": "Codex-89"
+    },
+    {
+      "label": "Claude",
+      "value": "Claude-90"
+    },
+    {
+      "icon": "◎",
+      "label": "Codex",
+      "muted": {
+        "tap": {
+          "action": "sign-in-codex"
+        }
+      },
+      "value": "Codex-91"
+    },
+    {
+      "label": "Claude",
+      "value": "Claude-92"
+    },
+    {
+      "icon": "◎",
+      "label": "Codex",
+      "muted": {
+        "tap": {
+          "action": "sign-in-codex"
+        }
+      },
+      "value": "Codex-93"
+    },
+    {
+      "label": "Claude",
+      "value": "Claude-94"
+    },
+    {
+      "icon": "◎",
+      "label": "Codex",
+      "muted": {
+        "tap": {
+          "action": "sign-in-codex"
+        }
+      },
+      "value": "Codex-95"
+    },
+    {
+      "label": "Claude",
+      "value": "Claude-96"
+    },
+    {
+      "icon": "◎",
+      "label": "Codex",
+      "muted": {
+        "tap": {
+          "action": "sign-in-codex"
+        }
+      },
+      "value": "Codex-97"
+    },
+    {
+      "label": "Claude",
+      "value": "Claude-98"
+    },
+    {
+      "icon": "◎",
+      "label": "Codex",
+      "muted": {
+        "tap": {
+          "action": "sign-in-codex"
+        }
+      },
+      "value": "Codex-99"
+    },
+    {
+      "label": "Claude",
+      "value": "Claude-100"
+    },
+    {
+      "icon": "◎",
+      "label": "Codex",
+      "muted": {
+        "tap": {
+          "action": "sign-in-codex"
+        }
+      },
+      "value": "Codex-101"
+    },
+    {
+      "label": "Claude",
+      "value": "Claude-102"
+    },
+    {
+      "icon": "◎",
+      "label": "Codex",
+      "muted": {
+        "tap": {
+          "action": "sign-in-codex"
+        }
+      },
+      "value": "Codex-103"
+    },
+    {
+      "label": "Claude",
+      "value": "Claude-104"
+    },
+    {
+      "icon": "◎",
+      "label": "Codex",
+      "muted": {
+        "tap": {
+          "action": "sign-in-codex"
+        }
+      },
+      "value": "Codex-105"
+    },
+    {
+      "label": "Claude",
+      "value": "Claude-106"
+    },
+    {
+      "icon": "◎",
+      "label": "Codex",
+      "muted": {
+        "tap": {
+          "action": "sign-in-codex"
+        }
+      },
+      "value": "Codex-107"
+    },
+    {
+      "label": "Claude",
+      "value": "Claude-108"
+    },
+    {
+      "icon": "◎",
+      "label": "Codex",
+      "muted": {
+        "tap": {
+          "action": "sign-in-codex"
+        }
+      },
+      "value": "Codex-109"
+    },
+    {
+      "label": "Claude",
+      "value": "Claude-110"
+    },
+    {
+      "icon": "◎",
+      "label": "Codex",
+      "muted": {
+        "tap": {
+          "action": "sign-in-codex"
+        }
+      },
+      "value": "Codex-111"
+    },
+    {
+      "label": "Claude",
+      "value": "Claude-112"
+    },
+    {
+      "icon": "◎",
+      "label": "Codex",
+      "muted": {
+        "tap": {
+          "action": "sign-in-codex"
+        }
+      },
+      "value": "Codex-113"
+    },
+    {
+      "label": "Claude",
+      "value": "Claude-114"
+    },
+    {
+      "icon": "◎",
+      "label": "Codex",
+      "muted": {
+        "tap": {
+          "action": "sign-in-codex"
+        }
+      },
+      "value": "Codex-115"
+    },
+    {
+      "label": "Claude",
+      "value": "Claude-116"
+    },
+    {
+      "icon": "◎",
+      "label": "Codex",
+      "muted": {
+        "tap": {
+          "action": "sign-in-codex"
+        }
+      },
+      "value": "Codex-117"
+    },
+    {
+      "label": "Claude",
+      "value": "Claude-118"
+    },
+    {
+      "icon": "◎",
+      "label": "Codex",
+      "muted": {
+        "tap": {
+          "action": "sign-in-codex"
+        }
+      },
+      "value": "Codex-119"
+    },
+    {
+      "label": "Claude",
+      "value": "Claude-120"
+    },
+    {
+      "icon": "◎",
+      "label": "Codex",
+      "muted": {
+        "tap": {
+          "action": "sign-in-codex"
+        }
+      },
+      "value": "Codex-121"
+    },
+    {
+      "label": "Claude",
+      "value": "Claude-122"
+    },
+    {
+      "icon": "◎",
+      "label": "Codex",
+      "muted": {
+        "tap": {
+          "action": "sign-in-codex"
+        }
+      },
+      "value": "Codex-123"
+    },
+    {
+      "label": "Claude",
+      "value": "Claude-124"
+    },
+    {
+      "icon": "◎",
+      "label": "Codex",
+      "muted": {
+        "tap": {
+          "action": "sign-in-codex"
+        }
+      },
+      "value": "Codex-125"
+    },
+    {
+      "label": "Claude",
+      "value": "Claude-126"
+    },
+    {
+      "icon": "◎",
+      "label": "Codex",
+      "muted": {
+        "tap": {
+          "action": "sign-in-codex"
+        }
+      },
+      "value": "Codex-127"
+    },
+    {
+      "label": "Claude",
+      "value": "Claude-128"
+    },
+    {
+      "icon": "◎",
+      "label": "Codex",
+      "muted": {
+        "tap": {
+          "action": "sign-in-codex"
+        }
+      },
+      "value": "Codex-129"
+    },
+    {
+      "label": "Claude",
+      "value": "Claude-130"
+    },
+    {
+      "icon": "◎",
+      "label": "Codex",
+      "muted": {
+        "tap": {
+          "action": "sign-in-codex"
+        }
+      },
+      "value": "Codex-131"
+    },
+    {
+      "label": "Claude",
+      "value": "Claude-132"
+    },
+    {
+      "icon": "◎",
+      "label": "Codex",
+      "muted": {
+        "tap": {
+          "action": "sign-in-codex"
+        }
+      },
+      "value": "Codex-133"
+    },
+    {
+      "label": "Claude",
+      "value": "Claude-134"
+    },
+    {
+      "icon": "◎",
+      "label": "Codex",
+      "muted": {
+        "tap": {
+          "action": "sign-in-codex"
+        }
+      },
+      "value": "Codex-135"
+    },
+    {
+      "label": "Claude",
+      "value": "Claude-136"
+    },
+    {
+      "icon": "◎",
+      "label": "Codex",
+      "muted": {
+        "tap": {
+          "action": "sign-in-codex"
+        }
+      },
+      "value": "Codex-137"
+    },
+    {
+      "label": "Claude",
+      "value": "Claude-138"
+    },
+    {
+      "icon": "◎",
+      "label": "Codex",
+      "muted": {
+        "tap": {
+          "action": "sign-in-codex"
+        }
+      },
+      "value": "Codex-139"
+    },
+    {
+      "label": "Claude",
+      "value": "Claude-140"
+    },
+    {
+      "icon": "◎",
+      "label": "Codex",
+      "muted": {
+        "tap": {
+          "action": "sign-in-codex"
+        }
+      },
+      "value": "Codex-141"
+    },
+    {
+      "label": "Claude",
+      "value": "Claude-142"
+    },
+    {
+      "icon": "◎",
+      "label": "Codex",
+      "muted": {
+        "tap": {
+          "action": "sign-in-codex"
+        }
+      },
+      "value": "Codex-143"
+    },
+    {
+      "label": "Claude",
+      "value": "Claude-144"
+    },
+    {
+      "icon": "◎",
+      "label": "Codex",
+      "muted": {
+        "tap": {
+          "action": "sign-in-codex"
+        }
+      },
+      "value": "Codex-145"
+    },
+    {
+      "label": "Claude",
+      "value": "Claude-146"
+    },
+    {
+      "icon": "◎",
+      "label": "Codex",
+      "muted": {
+        "tap": {
+          "action": "sign-in-codex"
+        }
+      },
+      "value": "Codex-147"
+    },
+    {
+      "label": "Claude",
+      "value": "Claude-148"
+    },
+    {
+      "icon": "◎",
+      "label": "Codex",
+      "muted": {
+        "tap": {
+          "action": "sign-in-codex"
+        }
+      },
+      "value": "Codex-149"
+    },
+    {
+      "label": "Claude",
+      "value": "Claude-150"
+    },
+    {
+      "icon": "◎",
+      "label": "Codex",
+      "muted": {
+        "tap": {
+          "action": "sign-in-codex"
+        }
+      },
+      "value": "Codex-151"
+    },
+    {
+      "label": "Claude",
+      "value": "Claude-152"
+    },
+    {
+      "icon": "◎",
+      "label": "Codex",
+      "muted": {
+        "tap": {
+          "action": "sign-in-codex"
+        }
+      },
+      "value": "Codex-153"
+    },
+    {
+      "label": "Claude",
+      "value": "Claude-154"
+    },
+    {
+      "icon": "◎",
+      "label": "Codex",
+      "muted": {
+        "tap": {
+          "action": "sign-in-codex"
+        }
+      },
+      "value": "Codex-155"
+    },
+    {
+      "label": "Claude",
+      "value": "Claude-156"
+    },
+    {
+      "icon": "◎",
+      "label": "Codex",
+      "muted": {
+        "tap": {
+          "action": "sign-in-codex"
+        }
+      },
+      "value": "Codex-157"
+    },
+    {
+      "label": "Claude",
+      "value": "Claude-158"
+    },
+    {
+      "icon": "◎",
+      "label": "Codex",
+      "muted": {
+        "tap": {
+          "action": "sign-in-codex"
+        }
+      },
+      "value": "Codex-159"
+    },
+    {
+      "label": "Claude",
+      "value": "Claude-160"
+    },
+    {
+      "icon": "◎",
+      "label": "Codex",
+      "muted": {
+        "tap": {
+          "action": "sign-in-codex"
+        }
+      },
+      "value": "Codex-161"
+    },
+    {
+      "label": "Claude",
+      "value": "Claude-162"
+    },
+    {
+      "icon": "◎",
+      "label": "Codex",
+      "muted": {
+        "tap": {
+          "action": "sign-in-codex"
+        }
+      },
+      "value": "Codex-163"
+    },
+    {
+      "label": "Claude",
+      "value": "Claude-164"
+    },
+    {
+      "icon": "◎",
+      "label": "Codex",
+      "muted": {
+        "tap": {
+          "action": "sign-in-codex"
+        }
+      },
+      "value": "Codex-165"
+    },
+    {
+      "label": "Claude",
+      "value": "Claude-166"
+    },
+    {
+      "icon": "◎",
+      "label": "Codex",
+      "muted": {
+        "tap": {
+          "action": "sign-in-codex"
+        }
+      },
+      "value": "Codex-167"
+    },
+    {
+      "label": "Claude",
+      "value": "Claude-168"
+    },
+    {
+      "icon": "◎",
+      "label": "Codex",
+      "muted": {
+        "tap": {
+          "action": "sign-in-codex"
+        }
+      },
+      "value": "Codex-169"
+    },
+    {
+      "label": "Claude",
+      "value": "Claude-170"
+    },
+    {
+      "icon": "◎",
+      "label": "Codex",
+      "muted": {
+        "tap": {
+          "action": "sign-in-codex"
+        }
+      },
+      "value": "Codex-171"
+    },
+    {
+      "label": "Claude",
+      "value": "Claude-172"
+    },
+    {
+      "icon": "◎",
+      "label": "Codex",
+      "muted": {
+        "tap": {
+          "action": "sign-in-codex"
+        }
+      },
+      "value": "Codex-173"
+    },
+    {
+      "label": "Claude",
+      "value": "Claude-174"
+    },
+    {
+      "icon": "◎",
+      "label": "Codex",
+      "muted": {
+        "tap": {
+          "action": "sign-in-codex"
+        }
+      },
+      "value": "Codex-175"
+    },
+    {
+      "label": "Claude",
+      "value": "Claude-176"
+    },
+    {
+      "icon": "◎",
+      "label": "Codex",
+      "muted": {
+        "tap": {
+          "action": "sign-in-codex"
+        }
+      },
+      "value": "Codex-177"
+    },
+    {
+      "label": "Claude",
+      "value": "Claude-178"
+    },
+    {
+      "icon": "◎",
+      "label": "Codex",
+      "muted": {
+        "tap": {
+          "action": "sign-in-codex"
+        }
+      },
+      "value": "Codex-179"
+    },
+    {
+      "label": "Claude",
+      "value": "Claude-180"
+    },
+    {
+      "icon": "◎",
+      "label": "Codex",
+      "muted": {
+        "tap": {
+          "action": "sign-in-codex"
+        }
+      },
+      "value": "Codex-181"
+    },
+    {
+      "label": "Claude",
+      "value": "Claude-182"
+    },
+    {
+      "icon": "◎",
+      "label": "Codex",
+      "muted": {
+        "tap": {
+          "action": "sign-in-codex"
+        }
+      },
+      "value": "Codex-183"
+    },
+    {
+      "label": "Claude",
+      "value": "Claude-184"
+    },
+    {
+      "icon": "◎",
+      "label": "Codex",
+      "muted": {
+        "tap": {
+          "action": "sign-in-codex"
+        }
+      },
+      "value": "Codex-185"
+    },
+    {
+      "label": "Claude",
+      "value": "Claude-186"
+    },
+    {
+      "icon": "◎",
+      "label": "Codex",
+      "muted": {
+        "tap": {
+          "action": "sign-in-codex"
+        }
+      },
+      "value": "Codex-187"
+    },
+    {
+      "label": "Claude",
+      "value": "Claude-188"
+    },
+    {
+      "icon": "◎",
+      "label": "Codex",
+      "muted": {
+        "tap": {
+          "action": "sign-in-codex"
+        }
+      },
+      "value": "Codex-189"
+    },
+    {
+      "label": "Claude",
+      "value": "Claude-190"
+    },
+    {
+      "icon": "◎",
+      "label": "Codex",
+      "muted": {
+        "tap": {
+          "action": "sign-in-codex"
+        }
+      },
+      "value": "Codex-191"
+    },
+    {
+      "label": "Claude",
+      "value": "Claude-192"
+    },
+    {
+      "icon": "◎",
+      "label": "Codex",
+      "muted": {
+        "tap": {
+          "action": "sign-in-codex"
+        }
+      },
+      "value": "Codex-193"
+    },
+    {
+      "label": "Claude",
+      "value": "Claude-194"
+    },
+    {
+      "icon": "◎",
+      "label": "Codex",
+      "muted": {
+        "tap": {
+          "action": "sign-in-codex"
+        }
+      },
+      "value": "Codex-195"
+    },
+    {
+      "label": "Claude",
+      "value": "Claude-196"
+    },
+    {
+      "icon": "◎",
+      "label": "Codex",
+      "muted": {
+        "tap": {
+          "action": "sign-in-codex"
+        }
+      },
+      "value": "Codex-197"
+    },
+    {
+      "label": "Claude",
+      "value": "Claude-198"
+    },
+    {
+      "icon": "◎",
+      "label": "Codex",
+      "muted": {
+        "tap": {
+          "action": "sign-in-codex"
+        }
+      },
+      "value": "Codex-199"
+    }
+  ],
+  "selected": "Claude",
+  "type": "choice"
+}

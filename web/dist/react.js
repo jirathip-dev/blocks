@@ -342,6 +342,7 @@ var words = {
   padPoint: ["Decimal point", "\u0E08\u0E38\u0E14\u0E17\u0E28\u0E19\u0E34\u0E22\u0E21"],
   padUndo: ["Undo", "\u0E40\u0E25\u0E34\u0E01\u0E17\u0E33"],
   padNext: ["Next", "\u0E16\u0E31\u0E14\u0E44\u0E1B"],
+  unavailable: ["{label}, unavailable", "{label}, \u0E44\u0E21\u0E48\u0E1E\u0E23\u0E49\u0E2D\u0E21\u0E43\u0E0A\u0E49\u0E07\u0E32\u0E19"],
   bold: ["Bold", "\u0E15\u0E31\u0E27\u0E2B\u0E19\u0E32"],
   italic: ["Italic", "\u0E15\u0E31\u0E27\u0E40\u0E2D\u0E35\u0E22\u0E07"],
   underline: ["Underline", "\u0E02\u0E35\u0E14\u0E40\u0E2A\u0E49\u0E19\u0E43\u0E15\u0E49"],
@@ -702,7 +703,10 @@ var hue = (name, color) => barSeries(color)[0] ?? [...name].reduce((a, ch) => (a
 // src/core/tree.ts
 var isBlk = (v) => typeof v === "object" && v !== null;
 var blks = (v) => Array.isArray(v) ? v.filter(isBlk) : [];
-var named2 = (b, t) => String(names.map((k) => b[k]).find((v) => typeof v === "string" && v) ?? (t === "skeleton" ? LOADING : typeof b["id"] === "string" && b["id"] ? b["id"] : t));
+var named2 = (b, t) => {
+  const name = String(names.map((k) => b[k]).find((v) => typeof v === "string" && v) ?? (t === "skeleton" ? LOADING : typeof b["id"] === "string" && b["id"] ? b["id"] : t));
+  return t === "row" && isBlk(b["muted"]) ? (words["unavailable"]?.[0] ?? "{label}").replace("{label}", () => name) : name;
+};
 var FADE_EPS = 2;
 var FOLLOW_NEAR = 48;
 function fadeEdge(offset2, client, scroll, eps = FADE_EPS) {
@@ -2760,8 +2764,8 @@ var figure = (f, cls) => {
   const tile = figureTileView(f, cls ? ` ${cls}` : "");
   if (tile) return tile;
   const s = String(f.state);
-  const { glyph: glyph2, word: word11, tone: tone3 } = figured(s);
-  return h("span", cls ? `rsg ${s} ${cls}` : `rsg ${s}`, { role: "img", "aria-label": word11, title: word11 }, h("i", `gl ${tone3}`, null, glyph2));
+  const { glyph: glyph3, word: word11, tone: tone3 } = figured(s);
+  return h("span", cls ? `rsg ${s} ${cls}` : `rsg ${s}`, { role: "img", "aria-label": word11, title: word11 }, h("i", `gl ${tone3}`, null, glyph3));
 };
 function inline(s, stages) {
   const [stage2, ...rest] = stages;
@@ -4516,7 +4520,7 @@ function chart2({ b, hooks: hooks4 }) {
 
 // react/src/kinds/chips.ts
 import { useContext as useContext10, useEffect as useEffect4, useRef as useRef9, useState as useState10 } from "react";
-import { actionOf as actionOf4, haptic as haptic4, imageUrl as imageUrl2, toneVar as toneVar7 } from "./core.js";
+import { actionOf as actionOf4, haptic as haptic4, imageUrl as imageUrl2, toneVar as toneVar7, word as word4 } from "./core.js";
 
 // src/prompt.ts
 var FILL = "blocks-fill";
@@ -4576,21 +4580,30 @@ function chips2({ b, hooks: hooks4 }) {
     else setMine(b.multi ? sel.includes(v) ? sel.filter((x) => x !== v) : [...sel, v] : [v]);
   };
   const chip3 = (o) => {
+    const mark5 = o.image && imageUrl2(o.image) ? h("img", "chip-icon", { src: o.image, alt: "" }) : iconMark(o.icon, "chip-icon");
+    if (o.muted) return muted(o.label, o.value, o.muted, mark5, cx);
     const tv = toneVar7(o.tone, "var(--l)");
     const cls = [sel.includes(o.value) ? "on as-tint" : "", o.tone ?? "", tv ? "toned" : ""].join(" ").trim();
-    const mark5 = o.image && imageUrl2(o.image) ? h("img", "chip-icon", { src: o.image, alt: "" }) : iconMark(o.icon, "chip-icon");
     const own5 = { key: o.value, "aria-pressed": String(sel.includes(o.value)), style: tv ? { "--t": tv } : void 0, onClick: () => pick2(o) };
     const x = mark5 ? h("button", cls, { ...own5, type: "button", "data-action": b.action ?? void 0 }, mark5, h("span", "as-chip-label", null, o.label)) : btn(o.label, cls, void 0, b.action, own5, false, "as-chip-label");
     return o.acts?.length ? h("span", "tab", { key: o.value }, x, ...o.acts.map((a, i) => act2(a, i, b, cx))) : x;
   };
   return h("div", b.across ? "chips across" : "chips", { ...hooks4, ref: ref3 }, ...settled(b.settled, b.options.map(chip3)));
 }
-var word4 = /^[\w-]+$/;
+function muted(label6, key4, m, mark5, cx) {
+  const tap = m.tap;
+  const url2 = urlOf(tap);
+  const own5 = { key: key4, "aria-label": word4(cx.locale.lang, "unavailable", { label: label6 }), "data-action": sends2(tap) || void 0 };
+  const face7 = [mark5, h("span", "as-chip-label", null, label6)];
+  if (url2) return h("a", "btn muted", { ...own5, ...out(url2) }, ...face7);
+  return h("button", "muted", { ...own5, type: "button", onClick: tap ? () => cx.tap(tap) : void 0 }, ...face7);
+}
+var glyph = /^[\w-]+$/;
 function act2(a, i, b, cx) {
   const url2 = urlOf(a.tap);
   const go3 = () => a.tap ? (haptic4(a.haptic), cx.tap(a.tap)) : void cx.act({ action: a.action ?? "", block: b.id, values: a.values ?? {}, confirm: a.confirm, haptic: a.haptic, form: a.form });
   const k = actionOf4(a);
-  const face7 = svgIcon(a.icon) ?? h("span", "", null, a.icon && !word4.test(a.icon) ? a.icon : a.label);
+  const face7 = svgIcon(a.icon) ?? h("span", "", null, a.icon && !glyph.test(a.icon) ? a.icon : a.label);
   const own5 = { key: i, "aria-label": a.label, title: a.label, "data-action": sends2(a.tap, a.action), "data-act": k || void 0 };
   if (url2) return h("a", "btn ia", { ...own5, ...out(url2) }, face7);
   return h("button", "ia", { ...own5, type: "button", disabled: k !== void 0 && cx.v.acts.has(k) || void 0, onClick: go3 }, face7);
@@ -5528,7 +5541,7 @@ function Range({ x, c, attrs }) {
     };
     return h("button", cls, { key: d3, type: "button", "aria-label": dayShown(d3, c.locale), "aria-pressed": String(cap || inside), disabled: !!x.min && d3 < x.min || !!x.max && d3 > x.max, onClick: click }, String(Number(d3.slice(8))));
   };
-  const arrow = (on, glyph2, k, by) => h("button", "dtn", { type: "button", hidden: !on, "aria-label": w2(k), onClick: () => setFirst(monthOf(first3, by) ?? first3) }, glyph2);
+  const arrow = (on, glyph3, k, by) => h("button", "dtn", { type: "button", hidden: !on, "aria-label": w2(k), onClick: () => setFirst(monthOf(first3, by) ?? first3) }, glyph3);
   const month = (start2, prev, next) => h(
     "div",
     "dtmo",
@@ -6333,7 +6346,7 @@ function Numpad({ b }) {
     "numpad",
     { ref: box4, role: "group", "aria-label": w2("numpad") },
     ...padKeys.map(
-      ([key4, glyph2, say2]) => h("button", `pk${glyph2 ? "" : ` ${key4}`}`, { key: key4, type: "button", "aria-label": say2 ? w2(say2) : void 0, disabled: off2(key4), onMouseDown: keep, onClick: () => tap(key4) }, h("span", "as-button-label", null, glyph2 ?? w2(say2 ?? "")))
+      ([key4, glyph3, say2]) => h("button", `pk${glyph3 ? "" : ` ${key4}`}`, { key: key4, type: "button", "aria-label": say2 ? w2(say2) : void 0, disabled: off2(key4), onMouseDown: keep, onClick: () => tap(key4) }, h("span", "as-button-label", null, glyph3 ?? w2(say2 ?? "")))
     )
   );
 }
@@ -7983,8 +7996,8 @@ var el2 = (tag2, cls, ...kids4) => {
 };
 var SWIPE = 80;
 var shown4 = /* @__PURE__ */ new WeakMap();
-var button2 = (cls, glyph2, label6) => {
-  const b = Object.assign(el2("button", cls, glyph2), { type: "button" });
+var button2 = (cls, glyph3, label6) => {
+  const b = Object.assign(el2("button", cls, glyph3), { type: "button" });
   b.setAttribute("aria-label", label6);
   return b;
 };
@@ -10947,32 +10960,43 @@ var icon2 = (l) => {
   const [g, initials] = sideIcon(l);
   return h("i", initials ? "sdi av" : "sdi", { "aria-hidden": "true" }, g);
 };
-var link = (l, child, cls = "sdk") => h(
-  linkable8(l.href ?? "") ? "a" : "span",
-  cls,
-  { href: linkable8(l.href ?? "") ? l.href ?? void 0 : void 0, "aria-current": l.current ? "page" : void 0, title: l.label },
-  child ? null : icon2(l),
-  h("span", "sdl", null, l.label),
-  badge2(l.badge)
-);
-function parent(l, id) {
+var muted2 = (l, cx) => {
+  const m = "muted" in l ? l.muted : null;
+  if (!m) return null;
+  const tap = m.tap;
+  const url2 = urlOf(tap);
+  const own5 = { "aria-label": word7(cx.locale.lang, "unavailable", { label: l.label }), "data-action": sends2(tap) || void 0 };
+  return url2 ? ["a", { ...own5, href: url2 }] : ["button", { ...own5, type: "button", onClick: tap ? () => cx.tap(tap) : void 0 }];
+};
+var link = (l, child, cx, cls = "sdk") => {
+  const m = muted2(l, cx);
+  const kids4 = [child ? null : icon2(l), h("span", "sdl", null, l.label), badge2(l.badge)];
+  if (m) return h(m[0], `${cls} muted`, { ...m[1], "aria-current": l.current ? "page" : void 0, title: l.label }, ...kids4);
+  return h(
+    linkable8(l.href ?? "") ? "a" : "span",
+    cls,
+    { href: linkable8(l.href ?? "") ? l.href ?? void 0 : void 0, "aria-current": l.current ? "page" : void 0, title: l.label },
+    ...kids4
+  );
+};
+function parent(l, id, cx) {
   const kids4 = l.children ?? [];
   const inner = kids4.some((k) => k.current);
   const open2 = l.open === true || inner;
   return [
     h("button", inner ? "sdk in" : "sdk", { key: "b", type: "button", "aria-controls": id, "aria-expanded": String(open2), title: l.label }, icon2(l), h("span", "sdl", null, l.label), badge2(l.badge), h("i", "sdc", { "aria-hidden": "true" }, "\u25B8")),
-    h("ul", "sdsub", { key: "u", id, hidden: !open2 || void 0 }, ...kids4.map((k) => h("li", "", null, link(k, true))))
+    h("ul", "sdsub", { key: "u", id, hidden: !open2 || void 0 }, ...kids4.map((k) => h("li", "", null, link(k, true, cx))))
   ];
 }
 var button3 = (cls, name, ...text5) => h("button", cls, { type: "button", "aria-label": name }, ...text5.map((t) => h("span", "", null, t)));
-var groupList = (b, id) => b.groups.flatMap(
+var groupList = (b, id, cx) => b.groups.flatMap(
   (g, gi) => g.links.length ? [
     h(
       "section",
       "sdgr",
       { "aria-labelledby": g.title ? `${id}-t${gi}` : void 0 },
       g.title ? h("h3", "sdgt", { id: `${id}-t${gi}` }, g.title) : null,
-      h("ul", "", null, ...g.links.map((l, li2) => h("li", "", null, ...l.children ? parent(l, `${id}-g${gi}-${li2}`) : [link(l, false)])))
+      h("ul", "", null, ...g.links.map((l, li2) => h("li", "", null, ...l.children ? parent(l, `${id}-g${gi}-${li2}`, cx) : [link(l, false, cx)])))
     )
   ] : []
 );
@@ -11011,14 +11035,14 @@ function sidebar({ b, hooks: hooks4 }) {
   parents.current.clear();
   const tab = (l) => {
     const has3 = "children" in l && !!l.children || "menu" in l && !!l.menu?.length;
-    if (!has3) return link(l, false);
+    if (!has3) return link(l, false, cx);
     const inner = "children" in l && l.children?.some((k) => k.current);
     parents.current.set(l.label, l);
     return opener3(inner ? "sdk sdm in" : "sdk sdm", l.label, icon2(l), h("span", "sdl", null, l.label), badge2(l.badge));
   };
-  const groups2 = groupList(b, id);
+  const groups2 = groupList(b, id, cx);
   const phone2 = b.phone === "drawer";
-  const foot3 = b.footer?.length ? h("div", "sdf", null, h("ul", "", null, ...b.footer.map((l, fi) => h("li", "", null, l.menu?.length ? menu(`foot-${fi}`, l.label, l.menu, "sdk", { block: b.id, title: l.label, kids: [icon2(l), h("span", "sdl", null, l.label), badge2(l.badge)] }) : link(l, false))))) : null;
+  const foot3 = b.footer?.length ? h("div", "sdf", null, h("ul", "", null, ...b.footer.map((l, fi) => h("li", "", null, l.menu?.length ? menu(`foot-${fi}`, l.label, l.menu, "sdk", { block: b.id, title: l.label, kids: [icon2(l), h("span", "sdl", null, l.label), badge2(l.badge)] }) : link(l, false, cx))))) : null;
   return h(
     "div",
     "sd",
@@ -11028,7 +11052,7 @@ function sidebar({ b, hooks: hooks4 }) {
       "div",
       "sdp",
       { id, ...asDrawer(phone2, id) },
-      h("div", "sdh", null, b.brand ? link(b.brand, false, "sdk sdb") : null, button3("sdpin", word7(lang, "pinSide"), word7(lang, "pin"), word7(lang, "unpin"))),
+      h("div", "sdh", null, b.brand ? link(b.brand, false, cx, "sdk sdb") : null, button3("sdpin", word7(lang, "pinSide"), word7(lang, "pin"), word7(lang, "unpin"))),
       h("div", "sdg", null, ...groups2.length ? groups2 : [h("p", "empty", null, b.empty ?? "No pages yet")]),
       foot3
     ),
@@ -11827,7 +11851,7 @@ function row4({ b, hooks: hooks4 }) {
   useFold(me, !!b.buttons?.length);
   const lifted = peeking ? createElement39(Peek, { key: "peek", b, from: () => me.current, done: () => setPeeking(false) }) : null;
   const toggle3 = () => setFlip((f) => !f);
-  const cls = `row${b.style === "link" ? " link" : ""}${b.sticky ? " sticky" : ""}${b.indent ? " in" + Math.min(b.indent, 3) : ""}`;
+  const cls = `row${b.style === "link" ? " link" : ""}${b.sticky ? " sticky" : ""}${b.indent ? " in" + Math.min(b.indent, 3) : ""}${b.muted ? " muted" : ""}`;
   const rounds = b.rounds ?? [];
   const last = rounds[rounds.length - 1];
   const open2 = last !== void 0 && last.state === "needs" !== flip2;
@@ -11855,10 +11879,11 @@ function row4({ b, hooks: hooks4 }) {
     const r = h("div", `${cls} tap`, { ...id, ref: me, "aria-expanded": String(open2), ...press(toggle3) }, ...parts2, h("span", "rc", null, "\u203A"));
     return h("div", `rr${open2 ? " open" : ""}`, hooks4, r, open2 ? h("ol", "rds", null, ...rounds.map((d3) => round3(d3, d3 === last, cx))) : null);
   }
-  const url2 = urlOf(b.tap);
+  const tap = b.muted ? b.muted.tap : b.tap;
+  const url2 = urlOf(tap);
   const swipe = b.swipe ?? [];
-  const tapped = !url2 && (b.tap != null || swipe.length > 0);
-  const own5 = { ...id, ref: me, ...tapped ? { "data-action": sends2(b.tap), ...press(() => b.tap ? cx.tap(b.tap) : toggle3()) } : null };
+  const tapped = !url2 && (tap != null || swipe.length > 0);
+  const own5 = { ...id, ref: me, ...tapped ? { "data-action": sends2(tap), ...press(() => tap ? cx.tap(tap) : toggle3()) } : null };
   const rc = url2 || tapped ? `${cls} tap` : cls;
   if (!swipe.length) return url2 ? h("a", `${rc}${tile}`, { ...hooks4, ...own5, ...out(url2) }, ...parts2, lifted) : h("div", `${rc}${tile}`, { ...hooks4, ...own5 }, ...parts2, lifted);
   const touch = { onTouchStart: (e) => x0.current = e.touches[0]?.clientX ?? x0.current, onTouchEnd: (e) => x0.current - (e.changedTouches[0]?.clientX ?? x0.current) > 40 && !flip2 && toggle3() };
@@ -13944,7 +13969,7 @@ function tokens({ b, hooks: hooks4 }) {
 
 // react/src/kinds/tool.ts
 import { createElement as createElement46, useContext as useContext54, useEffect as useEffect27, useState as useState48 } from "react";
-import { formatDurationMs, glyph, traceItemGlyph } from "./core.js";
+import { formatDurationMs, glyph as glyph2, traceItemGlyph } from "./core.js";
 function useLiveSeconds(active) {
   const [n, setN] = useState48(0);
   useEffect27(() => {
@@ -14027,7 +14052,7 @@ function StandardTool({ b, hooks: hooks4 }) {
   const attrs = { ...hooks4, ...b.state === "running" ? { "aria-busy": "true" } : null };
   const sum = summaryText(b);
   const parts2 = [
-    h("i", "tog", { key: "g", "aria-hidden": "true" }, glyph(b.state)),
+    h("i", "tog", { key: "g", "aria-hidden": "true" }, glyph2(b.state)),
     h("span", "ton b-tool__name", { key: "n" }, b.name),
     h("span", "tos b-tool__summary", { key: "s" }, sum.base, sum.live ? h("span", "tr-live", { key: "l" }, sum.live) : null)
   ];

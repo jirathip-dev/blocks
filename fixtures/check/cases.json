@@ -3271,6 +3271,35 @@
   {
     "app": [],
     "faults": [],
+    "name": "fixtures/blocks/choice-muted.json",
+    "screen": {
+      "action": "pick-agent",
+      "id": "muted",
+      "layout": "chips",
+      "name": "agent",
+      "options": [
+        {
+          "label": "Claude",
+          "value": "Claude"
+        },
+        {
+          "icon": "◎",
+          "label": "Codex",
+          "muted": {
+            "tap": {
+              "action": "sign-in-codex"
+            }
+          },
+          "value": "Codex"
+        }
+      ],
+      "selected": "Claude",
+      "type": "choice"
+    }
+  },
+  {
+    "app": [],
+    "faults": [],
     "name": "fixtures/blocks/choice-phases.json",
     "screen": {
       "action": "filter",
@@ -7556,6 +7585,40 @@
   {
     "app": [],
     "faults": [],
+    "name": "fixtures/blocks/nav-muted.json",
+    "screen": {
+      "empty": "No agents yet",
+      "groups": [
+        {
+          "links": [
+            {
+              "current": true,
+              "href": "#claude",
+              "icon": "✳",
+              "label": "Claude"
+            },
+            {
+              "href": "#codex",
+              "icon": "◎",
+              "label": "Codex",
+              "muted": {
+                "tap": {
+                  "action": "sign-in-codex"
+                }
+              }
+            }
+          ],
+          "title": "Agents"
+        }
+      ],
+      "id": "muted",
+      "label": "Agents",
+      "type": "nav"
+    }
+  },
+  {
+    "app": [],
+    "faults": [],
     "name": "fixtures/blocks/nav-path.json",
     "screen": {
       "groups": [],
@@ -9511,6 +9574,22 @@
       "id": "joined",
       "subtitle": "Rollup window",
       "title": "Metrics range",
+      "type": "row"
+    }
+  },
+  {
+    "app": [],
+    "faults": [],
+    "name": "fixtures/blocks/row-muted.json",
+    "screen": {
+      "id": "muted",
+      "muted": {
+        "tap": {
+          "action": "sign-in-codex"
+        }
+      },
+      "subtitle": "Signed out",
+      "title": "Codex",
       "type": "row"
     }
   },
@@ -19569,7 +19648,7 @@
       {
         "at": [
           "/blocks/66",
-          "/blocks/69"
+          "/blocks/70"
         ],
         "fault": "twice",
         "id": "joined"
@@ -19577,7 +19656,7 @@
       {
         "at": [
           "/blocks/7/blocks/1",
-          "/blocks/69/blocks/0"
+          "/blocks/70/blocks/0"
         ],
         "fault": "twice",
         "id": "hint"
@@ -19585,15 +19664,23 @@
       {
         "at": [
           "/blocks/62",
-          "/blocks/75"
+          "/blocks/76"
         ],
         "fault": "twice",
         "id": "chips"
       },
       {
         "at": [
-          "/blocks/44",
+          "/blocks/67",
           "/blocks/79"
+        ],
+        "fault": "twice",
+        "id": "muted"
+      },
+      {
+        "at": [
+          "/blocks/44",
+          "/blocks/81"
         ],
         "fault": "twice",
         "id": "tabs"
@@ -19601,7 +19688,7 @@
       {
         "at": [
           "/blocks/12",
-          "/blocks/83"
+          "/blocks/85"
         ],
         "fault": "twice",
         "id": "crew"
@@ -19609,31 +19696,31 @@
       {
         "at": [
           "/blocks/63",
-          "/blocks/86"
+          "/blocks/88"
         ],
         "fault": "twice",
         "id": "changed"
       },
       {
         "at": [
-          "/blocks/83",
-          "/blocks/93"
+          "/blocks/85",
+          "/blocks/95"
         ],
         "fault": "twice",
         "id": "crew"
       },
       {
         "at": [
-          "/blocks/69/blocks/0",
-          "/blocks/99"
+          "/blocks/70/blocks/0",
+          "/blocks/101"
         ],
         "fault": "twice",
         "id": "hint"
       },
       {
         "at": [
-          "/blocks/87",
-          "/blocks/110"
+          "/blocks/89",
+          "/blocks/112"
         ],
         "fault": "twice",
         "id": "code"
@@ -19641,7 +19728,7 @@
       {
         "at": [
           "/blocks/7/blocks/2",
-          "/blocks/121"
+          "/blocks/123"
         ],
         "fault": "twice",
         "id": "say"
@@ -19650,7 +19737,7 @@
         "action": "say",
         "at": [
           "/blocks/7/blocks/2",
-          "/blocks/121"
+          "/blocks/123"
         ],
         "block": "say",
         "fault": "act-twice"
@@ -19658,7 +19745,7 @@
       {
         "at": [
           "/blocks/48",
-          "/blocks/134"
+          "/blocks/136"
         ],
         "fault": "twice",
         "id": "backdrop"
@@ -19666,15 +19753,32 @@
       {
         "at": [
           "/blocks/8",
-          "/blocks/137"
+          "/blocks/139"
         ],
         "fault": "twice",
         "id": "bar"
       },
       {
         "at": [
+          "/blocks/79",
+          "/blocks/143"
+        ],
+        "fault": "twice",
+        "id": "muted"
+      },
+      {
+        "action": "sign-in-codex",
+        "at": [
+          "/blocks/67/muted/tap",
+          "/blocks/143/groups/0/links/1/muted/tap"
+        ],
+        "block": "muted",
+        "fault": "act-twice"
+      },
+      {
+        "at": [
           "/blocks/2",
-          "/blocks/141"
+          "/blocks/144"
         ],
         "fault": "twice",
         "id": "side"
@@ -19682,7 +19786,7 @@
       {
         "at": [
           "/blocks/2/blocks/0",
-          "/blocks/148"
+          "/blocks/151"
         ],
         "fault": "twice",
         "id": "lines"
@@ -19690,7 +19794,7 @@
       {
         "at": [
           "/blocks/11",
-          "/blocks/177"
+          "/blocks/180"
         ],
         "fault": "twice",
         "id": "chat"
@@ -19698,7 +19802,7 @@
       {
         "at": [
           "/blocks/56/rows/3",
-          "/blocks/180"
+          "/blocks/183"
         ],
         "fault": "twice",
         "id": "owner"
@@ -19706,7 +19810,7 @@
       {
         "at": [
           "/blocks/46",
-          "/blocks/187"
+          "/blocks/190"
         ],
         "fault": "twice",
         "id": "trace"
@@ -19714,7 +19818,7 @@
       {
         "at": [
           "/blocks/46/blocks/1",
-          "/blocks/187/blocks/1"
+          "/blocks/190/blocks/1"
         ],
         "fault": "twice",
         "id": "trace-edit"
@@ -19722,15 +19826,15 @@
       {
         "at": [
           "/blocks/17",
-          "/blocks/202"
+          "/blocks/205"
         ],
         "fault": "twice",
         "id": "bare"
       },
       {
         "at": [
-          "/blocks/67",
-          "/blocks/215"
+          "/blocks/68",
+          "/blocks/218"
         ],
         "fault": "twice",
         "id": "card"
@@ -19738,7 +19842,7 @@
       {
         "at": [
           "/blocks/9/blocks/0",
-          "/blocks/217"
+          "/blocks/220"
         ],
         "fault": "twice",
         "id": "runs"
@@ -19746,10 +19850,14 @@
       {
         "at": [
           "/blocks/56/rows/2",
-          "/blocks/226"
+          "/blocks/229"
         ],
         "fault": "twice",
         "id": "status"
+      },
+      {
+        "fault": "state",
+        "key": "agent"
       },
       {
         "fault": "state",
@@ -25078,6 +25186,17 @@
           "type": "row"
         },
         {
+          "id": "muted",
+          "muted": {
+            "tap": {
+              "action": "sign-in-codex"
+            }
+          },
+          "subtitle": "Signed out",
+          "title": "Codex",
+          "type": "row"
+        },
+        {
           "avatars": [
             "JK",
             "AL"
@@ -25516,6 +25635,33 @@
             }
           ],
           "selected": "Scout",
+          "type": "choice"
+        },
+        {
+          "action": "pick-agent",
+          "fallback": {
+            "title": "agent"
+          },
+          "id": "muted",
+          "layout": "chips",
+          "name": "agent",
+          "options": [
+            {
+              "label": "Claude",
+              "value": "Claude"
+            },
+            {
+              "icon": "◎",
+              "label": "Codex",
+              "muted": {
+                "tap": {
+                  "action": "sign-in-codex"
+                }
+              },
+              "value": "Codex"
+            }
+          ],
+          "selected": "Claude",
           "type": "choice"
         },
         {
@@ -28013,6 +28159,38 @@
           "label": "File path",
           "type": "nav",
           "variant": "trail"
+        },
+        {
+          "empty": "No agents yet",
+          "fallback": {
+            "title": "Agents"
+          },
+          "groups": [
+            {
+              "links": [
+                {
+                  "current": true,
+                  "href": "#claude",
+                  "icon": "✳",
+                  "label": "Claude"
+                },
+                {
+                  "href": "#codex",
+                  "icon": "◎",
+                  "label": "Codex",
+                  "muted": {
+                    "tap": {
+                      "action": "sign-in-codex"
+                    }
+                  }
+                }
+              ],
+              "title": "Agents"
+            }
+          ],
+          "id": "muted",
+          "label": "Agents",
+          "type": "nav"
         },
         {
           "brand": {

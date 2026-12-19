@@ -7,6 +7,7 @@
 .chips button:not(.on):is(.ok,.working,.warn,.needs,.bad,.fail,.done,.info,.accent,.mute,.idle,.toned){color:var(--t);box-shadow:inset 0 0 0 1px var(--t)}
 .chips .tab{display:inline-flex;align-items:center;gap:var(--s1)}
 .chips button.ia{min-width:var(--hit);padding:0;color:var(--mute)}
+.chips .muted{color:var(--mute)}
 .chips button.ia::before,.chips button.ia::after{content:none}
 @media (max-width:599px){.chips .tab>button{--ctl:var(--hit)}}
 .fup{display:flex;flex-wrap:wrap;gap:var(--s2);margin:var(--s2) 0;padding:var(--s1)}

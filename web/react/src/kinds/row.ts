@@ -117,7 +117,7 @@ export function row({ b, hooks }: V<Row>) {
   useFold(me, !!b.buttons?.length);
   const lifted = peeking ? createElement(Peek, { key: "peek", b, from: () => me.current, done: () => setPeeking(false) }) : null;
   const toggle = () => setFlip((f) => !f);
-  const cls = `row${b.style === "link" ? " link" : ""}${b.sticky ? " sticky" : ""}${b.indent ? " in" + Math.min(b.indent, 3) : ""}`;
+  const cls = `row${b.style === "link" ? " link" : ""}${b.sticky ? " sticky" : ""}${b.indent ? " in" + Math.min(b.indent, 3) : ""}${b.muted ? " muted" : ""}`;
   const rounds = b.rounds ?? [];
   const last = rounds[rounds.length - 1];
   const open = last !== undefined && (last.state === "needs") !== flip;
@@ -145,10 +145,11 @@ export function row({ b, hooks }: V<Row>) {
     const r = h("div", `${cls} tap`, { ...id, ref: me, "aria-expanded": String(open), ...press(toggle) }, ...parts, h("span", "rc", null, "›"));
     return h("div", `rr${open ? " open" : ""}`, hooks, r, open ? h("ol", "rds", null, ...rounds.map((d) => round(d, d === last, cx))) : null);
   }
-  const url = urlOf(b.tap);
+  const tap = b.muted ? b.muted.tap : b.tap;
+  const url = urlOf(tap);
   const swipe = b.swipe ?? [];
-  const tapped = !url && (b.tap != null || swipe.length > 0);
-  const own = { ...id, ref: me, ...(tapped ? { "data-action": sends(b.tap), ...press(() => (b.tap ? cx.tap(b.tap) : toggle())) } : null) };
+  const tapped = !url && (tap != null || swipe.length > 0);
+  const own = { ...id, ref: me, ...(tapped ? { "data-action": sends(tap), ...press(() => (tap ? cx.tap(tap) : toggle())) } : null) };
   const rc = url || tapped ? `${cls} tap` : cls;
   if (!swipe.length) return url ? h("a", `${rc}${tile}`, { ...hooks, ...own, ...out(url) }, ...parts, lifted) : h("div", `${rc}${tile}`, { ...hooks, ...own }, ...parts, lifted);
   const touch = { onTouchStart: (e: TouchEvent) => (x0.current = e.touches[0]?.clientX ?? x0.current), onTouchEnd: (e: TouchEvent) => x0.current - (e.changedTouches[0]?.clientX ?? x0.current) > 40 && !flip && toggle() };

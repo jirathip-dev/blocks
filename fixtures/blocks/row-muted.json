@@ -1,0 +1,11 @@
+{
+  "type": "row",
+  "id": "muted",
+  "title": "Codex",
+  "subtitle": "Signed out",
+  "muted": {
+    "tap": {
+      "action": "sign-in-codex"
+    }
+  }
+}

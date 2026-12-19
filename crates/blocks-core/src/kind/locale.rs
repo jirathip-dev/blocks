@@ -49,6 +49,7 @@ pub(crate) const KIND_WORDS: &[super::Word] = &[
     ("padPoint", "Decimal point", "จุดทศนิยม"),
     ("padUndo", "Undo", "เลิกทำ"),
     ("padNext", "Next", "ถัดไป"),
+    ("unavailable", "{label}, unavailable", "{label}, ไม่พร้อมใช้งาน"),
 ];
 
 impl Locale {

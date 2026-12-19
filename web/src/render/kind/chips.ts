@@ -1,5 +1,5 @@
-import { toneVar } from "../../core/text.ts";
-import type { Act, Choice } from "../../gen/types.ts";
+import { toneVar, word as said } from "../../core/text.ts";
+import type { Act, Choice, Muted } from "../../gen/types.ts";
 import { scrollFade } from "../../fade.ts";
 import { fill, roam } from "../../prompt.ts";
 import { imageUrl } from "../../core/check.ts";
@@ -14,9 +14,15 @@ export function chips(b: Choice, c: Ctx): HTMLElement {
   const sel = b.selected == null ? [] : Array.isArray(b.selected) ? b.selected : [b.selected];
   const all: HTMLElement[] = [];
   for (const o of b.options) {
+    const mark = o.image && imageUrl(o.image) ? Object.assign(el("img", "chip-icon"), { src: o.image, alt: "" }) : iconMark(o.icon, "chip-icon");
+    if (o.muted) {
+      const m = muted(o.label, o.muted, c);
+      if (mark) m.prepend(mark);
+      s.append(m);
+      continue;
+    }
     const tv = toneVar(o.tone, "var(--l)");
     const x = btn(o.label, [sel.includes(o.value) ? "on as-tint" : "", o.tone ?? "", tv ? "toned" : ""].filter(Boolean).join(" "), undefined, b.action, "as-chip-label");
-    const mark = o.image && imageUrl(o.image) ? Object.assign(el("img", "chip-icon"), { src: o.image, alt: "" }) : iconMark(o.icon, "chip-icon");
     if (mark) x.prepend(mark);
     if (tv) x.style.setProperty("--t", tv);
     x.setAttribute("aria-pressed", String(sel.includes(o.value)));
@@ -30,6 +36,14 @@ export function chips(b: Choice, c: Ctx): HTMLElement {
   }
   if (b.across) scrollFade(s, "x");
   return b.question ? h("div", "chips-q", h("span", "chips-ql", b.question), s) : s;
+}
+
+function muted(label: string, m: Muted, c: Ctx): HTMLElement {
+  const x = btn(label, "muted", urlOf(m.tap), sends(m.tap), "as-chip-label");
+  x.setAttribute("aria-label", said(c.locale?.lang, "unavailable", { label }));
+  const tap = m.tap;
+  if (tap && !urlOf(tap)) x.onclick = () => c.tap(tap);
+  return x;
 }
 
 /// Picks chip `x` of a choice with no action in the page: it alone, or toggled among `all` when `multi`.

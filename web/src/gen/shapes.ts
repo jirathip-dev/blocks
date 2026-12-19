@@ -2795,6 +2795,16 @@ export const defs: Record<string, Shape> = {
       "label": {
         "type": "string"
       },
+      "muted": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Muted"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "src": {
         "type": [
           "string",
@@ -8057,6 +8067,21 @@ export const defs: Record<string, Shape> = {
       }
     ]
   },
+  "Muted": {
+    "properties": {
+      "tap": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Tap"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "type": "object"
+  },
   "Named": {
     "additionalProperties": true,
     "properties": {
@@ -8487,6 +8512,16 @@ export const defs: Record<string, Shape> = {
       "label": {
         "type": "string"
       },
+      "muted": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Muted"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "open": {
         "type": [
           "boolean",
@@ -8534,6 +8569,16 @@ export const defs: Record<string, Shape> = {
       },
       "label": {
         "type": "string"
+      },
+      "muted": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Muted"
+          },
+          {
+            "type": "null"
+          }
+        ]
       }
     },
     "required": [
@@ -10386,6 +10431,16 @@ export const defs: Record<string, Shape> = {
         "type": [
           "array",
           "null"
+        ]
+      },
+      "muted": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Muted"
+          },
+          {
+            "type": "null"
+          }
         ]
       },
       "open": {

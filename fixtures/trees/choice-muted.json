@@ -1,0 +1,9 @@
+{
+  "kind": "choice",
+  "id": "muted",
+  "variant": null,
+  "drawn": "native",
+  "role": "group",
+  "name": "agent",
+  "children": []
+}

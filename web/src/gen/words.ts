@@ -47,6 +47,7 @@ export const words: Record<string, [en: string, th: string]> = {
   padPoint: ["Decimal point", "จุดทศนิยม"],
   padUndo: ["Undo", "เลิกทำ"],
   padNext: ["Next", "ถัดไป"],
+  unavailable: ["{label}, unavailable", "{label}, ไม่พร้อมใช้งาน"],
   bold: ["Bold", "ตัวหนา"],
   italic: ["Italic", "ตัวเอียง"],
   underline: ["Underline", "ขีดเส้นใต้"],

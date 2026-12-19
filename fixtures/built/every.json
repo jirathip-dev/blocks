@@ -5295,6 +5295,17 @@
       "type": "row"
     },
     {
+      "id": "muted",
+      "muted": {
+        "tap": {
+          "action": "sign-in-codex"
+        }
+      },
+      "subtitle": "Signed out",
+      "title": "Codex",
+      "type": "row"
+    },
+    {
       "avatars": [
         "JK",
         "AL"
@@ -5733,6 +5744,33 @@
         }
       ],
       "selected": "Scout",
+      "type": "choice"
+    },
+    {
+      "action": "pick-agent",
+      "fallback": {
+        "title": "agent"
+      },
+      "id": "muted",
+      "layout": "chips",
+      "name": "agent",
+      "options": [
+        {
+          "label": "Claude",
+          "value": "Claude"
+        },
+        {
+          "icon": "◎",
+          "label": "Codex",
+          "muted": {
+            "tap": {
+              "action": "sign-in-codex"
+            }
+          },
+          "value": "Codex"
+        }
+      ],
+      "selected": "Claude",
       "type": "choice"
     },
     {
@@ -8230,6 +8268,38 @@
       "label": "File path",
       "type": "nav",
       "variant": "trail"
+    },
+    {
+      "empty": "No agents yet",
+      "fallback": {
+        "title": "Agents"
+      },
+      "groups": [
+        {
+          "links": [
+            {
+              "current": true,
+              "href": "#claude",
+              "icon": "✳",
+              "label": "Claude"
+            },
+            {
+              "href": "#codex",
+              "icon": "◎",
+              "label": "Codex",
+              "muted": {
+                "tap": {
+                  "action": "sign-in-codex"
+                }
+              }
+            }
+          ],
+          "title": "Agents"
+        }
+      ],
+      "id": "muted",
+      "label": "Agents",
+      "type": "nav"
     },
     {
       "brand": {

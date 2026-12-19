@@ -71,10 +71,13 @@ fn text_of<'a>(v: &'a Value, k: &str) -> Option<&'a str> {
     v.get(k).and_then(Value::as_str).filter(|s| !s.is_empty())
 }
 
-/// The accessible role and name every renderer gives the root of block `v`.
-pub fn a11y(v: &Value) -> (&str, &str) {
+/// The accessible role and name every renderer gives the root of block `v`; a `muted` row's name says it is unavailable and its own tap sets its role.
+pub fn a11y(v: &Value) -> (&str, std::borrow::Cow<'_, str>) {
     let kind = text_of(v, "type").unwrap_or_default();
-    let tap = v.get("tap").filter(|t| t.is_object());
+    let muted = v.get("muted").filter(|m| kind == "row" && m.is_object());
+    let tap = muted
+        .map_or_else(|| v.get("tap"), |m| m.get("tap"))
+        .filter(|t| t.is_object());
     let url = tap.is_some_and(|t| t.get("url").is_some_and(|u| !u.is_null()));
     let wrapped = ["rounds", "swipe", "cells"]
         .iter()
@@ -99,6 +102,13 @@ pub fn a11y(v: &Value) -> (&str, &str) {
         .or_else(|| (kind == "skeleton").then_some(crate::kind::LOADING))
         .or_else(|| text_of(v, "id"))
         .unwrap_or(kind);
+    let name = match muted {
+        Some(_) => crate::kind::Locale::default()
+            .word("unavailable")
+            .replace("{label}", name)
+            .into(),
+        None => name.into(),
+    };
     (role, name)
 }
 
@@ -435,7 +445,7 @@ fn node(v: &Value, kinds: &[&str], types: Option<&[&str]>, hide: &BTreeSet<Strin
     let entries = drawn == Drawn::Native && kind == "list" && text("style").as_deref() == Some("feed");
     Node {
         role: role.into(),
-        name: name.into(),
+        name: name.into_owned(),
         id: text("id"),
         kind,
         variant,

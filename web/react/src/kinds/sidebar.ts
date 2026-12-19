@@ -3,7 +3,7 @@ import { actionOf, haptic, linkable, type Nav, type NavBadge, type NavFooter, ty
 import { behave } from "../../../src/sidebar.ts";
 import { Cx, type Ctx } from "../act.ts";
 import { kids } from "../block.ts";
-import { urlOf, type V } from "../draw.ts";
+import { sends, urlOf, type V } from "../draw.ts";
 import { h } from "../h.ts";
 import { svgIcon } from "../icon.ts";
 import { asDrawer, menu } from "../menu.ts";
@@ -38,29 +38,40 @@ const icon = (l: NavLink | NavItem | NavFooter) => {
   return h("i", initials ? "sdi av" : "sdi", { "aria-hidden": "true" }, g);
 };
 
-const link = (l: NavLink | NavItem | NavFooter, child: boolean, cls = "sdk") =>
-  h(
+const muted = (l: NavLink | NavItem | NavFooter, cx: Ctx) => {
+  const m = "muted" in l ? l.muted : null;
+  if (!m) return null;
+  const tap = m.tap;
+  const url = urlOf(tap);
+  const own = { "aria-label": word(cx.locale.lang, "unavailable", { label: l.label }), "data-action": sends(tap) || undefined };
+  return url ? ["a", { ...own, href: url }] as const : ["button", { ...own, type: "button", onClick: tap ? () => cx.tap(tap) : undefined }] as const;
+};
+
+const link = (l: NavLink | NavItem | NavFooter, child: boolean, cx: Ctx, cls = "sdk") => {
+  const m = muted(l, cx);
+  const kids = [child ? null : icon(l), h("span", "sdl", null, l.label), badge(l.badge)];
+  if (m) return h(m[0], `${cls} muted`, { ...m[1], "aria-current": l.current ? "page" : undefined, title: l.label }, ...kids);
+  return h(
     linkable(l.href ?? "") ? "a" : "span",
     cls,
     { href: linkable(l.href ?? "") ? (l.href ?? undefined) : undefined, "aria-current": l.current ? "page" : undefined, title: l.label },
-    child ? null : icon(l),
-    h("span", "sdl", null, l.label),
-    badge(l.badge),
+    ...kids,
   );
+};
 
-function parent(l: NavItem, id: string) {
+function parent(l: NavItem, id: string, cx: Ctx) {
   const kids = l.children ?? [];
   const inner = kids.some((k) => k.current);
   const open = l.open === true || inner;
   return [
     h("button", inner ? "sdk in" : "sdk", { key: "b", type: "button", "aria-controls": id, "aria-expanded": String(open), title: l.label }, icon(l), h("span", "sdl", null, l.label), badge(l.badge), h("i", "sdc", { "aria-hidden": "true" }, "▸")),
-    h("ul", "sdsub", { key: "u", id, hidden: !open || undefined }, ...kids.map((k) => h("li", "", null, link(k, true)))),
+    h("ul", "sdsub", { key: "u", id, hidden: !open || undefined }, ...kids.map((k) => h("li", "", null, link(k, true, cx)))),
   ];
 }
 
 const button = (cls: string, name: string, ...text: string[]) => h("button", cls, { type: "button", "aria-label": name }, ...text.map((t) => h("span", "", null, t)));
 
-const groupList = (b: Nav, id: string) =>
+const groupList = (b: Nav, id: string, cx: Ctx) =>
   b.groups.flatMap((g, gi) =>
     g.links.length
       ? [
@@ -69,7 +80,7 @@ const groupList = (b: Nav, id: string) =>
             "sdgr",
             { "aria-labelledby": g.title ? `${id}-t${gi}` : undefined },
             g.title ? h("h3", "sdgt", { id: `${id}-t${gi}` }, g.title) : null,
-            h("ul", "", null, ...g.links.map((l, li) => h("li", "", null, ...(l.children ? parent(l, `${id}-g${gi}-${li}`) : [link(l, false)])))),
+            h("ul", "", null, ...g.links.map((l, li) => h("li", "", null, ...(l.children ? parent(l, `${id}-g${gi}-${li}`, cx) : [link(l, false, cx)])))),
           ),
         ]
       : [],
@@ -111,15 +122,15 @@ export function sidebar({ b, hooks }: V<Nav>) {
   parents.current.clear();
   const tab = (l: NavItem | NavFooter) => {
     const has = ("children" in l && !!l.children) || ("menu" in l && !!l.menu?.length);
-    if (!has) return link(l, false);
+    if (!has) return link(l, false, cx);
     const inner = "children" in l && l.children?.some((k) => k.current);
     parents.current.set(l.label, l);
     return opener(inner ? "sdk sdm in" : "sdk sdm", l.label, icon(l), h("span", "sdl", null, l.label), badge(l.badge));
   };
-  const groups = groupList(b, id);
+  const groups = groupList(b, id, cx);
   const phone = b.phone === "drawer";
   const foot = b.footer?.length
-    ? h("div", "sdf", null, h("ul", "", null, ...b.footer.map((l, fi) => h("li", "", null, l.menu?.length ? menu(`foot-${fi}`, l.label, l.menu, "sdk", { block: b.id, title: l.label, kids: [icon(l), h("span", "sdl", null, l.label), badge(l.badge)] }) : link(l, false)))))
+    ? h("div", "sdf", null, h("ul", "", null, ...b.footer.map((l, fi) => h("li", "", null, l.menu?.length ? menu(`foot-${fi}`, l.label, l.menu, "sdk", { block: b.id, title: l.label, kids: [icon(l), h("span", "sdl", null, l.label), badge(l.badge)] }) : link(l, false, cx)))))
     : null;
   return h(
     "div",
@@ -130,7 +141,7 @@ export function sidebar({ b, hooks }: V<Nav>) {
       "div",
       "sdp",
       { id, ...asDrawer(phone, id) },
-      h("div", "sdh", null, b.brand ? link(b.brand, false, "sdk sdb") : null, button("sdpin", word(lang, "pinSide"), word(lang, "pin"), word(lang, "unpin"))),
+      h("div", "sdh", null, b.brand ? link(b.brand, false, cx, "sdk sdb") : null, button("sdpin", word(lang, "pinSide"), word(lang, "pin"), word(lang, "unpin"))),
       h("div", "sdg", null, ...(groups.length ? groups : [h("p", "empty", null, b.empty ?? "No pages yet")])),
       foot,
     ),

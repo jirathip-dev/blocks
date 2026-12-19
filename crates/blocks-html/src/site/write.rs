@@ -187,7 +187,7 @@ impl<'a> W<'a> {
         }
         let (role, name) = a11y(b);
         all.extend(attrs.iter().filter(|(k, _)| !["role", "aria-label"].contains(k)));
-        all.extend([("role", role), ("aria-label", name)]);
+        all.extend([("role", role), ("aria-label", name.as_ref())]);
         self.open(tag, classes.trim_start(), &all);
     }
 

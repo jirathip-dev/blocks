@@ -174,11 +174,12 @@ function withSwipe(r: HTMLElement, b: Row, c: Ctx): HTMLElement {
 }
 
 export function row(b: Row, c: Ctx): HTMLElement {
-  const cls = `row${b.style === "link" ? " link" : ""}${b.sticky ? " sticky" : ""}${b.indent ? " in" + Math.min(b.indent, 3) : ""}`;
+  const cls = `row${b.style === "link" ? " link" : ""}${b.sticky ? " sticky" : ""}${b.indent ? " in" + Math.min(b.indent, 3) : ""}${b.muted ? " muted" : ""}`;
   if (b.cells?.length) return paired(b, cls, c);
   const rounds = b.rounds ?? [];
   const open = rounds.length > 0 && (rounds[rounds.length - 1]?.state === "needs") !== c.open.has(String(b.id));
-  const url = rounds.length ? undefined : urlOf(b.tap);
+  const tap = b.muted ? b.muted.tap : b.tap;
+  const url = rounds.length ? undefined : urlOf(tap);
   const r: HTMLElement = url ? href(el("a", cls), url) : el("div", cls);
   r.dataset["id"] = b.id ?? "";
   if (!rounds.length && b.peek?.length) peeks(r, b, c);
@@ -223,13 +224,15 @@ export function row(b: Row, c: Ctx): HTMLElement {
   }
   const swipe = b.swipe ?? [];
   if (url) r.classList.add("tap");
-  else if (b.tap || swipe.length) {
-    r.classList.add("tap");
-    r.tabIndex = 0;
-    r.setAttribute("role", "button");
-    acts(r, sends(b.tap));
-    if (b.tap?.sheet) r.dataset["sheet"] = b.tap.sheet;
-    r.onclick = () => (b.tap ? c.tap(b.tap) : toggle(r, b.id, c));
-  }
+  else if (tap || swipe.length) tapped(r, b, tap, c);
   return swipe.length ? withSwipe(r, b, c) : r;
+}
+
+function tapped(r: HTMLElement, b: Row, tap: Tap | null | undefined, c: Ctx) {
+  r.classList.add("tap");
+  r.tabIndex = 0;
+  r.setAttribute("role", "button");
+  acts(r, sends(tap));
+  if (tap?.sheet) r.dataset["sheet"] = tap.sheet;
+  r.onclick = () => (tap ? c.tap(tap) : toggle(r, b.id, c));
 }

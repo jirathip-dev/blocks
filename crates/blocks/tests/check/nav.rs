@@ -21,7 +21,10 @@ fn a_bar_refuses_children_and_pinned_and_a_side_nav_takes_both() {
     };
     assert_eq!(faults(&nav("side", true)), vec![]);
     assert_eq!(faults(&nav("bar", true)), shape("a bar with `pinned`"));
-    assert_eq!(faults(&nav("bar", false)), shape("a bar with `children` on an item"));
+    assert_eq!(
+        faults(&nav("bar", false)),
+        shape("a bar with `children` or `muted` on an item")
+    );
     let flat = json!({"type": "nav", "id": "n", "label": "main", "variant": "bar",
         "groups": [{"links": [{"label": "Docs", "href": "/docs"}]}]});
     assert_eq!(faults(&flat), vec![]);

@@ -48,6 +48,7 @@ public let fieldWords: [String: (en: String, th: String)] = [
     "padPoint": (en: "Decimal point", th: "จุดทศนิยม"),
     "padUndo": (en: "Undo", th: "เลิกทำ"),
     "padNext": (en: "Next", th: "ถัดไป"),
+    "unavailable": (en: "{label}, unavailable", th: "{label}, ไม่พร้อมใช้งาน"),
     "bold": (en: "Bold", th: "ตัวหนา"),
     "italic": (en: "Italic", th: "ตัวเอียง"),
     "underline": (en: "Underline", th: "ขีดเส้นใต้"),

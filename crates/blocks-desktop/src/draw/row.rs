@@ -66,7 +66,8 @@ fn draw(b: &Row, ui: &mut Ui, cx: &mut Cx<'_>) {
                 if let Some((action,id))=cx.desktop.and_then(|d|d.drop_action).zip(b.id.as_deref()).filter(|_|b.actor.is_some()) {
                     act::row_target(ui,cx,b.tap.as_ref(),&b.title,(id,action,b.current==Some(true)),|ui,cx|head(b,fold,ui,cx));
                 } else {
-                    act::whole(ui, cx, b.tap.as_ref(), &b.title, |ui, cx| head(b, fold, ui, cx));
+                    let tap = b.muted.as_ref().map_or(b.tap.as_ref(), |m| m.tap.as_ref());
+                    act::whole(ui, cx, tap, &b.title, |ui, cx| head(b, fold, ui, cx));
                 }
             });
         })
@@ -479,7 +480,13 @@ fn left_col(b: &Row, fold: Option<Id>, ui: &mut Ui, cx: &mut Cx<'_>) {
     let look = cx.look;
     ui.vertical(|ui| {
         ui.style_mut().wrap_mode = Some(TextWrapMode::Wrap);
-        let ink = if b.style == Some(blocks_core::RowStyle::Link) { look.link(ui) } else { look.fg(ui) };
+        let ink = if b.muted.is_some() {
+            look.mute(ui)
+        } else if b.style == Some(blocks_core::RowStyle::Link) {
+            look.link(ui)
+        } else {
+            look.fg(ui)
+        };
         let title = RichText::new(&b.title).color(ink);
         let changed = b.changed == Some(true);
         if b.key.is_some() || changed {

@@ -47,6 +47,7 @@
   "message-working": { "long": ["phrase"], "why": "a working message's one phrase and no blocks: message-empty and message-many cover its blocks" },
   "modal": { "long": ["title", "message", "markdown"], "empty": "blocks", "many": "blocks" },
   "nav": { "long": ["label", "title"], "empty": "groups", "many": "groups" },
+  "nav-muted": { "long": ["label", "title"], "empty": "groups", "why": "many would copy the one muted link and its sign-in action, which the check refuses as one action twice; nav's many covers a long rail" },
   "nav-path": { "long": ["label"], "many": "items", "why": "a trail with no levels is unfit: the current page is always its last level" },
   "nav-trail": { "long": ["label"], "many": "items", "why": "a trail with no levels is unfit: the current page is always its last level" },
   "pages": { "long": ["title", "note", "alt"], "empty": "pages", "many": "pages" },

@@ -83,3 +83,8 @@ internal struct Lifted: ViewModifier {
         }
     }
 }
+
+extension Row {
+    /// The tap a row runs: a muted row's own, else its `tap`.
+    internal var own: Tap? { muted.map(\.tap) ?? tap }
+}

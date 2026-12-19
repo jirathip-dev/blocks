@@ -1,5 +1,6 @@
 import { hooks, names, roles } from "../gen/hooks.ts";
 import { LOADING } from "./kind/skeleton.ts";
+import { words } from "../gen/words.ts";
 import { windowed } from "./windowed.ts";
 import type { Block, Lit, Screen, TreeDrawn, TreeNode } from "../gen/types.ts";
 import { evaluate, openParentId, type State, view } from "./eval.ts";
@@ -8,8 +9,11 @@ import { isSettledTool, messageRuns } from "./kind/message.ts";
 export type Blk = { [k: string]: unknown };
 export const isBlk = (v: unknown): v is Blk => typeof v === "object" && v !== null;
 export const blks = (v: unknown): Blk[] => (Array.isArray(v) ? v.filter(isBlk) : []);
-/// The accessible name of block `b` of kind `t`: its first set name field, else its id, else its kind.
-export const named = (b: Blk, t: string) => String(names.map((k) => b[k]).find((v) => typeof v === "string" && v) ?? (t === "skeleton" ? LOADING : typeof b["id"] === "string" && b["id"] ? b["id"] : t));
+/// The accessible name of block `b` of kind `t`: its first set name field, else its id, else its kind; a muted row's says it is unavailable.
+export const named = (b: Blk, t: string) => {
+  const name = String(names.map((k) => b[k]).find((v) => typeof v === "string" && v) ?? (t === "skeleton" ? LOADING : typeof b["id"] === "string" && b["id"] ? b["id"] : t));
+  return t === "row" && isBlk(b["muted"]) ? (words["unavailable"]?.[0] ?? "{label}").replace("{label}", () => name) : name;
+};
 
 const isLit = (v: unknown): v is Lit => v === null || ["boolean", "number", "string"].includes(typeof v);
 const isExpr = (v: unknown) => v !== undefined && !Array.isArray(v);
@@ -120,9 +124,14 @@ function buttonRole(b: Blk, tap: Blk | null, wrapped: boolean): string {
   return !wrapped && tap?.["url"] != null ? "link" : "button";
 }
 
+const tapOf = (b: Blk, kind: string): Blk | null => {
+  const own = kind === "row" && isBlk(b["muted"]) ? b["muted"]["tap"] : b["tap"];
+  return isBlk(own) ? own : null;
+};
+
 /// The role block `b` of `kind` is drawn with, as the crate's `tree::expect` reads it.
 export function role(b: Blk, kind: string): string {
-  const tap = isBlk(b["tap"]) ? b["tap"] : null;
+  const tap = tapOf(b, kind);
   const wrapped = ["rounds", "swipe", "cells"].some((k) => hasList(b, k));
   if (kind === "button") return buttonRole(b, tap, wrapped);
   if (kind === "row" && tap && !wrapped) return tap["url"] != null ? "link" : "button";

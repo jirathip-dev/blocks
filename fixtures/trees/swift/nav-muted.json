@@ -1,0 +1,9 @@
+{
+  "kind": "nav",
+  "id": "muted",
+  "variant": null,
+  "drawn": "native",
+  "role": "navigation",
+  "name": "Agents",
+  "children": []
+}

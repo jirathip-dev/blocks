@@ -21,6 +21,8 @@ const list = {
   ],
 };
 const screen = { type: "screen", id: "s", title: "Inbox", blocks: [stat, list] };
+const block = (name) => JSON.parse(readFileSync(file(`../../fixtures/blocks/${name}.json`), "utf8"));
+const agents = { type: "screen", id: "s", title: "Agents", blocks: [block("nav-muted"), block("choice-muted"), { type: "list", id: "l", rows: [block("row-muted")] }] };
 const pinned = (name) => {
   const t = JSON.parse(readFileSync(file(`../../themes/${name}/theme.json`), "utf8"));
   const scheme = (mode) => ({ label: t.label, "color-scheme": mode, tokens: t.colours[mode] });
@@ -32,16 +34,25 @@ let browser;
 before(async () => (browser = await webkit.launch()));
 after(() => browser.close());
 
-test("muted and toned text on a current row and a picked stat tile reaches 4.5:1 in the default and each pinned look, light and dark", async () => {
-  const dir = mkdtempSync(join(process.env.DROVER_SCRATCH_TARGET ?? tmpdir(), "current-"));
+const lowContrast = async (drawn, sizes) => {
+  const dir = mkdtempSync(join(process.env.DROVER_SCRATCH_TARGET ?? tmpdir(), "contrast-"));
   const low = [];
   for (const [name, sheet] of Object.entries(looks)) {
     const at = join(dir, `${name}.css`);
     writeFileSync(at, sheet);
-    for (const scheme of ["light", "dark"]) {
-      const r = await shot({ screen, css: [at], scheme, probes: true, browser });
-      low.push(...r.seen.filter((s) => s.rule === "render/contrast").map((s) => `${name} ${scheme} ${s.at}: ${s.detail}`));
-    }
+    for (const scheme of ["light", "dark"])
+      for (const size of sizes) {
+        const r = await shot({ screen: drawn, css: [at], scheme, size, probes: true, browser });
+        low.push(...r.seen.filter((s) => s.rule === "render/contrast").map((s) => `${name} ${scheme} ${size} ${s.at}: ${s.detail}`));
+      }
   }
-  deepStrictEqual(low, []);
+  return low;
+};
+
+test("muted and toned text on a current row and a picked stat tile reaches 4.5:1 in the default and each pinned look, light and dark", async () => {
+  deepStrictEqual(await lowContrast(screen, ["390x844"]), []);
+});
+
+test("a muted nav link, chip and row pass render/contrast in the default and each pinned look, light and dark, at 390 and 1440", async () => {
+  deepStrictEqual(await lowContrast(agents, ["390x844", "1440x900"]), []);
 });

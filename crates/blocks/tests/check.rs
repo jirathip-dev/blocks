@@ -9,6 +9,7 @@ mod extensions;
 mod footer;
 mod gauge;
 mod guard_rules;
+mod muted;
 mod nav;
 mod numpad;
 mod pager;

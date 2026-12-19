@@ -1,0 +1,9 @@
+{
+  "kind": "row",
+  "id": "muted",
+  "variant": null,
+  "drawn": "native",
+  "role": "button",
+  "name": "Codex, unavailable",
+  "children": []
+}

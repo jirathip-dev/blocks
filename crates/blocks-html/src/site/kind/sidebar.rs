@@ -1,6 +1,6 @@
 use serde_json::Value;
 
-use crate::site::write::{get, link, list, on, shown, W};
+use crate::site::write::{get, go_tag, link, list, on, shown, W};
 use blocks_core::theme::icon as icon_named;
 
 fn icon(w: &mut W<'_>, l: &Value) {
@@ -53,7 +53,22 @@ pub(super) fn badge(w: &mut W<'_>, l: &Value) {
     w.close("span");
 }
 
+fn muted_link(w: &mut W<'_>, l: &Value, m: &Value, cls: &str, child: bool) {
+    let label = get(l, "label").unwrap_or_default();
+    let name = w.locale.word("unavailable").replace("{label}", label);
+    let go = w.tap(m.get("tap"), None);
+    let mut at = vec![("title", label), ("aria-label", name.as_str())];
+    let tag = go_tag(&go, &mut at);
+    w.open(tag, &format!("{cls} muted"), &at);
+    inner(w, l, child);
+    w.close(tag);
+}
+
 fn side_link(w: &mut W<'_>, l: &Value, cls: &str, child: bool) {
+    if let Some(m) = l.get("muted").filter(|m| m.is_object()) {
+        muted_link(w, l, m, cls, child);
+        return;
+    }
     let href = link(l, "href");
     let tag = if href.is_some() { "a" } else { "span" };
     let mut at: Vec<(&str, &str)> = href.map(|h| ("href", h)).into_iter().collect();

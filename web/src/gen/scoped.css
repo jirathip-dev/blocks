@@ -359,6 +359,7 @@ button.tag.hue:active{background:var(--hue);color:var(--ink)}
 .chips button:not(.on):is(.ok,.working,.warn,.needs,.bad,.fail,.done,.info,.accent,.mute,.idle,.toned){color:var(--t);box-shadow:inset 0 0 0 1px var(--t)}
 .chips .tab{display:inline-flex;align-items:center;gap:var(--s1)}
 .chips button.ia{min-width:var(--hit);padding:0;color:var(--mute)}
+.chips .muted{color:var(--mute)}
 .chips button.ia::before,.chips button.ia::after{content:none}
 @media (max-width:599px){.chips .tab>button{--ctl:var(--hit)}}
 .fup{display:flex;flex-wrap:wrap;gap:var(--s2);margin:var(--s2) 0;padding:var(--s1)}
@@ -1966,6 +1967,7 @@ span.pnp[aria-current]{background:var(--l);color:var(--bg);font-weight:600}
 :scope{--row-checked:4%;--it-bg-l:6%;--it-bg-d:10%;--it-bd-l:9%;--it-bd-d:14%;--it-t-bg:14%;--it-t-bd:22%;--rs-warn-ink:80%;--rs-round:50%}
 .row{display:flex;align-items:center;gap:var(--s2);min-height:var(--hit);padding:var(--s1) 0;border-bottom:1px solid var(--line)}
 .row.tap{cursor:pointer}a.row{color:inherit;text-decoration:none}
+.row.muted{color:var(--mute)}
 .row.link .rt{color:var(--fg);text-decoration:none}
 .row.link:is(:hover,:focus-visible) .rt{text-decoration:underline;text-decoration-color:var(--mute);text-underline-offset:var(--s1)}
 .row.link:not(.paired)::after{content:"›";flex:none;margin-inline-start:auto;color:var(--mute);font-size:var(--fs-meta);line-height:1}

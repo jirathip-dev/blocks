@@ -100,8 +100,8 @@ extension Block {
             case .button(let b):
                 !(b.menu ?? []).isEmpty && (b.action != nil || b.tap != nil)
                     ? "group" : b.tap?.url == nil ? "button" : "link"
-            case .row(let b) where b.tap != nil && (b.rounds ?? []).isEmpty && (b.swipe ?? []).isEmpty && (b.cells ?? []).isEmpty:
-                b.tap?.url == nil ? "button" : "link"
+            case .row(let b) where b.own != nil && (b.rounds ?? []).isEmpty && (b.swipe ?? []).isEmpty && (b.cells ?? []).isEmpty:
+                b.own?.url == nil ? "button" : "link"
             case .editor: "button"
             case .modal(let b) where b.variant == .alert, .sheet(let b) where b.variant == .alert: "alertdialog"
             case .alert(let b) where b.tone == .bad: "alert"
@@ -112,7 +112,9 @@ extension Block {
         let id = head.id.flatMap { $0.isEmpty ? nil : $0 }
         let labels = if case .appBlock(let b) = self { Self.names.map { b.string($0) } } else { named }
         let loading: String? = if case .skeleton = self { SkeletonBlock.loading } else { nil }
-        return (role, labels.compactMap { $0 }.first { !$0.isEmpty } ?? loading ?? id ?? head.type)
+        let name = labels.compactMap { $0 }.first { !$0.isEmpty } ?? loading ?? id ?? head.type
+        if case .row(let b) = self, b.muted != nil { return (role, fieldWord("unavailable", ["label": name])) }
+        return (role, name)
     }
 
     fileprivate var submit: String? {

@@ -1,7 +1,7 @@
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 
-use crate::kind::{Act, Block, Fields, Fit, Tap, Tone};
+use crate::kind::{Act, Block, Fields, Fit, Muted, Tap, Tone};
 
 listed! { 26: Nav(Nav) = "nav", 37: #[doc = "The nav kind's side nav under its older name: write `nav`."] Sidebar(Nav) = "sidebar" }
 old! { "sidebar" => "`nav`", gone: 4 }
@@ -18,7 +18,7 @@ wire! {
 }
 
 wire! {
-    /// A nav link: its label, page, glyph icon or image icon (a URL or data URI), badge and whether it is current.
+    /// A nav link: its label, page, glyph icon or image icon (a URL or data URI), badge, whether it is current, and `muted` when it is listed but cannot be picked.
     pub struct NavLink {
         label: String,
         href: String,
@@ -26,6 +26,7 @@ wire! {
         image: Option<String>,
         current: Option<bool>,
         badge: Option<NavBadge>,
+        muted: Option<Muted>,
     }
 }
 
@@ -43,7 +44,7 @@ wire! {
 }
 
 wire! {
-    /// A group's row: a link, or with `children` a parent that opens to show its links.
+    /// A group's row: a link (`muted` when it is listed but cannot be picked), or with `children` a parent that opens to show its links.
     pub struct NavItem {
         label: String,
         href: Option<String>,
@@ -51,6 +52,7 @@ wire! {
         image: Option<String>,
         current: Option<bool>,
         badge: Option<NavBadge>,
+        muted: Option<Muted>,
         open: Option<bool>,
         children: Option<Vec<NavLink>>,
     }
@@ -184,9 +186,21 @@ impl Nav {
         self.groups.iter().flat_map(|g| g.links.iter().cloned()).chain(footer)
     }
 
+    fn unfit_muted(&self) -> Option<String> {
+        let picked = |m: Option<&Muted>, current: Option<bool>| m.is_some() && current == Some(true);
+        let items = self.groups.iter().flat_map(|g| &g.links);
+        let item = items.clone().any(|l| picked(l.muted.as_ref(), l.current) || (l.muted.is_some() && l.children.is_some()));
+        let kids = items.flat_map(|l| l.children.iter().flatten()).chain(self.brand.iter());
+        (item || kids.into_iter().any(|l| picked(l.muted.as_ref(), l.current)))
+            .then(|| "a `muted` link that is `current` or has `children`".into())
+    }
+
     fn unfit(&self) -> Option<String> {
         if self.trail() {
             return self.unfit_trail();
+        }
+        if let Some(why) = self.unfit_muted() {
+            return Some(why);
         }
         if self.items.is_some() || self.max_visible.is_some() {
             return Some("`items` or `max_visible` on a nav that is not a trail".into());
@@ -200,8 +214,8 @@ impl Nav {
         if self.phone.is_some() {
             return Some("a bar with `phone`".into());
         }
-        if self.groups.iter().flat_map(|g| &g.links).any(|l| l.children.is_some()) {
-            return Some("a bar with `children` on an item".into());
+        if self.groups.iter().flat_map(|g| &g.links).any(|l| l.children.is_some() || l.muted.is_some()) {
+            return Some("a bar with `children` or `muted` on an item".into());
         }
         let menu = self.footer.iter().flatten().any(|l| l.menu.is_some());
         menu.then(|| "a bar with `menu` on a footer item".into())
@@ -354,8 +368,31 @@ pub(super) fn sample() -> Vec<Block> {
         Block::Nav(Box::new(side().id("drawer").phone(NavPhone::Drawer))),
         Block::Nav(Box::new(trail("trail", "Breadcrumb", short_trail()))),
         Block::Nav(Box::new(trail("path", "File path", deep_trail()))),
+        Block::Nav(Box::new(agents())),
         Block::Sidebar(Box::new(side())),
     ]
+}
+
+fn agents() -> Nav {
+    let claude = NavLink {
+        current: Some(true),
+        ..link("Claude", "✳", "#claude")
+    };
+    let codex = NavItem {
+        muted: Some(Muted {
+            tap: Some(Tap {
+                action: Some("sign-in-codex".into()),
+                ..Tap::default()
+            }),
+        }),
+        ..item(link("Codex", "◎", "#codex"))
+    };
+    let groups = vec![NavGroup {
+        title: Some("Agents".into()),
+        links: vec![item(claude), codex],
+        wide: None,
+    }];
+    Nav::new("Agents", groups).id("muted").empty("No agents yet")
 }
 
 fn level(label: &str, icon: Option<&str>, open: Option<&str>) -> NavCrumb {

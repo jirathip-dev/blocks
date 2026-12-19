@@ -257,7 +257,11 @@ impl Walk<'_> {
                 let own = o.get("value").and_then(Value::as_str).map(|v| format!("{scope}/{v}"));
                 for (k, x) in o.iter().filter(|(k, _)| *k != "fallback" && !lone_key(k)) {
                     if let Some(p) = inner(x, k) {
-                        self.sends(x, &p, own.as_deref().filter(|_| k == "acts").unwrap_or(scope));
+                        self.sends(
+                            x,
+                            &p,
+                            own.as_deref().filter(|_| k == "acts" || k == "muted").unwrap_or(scope),
+                        );
                     }
                 }
             }

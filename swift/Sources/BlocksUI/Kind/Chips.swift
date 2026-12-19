@@ -4,6 +4,7 @@ import SwiftUI
 internal struct ChipsBlock: View {
     @Environment(\.look) private var look
     @Environment(\.act) private var act
+    @Environment(\.thai) private var thai
     @State private var picked: [String]?
     internal let block: Choice
 
@@ -34,24 +35,45 @@ internal struct ChipsBlock: View {
 
     @ViewBuilder private func items(selected: [String]) -> some View {
         ForEach(block.options, id: \.value) { option in
-            HStack(spacing: 0) {
-                Button {
-                    pick(option.value, from: selected)
-                } label: {
-                    chip(option, selected: selected.contains(option.value))
-                }
-                .buttonStyle(.plain).pointer()
-                ForEach(Array((option.acts ?? []).enumerated()), id: \.offset) { _, item in
-                    ActButton(source: Source(item)) { glyph(item) }
-                        .buttonStyle(.plain)
-                        .accessibilityLabel(item.label)
-                }
+            if let muted = option.muted {
+                mutedChip(option, tap: muted.tap)
+            } else {
+                pickable(option, selected: selected)
             }
-            .background(fill(option, selected: selected.contains(option.value)), in: look.pill)
-            .overlay {
-                if option.tone != nil, !selected.contains(option.value) {
-                    look.pill.stroke(tint(option), lineWidth: 1)
-                }
+        }
+    }
+
+    private func mutedChip(_ option: ChoiceOption, tap: Tap?) -> some View {
+        Group {
+            if let tap {
+                ActButton(source: Source(tap: tap)) { chip(option, selected: false) }.buttonStyle(.plain).pointer()
+            } else {
+                chip(option, selected: false)
+            }
+        }
+        .foregroundStyle(look.palette.mute)
+        .background(look.palette.edge.opacity(0.35), in: look.pill)
+        .accessibilityLabel(fieldWord("unavailable", ["label": option.label], thai: thai))
+    }
+
+    private func pickable(_ option: ChoiceOption, selected: [String]) -> some View {
+        HStack(spacing: 0) {
+            Button {
+                pick(option.value, from: selected)
+            } label: {
+                chip(option, selected: selected.contains(option.value))
+            }
+            .buttonStyle(.plain).pointer()
+            ForEach(Array((option.acts ?? []).enumerated()), id: \.offset) { _, item in
+                ActButton(source: Source(item)) { glyph(item) }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel(item.label)
+            }
+        }
+        .background(fill(option, selected: selected.contains(option.value)), in: look.pill)
+        .overlay {
+            if option.tone != nil, !selected.contains(option.value) {
+                look.pill.stroke(tint(option), lineWidth: 1)
             }
         }
     }
@@ -65,16 +87,15 @@ internal struct ChipsBlock: View {
     }
 
     private func chip(_ option: ChoiceOption, selected: Bool) -> some View {
-        HStack(spacing: Scale.gap) {
+        let ink = option.muted != nil ? look.palette.mute : selected ? look.palette.background : look.palette.foreground
+        return HStack(spacing: Scale.gap) {
             if let image = option.image {
                 Picture(src: image, alt: nil).frame(width: Scale.glyph, height: Scale.glyph).clipped().accessibilityHidden(true)
             } else {
-                OptionIcon(icon: option.icon, tint: selected ? look.palette.background : look.palette.foreground)
+                OptionIcon(icon: option.icon, tint: ink)
             }
             Text(option.label).ui(13, .semibold, look)
-        }.foregroundStyle(
-            selected ? look.palette.background : look.palette.foreground
-        )
+        }.foregroundStyle(ink)
         .padding(.horizontal, 12).frame(height: 30)
     }
 

@@ -1,0 +1,9 @@
+{
+  "action": "pick-agent",
+  "id": "muted",
+  "layout": "chips",
+  "name": "agent",
+  "options": [],
+  "selected": "Claude",
+  "type": "choice"
+}

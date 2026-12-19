@@ -407,10 +407,11 @@ fn trail(w: &mut W<'_>, b: &Value) {
 pub(super) fn classes(b: &Value) -> String {
     let indent = b.get("indent").and_then(Value::as_u64).filter(|i| *i > 0);
     format!(
-        "row{}{}{}",
+        "row{}{}{}{}",
         if get(b, "style") == Some("link") { " link" } else { "" },
         if on(b, "sticky") { " sticky" } else { "" },
-        indent.map_or(String::new(), |i| format!(" in{}", i.min(3)))
+        indent.map_or(String::new(), |i| format!(" in{}", i.min(3))),
+        if b.get("muted").is_some_and(Value::is_object) { " muted" } else { "" }
     )
 }
 
@@ -419,7 +420,9 @@ pub(super) fn row_of(w: &mut W<'_>, b: &Value, root: Option<bool>) {
     let tile = if root == Some(true) { " as-surface" } else { "" };
     let mut cls = classes(b);
     let swipe = list(b, "swipe");
-    let go = match b.get("tap") {
+    let muted = b.get("muted").filter(|m| m.is_object());
+    let tap = muted.map_or(b.get("tap"), |m| m.get("tap"));
+    let go = match tap {
         Some(t) if get(t, "url").is_none() && get(t, "open").is_none() => Go::Stay,
         t => w.tap(t, b.get("id")),
     };
@@ -437,12 +440,12 @@ pub(super) fn row_of(w: &mut W<'_>, b: &Value, root: Option<bool>) {
         }
         Go::Post(..) | Go::Sheet(_) | Go::Copy(_) | Go::Stay => "div",
     };
-    if tag == "a" || b.get("tap").is_some() || !swipe.is_empty() {
+    if tag == "a" || tap.is_some() || !swipe.is_empty() {
         cls.push_str(" tap");
     }
-    if tag == "div" && (b.get("tap").is_some() || !swipe.is_empty()) {
+    if tag == "div" && (tap.is_some() || !swipe.is_empty()) {
         attrs.extend([("tabindex", "0"), ("role", "button")]);
-        attrs.extend(sends(b.get("tap")).map(|a| ("data-action", a)));
+        attrs.extend(sends(tap).map(|a| ("data-action", a)));
     }
     if b.get("current").and_then(Value::as_bool) == Some(true) {
         attrs.push(("aria-current", "page"));

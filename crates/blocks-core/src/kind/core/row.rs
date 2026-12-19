@@ -2,8 +2,8 @@ use serde::{Deserialize, Serialize};
 
 use crate::kind::sample::stack;
 use crate::kind::{
-    Accessory, Act, Bar, Block, Chip, Figure, Fit, Label, Message, Role, Round, RowRail, RowStyle, RowTick, Shown,
-    Swatch, Tap, Tone, Toned,
+    Accessory, Act, Bar, Block, Chip, Figure, Fit, Label, Message, Muted, Role, Round, RowRail, RowStyle, RowTick,
+    Shown, Swatch, Tap, Tone, Toned,
 };
 
 listed! { 4: Row(Row) = "row" }
@@ -18,7 +18,7 @@ wire! {
 }
 
 kind! {
-    /// One row of a list; `key` (an issue ID) leads its title in muted text, `meta` adds up to two more muted lines under the subtitle, `bar` draws a thin progress bar under its title and subtitle, its count shown in `value`; `current` marks the row whose page is in view, drawn highlighted; `unread` draws one accent dot at its trailing edge; `tick` draws a checkbox before its title; `badges` wrap in a line of chips under its subtitle, each tap running its own `tap`, not the row's; `buttons` draws up to three acts as buttons, at the row's end on a wide screen and under its subtitle on a phone, folding into its ⋯ menu when they do not fit; `peek` is the preview a long press or right-click lifts above its `menu`, a tap on it running `tap`; `rail` adds a leading label (such as a day number and weekday) `cells` lays one or two child rows side by side at wide widths and stacked on a phone; in a list styled `feed` the row is one entry on its rail: a `tone` dot (or a ringed `icon`), its `actor`, `time`, `body` text and `detail` blocks behind a disclosure named `detail_label`, shown at first with `open`.
+    /// One row of a list; `key` (an issue ID) leads its title in muted text, `meta` adds up to two more muted lines under the subtitle, `bar` draws a thin progress bar under its title and subtitle, its count shown in `value`; `current` marks the row whose page is in view, drawn highlighted; `unread` draws one accent dot at its trailing edge; `tick` draws a checkbox before its title; `badges` wrap in a line of chips under its subtitle, each tap running its own `tap`, not the row's; `buttons` draws up to three acts as buttons, at the row's end on a wide screen and under its subtitle on a phone, folding into its ⋯ menu when they do not fit; `peek` is the preview a long press or right-click lifts above its `menu`, a tap on it running `tap`; `rail` adds a leading label (such as a day number and weekday) `cells` lays one or two child rows side by side at wide widths and stacked on a phone; `muted` lists a row that cannot be picked, drawn in the muted tone with its own tap; in a list styled `feed` the row is one entry on its rail: a `tone` dot (or a ringed `icon`), its `actor`, `time`, `body` text and `detail` blocks behind a disclosure named `detail_label`, shown at first with `open`.
     pub struct Row {
         id: Option<String>,
         key: Option<String>,
@@ -59,6 +59,7 @@ kind! {
         detail: Option<Vec<Block>>,
         detail_label: Option<String>,
         open: Option<bool>,
+        muted: Option<Muted>,
     }
 }
 
@@ -118,6 +119,9 @@ impl Fit for Row {
         }
         if r.button.is_some() && r.buttons.is_some() {
             return Some("both `button` and `buttons`".into());
+        }
+        if r.muted.is_some() && (r.tap.is_some() || r.current.is_some() || r.tick.is_some() || r.cells.is_some()) {
+            return Some("a `muted` row with `tap`, `current`, `tick` or `cells`".into());
         }
         if let Some(why) = r.figure.as_ref().and_then(|f| f.swatch.as_ref()).and_then(Swatch::unfit) {
             return Some(why);
@@ -269,7 +273,20 @@ pub(super) fn sample() -> Vec<Block> {
         Block::Row(Box::new(avatar)),
         Block::Row(Box::new(initials)),
         Block::Row(Box::new(joined())),
+        Block::Row(Box::new(signed_out())),
     ]
+}
+
+fn signed_out() -> Row {
+    Row::new("Codex")
+        .id("muted")
+        .subtitle(Toned::Text("Signed out".into()))
+        .muted(Muted {
+            tap: Some(Tap {
+                action: Some("sign-in-codex".into()),
+                ..Tap::default()
+            }),
+        })
 }
 
 fn joined() -> Row {

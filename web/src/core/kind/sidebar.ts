@@ -26,14 +26,21 @@ export function sideSheet(b: Nav, only: NavItem | NavFooter | null, extra: strin
   const to: SideGo[] = [];
   let n = 0;
   let here: string | null = null;
-  const row = (title: string, go: SideGo | null, current?: boolean | null, badge?: NavBadge | null, bad = false): Block => {
+  const row = (title: string, go: SideGo | null, current?: boolean | null, badge?: NavBadge | null, bad = false, muted = false): Block => {
     const rid = `${id}-r${n++}`;
     if (current) here = rid;
-    const tap = go === null ? {} : { tap: { action: "side", values: { at: to.push(go) - 1 } }, accessory: "chevron" as const };
+    const at = go === null ? null : { action: "side", values: { at: to.push(go) - 1 } };
+    const own = at ? { tap: at } : {};
+    const tap = muted ? { muted: own } : { ...own, ...(at ? { accessory: "chevron" as const } : {}) };
     return { type: "row", id: rid, title, ...(bad ? { style: "destructive" as const } : {}), ...(badge ? { badge: { text: sideCount(badge)[0], tone: badge.tone === "bad" ? "bad" : null } } : {}), ...tap };
   };
   const named = (l: NavLink | NavItem | NavFooter) => (l.icon && !sideIcon(l)[1] && !lineIcon(l.icon) ? `${l.icon}  ${l.label}` : l.label);
-  const list = (k: string, ls: (NavLink | NavItem | NavFooter)[]): Block[] => (ls.length ? [{ type: "list", id: `${id}-${k}`, rows: ls.map((l) => row(named(l), l.href && linkable(l.href) ? l.href : null, l.current, l.badge)) }] : []);
+  const goes = (l: NavLink | NavItem | NavFooter): SideGo | null => {
+    const m = "muted" in l ? l.muted : null;
+    if (m) return m.tap ? { label: l.label, tap: m.tap } : null;
+    return l.href && linkable(l.href) ? l.href : null;
+  };
+  const list = (k: string, ls: (NavLink | NavItem | NavFooter)[]): Block[] => (ls.length ? [{ type: "list", id: `${id}-${k}`, rows: ls.map((l) => row(named(l), goes(l), l.current, l.badge, false, "muted" in l && !!l.muted)) }] : []);
   const actList = (k: string, acts: Act[]): Block[] =>
     acts.length
       ? [{ type: "list", id: `${id}-${k}`, rows: acts.map((a) => row(a.label, actionOf(a) && off?.has(actionOf(a) ?? "") ? null : a, false, null, a.tone === "bad")) }]

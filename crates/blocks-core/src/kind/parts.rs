@@ -331,6 +331,13 @@ wire! {
 }
 
 wire! {
+    /// A listed item that cannot be picked: drawn in the muted tone, its name saying it is unavailable; its own `tap` (such as signing in) runs instead of a pick, a link or a selection change.
+    pub struct Muted {
+        tap: Option<Tap>,
+    }
+}
+
+wire! {
     /// A tap's change of local state: `key` becomes the value of `to`; nothing is sent.
     #[cfg_attr(feature = "schema", schemars(rename = "SetState"))]
     pub struct Set {
