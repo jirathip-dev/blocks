@@ -3,7 +3,7 @@ use serde::{Deserialize, Serialize};
 use crate::kind::sample::stack;
 use crate::kind::{
     Accessory, Act, Bar, Block, Chip, Figure, Fit, Label, Message, Role, Round, RowRail, RowStyle, RowTick, Shown,
-    Tap, Tone, Toned,
+    Swatch, Tap, Tone, Toned,
 };
 
 listed! { 4: Row(Row) = "row" }
@@ -118,6 +118,9 @@ impl Fit for Row {
         }
         if r.button.is_some() && r.buttons.is_some() {
             return Some("both `button` and `buttons`".into());
+        }
+        if let Some(why) = r.figure.as_ref().and_then(|f| f.swatch.as_ref()).and_then(Swatch::unfit) {
+            return Some(why);
         }
         let hits = match &r.subtitle {
             Some(Toned::Label(l)) => l.unfit_hits(),

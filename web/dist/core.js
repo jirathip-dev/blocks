@@ -1164,6 +1164,15 @@ function figureTile(f) {
   const tone = typeof f?.tile === "string" ? f.tile : f?.state ?? null;
   return { icon, tone, bare: false };
 }
+var HEX = /^#(?:[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$/;
+var TOKEN = /^--[a-z][a-z0-9-]*$/;
+function swatchOf(f) {
+  const c = f?.swatch?.colour.trim() ?? "";
+  const token = TOKEN.test(c);
+  if (!token && !HEX.test(c)) return null;
+  const v = f?.swatch?.value?.trim();
+  return { fill: token ? `var(${c})` : c.toLowerCase(), said: token && v ? `${c}, ${v}` : c };
+}
 
 // src/core/gate.ts
 var RAD = Math.PI / 180;
@@ -7139,6 +7148,16 @@ var defs = {
         "anyOf": [
           {
             "$ref": "#/$defs/Tone"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "swatch": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Swatch"
           },
           {
             "type": "null"
@@ -15708,6 +15727,23 @@ var defs = {
     ],
     "type": "object"
   },
+  "Swatch": {
+    "properties": {
+      "colour": {
+        "type": "string"
+      },
+      "value": {
+        "type": [
+          "string",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "colour"
+    ],
+    "type": "object"
+  },
   "Table": {
     "additionalProperties": true,
     "properties": {
@@ -20133,6 +20169,7 @@ export {
   storyLit,
   storyMoods,
   storyNext,
+  swatchOf,
   swatches,
   table,
   tableFilterFields,

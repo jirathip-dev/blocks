@@ -1,5 +1,5 @@
 import { createContext, createElement, type MouseEvent, type ReactNode, useContext, useEffect, useRef, useState } from "react";
-import { type Act, actionOf, type Affix, affixParts, codeFold, type EmptyState, type Figure, figured, figureTile, haptic, highlightSet, iconFallback, imageUrl, kbdAriaLabel, kbdAriaShortcuts, kbdKey, type Label, linkable, splitFence, type Tap, tileTone, toneGlyph, toneVar, value } from "../../src/core/index.ts";
+import { type Act, actionOf, type Affix, affixParts, codeFold, type EmptyState, type Figure, figured, figureTile, haptic, highlightSet, iconFallback, imageUrl, kbdAriaLabel, kbdAriaShortcuts, kbdKey, type Label, linkable, splitFence, swatchOf, type Tap, tileTone, toneGlyph, toneVar, value } from "../../src/core/index.ts";
 import { fill, hueClass } from "../../src/core/chip.ts";
 import { Cx, type Ctx } from "./act.ts";
 import { codeLang, codeLines as readCode, roleClass, type Run } from "../../src/core/syntax.ts";
@@ -195,6 +195,8 @@ export function figureTileView(f: Figure | null | undefined, extra = ""): ReactN
 
 /// A figure as the plain theme draws it: its avatar (image or initials), its icon tile, or its state's glyph, named by its word.
 export const figure = (f: Figure, cls: string) => {
+  const sw = swatchOf(f);
+  if (sw) return h("span", cls ? `rsw ${cls}` : "rsw", { role: "img", "aria-label": sw.said, title: sw.said, style: { "--sw": sw.fill } });
   const av = f.avatar?.trim();
   if (av) {
     if (imageUrl(av)) return h("img", cls ? `rfv ${cls}` : "rfv", { src: av, alt: "", "aria-hidden": "true" });

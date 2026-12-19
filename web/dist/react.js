@@ -1692,7 +1692,7 @@ import { buttonGroup, hooks as hooks2, named as named7, role } from "./core.js";
 
 // react/src/draw.ts
 import { createContext as createContext2, createElement as createElement3, useContext as useContext2, useEffect as useEffect3, useRef as useRef4, useState as useState4 } from "react";
-import { actionOf as actionOf3, affixParts, codeFold, figured, figureTile, haptic as haptic3, highlightSet, iconFallback, imageUrl, kbdAriaLabel, kbdAriaShortcuts, kbdKey, linkable as linkable2, splitFence, tileTone, toneGlyph, toneVar as toneVar3, value as value3 } from "./core.js";
+import { actionOf as actionOf3, affixParts, codeFold, figured, figureTile, haptic as haptic3, highlightSet, iconFallback, imageUrl, kbdAriaLabel, kbdAriaShortcuts, kbdKey, linkable as linkable2, splitFence, swatchOf, tileTone, toneGlyph, toneVar as toneVar3, value as value3 } from "./core.js";
 
 // src/core/chip.ts
 var linear = (c) => {
@@ -2745,6 +2745,8 @@ function figureTileView(f, extra = "") {
   return spec ? iconTileView(spec.icon, spec.tone, spec.bare, extra) : null;
 }
 var figure = (f, cls) => {
+  const sw = swatchOf(f);
+  if (sw) return h("span", cls ? `rsw ${cls}` : "rsw", { role: "img", "aria-label": sw.said, title: sw.said, style: { "--sw": sw.fill } });
   const av = f.avatar?.trim();
   if (av) {
     if (imageUrl(av)) return h("img", cls ? `rfv ${cls}` : "rfv", { src: av, alt: "", "aria-hidden": "true" });

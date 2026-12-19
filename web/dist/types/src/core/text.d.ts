@@ -21,3 +21,7 @@ export declare function figureTile(f: Figure | null | undefined): {
     tone: Tone | string | null;
     bare: boolean;
 } | null;
+export declare function swatchOf(f: Figure | null | undefined): {
+    fill: string;
+    said: string;
+} | null;

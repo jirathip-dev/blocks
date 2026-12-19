@@ -723,6 +723,7 @@ export type Figure = {
     load?: string | null;
     moment?: string | null;
     state?: Tone | null;
+    swatch?: Swatch | null;
     tile?: FigureTile | null;
     tool?: string | null;
 };
@@ -2218,6 +2219,10 @@ export type Submit = {
     label: string;
     off?: boolean | null;
     values?: Record<string, unknown> | null;
+};
+export type Swatch = {
+    colour: string;
+    value?: string | null;
 };
 export type Sync = {
     close?: string[] | null;

@@ -383,3 +383,42 @@ fn apply_and_diff_update_a_cell_inside_a_paired_row() {
     assert_eq!(json["blocks"][0]["rows"][0]["cells"][0]["subtitle"], "Approved");
     assert_eq!(json["blocks"][0]["rows"][0]["cells"][1]["subtitle"], "Reviewed");
 }
+
+#[test]
+fn a_rows_figure_swatch_draws_a_chip_named_by_its_token_and_value_or_its_hex() {
+    let html = |sw: Value| {
+        site::fragment(
+            &Built::new(serde_json::json!({"type": "row", "id": "r", "title": "bg", "figure": {"swatch": sw}})),
+            "/act",
+        )
+    };
+    let token = html(serde_json::json!({"colour": "--bg", "value": "#161618"}));
+    assert!(token.contains("<span class=\"rsw b-row__figure\" role=\"img\" aria-label=\"--bg, #161618\" title=\"--bg, #161618\" style=\"--sw:var(--bg)\"></span>"), "{token}");
+    let hex = html(serde_json::json!({"colour": "#C0FFEE"}));
+    assert!(hex.contains("<span class=\"rsw b-row__figure\" role=\"img\" aria-label=\"#C0FFEE\" title=\"#C0FFEE\" style=\"--sw:#c0ffee\"></span>"), "{hex}");
+    let bad = html(serde_json::json!({"colour": "red;background:url(x)"}));
+    assert!(!bad.contains("rsw"), "{bad}");
+}
+
+#[test]
+fn a_swatch_that_is_neither_a_token_nor_a_hex_is_a_shape_fault() {
+    let faults = |sw: Value| {
+        let screen = serde_json::json!({"type": "screen", "id": "s", "blocks": [{"type": "row", "id": "r", "title": "t", "figure": {"swatch": sw}}]});
+        serde_json::to_value(Built::new(screen).check(&[])).unwrap()
+    };
+    assert_eq!(
+        faults(serde_json::json!({"colour": "--edge", "value": "#3a3a3a"})),
+        serde_json::json!([])
+    );
+    assert_eq!(faults(serde_json::json!({"colour": "#3a3a3a"})), serde_json::json!([]));
+    let why = "swatch `colour` \"red\" is neither a `--token` nor a `#hex`";
+    assert_eq!(
+        faults(serde_json::json!({"colour": "red"})),
+        serde_json::json!([{"fault": "shape", "kind": "row", "why": why}])
+    );
+    let why = "swatch `value` must be the `#hex` of a token `colour`";
+    assert_eq!(
+        faults(serde_json::json!({"colour": "#3a3a3a", "value": "#3a3a3a"})),
+        serde_json::json!([{"fault": "shape", "kind": "row", "why": why}])
+    );
+}

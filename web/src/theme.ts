@@ -1,6 +1,6 @@
 import { imageUrl } from "./core/check.ts";
 import { css, type Pair, type Scale } from "./core/look.ts";
-import { figured, figureTile, iconFallback, tileTone } from "./core/text.ts";
+import { figured, figureTile, iconFallback, swatchOf, tileTone } from "./core/text.ts";
 import type { Scheme } from "./gen/schemes.ts";
 import type { Figure } from "./gen/types.ts";
 import { svgIcon } from "./render/icon.ts";
@@ -61,6 +61,15 @@ function avatarNode(av: string): Node {
 }
 
 function shown(f: Figure, art: Node | null): Node {
+  const sw = swatchOf(f);
+  if (sw) {
+    const chip = tag("span", "rsw");
+    chip.setAttribute("role", "img");
+    chip.setAttribute("aria-label", sw.said);
+    chip.title = sw.said;
+    chip.style.setProperty("--sw", sw.fill);
+    return chip;
+  }
   const av = f.avatar?.trim();
   if (av) return avatarNode(av);
   const tile = figureTileNode(f);

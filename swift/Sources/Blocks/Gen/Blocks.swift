@@ -1923,10 +1923,11 @@ public struct Figure: Codable, Equatable, Sendable {
     public var load: String?
     public var moment: String?
     public var state: Tone?
+    public var swatch: Swatch?
     public var tile: FigureTile?
     public var tool: String?
 
-    public init(act: String? = nil, avatar: String? = nil, avatars: [Person]? = nil, coat: String? = nil, count: UInt32? = nil, grow: String? = nil, icon: String? = nil, issue: UInt64? = nil, limit: UInt8? = nil, load: String? = nil, moment: String? = nil, state: Tone? = nil, tile: FigureTile? = nil, tool: String? = nil) {
+    public init(act: String? = nil, avatar: String? = nil, avatars: [Person]? = nil, coat: String? = nil, count: UInt32? = nil, grow: String? = nil, icon: String? = nil, issue: UInt64? = nil, limit: UInt8? = nil, load: String? = nil, moment: String? = nil, state: Tone? = nil, swatch: Swatch? = nil, tile: FigureTile? = nil, tool: String? = nil) {
         self.act = act
         self.avatar = avatar
         self.avatars = avatars
@@ -1939,6 +1940,7 @@ public struct Figure: Codable, Equatable, Sendable {
         self.load = load
         self.moment = moment
         self.state = state
+        self.swatch = swatch
         self.tile = tile
         self.tool = tool
     }
@@ -5941,6 +5943,16 @@ public struct Submit: Codable, Equatable, Sendable {
         self.label = label
         self.off = off
         self.values = values
+    }
+}
+
+public struct Swatch: Codable, Equatable, Sendable {
+    public var colour: String
+    public var value: String?
+
+    public init(colour: String, value: String? = nil) {
+        self.colour = colour
+        self.value = value
     }
 }
 

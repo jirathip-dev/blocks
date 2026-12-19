@@ -119,3 +119,15 @@ export function figureTile(f: Figure | null | undefined): { icon: string; tone: 
   const tone: Tone | string | null = typeof f?.tile === "string" ? f.tile : (f?.state ?? null);
   return { icon, tone, bare: false };
 }
+
+const HEX = /^#(?:[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$/;
+const TOKEN = /^--[a-z][a-z0-9-]*$/;
+
+/// A figure's colour sample as the crate's `Swatch::fill` and `Swatch::said`: the chip's CSS fill and its accessible name, or null.
+export function swatchOf(f: Figure | null | undefined): { fill: string; said: string } | null {
+  const c = f?.swatch?.colour.trim() ?? "";
+  const token = TOKEN.test(c);
+  if (!token && !HEX.test(c)) return null;
+  const v = f?.swatch?.value?.trim();
+  return { fill: token ? `var(${c})` : c.toLowerCase(), said: token && v ? `${c}, ${v}` : c };
+}

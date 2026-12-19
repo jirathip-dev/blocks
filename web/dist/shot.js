@@ -3527,6 +3527,15 @@ function figureTile(f) {
   const tone4 = typeof f?.tile === "string" ? f.tile : f?.state ?? null;
   return { icon: icon3, tone: tone4, bare: false };
 }
+var HEX = /^#(?:[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$/;
+var TOKEN = /^--[a-z][a-z0-9-]*$/;
+function swatchOf(f) {
+  const c = f?.swatch?.colour.trim() ?? "";
+  const token = TOKEN.test(c);
+  if (!token && !HEX.test(c)) return null;
+  const v = f?.swatch?.value?.trim();
+  return { fill: token ? `var(${c})` : c.toLowerCase(), said: token && v ? `${c}, ${v}` : c };
+}
 
 // src/menu.ts
 var MOVES = {
@@ -11280,6 +11289,8 @@ function figureTileView(f, extra = "") {
   return spec ? iconTileView(spec.icon, spec.tone, spec.bare, extra) : null;
 }
 var figure2 = (f, cls) => {
+  const sw = swatchOf(f);
+  if (sw) return h4("span", cls ? `rsw ${cls}` : "rsw", { role: "img", "aria-label": sw.said, title: sw.said, style: { "--sw": sw.fill } });
   const av = f.avatar?.trim();
   if (av) {
     if (imageUrl(av)) return h4("img", cls ? `rfv ${cls}` : "rfv", { src: av, alt: "", "aria-hidden": "true" });

@@ -24,6 +24,7 @@ a.row.link[target=_blank]:not(.paired)::after{content:"↗"}
 .rsg{flex:none;display:inline-grid;place-items:center;width:var(--ctl)}
 .rfv{flex:none;box-sizing:border-box;width:var(--ctl);height:var(--ctl);object-fit:cover;border-radius:var(--r-pill,var(--ctl))}
 .rfv.ini{display:inline-grid;place-items:center;background:var(--line);color:var(--fg);font-size:var(--fs-meta);font-weight:700;line-height:1;text-transform:uppercase}
+.rsw{flex:none;box-sizing:border-box;align-self:center;width:var(--face-s);height:var(--face-s);border:1px solid var(--edge);border-radius:var(--r-row,var(--radius));background:var(--sw)}
 .itile{--it-ink:var(--mute);flex:none;box-sizing:border-box;display:inline-grid;place-items:center;align-self:center;overflow:hidden;width:min(var(--ctl),calc(var(--s4) * 2 + var(--s1)));height:min(var(--ctl),calc(var(--s4) * 2 + var(--s1)));border-radius:var(--r-row,var(--radius));background:light-dark(color-mix(in oklab,var(--fg) var(--it-bg-l),transparent),color-mix(in oklab,var(--fg) var(--it-bg-d),transparent));border:1px solid light-dark(color-mix(in oklab,var(--fg) var(--it-bd-l),transparent),color-mix(in oklab,var(--fg) var(--it-bd-d),transparent));color:var(--it-ink)}
 .itile:is(.it-ok,.it-warn,.it-bad,.it-info,.it-accent){background:color-mix(in oklab,var(--it-t) var(--it-t-bg),transparent);border-color:color-mix(in oklab,var(--it-t) var(--it-t-bd),transparent)}
 .itile.it-ok{--it-t:var(--g);--it-ink:var(--fk-g)}

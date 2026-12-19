@@ -167,6 +167,7 @@ internal struct Figure: View {
         let palette = look.palette
         if let draw = appBlocks?.figure, let json = try? JSONValue(figure) {
             draw(json)
+        } else if let swatch = figure.swatch { SwatchChip(swatch: swatch)
         } else if figure.avatars?.isEmpty == false {
             Faces(figure: figure, size: Scale.faces.row, key: seed).frame(width: column, alignment: .leading)
         } else if let avatar = figure.avatar?.trimmingCharacters(in: .whitespacesAndNewlines), !avatar.isEmpty {

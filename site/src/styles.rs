@@ -1,6 +1,6 @@
 use blocks_core::theme::{LookCode, SchemeName};
 use blocks_core::{
-    Block, ButtonStyle, Card, Choice, ChoiceOption, List, Section, SectionFrame, Tap, Text, Toast, Tone,
+    Block, ButtonStyle, Card, Choice, ChoiceOption, Figure, List, Section, SectionFrame, Swatch, Tap, Text, Toast, Tone,
 };
 use blocks_html::site::Look;
 use serde_json::Value;
@@ -107,32 +107,21 @@ const TOKENS: [(&str, &str); 10] = [
     ("--c", "info"),
 ];
 
-fn swatches(looks: &[Named]) -> Vec<Block> {
-    let at = |s: &blocks_core::theme::Scheme, t: &str| {
-        s.tokens
-            .all()
-            .into_iter()
-            .find(|(k, _)| *k == t)
-            .map(|(_, v)| v.as_str().to_string())
-            .unwrap_or_default()
-    };
-    let lists = looks.iter().map(|(n, _, l)| {
-        let rows: Vec<Block> = TOKENS
-            .iter()
-            .map(|(t, role)| {
-                let v = format!("{} · {}", at(&l.schemes.light, t), at(&l.schemes.dark, t));
-                b!(Row(row(&format!("sw-{n}{t}"), t, role, &v)))
-            })
-            .collect();
-        b!(List(List::new(rows).id(format!("sw-{n}"))))
-    });
-    [text(
-        "sw-standin",
-        "**⚠ STAND-IN** · swatch: each row will lead with a chip filled with the token once blocks#1237 lands; until then, its light · dark value",
-    )]
-    .into_iter()
-    .chain(lists)
-    .collect()
+fn swatches() -> Vec<Block> {
+    let rows: Vec<Block> = TOKENS
+        .iter()
+        .map(|(t, role)| {
+            let f = Figure {
+                swatch: Some(Swatch {
+                    colour: (*t).into(),
+                    value: None,
+                }),
+                ..Figure::default()
+            };
+            b!(Row(row(&format!("sw{t}"), t, role, "").figure(f)))
+        })
+        .collect();
+    vec![b!(List(List::new(rows).id("sw")))]
 }
 
 fn chips(id: &str) -> Block {
@@ -161,10 +150,10 @@ fn rows(id: &str) -> Block {
     b!(List(List::new(rows).id(id)))
 }
 
-fn sample(axis: &str, looks: &[Named]) -> Vec<Block> {
+fn sample(axis: &str) -> Vec<Block> {
     let id = |s: &str| format!("{axis}-{s}");
     match axis {
-        "colour" => swatches(looks),
+        "colour" => swatches(),
         "type" => vec![b!(Text(
             Text::new().parts(vec![
                 heading("Build log, Tuesday"),
@@ -245,9 +234,8 @@ fn axis(looks: &[Named], (key, title, what): (&str, &str, &str)) -> Vec<Block> {
             b!(Row(row(&format!("{key}-is-{n}"), label, sub, val)))
         })
         .collect();
-    let (lifted, inline): (Vec<Block>, Vec<Block>) = sample(key, looks)
-        .into_iter()
-        .partition(|b| matches!(b, Block::Section(_)));
+    let (lifted, inline): (Vec<Block>, Vec<Block>) =
+        sample(key).into_iter().partition(|b| matches!(b, Block::Section(_)));
     let framed = inline.iter().any(|b| matches!(b, Block::Card(_)));
     let blocks = [
         vec![text(&format!("{key}-what"), what)],

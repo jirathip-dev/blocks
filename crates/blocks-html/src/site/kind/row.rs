@@ -98,7 +98,28 @@ pub(super) fn figure_tile(w: &mut W<'_>, f: &Value, extra: &str) -> bool {
     true
 }
 
+fn swatch(w: &mut W<'_>, f: &Value) -> bool {
+    let Some(sw) = f.get("swatch").and_then(|s| blocks_core::Swatch::deserialize(s).ok()) else {
+        return false;
+    };
+    let Some(fill) = sw.fill() else {
+        return false;
+    };
+    let said = sw.said();
+    let style = format!("--sw:{fill}");
+    w.open(
+        "span",
+        "rsw b-row__figure",
+        &[("role", "img"), ("aria-label", &said), ("title", &said), ("style", &style)],
+    );
+    w.close("span");
+    true
+}
+
 fn figure(w: &mut W<'_>, f: &Value) {
+    if swatch(w, f) {
+        return;
+    }
     if !list(f, "avatars").is_empty() {
         avatars(w, f, " b-row__figure");
         return;

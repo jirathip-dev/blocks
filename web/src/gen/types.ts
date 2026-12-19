@@ -202,7 +202,7 @@ export type FieldNode = { drawn: FieldDrawn; label: string; name: string; role: 
 
 export type FieldValue = string | number | boolean;
 
-export type Figure = { act?: string | null; avatar?: string | null; avatars?: Person[] | null; coat?: string | null; count?: number | null; grow?: string | null; icon?: string | null; issue?: number | null; limit?: number | null; load?: string | null; moment?: string | null; state?: Tone | null; tile?: FigureTile | null; tool?: string | null };
+export type Figure = { act?: string | null; avatar?: string | null; avatars?: Person[] | null; coat?: string | null; count?: number | null; grow?: string | null; icon?: string | null; issue?: number | null; limit?: number | null; load?: string | null; moment?: string | null; state?: Tone | null; swatch?: Swatch | null; tile?: FigureTile | null; tool?: string | null };
 
 export type FigureTile = boolean | Tone;
 
@@ -649,6 +649,8 @@ export type StoryStep = { hide?: string[] | null; hold?: number | null; label: s
 export type Storyline = { id: string; label: string; steps: StoryStep[] };
 
 export type Submit = { action: string; empty?: boolean | null; label: string; off?: boolean | null; values?: Record<string, unknown> | null };
+
+export type Swatch = { colour: string; value?: string | null };
 
 export type Sync = { close?: string[] | null; open: Have[] };
 

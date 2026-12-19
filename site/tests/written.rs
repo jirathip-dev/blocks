@@ -156,6 +156,24 @@ fn the_new_style_axes_draw_no_control_that_does_nothing() {
 }
 
 #[test]
+fn the_colour_axis_draws_each_token_as_a_swatch_that_wears_the_look_with_no_per_look_css() {
+    let out = build("swatches");
+    let html = fs::read_to_string(out.join("styles.html")).unwrap();
+    let css = fs::read_to_string(out.join("site.css")).unwrap();
+    for t in [
+        "--bg", "--card", "--edge", "--fg", "--mute", "--l", "--g", "--a", "--r", "--c",
+    ] {
+        let chip = format!("<span class=\"rsw b-row__figure\" role=\"img\" aria-label=\"{t}\" title=\"{t}\" style=\"--sw:var({t})\"></span>");
+        assert_eq!(html.matches(&chip).count(), 1, "{t}: not one swatch");
+    }
+    assert!(
+        !css.contains("data-id^=sw-"),
+        "site.css still toggles a swatch list per look"
+    );
+    assert!(!html.contains("STAND-IN"), "the swatch stand-in is still drawn");
+}
+
+#[test]
 fn the_styles_sample_buttons_post_nothing_to_the_static_site() {
     let out = build("styles-post");
     let html = fs::read_to_string(out.join("styles.html")).unwrap();

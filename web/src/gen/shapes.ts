@@ -4827,6 +4827,16 @@ export const defs: Record<string, Shape> = {
           }
         ]
       },
+      "swatch": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Swatch"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "tile": {
         "anyOf": [
           {
@@ -13387,6 +13397,23 @@ export const defs: Record<string, Shape> = {
     "required": [
       "label",
       "action"
+    ],
+    "type": "object"
+  },
+  "Swatch": {
+    "properties": {
+      "colour": {
+        "type": "string"
+      },
+      "value": {
+        "type": [
+          "string",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "colour"
     ],
     "type": "object"
   },

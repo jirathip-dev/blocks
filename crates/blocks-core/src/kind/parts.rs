@@ -500,10 +500,10 @@ wire! {
     }
 }
 
-use super::craft::FigureTile;
+use super::craft::{FigureTile, Swatch};
 
 wire! {
-    /// A row's or stat's figure: its state, tool, icon or avatar; non-avatar `icon` renders in a tinted rounded-square tile by default (`tile: false` opts out, or a `Tone` overrides the tint); `avatars` draws a stack of up to `limit` (default 3) overlapped faces, the last a `+N` circle past it, with `count` the whole group's size.
+    /// A row's or stat's figure: its state, tool, icon or avatar; non-avatar `icon` renders in a tinted rounded-square tile by default (`tile: false` opts out, or a `Tone` overrides the tint); `avatars` draws a stack of up to `limit` (default 3) overlapped faces, the last a `+N` circle past it, with `count` the whole group's size; `swatch` draws a colour sample.
     pub struct Figure {
         state: Option<Tone>,
         tool: Option<String>,
@@ -519,6 +519,7 @@ wire! {
         issue: Option<u64>,
         moment: Option<String>,
         load: Option<String>,
+        swatch: Option<Swatch>,
     }
 }
 

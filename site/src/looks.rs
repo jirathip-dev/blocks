@@ -36,7 +36,7 @@ pub fn all() -> Result<Vec<(&'static str, &'static str, Look)>, String> {
         .collect()
 }
 
-/// The look switcher's rules: each look's code row, its colour swatches and the `Look: <label> ▾` its menu shows.
+/// The look switcher's rules: each look's code row and the `Look: <label> ▾` its menu shows.
 pub fn css(looks: &[(&str, &str, Look)]) -> String {
     let mut out = String::new();
     let rows: Vec<String> = looks
@@ -46,14 +46,6 @@ pub fn css(looks: &[(&str, &str, Look)]) -> String {
     out.push_str(&format!(
         "[data-id^=code-] .rs{{display:none}}html:not([data-look]) [data-id=code-default] .rs,{}{{display:revert}}\n",
         rows.join(",")
-    ));
-    let worn: Vec<String> = looks
-        .iter()
-        .map(|(id, _, _)| format!("html[data-look={id}]:not([data-shared]) [data-id=sw-{id}]"))
-        .collect();
-    out.push_str(&format!(
-        "[data-block=list][data-id^=sw-]{{display:none}}html:not([data-look]) [data-id=sw-default],{}{{display:revert}}\n",
-        worn.join(",")
     ));
     let named = looks
         .iter()

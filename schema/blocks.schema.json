@@ -4915,7 +4915,7 @@
       "description": "A field's value: text, a number or a switch."
     },
     "Figure": {
-      "description": "A row's or stat's figure: its state, tool, icon or avatar; non-avatar `icon` renders in a tinted rounded-square tile by default (`tile: false` opts out, or a `Tone` overrides the tint); `avatars` draws a stack of up to `limit` (default 3) overlapped faces, the last a `+N` circle past it, with `count` the whole group's size.",
+      "description": "A row's or stat's figure: its state, tool, icon or avatar; non-avatar `icon` renders in a tinted rounded-square tile by default (`tile: false` opts out, or a `Tone` overrides the tint); `avatars` draws a stack of up to `limit` (default 3) overlapped faces, the last a `+N` circle past it, with `count` the whole group's size; `swatch` draws a colour sample.",
       "properties": {
         "act": {
           "type": [
@@ -4997,6 +4997,16 @@
           "anyOf": [
             {
               "$ref": "#/$defs/Tone"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "swatch": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Swatch"
             },
             {
               "type": "null"
@@ -15039,6 +15049,24 @@
       "required": [
         "label",
         "action"
+      ],
+      "type": "object"
+    },
+    "Swatch": {
+      "description": "A colour sample a figure draws as a 28 px chip ringed 1 px in `--edge`: `colour` is a scheme token such as `--bg` or a `#rrggbb` hex, and `value` the hex a token is read with, such as \"--bg, #161618\".",
+      "properties": {
+        "colour": {
+          "type": "string"
+        },
+        "value": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "colour"
       ],
       "type": "object"
     },
