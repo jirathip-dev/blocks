@@ -1,0 +1,3 @@
+web/dist/*.js merge=generated
+web/dist/*.css merge=generated
+web/src/gen/scoped.css merge=generated

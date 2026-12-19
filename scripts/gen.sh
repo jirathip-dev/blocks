@@ -1,6 +1,7 @@
 #!/bin/sh
 set -eu
 cd "$(dirname "$0")/.."
+git config merge.generated.driver true
 sh scripts/web-install.sh
 ls web/dist/*.js >/dev/null 2>&1 || npm --prefix web run build
 cargo run -q --locked -p blocks --features schema --bin blocks-codegen kinds

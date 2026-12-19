@@ -22,6 +22,11 @@ just sim 2000                 # random op sequences through Rust, TS and Swift
 Generated files (the schema, its sample, the TS and Swift types, `skill/`) are never edited by hand: change the Rust
 types, then run `just gen`.
 
+A merge never conflicts on the generated web build (`web/dist/*.js`, `web/dist/*.css`, `web/src/gen/scoped.css`):
+`.gitattributes` gives them the `generated` merge driver, which keeps your side, and `scripts/gen.sh` sets it up
+(`git config merge.generated.driver true`, once per clone). After merging `staging` into your branch, run `just gen`
+and commit what it writes; the gen gate fails while a generated file is not what `scripts/gen.sh` writes.
+
 ## The gates
 
 `./.gatekeeper/run check` (or `just check`) runs every gate CI runs; `./.gatekeeper/run list` names them and `--gate
