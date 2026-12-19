@@ -1,14 +1,30 @@
 use std::fs;
+use std::ops::Deref;
 use std::path::{Path, PathBuf};
 use std::process::Command;
 
 use serde_json::Value;
 
-pub fn build(name: &str) -> PathBuf {
-    let out = Path::new(env!("CARGO_TARGET_TMPDIR")).join(name);
-    fs::remove_dir_all(&out).ok();
+pub struct Site(PathBuf);
+
+impl Deref for Site {
+    type Target = Path;
+    fn deref(&self) -> &Path {
+        &self.0
+    }
+}
+
+impl Drop for Site {
+    fn drop(&mut self) {
+        fs::remove_dir_all(&self.0).ok();
+    }
+}
+
+pub fn build(name: &str) -> Site {
+    let out = Site(Path::new(env!("CARGO_TARGET_TMPDIR")).join(format!("{name}-{}", std::process::id())));
+    fs::remove_dir_all(&*out).ok();
     let ok = Command::new(env!("CARGO_BIN_EXE_blocks-site"))
-        .arg(&out)
+        .arg(&*out)
         .status()
         .unwrap();
     assert!(ok.success());

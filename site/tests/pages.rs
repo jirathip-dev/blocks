@@ -1,5 +1,5 @@
 use std::fs;
-use std::path::{Path, PathBuf};
+use std::path::Path;
 
 #[path = "pages/patterns.rs"]
 mod patterns;
@@ -8,7 +8,7 @@ mod redesign;
 #[path = "../src/sources.rs"]
 mod sources;
 mod support;
-use support::{block, build, screen_of};
+use support::{block, build, screen_of, Site};
 
 fn pages(out: &Path) -> Vec<(String, String)> {
     let mut all: Vec<(String, String)> = fs::read_dir(out)
@@ -124,7 +124,7 @@ fn the_layout_page_shows_its_layout_json_as_is_and_places_each_screen_on_both_si
     assert!(html.contains("layout.json:14:24 · root.slots.main[0]: unknown place"));
 }
 
-fn playground(name: &str) -> (PathBuf, Vec<serde_json::Value>) {
+fn playground(name: &str) -> (Site, Vec<serde_json::Value>) {
     let out = build(name);
     let html = fs::read_to_string(out.join("playground.html")).unwrap();
     let play = block(&screen_of(&html), "play").unwrap().clone();
