@@ -454,10 +454,15 @@ dialog .cmdx{display:flex}
 .cmp .pill .pt{flex:1;color:var(--g)}
 .cmp .qd .qt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .cmp .th{display:flex;gap:var(--s2);overflow-x:auto;margin:0 0 var(--s2)}
-.cmp .tb{position:relative;display:flex;align-items:center;gap:var(--s1)}
-.cmp .tb img{height:calc(var(--hit) * 1.5);border-radius:var(--radius)}
-.cmp .pk{display:flex;gap:var(--s3);margin:var(--s2) 0 0}
-.cmp .pk select{flex:1;min-width:0;max-height:var(--hit)}
+.cmp .tb{flex:none;max-width:100%;position:relative;display:flex;align-items:center;gap:var(--s1)}
+.cmp .tb>span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cmp .tb>:not(:first-child){flex:none}
+.cmp .tb.failed{flex-wrap:wrap}
+.cmp .tb.failed>span:first-child{flex-basis:100%}
+.cmp .tb img{max-width:calc(100% - var(--hit) - var(--s1));object-fit:contain;height:calc(var(--hit) * 1.5);border-radius:var(--radius)}
+.cmp .pk{display:flex;flex-wrap:wrap;gap:var(--s2);margin:var(--s2) 0 0}
+.cmp .pk>:is(select,.pkc,button){flex:1 1 calc(var(--hit) * 2);min-width:0;max-width:100%}
+.cmp .pk select{min-width:0;text-overflow:ellipsis;max-height:var(--hit)}
 .cmp[data-variant=pill]:not(:has(.pill,.qd,.pk)){background:none;border-top:0}
 .cmp .cpr{align-items:center;gap:var(--s1);padding:var(--s1);border-radius:var(--r-pill,var(--radius))}
 .cmp .cpr textarea{min-height:var(--ctl);border:0;padding:var(--s2) var(--s1)}
@@ -473,7 +478,8 @@ dialog .cmdx{display:flex}
 @supports (position-area:block-start){.cmp[data-variant=pill] .mnu{position-area:block-start span-inline-end;position-try-fallbacks:flip-block;max-block-size:calc(var(--hit) * 6)}}
 @keyframes cpm-grow{from{opacity:0;transform:scale(.4)}}
 @media (prefers-reduced-motion:reduce){.cmp[data-variant=pill] .mnu:popover-open{animation:b-enter calc(var(--enter) * var(--motion,1)) var(--ease)!important}}
-.cmp .pkc{flex:1;min-width:0;display:flex;align-items:center;gap:var(--s1)}
+.cmp .pkc>select{flex:1}
+.cmp .pkc{min-width:0;display:flex;align-items:center;gap:var(--s1)}
 .cmp .pki{flex:none;color:var(--mute)}
 .cmp .cpd{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2);padding:var(--s2) var(--s3);border-radius:var(--radius)}
 .cmp .cpd:focus{outline:0}

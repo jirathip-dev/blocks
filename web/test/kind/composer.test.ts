@@ -85,3 +85,40 @@ test("a chip with an icon draws its glyph, hidden from readers, before its selec
   const [glyph, select] = pk.children[0].children;
   deepStrictEqual([glyph.className, glyph.textContent, glyph.getAttribute("aria-hidden"), select.tagName, select.getAttribute("aria-label")], ["pki", "◆", "true", "SELECT", "model"]);
 });
+
+for (const recovery of ["retry", "remove"]) {
+  test(`failed file preserves the draft until ${recovery}, without resending successful uploads`, async () => {
+    const sent = [], uploads = [];
+    const e = render(fixture("composer"), ctx({
+      screen: `fail-${Math.random()}`,
+      file: async (_, { name }) => {
+        uploads.push(name);
+        if (name === "bad.pdf" && uploads.length === 2) throw new Error("offline");
+        return { id: name };
+      },
+      act: async (a) => (sent.push(a), true),
+    }));
+    const ta = all(e).find((x) => x.tagName === "TEXTAREA");
+    ta.value = "keep this";
+    ta.oninput();
+    const input = all(e).find((x) => x.tagName === "INPUT");
+    input.files = ["ok.pdf", "bad.pdf"].map((name) => ({ name, size: 10, type: "application/pdf" }));
+    input.onchange();
+    await flush();
+    strictEqual(button(e, "send").getAttribute("aria-disabled"), "true");
+    ok(all(e).some((x) => x.getAttribute("role") === "alert"));
+    button(e, "send").onclick();
+    ta.onkeydown({ key: "Enter", ctrlKey: true, preventDefault() {} });
+    await flush();
+    strictEqual(sent.length, 0);
+    strictEqual(ta.value, "keep this");
+    button(e, recovery + " bad.pdf").onclick();
+    await flush();
+    button(e, "send").onclick();
+    await flush();
+    strictEqual(sent.length, 1);
+    strictEqual(sent[0].values.text, "keep this");
+    deepStrictEqual(sent[0].values.files.map((x) => x.name), recovery === "retry" ? ["ok.pdf", "bad.pdf"] : ["ok.pdf"]);
+    strictEqual(uploads.filter((x) => x === "ok.pdf").length, 1);
+  });
+}

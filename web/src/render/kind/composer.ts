@@ -35,10 +35,19 @@ function pilled(b: Composer, c: Ctx, go: HTMLElement, post: Post) {
   return { dictate, morph };
 }
 
-function attached(d: Draft, draw: () => void): HTMLElement {
+function attached(d: Draft, draw: () => void, retry: (file: FileRow) => void): HTMLElement {
   const th = el("div", "th");
   d.files.forEach((a, i) => {
     const t = h("span", `tb ${a.state}`, a.src ? Object.assign(el("img"), { alt: a.name, src: a.src }) : h("span", "", a.name));
+    if (a.state === "failed") {
+      const warning = h("span", "r", "Upload failed");
+      warning.setAttribute("role", "alert");
+      warning.setAttribute("aria-label", `Upload failed for ${a.name}`);
+      const again = btn("retry");
+      again.setAttribute("aria-label", `retry ${a.name}`);
+      again.onclick = () => (retry(a), draw());
+      t.append(warning, again);
+    }
     const x = btn("×");
     x.setAttribute("aria-label", `remove ${a.name}`);
     x.onclick = () => {
@@ -84,6 +93,20 @@ function attachBtn(b: Composer, c: Ctx, pill: boolean) {
   return Object.assign(btn("+", pill ? "cpa" : ""), { disabled: !c.file });
 }
 
+function uploads(b: Composer, c: Ctx, d: Draft, pick: HTMLInputElement, draw: () => void): (r: FileRow) => void {
+  const transfer = (r: FileRow) => {
+    if (c.file) upload(r, c.file, { screen: c.screen, block: b.id ?? undefined, field: "files" }, draw);
+  };
+  pick.onchange = () => {
+    const fresh = Array.from(pick.files ?? [], (blob): FileRow => ({ name: blob.name, size: blob.size, mime: blob.type, state: "uploading", part: 0, blob })).slice(0, 10 - d.files.length);
+    d.files = [...d.files, ...fresh];
+    [pick.value, d.st, d.nonce] = ["", "", undefined];
+    fresh.forEach(transfer);
+    draw();
+  };
+  return transfer;
+}
+
 export function composer(b: Composer, c: Ctx): HTMLElement {
   const key = `draft:${c.screen}:${String(b.id)}:text`;
   const act = (k: string) => b.acts?.[k] ?? "";
@@ -111,7 +134,7 @@ export function composer(b: Composer, c: Ctx): HTMLElement {
   const st = btn("steer");
   const send = async (steer = false) => {
     const done = d.files.filter((r) => r.state === "done");
-    if ((!ta.value.trim() && !done.length) || d.files.some((r) => r.state === "uploading")) return;
+    if ((!ta.value.trim() && !done.length) || done.length !== d.files.length) return;
     const queue = !steer && (b.working || d.q != null) ? act("queue") : "";
     const action = steer ? act("steer") : queue || b.action;
     const v: Blk = { ...d.picks, text: ta.value, files: done.map(({ id, name, src }) => ({ id, name, src: src ?? null })), nonce: (d.nonce ??= nonce()) };
@@ -138,13 +161,7 @@ export function composer(b: Composer, c: Ctx): HTMLElement {
     e.preventDefault();
     send();
   };
-  pick.onchange = () => {
-    const fresh = Array.from(pick.files ?? [], (blob): FileRow => ({ name: blob.name, size: blob.size, mime: blob.type, state: "uploading", part: 0, blob })).slice(0, 10 - d.files.length);
-    d.files = [...d.files, ...fresh];
-    [pick.value, d.st, d.nonce] = ["", "", undefined];
-    for (const r of fresh) if (c.file) upload(r, c.file, { screen: c.screen, block: b.id ?? undefined, field: "files" }, draw);
-    draw();
-  };
+  const transfer = uploads(b, c, d, pick, draw);
   add.setAttribute("aria-label", "attach");
   add.onclick = () => pick.click();
   let held = false;
@@ -218,7 +235,8 @@ export function composer(b: Composer, c: Ctx): HTMLElement {
     if (!b.working) d.stopping = d.steer = false;
     const top: HTMLElement[] = b.working ? [working()] : [];
     top.push(...(b.queued ?? []).map(queued));
-    if (d.files.length) top.push(attached(d, draw));
+    if (d.files.length) top.push(attached(d, draw, transfer));
+    if (d.files.some((r) => r.state !== "done")) go.setAttribute("aria-disabled", "true"); else go.removeAttribute("aria-disabled");
     if (d.st) top.push(status());
     ta.setAttribute("aria-label", (ta.placeholder = b.placeholder ?? "") || "Message");
     const said = d.q != null ? "save" : b.working ? "queue" : (b.label ?? "");
