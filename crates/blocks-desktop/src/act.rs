@@ -230,11 +230,59 @@ pub(crate) fn whole(
     name: &str,
     add: impl FnOnce(&mut Ui, &mut Cx<'_>),
 ) -> bool {
+    whole_inner(ui, cx, t, name, None, add)
+}
+
+pub(crate) fn row_target(
+    ui: &mut Ui,
+    cx: &mut Cx<'_>,
+    t: Option<&Tap>,
+    name: &str,
+    target: (&str, &str, bool),
+    add: impl FnOnce(&mut Ui, &mut Cx<'_>),
+) {
+    whole_inner(ui, cx, t, name, Some(target), add);
+}
+
+struct RowDrag(String, String);
+
+fn drop_onto(r: &Response, cx: &mut Cx<'_>, (id, action, current): (&str, &str, bool), hot: bool) -> bool {
+    r.dnd_set_drag_payload(RowDrag(id.into(), action.into()));
+    if let Some(p) = r
+        .dnd_release_payload::<RowDrag>()
+        .filter(|p| p.0 != id && p.1 == action && cx.act_on(Some(action)))
+    {
+        send(
+            cx,
+            action,
+            Fields::from_iter([
+                ("source".into(), Value::from(p.0.clone())),
+                ("target".into(), Value::from(id)),
+            ]),
+        );
+    }
+    (!current && hot)
+        || r.dnd_hover_payload::<RowDrag>()
+            .is_some_and(|p| p.0 != id && p.1 == action)
+}
+
+fn whole_inner(
+    ui: &mut Ui,
+    cx: &mut Cx<'_>,
+    t: Option<&Tap>,
+    name: &str,
+    target: Option<(&str, &str, bool)>,
+    add: impl FnOnce(&mut Ui, &mut Cx<'_>),
+) -> bool {
     let Some(t) = t else {
         add(ui, cx);
         return false;
     };
-    let sense = if cx.on { Sense::click() } else { Sense::hover() };
+    let sense = match (cx.on, target.is_some()) {
+        (false, _) => Sense::hover(),
+        (true, false) => Sense::click(),
+        (true, true) => Sense::click_and_drag(),
+    };
     let compact = cx.desktop.is_some() && ui.available_width() < 320.0;
     let margin = if compact {
         egui::Margin::symmetric(7, 5)
@@ -262,6 +310,16 @@ pub(crate) fn whole(
         hinted(ui, r.clone(), Some(name));
     }
     let hot = cx.on && (r.hovered() || r.has_focus());
+    let hot = match target.filter(|_| cx.on) {
+        Some(target) => drop_onto(&r, cx, target, hot),
+        None => hot,
+    };
+    hover_fill(ui, cx, &r, bg_slot, hot);
+    tapped(ui, cx, t, &r);
+    cx.on && r.clicked()
+}
+
+fn hover_fill(ui: &Ui, cx: &Cx<'_>, r: &Response, bg_slot: egui::layers::ShapeIdx, hot: bool) {
     let fade = if cx.desktop.is_some() && ui.style().animation_time > 0.0 {
         ui.ctx()
             .animate_bool_with_time(r.id.with("row-hover"), hot, ui.style().animation_time)
@@ -272,7 +330,7 @@ pub(crate) fn whole(
         let radius = if cx.desktop.is_some() {
             cx.look.control_radius()
         } else {
-            ui.style().interact(&r).corner_radius
+            ui.style().interact(r).corner_radius
         };
         let fill = cx.look.hover(ui).gamma_multiply(0.55 * fade);
         let stroke = egui::Stroke::new(1.0, cx.look.line(ui).gamma_multiply(fade));
@@ -281,8 +339,6 @@ pub(crate) fn whole(
             egui::epaint::RectShape::new(r.rect, radius, fill, stroke, StrokeKind::Inside),
         );
     }
-    tapped(ui, cx, t, &r);
-    cx.on && r.clicked()
 }
 
 pub(crate) fn send(cx: &mut Cx<'_>, action: &str, values: Fields) {

@@ -556,7 +556,18 @@ impl<'a> Cx<'a> {
         inner.follows = at.checked_sub(1).and_then(|i| plans.get(i)).is_some_and(same);
         inner.leads = plans.get(at + 1).is_some_and(same);
         let apps = self.apps;
-        let r = ui.scope_builder(builder, |ui| draw_in(apps, b, plan, ui, &mut inner));
+        let hover = self.desktop.is_some_and(|d| d.contextual);
+        let host = ui.unique_id();
+        let linked = hover && toolbar_after_message(b, plans, at);
+        let r = ui.scope_builder(builder, |ui| {
+            if linked {
+                reveal_near_pointer(ui, host.with(("message-area", at)));
+            }
+            draw_in(apps, b, plan, ui, &mut inner)
+        });
+        if hover {
+            remember_message_area(ui, host, at, b, linked, r.response.rect);
+        }
         if let Some(focus) = inner.joined_focus {
             self.joined_focus = Some(focus);
         }
@@ -606,4 +617,30 @@ fn draw_in(apps: &Extensions, b: &Block, plan: &Node, ui: &mut Ui, inner: &mut C
     let mut way = Way::Fallback;
     wrap(ui, &styled, &mut |ui| way = draw::draw(b, &plan.name, ui, inner));
     way
+}
+
+fn toolbar_after_message(b: &Block, plans: &[Node], at: usize) -> bool {
+    matches!(b, Block::Toolbar(_))
+        && at
+            .checked_sub(1)
+            .and_then(|i| plans.get(i))
+            .is_some_and(|p| p.kind == "message")
+}
+
+fn reveal_near_pointer(ui: &mut Ui, key: egui::Id) {
+    let Some(mut rect) = ui.data(|d| d.get_temp::<egui::Rect>(key)) else {
+        return;
+    };
+    rect.max.y = ui.next_widget_position().y + ui.data(|d| d.get_temp::<f32>(key.with("height"))).unwrap_or(32.0);
+    if !ui.rect_contains_pointer(rect) && !ui.input(egui::InputState::any_touches) {
+        ui.set_invisible();
+    }
+}
+
+fn remember_message_area(ui: &Ui, host: egui::Id, at: usize, b: &Block, linked: bool, rect: egui::Rect) {
+    if matches!(b, Block::Message(_)) {
+        ui.data_mut(|d| d.insert_temp(host.with(("message-area", at + 1)), rect));
+    } else if linked {
+        ui.data_mut(|d| d.insert_temp(host.with(("message-area", at)).with("height"), rect.height()));
+    }
 }

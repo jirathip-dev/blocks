@@ -63,7 +63,11 @@ fn draw(b: &Row, ui: &mut Ui, cx: &mut Cx<'_>) {
                 tighten(ui);
             }
             menu::beside(ui, cx, &b.title, list, b.peek.is_none(), |ui, cx| {
-                act::whole(ui, cx, b.tap.as_ref(), &b.title, |ui, cx| head(b, fold, ui, cx));
+                if let Some((action,id))=cx.desktop.and_then(|d|d.drop_action).zip(b.id.as_deref()).filter(|_|b.actor.is_some()) {
+                    act::row_target(ui,cx,b.tap.as_ref(),&b.title,(id,action,b.current==Some(true)),|ui,cx|head(b,fold,ui,cx));
+                } else {
+                    act::whole(ui, cx, b.tap.as_ref(), &b.title, |ui, cx| head(b, fold, ui, cx));
+                }
             });
         })
         .response;

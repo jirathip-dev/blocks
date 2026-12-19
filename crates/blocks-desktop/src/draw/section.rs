@@ -32,6 +32,7 @@ fn draw(b: &Section, ui: &mut Ui, cx: &mut Cx<'_>) {
         return trace_section(b, ui, cx);
     }
     if device::framed(b) {
+        draw_bar(b, ui, cx);
         return device::draw(b, ui, cx);
     }
     if let (Some(edge), Some(_)) = (cx.column, &b.column) {

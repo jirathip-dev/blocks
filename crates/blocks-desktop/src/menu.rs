@@ -48,8 +48,18 @@ pub(crate) fn short(ui: &mut Ui, cx: &mut Cx<'_>, a: &Act) {
 fn act_as(ui: &mut Ui, cx: &mut Cx<'_>, a: &Act, short: bool) {
     match a.menu.as_deref() {
         Some(list) if !list.is_empty() => {
-            let b = icon_label_button(ui, cx, a, short);
-            acts(ui, cx, &a.label, b, None, list);
+            if let Some(glyph) = a
+                .icon
+                .as_deref()
+                .and_then(act::glyph)
+                .filter(|_| cx.desktop.is_some_and(|d| d.contextual))
+            {
+                acts_resp(ui, cx, &a.label, Button::new(glyph).frame(false), Some(&a.label), list)
+                    .on_hover_text(&a.label);
+            } else {
+                let b = icon_label_button(ui, cx, a, short);
+                acts(ui, cx, &a.label, b, None, list);
+            }
         }
         Some([]) if a.icon.as_deref().and_then(act::glyph).is_some() => {
             let action = act::sends(a);
@@ -123,6 +133,21 @@ pub(crate) fn beside_picked<'a>(
     if list.is_empty() {
         add(ui, cx);
         return None;
+    }
+    if on_right_click && cx.desktop.is_some_and(|d| d.contextual) {
+        let content = ui.scope(|ui| add(ui, cx)).response;
+        let mut picked = None;
+        let open = ui.rect_contains_pointer(content.rect) && ui.input(|i| i.pointer.secondary_clicked());
+        egui::Popup::menu(&content)
+            .open_memory(open.then_some(egui::SetOpenCommand::Bool(true)))
+            .at_pointer_fixed()
+            .show(|ui| {
+                picked = list_entries(ui, cx, "ctx", list);
+                if picked.is_some() {
+                    ui.close();
+                }
+            });
+        return picked;
     }
     let id = ui.scope_id().with("row-hover");
     let was_hovered: bool = ui.data(|d| d.get_temp(id)).unwrap_or(false);

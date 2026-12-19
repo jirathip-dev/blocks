@@ -8,16 +8,23 @@ pub(super) fn draw(row: &Row, ui: &mut Ui, cx: &mut Cx<'_>) -> bool {
     let Some((actor, people)) = fits(row) else {
         return false;
     };
-    ui.vertical(|ui| {
+    let hover=ui.unique_id().with("quick");
+    let actions=cx.desktop.is_some_and(|d|d.contextual) && ui.data(|d|d.get_temp::<bool>(hover)).unwrap_or(false);
+    let r=ui.vertical(|ui| {
         ui.set_min_width(ui.available_width());
         ui.style_mut().wrap_mode = Some(TextWrapMode::Truncate);
         ui.spacing_mut().item_spacing.y = 3.0;
-        top(row, actor, ui, cx);
+        top(row, actor, ui, cx, actions);
         subject(row, people, ui, cx);
         for line in row.subtitle.iter().chain(row.meta.iter().flatten()) {
             super::toned(ui, cx, line);
         }
     });
+    let hot=ui.rect_contains_pointer(r.response.rect);
+    if hot!=actions && cx.desktop.is_some_and(|d|d.contextual){
+        ui.data_mut(|d|d.insert_temp(hover,hot));
+        ui.ctx().request_repaint();
+    }
     true
 }
 
@@ -40,7 +47,7 @@ fn fits(row: &Row) -> Option<(&RowActor, &Figure)> {
     (!richer).then_some((actor, people))
 }
 
-fn top(row: &Row, actor: &RowActor, ui: &mut Ui, cx: &mut Cx<'_>) {
+fn top(row: &Row, actor: &RowActor, ui: &mut Ui, cx: &mut Cx<'_>, actions:bool) {
     let look = cx.look;
     ui.horizontal(|ui| {
         if let Some(mark) = actor.avatar.as_ref() {
@@ -56,7 +63,10 @@ fn top(row: &Row, actor: &RowActor, ui: &mut Ui, cx: &mut Cx<'_>) {
             );
         }
         ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
-            if let Some(badge) = &row.badge {
+            let mut quick=row.menu.iter().flatten().take(2).filter(|a|a.icon.is_some()).peekable();
+            if actions && quick.peek().is_some() {
+                for a in quick {crate::act::short(ui,cx,a);}
+            }else if let Some(badge) = &row.badge {
                 bidi::label(
                     ui,
                     RichText::new(shown(&badge.text, cx.values(), cx.now))

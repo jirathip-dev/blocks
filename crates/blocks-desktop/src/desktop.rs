@@ -7,9 +7,25 @@ pub struct Desktop {
     pub(crate) profile: crate::Presentation,
     panes: Option<[u16; 3]>,
     pub(crate) rail: bool,
+    pub(crate) contextual: bool,
+    pub(crate) drop_action: Option<&'static str>,
 }
 
 impl Desktop {
+    /// Use contextual menus, hover message toolbars and compact menu triggers.
+    #[must_use]
+    pub fn contextual(mut self) -> Self {
+        self.contextual = true;
+        self
+    }
+
+    /// Emit source and target row IDs for a drop between actionable actor rows.
+    #[must_use]
+    pub fn row_drop(mut self, action: &'static str) -> Self {
+        self.drop_action = Some(action);
+        self
+    }
+
     /// Set host variants without changing any serialized screen.
     #[must_use]
     pub fn presentation(mut self, profile: crate::Presentation) -> Self {

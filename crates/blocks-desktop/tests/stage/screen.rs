@@ -880,3 +880,103 @@ fn an_unset_presentation_draws_the_desktop_default_and_each_variant_draws_its_ow
         );
     }
 }
+
+#[test]
+fn contextual_toolbar_follows_pointer_without_moving_the_next_message() {
+    let mut app = Clocked::new(json!({"type":"screen","id":"talk","blocks":[
+        {"type":"message","id":"reply","name":"Agent","role":"agent","blocks":[{"type":"text","text":"Here it is"}]},
+        {"type":"toolbar","label":"Actions","id":"tools","start":[{"label":"Copy turn","tap":{"action":"copy"}}]},
+        {"type":"text","text":"Following turn"}
+    ]}));
+    let kit = Kit::default().desktop(Desktop::default().contextual());
+    let mut paint = |at| {
+        app.time += 0.1;
+        let mut out = app.ctx.run_ui(
+            egui::RawInput {
+                screen_rect: Some(PHONE),
+                time: Some(app.time),
+                events: vec![egui::Event::PointerMoved(at)],
+                ..Default::default()
+            },
+            |ui| {
+                app.stage.show(ui, &kit, 0.0);
+            },
+        );
+        out.textures_delta.clear();
+        out.shapes
+    };
+    let away = pos2(300.0, 700.0);
+    paint(away);
+    let initial = paint(away);
+    assert!(find_text(&initial, "Copy turn").is_none());
+    let at = find_text(&initial, "Here it is").unwrap().center();
+    let shown = paint(at);
+    let button = find_text(&shown, "Copy turn").unwrap().center();
+    assert!(find_text(&paint(button), "Copy turn").is_some());
+    assert_eq!(
+        find_text(&initial, "Following turn"),
+        find_text(&shown, "Following turn")
+    );
+    assert!(find_text(&paint(away), "Copy turn").is_none());
+}
+
+#[test]
+fn dragging_actor_rows_emits_one_reference_and_no_navigation() {
+    let mut app = Clocked::new(json!({"type":"screen","blocks":[
+        {"type":"row","id":"a","title":"First","actor":{"name":"Team"},"tap":{"action":"open"},"menu":[{"label":"Later","action":"later"}]},
+        {"type":"row","id":"b","title":"Second","actor":{"name":"Team"},"tap":{"action":"open"},"menu":[{"label":"Later","action":"later"}]}
+    ]}));
+    let kit = Kit::default().desktop(Desktop::default().contextual().row_drop("link"));
+    let mut events = vec![];
+    let mut paint = |input| {
+        app.time += 0.1;
+        let mut out = app.ctx.run_ui(
+            egui::RawInput {
+                screen_rect: Some(PHONE),
+                time: Some(app.time),
+                events: input,
+                ..Default::default()
+            },
+            |ui| {
+                events.extend(app.stage.show(ui, &kit, 0.0));
+            },
+        );
+        out.textures_delta.clear();
+        out.shapes
+    };
+    paint(vec![]);
+    let initial = paint(vec![]);
+    assert!(find_text(&initial, "…").is_none());
+    let a = find_text(&initial, "First").unwrap().center();
+    let b = find_text(&initial, "Second").unwrap().center();
+    paint(click(a).into_iter().take(2).collect());
+    paint(vec![egui::Event::PointerMoved(b)]);
+    paint(click(b).into_iter().skip(2).collect());
+    let mut secondary = click(b);
+    for event in &mut secondary {
+        if let egui::Event::PointerButton { button, .. } = event {
+            *button = egui::PointerButton::Secondary;
+        }
+    }
+    paint(secondary);
+    assert!(find_text(&paint(vec![]), "Later").is_some());
+    let acts: Vec<_> = events
+        .iter()
+        .filter_map(|e| if let Event::Act(a) = e { Some(a) } else { None })
+        .collect();
+    assert_eq!(acts.len(), 1, "{events:?}");
+    assert_eq!(acts[0].action, "link");
+    assert_eq!(acts[0].values["source"], "a");
+    assert_eq!(acts[0].values["target"], "b");
+}
+
+#[test]
+fn framed_preview_keeps_its_view_controls() {
+    for frame in ["window", "phone"] {
+        let mut app = Clocked::new(
+            json!({"type":"screen","blocks":[{"type":"section","id":"view","frame":frame,"bar":[{"label":"Source","action":"source"}],"blocks":[{"type":"text","text":"A page"}]}]}),
+        );
+        let (_, shapes) = app.pass(0.1, vec![]);
+        assert!(find_text(&shapes, "Source").is_some());
+    }
+}
