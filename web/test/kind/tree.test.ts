@@ -15,7 +15,7 @@ const focused = () => web.page.evaluate(() => document.activeElement?.dataset.ke
 const sent = () => web.page.evaluate(() => window.posts);
 const key = async (k) => web.page.keyboard.press(k);
 const item = (id) => `[role=treeitem][data-key="${id}"]`;
-const chevron = (id) => `${item(id)} > .trr .trc`;
+const chevron = (id) => `${item(id)} > details > .trr .trc`;
 
 test("a tree is named, each node a treeitem with its level, place, selection and open state, and only the selected one in the tab order", async () => {
   await draw(fixture("tree"));
@@ -36,7 +36,7 @@ test("a tree is named, each node a treeitem with its level, place, selection and
     "release 2 2 2 false  -1",
     "readme 1 3 3 false  -1",
   ]);
-  deepStrictEqual(await web.page.$$eval(`${item("kind")} > [role=group] > [role=treeitem]`, (xs) => xs.length), 4, "children sit in a group");
+  deepStrictEqual(await web.page.$$eval(`${item("kind")} > details > [role=group] > [role=treeitem]`, (xs) => xs.length), 4, "children sit in a group");
   deepStrictEqual(await web.page.$$eval(`${item("tree-rs")} > .trr .trg > i`, (xs) => xs.length), 4, "a guide rail per ancestor");
   strictEqual(await web.page.$eval(item("ci"), (x) => x.getAttribute("aria-description")), "2 failing, error");
 });

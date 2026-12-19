@@ -40,11 +40,11 @@ async function open(file, { js = true, still = false, width = 390 } = {}) {
   return { page, stray, warned, close: () => ctx.close() };
 }
 
-const tree = (page) =>
-  page.evaluate(async () => {
-    const B = await import(new URL("blocks.js", location.href).href);
-    return B.dump(document.querySelector("main"));
-  });
+const tree = async (page) => {
+  await page.evaluate(() => import(new URL("blocks.js", location.href).href));
+  await page.waitForFunction(() => !document.querySelector(".mact > .b-sr:empty"));
+  return page.evaluate(async () => (await import(new URL("blocks.js", location.href).href)).dump(document.querySelector("main")));
+};
 
 const files = SITE ? readdirSync(SITE).filter((f) => f.endsWith(".html")).sort() : [];
 
@@ -55,14 +55,14 @@ test("every page is the same PNG and tree before and after blocks.js adopts it, 
   await warm.close();
   for (const f of files.filter((f) => f !== "playground.html" && f !== "streams.html")) {
     const off = await open(f, { js: false });
-    const png = await off.page.screenshot({ fullPage: true });
+    const png = await off.page.screenshot({ fullPage: true, animations: "disabled" });
     deepStrictEqual(off.stray, [], f);
     await off.close();
     const plain = await open(f, { still: true });
     const want = await tree(plain.page);
     await plain.close();
     const on = await open(f);
-    const live = await on.page.screenshot({ fullPage: true });
+    const live = await on.page.screenshot({ fullPage: true, animations: "disabled" });
     if (!png.equals(live) && process.env.SHOTS) {
       mkdirSync(process.env.SHOTS, { recursive: true });
       writeFileSync(join(process.env.SHOTS, `${f}-static.png`), png);

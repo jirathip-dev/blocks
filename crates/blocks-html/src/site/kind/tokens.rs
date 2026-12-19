@@ -49,7 +49,7 @@ fn picks(w: &mut W<'_>, b: &Value, ids: &[String], query: &str) {
             }
         })
         .collect::<String>();
-    w.open("div", "tpl", &[]);
+    w.open("div", "tpl", &[("hidden", "")]);
     w.open(
         "div",
         "tkr",
@@ -100,9 +100,10 @@ pub(super) fn draw(w: &mut W<'_>, b: &Value) {
     w.close("span");
     let query = get(b, "query").unwrap_or_default();
     let mut at = vec![
-        ("type", "search"),
+        ("type", "text"),
         ("name", "query"),
         ("value", query),
+        ("autocomplete", "off"),
         ("aria-label", label),
     ];
     at.extend(get(b, "placeholder").map(|h| ("placeholder", h)));

@@ -58,7 +58,7 @@ fn html(b: serde_json::Value) -> String {
 }
 
 #[test]
-fn reactions_are_plain_text_chips_with_counts_and_mine_and_the_menu_is_a_popover_of_post_buttons() {
+fn reactions_are_post_buttons_with_counts_and_mine_an_add_button_and_the_menu_is_a_popover_of_post_buttons() {
     let b = serde_json::json!({"type": "message", "id": "m", "role": "agent", "name": "Mira", "react": "react",
         "reactions": [
             {"emoji": "👍", "count": 3, "mine": true},
@@ -70,22 +70,42 @@ fn reactions_are_plain_text_chips_with_counts_and_mine_and_the_menu_is_a_popover
     let out = html(b);
     let chips = out.split(r#"<div class="rxr""#).nth(1).unwrap_or_default();
     let chips = chips.split("</div>").next().unwrap_or_default();
+    assert!(!chips.contains("🙈") && !chips.contains("b-sr"), "{out}");
+    let mine = r#"<button class="rxc mine" type="submit" form="b-f1" aria-label="👍, 3, you reacted" aria-pressed="true"><span class="rxpill"><span class="rxm" aria-hidden="true">✓</span><span class="rxe">👍</span><span class="rxn">3</span></span></button>"#;
+    assert!(chips.contains(mine), "{out}");
     assert!(
-        !chips.contains("<button") && !chips.contains("<form") && !chips.contains("🙈"),
+        out.contains(r#"<input type="hidden" name="_action" value="react"><input type="hidden" name="emoji" value="👍"><input type="hidden" name="on" value="false">"#)
+            && out.contains(r#"<input type="hidden" name="emoji" value="🎉"><input type="hidden" name="on" value="true">"#),
         "{out}"
     );
-    let mine = r#"<span class="rxc mine" role="listitem"><span class="rxpill"><span class="rxm" aria-hidden="true">✓</span><span class="rxe">👍</span><span class="rxn">3</span><span class="b-sr">, you reacted</span></span></span>"#;
-    assert!(chips.contains(mine), "{out}");
     assert!(
         chips.contains(r#"<span class="rxn">1.2k</span>"#) && chips.contains(r#"<span class="rxn">12k</span>"#),
         "{out}"
     );
-    let menu = r#"<button class="mmo mnb" type="button" popovertarget="m-m-m-menu" aria-haspopup="menu" data-menu="menu" aria-label="More: Mira"><span class="as-button-label">⋯</span></button><span class="mnu" id="m-m-m-menu" popover="" role="menu" aria-label="More: Mira"><button class="mni" role="menuitem" type="submit" form="b-f1" data-action="reply"><span class="as-button-label">Reply</span></button><span class="mnr" role="separator"></span><button class="mni bad" role="menuitem" type="submit" form="b-f2" data-action="forget">"#;
+    assert!(
+        chips.contains(r#"<button class="rxc rxa" type="button" aria-label="Add reaction" aria-haspopup="dialog" aria-expanded="false">"#),
+        "{out}"
+    );
+    let menu = r#"<button class="mmo mnb" type="button" popovertarget="m-m-m-menu" aria-haspopup="menu" data-menu="menu" aria-label="More: Mira"><span class="as-button-label">⋯</span></button><span class="mnu" id="m-m-m-menu" popover="" role="menu" aria-label="More: Mira"><button class="mni" role="menuitem" type="submit" form="b-f4" data-action="reply"><span class="as-button-label">Reply</span></button><span class="mnr" role="separator"></span><button class="mni bad" role="menuitem" type="submit" form="b-f5" data-action="forget">"#;
     assert!(out.contains(menu), "{out}");
     assert!(
         out.contains(
             r#"<input type="hidden" name="_block" value="m"><input type="hidden" name="_action" value="forget">"#
         ),
+        "{out}"
+    );
+}
+
+#[test]
+fn reactions_without_a_react_action_are_named_chips_with_no_button() {
+    let b = serde_json::json!({"type": "message", "id": "m", "role": "agent", "name": "Mira",
+        "reactions": [{"emoji": "👍", "count": 3, "mine": true}]});
+    let out = html(b);
+    let chips = out.split(r#"<div class="rxr""#).nth(1).unwrap_or_default();
+    let chips = chips.split("</div>").next().unwrap_or_default();
+    assert!(!chips.contains("<button") && !chips.contains("<form"), "{out}");
+    assert!(
+        chips.contains(r#"<span class="rxc mine" role="img" aria-label="👍, 3, you reacted"><span class="rxpill">"#),
         "{out}"
     );
 }

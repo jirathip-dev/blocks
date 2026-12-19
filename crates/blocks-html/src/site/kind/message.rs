@@ -1,4 +1,4 @@
-use serde_json::Value;
+use serde_json::{Map, Value};
 
 use serde::Deserialize;
 
@@ -65,9 +65,25 @@ fn reactions(w: &mut W<'_>, b: &Value) {
     if shown.is_empty() {
         return;
     }
-    w.open("div", "rxr", &[("role", "list"), ("aria-label", "Reactions")]);
+    let react = get(b, "react");
+    w.open("div", "rxr", &[("role", "group"), ("aria-label", "Reactions")]);
     for (emoji, n, mine) in shown {
-        w.open("span", if mine { "rxc mine" } else { "rxc" }, &[("role", "listitem")]);
+        let cls = if mine { "rxc mine" } else { "rxc" };
+        let said = [emoji.to_owned(), count(n)]
+            .into_iter()
+            .chain(mine.then(|| "you reacted".to_owned()))
+            .collect::<Vec<_>>()
+            .join(", ");
+        let tag = if let Some(a) = react {
+            let values = Map::from_iter([("emoji".to_owned(), Value::from(emoji)), ("on".to_owned(), Value::from(!mine))]);
+            let f = w.post(b.get("id"), a, &values);
+            let pressed = if mine { "true" } else { "false" };
+            w.open("button", cls, &[("type", "submit"), ("form", &f), ("aria-label", &said), ("aria-pressed", pressed)]);
+            "button"
+        } else {
+            w.open("span", cls, &[("role", "img"), ("aria-label", &said)]);
+            "span"
+        };
         w.open("span", "rxpill", &[]);
         if mine {
             w.open("span", "rxm", &[("aria-hidden", "true")]);
@@ -76,14 +92,20 @@ fn reactions(w: &mut W<'_>, b: &Value) {
         }
         w.el("span", "rxe", emoji);
         w.el("span", "rxn", &count(n));
-        if mine {
-            w.el("span", "b-sr", ", you reacted");
-        }
         w.close("span");
+        w.close(tag);
+    }
+    if react.is_some() {
+        w.open("button", "rxc rxa", &[("type", "button"), ("aria-label", "Add reaction"), ("aria-haspopup", "dialog"), ("aria-expanded", "false")]);
+        w.open("span", "rxpill", &[]);
+        w.raw(SMILEY_PLUS);
         w.close("span");
+        w.close("button");
     }
     w.close("div");
 }
+
+const SMILEY_PLUS: &str = r#"<svg viewBox="0 0 24 24" class="rxi" aria-hidden="true"><path d="M14.5 3.3A9 9 0 1 0 20.7 9.5"></path><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0"></path><path d="M9 9.5h.01"></path><path d="M15 9.5h.01"></path><path d="M19 2v6"></path><path d="M16 5h6"></path></svg>"#;
 
 fn acts(w: &mut W<'_>, b: &Value, cls: &str, name: &str) {
     let said = format!("More: {name}");

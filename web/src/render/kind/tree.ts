@@ -123,13 +123,15 @@ function nodeRow(t: T, s: Seen, li: HTMLElement, level: number): HTMLElement {
     body.append(h("span", `trs ${l.tone ?? ""}`.trim(), ticked(l.text)));
   }
   const icon = mark(n);
-  const row = h("div", "trr", lead(level, branch), ...(icon ? [icon] : []), body, ...(n.badge ? [tag("trbd", n.badge)] : []), ...actions(n, t.b, t.c));
+  const row = h(branch ? "summary" : "div", "trr", lead(level, branch), ...(icon ? [icon] : []), body, ...(n.badge ? [tag("trbd", n.badge)] : []), ...actions(n, t.b, t.c));
   const run = () => {
     if (tap) t.c.tap(tap);
     else if (branch) flip(t, n, !s.open);
   };
   t.runs.set(li, { node: n, run, flip: (open) => flip(t, n, open) });
+  if (branch) row.tabIndex = -1;
   row.onclick = (e) => {
+    if (branch) e.preventDefault();
     focus(t, li);
     if (branch && e.target instanceof Element && e.target.closest(".trc")) flip(t, n, !s.open);
     else run();
@@ -147,7 +149,8 @@ function item(t: T, s: Seen, level: number, pos: number, size: number): HTMLElem
   if (more) li.setAttribute("aria-description", more);
   li.setAttribute("aria-selected", String(n.selected === true));
   if (branch) li.setAttribute("aria-expanded", String(s.open));
-  li.append(nodeRow(t, s, li, level));
+  const box = branch ? Object.assign(el("details"), { open: s.open }) : li;
+  box.append(nodeRow(t, s, li, level));
   t.order.push(li);
   const kids = s.kids.length + (s.more && n.more != null ? 1 : 0);
   if (kids) {
@@ -155,8 +158,9 @@ function item(t: T, s: Seen, level: number, pos: number, size: number): HTMLElem
     g.setAttribute("role", "group");
     g.append(...s.kids.map((k, i) => item(t, k, level + 1, i + 1, kids)));
     if (s.more && n.more != null) g.append(moreRow(t, n, n.more, level + 1, kids, kids));
-    li.append(g);
+    box.append(g);
   }
+  if (box !== li) li.append(box);
   return li;
 }
 

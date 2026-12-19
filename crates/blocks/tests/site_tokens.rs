@@ -36,7 +36,7 @@ fn each_token_is_a_pill_whose_remove_button_posts_the_tokens_left() {
 fn the_pick_list_holds_every_row_as_an_option_hiding_picked_and_unmatched_ones() {
     let out = bar("KIT", None);
     assert!(
-        out.contains(r#"<input class="tki" type="search" name="query" value="KIT" aria-label="To:">"#),
+        out.contains(r#"<input class="tki" type="text" name="query" value="KIT" autocomplete="off" aria-label="To:">"#),
         "{out}"
     );
     assert!(

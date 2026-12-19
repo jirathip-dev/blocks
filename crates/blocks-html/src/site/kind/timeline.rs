@@ -101,7 +101,7 @@ fn axis(w: &mut W<'_>, f: i64, t: i64, off: &BTreeSet<i64>, today: Option<i64>, 
     w.close("div");
 }
 
-fn bar(w: &mut W<'_>, x: &TimeBar, y: i64, gap: i64, f: i64, t: i64) {
+fn bar(w: &mut W<'_>, x: &TimeBar, y: i64, gap: i64, f: i64, t: i64, grips: Grips) {
     let (Some(s), Some(e)) = (day(&x.start), day(&x.end)) else {
         return;
     };
@@ -159,9 +159,39 @@ fn bar(w: &mut W<'_>, x: &TimeBar, y: i64, gap: i64, f: i64, t: i64) {
         x.label.as_deref().unwrap_or("Bar"),
         blocks_core::timeline_words(&x.start, &x.end)
     );
-    w.open("div", "tmbb", &[("role", "listitem"), ("aria-label", &name)]);
+    let label = x.label.as_deref().unwrap_or("bar");
+    bar_body(w, &name, label, grips.fixed(x.fixed == Some(true)), [s >= f, e <= t]);
     w.close("div");
+}
+
+fn bar_body(w: &mut W<'_>, name: &str, label: &str, grips: Grips, ends: [bool; 2]) {
+    if grips.movable {
+        w.open("div", "tmbb", &[("aria-label", name), ("role", "button"), ("aria-roledescription", "bar")]);
+    } else {
+        w.open("div", "tmbb", &[("role", "listitem"), ("aria-label", name)]);
+    }
     w.close("div");
+    for ((cls, part), shown) in [("tmgs", "Start"), ("tmge", "End")].into_iter().zip(ends) {
+        if grips.movable && grips.stretch && shown {
+            w.open("span", cls, &[("role", "button"), ("aria-label", &format!("{part} of {label}"))]);
+            w.close("span");
+        }
+    }
+}
+
+#[derive(Clone, Copy)]
+struct Grips {
+    movable: bool,
+    stretch: bool,
+}
+
+impl Grips {
+    const fn fixed(self, fixed: bool) -> Self {
+        Self {
+            movable: self.movable && !fixed,
+            stretch: self.stretch,
+        }
+    }
 }
 
 fn aside_cell(w: &mut W<'_>, b: &Value, r: &TimeRow, raw: Option<&Value>, col: &str, detail: &[Value]) {
@@ -198,6 +228,14 @@ fn aside_cell(w: &mut W<'_>, b: &Value, r: &TimeRow, raw: Option<&Value>, col: &
         }
     }
     w.close("div");
+}
+
+fn rows_gesture(rs: &[TimeRow]) -> bool {
+    rs.iter().any(|r| r.moves.is_some() || r.stretch.is_some() || r.draw.is_some() || r.children.as_deref().is_some_and(rows_gesture))
+}
+
+fn gestures(tl: &Timeline) -> bool {
+    tl.moves.is_some() || tl.stretch.is_some() || tl.draw.is_some() || rows_gesture(&tl.tracks)
 }
 
 fn any_actions(tracks: &[TimeRow]) -> bool {
@@ -265,6 +303,8 @@ struct TrackCtx<'a> {
     open: Option<&'a str>,
     fold_key: Option<&'a str>,
     menu_scope: Option<&'a str>,
+    live: bool,
+    block: Grips,
 }
 
 fn track_label(
@@ -312,6 +352,11 @@ fn track_label(
 }
 
 fn track_lanes(w: &mut W<'_>, r: &TimeRow, cx: &TrackCtx<'_>) {
+    let stretch = r.stretch.is_some() || cx.block.stretch;
+    let grips = Grips {
+        movable: cx.live && (r.moves.is_some() || cx.block.movable || stretch),
+        stretch,
+    };
     let (of, n) = lanes(&r.bars);
     w.open(
         "div",
@@ -341,7 +386,7 @@ fn track_lanes(w: &mut W<'_>, r: &TimeRow, cx: &TrackCtx<'_>) {
             .filter_map(|q| day(&q.start))
             .filter(|q| *q > e)
             .fold(cx.t + 1, i64::min);
-        bar(w, x, y, next - e.min(cx.t) - 1, cx.f, cx.t);
+        bar(w, x, y, next - e.min(cx.t) - 1, cx.f, cx.t, grips);
     }
     if let Some(d) = cx.today {
         w.open("div", "tmnow", &[("style", &format!("--o:{}", d - cx.f)), ("aria-hidden", "true")]);
@@ -396,14 +441,39 @@ fn track(w: &mut W<'_>, b: &Value, r: &TimeRow, raw: Option<&Value>, cx: &TrackC
     }
 }
 
+fn head(w: &mut W<'_>, tl: &Timeline) -> bool {
+    w.open("div", "tmh", &[]);
+    w.el("span", "tmt", tl.title.as_deref().unwrap_or_default());
+    let drawn = matches!((day(&tl.from), day(&tl.to)), (Some(f), Some(t)) if t >= f);
+    let adopted = drawn && tl.tracks.iter().any(|r| r.children.as_ref().is_some_and(|c| !c.is_empty()));
+    if adopted {
+        zoom_bar(w);
+    }
+    w.close("div");
+    adopted
+}
+
+fn zoom_bar(w: &mut W<'_>) {
+    w.open("div", "tmz", &[]);
+    for (name, text, end) in [("zoom out", "−", false), ("fit to width", "fit", true), ("zoom in", "+", false)] {
+        let mut at = vec![("type", "button")];
+        if end {
+            at.push(("disabled", ""));
+        }
+        at.push(("aria-label", name));
+        w.open("button", "", &at);
+        w.text(text);
+        w.close("button");
+    }
+    w.close("div");
+}
+
 pub(super) fn draw(w: &mut W<'_>, b: &Value) {
     let Ok(tl) = serde_json::from_value::<Timeline>(b.clone()) else {
         return fallback(w, b);
     };
     w.open_block("div", "tm z1", b, &[]);
-    w.open("div", "tmh", &[]);
-    w.el("span", "tmt", tl.title.as_deref().unwrap_or_default());
-    w.close("div");
+    let adopted = head(w, &tl);
     let aside = tl.aside.as_ref().map(|a| a.label.as_str());
     let one = tl.fold == Some(blocks_core::TimelineFold::One);
     let block_id = tl.id.as_deref().filter(|s| !s.is_empty());
@@ -439,6 +509,11 @@ pub(super) fn draw(w: &mut W<'_>, b: &Value) {
                 open: one.then(|| open_parent(&tl.tracks)).flatten(),
                 fold_key,
                 menu_scope: menu_scope.as_deref(),
+                live: adopted && gestures(&tl),
+                block: Grips {
+                    movable: tl.moves.is_some(),
+                    stretch: tl.stretch.is_some(),
+                },
             };
             let raw = list(b, "tracks");
             for (i, r) in tl.tracks.iter().enumerate() {
