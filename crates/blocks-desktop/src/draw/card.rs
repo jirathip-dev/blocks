@@ -1,4 +1,5 @@
 mod parts;
+mod turn;
 
 pub(super) use parts::{chips, pill};
 
@@ -17,6 +18,9 @@ fn draw(b: &Card, ui: &mut Ui, cx: &mut Cx<'_>) {
     }
     cx.look.surface(ui, b.tone.as_ref()).show(ui, |ui| {
         ui.set_width(ui.available_width());
+        if let Some(front) = b.front.as_deref() {
+            return turn::turned(b, front, ui, cx);
+        }
         let title = b.title.as_deref().unwrap_or_default();
         menu::beside(ui, cx, title, b.menu.as_deref().unwrap_or_default(), true, |ui, cx| {
             act::whole(ui, cx, b.tap.as_ref(), title, |ui, cx| body(b, ui, cx));

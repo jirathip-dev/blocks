@@ -689,6 +689,7 @@ public struct Card: Codable, Equatable, Sendable {
     public var divider: Bool?
     public var dot: Tone?
     public var fold: Fold?
+    public var front: Block?
     public var id: String?
     public var kind: CardKind?
     public var menu: [Act]?
@@ -700,7 +701,7 @@ public struct Card: Codable, Equatable, Sendable {
     public var title: String?
     public var tone: Tone?
 
-    public init(avatars: [String]? = nil, badge: Label? = nil, badges: [Chip]? = nil, blocks: [Block]? = nil, buttons: [Block]? = nil, buttons_at: ButtonsAt? = nil, buttons_joined: Bool? = nil, color: String? = nil, divider: Bool? = nil, dot: Tone? = nil, fold: Fold? = nil, id: String? = nil, kind: CardKind? = nil, menu: [Act]? = nil, meta: Shown? = nil, push: Bool? = nil, show: Expr? = nil, subtitle: Toned? = nil, tap: Tap? = nil, title: String? = nil, tone: Tone? = nil) {
+    public init(avatars: [String]? = nil, badge: Label? = nil, badges: [Chip]? = nil, blocks: [Block]? = nil, buttons: [Block]? = nil, buttons_at: ButtonsAt? = nil, buttons_joined: Bool? = nil, color: String? = nil, divider: Bool? = nil, dot: Tone? = nil, fold: Fold? = nil, front: Block? = nil, id: String? = nil, kind: CardKind? = nil, menu: [Act]? = nil, meta: Shown? = nil, push: Bool? = nil, show: Expr? = nil, subtitle: Toned? = nil, tap: Tap? = nil, title: String? = nil, tone: Tone? = nil) {
         self.avatars = avatars
         self.badge = badge
         self.badges = badges
@@ -712,6 +713,7 @@ public struct Card: Codable, Equatable, Sendable {
         self.divider = divider
         self.dot = dot
         self.fold = fold
+        self.front = front
         self.id = id
         self.kind = kind
         self.menu = menu

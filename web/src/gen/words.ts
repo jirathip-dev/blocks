@@ -40,6 +40,8 @@ export const words: Record<string, [en: string, th: string]> = {
   filter: ["filter", "กรอง"],
   total: ["Total", "รวม"],
   dismissNamed: ["Dismiss {title}", "ปิด {title}"],
+  turnEdit: ["Edit", "แก้ไข"],
+  turnDone: ["Done", "เสร็จสิ้น"],
   bold: ["Bold", "ตัวหนา"],
   italic: ["Italic", "ตัวเอียง"],
   underline: ["Underline", "ขีดเส้นใต้"],

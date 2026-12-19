@@ -302,6 +302,7 @@ export type Card = {
     divider?: boolean | null;
     dot?: Tone | null;
     fold?: Fold | null;
+    front?: Block | null;
     id?: string | null;
     kind?: CardKind | null;
     menu?: Act[] | null;

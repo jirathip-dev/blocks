@@ -1,5 +1,6 @@
 use serde::{Deserialize, Serialize};
 
+use crate::kind::sample::field;
 use crate::kind::{Act, Block, CardKind, Chip, Fit, Fold, Label, Popover, Row, Shown, Stat, Tap, Time, Tone, Toned};
 
 listed! { 5: Card(Card) = "card" }
@@ -7,7 +8,7 @@ listed! { 5: Card(Card) = "card" }
 words!(ButtonsAt { Footer, Header });
 
 kind! {
-    /// A card: an ask, a run, a config or a proposal; `dot` leads its title, `avatars` sit at its end, `badges` wrap beneath it as chips, each tap running its own `tap`, not the card's, `tone: "bad"` washes its surface and border, `divider` separates header from blocks, and `buttons_at: "header"` places `buttons` beside the title (wrapping under it on phones; default `"footer"`).
+    /// A card: an ask, a run, a config or a proposal; `dot` leads its title, `avatars` sit at its end, `badges` wrap beneath it as chips, each tap running its own `tap`, not the card's, `tone: "bad"` washes its surface and border, `divider` separates header from blocks, `buttons_at: "header"` places `buttons` beside the title (wrapping under it on phones; default `"footer"`), and a `front` block (a `media` picture) makes it two-sided: the front drawn alone in the card's border at its own size with an Edit control that turns the card over to the rest of the card at that size, whose Done control turns it back (a cross-fade under reduced motion).
     pub struct Card {
         id: Option<String>,
         kind: Option<CardKind>,
@@ -29,11 +30,15 @@ kind! {
         blocks: Option<Vec<Block>>,
         menu: Option<Vec<Act>>,
         fold: Option<Fold>,
+        front: Option<Box<Block>>,
     }
 }
 
 impl Fit for Card {
-    const UNFIT: Option<fn(&Self) -> Option<String>> = Some(|c| Chip::unfit_all(c.badges.as_ref()));
+    const UNFIT: Option<fn(&Self) -> Option<String>> = Some(|c| {
+        let turns = c.front.is_some() && c.fold.is_some();
+        Chip::unfit_all(c.badges.as_ref()).or_else(|| turns.then(|| "a `front` on a card with a `fold`".into()))
+    });
 }
 
 fn card() -> Card {
@@ -180,10 +185,22 @@ fn joined() -> Card {
         .buttons_joined(true)
 }
 
+fn turned() -> Card {
+    let picture = crate::kind::Media::new("/media/hero-paper.svg", "Mira Tan's name card", 640_u32, 420_u32).id("name-card-picture");
+    let fields = vec![field("name", "Name"), field("role", "Role")];
+    let form = crate::kind::Form::new(fields).id("name-card-form").action("save-card");
+    Card::new()
+        .id("name-card")
+        .title("Name card")
+        .front(Block::Media(Box::new(picture)))
+        .blocks(vec![Block::Form(Box::new(form))])
+}
+
 pub(super) fn sample() -> Vec<Block> {
     vec![
         Block::Card(Box::new(card())),
         Block::Card(Box::new(docs())),
         Block::Card(Box::new(joined())),
+        Block::Card(Box::new(turned())),
     ]
 }

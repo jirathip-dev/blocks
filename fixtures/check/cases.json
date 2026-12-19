@@ -2166,6 +2166,43 @@
   {
     "app": [],
     "faults": [],
+    "name": "fixtures/blocks/card-name-card.json",
+    "screen": {
+      "blocks": [
+        {
+          "action": "save-card",
+          "fields": [
+            {
+              "label": "Name",
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "label": "Role",
+              "name": "role",
+              "type": "text"
+            }
+          ],
+          "id": "name-card-form",
+          "type": "form"
+        }
+      ],
+      "front": {
+        "alt": "Mira Tan's name card",
+        "height": 420,
+        "id": "name-card-picture",
+        "src": "/media/hero-paper.svg",
+        "type": "media",
+        "width": 640
+      },
+      "id": "name-card",
+      "title": "Name card",
+      "type": "card"
+    }
+  },
+  {
+    "app": [],
+    "faults": [],
     "name": "fixtures/blocks/card.json",
     "screen": {
       "avatars": [
@@ -19424,7 +19461,7 @@
       {
         "at": [
           "/blocks/62",
-          "/blocks/74"
+          "/blocks/75"
         ],
         "fault": "twice",
         "id": "chips"
@@ -19432,7 +19469,7 @@
       {
         "at": [
           "/blocks/44",
-          "/blocks/78"
+          "/blocks/79"
         ],
         "fault": "twice",
         "id": "tabs"
@@ -19440,7 +19477,7 @@
       {
         "at": [
           "/blocks/12",
-          "/blocks/82"
+          "/blocks/83"
         ],
         "fault": "twice",
         "id": "crew"
@@ -19448,15 +19485,15 @@
       {
         "at": [
           "/blocks/63",
-          "/blocks/85"
+          "/blocks/86"
         ],
         "fault": "twice",
         "id": "changed"
       },
       {
         "at": [
-          "/blocks/82",
-          "/blocks/91"
+          "/blocks/83",
+          "/blocks/92"
         ],
         "fault": "twice",
         "id": "crew"
@@ -19464,15 +19501,15 @@
       {
         "at": [
           "/blocks/69/blocks/0",
-          "/blocks/97"
+          "/blocks/98"
         ],
         "fault": "twice",
         "id": "hint"
       },
       {
         "at": [
-          "/blocks/86",
-          "/blocks/108"
+          "/blocks/87",
+          "/blocks/109"
         ],
         "fault": "twice",
         "id": "code"
@@ -19480,7 +19517,7 @@
       {
         "at": [
           "/blocks/7/blocks/2",
-          "/blocks/119"
+          "/blocks/120"
         ],
         "fault": "twice",
         "id": "say"
@@ -19489,7 +19526,7 @@
         "action": "say",
         "at": [
           "/blocks/7/blocks/2",
-          "/blocks/119"
+          "/blocks/120"
         ],
         "block": "say",
         "fault": "act-twice"
@@ -19497,7 +19534,7 @@
       {
         "at": [
           "/blocks/48",
-          "/blocks/132"
+          "/blocks/133"
         ],
         "fault": "twice",
         "id": "backdrop"
@@ -19505,7 +19542,7 @@
       {
         "at": [
           "/blocks/8",
-          "/blocks/135"
+          "/blocks/136"
         ],
         "fault": "twice",
         "id": "bar"
@@ -19513,7 +19550,7 @@
       {
         "at": [
           "/blocks/2",
-          "/blocks/139"
+          "/blocks/140"
         ],
         "fault": "twice",
         "id": "side"
@@ -19521,7 +19558,7 @@
       {
         "at": [
           "/blocks/2/blocks/0",
-          "/blocks/146"
+          "/blocks/147"
         ],
         "fault": "twice",
         "id": "lines"
@@ -19529,7 +19566,7 @@
       {
         "at": [
           "/blocks/11",
-          "/blocks/174"
+          "/blocks/175"
         ],
         "fault": "twice",
         "id": "chat"
@@ -19537,7 +19574,7 @@
       {
         "at": [
           "/blocks/56/rows/3",
-          "/blocks/177"
+          "/blocks/178"
         ],
         "fault": "twice",
         "id": "owner"
@@ -19545,7 +19582,7 @@
       {
         "at": [
           "/blocks/46",
-          "/blocks/184"
+          "/blocks/185"
         ],
         "fault": "twice",
         "id": "trace"
@@ -19553,7 +19590,7 @@
       {
         "at": [
           "/blocks/46/blocks/1",
-          "/blocks/184/blocks/1"
+          "/blocks/185/blocks/1"
         ],
         "fault": "twice",
         "id": "trace-edit"
@@ -19561,7 +19598,7 @@
       {
         "at": [
           "/blocks/17",
-          "/blocks/199"
+          "/blocks/200"
         ],
         "fault": "twice",
         "id": "bare"
@@ -19569,7 +19606,7 @@
       {
         "at": [
           "/blocks/67",
-          "/blocks/212"
+          "/blocks/213"
         ],
         "fault": "twice",
         "id": "card"
@@ -19577,7 +19614,7 @@
       {
         "at": [
           "/blocks/9/blocks/0",
-          "/blocks/214"
+          "/blocks/215"
         ],
         "fault": "twice",
         "id": "runs"
@@ -19585,7 +19622,7 @@
       {
         "at": [
           "/blocks/56/rows/2",
-          "/blocks/223"
+          "/blocks/224"
         ],
         "fault": "twice",
         "id": "status"
@@ -25133,6 +25170,47 @@
           },
           "id": "joined",
           "title": "Activity window",
+          "type": "card"
+        },
+        {
+          "blocks": [
+            {
+              "action": "save-card",
+              "fallback": {
+                "title": "form"
+              },
+              "fields": [
+                {
+                  "label": "Name",
+                  "name": "name",
+                  "type": "text"
+                },
+                {
+                  "label": "Role",
+                  "name": "role",
+                  "type": "text"
+                }
+              ],
+              "id": "name-card-form",
+              "type": "form"
+            }
+          ],
+          "fallback": {
+            "title": "Name card"
+          },
+          "front": {
+            "alt": "Mira Tan's name card",
+            "fallback": {
+              "title": "/media/hero-paper.svg"
+            },
+            "height": 420,
+            "id": "name-card-picture",
+            "src": "/media/hero-paper.svg",
+            "type": "media",
+            "width": 640
+          },
+          "id": "name-card",
+          "title": "Name card",
           "type": "card"
         },
         {

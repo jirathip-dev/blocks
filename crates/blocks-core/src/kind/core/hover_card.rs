@@ -30,19 +30,25 @@ pub fn windowed(virtualize: Option<bool>, rows: usize) -> bool {
     virtualize.unwrap_or(rows > VIRTUAL_THRESHOLD)
 }
 
-impl HoverCard {
-    pub(crate) fn trigger(o: &Fields) -> Option<(String, &Value)> {
-        Some(("trigger".into(), o.get("trigger").filter(|t| t.is_object() && is_card(o))?))
-    }
+const LONE: [(&str, &str); 2] = [("hover_card", "trigger"), ("card", "front")];
 
-    pub(crate) fn trigger_mut(o: &mut Fields) -> Option<&mut Value> {
-        let card = is_card(o);
-        o.get_mut("trigger").filter(|t| t.is_object() && card)
-    }
+pub(crate) fn lone_key(k: &str) -> bool {
+    LONE.iter().any(|(_, f)| *f == k)
 }
 
-fn is_card(o: &Fields) -> bool {
-    o.get("type").and_then(Value::as_str) == Some("hover_card")
+fn lone_of(o: &Fields) -> Option<&'static str> {
+    let kind = o.get("type").and_then(Value::as_str)?;
+    LONE.iter().find(|(t, _)| *t == kind).map(|(_, f)| *f)
+}
+
+pub(crate) fn lone(o: &Fields) -> Option<(String, &Value)> {
+    let k = lone_of(o)?;
+    Some((k.into(), o.get(k).filter(|t| t.is_object())?))
+}
+
+pub(crate) fn lone_mut(o: &mut Fields) -> Option<&mut Value> {
+    let k = lone_of(o)?;
+    o.get_mut(k).filter(|t| t.is_object())
 }
 
 const BARRED: [&str; 9] = ["screen", "modal", "sheet", "hover_card", "nav", "sidebar", "table", "list", "section"];

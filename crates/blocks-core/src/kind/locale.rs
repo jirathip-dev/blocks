@@ -42,6 +42,8 @@ pub(crate) const KIND_WORDS: &[super::Word] = &[
     ("filter", "filter", "กรอง"),
     ("total", "Total", "รวม"),
     ("dismissNamed", "Dismiss {title}", "ปิด {title}"),
+    ("turnEdit", "Edit", "แก้ไข"),
+    ("turnDone", "Done", "เสร็จสิ้น"),
 ];
 
 impl Locale {

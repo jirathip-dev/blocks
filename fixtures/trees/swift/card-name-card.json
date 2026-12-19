@@ -1,0 +1,28 @@
+{
+  "kind": "card",
+  "id": "name-card",
+  "variant": null,
+  "drawn": "native",
+  "role": "group",
+  "name": "Name card",
+  "children": [
+    {
+      "kind": "media",
+      "id": "name-card-picture",
+      "variant": null,
+      "drawn": "fallback",
+      "role": "group",
+      "name": "Mira Tan's name card",
+      "children": []
+    },
+    {
+      "kind": "form",
+      "id": "name-card-form",
+      "variant": null,
+      "drawn": "hidden",
+      "role": "form",
+      "name": "name-card-form",
+      "children": []
+    }
+  ]
+}

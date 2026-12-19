@@ -1921,6 +1921,16 @@ export const defs: Record<string, Shape> = {
           }
         ]
       },
+      "front": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Block"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "id": {
         "type": [
           "string",

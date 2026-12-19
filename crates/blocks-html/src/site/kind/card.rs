@@ -94,14 +94,39 @@ pub(super) fn draw(w: &mut W<'_>, b: &Value) {
     let tap = b.get("tap").filter(|t| t.is_object());
     let go = tap.map(|t| w.tap(Some(t), b.get("id")));
     let tapped = if tap.is_some() { " tap" } else { "" };
-    let cls = format!("card as-surface {tone}{custom_cls} k-{}{tapped}", shown(b.get("kind")));
+    let fold = b.get("fold").filter(|f| f.is_object());
+    let front = b.get("front").filter(|f| f.is_object() && fold.is_none());
+    let surface = if front.is_some() { "b-card--turn" } else { "as-surface" };
+    let cls = format!("card {surface} {tone}{custom_cls} k-{}{tapped}", shown(b.get("kind")));
     let at: Vec<(&str, &str)> = style.iter().map(|s| ("style", s.as_str())).collect();
     w.open_block("div", &cls, b, &at);
-    if let Some(fold) = b.get("fold").filter(|f| f.is_object()) {
+    if let Some(fold) = fold {
         draw_fold(w, fold);
+    } else if let Some(f) = front {
+        w.open("div", "b-card__face b-card__front as-surface", &[]);
+        kids(w, std::slice::from_ref(f));
+        turn_button(w, "b-card__turn", "turnEdit");
         w.close("div");
-        return;
+        w.open("div", "b-card__face b-card__back as-surface away", &[]);
+        back(w, b, go.as_ref());
+        w.open("div", "bar b-card__turnbar", &[]);
+        turn_button(w, "b-card__turn primary", "turnDone");
+        w.close("div");
+        w.close("div");
+    } else {
+        back(w, b, go.as_ref());
     }
+    w.close("div");
+}
+
+fn turn_button(w: &mut W<'_>, cls: &str, word: &str) {
+    let label = w.locale.word(word);
+    w.open("button", cls, &[("type", "button")]);
+    w.el("span", "as-button-label", label);
+    w.close("button");
+}
+
+fn back(w: &mut W<'_>, b: &Value, go: Option<&Go>) {
     let mark = b.get("badge").filter(|v| !v.is_null());
     let titled = get(b, "title").is_some_and(|t| !t.is_empty());
     let dot = get(b, "dot").filter(|d| !d.is_empty());
@@ -118,7 +143,7 @@ pub(super) fn draw(w: &mut W<'_>, b: &Value) {
     let head_actions: &[Value] = if head_buttons { buttons } else { &[] };
     let menued = !list(b, "menu").is_empty();
     if titled || mark.is_some() || dot.is_some() || !avatars.is_empty() || head_buttons || menued || go.is_some() {
-        draw_head(w, b, dot, mark, &avatars, head_actions, go.as_ref());
+        draw_head(w, b, dot, mark, &avatars, head_actions, go);
     }
     chips(w, "div", "b-card__badges", "b-card__badge", badges, b.get("id"));
     if let Some(s) = sub {
@@ -144,5 +169,4 @@ pub(super) fn draw(w: &mut W<'_>, b: &Value) {
     if has_buttons && !head_buttons {
         draw_actions(w, b, buttons);
     }
-    w.close("div");
 }

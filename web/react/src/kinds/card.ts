@@ -1,5 +1,6 @@
-import { type MouseEvent, useContext, useState } from "react";
-import { type Card, toneVar } from "../../../src/core/index.ts";
+import { type MouseEvent, useContext, useLayoutEffect, useRef, useState } from "react";
+import { type Card, toneVar, word } from "../../../src/core/index.ts";
+import { settle } from "../../../src/turn.ts";
 import { Cx } from "../act.ts";
 import { kids } from "../block.ts";
 import { badge as tagged, btn, chips, ticked, type V } from "../draw.ts";
@@ -8,6 +9,12 @@ import { h, styled } from "../h.ts";
 export function card({ b, hooks }: V<Card>) {
   const cx = useContext(Cx);
   const [open, setOpen] = useState(false);
+  const [turned, setTurned] = useState(false);
+  const sided = useRef<HTMLDivElement>(null);
+  const moved = useRef(false);
+  useLayoutEffect(() => {
+    if (moved.current && sided.current) settle(sided.current, turned);
+  }, [turned]);
   const tv = toneVar(b.tone);
   const cls = `card as-surface ${b.tone ?? ""}${tv ? " toned" : ""} k-${b.kind ?? ""}`;
   const attrs = styled({ ...hooks, "data-id": b.id ?? "" }, tv ? { "--cd-t": tv } : undefined);
@@ -44,5 +51,16 @@ export function card({ b, hooks }: V<Card>) {
   const sub = s ? h("p", `m b-card__subtitle ${s.tone ?? ""}`.trimEnd(), stv ? { style: { "--tc": stv } } : null, ticked(s.text, cx)) : null;
   const headed = Boolean(b.title || b.badge || b.dot || avatars.length || headButtons || badges.length || b.subtitle);
   const rule = b.divider && headed && b.blocks?.length ? h("hr", "b-card__divider", null) : null;
-  return h("div", cls, attrs, line, head, pills, sub, rule, ...kids(b.blocks), headButtons ? null : bar);
+  const back = [line, head, pills, sub, rule, ...kids(b.blocks), headButtons ? null : bar];
+  if (!b.front || fold) return h("div", cls, attrs, ...back);
+  const lang = cx.locale.lang;
+  const turn = (to: boolean) => () => {
+    moved.current = true;
+    setTurned(to);
+  };
+  const edit = btn(word(lang, "turnEdit"), "b-card__turn", undefined, undefined, { onClick: turn(true) });
+  const done = h("div", "bar b-card__turnbar", null, btn(word(lang, "turnDone"), "b-card__turn primary", undefined, undefined, { onClick: turn(false) }));
+  const front = h("div", "b-card__face b-card__front as-surface", null, ...kids([b.front]), edit);
+  const sides = cls.replace("as-surface", `b-card--turn${turned ? " turned" : ""}`);
+  return h("div", sides, { ...attrs, ref: sided }, front, h("div", "b-card__face b-card__back as-surface away", null, ...back, done));
 }

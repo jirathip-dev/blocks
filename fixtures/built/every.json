@@ -5514,6 +5514,47 @@
       "type": "card"
     },
     {
+      "blocks": [
+        {
+          "action": "save-card",
+          "fallback": {
+            "title": "form"
+          },
+          "fields": [
+            {
+              "label": "Name",
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "label": "Role",
+              "name": "role",
+              "type": "text"
+            }
+          ],
+          "id": "name-card-form",
+          "type": "form"
+        }
+      ],
+      "fallback": {
+        "title": "Name card"
+      },
+      "front": {
+        "alt": "Mira Tan's name card",
+        "fallback": {
+          "title": "/media/hero-paper.svg"
+        },
+        "height": 420,
+        "id": "name-card-picture",
+        "src": "/media/hero-paper.svg",
+        "type": "media",
+        "width": 640
+      },
+      "id": "name-card",
+      "title": "Name card",
+      "type": "card"
+    },
+    {
       "action": "answer",
       "fallback": {
         "title": "Merge it?"

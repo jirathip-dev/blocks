@@ -46,12 +46,19 @@ internal struct CardBlock: View {
 
     @ViewBuilder private var card: some View {
         let tint = kind?.tint ?? look.palette.fleet(block.color) ?? look.palette.tone(block.tone?.rawValue) ?? look.palette.lead
-        VStack(alignment: .leading, spacing: 10) {
-            if let fold = block.fold { line(fold) }
-            if block.fold == nil || open { content(tint) }
+        if let front = block.front, block.fold == nil {
+            CardSides(front: front) { content(tint) }
+                .surface(look, radius: Scale.card.round, stripe: tint, wash: block.tone == .bad ? look.palette.red : nil)
+                .clipShape(.rect(cornerRadius: Scale.card.round))
+                .modifier(BlockActs(menu: block.menu ?? []))
+        } else {
+            VStack(alignment: .leading, spacing: Scale.card.gap) {
+                if let fold = block.fold { line(fold) }
+                if block.fold == nil || open { content(tint) }
+            }
+            .padding(Scale.card.inset).surface(look, radius: Scale.card.round, stripe: tint, wash: block.tone == .bad ? look.palette.red : nil)
+            .modifier(BlockActs(menu: block.menu ?? []))
         }
-        .padding(14).surface(look, radius: 20, stripe: tint, wash: block.tone == .bad ? look.palette.red : nil)
-        .modifier(BlockActs(menu: block.menu ?? []))
     }
 
     private func line(_ fold: Fold) -> some View {
@@ -132,17 +139,5 @@ internal struct CardBlock: View {
             }
             .foregroundStyle(tint)
         }
-    }
-}
-
-internal struct MissingPoster: View {
-    @Environment(\.look) private var look
-    internal let kind: String
-
-    internal var body: some View {
-        let label = "\(kind) · source unknown · not drawn"
-        Label(look.label(.kind, label), systemImage: "exclamationmark.octagon.fill")
-            .labelStyle(.titleAndIcon).ui(11, .bold, look).foregroundStyle(look.palette.red)
-            .frame(maxWidth: .infinity, alignment: .leading).padding(14).surface(look, radius: 20)
     }
 }

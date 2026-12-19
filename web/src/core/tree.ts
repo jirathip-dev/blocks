@@ -88,10 +88,12 @@ function timelineChildren(b: Blk): unknown[] {
   return timelineDetails(ts, one, one ? openParentId(ts) : null);
 }
 
+const front = (b: Blk): Blk[] => (b["type"] === "card" ? blks([b["front"]]) : []);
+
 function genericChildren(b: Blk): unknown[] {
   const t = b["type"];
   const keys = ["blocks", t === "table" || t === "terminal" ? "" : "rows", t === "row" ? "" : "buttons", "cells", t === "row" && b["open"] === true ? "detail" : ""];
-  const lists = [t === "hover_card" ? blks([b["trigger"]]) : [], ...keys.map((k) => (Array.isArray(b[k]) ? b[k] : []))].flat();
+  const lists = [t === "hover_card" ? blks([b["trigger"]]) : front(b), ...keys.map((k) => (Array.isArray(b[k]) ? b[k] : []))].flat();
   const open = t === "table" ? blks(b["rows"]).flatMap((r) => blks(r["detail"]).filter((d) => d["open"] === true)) : [];
   return lists.concat([...blks(b["rounds"]), ...blks(b["items"]), ...open].flatMap((r) => (Array.isArray(r["blocks"]) ? r["blocks"] : [])));
 }
@@ -103,7 +105,7 @@ function under(b: Blk, drawn: TreeDrawn, expanded: ReadonlySet<string>): unknown
   if (b["type"] === "list" && b["across"] !== true && windowed(typeof b["virtualize"] === "boolean" ? b["virtualize"] : null, Array.isArray(b["rows"]) ? b["rows"].length : 0)) return [];
   if (b["type"] === "message") return messageChildren(b);
   if (b["type"] === "timeline") return timelineChildren(b);
-  if (b["type"] === "card" && b["buttons_at"] === "header") return ["buttons", "blocks"].flatMap((k) => (Array.isArray(b[k]) ? b[k] : []));
+  if (b["type"] === "card" && b["buttons_at"] === "header") return [...front(b), ...["buttons", "blocks"].flatMap((k) => (Array.isArray(b[k]) ? b[k] : []))];
   const hits = found(b);
   if (hits) return hits;
   const split = columns(b);
@@ -132,6 +134,10 @@ export function role(b: Blk, kind: string): string {
   return roles[kind] ?? "group";
 }
 
+function backOf(b: Blk, drawn: TreeDrawn, expanded: ReadonlySet<string>): unknown[] {
+  return drawn === "native" && b["type"] === "card" && isBlk(b["front"]) ? under(b, drawn, expanded).filter((c) => c !== b["front"]) : [];
+}
+
 function node(v: unknown, kinds: readonly string[], state: State, hide: ReadonlySet<string>, expanded: ReadonlySet<string>): TreeNode {
   const b = isBlk(v) ? v : {};
   const kind = str(b, "type") ?? "";
@@ -142,7 +148,7 @@ function node(v: unknown, kinds: readonly string[], state: State, hide: Readonly
   const off = shown === null || shown === false || (id !== null && hide.has(id));
   const drawn: TreeDrawn = off ? "hidden" : kinds.includes(kind) ? "native" : "fallback";
   const split = drawn === "native" ? columns(b) : null;
-  const veiled = split && isBlk(b["pill"]) && b["pill"]["open"] !== true ? split[3] : [];
+  const veiled = split && isBlk(b["pill"]) && b["pill"]["open"] !== true ? split[3] : backOf(b, drawn, expanded);
   const entries = drawn === "native" && kind === "list" && b["style"] === "feed";
   const kid = (c: unknown): TreeNode => {
     const n = node(c, kinds, state, hide, expanded);

@@ -217,3 +217,20 @@ fn a_card_with_buttons_at_header_wraps_below_long_title_when_crowded() {
         "crowded header button {p:?} should stay above row {row:?}"
     );
 }
+
+#[test]
+fn a_card_with_a_front_shows_its_picture_and_edit_then_its_form_and_done_then_its_picture_again() {
+    use crate::support::run::{fixture, run};
+    let mut r = run(fixture("card-name-card.json"));
+    assert!(r.has("Edit") && !r.has("Name") && !r.has("Done"), "the front at first");
+    r.press("Edit");
+    r.pass(vec![]);
+    assert!(
+        r.has("Done") && r.has("Name") && r.has("Role") && !r.has("Edit"),
+        "Edit turns it to its form"
+    );
+    r.press("Done");
+    r.pass(vec![]);
+    assert!(r.has("Edit"), "Done turns it back");
+    assert!(!r.has("Name"), "the form hides again");
+}

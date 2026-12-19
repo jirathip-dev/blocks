@@ -965,7 +965,7 @@ function timelineChildren(b) {
 function genericChildren(b) {
   const t = b["type"];
   const keys5 = ["blocks", t === "table" || t === "terminal" ? "" : "rows", t === "row" ? "" : "buttons", "cells", t === "row" && b["open"] === true ? "detail" : ""];
-  const lists2 = [t === "hover_card" ? blks([b["trigger"]]) : [], ...keys5.map((k) => Array.isArray(b[k]) ? b[k] : [])].flat();
+  const lists2 = [t === "hover_card" ? blks([b["trigger"]]) : front(b), ...keys5.map((k) => Array.isArray(b[k]) ? b[k] : [])].flat();
   const open2 = t === "table" ? blks(b["rows"]).flatMap((r) => blks(r["detail"]).filter((d3) => d3["open"] === true)) : [];
   return lists2.concat([...blks(b["rounds"]), ...blks(b["items"]), ...open2].flatMap((r) => Array.isArray(r["blocks"]) ? r["blocks"] : []));
 }
@@ -976,7 +976,7 @@ function under(b, drawn6, expanded) {
   if (b["type"] === "list" && b["across"] !== true && windowed(typeof b["virtualize"] === "boolean" ? b["virtualize"] : null, Array.isArray(b["rows"]) ? b["rows"].length : 0)) return [];
   if (b["type"] === "message") return messageChildren(b);
   if (b["type"] === "timeline") return timelineChildren(b);
-  if (b["type"] === "card" && b["buttons_at"] === "header") return ["buttons", "blocks"].flatMap((k) => Array.isArray(b[k]) ? b[k] : []);
+  if (b["type"] === "card" && b["buttons_at"] === "header") return [...front(b), ...["buttons", "blocks"].flatMap((k) => Array.isArray(b[k]) ? b[k] : [])];
   const hits2 = found(b);
   if (hits2) return hits2;
   const split3 = columns(b);
@@ -999,6 +999,9 @@ function role(b, kind) {
   if (kind === "steps" && b["style"] === "play") return "region";
   return roles[kind] ?? "group";
 }
+function backOf(b, drawn6, expanded) {
+  return drawn6 === "native" && b["type"] === "card" && isBlk(b["front"]) ? under(b, drawn6, expanded).filter((c) => c !== b["front"]) : [];
+}
 function node(v, kinds4, state3, hide, expanded) {
   const b = isBlk(v) ? v : {};
   const kind = str(b, "type") ?? "";
@@ -1009,7 +1012,7 @@ function node(v, kinds4, state3, hide, expanded) {
   const off2 = shown10 === null || shown10 === false || id !== null && hide.has(id);
   const drawn6 = off2 ? "hidden" : kinds4.includes(kind) ? "native" : "fallback";
   const split3 = drawn6 === "native" ? columns(b) : null;
-  const veiled = split3 && isBlk(b["pill"]) && b["pill"]["open"] !== true ? split3[3] : [];
+  const veiled = split3 && isBlk(b["pill"]) && b["pill"]["open"] !== true ? split3[3] : backOf(b, drawn6, expanded);
   const entries3 = drawn6 === "native" && kind === "list" && b["style"] === "feed";
   const kid = (c) => {
     const n = node(c, kinds4, state3, hide, expanded);
@@ -1063,7 +1066,7 @@ function screenFollows(b) {
   if (b.focus === true || b.header?.look === "floating") return true;
   return hasStream(b.blocks);
 }
-var isBlk, blks, named2, isLit, isExpr, str, edge, PHONE_TABS, navDrawer, hasList, FADE_EPS, FOLLOW_NEAR;
+var isBlk, blks, named2, isLit, isExpr, str, edge, PHONE_TABS, navDrawer, front, hasList, FADE_EPS, FOLLOW_NEAR;
 var init_tree = __esm({
   "src/core/tree.ts"() {
     "use strict";
@@ -1081,6 +1084,7 @@ var init_tree = __esm({
     edge = (x) => x["type"] !== "section" ? null : x["side"] === true || x["side"] === "end" ? "end" : x["side"] === "start" ? "start" : null;
     PHONE_TABS = 6;
     navDrawer = (b) => (b["type"] === "nav" || b["type"] === "sidebar") && b["variant"] !== "bar" && b["phone"] === "drawer";
+    front = (b) => b["type"] === "card" ? blks([b["front"]]) : [];
     hasList = (b, k) => Array.isArray(b[k]) && b[k].length > 0;
     FADE_EPS = 2;
     FOLLOW_NEAR = 48;
@@ -1420,6 +1424,8 @@ var init_words = __esm({
       filter: ["filter", "\u0E01\u0E23\u0E2D\u0E07"],
       total: ["Total", "\u0E23\u0E27\u0E21"],
       dismissNamed: ["Dismiss {title}", "\u0E1B\u0E34\u0E14 {title}"],
+      turnEdit: ["Edit", "\u0E41\u0E01\u0E49\u0E44\u0E02"],
+      turnDone: ["Done", "\u0E40\u0E2A\u0E23\u0E47\u0E08\u0E2A\u0E34\u0E49\u0E19"],
       bold: ["Bold", "\u0E15\u0E31\u0E27\u0E2B\u0E19\u0E32"],
       italic: ["Italic", "\u0E15\u0E31\u0E27\u0E40\u0E2D\u0E35\u0E22\u0E07"],
       underline: ["Underline", "\u0E02\u0E35\u0E14\u0E40\u0E2A\u0E49\u0E19\u0E43\u0E15\u0E49"],
@@ -4318,7 +4324,7 @@ function held(r, open2) {
   let x0 = 0;
   let y0 = 0;
   const stop3 = () => clearTimeout(timer);
-  const settle2 = () => window.setTimeout(() => long = false);
+  const settle3 = () => window.setTimeout(() => long = false);
   const on = [
     ["contextmenu", (e) => (e.preventDefault(), stop3(), open2(false))],
     ["keydown", (e) => e instanceof KeyboardEvent && (e.key === "ContextMenu" || e.key === "F10" && e.shiftKey) && (e.preventDefault(), open2(true))],
@@ -4331,7 +4337,7 @@ function held(r, open2) {
         stop3();
         timer = window.setTimeout(() => {
           long = true;
-          window.addEventListener("pointerup", settle2, { capture: true, once: true });
+          window.addEventListener("pointerup", settle3, { capture: true, once: true });
           open2(false);
         }, HOLD);
       }
@@ -5899,6 +5905,16 @@ init_icon2();
 // src/render/kind/card.ts
 init_act();
 init_dom();
+
+// src/turn.ts
+function settle(k, back2) {
+  const up = k.querySelector(back2 ? ":scope>.b-card__back" : ":scope>.b-card__front");
+  const away2 = k.querySelector(back2 ? ":scope>.b-card__front" : ":scope>.b-card__back");
+  up?.classList.remove("away");
+  up?.querySelector(back2 ? ":scope>.b-card__turnbar>.b-card__turn" : ":scope>.b-card__turn")?.focus({ preventScroll: true });
+  if (!away2) return;
+  void Promise.allSettled(away2.getAnimations().map((a2) => a2.finished)).then(() => away2.classList.toggle("away", k.classList.contains("turned") === back2));
+}
 
 // src/core/kind/carousel.ts
 var MAX_DOTS = 8;
@@ -11588,6 +11604,12 @@ var import_react8 = __toESM(require_react(), 1);
 function card2({ b, hooks: hooks2 }) {
   const cx = (0, import_react8.useContext)(Cx);
   const [open2, setOpen] = (0, import_react8.useState)(false);
+  const [turned, setTurned] = (0, import_react8.useState)(false);
+  const sided = (0, import_react8.useRef)(null);
+  const moved7 = (0, import_react8.useRef)(false);
+  (0, import_react8.useLayoutEffect)(() => {
+    if (moved7.current && sided.current) settle(sided.current, turned);
+  }, [turned]);
   const tv = toneVar(b.tone);
   const cls = `card as-surface ${b.tone ?? ""}${tv ? " toned" : ""} k-${b.kind ?? ""}`;
   const attrs = styled({ ...hooks2, "data-id": b.id ?? "" }, tv ? { "--cd-t": tv } : void 0);
@@ -11622,7 +11644,18 @@ function card2({ b, hooks: hooks2 }) {
   const sub = s ? h4("p", `m b-card__subtitle ${s.tone ?? ""}`.trimEnd(), stv ? { style: { "--tc": stv } } : null, ticked3(s.text, cx)) : null;
   const headed = Boolean(b.title || b.badge || b.dot || avatars3.length || headButtons || badges.length || b.subtitle);
   const rule22 = b.divider && headed && b.blocks?.length ? h4("hr", "b-card__divider", null) : null;
-  return h4("div", cls, attrs, line7, head7, pills2, sub, rule22, ...kids4(b.blocks), headButtons ? null : bar6);
+  const back2 = [line7, head7, pills2, sub, rule22, ...kids4(b.blocks), headButtons ? null : bar6];
+  if (!b.front || fold5) return h4("div", cls, attrs, ...back2);
+  const lang = cx.locale.lang;
+  const turn = (to2) => () => {
+    moved7.current = true;
+    setTurned(to2);
+  };
+  const edit2 = btn4(word(lang, "turnEdit"), "b-card__turn", void 0, void 0, { onClick: turn(true) });
+  const done2 = h4("div", "bar b-card__turnbar", null, btn4(word(lang, "turnDone"), "b-card__turn primary", void 0, void 0, { onClick: turn(false) }));
+  const front2 = h4("div", "b-card__face b-card__front as-surface", null, ...kids4([b.front]), edit2);
+  const sides = cls.replace("as-surface", `b-card--turn${turned ? " turned" : ""}`);
+  return h4("div", sides, { ...attrs, ref: sided }, front2, h4("div", "b-card__face b-card__back as-surface away", null, ...back2, done2));
 }
 
 // react/src/kinds/carousel.ts
@@ -14557,7 +14590,7 @@ function rows3({ b, hooks: hooks2 }) {
   const tiles2 = (0, import_react52.createElement)(Across.Provider, { value: !!b.across }, (0, import_react52.createElement)(Tiles.Provider, { value: rows5 }, ...kids4(rows5)));
   return h4("div", pairs2 ? "list prs" : across2, { ...hooks2, ref: ref3, style }, empty4, tiles2, none2);
 }
-function settle(l, w2, win, n, key4, tall3) {
+function settle2(l, w2, win, n, key4, tall3) {
   const mounted = Array.from(l.children).filter((e) => e instanceof HTMLElement && !e.classList.contains("vpad") && !e.classList.contains("lsm"));
   mounted.forEach((e, k) => {
     e.dataset["vi"] = String(win.start + k);
@@ -14596,7 +14629,7 @@ function windowedRows({ b, hooks: hooks2 }) {
   const tall3 = (i) => w2.hs.of(key4(i));
   const win = span2(rows5.length, tall3, w2.top, viewHeight(w2.view));
   useReorder(ref3, b, [win.start, win.end]);
-  (0, import_react52.useLayoutEffect)(() => void (ref3.current && settle(ref3.current, w2, win, rows5.length, key4, tall3) && draw4()));
+  (0, import_react52.useLayoutEffect)(() => void (ref3.current && settle2(ref3.current, w2, win, rows5.length, key4, tall3) && draw4()));
   const scroll = () => {
     const l = ref3.current;
     if (!l) return;
@@ -18861,7 +18894,7 @@ function boot(screen3) {
     T.requestAnimationFrame(tick5);
     return { add: (ms) => busy3 += ms, stop: () => (on = false, out3.slice()) };
   };
-  const settle2 = (m, done2) => T.requestAnimationFrame(() => T.requestAnimationFrame(() => done2(m.stop())));
+  const settle3 = (m, done2) => T.requestAnimationFrame(() => T.requestAnimationFrame(() => done2(m.stop())));
   h5.burst = (frames2) => new Promise((done2) => {
     const m = h5.meter(), took = [];
     const id = T.setInterval(() => {
@@ -18869,7 +18902,7 @@ function boot(screen3) {
       h5.frame(frames2[took.length]);
       took.push(T.performance.now() - t02);
       m.add(took.at(-1));
-      if (took.length === frames2.length) T.clearInterval(id), settle2(m, (f) => done2({ took, frames: f }));
+      if (took.length === frames2.length) T.clearInterval(id), settle3(m, (f) => done2({ took, frames: f }));
     }, 1e3 / 60);
   });
   h5.scroll = (id) => new Promise((done2) => {
@@ -18882,7 +18915,7 @@ function boot(screen3) {
       still5 = y === last ? still5 + 1 : 0;
       last = y;
       if (still5 < 5 && ++n < 600) T.requestAnimationFrame(watch);
-      else settle2(m, done2);
+      else settle3(m, done2);
     };
     T.requestAnimationFrame(watch);
   });

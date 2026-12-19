@@ -36,3 +36,15 @@
 .card>.ch>.card-open{display:block;min-width:0;max-width:100%;min-height:0;height:auto;margin:0;padding:0;border:0;box-shadow:none;background:none;color:inherit;text-align:start;white-space:normal;font:inherit;text-decoration:none}
 .card>.ch>.card-open:focus-visible{outline:var(--ring) solid var(--l)}
 @media(max-width:599px){.card>.ch>.card-open{display:flex;align-items:center;min-width:var(--hit);min-height:var(--hit)}}
+:root{--cd-deep:60rem}
+.card.b-card--turn{position:relative;display:grid;padding:0}
+.b-card__face{grid-area:1/1;min-width:0;box-sizing:border-box;overflow:hidden;backface-visibility:hidden;transition:transform calc(var(--enter) * 2 * var(--motion,1)) var(--ease),opacity calc(var(--enter) * 2 * var(--motion,1)) var(--ease)}
+.b-card__face.away{visibility:hidden}
+.b-card__front{position:relative;transform:perspective(var(--cd-deep)) rotateY(0deg)}
+.b-card__front>.media{margin:0}
+.b-card__front>.b-card__turn{position:absolute;inset-block-end:var(--s2);inset-inline-end:var(--s2)}
+.b-card__back{position:absolute;inset:0;overflow:auto;padding:var(--s2);transform:perspective(var(--cd-deep)) rotateY(180deg)}
+.card.turned>.b-card__front{transform:perspective(var(--cd-deep)) rotateY(-180deg)}
+.card.turned>.b-card__back{transform:perspective(var(--cd-deep)) rotateY(0deg)}
+.b-card__turnbar{position:sticky;inset-block-end:0;justify-content:flex-end;background:var(--card)}
+@media (prefers-reduced-motion:reduce){.b-card__face{transform:none!important}.card:not(.turned)>.b-card__back,.card.turned>.b-card__front{opacity:0}}

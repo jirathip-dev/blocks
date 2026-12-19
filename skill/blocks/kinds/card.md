@@ -1,6 +1,6 @@
 # `card`
 
-A card: an ask, a run, a config or a proposal; `dot` leads its title, `avatars` sit at its end, `badges` wrap beneath it as chips, each tap running its own `tap`, not the card's, `tone: "bad"` washes its surface and border, `divider` separates header from blocks, and `buttons_at: "header"` places `buttons` beside the title (wrapping under it on phones; default `"footer"`).
+A card: an ask, a run, a config or a proposal; `dot` leads its title, `avatars` sit at its end, `badges` wrap beneath it as chips, each tap running its own `tap`, not the card's, `tone: "bad"` washes its surface and border, `divider` separates header from blocks, `buttons_at: "header"` places `buttons` beside the title (wrapping under it on phones; default `"footer"`), and a `front` block (a `media` picture) makes it two-sided: the front drawn alone in the card's border at its own size with an Edit control that turns the card over to the rest of the card at that size, whose Done control turns it back (a cross-fade under reduced motion).
 
 The Rust type `Card`; in TS, `card(fields: Card)` from `web/src/gen/builders.ts`.
 
@@ -19,6 +19,7 @@ The Rust type `Card`; in TS, `card(fields: Card)` from `web/src/gen/builders.ts`
 | `divider` | `boolean` | optional |
 | `dot` | `Tone` | optional |
 | `fold` | `Fold` | optional |
+| `front` | `Block` | optional |
 | `id` | `string` | optional |
 | `kind` | `CardKind` | optional |
 | `menu` | `Act[]` | optional |

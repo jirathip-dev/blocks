@@ -75,6 +75,7 @@ internal enum Scale {
     static let figure: CGFloat = 40
     static let fade: CGFloat = 72
     static let pull: CGFloat = 52
+    static let card: (inset: CGFloat, round: CGFloat, gap: CGFloat) = (14, 20, 10)
     static let dip: CGFloat = 0.92
     static let rest = 0.24
     static let blink = 0.5

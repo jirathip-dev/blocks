@@ -50,17 +50,12 @@ swift/Sources/BlocksUI/Finish/SurfaceFinish.swift lineWidth: 1.5
 swift/Sources/BlocksUI/Finish/SurfaceFinish.swift radius: 10
 swift/Sources/BlocksUI/Finish/SurfaceFinish.swift width: 3
 swift/Sources/BlocksUI/Finish/SurfaceFinish.swift y: 4
-swift/Sources/BlocksUI/Kind/Card.swift .padding(14
-swift/Sources/BlocksUI/Kind/Card.swift .padding(14
 swift/Sources/BlocksUI/Kind/Card.swift .ui(11
 swift/Sources/BlocksUI/Kind/Card.swift .ui(12
 swift/Sources/BlocksUI/Kind/Card.swift .ui(13
 swift/Sources/BlocksUI/Kind/Card.swift .ui(16
 swift/Sources/BlocksUI/Kind/Card.swift minLength: 4
-swift/Sources/BlocksUI/Kind/Card.swift radius: 20
-swift/Sources/BlocksUI/Kind/Card.swift radius: 20
 swift/Sources/BlocksUI/Kind/Card.swift size: 12
-swift/Sources/BlocksUI/Kind/Card.swift spacing: 10
 swift/Sources/BlocksUI/Kind/Card.swift spacing: 6
 swift/Sources/BlocksUI/Kind/Chart.swift .padding(12
 swift/Sources/BlocksUI/Kind/Chart.swift .padding(8

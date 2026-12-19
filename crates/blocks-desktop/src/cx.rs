@@ -192,6 +192,7 @@ pub(crate) struct Cx<'a> {
     pub(crate) lit: Option<Lit>,
     pub(crate) prose: ProseRole,
     pub(crate) cites: Option<String>,
+    pub(crate) unveiled: bool,
     pub(crate) source: Option<(usize, Option<String>)>,
     local: &'a Local,
     plan: &'a [Node],
@@ -267,6 +268,7 @@ impl<'a> Cx<'a> {
             lit: None,
             prose: ProseRole::Body,
             cites: None,
+            unveiled: false,
             source: None,
             local: g.local,
             plan,
@@ -503,13 +505,24 @@ impl<'a> Cx<'a> {
     }
 
     fn render_at(&mut self, ui: &mut Ui, at: usize, b: &Block) -> Node {
-        let plans = self.plan;
-        let Some(plan) = plans.get(at) else {
+        let Some(plan) = self.plan.get(at) else {
             return stray(b);
         };
-        if plan.drawn == Way::Hidden {
+        if plan.drawn != Way::Hidden {
+            return self.render_with(ui, at, plan, b);
+        }
+        if !self.unveiled {
             return plan.clone();
         }
+        let shown = Node {
+            drawn: Way::Native,
+            ..plan.clone()
+        };
+        self.render_with(ui, at, &shown, b)
+    }
+
+    fn render_with(&mut self, ui: &mut Ui, at: usize, plan: &Node, b: &Block) -> Node {
+        let plans = self.plan;
         if let Some(id) = b.id() {
             self.rec.enter(id);
         }

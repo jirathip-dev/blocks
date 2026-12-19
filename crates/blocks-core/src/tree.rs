@@ -524,10 +524,13 @@ fn beneath(v: &Value, drawn: Drawn) -> (Vec<&Value>, Vec<&Value>) {
         (Drawn::Native, Some(o))
             if text_of(v, "type") == Some("card") && text_of(v, "buttons_at") == Some("header") =>
         {
-            ["buttons", "blocks"]
+            let lists = ["buttons", "blocks"]
                 .into_iter()
-                .filter_map(|k| o.get(k).and_then(Value::as_array))
-                .flatten()
+                .filter_map(|k| o.get(k).and_then(Value::as_array));
+            o.get("front")
+                .filter(|f| f.is_object())
+                .into_iter()
+                .chain(lists.flatten())
                 .collect()
         }
         (Drawn::Native, Some(o)) => found(v).unwrap_or_else(|| {
@@ -549,6 +552,12 @@ fn beneath(v: &Value, drawn: Drawn) -> (Vec<&Value>, Vec<&Value>) {
             .collect(),
         _ => vec![],
     };
+    if let Some(front) = v
+        .get("front")
+        .filter(|f| drawn == Drawn::Native && f.is_object() && text_of(v, "type") == Some("card"))
+    {
+        veiled = under.iter().copied().filter(|c| !std::ptr::eq(*c, front)).collect();
+    }
     let shut: Vec<&Value> = Some(v)
         .filter(|v| text_of(v, "type") == Some("row") && v.get("open") != Some(&Value::Bool(true)))
         .and_then(|v| v.get("detail"))

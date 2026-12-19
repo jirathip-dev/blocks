@@ -2,7 +2,8 @@ use std::collections::{BTreeMap, BTreeSet};
 
 use crate::gesture::Word;
 use crate::kind::{
-    astray, linkable, stray, tracks, Block, Fallback, Fields, HoverCard, Row, Screen, SectionColumns, Tap,
+    astray, linkable, lone, lone_key, lone_mut, stray, tracks, Block, Fallback, Fields, Row, Screen, SectionColumns,
+    Tap,
 };
 use serde_json::{Map, Value};
 
@@ -45,7 +46,7 @@ fn placed(o: &Fields) -> impl Iterator<Item = (String, &Value)> {
         .filter_map(|(at, l)| Some((at, l.as_array()?)))
         .flat_map(|(at, l)| l.iter().enumerate().map(move |(i, v)| (format!("{at}/{i}"), v)))
         .chain(tracks::details(o));
-    HoverCard::trigger(o).into_iter().chain(lists)
+    lone(o).into_iter().chain(lists)
 }
 
 #[doc(hidden)]
@@ -54,7 +55,7 @@ pub fn children(o: &Fields) -> impl Iterator<Item = &Value> {
         .into_iter()
         .flat_map(|(a, b)| elems(o, a).filter_map(move |r| r.get(b)));
     let lists = LISTS.iter().filter(|k| owns(o, k)).filter_map(|k| o.get(*k));
-    HoverCard::trigger(o)
+    lone(o)
         .map(|(_, v)| v)
         .into_iter()
         .chain(lists.chain(nested).filter_map(Value::as_array).flatten())
@@ -97,7 +98,7 @@ fn write_fallbacks(v: &mut Value) {
     for key in PLACED.into_iter().filter(|k| row || *k != "detail") {
         o.get_mut(key).into_iter().for_each(each);
     }
-    HoverCard::trigger_mut(o).into_iter().for_each(write_fallbacks);
+    lone_mut(o).into_iter().for_each(write_fallbacks);
     tracks::write_fallbacks(o, &write_fallbacks);
     for (a, b) in NESTED.into_iter().filter(|(a, _)| *a != "tracks") {
         for r in o.get_mut(a).and_then(Value::as_array_mut).into_iter().flatten() {
@@ -254,7 +255,7 @@ impl Walk<'_> {
                     }
                 }
                 let own = o.get("value").and_then(Value::as_str).map(|v| format!("{scope}/{v}"));
-                for (k, x) in o.iter().filter(|(k, _)| *k != "fallback" && *k != "trigger") {
+                for (k, x) in o.iter().filter(|(k, _)| *k != "fallback" && !lone_key(k)) {
                     if let Some(p) = inner(x, k) {
                         self.sends(x, &p, own.as_deref().filter(|_| k == "acts").unwrap_or(scope));
                     }

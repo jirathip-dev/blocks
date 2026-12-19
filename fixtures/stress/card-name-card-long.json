@@ -1,0 +1,32 @@
+{
+  "blocks": [
+    {
+      "action": "save-card",
+      "fields": [
+        {
+          "label": "Name",
+          "name": "name",
+          "type": "text"
+        },
+        {
+          "label": "Role",
+          "name": "role",
+          "type": "text"
+        }
+      ],
+      "id": "name-card-form",
+      "type": "form"
+    }
+  ],
+  "front": {
+    "alt": "Mira Tan's name card",
+    "height": 420,
+    "id": "name-card-picture",
+    "src": "/media/hero-paper.svg",
+    "type": "media",
+    "width": 640
+  },
+  "id": "name-card",
+  "title": "A much longer text than this kind's sample, one that keeps going well past the width of a phone so it has to wrap, then an unbroken token: blocks-stress-fixtures-long-text-without-any-break-in-it",
+  "type": "card"
+}

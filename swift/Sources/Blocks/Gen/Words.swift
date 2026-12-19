@@ -41,6 +41,8 @@ public let fieldWords: [String: (en: String, th: String)] = [
     "filter": (en: "filter", th: "กรอง"),
     "total": (en: "Total", th: "รวม"),
     "dismissNamed": (en: "Dismiss {title}", th: "ปิด {title}"),
+    "turnEdit": (en: "Edit", th: "แก้ไข"),
+    "turnDone": (en: "Done", th: "เสร็จสิ้น"),
     "bold": (en: "Bold", th: "ตัวหนา"),
     "italic": (en: "Italic", th: "ตัวเอียง"),
     "underline": (en: "Underline", th: "ขีดเส้นใต้"),

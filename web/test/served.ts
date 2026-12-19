@@ -19,3 +19,16 @@ export async function served(browser, { root = "<div id=root></div>", ready = as
   await p.goto(BASE);
   return p;
 }
+
+/// Draws block `b` into page `p`'s `#root` with the HTML renderer, or in a React screen of its own when `how` is "react".
+export async function mount(p, how, b) {
+  if (how === "react") {
+    await p.addScriptTag({ url: "/react.js" });
+    return p.evaluate((b) => window.R.boot(document.getElementById("root"), { type: "screen", id: "s", title: "Shot", bar: false, blocks: [b] }, { sent: () => true, dropped: () => {} }), b);
+  }
+  return p.evaluate(async (b) => {
+    const B = await import(["", "blocks.js"].join("/"));
+    const ctx = { screen: "s", act: async () => true, tap: () => {}, open: new Set(), theme: B.plain, store: { get: () => null, put: () => {} } };
+    document.getElementById("root").append(B.render(b, ctx));
+  }, b);
+}

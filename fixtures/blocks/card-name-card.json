@@ -1,0 +1,32 @@
+{
+  "type": "card",
+  "id": "name-card",
+  "title": "Name card",
+  "blocks": [
+    {
+      "type": "form",
+      "id": "name-card-form",
+      "action": "save-card",
+      "fields": [
+        {
+          "type": "text",
+          "name": "name",
+          "label": "Name"
+        },
+        {
+          "type": "text",
+          "name": "role",
+          "label": "Role"
+        }
+      ]
+    }
+  ],
+  "front": {
+    "type": "media",
+    "id": "name-card-picture",
+    "src": "/media/hero-paper.svg",
+    "alt": "Mira Tan's name card",
+    "width": 640,
+    "height": 420
+  }
+}

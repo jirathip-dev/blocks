@@ -24,6 +24,7 @@ extension View {
 
 extension EnvironmentValues {
     @Entry internal var reportsBlocks = false
+    @Entry internal var veiled = false
 }
 
 internal struct Reported: ViewModifier {
@@ -31,6 +32,7 @@ internal struct Reported: ViewModifier {
     @Environment(\.reportsBlocks) private var reports
     @Environment(\.appBlocks) private var appBlocks
     @Environment(\.islands) private var islands
+    @Environment(\.veiled) private var veiled
     internal let block: Block
     internal var hidden = false
     internal var role: String?
@@ -46,7 +48,7 @@ internal struct Reported: ViewModifier {
                 content.accessibilityElement(children: .contain)
             }
         }
-        .accessibilityLabel(Text(name)).accessibilityHidden(hidden)
+        .accessibilityLabel(Text(name)).accessibilityHidden(hidden || veiled)
         if reports {
             let head = block.head
             let core = AppBlocks.isCore(head.type)
@@ -66,7 +68,7 @@ internal struct Reported: ViewModifier {
             shown.transformAnchorPreference(key: DrawnBlocks.self, value: .bounds) { drawn, bounds in
                 drawn = DrawnLayer(blocks: [
                     DrawnBlock(
-                        kind: head.type, id: id, variant: variant, native: native, hidden: hidden, fixed: fixed, role: role, name: name,
+                        kind: head.type, id: id, variant: variant, native: native, hidden: hidden || veiled, fixed: fixed, role: role, name: name,
                         bounds: bounds, tap: tap, texts: drawn.texts, children: drawn.blocks)
                 ])
             }
