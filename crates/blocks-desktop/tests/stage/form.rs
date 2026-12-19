@@ -1,5 +1,6 @@
 use crate::support::labels;
-use blocks_desktop::{Kit, Stage};
+use blocks_desktop::{Desktop, Kit, Stage};
+use egui::epaint::Shape;
 
 #[test]
 fn a_typed_secret_stays_out_of_the_accessible_text_and_the_state_while_a_typed_text_lands_in_state() {
@@ -741,4 +742,46 @@ fn a_filled_look_quiets_resting_input_borders_and_keeps_hover_and_focus_strokes(
     assert_eq!(fill.inactive.bg_stroke, egui::Stroke::NONE);
     assert!(fill.hovered.bg_stroke.width > 0.0 && fill.active.bg_stroke.width > 0.0);
     assert!(widgets("default").inactive.bg_stroke.width > 0.0);
+}
+
+fn ink(s: &Shape, needle: &str) -> Option<egui::Rect> {
+    match s {
+        Shape::Vec(v) => v.iter().find_map(|x| ink(x, needle)),
+        Shape::Text(t) if t.galley.text().contains(needle) => {
+            Some(egui::Rect::from_min_size(t.pos, t.galley.rect.size()))
+        }
+        _ => None,
+    }
+}
+
+#[test]
+fn search_reserves_the_lens_gutter_for_hints_and_values() {
+    for inputs in ["outlined", "filled", "minimal"] {
+        let profile = serde_json::from_value(serde_json::json!({"inputs":inputs})).unwrap();
+        let kit = Kit::default().desktop(Desktop::default().presentation(profile));
+        for value in ["", "Query"] {
+            let screen = serde_json::json!({"type":"screen","blocks":[{"type":"form","id":"find","fields":[{"type":"search","name":"q","placeholder":"Search","value":value}],"action":"find"}]});
+            let mut stage = Stage::default();
+            stage.set(Some(&serde_json::from_value(screen).unwrap()));
+            let input = egui::RawInput {
+                screen_rect: Some(egui::Rect::from_min_max(egui::pos2(0.0, 0.0), egui::pos2(390.0, 844.0))),
+                ..Default::default()
+            };
+            let mut out = egui::Context::default().run_ui(input, |ui| {
+                stage.show(ui, &kit, 0.0);
+            });
+            out.textures_delta.clear();
+            let needle = if value.is_empty() { "Search" } else { value };
+            let text = out.shapes.iter().find_map(|s| ink(&s.shape, needle)).unwrap();
+            let lens = out
+                .shapes
+                .iter()
+                .find_map(|s| match &s.shape {
+                    Shape::Circle(c) if (c.radius - 4.5).abs() < 0.01 => Some(c.center),
+                    _ => None,
+                })
+                .unwrap();
+            assert!(text.left() >= lens.x + 12.0, "{inputs}: {text:?}");
+        }
+    }
 }

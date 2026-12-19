@@ -226,10 +226,9 @@ pub(super) fn affix_frame(
     (r, framed.response.rect)
 }
 
-fn input_frame(ui: &Ui, cx: &Cx<'_>) -> Option<egui::Frame> {
+fn input_frame(ui: &Ui, cx: &Cx<'_>, inset: egui::Margin) -> Option<egui::Frame> {
     let inputs = cx.desktop.and_then(|d| d.profile.inputs)?;
-    let frame =
-        egui::Frame::new().inner_margin(egui::Margin::symmetric(8, 4)).corner_radius(cx.look.control_radius());
+    let frame = egui::Frame::new().inner_margin(inset).corner_radius(cx.look.control_radius());
     Some(match inputs {
         crate::InputStyle::Minimal => frame,
         crate::InputStyle::Filled => frame.fill(cx.look.card(ui)),
@@ -279,13 +278,18 @@ fn plain_input(
         }
         return (r, Value::from(v));
     }
-    let framed = input_frame(ui, cx).filter(|_| !bad && amber.is_none());
+    let inset = if search {
+        egui::Margin { left: 28, right: 6, top: 4, bottom: 4 }
+    } else {
+        copy.map_or(egui::Margin::symmetric(8, 4), |pad| trailing(pad).into())
+    };
+    let framed = input_frame(ui, cx, inset).filter(|_| !bad && amber.is_none());
     let r = warn_scope(ui, amber, |ui| {
         bidi::edit(ui, &mut v, on, |e| {
             let e = e.hint_text(hint).desired_width(wide);
             let e = if let Some(frame) = framed { e.frame(frame) } else { e };
             match copy {
-                _ if search => e.margin(egui::Margin { left: 28, right: 6, top: 4, bottom: 4 }),
+                _ if search => e.margin(inset),
                 Some(pad) => e.margin(trailing(pad)),
                 None if cx.desktop.is_some() => e.margin(egui::Margin::from(crate::look::RISE * 0.75)),
                 None => e,

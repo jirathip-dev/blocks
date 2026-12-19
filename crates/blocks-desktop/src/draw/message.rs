@@ -189,7 +189,7 @@ fn message_blocks(b: &Message, ui: &mut Ui, cx: &mut Cx<'_>) {
 }
 
 fn draw_agent(b: &Message, ui: &mut Ui, cx: &mut Cx<'_>) {
-    if b.name.is_empty() {
+    if b.name.is_empty() || cx.desktop.is_some_and(|d| d.hide_agent_headers) {
         ui.vertical(|ui| {
             ui.set_width(ui.available_width());
             message_blocks(b, ui, cx);

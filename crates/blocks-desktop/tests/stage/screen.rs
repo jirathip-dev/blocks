@@ -888,7 +888,7 @@ fn contextual_toolbar_follows_pointer_without_moving_the_next_message() {
         {"type":"toolbar","label":"Actions","id":"tools","start":[{"label":"Copy turn","tap":{"action":"copy"}}]},
         {"type":"text","text":"Following turn"}
     ]}));
-    let kit = Kit::default().desktop(Desktop::default().contextual());
+    let kit = Kit::default().desktop(Desktop::default().contextual().hide_agent_headers());
     let mut paint = |at| {
         app.time += 0.1;
         let mut out = app.ctx.run_ui(
@@ -908,6 +908,7 @@ fn contextual_toolbar_follows_pointer_without_moving_the_next_message() {
     let away = pos2(300.0, 700.0);
     paint(away);
     let initial = paint(away);
+    assert!(find_text(&initial, "Agent").is_none());
     assert!(find_text(&initial, "Copy turn").is_none());
     let at = find_text(&initial, "Here it is").unwrap().center();
     let shown = paint(at);

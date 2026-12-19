@@ -8,10 +8,18 @@ pub struct Desktop {
     panes: Option<[u16; 3]>,
     pub(crate) rail: bool,
     pub(crate) contextual: bool,
+    pub(crate) hide_agent_headers: bool,
     pub(crate) drop_action: Option<&'static str>,
 }
 
 impl Desktop {
+    /// Omit the agent avatar and byline when another surface identifies the speaker.
+    #[must_use]
+    pub fn hide_agent_headers(mut self) -> Self {
+        self.hide_agent_headers = true;
+        self
+    }
+
     /// Use contextual menus, hover message toolbars and compact menu triggers.
     #[must_use]
     pub fn contextual(mut self) -> Self {
